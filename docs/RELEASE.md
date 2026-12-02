@@ -9,6 +9,11 @@ The later audit found that its absolute failure-preservation and strict cap clai
 not hold for all inputs. See [current status and limitations](DELIVERY.md) and
 [artifact identity](DISTRIBUTION.md). Local fixes do not modify that published artifact.
 
+The release workflow uses [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
+In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavomhss`,
+repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
+environment name blank. The workflow publishes the verified tag with npm provenance.
+
 ## 0.4.1 — 2026-12-02
 
 This patch improves output preservation and local recovery. The standalone CLI and TypeScript
