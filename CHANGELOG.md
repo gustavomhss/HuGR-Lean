@@ -1,8 +1,6 @@
 # Changelog
 
-## Unreleased
-
-These source changes are not included in the published `hugr-lean@0.4.0` archive.
+## 0.4.1 — 2026-12-02
 
 - Preserve carriage-return frames for failed/unknown shell commands and output containing recognized failure terms. Successful non-diagnostic overwrite collapse is classified as lossy and requires recovery, even below the head/tail threshold.
 - Preserve recognized failure continuation blocks across head/tail boundaries without the old 40-line limit. Indented lines resembling test successes are still continuations; conservative retention can produce larger summaries or unchanged output.

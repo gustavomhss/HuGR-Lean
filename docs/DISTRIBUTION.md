@@ -17,10 +17,9 @@ The package is one MIT TypeScript/JavaScript package with zero runtime dependenc
 The root and `./server` exports are the OpenCode plugin; `./core` and `./raw` are library APIs.
 The installed command is `hugr-lean`, not `lean`.
 
-`npm install -g hugr-lean@0.4.0` pins the CLI. For the plugin, use `"hugr-lean@0.4.0"` in
-OpenCode's plugin list. A globally installed CLI does not itself enable the plugin or run a
-host compatibility check. The tarball fallback still uses npm to install a downloaded archive;
-it is a registry-free installation option, not an npm-free installer.
+See the [installation instructions](../README.md#install) for current version pins.
+Add the package to the OpenCode plugin list to enable it. The tarball installation uses npm
+to install the downloaded archive without contacting the registry.
 
 ## Verification boundary
 

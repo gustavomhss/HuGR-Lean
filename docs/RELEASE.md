@@ -9,6 +9,23 @@ The later audit found that its absolute failure-preservation and strict cap clai
 not hold for all inputs. See [current status and limitations](DELIVERY.md) and
 [artifact identity](DISTRIBUTION.md). Local fixes do not modify that published artifact.
 
+## 0.4.1 — 2026-12-02
+
+This patch improves output preservation and local recovery. The standalone CLI and TypeScript
+library can be used from any integration that supplies actual execution facts. OpenCode is the
+included plugin.
+
+- Preserve recognized shell diagnostics across carriage-return frames and long continuation blocks.
+- Respect the read budget for complete rows and apply the OpenCode input cap on every native text path.
+- Show `hugr-lean recall <id>` in recovery footers. The OpenCode tool remains `lean_recall`.
+- Publish a complete recovery record before evicting unexpired originals, and retain both errors
+  when an operation and its cleanup fail.
+
+For conservative filtering of failed or unknown shell observations, use `hugr-lean filter` or
+set `mode` to `lossless` in the plugin options. The summarize mode identifies diagnostics using
+text patterns and saves recoverable originals locally subject to eviction and expiration.
+The read budget excludes the recall line.
+
 ## 0.4.0 — 2026-10-12
 
 First npm release: `npm install hugr-lean`, or add `"hugr-lean"` to the `plugin` list in `opencode.json`.

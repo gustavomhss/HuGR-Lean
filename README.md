@@ -1,8 +1,9 @@
 # HuGR-Lean
 
-An [OpenCode](https://opencode.ai) plugin with a standalone CLI and library for reducing large tool
-outputs. The plugin can summarize shell logs, file reads and web pages, storing originals for
-lossy summaries in a local recovery store. The CLI and library do not require OpenCode.
+A local, deterministic tool-output filter for coding agents. Integrate the TypeScript library
+where a tool result is sent to the model, or process captured output with the standalone CLI.
+The included [OpenCode](https://opencode.ai) plugin supports shell logs, file reads and web pages,
+with local recovery for lossy summaries.
 
 Local and deterministic: no network calls, no extra model calls, no runtime dependencies. MIT.
 
@@ -14,10 +15,9 @@ remove failure text without recall, long or boundary-crossing failure blocks can
 read summaries can exceed the nominal cap. Use `"mode": "lossless"` for the conservative plugin
 path, or standalone `hugr-lean filter`.
 
-This checkout contains **unreleased fixes** for those cases, corrected recovery text, plugin-wide
-input limits and raw-store failure handling. Installing `hugr-lean@0.4.0` does not install these
-fixes. The API descriptions below include the current source behavior; historical measurements
-and published-artifact warnings remain scoped to 0.4.0.
+The 0.4.1 source contains fixes for those cases, corrected recovery text, plugin-wide input
+limits and raw-store failure handling. The API descriptions below cover 0.4.1. Historical
+measurements and the published-artifact warnings above apply to 0.4.0.
 
 ## What it does
 
@@ -80,7 +80,7 @@ Requires Node 22+. For the OpenCode plugin, add the package to the `plugin` list
 ```
 
 Restart OpenCode. It installs the package from npm on startup. Use tools as usual; nothing needs a prefix.
-To pin a version, write `"hugr-lean@0.4.0"`.
+To pin a version, write `"hugr-lean@0.4.1"`.
 
 For the `hugr-lean` command line (recall, raw store maintenance), install it globally too:
 
@@ -181,8 +181,8 @@ Linux and Windows OpenCode hosts are not separately proven.
 OpenCode is optional. Install `hugr-lean` locally for imports or globally for its command:
 
 ```sh
-npm install hugr-lean@0.4.0
-npm install -g hugr-lean@0.4.0
+npm install hugr-lean@0.4.1
+npm install -g hugr-lean@0.4.1
 hugr-lean filter --command 'cargo test' --exit-code 0 --complete < captured-output.txt
 ```
 
@@ -225,10 +225,10 @@ npm run check   # structure, typecheck, tests, build
 npm run smoke   # pack, install and inspect the tarball
 ```
 
-See [CONTRIBUTING.md](https://github.com/gustavomhss/HuGR-Lean/blob/v0.4.0/CONTRIBUTING.md),
-[SECURITY.md](https://github.com/gustavomhss/HuGR-Lean/blob/v0.4.0/SECURITY.md),
-[CHANGELOG.md](https://github.com/gustavomhss/HuGR-Lean/blob/v0.4.0/CHANGELOG.md) and
-[NOTICE](https://github.com/gustavomhss/HuGR-Lean/blob/v0.4.0/NOTICE) for third-party fixture provenance.
+See [CONTRIBUTING.md](https://github.com/gustavomhss/HuGR-Lean/blob/v0.4.1/CONTRIBUTING.md),
+[SECURITY.md](https://github.com/gustavomhss/HuGR-Lean/blob/v0.4.1/SECURITY.md),
+[CHANGELOG.md](https://github.com/gustavomhss/HuGR-Lean/blob/v0.4.1/CHANGELOG.md) and
+[NOTICE](https://github.com/gustavomhss/HuGR-Lean/blob/v0.4.1/NOTICE) for third-party fixture provenance.
 
 ## License
 

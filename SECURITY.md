@@ -34,7 +34,7 @@ describes known limitations of published 0.4.0.
   on every OS. The store is cooperative local storage, not a filesystem sandbox.
 - Defaults are 64 MiB of serialized record bytes and a seven-day TTL. Expiry cleanup is lazy:
   files may remain until a later operation. Summarize mode normally evicts the oldest records
-  when full. Current unreleased source publishes before eviction to preserve existing evidence
+  when full. Version 0.4.1 publishes before eviction to preserve existing evidence
   on write failure; a crash or later cleanup error may leave extra records above normal admission
   limits. The size limit is not a strict disk quota. Neither expiry nor purge is secure erasure,
   and neither deletes copies/backups.
