@@ -1,9 +1,9 @@
 # HuGR-Lean
 
-A local, deterministic tool-output filter for coding agents. Integrate the TypeScript library
-where a tool result is sent to the model, or process captured output with the standalone CLI.
-The included [OpenCode](https://opencode.ai) plugin supports shell logs, file reads and web pages,
-with local recovery for lossy summaries.
+A local, deterministic tool-output filter for coding agents. Use `hugr-lean-shell` with a
+harness's built-in shell tool, integrate the TypeScript library, or filter saved output with
+the standalone CLI. The included [OpenCode](https://opencode.ai) plugin supports shell logs,
+file reads and web pages, with local recovery for lossy summaries.
 
 Local and deterministic: no network calls, no extra model calls, no runtime dependencies. MIT.
 
@@ -15,9 +15,9 @@ remove failure text without recall, long or boundary-crossing failure blocks can
 read summaries can exceed the nominal cap. Use `"mode": "lossless"` for the conservative plugin
 path, or standalone `hugr-lean filter`.
 
-The 0.4.1 source contains fixes for those cases, corrected recovery text, plugin-wide input
-limits and raw-store failure handling. The API descriptions below cover 0.4.1. Historical
-measurements and the published-artifact warnings above apply to 0.4.0.
+0.4.1 fixes those cases and improves recovery text, input limits and raw-store failure handling.
+0.5.0 adds the native shell collector described below. The historical measurements and
+artifact warnings above apply to 0.4.0.
 
 ## What it does
 
@@ -80,7 +80,7 @@ Requires Node 22+. For the OpenCode plugin, add the package to the `plugin` list
 ```
 
 Restart OpenCode. It installs the package from npm on startup. Use tools as usual; nothing needs a prefix.
-To pin a version, write `"hugr-lean@0.4.1"`.
+To pin a version, write `"hugr-lean@0.5.0"`.
 
 For the `hugr-lean` command line (recall, raw store maintenance), install it globally too:
 
@@ -172,17 +172,20 @@ Linux and Windows OpenCode hosts are not separately proven.
 
 ## Uninstall
 
-1. Remove `hugr-lean` from the `plugin` list and restart OpenCode.
-2. Optionally delete stored originals: `hugr-lean raw purge` (add `--directory PATH` for a custom store).
-3. If installed globally: `npm uninstall -g hugr-lean`.
+1. If you selected `hugr-lean-shell`, restore the original `shell` or `shellPath`, remove
+   `HUGR_LEAN_REAL_SHELL` from the launcher.
+2. If you installed the OpenCode plugin, remove `hugr-lean` from the `plugin` list.
+3. Restart the harness after restoring its settings.
+4. Optionally delete stored originals with `hugr-lean raw purge` (add `--directory PATH` for a custom store).
+5. If you installed the package globally, run `npm uninstall -g hugr-lean`.
 
 ## Standalone use
 
 OpenCode is optional. Install `hugr-lean` locally for imports or globally for its command:
 
 ```sh
-npm install hugr-lean@0.4.1
-npm install -g hugr-lean@0.4.1
+npm install hugr-lean@0.5.0
+npm install -g hugr-lean@0.5.0
 hugr-lean filter --command 'cargo test' --exit-code 0 --complete < captured-output.txt
 ```
 
@@ -210,12 +213,25 @@ import { RawStore } from "hugr-lean/raw";
 - `RawStore` handles local persistence independently. Direct construction defaults to no eviction;
   the OpenCode summarize adapter enables eviction unless overridden. A stored ID is temporary,
   not a durable archive. `hugr-lean recall`, `raw get`, `raw list` and `raw purge` work standalone.
-- Neither the pure core nor the CLI establishes compatibility with other hosts. Each integration
-  must map actual tool facts, storage, recovery and model-visible output itself.
+- Integrations using the library or captured-input CLI supply their own execution facts and
+  control which output is sent to the model.
 
 Full API usage: [core manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/core/MANUAL.md),
 [CLI manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md),
 [raw manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/raw/MANUAL.md).
+
+## Native shell selection
+
+Install `hugr-lean@0.5.0` globally and run `command -v hugr-lean-shell` to find its path.
+Select that absolute path in OpenCode's `shell` setting or Pi's `shellPath`. Set
+`HUGR_LEAN_REAL_SHELL` to the absolute path of the shell the harness ordinarily uses.
+The model continues calling the harness's built-in shell tool with its usual command.
+
+On POSIX, a separate reader can forward output already written when the command's group
+receives SIGKILL. Delivery depends on the harness keeping its result pipes open.
+In the tested hosts, Pi included that output in the model's result. OpenCode retained
+the output in the tool record and sent its usual tool error to the model.
+[Setup and behavior](https://github.com/gustavomhss/HuGR-Lean/blob/v0.5.0/src/cli/MANUAL.md#native-shell-selection).
 
 ## Development
 
@@ -225,10 +241,10 @@ npm run check   # structure, typecheck, tests, build
 npm run smoke   # pack, install and inspect the tarball
 ```
 
-See [CONTRIBUTING.md](https://github.com/gustavomhss/HuGR-Lean/blob/v0.4.1/CONTRIBUTING.md),
-[SECURITY.md](https://github.com/gustavomhss/HuGR-Lean/blob/v0.4.1/SECURITY.md),
-[CHANGELOG.md](https://github.com/gustavomhss/HuGR-Lean/blob/v0.4.1/CHANGELOG.md) and
-[NOTICE](https://github.com/gustavomhss/HuGR-Lean/blob/v0.4.1/NOTICE) for third-party fixture provenance.
+See [CONTRIBUTING.md](https://github.com/gustavomhss/HuGR-Lean/blob/v0.5.0/CONTRIBUTING.md),
+[SECURITY.md](https://github.com/gustavomhss/HuGR-Lean/blob/v0.5.0/SECURITY.md),
+[CHANGELOG.md](https://github.com/gustavomhss/HuGR-Lean/blob/v0.5.0/CHANGELOG.md) and
+[NOTICE](https://github.com/gustavomhss/HuGR-Lean/blob/v0.5.0/NOTICE) for third-party fixture provenance.
 
 ## License
 

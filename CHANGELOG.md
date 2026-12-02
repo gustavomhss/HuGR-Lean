@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 — 2026-12-02
 
 - Add `hugr-lean-shell` for native shell selection. On POSIX a relay outside the command group preserves captured bytes when that group receives SIGKILL and the harness keeps its result pipes open.
+- Keep stdout and stderr independently writable. Successful executions with complete, recognized output can reduce. Failed or interrupted executions retain the original bytes.
 
 ## 0.4.1 — 2026-12-02
 
