@@ -1,18 +1,23 @@
 # CLI manual
 
-Implementation: `feat/lean-cli@7c6a04f`, integrated in rebuild `795df94`; `tests/cli.test.ts` exercises the compiled entry. Clean-installed package/bin proof is separate.
+Requires Node 22+, not OpenCode. Install with `npm install -g hugr-lean@0.4.0`, or build the
+checkout and run `node dist/cli/index.js`. `tests/cli.test.ts` exercises the compiled entry;
+clean-installed package/bin smoke is separate.
 
 ```text
 hugr-lean filter --command 'cargo build' [--exit-code 0] [--complete] [--terminal-rendered]
 hugr-lean filter --format json --exit-code 0 --complete
 hugr-lean filter --format accessibility-scope --scope-ref REF --exit-code 0 --complete
+hugr-lean recall ID [--lines A-B] [--directory PATH]
 hugr-lean raw list [--directory PATH]
 hugr-lean raw get ID [--directory PATH]
 hugr-lean raw purge [--directory PATH]
 hugr-lean doctor
 hugr-lean --version
 ```
-- On the integrated rebuild, run `npm run build`, then `node dist/cli/index.js` with these arguments. The manifest declares bin `hugr-lean` at that compiled path; brackets above mark optional arguments.
+- For a source checkout, run `npm run build`, then `node dist/cli/index.js` with these arguments. The manifest declares bin `hugr-lean` at that compiled path; brackets above mark optional arguments.
+- `filter` uses conservative core/automatic/structured filtering, never `summarize()`. It creates no
+  recovery records and accepts no summarize options. No OpenCode settings are read.
 - Shell `filter` requires nonempty `--command COMMAND` and never executes it. Structured mode uses explicit `--format` instead; mixing command/presentation flags refuses. `--scope-ref` is required only for `accessibility-scope`. See [formats and producer contracts](../../docs/STRUCTURED-TOOLS.md). Unknown, duplicate, missing-value, or extra arguments fail; `--exit-code N` accepts decimal nonnegative safe integers only.
 - Exit status and completeness default to `unknown`; supply actual `--exit-code N` and `--complete` facts. Only complete exit 0 attempts [core filtering](../core/MANUAL.md); failed/unknown facts pass through.
 - `--command` mode without `--terminal-rendered` uses [`filterAutomatic`](../core/automatic.ts) as a native `bash` observation: the legacy registry runs first, then automatic `auto-cli` (ps/ls/ffmpeg), `auto-cdp` and `auto-json` (listed JSON producers) views. Other input streams through unchanged. `--format` remains the advanced explicit structured path; see [automatic native views](../../docs/COVERAGE.md#automatic-native-views).
@@ -22,8 +27,39 @@ hugr-lean --version
 - All raw actions accept optional `--directory PATH`, defaulting to `~/.cache/hugr-lean/raw`; this flag is not accepted by filter, doctor, or version.
 - `raw list` writes a JSON array plus LF; entries contain `id`, `createdAt`, and serialized `bytes`. Successful `raw purge` writes nothing and removes validated records, including unexpired ones; unrelated files survive.
 - `raw get ID` writes stored text as UTF-8 with no added newline; an empty stored string succeeds. Missing/expired records produce empty stdout, `unavailable\n` on stderr, and exit 2.
-- `--version` or `version` writes package version plus LF. `doctor` writes JSON plus LF with `version`, `node`, registry `profiles` IDs (including the `tsc` stub), `defaultRawDirectory` and installed `pluginURL`; use that URL in OpenCode config. It performs no host checks or raw-directory creation.
-- Process exit 0 means successful command, including filter passthrough for a nonzero observed exit; 1 means argument, I/O, storage, or version failure with an error message plus LF on stderr; 2 is unavailable raw get. Doctor/version reject extra arguments.
-- Raw defaults/guarantees remain 64 MiB serialized records, seven-day lazy TTL, and caller-restricted ACLs on every OS; see [raw manual](../raw/MANUAL.md) and [coverage](../../docs/COVERAGE.md) for the implemented-versus-installed evidence boundary.
+- `--version` or `version` writes package version plus LF. `doctor` writes JSON plus LF with `version`, `node`, registry `profiles` IDs, `defaultRawDirectory` and installed `pluginURL`; use that URL in OpenCode config. It performs no host checks or raw-directory creation.
+- Process exit 0 means successful command, including filter passthrough for a nonzero observed exit; 1 means argument, I/O, storage, or version failure with an error message plus LF on stderr; 2 is unavailable raw get/recall. Doctor/version reject extra arguments.
+- Raw defaults are 64 MiB serialized records and seven-day lazy TTL. Callers must restrict ACLs on every OS; see [raw manual](../raw/MANUAL.md) and [coverage](../../docs/COVERAGE.md) for the implemented-versus-installed evidence boundary.
 
-- `hugr-lean recall ID [--lines A-B] [--directory path]` prints the exact original behind a `[full output: lean recall ID]` line (or a 1-based inclusive line range). Unknown or expired IDs exit 2 with `unavailable`.
+- `recall ID` prints the stored original, or a 1-based inclusive `A-B`, `A-` or `A` line range.
+  The published 0.4.0 footer says `lean recall`; current unreleased source names the actual
+  executable `hugr-lean`. Use the
+  same custom `--directory` as the writer. Missing, expired or evicted IDs exit 2 with `unavailable`.
+  A line slice joins selected LF-delimited lines and is not a byte-range download. Recalling to
+  another program or model exposes the returned text there.
+
+## Native shell selection
+
+`hugr-lean-shell` is a separate executable for harnesses that let the operator select the
+shell used by their built-in command tool. Use its absolute path in the harness's shell
+setting, and set `HUGR_LEAN_REAL_SHELL` to the absolute path of the shell the harness would
+ordinarily run (`/bin/sh` by default on POSIX). From this checkout, run `npm run build` and
+make `dist/cli/shell.js` executable. A package containing this change installs the
+`hugr-lean-shell` bin.
+
+- OpenCode uses its `shell` setting and falls back to `SHELL`. Select the collector path there.
+- Pi uses `shellPath` in its settings. Set it to the collector path and keep the real Bash
+  path in `HUGR_LEAN_REAL_SHELL`.
+- The real shell receives the original command and arguments on the three standard descriptors.
+  Use this entry with harnesses that use standard input and output descriptors. Interactive,
+  compound, unknown, and already-merged invocations pass directly to the real shell. Profiles
+  receive complete UTF-8 stdout from recognized commands that exit 0 with empty stderr.
+- The command remains in the harness's process group. A short-lived relay reads its pipes from
+  a separate session. When the group receives SIGKILL, the relay drains and forwards the original
+  bytes to the harness. Delivery requires the harness to keep its result pipes open through EOF.
+- Stderr or stdout over 4 MiB makes the relay forward buffered stdout and stream the remainder.
+  Exit failures, interrupted runs and invalid UTF-8 keep the original. The relay persists no data.
+- A background writer beyond the drain window keeps the original output while the shell exits
+  and the relay continues streaming.
+- Process-group protection uses POSIX semantics. On Windows the executable delegates the
+  invocation to `HUGR_LEAN_REAL_SHELL` or `ComSpec`.

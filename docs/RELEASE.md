@@ -1,7 +1,35 @@
 # HuGR-Lean releases
 
 Each `## X.Y.Z — date` section is the GitHub release body for tag `vX.Y.Z`
-(extracted by `scripts/release-tag.mjs`). Older sections are kept unchanged as history.
+(extracted by `scripts/release-tag.mjs`). Dated sections record release-time claims, not
+verification of later changes.
+
+[0.4.0 is published](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.4.0).
+The later audit found that its absolute failure-preservation and strict cap claims below do
+not hold for all inputs. See [current status and limitations](DELIVERY.md) and
+[artifact identity](DISTRIBUTION.md). Local fixes do not modify that published artifact.
+
+The release workflow uses [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
+In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavomhss`,
+repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
+environment name blank. The workflow publishes the verified tag with npm provenance.
+
+## 0.4.1 — 2026-12-02
+
+This patch improves output preservation and local recovery. The standalone CLI and TypeScript
+library can be used from any integration that supplies actual execution facts. OpenCode is the
+included plugin.
+
+- Preserve recognized shell diagnostics across carriage-return frames and long continuation blocks.
+- Respect the read budget for complete rows and apply the OpenCode input cap on every native text path.
+- Show `hugr-lean recall <id>` in recovery footers. The OpenCode tool remains `lean_recall`.
+- Publish a complete recovery record before evicting unexpired originals, and retain both errors
+  when an operation and its cleanup fail.
+
+For conservative filtering of failed or unknown shell observations, use `hugr-lean filter` or
+set `mode` to `lossless` in the plugin options. The summarize mode identifies diagnostics using
+text patterns and saves recoverable originals locally subject to eviction and expiration.
+The read budget excludes the recall line.
 
 ## 0.4.0 — 2026-10-12
 

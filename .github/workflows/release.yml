@@ -1,6 +1,6 @@
 name: release
 # Publishes an existing vX.Y.Z tag: three-OS check, npm publish with provenance, GitHub release.
-# Requires repository secret NPM_TOKEN (npm automation or granular token with publish rights).
+# Requires npm Trusted Publishing for this repository and release.yml.
 on:
   push:
     tags: ["v*.*.*"]
@@ -56,14 +56,6 @@ jobs:
       contents: write
       id-token: write
     steps:
-      - name: Require NPM_TOKEN
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::error title=NPM_TOKEN missing::Add an npm publish token as repository secret NPM_TOKEN (Settings > Secrets and variables > Actions), then re-run this workflow."
-            exit 1
-          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: refs/tags/${{ env.RELEASE_TAG }}
@@ -90,9 +82,9 @@ jobs:
           artifact="hugr-lean-${{ steps.meta.outputs.version }}.tgz"
           sha256sum "$artifact" > "$artifact.sha256"
           cat "$artifact.sha256"
+      - name: Install npm CLI with trusted publishing support
+        run: npm install --global --ignore-scripts npm@11.21.0
       - name: Publish to npm with provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish "./hugr-lean-${{ steps.meta.outputs.version }}.tgz" --provenance --access public
       - name: Create GitHub release
         env:
