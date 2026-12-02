@@ -1,5 +1,6 @@
 import { Socket } from "node:net";
 import type { Writable } from "node:stream";
+import { setTimeout as sleep } from "node:timers/promises";
 import { filter } from "../core/index.js";
 
 const limit = 4 * 1024 * 1024;
@@ -59,7 +60,7 @@ async function relay(command: string) {
   function enablePassthrough() {
     if (passthrough) return;
     passthrough = true;
-    void enqueueStdout(flush);
+    return enqueueStdout(flush);
   }
   async function consumeStdout() {
     try {
@@ -79,8 +80,10 @@ async function relay(command: string) {
   async function consumeStderr() {
     try {
       for await (const chunk of stderr as AsyncIterable<Buffer>) {
-        enablePassthrough();
-        // A host can read stderr while applying backpressure to stdout.
+        const flushing = enablePassthrough();
+        // Give captured stdout a chance to arrive first when its sink is reading.
+        // An unresponsive stdout sink must never stop stderr.
+        if (flushing) await Promise.race([flushing, sleep(25, undefined, { ref: false })]);
         await forward(stderr, process.stderr, chunk);
       }
     } catch {

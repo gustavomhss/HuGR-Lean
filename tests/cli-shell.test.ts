@@ -25,7 +25,7 @@ after(async () => {
   if (build) await rm(build, { recursive: true, force: true });
 });
 
-type Mode = "hold" | "stderr" | "binary" | "large" | "background" | "merged" | "closed-stderr" | "backpressure";
+type Mode = "hold" | "stderr" | "binary" | "large" | "background" | "merged" | "closed-stderr" | "backpressure" | "ordered";
 
 async function sandbox(t: TestContext, options: { code?: number; mode?: Mode } = {}) {
   const cwd = await mkdtemp(join(tmpdir(), "hugr-lean-shell-test-"));
@@ -54,6 +54,9 @@ if (mode === "binary") writeSync(1, Buffer.from([0xff, 0xc3, 0x28]));
 if (mode === "large") writeSync(1, Buffer.alloc(4 * 1024 * 1024 + 1, 0x78));
 writeSync(1, ${JSON.stringify(cargo)});
 if (mode === "stderr") writeSync(2, "compiler stderr 🔥\\r\\n");
+if (mode === "ordered") {
+  setTimeout(() => writeSync(2, "stderr-after\\n"), 100);
+}
 if (mode === "hold") {
   writeFileSync("emitted", String(process.pid));
   setInterval(() => {}, 10_000);
@@ -190,4 +193,14 @@ test("stderr stays readable while the host applies backpressure to stdout", { ..
   const result = await done;
   assert.equal(result.code, 101);
   assert.deepEqual(result.stdout, Buffer.alloc(5 * 1024 * 1024, 0x78));
+});
+
+test("captured stdout arrives before later stderr while both pipes are readable", posixOnly, async (t) => {
+  const { start } = await sandbox(t, { mode: "ordered", code: 101 });
+  const { child, done } = start(["-c", "cargo build"]);
+  const combined: Buffer[] = [];
+  child.stdout?.on("data", (chunk: Buffer) => combined.push(chunk));
+  child.stderr?.on("data", (chunk: Buffer) => combined.push(chunk));
+  assert.equal((await done).code, 101);
+  assert.deepEqual(Buffer.concat(combined), Buffer.from(cargo + "stderr-after\n"));
 });
