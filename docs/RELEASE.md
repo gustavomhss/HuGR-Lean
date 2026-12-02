@@ -14,6 +14,25 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
+## 0.5.0 — 2026-12-02
+
+Install with `npm install -g hugr-lean@0.5.0`. Select the absolute path of `hugr-lean-shell`
+in the harness's native shell setting and point `HUGR_LEAN_REAL_SHELL` at the original shell.
+
+On POSIX, commands stay in the harness's process group while a separate process reads their
+output pipes. If the group receives SIGKILL, that reader can deliver bytes already written
+while the harness keeps the pipes open. Only recognized, complete output from successful
+commands can reduce. The collector keeps stdout and stderr independently writable.
+
+- Pi 0.73.1 used its built-in Bash tool and `shellPath`. A successful Cargo fixture fell
+  from 1,057 to 248 bytes. The model received all 1,057 original bytes after a group SIGKILL.
+- OpenCode 1.19.4 used its built-in Bash tool and `shell`. A successful Cargo fixture fell
+  from 1,058 to 248 bytes. After a group SIGKILL, the native tool record retained all
+  1,058 original bytes and the model received OpenCode's usual tool error.
+
+See [native shell setup](https://github.com/gustavomhss/HuGR-Lean/blob/v0.5.0/src/cli/MANUAL.md#native-shell-selection) and the
+[test evidence](https://github.com/gustavomhss/HuGR-Lean/pull/166).
+
 ## 0.4.1 — 2026-12-02
 
 This patch improves output preservation and local recovery. The standalone CLI and TypeScript

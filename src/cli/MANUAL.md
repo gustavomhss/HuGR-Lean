@@ -1,6 +1,6 @@
 # CLI manual
 
-Requires Node 22+, not OpenCode. Install with `npm install -g hugr-lean@0.4.0`, or build the
+Requires Node 22+. Install with `npm install -g hugr-lean@0.5.0`, or build the
 checkout and run `node dist/cli/index.js`. `tests/cli.test.ts` exercises the compiled entry;
 clean-installed package/bin smoke is separate.
 
@@ -32,8 +32,8 @@ hugr-lean --version
 - Raw defaults are 64 MiB serialized records and seven-day lazy TTL. Callers must restrict ACLs on every OS; see [raw manual](../raw/MANUAL.md) and [coverage](../../docs/COVERAGE.md) for the implemented-versus-installed evidence boundary.
 
 - `recall ID` prints the stored original, or a 1-based inclusive `A-B`, `A-` or `A` line range.
-  The published 0.4.0 footer says `lean recall`; current unreleased source names the actual
-  executable `hugr-lean`. Use the
+  The 0.4.0 footer says `lean recall`. Since 0.4.1, the footer names the executable
+  `hugr-lean`. Use the
   same custom `--directory` as the writer. Missing, expired or evicted IDs exit 2 with `unavailable`.
   A line slice joins selected LF-delimited lines and is not a byte-range download. Recalling to
   another program or model exposes the returned text there.
@@ -44,8 +44,7 @@ hugr-lean --version
 shell used by their built-in command tool. Use its absolute path in the harness's shell
 setting, and set `HUGR_LEAN_REAL_SHELL` to the absolute path of the shell the harness would
 ordinarily run (`/bin/sh` by default on POSIX). From this checkout, run `npm run build` and
-make `dist/cli/shell.js` executable. A package containing this change installs the
-`hugr-lean-shell` bin.
+make `dist/cli/shell.js` executable. Version 0.5.0 installs the `hugr-lean-shell` bin.
 
 - OpenCode uses its `shell` setting and falls back to `SHELL`. Select the collector path there.
 - Pi uses `shellPath` in its settings. Set it to the collector path and keep the real Bash
