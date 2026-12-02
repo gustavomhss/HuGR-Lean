@@ -3,6 +3,7 @@
 Accountable owner and review contact: `gustavomhss`; the lead assigns an independent CLI/package reviewer.
 
 - Owned implementation: `src/cli/index.ts`, integrated at rebuild `795df94`; `tests/cli.test.ts` witnesses the compiled entry and package `bin` declares its path.
+- Native shell entry and relay: `src/cli/shell.ts` and `src/cli/shell-relay.ts`. `tests/cli-shell.test.ts` witnesses process-group termination and exact output.
 - Responsibilities: strict filter/raw flags, supplied-byte I/O, raw list/get/purge access, doctor/version reporting, and error/exit semantics 0/1/2.
 - Command mode maps supplied facts into the core automatic pipeline; reducer scope is owned by [core](../core/OWNERSHIP.md) and [profiles](../profiles/OWNERSHIP.md).
 - Coordinate observation defaults/results with [core](../core/OWNERSHIP.md), local storage guarantees with [raw](../raw/OWNERSHIP.md), and host diagnostics with [OpenCode](../opencode/OWNERSHIP.md).
