@@ -36,7 +36,7 @@ async function relay(command: string) {
     });
     process.once("disconnect", () => resolve(undefined));
   });
-  let pending = Promise.resolve();
+  let pendingStdout = Promise.resolve();
   let passthrough = false, bytes = 0;
   const buffered: Buffer[] = [];
   const unavailable = new Set<Socket>();
@@ -52,42 +52,52 @@ async function relay(command: string) {
     for (const chunk of buffered) await forward(stdout, process.stdout, chunk);
     buffered.length = 0;
   };
-  const enablePassthrough = async () => {
+  function enqueueStdout(operation: () => Promise<void>) {
+    pendingStdout = pendingStdout.then(operation);
+    return pendingStdout;
+  }
+  function enablePassthrough() {
     if (passthrough) return;
     passthrough = true;
-    await flush();
-  };
-  const enqueue = (operation: () => Promise<void>) => pending = pending.then(operation);
-  async function consume(input: Socket, output: Writable) {
+    void enqueueStdout(flush);
+  }
+  async function consumeStdout() {
     try {
-      for await (const chunk of input as AsyncIterable<Buffer>) {
-        // Each reader submits one write at a time. This bounds memory under
-        // backpressure and prevents new stdout from overtaking its buffer.
-        await enqueue(async () => {
-          if (!passthrough && output === process.stdout && bytes + chunk.length <= limit) {
-            buffered.push(chunk);
-            bytes += chunk.length;
-            return;
-          }
-          await enablePassthrough();
-          await forward(input, output, chunk);
-        });
+      for await (const chunk of stdout as AsyncIterable<Buffer>) {
+        if (!passthrough && bytes + chunk.length <= limit) {
+          buffered.push(chunk);
+          bytes += chunk.length;
+        } else {
+          enablePassthrough();
+          await enqueueStdout(() => forward(stdout, process.stdout, chunk));
+        }
       }
     } catch {
-      // A failure on one descriptor leaves the other stream available for forwarding.
-      await enqueue(enablePassthrough);
+      enablePassthrough();
+    }
+  }
+  async function consumeStderr() {
+    try {
+      for await (const chunk of stderr as AsyncIterable<Buffer>) {
+        enablePassthrough();
+        // A host can read stderr while applying backpressure to stdout.
+        await forward(stderr, process.stderr, chunk);
+      }
+    } catch {
+      enablePassthrough();
     }
   }
   // The write callbacks handle downstream failures, including a host closing its pipes.
   process.stdout.on("error", () => {});
   process.stderr.on("error", () => {});
   notify("ready");
-  const passthroughOnFailure = status.then((code) => { if (code !== 0) return enqueue(enablePassthrough); });
+  const passthroughOnFailure = status.then((code) => { if (code !== 0) enablePassthrough(); });
   try {
-    await Promise.all([consume(stdout, process.stdout), consume(stderr, process.stderr)]);
+    await Promise.all([consumeStdout(), consumeStderr()]);
     notify("drained");
     const code = await status;
     await passthroughOnFailure;
+    await pendingStdout;
     if (!passthrough) {
       const replacement = code === 0 ? reduced(command, buffered, bytes) : undefined;
       if (replacement === undefined) await flush();

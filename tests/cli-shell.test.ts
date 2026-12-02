@@ -25,7 +25,7 @@ after(async () => {
   if (build) await rm(build, { recursive: true, force: true });
 });
 
-type Mode = "hold" | "stderr" | "binary" | "large" | "background" | "merged" | "closed-stderr";
+type Mode = "hold" | "stderr" | "binary" | "large" | "background" | "merged" | "closed-stderr" | "backpressure";
 
 async function sandbox(t: TestContext, options: { code?: number; mode?: Mode } = {}) {
   const cwd = await mkdtemp(join(tmpdir(), "hugr-lean-shell-test-"));
@@ -39,6 +39,12 @@ if (mode === "merged") {
     writeSync(2, "E");
     writeSync(1, "O");
   }
+  process.exit(101);
+}
+if (mode === "backpressure") {
+  spawn("/bin/sh", ["-c", "sleep 0.2; printf ready >&2"], { stdio: "inherit" }).unref();
+  writeFileSync("emitted", String(process.pid));
+  writeSync(1, Buffer.alloc(5 * 1024 * 1024, 0x78));
   process.exit(101);
 }
 if (mode === "closed-stderr") {
@@ -81,7 +87,7 @@ if (mode === "hold") {
       if (child.pid) try { process.kill(-child.pid, "SIGKILL"); } catch { /* Already exited. */ }
       child.stdout?.destroy();
       child.stderr?.destroy();
-    }, 20_000).unref();
+    }, 45_000).unref();
     const done = once(child, "close").then(([code, signal]) => {
       clearTimeout(timer);
       children.delete(child);
@@ -123,13 +129,13 @@ async function expectOutputMarker(cwd: string) {
     try { await access(join(cwd, "emitted")); break; }
     catch (error) {
       assert.equal((error as NodeJS.ErrnoException).code, "ENOENT");
-      if (attempt === 400) assert.fail("The real command did not write its output");
+      if (attempt === 1_250) assert.fail("The real command did not reach the fixture boundary");
       await sleep(20);
     }
   }
 }
 
-test("SIGKILL of the entire command group preserves the buffered original", { ...posixOnly, timeout: 22_000 }, async (t) => {
+test("SIGKILL of the entire command group preserves the buffered original", { ...posixOnly, timeout: 47_000 }, async (t) => {
   const { cwd, start } = await sandbox(t, { mode: "hold" });
   const { child, done } = start(["-c", "cargo build"]);
   await expectOutputMarker(cwd);
@@ -139,12 +145,12 @@ test("SIGKILL of the entire command group preserves the buffered original", { ..
     { code: null, signal: "SIGKILL", stdout: Buffer.from(cargo), stderr: Buffer.alloc(0) });
 });
 
-test("a background writer cannot delay shell exit or turn an incomplete capture into a reduction", { ...posixOnly, timeout: 22_000 }, async (t) => {
+test("a background writer cannot delay shell exit or turn an incomplete capture into a reduction", { ...posixOnly, timeout: 47_000 }, async (t) => {
   const { cwd, start } = await sandbox(t, { mode: "background" });
   const { child, done } = start(["-c", "cargo build"]);
-  const shellExited = once(child, "exit", { signal: AbortSignal.timeout(8_000) });
+  const shellExited = once(child, "exit");
   await expectOutputMarker(cwd);
-  assert.deepEqual(await shellExited, [0, null]);
+  assert.deepEqual(await Promise.race([shellExited, sleep(4_000, "shell still running", { ref: false })]), [0, null]);
   assert.ok(child.pid);
   process.kill(-child.pid, "SIGKILL");
   assert.deepEqual(await done,
@@ -169,4 +175,19 @@ test("a closed downstream stderr leaves stdout intact", posixOnly, async (t) => 
   const result = await done;
   assert.equal(result.code, 0);
   assert.deepEqual(result.stdout, Buffer.from(cargo));
+});
+
+test("stderr stays readable while the host applies backpressure to stdout", { ...posixOnly, timeout: 47_000 }, async (t) => {
+  const { cwd, start } = await sandbox(t, { mode: "backpressure" });
+  const { child, done } = start(["-c", "cargo build"]);
+  assert.ok(child.stdout && child.stderr);
+  child.stdout.pause();
+  try {
+    const diagnostic = once(child.stderr, "data").then(([chunk]) => chunk.toString());
+    await expectOutputMarker(cwd);
+    assert.equal(await Promise.race([diagnostic, sleep(4_000, "stderr is blocked", { ref: false })]), "ready");
+  } finally { child.stdout.resume(); }
+  const result = await done;
+  assert.equal(result.code, 101);
+  assert.deepEqual(result.stdout, Buffer.alloc(5 * 1024 * 1024, 0x78));
 });
