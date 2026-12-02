@@ -1,0 +1,172 @@
+import assert from "node:assert/strict";
+import { execFileSync, spawn, type StdioOptions } from "node:child_process";
+import { once } from "node:events";
+import { access, chmod, mkdtemp, open, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { after, before, test, type TestContext } from "node:test";
+import { setTimeout as sleep } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
+
+const posixOnly = { skip: process.platform === "win32" };
+const root = fileURLToPath(new URL("../", import.meta.url));
+const summary = "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.46s\n";
+const cargo = "   Compiling shell_fixture v0.1.0 (/tmp/café)\n" + summary;
+let build: string | undefined;
+
+before(async () => {
+  if (posixOnly.skip) return;
+  build = await mkdtemp(join(tmpdir(), "hugr-lean-shell-build-"));
+  await writeFile(join(build, "package.json"), '{"type":"module"}\n');
+  execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json",
+    "--outDir", build], { cwd: root });
+});
+after(async () => {
+  if (build) await rm(build, { recursive: true, force: true });
+});
+
+type Mode = "hold" | "stderr" | "binary" | "large" | "background" | "merged" | "closed-stderr";
+
+async function sandbox(t: TestContext, options: { code?: number; mode?: Mode } = {}) {
+  const cwd = await mkdtemp(join(tmpdir(), "hugr-lean-shell-test-"));
+  const cargoPath = join(cwd, "cargo");
+  await writeFile(cargoPath, `#!/usr/bin/env node
+const { writeSync, writeFileSync } = require("node:fs");
+const { spawn } = require("node:child_process");
+const mode = process.env.FIXTURE_MODE;
+if (mode === "merged") {
+  for (let n = 0; n < 400; n++) {
+    writeSync(2, "E");
+    writeSync(1, "O");
+  }
+  process.exit(101);
+}
+if (mode === "closed-stderr") {
+  try { writeSync(2, "diagnostic"); } catch (error) { if (error.code !== "EPIPE") throw error; }
+}
+if (mode === "binary") writeSync(1, Buffer.from([0xff, 0xc3, 0x28]));
+if (mode === "large") writeSync(1, Buffer.alloc(4 * 1024 * 1024 + 1, 0x78));
+writeSync(1, ${JSON.stringify(cargo)});
+if (mode === "stderr") writeSync(2, "compiler stderr 🔥\\r\\n");
+if (mode === "hold") {
+  writeFileSync("emitted", String(process.pid));
+  setInterval(() => {}, 10_000);
+} else if (mode === "background") {
+  const writer = spawn(process.execPath, ["-e", "setInterval(() => {}, 10000)"], { stdio: "inherit" });
+  writeFileSync("emitted", String(writer.pid));
+  writer.unref();
+} else {
+  process.exitCode = Number(process.env.FIXTURE_EXIT);
+}
+`);
+  await chmod(cargoPath, 0o700);
+  const children = new Set<ReturnType<typeof spawn>>();
+  t.after(async () => {
+    for (const child of children) if (child.pid) {
+      try { process.kill(-child.pid, "SIGKILL"); } catch { /* The group already exited. */ }
+    }
+    await rm(cwd, { recursive: true, force: true });
+  });
+  function start(args: string[], stdio: StdioOptions = ["ignore", "pipe", "pipe"]) {
+    const child = spawn(process.execPath, [join(build!, "cli/shell.js"), ...args], {
+      cwd, detached: true, stdio,
+      env: { ...process.env, PATH: `${cwd}:${dirname(process.execPath)}:/usr/bin:/bin`, HUGR_LEAN_REAL_SHELL: "/bin/sh",
+        FIXTURE_EXIT: String(options.code ?? 0), FIXTURE_MODE: options.mode ?? "" },
+    });
+    const stdout: Buffer[] = [], stderr: Buffer[] = [];
+    children.add(child);
+    child.stdout?.on("data", (chunk: Buffer) => stdout.push(chunk));
+    child.stderr?.on("data", (chunk: Buffer) => stderr.push(chunk));
+    const timer = setTimeout(() => {
+      if (child.pid) try { process.kill(-child.pid, "SIGKILL"); } catch { /* Already exited. */ }
+      child.stdout?.destroy();
+      child.stderr?.destroy();
+    }, 20_000).unref();
+    const done = once(child, "close").then(([code, signal]) => {
+      clearTimeout(timer);
+      children.delete(child);
+      return { code, signal, stdout: Buffer.concat(stdout), stderr: Buffer.concat(stderr) };
+    });
+    return { child, done };
+  }
+  return { cwd, start };
+}
+
+test("selected shell filters a complete success and forwards unknown invocations and argv", posixOnly, async (t) => {
+  const { start } = await sandbox(t);
+  assert.deepEqual(await start(["-c", "cargo build"]).done,
+    { code: 0, signal: null, stdout: Buffer.from(summary), stderr: Buffer.alloc(0) });
+  assert.deepEqual(await start(["-c", 'printf "%s" "$1"', "name", "café🔥\r\n"]).done,
+    { code: 0, signal: null, stdout: Buffer.from("café🔥\r\n"), stderr: Buffer.alloc(0) });
+});
+
+test("nonzero exit and stderr preserve the complete original", posixOnly, async (t) => {
+  const failure = await sandbox(t, { code: 101 });
+  assert.deepEqual(await failure.start(["-c", "cargo build"]).done,
+    { code: 101, signal: null, stdout: Buffer.from(cargo), stderr: Buffer.alloc(0) });
+  const diagnostics = await sandbox(t, { mode: "stderr" });
+  assert.deepEqual(await diagnostics.start(["-c", "cargo build"]).done,
+    { code: 0, signal: null, stdout: Buffer.from(cargo), stderr: Buffer.from("compiler stderr 🔥\r\n") });
+});
+
+test("invalid UTF-8 and output above the byte limit are passed through exactly", posixOnly, async (t) => {
+  const binary = await sandbox(t, { mode: "binary" });
+  const large = await sandbox(t, { mode: "large" });
+  assert.deepEqual((await binary.start(["-c", "cargo build"]).done).stdout,
+    Buffer.concat([Buffer.from([0xff, 0xc3, 0x28]), Buffer.from(cargo)]));
+  assert.deepEqual((await large.start(["-c", "cargo build"]).done).stdout,
+    Buffer.concat([Buffer.alloc(4 * 1024 * 1024 + 1, 0x78), Buffer.from(cargo)]));
+});
+
+async function expectOutputMarker(cwd: string) {
+  for (let attempt = 0; ; attempt++) {
+    try { await access(join(cwd, "emitted")); break; }
+    catch (error) {
+      assert.equal((error as NodeJS.ErrnoException).code, "ENOENT");
+      if (attempt === 400) assert.fail("The real command did not write its output");
+      await sleep(20);
+    }
+  }
+}
+
+test("SIGKILL of the entire command group preserves the buffered original", { ...posixOnly, timeout: 22_000 }, async (t) => {
+  const { cwd, start } = await sandbox(t, { mode: "hold" });
+  const { child, done } = start(["-c", "cargo build"]);
+  await expectOutputMarker(cwd);
+  assert.ok(child.pid);
+  process.kill(-child.pid, "SIGKILL");
+  assert.deepEqual(await done,
+    { code: null, signal: "SIGKILL", stdout: Buffer.from(cargo), stderr: Buffer.alloc(0) });
+});
+
+test("a background writer cannot delay shell exit or turn an incomplete capture into a reduction", { ...posixOnly, timeout: 22_000 }, async (t) => {
+  const { cwd, start } = await sandbox(t, { mode: "background" });
+  const { child, done } = start(["-c", "cargo build"]);
+  const shellExited = once(child, "exit", { signal: AbortSignal.timeout(8_000) });
+  await expectOutputMarker(cwd);
+  assert.deepEqual(await shellExited, [0, null]);
+  assert.ok(child.pid);
+  process.kill(-child.pid, "SIGKILL");
+  assert.deepEqual(await done,
+    { code: 0, signal: null, stdout: Buffer.from(cargo), stderr: Buffer.alloc(0) });
+});
+
+test("an already-merged sink keeps the command's cross-stream write order", posixOnly, async (t) => {
+  const { cwd, start } = await sandbox(t, { mode: "merged" });
+  const path = join(cwd, "merged.txt");
+  const file = await open(path, "w");
+  try {
+    const { done } = start(["-c", "cargo build"], ["ignore", file.fd, file.fd]);
+    assert.equal((await done).code, 101);
+  } finally { await file.close(); }
+  assert.equal(await readFile(path, "utf8"), "EO".repeat(400));
+});
+
+test("a closed downstream stderr leaves stdout intact", posixOnly, async (t) => {
+  const { start } = await sandbox(t, { mode: "closed-stderr" });
+  const { child, done } = start(["-c", "cargo build"]);
+  child.stderr?.destroy();
+  const result = await done;
+  assert.equal(result.code, 0);
+  assert.deepEqual(result.stdout, Buffer.from(cargo));
+});

@@ -37,3 +37,29 @@ hugr-lean --version
   same custom `--directory` as the writer. Missing, expired or evicted IDs exit 2 with `unavailable`.
   A line slice joins selected LF-delimited lines and is not a byte-range download. Recalling to
   another program or model exposes the returned text there.
+
+## Native shell selection
+
+`hugr-lean-shell` is a separate executable for harnesses that let the operator select the
+shell used by their built-in command tool. Use its absolute path in the harness's shell
+setting, and set `HUGR_LEAN_REAL_SHELL` to the absolute path of the shell the harness would
+ordinarily run (`/bin/sh` by default on POSIX). From this checkout, run `npm run build` and
+make `dist/cli/shell.js` executable. A package containing this change installs the
+`hugr-lean-shell` bin.
+
+- OpenCode uses its `shell` setting and falls back to `SHELL`. Select the collector path there.
+- Pi uses `shellPath` in its settings. Set it to the collector path and keep the real Bash
+  path in `HUGR_LEAN_REAL_SHELL`.
+- The real shell receives the original command and arguments on the three standard descriptors.
+  Use this entry with harnesses that use standard input and output descriptors. Interactive,
+  compound, unknown, and already-merged invocations pass directly to the real shell. Profiles
+  receive complete UTF-8 stdout from recognized commands that exit 0 with empty stderr.
+- The command remains in the harness's process group. A short-lived relay reads its pipes from
+  a separate session. When the group receives SIGKILL, the relay drains and forwards the original
+  bytes to the harness. Delivery requires the harness to keep its result pipes open through EOF.
+- Stderr or stdout over 4 MiB makes the relay forward buffered stdout and stream the remainder.
+  Exit failures, interrupted runs and invalid UTF-8 keep the original. The relay persists no data.
+- A background writer beyond the drain window keeps the original output while the shell exits
+  and the relay continues streaming.
+- Process-group protection uses POSIX semantics. On Windows the executable delegates the
+  invocation to `HUGR_LEAN_REAL_SHELL` or `ComSpec`.

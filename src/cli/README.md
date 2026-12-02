@@ -9,7 +9,8 @@ Compiled-entry tests and clean-installed package/bin smoke are separate evidence
 - Command mode filters through the automatic pipeline (legacy registry first, then `auto-cli`/`auto-cdp`/`auto-json`) only with `--exit-code 0 --complete`; `--terminal-rendered` uses the legacy registry only and `--format` remains the advanced structured path. No new flag.
 - Recovery surface: `hugr-lean recall ID [--lines A-B]`, `hugr-lean raw list`, `hugr-lean raw get ID`, and `hugr-lean raw purge`, each with optional `--directory PATH`.
 - `hugr-lean doctor` writes package/node/profile/default-directory JSON; `hugr-lean --version` or `version` writes package version. Neither establishes host compatibility.
-- Core owns filtering; RawStore owns persistence. CLI owns user I/O and argument/error reporting; it must not execute or rewrite the observed command.
-- [package.json](../../package.json) declares bin `dist/cli/index.js`; `src/cli/index.ts` and `tests/cli.test.ts` define the implemented interface and compiled-source evidence.
+- Core owns filtering and RawStore owns persistence. The `hugr-lean` command consumes supplied observations.
+- `hugr-lean-shell` delegates to the real shell and collects eligible command output outside the command's process group. See [native shell selection](MANUAL.md#native-shell-selection).
+- [package.json](../../package.json) declares both bins. `tests/cli.test.ts` and `tests/cli-shell.test.ts` exercise their compiled entry points.
 
 Read [ownership](OWNERSHIP.md), [maintenance](MAINTENANCE.md), [manual](MANUAL.md), [blast radius](BLAST_RADIUS.md), and [coverage](../../docs/COVERAGE.md).
