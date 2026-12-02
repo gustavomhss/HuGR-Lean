@@ -282,12 +282,14 @@ for (const countPressure of [false, true]) for (const published of [false, true]
       child.once("close", () => { clearTimeout(timer); reject(new Error(`crash worker exited before readiness: ${stderr}`)); });
     });
     assert.deepEqual(await Promise.all([first, second].map((id) => readFile(join(directory, `${id}.json`)))), before);
-    const contender = new RawStore(options);
-    Object.assign(contender, { lockMs: 30, ...(countPressure ? { scanLimit: 5 } : {}) });
-    await assert.rejects(contender.list(), /lock timeout/);
+    const impatient = new RawStore(options);
+    Object.assign(impatient, { lockMs: 30 });
+    await assert.rejects(impatient.list(), /lock timeout/);
     assert.ok(child.kill("SIGKILL"));
     await exited;
     assert.throws(() => process.kill(child.pid!, 0), { code: "ESRCH" });
+    const contender = new RawStore(options);
+    if (countPressure) Object.assign(contender, { scanLimit: 5 });
     assert.equal(await contender.get(next), published ? text.repeat(4) : undefined);
     assert.equal(await contender.get(first), text);
     assert.equal(await contender.get(second), text);

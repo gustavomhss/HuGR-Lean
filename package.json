@@ -1,6 +1,6 @@
 {
   "name": "hugr-lean",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Deterministic tool-output summaries with local recovery, plus a standalone CLI and library",
   "keywords": [
     "opencode",
@@ -57,7 +57,8 @@
     }
   },
   "bin": {
-    "hugr-lean": "dist/cli/index.js"
+    "hugr-lean": "dist/cli/index.js",
+    "hugr-lean-shell": "dist/cli/shell.js"
   },
   "publishConfig": {
     "access": "public",

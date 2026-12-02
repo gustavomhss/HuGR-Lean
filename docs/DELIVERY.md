@@ -46,7 +46,7 @@ Local fixes, tests or documentation do not replace the published archive. A subs
 needs its own version, exact source/artifact identity, checks and publication authorization.
 No new release, fresh benchmark, broader host support or remote CI result is implied here.
 
-## Unreleased source fixes
+## 0.4.1 source fixes
 
 The current checkout incorporates fixes for the audited CR overwrite, failure continuation,
 read-sizing and recovery-footer defects. The OpenCode adapter also enforces `maxInputBytes`
@@ -59,12 +59,10 @@ through cleanup faults. A failed operation may already have published a complete
 postpublication crash/deletion failures can retain extra records above normal admission limits.
 Ambiguous ownership/filesystem state still refuses automatic cleanup. See the
 [core](../src/core/MANUAL.md), [adapter](../src/opencode/MANUAL.md) and
-[raw](../src/raw/MANUAL.md) manuals and [Unreleased changelog](../CHANGELOG.md#unreleased).
+[raw](../src/raw/MANUAL.md) manuals and [0.4.1 changelog](../CHANGELOG.md#041--2026-12-02).
 
-These changes have not been published to npm or GitHub releases. The existing 0.4.0 archive,
-release CI and historical benchmarks do not verify this checkout. Final integrated checks and
-any future publication need their own exact source/artifact receipt; no new host or performance
-claim is made here.
+The distribution and benchmark evidence above identifies 0.4.0. Refer to the versioned
+release workflow and package digest for the exact 0.4.1 artifact.
 
 ## Historical evidence
 
