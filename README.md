@@ -172,9 +172,12 @@ Linux and Windows OpenCode hosts are not separately proven.
 
 ## Uninstall
 
-1. Remove `hugr-lean` from the `plugin` list and restart OpenCode.
-2. Optionally delete stored originals: `hugr-lean raw purge` (add `--directory PATH` for a custom store).
-3. If installed globally: `npm uninstall -g hugr-lean`.
+1. If you selected `hugr-lean-shell`, restore the original `shell` or `shellPath`, remove
+   `HUGR_LEAN_REAL_SHELL` from the launcher.
+2. If you installed the OpenCode plugin, remove `hugr-lean` from the `plugin` list.
+3. Restart the harness after restoring its settings.
+4. Optionally delete stored originals with `hugr-lean raw purge` (add `--directory PATH` for a custom store).
+5. If you installed the package globally, run `npm uninstall -g hugr-lean`.
 
 ## Standalone use
 
@@ -226,7 +229,9 @@ The model continues calling the harness's built-in shell tool with its usual com
 
 On POSIX, a separate reader can forward output already written when the command's group
 receives SIGKILL. Delivery depends on the harness keeping its result pipes open.
-[Setup and behavior](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#native-shell-selection).
+In the tested hosts, Pi included that output in the model's result. OpenCode retained
+the output in the tool record and sent its usual tool error to the model.
+[Setup and behavior](https://github.com/gustavomhss/HuGR-Lean/blob/v0.5.0/src/cli/MANUAL.md#native-shell-selection).
 
 ## Development
 
