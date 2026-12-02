@@ -282,7 +282,8 @@ for (const countPressure of [false, true]) for (const published of [false, true]
       child.once("close", () => { clearTimeout(timer); reject(new Error(`crash worker exited before readiness: ${stderr}`)); });
     });
     assert.deepEqual(await Promise.all([first, second].map((id) => readFile(join(directory, `${id}.json`)))), before);
-    const impatient = Object.assign(new RawStore(options), { lockMs: 30 });
+    const impatient = new RawStore(options);
+    Object.assign(impatient, { lockMs: 30 });
     await assert.rejects(impatient.list(), /lock timeout/);
     assert.ok(child.kill("SIGKILL"));
     await exited;

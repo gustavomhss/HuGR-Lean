@@ -47,7 +47,8 @@ for (const published of [false, true]) for (const persistent of [false, true]) {
       assert.equal(owner.pid, process.pid);
       assert.equal(owner.format, "hugr-lean/raw-lock/1");
       assert.deepEqual((await readdir(join(directory, ".lock"))).sort(), [`${owner.id}.tmp`, "owner.json"].sort());
-      const impatient = Object.assign(new RawStore({ directory }), { lockMs: 30 });
+      const impatient = new RawStore({ directory });
+      Object.assign(impatient, { lockMs: 30 });
       await assert.rejects(impatient.get(id), /lock timeout/, "even now-cleanable state cannot be stolen from a live PID");
       t.mock.method(process, "kill", (pid: number) => {
         assert.equal(pid, process.pid);
