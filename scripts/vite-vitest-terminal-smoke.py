@@ -32,9 +32,10 @@ VITEST_BODY = ("\x1b[K\x1b[1A\x1b[K ✓ alpha.test.ts (1 test) 12ms\n"
                "\x1b[?2026l\x1b[?25h")
 
 
-def fixture(work, modules):
+def fixture(work, modules=None):
     work.mkdir()
-    (work / "node_modules").symlink_to(modules)
+    if modules is not None:
+        (work / "node_modules").symlink_to(modules)
     files = {
         "package.json": '{"name":"lean-tool-proof","version":"1.0.0","type":"module"}',
         "index.html": '<script type="module" src="/main.ts"></script>\n',

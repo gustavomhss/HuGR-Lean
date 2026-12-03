@@ -3,8 +3,8 @@ import { homedir } from "node:os";
 import { basename, delimiter, dirname, join } from "node:path";
 import type { TerminalReport } from "./foreground-terminal.js";
 import { resolveProgram } from "./launch.js";
-import { configCanRedirect, hasOnlyYamlKeys, registryOnly } from "./package-script-config.js";
-import { framedRunReport, localRunScript, readLocalText } from "./package-script.js";
+import { configCanRedirect, hasOnlyYamlKeys, readLocalText, registryOnly } from "./package-script-config.js";
+import { framedRunReport, localRunScript } from "./package-script.js";
 
 const classicVersion = /^1\.22\.\d+$/u;
 const modernVersion = /^4\.\d+\.\d+$/u;
@@ -105,25 +105,33 @@ function classicReport(report: TerminalReport, version: string, command: string,
   const clearLine = columns > 0 && columns <= 4096 ? "\r" + " ".repeat(columns - 1) + "\r" : "";
   const frame = (text: string, style: string) => [text, clearLine + text, outputPrefix + text,
     outputPrefix + style + text + "\x1b[22m"];
-  const footerLine = (line: string) => done.test(line.startsWith(outputPrefix) ? line.slice(outputPrefix.length)
-    : line.startsWith(clearLine) ? line.slice(clearLine.length) : line);
+  function footerStart(line: string): number | undefined {
+    if (done.test(line)) return 0;
+    for (const prefix of [outputPrefix, clearLine]) {
+      if (!prefix) continue;
+      const at = line.lastIndexOf(prefix);
+      if (at >= 0 && done.test(line.slice(at + prefix.length)) &&
+          (at === 0 || report.forwardTail?.(line.slice(0, at)))) return at;
+    }
+  }
   const framed = framedRunReport(report, [frame(banner, "\x1b[1m"), frame(script, "\x1b[2m")]);
   return {
     ...framed,
-    knownLine: line => footerLine(line) || framed.knownLine(line),
+    knownLine: line => footerStart(line) !== undefined || framed.knownLine(line),
     reduce(output) {
       if (!output.endsWith("\n")) return;
-      const footerStart = output.lastIndexOf("\n", output.length - 2) + 1;
-      const footer = output.slice(footerStart);
-      if (!footerLine(footer.replace(/\r?\n$/u, ""))) return;
-      const reduced = framed.reduce(output.slice(0, footerStart));
-      if (reduced !== undefined) return reduced + footer;
+      const row = output.lastIndexOf("\n", output.length - 2) + 1;
+      const footer = footerStart(output.slice(row).replace(/\r?\n$/u, ""));
+      if (footer === undefined) return;
+      const at = row + footer;
+      const reduced = framed.reduce(output.slice(0, at));
+      if (reduced !== undefined) return reduced + output.slice(at);
     },
   };
 }
 
 export function yarnRunTerminalReport(args: readonly string[], executable: string, columns = process.stdout.columns): TerminalReport | undefined {
-  const script = localRunScript(args);
+  const script = localRunScript(args, "yarn");
   if (!script || /[\p{Cc}\p{Cf}]/u.test(script.command)) return;
   try {
     const cwd = process.cwd();

@@ -2,8 +2,8 @@ import { closeSync, constants, openSync, readSync, realpathSync } from "node:fs"
 import { homedir } from "node:os";
 import { basename, delimiter, dirname, join } from "node:path";
 import { resolveProgram } from "./launch.js";
-import { framedRunReport, localRunScript, readLocalText } from "./package-script.js";
-import { configCanRedirect, hasOnlyYamlKeys, registryOnly } from "./package-script-config.js";
+import { framedRunReport, localRunScript } from "./package-script.js";
+import { configCanRedirect, hasOnlyYamlKeys, readLocalText, registryOnly } from "./package-script-config.js";
 import type { TerminalReport } from "./foreground-terminal.js";
 
 const dataOnlyYaml = new Set(["packages", "catalog", "catalogs", "overrides", "packageExtensions",
@@ -68,22 +68,16 @@ function nativeConfig(cwd: string, executable: string): boolean {
 }
 
 export function pnpmRunTerminalReport(args: readonly string[], executable: string): TerminalReport | undefined {
-  const script = localRunScript(args);
+  const script = localRunScript(args, "pnpm");
   if (!script) return;
   try {
     const cwd = process.cwd();
     if (/[\p{Cc}\p{Cf}]/u.test(cwd + script.command) || !nativeConfig(cwd, executable)) return;
     const { command, name, packageName, version, report } = script;
     const id = `${packageName ?? ""}@${version ?? ""}`;
-    const legacy = /^[^\s\p{Cc}\p{Cf}]+$/u.test(id)
-      ? framedRunReport(report, [[""], [`> ${id} ${name} ${cwd}`], [`> ${command}`], [""]])
-      : undefined;
-    const modern = framedRunReport(report, [[`$ ${command}`, `\x1b[2m$ ${command}\x1b[22m`]]);
-    return {
-      holdCompleteLines: true,
-      knownLine: line => modern.knownLine(line) || legacy?.knownLine(line) === true,
-      reduce: output => (output.startsWith("$ ") || output.startsWith("\x1b[2m$ ") ? modern : legacy)?.reduce(output),
-    };
+    const modern = [[`$ ${command}`, `\x1b[2m$ ${command}\x1b[22m`]];
+    const legacy = [[""], [`> ${id} ${name} ${cwd}`], [`> ${command}`], [""]];
+    return /^[^\s\p{Cc}\p{Cf}]+$/u.test(id) ? framedRunReport(report, modern, legacy) : framedRunReport(report, modern);
   } catch {
     // pnpm owns discovery and diagnostics whenever its configuration is opaque.
   }

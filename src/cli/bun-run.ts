@@ -2,7 +2,7 @@ import { framedRunReport, localRunScript } from "./package-script.js";
 
 export function bunRunTerminalReport(args: readonly string[]) {
   if (process.env.BUN_OPTIONS) return;
-  const script = localRunScript(args);
+  const script = localRunScript(args, "bun");
   if (!script) return;
   const { command, report } = script;
   const plain = "$ " + command;

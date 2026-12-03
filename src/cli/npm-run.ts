@@ -2,12 +2,19 @@ import { realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { delimiter, dirname, isAbsolute, join } from "node:path";
 import { resolveProgram } from "./launch.js";
-import { framedRunReport, localRunScript, readLocalText } from "./package-script.js";
+import { framedRunReport, localRunScript } from "./package-script.js";
+import { readLocalText } from "./package-script-config.js";
 import type { TerminalReport } from "./foreground-terminal.js";
 
 const redirects = new Set(["prefix", "workspace", "workspaces", "script-shell", "global", "location",
   "userconfig", "globalconfig", "extension-file", "node-options"]);
-const progress = /^(?:[|/\\-]?\x1b\[1G\x1b\[0K)+/u;
+const progressFrame = String.raw`(?:[|/\\-]?\x1b\[1G\x1b\[0K)+`;
+const progress = new RegExp("^" + progressFrame, "u");
+const progressEnd = new RegExp(progressFrame + "$", "u");
+
+function withoutProgress(line: string): string {
+  return line.replace(progress, "").replace(progressEnd, "");
+}
 
 function configCanRedirect(executable: string): boolean {
   if (process.env.PREFIX || process.env.DESTDIR) return true;
@@ -55,10 +62,9 @@ function reportWithProgress(report: TerminalReport): TerminalReport {
     ...report,
     reduce(output) {
       const start = progress.exec(output)?.[0].length ?? 0;
-      const end = output.lastIndexOf("\n") + 1;
+      const tail = progressEnd.exec(output)?.[0] ?? "";
+      const end = output.length - tail.length;
       if (end <= start) return;
-      const tail = output.slice(end);
-      if (tail && progress.exec(tail)?.[0] !== tail) return;
       const compact = report.reduce(output.slice(start, end));
       if (compact !== undefined) return output.slice(0, start) + compact + tail;
     },
@@ -66,7 +72,7 @@ function reportWithProgress(report: TerminalReport): TerminalReport {
 }
 
 export function npmRunTerminalReport(args: readonly string[], executable: string): TerminalReport | undefined {
-  const script = localRunScript(args);
+  const script = localRunScript(args, "npm");
   if (!script || configCanRedirect(executable)) return;
   const { name, packageName, version, command, report } = script;
   if ((packageName !== undefined && typeof packageName !== "string") ||
@@ -85,9 +91,15 @@ export function npmRunTerminalReport(args: readonly string[], executable: string
   const framed = reportWithProgress(framedRunReport(child, [[""], ["> " + id + name], ["> " + command.trim()], [""]]));
   return {
     ...framed,
-    knownLine: line => framed.knownLine(line.replace(progress, "")),
+    knownLine: line => framed.knownLine(withoutProgress(line)),
+    ...(framed.forwardLine && {
+      forwardLine: (line: string) => framed.forwardLine!(withoutProgress(line)),
+      forwardTail: (line: string) => progress.exec(line)?.[0] === line ||
+        framed.forwardTail?.(withoutProgress(line)) === true,
+    }),
     // A complete cursor-clear frame has no newline. Treat it like a known
     // banner line while npm starts the script, without buffering user prompts.
-    holdPartialLine: line => progress.exec(line)?.[0] === line,
+    holdPartialLine: line => progress.exec(line)?.[0] === line ||
+      framed.holdPartialLine?.(withoutProgress(line)) === true,
   };
 }
