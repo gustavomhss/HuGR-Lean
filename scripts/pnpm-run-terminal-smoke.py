@@ -139,9 +139,11 @@ def main():
             }
             body.extend(terminal.frame(f"{mode}-{key}", command) for key, command in scenarios.items())
             body.append(terminal.frame(f"{mode}-replay", replay_command))
-        body += [f'test "$({lean_cmd} off)" = off || exit 94', terminal.frame("off", "pnpm run scan")]
+            if mode == "active":
+                body.append(f'test "$({lean_cmd} off)" = off || exit 94')
+            body.append(terminal.frame(f"{mode}-off", "pnpm run scan"))
         observed = terminal.capture(shell, env, "\n".join(body))
-        assert len(observed) == (len(scenarios) + 1) * 2 + 1, observed.keys()
+        assert len(observed) == (len(scenarios) + 2) * 2, observed.keys()
         replay_native, replay_code = observed["native-replay"]
         banner = BANNER.match(replay_native)
         assert replay_code == 0 and banner, replay_native
@@ -163,10 +165,10 @@ def main():
         assert (root / "active" / east / "bun-test.runs").read_bytes() == b"invoked\n" * 2
         assert (root / "active" / east / "tsc.runs").read_text().splitlines() == ["east"] + ["workspace"] * 5
         assert (root / "active" / "projects/west/tsc.runs").read_bytes() == b"west\nwest\n"
+        assert (root / "active/tsc.runs").read_bytes() == b"workspace\n" * 3
         assert (root / "active/shell.runs").read_bytes() == b"alternate shell\n" * 2
-        assert observed["off"][1] == 0
-        assert bun_run.normalize(observed["off"][0], root / "active") == bun_run.normalize(
-            observed["native-shell"][0], root / "native")
+        assert observed["active-off"][1] == 0
+        compare("off", observed["native-off"], observed["active-off"], root / "native", root / "active")
     print("pnpm foreground workspace scripts passed with observed local resolution, artifacts and raw failures")
 
 
