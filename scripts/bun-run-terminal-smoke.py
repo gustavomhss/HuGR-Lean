@@ -29,6 +29,7 @@ PASSTHROUGH = [
     ("resolve", "bun run resolve"),
     ("ordinary-check", "bun run check"),
     ("compound", "bun run compound"),
+    ("custom-agent", "npm_config_user_agent=custom/1 npm_execpath=/custom/bun bun run compound"),
     ("pre-hook", "bun run pre-hook"),
     ("post-hook", "bun run post-hook"),
     ("extra-args", "bun run test --timeout 4000"),

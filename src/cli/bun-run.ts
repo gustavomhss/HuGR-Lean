@@ -7,9 +7,8 @@ import type { TerminalReport } from "./foreground-terminal.js";
 
 const manifestLimit = 1024 * 1024;
 
-export function inBunPackageScript(env: NodeJS.ProcessEnv): boolean {
-  return !!env.npm_config_user_agent?.startsWith("bun/") && !!env.npm_lifecycle_event &&
-    !!env.npm_package_json && env.npm_lifecycle_script !== undefined;
+export function inPackageScript(env: NodeJS.ProcessEnv): boolean {
+  return !!env.npm_lifecycle_event && !!env.npm_package_json && env.npm_lifecycle_script !== undefined;
 }
 
 function localScript(name: string): string | undefined {
@@ -39,7 +38,8 @@ function scriptReport(command: string, report: TerminalReport): TerminalReport {
   const colored = "\x1b[0m\x1b[2m\x1b[35m$\x1b[0m \x1b[2m\x1b[1m" + command + "\x1b[0m";
   const echo = (line: string) => line === plain || line === colored;
   return {
-    holdCompleteLines: report.holdCompleteLines ?? false,
+    // Bun can take time to start the inner executable after printing the header.
+    holdCompleteLines: true,
     knownLine: (line) => echo(line) || report.knownLine(line),
     reduce(output) {
       const end = output.indexOf("\n");

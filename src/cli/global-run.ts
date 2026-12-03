@@ -7,7 +7,7 @@ import { getProfiles } from "../core/profile-selection.js";
 import { matchBunSession } from "../profiles/bun-session.js";
 import { bunTerminalReport } from "../profiles/bun-terminal.js";
 import { terminalCompilerReport } from "../profiles/tsc.js";
-import { bunRunTerminalReport, inBunPackageScript } from "./bun-run.js";
+import { bunRunTerminalReport, inPackageScript } from "./bun-run.js";
 import { runForegroundTerminal } from "./foreground-terminal.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
 import { replaceProcess } from "./launch.js";
@@ -65,7 +65,7 @@ async function main(): Promise<void> {
   const alreadyLaunched = shell && !!process.env.HUGR_LEAN_LAUNCH_SHELL;
   // Package scripts can invoke our shims through inherited PATH. The top-level
   // Bun report owns the whole script, including lifecycle output and unknown stages.
-  const active = !alreadyLaunched && !inBunPackageScript(process.env) && enabled(state);
+  const active = !alreadyLaunched && !inPackageScript(process.env) && enabled(state);
   // The native shell owns exec failures and shebangless executable fallback.
   // The constant script passes the selected executable and all arguments literally.
   const dispatcher = existsSync("/bin/bash") ? "/bin/bash" : "/bin/sh";

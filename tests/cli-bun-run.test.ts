@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { bunRunTerminalReport, inBunPackageScript } from "../src/cli/bun-run.js";
+import { bunRunTerminalReport, inPackageScript } from "../src/cli/bun-run.js";
 
 const captures = JSON.parse(readFileSync(new URL("../fixtures/bun-terminal/captures.json", import.meta.url), "utf8")) as {
   version: string; name: string; command: string; output: string; expected?: string;
@@ -56,11 +56,11 @@ test("Bun run binds the existing reduction to exactly one native script header",
   assert.equal(bunRunTerminalReport(["run", "build"]), undefined);
 });
 
-test("Bun lifecycle identity prevents nested capture without changing invocation environment", () => {
+test("Package lifecycle identity survives a user-agent override", () => {
   const bun = { npm_config_user_agent: "bun/1.3.14 npm/? node/v24", npm_lifecycle_event: "test",
     npm_package_json: "/project/package.json", npm_lifecycle_script: "bun test" };
-  assert.equal(inBunPackageScript(bun), true);
-  assert.equal(inBunPackageScript({ ...bun, npm_config_user_agent: "npm/11.0.0" }), false);
-  assert.equal(inBunPackageScript({ ...bun, npm_package_json: undefined }), false);
-  assert.equal(inBunPackageScript({ npm_config_user_agent: "bun/1.3.14" }), false);
+  assert.equal(inPackageScript(bun), true);
+  assert.equal(inPackageScript({ ...bun, npm_config_user_agent: "custom/1", npm_execpath: "/custom/bun" }), true);
+  assert.equal(inPackageScript({ ...bun, npm_package_json: undefined }), false);
+  assert.equal(inPackageScript({ npm_config_user_agent: "bun/1.3.14" }), false);
 });
