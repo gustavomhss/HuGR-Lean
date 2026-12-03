@@ -167,6 +167,14 @@ including Vite's warning. The [direct terminal smoke](../../scripts/vite-vitest-
 and [package-script smoke](../../scripts/vite-vitest-scripts-smoke.py) compare
 native reports and build artifacts and verify progress before exit.
 
+ESLint 9.37.0 uses the same foreground activation for direct `eslint` commands
+and literal lint scripts under Bun, npm, pnpm, Yarn Classic, and Yarn 4 with the
+`node-modules` linker. Lean forwards diagnostics and removes only the closing
+blank newline of a complete warning-only Stylish report on exit zero. Colors,
+warning paths, messages, rule names, and fix counts stay in their original
+order. Failures, custom output, other formatters, and ambiguous launchers keep
+their native transcript. [Installed terminal smoke](../../scripts/eslint-terminal-smoke.py)
+
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.
 To remove the persistent PATH change, remove the marked block from the startup files and
