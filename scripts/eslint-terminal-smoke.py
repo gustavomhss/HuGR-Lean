@@ -69,6 +69,7 @@ def install(work, label, manager, env):
         flags = ["--ignore-scripts", "--non-interactive", "--registry", "https://registry.npmjs.org"]
     elif label == "yarn-modern":
         flags = ["--mode=skip-build"]
+        env = {**env, "YARN_ENABLE_IMMUTABLE_INSTALLS": "false"}
     else:
         flags = ["--ignore-scripts"]
     native = subprocess.run([manager, "install", *flags], cwd=work, env=env, capture_output=True, timeout=160)
@@ -109,7 +110,7 @@ def main():
         managed = config / "hugr-lean/global/bin"
         node = pathlib.Path(shutil.which("node")).parent
         base = f"{node}:/usr/bin:/bin"
-        omit = re.compile(r"^(?:npm_config_|pnpm_config_|yarn_|corepack_|NODE_|NO_COLOR$|FORCE_COLOR$|CI$|BASH_ENV$|ENV$|BUN_OPTIONS$)", re.I)
+        omit = re.compile(r"^(?:npm_config_|pnpm_config_|yarn_|corepack_|NODE_|NO_COLOR$|FORCE_COLOR$|CI$|GITHUB_ACTIONS$|BASH_ENV$|ENV$|BUN_OPTIONS$)", re.I)
         env = {key: value for key, value in os.environ.items() if not omit.match(key)}
         env.update(HOME=str(home), ZDOTDIR=str(home), XDG_CONFIG_HOME=str(config), XDG_CACHE_HOME=str(root / "cache"),
                    PATH=base, SHELL=shell, TERM="xterm-256color", LC_ALL="C", npm_config_update_notifier="false")
