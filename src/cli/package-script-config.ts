@@ -1,4 +1,17 @@
-import { readLocalText } from "./package-script.js";
+import { closeSync, constants, fstatSync, openSync, readSync } from "node:fs";
+
+const fileLimit = 1024 * 1024;
+
+export function readLocalText(path: string): string | undefined {
+  const fd = openSync(path, constants.O_RDONLY | constants.O_NONBLOCK);
+  try {
+    const file = fstatSync(fd);
+    if (!file.isFile() || file.size > fileLimit) return;
+    const bytes = Buffer.alloc(file.size + 1);
+    if (readSync(fd, bytes, 0, bytes.length, 0) !== file.size) return;
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, file.size));
+  } finally { closeSync(fd); }
+}
 
 const registryKey = /^(?:registry|@[^\s=]+:registry|\/\/[^\s=]+:(?:_authToken|_auth|username|_password|certfile|keyfile))$/iu;
 
