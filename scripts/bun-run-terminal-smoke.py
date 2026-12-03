@@ -17,6 +17,7 @@ terminal = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(terminal)
 
 TIME = re.compile(rb"[0-9]+(?:\.[0-9]+)?(?=ms\b)")
+TEST_TIMING = re.compile(rb" (?:\x1b\[0m\x1b\[2m)?\[(?:\x1b\[1m)?[0-9.]+ms(?:\x1b\[0m\x1b\[2m)?\](?:\x1b\[0m){0,2}")
 PATHS = ["dist/main.js", "dist/short.js", "lib/dist/index.js", "lib/dist/index.d.ts",
          "preview/lib/dist/index.js", "preview/lib/dist/index.d.ts"]
 SUCCESS = [
@@ -101,7 +102,9 @@ def nested_fixture(work):
 
 
 def elapsed(output):
-    return TIME.sub(b"0", output)
+    # Bun can omit or highlight the per-test time depending on its value.
+    # The fixed terminal captures verify that Lean retains the original field.
+    return TIME.sub(b"0", TEST_TIMING.sub(b"", output))
 
 
 def normalize(output, root):
