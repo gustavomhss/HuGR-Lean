@@ -5,6 +5,8 @@ import { isatty } from "node:tty";
 import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
 import { matchBunSession } from "../profiles/bun-session.js";
+import { terminalCompilerReport } from "../profiles/tsc.js";
+import { runForegroundTerminal } from "./foreground-terminal.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
 import { replaceProcess } from "./launch.js";
 import { admittedShellCommand, finishObserved, runObserved } from "./runner.js";
@@ -56,18 +58,27 @@ async function main(): Promise<void> {
   }
   const terminal = program === "rg";
   const bun = program === "bun";
-  const alreadyLaunched = !terminal && !bun && !!process.env.HUGR_LEAN_LAUNCH_SHELL;
+  const shell = program === "bash" || program === "sh";
+  const bunCapture = { HUGR_LEAN_BUN_ACTIVE: "1" };
+  const alreadyLaunched = shell && !!process.env.HUGR_LEAN_LAUNCH_SHELL;
   const active = !alreadyLaunched && enabled(state);
   // The native shell owns exec failures and shebangless executable fallback.
   // The constant script passes the selected executable and all arguments literally.
   const dispatcher = existsSync("/bin/bash") ? "/bin/bash" : "/bin/sh";
   const script = dispatcher === "/bin/bash" ? nativeBashExec : 'set +p; exec "$@"';
   const argv = ["-p", "-c", script, program, real, ...args];
-  // Bun in a terminal keeps its original descriptors and takes over the
-  // shell-visible PID. Separate non-TTY pipes can use the capture runner.
-  const command = active ? (terminal ? admittedTerminalSearch(args) : bun ? admittedBun(args) : admittedShellCommand(args)) : undefined;
+  // Direct Bun jobs keep their original terminal descriptors and shell-visible PID.
+  if (active && !bun && [0, 1, 2].every(isatty)) {
+    const report = terminalCompilerReport([program, ...args]);
+    if (report) {
+      const result = await runForegroundTerminal(dispatcher, argv, report);
+      if (result) return finishObserved(result);
+    }
+  }
+  const command = active ? (terminal ? admittedTerminalSearch(args)
+    : bun ? admittedBun(args) : shell ? admittedShellCommand(args) : undefined) : undefined;
   if (!command) return replaceProcess(dispatcher, [dispatcher, ...argv], process.env);
-  const env = bun ? { ...process.env, HUGR_LEAN_BUN_ACTIVE: "1" } : undefined;
+  const env = bun ? { ...process.env, ...bunCapture } : undefined;
   finishObserved(await runObserved(dispatcher, argv, { command, mergeOutput: terminal, env }));
 }
 

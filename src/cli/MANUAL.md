@@ -91,6 +91,20 @@ the shell-visible Bun PID, SIGKILL, one signal per resize, direct terminal outpu
 ordering, and separate-pipe reduction under that activation.
 See the [pipe capture notes](../../fixtures/bun-session/SOURCES.md) for producer pins.
 
+The same activation exposes installed `tsc` and `tsgo` through PATH. In a foreground
+terminal with system Ruby, `tsc -b --verbose` and `tsgo -b --verbose` can compact
+complete successful reference builds from the classic tsc, native tsc and native
+preview tsgo compilers. Lean accepts the default terminal presentation and the
+qualified `--pretty false` form. Cold, up-to-date and forced builds retain project
+names, build actions, reasons, line endings and each changed timestamp. The filter
+recognizes 12- and 24-hour clock prefixes and removes consecutive repeats, including
+their ANSI styling.
+Ordinary typechecks, non-verbose commands, watch, redirections and unsupported reports
+follow native execution or passthrough. Errors keep their original text, color and
+exit status. After an upgrade, `hugr-lean on` stages the compiler entries for the
+existing activation. The [installed terminal smoke](../../scripts/typescript-terminal-smoke.py)
+compares native output and build artifacts against the activated commands.
+
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.
 To remove the persistent PATH change, remove the marked block from the startup files and

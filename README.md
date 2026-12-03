@@ -243,6 +243,8 @@ with explicit filenames, no headings, and no color, for example
 The same activation recognizes supported Bun install, build and test reports
 with separate capture pipes. When Bun uses a terminal descriptor, it runs with
 the original terminal and process identity.
+It also recognizes native verbose reference builds from `tsc` and `tsgo` in a
+foreground terminal, including the compilers' default colored presentation.
 See the [CLI manual](src/cli/MANUAL.md#global-activation) for exact forms and passthrough.
 
 ### Explicit process launch
