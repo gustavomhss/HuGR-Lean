@@ -16,7 +16,12 @@ type LocalScript = {
 };
 
 export function inPackageScript(env: NodeJS.ProcessEnv): boolean {
-  return !!env.npm_lifecycle_event && env.npm_package_json !== undefined && env.npm_lifecycle_script !== undefined;
+  if (!env.npm_lifecycle_event) return false;
+  // Classic marks the run wrapper and exports npm-compatible argv. Yarn 4
+  // provides a temporary binary directory and project path instead.
+  if (env.YARN_WRAP_OUTPUT === "false" && env.npm_config_argv !== undefined) return true;
+  return env.npm_package_json !== undefined && (env.npm_lifecycle_script !== undefined ||
+    (!!env.BERRY_BIN_FOLDER && !!env.PROJECT_CWD));
 }
 
 export function readLocalText(path: string): string | undefined {
