@@ -88,7 +88,9 @@ test("Yarn retains its Classic frame and only admits known direct or Corepack ex
 });
 
 test("both Yarn lifecycle markers suppress nested foreground filtering", () => {
-  assert.ok(inPackageScript({ npm_lifecycle_event: "build", YARN_WRAP_OUTPUT: "false", npm_config_argv: "{}" }));
+  const args = JSON.stringify({ remain: [], cooked: ["run", "prebuild"], original: ["run", "build"] });
+  assert.ok(inPackageScript({ npm_lifecycle_event: "prebuild", YARN_WRAP_OUTPUT: "true", npm_config_argv: args }));
+  assert.equal(inPackageScript({ npm_lifecycle_event: "postbuild", npm_config_argv: args }), false);
   assert.ok(inPackageScript({
     npm_lifecycle_event: "build", npm_package_json: "/root/package.json", BERRY_BIN_FOLDER: "/tmp/bin", PROJECT_CWD: "/root",
   }));

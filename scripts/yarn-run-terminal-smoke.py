@@ -63,9 +63,10 @@ def fixture(work, version, linker, native_bin):
         package(project, data)
     write(member / "find-bun.cjs", "const fs = require('node:fs'); const p = require('node:path');\n"
           "const bin = process.env.PATH.split(p.delimiter).map(dir => p.join(dir, 'bun')).find(f => fs.existsSync(f));\n"
-          "fs.writeFileSync('selected-bun', bin);\n")
+          "fs.writeFileSync('selected-bun', bin);\n"
+          "fs.writeFileSync('selected-bun-env', process.env.YARN_WRAP_OUTPUT || '');\n")
     write(work / "yarn.lock", "")
-    write(alternate_shell, '#!/bin/sh\nexport LEAN_YARN_CONFIG=1\nexec /bin/sh "$@"\n')
+    write(alternate_shell, '#!/bin/sh\nexport LEAN_YARN_CONFIG=1 YARN_WRAP_OUTPUT=true\nexec /bin/sh "$@"\n')
     alternate_shell.chmod(0o700)
     if linker != "classic":
         write(work / ".yarnrc.yml", f"nodeLinker: {linker}\n")
@@ -153,6 +154,9 @@ def main():
                 "config": root_config,
                 "fixed": member_run("FORCE_COLOR=1 LEAN_FIXED_REPORT=1 yarn run typecheck"),
             }
+            if classic:
+                cases["classic-custom-shell"] = member_run(
+                    f"npm_config_script_shell={shlex.quote(str(alternate_shell))} yarn run compound")
             body.extend(terminal.frame(f"{mode}-{key}", command) for key, command in cases.items())
             if mode == "active":
                 body.append(f'test "$({lean_cmd} off)" = off || exit 94')
@@ -181,7 +185,7 @@ def main():
                 if key in ("pre", "post"):
                     marker = b"pre-sentinel" if key == "pre" else b"post-sentinel"
                     assert (marker in active) == classic and code == (0 if not classic else 7 if key == "pre" else 8)
-                if key == "compound":
+                if key in ("compound", "classic-custom-shell"):
                     assert b"compound-sentinel" in active
         member = pathlib.Path("packages/with space")
         for path in [member / name for name in bun_run.PATHS + ["tsc.runs", "tsgo.runs", "bun-test.runs"]] + [
@@ -189,6 +193,8 @@ def main():
             assert (root / "active" / path).read_bytes() == (root / "native" / path).read_bytes(), path
         for mode, selected in (("native", sandbox / "bun"), ("active", managed / "bun")):
             assert (root / mode / member / "selected-bun").read_text() == str(selected)
+            if classic:
+                assert (root / mode / member / "selected-bun-env").read_text() == "true"
         assert (root / "active/tsc.runs").read_bytes() == b"root\n" * 3
         assert (root / "active/shell.runs").read_bytes() == b"alternate\n"
         assert (root / "active" / member / "tsc.runs").read_bytes() == b"member\n" * 3

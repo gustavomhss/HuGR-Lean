@@ -17,9 +17,17 @@ type LocalScript = {
 
 export function inPackageScript(env: NodeJS.ProcessEnv): boolean {
   if (!env.npm_lifecycle_event) return false;
-  // Classic marks the run wrapper and exports npm-compatible argv. Yarn 4
-  // provides a temporary binary directory and project path instead.
-  if (env.YARN_WRAP_OUTPUT === "false" && env.npm_config_argv !== undefined) return true;
+  // Classic writes this run-stage record after merging script environment
+  // configuration. The visible wrapper flag can be changed by the script shell.
+  if (env.npm_config_argv && env.npm_config_argv.length <= 65_536) {
+    try {
+      const args = JSON.parse(env.npm_config_argv);
+      if (Array.isArray(args?.remain) && args.remain.length === 0 &&
+          Array.isArray(args.original) && Array.isArray(args.cooked) &&
+          args.cooked.length === 2 && args.cooked[0] === "run" && args.cooked[1] === env.npm_lifecycle_event) return true;
+    } catch { /* An unknown argv record supplies no lifecycle evidence. */ }
+  }
+  // Modern Yarn provides the project path and a temporary binary directory.
   return env.npm_package_json !== undefined && (env.npm_lifecycle_script !== undefined ||
     (!!env.BERRY_BIN_FOLDER && !!env.PROJECT_CWD));
 }
