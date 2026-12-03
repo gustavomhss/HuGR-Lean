@@ -125,6 +125,7 @@ jobs:
             bun_prefix=$(mktemp -d "${RUNNER_TEMP}/lean-bun-${version}.XXXXXX")
             npm install --prefix "$bun_prefix" --ignore-scripts --no-audit --no-fund --save-exact "@oven/bun-linux-x64@$version"
             node scripts/bun-session-smoke.mjs "$INSTALLED_LEAN" "$bun_prefix/node_modules/@oven/bun-linux-x64/bin/bun"
+            python3 scripts/bun-terminal-smoke.py "$INSTALLED_LEAN" "$bun_prefix/node_modules/@oven/bun-linux-x64/bin/bun"
           done
       - name: Upload actual candidate package and complete license provenance
         if: matrix.os == 'ubuntu-latest'

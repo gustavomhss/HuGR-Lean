@@ -66,8 +66,16 @@ non-interactive output pipes, Lean recognizes the following complete successful 
 | `bun test` or `bun test <file>` | Pinned default console reporter with a matching stdout banner, consistent passing totals and no unrelated logs | Shorten each `(pass) ` marker to `+ ` on stderr, keeping every name, timing and summary |
 
 Status and both streams stay native on failures, truncation, unrecognized reports
-or user logs. Interactive Bun TTYs, merged or file output, unsupported arguments
-and extra inherited descriptors use native execution. Bun reduction buffers a
+or user logs. A foreground terminal shared by the three standard descriptors also
+qualifies. Lean uses the system `script` and `stty` to give stdout and stderr a
+PTY sized to the foreground terminal. Bun reads directly from the original
+terminal, and Lean preserves the native exit status. The terminal filter keeps native
+colors and test status glyphs. It compacts build padding and redundant reset
+sequences and removes the qualified install lockfile progress frame that Bun
+erases itself. Unknown terminal controls and diagnostics forward the original
+terminal bytes. Background jobs, mixed descriptors, merged pipes, file output,
+unsupported arguments and extra inherited descriptors use native execution.
+Bun reduction buffers a
 bounded aggregate of at most 4 MiB of stdout and stderr, and needs a complete exit 0.
 Unexpected report rows cause immediate passthrough. A capture that holds output and
 is quiet for 500 ms also switches to passthrough so a stalled writer cannot hold
@@ -78,7 +86,11 @@ for an existing activation.
 The [native session smoke](../../scripts/bun-session-smoke.mjs) compares a native
 control with one installed activation, all three commands, real failures and
 unexpected logs, unchanged build and install artifacts, and disabling in place.
-See the [capture notes](../../fixtures/bun-session/SOURCES.md) for producer pins.
+The [foreground terminal smoke](../../scripts/bun-terminal-smoke.py) also checks
+terminal colors, prompts, shell typeahead, resize, suspend and resume, Ctrl-C status,
+terminal modes and diagnostic bytes.
+See the [pipe capture notes](../../fixtures/bun-session/SOURCES.md) and
+[terminal capture notes](../../fixtures/bun-terminal/SOURCES.md) for producer pins.
 
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.

@@ -5,6 +5,7 @@ import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
 import { matchBunSession } from "../profiles/bun-session.js";
 import { globalPrograms } from "./global.js";
+import { runBunTerminal } from "./bun-terminal.js";
 import { replaceProcess, resolveProgram } from "./launch.js";
 import { admittedShellCommand, finishObserved, runObserved } from "./runner.js";
 
@@ -54,9 +55,17 @@ async function main(): Promise<void> {
   const terminal = program === "rg";
   const bun = program === "bun";
   const alreadyLaunched = !terminal && !bun && !!process.env.HUGR_LEAN_LAUNCH_SHELL;
-  const command = !alreadyLaunched && enabled(join(dirname(directory), "enabled"))
-    ? (terminal ? admittedTerminalSearch(args) : bun ? admittedBun(args) : admittedShellCommand(args))
-    : undefined;
+  const active = !alreadyLaunched && enabled(join(dirname(directory), "enabled"));
+  if (active && bun && !process.env.HUGR_LEAN_BUN_ACTIVE) {
+    const operation = matchBunSession(["bun", ...args]);
+    if (operation && [0, 1, 2].every(isatty)) {
+      const command = ["bun", ...args].join(" ");
+      const result = await runBunTerminal(real, args, command, operation);
+      if (result) return finishObserved(result);
+      return replaceProcess(real, [program, ...args], process.env);
+    }
+  }
+  const command = active ? (terminal ? admittedTerminalSearch(args) : bun ? admittedBun(args) : admittedShellCommand(args)) : undefined;
   if (!command) return replaceProcess(real, [program, ...args], process.env);
   const env = bun ? { ...process.env, HUGR_LEAN_BUN_ACTIVE: "1" } : undefined;
   finishObserved(await runObserved(real, args, { command, argv0: program, mergeOutput: terminal, env }));
