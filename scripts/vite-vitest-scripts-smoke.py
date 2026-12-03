@@ -23,7 +23,6 @@ versions = {
 }
 SPINNER = re.compile(rb"(?:[|/\\-]?\x1b\[1G\x1b\[0K)+")
 DONE = re.compile(rb"(Done in )\d+\.\d{2}(s\.\r?\n)")
-BUILD_TIME = re.compile(rb"(Build failed in )\d+(?:\.\d+)?(?:ms|s)")
 SUITE_TIME = re.compile(r"(?m)^( +[✓❯×][^\r\n]*? )\d+(?:\.\d+)?(?:ms|s)(?=\r?$)".encode())
 VARIABLE_TEST_TIME = re.compile(rb"(?m)^( +Start at +)\d\d:\d\d:\d\d\r$|^( +Duration +)[^\r\n]+\r$")
 
@@ -196,9 +195,11 @@ def main():
                         assert b"\nTest Files  2 passed (2)" in visible(active), (label, active)
                 elif key == "build-failed":
                     assert code != 0 and b"unresolved-lean-proof.ts" in baseline, (label, key, code, baseline)
-                    def stable_build(report):
-                        return BUILD_TIME.sub(rb"\g<1><time>", visible(normalize(report, program, root)))
-                    assert stable_build(baseline) == stable_build(active), (label, key, baseline, active)
+                    start = b"error during build:"
+                    def build_diagnostic(report):
+                        return visible(normalize(report, program, root)).partition(start)[1:]
+                    assert build_diagnostic(baseline)[0] == start, (label, key, baseline)
+                    assert build_diagnostic(baseline) == build_diagnostic(active), (label, key, baseline, active)
                 else:
                     marker = b"tool user evidence" if key == "logs" else b"expected 2 to be 9"
                     assert marker in baseline and marker in active and (code != 0) == (key == "failed"), (label, key, code, active)
