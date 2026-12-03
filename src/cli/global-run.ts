@@ -6,6 +6,7 @@ import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
 import { matchBunSession } from "../profiles/bun-session.js";
 import { terminalCompilerReport } from "../profiles/tsc.js";
+import { bunRunTerminalReport, inPackageScript } from "./bun-run.js";
 import { runForegroundTerminal } from "./foreground-terminal.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
 import { replaceProcess } from "./launch.js";
@@ -67,9 +68,12 @@ async function main(): Promise<void> {
   const dispatcher = existsSync("/bin/bash") ? "/bin/bash" : "/bin/sh";
   const script = dispatcher === "/bin/bash" ? nativeBashExec : 'set +p; exec "$@"';
   const argv = ["-p", "-c", script, program, real, ...args];
-  // Direct Bun jobs keep their original terminal descriptors and shell-visible PID.
-  if (active && !bun && [0, 1, 2].every(isatty)) {
-    const report = terminalCompilerReport([program, ...args]);
+  // The foreground script owns the compiler or Bun report, even when its
+  // children resolve our global shims. Other capture routes retain their checks.
+  if (active && !inPackageScript(process.env) && [0, 1, 2].every(isatty)) {
+    const invoked = [program, ...args];
+    const report = !bun ? terminalCompilerReport(invoked)
+      : args[0] === "run" && !process.env.HUGR_LEAN_BUN_ACTIVE ? bunRunTerminalReport(args) : undefined;
     if (report) {
       const result = await runForegroundTerminal(dispatcher, argv, report);
       if (result) return finishObserved(result);

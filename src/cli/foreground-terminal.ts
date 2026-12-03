@@ -7,7 +7,7 @@ import { isatty } from "node:tty";
 import { outputTerminalProgram } from "./foreground-terminal-child.js";
 
 type Exit = { code: number | null; signal: NodeJS.Signals | null };
-type TerminalReport = {
+export type TerminalReport = {
   knownLine(line: string): boolean;
   reduce(output: string): string | undefined;
   holdCompleteLines?: boolean;

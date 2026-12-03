@@ -105,6 +105,17 @@ exit status. After an upgrade, `hugr-lean on` stages the compiler entries for th
 existing activation. The [installed terminal smoke](../../scripts/typescript-terminal-smoke.py)
 compares native output and build artifacts against the activated commands.
 
+In that same foreground terminal, `bun run <script>` can compact a recognized
+report produced by a literal `tsc`, `tsgo`, `bun build` or `bun test` command in the
+current directory's `package.json`. Bun chooses the executable and runs the original
+script. Lean retains Bun's command header and applies the existing filter only
+after a complete successful report. Scripts with pre/post hooks, shell compounds,
+extra CLI arguments or workspace flags run with their original output. The
+interactive compiler and Bun filters also defer to the package script when its
+children resolve those commands through the managed PATH. The
+[installed script smoke](../../scripts/bun-run-terminal-smoke.py) compares local tool
+selection, artifacts, failures and hook output with Bun's native behavior.
+
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.
 To remove the persistent PATH change, remove the marked block from the startup files and
