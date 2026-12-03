@@ -1,7 +1,7 @@
 # CLI
 
-The installed `hugr-lean` command works without OpenCode. It filters captured stdin and manages
-the raw store; it neither runs commands nor exposes the plugin's lossy summarize mode.
+The installed `hugr-lean` command works without OpenCode. It filters captured stdin, manages
+the raw store and launches a process with the POSIX shell collector enabled in its environment.
 Compiled-entry tests and clean-installed package/bin smoke are separate evidence.
 
 ## Scope
@@ -10,6 +10,7 @@ Compiled-entry tests and clean-installed package/bin smoke are separate evidence
 - Recovery surface: `hugr-lean recall ID [--lines A-B]`, `hugr-lean raw list`, `hugr-lean raw get ID`, and `hugr-lean raw purge`, each with optional `--directory PATH`.
 - `hugr-lean doctor` writes package/node/profile/default-directory JSON; `hugr-lean --version` or `version` writes package version. Neither establishes host compatibility.
 - Core owns filtering and RawStore owns persistence. The `hugr-lean` command consumes supplied observations.
+- `hugr-lean launch -- PROGRAM [ARGS...]` activates the collector through inherited `SHELL` and `PATH` shell lookup. See [native shell selection](MANUAL.md#native-shell-selection).
 - `hugr-lean-shell` delegates to the real shell and collects eligible command output outside the command's process group. See [native shell selection](MANUAL.md#native-shell-selection).
 - [package.json](../../package.json) declares both bins. `tests/cli.test.ts` and `tests/cli-shell.test.ts` exercise their compiled entry points.
 

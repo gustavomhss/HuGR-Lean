@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { cp, mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { after, before, test } from "node:test";
 
 // Computed URLs exercise the executable JS proofs without maintaining parallel TS implementations.
@@ -28,6 +29,8 @@ before(async () => {
   // Compile the actual application. npm run check runs tests before its final build step.
   const build = await smoke.isolatedProcess(process.execPath, [path.join(root, "node_modules/typescript/bin/tsc"), "-p", path.join(root, "tsconfig.build.json"), "--outDir", path.join(seed, "dist")], { cwd: root, isolation: temporary, timeout: 120000 });
   assert.equal(build.code, 0, build.stdout + build.stderr);
+  const { stageLaunchShims } = await import(pathToFileURL(path.join(seed, "dist/cli/launch.js")).href);
+  await stageLaunchShims();
   const manifest = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
   await writeFile(path.join(seed, "package.json"), JSON.stringify(manifest));
 });

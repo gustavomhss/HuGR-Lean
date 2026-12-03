@@ -130,6 +130,8 @@ async function recall(args: string[]): Promise<void> {
 
 async function main(): Promise<void> {
   const [command, ...args] = process.argv.slice(2);
+  // Opening a Node stdout stream can set O_NONBLOCK on the underlying pipe. Keep it unopened across launch.
+  if (command !== "launch") process.stdout.on("error", () => { process.exitCode = 1; });
   if (command === "--version" || command === "version" || command === "doctor") {
     if (args.length) throw new Error(`Unexpected arguments for ${command}`);
     const current = await version();
@@ -139,11 +141,10 @@ async function main(): Promise<void> {
   } else if (command === "filter") await filterStdin(filterArguments(args));
   else if (command === "raw") await raw(args);
   else if (command === "recall") await recall(args);
-  else throw new Error("Usage: hugr-lean --version|version|doctor|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|raw list|get ID|purge [--directory path]|recall ID [--lines A-B] [--directory path]");
+  else if (command === "launch") (await import("./launch.js")).launch(args);
+  else throw new Error("Usage: hugr-lean --version|version|doctor|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|raw list|get ID|purge [--directory path]|recall ID [--lines A-B] [--directory path]");
 }
 
-// write callbacks report broken pipes; the listener prevents an unhandled stream error.
-process.stdout.on("error", () => { process.exitCode = 1; });
 main().catch((error: unknown) => {
   process.exitCode = 1;
   process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);

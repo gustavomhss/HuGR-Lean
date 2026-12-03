@@ -6,8 +6,10 @@ import { isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
+import { restoreIgnoredSignal } from "./launch.js";
 
 const relayEntry = fileURLToPath(new URL("./shell-relay.js", import.meta.url));
+const launchTarget = process.env.HUGR_LEAN_LAUNCH_TARGET;
 const drainGraceMs = 150;
 const forwardedSignals = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
 type Signal = typeof forwardedSignals[number];
@@ -79,7 +81,13 @@ async function run(shell: string, args: string[]): Promise<Exit> {
       const stdio: StdioOptions = capture ? ["inherit", capture.stdout, capture.stderr] : "inherit";
       // The real shell keeps the original group and receives the exact argv.
       // Its output goes directly into the relay's pipes.
-      const launched = child = spawn(shell, args, { stdio });
+      const argv0 = launchTarget === undefined ? undefined : process.env.HUGR_LEAN_LAUNCH_ARGV0;
+      const env = launchTarget === undefined ? undefined : { ...process.env };
+      if (env) {
+        delete env.HUGR_LEAN_LAUNCH_TARGET;
+        delete env.HUGR_LEAN_LAUNCH_ARGV0;
+      }
+      const launched = child = spawn(shell, args, { stdio, env, ...(argv0 === "sh" || argv0 === "bash" ? { argv0 } : {}) });
       const exited = new Promise<Exit>((resolve, reject) => {
         launched.once("error", reject);
         launched.once("exit", (code, signal) => resolve({ code, signal }));
@@ -112,13 +120,16 @@ async function run(shell: string, args: string[]): Promise<Exit> {
 }
 
 try {
-  const shell = process.env.HUGR_LEAN_REAL_SHELL ?? (process.platform === "win32" ? process.env.ComSpec : "/bin/sh");
+  const shell = launchTarget ?? process.env.HUGR_LEAN_REAL_SHELL ?? (process.platform === "win32" ? process.env.ComSpec : "/bin/sh");
   if (!shell || !isAbsolute(shell) || realpathSync(shell) === realpathSync(fileURLToPath(import.meta.url))) {
     throw new Error("HUGR_LEAN_REAL_SHELL must name an absolute path to a different shell");
   }
   const { code, signal } = await run(shell, process.argv.slice(2));
   process.exitCode = code ?? (signal ? 128 + constants.signals[signal] : 127);
-  if (signal && process.platform !== "win32") process.kill(process.pid, signal);
+  if (signal && process.platform !== "win32") {
+    restoreIgnoredSignal(signal);
+    process.kill(process.pid, signal);
+  }
 } catch (error) {
   const message = error instanceof Error ? error.message : String(error);
   process.stderr.write(`hugr-lean-shell: ${message}\n`);

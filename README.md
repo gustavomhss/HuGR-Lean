@@ -222,6 +222,20 @@ Full API usage: [core manual](https://github.com/gustavomhss/HuGR-Lean/blob/deli
 
 ## Native shell selection
 
+Start a harness with the Lean collector on Linux or macOS using Node.js 22.15 or newer:
+
+```sh
+hugr-lean launch -- <harness> [args...]
+```
+
+The launcher replaces its own process with the requested harness. In that process tree, `SHELL`
+selects the collector and `PATH` exposes package-local `bash` and `sh` entry points for shells
+available at launch. Each entry delegates to the original shell for that selector. The model
+keeps using the harness's built-in command tool with its usual arguments. Commands launched
+through a fixed shell path or through a custom execution path use that existing path.
+
+### Explicit shell selection
+
 Install `hugr-lean@0.5.0` globally and run `command -v hugr-lean-shell` to find its path.
 Select that absolute path in OpenCode's `shell` setting or Pi's `shellPath`. Set
 `HUGR_LEAN_REAL_SHELL` to the absolute path of the shell the harness ordinarily uses.
