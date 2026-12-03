@@ -17,7 +17,7 @@ import tempfile
 import termios
 import time
 
-CLOCK = re.compile(rb"^(?P<color>\[\x1b\[90m)?(?P<time>\d{1,2}:\d\d:\d\d(?: |\xe2\x80\xaf)[AP]M)(?(color)\x1b\[0m\] | - )", re.M)
+CLOCK = re.compile(rb"^(?P<color>\[\x1b\[90m)?(?P<time>\d{1,2}:\d\d:\d\d(?:(?: |\xe2\x80\xaf)[AP]M)?)(?(color)\x1b\[0m\] | - )", re.M)
 COMPILERS = [
     ("classic", "tsc", "5.9.3"),
     ("native", "tsc", "7.0.2"),
@@ -108,7 +108,8 @@ def frame(key, command):
 
 def main():
     lean, native_bin, classic_bin = [pathlib.Path(arg) for arg in sys.argv[1:4]]
-    shell = sys.argv[4] if len(sys.argv) == 5 else "/bin/bash"
+    shell = sys.argv[4] if len(sys.argv) > 4 else "/bin/bash"
+    locale = sys.argv[5] if len(sys.argv) > 5 else "C"
     assert all(p.is_absolute() for p in (lean, native_bin, classic_bin))
     assert shell in ("/bin/bash", "/bin/zsh")
     node_bin = str(pathlib.Path(shutil.which("node")).parent)
@@ -119,7 +120,7 @@ def main():
         managed = config / "hugr-lean/global/bin"
         tools = f"{node_bin}:/usr/bin:/bin"
         env = dict(os.environ, HOME=str(home), ZDOTDIR=str(home), XDG_CONFIG_HOME=str(config),
-                   PATH=f"{native_bin}:{classic_bin}:{tools}", SHELL=shell, LC_ALL="C", TZ="UTC",
+                   PATH=f"{native_bin}:{classic_bin}:{tools}", SHELL=shell, LC_ALL=locale, TZ="UTC",
                    TERM="xterm-256color")
         for key in ("BASH_ENV", "ENV", "NO_COLOR", "FORCE_COLOR", "GITHUB_ACTIONS", "NODE_OPTIONS"):
             env.pop(key, None)

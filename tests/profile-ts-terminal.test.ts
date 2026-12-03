@@ -23,6 +23,7 @@ test("Terminal compiler refuses mixed timestamps, incorrect paths and unfamiliar
   for (const mutant of [
     output.replace(/\[\x1b\[90m(\d\d:\d\d:\d\d [AP]M)\x1b\[0m\] (?=Project 'app)/u, "$1 - "),
     output.replace("\x1b[90m", "\x1b[91m"),
+    output.replace("09:", "25:"),
     output.replace("Project 'app/tsconfig.json'", "Project 'different/tsconfig.json'"),
     output.replace("app/index.ts", "external/index.ts"),
     output.slice(0, -1),

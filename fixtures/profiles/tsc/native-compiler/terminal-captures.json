@@ -16,5 +16,11 @@
     "command": "tsgo -b --verbose",
     "output": "[\u001b[90m09:54:56 AM\u001b[0m] Projects in this build: \r\n    * lib/tsconfig.json\r\n    * app/tsconfig.json\r\n    * tsconfig.json\n\n[\u001b[90m09:54:56 AM\u001b[0m] Project 'lib/tsconfig.json' is up to date because newest input 'lib/index.ts' is older than output 'lib/dist/tsconfig.tsbuildinfo'\n\n[\u001b[90m09:54:56 AM\u001b[0m] Project 'app/tsconfig.json' is up to date because newest input 'app/index.ts' is older than output 'app/dist/tsconfig.tsbuildinfo'\n\n",
     "expected": "[\u001b[90m09:54:56 AM\u001b[0m] Projects in this build: \r\n    * lib/tsconfig.json\r\n    * app/tsconfig.json\r\n    * tsconfig.json\n\nProject 'lib/tsconfig.json' is up to date because newest input 'lib/index.ts' is older than output 'lib/dist/tsconfig.tsbuildinfo'\n\nProject 'app/tsconfig.json' is up to date because newest input 'app/index.ts' is older than output 'app/dist/tsconfig.tsbuildinfo'\n\n"
+  },
+  {
+    "name": "classic warm pt-BR",
+    "command": "tsc -b --verbose",
+    "output": "[\u001b[90m13:03:31\u001b[0m] Projects in this build: \r\n    * lib/tsconfig.json\r\n    * app/tsconfig.json\r\n    * tsconfig.json\n\n[\u001b[90m13:03:31\u001b[0m] Project 'lib/tsconfig.json' is up to date because newest input 'lib/index.ts' is older than output 'lib/dist/tsconfig.tsbuildinfo'\n\n[\u001b[90m13:03:31\u001b[0m] Project 'app/tsconfig.json' is up to date because newest input 'app/index.ts' is older than output 'app/dist/tsconfig.tsbuildinfo'\n\n",
+    "expected": "[\u001b[90m13:03:31\u001b[0m] Projects in this build: \r\n    * lib/tsconfig.json\r\n    * app/tsconfig.json\r\n    * tsconfig.json\n\nProject 'lib/tsconfig.json' is up to date because newest input 'lib/index.ts' is older than output 'lib/dist/tsconfig.tsbuildinfo'\n\nProject 'app/tsconfig.json' is up to date because newest input 'app/index.ts' is older than output 'app/dist/tsconfig.tsbuildinfo'\n\n"
   }
 ]

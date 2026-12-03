@@ -38,3 +38,5 @@ The capture removes the terminal's added CR to model the relay's non-processing
 output PTY and replaces the temporary absolute workspace root with `/workspace`.
 Expected output removes only consecutive repeated timestamp prefixes. The classic
 cold capture retains a changed timestamp while preserving project paths and reasons.
+The classic warm PTY capture also records the 24-hour clock observed with
+`LC_ALL=pt_BR.UTF-8`. It uses the same project fixture and terminal defaults.

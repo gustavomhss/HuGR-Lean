@@ -102,7 +102,8 @@ complete successful reference builds from the classic tsc, native tsc and native
 preview tsgo compilers. Lean accepts the default terminal presentation and the
 qualified `--pretty false` form. Cold, up-to-date and forced builds retain project
 names, build actions, reasons, line endings and each changed timestamp. The filter
-removes consecutive repeats of the same timestamp prefix, including its ANSI styling.
+recognizes 12- and 24-hour clock prefixes and removes consecutive repeats, including
+their ANSI styling.
 Ordinary typechecks, non-verbose commands, watch, redirections and unsupported reports
 follow native execution or passthrough. Errors keep their original text, color and
 exit status. After an upgrade, `hugr-lean on` stages the compiler entries for the

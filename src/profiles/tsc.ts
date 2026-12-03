@@ -8,8 +8,9 @@ import type { Observation, Profile, Reduction, Span } from "../core/types.js";
 // but an otherwise identical report from another version is indistinguishable.
 type Build = { project: string; force: boolean };
 const timestamp = /^((?:[1-9]|1[0-2]):[0-5]\d:[0-5]\d [AP]M - )(.+)$/u;
-const terminalPlainTimestamp = /^((?:0?[1-9]|1[0-2]):[0-5]\d:[0-5]\d[ \u202f][AP]M - )(.+)$/u;
-const terminalColorTimestamp = /^(\[\x1b\[90m(?:0?[1-9]|1[0-2]):[0-5]\d:[0-5]\d[ \u202f][AP]M\x1b\[0m\] )(.+)$/u;
+const terminalClock = String.raw`(?:(?:0?[1-9]|1[0-2]):[0-5]\d:[0-5]\d[ \u202f][AP]M|(?:[01]?\d|2[0-3]):[0-5]\d:[0-5]\d)`;
+const terminalPlainTimestamp = new RegExp(String.raw`^(${terminalClock} - )(.+)$`, "u");
+const terminalColorTimestamp = new RegExp(String.raw`^(\[\x1b\[90m${terminalClock}\x1b\[0m\] )(.+)$`, "u");
 const strayControl = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]|\r(?!\n)/u;
 const noFormatting = new Set<string>();
 // Remove only same-directory components. Preserve rootness, every parent and case.
