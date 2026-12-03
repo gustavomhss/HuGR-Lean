@@ -134,7 +134,17 @@ if [ "$LEAN_FIXTURE_FAIL" = silent ]; then exit 2; fi
   await assert.rejects(login("rg probe"), { code: 23, stdout: "native text fallback\n", stderr: "" });
   assert.equal((await cli("on")).stdout, "on\n");
   await assert.rejects(login("rg probe"), { code: 23, stdout: "native text fallback\n", stderr: "" });
+  await writeFile(fixture, '#!/bin/sh\nprintf "%s" "$1"\n');
+  assert.equal((await login(`rg "$(printf '\\377')" | od -An -tx1`)).stdout.trim(), "ff");
   assert.equal((await cli("off")).stdout, "off\n");
+  assert.equal((await login(`rg "$(printf '\\377')" | od -An -tx1`)).stdout.trim(), "ff");
+  await writeFile(fixture, "#!/nonexistent/hugr-lean-fixture-interpreter\n");
+  const badNative = await login(`PATH=${quote(fixtures + ":/usr/bin:/bin")}; rg probe`).catch((error: { code: number; stderr: string }) => error);
+  const badShim = await login("rg probe").catch((error: { code: number; stderr: string }) => error);
+  assert.ok("code" in badNative && "code" in badShim);
+  assert.ok(badNative.code === 126 || badNative.code === 127);
+  assert.equal(badShim.code, badNative.code);
+  assert.equal(badShim.stderr, badNative.stderr);
   await chmod(fixture, 0o600);
   const permissionCheck = `PATH=${quote(bin + ":" + fixtures)}; exec rg probe`;
   await assert.rejects(login(permissionCheck), (error: Error) => (error as Error & { code?: number }).code === 126 && /permission denied/i.test(error.message));

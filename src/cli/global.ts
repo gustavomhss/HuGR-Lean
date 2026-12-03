@@ -20,7 +20,15 @@ function isMissing(error: unknown): boolean {
 
 const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
 
-export const nativeBashExec = 'set +p; exec -a "$0" "$1" "${@:2}"';
+// Report a missing interpreter through Bash’s normal command path.
+export const nativeBashExec = `set +p
+if [[ -r "$1" ]] && {
+  IFS= read -r -n 2 prefix && [[ $prefix == "#!" ]] &&
+    { read -r -n 256 interpreter rest || :; [[ -n $interpreter && ! -x $interpreter ]]; }
+} < "$1"; then
+  exec /bin/bash -p -c 'set +p; "$@"' /bin/bash "$@"
+fi
+exec -a "$0" -- "$1" "\${@:2}"`;
 
 function shim(directory: string, program: string): string {
   const launcher = quote(process.execPath), script = quote(entry), installed = quote(directory);
@@ -34,6 +42,7 @@ blocked=
 while :; do
   part=\${remaining%%:*}
   candidate=\${part:-.}/${program}
+  case "$candidate" in -*) candidate=./$candidate ;; esac
   if [ -f "$candidate" ] && ! [ "$candidate" -ef ${installed}/${program} ]; then
     if [ -x "$candidate" ]; then target=$candidate; break; fi
     [ -n "$blocked" ] || blocked=$candidate
@@ -61,7 +70,7 @@ if [ -f ${enabled} ] && [ -z "$extra_descriptors" ] &&
    [ -e /dev/fd/0 ] && [ -e /dev/fd/1 ] && [ -e /dev/fd/2 ] &&
    [ -x ${launcher} ] && [ -r ${script} ] &&
    [ -z "\${SHELLOPTS-}\${BASHOPTS-}\${NODE_OPTIONS-}\${NODE_DEBUG-}\${NODE_DEBUG_NATIVE-}\${NODE_REDIRECT_WARNINGS-}\${NODE_V8_COVERAGE-}\${NODE_CHANNEL_FD-}\${NODE_UNIQUE_ID-}" ] &&
-   ascii_args; then
+   ascii_args "$target" "$@"; then
   exec ${launcher} ${script} ${enabled} ${program} "$target" "$@"
 fi
 if [ -x /bin/bash ] && [ -z "\${SHELLOPTS-}\${BASHOPTS-}" ]; then
