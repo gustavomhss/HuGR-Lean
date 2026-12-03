@@ -67,12 +67,13 @@ non-interactive output pipes, Lean recognizes the following complete successful 
 
 Status and both streams stay native on failures, truncation, unrecognized reports
 or user logs. A foreground terminal shared by the three standard descriptors also
-qualifies. Lean uses the system `script` and `stty` to give stdout and stderr a
-PTY sized to the foreground terminal. Bun reads directly from the original
-terminal, and Lean preserves the native exit status. The terminal filter keeps native
-colors and test status glyphs. It compacts build padding and redundant reset
-sequences and removes the qualified install lockfile progress frame that Bun
-erases itself. Unknown terminal controls and diagnostics forward the original
+qualifies when system Ruby at `/usr/bin/ruby` provides its standard PTY support.
+Lean gives stdout and stderr a PTY sized to the foreground terminal. Bun retains
+its controlling terminal, foreground process group and native stdin. Lean preserves
+the native exit status. The terminal filter keeps native colors, test status glyphs
+and lockfile notices. It compacts build padding and redundant reset sequences and
+removes the qualified transient lockfile progress frame that Bun erases itself.
+Unknown terminal controls and diagnostics forward the original
 terminal bytes. Background jobs, mixed descriptors, merged pipes, file output,
 unsupported arguments and extra inherited descriptors use native execution.
 Bun reduction buffers a

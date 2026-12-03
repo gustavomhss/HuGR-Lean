@@ -90,5 +90,13 @@
     "command": "bun test ./tests/log.test.ts",
     "code": 0,
     "output": "\u001b[0m\u001b[1mbun test \u001b[0m\u001b[2mv1.4.5 (a7733435c)\u001b[0m\r\n\u001b[0m\r\ntests/log.test.ts:\r\nuser stdout\r\n\u001b[0m\u001b[31mdiagnostic on stderr\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m with logs\u001b[0m \u001b[0m\u001b[2m[1.80ms\u001b[0m\u001b[2m]\u001b[0m\r\n\r\n\u001b[0m\u001b[32m 1 pass\u001b[0m\r\n\u001b[0m\u001b[2m 0 fail\u001b[0m\r\n 1 expect() calls\r\nRan 1 test across 1 file. \u001b[0m\u001b[2m[\u001b[1m23.00ms\u001b[0m\u001b[2m]\u001b[0m\r\n"
+  },
+  {
+    "version": "1.3.14",
+    "name": "install-lock-notice-linux",
+    "command": "bun install",
+    "code": 0,
+    "output": "\u001b[0m\u001b[1mbun install \u001b[0m\u001b[2mv1.3.14 (0d9b296a)\u001b[0m\r\nSaved lockfile\r\n\r\n\u001b[0m\u001b[32m+\u001b[0m \u001b[1mlocal-a\u001b[0m\u001b[2m@a\u001b[0m\r\n\u001b[0m\u001b[32m+\u001b[0m \u001b[1mlocal-b\u001b[0m\u001b[2m@b\u001b[0m\r\n\r\n\u001b[32m2\u001b[0m packages\u001b[0m installed \u001b[0m\u001b[2m[\u001b[1m4.00ms\u001b[0m\u001b[2m]\u001b[0m\u001b[0m\r\n",
+    "expected": "\u001b[0m\u001b[1mbun install \u001b[0m\u001b[2mv1.3.14 (0d9b296a)\u001b[0m\r\nSaved lockfile\r\n\u001b[0m\u001b[32m+\u001b[0m \u001b[1mlocal-a\u001b[0m\u001b[2m@a\u001b[0m\r\n\u001b[0m\u001b[32m+\u001b[0m \u001b[1mlocal-b\u001b[0m\u001b[2m@b\u001b[0m\r\n\u001b[32m2\u001b[0m packages\u001b[0m installed \u001b[0m\u001b[2m[\u001b[1m4.00ms\u001b[0m\u001b[2m]\u001b[0m\u001b[0m\r\n"
   }
 ]

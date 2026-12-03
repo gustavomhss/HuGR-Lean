@@ -28,6 +28,7 @@ CASES = [
     ("build-fail", "bun build src/invalid.ts --outdir dist", 1),
     ("install-fail", "(cd broken && bun install)", 1),
     ("input", "bun test ./tests/input.test.ts", 0),
+    ("reopen", "bun test ./tests/reopen.test.ts", 0),
     ("modes", "bun test ./tests/modes.test.ts", 0),
     ("resize", "bun test ./tests/resize.test.ts", 0),
     ("typeahead", "bun test ./tests/typeahead.test.ts\nIFS= read -r -t 5 queued && [ \"$queued\" = next-shell-input ]"
@@ -35,6 +36,11 @@ CASES = [
     ("suspend", "bun test ./tests/suspend.test.ts\n"
      f'test "$?" = {128 + signal.SIGTSTP} || exit 93\nfg', 0),
     ("interrupt", "bun test ./tests/interrupt.test.ts", 130),
+    ("external", "bun test ./tests/external.test.ts", 130),
+    ("late", "bun test ./tests/late.test.ts", 0),
+    ("late-check", "printf 'Foreground returned\\n'; sleep 1.3", 0),
+    ("killed", "bun test ./tests/killed.test.ts\nlean_killed=$?\nsleep 1\n"
+     'test ! -e escaped-artifact || exit 92\n(exit "$lean_killed")', 137),
 ]
 
 def fixture(path):
@@ -69,6 +75,18 @@ def fixture(path):
             'test("suspend",async()=>{process.on("SIGCONT",()=>process.stderr.write("LEAN_PTY_RESUMED>"));'
             'process.stderr.write("LEAN_PTY_SUSPEND>");const v=await new Promise(r=>process.stdin.once("data",r));'
             'process.stdin.pause();expect(v.toString().trim()).toBe("yes");},6500);\n',
+        "tests/reopen.test.ts": 'import {expect,test} from "bun:test";\n'
+            'test("reopen",async()=>{const child=Bun.spawn(["/bin/sh","-c",'
+            + json.dumps('printf "LEAN_PTY_REOPEN>" >&2; IFS= read -r value </dev/tty; test "$value" = go') + '],'
+            '{stdin:"inherit",stdout:"inherit",stderr:"inherit"});expect(await child.exited).toBe(0);},4000);\n',
+        "tests/external.test.ts": 'import {test} from "bun:test";\n'
+            'test("external",async()=>{process.stderr.write("LEAN_PTY_EXTERNAL>");await Bun.sleep(3000);},4000);\n',
+        "tests/late.test.ts": 'import {expect,test} from "bun:test";\n'
+            'test("late",()=>{Bun.spawn(["/bin/sh","-c","sleep 1; echo delayed-output"],'
+            '{stdin:"ignore",stdout:"inherit",stderr:"inherit"}).unref();expect(1).toBe(1);});\n',
+        "tests/killed.test.ts": 'import {test} from "bun:test";\n'
+            'test("termination",async()=>{process.stderr.write("LEAN_PTY_KILL>");await Bun.sleep(800);'
+            'await Bun.write("escaped-artifact","unexpected");},4000);\n',
         "tests/typeahead.test.ts": 'import {test} from "bun:test";\n'
             'test("typeahead", async()=>{process.stderr.write("LEAN_PTY_QUEUE>");await Bun.sleep(900);});\n',
         "tests/interrupt.test.ts": 'import {test} from "bun:test";\n'
@@ -91,10 +109,11 @@ def capture(env, work, script):
         os.execve("/bin/bash", ["bash", "-lic", script], env)
     fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", ROWS, COLS, 0, 0))
     data = bytearray()
-    triggers = {b"LEAN_PTY_INPUT>": b"yes\n", b"LEAN_PTY_QUEUE>": b"next-shell-input\n",
+    triggers = {b"LEAN_PTY_INPUT>": b"yes\n", b"LEAN_PTY_QUEUE>": b"next-shell-input\n", b"LEAN_PTY_REOPEN>": b"go\n",
                 b"LEAN_PTY_SUSPEND>": b"\x1a", b"LEAN_PTY_RESUMED>": b"yes\n",
                 b"LEAN_PTY_INTERRUPT>": b"\x03"}
     resize = True
+    job_signals = {b"LEAN_PTY_KILL>": signal.SIGKILL, b"LEAN_PTY_EXTERNAL>": signal.SIGINT}
     deadline = time.monotonic() + 45
     try:
         while time.monotonic() < deadline:
@@ -109,6 +128,14 @@ def capture(env, work, script):
             if not chunk:
                 break
             data.extend(chunk)
+            for marker in list(job_signals):
+                if marker not in data:
+                    continue
+                entries = subprocess.check_output(["/bin/ps", "-ax", "-o", "pid=,ppid=,pgid=,tpgid="])
+                group = [int(p) for p, parent, pg, fg in (row.split() for row in entries.splitlines())
+                         if int(parent) == pid and pg == fg and int(fg) > 0]
+                assert len(group) == 1, group
+                os.kill(group[0], job_signals.pop(marker))
             if resize and b"LEAN_PTY_RESIZE>" in data:
                 resize = False
                 fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", 31, 100, 0, 0))
@@ -122,7 +149,7 @@ def capture(env, work, script):
         os.close(fd)
         _, status = os.waitpid(pid, 0)
     assert os.waitstatus_to_exitcode(status) == 0, bytes(data)
-    assert not triggers and not resize, (triggers, bytes(data))
+    assert not triggers and not resize and not job_signals, (triggers, bytes(data))
     frames = re.findall(rb"\x1eBEGIN ([a-z-]+) (\d+) (\S+)\r\n([\s\S]*?)\x1eEND \1 (\d+) (\S+)\r\n", data)
     assert len({pid for _, pid, _, _, _, _ in frames}) == 1, bytes(data)
     def terminal_state(state):
@@ -144,9 +171,11 @@ def compare(before, after, native_root, active_root, cases):
     timing = rb" (?:\x1b\[0m\x1b\[2m)?\[(?:\x1b\[1m)?[0-9.]+ms(?:\x1b\[0m\x1b\[2m)?\](?:\x1b\[0m){0,2}"
     def canonical(out, root, case):
         out = out.replace(os.fsencode(root), b"<workspace>")
-        if case in {"test", "log", "test-fail", "input", "typeahead", "modes", "resize", "suspend", "off"}:
+        if case in {"test", "log", "test-fail", "input", "typeahead", "modes", "resize", "suspend", "reopen", "late", "off"}:
             out = re.sub(timing, b"", out)
             out = re.sub(rb"[ \t]+(?=\r\n)", b"", out)
+        if case == "killed":
+            out = re.sub(rb"[0-9]+(?= +Killed)", b"<pid>", out)
         return TIME.sub(b"<time>", out)
     for case, _, code in cases:
         first, first_status = before[case]
@@ -168,6 +197,7 @@ def compare(before, after, native_root, active_root, cases):
             saved = len(canonical(first, native_root, case)) - len(obs)
             assert saved > 0 and b"\x1b[" in actual, (case, actual)
             print(f"{case}: {saved} UTF-8 bytes saved, native color retained")
+    assert after["late-check"][0] == b"Foreground returned\r\ndelayed-output\r\n"
     assert after["off"][1] == 0
     assert canonical(after["off"][0], active_root, "off") == canonical(before["test"][0], native_root, "off")
 
@@ -203,7 +233,7 @@ def main():
         compare(baseline, observed, native, active, CASES)
         for file in ("bun.lock", "node_modules/local-a/index.ts", "dist/main.js", "dist/short.js"):
             assert (native / file).read_bytes() == (active / file).read_bytes(), file
-        print("One activated foreground PTY: native artifacts, color, diagnostics, input, typeahead, resize, suspend/fg, Ctrl-C 130 and off verified")
+        print("One activated foreground PTY: native artifacts, color, diagnostics, stdin, /dev/tty, typeahead, resize, suspend/fg, signals, late writers and off verified")
 
 if __name__ == "__main__":
     main()

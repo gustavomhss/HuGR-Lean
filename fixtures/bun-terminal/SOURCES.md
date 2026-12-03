@@ -11,6 +11,9 @@ The ledger retains native CRLF and ANSI control bytes as escaped JSON text.
 The independent expectations remove table alignment, the exact transient
 lockfile save frame or one adjacent identical SGR reset per passing test line.
 They keep diagnostics, dynamic text, native test glyphs and meaningful styles.
+The raw Linux lockfile notice was observed in Ubuntu with Bun 1.3.14 and retained
+in [the qualification log](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47104164184).
+Its golden keeps the notice and measured duration intact.
 
 The installed proof in scripts/bun-terminal-smoke.py uses equivalent original
 workspaces and compares native output against one foreground activation, including

@@ -7,6 +7,7 @@ import { filterBunSession, knownBunSessionLine, matchBunSession, type BunSession
 const sgr = /\x1b\[(?:0|1|2|30|31|32|33|34|35|36|37)m/gu;
 const strayControl = /[\x00-\x09\x0b-\x1f\x7f-\x9f\p{Cf}\p{Zl}\p{Zp}]/u;
 const progress = "  🔒 Saving lockfile... \x1b[26D\x1b[0K";
+const lockNotice = "Saved lockfile";
 const coloredPass = "\x1b[0m\x1b[32m✓\x1b[0m\x1b[0m\x1b[1m ";
 const spacing = /^  (\S+)( {2,})([0-9.]+ \S+)(  )\(entry point\)$/u;
 const formatting = new Set(["+ "]);
@@ -21,7 +22,7 @@ function consoleLine(raw: string, text: string): string {
 }
 
 export function knownBunTerminalLine(command: BunSessionCommand, raw: string): boolean {
-  if (command === "install" && raw === progress) return true;
+  if (command === "install" && (raw === progress || raw === lockNotice)) return true;
   const text = visible(raw);
   if (text === undefined) return false;
   return command === "test"
@@ -50,13 +51,13 @@ export function filterBunTerminal(command: string, output: string, code: unknown
   const ending = output.endsWith("\r\n") ? "\r\n" : "\n";
   const rows = lines(output);
   const clean: string[] = [];
-  let transient = -1;
+  let transient = -1, savedLock = false;
   for (const [index, row] of rows.entries()) {
     const raw = output.slice(row.span[0], row.span[1]);
     if (!raw.endsWith(ending) || (ending === "\n" && raw.endsWith("\r\n"))) return undefined;
-    if (operation === "install" && index === 1 && row.text === progress) {
-      transient = index;
-      continue;
+    if (operation === "install" && index === 1) {
+      if (row.text === progress) { transient = index; continue; }
+      if (row.text === lockNotice) { savedLock = true; continue; }
     }
     const text = visible(row.text);
     if (text === undefined) return undefined;
@@ -68,7 +69,7 @@ export function filterBunTerminal(command: string, output: string, code: unknown
   if (operation === "install" && transient >= 0 && clean[1] !== "") clean.splice(1, 0, "");
   const streams = operation === "test"
     ? { stdout: clean[0] + "\n", stderr: clean.slice(1).join("\n") + "\n" }
-    : { stdout: clean.join("\n") + "\n", stderr: "" };
+    : { stdout: clean.join("\n") + "\n", stderr: savedLock ? lockNotice + "\n" : "" };
   if (!filterBunSession(command, streams, code, complete)) return undefined;
 
   const pieces: Piece[] = [], required: Span[] = [];

@@ -4,40 +4,27 @@ import { constants as osConstants } from "node:os";
 import { createInterface } from "node:readline";
 import type { Duplex } from "node:stream";
 import { isatty } from "node:tty";
-import { fileURLToPath } from "node:url";
+import { outputTerminalProgram } from "./bun-terminal-child.js";
 import { filterBunTerminal, knownBunTerminalLine } from "../profiles/bun-terminal.js";
 import type { BunSessionCommand } from "../profiles/bun-session.js";
 
 type Exit = { code: number | null; signal: NodeJS.Signals | null };
-const broker = "/usr/bin/script", stty = "/bin/stty";
-const readiness = Buffer.from("\x1elean-bun-ready\x1f");
-const eofEcho = Buffer.from("^D\b\b");
-const inner = fileURLToPath(new URL("./bun-terminal-child.js", import.meta.url));
+const broker = "/usr/bin/ruby";
 const limit = 4 * 1024 * 1024;
 const forwarded = ["SIGHUP", "SIGINT", "SIGQUIT", "SIGTERM"] as const;
-const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
 const present = (value: string | undefined) => value === undefined ? "" : "=" + value;
 
-function tty(args: string[]) {
-  return spawnSync(stty, args, { stdio: ["inherit", "pipe", "ignore"], encoding: "utf8" });
-}
-
-function originalSettings(): string | undefined {
-  if (![0, 1, 2].every(isatty)) return;
+function foreground(): boolean {
+  if (![0, 1, 2].every(isatty)) return false;
   try {
     accessSync(broker, constants.X_OK);
-    accessSync(stty, constants.X_OK);
-    accessSync(inner, constants.R_OK);
-    const descriptors = [0, 1, 2].map(fd => fstatSync(fd, { bigint: true }));
-    const [input, ...outputs] = descriptors;
-    if (!outputs.every(fd => fd.dev === input!.dev && fd.ino === input!.ino && fd.rdev === input!.rdev)) return;
+    const [input, ...outputs] = [0, 1, 2].map(fd => fstatSync(fd, { bigint: true }));
+    if (!outputs.every(fd => fd.dev === input!.dev && fd.ino === input!.ino && fd.rdev === input!.rdev)) return false;
     const groups = spawnSync("/bin/ps", ["-o", "pgid=,tpgid=", "-p", String(process.pid)], { encoding: "utf8" });
-    const [processGroup, foreground] = groups.stdout?.trim().split(/\s+/u) ?? [];
-    if (groups.status !== 0 || !processGroup || processGroup === "0" || processGroup !== foreground) return;
-    const result = tty(["-g"]), state = result.stdout?.trim();
-    if (result.status === 0 && state && /^[a-zA-Z0-9][a-zA-Z0-9:=_-]+$/u.test(state)) return state;
+    const [processGroup, terminalGroup] = groups.stdout?.trim().split(/\s+/u) ?? [];
+    return groups.status === 0 && !!processGroup && processGroup !== "0" && processGroup === terminalGroup;
   } catch {
-    // A terminal that cannot be inspected follows the native path.
+    return false;
   }
 }
 
@@ -104,124 +91,83 @@ function relayOutput(operation: BunSessionCommand) {
 
 export async function runBunTerminal(executable: string, args: string[], command: string,
   operation: BunSessionCommand): Promise<Exit | undefined> {
-  const state = originalSettings();
-  if (!state) return;
-  // Only output belongs to the proxy. Keep Bun's stdin on the real terminal
-  // so the broker cannot consume shell typeahead or change its modes.
+  if (!foreground()) return;
   const { rows, columns } = process.stdout;
   if (!rows || !columns) return;
-  const argv = [process.execPath, inner, state, String(rows), String(columns), present(process.env.SHELL),
-    present(process.env.SCRIPT), executable, ...args];
-  const darwin = process.platform === "darwin";
-  const brokerArgs = darwin ? ["-q", "-e", "/dev/null", ...argv]
-    : ["-q", "-e", "-c", "exec " + argv.map(quote).join(" "), "/dev/null"];
   const terminal = relayOutput(operation);
   let child: ReturnType<typeof spawn>;
   try {
-    child = spawn(broker, brokerArgs, {
-      detached: true,
-      env: darwin ? process.env : { ...process.env, SHELL: "/bin/sh" },
-      stdio: ["ignore", "pipe", "pipe", "pipe", 0],
+    child = spawn(broker, ["--disable=gems", "-e", outputTerminalProgram, "--",
+      String(rows), String(columns), executable, present(process.env.RUBYOPT), present(process.env.RUBYLIB), ...args], {
+      env: { ...process.env, RUBYOPT: undefined, RUBYLIB: undefined },
+      stdio: ["inherit", "pipe", "ignore", "pipe", 1],
     });
   } catch {
     return;
   }
-  // Broker errors before the start handshake are internal and fail natively.
-  child.stderr?.resume();
-  let result: Exit | undefined, group: number | undefined, retry = false, drained = true;
-  let stopped = false, began = false, pending: NodeJS.Signals | undefined;
+  let result: Exit | undefined, began = false, pending: NodeJS.Signals | undefined, drained = true;
+  let handedOff: (() => void) | undefined;
+  const lateOutput = new Promise<void>(resolve => { handedOff = resolve; });
   const control = child.stdio[3] as Duplex;
   const messages = createInterface({ input: control });
-  const sendToGroup = (signal: NodeJS.Signals) => {
-    if (!group) return;
-    try { process.kill(-group, signal); } catch { /* The native command can exit first. */ }
-  };
-  const suspend = () => {
-    if (stopped || !group) return;
-    void terminal.flush();
-    stopped = true;
-    sendToGroup("SIGSTOP");
-    process.removeListener("SIGTSTP", suspend);
-    process.kill(process.pid, "SIGTSTP");
-  };
-  const resume = () => {
-    if (!stopped) return;
-    stopped = false;
-    process.on("SIGTSTP", suspend);
-    sendToGroup("SIGCONT");
-  };
   control.on("error", () => {});
+  const resize = () => {
+    const { rows, columns } = process.stdout;
+    if (began && !control.destroyed && rows && columns) control.write(rows + " " + columns + "\n");
+  };
+  const signals = Object.entries(osConstants.signals);
   messages.on("line", (line: string) => {
-    try {
-      const value = JSON.parse(line) as { pid?: number; code?: number | null; signal?: string | null; retry?: boolean; suspend?: boolean };
-      if (Number.isSafeInteger(value.pid) && value.pid! > 1 && group === undefined) {
-        group = value.pid;
-        if (pending) sendToGroup(pending);
-      } else if (value.suspend === true) {
-        void terminal.flush();
-        suspend();
-      } else if (value.retry === true && !group) retry = true;
-      else if (value.code === null && value.signal && Object.hasOwn(osConstants.signals, value.signal)) {
-        result = { code: null, signal: value.signal as NodeJS.Signals };
-      } else if (value.signal === null && Number.isInteger(value.code) && value.code! >= 0 && value.code! <= 255) {
-        result = { code: value.code!, signal: null };
-      }
-    } catch { /* A malformed control reply cannot authorize a reduction. */ }
+    if (line === "ready" && !began) {
+      if (pending) { control.end(); return; }
+      began = true;
+      clearTimeout(startDeadline);
+      control.write("start\n");
+      resize();
+      return;
+    }
+    const exit = /^(done|late) (-|[0-9]{1,3}) (-|[0-9]{1,3})$/u.exec(line);
+    if (!exit) return;
+    const signal = signals.find(([name, number]) => number === Number(exit[3]) && name.startsWith("SIG"))?.[0];
+    if (exit[2] === "-" && signal) result = { code: null, signal: signal as NodeJS.Signals };
+    else if (exit[2] !== "-" && exit[3] === "-" && Number(exit[2]) <= 255) result = { code: Number(exit[2]), signal: null };
+    if (exit[1] === "late" && result) handedOff?.();
   });
   const handlers = forwarded.map(signal => {
     const handle = () => {
       pending ??= signal;
       void terminal.flush();
-      sendToGroup(signal);
+      if (began && !control.destroyed) control.write("signal " + signal.slice(3) + "\n");
     };
     process.on(signal, handle);
     return { signal, handle };
   });
-  const resize = () => {
-    const { rows, columns } = process.stdout;
-    if (!control.destroyed && rows && columns) control.write(rows + " " + columns + "\n");
-  };
   process.stdout.on("resize", resize);
-  process.on("SIGCONT", resume);
-  process.on("SIGTSTP", suspend);
-  const closed = new Promise<{ code: number | null; signal: NodeJS.Signals | null; failed: boolean }>(resolve => {
-    let failed = false;
-    child.on("error", () => { failed = true; });
-    child.once("close", (code, signal) => resolve({ code, signal, failed }));
+  const closed = new Promise<Exit>(resolve => {
+    child.on("error", () => {});
+    child.once("close", (code, signal) => resolve({ code, signal }));
   });
-  let prelude = Buffer.alloc(0);
-  const startDeadline = setTimeout(() => { if (!began) child.kill("SIGTERM"); }, 3000).unref();
+  const startDeadline = setTimeout(() => { if (!began) child.kill("SIGKILL"); }, 3000).unref();
   try {
     try {
       if (!child.stdout) drained = false;
-      else for await (const chunk of child.stdout as AsyncIterable<Buffer>) {
-        if (began) { await terminal.take(chunk); continue; }
-        prelude = Buffer.concat([prelude, chunk]);
-        const marker = prelude.indexOf(readiness);
-        if (marker < 0 && prelude.length <= 64) continue;
-        const before = prelude.subarray(0, marker);
-        const after = prelude.subarray(marker + readiness.length);
-        const valid = marker >= 0 && (before.length === 0 || before.equals(eofEcho)) &&
-          (after.length === 0 || (before.length === 0 && after.equals(eofEcho)));
-        if (!valid || pending) { control.end(); child.kill("SIGTERM"); break; }
-        began = true;
-        clearTimeout(startDeadline);
-        control.write("start\n");
-      }
+      else for await (const chunk of child.stdout) await terminal.take(chunk as Buffer);
     } catch { drained = false; }
-    const outcome = await closed;
-    const exit = result ?? { code: outcome.code ?? 125, signal: outcome.signal };
-    const complete = drained && result?.code === 0 && outcome.code === 0 && !pending;
-    await terminal.finish(command, exit, complete);
-    if ((!began || outcome.failed || retry) && !group && !pending) return;
-    return !result && pending ? { code: null, signal: pending } : exit;
+    const outcome = await Promise.race([closed, lateOutput]);
+    if (!outcome && result) {
+      await terminal.finish(command, result, false);
+      if (!control.destroyed) await new Promise<void>(resolve => control.write("handoff\n", () => resolve()));
+      child.unref();
+      return result;
+    }
+    if (!began && !pending) return;
+    const exit = result ?? { code: !pending ? outcome?.code || 125 : null, signal: pending ?? outcome?.signal ?? null };
+    await terminal.finish(command, exit, drained && result?.code === 0 && outcome?.code === 0 && !pending);
+    return exit;
   } finally {
     clearTimeout(startDeadline);
     messages.close();
     control.destroy();
     process.stdout.removeListener("resize", resize);
-    process.removeListener("SIGCONT", resume);
-    process.removeListener("SIGTSTP", suspend);
     for (const { signal, handle } of handlers) process.removeListener(signal, handle);
   }
 }
