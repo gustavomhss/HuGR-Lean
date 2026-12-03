@@ -69,7 +69,11 @@ Status and both streams stay native on failures, truncation, unrecognized report
 or user logs. Interactive Bun TTYs, merged or file output, unsupported arguments
 and extra inherited descriptors use native execution. Bun reduction buffers a
 bounded aggregate of at most 4 MiB of stdout and stderr, and needs a complete exit 0.
-Captured descendants of an already observed Bun invocation are left to that invocation.
+Unexpected report rows cause immediate passthrough. A capture that holds output and
+is quiet for 500 ms also switches to passthrough so a stalled writer cannot hold
+a prompt indefinitely. Captured descendants of an already observed Bun invocation
+are left to that invocation. After an upgrade, `hugr-lean on` stages the Bun entry point
+for an existing activation.
 
 The [native session smoke](../../scripts/bun-session-smoke.mjs) compares a native
 control with one installed activation, all three commands, real failures and

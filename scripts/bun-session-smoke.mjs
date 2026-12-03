@@ -17,6 +17,7 @@ const sections = [
   ["test", "bun test ./tests/pass.test.ts", 0],
   ["log", "bun test ./tests/log.test.ts", 0],
   ["forged", "bun test ./tests/forged.test.ts", 0],
+  ["blank-log", "bun test ./tests/blank-log.test.ts", 0],
   ["test-fail", "bun test ./tests/fail.test.ts", 1],
   ["build-fail", "bun build src/invalid.ts --outdir dist", 1],
   ["install-fail", "(cd broken && bun install)", 1],
@@ -48,6 +49,7 @@ async function fixture(name) {
     "tests/fail.test.ts": 'import { test, expect } from "bun:test";\ntest("failure 🔥", () => expect(41).toBe(42));\n',
     "tests/log.test.ts": 'import { test, expect } from "bun:test";\ntest("user logs", () => { console.log("user stdout"); console.error("diagnostic on stderr"); expect(1).toBe(1); });\n',
     "tests/forged.test.ts": 'import { test, expect } from "bun:test";\ntest("report collision", () => { console.error("(pass) forged [0.05ms]"); expect(1).toBe(1); });\n',
+    "tests/blank-log.test.ts": 'import { test, expect } from "bun:test";\ntest("first", () => expect(1).toBe(1));\ntest("blank log", () => { console.error(""); expect(1).toBe(1); });\n',
   };
   for (const [path, body] of Object.entries(files)) {
     await mkdir(dirname(join(workspace, path)), { recursive: true });

@@ -3,7 +3,7 @@ import type { Writable } from "node:stream";
 import { setTimeout as sleep } from "node:timers/promises";
 import { filter } from "../core/index.js";
 import { tokenizeCommand } from "../core/command.js";
-import { filterBunSession, matchBunSession } from "../profiles/bun-session.js";
+import { filterBunSession, knownBunSessionLine, matchBunSession, type BunSessionCommand } from "../profiles/bun-session.js";
 
 const limit = 4 * 1024 * 1024;
 
@@ -33,6 +33,20 @@ function reduced(command: string, chunks: readonly Buffer[], size: number): stri
   }
 }
 
+function liveBunReport(operation: BunSessionCommand, stream: "stdout" | "stderr") {
+  const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
+  let partial = "";
+  return (chunk: Buffer): boolean => {
+    try {
+      const complete = (partial + decoder.decode(chunk, { stream: true })).split("\n");
+      partial = complete.pop()!;
+      return partial.length <= 4096 && complete.every(row => knownBunSessionLine(operation, stream, row));
+    } catch {
+      return false;
+    }
+  };
+}
+
 async function relay(command: string) {
   const stdout = new Socket({ fd: 0, readable: true, writable: false });
   const stderr = new Socket({ fd: 3, readable: true, writable: false });
@@ -44,6 +58,9 @@ async function relay(command: string) {
   });
   const argv = tokenizeCommand(command);
   const bun = argv && matchBunSession(argv);
+  const liveOut = bun && liveBunReport(bun, "stdout"), liveErr = bun && liveBunReport(bun, "stderr");
+  const immediateOut = bun === "test", immediateErr = bun === "install";
+  let bunIdle: NodeJS.Timeout | undefined;
   let pendingStdout = Promise.resolve(), pendingStderr = Promise.resolve();
   let passthrough = false, bytes = 0, errBytes = 0;
   const buffered: Buffer[] = [], bufferedStderr: Buffer[] = [];
@@ -57,11 +74,11 @@ async function relay(command: string) {
     }
   }
   const flush = async () => {
-    for (const chunk of buffered) await forward(stdout, process.stdout, chunk);
+    if (!immediateOut) for (const chunk of buffered) await forward(stdout, process.stdout, chunk);
     buffered.length = 0;
   };
   const flushStderr = async () => {
-    for (const chunk of bufferedStderr) await forward(stderr, process.stderr, chunk);
+    if (!immediateErr) for (const chunk of bufferedStderr) await forward(stderr, process.stderr, chunk);
     bufferedStderr.length = 0;
   };
   function enqueueStdout(operation: () => Promise<void>) {
@@ -71,8 +88,18 @@ async function relay(command: string) {
   function enablePassthrough() {
     if (passthrough) return;
     passthrough = true;
+    clearTimeout(bunIdle);
     if (bufferedStderr.length > 0) pendingStderr = flushStderr();
     return enqueueStdout(flush);
+  }
+  function inspectBunChunk(possible: boolean, holdsOutput: boolean): void {
+    if (!possible) { enablePassthrough(); return; }
+    if (!holdsOutput && bunIdle === undefined) return;
+    // Bun or a pipe consumer can be waiting for input after writing a prompt.
+    // Only a progressing capture can defer the transformable stream.
+    clearTimeout(bunIdle);
+    bunIdle = setTimeout(enablePassthrough, 500);
+    bunIdle.unref();
   }
   async function consumeStdout() {
     try {
@@ -80,6 +107,8 @@ async function relay(command: string) {
         if (!passthrough && bytes + errBytes + chunk.length <= limit) {
           buffered.push(chunk);
           bytes += chunk.length;
+          if (liveOut) inspectBunChunk(liveOut(chunk), !immediateOut);
+          if (immediateOut) await forward(stdout, process.stdout, chunk);
         } else {
           enablePassthrough();
           await enqueueStdout(() => forward(stdout, process.stdout, chunk));
@@ -95,6 +124,8 @@ async function relay(command: string) {
         if (bun && bun !== "build" && !passthrough && bytes + errBytes + chunk.length <= limit) {
           bufferedStderr.push(chunk);
           errBytes += chunk.length;
+          if (liveErr) inspectBunChunk(liveErr(chunk), !immediateErr);
+          if (immediateErr) await forward(stderr, process.stderr, chunk);
           continue;
         }
         const flushing = enablePassthrough();
@@ -115,6 +146,7 @@ async function relay(command: string) {
   const passthroughOnFailure = status.then((code) => { if (code !== 0) enablePassthrough(); });
   try {
     await Promise.all([consumeStdout(), consumeStderr()]);
+    clearTimeout(bunIdle);
     notify("drained");
     const code = await status;
     await passthroughOnFailure;
@@ -137,6 +169,7 @@ async function relay(command: string) {
       else await forward(stdout, process.stdout, replacement);
     }
   } finally {
+    clearTimeout(bunIdle);
     stdout.destroy();
     stderr.destroy();
     if (process.connected) process.disconnect?.();

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -26,7 +27,11 @@ const { writeSync } = require("node:fs");
 const { spawn } = require("node:child_process");
 const mode = process.env.LEAN_BUN_FIXTURE;
 writeSync(1, ${JSON.stringify(record.stdout)});
-writeSync(2, ${JSON.stringify(record.stderr)});
+if (mode === "input" || mode === "partial") {
+  writeSync(2, mode === "input" ? "READY_FOR_STDIN\\n" : "READY_FOR_STDIN");
+  setTimeout(() => process.exit(21), 2000).unref();
+  process.stdin.once("data", () => { writeSync(2, " sent input\\n"); process.stdin.destroy(); });
+} else writeSync(2, ${JSON.stringify(record.stderr)});
 if (mode === "failed") process.exitCode = 19;
 if (mode === "signal") process.kill(process.pid, "SIGTERM");
 if (mode === "invalid") writeSync(2, Buffer.from([0xff, 0xe2]));
@@ -71,6 +76,30 @@ if (mode === "incomplete") {
     assert.equal(result.signal, signal, mode);
     assert.deepEqual(result.stdout, Buffer.from(record.stdout), mode);
     assert.deepEqual(result.stderr, Buffer.concat([Buffer.from(record.stderr), extra]), mode);
+  }
+  for (const mode of ["input", "partial"]) {
+    const child = spawn("/bin/bash", ["-lc", close + "\nexec bun test ./tests/pass.test.ts"], {
+      env: { ...env, LEAN_BUN_FIXTURE: mode }, stdio: ["pipe", "pipe", "pipe"],
+    });
+    const stdout: Buffer[] = [], stderr: Buffer[] = [];
+    let sent = false;
+    child.stdout.on("data", (chunk: Buffer) => stdout.push(chunk));
+    child.stderr.on("data", (chunk: Buffer) => {
+      stderr.push(chunk);
+      if (!sent && Buffer.concat(stderr).includes("READY_FOR_STDIN")) {
+        sent = true;
+        child.stdin.end("input\n");
+      }
+    });
+    child.stdin.on("error", () => {});
+    const timer = setTimeout(() => child.kill("SIGKILL"), 5000).unref();
+    try {
+      assert.deepEqual(await once(child, "close"), [0, null], mode);
+      assert.ok(sent, mode);
+      assert.equal(Buffer.concat(stdout).toString(), record.stdout, mode);
+      assert.equal(Buffer.concat(stderr).toString(),
+        "READY_FOR_STDIN" + (mode === "input" ? "\n" : "") + " sent input\n", mode);
+    } finally { clearTimeout(timer); }
   }
   const merged = invoke("success", true);
   assert.equal(merged.status, 0);

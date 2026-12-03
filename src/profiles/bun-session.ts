@@ -3,7 +3,7 @@ import { lines } from "../core/lines.js";
 import { renderPieces } from "../core/structured-render.js";
 import type { Piece, Span } from "../core/types.js";
 
-type Command = "install" | "build" | "test";
+export type BunSessionCommand = "install" | "build" | "test";
 type Streams = { readonly stdout: string; readonly stderr: string };
 const formatting = new Set([" ", "+ "]);
 const elapsed = String.raw`[0-9]{1,8}(?:\.[0-9]{1,3})?(?:ms|s)`;
@@ -23,7 +23,7 @@ const expects = new RegExp("^ " + number + " expect\\(\\) calls$", "u");
 const printable = /^[^\x00-\x09\x0b-\x1f\x7f-\x9f\p{Cf}\p{Zl}\p{Zp}]*$/u;
 const argumentPath = /^(?:\.\/)?[A-Za-z0-9_@][A-Za-z0-9_@./+-]*$/u;
 
-export function matchBunSession(argv: readonly string[]): Command | undefined {
+export function matchBunSession(argv: readonly string[]): BunSessionCommand | undefined {
   if (argv[0] !== "bun") return undefined;
   const operation = argv[1];
   if (operation === "install" && (argv.length === 2 || (argv.length === 3 && argv[2] === "--frozen-lockfile"))) return operation;
@@ -34,6 +34,19 @@ export function matchBunSession(argv: readonly string[]): Command | undefined {
     if (argv.at(-2) === "--outdir" && directory && argumentPath.test(directory) && paths.length > 0 &&
         paths.every(path => argumentPath.test(path) && /\.[cm]?[jt]sx?$/u.test(path))) return operation;
   }
+}
+
+/** Fast refusal for live diagnostics. Full count/path/stream validation still runs at EOF. */
+export function knownBunSessionLine(operation: BunSessionCommand, stream: keyof Streams, row: string): boolean {
+  if (!printable.test(row)) return false;
+  if (operation === "install") {
+    return stream === "stderr" ? row === "Saved lockfile"
+      : row === "" || installBanner.test(row) || dependency.test(row) || checkInstall.test(row) || installed.test(row);
+  }
+  if (operation === "build") return row === "" || built.test(row) || bundleRow.test(row);
+  if (stream === "stdout") return row === "" || testBanner.test(row + "\n");
+  return row === "" || fileHeading.test(row) || (row.startsWith("(pass) ") && !!row.slice(7).trim()) ||
+    passTotal.test(row) || row === " 0 fail" || expects.test(row) || testSummary.test(row);
 }
 
 function install(output: string, stderr: string): string | undefined {
@@ -90,26 +103,30 @@ function testReport(stdout: string, output: string, target?: string): string | u
   if (!summary || !passed || rows.at(-3)!.text !== " 0 fail" || !expects.test(rows.at(-2)!.text)) return undefined;
   const pieces: Piece[] = [rows[0]!.span], required: Span[] = [rows[0]!.span];
   const files = new Set<string>();
-  let count = 0, testsInFile = 0;
+  let count = 0, testsInFile = 0, needsHeading = true;
   for (const row of rows.slice(1, -4)) {
     const heading = fileHeading.exec(row.text);
     if (heading) {
       const file = heading[1]!.replace(/^\.\//u, "");
-      if (files.has(file) || (target && file !== target.replace(/^\.\//u, "")) || (files.size > 0 && testsInFile === 0)) return undefined;
+      if (!needsHeading || files.has(file) || (target && file !== target.replace(/^\.\//u, ""))) return undefined;
       files.add(file);
+      needsHeading = false;
       testsInFile = 0;
-    } else if (row.text.startsWith("(pass) ") && row.text.slice(7).trim() && files.size > 0) {
+    } else if (!needsHeading && row.text.startsWith("(pass) ") && row.text.slice(7).trim()) {
       const evidence: Span = [row.span[0] + 7, row.span[1]];
       pieces.push({ text: "+ " }, evidence);
       required.push(evidence);
       count++;
       testsInFile++;
       continue;
-    } else if (row.text !== "" || testsInFile === 0) return undefined;
+    } else {
+      if (row.text !== "" || needsHeading || testsInFile === 0) return undefined;
+      needsHeading = true;
+    }
     pieces.push(row.span);
     required.push(row.span);
   }
-  if (count === 0 || testsInFile === 0 || rows.at(-5)!.text !== "" ||
+  if (count === 0 || testsInFile === 0 || !needsHeading ||
       count !== Number(passed[1]) || count !== Number(summary[1]) || files.size !== Number(summary[2])) return undefined;
   for (const row of rows.slice(-4)) {
     pieces.push(row.span);

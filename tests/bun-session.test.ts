@@ -27,6 +27,7 @@ test("Bun retains the original streams on inconsistent summaries or unfamiliar o
     run.stderr.replace("across 1 file", "across 2 files"),
     run.stderr.replace("tests/pass.test.ts", "tests/other.test.ts"),
     run.stderr.replace("(pass) case 2", "warning: lost test\n(pass) case 2"),
+    run.stderr.replace("(pass) case 2", "\n(pass) case 2"),
     run.stderr.slice(0, -1),
   ]) {
     assert.notEqual(stderr, run.stderr);
