@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
@@ -61,7 +61,7 @@ test("Vitest keeps every redraw and compacts only the validated final summary", 
   ]) assert.equal(report.reduce(input), undefined);
 });
 
-test("custom build and reporter configuration stays on the native path", context => {
+test("only qualified React configurations reach the terminal reports", context => {
   const before = process.cwd();
   const originalOptions = process.env.NODE_OPTIONS;
   const root = mkdtempSync(join(tmpdir(), "lean-tool-terminal-"));
@@ -84,6 +84,54 @@ test("custom build and reporter configuration stays on the native path", context
   }
   assert.ok(viteVitestReport("vite", ["build"], vite));
   assert.ok(viteVitestReport("vitest", ["run", "--reporter=default", "café.test.ts"], vitest));
+  const react = join(root, "node_modules", "@vitejs", "plugin-react");
+  mkdirSync(react, { recursive: true });
+  writeFileSync(join(react, "package.json"), '{"name":"@vitejs/plugin-react","version":"6.3.1"}');
+  const viteConfig = [
+    "import { defineConfig } from 'vite';",
+    "import react from '@vitejs/plugin-react';",
+    "// Compile JSX with the official React plugin.",
+    "export default defineConfig({ plugins: [react(),], });",
+  ].join("\n");
+  const vitestConfig = [
+    "import { defineConfig } from 'vitest/config'",
+    "import react from '@vitejs/plugin-react'",
+    "export default defineConfig({ plugins: [react()], test: { environment: 'jsdom', reporters: ['default'], }, })",
+  ].join("\n");
+  writeFileSync("vite.config.ts", viteConfig);
+  writeFileSync("vitest.config.ts", vitestConfig);
+  const build = viteVitestReport("vite", ["build"], vite);
+  const checks = viteVitestReport("vitest", ["run"], vitest);
+  assert.equal(build?.reduce(viteOutput), viteOutput.replace("café-🔥.js     ", "café-🔥.js "));
+  assert.ok(checks?.reduce(vitestOutput));
+  assert.equal(build?.reduce(viteOutput.replace(chunks, "plugin warning\r\n" + chunks)), undefined);
+  assert.equal(checks?.reduce(vitestOutput.replace(progress, progress + "\r\nunknown reporter text")), undefined);
+  rmSync("vitest.config.ts");
+  assert.ok(viteVitestReport("vitest", ["run"], vitest));
+  for (const source of [
+    viteConfig.replace("react(),", "react(), unknown(),"),
+    viteConfig + "\nconsole.log('unknown')",
+    viteConfig.replace("// Compile", "// \u2028 console.log(1); // Compile"),
+  ]) {
+    writeFileSync("vite.config.ts", source);
+    assert.equal(viteVitestReport("vite", ["build"], vite), undefined);
+  }
+  writeFileSync("vite.config.ts", viteConfig);
+  writeFileSync("vite.config.js", viteConfig);
+  assert.equal(viteVitestReport("vite", ["build"], vite), undefined);
+  rmSync("vite.config.js");
+  if (process.platform !== "win32") {
+    writeFileSync(join(root, "redirected-config.ts"), viteConfig);
+    rmSync("vite.config.ts");
+    symlinkSync(join(root, "redirected-config.ts"), "vite.config.ts");
+    assert.equal(viteVitestReport("vite", ["build"], vite), undefined);
+    rmSync("vite.config.ts");
+    writeFileSync("vite.config.ts", viteConfig);
+  }
+  writeFileSync(join(react, "package.json"), '{"name":"react-shadow","version":"6.3.1"}');
+  assert.equal(viteVitestReport("vite", ["build"], vite), undefined);
+  rmSync("vite.config.ts");
+
   assert.equal(viteVitestReport("vite", ["build", "--watch"], vite), undefined);
   assert.equal(viteVitestReport("vitest", ["run", "--reporter=dot"], vitest), undefined);
   assert.equal(viteVitestReport("vitest", ["watch"], vitest), undefined);
