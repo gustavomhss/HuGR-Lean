@@ -6,14 +6,14 @@ import { fileURLToPath } from "node:url";
 
 const aliases = ["bash", "sh"] as const;
 type Alias = typeof aliases[number];
-const shimDirectory = (name: Alias | "shell"): URL => new URL(`./launch-shells/${name}/`, import.meta.url);
+const shimDirectory = (name: Alias | "shell", dash = false): URL => new URL(`./launch-shells/${dash ? "dash/" : ""}${name}/`, import.meta.url);
 const targetKey = (name: Alias): string => `HUGR_LEAN_LAUNCH_${name.toUpperCase()}`;
 const collector = fileURLToPath(new URL("./shell.js", import.meta.url));
 
 /** Stage package-local entry points. Only the launcher adds them to a child's environment. */
 export async function stageLaunchShims(): Promise<void> {
-  await Promise.all((["shell", ...aliases] as const).map(async (name) => {
-    const directory = shimDirectory(name);
+  await Promise.all([false, true].flatMap((dash) => (["shell", ...aliases] as const).map(async (name) => {
+    const directory = shimDirectory(name, dash);
     const shim = new URL(name, directory);
     const target = name === "shell" ? "HUGR_LEAN_LAUNCH_SHELL" : targetKey(name);
     const originalArg0 = name === "shell" ? "" : `if [ -x /bin/bash ]; then
@@ -42,17 +42,19 @@ done
 PATH="$kept"
 export PATH
 exec ${name} "$@"`;
-    await writeFile(shim, `#!/bin/sh -p
-set +p
+    const nativeOptions = dash ? `if [ -n "\${SHELLOPTS-}\${BASHOPTS-}" ]; then exec "$real" "$@"; fi` : "";
+    await writeFile(shim, `#!${dash ? "/bin/dash" : "/bin/sh -p"}
+${dash ? "" : "set +p"}
 real="\${${target}-}"
 if [ -z "$real" ]; then
   ${native}
 fi
+${nativeOptions}
 # Keep Node bootstrap and debug options out of the shell bridge.
 if [ -z "$HUGR_LEAN_LAUNCH_NODE" ] || [ -z "$HUGR_LEAN_LAUNCH_COLLECTOR" ] ||
    [ -n "\${NODE_OPTIONS-}\${NODE_DEBUG-}\${NODE_DEBUG_NATIVE-}\${NODE_REDIRECT_WARNINGS-}\${NODE_V8_COVERAGE-}\${NODE_CHANNEL_FD-}\${NODE_UNIQUE_ID-}" ]; then
   ${originalArg0}
-  exec "$real" "$@"
+  ${name === "shell" ? 'exec "$real" "$@"' : native}
 fi
 HUGR_LEAN_LAUNCH_TARGET="$real"
 HUGR_LEAN_LAUNCH_ARGV0="${name === "shell" ? "" : name}"
@@ -60,7 +62,7 @@ export HUGR_LEAN_LAUNCH_TARGET HUGR_LEAN_LAUNCH_ARGV0
 exec "$HUGR_LEAN_LAUNCH_NODE" "$HUGR_LEAN_LAUNCH_COLLECTOR" "$@"
 `);
     await chmod(shim, 0o755);
-  }));
+  })));
 }
 
 function executable(file: string): boolean {
@@ -100,10 +102,11 @@ export function launch(args: readonly string[]): never {
     throw new Error("hugr-lean launch requires Linux or macOS and Node.js 22.15 or newer");
   }
 
-  const shellShim = fileURLToPath(new URL("shell", shimDirectory("shell")));
-  const paths = aliases.map((name) => ({ name, directory: resolve(fileURLToPath(shimDirectory(name))) }));
+  const dash = executable("/bin/dash");
+  const shellShim = fileURLToPath(new URL("shell", shimDirectory("shell", dash)));
+  const paths = aliases.map((name) => ({ name, directory: resolve(fileURLToPath(shimDirectory(name, dash))) }));
   const oldPaths = (process.env.PATH ?? "/usr/bin:/bin").split(delimiter);
-  const managed = new Set(paths.map(({ directory }) => resolve(directory)));
+  const managed = new Set([false, true].flatMap((variant) => aliases.map((name) => resolve(fileURLToPath(shimDirectory(name, variant))))));
   const basePaths = oldPaths.filter((directory) => !managed.has(resolve(directory)));
   const firstRelative = basePaths.findIndex((directory) => !isAbsolute(directory));
   // A relative entry can acquire a new winner when the harness starts a tool in another directory.
