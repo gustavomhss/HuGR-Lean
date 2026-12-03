@@ -240,8 +240,9 @@ A harness can keep its native shell tool and select `bash` or `sh` through the i
 For commands entered directly in a terminal, the initial coverage is numbered ripgrep
 with explicit filenames, no headings, and no color, for example
 `rg -n --no-heading --with-filename --color=never needle sample.txt`.
-The same activation recognizes supported Bun install, build and test output from
-native commands in an interactive foreground terminal or with separate capture pipes.
+The same activation recognizes supported Bun install, build and test reports
+with separate capture pipes. When Bun uses a terminal descriptor, it runs with
+the original terminal and process identity.
 It also recognizes native verbose reference builds from `tsc` and `tsgo` in a
 foreground terminal, including the compilers' default colored presentation.
 The same foreground path covers `bun run <script>` and `npm run <script>` when the current package declares
