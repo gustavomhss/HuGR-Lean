@@ -9,6 +9,7 @@ const UNSAFE = /[\x00-\x09\x0b-\x1f\x7f-\x9f\p{Cf}]/u;
 const ROW = /^ {2,}([0-9]+):([0-9]+) {2,}(warning|error) {2,}(.+)$/u;
 const RULE_END = / {2,}(@?[A-Za-z0-9_-]+(?:[/.][A-Za-z0-9_-]+)*)$/u;
 const SUMMARY = /^✖ ([1-9][0-9]*) (problem|problems) \(0 errors, ([1-9][0-9]*) (warning|warnings)\)$/u;
+const terminalStyle = /\x1b\[(?:0|1|2|4|22|24|33|39)m/gu;
 const FIXES = /^  0 errors and ([1-9][0-9]*) (warning|warnings) potentially fixable with the `--fix` option\.$/u;
 
 function absolutePath(value: string): boolean {
@@ -20,7 +21,7 @@ function executable(value: string): boolean {
   return value === "eslint" || (absolutePath(value) && value.endsWith("/eslint"));
 }
 
-function match(argv: readonly string[]): boolean {
+export function matchEslintCommand(argv: readonly string[]): boolean {
   let cursor = 0;
   if (argv[0] === "npx") {
     cursor = argv[1] === "--no-install" ? 2 : 1;
@@ -61,11 +62,8 @@ function continuation(line: string): boolean {
     && !line.startsWith("(Use `node") && !FIXES.test(line);
 }
 
-function reduce(output: string, observation: Observation): Reduction | undefined {
-  // terminal-rendered is refused: core normalizes SGR before calling profiles.
-  if (observation.source !== "shell" || observation.completeness !== "complete"
-    || observation.termination.kind !== "exited" || observation.termination.code !== 0
-    || observation.presentation !== "unknown" || output.length > LIMIT || UNSAFE.test(output)
+function warningEnvelope(output: string): true | undefined {
+  if (output.length > LIMIT || UNSAFE.test(output)
     || !output.startsWith("\n/") || !output.endsWith("\n\n")) return undefined;
   const body = output.slice(1, -1);
   const lines = body.split("\n");
@@ -111,9 +109,43 @@ function reduce(output: string, observation: Observation): Reduction | undefined
     if (!fixes || count === undefined || count === null || count > warnings
       || !plural(count, fixes[2]!, "warning")) return undefined;
   }
-  if (cursor !== lines.length) return undefined;
+  return cursor === lines.length ? true : undefined;
+}
+
+function reduce(output: string, observation: Observation): Reduction | undefined {
+  // The foreground path below verifies styling separately and keeps the raw bytes.
+  if (observation.source !== "shell" || observation.completeness !== "complete"
+    || observation.termination.kind !== "exited" || observation.termination.code !== 0
+    || observation.presentation !== "unknown" || !warningEnvelope(output)) return undefined;
   const interior: Span = [1, output.length - 1];
   return { pieces: [interior], required: [interior] };
 }
 
-export const familyProfiles: readonly Profile[] = [{ id: "eslint", match, reduce }];
+export function eslintWarningTerminalReport() {
+  const visible = (raw: string) => raw.replace(terminalStyle, "");
+  let summarySeen = false;
+  return {
+    knownLine(raw: string): boolean {
+      const line = visible(raw);
+      return !UNSAFE.test(line) && (line === "" || absolutePath(line) || ROW.test(line)
+        || SUMMARY.test(line) || FIXES.test(line) || continuation(line));
+    },
+    forwardLine(raw: string): boolean {
+      const line = visible(raw);
+      if (summarySeen && !line) return false;
+      summarySeen ||= SUMMARY.test(line);
+      return true;
+    },
+    reduce(output: string): string | undefined {
+      if (Buffer.byteLength(output) > LIMIT) return;
+      const newline = /\r?\n$/u.exec(output);
+      if (!newline || !warningEnvelope(visible(output).replace(/\r\n/gu, "\n"))) return;
+      // The leading separator and diagnostics have already reached the user. Only
+      // omit the final blank line's newline. In a colored report that line also
+      // carries closing SGR codes, which must still reach the original terminal.
+      return output.slice(0, newline.index);
+    },
+  };
+}
+
+export const familyProfiles: readonly Profile[] = [{ id: "eslint", match: matchEslintCommand, reduce }];
