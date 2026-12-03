@@ -177,6 +177,8 @@ test("the Dash entry point preserves Bash startup options supplied by the harnes
     process.stdout.write(r.stdout); process.stderr.write(r.stderr); process.exitCode = r.status;`;
   assert.deepEqual(await run(["launch", "--", process.execPath, "-e", invoke]),
     { code: 1, stdout: Buffer.alloc(0), stderr: "" });
+  const identity = invoke.replace(JSON.stringify("false; printf survived"), JSON.stringify('printf "%s" "$0"'));
+  exact(await run(["launch", "--", process.execPath, "-e", identity]), "bash");
 });
 
 test("compiled version and doctor report package facts from an isolated cwd", async (t) => {
