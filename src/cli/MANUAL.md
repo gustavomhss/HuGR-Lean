@@ -149,14 +149,18 @@ Yarn 4 linkers. For Yarn 4 through Corepack, the project must pin Yarn in
 
 `vite build` and `vitest run` use the same activation, both as direct commands and as
 literal script bodies under `bun run`, `npm run`, `pnpm run`, and `yarn run`. A
-quiet `tsc -b && vite build` script also uses this build report. With a default
-configuration, Lean compacts alignment in Vite 8.4's artifact table and in
-Vitest 5.1's final summary. All paths, sizes, test rows, counts, timings and
+quiet `tsc -b && vite build` script also uses this build report. Lean compacts
+alignment in Vite 8.4's artifact table and in Vitest 5.1's final summary for
+unconfigured runs and for literal React configurations. The supported Vite
+configuration uses `defineConfig` with `plugins: [react()]` from
+`@vitejs/plugin-react` 6.3. Vitest can share that configuration or use a
+separate literal `vitest.config` with the React plugin and Node or jsdom,
+optional `globals`, and the default reporter. All paths, sizes, test rows, counts, timings and
 progress frames stay in their original order. Lean forwards recognized live
 progress before the final report. A simple Vite `--outDir` path, literal Vitest
-file selectors, and `--reporter=default` are supported. Custom configuration,
-other reporters, development/watch commands, warnings, and failures keep
-native output. Yarn's `node-modules` linker supports compaction when the declared
+file selectors, and `--reporter=default` are supported. Settings outside the
+recognized literal configuration, other plugins and reporters, development/watch
+commands, warnings, and failures keep native output. Yarn's `node-modules` linker supports compaction when the declared
 dependency supplies the binary. Plug'n'Play runs keep their native transcript,
 including Vite's warning. The [direct terminal smoke](../../scripts/vite-vitest-terminal-smoke.py)
 and [package-script smoke](../../scripts/vite-vitest-scripts-smoke.py) compare

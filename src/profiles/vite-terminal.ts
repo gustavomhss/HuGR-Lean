@@ -16,7 +16,7 @@ const transformed = (text: string) => updates(text, part => transformProgress.te
 const rendering = (text: string) => text.startsWith("\r") &&
   updates(text, part => renderProgress.test(part), part => part === gzipProgress);
 const size = String.raw`\d+\.\d{2} kB`;
-const artifact = new RegExp(`^(\\S+)( +)${size} │ gzip: ${size}$`, "u");
+const artifact = new RegExp(`^(\\S+)( +)${size} │ gzip: +${size}$`, "u");
 const elapsed = /^✓ built in \d+(?:\.\d+)?(?:ms|s)$/u;
 
 function visible(raw: string): string | undefined {

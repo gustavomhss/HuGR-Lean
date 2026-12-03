@@ -8,11 +8,12 @@ import { configCanRedirect, readLocalText } from "./package-script-config.js";
 import type { ScriptManager } from "./package-script.js";
 import { resolveProgram } from "./launch.js";
 import { pnpmScriptTarget } from "./pnpm-script-launcher.js";
+import { recognizeReactConfig } from "./vite-react-config.js";
 
 const js = [".js", ".cjs", ".mjs", ".ts", ".cts", ".mts"];
 const viteConfig = js.map(extension => "vite.config" + extension);
-const vitestConfig = ["vitest.config", "vitest.workspace", "vitest.projects"]
-  .flatMap(stem => js.map(extension => stem + extension));
+const vitestConfig = js.map(extension => "vitest.config" + extension);
+const vitestProjects = ["vitest.workspace", "vitest.projects"].flatMap(stem => js.map(extension => stem + extension));
 const postcssConfig = [".postcssrc", ...[".postcssrc", "postcss.config"]
   .flatMap(stem => [...js, ".json", ".yml", ".yaml"].map(extension => stem + extension))];
 
@@ -26,11 +27,43 @@ function present(path: string): boolean {
   }
 }
 
-function defaultsOnly(program: "vite" | "vitest"): boolean {
+const releases = {
+  vite: /^8\.4\.\d+$/u,
+  vitest: /^5\.1\.\d+$/u,
+  "@vitejs/plugin-react": /^6\.3\.\d+$/u,
+};
+
+function supportedInstalledVersion(cwd: string, name: keyof typeof releases): boolean {
+  for (let dir = cwd; ; dir = dirname(dir)) {
+    const entry = join(dir, "node_modules", name);
+    if (present(entry)) {
+      const source = readLocalText(join(entry, "package.json"));
+      const pkg = source === undefined ? undefined : JSON.parse(source);
+      return pkg?.name === name && typeof pkg.version === "string" && releases[name].test(pkg.version);
+    }
+    if (dir === dirname(dir)) return false;
+  }
+}
+
+function supportedConfig(cwd: string, names: readonly string[], kind: "vite" | "vitest"): "absent" | "recognized" | undefined {
+  const files = names.map(name => join(cwd, name)).filter(present);
+  if (!files.length) return "absent";
+  if (files.length !== 1 || !lstatSync(files[0]!).isFile()) return;
+  const source = readLocalText(files[0]!);
+  const config = source === undefined ? undefined : recognizeReactConfig(source, kind);
+  if (!config || !supportedInstalledVersion(cwd, "vite") ||
+      ((kind === "vitest" || config.configPackage === "vitest") && !supportedInstalledVersion(cwd, "vitest"))) return;
+  if (!config.react || supportedInstalledVersion(cwd, "@vitejs/plugin-react")) return "recognized";
+}
+
+function supportedProject(program: "vite" | "vitest"): boolean {
   if (process.env.NODE_OPTIONS) return false;
   const cwd = process.cwd();
-  const local = program === "vite" ? viteConfig : [...viteConfig, ...vitestConfig];
-  if (local.some(file => present(join(cwd, file)))) return false;
+  const local = [...viteConfig, ...vitestConfig, ...vitestProjects];
+  const build = supportedConfig(cwd, viteConfig, "vite");
+  const tests = program === "vitest" ? supportedConfig(cwd, vitestConfig, "vitest") : "absent";
+  if (!build || !tests || (program === "vitest" && vitestProjects.some(file => present(join(cwd, file))))) return false;
+  const configured = build === "recognized" || tests === "recognized";
   // CSS can load PostCSS plugins from parent directories even when Vite
   // itself is using its defaults. Vitest also loads Vite project configuration.
   for (let dir = cwd; ; dir = dirname(dir)) {
@@ -43,6 +76,11 @@ function defaultsOnly(program: "vite" | "vitest"): boolean {
       const pkg = JSON.parse(content);
       if (!pkg || typeof pkg !== "object" || Object.hasOwn(pkg, "postcss") ||
           (program === "vitest" && Object.hasOwn(pkg, "vitest"))) return false;
+      // Vite can resolve a bare import to the project's own package exports
+      // before it looks in node_modules. Such an import does not identify the
+      // installed tool or React plugin checked above.
+      if (configured && typeof pkg.name === "string" && Object.hasOwn(releases, pkg.name) &&
+          Object.hasOwn(pkg, "exports")) return false;
     }
     if (dir === dirname(dir)) return true;
   }
@@ -58,8 +96,7 @@ function directVersion(program: "vite" | "vitest", executable: string): string |
   if (!content) return;
   const manifest = JSON.parse(content);
   if (manifest?.name !== program || typeof manifest.version !== "string") return;
-  const release = program === "vite" ? /^8\.4\.\d+$/u : /^5\.1\.\d+$/u;
-  if (release.test(manifest.version)) return manifest.version;
+  if (releases[program].test(manifest.version)) return manifest.version;
 }
 
 function nativeArgs(program: "vite" | "vitest", args: readonly string[]): boolean {
@@ -74,7 +111,7 @@ export function viteVitestReport(program: "vite" | "vitest", args: readonly stri
   if (!nativeArgs(program, args)) return;
   try {
     const version = directVersion(program, real);
-    if (version && defaultsOnly(program)) return program === "vite" ? viteTerminalReport(version) : vitestTerminalReport(version);
+    if (version && supportedProject(program)) return program === "vite" ? viteTerminalReport(version) : vitestTerminalReport(version);
   } catch {
     // The original executable owns configuration discovery and diagnostics.
   }
@@ -135,7 +172,7 @@ export function scriptViteVitestReport(argv: readonly string[], manager: ScriptM
   const [program, ...args] = argv;
   if ((program !== "vite" && program !== "vitest") || !nativeArgs(program, args)) return;
   try {
-    if (!defaultsOnly(program)) return;
+    if (!supportedProject(program)) return;
     const bins = binDirectories(process.cwd());
     if (resolveProgram("node", bins)) return;
     const executable = resolveProgram(program, [...bins, ...(process.env.PATH ?? "").split(delimiter)]);

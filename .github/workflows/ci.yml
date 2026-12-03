@@ -190,6 +190,9 @@ jobs:
             "pnpm-current=$RUNNER_TEMP/lean-pnpm-11.29.0/node_modules/.bin/pnpm" "pnpm-modern=$pnpm_bin" \
             "yarn-classic=$yarn_root/classic/node_modules/.bin/yarn" \
             "yarn-modern=$corepack_yarn" "yarn-pnp=$corepack_yarn"
+          python3 scripts/vite-vitest-scripts-smoke.py --react "$INSTALLED_LEAN" \
+            "bun=$yarn_bun" "npm=$npm_root/node_modules/.bin/npm" \
+            "pnpm-modern=$pnpm_bin" "yarn-modern=$corepack_yarn"
       - name: Verify direct Vite and Vitest with the installed candidate
         if: matrix.os == 'ubuntu-latest'
         env:
