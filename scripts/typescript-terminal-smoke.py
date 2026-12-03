@@ -52,9 +52,10 @@ def capture(shell, env, body):
         fcntl.ioctl(0, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
         os.execve(shell, [shell, "-lic", body], env)
     data = bytearray()
-    deadline = time.monotonic() + 120
+    deadline = time.monotonic() + 300
+    quiet = time.monotonic() + 45
     try:
-        while time.monotonic() < deadline:
+        while time.monotonic() < min(deadline, quiet):
             if not select.select([fd], [], [], 0.2)[0]:
                 continue
             try:
@@ -66,9 +67,10 @@ def capture(shell, env, body):
             if not chunk:
                 break
             data.extend(chunk)
+            quiet = time.monotonic() + 45
         else:
             os.kill(pid, signal.SIGKILL)
-            raise AssertionError(("compiler PTY timed out", bytes(data)))
+            raise AssertionError(("compiler PTY timed out", bytes(data[-4096:])))
     finally:
         os.close(fd)
         _, status = os.waitpid(pid, 0)
