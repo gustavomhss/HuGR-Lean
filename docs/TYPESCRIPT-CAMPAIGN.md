@@ -11,7 +11,7 @@ status. Keep one package and the existing pure core.
 The [installed Ubuntu Bash verification](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47223902207)
 covers recognized verbose reference builds from `tsc` and `tsgo`, Vite build and
 Vitest run reports including the qualified React + TypeScript configuration, and
-ESLint warnings in one global activation.
+ESLint warnings. The suites each activate Lean once for their commands.
 The supported Vite, Vitest and ESLint package scripts run through Bun, npm, pnpm
 and Yarn. See the [CLI manual](../src/cli/MANUAL.md#global-activation) for the
 admitted commands, configurations and shell prerequisites.
