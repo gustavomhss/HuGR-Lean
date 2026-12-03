@@ -139,7 +139,8 @@ async function main(): Promise<void> {
   } else if (command === "filter") await filterStdin(filterArguments(args));
   else if (command === "raw") await raw(args);
   else if (command === "recall") await recall(args);
-  else throw new Error("Usage: hugr-lean --version|version|doctor|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|raw list|get ID|purge [--directory path]|recall ID [--lines A-B] [--directory path]");
+  else if (command === "launch") (await import("./launch.js")).launch(args);
+  else throw new Error("Usage: hugr-lean --version|version|doctor|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|raw list|get ID|purge [--directory path]|recall ID [--lines A-B] [--directory path]");
 }
 
 // write callbacks report broken pipes; the listener prevents an unhandled stream error.

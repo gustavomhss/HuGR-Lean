@@ -79,7 +79,8 @@ async function run(shell: string, args: string[]): Promise<Exit> {
       const stdio: StdioOptions = capture ? ["inherit", capture.stdout, capture.stderr] : "inherit";
       // The real shell keeps the original group and receives the exact argv.
       // Its output goes directly into the relay's pipes.
-      const launched = child = spawn(shell, args, { stdio });
+      const argv0 = process.env.HUGR_LEAN_LAUNCH_ARGV0;
+      const launched = child = spawn(shell, args, { stdio, ...(argv0 === "sh" || argv0 === "bash" ? { argv0 } : {}) });
       const exited = new Promise<Exit>((resolve, reject) => {
         launched.once("error", reject);
         launched.once("exit", (code, signal) => resolve({ code, signal }));
