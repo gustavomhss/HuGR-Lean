@@ -92,7 +92,7 @@ def install(label, executable, work, env):
 def with_opaque_plugin(command):
     return (
         "cp vite.config.ts saved-vite.config.ts && cp opaque-vite.config.txt vite.config.ts && "
-        f'({command}; status=$?; mv saved-vite.config.ts vite.config.ts; exit "$status")'
+        f'({command}; lean_fixture_status=$?; mv saved-vite.config.ts vite.config.ts; exit "$lean_fixture_status")'
     )
 
 
@@ -179,7 +179,7 @@ def main():
                     "logs": f"CI=1 {program} run log",
                     "failed": f"CI=1 {program} run fail",
                     "build-failed": ("cp main.ts saved-main.ts && cp missing.ts main.ts && "
-                                     f'(FORCE_COLOR=1 {program} run build; status=$?; mv saved-main.ts main.ts; exit "$status")'),
+                                     f'(FORCE_COLOR=1 {program} run build; lean_fixture_status=$?; mv saved-main.ts main.ts; exit "$lean_fixture_status")'),
                 }
                 if configured:
                     cases["plugin-warning"] = with_opaque_plugin(f"FORCE_COLOR=1 {program} run build")
