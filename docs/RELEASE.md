@@ -14,6 +14,31 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
+## 0.6.0 — 2026-12-03
+
+```sh
+npm install -g hugr-lean@0.6.0
+hugr-lean on
+```
+
+Global activation requires Bash or Zsh on Linux or macOS and Node.js 22.15 or newer.
+Open a normal terminal after the first setup. `hugr-lean status` reports the setting
+and `hugr-lean off` restores native output in sessions that have loaded the configured PATH.
+Harnesses continue using their own shell tools. Managed shell lookup uses `bash` or `sh`
+through PATH. Direct terminal filtering initially supports numbered ripgrep with explicit
+filenames, no headings and no color. Applications with an independent environment or
+absolute executable paths continue on their native paths.
+
+In the installed macOS proof, the same real ripgrep command fell from 248 to 149 UTF-8
+bytes in interactive Zsh and from 247 to 148 in Goose 1.61.1's native shell tool. Both
+retained all five numbered results and the complete missing-file diagnostic. A single
+`off` restored the original output with the shell still open.
+[Global activation and proof](https://github.com/gustavomhss/HuGR-Lean/pull/171).
+
+Use `hugr-lean launch -- <program> [args...]` to enable the collector for one launched
+process tree, through inherited `SHELL` and PATH.
+[Process launcher](https://github.com/gustavomhss/HuGR-Lean/pull/169).
+
 ## 0.5.0 — 2026-12-02
 
 Install with `npm install -g hugr-lean@0.5.0`. Select the absolute path of `hugr-lean-shell`
