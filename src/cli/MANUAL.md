@@ -54,9 +54,27 @@ Through `bash` and `sh` lookup, Lean reuses the shell collector for supported li
 calls. The direct terminal path initially admits `rg` with `-n` or `--line-number`,
 `--no-heading`, `--with-filename`, and `--color=never` as the first four arguments,
 followed by the pattern and a file or directory. It requires a shared stdout/stderr terminal
-and no `RIPGREP_CONFIG_PATH`. Terminal redirections, other direct commands and inherited
-descriptors beyond standard I/O take the original execution path. Failures and unknown
-output are passed through.
+and no `RIPGREP_CONFIG_PATH`.
+
+The same activation exposes the native `bun` command through PATH. With separate
+non-interactive output pipes, Lean recognizes the following complete successful results:
+
+| Command | Qualified output | Reduction |
+| --- | --- | --- |
+| `bun install` or `bun install --frozen-lockfile` | Pinned Bun 1.3.14/1.4.5 package rows or checked-install summaries, with optional `Saved lockfile` stderr | Remove structural blank lines, keeping all package, summary and stderr text |
+| `bun build <entries> --outdir <dir>` | A plain successful bundle summary with one entry row per literal JS/TS entry and empty stderr | Remove table padding and structural blanks, keeping paths, sizes, roles and duration |
+| `bun test` or `bun test <file>` | Pinned default console reporter with a matching stdout banner, consistent passing totals and no unrelated logs | Shorten each `(pass) ` marker to `+ ` on stderr, keeping every name, timing and summary |
+
+Status and both streams stay native on failures, truncation, unrecognized reports
+or user logs. Interactive Bun TTYs, merged or file output, unsupported arguments
+and extra inherited descriptors use native execution. Bun reduction buffers a
+bounded aggregate of at most 4 MiB of stdout and stderr, and needs a complete exit 0.
+Captured descendants of an already observed Bun invocation are left to that invocation.
+
+The [native session smoke](../../scripts/bun-session-smoke.mjs) compares a native
+control with one installed activation, all three commands, real failures and
+unexpected logs, unchanged build and install artifacts, and disabling in place.
+See the [capture notes](../../fixtures/bun-session/SOURCES.md) for producer pins.
 
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.
