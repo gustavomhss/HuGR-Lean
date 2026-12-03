@@ -12,6 +12,7 @@ import tempfile
 
 sys.dont_write_bytecode = True
 direct = runpy.run_path(str(pathlib.Path(__file__).with_name("vite-vitest-terminal-smoke.py")))
+react = runpy.run_path(str(pathlib.Path(__file__).with_name("vite-vitest-react-fixture.py")))
 terminal, asset_rows, visible = direct["terminal"], direct["output_assets"], direct["display"]
 raw, animation = direct["out_bytes"], direct["ANIMATION"]
 vite_head, vite_update, vite_body = [direct[key] for key in ("VITE_HEAD", "VITE_UPDATE", "VITE_BODY")]
@@ -35,23 +36,34 @@ def normalize(data, program, root):
     return data.replace(os.fsencode(root), b"<sandbox>")
 
 
-def fixture(project, label, local_packages=None):
+def fixture(project, label, local_packages=None, configured=False):
     program = label.split("-", 1)[0]
     if local_packages is None:
         direct["fixture"](project)
         packages = {"vite": "8.4.1", "vitest": "5.1.2", "typescript": "5.9.3"}
         scripts = {"build": "tsc -b && vite build", "check": "vitest run alpha.test.ts beta.test.ts", "log": "vitest run logs.test.ts --reporter=default",
                    "fail": "vitest run broken.test.ts --reporter=default"}
+        react_options = {}
+        sources = ["main.ts", "lazy.ts"]
+        if configured:
+            react["application"](project)
+            packages.update(react["PACKAGES"])
+            scripts["check"] = "vitest run alpha.test.tsx beta.test.tsx"
+            react_options = {"jsx": "react-jsx", "strict": True}
+            sources.append("app.tsx")
         (project / "tsconfig.json").write_text(json.dumps({
             "compilerOptions": {"module": "esnext", "moduleResolution": "bundler", "moduleDetection": "force",
                                 "allowImportingTsExtensions": True,
-                                "noEmit": True, "lib": ["ES2022", "DOM"], "types": []},
-            "include": ["main.ts", "lazy.ts"],
+                                "noEmit": True, "lib": ["ES2022", "DOM"], "types": [], **react_options},
+            "include": sources,
         }))
     else:
         project.mkdir()
         packages = {name: "file:" + str(local_packages / "node_modules" / name) for name in ("vite", "vitest")}
         scripts = {"build": "vite build", "check": "vitest run"}
+    if configured:
+        react["configure"](project)
+        packages.update(react["PLUGIN"])
     manifest = {"name": "lean-script-proof", "version": "1.0.0", "license": "MIT", "private": True,
                 "type": "module", "packageManager": f"{program}@{versions[label]}", "scripts": scripts,
                 "devDependencies": packages}
@@ -78,10 +90,14 @@ def install(label, executable, work, env):
 
 
 def main():
-    lean = pathlib.Path(sys.argv[1]).absolute()
+    args = sys.argv[1:]
+    configured = "--react" in args
+    if configured:
+        args.remove("--react")
+    lean = pathlib.Path(args[0]).absolute()
     shell = os.environ.get("LEAN_SMOKE_SHELL", "/bin/bash")
     entries = [(label, pathlib.Path(executable).absolute()) for label, executable in
-               (entry.split("=", 1) for entry in sys.argv[2:])]
+               (entry.split("=", 1) for entry in args[1:])]
     assert entries and len({label for label, _ in entries}) == len(entries)
     active_vite = raw(vite_head + vite_body.replace(".js        ", ".js "))
     active_vitest = raw(vitest_head + animation +
@@ -93,6 +109,10 @@ def main():
                         vite_body[len(vite_update):]),) * 2,
         "exit": (raw(vitest_head + animation + vitest_body),) * 2,
     }
+    if configured:
+        # An opaque plugin is present, so even a perfect native-looking report
+        # from the replay must retain every byte.
+        expected["custom-plugin"] = (raw(vite_head + vite_body),) * 2
     with tempfile.TemporaryDirectory(prefix="lean-vite-vitest-script-") as directory:
         root = pathlib.Path(directory).resolve()
         home, config = root / "home", root / "config"
@@ -125,11 +145,11 @@ def main():
             (native_bin / program).symlink_to(executable)
             native_paths[label] = f"{native_bin}:{path}"
             work = location / "work"
-            fixture(work, label)
+            fixture(work, label, configured=configured)
             install(label, executable, work, {**env, "PATH": native_paths[label]})
             if label != "yarn-pnp":
                 test = location / "replay"
-                fixture(test, label, fixture_tools)
+                fixture(test, label, fixture_tools, configured=configured)
                 install(label, executable, test, {**env, "PATH": native_paths[label]})
 
         cli = shlex.quote(str(lean))
@@ -166,6 +186,12 @@ def main():
                             barriers[frame] = (file, progress)
                             command = f"LEAN_RELEASE={shlex.quote(str(file))} {program} run " + (
                                 "build" if program_is_vite else "check")
+                        elif key == "custom-plugin":
+                            command = (
+                                "cp vite.config.ts saved-vite.config.ts && "
+                                "printf '%s\\n' 'export default { plugins: [{ name: \"opaque\" }] }' > vite.config.ts && "
+                                f'({program} run build; status=$?; mv saved-vite.config.ts vite.config.ts; exit "$status")'
+                            )
                         else:
                             command = f"LEAN_UNKNOWN=1 {program} run build" if key == "unknown" else f"LEAN_FAIL=1 {program} run check"
                         commands.append(terminal.frame(frame, command))
@@ -223,7 +249,8 @@ def main():
                     active = normalize(active, program, root)
                     assert baseline.count(original) == 1, (label, key, baseline)
                     assert active == baseline.replace(original, compact, 1), (label, key, baseline, active)
-            print(f"{shell}: {label} {versions[label]} preserved package-script progress, diagnostics, status and artifacts")
+            project = "React + TypeScript" if configured else "default project"
+            print(f"{shell}: {label} {versions[label]} preserved package-script progress, diagnostics, status and artifacts ({project})")
 
 
 if __name__ == "__main__":
