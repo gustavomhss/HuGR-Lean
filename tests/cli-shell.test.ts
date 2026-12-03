@@ -12,6 +12,7 @@ const posixOnly = { skip: process.platform === "win32" };
 const root = fileURLToPath(new URL("../", import.meta.url));
 const summary = "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.46s\n";
 const cargo = "   Compiling shell_fixture v0.1.0 (/tmp/café)\n" + summary;
+const inspectEnv = 'printf "%s:%s:%s" "$FIXTURE_ENV" "${HUGR_LEAN_SHELL_MODE+set}" "${HUGR_LEAN_REAL_SHELL+set}"';
 let build: string | undefined;
 
 before(async () => {
@@ -81,7 +82,7 @@ if (mode === "hold") {
       cwd, detached: true, stdio,
       env: { ...process.env, PATH: `${cwd}:${dirname(process.execPath)}:/usr/bin:/bin`, HUGR_LEAN_REAL_SHELL: "/bin/sh",
         HUGR_LEAN_SHELL_MODE: options.captureOnly ? "capture" : "",
-        FIXTURE_EXIT: String(options.code ?? 0), FIXTURE_MODE: options.mode ?? "" },
+        FIXTURE_EXIT: String(options.code ?? 0), FIXTURE_MODE: options.mode ?? "", FIXTURE_ENV: "preserved" },
     });
     const stdout: Buffer[] = [], stderr: Buffer[] = [];
     children.add(child);
@@ -108,6 +109,8 @@ test("selected shell filters a complete success and forwards unknown invocations
     { code: 0, signal: null, stdout: Buffer.from(summary), stderr: Buffer.alloc(0) });
   assert.deepEqual(await start(["-c", 'printf "%s" "$1"', "name", "café🔥\r\n"]).done,
     { code: 0, signal: null, stdout: Buffer.from("café🔥\r\n"), stderr: Buffer.alloc(0) });
+  assert.deepEqual(await start(["-c", inspectEnv]).done,
+    { code: 0, signal: null, stdout: Buffer.from("preserved:set:set"), stderr: Buffer.alloc(0) });
 });
 
 test("capture mode preserves recognized success and unknown stdout and stderr", posixOnly, async (t) => {
@@ -116,6 +119,8 @@ test("capture mode preserves recognized success and unknown stdout and stderr", 
     { code: 0, signal: null, stdout: Buffer.from(cargo), stderr: Buffer.alloc(0) });
   assert.deepEqual(await start(["-c", "printf 'original café\\r\\n'; printf 'diagnostic 🔥\\r\\n' >&2; exit 23"]).done,
     { code: 23, signal: null, stdout: Buffer.from("original café\r\n"), stderr: Buffer.from("diagnostic 🔥\r\n") });
+  assert.deepEqual(await start(["-c", inspectEnv]).done,
+    { code: 0, signal: null, stdout: Buffer.from("preserved::"), stderr: Buffer.alloc(0) });
 });
 
 test("nonzero exit and stderr preserve the complete original", posixOnly, async (t) => {
