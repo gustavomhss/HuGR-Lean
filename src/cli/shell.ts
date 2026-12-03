@@ -9,6 +9,7 @@ import { getProfiles } from "../core/profile-selection.js";
 
 const relayEntry = fileURLToPath(new URL("./shell-relay.js", import.meta.url));
 const drainGraceMs = 150;
+const captureOnly = process.env.HUGR_LEAN_SHELL_MODE === "capture";
 const forwardedSignals = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
 type Signal = typeof forwardedSignals[number];
 type Exit = { code: number | null; signal: NodeJS.Signals | null };
@@ -18,8 +19,10 @@ function admittedCommand(args: readonly string[]): string | undefined {
   const command = args.length === 2 && (args[0] === "-c" || args[0] === "-lc") ? args[1]
     : args.length === 3 && args[0] === "-l" && args[1] === "-c" ? args[2] : undefined;
   if (command === undefined) return;
-  const argv = tokenizeCommand(command);
-  if (!argv || !getProfiles().some((profile) => profile.match(argv))) return;
+  if (!captureOnly) {
+    const argv = tokenizeCommand(command);
+    if (!argv || !getProfiles().some((profile) => profile.match(argv))) return;
+  }
   try {
     const stdout = fstatSync(1, { bigint: true }), stderr = fstatSync(2, { bigint: true });
     // Leave already-merged sinks intact, including their original write ordering.
@@ -39,7 +42,7 @@ async function within<T>(value: Promise<T>, timeoutMs: number): Promise<T | unde
 }
 
 async function startRelay(command: string) {
-  const relay = spawn(process.execPath, [relayEntry, command], {
+  const relay = spawn(process.execPath, [relayEntry, command, ...(captureOnly ? ["--capture"] : [])], {
     detached: true,
     stdio: ["pipe", "inherit", "inherit", "pipe", "ipc"],
   });

@@ -28,7 +28,7 @@ function reduced(command: string, chunks: readonly Buffer[], size: number): stri
   }
 }
 
-async function relay(command: string) {
+async function relay(command: string, captureOnly: boolean) {
   const stdout = new Socket({ fd: 0, readable: true, writable: false });
   const stderr = new Socket({ fd: 3, readable: true, writable: false });
   const status = new Promise<unknown>((resolve) => {
@@ -38,7 +38,7 @@ async function relay(command: string) {
     process.once("disconnect", () => resolve(undefined));
   });
   let pendingStdout = Promise.resolve();
-  let passthrough = false, bytes = 0;
+  let passthrough = captureOnly, bytes = 0;
   const buffered: Buffer[] = [];
   const unavailable = new Set<Socket>();
   async function forward(input: Socket, output: Writable, chunk: string | Buffer) {
@@ -115,7 +115,7 @@ async function relay(command: string) {
 
 if (process.send && process.argv[2] !== undefined) {
   try {
-    await relay(process.argv[2]);
+    await relay(process.argv[2], process.argv[3] === "--capture");
   } catch {
     // With a closed host pipe there is no reader to receive either representation.
     process.exitCode = 1;
