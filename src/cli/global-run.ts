@@ -5,7 +5,6 @@ import { isatty } from "node:tty";
 import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
 import { matchBunSession } from "../profiles/bun-session.js";
-import { filterBunTerminal, knownBunTerminalLine } from "../profiles/bun-terminal.js";
 import { terminalCompilerReport } from "../profiles/tsc.js";
 import { runForegroundTerminal } from "./foreground-terminal.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
@@ -68,13 +67,9 @@ async function main(): Promise<void> {
   const dispatcher = existsSync("/bin/bash") ? "/bin/bash" : "/bin/sh";
   const script = dispatcher === "/bin/bash" ? nativeBashExec : 'set +p; exec "$@"';
   const argv = ["-p", "-c", script, program, real, ...args];
-  if (active && [0, 1, 2].every(isatty)) {
-    const operation = bun && !process.env.HUGR_LEAN_BUN_ACTIVE && matchBunSession([program, ...args]);
-    const report = operation ? {
-      knownLine: (line: string) => knownBunTerminalLine(operation, line),
-      reduce: (output: string) => filterBunTerminal([program, ...args].join(" "), output, 0, true),
-      env: bunCapture,
-    } : terminalCompilerReport([program, ...args]);
+  // Direct Bun jobs keep their original terminal descriptors and shell-visible PID.
+  if (active && !bun && [0, 1, 2].every(isatty)) {
+    const report = terminalCompilerReport([program, ...args]);
     if (report) {
       const result = await runForegroundTerminal(dispatcher, argv, report);
       if (result) return finishObserved(result);

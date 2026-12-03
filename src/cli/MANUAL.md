@@ -68,17 +68,12 @@ non-interactive output pipes, Lean recognizes the following complete successful 
 | `bun test` or `bun test <file>` | Pinned default console reporter with a matching stdout banner, consistent passing totals and no unrelated logs | Shorten each `(pass) ` marker to `+ ` on stderr, keeping every name, timing and summary |
 
 Status and both streams stay native on failures, truncation, unrecognized reports
-or user logs. A foreground terminal shared by the three standard descriptors also
-qualifies when system Ruby at `/usr/bin/ruby` provides its standard PTY support.
-Lean gives stdout and stderr a PTY sized to the foreground terminal. Bun retains
-its controlling terminal, foreground process group and native stdin. Lean preserves
-the native exit status. The terminal filter keeps native colors, test status glyphs
-and lockfile notices. It compacts build padding and redundant reset sequences and
-removes the qualified transient lockfile progress frame that Bun erases itself.
-Unknown terminal controls and diagnostics on stdout and stderr forward the original
-terminal bytes. Writes made directly to `/dev/tty` still reach the real terminal immediately
-and can appear before report output held by Lean. Background jobs, mixed descriptors, merged pipes, file output,
-unsupported arguments and extra inherited descriptors use native execution.
+or user logs. When any standard descriptor is a terminal, the launcher replaces
+itself with Bun and keeps the original file descriptors and foreground process
+group. That keeps direct signals, terminal ioctls, resizes and output ordering
+native. Background jobs with terminal descriptors, mixed descriptors, merged
+pipes, file output, unsupported arguments and extra inherited descriptors also
+use native execution.
 Bun reduction buffers a
 bounded aggregate of at most 4 MiB of stdout and stderr, and needs a complete exit 0.
 Unexpected report rows cause immediate passthrough. A capture that holds output and
@@ -90,11 +85,11 @@ for an existing activation.
 The [native session smoke](../../scripts/bun-session-smoke.mjs) compares a native
 control with one installed activation, all three commands, real failures and
 unexpected logs, unchanged build and install artifacts, and disabling in place.
-The [foreground terminal smoke](../../scripts/bun-terminal-smoke.py) also checks
-terminal colors, prompts, shell typeahead, resize, suspend and resume, Ctrl-C status,
-terminal modes and diagnostic bytes.
-See the [pipe capture notes](../../fixtures/bun-session/SOURCES.md) and
-[terminal capture notes](../../fixtures/bun-terminal/SOURCES.md) for producer pins.
+The [foreground terminal smoke](../../scripts/bun-terminal-smoke.py) compares
+native and activated commands in the same shell. It checks terminal descriptors,
+the shell-visible Bun PID, SIGKILL, one signal per resize, direct terminal output
+ordering, and separate-pipe reduction under that activation.
+See the [pipe capture notes](../../fixtures/bun-session/SOURCES.md) for producer pins.
 
 The same activation exposes installed `tsc` and `tsgo` through PATH. In a foreground
 terminal with system Ruby, `tsc -b --verbose` and `tsgo -b --verbose` can compact
