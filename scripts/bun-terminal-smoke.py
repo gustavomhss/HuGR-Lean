@@ -1,4 +1,5 @@
 """Compare real Bun reports in one foreground interactive Bash per activation."""
+import argparse
 import errno
 import fcntl
 import json
@@ -83,7 +84,8 @@ def fixture(path):
             'test("foreground descriptors",async()=>{const child=Bun.spawn([' + json.dumps(sys.executable) + ', "-c",'
             + json.dumps('import os; foreground = os.getpgrp(); tty = os.open("/dev/tty", os.O_RDWR); '
                          'assert all(os.tcgetpgrp(fd) == foreground for fd in (0, 1, 2, tty)); '
-                         'assert len({(s.st_dev, s.st_ino, s.st_rdev) for s in map(os.fstat, (0, 1, 2))}) == 1; '
+                         'original = os.stat(os.environ["LEAN_PROOF_TTY"]); '
+                         'assert all(os.path.samestat(os.fstat(fd), original) for fd in (0, 1, 2)); '
                          'print("All descriptors belong to the controlling terminal")') + '],'
             '{stdin:"inherit",stdout:"inherit",stderr:"inherit"});expect(await child.exited).toBe(0);},8000);\n',
         "tests/resize.test.ts": 'import {expect,test} from "bun:test";\n'
@@ -222,7 +224,21 @@ def capture(env, root, work, script):
     assert len(found) == len(frames), bytes(data)
     return found, identities
 
-def compare(before, after, native_root, active_root, cases):
+def compact_report(case, native):
+    if not native.endswith(b"\r\n"):
+        return native
+    if case == "install":
+        progress = "  🔒 Saving lockfile... \x1b[26D\x1b[0K\r\n".encode()
+        return b"".join(row + b"\r\n" for row in native.split(b"\r\n")[:-1]
+                        if row and row + b"\r\n" != progress)
+    if case == "build":
+        alignment = rb"(?m)^  (\x1b\[34m[^\r\n]+?\x1b\[0m) {2,}([0-9.]+ (?:bytes|KB|MB|GB))  "
+        return re.sub(alignment, rb"\1 \2 ", native.replace(b"\r\n\r\n", b"\r\n"))
+    return re.sub(rb"(?m)^(\x1b\[0m\x1b\[32m\xe2\x9c\x93\x1b\[0m)\x1b\[0m(?=\x1b\[1m)",
+                  rb"\1", native)
+
+
+def compare(before, after, native_root, active_root, cases, require_filter=False):
     assert set(before) | {"off"} == set(after)
     # Bun may omit sub-centisecond timings. Normalize only elapsed fields;
     # the fixed native capture tests check that projection preserves timing text.
@@ -237,6 +253,7 @@ def compare(before, after, native_root, active_root, cases):
             out = re.sub(rb"(?<=line )[0-9]+", b"<line>", out)
             out = re.sub(rb"(?<=LEAN_PTY_KILL>)[0-9]+", b"<bun-pid>", out)
         return TIME.sub(b"<time>", out)
+    reductions = {}
     for case, _, code in cases:
         first, first_status = before[case]
         actual, status = after[case]
@@ -246,16 +263,29 @@ def compare(before, after, native_root, active_root, cases):
         if case == "separate-pipes":
             assert len(obs) < len(ref), (case, first, actual)
             ref = ref.replace(b"(pass) ", b"+ ")
-        assert obs == ref, (case, actual, first)
         if case in {"install", "build", "test"}:
             assert b"\x1b[" in actual, (case, actual)
+            if require_filter:
+                expected = compact_report(case, ref)
+                assert len(expected) < len(ref), (case, "native report has no expected reduction", ref)
+                assert obs in {ref, expected}, (case, "terminal report changed beyond the expected formatting", obs, expected)
+                reductions[case] = len(ref) - len(obs)
+                continue
+        assert obs == ref, (case, actual, first)
     assert b"UNKNOWN-FIRSTDIRECT-SECOND\r\n\r\n" in after["terminal-order"][0]
     assert after["late-check"][0] == b"Foreground returned\r\ndelayed-output\r\n"
     assert after["off"][1] == 0
     assert canonical(after["off"][0], active_root, "off") == canonical(before["test"][0], native_root, "off")
+    return reductions
 
 def main():
-    lean, bun = map(pathlib.Path, sys.argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("lean", type=pathlib.Path)
+    parser.add_argument("bun", type=pathlib.Path)
+    parser.add_argument("--require-filter", action="store_true",
+                        help="Require smaller foreground reports for all three direct Bun commands")
+    options = parser.parse_args()
+    lean, bun = options.lean, options.bun
     assert lean.is_absolute() and bun.is_absolute()
     node = shutil.which("node")
     assert node
@@ -278,6 +308,7 @@ def main():
         fixture(active)
         def session(mode, directory):
             return ("cd " + shlex.quote(str(directory)) + '\nstty rows 37 cols 120\n'
+                    + 'export LEAN_PROOF_TTY="$(tty)"\n'
                     + 'lean_expected_tty="$(stty -g)"\n'
                     + "\n".join(frame(f"{mode}-{case}", cmd) for case, cmd, _ in CASES))
 
@@ -298,10 +329,14 @@ def main():
             bun_pid, shell_job = identities[mode]
             assert bun_pid == shell_job, (mode, "Bun did not own the shell-visible PID", bun_pid, shell_job)
             assert not (work[mode] / "escaped-artifact").exists(), mode
-        compare(results["native"], results["active"], native, active, CASES)
+        reductions = compare(results["native"], results["active"], native, active, CASES, options.require_filter)
         for file in ("bun.lock", "node_modules/local-a/index.ts", "dist/main.js", "dist/short.js"):
             assert (native / file).read_bytes() == (active / file).read_bytes(), file
         print("One activation in a single foreground PTY verified native artifacts, terminal descriptors, output order, one resize signal, shell-visible Bun PID, SIGKILL, other signals and reduction on separate pipes")
+        if options.require_filter:
+            missing = [case for case, reduction in reductions.items() if reduction == 0]
+            assert not missing, "No foreground terminal reduction: " + ", ".join(missing)
+            print("Foreground report bytes saved after normalizing timings:", reductions)
 
 if __name__ == "__main__":
     main()

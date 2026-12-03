@@ -6,7 +6,25 @@ the pure filter. Report activation routes separately from recognized output form
 Failures and unrecognized or incomplete results keep the original streams and exit
 status. Keep one package and the existing pure core.
 
-## Work in order
+## Integrated terminal coverage
+
+The [installed Ubuntu Bash verification](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47223902207)
+covers recognized verbose reference builds from `tsc` and `tsgo`, Vite build and
+Vitest run reports including the qualified React + TypeScript configuration, and
+ESLint warnings in one global activation.
+The supported Vite, Vitest and ESLint package scripts run through Bun, npm, pnpm
+and Yarn. See the [CLI manual](../src/cli/MANUAL.md#global-activation) for the
+admitted commands, configurations and shell prerequisites.
+
+Direct `bun install`, `bun build` and `bun test` currently compact only with
+separate stdout and stderr capture pipes. In a terminal, Bun retains its
+original descriptors, job group, shell-visible PID and exit status. Passing
+the terminal preservation smoke alone does not demonstrate terminal filtering.
+The [installed Bash smoke](../scripts/bun-terminal-smoke.py) accepts
+`--require-filter` to require a measured reduction for each direct command in
+the same activation, alongside the native behavior checks.
+
+## Expansion roadmap
 
 | Track | Producers and journeys | Next evidence |
 | --- | --- | --- |
