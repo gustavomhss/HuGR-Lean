@@ -12,6 +12,7 @@ import { globalPrograms, nativeBashExec } from "./global.js";
 import { replaceProcess } from "./launch.js";
 import { npmRunTerminalReport } from "./npm-run.js";
 import { pnpmRunTerminalReport } from "./pnpm-run.js";
+import { yarnRunTerminalReport } from "./yarn-run.js";
 import { inPackageScript } from "./package-script.js";
 import { admittedShellCommand, finishObserved, runObserved } from "./runner.js";
 
@@ -77,6 +78,7 @@ async function main(): Promise<void> {
     const invoked = [program, ...args];
     const report = program === "npm" ? npmRunTerminalReport(args, real)
       : program === "pnpm" ? pnpmRunTerminalReport(args, real)
+      : program === "yarn" ? yarnRunTerminalReport(args, real)
       : !bun ? terminalCompilerReport(invoked)
       : args[0] === "run" && !process.env.HUGR_LEAN_BUN_ACTIVE ? bunRunTerminalReport(args) : undefined;
     if (report) {

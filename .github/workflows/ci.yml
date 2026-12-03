@@ -158,6 +158,19 @@ jobs:
             test "$("$pnpm_bin" --version)" = "$version"
             python3 scripts/pnpm-run-terminal-smoke.py "$INSTALLED_LEAN" "$pnpm_bin" "$RUNNER_TEMP/lean-bun-1.3.14/node_modules/@oven/bun-linux-x64/bin/bun" "$compiler_root/native/node_modules/.bin"
           done
+          yarn_root=$(mktemp -d "${RUNNER_TEMP}/lean-yarn.XXXXXX")
+          npm install --prefix "$yarn_root/classic" --ignore-scripts --no-audit --no-fund --save-exact yarn@1.22.22
+          npm install --prefix "$yarn_root/modern" --ignore-scripts --no-audit --no-fund --save-exact @yarnpkg/cli-dist@4.19.0
+          npm install --prefix "$yarn_root/corepack" --ignore-scripts --no-audit --no-fund --save-exact corepack@0.33.0
+          yarn_bun="$RUNNER_TEMP/lean-bun-1.3.14/node_modules/@oven/bun-linux-x64/bin/bun"
+          native_compilers="$compiler_root/native/node_modules/.bin"
+          python3 scripts/yarn-run-terminal-smoke.py "$INSTALLED_LEAN" "$yarn_root/classic/node_modules/.bin/yarn" "$yarn_bun" "$native_compilers" 1.22.22 classic
+          python3 scripts/yarn-run-terminal-smoke.py "$INSTALLED_LEAN" "$yarn_root/modern/node_modules/.bin/yarn" "$yarn_bun" "$native_compilers" 4.19.0 node-modules
+          export COREPACK_HOME="$yarn_root/corepack-cache"
+          "$yarn_root/corepack/node_modules/.bin/corepack" install --global yarn@1.22.22 yarn@4.19.0
+          corepack_yarn="$yarn_root/corepack/node_modules/corepack/dist/yarn.js"
+          python3 scripts/yarn-run-terminal-smoke.py "$INSTALLED_LEAN" "$corepack_yarn" "$yarn_bun" "$native_compilers" 1.22.22 classic
+          python3 scripts/yarn-run-terminal-smoke.py "$INSTALLED_LEAN" "$corepack_yarn" "$yarn_bun" "$native_compilers" 4.19.0 pnp
       - name: Upload actual candidate package and complete license provenance
         if: matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@v4

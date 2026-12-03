@@ -135,6 +135,18 @@ at runtime, including Corepack, keep native output. The [installed pnpm smoke](.
 package resolution, reports, generated artifacts and failures on pnpm 10, 11
 and 12. On upgrade, run `hugr-lean on` to stage the pnpm entry point.
 
+`yarn run <script>` covers the same literal commands in Yarn Classic and Yarn 4
+from the directory containing the script, including a workspace root or member.
+Yarn resolves dependency binaries and runs its own scripts. Lean keeps the
+Classic banner and success footer and filters recognized reports only on
+success. Yarn 4 emits the child report directly. Explicit workspace selection,
+cross-workspace script lookup, extra arguments, lifecycle hooks and unrecognized
+configuration keep native output. This includes custom launchers, `yarnPath`
+and plugin configuration. The [Yarn terminal smoke](../../scripts/yarn-run-terminal-smoke.py)
+covers direct Yarn 1.22.22 and 4.19.0, Corepack 0.33 with those versions, and both
+Yarn 4 linkers. For Yarn 4 through Corepack, the project must pin Yarn in
+`packageManager`. After an upgrade, run `hugr-lean on` to stage the Yarn entry.
+
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.
 To remove the persistent PATH change, remove the marked block from the startup files and
