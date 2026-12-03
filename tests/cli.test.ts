@@ -151,8 +151,9 @@ test("a PATH shell and nested launcher preserve the original SHELL selector", la
 test("PATH aliases still run the native shell when launch metadata is missing or Node cannot load the collector", launchHost, async (t) => {
   const { run } = await sandbox(t, { LC_ALL: "C", SHELL: "/bin/sh", PATH: "/usr/bin:/bin" });
   exact(await run(["launch", "--", "sh", "-c", `printf '%s' "$0"`]), "sh");
-  exact(await run(["launch", "--", "/bin/sh", "-c", `env -i PATH="$PATH" bash -c 'printf native-shell'`]), "native-shell");
-  exact(await run(["launch", "--", "/bin/sh", "-c", `NODE_CHANNEL_FD=bad sh -c 'printf native-shell'`]), "native-shell");
+  const scrub = `first=\${PATH%%:*}; rest=\${PATH#*:}; exec env -i PATH="$first//:$rest" bash -c 'printf native-shell'`;
+  exact(await run(["launch", "--", "/bin/sh", "-c", scrub]), "native-shell");
+  exact(await run(["launch", "--", "/bin/sh", "-c", `NODE_CHANNEL_FD=bad exec sh -c 'printf native-shell'`]), "native-shell");
 });
 
 test("compiled version and doctor report package facts from an isolated cwd", async (t) => {

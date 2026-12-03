@@ -19,14 +19,17 @@ export async function stageLaunchShims(): Promise<void> {
     await mkdir(directory, { recursive: true });
     const native = name === "shell" ? 'exec /bin/sh "$@"' : `
 root=\${0%/*}
+while [ "\${root%/}" != "$root" ]; do root=\${root%/}; done
 root=\${root%/*}
 remaining=\${PATH-/usr/bin:/bin}
 kept=
 separator=
 while :; do
   directory=\${remaining%%:*}
-  case "$directory" in
-    "$root/bash"|"$root/bash/"|"$root/sh"|"$root/sh/") ;;
+  key=$directory
+  while [ "\${key%/}" != "$key" ]; do key=\${key%/}; done
+  case "$key" in
+    "$root/bash"|"$root/sh") ;;
     *) kept="$kept$separator$directory"; separator=: ;;
   esac
   [ "$remaining" = "$directory" ] && break
@@ -87,7 +90,7 @@ export function launch(args: readonly string[]): never {
   }
 
   const shellShim = fileURLToPath(new URL("shell", shimDirectory("shell")));
-  const paths = aliases.map((name) => ({ name, directory: fileURLToPath(shimDirectory(name)) }));
+  const paths = aliases.map((name) => ({ name, directory: resolve(fileURLToPath(shimDirectory(name))) }));
   const oldPaths = (process.env.PATH ?? "/usr/bin:/bin").split(delimiter);
   const managed = new Set(paths.map(({ directory }) => resolve(directory)));
   const basePaths = oldPaths.filter((directory) => !managed.has(resolve(directory)));
