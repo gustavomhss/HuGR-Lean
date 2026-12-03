@@ -115,7 +115,8 @@ def script_cases(root, work, mode):
     for key, cmd in PASSTHROUGH:
         body.append(terminal.frame(f"{mode}-{key}", cmd))
     body.append(terminal.frame(f"{mode}-prefix-env",
-        "npm_config_prefix=" + shlex.quote(str(foreign)) + " npm run typecheck"))
+        "npm_config_prefix=" + shlex.quote(str(foreign)) + " npm run build"))
+    body.append(terminal.frame(f"{mode}-prefix-cli", "npm --prefix " + shlex.quote(str(foreign)) + " run typecheck"))
     body.append(terminal.frame(f"{mode}-configured-shell",
         "printf '%s\\n' " + shlex.quote("script-shell=" + str(shell)) + " > .npmrc\n"
         "npm run build\nresult=$?\nrm .npmrc\n(exit \"$result\")"))
@@ -185,7 +186,8 @@ def main():
         body += [f'test "$({lean_command} off)" = off || exit 95', "cd " + shlex.quote(str(root / "active")),
                  terminal.frame("off", "npm run build")]
         observed = terminal.capture(shell, env, "\n".join(body))
-        negatives = [key for key, _ in PASSTHROUGH] + ["prefix-env", "configured-shell", "interpolated-config", "ancestor-config", "fallback"]
+        negatives = [key for key, _ in PASSTHROUGH] + ["prefix-env", "prefix-cli", "configured-shell",
+                                                     "interpolated-config", "ancestor-config", "fallback"]
         assert len(observed) == 2 * (len(SUCCESS) + len(negatives) + 2) + 1, observed.keys()
         assert observed["native-replay"] == (native_replay, 0)
         assert observed["active-replay"] == (compact_replay, 0)

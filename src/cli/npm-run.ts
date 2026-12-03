@@ -1,5 +1,7 @@
+import { realpathSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, isAbsolute, join } from "node:path";
+import { delimiter, dirname, isAbsolute, join } from "node:path";
+import { resolveProgram } from "./launch.js";
 import { framedRunReport, localRunScript, readLocalText } from "./package-script.js";
 import type { TerminalReport } from "./foreground-terminal.js";
 
@@ -7,9 +9,14 @@ const redirects = new Set(["prefix", "workspace", "workspaces", "script-shell", 
   "userconfig", "globalconfig", "extension-file", "node-options"]);
 const progress = /^(?:[|/\\-]?\x1b\[1G\x1b\[0K)+/u;
 
-function configCanRedirect(): boolean {
-  if (process.env.PREFIX) return true;
-  const files = new Set([join(homedir(), ".npmrc"), join(dirname(dirname(process.execPath)), "etc", "npmrc")]);
+function configCanRedirect(executable: string): boolean {
+  if (process.env.PREFIX || process.env.DESTDIR) return true;
+  const files = new Set([join(homedir(), ".npmrc")]);
+  try {
+    const node = resolveProgram("node", (process.env.PATH ?? "/usr/bin:/bin").split(delimiter)) ?? process.execPath;
+    files.add(join(dirname(dirname(realpathSync(node))), "etc", "npmrc"));
+    files.add(join(dirname(dirname(realpathSync(executable))), "npmrc"));
+  } catch { return true; }
   // A workspace can load the project config from its enclosing package root.
   for (let dir = process.cwd(); ; dir = dirname(dir)) {
     files.add(join(dir, ".npmrc"));
@@ -28,8 +35,13 @@ function configCanRedirect(): boolean {
       const config = readLocalText(file);
       if (config === undefined) return true;
       if (config.split(/\r?\n/u).some(line => {
-        const key = line.split("=", 1)[0]!.trim().replace(/\[\]$/u, "").replace(/^["']|["']$/gu, "").toLowerCase();
-        return key.includes("${") || redirects.has(key);
+        const text = line.trim();
+        if (!text || /^[#;]/u.test(text)) return false;
+        const rawKey = text.split("=", 1)[0]!.trim();
+        // npm's INI parser can interpret quoted keys before expanding them.
+        if (rawKey.includes("${") || /[\\#;]/u.test(rawKey)) return true;
+        const key = rawKey.replace(/\[\]$/u, "").replace(/^["']|["']$/gu, "").toLowerCase();
+        return redirects.has(key);
       })) return true;
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") return true;
@@ -53,9 +65,9 @@ function reportWithProgress(report: TerminalReport): TerminalReport {
   };
 }
 
-export function npmRunTerminalReport(args: readonly string[]): TerminalReport | undefined {
+export function npmRunTerminalReport(args: readonly string[], executable: string): TerminalReport | undefined {
   const script = localRunScript(args);
-  if (!script || configCanRedirect()) return;
+  if (!script || configCanRedirect(executable)) return;
   const { name, packageName, version, command, report } = script;
   if ((packageName !== undefined && typeof packageName !== "string") ||
       (version !== undefined && typeof version !== "string")) return;

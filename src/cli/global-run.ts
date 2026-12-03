@@ -76,7 +76,7 @@ async function main(): Promise<void> {
   if (active && !inPackageScript(process.env) && [0, 1, 2].every(isatty)) {
     const invoked = [program, ...args];
     const operation = bun && matchBunSession(invoked);
-    const report = program === "npm" ? npmRunTerminalReport(args)
+    const report = program === "npm" ? npmRunTerminalReport(args, real)
       : !bun ? terminalCompilerReport(invoked) : process.env.HUGR_LEAN_BUN_ACTIVE ? undefined
       : operation ? bunTerminalReport(invoked.join(" "), operation) : bunRunTerminalReport(args);
     if (report) {
