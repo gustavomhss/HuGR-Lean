@@ -45,7 +45,7 @@ def fixture(path):
     (path / "broken.txt").write_text('export const n: number = "café";\n', encoding="utf-8")
 
 
-def capture(shell, env, body):
+def capture(shell, env, body, observe=None):
     pid, fd = pty.fork()
     if pid == 0:
         os.closerange(3, os.sysconf("SC_OPEN_MAX"))
@@ -67,6 +67,8 @@ def capture(shell, env, body):
             if not chunk:
                 break
             data.extend(chunk)
+            if observe:
+                observe(data)
             quiet = time.monotonic() + 45
         else:
             os.kill(pid, signal.SIGKILL)

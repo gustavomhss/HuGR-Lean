@@ -12,6 +12,8 @@ export type TerminalReport = {
   reduce(output: string): string | undefined;
   holdCompleteLines?: boolean;
   holdPartialLine?(line: string): boolean;
+  forwardLine?(line: string): boolean;
+  forwardTail?(partial: string): boolean;
   env?: NodeJS.ProcessEnv | undefined;
 };
 const broker = "/usr/bin/ruby";
@@ -37,6 +39,7 @@ function relayOutput(report: TerminalReport) {
   const chunks: Buffer[] = [];
   const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
   let tail = "", size = 0, passthrough = false, timer: NodeJS.Timeout | undefined;
+  let forwarding = !!report.forwardLine, forwarded = 0, publishedTail = 0;
   let writes = Promise.resolve();
   function write(value: Buffer | string) {
     writes = writes.then(() => new Promise<void>(resolve => {
@@ -44,11 +47,20 @@ function relayOutput(report: TerminalReport) {
     }));
     return writes;
   }
+  function forward(value: string) {
+    const bytes = Buffer.from(value);
+    forwarded += bytes.length;
+    write(bytes);
+  }
   function flush() {
     if (passthrough) return writes;
     clearTimeout(timer);
     passthrough = true;
-    for (const chunk of chunks) write(chunk);
+    let skip = forwarded;
+    for (const chunk of chunks) {
+      if (skip < chunk.length) write(chunk.subarray(skip));
+      skip = Math.max(0, skip - chunk.length);
+    }
     chunks.length = 0;
     return writes;
   }
@@ -64,18 +76,38 @@ function relayOutput(report: TerminalReport) {
       try {
         const rows = (tail + decoder.decode(chunk, { stream: true })).split("\n");
         tail = rows.pop()!;
-        if (tail.length > 4096 || rows.some(row => !report.knownLine(row.replace(/\r$/u, "")))) {
+        const logical = (row: string) => row.replace(/\r$/u, "");
+        if (tail.length > 4096 || rows.some(row => !report.knownLine(logical(row)))) {
           await flush();
           return;
+        }
+        let skip = publishedTail;
+        if (rows.length) publishedTail = 0;
+        for (const row of rows) {
+          if (!forwarding || !report.forwardLine?.(logical(row))) {
+            forwarding = false;
+            break;
+          }
+          forward(row.slice(skip) + "\n");
+          skip = 0;
+        }
+        if (forwarding && tail.length > publishedTail && report.forwardTail?.(tail)) {
+          // Keep the full partial row for shape checks after the next read.
+          forward(tail.slice(publishedTail));
+          publishedTail = tail.length;
         }
       } catch {
         await flush();
         return;
       }
-      clearTimeout(timer);
-      if ((tail && !report.holdPartialLine?.(tail)) || !report.holdCompleteLines) {
-        timer = setTimeout(flush, 500);
-        timer.unref();
+      const editing = !!report.forwardLine && !forwarding;
+      if (!editing || !timer) {
+        clearTimeout(timer);
+        timer = undefined;
+        if (editing || (tail.length > publishedTail && !report.holdPartialLine?.(tail)) || !report.holdCompleteLines) {
+          timer = setTimeout(flush, 500);
+          timer.unref();
+        }
       }
     },
     async finish(result: Exit, complete: boolean) {
@@ -83,8 +115,17 @@ function relayOutput(report: TerminalReport) {
       if (!passthrough && result.code === 0 && complete) {
         let filtered: string | undefined;
         try {
-          const original = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.concat(chunks, size));
-          filtered = report.reduce(original);
+          const original = Buffer.concat(chunks, size);
+          filtered = report.reduce(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original));
+          if (filtered !== undefined && forwarded) {
+            const bytes = Buffer.from(filtered);
+            if (bytes.subarray(0, forwarded).equals(original.subarray(0, forwarded))) {
+              chunks.length = 0;
+              await write(bytes.subarray(forwarded));
+              return;
+            }
+            filtered = undefined;
+          }
         } catch {
           // An invalid report goes to the same terminal in its original encoding.
         }

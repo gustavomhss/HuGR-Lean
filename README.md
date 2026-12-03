@@ -246,6 +246,9 @@ It also recognizes native verbose reference builds from `tsc` and `tsgo` in a
 foreground terminal, including the compilers' default colored presentation.
 The same foreground path covers `bun run <script>`, `npm run <script>`, `pnpm run <script>`, and `yarn run <script>`
 when the current package declares one supported compiler, Bun build or Bun test command as the script body.
+Direct `vite build` and `vitest run` in the same foreground terminal can also
+compact alignment while keeping the build artifacts report, test evidence and
+live progress visible.
 See the [CLI manual](src/cli/MANUAL.md#global-activation) for exact forms and passthrough.
 
 ### Explicit process launch
