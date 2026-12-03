@@ -11,6 +11,7 @@ export type TerminalReport = {
   knownLine(line: string): boolean;
   reduce(output: string): string | undefined;
   holdCompleteLines?: boolean;
+  holdPartialLine?(line: string): boolean;
   env?: NodeJS.ProcessEnv | undefined;
 };
 const broker = "/usr/bin/ruby";
@@ -72,7 +73,7 @@ function relayOutput(report: TerminalReport) {
         return;
       }
       clearTimeout(timer);
-      if (tail || !report.holdCompleteLines) {
+      if ((tail && !report.holdPartialLine?.(tail)) || !report.holdCompleteLines) {
         timer = setTimeout(flush, 500);
         timer.unref();
       }

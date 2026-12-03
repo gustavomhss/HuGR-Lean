@@ -1,5 +1,5 @@
 import { homedir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, isAbsolute, join } from "node:path";
 import { framedRunReport, localRunScript, readLocalText } from "./package-script.js";
 import type { TerminalReport } from "./foreground-terminal.js";
 
@@ -8,11 +8,18 @@ const redirects = new Set(["prefix", "workspace", "workspaces", "script-shell", 
 const progress = /^(?:[|/\\-]?\x1b\[1G\x1b\[0K)+/u;
 
 function configCanRedirect(): boolean {
-  const files = new Set([".npmrc", join(homedir(), ".npmrc"), join(dirname(dirname(process.execPath)), "etc", "npmrc")]);
+  if (process.env.PREFIX) return true;
+  const files = new Set([join(homedir(), ".npmrc"), join(dirname(dirname(process.execPath)), "etc", "npmrc")]);
+  // A workspace can load the project config from its enclosing package root.
+  for (let dir = process.cwd(); ; dir = dirname(dir)) {
+    files.add(join(dir, ".npmrc"));
+    if (dir === dirname(dir)) break;
+  }
   for (const [variable, value] of Object.entries(process.env)) {
     if (!variable.toLowerCase().startsWith("npm_config_") || value === undefined) continue;
     const key = variable.slice("npm_config_".length).toLowerCase().replaceAll("_", "-");
     if (key === "userconfig" || key === "globalconfig") {
+      if (!isAbsolute(value) || value.includes("${")) return true;
       if (value !== "/dev/null") files.add(value);
     } else if (redirects.has(key)) return true;
   }
@@ -22,7 +29,7 @@ function configCanRedirect(): boolean {
       if (config === undefined) return true;
       if (config.split(/\r?\n/u).some(line => {
         const key = line.split("=", 1)[0]!.trim().replace(/\[\]$/u, "").replace(/^["']|["']$/gu, "").toLowerCase();
-        return redirects.has(key);
+        return key.includes("${") || redirects.has(key);
       })) return true;
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") return true;
@@ -64,5 +71,11 @@ export function npmRunTerminalReport(args: readonly string[]): TerminalReport | 
     },
   };
   const framed = reportWithProgress(framedRunReport(child, [[""], ["> " + id + name], ["> " + command.trim()], [""]]));
-  return { ...framed, knownLine: line => framed.knownLine(line.replace(progress, "")) };
+  return {
+    ...framed,
+    knownLine: line => framed.knownLine(line.replace(progress, "")),
+    // A complete cursor-clear frame has no newline. Treat it like a known
+    // banner line while npm starts the script, without buffering user prompts.
+    holdPartialLine: line => progress.exec(line)?.[0] === line,
+  };
 }

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -40,6 +40,8 @@ test("npm run binds both banner lines and preserves progress only at report boun
   assert.equal(report.reduce(full), pre + prefix + erase + build.expected + post);
   assert.equal(report.knownLine(pre), true);
   assert.equal(report.knownLine(`> @scope/demo@1.2.3 build:local`), true);
+  assert.equal(report.holdPartialLine?.(pre), true);
+  assert.equal(report.holdPartialLine?.(pre + "Question> "), false);
 
   for (const output of [
     build.output,
@@ -57,7 +59,7 @@ test("npm run binds both banner lines and preserves progress only at report boun
     ["--workspace", "other", "run", "build:local"], ["run", "start"], ["run", "env"]]) {
     assert.equal(npmRunTerminalReport(args), undefined);
   }
-  for (const option of ["NPM_CONFIG_PREFIX", "npm_config_workspace", "npm_config_script_shell"]) {
+  for (const option of ["PREFIX", "NPM_CONFIG_PREFIX", "npm_config_workspace", "npm_config_script_shell", "NPM_CONFIG_GLOBALCONFIG"]) {
     const old = process.env[option];
     try {
       process.env[option] = "different";
@@ -67,9 +69,9 @@ test("npm run binds both banner lines and preserves progress only at report boun
       else process.env[option] = old;
     }
   }
-  writeFileSync(".npmrc", "registry=https://example.org\n");
+  writeFileSync(".npmrc", "registry=${SAFE_REGISTRY}\n");
   assert.ok(npmRunTerminalReport(paths));
-  for (const line of ["prefix = ../foreign", "workspace[]=sibling", '"script-shell" = /bin/zsh']) {
+  for (const line of ["prefix = ../foreign", "workspace[]=sibling", '"script-shell" = /bin/zsh', "${OPTION}=/bin/zsh"]) {
     writeFileSync(".npmrc", line + "\n");
     assert.equal(npmRunTerminalReport(paths), undefined);
   }
@@ -82,4 +84,9 @@ test("npm run binds both banner lines and preserves progress only at report boun
     writeFileSync("package.json", JSON.stringify({ scripts: value }));
     assert.equal(npmRunTerminalReport(paths), undefined);
   }
+  mkdirSync("workspace");
+  writeFileSync("workspace/package.json", JSON.stringify({ scripts }));
+  writeFileSync(".npmrc", "script-shell=/bin/zsh\n");
+  process.chdir("workspace");
+  assert.equal(npmRunTerminalReport(paths), undefined);
 });

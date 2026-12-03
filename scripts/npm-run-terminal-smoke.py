@@ -44,6 +44,7 @@ PASSTHROUGH = [
 ]
 SPINNER = re.compile(rb"(?:[|/\\-]?\x1b\[1G\x1b\[0K)+")
 PACKAGE_ID = "@scope/npm-proof@1.2.3"
+CAPTURES = pathlib.Path(__file__).resolve().parents[1] / "fixtures/bun-terminal/captures.json"
 
 
 def write(path, value):
@@ -81,6 +82,29 @@ def check_success(key, command, script, native, active):
     bun_test.assert_reduced_report(key, body[len(header):], result[len(header):])
 
 
+def replay_fixture(work):
+    work.mkdir()
+    capture = next(case for case in json.loads(CAPTURES.read_text(encoding="utf-8")) if case["name"] == "build")
+    command = capture["command"]
+    manifest = {"name": "@scope/npm-proof", "version": "1.2.3", "scripts": {"build": command}}
+    write(work / "package.json", json.dumps(manifest))
+    fake = work / "npm"
+    write(fake, '#!/bin/sh\n[ -t 0 ] && [ -t 1 ] && [ -t 2 ] || exit 99\n'
+          'if [ -n "$REPLAY_FILE" ]; then exec cat "$REPLAY_FILE"; fi\n'
+          'cat header.out; sleep 1; exec cat report.out\n')
+    fake.chmod(0o700)
+    clear = "\x1b[1G\x1b[0K"
+    header = f"{clear}|{clear}\n> {PACKAGE_ID} build\n> {command}\n\n{clear}"
+    native = header + capture["output"].replace("\r\n", "\n") + "\\" + clear
+    expected = header + capture["expected"].replace("\r\n", "\n") + "\\" + clear
+    write(work / "header.out", header)
+    write(work / "report.out", native[len(header):])
+    interleaved = native.replace("\n  ", "\n" + clear + "  ", 1)
+    assert interleaved != native
+    write(work / "interleaved.out", interleaved)
+    return tuple(value.replace("\n", "\r\n").encode() for value in (native, expected, interleaved))
+
+
 def script_cases(root, work, mode):
     foreign = root / f"{mode}-foreign"
     fallback = root / f"{mode}-fallback"
@@ -95,6 +119,12 @@ def script_cases(root, work, mode):
     body.append(terminal.frame(f"{mode}-configured-shell",
         "printf '%s\\n' " + shlex.quote("script-shell=" + str(shell)) + " > .npmrc\n"
         "npm run build\nresult=$?\nrm .npmrc\n(exit \"$result\")"))
+    body.append(terminal.frame(f"{mode}-interpolated-config",
+        "printf '%s\\n' " + shlex.quote("${OPTION}=" + str(shell)) + " > .npmrc\n"
+        "OPTION=script-shell npm run build\nresult=$?\nrm .npmrc\n(exit \"$result\")"))
+    body.append(terminal.frame(f"{mode}-ancestor-config",
+        "printf '%s\\n' " + shlex.quote("script-shell=" + str(shell)) + " > .npmrc\n"
+        "(cd packages/child && npm run build)\nresult=$?\nrm .npmrc\n(exit \"$result\")"))
     body.append("cd " + shlex.quote(str(fallback)) + " || exit 94")
     body.append(terminal.frame(f"{mode}-fallback", "npm run compiler"))
     return body
@@ -120,7 +150,9 @@ def main():
             if key.lower().startswith("npm_") or key in ("BASH_ENV", "ENV", "NO_COLOR", "FORCE_COLOR", "GITHUB_ACTIONS",
                                                          "NODE_OPTIONS", "BUN_OPTIONS", "HUGR_LEAN_BUN_ACTIVE"):
                 env.pop(key, None)
-        env.update(NPM_CONFIG_USERCONFIG="/dev/null", NPM_CONFIG_GLOBALCONFIG="/dev/null", NPM_CONFIG_UPDATE_NOTIFIER="false")
+        global_config = root / "global.npmrc"
+        write(global_config, "")
+        env.update(NPM_CONFIG_USERCONFIG="/dev/null", NPM_CONFIG_GLOBALCONFIG=str(global_config), NPM_CONFIG_UPDATE_NOTIFIER="false")
         write(home / ".profile", "export PATH=" + shlex.quote(original_path) + "\n")
         assert subprocess.check_output([lean, "on"], env=env) == b"on\n"
         assert subprocess.check_output([lean, "off"], env=env) == b"off\n"
@@ -128,6 +160,10 @@ def main():
         assert npm_version in ("10.9.2", "11.21.3"), npm_version
         lean_command = shlex.quote(str(lean))
         body = [f'test "$(command -v npm)" = {shlex.quote(str(managed / "npm"))} || exit 91']
+        replay = root / "replay"
+        native_replay, compact_replay, interleaved_replay = replay_fixture(replay)
+        replay_path = shlex.quote(f"{managed}:{replay}:{original_path}")
+        native_path = shlex.quote(f"{managed}:{original_path}")
         for mode in ("native", "active"):
             work = root / mode
             fixture(work, native_bin)
@@ -141,12 +177,19 @@ def main():
             shell_hook.chmod(0o700)
             if mode == "active":
                 body.append(f'test "$({lean_command} on)" = on || exit 92')
+            body.extend([f"export PATH={replay_path}", f"cd {shlex.quote(str(replay))} || exit 96",
+                         terminal.frame(f"{mode}-replay", "npm run build"),
+                         terminal.frame(f"{mode}-interleaved", "REPLAY_FILE=interleaved.out npm run build"),
+                         f"export PATH={native_path}"])
             body.extend(script_cases(root, work, mode))
         body += [f'test "$({lean_command} off)" = off || exit 95', "cd " + shlex.quote(str(root / "active")),
                  terminal.frame("off", "npm run build")]
         observed = terminal.capture(shell, env, "\n".join(body))
-        negatives = [key for key, _ in PASSTHROUGH] + ["prefix-env", "configured-shell", "fallback"]
-        assert len(observed) == 2 * (len(SUCCESS) + len(negatives)) + 1, observed.keys()
+        negatives = [key for key, _ in PASSTHROUGH] + ["prefix-env", "configured-shell", "interpolated-config", "ancestor-config", "fallback"]
+        assert len(observed) == 2 * (len(SUCCESS) + len(negatives) + 2) + 1, observed.keys()
+        assert observed["native-replay"] == (native_replay, 0)
+        assert observed["active-replay"] == (compact_replay, 0)
+        assert observed["native-interleaved"] == observed["active-interleaved"] == (interleaved_replay, 0)
         for key, command, script in SUCCESS:
             native, code = observed["native-" + key]
             active, active_code = observed["active-" + key]
@@ -179,7 +222,8 @@ def main():
                 assert active == native, relative
         assert (root / "active/tsc.runs").read_bytes() == b"invoked\n" * 3
         assert (root / "active/tsgo.runs").read_bytes() == b"invoked\n"
-        assert (root / "active/custom-shell.runs").read_bytes() == b"custom shell\n"
+        assert (root / "active/custom-shell.runs").read_bytes() == b"custom shell\n" * 2
+        assert (root / "active/packages/child/custom-shell.runs").read_bytes() == b"custom shell\n"
         assert not (root / "active/ran-blocked").exists()
         assert b"900" in (root / "active-foreign/lib/dist/index.js").read_bytes()
         off, off_code = observed["off"]
