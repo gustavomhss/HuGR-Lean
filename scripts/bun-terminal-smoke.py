@@ -242,7 +242,7 @@ def compare(before, after, native_root, active_root, cases, require_filter=False
     assert set(before) | {"off"} == set(after)
     # Bun may omit sub-centisecond timings. Normalize only elapsed fields;
     # the fixed native capture tests check that projection preserves timing text.
-    timing = rb" (?:\x1b\[0m\x1b\[2m)?\[(?:\x1b\[1m)?[0-9.]+ms(?:\x1b\[0m\x1b\[2m)?\](?:\x1b\[0m){0,2}"
+    timing = rb" (?:\x1b\[0m\x1b\[2m)?\[(?:\x1b\[1m)?[0-9.]+(?:ms|s)(?:\x1b\[0m\x1b\[2m)?\](?:\x1b\[0m){0,2}"
     def canonical(out, root, case):
         out = out.replace(os.fsencode(root), b"<workspace>")
         if case in {"test", "separate-pipes", "log", "terminal-order", "test-fail", "input", "typeahead", "modes", "foreground", "resize", "user-signal", "suspend", "reopen", "late", "off"}:
