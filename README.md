@@ -242,6 +242,8 @@ with explicit filenames, no headings, and no color, for example
 `rg -n --no-heading --with-filename --color=never needle sample.txt`.
 The same activation recognizes supported Bun install, build and test output from
 native commands in an interactive foreground terminal or with separate capture pipes.
+It also recognizes native verbose reference builds from `tsc` and `tsgo` in a
+foreground terminal, including the compilers' default colored presentation.
 See the [CLI manual](src/cli/MANUAL.md#global-activation) for exact forms and passthrough.
 
 ### Explicit process launch

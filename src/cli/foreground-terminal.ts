@@ -4,11 +4,15 @@ import { constants as osConstants } from "node:os";
 import { createInterface } from "node:readline";
 import type { Duplex } from "node:stream";
 import { isatty } from "node:tty";
-import { outputTerminalProgram } from "./bun-terminal-child.js";
-import { filterBunTerminal, knownBunTerminalLine } from "../profiles/bun-terminal.js";
-import type { BunSessionCommand } from "../profiles/bun-session.js";
+import { outputTerminalProgram } from "./foreground-terminal-child.js";
 
 type Exit = { code: number | null; signal: NodeJS.Signals | null };
+type TerminalReport = {
+  knownLine(line: string): boolean;
+  reduce(output: string): string | undefined;
+  holdCompleteLines?: boolean;
+  env?: NodeJS.ProcessEnv | undefined;
+};
 const broker = "/usr/bin/ruby";
 const limit = 4 * 1024 * 1024;
 const forwarded = ["SIGHUP", "SIGINT", "SIGQUIT", "SIGTERM"] as const;
@@ -28,7 +32,7 @@ function foreground(): boolean {
   }
 }
 
-function relayOutput(operation: BunSessionCommand) {
+function relayOutput(report: TerminalReport) {
   const chunks: Buffer[] = [];
   const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
   let tail = "", size = 0, passthrough = false, timer: NodeJS.Timeout | undefined;
@@ -59,7 +63,7 @@ function relayOutput(operation: BunSessionCommand) {
       try {
         const rows = (tail + decoder.decode(chunk, { stream: true })).split("\n");
         tail = rows.pop()!;
-        if (tail.length > 4096 || rows.some(row => !knownBunTerminalLine(operation, row.replace(/\r$/u, "")))) {
+        if (tail.length > 4096 || rows.some(row => !report.knownLine(row.replace(/\r$/u, "")))) {
           await flush();
           return;
         }
@@ -68,16 +72,18 @@ function relayOutput(operation: BunSessionCommand) {
         return;
       }
       clearTimeout(timer);
-      timer = setTimeout(flush, 500);
-      timer.unref();
+      if (tail || !report.holdCompleteLines) {
+        timer = setTimeout(flush, 500);
+        timer.unref();
+      }
     },
-    async finish(command: string, result: Exit, complete: boolean) {
+    async finish(result: Exit, complete: boolean) {
       clearTimeout(timer);
       if (!passthrough && result.code === 0 && complete) {
         let filtered: string | undefined;
         try {
           const original = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.concat(chunks, size));
-          filtered = filterBunTerminal(command, original, result.code, true);
+          filtered = report.reduce(original);
         } catch {
           // An invalid report goes to the same terminal in its original encoding.
         }
@@ -89,17 +95,16 @@ function relayOutput(operation: BunSessionCommand) {
   };
 }
 
-export async function runBunTerminal(executable: string, args: string[], command: string,
-  operation: BunSessionCommand): Promise<Exit | undefined> {
+export async function runForegroundTerminal(executable: string, args: string[], report: TerminalReport): Promise<Exit | undefined> {
   if (!foreground()) return;
   const { rows, columns } = process.stdout;
   if (!rows || !columns) return;
-  const terminal = relayOutput(operation);
+  const terminal = relayOutput(report);
   let child: ReturnType<typeof spawn>;
   try {
     child = spawn(broker, ["--disable=gems", "-e", outputTerminalProgram, "--",
       String(rows), String(columns), executable, present(process.env.RUBYOPT), present(process.env.RUBYLIB), ...args], {
-      env: { ...process.env, RUBYOPT: undefined, RUBYLIB: undefined },
+      env: { ...process.env, ...report.env, RUBYOPT: undefined, RUBYLIB: undefined },
       stdio: ["inherit", "pipe", "ignore", "pipe", 1],
     });
   } catch {
@@ -154,14 +159,14 @@ export async function runBunTerminal(executable: string, args: string[], command
     } catch { drained = false; }
     const outcome = await Promise.race([closed, lateOutput]);
     if (!outcome && result) {
-      await terminal.finish(command, result, false);
+      await terminal.finish(result, false);
       if (!control.destroyed) await new Promise<void>(resolve => control.write("handoff\n", () => resolve()));
       child.unref();
       return result;
     }
     if (!began && !pending) return;
     const exit = result ?? { code: !pending ? outcome?.code || 125 : null, signal: pending ?? outcome?.signal ?? null };
-    await terminal.finish(command, exit, drained && result?.code === 0 && outcome?.code === 0 && !pending);
+    await terminal.finish(exit, drained && result?.code === 0 && outcome?.code === 0 && !pending);
     return exit;
   } finally {
     clearTimeout(startDeadline);

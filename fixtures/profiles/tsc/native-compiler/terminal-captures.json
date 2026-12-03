@@ -1,0 +1,20 @@
+[
+  {
+    "name": "classic cold",
+    "command": "tsc -b --verbose",
+    "output": "[\u001b[90m12:54:21 PM\u001b[0m] Projects in this build: \r\n    * lib/tsconfig.json\r\n    * app/tsconfig.json\r\n    * tsconfig.json\n\n[\u001b[90m12:54:21 PM\u001b[0m] Project 'lib/tsconfig.json' is out of date because output file 'lib/dist/tsconfig.tsbuildinfo' does not exist\n\n[\u001b[90m12:54:21 PM\u001b[0m] Building project '/workspace/lib/tsconfig.json'...\n\n[\u001b[90m12:54:24 PM\u001b[0m] Project 'app/tsconfig.json' is out of date because output file 'app/dist/tsconfig.tsbuildinfo' does not exist\n\n[\u001b[90m12:54:24 PM\u001b[0m] Building project '/workspace/app/tsconfig.json'...\n\n",
+    "expected": "[\u001b[90m12:54:21 PM\u001b[0m] Projects in this build: \r\n    * lib/tsconfig.json\r\n    * app/tsconfig.json\r\n    * tsconfig.json\n\nProject 'lib/tsconfig.json' is out of date because output file 'lib/dist/tsconfig.tsbuildinfo' does not exist\n\nBuilding project '/workspace/lib/tsconfig.json'...\n\n[\u001b[90m12:54:24 PM\u001b[0m] Project 'app/tsconfig.json' is out of date because output file 'app/dist/tsconfig.tsbuildinfo' does not exist\n\nBuilding project '/workspace/app/tsconfig.json'...\n\n"
+  },
+  {
+    "name": "native plain",
+    "command": "tsc -b --verbose --force --pretty false",
+    "output": "09:54:51 AM - Projects in this build: \r\n    * lib/tsconfig.json\r\n    * app/tsconfig.json\r\n    * tsconfig.json\n\n09:54:51 AM - Project 'lib/tsconfig.json' is being forcibly rebuilt\n\n09:54:51 AM - Building project 'lib/tsconfig.json'...\n\n09:54:51 AM - Project 'app/tsconfig.json' is being forcibly rebuilt\n\n09:54:51 AM - Building project 'app/tsconfig.json'...\n\n",
+    "expected": "09:54:51 AM - Projects in this build: \r\n    * lib/tsconfig.json\r\n    * app/tsconfig.json\r\n    * tsconfig.json\n\nProject 'lib/tsconfig.json' is being forcibly rebuilt\n\nBuilding project 'lib/tsconfig.json'...\n\nProject 'app/tsconfig.json' is being forcibly rebuilt\n\nBuilding project 'app/tsconfig.json'...\n\n"
+  },
+  {
+    "name": "preview warm",
+    "command": "tsgo -b --verbose",
+    "output": "[\u001b[90m09:54:56 AM\u001b[0m] Projects in this build: \r\n    * lib/tsconfig.json\r\n    * app/tsconfig.json\r\n    * tsconfig.json\n\n[\u001b[90m09:54:56 AM\u001b[0m] Project 'lib/tsconfig.json' is up to date because newest input 'lib/index.ts' is older than output 'lib/dist/tsconfig.tsbuildinfo'\n\n[\u001b[90m09:54:56 AM\u001b[0m] Project 'app/tsconfig.json' is up to date because newest input 'app/index.ts' is older than output 'app/dist/tsconfig.tsbuildinfo'\n\n",
+    "expected": "[\u001b[90m09:54:56 AM\u001b[0m] Projects in this build: \r\n    * lib/tsconfig.json\r\n    * app/tsconfig.json\r\n    * tsconfig.json\n\nProject 'lib/tsconfig.json' is up to date because newest input 'lib/index.ts' is older than output 'lib/dist/tsconfig.tsbuildinfo'\n\nProject 'app/tsconfig.json' is up to date because newest input 'app/index.ts' is older than output 'app/dist/tsconfig.tsbuildinfo'\n\n"
+  }
+]

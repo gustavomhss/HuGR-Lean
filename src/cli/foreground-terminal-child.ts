@@ -11,7 +11,6 @@ control.sync = true
 STDOUT.binmode
 STDOUT.sync = true
 environment = {
-  "HUGR_LEAN_BUN_ACTIVE" => "1",
   "RUBYOPT" => rubyopt.start_with?("=") ? rubyopt[1..-1] : nil,
   "RUBYLIB" => rubylib.start_with?("=") ? rubylib[1..-1] : nil,
 }

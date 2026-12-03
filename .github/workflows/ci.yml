@@ -127,6 +127,15 @@ jobs:
             node scripts/bun-session-smoke.mjs "$INSTALLED_LEAN" "$bun_prefix/node_modules/@oven/bun-linux-x64/bin/bun"
             python3 scripts/bun-terminal-smoke.py "$INSTALLED_LEAN" "$bun_prefix/node_modules/@oven/bun-linux-x64/bin/bun"
           done
+      - name: Verify native TypeScript compilers with the installed candidate
+        if: matrix.os == 'ubuntu-latest'
+        env:
+          INSTALLED_LEAN: ${{ runner.temp }}/lean-package/consumer/node_modules/.bin/hugr-lean
+        run: |
+          compiler_root=$(mktemp -d "${RUNNER_TEMP}/lean-compilers.XXXXXX")
+          npm install --prefix "$compiler_root/classic" --ignore-scripts --no-audit --no-fund --save-exact typescript@5.9.3
+          npm install --prefix "$compiler_root/native" --ignore-scripts --no-audit --no-fund --save-exact typescript@7.0.2 @typescript/native-preview@7.0.0-dev.20260707.2
+          python3 scripts/typescript-terminal-smoke.py "$INSTALLED_LEAN" "$compiler_root/native/node_modules/.bin" "$compiler_root/classic/node_modules/.bin"
       - name: Upload actual candidate package and complete license provenance
         if: matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@v4

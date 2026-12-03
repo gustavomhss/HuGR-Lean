@@ -27,3 +27,14 @@ has an empty files list and references those four projects. This fixture contain
 | `tsgo-build.stdout` | `539e7abd5705282855e243d076da6edaa153264ea17428dcc1f38b818a730088` |
 | `tsgo-error.stdout` | `676d1897e8050112547cb7f76148bb3caa913c7cbfa52e476c44167155290a77` |
 | `tsgo-implicit.stdout` | `5470e2f7a0ac4c30e3b0a6c2704c9943950754ffb99080aa86e68812decb5f0e` |
+
+## Interactive compiler captures
+
+`terminal-captures.json` records real Bash-compatible macOS PTY output from
+classic tsc 5.9.3, stable native tsc 7.0.2 and preview tsgo 7.0.0-dev.20260707.2.
+The original fixture builds two local TypeScript reference projects in a
+120-column, 40-row terminal with `TERM=xterm-256color` and no color override.
+The capture removes the terminal's added CR to model the relay's non-processing
+output PTY and replaces the temporary absolute workspace root with `/workspace`.
+Expected output removes only consecutive repeated timestamp prefixes. The classic
+cold capture retains a changed timestamp while preserving project paths and reasons.
