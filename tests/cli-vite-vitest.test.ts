@@ -108,6 +108,17 @@ test("only qualified React configurations reach the terminal reports", context =
   assert.equal(checks?.reduce(vitestOutput.replace(progress, progress + "\r\nunknown reporter text")), undefined);
   rmSync("vitest.config.ts");
   assert.ok(viteVitestReport("vitest", ["run"], vitest));
+  writeFileSync("vite.config.ts", vitestConfig.replace(
+    "plugins: [react()], test: { environment: 'jsdom', reporters: ['default'], },",
+    "test: { environment: 'jsdom', reporters: ['default',], }, plugins: [react()],",
+  ));
+  assert.ok(viteVitestReport("vite", ["build"], vite));
+  assert.ok(viteVitestReport("vitest", ["run"], vitest));
+  writeFileSync("vite.config.ts", viteConfig);
+  writeFileSync("package.json", '{"name":"@vitejs/plugin-react","type":"module","exports":"./local-plugin.mjs"}');
+  assert.equal(viteVitestReport("vite", ["build"], vite), undefined);
+  assert.equal(viteVitestReport("vitest", ["run"], vitest), undefined);
+  rmSync("package.json");
   for (const source of [
     viteConfig.replace("react(),", "react(), unknown(),"),
     viteConfig + "\nconsole.log('unknown')",

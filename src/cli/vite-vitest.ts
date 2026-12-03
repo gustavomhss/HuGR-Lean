@@ -45,23 +45,25 @@ function supportedInstalledVersion(cwd: string, name: keyof typeof releases): bo
   }
 }
 
-function supportedConfig(cwd: string, names: readonly string[], kind: "vite" | "vitest"): boolean {
+function supportedConfig(cwd: string, names: readonly string[], kind: "vite" | "vitest"): "absent" | "recognized" | undefined {
   const files = names.map(name => join(cwd, name)).filter(present);
-  if (!files.length) return true;
-  if (files.length !== 1 || !lstatSync(files[0]!).isFile()) return false;
+  if (!files.length) return "absent";
+  if (files.length !== 1 || !lstatSync(files[0]!).isFile()) return;
   const source = readLocalText(files[0]!);
-  const mode = source === undefined ? undefined : recognizeReactConfig(source, kind);
-  if (!mode || !supportedInstalledVersion(cwd, "vite") ||
-      (kind === "vitest" && !supportedInstalledVersion(cwd, "vitest"))) return false;
-  return mode === "test" || supportedInstalledVersion(cwd, "@vitejs/plugin-react");
+  const config = source === undefined ? undefined : recognizeReactConfig(source, kind);
+  if (!config || !supportedInstalledVersion(cwd, "vite") ||
+      ((kind === "vitest" || config.configPackage === "vitest") && !supportedInstalledVersion(cwd, "vitest"))) return;
+  if (!config.react || supportedInstalledVersion(cwd, "@vitejs/plugin-react")) return "recognized";
 }
 
 function supportedProject(program: "vite" | "vitest"): boolean {
   if (process.env.NODE_OPTIONS) return false;
   const cwd = process.cwd();
   const local = [...viteConfig, ...vitestConfig, ...vitestProjects];
-  if (!supportedConfig(cwd, viteConfig, "vite") || (program === "vitest" &&
-      (!supportedConfig(cwd, vitestConfig, "vitest") || vitestProjects.some(file => present(join(cwd, file)))))) return false;
+  const build = supportedConfig(cwd, viteConfig, "vite");
+  const tests = program === "vitest" ? supportedConfig(cwd, vitestConfig, "vitest") : "absent";
+  if (!build || !tests || (program === "vitest" && vitestProjects.some(file => present(join(cwd, file))))) return false;
+  const configured = build === "recognized" || tests === "recognized";
   // CSS can load PostCSS plugins from parent directories even when Vite
   // itself is using its defaults. Vitest also loads Vite project configuration.
   for (let dir = cwd; ; dir = dirname(dir)) {
@@ -74,6 +76,11 @@ function supportedProject(program: "vite" | "vitest"): boolean {
       const pkg = JSON.parse(content);
       if (!pkg || typeof pkg !== "object" || Object.hasOwn(pkg, "postcss") ||
           (program === "vitest" && Object.hasOwn(pkg, "vitest"))) return false;
+      // Vite can resolve a bare import to the project's own package exports
+      // before it looks in node_modules. Such an import does not identify the
+      // installed tool or React plugin checked above.
+      if (configured && typeof pkg.name === "string" && Object.hasOwn(releases, pkg.name) &&
+          Object.hasOwn(pkg, "exports")) return false;
     }
     if (dir === dirname(dir)) return true;
   }
