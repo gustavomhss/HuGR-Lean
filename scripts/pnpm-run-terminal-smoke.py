@@ -88,7 +88,8 @@ def main():
         assert subprocess.check_output([lean, "on"], env=env) == b"on\n"
         assert subprocess.check_output([lean, "off"], env=env) == b"off\n"
         lean_cmd = shlex.quote(str(lean))
-        shim = shlex.quote(str(config / "hugr-lean/global/bin/pnpm"))
+        managed = config / "hugr-lean/global/bin"
+        shim = shlex.quote(str(managed / "pnpm"))
         body = [f'test "$(command -v pnpm)" = {shim} || exit 91']
         commands = {key: cmd.replace("bun run", "pnpm run", 1) for key, cmd in SUCCESS.items()}
         replay = root / "replay"
@@ -113,6 +114,8 @@ def main():
                 "compound": "command -v tsc > selected-tool && tsc -b --verbose && echo compound-sentinel",
             }}))
             isolated_dir = shlex.quote(str(isolated))
+            bin_path = f"{managed}:{search_path}" if mode == "active" else search_path
+            body.append("export PATH=" + shlex.quote(bin_path))
             if mode == "active":
                 body.append(f'test "$({lean_cmd} on)" = on || exit 92')
             body.append(f"cd {shlex.quote(str(work))} || exit 93")
@@ -149,7 +152,7 @@ def main():
             compare(key, observed[f"native-{key}"], observed[f"active-{key}"],
                     root / f"native{suffix}", root / f"active{suffix}")
         assert (root / "native-isolated/selected-tool").read_text().strip() == str(native_bin / "tsc")
-        assert (root / "active-isolated/selected-tool").read_text().strip() == str(config / "hugr-lean/global/bin/tsc")
+        assert (root / "active-isolated/selected-tool").read_text().strip() == str(managed / "tsc")
         for path in ("lib/dist/index.js", "lib/dist/index.d.ts"):
             assert (root / "native-isolated" / path).read_bytes() == (root / "active-isolated" / path).read_bytes()
         east = pathlib.Path("projects/east space")
