@@ -6,6 +6,7 @@ import { isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
+import { restoreIgnoredSignal } from "./launch.js";
 
 const relayEntry = fileURLToPath(new URL("./shell-relay.js", import.meta.url));
 const launchTarget = process.env.HUGR_LEAN_LAUNCH_TARGET;
@@ -125,7 +126,10 @@ try {
   }
   const { code, signal } = await run(shell, process.argv.slice(2));
   process.exitCode = code ?? (signal ? 128 + constants.signals[signal] : 127);
-  if (signal && process.platform !== "win32") process.kill(process.pid, signal);
+  if (signal && process.platform !== "win32") {
+    restoreIgnoredSignal(signal);
+    process.kill(process.pid, signal);
+  }
 } catch (error) {
   const message = error instanceof Error ? error.message : String(error);
   process.stderr.write(`hugr-lean-shell: ${message}\n`);

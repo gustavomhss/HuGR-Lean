@@ -16,6 +16,9 @@ export async function stageLaunchShims(): Promise<void> {
     const directory = shimDirectory(name);
     const shim = new URL(name, directory);
     const target = name === "shell" ? "HUGR_LEAN_LAUNCH_SHELL" : targetKey(name);
+    const originalArg0 = name === "shell" ? "" : `if [ -x /bin/bash ]; then
+    exec /bin/bash -p -c 'set +p; exec -a "$0" "$1" "\${@:2}"' ${name} "$real" "$@"
+  fi`;
     await mkdir(directory, { recursive: true });
     const native = name === "shell" ? 'exec /bin/sh "$@"' : `
 root=\${0%/*}
@@ -48,6 +51,7 @@ fi
 # Keep Node bootstrap and debug options out of the shell bridge.
 if [ -z "$HUGR_LEAN_LAUNCH_NODE" ] || [ -z "$HUGR_LEAN_LAUNCH_COLLECTOR" ] ||
    [ -n "\${NODE_OPTIONS-}\${NODE_DEBUG-}\${NODE_DEBUG_NATIVE-}\${NODE_REDIRECT_WARNINGS-}\${NODE_V8_COVERAGE-}\${NODE_CHANNEL_FD-}\${NODE_UNIQUE_ID-}" ]; then
+  ${originalArg0}
   exec "$real" "$@"
 fi
 HUGR_LEAN_LAUNCH_TARGET="$real"
@@ -69,13 +73,20 @@ function executable(file: string): boolean {
 }
 
 function resolveProgram(name: string, directories: readonly string[]): string | undefined {
-  const locations = name.includes("/") ? [resolve(name)] : directories.map((directory) => resolve(directory, name));
+  const locations = name.includes("/") ? [name] : directories.map((directory) => directory ? `${directory}/${name}` : name);
   return locations.find(executable);
 }
 
 function defaultShell(): string {
   try { return userInfo().shell || "/bin/sh"; }
   catch { return "/bin/sh"; }
+}
+
+export function restoreIgnoredSignal(signal: NodeJS.Signals): void {
+  if (signal !== "SIGPIPE" && signal !== "SIGXFSZ") return;
+  const reset = () => {};
+  process.on(signal, reset);
+  process.off(signal, reset);
 }
 
 /** Replace the launcher process, retaining its PID, status, standard descriptors and argv. */
@@ -99,6 +110,13 @@ export function launch(args: readonly string[]): never {
   const stablePaths = firstRelative < 0 ? basePaths : basePaths.slice(0, firstRelative);
   const entry = resolveProgram(program, basePaths);
   if (!entry) throw new Error(`Executable not found: ${program}`);
+  // The package shims use a bootstrap shell that cannot relay exported Bash startup options.
+  // Keep the caller's shell selection in that environment so execution semantics survive.
+  if (process.env.SHELLOPTS || process.env.BASHOPTS) {
+    restoreIgnoredSignal("SIGPIPE");
+    restoreIgnoredSignal("SIGXFSZ");
+    return execve(entry, [program, ...parameters], process.env as Record<string, string>);
+  }
 
   const inherited = process.env.SHELL;
   const realShell = (inherited === shellShim ? process.env.HUGR_LEAN_LAUNCH_SHELL : inherited) || defaultShell();
@@ -122,10 +140,7 @@ export function launch(args: readonly string[]): never {
     HUGR_LEAN_LAUNCH_COLLECTOR: collector, HUGR_LEAN_LAUNCH_NODE: process.execPath,
   };
   // Restore the usual POSIX defaults for the signals Node ignores at startup.
-  const reset = () => {};
-  for (const signal of ["SIGPIPE", "SIGXFSZ"] as const) {
-    process.on(signal, reset);
-    process.off(signal, reset);
-  }
+  restoreIgnoredSignal("SIGPIPE");
+  restoreIgnoredSignal("SIGXFSZ");
   return execve(entry, [program, ...parameters], launchEnv);
 }
