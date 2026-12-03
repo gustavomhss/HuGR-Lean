@@ -7,6 +7,7 @@ import { getProfiles } from "../core/profile-selection.js";
 import { matchBunSession } from "../profiles/bun-session.js";
 import { terminalCompilerReport } from "../profiles/tsc.js";
 import { bunRunTerminalReport } from "./bun-run.js";
+import { eslintTerminalReport } from "./eslint-terminal.js";
 import { runForegroundTerminal } from "./foreground-terminal.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
 import { replaceProcess } from "./launch.js";
@@ -81,6 +82,7 @@ async function main(): Promise<void> {
       : program === "pnpm" ? pnpmRunTerminalReport(args, real)
       : program === "yarn" ? yarnRunTerminalReport(args, real)
       : program === "vite" || program === "vitest" ? viteVitestReport(program, args, real)
+      : program === "eslint" ? eslintTerminalReport(args, real)
       : !bun ? terminalCompilerReport(invoked)
       : args[0] === "run" && !process.env.HUGR_LEAN_BUN_ACTIVE ? bunRunTerminalReport(args) : undefined;
     if (report) {

@@ -4,6 +4,7 @@ import { bunTerminalReport } from "../profiles/bun-terminal.js";
 import { terminalCompilerReport } from "../profiles/tsc.js";
 import type { TerminalReport } from "./foreground-terminal.js";
 
+import { scriptEslintTerminalReport } from "./eslint-terminal.js";
 import { readLocalText } from "./package-script-config.js";
 import { scriptViteVitestReport } from "./vite-vitest.js";
 
@@ -55,7 +56,8 @@ export function localRunScript(args: readonly string[], manager?: ScriptManager)
     // project. Any actual check output remains part of the native transcript.
     const chain = argv ? undefined : /^ *(?:tsc|tsgo)(?: +(?:-b|--build|--noEmit))? *&& *(vite +build(?: +.*)?)$/u.exec(command);
     const tool = argv ?? (chain && tokenizeCommand(chain[1]!));
-    const report = existing ?? (manager && tool ? scriptViteVitestReport(tool, manager, manifest) : undefined);
+    const report = existing ?? (manager && tool ? scriptViteVitestReport(tool, manager, manifest)
+      ?? scriptEslintTerminalReport(tool, manager, manifest) : undefined);
     if (report) return { name, command, packageName: manifest.name, version: manifest.version, report };
   } catch {
     // The package manager owns discovery and diagnostics from the actual invocation.
