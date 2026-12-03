@@ -245,7 +245,7 @@ with separate capture pipes. When Bun uses a terminal descriptor, it runs with
 the original terminal and process identity.
 It also recognizes native verbose reference builds from `tsc` and `tsgo` in a
 foreground terminal, including the compilers' default colored presentation.
-The same foreground path covers `bun run <script>` when the current package declares
+The same foreground path covers `bun run <script>` and `npm run <script>` when the current package declares
 one supported compiler, Bun build or Bun test command as the script body.
 See the [CLI manual](src/cli/MANUAL.md#global-activation) for exact forms and passthrough.
 

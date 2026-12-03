@@ -3,7 +3,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { bunRunTerminalReport, inPackageScript } from "../src/cli/bun-run.js";
+import { bunRunTerminalReport } from "../src/cli/bun-run.js";
+import { inPackageScript } from "../src/cli/package-script.js";
 
 const captures = JSON.parse(readFileSync(new URL("../fixtures/bun-terminal/captures.json", import.meta.url), "utf8")) as {
   version: string; name: string; command: string; output: string; expected?: string;
