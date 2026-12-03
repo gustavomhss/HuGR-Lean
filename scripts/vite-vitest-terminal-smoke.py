@@ -25,8 +25,8 @@ VITE_BODY = (VITE_UPDATE + "\x1b[2K\r✓ 7 modules transformed.\n"
              "\x1b[2K\rrendering chunks (1)...\x1b[2K\rcomputing gzip size...\n"
              "\x1b[2K\rdist/café🔥.js        2.42 kB │ gzip: 1.09 kB\n\n✓ built in 306ms\n")
 ANIMATION = ("\x1b[?2026h\n ❯ alpha.test.ts [queued]\n\n Test Files 0 passed (2)\n"
-             "      Tests 0 passed (0)\n   Start at 09:17:23\n   Duration 600ms\n\x1b[?2026l")
-VITEST_BODY = ("\x1b[?2026h\x1b[K\x1b[1A\x1b[K ✓ alpha.test.ts (1 test) 12ms\n"
+             "      Tests 0 passed (0)\n   Start at 09:17:23\n   Duration 600ms\n\x1b[?2026l\x1b[?2026h")
+VITEST_BODY = ("\x1b[K\x1b[1A\x1b[K ✓ alpha.test.ts (1 test) 12ms\n"
                " ✓ beta.test.ts (1 test) 9ms\n\n Test Files  2 passed (2)\n      Tests  2 passed (2)\n"
                "   Start at  09:17:23\n   Duration  1.25s (worker 50%, import 33%, tests 18%)\n\n"
                "\x1b[?2026l\x1b[?25h")
@@ -71,7 +71,7 @@ if (process.env.LEAN_RELEASE) {{
   while (!existsSync(process.env.LEAN_RELEASE) && Date.now() < limit) await setTimeout(20);
   if (!existsSync(process.env.LEAN_RELEASE)) process.exit(41);
 }}
-if (process.env.LEAN_UNKNOWN) process.stdout.write('unknown user line with two  spaces\\n');
+if (process.env.LEAN_UNKNOWN) process.stdout.write('\\nunknown user line with two  spaces\\n');
 process.stdout.write({json.dumps(suffix)});
 if (process.env.LEAN_FAIL) process.exitCode = 19;
 """
@@ -170,7 +170,8 @@ def main():
             "vite-live": (VITE_HEAD + VITE_BODY, VITE_HEAD + VITE_BODY.replace(".js        ", ".js "), 0),
             "vitest-live": (VITEST_HEAD + ANIMATION + VITEST_BODY,
                             VITEST_HEAD + ANIMATION + re.sub(r"(?m)^ +(?=Test Files|Tests|Start at|Duration)", "", VITEST_BODY), 0),
-            "unknown": (VITE_HEAD + "unknown user line with two  spaces\n" + VITE_BODY,) * 2 + (0,),
+            "unknown": (VITE_HEAD + VITE_UPDATE + "\nunknown user line with two  spaces\n" +
+                        VITE_BODY[len(VITE_UPDATE):],) * 2 + (0,),
             "exit": (VITEST_HEAD + ANIMATION + VITEST_BODY,) * 2 + (19,),
         }.items():
             for mode, text in zip(("native", "active"), expected[:2]):

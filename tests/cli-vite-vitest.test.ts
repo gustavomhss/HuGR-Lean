@@ -50,6 +50,7 @@ test("Vitest keeps every redraw and compacts only the validated final summary", 
   assert.ok(report.forwardLine(" Test Files 0 passed (2)"));
   assert.equal(report.forwardLine(staticSummary.split("\r\n")[0]!), false);
   assert.equal(report.forwardTail("\x1b[?2026l"), true);
+  assert.equal(report.forwardTail("\x1b[?2026l\x1b[?2026h"), true);
   assert.equal(report.forwardTail("\x1b[?2026lUser prompt"), false);
   for (const input of [
     vitestOutput.replace(progress, progress + "\r\nstdout | quick.test.ts"),

@@ -4,7 +4,6 @@ import { terminalText, withoutPadding } from "./tool-terminal-layout.js";
 const cursor = /^(?:\x1b\[(?:\?25[hl]|\?2026[hl]|1A|K))+/u;
 const startCursor = "\x1b[?25l";
 const endCursor = "\x1b[?25h";
-const syncEnd = "\x1b[?2026l";
 const time = String.raw`\d+(?:\.\d+)?(?:ms|s)`;
 const clock = String.raw`(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d`;
 const stage = String.raw`(?:transform|setup|collect|import|tests|environment|prepare|worker|teardown|typecheck) (?:100|[1-9]?\d)%`;
@@ -43,15 +42,14 @@ export function vitestTerminalReport(version: string) {
   const regular = (text: string) => text === "" || suite.test(text) || current.some(pattern => pattern.test(text));
   return {
     holdCompleteLines: true,
-    holdPartialLine: onlyCursor,
     knownLine(raw: string): boolean {
       const text = visible(raw);
       return text !== undefined && (text.startsWith(banner) || regular(text) || final.some(pattern => pattern.test(text)));
     },
     forwardLine: (raw: string) => !final[0]!.test(visible(raw) ?? ""),
-    // Synchronized redraws become visible when their closing escape arrives;
-    // the native formatter can emit that escape without a newline.
-    forwardTail: (raw: string) => raw.endsWith(syncEnd) && onlyCursor(raw),
+    // A closing escape can share a read with the next frame's opening
+    // escape. Both must get to the terminal without waiting for a newline.
+    forwardTail: onlyCursor,
     reduce(output: string): string | undefined {
       const rows = lines(output);
       if (rows[0]?.text !== startCursor || !visible(rows[1]?.text ?? "")?.startsWith(banner)) return;
