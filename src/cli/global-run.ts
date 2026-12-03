@@ -1,0 +1,60 @@
+import { execFileSync } from "node:child_process";
+import { existsSync, fstatSync, statSync } from "node:fs";
+import { isAbsolute } from "node:path";
+import { isatty } from "node:tty";
+import { tokenizeCommand } from "../core/command.js";
+import { getProfiles } from "../core/profile-selection.js";
+import { globalPrograms, nativeBashExec } from "./global.js";
+import { replaceProcess } from "./launch.js";
+import { admittedShellCommand, finishObserved, runObserved } from "./runner.js";
+
+function admittedTerminalSearch(args: readonly string[]): string | undefined {
+  // Explicit presentation flags keep native rg output stable when its descriptors are piped.
+  if (process.env.RIPGREP_CONFIG_PATH || ![0, 1, 2].every(isatty)) return;
+  const options = args.slice(0, 4), operands = args.slice(4);
+  const numbering = options.includes("--line-number") ? "--line-number" : "-n";
+  if (![numbering, "--no-heading", "--with-filename", "--color=never"].every((option) => options.includes(option)) ||
+      operands.length < 2 || operands.some((operand) => operand.startsWith("-"))) return;
+  const command = ["rg", ...args].join(" ");
+  const argv = tokenizeCommand(command);
+  if (!argv || argv.length !== args.length + 1 || args.some((arg, index) => argv[index + 1] !== arg) ||
+      !getProfiles().some((profile) => profile.id === "rg" && profile.match(argv))) return;
+  try {
+    const out = fstatSync(1, { bigint: true }), err = fstatSync(2, { bigint: true });
+    if (out.dev !== err.dev || out.ino !== err.ino) return;
+    // If this process owns the terminal session, its death can hang up the relay's TTY.
+    const state = execFileSync("/bin/ps", ["-o", "stat=", "-p", String(process.pid)], {
+      encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 1000,
+    }).trim();
+    if (state && !state.includes("s")) return command;
+  } catch { /* Let the native executable handle unavailable descriptors. */ }
+}
+
+function enabled(file: string): boolean {
+  try { return statSync(file).isFile(); }
+  catch { return false; }
+}
+
+async function main(): Promise<void> {
+  const [state, program, real, ...args] = process.argv.slice(2);
+  if (!state || !isAbsolute(state) || !program || !real || !globalPrograms.some((name) => name === program)) {
+    throw new Error("Invalid global executable entry");
+  }
+  const terminal = program === "rg";
+  const alreadyLaunched = !terminal && !!process.env.HUGR_LEAN_LAUNCH_SHELL;
+  const command = !alreadyLaunched && enabled(state)
+    ? (terminal ? admittedTerminalSearch(args) : admittedShellCommand(args))
+    : undefined;
+  // The native shell owns exec failures and shebangless executable fallback.
+  // The constant script passes the selected executable and all arguments literally.
+  const dispatcher = existsSync("/bin/bash") ? "/bin/bash" : "/bin/sh";
+  const script = dispatcher === "/bin/bash" ? nativeBashExec : 'set +p; exec "$@"';
+  const argv = ["-p", "-c", script, program, real, ...args];
+  if (!command) return replaceProcess(dispatcher, [dispatcher, ...argv], process.env);
+  finishObserved(await runObserved(dispatcher, argv, { command, mergeOutput: terminal }));
+}
+
+main().catch((error: unknown) => {
+  process.exitCode = 127;
+  process.stderr.write("hugr-lean: " + (error instanceof Error ? error.message : String(error)) + "\n");
+});

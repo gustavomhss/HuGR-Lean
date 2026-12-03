@@ -142,7 +142,11 @@ async function main(): Promise<void> {
   else if (command === "raw") await raw(args);
   else if (command === "recall") await recall(args);
   else if (command === "launch") (await import("./launch.js")).launch(args);
-  else throw new Error("Usage: hugr-lean --version|version|doctor|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|raw list|get ID|purge [--directory path]|recall ID [--lines A-B] [--directory path]");
+  else if (command === "on" || command === "off" || command === "status") {
+    const { globalActivation } = await import("./global.js");
+    await write(`${await globalActivation(command, args)}\n`);
+  }
+  else throw new Error("Usage: hugr-lean --version|version|doctor|on|off|status|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|raw list|get ID|purge [--directory path]|recall ID [--lines A-B] [--directory path]");
 }
 
 main().catch((error: unknown) => {

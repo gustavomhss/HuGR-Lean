@@ -222,6 +222,27 @@ Full API usage: [core manual](https://github.com/gustavomhss/HuGR-Lean/blob/deli
 
 ## Native shell selection
 
+### Global activation for your user
+
+```sh
+hugr-lean on
+hugr-lean status
+hugr-lean off
+```
+
+On Linux and macOS with Node.js 22.15 or newer, `on` adds a user-local PATH entry to the
+startup files for your Bash or Zsh login shell. Open a normal terminal after the first
+installation. The shared `on`/`off` setting applies to managed commands in terminals
+and their child processes, including already-open sessions that have loaded that PATH.
+A harness can keep its native shell tool and select `bash` or `sh` through the inherited PATH.
+
+For commands entered directly in a terminal, the initial coverage is numbered ripgrep
+with explicit filenames, no headings, and no color, for example
+`rg -n --no-heading --with-filename --color=never needle sample.txt`. See the
+[CLI manual](src/cli/MANUAL.md#global-activation) for selection and passthrough details.
+
+### Explicit process launch
+
 Start a harness with the Lean collector on Linux or macOS using Node.js 22.15 or newer:
 
 ```sh
