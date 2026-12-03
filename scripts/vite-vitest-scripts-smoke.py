@@ -89,6 +89,13 @@ def install(label, executable, work, env):
     assert result.returncode == 0, (label, result.stdout[-8000:])
 
 
+def with_opaque_plugin(command):
+    return (
+        "cp vite.config.ts saved-vite.config.ts && cp opaque-vite.config.txt vite.config.ts && "
+        f'({command}; status=$?; mv saved-vite.config.ts vite.config.ts; exit "$status")'
+    )
+
+
 def main():
     args = sys.argv[1:]
     configured = "--react" in args
@@ -166,14 +173,17 @@ def main():
                 commands += ["export PATH=" + shlex.quote(effective), "cd " + shlex.quote(str(location / "work"))]
                 selected = managed / program if mode == "active" else location / "bin" / program
                 commands.append(f'test "$(command -v {program})" = {shlex.quote(str(selected))} || exit 92')
-                for key, script in {
+                cases = {
                     "build": f"FORCE_COLOR=1 {program} run build && cp -R dist {mode}-artifacts",
                     "check": f"FORCE_COLOR=1 {program} run check",
                     "logs": f"CI=1 {program} run log",
                     "failed": f"CI=1 {program} run fail",
                     "build-failed": ("cp main.ts saved-main.ts && cp missing.ts main.ts && "
                                      f'(FORCE_COLOR=1 {program} run build; status=$?; mv saved-main.ts main.ts; exit "$status")'),
-                }.items():
+                }
+                if configured:
+                    cases["plugin-warning"] = with_opaque_plugin(f"FORCE_COLOR=1 {program} run build")
+                for key, script in cases.items():
                     commands.append(terminal.frame(f"{mode}-{label}-{key}", script))
                 if label != "yarn-pnp":
                     commands.append("cd " + shlex.quote(str(location / "replay")))
@@ -187,11 +197,7 @@ def main():
                             command = f"LEAN_RELEASE={shlex.quote(str(file))} {program} run " + (
                                 "build" if program_is_vite else "check")
                         elif key == "custom-plugin":
-                            command = (
-                                "cp vite.config.ts saved-vite.config.ts && "
-                                "printf '%s\\n' 'export default { plugins: [{ name: \"opaque\" }] }' > vite.config.ts && "
-                                f'({program} run build; status=$?; mv saved-vite.config.ts vite.config.ts; exit "$status")'
-                            )
+                            command = with_opaque_plugin(f"{program} run build")
                         else:
                             command = f"LEAN_UNKNOWN=1 {program} run build" if key == "unknown" else f"LEAN_FAIL=1 {program} run check"
                         commands.append(terminal.frame(frame, command))
@@ -207,7 +213,10 @@ def main():
         for label, _ in entries:
             program = label.split("-", 1)[0]
             work = root / label / "work"
-            for key in ("build", "check", "logs", "failed", "build-failed"):
+            keys = ("build", "check", "logs", "failed", "build-failed")
+            if configured:
+                keys += ("plugin-warning",)
+            for key in keys:
                 baseline, status = output[f"native-{label}-{key}"]
                 active, code = output[f"active-{label}-{key}"]
                 assert status == code, (label, key, status, code, baseline, active)
@@ -232,6 +241,13 @@ def main():
                         return visible(normalize(report, program, root)).partition(start)[1:]
                     assert build_diagnostic(baseline)[0] == start, (label, key, baseline)
                     assert build_diagnostic(baseline) == build_diagnostic(active), (label, key, baseline, active)
+                elif key == "plugin-warning":
+                    marker = react["WARNING"].encode()
+                    def warning_lines(report):
+                        return tuple(line for line in normalize(report, program, root).splitlines(keepends=True)
+                                     if marker in line)
+                    assert code == 0 and len(warning_lines(baseline)) == 1, (label, key, baseline)
+                    assert warning_lines(baseline) == warning_lines(active), (label, key, baseline, active)
                 else:
                     marker = b"tool user evidence" if key == "logs" else b"expected 2 to be 9"
                     assert marker in baseline and marker in active and (code != 0) == (key == "failed"), (label, key, code, active)

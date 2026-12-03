@@ -24,11 +24,20 @@ export default defineConfig({
   test: { environment: 'jsdom' },
 });
 """
+WARNING = "React build plugin diagnostic with two  spaces"
+OPAQUE_VITE_CONFIG = VITE_CONFIG.replace(
+    "plugins: [react()]",
+    f"""plugins: [react(), {{
+    name: 'lean-proof-warning',
+    buildStart() {{ this.warn({WARNING!r}); }},
+  }}]""",
+)
 
 
 def configure(project):
     (project / "vite.config.ts").write_text(VITE_CONFIG, encoding="utf-8")
     (project / "vitest.config.ts").write_text(VITEST_CONFIG, encoding="utf-8")
+    (project / "opaque-vite.config.txt").write_text(OPAQUE_VITE_CONFIG, encoding="utf-8")
 
 
 def application(project):
