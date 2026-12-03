@@ -125,6 +125,16 @@ that changes package selection or script shell use the native path. The
 run artifacts, pre/post failures, and package and workspace overrides with npm
 10.9.2 and 11.21.3. On upgrade, run `hugr-lean on` to stage the npm entry point.
 
+`pnpm run <script>` also works from the package directory, including a workspace
+root or member. pnpm resolves the local executables, including its usual workspace
+root fallback. Lean keeps the native script banner and filters the complete
+report on success. Options such as `--filter`, `--recursive` and `--dir`, script
+hooks and unrecognized project or global configuration use native output.
+Lean covers direct pnpm installations. Launchers that select a pnpm installation
+at runtime, including Corepack, keep native output. The [installed pnpm smoke](../../scripts/pnpm-run-terminal-smoke.py) compares
+package resolution, reports, generated artifacts and failures on pnpm 10, 11
+and 12. On upgrade, run `hugr-lean on` to stage the pnpm entry point.
+
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.
 To remove the persistent PATH change, remove the marked block from the startup files and
