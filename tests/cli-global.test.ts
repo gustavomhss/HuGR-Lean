@@ -16,6 +16,16 @@ const reduced = "file-with-many-matches.txt:\n1:match first\n2:match second\n";
 const diagnostic = "rg: error from filesystem\n";
 const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
 
+// The hosted Linux test process may carry runner descriptors. Close those before
+// the ordinary invocation. The FD-3 test then explicitly attaches its own descriptor.
+const standardDescriptors = process.platform === "linux" ? `
+for lean_descriptor_path in /proc/$$/fd/[0-9]*; do
+  lean_descriptor=\${lean_descriptor_path##*/}
+  case "$lean_descriptor" in 0|1|2) continue ;; esac
+  [ -e "$lean_descriptor_path" ] && exec {lean_descriptor}>&-
+done
+` : "";
+
 test("global on covers login-shell tools and a TTY, while off and failed or redirected output remain exact", { skip: !supported }, async (t) => {
   const home = await mkdtemp(join(tmpdir(), "hugr-lean global '"));
   t.after(() => rm(home, { recursive: true, force: true }));
@@ -42,12 +52,12 @@ if [ "$LEAN_FIXTURE_FAIL" = silent ]; then exit 2; fi
   const existingProfile = `# Existing profile\nexport PATH=${quote(fixtures)}:"$PATH"\n`;
   await writeFile(join(home, ".profile"), existingProfile);
   const cli = (...args: string[]) => exec(process.execPath, [join(build, "cli/index.js"), ...args], { cwd: home, env });
-  const login = (invocation: string) => exec("/bin/bash", ["-lc", invocation], { cwd: home, env, timeout: 15_000 });
+  const login = (invocation: string) => exec("/bin/bash", ["-lc", standardDescriptors + invocation], { cwd: home, env, timeout: 15_000 });
   const terminal = (failure?: "yes" | "silent", script = command) => {
-    const invocation = script + '; printf "LEAN_TEST_STATUS=%s\\n" "$?"';
+    const invocation = standardDescriptors + script + '; printf "LEAN_TEST_STATUS=%s\\n" "$?"';
     const scripts = process.platform === "darwin"
       ? ["-q", "/dev/null", "/bin/bash", "-lic", invocation]
-      : ["-q", "-e", "-c", "/bin/bash -lic '" + invocation + "'", "/dev/null"];
+      : ["-q", "-e", "-c", "/bin/bash -lic " + quote(invocation), "/dev/null"];
     const result = spawnSync("script", scripts, { cwd: home, env: { ...env, LEAN_FIXTURE_FAIL: failure },
       stdio: ["ignore", "pipe", "pipe"], encoding: "utf8", timeout: 12_000 });
     assert.ifError(result.error);
