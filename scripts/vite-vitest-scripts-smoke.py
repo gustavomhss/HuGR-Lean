@@ -44,7 +44,8 @@ def fixture(project, label, local_packages=None):
         scripts = {"build": "tsc -b && vite build", "check": "vitest run alpha.test.ts beta.test.ts", "log": "vitest run logs.test.ts --reporter=default",
                    "fail": "vitest run broken.test.ts --reporter=default"}
         (project / "tsconfig.json").write_text(json.dumps({
-            "compilerOptions": {"module": "esnext", "moduleResolution": "bundler", "allowImportingTsExtensions": True,
+            "compilerOptions": {"module": "esnext", "moduleResolution": "bundler", "moduleDetection": "force",
+                                "allowImportingTsExtensions": True,
                                 "noEmit": True, "lib": ["ES2022", "DOM"], "types": []},
             "include": ["main.ts", "lazy.ts"],
         }))
