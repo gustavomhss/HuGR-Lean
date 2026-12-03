@@ -7,10 +7,12 @@ import { getProfiles } from "../core/profile-selection.js";
 import { matchBunSession } from "../profiles/bun-session.js";
 import { bunTerminalReport } from "../profiles/bun-terminal.js";
 import { terminalCompilerReport } from "../profiles/tsc.js";
-import { bunRunTerminalReport, inPackageScript } from "./bun-run.js";
+import { bunRunTerminalReport } from "./bun-run.js";
 import { runForegroundTerminal } from "./foreground-terminal.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
 import { replaceProcess } from "./launch.js";
+import { npmRunTerminalReport } from "./npm-run.js";
+import { inPackageScript } from "./package-script.js";
 import { admittedShellCommand, finishObserved, runObserved } from "./runner.js";
 
 function admittedTerminalSearch(args: readonly string[]): string | undefined {
@@ -74,7 +76,8 @@ async function main(): Promise<void> {
   if (active && !inPackageScript(process.env) && [0, 1, 2].every(isatty)) {
     const invoked = [program, ...args];
     const operation = bun && matchBunSession(invoked);
-    const report = !bun ? terminalCompilerReport(invoked) : process.env.HUGR_LEAN_BUN_ACTIVE ? undefined
+    const report = program === "npm" ? npmRunTerminalReport(args)
+      : !bun ? terminalCompilerReport(invoked) : process.env.HUGR_LEAN_BUN_ACTIVE ? undefined
       : operation ? bunTerminalReport(invoked.join(" "), operation) : bunRunTerminalReport(args);
     if (report) {
       const result = await runForegroundTerminal(dispatcher, argv, { ...report, env: operation ? bunCapture : undefined });

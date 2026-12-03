@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { npmRunTerminalReport } from "../src/cli/npm-run.js";
+
+const captures = JSON.parse(readFileSync(new URL("../fixtures/bun-terminal/captures.json", import.meta.url), "utf8")) as {
+  name: string; command: string; output: string; expected?: string;
+}[];
+const build = captures.find(capture => capture.name === "build")!;
+const erase = "\x1b[1G\x1b[0K";
+const pre = erase + "|" + erase;
+const post = "\\" + erase;
+
+test("npm run binds both banner lines and preserves progress only at report boundaries", context => {
+  const cwd = process.cwd(), home = process.env.HOME;
+  const config = process.env.npm_config_userconfig;
+  const root = mkdtempSync(join(tmpdir(), "lean-npm-run-unit-"));
+  process.chdir(root);
+  process.env.HOME = root;
+  process.env.npm_config_userconfig = "/dev/null";
+  context.after(() => {
+    process.chdir(cwd);
+    rmSync(root, { recursive: true, force: true });
+    if (home === undefined) delete process.env.HOME;
+    else process.env.HOME = home;
+    if (config === undefined) delete process.env.npm_config_userconfig;
+    else process.env.npm_config_userconfig = config;
+  });
+
+  const scripts = { "build:local": " " + build.command + "  " };
+  writeFileSync("package.json", JSON.stringify({ name: "@scope/demo", version: "1.2.3", scripts }));
+  const prefix = "\r\n> @scope/demo@1.2.3 build:local\r\n> " + build.command + "\r\n\r\n";
+  const paths = ["run", "build:local"];
+  const report = npmRunTerminalReport(paths);
+  assert.ok(report);
+  assert.equal(report.reduce(prefix + build.output), prefix + build.expected);
+  const full = pre + prefix + erase + build.output + post;
+  assert.equal(report.reduce(full), pre + prefix + erase + build.expected + post);
+  assert.equal(report.knownLine(pre), true);
+  assert.equal(report.knownLine(`> @scope/demo@1.2.3 build:local`), true);
+
+  for (const output of [
+    build.output,
+    prefix.replace("@scope/demo", "@scope/other") + build.output,
+    prefix.replace("build:local", "build:other") + build.output,
+    prefix.replace(build.command, "bun build different.ts --outdir dist") + build.output,
+    prefix.replace(`> ${build.command}\r\n`, "") + build.output,
+    prefix + prefix + build.output,
+    prefix + build.output.slice(0, -1) + post,
+    prefix + build.output.replace("  ", erase + "  "),
+    prefix + build.output + "npm warn unexpected\n" + post,
+  ]) assert.equal(report.reduce(output), undefined, JSON.stringify(output));
+
+  for (const args of [["run"], ["run", "build:local", "--watch"], ["run", "--silent", "build:local"],
+    ["--workspace", "other", "run", "build:local"], ["run", "start"], ["run", "env"]]) {
+    assert.equal(npmRunTerminalReport(args), undefined);
+  }
+  for (const option of ["NPM_CONFIG_PREFIX", "npm_config_workspace", "npm_config_script_shell"]) {
+    const old = process.env[option];
+    try {
+      process.env[option] = "different";
+      assert.equal(npmRunTerminalReport(paths), undefined);
+    } finally {
+      if (old === undefined) delete process.env[option];
+      else process.env[option] = old;
+    }
+  }
+  writeFileSync(".npmrc", "registry=https://example.org\n");
+  assert.ok(npmRunTerminalReport(paths));
+  for (const line of ["prefix = ../foreign", "workspace[]=sibling", '"script-shell" = /bin/zsh']) {
+    writeFileSync(".npmrc", line + "\n");
+    assert.equal(npmRunTerminalReport(paths), undefined);
+  }
+  rmSync(".npmrc");
+
+  writeFileSync("package.json", JSON.stringify({ scripts }));
+  const unnamed = prefix.replace("@scope/demo@1.2.3 ", "");
+  assert.equal(npmRunTerminalReport(paths)?.reduce(unnamed + build.output), unnamed + build.expected);
+  for (const value of [{ ...scripts, "prebuild:local": "echo prepare" }, { ...scripts, "postbuild:local": "false" }]) {
+    writeFileSync("package.json", JSON.stringify({ scripts: value }));
+    assert.equal(npmRunTerminalReport(paths), undefined);
+  }
+});

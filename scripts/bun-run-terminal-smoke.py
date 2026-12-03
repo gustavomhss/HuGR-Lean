@@ -116,6 +116,10 @@ def positive(key, reference, result):
     observed_head, observed_sep, observed = result.partition(b"\n")
     assert sep and observed_sep and head == observed_head, (key, reference, result)
     assert b"$" in head and b"\x1b[" in head, (key, head)
+    assert_reduced_report(key, report, observed)
+
+
+def assert_reduced_report(key, report, observed):
     if key.startswith("typecheck"):
         terminal.assert_compacted(report, observed, key)
     elif key == "build":
@@ -127,7 +131,7 @@ def positive(key, reference, result):
         expected = report.replace("✓\x1b[0m\x1b[0m\x1b[1m".encode(), "✓\x1b[0m\x1b[1m".encode())
         assert elapsed(observed) == elapsed(expected), (key, observed, expected)
     if key in ("test", "build"):
-        assert len(elapsed(result)) < len(elapsed(reference)), key
+        assert len(elapsed(observed)) < len(elapsed(report)), key
 
 
 def main():

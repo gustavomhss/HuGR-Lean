@@ -121,6 +121,15 @@ children resolve those commands through the managed PATH. The
 [installed script smoke](../../scripts/bun-run-terminal-smoke.py) compares local tool
 selection, artifacts, failures and hook output with Bun's native behavior.
 
+The same foreground path supports `npm run <script>` for the same literal script
+bodies. Lean requires npm's package and command banner and keeps that banner and
+recognized progress controls in their original positions. npm chooses the local
+executable and runs the script itself. Additional CLI arguments and configuration
+that changes package selection or script shell use the native path. The
+[npm script smoke](../../scripts/npm-run-terminal-smoke.py) checks local resolution,
+run artifacts, pre/post failures, and package and workspace overrides with npm
+10.9.2 and 11.21.3. On upgrade, run `hugr-lean on` to stage the npm entry point.
+
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.
 To remove the persistent PATH change, remove the marked block from the startup files and
