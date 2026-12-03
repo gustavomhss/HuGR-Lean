@@ -8,7 +8,7 @@ import type { TerminalReport } from "./foreground-terminal.js";
 const manifestLimit = 1024 * 1024;
 
 export function inPackageScript(env: NodeJS.ProcessEnv): boolean {
-  return !!env.npm_lifecycle_event && !!env.npm_package_json && env.npm_lifecycle_script !== undefined;
+  return !!env.npm_lifecycle_event && env.npm_package_json !== undefined && env.npm_lifecycle_script !== undefined;
 }
 
 function localScript(name: string): string | undefined {
