@@ -5,7 +5,6 @@ import { isatty } from "node:tty";
 import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
 import { matchBunSession } from "../profiles/bun-session.js";
-import { bunTerminalReport } from "../profiles/bun-terminal.js";
 import { terminalCompilerReport } from "../profiles/tsc.js";
 import { bunRunTerminalReport } from "./bun-run.js";
 import { eslintTerminalReport } from "./eslint-terminal.js";
@@ -79,16 +78,15 @@ async function main(): Promise<void> {
   // children resolve our global shims. Other capture routes retain their checks.
   if (active && !inPackageScript(process.env) && [0, 1, 2].every(isatty)) {
     const invoked = [program, ...args];
-    const operation = bun && matchBunSession(invoked);
     const report = program === "npm" ? npmRunTerminalReport(args, real)
       : program === "pnpm" ? pnpmRunTerminalReport(args, real)
       : program === "yarn" ? yarnRunTerminalReport(args, real)
       : program === "vite" || program === "vitest" ? viteVitestReport(program, args, real)
       : program === "eslint" ? eslintTerminalReport(args, real)
-      : !bun ? terminalCompilerReport(invoked) : process.env.HUGR_LEAN_BUN_ACTIVE ? undefined
-      : operation ? bunTerminalReport(invoked.join(" "), operation) : bunRunTerminalReport(args);
+      : !bun ? terminalCompilerReport(invoked)
+      : args[0] === "run" && !process.env.HUGR_LEAN_BUN_ACTIVE ? bunRunTerminalReport(args) : undefined;
     if (report) {
-      const result = await runForegroundTerminal(dispatcher, argv, { ...report, env: operation ? bunCapture : undefined });
+      const result = await runForegroundTerminal(dispatcher, argv, report);
       if (result) return finishObserved(result);
     }
   }
