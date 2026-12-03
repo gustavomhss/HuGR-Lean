@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 — 2026-12-02
+
+- Add `HUGR_LEAN_SHELL_MODE=capture` for harnesses that manage their own reduction, preferences and recovery. On supported POSIX shell calls the relay preserves stdout and stderr, including output from commands outside the built-in profiles.
+
 ## 0.5.0 — 2026-12-02
 
 - Add `hugr-lean-shell` for native shell selection. On POSIX a relay outside the command group preserves captured bytes when that group receives SIGKILL and the harness keeps its result pipes open.
