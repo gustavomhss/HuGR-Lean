@@ -146,8 +146,15 @@ jobs:
           done
           for version in 10.34.9 11.29.0 12.26.0; do
             pnpm_root="$RUNNER_TEMP/lean-pnpm-$version"
-            npm install --prefix "$pnpm_root" --ignore-scripts --no-audit --no-fund --save-exact "pnpm@$version"
-            pnpm_bin="$pnpm_root/node_modules/.bin/pnpm"
+            pnpm_package=pnpm
+            pnpm_entry=.bin/pnpm
+            if [[ "$version" == 12.* ]]; then
+              # v12's wrapper emits a TTY warning when the install script was skipped.
+              pnpm_package=@pnpm/exe.linux-x64
+              pnpm_entry="$pnpm_package/pnpm"
+            fi
+            npm install --prefix "$pnpm_root" --ignore-scripts --no-audit --no-fund --save-exact "$pnpm_package@$version"
+            pnpm_bin="$pnpm_root/node_modules/$pnpm_entry"
             test "$("$pnpm_bin" --version)" = "$version"
             python3 scripts/pnpm-run-terminal-smoke.py "$INSTALLED_LEAN" "$pnpm_bin" "$RUNNER_TEMP/lean-bun-1.3.14/node_modules/@oven/bun-linux-x64/bin/bun" "$compiler_root/native/node_modules/.bin"
           done

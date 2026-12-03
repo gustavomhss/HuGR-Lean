@@ -47,7 +47,7 @@ def compare(key, reference, active, native_work, active_work):
     native_output, code = reference
     output, actual_code = active
     assert code == actual_code, (key, code, actual_code)
-    if key in SUCCESS or key in ("member", "fallback", "root"):
+    if key in SUCCESS or key in ("member", "fallback", "root", "standalone"):
         native_text = terminal.canonical(native_output, native_work)
         active_text = terminal.canonical(output, active_work)
         assert code == 0, (key, output)
@@ -83,20 +83,42 @@ def main():
             env.pop(key, None)
         env.update(HOME=str(home), ZDOTDIR=str(home), XDG_CONFIG_HOME=str(config), PATH=search_path,
                    SHELL=shell, TERM="xterm-256color", LC_ALL="C", TZ="UTC")
-        write(home / ".profile", "export PATH=" + shlex.quote(search_path) + "\n")
+        for startup in (".profile", ".zprofile"):
+            write(home / startup, "export PATH=" + shlex.quote(search_path) + "\n")
         assert subprocess.check_output([lean, "on"], env=env) == b"on\n"
         assert subprocess.check_output([lean, "off"], env=env) == b"off\n"
         lean_cmd = shlex.quote(str(lean))
         shim = shlex.quote(str(config / "hugr-lean/global/bin/pnpm"))
         body = [f'test "$(command -v pnpm)" = {shim} || exit 91']
         commands = {key: cmd.replace("bun run", "pnpm run", 1) for key, cmd in SUCCESS.items()}
+        replay = root / "replay"
+        tools = replay / "node_modules/.bin"
+        tools.mkdir(parents=True)
+        capture = next(entry for entry in json.loads(terminal.CAPTURES.read_text(encoding="utf-8"))
+                       if entry["name"] == "classic cold")
+        for field in ("output", "expected"):
+            write(replay / field, capture[field].replace("\r\n", "\n"))
+        write(replay / "package.json", json.dumps({"name": "replay", "version": "1.0.0",
+                                                 "scripts": {"typecheck": capture["command"]}}))
+        write(tools / "tsc", "#!/bin/sh\nexec /bin/cat output\n")
+        (tools / "tsc").chmod(0o700)
+        replay_command = f"(cd {shlex.quote(str(replay))} && pnpm run typecheck)"
         for mode in ("native", "active"):
             work = root / mode
             script_shell = fixture(work, native_bin)
+            isolated = root / f"{mode}-isolated"
+            terminal.fixture(isolated)
+            write(isolated / "package.json", json.dumps({"name": "standalone-example", "version": "1.0.0", "scripts": {
+                "typecheck": "tsc -b --verbose",
+                "compound": "command -v tsc > selected-tool && tsc -b --verbose && echo compound-sentinel",
+            }}))
+            isolated_dir = shlex.quote(str(isolated))
             if mode == "active":
                 body.append(f'test "$({lean_cmd} on)" = on || exit 92')
             body.append(f"cd {shlex.quote(str(work))} || exit 93")
             scenarios = {
+                "standalone": f"(cd {isolated_dir} && pnpm run typecheck)",
+                "compound": f"(cd {isolated_dir} && pnpm run compound)",
                 "root": "pnpm run typecheck",
                 **{key: f"(cd 'projects/east space' && {cmd})" for key, cmd in commands.items()},
                 "member": "(cd projects/west && pnpm run typecheck)",
@@ -113,16 +135,29 @@ def main():
                           "pnpm run scan"),
             }
             body.extend(terminal.frame(f"{mode}-{key}", command) for key, command in scenarios.items())
+            body.append(terminal.frame(f"{mode}-replay", replay_command))
         body += [f'test "$({lean_cmd} off)" = off || exit 94', terminal.frame("off", "pnpm run scan")]
         observed = terminal.capture(shell, env, "\n".join(body))
-        assert len(observed) == len(scenarios) * 2 + 1, observed.keys()
+        assert len(observed) == (len(scenarios) + 1) * 2 + 1, observed.keys()
+        replay_native, replay_code = observed["native-replay"]
+        banner = BANNER.match(replay_native)
+        assert replay_code == 0 and banner, replay_native
+        assert replay_native == banner[0] + (replay / "output").read_bytes().replace(b"\n", b"\r\n")
+        assert observed["active-replay"] == (banner[0] + (replay / "expected").read_bytes().replace(b"\n", b"\r\n"), 0)
         for key in scenarios:
-            compare(key, observed[f"native-{key}"], observed[f"active-{key}"], root / "native", root / "active")
+            suffix = "-isolated" if key in ("standalone", "compound") else ""
+            compare(key, observed[f"native-{key}"], observed[f"active-{key}"],
+                    root / f"native{suffix}", root / f"active{suffix}")
+        assert (root / "native-isolated/selected-tool").read_text().strip() == str(native_bin / "tsc")
+        assert (root / "active-isolated/selected-tool").read_text().strip() == str(config / "hugr-lean/global/bin/tsc")
+        for path in ("lib/dist/index.js", "lib/dist/index.d.ts"):
+            assert (root / "native-isolated" / path).read_bytes() == (root / "active-isolated" / path).read_bytes()
         east = pathlib.Path("projects/east space")
         paths = [east / path for path in bun_run.PATHS + ["bun-test.runs", "tsgo.runs", "tsc.runs"]]
         paths += list(map(pathlib.Path, ("tsc.runs", "shell.runs", "projects/west/tsc.runs")))
         for path in paths:
             assert (root / "active" / path).read_bytes() == (root / "native" / path).read_bytes(), path
+        assert (root / "active" / east / "bun-test.runs").read_bytes() == b"invoked\n" * 2
         assert (root / "active" / east / "tsc.runs").read_text().splitlines() == ["east"] + ["workspace"] * 5
         assert (root / "active" / "projects/west/tsc.runs").read_bytes() == b"west\nwest\n"
         assert (root / "active/shell.runs").read_bytes() == b"alternate shell\n" * 2
