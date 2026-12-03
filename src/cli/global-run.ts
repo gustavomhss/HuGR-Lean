@@ -1,0 +1,49 @@
+import { fstatSync, statSync } from "node:fs";
+import { dirname, isAbsolute, join, resolve } from "node:path";
+import { isatty } from "node:tty";
+import { tokenizeCommand } from "../core/command.js";
+import { getProfiles } from "../core/profile-selection.js";
+import { globalPrograms } from "./global.js";
+import { replaceProcess, resolveProgram } from "./launch.js";
+import { admittedShellCommand, finishObserved, runObserved } from "./runner.js";
+
+function admittedTerminalSearch(args: readonly string[]): string | undefined {
+  // Explicit presentation flags keep native rg output stable when its descriptors are piped.
+  if (process.env.RIPGREP_CONFIG_PATH || ![0, 1, 2].every(isatty) ||
+      !["--no-heading", "--with-filename", "--color=never"].every((option) => args.includes(option))) return;
+  const command = ["rg", ...args].join(" ");
+  const argv = tokenizeCommand(command);
+  if (!argv || argv.length !== args.length + 1 || args.some((arg, index) => argv[index + 1] !== arg) ||
+      !getProfiles().some((profile) => profile.id === "rg" && profile.match(argv))) return;
+  try {
+    const out = fstatSync(1, { bigint: true }), err = fstatSync(2, { bigint: true });
+    if (out.dev === err.dev && out.ino === err.ino) return command;
+  } catch { /* Let the native executable handle unavailable descriptors. */ }
+}
+
+function enabled(file: string): boolean {
+  try { return statSync(file).isFile(); }
+  catch { return false; }
+}
+
+async function main(): Promise<void> {
+  const [directory, program, ...args] = process.argv.slice(2);
+  if (!directory || !isAbsolute(directory) || !program || !globalPrograms.some((name) => name === program)) {
+    throw new Error("Invalid global executable entry");
+  }
+  const paths = (process.env.PATH ?? "/usr/bin:/bin").split(":").filter((part) => resolve(part) !== directory);
+  const real = resolveProgram(program, paths);
+  if (!real) throw new Error("Executable not found: " + program);
+  const terminal = program === "rg";
+  const alreadyLaunched = !terminal && !!process.env.HUGR_LEAN_LAUNCH_SHELL;
+  const command = !alreadyLaunched && enabled(join(dirname(directory), "enabled"))
+    ? (terminal ? admittedTerminalSearch(args) : admittedShellCommand(args))
+    : undefined;
+  if (!command) return replaceProcess(real, [program, ...args], process.env);
+  finishObserved(await runObserved(real, args, { command, argv0: program, mergeOutput: terminal }));
+}
+
+main().catch((error: unknown) => {
+  process.exitCode = 127;
+  process.stderr.write("hugr-lean: " + (error instanceof Error ? error.message : String(error)) + "\n");
+});

@@ -68,7 +68,7 @@ function executable(file: string): boolean {
   }
 }
 
-function resolveProgram(name: string, directories: readonly string[]): string | undefined {
+export function resolveProgram(name: string, directories: readonly string[]): string | undefined {
   const locations = name.includes("/") ? [resolve(name)] : directories.map((directory) => resolve(directory, name));
   return locations.find(executable);
 }
@@ -78,14 +78,30 @@ function defaultShell(): string {
   catch { return "/bin/sh"; }
 }
 
+const execve = (process as NodeJS.Process & {
+  execve?: (file: string, argv: string[], env: NodeJS.ProcessEnv) => never;
+}).execve;
+
+export function supportsProcessReplacement(): boolean {
+  return (process.platform === "linux" || process.platform === "darwin") && typeof execve === "function";
+}
+
+export function replaceProcess(entry: string, argv: string[], env: NodeJS.ProcessEnv): never {
+  if (!execve) throw new Error("Process replacement requires Node.js 22.15 or newer");
+  // Restore the usual POSIX defaults for the signals Node ignores at startup.
+  const reset = () => {};
+  for (const signal of ["SIGPIPE", "SIGXFSZ"] as const) {
+    process.on(signal, reset);
+    process.off(signal, reset);
+  }
+  return execve(entry, argv, env);
+}
+
 /** Replace the launcher process, retaining its PID, status, standard descriptors and argv. */
 export function launch(args: readonly string[]): never {
   const [separator, program, ...parameters] = args;
   if (separator !== "--" || !program) throw new Error("Usage: hugr-lean launch -- <program> [args...]");
-  const { execve } = process as NodeJS.Process & {
-    execve?: (file: string, argv: string[], env: Record<string, string>) => never;
-  };
-  if ((process.platform !== "linux" && process.platform !== "darwin") || typeof execve !== "function") {
+  if (!supportsProcessReplacement()) {
     throw new Error("hugr-lean launch requires Linux or macOS and Node.js 22.15 or newer");
   }
 
@@ -121,11 +137,5 @@ export function launch(args: readonly string[]): never {
     ...env, PATH: [...prefix, ...basePaths].join(delimiter), SHELL: shellShim, HUGR_LEAN_LAUNCH_SHELL: realShell,
     HUGR_LEAN_LAUNCH_COLLECTOR: collector, HUGR_LEAN_LAUNCH_NODE: process.execPath,
   };
-  // Restore the usual POSIX defaults for the signals Node ignores at startup.
-  const reset = () => {};
-  for (const signal of ["SIGPIPE", "SIGXFSZ"] as const) {
-    process.on(signal, reset);
-    process.off(signal, reset);
-  }
-  return execve(entry, [program, ...parameters], launchEnv);
+  return replaceProcess(entry, [program, ...parameters], launchEnv);
 }
