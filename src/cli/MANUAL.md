@@ -50,9 +50,14 @@ make `dist/cli/shell.js` executable. Version 0.5.0 installs the `hugr-lean-shell
 - Pi uses `shellPath` in its settings. Set it to the collector path and keep the real Bash
   path in `HUGR_LEAN_REAL_SHELL`.
 - The real shell receives the original command and arguments on the three standard descriptors.
-  Use this entry with harnesses that use standard input and output descriptors. Interactive,
-  compound, unknown, and already-merged invocations pass directly to the real shell. Profiles
-  receive complete UTF-8 stdout from recognized commands that exit 0 with empty stderr.
+  Interactive and already-merged invocations pass directly to the real shell. In the default mode,
+  compound and unknown commands also pass directly to the real shell. Profiles receive complete
+  UTF-8 stdout from recognized commands that exit 0 with empty stderr.
+- Set `HUGR_LEAN_SHELL_MODE=capture` when the harness owns filtering, preferences, metrics, or
+  recall. The relay streams the original bytes on stdout and stderr from the start, including
+  for compound and unknown commands invoked through the supported `-c`, `-lc`, and `-l -c`
+  argument forms. Both mode and shell selection settings apply to the launcher. The real shell
+  inherits the rest of the environment. The harness chooses how much output to retain or show.
 - The command remains in the harness's process group. A short-lived relay reads its pipes from
   a separate session. When the group receives SIGKILL, the relay drains and forwards the original
   bytes to the harness. Delivery requires the harness to keep its result pipes open through EOF.

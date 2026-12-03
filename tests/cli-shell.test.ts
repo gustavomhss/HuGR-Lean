@@ -12,6 +12,7 @@ const posixOnly = { skip: process.platform === "win32" };
 const root = fileURLToPath(new URL("../", import.meta.url));
 const summary = "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.46s\n";
 const cargo = "   Compiling shell_fixture v0.1.0 (/tmp/café)\n" + summary;
+const inspectEnv = 'printf "%s:%s:%s" "$FIXTURE_ENV" "${HUGR_LEAN_SHELL_MODE+set}" "${HUGR_LEAN_REAL_SHELL+set}"';
 let build: string | undefined;
 
 before(async () => {
@@ -27,7 +28,7 @@ after(async () => {
 
 type Mode = "hold" | "stderr" | "binary" | "large" | "background" | "merged" | "closed-stderr" | "backpressure" | "ordered";
 
-async function sandbox(t: TestContext, options: { code?: number; mode?: Mode } = {}) {
+async function sandbox(t: TestContext, options: { code?: number; mode?: Mode; captureOnly?: boolean } = {}) {
   const cwd = await mkdtemp(join(tmpdir(), "hugr-lean-shell-test-"));
   const cargoPath = join(cwd, "cargo");
   await writeFile(cargoPath, `#!/usr/bin/env node
@@ -80,7 +81,8 @@ if (mode === "hold") {
     const child = spawn(process.execPath, [join(build!, "cli/shell.js"), ...args], {
       cwd, detached: true, stdio,
       env: { ...process.env, PATH: `${cwd}:${dirname(process.execPath)}:/usr/bin:/bin`, HUGR_LEAN_REAL_SHELL: "/bin/sh",
-        FIXTURE_EXIT: String(options.code ?? 0), FIXTURE_MODE: options.mode ?? "" },
+        HUGR_LEAN_SHELL_MODE: options.captureOnly ? "capture" : "",
+        FIXTURE_EXIT: String(options.code ?? 0), FIXTURE_MODE: options.mode ?? "", FIXTURE_ENV: "preserved" },
     });
     const stdout: Buffer[] = [], stderr: Buffer[] = [];
     children.add(child);
@@ -107,6 +109,18 @@ test("selected shell filters a complete success and forwards unknown invocations
     { code: 0, signal: null, stdout: Buffer.from(summary), stderr: Buffer.alloc(0) });
   assert.deepEqual(await start(["-c", 'printf "%s" "$1"', "name", "café🔥\r\n"]).done,
     { code: 0, signal: null, stdout: Buffer.from("café🔥\r\n"), stderr: Buffer.alloc(0) });
+  assert.deepEqual(await start(["-c", inspectEnv]).done,
+    { code: 0, signal: null, stdout: Buffer.from("preserved:set:set"), stderr: Buffer.alloc(0) });
+});
+
+test("capture mode preserves recognized success and unknown stdout and stderr", posixOnly, async (t) => {
+  const { start } = await sandbox(t, { captureOnly: true });
+  assert.deepEqual(await start(["-c", "cargo build"]).done,
+    { code: 0, signal: null, stdout: Buffer.from(cargo), stderr: Buffer.alloc(0) });
+  assert.deepEqual(await start(["-c", "printf 'original café\\r\\n'; printf 'diagnostic 🔥\\r\\n' >&2; exit 23"]).done,
+    { code: 23, signal: null, stdout: Buffer.from("original café\r\n"), stderr: Buffer.from("diagnostic 🔥\r\n") });
+  assert.deepEqual(await start(["-c", inspectEnv]).done,
+    { code: 0, signal: null, stdout: Buffer.from("preserved::"), stderr: Buffer.alloc(0) });
 });
 
 test("nonzero exit and stderr preserve the complete original", posixOnly, async (t) => {
@@ -143,6 +157,21 @@ test("SIGKILL of the entire command group preserves the buffered original", { ..
   const { child, done } = start(["-c", "cargo build"]);
   await expectOutputMarker(cwd);
   assert.ok(child.pid);
+  process.kill(-child.pid, "SIGKILL");
+  assert.deepEqual(await done,
+    { code: null, signal: "SIGKILL", stdout: Buffer.from(cargo), stderr: Buffer.alloc(0) });
+});
+
+test("capture mode places a relay outside an unknown command's group", { ...posixOnly, timeout: 47_000 }, async (t) => {
+  const { cwd, start } = await sandbox(t, { mode: "hold", captureOnly: true });
+  const { child, done } = start(["-c", "cargo build; :"]);
+  await expectOutputMarker(cwd);
+  assert.ok(child.pid);
+  const processes = execFileSync("/bin/ps", ["-axo", "ppid=,pgid=,command="], { encoding: "utf8" });
+  const relay = processes.split("\n").map((line) => line.match(/^\s*(\d+)\s+(\d+)\s+.*shell-relay\.js /))
+    .find((match) => Number(match?.[1]) === child.pid);
+  assert.ok(relay, "The unknown command must run with a relay");
+  assert.notEqual(Number(relay[2]), child.pid);
   process.kill(-child.pid, "SIGKILL");
   assert.deepEqual(await done,
     { code: null, signal: "SIGKILL", stdout: Buffer.from(cargo), stderr: Buffer.alloc(0) });

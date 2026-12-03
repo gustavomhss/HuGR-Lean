@@ -14,6 +14,12 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
+## 0.5.1 — 2026-12-02
+
+Set `HUGR_LEAN_SHELL_MODE=capture` when using `hugr-lean-shell` with a harness that manages its own model-output reduction. On supported POSIX shell calls, the detached relay forwards the original stdout and stderr. The harness can then apply its existing preferences, accounting and recovery to that output.
+
+The launcher keeps `HUGR_LEAN_SHELL_MODE` and `HUGR_LEAN_REAL_SHELL` out of the real shell's environment in capture mode. Leave the mode unset for the standalone collector's existing reduction behavior.
+
 ## 0.5.0 — 2026-12-02
 
 Install with `npm install -g hugr-lean@0.5.0`. Select the absolute path of `hugr-lean-shell`
