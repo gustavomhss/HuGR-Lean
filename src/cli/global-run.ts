@@ -5,8 +5,9 @@ import { isatty } from "node:tty";
 import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
 import { matchBunSession } from "../profiles/bun-session.js";
-import { filterBunTerminal, knownBunTerminalLine } from "../profiles/bun-terminal.js";
+import { bunTerminalReport } from "../profiles/bun-terminal.js";
 import { terminalCompilerReport } from "../profiles/tsc.js";
+import { bunRunTerminalReport, inBunPackageScript } from "./bun-run.js";
 import { runForegroundTerminal } from "./foreground-terminal.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
 import { replaceProcess } from "./launch.js";
@@ -62,21 +63,21 @@ async function main(): Promise<void> {
   const shell = program === "bash" || program === "sh";
   const bunCapture = { HUGR_LEAN_BUN_ACTIVE: "1" };
   const alreadyLaunched = shell && !!process.env.HUGR_LEAN_LAUNCH_SHELL;
-  const active = !alreadyLaunched && enabled(state);
+  // Package scripts can invoke our shims through inherited PATH. The top-level
+  // Bun report owns the whole script, including lifecycle output and unknown stages.
+  const active = !alreadyLaunched && !inBunPackageScript(process.env) && enabled(state);
   // The native shell owns exec failures and shebangless executable fallback.
   // The constant script passes the selected executable and all arguments literally.
   const dispatcher = existsSync("/bin/bash") ? "/bin/bash" : "/bin/sh";
   const script = dispatcher === "/bin/bash" ? nativeBashExec : 'set +p; exec "$@"';
   const argv = ["-p", "-c", script, program, real, ...args];
   if (active && [0, 1, 2].every(isatty)) {
-    const operation = bun && !process.env.HUGR_LEAN_BUN_ACTIVE && matchBunSession([program, ...args]);
-    const report = operation ? {
-      knownLine: (line: string) => knownBunTerminalLine(operation, line),
-      reduce: (output: string) => filterBunTerminal([program, ...args].join(" "), output, 0, true),
-      env: bunCapture,
-    } : terminalCompilerReport([program, ...args]);
+    const invoked = [program, ...args];
+    const operation = bun && matchBunSession(invoked);
+    const report = !bun ? terminalCompilerReport(invoked) : process.env.HUGR_LEAN_BUN_ACTIVE ? undefined
+      : operation ? bunTerminalReport(invoked.join(" "), operation) : bunRunTerminalReport(args);
     if (report) {
-      const result = await runForegroundTerminal(dispatcher, argv, report);
+      const result = await runForegroundTerminal(dispatcher, argv, { ...report, env: operation ? bunCapture : undefined });
       if (result) return finishObserved(result);
     }
   }

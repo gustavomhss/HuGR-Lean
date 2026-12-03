@@ -30,6 +30,13 @@ export function knownBunTerminalLine(command: BunSessionCommand, raw: string): b
     : knownBunSessionLine(command, "stdout", text);
 }
 
+export function bunTerminalReport(command: string, operation: BunSessionCommand) {
+  return {
+    knownLine: (line: string) => knownBunTerminalLine(operation, line),
+    reduce: (output: string) => filterBunTerminal(command, output, 0, true),
+  };
+}
+
 function visibleSpaces(raw: string, positions: ReadonlySet<number>): number[] {
   const removed: number[] = [];
   let column = 0, start = 0;

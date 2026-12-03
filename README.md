@@ -244,6 +244,8 @@ The same activation recognizes supported Bun install, build and test output from
 native commands in an interactive foreground terminal or with separate capture pipes.
 It also recognizes native verbose reference builds from `tsc` and `tsgo` in a
 foreground terminal, including the compilers' default colored presentation.
+The same foreground path covers `bun run <script>` when the current package declares
+one supported compiler, Bun build or Bun test command as the script body.
 See the [CLI manual](src/cli/MANUAL.md#global-activation) for exact forms and passthrough.
 
 ### Explicit process launch
