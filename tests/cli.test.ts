@@ -169,6 +169,16 @@ test("launch preserves Bash startup options that affect execution", launchHost, 
     { code: 1, stdout: Buffer.alloc(0), stderr: "" });
 });
 
+test("the Dash entry point preserves Bash startup options supplied by the harness", launchHost, async (t) => {
+  try { await lstat("/bin/dash"); } catch { t.skip("requires /bin/dash"); return; }
+  const { run } = await sandbox(t, { SHELL: "/bin/sh", SHELLOPTS: undefined, BASHOPTS: undefined, LC_ALL: "C", PATH: "/usr/bin:/bin" });
+  const invoke = `const r = require("node:child_process").spawnSync("bash", ["-c", "false; printf survived"],
+    { env: { ...process.env, SHELLOPTS: "errexit" } });
+    process.stdout.write(r.stdout); process.stderr.write(r.stderr); process.exitCode = r.status;`;
+  assert.deepEqual(await run(["launch", "--", process.execPath, "-e", invoke]),
+    { code: 1, stdout: Buffer.alloc(0), stderr: "" });
+});
+
 test("compiled version and doctor report package facts from an isolated cwd", async (t) => {
   const { directory, run } = await sandbox(t);
   const { version } = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
