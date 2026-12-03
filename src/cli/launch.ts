@@ -6,16 +6,19 @@ import { fileURLToPath } from "node:url";
 
 const aliases = ["bash", "sh"] as const;
 type Alias = typeof aliases[number];
-const shimDirectory = (name: Alias | "shell"): URL => new URL(`./launch-shells/${name}/`, import.meta.url);
+const shimDirectory = (name: Alias | "shell", dash = false): URL => new URL(`./launch-shells/${dash ? "dash/" : ""}${name}/`, import.meta.url);
 const targetKey = (name: Alias): string => `HUGR_LEAN_LAUNCH_${name.toUpperCase()}`;
 const collector = fileURLToPath(new URL("./shell.js", import.meta.url));
 
 /** Stage package-local entry points. Only the launcher adds them to a child's environment. */
 export async function stageLaunchShims(): Promise<void> {
-  await Promise.all((["shell", ...aliases] as const).map(async (name) => {
-    const directory = shimDirectory(name);
+  await Promise.all([false, true].flatMap((dash) => (["shell", ...aliases] as const).map(async (name) => {
+    const directory = shimDirectory(name, dash);
     const shim = new URL(name, directory);
     const target = name === "shell" ? "HUGR_LEAN_LAUNCH_SHELL" : targetKey(name);
+    const originalArg0 = name === "shell" ? "" : `if [ -x /bin/bash ]; then
+    exec /bin/bash -p -c 'set +p; exec -a "$0" "$1" "\${@:2}"' ${name} "$real" "$@"
+  fi`;
     await mkdir(directory, { recursive: true });
     const native = name === "shell" ? 'exec /bin/sh "$@"' : `
 root=\${0%/*}
@@ -39,16 +42,19 @@ done
 PATH="$kept"
 export PATH
 exec ${name} "$@"`;
-    await writeFile(shim, `#!/bin/sh -p
-set +p
+    const nativeOptions = dash ? `if [ -n "\${SHELLOPTS-}\${BASHOPTS-}" ]; then exec "$real" "$@"; fi` : "";
+    await writeFile(shim, `#!${dash ? "/bin/dash" : "/bin/sh -p"}
+${dash ? "" : "set +p"}
 real="\${${target}-}"
 if [ -z "$real" ]; then
   ${native}
 fi
+${nativeOptions}
 # Keep Node bootstrap and debug options out of the shell bridge.
 if [ -z "$HUGR_LEAN_LAUNCH_NODE" ] || [ -z "$HUGR_LEAN_LAUNCH_COLLECTOR" ] ||
    [ -n "\${NODE_OPTIONS-}\${NODE_DEBUG-}\${NODE_DEBUG_NATIVE-}\${NODE_REDIRECT_WARNINGS-}\${NODE_V8_COVERAGE-}\${NODE_CHANNEL_FD-}\${NODE_UNIQUE_ID-}" ]; then
-  exec "$real" "$@"
+  ${originalArg0}
+  ${name === "shell" ? 'exec "$real" "$@"' : native}
 fi
 HUGR_LEAN_LAUNCH_TARGET="$real"
 HUGR_LEAN_LAUNCH_ARGV0="${name === "shell" ? "" : name}"
@@ -56,7 +62,7 @@ export HUGR_LEAN_LAUNCH_TARGET HUGR_LEAN_LAUNCH_ARGV0
 exec "$HUGR_LEAN_LAUNCH_NODE" "$HUGR_LEAN_LAUNCH_COLLECTOR" "$@"
 `);
     await chmod(shim, 0o755);
-  }));
+  })));
 }
 
 function executable(file: string): boolean {
@@ -69,7 +75,7 @@ function executable(file: string): boolean {
 }
 
 export function resolveProgram(name: string, directories: readonly string[], exclude?: string): string | undefined {
-  const locations = name.includes("/") ? [resolve(name)] : directories.map((directory) => resolve(directory, name));
+  const locations = name.includes("/") ? [name] : directories.map((directory) => directory ? `${directory}/${name}` : name);
   let excluded: ReturnType<typeof statSync> | undefined;
   if (exclude) {
     try { excluded = statSync(exclude); } catch { /* No installed shim to skip yet. */ }
@@ -97,14 +103,18 @@ export function supportsProcessReplacement(): boolean {
   return (process.platform === "linux" || process.platform === "darwin") && typeof execve === "function";
 }
 
+export function restoreIgnoredSignal(signal: NodeJS.Signals): void {
+  if (signal !== "SIGPIPE" && signal !== "SIGXFSZ") return;
+  const reset = () => {};
+  process.on(signal, reset);
+  process.off(signal, reset);
+}
+
 export function replaceProcess(entry: string, argv: string[], env: NodeJS.ProcessEnv): never {
   if (!execve) throw new Error("Process replacement requires Node.js 22.15 or newer");
   // Restore the usual POSIX defaults for the signals Node ignores at startup.
-  const reset = () => {};
-  for (const signal of ["SIGPIPE", "SIGXFSZ"] as const) {
-    process.on(signal, reset);
-    process.off(signal, reset);
-  }
+  restoreIgnoredSignal("SIGPIPE");
+  restoreIgnoredSignal("SIGXFSZ");
   return execve(entry, argv, env);
 }
 
@@ -116,16 +126,20 @@ export function launch(args: readonly string[]): never {
     throw new Error("hugr-lean launch requires Linux or macOS and Node.js 22.15 or newer");
   }
 
-  const shellShim = fileURLToPath(new URL("shell", shimDirectory("shell")));
-  const paths = aliases.map((name) => ({ name, directory: resolve(fileURLToPath(shimDirectory(name))) }));
+  const dash = executable("/bin/dash");
+  const shellShim = fileURLToPath(new URL("shell", shimDirectory("shell", dash)));
+  const paths = aliases.map((name) => ({ name, directory: resolve(fileURLToPath(shimDirectory(name, dash))) }));
   const oldPaths = (process.env.PATH ?? "/usr/bin:/bin").split(delimiter);
-  const managed = new Set(paths.map(({ directory }) => resolve(directory)));
+  const managed = new Set([false, true].flatMap((variant) => aliases.map((name) => resolve(fileURLToPath(shimDirectory(name, variant))))));
   const basePaths = oldPaths.filter((directory) => !managed.has(resolve(directory)));
   const firstRelative = basePaths.findIndex((directory) => !isAbsolute(directory));
   // A relative entry can acquire a new winner when the harness starts a tool in another directory.
   const stablePaths = firstRelative < 0 ? basePaths : basePaths.slice(0, firstRelative);
   const entry = resolveProgram(program, basePaths);
   if (!entry) throw new Error(`Executable not found: ${program}`);
+  if (process.env.SHELLOPTS || process.env.BASHOPTS) {
+    return replaceProcess(entry, [program, ...parameters], process.env);
+  }
 
   const inherited = process.env.SHELL;
   const realShell = (inherited === shellShim ? process.env.HUGR_LEAN_LAUNCH_SHELL : inherited) || defaultShell();

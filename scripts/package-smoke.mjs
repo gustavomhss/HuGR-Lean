@@ -352,8 +352,9 @@ export async function runPackageSmoke({ root = ROOT, cli = true, opencode = fals
         assert.equal(shim.stdout.trim(), manifest.version, "Installed CLI shim version differs");
         if ((process.platform === "darwin" || process.platform === "linux") && typeof process.execve === "function") {
           const launch = await command(executable, ["launch", "--", process.execPath, "-p", "process.env.SHELL"], options);
-          const shell = path.join(installed, "dist/cli/launch-shells/shell/shell");
-          assert.equal(await realpath(launch.stdout.trim()), await realpath(shell), "Installed launch did not activate the package shell");
+          const shells = ["shell/shell", "dash/shell/shell"].map((file) => path.join(installed, "dist/cli/launch-shells", file));
+          const installedShells = await Promise.all(shells.map((shell) => realpath(shell)));
+          assert.ok(installedShells.includes(await realpath(launch.stdout.trim())), "Installed launch did not activate the package shell");
         }
       }
       const version = await command(process.execPath, [...nodeArgs, target, "--version"], { ...options, timeout: 30000 });
