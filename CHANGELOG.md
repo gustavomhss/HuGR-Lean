@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — 2026-12-03
+
+- Add `hugr-lean on`, `off` and `status` for per-user activation in Bash and Zsh on Linux and macOS. Supported shell calls use native tools through the configured PATH. Direct terminal filtering starts with explicitly formatted, numbered ripgrep output.
+- Add `hugr-lean launch -- <program> [args...]` for process-scoped activation through inherited `SHELL` and PATH.
+- Reuse the process relay for managed shell and terminal output. Failed, interrupted and unrecognized output retains the original bytes.
+
 ## 0.5.0 — 2026-12-02
 
 - Add `hugr-lean-shell` for native shell selection. On POSIX a relay outside the command group preserves captured bytes when that group receives SIGKILL and the harness keeps its result pipes open.

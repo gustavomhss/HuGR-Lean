@@ -1,6 +1,6 @@
 # CLI manual
 
-Requires Node 22+. Install with `npm install -g hugr-lean@0.5.0`, or build the
+Requires Node 22+. Install with `npm install -g hugr-lean@0.6.0`, or build the
 checkout and run `node dist/cli/index.js`. `tests/cli.test.ts` exercises the compiled entry;
 clean-installed package/bin smoke is separate.
 
