@@ -25,6 +25,7 @@ COMPILERS = [
 ]
 FRAME = re.compile(rb"\x1eBEGIN ([a-z-]+) (\d+)\r\n([\s\S]*?)\x1eEND \1 (\d+)\r\n")
 OUTPUT_FILES = ("dist/index.js", "dist/index.d.ts")
+CAPTURES = pathlib.Path(__file__).resolve().parents[1] / "fixtures/profiles/tsc/native-compiler/terminal-captures.json"
 
 
 def fixture(path):
@@ -124,16 +125,33 @@ def main():
         assert subprocess.check_output([lean, "on"], env=env) == b"on\n"
         assert subprocess.check_output([lean, "off"], env=env) == b"off\n"
         lean_command = shlex.quote(str(lean))
-        body = [f'test "$({lean_command} status)" = off || exit 91']
+        body = ['lean_prefix="${PATH%%:*}"',
+                f'test "$lean_prefix" = {shlex.quote(str(managed))} || exit 90',
+                f'test "$({lean_command} status)" = off || exit 91']
+        replay = pathlib.Path(root, "replay")
+        replay.mkdir()
+        capture = json.loads(CAPTURES.read_text(encoding="utf-8"))[0]
+        (replay / "report.txt").write_bytes(capture["output"].encode())
+        emitter = replay / "tsc"
+        emitter.write_text('''#!/bin/sh
+[ -t 0 ] && [ -t 1 ] && [ -t 2 ] || exit 97
+cat ./report.txt
+exit "${LEAN_REPLAY_STATUS:-0}"
+''')
+        emitter.chmod(0o700)
         expected = {}
         for mode in ("native", "active"):
             if mode == "active":
                 body.append(f'test "$({lean_command} on)" = on || exit 92')
+            body.extend(['export PATH="$lean_prefix"' + shlex.quote(f":{replay}:{tools}"),
+                         "cd " + shlex.quote(str(replay)) + " || exit 94",
+                         frame(f"{mode}-replay", capture["command"]),
+                         frame(f"{mode}-replay-failure", "LEAN_REPLAY_STATUS=17 " + capture["command"])])
             for name, cli, version in COMPILERS:
                 area = root / mode / name
                 fixture(area)
                 binaries = f"{classic_bin}:{native_bin}" if name == "classic" else f"{native_bin}:{classic_bin}"
-                body.append("export PATH=" + shlex.quote(f"{managed}:{binaries}:{tools}"))
+                body.append('export PATH="$lean_prefix"' + shlex.quote(f":{binaries}:{tools}"))
                 body.append(f'test "$(command -v {cli})" = {shlex.quote(str(managed / cli))} || exit 93')
                 body.append("cd " + shlex.quote(str(area)) + " || exit 94")
                 prefix = f"{mode}-{name}-"
@@ -156,7 +174,12 @@ def main():
                  'printf "export const n: number = 42;\\n" > lib/index.ts',
                  "tsgo -b --force >/dev/null || exit 96", frame("off", "tsgo -b --verbose")]
         observed = capture(shell, env, "\n".join(body))
-        assert len(observed) == 2 * len(COMPILERS) * 8 + 1, observed.keys()
+        assert len(observed) == 2 * len(COMPILERS) * 8 + 5, observed.keys()
+        native_replay = capture["output"].encode().replace(b"\n", b"\r\n")
+        expected_replay = capture["expected"].encode().replace(b"\n", b"\r\n")
+        assert observed["native-replay"] == (native_replay, 0)
+        assert observed["active-replay"] == (expected_replay, 0)
+        assert observed["native-replay-failure"] == observed["active-replay-failure"] == (native_replay, 17)
         for name, cli, _ in COMPILERS:
             native_area, active_area = root / "native" / name, root / "active" / name
             for label in commands:
