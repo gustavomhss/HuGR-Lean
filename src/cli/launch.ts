@@ -42,7 +42,9 @@ done
 PATH="$kept"
 export PATH
 exec ${name} "$@"`;
-    const nativeOptions = dash ? `if [ -n "\${SHELLOPTS-}\${BASHOPTS-}" ]; then exec "$real" "$@"; fi` : "";
+    const nativeOptions = dash ? `if [ -n "\${SHELLOPTS-}\${BASHOPTS-}" ]; then
+  ${name === "shell" ? 'exec "$real" "$@"' : native}
+fi` : "";
     await writeFile(shim, `#!${dash ? "/bin/dash" : "/bin/sh -p"}
 ${dash ? "" : "set +p"}
 real="\${${target}-}"
