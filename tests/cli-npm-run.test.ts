@@ -14,23 +14,25 @@ const pre = erase + "|" + erase;
 const post = "\\" + erase;
 
 test("npm run binds both banner lines and preserves progress only at report boundaries", context => {
-  const cwd = process.cwd(), home = process.env.HOME;
-  const userProfile = process.env.USERPROFILE;
-  const config = process.env.npm_config_userconfig;
+  const cwd = process.cwd();
   const root = mkdtempSync(join(tmpdir(), "lean-npm-run-unit-"));
+  const environment = Object.entries(process.env).filter(([key]) => /^(?:npm_config_|PREFIX$|DESTDIR$|PATH$|HOME$|USERPROFILE$)/iu.test(key));
+  for (const [key] of environment) delete process.env[key];
+  const nodeBin = join(root, "node", "bin");
+  mkdirSync(nodeBin, { recursive: true });
+  writeFileSync(join(nodeBin, "node"), "", { mode: 0o700 });
+  const config = join(root, "user.npmrc");
+  writeFileSync(config, "");
   process.chdir(root);
   process.env.HOME = root;
   process.env.USERPROFILE = root;
-  process.env.npm_config_userconfig = "/dev/null";
+  process.env.PATH = nodeBin;
+  process.env.npm_config_userconfig = config;
   context.after(() => {
     process.chdir(cwd);
     rmSync(root, { recursive: true, force: true });
-    if (home === undefined) delete process.env.HOME;
-    else process.env.HOME = home;
-    if (userProfile === undefined) delete process.env.USERPROFILE;
-    else process.env.USERPROFILE = userProfile;
-    if (config === undefined) delete process.env.npm_config_userconfig;
-    else process.env.npm_config_userconfig = config;
+    for (const key of ["HOME", "USERPROFILE", "PATH", "npm_config_userconfig"]) delete process.env[key];
+    for (const [key, value] of environment) process.env[key] = value;
   });
 
   const scripts = { "build:local": " " + build.command + "  " };
