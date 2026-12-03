@@ -33,6 +33,13 @@ test("ESLint forwards diagnostics and only drops the final blank newline", () =>
   }
 });
 
+test("ESLint counts colored terminal output in UTF-8 bytes", () => {
+  const message = "警".repeat(355_000);
+  const output = rows.join("\r\n").replace("preserve this message", message) + "\r\n";
+  assert.ok(output.length < 1_048_576 && Buffer.byteLength(output) > 1_048_576);
+  assert.equal(eslintWarningTerminalReport().reduce(output), undefined);
+});
+
 test("ESLint admits only the pinned native binary and rejects ambiguous package scripts", { skip: process.platform === "win32" }, t => {
   const previous = process.cwd();
   const root = mkdtempSync(join(tmpdir(), "lean-eslint-identity-"));
@@ -59,7 +66,7 @@ test("ESLint admits only the pinned native binary and rejects ambiguous package 
   const bin = join(root, "node_modules", ".bin");
   mkdirSync(bin);
   symlinkSync(executable, join(bin, "eslint"));
-  assert.ok(eslintTerminalReport(["."], executable));
+  assert.ok(eslintTerminalReport(["."], join(bin, "eslint")));
   assert.equal(eslintTerminalReport(["--format", "json", "."], executable), undefined);
   assert.equal(eslintTerminalReport(["--max-warnings", "0", "."], executable), undefined);
   assert.equal(eslintTerminalReport(["."], "/missing/eslint"), undefined);
@@ -75,6 +82,7 @@ test("ESLint admits only the pinned native binary and rejects ambiguous package 
   writeFileSync(join(root, ".pnp.cjs"), "");
   assert.equal(scriptEslintTerminalReport(["eslint", "."], "yarn", { devDependencies: { eslint: "9.37.0" } }), undefined);
   writeFileSync(join(bin, "node"), "", { mode: 0o700 });
+  assert.equal(eslintTerminalReport(["."], join(bin, "eslint")), undefined);
   assert.equal(scriptEslintTerminalReport(["eslint", "."], "npm", {}), undefined);
   writeFileSync(metadata, JSON.stringify({ ...pin, version: "9.38.0" }));
   assert.equal(eslintTerminalReport(["."], executable), undefined);

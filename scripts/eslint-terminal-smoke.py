@@ -18,6 +18,7 @@ YARN_DONE = re.compile(rb"(Done in )\d+\.\d{2}(s\.\r\n)")
 WARNING = "✖ 2 problems (0 errors, 2 warnings)".encode()
 FIXES = b"  0 errors and 1 warning potentially fixable"
 LIVE = b"custom ESLint output with  spaces"
+REDIRECTED = b"diagnostic from a sibling interpreter"
 COMMANDS = {
     "warnings": "warning.js fixable.js",
     "failed": "error.js",
@@ -126,6 +127,12 @@ def main():
             install(project, label, executable, manager_env)
 
         work = root / "npm" / "work"
+        pnpm_work = root / "pnpm" / "work"
+        alternative = pnpm_work / "alternative-node"
+        alternative.write_text("""#!/bin/sh
+printf '\n/alternate/file.js\n  1:2  warning  diagnostic from a sibling interpreter  custom-rule\n\n✖ 1 problem (0 errors, 1 warning)\n\n'
+""")
+        alternative.chmod(0o700)
         native_paths = ":".join(str(root / label / "bin") for label in managers)
         activation = f"{work / 'node_modules/.bin'}:{native_paths}:{base}"
         cli = shlex.quote(str(lean))
@@ -150,6 +157,15 @@ def main():
                         prefix += " LEAN_RELEASE=" + shlex.quote(str(barriers[frame]))
                     command = f"{prefix} {manager} " + (args if direct else f"run lint-{case}")
                     commands.append(terminal["frame"](frame, command))
+            pnpm_bin = pnpm_work / "node_modules/.bin"
+            direct_path = f"{managed}:{pnpm_bin}:{base}" if mode == "active" else f"{pnpm_bin}:{base}"
+            selected = managed / "eslint" if mode == "active" else pnpm_bin / "eslint"
+            commands += ["export PATH=" + shlex.quote(direct_path), "cd " + shlex.quote(str(pnpm_work)),
+                         f'test "$(command -v eslint)" = {shlex.quote(str(selected))} || exit 94',
+                         terminal["frame"](f"{mode}-pnpm-direct", "FORCE_COLOR=1 eslint warning.js fixable.js"),
+                         "ln -s ../../alternative-node node_modules/.bin/node",
+                         terminal["frame"](f"{mode}-pnpm-interpreter", "FORCE_COLOR=1 eslint warning.js"),
+                         "rm node_modules/.bin/node"]
         commands.append(f'test "$({cli} off)" = off || exit 93')
 
         def release(data):
@@ -160,6 +176,12 @@ def main():
                     flag.touch()
 
         captured = terminal["capture"](shell, env, "\n".join(commands), observe=release, timeout=420)
+        base_direct, direct_status = captured["native-pnpm-direct"]
+        assert direct_status == 0 and captured["active-pnpm-direct"] == (without_final_blank(base_direct), 0)
+        base_interpreter, interpreter_status = captured["native-pnpm-interpreter"]
+        assert REDIRECTED in base_interpreter and interpreter_status == 0
+        assert captured["active-pnpm-interpreter"] == (base_interpreter, interpreter_status)
+        print(f"{shell}: ESLint direct pnpm launcher preserves alternate-interpreter output")
         for label in ("direct", *managers):
             for case in COMMANDS:
                 baseline, native_status = captured[f"native-{label}-{case}"]

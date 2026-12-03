@@ -137,8 +137,9 @@ export function eslintWarningTerminalReport() {
       return true;
     },
     reduce(output: string): string | undefined {
+      if (Buffer.byteLength(output) > LIMIT) return;
       const newline = /\r?\n$/u.exec(output);
-      if (!newline || output.length > LIMIT || !warningEnvelope(visible(output).replace(/\r\n/gu, "\n"))) return;
+      if (!newline || !warningEnvelope(visible(output).replace(/\r\n/gu, "\n"))) return;
       // The leading separator and diagnostics have already reached the user. Only
       // omit the final blank line's newline. In a colored report that line also
       // carries closing SGR codes, which must still reach the original terminal.

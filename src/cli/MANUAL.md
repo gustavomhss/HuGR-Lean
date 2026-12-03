@@ -173,7 +173,9 @@ and literal lint scripts under Bun, npm, pnpm, Yarn Classic, and Yarn 4 with the
 blank newline of a complete warning-only Stylish report on exit zero. Colors,
 warning paths, messages, rule names, and fix counts stay in their original
 order. Failures, custom output, other formatters, and ambiguous launchers keep
-their native transcript. [Installed terminal smoke](../../scripts/eslint-terminal-smoke.py)
+their native transcript. The direct `eslint` shim is staged when `hugr-lean on`
+can resolve the executable on PATH. Package scripts resolve their ESLint binary
+at invocation time. [Installed terminal smoke](../../scripts/eslint-terminal-smoke.py)
 
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.

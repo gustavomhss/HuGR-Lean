@@ -38,8 +38,12 @@ function eslintEntry(path: string): boolean {
 export function eslintTerminalReport(args: readonly string[], executable: string): TerminalReport | undefined {
   if (process.env.NODE_OPTIONS || !matchEslintCommand(["eslint", ...args])) return;
   try {
+    const bin = dirname(executable);
+    const packageBin = basename(bin) === ".bin";
+    // A generated pnpm shim prefers its sibling Node binary over PATH.
+    if (packageBin && resolveProgram("node", [bin])) return;
     if (eslintEntry(executable)) return eslintWarningTerminalReport();
-    if (basename(dirname(executable)) === ".bin") {
+    if (packageBin) {
       const target = pnpmScriptTarget(executable);
       if (target && eslintEntry(target)) return eslintWarningTerminalReport();
     }
