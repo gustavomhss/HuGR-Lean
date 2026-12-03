@@ -29,6 +29,12 @@ test("pnpm run preserves verified headers and defers to native execution for amb
   for (const directory of [member, configDir, nodeBin, dirname(executable)]) mkdirSync(directory, { recursive: true });
   writeFileSync(join(nodeBin, "node"), "", { mode: 0o700 });
   writeFileSync(executable, "");
+  const installation = dirname(dirname(executable));
+  writeFileSync(join(installation, "package.json"), JSON.stringify({ name: "pnpm", version: "10.34.9" }));
+  const bundled = join(installation, "dist", "pnpmrc");
+  mkdirSync(dirname(bundled));
+  const wrapper = join(nodeBin, "pnpm");
+  writeFileSync(wrapper, '#!/bin/sh\nexec "$real" "$@"\n');
   Object.assign(process.env, { HOME: root, USERPROFILE: root, XDG_CONFIG_HOME: dirname(configDir), PATH: nodeBin });
   process.chdir(member);
   const manifest = { name: "@scope/member", version: "1.0.0", scripts: { build: build.command } };
@@ -57,7 +63,9 @@ test("pnpm run preserves verified headers and defers to native execution for amb
     assert.equal(selected(), undefined);
   }
   writeFileSync(workspace, packages);
+  assert.equal(pnpmRunTerminalReport(["run", "build"], wrapper), undefined);
   for (const [path, content] of [
+    [bundled, "script-shell=./launch.sh\n"],
     [join(configDir, "config.yaml"), "scriptShell: ./launch.sh\n"],
     [join(configDir, "rc"), "script-shell=./launch.sh\n"],
     [join(root, ".npmrc"), "script-shell=./launch.sh\n"],

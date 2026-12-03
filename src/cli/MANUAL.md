@@ -135,7 +135,8 @@ root or member. pnpm resolves the local executables, including its usual workspa
 root fallback. Lean keeps the native script banner and filters the complete
 report on success. Options such as `--filter`, `--recursive` and `--dir`, script
 hooks and unrecognized project or global configuration use native output.
-The [installed pnpm smoke](../../scripts/pnpm-run-terminal-smoke.py) compares
+Lean covers direct pnpm installations. Launchers that select a pnpm installation
+at runtime, including Corepack, keep native output. The [installed pnpm smoke](../../scripts/pnpm-run-terminal-smoke.py) compares
 package resolution, reports, generated artifacts and failures on pnpm 10, 11
 and 12. On upgrade, run `hugr-lean on` to stage the pnpm entry point.
 

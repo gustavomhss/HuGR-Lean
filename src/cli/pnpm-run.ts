@@ -1,6 +1,6 @@
-import { realpathSync } from "node:fs";
+import { closeSync, constants, openSync, readSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
-import { delimiter, dirname, join } from "node:path";
+import { basename, delimiter, dirname, join } from "node:path";
 import { resolveProgram } from "./launch.js";
 import { framedRunReport, localRunScript, readLocalText } from "./package-script.js";
 import type { TerminalReport } from "./foreground-terminal.js";
@@ -44,6 +44,30 @@ function dataOnly(source: string): boolean {
   return true;
 }
 
+function installationConfig(executable: string): string | null | undefined {
+  const resolved = realpathSync(executable);
+  const name = basename(resolved);
+  const bin = dirname(resolved);
+  if (basename(bin) === "bin" && /^pnpm\.[cm]js$/u.test(name)) {
+    const installation = dirname(bin);
+    const source = readLocalText(join(installation, "package.json"));
+    const manifest = source ? JSON.parse(source) : undefined;
+    if (manifest?.name === "pnpm" && /^(?:10|11)\./u.test(manifest.version)) return join(installation, "dist", "pnpmrc");
+  }
+
+  // The standalone pnpm binary has no package-local INI file. Shell and Node
+  // launchers may select an installation in another directory at runtime.
+  if (name !== "pnpm" && name !== "pnpm-native") return;
+  const fd = openSync(resolved, constants.O_RDONLY | constants.O_NONBLOCK);
+  try {
+    const header = Buffer.alloc(4);
+    if (readSync(fd, header, 0, header.length, 0) !== header.length) return;
+    const magic = header.readUInt32BE();
+    if (magic === 0x7f454c46 || magic === 0xcffaedfe || magic === 0xfeedfacf ||
+        magic === 0xcafebabe || magic === 0xbebafeca) return null;
+  } finally { closeSync(fd); }
+}
+
 function nativeConfig(cwd: string, executable: string): boolean {
   for (const [name, value] of Object.entries(process.env)) {
     if (value === undefined) continue;
@@ -57,9 +81,10 @@ function nativeConfig(cwd: string, executable: string): boolean {
     : process.platform === "darwin" ? join(home, "Library", "Preferences", "pnpm")
     : join(home, ".config", "pnpm");
   const node = resolveProgram("node", (process.env.PATH ?? "/usr/bin:/bin").split(delimiter)) ?? process.execPath;
-  const installation = dirname(dirname(realpathSync(executable)));
+  const builtin = installationConfig(executable);
+  if (builtin === undefined) return false;
   const system = join(dirname(dirname(realpathSync(node))), "etc", "npmrc");
-  if ([join(home, ".npmrc"), system, join(config, "rc"), join(installation, "dist", "pnpmrc")]
+  if ([join(home, ".npmrc"), system, join(config, "rc"), ...(builtin ? [builtin] : [])]
       .some(file => configCanRedirect(file, registryOnly)) ||
       configCanRedirect(join(config, "config.yaml"), dataOnly)) return false;
 
