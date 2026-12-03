@@ -5,7 +5,6 @@ import { isatty } from "node:tty";
 import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
 import { matchBunSession } from "../profiles/bun-session.js";
-import { runBunTerminal } from "./bun-terminal.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
 import { replaceProcess } from "./launch.js";
 import { admittedShellCommand, finishObserved, runObserved } from "./runner.js";
@@ -64,14 +63,8 @@ async function main(): Promise<void> {
   const dispatcher = existsSync("/bin/bash") ? "/bin/bash" : "/bin/sh";
   const script = dispatcher === "/bin/bash" ? nativeBashExec : 'set +p; exec "$@"';
   const argv = ["-p", "-c", script, program, real, ...args];
-  if (active && bun && !process.env.HUGR_LEAN_BUN_ACTIVE) {
-    const operation = matchBunSession(["bun", ...args]);
-    if (operation && [0, 1, 2].every(isatty)) {
-      const command = ["bun", ...args].join(" ");
-      const result = await runBunTerminal(dispatcher, argv, command, operation);
-      if (result) return finishObserved(result);
-    }
-  }
+  // Bun in a terminal keeps its original descriptors and takes over the
+  // shell-visible PID. Separate non-TTY pipes can use the capture runner.
   const command = active ? (terminal ? admittedTerminalSearch(args) : bun ? admittedBun(args) : admittedShellCommand(args)) : undefined;
   if (!command) return replaceProcess(dispatcher, [dispatcher, ...argv], process.env);
   const env = bun ? { ...process.env, HUGR_LEAN_BUN_ACTIVE: "1" } : undefined;
