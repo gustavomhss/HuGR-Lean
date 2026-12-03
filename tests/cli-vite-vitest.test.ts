@@ -30,6 +30,10 @@ test("Vite removes only alignment spaces and requires a complete native-looking 
   const report = viteTerminalReport("8.4.1");
   const compact = viteOutput.replace("café-🔥.js     ", "café-🔥.js ");
   assert.equal(report.reduce(viteOutput), compact);
+  // Vite aligns the gzip figures when a React bundle and small lazy chunks
+  // appear in the same report. The metric's spacing is still original output.
+  const wideMetrics = viteOutput.replace("gzip: 1.10", "gzip:  1.10");
+  assert.equal(report.reduce(wideMetrics), compact.replace("gzip: 1.10", "gzip:  1.10"));
   assert.ok(Buffer.byteLength(compact) < Buffer.byteLength(viteOutput));
   assert.ok(report.forwardLine(chunks));
   assert.ok(report.forwardTail(clear + "transforming (2) main.ts"));
