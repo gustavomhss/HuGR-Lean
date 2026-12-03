@@ -35,6 +35,8 @@ PASSTHROUGH = [
     ("extra-args", "bun run test --timeout 4000"),
     ("with-options", "BUN_OPTIONS=--silent bun run test"),
     ("parent-manifest", "(cd child && bun run parentcase)"),
+    ("file-fallback", "bun run ./main.ts"),
+    ("bin-fallback", "bun run script-binary"),
     ("redirected", "bun run build > forwarded.stdout 2> forwarded.stderr"),
     ("unknown-log", "bun run with-logs"),
     ("test-fail", "bun run bad-test"),
@@ -59,6 +61,9 @@ def fixture(work, native_bin):
               "printf 'invoked\\n' >> " + tool + ".runs\nexec " +
               shlex.quote(str(native_bin / tool)) + ' "$@"\n')
         binary.chmod(0o700)
+    binary = tools / "script-binary"
+    write(binary, "#!/bin/sh\nprintf 'local binary fallback\\n'\n")
+    binary.chmod(0o700)
     write(work / "main.ts", 'console.log("bundle");\n')
     write(work / "short.ts", "console.log(1);\n")
     write(work / "broken.ts", 'import "./missing-module";\n')
@@ -148,7 +153,7 @@ def main():
         for mode in ("native", "active"):
             work = root / mode
             fixture(work, native_bin)
-            fallback = work / "fallback"
+            fallback = root / f"{mode}-fallback"
             nested_fixture(fallback)
             if mode == "active":
                 body.append(f'test "$({lean_command} on)" = on || exit 92')
@@ -172,7 +177,7 @@ def main():
                 if key == "resolve":
                     assert b"/node_modules/.bin/tsc" in active and b"/node_modules/.bin/tsgo" in active
                 if key == "fallback":
-                    assert os.fsencode(managed / "tsc") in active and b"compiler-sentinel" in active
+                    assert code == 0 and os.fsencode(managed / "tsc") in active and b"compiler-sentinel" in active, active
                 if key == "typecheck-fail":
                     assert code > 0 and b"TS2322" in active
                 if key in ("test-fail", "build-fail"):
