@@ -23,6 +23,7 @@ versions = {
 }
 SPINNER = re.compile(rb"(?:[|/\\-]?\x1b\[1G\x1b\[0K)+")
 DONE = re.compile(rb"(Done in )\d+\.\d{2}(s\.\r?\n)")
+BUILD_TIME = re.compile(rb"(Build failed in )\d+(?:\.\d+)?(?:ms|s)")
 SUITE_TIME = re.compile(r"(?m)^( +[✓❯×][^\r\n]*? )\d+(?:\.\d+)?(?:ms|s)(?=\r?$)".encode())
 VARIABLE_TEST_TIME = re.compile(rb"(?m)^( +Start at +)\d\d:\d\d:\d\d\r$|^( +Duration +)[^\r\n]+\r$")
 
@@ -150,6 +151,8 @@ def main():
                     "check": f"FORCE_COLOR=1 {program} run check",
                     "logs": f"CI=1 {program} run log",
                     "failed": f"CI=1 {program} run fail",
+                    "build-failed": ("cp main.ts saved-main.ts && cp missing.ts main.ts && "
+                                     f'(FORCE_COLOR=1 {program} run build; status=$?; mv saved-main.ts main.ts; exit "$status")'),
                 }.items():
                     commands.append(terminal.frame(f"{mode}-{label}-{key}", script))
                 if label != "yarn-pnp":
@@ -173,11 +176,11 @@ def main():
                 if not file.exists() and marker in data and progress in data[data.index(marker):]:
                     file.touch()
 
-        output = terminal.capture(shell, env, "\n".join(commands), observe=release)
+        output = terminal.capture(shell, env, "\n".join(commands), observe=release, timeout=900)
         for label, _ in entries:
             program = label.split("-", 1)[0]
             work = root / label / "work"
-            for key in ("build", "check", "logs", "failed"):
+            for key in ("build", "check", "logs", "failed", "build-failed"):
                 baseline, status = output[f"native-{label}-{key}"]
                 active, code = output[f"active-{label}-{key}"]
                 assert status == code, (label, key, status, code, baseline, active)
@@ -189,6 +192,11 @@ def main():
                     assert code == 0 and b"\x1b[?25h" in active
                     if label != "yarn-pnp":
                         assert b"\nTest Files  2 passed (2)" in visible(active), (label, active)
+                elif key == "build-failed":
+                    assert code != 0 and b"unresolved-lean-proof.ts" in baseline, (label, key, code, baseline)
+                    def stable_build(report):
+                        return BUILD_TIME.sub(rb"\g<1><time>", visible(normalize(report, program, root)))
+                    assert stable_build(baseline) == stable_build(active), (label, key, baseline, active)
                 else:
                     marker = b"tool user evidence" if key == "logs" else b"expected 2 to be 9"
                     assert marker in baseline and marker in active and (code != 0) == (key == "failed"), (label, key, code, active)

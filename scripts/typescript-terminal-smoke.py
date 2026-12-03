@@ -45,14 +45,14 @@ def fixture(path):
     (path / "broken.txt").write_text('export const n: number = "café";\n', encoding="utf-8")
 
 
-def capture(shell, env, body, observe=None):
+def capture(shell, env, body, observe=None, timeout=300):
     pid, fd = pty.fork()
     if pid == 0:
         os.closerange(3, os.sysconf("SC_OPEN_MAX"))
         fcntl.ioctl(0, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
         os.execve(shell, [shell, "-lic", body], env)
     data = bytearray()
-    deadline = time.monotonic() + 300
+    deadline = time.monotonic() + timeout
     quiet = time.monotonic() + 45
     try:
         while time.monotonic() < min(deadline, quiet):
