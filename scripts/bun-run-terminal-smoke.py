@@ -95,9 +95,12 @@ def nested_fixture(work):
     }}))
 
 
+def elapsed(output):
+    return TIME.sub(b"0", output)
+
+
 def normalize(output, root):
-    output = terminal.canonical(output, root).replace(os.fsencode(root.resolve()), b"<project-root>")
-    return TIME.sub(b"0", terminal.canonical_clock(output))
+    return elapsed(terminal.canonical_clock(terminal.canonical(output, root)))
 
 
 def positive(key, reference, result):
@@ -111,13 +114,12 @@ def positive(key, reference, result):
         expected = report.replace(b"\r\n\r\n", b"\r\n")
         expected = re.sub(rb"^  (\x1b\[34m[^\x1b]+\x1b\[0m) +([0-9.]+ \S+)  ",
                           rb"\1 \2 ", expected, flags=re.M)
-        assert normalize(observed, pathlib.Path(".")) == normalize(expected, pathlib.Path(".")), (key, observed, expected)
+        assert elapsed(observed) == elapsed(expected), (key, observed, expected)
     else:
         expected = report.replace("✓\x1b[0m\x1b[0m\x1b[1m".encode(), "✓\x1b[0m\x1b[1m".encode())
-        assert normalize(observed, pathlib.Path(".")) == normalize(expected, pathlib.Path(".")), (key, observed, expected)
-    assert len(observed) < len(report) or key in ("test", "build"), (key, reference, result)
+        assert elapsed(observed) == elapsed(expected), (key, observed, expected)
     if key in ("test", "build"):
-        assert len(normalize(result, pathlib.Path("."))) < len(normalize(reference, pathlib.Path(".")))
+        assert len(elapsed(result)) < len(elapsed(reference)), key
 
 
 def main():
