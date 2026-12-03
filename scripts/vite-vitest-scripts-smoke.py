@@ -162,10 +162,11 @@ def main():
                         frame = f"{mode}-{label}-replay-{key}"
                         if key.endswith("-live"):
                             file = root / frame
-                            progress = raw(vite_head + vite_update if key.startswith("vite") else vitest_head + animation)
+                            program_is_vite = key == "vite-live"
+                            progress = raw(vite_head + vite_update if program_is_vite else vitest_head + animation)
                             barriers[frame] = (file, progress)
                             command = f"LEAN_RELEASE={shlex.quote(str(file))} {program} run " + (
-                                "build" if key.startswith("vite") else "check")
+                                "build" if program_is_vite else "check")
                         else:
                             command = f"LEAN_UNKNOWN=1 {program} run build" if key == "unknown" else f"LEAN_FAIL=1 {program} run check"
                         commands.append(terminal.frame(frame, command))
