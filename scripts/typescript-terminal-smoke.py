@@ -132,8 +132,8 @@ def main():
                 f'test "$({lean_command} status)" = off || exit 91']
         replay = pathlib.Path(root, "replay")
         replay.mkdir()
-        capture = json.loads(CAPTURES.read_text(encoding="utf-8"))[0]
-        (replay / "report.txt").write_bytes(capture["output"].encode())
+        replay_record = json.loads(CAPTURES.read_text(encoding="utf-8"))[0]
+        (replay / "report.txt").write_bytes(replay_record["output"].encode())
         emitter = replay / "tsc"
         emitter.write_text('''#!/bin/sh
 [ -t 0 ] && [ -t 1 ] && [ -t 2 ] || exit 97
@@ -147,8 +147,8 @@ exit "${LEAN_REPLAY_STATUS:-0}"
                 body.append(f'test "$({lean_command} on)" = on || exit 92')
             body.extend(['export PATH="$lean_prefix"' + shlex.quote(f":{replay}:{tools}"),
                          "cd " + shlex.quote(str(replay)) + " || exit 94",
-                         frame(f"{mode}-replay", capture["command"]),
-                         frame(f"{mode}-replay-failure", "LEAN_REPLAY_STATUS=17 " + capture["command"])])
+                         frame(f"{mode}-replay", replay_record["command"]),
+                         frame(f"{mode}-replay-failure", "LEAN_REPLAY_STATUS=17 " + replay_record["command"])])
             for name, cli, version in COMPILERS:
                 area = root / mode / name
                 fixture(area)
@@ -177,8 +177,8 @@ exit "${LEAN_REPLAY_STATUS:-0}"
                  "tsgo -b --force >/dev/null || exit 96", frame("off", "tsgo -b --verbose")]
         observed = capture(shell, env, "\n".join(body))
         assert len(observed) == 2 * len(COMPILERS) * 8 + 5, observed.keys()
-        native_replay = capture["output"].encode().replace(b"\n", b"\r\n")
-        expected_replay = capture["expected"].encode().replace(b"\n", b"\r\n")
+        native_replay = replay_record["output"].encode().replace(b"\n", b"\r\n")
+        expected_replay = replay_record["expected"].encode().replace(b"\n", b"\r\n")
         assert observed["native-replay"] == (native_replay, 0)
         assert observed["active-replay"] == (expected_replay, 0)
         assert observed["native-replay-failure"] == observed["active-replay-failure"] == (native_replay, 17)
