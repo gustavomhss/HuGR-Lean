@@ -40,6 +40,18 @@ hugr-lean --version
 
 ## Native shell selection
 
+On Linux and macOS with Node.js 22.15 or newer, `hugr-lean launch -- <program> [args...]`
+activates the collector through the launched process's environment. The launcher replaces
+itself with the executable and retains its PID, open standard descriptors, working directory and
+arguments. The process tree receives a collector through `SHELL` and package-local `bash` and `sh`
+entries ahead of the original PATH when the corresponding shell is available.
+The `SHELL` entry delegates to the original absolute `SHELL` or the account's default shell.
+Each PATH entry delegates to the corresponding executable resolved from the absolute portion of
+the caller's PATH before any relative entries. Relative entries keep their normal resolution at tool runtime.
+Shell paths passed directly by a harness continue through the harness's existing execution path.
+
+### Explicit shell selection
+
 `hugr-lean-shell` is a separate executable for harnesses that let the operator select the
 shell used by their built-in command tool. Use its absolute path in the harness's shell
 setting, and set `HUGR_LEAN_REAL_SHELL` to the absolute path of the shell the harness would

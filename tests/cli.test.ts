@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { execFile, spawn } from "node:child_process";
 import { once } from "node:events";
-import { chmod, lstat, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { chmod, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { delimiter, dirname, join } from "node:path";
 import { before, test, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -19,10 +19,12 @@ const complete = ["filter", "--command", "cargo build", "--exit-code", "0", "--c
 before(async () => {
   // npm test also works on a clean checkout, where check builds only after tests.
   await promisify(execFile)(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json"], { cwd: root });
+  const { stageLaunchShims } = await import(new URL("../dist/cli/launch.js", import.meta.url).href);
+  await stageLaunchShims();
   assert.ok((await readFile(cli, "utf8")).startsWith("#!/usr/bin/env node\n"));
 });
 
-async function sandbox(t: TestContext) {
+async function sandbox(t: TestContext, variables: NodeJS.ProcessEnv = {}) {
   const directory = await mkdtemp(join(tmpdir(), "hugr-lean-cli-"));
   const children: ReturnType<typeof spawn>[] = [];
   t.after(async () => {
@@ -31,7 +33,7 @@ async function sandbox(t: TestContext) {
   });
   function start(args: string[]) {
     const child = spawn(process.execPath, [cli, ...args], { cwd: directory,
-      env: { ...process.env, HOME: directory, USERPROFILE: directory }, stdio: ["pipe", "pipe", "pipe"], timeout: 15_000 });
+      env: { ...process.env, HOME: directory, USERPROFILE: directory, ...variables }, stdio: ["pipe", "pipe", "pipe"], timeout: 15_000 });
     children.push(child);
     const out: Buffer[] = [], err: Buffer[] = [];
     child.stdout.on("data", (chunk: Buffer) => out.push(chunk));
@@ -58,6 +60,92 @@ function exact(result: { code: number | null; stdout: Buffer; stderr: string }, 
   assert.equal(result.stderr, "");
   assert.deepEqual(result.stdout, Buffer.from(expected));
 }
+
+const launchHost = { skip: (process.platform !== "darwin" && process.platform !== "linux") || !("execve" in process) };
+
+test("launch retains the process, cwd, descriptors, exit status and literal argv", launchHost, async (t) => {
+  const { directory, start } = await sandbox(t, { SHELL: "/bin/sh" });
+  const probe = `const data = require("node:fs").readFileSync(0, "utf8");
+    process.stdout.write(JSON.stringify({ pid: process.pid, cwd: process.cwd(), argv: process.argv.slice(1), data }));
+    process.stderr.write("diagnostic\\n"); process.exitCode = 29;`;
+  const argv = ["--", "two words", "$(false)", "🔥"];
+  const { child, done } = start(["launch", "--", process.execPath, "-e", probe, "--", ...argv]);
+  const data = "stdin café\r\n";
+  child.stdin.end(data);
+  const result = await done;
+  assert.equal(result.code, 29);
+  assert.equal(result.stderr, "diagnostic\n");
+  assert.deepEqual(JSON.parse(result.stdout.toString()), { pid: child.pid, cwd: await realpath(directory), argv, data });
+});
+
+test("launch keeps stdout blocking under backpressure and restores SIGPIPE", launchHost, async (t) => {
+  const { start, run } = await sandbox(t, { SHELL: "/bin/sh" });
+  const size = 1024 * 1024;
+  const probe = `const { writeSync } = require("node:fs");
+    const output = Buffer.alloc(${size}, 0x61);
+    for (let offset = 0; offset < output.length;) offset += writeSync(1, output, offset, output.length - offset);`;
+  const { child, done } = start(["launch", "--", process.execPath, "-e", probe]);
+  child.stdin.end();
+  child.stdout.pause();
+  await new Promise((resolve) => setTimeout(resolve, 150));
+  child.stdout.resume();
+  exact(await done, Buffer.alloc(size, 0x61));
+  await assert.rejects(run(["launch", "--", "/bin/sh", "-c", "kill -s PIPE $$; printf survived"]), /SIGPIPE/);
+});
+
+test("launch leaves cwd-dependent PATH lookup to the launched process", launchHost, async (t) => {
+  const { directory, run } = await sandbox(t, { SHELL: "/bin/sh", PATH: "." });
+  const onlyHere = join(directory, "sh");
+  await writeFile(onlyHere, "#!/bin/sh\nprintf 'cwd fallback should not run'\n");
+  await chmod(onlyHere, 0o700);
+  await mkdir(join(directory, "elsewhere"));
+  const result = await run(["launch", "--", "/bin/sh", "-c", "cd elsewhere && sh -c 'printf changed'"]);
+  assert.equal(result.code, 127);
+  assert.equal(result.stdout.length, 0);
+});
+
+test("launch activates both inherited SHELL and PATH shell lookup while retaining failures", launchHost, async (t) => {
+  const variables: NodeJS.ProcessEnv = { LC_ALL: "C", SHELL: "/bin/sh", HUGR_LEAN_REAL_SHELL: undefined, NODE_OPTIONS: undefined,
+    NODE_DEBUG: undefined, NODE_DEBUG_NATIVE: undefined, NODE_REDIRECT_WARNINGS: undefined, NODE_V8_COVERAGE: undefined };
+  const { directory, run } = await sandbox(t, variables);
+  variables.PATH = [directory, dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter);
+  const fixture = join(directory, "cargo");
+  await writeFile(fixture, `#!/usr/bin/env node\nprocess.stdout.write(${JSON.stringify(cargo)}); process.exitCode = Number(process.env.LEAN_FIXTURE_EXIT || 0);\n`);
+  await chmod(fixture, 0o700);
+  const driver = `const { spawnSync } = require("node:child_process");
+    const shell = process.argv[1] === "SHELL" ? process.env.SHELL : process.argv[1];
+    const result = spawnSync(shell, ["-c", process.argv[2]]);
+    if (result.error) throw result.error;
+    process.stdout.write(result.stdout); process.stderr.write(result.stderr); process.exitCode = result.status;`;
+  for (const shell of ["SHELL", "bash", "sh"]) {
+    exact(await run(["launch", "--", process.execPath, "-e", driver, shell, "cargo build"]), summary);
+  }
+  variables.LEAN_FIXTURE_EXIT = "41";
+  assert.deepEqual(await run(["launch", "--", process.execPath, "-e", driver, "bash", "cargo build"]),
+    { code: 41, stdout: Buffer.from(cargo), stderr: "" });
+  const original = "unknown café 🔥\r\nlast";
+  exact(await run(["launch", "--", process.execPath, "-e", driver, "sh", `printf '%s' '${original}'`]), original);
+});
+
+test("a PATH shell and nested launcher preserve the original SHELL selector", launchHost, async (t) => {
+  const variables: NodeJS.ProcessEnv = { LC_ALL: "C", PATH: [dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter) };
+  const { directory, run } = await sandbox(t, variables);
+  const selected = join(directory, "original shell");
+  await writeFile(selected, '#!/bin/sh\nprintf "%s:" "selected"\nexec /bin/sh "$@"\n');
+  await chmod(selected, 0o700);
+  variables.SHELL = selected;
+  const inner = `const shell = require("node:child_process").spawnSync(process.env.SHELL, ["-c", "printf inner"]);
+    process.stdout.write(shell.stdout); process.stderr.write(shell.stderr); process.exitCode = shell.status;`;
+  const driver = `const nested = require("node:child_process").spawnSync("bash", ["-c", 'exec "$1" "$2" launch -- "$1" -e "$3"', "-", ...process.argv.slice(1)]);
+    process.stdout.write(nested.stdout); process.stderr.write(nested.stderr); process.exitCode = nested.status;`;
+  exact(await run(["launch", "--", process.execPath, "-e", driver, process.execPath, cli, inner]), "selected:inner");
+});
+
+test("PATH aliases still run the native shell when launch metadata is missing or Node cannot load the collector", launchHost, async (t) => {
+  const { run } = await sandbox(t, { LC_ALL: "C", SHELL: "/bin/sh", PATH: "/usr/bin:/bin" });
+  exact(await run(["launch", "--", "/bin/sh", "-c", `env -i PATH="$PATH" bash -c 'printf native-shell'`]), "native-shell");
+  exact(await run(["launch", "--", "/bin/sh", "-c", `NODE_CHANNEL_FD=bad sh -c 'printf native-shell'`]), "native-shell");
+});
 
 test("compiled version and doctor report package facts from an isolated cwd", async (t) => {
   const { directory, run } = await sandbox(t);
@@ -135,7 +223,7 @@ test("oversized stdin streams before EOF and preserves bytes beyond 16 MiB", asy
 
 test("strict syntax rejects unknown, duplicate, missing and malformed options", async (t) => {
   const { directory, run } = await sandbox(t);
-  const cases = [[], ["unknown"], ["--version", "extra"], ["doctor", "--unknown"], ["filter"],
+  const cases = [[], ["unknown"], ["--version", "extra"], ["doctor", "--unknown"], ["launch"], ["launch", "echo"], ["launch", "--"], ["filter"],
     ["filter", "--command"], ["filter", "--command", ""], [...complete, "--unknown"], [...complete, "extra"],
     [...complete, "--complete"], [...complete, "--command", "cargo build"], [...complete, "--exit-code", "0"],
     ["filter", "--command", "--complete"], ["raw"], ["raw", "get"], ["raw", "list", "extra"],

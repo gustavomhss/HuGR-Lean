@@ -15,16 +15,42 @@ export async function stageLaunchShims(): Promise<void> {
   await Promise.all((["shell", ...aliases] as const).map(async (name) => {
     const directory = shimDirectory(name);
     const shim = new URL(name, directory);
-    const target = name === "shell" ? "HUGR_LEAN_REAL_SHELL" : targetKey(name);
+    const target = name === "shell" ? "HUGR_LEAN_LAUNCH_SHELL" : targetKey(name);
     await mkdir(directory, { recursive: true });
-    await writeFile(shim, `#!/bin/sh
-real="\${${target}:?Lean launcher could not resolve the original shell}"
+    const native = name === "shell" ? 'exec /bin/sh "$@"' : `
+root=\${0%/*}
+root=\${root%/*}
+remaining=\${PATH-/usr/bin:/bin}
+kept=
+separator=
+while :; do
+  directory=\${remaining%%:*}
+  case "$directory" in
+    "$root/bash"|"$root/bash/"|"$root/sh"|"$root/sh/") ;;
+    *) kept="$kept$separator$directory"; separator=: ;;
+  esac
+  [ "$remaining" = "$directory" ] && break
+  remaining=\${remaining#*:}
+done
+[ -n "$separator" ] || exit 127
+PATH="$kept"
+export PATH
+exec ${name} "$@"`;
+    await writeFile(shim, `#!/bin/sh -p
+set +p
+real="\${${target}-}"
+if [ -z "$real" ]; then
+  ${native}
+fi
 # Keep Node bootstrap and debug options out of the shell bridge.
-if [ -n "\${NODE_OPTIONS-}\${NODE_DEBUG-}\${NODE_DEBUG_NATIVE-}\${NODE_REDIRECT_WARNINGS-}\${NODE_V8_COVERAGE-}" ]; then
+if [ -z "$HUGR_LEAN_LAUNCH_NODE" ] || [ -z "$HUGR_LEAN_LAUNCH_COLLECTOR" ] ||
+   [ -n "\${NODE_OPTIONS-}\${NODE_DEBUG-}\${NODE_DEBUG_NATIVE-}\${NODE_REDIRECT_WARNINGS-}\${NODE_V8_COVERAGE-}\${NODE_CHANNEL_FD-}\${NODE_UNIQUE_ID-}" ]; then
   exec "$real" "$@"
 fi
-HUGR_LEAN_REAL_SHELL="$real" HUGR_LEAN_LAUNCH_ARGV0="${name === "shell" ? "" : name}" \
-  exec "$HUGR_LEAN_LAUNCH_NODE" "$HUGR_LEAN_LAUNCH_COLLECTOR" "$@"
+HUGR_LEAN_LAUNCH_TARGET="$real"
+HUGR_LEAN_LAUNCH_ARGV0="${name === "shell" ? "" : name}"
+export HUGR_LEAN_LAUNCH_TARGET HUGR_LEAN_LAUNCH_ARGV0
+exec "$HUGR_LEAN_LAUNCH_NODE" "$HUGR_LEAN_LAUNCH_COLLECTOR" "$@"
 `);
     await chmod(shim, 0o755);
   }));
@@ -65,11 +91,14 @@ export function launch(args: readonly string[]): never {
   const oldPaths = (process.env.PATH ?? "/usr/bin:/bin").split(delimiter);
   const managed = new Set(paths.map(({ directory }) => resolve(directory)));
   const basePaths = oldPaths.filter((directory) => !managed.has(resolve(directory)));
+  const firstRelative = basePaths.findIndex((directory) => !isAbsolute(directory));
+  // A relative entry can acquire a new winner when the harness starts a tool in another directory.
+  const stablePaths = firstRelative < 0 ? basePaths : basePaths.slice(0, firstRelative);
   const entry = resolveProgram(program, basePaths);
   if (!entry) throw new Error(`Executable not found: ${program}`);
 
   const inherited = process.env.SHELL;
-  const realShell = (inherited === shellShim ? process.env.HUGR_LEAN_REAL_SHELL : inherited) || defaultShell();
+  const realShell = (inherited === shellShim ? process.env.HUGR_LEAN_LAUNCH_SHELL : inherited) || defaultShell();
   if (!isAbsolute(realShell) || !executable(realShell) ||
       [collector, shellShim].some((path) => realpathSync(realShell) === realpathSync(path))) {
     throw new Error("SHELL must name a different executable using an absolute path");
@@ -78,15 +107,22 @@ export function launch(args: readonly string[]): never {
   const env = Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined));
   const prefix: string[] = [];
   for (const { name, directory } of paths) {
-    const original = resolveProgram(name, basePaths);
+    const original = resolveProgram(name, stablePaths);
     if (!original) continue;
     accessSync(resolve(directory, name), constants.X_OK);
     env[targetKey(name)] = original;
     prefix.push(directory);
   }
   accessSync(shellShim, constants.X_OK);
-  return execve(entry, [program, ...parameters], {
-    ...env, PATH: [...prefix, ...basePaths].join(delimiter), SHELL: shellShim, HUGR_LEAN_REAL_SHELL: realShell,
+  // Restore the usual POSIX defaults for the signals Node ignores at startup.
+  const reset = () => {};
+  for (const signal of ["SIGPIPE", "SIGXFSZ"] as const) {
+    process.on(signal, reset);
+    process.off(signal, reset);
+  }
+  // The dispatcher only execs literal argv. It reports ordinary exec errors even on Node versions whose execve aborts.
+  return execve("/bin/sh", ["sh", "-p", "-c", 'set +p; exec "$@"', "hugr-lean", entry, ...parameters], {
+    ...env, PATH: [...prefix, ...basePaths].join(delimiter), SHELL: shellShim, HUGR_LEAN_LAUNCH_SHELL: realShell,
     HUGR_LEAN_LAUNCH_COLLECTOR: collector, HUGR_LEAN_LAUNCH_NODE: process.execPath,
   });
 }
