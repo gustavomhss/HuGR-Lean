@@ -5,6 +5,7 @@ import { isatty } from "node:tty";
 import { fileURLToPath } from "node:url";
 import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
+import { restoreIgnoredSignal } from "./launch.js";
 
 const relayEntry = fileURLToPath(new URL("./shell-relay.js", import.meta.url));
 const drainGraceMs = 150;
@@ -118,5 +119,8 @@ export async function runObserved(executable: string, args: string[], options: {
 
 export function finishObserved({ code, signal }: Exit): void {
   process.exitCode = code ?? (signal ? 128 + constants.signals[signal] : 127);
-  if (signal && process.platform !== "win32") process.kill(process.pid, signal);
+  if (signal && process.platform !== "win32") {
+    restoreIgnoredSignal(signal);
+    process.kill(process.pid, signal);
+  }
 }

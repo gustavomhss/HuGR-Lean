@@ -96,19 +96,23 @@ test("launch keeps stdout blocking under backpressure and restores SIGPIPE", lau
   child.stdout.resume();
   exact(await done, Buffer.alloc(size, 0x61));
   await assert.rejects(run(["launch", "--", "/bin/sh", "-c", "kill -s PIPE $$; printf survived"]), /SIGPIPE/);
+  await assert.rejects(run(["launch", "--", "/usr/bin/env", "sh", "-c", "kill -s PIPE $$; printf survived"]), /SIGPIPE/);
 });
 
 test("launch leaves cwd-dependent PATH lookup to the launched process", launchHost, async (t) => {
   const { directory, run } = await sandbox(t, { SHELL: "/bin/sh", PATH: "." });
   const onlyHere = join(directory, "sh");
-  await writeFile(onlyHere, "#!/bin/sh\nprintf 'cwd fallback should not run'\n");
+  await writeFile(onlyHere, '#!/bin/sh\nprintf "%s" "$0"\n');
   await chmod(onlyHere, 0o700);
   await mkdir(join(directory, "elsewhere"));
   const result = await run(["launch", "--", "/bin/sh", "-c", "cd elsewhere && sh -c 'printf changed'"]);
   assert.equal(result.code, 127);
   assert.equal(result.stdout.length, 0);
   const relative = await run(["launch", "--", "./sh"]);
-  exact(relative, "cwd fallback should not run");
+  exact(relative, "./sh");
+  const invalid = await run(["launch", "--", "/bin/echo/", "survived"]);
+  assert.equal(invalid.code, 1);
+  assert.equal(invalid.stdout.length, 0);
 });
 
 test("launch activates both inherited SHELL and PATH shell lookup while retaining failures", launchHost, async (t) => {
@@ -154,6 +158,15 @@ test("PATH aliases still run the native shell when launch metadata is missing or
   const scrub = `first=\${PATH%%:*}; rest=\${PATH#*:}; exec env -i PATH="$first//:$rest" bash -c 'printf native-shell'`;
   exact(await run(["launch", "--", "/bin/sh", "-c", scrub]), "native-shell");
   exact(await run(["launch", "--", "/bin/sh", "-c", `NODE_CHANNEL_FD=bad exec sh -c 'printf native-shell'`]), "native-shell");
+  exact(await run(["launch", "--", "/bin/sh", "-c", `NODE_OPTIONS=--no-warnings exec sh -c 'printf "%s" "$0"'`]), "sh");
+});
+
+test("launch preserves Bash startup options that affect execution", launchHost, async (t) => {
+  const { run } = await sandbox(t, { SHELL: "/bin/bash", SHELLOPTS: "errexit", LC_ALL: "C", PATH: "/usr/bin:/bin" });
+  const invoke = `const r = require("node:child_process").spawnSync("bash", ["-c", "false; printf survived"]);
+    process.stdout.write(r.stdout); process.stderr.write(r.stderr); process.exitCode = r.status;`;
+  assert.deepEqual(await run(["launch", "--", process.execPath, "-e", invoke]),
+    { code: 1, stdout: Buffer.alloc(0), stderr: "" });
 });
 
 test("compiled version and doctor report package facts from an isolated cwd", async (t) => {

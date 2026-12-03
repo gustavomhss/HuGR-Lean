@@ -1,5 +1,5 @@
-import { constants } from "node:fs";
-import { access, appendFile, lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, unlink, writeFile } from "node:fs/promises";
+import { constants, existsSync } from "node:fs";
+import { access, appendFile, lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, rmdir, unlink, writeFile } from "node:fs/promises";
 import { homedir, userInfo } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,39 +20,57 @@ function isMissing(error: unknown): boolean {
 
 const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
 
+export const nativeBashExec = 'set +p; exec -a "$0" "$1" "${@:2}"';
+
 function shim(directory: string, program: string): string {
   const launcher = quote(process.execPath), script = quote(entry), installed = quote(directory);
-  const dispatch = `set +p
+  const enabled = quote(join(dirname(directory), "enabled"));
+  // Dash keeps exported Bash startup settings intact until the real Bash receives them.
+  const dash = existsSync("/bin/dash");
+  const interpreter = dash ? "/bin/dash" : "/bin/sh -p";
+  const dispatch = `${dash ? "" : "set +p\n"}remaining=\${PATH-/usr/bin:/bin}
+target=
+blocked=
+while :; do
+  part=\${remaining%%:*}
+  candidate=\${part:-.}/${program}
+  if [ -f "$candidate" ] && ! [ "$candidate" -ef ${installed}/${program} ]; then
+    if [ -x "$candidate" ]; then target=$candidate; break; fi
+    [ -n "$blocked" ] || blocked=$candidate
+  fi
+  [ "$remaining" = "$part" ] && break
+  remaining=\${remaining#*:}
+done
+if [ -z "$target" ]; then
+  if [ -n "$blocked" ]; then exec "$blocked" "$@"; fi
+  printf '%s: command not found\\n' ${program} >&2
+  exit 127
+fi
 extra_descriptors=
 for fd in /dev/fd/[0-9]*; do
   case "$fd" in /dev/fd/0|/dev/fd/1|/dev/fd/2) continue ;; esac
   if [ -e "$fd" ]; then extra_descriptors=yes; break; fi
 done
-if [ -z "$extra_descriptors" ] && [ -x ${launcher} ] && [ -r ${script} ] &&
-   [ -z "\${NODE_OPTIONS-}\${NODE_DEBUG-}\${NODE_DEBUG_NATIVE-}\${NODE_REDIRECT_WARNINGS-}\${NODE_V8_COVERAGE-}\${NODE_CHANNEL_FD-}\${NODE_UNIQUE_ID-}" ]; then
-  exec ${launcher} ${script} ${installed} ${program} "$@"
+ascii_args() (
+  export LC_ALL=C
+  for arg do
+    case "$arg" in *[!\\ -~]*) exit 1 ;; esac
+  done
+)
+if [ -f ${enabled} ] && [ -z "$extra_descriptors" ] &&
+   [ -e /dev/fd/0 ] && [ -e /dev/fd/1 ] && [ -e /dev/fd/2 ] &&
+   [ -x ${launcher} ] && [ -r ${script} ] &&
+   [ -z "\${SHELLOPTS-}\${BASHOPTS-}\${NODE_OPTIONS-}\${NODE_DEBUG-}\${NODE_DEBUG_NATIVE-}\${NODE_REDIRECT_WARNINGS-}\${NODE_V8_COVERAGE-}\${NODE_CHANNEL_FD-}\${NODE_UNIQUE_ID-}" ] &&
+   ascii_args; then
+  exec ${launcher} ${script} ${enabled} ${program} "$target" "$@"
 fi
-# Recover the ordinary executable if the package is removed or Node cannot safely start.
-remaining=\${PATH-/usr/bin:/bin}
-target=
-while :; do
-  part=\${remaining%%:*}
-  candidate=\${part:-.}/${program}
-  if [ -f "$candidate" ] && [ -x "$candidate" ] && ! [ "$candidate" -ef ${installed}/${program} ]; then
-    target=$candidate
-    break
-  fi
-  [ "$remaining" = "$part" ] && break
-  remaining=\${remaining#*:}
-done
-[ -n "$target" ] || exit 127
-if [ -x /bin/bash ]; then
-  exec /bin/bash -p -c 'set +p; exec -a "$0" "$1" "\${@:2}"' ${program} "$target" "$@"
+if [ -x /bin/bash ] && [ -z "\${SHELLOPTS-}\${BASHOPTS-}" ]; then
+  exec /bin/bash -p -c ${quote(nativeBashExec)} ${program} "$target" "$@"
 fi
 exec "$target" "$@"
 `;
   // Execute the dispatcher without the file descriptor the interpreter opened for this script.
-  return `#!/bin/sh -p\nexec /bin/sh -p -c ${quote(dispatch)} ${program} "$@"\n`;
+  return `#!${interpreter}\nexec ${interpreter} -c ${quote(dispatch)} ${program} "$@"\n`;
 }
 
 async function exists(file: string): Promise<boolean> {
@@ -78,13 +96,13 @@ async function startupFiles(): Promise<string[]> {
   throw new Error("Global activation supports Bash and Zsh login shells");
 }
 
-async function addStartupPath(path: string, directory: string): Promise<void> {
-  // Dotfile symlinks are common. Append at the target without replacing the link or existing bytes.
+async function startupPathChange(path: string, directory: string): Promise<{ file: string; block: string } | undefined> {
+  // Resolve dotfile symlinks without replacing the link or existing bytes.
   const file = await exists(path) ? await realpath(path) : path;
   const shellPath = quote(directory);
   const block = `${marker}
-case ":\${PATH-}:" in
-  *:${shellPath}:*) ;;
+case "\${PATH-}" in
+  ${shellPath}|${shellPath}:*) ;;
   *) export PATH=${shellPath}\${PATH:+":$PATH"} ;;
 esac
 # <<< hugr-lean PATH <<<
@@ -98,10 +116,9 @@ esac
     if (!isMissing(error)) throw error;
     existing = Buffer.alloc(0);
   }
-  if (existing.includes(block)) return;
+  if (existing.includes(block)) return undefined;
   if (existing.includes(marker)) throw new Error("Startup file already has a different Hugr Lean PATH block");
-  await mkdir(dirname(file), { recursive: true });
-  await appendFile(file, "\n" + block, { flag: constants.O_WRONLY | constants.O_APPEND | constants.O_CREAT | constants.O_NOFOLLOW, mode: 0o600 });
+  return { file, block };
 }
 
 async function stageGlobalPrograms(directory: string): Promise<void> {
@@ -135,9 +152,30 @@ export async function globalActivation(command: "on" | "off" | "status", args: r
   if (/[:\r\n]/.test(root)) throw new Error("The global activation directory cannot contain colons or newlines");
   const files = await startupFiles(), directory = join(root, "bin");
   await access(entry, constants.R_OK);
-  await stageGlobalPrograms(directory);
-  for (const file of files) await addStartupPath(file, directory);
-  try { await writeFile(enabled, "", { flag: "wx", mode: 0o600 }); }
-  catch (error) { if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error; }
-  return "on";
+  await mkdir(root, { recursive: true, mode: 0o700 });
+  const lock = join(root, "install.lock");
+  try { await mkdir(lock, { mode: 0o700 }); }
+  catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "EEXIST") {
+      throw new Error(`Global activation setup is locked at ${lock}`);
+    }
+    throw error;
+  }
+  try {
+    const changes = new Map<string, string>();
+    for (const file of files) {
+      const change = await startupPathChange(file, directory);
+      if (change) changes.set(change.file, change.block);
+    }
+    await stageGlobalPrograms(directory);
+    for (const [file, block] of changes) {
+      await mkdir(dirname(file), { recursive: true });
+      await appendFile(file, "\n" + block, { flag: constants.O_WRONLY | constants.O_APPEND | constants.O_CREAT | constants.O_NOFOLLOW, mode: 0o600 });
+    }
+    try { await writeFile(enabled, "", { flag: "wx", mode: 0o600 }); }
+    catch (error) { if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error; }
+    return "on";
+  } finally {
+    await rmdir(lock);
+  }
 }

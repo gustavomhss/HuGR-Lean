@@ -16,6 +16,9 @@ export async function stageLaunchShims(): Promise<void> {
     const directory = shimDirectory(name);
     const shim = new URL(name, directory);
     const target = name === "shell" ? "HUGR_LEAN_LAUNCH_SHELL" : targetKey(name);
+    const originalArg0 = name === "shell" ? "" : `if [ -x /bin/bash ]; then
+    exec /bin/bash -p -c 'set +p; exec -a "$0" "$1" "\${@:2}"' ${name} "$real" "$@"
+  fi`;
     await mkdir(directory, { recursive: true });
     const native = name === "shell" ? 'exec /bin/sh "$@"' : `
 root=\${0%/*}
@@ -48,6 +51,7 @@ fi
 # Keep Node bootstrap and debug options out of the shell bridge.
 if [ -z "$HUGR_LEAN_LAUNCH_NODE" ] || [ -z "$HUGR_LEAN_LAUNCH_COLLECTOR" ] ||
    [ -n "\${NODE_OPTIONS-}\${NODE_DEBUG-}\${NODE_DEBUG_NATIVE-}\${NODE_REDIRECT_WARNINGS-}\${NODE_V8_COVERAGE-}\${NODE_CHANNEL_FD-}\${NODE_UNIQUE_ID-}" ]; then
+  ${originalArg0}
   exec "$real" "$@"
 fi
 HUGR_LEAN_LAUNCH_TARGET="$real"
@@ -69,7 +73,7 @@ function executable(file: string): boolean {
 }
 
 export function resolveProgram(name: string, directories: readonly string[], exclude?: string): string | undefined {
-  const locations = name.includes("/") ? [resolve(name)] : directories.map((directory) => resolve(directory, name));
+  const locations = name.includes("/") ? [name] : directories.map((directory) => directory ? `${directory}/${name}` : name);
   let excluded: ReturnType<typeof statSync> | undefined;
   if (exclude) {
     try { excluded = statSync(exclude); } catch { /* No installed shim to skip yet. */ }
@@ -97,14 +101,18 @@ export function supportsProcessReplacement(): boolean {
   return (process.platform === "linux" || process.platform === "darwin") && typeof execve === "function";
 }
 
+export function restoreIgnoredSignal(signal: NodeJS.Signals): void {
+  if (signal !== "SIGPIPE" && signal !== "SIGXFSZ") return;
+  const reset = () => {};
+  process.on(signal, reset);
+  process.off(signal, reset);
+}
+
 export function replaceProcess(entry: string, argv: string[], env: NodeJS.ProcessEnv): never {
   if (!execve) throw new Error("Process replacement requires Node.js 22.15 or newer");
   // Restore the usual POSIX defaults for the signals Node ignores at startup.
-  const reset = () => {};
-  for (const signal of ["SIGPIPE", "SIGXFSZ"] as const) {
-    process.on(signal, reset);
-    process.off(signal, reset);
-  }
+  restoreIgnoredSignal("SIGPIPE");
+  restoreIgnoredSignal("SIGXFSZ");
   return execve(entry, argv, env);
 }
 
@@ -126,6 +134,9 @@ export function launch(args: readonly string[]): never {
   const stablePaths = firstRelative < 0 ? basePaths : basePaths.slice(0, firstRelative);
   const entry = resolveProgram(program, basePaths);
   if (!entry) throw new Error(`Executable not found: ${program}`);
+  if (process.env.SHELLOPTS || process.env.BASHOPTS) {
+    return replaceProcess(entry, [program, ...parameters], process.env);
+  }
 
   const inherited = process.env.SHELL;
   const realShell = (inherited === shellShim ? process.env.HUGR_LEAN_LAUNCH_SHELL : inherited) || defaultShell();
