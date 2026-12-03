@@ -12,6 +12,7 @@ import { runForegroundTerminal } from "./foreground-terminal.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
 import { replaceProcess } from "./launch.js";
 import { npmRunTerminalReport } from "./npm-run.js";
+import { pnpmRunTerminalReport } from "./pnpm-run.js";
 import { inPackageScript } from "./package-script.js";
 import { admittedShellCommand, finishObserved, runObserved } from "./runner.js";
 
@@ -77,6 +78,7 @@ async function main(): Promise<void> {
     const invoked = [program, ...args];
     const operation = bun && matchBunSession(invoked);
     const report = program === "npm" ? npmRunTerminalReport(args, real)
+      : program === "pnpm" ? pnpmRunTerminalReport(args, real)
       : !bun ? terminalCompilerReport(invoked) : process.env.HUGR_LEAN_BUN_ACTIVE ? undefined
       : operation ? bunTerminalReport(invoked.join(" "), operation) : bunRunTerminalReport(args);
     if (report) {
