@@ -58,6 +58,44 @@ and no `RIPGREP_CONFIG_PATH`. Terminal session leaders, redirections, other dire
 and missing or extra standard descriptors take the native path. Failures and unknown output
 are passed through. Terminal filtering requires `ps` to verify the terminal session.
 
+The same activation exposes the native `bun` command through PATH. With separate
+non-interactive output pipes, Lean recognizes the following complete successful results:
+
+| Command | Qualified output | Reduction |
+| --- | --- | --- |
+| `bun install` or `bun install --frozen-lockfile` | Pinned Bun 1.3.14/1.4.5 package rows or checked-install summaries, with optional `Saved lockfile` stderr | Remove structural blank lines, keeping all package, summary and stderr text |
+| `bun build <entries> --outdir <dir>` | A plain successful bundle summary with one entry row per literal JS/TS entry and empty stderr | Remove table padding and structural blanks, keeping paths, sizes, roles and duration |
+| `bun test` or `bun test <file>` | Pinned default console reporter with a matching stdout banner, consistent passing totals and no unrelated logs | Shorten each `(pass) ` marker to `+ ` on stderr, keeping every name, timing and summary |
+
+Status and both streams stay native on failures, truncation, unrecognized reports
+or user logs. A foreground terminal shared by the three standard descriptors also
+qualifies when system Ruby at `/usr/bin/ruby` provides its standard PTY support.
+Lean gives stdout and stderr a PTY sized to the foreground terminal. Bun retains
+its controlling terminal, foreground process group and native stdin. Lean preserves
+the native exit status. The terminal filter keeps native colors, test status glyphs
+and lockfile notices. It compacts build padding and redundant reset sequences and
+removes the qualified transient lockfile progress frame that Bun erases itself.
+Unknown terminal controls and diagnostics on stdout and stderr forward the original
+terminal bytes. Writes made directly to `/dev/tty` still reach the real terminal immediately
+and can appear before report output held by Lean. Background jobs, mixed descriptors, merged pipes, file output,
+unsupported arguments and extra inherited descriptors use native execution.
+Bun reduction buffers a
+bounded aggregate of at most 4 MiB of stdout and stderr, and needs a complete exit 0.
+Unexpected report rows cause immediate passthrough. A capture that holds output and
+is quiet for 500 ms also switches to passthrough so a stalled writer cannot hold
+a prompt indefinitely. Captured descendants of an already observed Bun invocation
+are left to that invocation. After an upgrade, `hugr-lean on` stages the Bun entry point
+for an existing activation.
+
+The [native session smoke](../../scripts/bun-session-smoke.mjs) compares a native
+control with one installed activation, all three commands, real failures and
+unexpected logs, unchanged build and install artifacts, and disabling in place.
+The [foreground terminal smoke](../../scripts/bun-terminal-smoke.py) also checks
+terminal colors, prompts, shell typeahead, resize, suspend and resume, Ctrl-C status,
+terminal modes and diagnostic bytes.
+See the [pipe capture notes](../../fixtures/bun-session/SOURCES.md) and
+[terminal capture notes](../../fixtures/bun-terminal/SOURCES.md) for producer pins.
+
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.
 To remove the persistent PATH change, remove the marked block from the startup files and

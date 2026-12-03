@@ -239,8 +239,10 @@ A harness can keep its native shell tool and select `bash` or `sh` through the i
 
 For commands entered directly in a terminal, the initial coverage is numbered ripgrep
 with explicit filenames, no headings, and no color, for example
-`rg -n --no-heading --with-filename --color=never needle sample.txt`. See the
-[CLI manual](https://github.com/gustavomhss/HuGR-Lean/blob/v0.6.0/src/cli/MANUAL.md#global-activation) for selection and passthrough details.
+`rg -n --no-heading --with-filename --color=never needle sample.txt`.
+The same activation recognizes supported Bun install, build and test output from
+native commands in an interactive foreground terminal or with separate capture pipes.
+See the [CLI manual](src/cli/MANUAL.md#global-activation) for exact forms and passthrough.
 
 ### Explicit process launch
 

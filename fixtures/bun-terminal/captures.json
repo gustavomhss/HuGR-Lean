@@ -1,0 +1,102 @@
+[
+  {
+    "version": "1.3.14",
+    "name": "install",
+    "command": "bun install",
+    "code": 0,
+    "output": "\u001b[0m\u001b[1mbun install \u001b[0m\u001b[2mv1.3.14 (0d9b296a)\u001b[0m\r\n  🔒 Saving lockfile... \u001b[26D\u001b[0K\r\nChecked \u001b[32m5 installs\u001b[0m across 3 packages \u001b[2m(no changes)\u001b[0m \u001b[0m\u001b[2m[\u001b[1m49.00ms\u001b[0m\u001b[2m]\u001b[0m\u001b[0m\r\n",
+    "expected": "\u001b[0m\u001b[1mbun install \u001b[0m\u001b[2mv1.3.14 (0d9b296a)\u001b[0m\r\nChecked \u001b[32m5 installs\u001b[0m across 3 packages \u001b[2m(no changes)\u001b[0m \u001b[0m\u001b[2m[\u001b[1m49.00ms\u001b[0m\u001b[2m]\u001b[0m\u001b[0m\r\n"
+  },
+  {
+    "version": "1.3.14",
+    "name": "warm",
+    "command": "bun install",
+    "code": 0,
+    "output": "\u001b[0m\u001b[1mbun install \u001b[0m\u001b[2mv1.3.14 (0d9b296a)\u001b[0m\r\n\r\nChecked \u001b[32m5 installs\u001b[0m across 3 packages \u001b[2m(no changes)\u001b[0m \u001b[0m\u001b[2m[\u001b[1m15.00ms\u001b[0m\u001b[2m]\u001b[0m\u001b[0m\r\n",
+    "expected": "\u001b[0m\u001b[1mbun install \u001b[0m\u001b[2mv1.3.14 (0d9b296a)\u001b[0m\r\nChecked \u001b[32m5 installs\u001b[0m across 3 packages \u001b[2m(no changes)\u001b[0m \u001b[0m\u001b[2m[\u001b[1m15.00ms\u001b[0m\u001b[2m]\u001b[0m\u001b[0m\r\n"
+  },
+  {
+    "version": "1.3.14",
+    "name": "build",
+    "command": "bun build src/main.ts src/short.ts --outdir dist",
+    "code": 0,
+    "output": "\u001b[32mBundled 3 modules in 35ms\u001b[0m\r\n\r\n  \u001b[34mmain.js\u001b[0m   66 bytes  \u001b[2m(entry point)\u001b[0m\r\n  \u001b[34mshort.js\u001b[0m  32 bytes  \u001b[2m(entry point)\u001b[0m\r\n\r\n",
+    "expected": "\u001b[32mBundled 3 modules in 35ms\u001b[0m\r\n\u001b[34mmain.js\u001b[0m 66 bytes \u001b[2m(entry point)\u001b[0m\r\n\u001b[34mshort.js\u001b[0m 32 bytes \u001b[2m(entry point)\u001b[0m\r\n"
+  },
+  {
+    "version": "1.3.14",
+    "name": "test",
+    "command": "bun test ./tests/pass.test.ts",
+    "code": 0,
+    "output": "\u001b[0m\u001b[1mbun test \u001b[0m\u001b[2mv1.3.14 (0d9b296a)\u001b[0m\r\n\u001b[0m\r\ntests/pass.test.ts:\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 0\u001b[0m \u001b[0m\u001b[2m[0.63ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 1\u001b[0m \u001b[0m\u001b[2m[0.08ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 2\u001b[0m \u001b[0m\u001b[2m[0.04ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 3\u001b[0m \u001b[0m\u001b[2m[0.04ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 4\u001b[0m \u001b[0m\u001b[2m[0.05ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 5\u001b[0m \u001b[0m\u001b[2m[0.03ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 6\u001b[0m \u001b[0m\u001b[2m[0.04ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 7\u001b[0m \u001b[0m\u001b[2m[0.03ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 8\u001b[0m \u001b[0m\u001b[2m[0.05ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 9\u001b[0m \u001b[0m\u001b[2m[0.03ms\u001b[0m\u001b[2m]\u001b[0m\r\n\r\n\u001b[0m\u001b[32m 10 pass\u001b[0m\r\n\u001b[0m\u001b[2m 0 fail\u001b[0m\r\n 10 expect() calls\r\nRan 10 tests across 1 file. \u001b[0m\u001b[2m[\u001b[1m64.00ms\u001b[0m\u001b[2m]\u001b[0m\r\n",
+    "expected": "\u001b[0m\u001b[1mbun test \u001b[0m\u001b[2mv1.3.14 (0d9b296a)\u001b[0m\r\n\u001b[0m\r\ntests/pass.test.ts:\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 0\u001b[0m \u001b[0m\u001b[2m[0.63ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 1\u001b[0m \u001b[0m\u001b[2m[0.08ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 2\u001b[0m \u001b[0m\u001b[2m[0.04ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 3\u001b[0m \u001b[0m\u001b[2m[0.04ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 4\u001b[0m \u001b[0m\u001b[2m[0.05ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 5\u001b[0m \u001b[0m\u001b[2m[0.03ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 6\u001b[0m \u001b[0m\u001b[2m[0.04ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 7\u001b[0m \u001b[0m\u001b[2m[0.03ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 8\u001b[0m \u001b[0m\u001b[2m[0.05ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 9\u001b[0m \u001b[0m\u001b[2m[0.03ms\u001b[0m\u001b[2m]\u001b[0m\r\n\r\n\u001b[0m\u001b[32m 10 pass\u001b[0m\r\n\u001b[0m\u001b[2m 0 fail\u001b[0m\r\n 10 expect() calls\r\nRan 10 tests across 1 file. \u001b[0m\u001b[2m[\u001b[1m64.00ms\u001b[0m\u001b[2m]\u001b[0m\r\n"
+  },
+  {
+    "version": "1.3.14",
+    "name": "test-fail",
+    "command": "bun test ./tests/fail.test.ts",
+    "code": 1,
+    "output": "\u001b[0m\u001b[1mbun test \u001b[0m\u001b[2mv1.3.14 (0d9b296a)\u001b[0m\r\n\u001b[0m\r\ntests/fail.test.ts:\r\n\u001b[0m\u001b[31merror\u001b[0m\u001b[2m:\u001b[0m \u001b[1m\u001b[2mexpect(\u001b[0m\u001b[31mreceived\u001b[0m\u001b[2m).\u001b[0mtoBe\u001b[2m(\u001b[0m\u001b[32mexpected\u001b[0m\u001b[2m)\u001b[0m\r\n\r\nExpected: \u001b[32m42\u001b[0m\r\nReceived: \u001b[31m41\u001b[0m\r\n\u001b[0m\r\n\u001b[0m\u001b[31m✗\u001b[0m\u001b[0m\u001b[1m failure 🔥\u001b[0m \u001b[0m\u001b[2m[1.09ms\u001b[0m\u001b[2m]\u001b[0m\r\n\r\n 0 pass\u001b[0m\r\n\u001b[0m\u001b[31m 1 fail\u001b[0m\r\n 1 expect() calls\r\nRan 1 test across 1 file. \u001b[0m\u001b[2m[\u001b[1m41.00ms\u001b[0m\u001b[2m]\u001b[0m\r\n"
+  },
+  {
+    "version": "1.3.14",
+    "name": "test-log",
+    "command": "bun test ./tests/log.test.ts",
+    "code": 0,
+    "output": "\u001b[0m\u001b[1mbun test \u001b[0m\u001b[2mv1.3.14 (0d9b296a)\u001b[0m\r\n\u001b[0m\r\ntests/log.test.ts:\r\nuser stdout\r\n\u001b[0m\u001b[31mdiagnostic on stderr\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m with logs\u001b[0m \u001b[0m\u001b[2m[7.48ms\u001b[0m\u001b[2m]\u001b[0m\r\n\r\n\u001b[0m\u001b[32m 1 pass\u001b[0m\r\n\u001b[0m\u001b[2m 0 fail\u001b[0m\r\n 1 expect() calls\r\nRan 1 test across 1 file. \u001b[0m\u001b[2m[\u001b[1m43.00ms\u001b[0m\u001b[2m]\u001b[0m\r\n"
+  },
+  {
+    "version": "1.4.5",
+    "name": "install",
+    "command": "bun install",
+    "code": 0,
+    "output": "\u001b[0m\u001b[1mbun install \u001b[0m\u001b[2mv1.4.5 (a7733435c)\u001b[0m\r\n  🔒 Saving lockfile... \u001b[26D\u001b[0K\r\nChecked \u001b[32m5 installs\u001b[0m across 3 packages \u001b[2m(no changes)\u001b[0m \u001b[0m\u001b[2m[\u001b[1m94.00ms\u001b[0m\u001b[2m]\u001b[0m\u001b[0m\r\n",
+    "expected": "\u001b[0m\u001b[1mbun install \u001b[0m\u001b[2mv1.4.5 (a7733435c)\u001b[0m\r\nChecked \u001b[32m5 installs\u001b[0m across 3 packages \u001b[2m(no changes)\u001b[0m \u001b[0m\u001b[2m[\u001b[1m94.00ms\u001b[0m\u001b[2m]\u001b[0m\u001b[0m\r\n"
+  },
+  {
+    "version": "1.4.5",
+    "name": "warm",
+    "command": "bun install",
+    "code": 0,
+    "output": "\u001b[0m\u001b[1mbun install \u001b[0m\u001b[2mv1.4.5 (a7733435c)\u001b[0m\r\n\r\nChecked \u001b[32m5 installs\u001b[0m across 3 packages \u001b[2m(no changes)\u001b[0m \u001b[0m\u001b[2m[\u001b[1m14.00ms\u001b[0m\u001b[2m]\u001b[0m\u001b[0m\r\n",
+    "expected": "\u001b[0m\u001b[1mbun install \u001b[0m\u001b[2mv1.4.5 (a7733435c)\u001b[0m\r\nChecked \u001b[32m5 installs\u001b[0m across 3 packages \u001b[2m(no changes)\u001b[0m \u001b[0m\u001b[2m[\u001b[1m14.00ms\u001b[0m\u001b[2m]\u001b[0m\u001b[0m\r\n"
+  },
+  {
+    "version": "1.4.5",
+    "name": "build",
+    "command": "bun build src/main.ts src/short.ts --outdir dist",
+    "code": 0,
+    "output": "\u001b[32mBundled 3 modules in 48ms\u001b[0m\r\n\r\n  \u001b[34mmain.js\u001b[0m   66 bytes  \u001b[2m(entry point)\u001b[0m\r\n  \u001b[34mshort.js\u001b[0m  32 bytes  \u001b[2m(entry point)\u001b[0m\r\n\r\n",
+    "expected": "\u001b[32mBundled 3 modules in 48ms\u001b[0m\r\n\u001b[34mmain.js\u001b[0m 66 bytes \u001b[2m(entry point)\u001b[0m\r\n\u001b[34mshort.js\u001b[0m 32 bytes \u001b[2m(entry point)\u001b[0m\r\n"
+  },
+  {
+    "version": "1.4.5",
+    "name": "test",
+    "command": "bun test ./tests/pass.test.ts",
+    "code": 0,
+    "output": "\u001b[0m\u001b[1mbun test \u001b[0m\u001b[2mv1.4.5 (a7733435c)\u001b[0m\r\n\u001b[0m\r\ntests/pass.test.ts:\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 0\u001b[0m \u001b[0m\u001b[2m[4.32ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 1\u001b[0m \u001b[0m\u001b[2m[0.08ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 2\u001b[0m \u001b[0m\u001b[2m[0.04ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 3\u001b[0m \u001b[0m\u001b[2m[0.02ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 4\u001b[0m \u001b[0m\u001b[2m[0.03ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 5\u001b[0m \u001b[0m\u001b[2m[0.01ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 6\u001b[0m \u001b[0m\u001b[2m[0.01ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 7\u001b[0m \u001b[0m\u001b[2m[0.01ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 8\u001b[0m \u001b[0m\u001b[2m[0.02ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m case 9\u001b[0m \u001b[0m\u001b[2m[0.01ms\u001b[0m\u001b[2m]\u001b[0m\r\n\r\n\u001b[0m\u001b[32m 10 pass\u001b[0m\r\n\u001b[0m\u001b[2m 0 fail\u001b[0m\r\n 10 expect() calls\r\nRan 10 tests across 1 file. \u001b[0m\u001b[2m[\u001b[1m163.00ms\u001b[0m\u001b[2m]\u001b[0m\r\n",
+    "expected": "\u001b[0m\u001b[1mbun test \u001b[0m\u001b[2mv1.4.5 (a7733435c)\u001b[0m\r\n\u001b[0m\r\ntests/pass.test.ts:\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 0\u001b[0m \u001b[0m\u001b[2m[4.32ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 1\u001b[0m \u001b[0m\u001b[2m[0.08ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 2\u001b[0m \u001b[0m\u001b[2m[0.04ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 3\u001b[0m \u001b[0m\u001b[2m[0.02ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 4\u001b[0m \u001b[0m\u001b[2m[0.03ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 5\u001b[0m \u001b[0m\u001b[2m[0.01ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 6\u001b[0m \u001b[0m\u001b[2m[0.01ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 7\u001b[0m \u001b[0m\u001b[2m[0.01ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 8\u001b[0m \u001b[0m\u001b[2m[0.02ms\u001b[0m\u001b[2m]\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[1m case 9\u001b[0m \u001b[0m\u001b[2m[0.01ms\u001b[0m\u001b[2m]\u001b[0m\r\n\r\n\u001b[0m\u001b[32m 10 pass\u001b[0m\r\n\u001b[0m\u001b[2m 0 fail\u001b[0m\r\n 10 expect() calls\r\nRan 10 tests across 1 file. \u001b[0m\u001b[2m[\u001b[1m163.00ms\u001b[0m\u001b[2m]\u001b[0m\r\n"
+  },
+  {
+    "version": "1.4.5",
+    "name": "test-fail",
+    "command": "bun test ./tests/fail.test.ts",
+    "code": 1,
+    "output": "\u001b[0m\u001b[1mbun test \u001b[0m\u001b[2mv1.4.5 (a7733435c)\u001b[0m\r\n\u001b[0m\r\ntests/fail.test.ts:\r\n\u001b[0m\u001b[31merror\u001b[0m\u001b[2m:\u001b[0m \u001b[1m\u001b[2mexpect(\u001b[0m\u001b[31mreceived\u001b[0m\u001b[2m).\u001b[0mtoBe\u001b[2m(\u001b[0m\u001b[32mexpected\u001b[0m\u001b[2m)\u001b[0m\r\n\r\nExpected: \u001b[32m42\u001b[0m\r\nReceived: \u001b[31m41\u001b[0m\r\n\u001b[0m\r\n\u001b[0m\u001b[31m✗\u001b[0m\u001b[0m\u001b[1m failure 🔥\u001b[0m \u001b[0m\u001b[2m[4.91ms\u001b[0m\u001b[2m]\u001b[0m\r\n\r\n 0 pass\u001b[0m\r\n\u001b[0m\u001b[31m 1 fail\u001b[0m\r\n 1 expect() calls\r\nRan 1 test across 1 file. \u001b[0m\u001b[2m[\u001b[1m30.00ms\u001b[0m\u001b[2m]\u001b[0m\r\n"
+  },
+  {
+    "version": "1.4.5",
+    "name": "test-log",
+    "command": "bun test ./tests/log.test.ts",
+    "code": 0,
+    "output": "\u001b[0m\u001b[1mbun test \u001b[0m\u001b[2mv1.4.5 (a7733435c)\u001b[0m\r\n\u001b[0m\r\ntests/log.test.ts:\r\nuser stdout\r\n\u001b[0m\u001b[31mdiagnostic on stderr\u001b[0m\r\n\u001b[0m\u001b[32m✓\u001b[0m\u001b[0m\u001b[1m with logs\u001b[0m \u001b[0m\u001b[2m[1.80ms\u001b[0m\u001b[2m]\u001b[0m\r\n\r\n\u001b[0m\u001b[32m 1 pass\u001b[0m\r\n\u001b[0m\u001b[2m 0 fail\u001b[0m\r\n 1 expect() calls\r\nRan 1 test across 1 file. \u001b[0m\u001b[2m[\u001b[1m23.00ms\u001b[0m\u001b[2m]\u001b[0m\r\n"
+  },
+  {
+    "version": "1.3.14",
+    "name": "install-lock-notice-linux",
+    "command": "bun install",
+    "code": 0,
+    "output": "\u001b[0m\u001b[1mbun install \u001b[0m\u001b[2mv1.3.14 (0d9b296a)\u001b[0m\r\nSaved lockfile\r\n\r\n\u001b[0m\u001b[32m+\u001b[0m \u001b[1mlocal-a\u001b[0m\u001b[2m@a\u001b[0m\r\n\u001b[0m\u001b[32m+\u001b[0m \u001b[1mlocal-b\u001b[0m\u001b[2m@b\u001b[0m\r\n\r\n\u001b[32m2\u001b[0m packages\u001b[0m installed \u001b[0m\u001b[2m[\u001b[1m4.00ms\u001b[0m\u001b[2m]\u001b[0m\u001b[0m\r\n",
+    "expected": "\u001b[0m\u001b[1mbun install \u001b[0m\u001b[2mv1.3.14 (0d9b296a)\u001b[0m\r\nSaved lockfile\r\n\u001b[0m\u001b[32m+\u001b[0m \u001b[1mlocal-a\u001b[0m\u001b[2m@a\u001b[0m\r\n\u001b[0m\u001b[32m+\u001b[0m \u001b[1mlocal-b\u001b[0m\u001b[2m@b\u001b[0m\r\n\u001b[32m2\u001b[0m packages\u001b[0m installed \u001b[0m\u001b[2m[\u001b[1m4.00ms\u001b[0m\u001b[2m]\u001b[0m\u001b[0m\r\n"
+  }
+]

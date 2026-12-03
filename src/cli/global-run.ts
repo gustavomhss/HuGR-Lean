@@ -4,6 +4,8 @@ import { isAbsolute } from "node:path";
 import { isatty } from "node:tty";
 import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
+import { matchBunSession } from "../profiles/bun-session.js";
+import { runBunTerminal } from "./bun-terminal.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
 import { replaceProcess } from "./launch.js";
 import { admittedShellCommand, finishObserved, runObserved } from "./runner.js";
@@ -30,6 +32,19 @@ function admittedTerminalSearch(args: readonly string[]): string | undefined {
   } catch { /* Let the native executable handle unavailable descriptors. */ }
 }
 
+function admittedBun(args: readonly string[]): string | undefined {
+  if (process.env.HUGR_LEAN_BUN_ACTIVE || [0, 1, 2].some(isatty)) return;
+  if (!matchBunSession(["bun", ...args])) return;
+  const command = ["bun", ...args].join(" ");
+  const argv = tokenizeCommand(command);
+  if (!argv || argv.length !== args.length + 1 || args.some((arg, index) => argv[index + 1] !== arg)) return;
+  try {
+    const out = fstatSync(1, { bigint: true }), err = fstatSync(2, { bigint: true });
+    if ((out.isFIFO() || out.isSocket()) && (err.isFIFO() || err.isSocket()) &&
+        (out.dev !== err.dev || out.ino !== err.ino)) return command;
+  } catch { /* Leave unsupported sinks to Bun. */ }
+}
+
 function enabled(file: string): boolean {
   try { return statSync(file).isFile(); }
   catch { return false; }
@@ -41,17 +56,26 @@ async function main(): Promise<void> {
     throw new Error("Invalid global executable entry");
   }
   const terminal = program === "rg";
-  const alreadyLaunched = !terminal && !!process.env.HUGR_LEAN_LAUNCH_SHELL;
-  const command = !alreadyLaunched && enabled(state)
-    ? (terminal ? admittedTerminalSearch(args) : admittedShellCommand(args))
-    : undefined;
+  const bun = program === "bun";
+  const alreadyLaunched = !terminal && !bun && !!process.env.HUGR_LEAN_LAUNCH_SHELL;
+  const active = !alreadyLaunched && enabled(state);
   // The native shell owns exec failures and shebangless executable fallback.
   // The constant script passes the selected executable and all arguments literally.
   const dispatcher = existsSync("/bin/bash") ? "/bin/bash" : "/bin/sh";
   const script = dispatcher === "/bin/bash" ? nativeBashExec : 'set +p; exec "$@"';
   const argv = ["-p", "-c", script, program, real, ...args];
+  if (active && bun && !process.env.HUGR_LEAN_BUN_ACTIVE) {
+    const operation = matchBunSession(["bun", ...args]);
+    if (operation && [0, 1, 2].every(isatty)) {
+      const command = ["bun", ...args].join(" ");
+      const result = await runBunTerminal(dispatcher, argv, command, operation);
+      if (result) return finishObserved(result);
+    }
+  }
+  const command = active ? (terminal ? admittedTerminalSearch(args) : bun ? admittedBun(args) : admittedShellCommand(args)) : undefined;
   if (!command) return replaceProcess(dispatcher, [dispatcher, ...argv], process.env);
-  finishObserved(await runObserved(dispatcher, argv, { command, mergeOutput: terminal }));
+  const env = bun ? { ...process.env, HUGR_LEAN_BUN_ACTIVE: "1" } : undefined;
+  finishObserved(await runObserved(dispatcher, argv, { command, mergeOutput: terminal, env }));
 }
 
 main().catch((error: unknown) => {
