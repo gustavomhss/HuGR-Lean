@@ -1,0 +1,92 @@
+import assert from "node:assert/strict";
+import { execFile, spawnSync } from "node:child_process";
+import { mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+
+const exec = promisify(execFile);
+const root = fileURLToPath(new URL("..", import.meta.url));
+const supported = ["darwin", "linux"].includes(process.platform) && "execve" in process;
+const command = "rg -n --no-heading --with-filename --color=never match file-with-many-matches.txt";
+const original = "file-with-many-matches.txt:1:match first\nfile-with-many-matches.txt:2:match second\n";
+const reduced = "file-with-many-matches.txt:\n1:match first\n2:match second\n";
+const diagnostic = "rg: error from filesystem\n";
+const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
+
+test("global on covers login-shell tools and a TTY, while off and failed or redirected output remain exact", { skip: !supported }, async (t) => {
+  const home = await mkdtemp(join(tmpdir(), "hugr-lean global '"));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const build = join(home, "build"), fixtures = join(home, "fixtures"), config = join(home, "config");
+  await Promise.all([mkdir(build), mkdir(fixtures)]);
+  await writeFile(join(build, "package.json"), '{"type":"module"}\n');
+  await exec(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json", "--outDir", build], { cwd: root });
+  await writeFile(join(fixtures, "rg"), `#!/bin/sh
+if [ "$2" = -- ]; then
+  if [ -t 1 ]; then printf 'native tty\\n'; else printf 'pipe\\n'; fi
+  exit 0
+fi
+printf '%s' '${original}'
+if [ "$LEAN_FIXTURE_FAIL" = yes ]; then
+  printf '%s' '${diagnostic}' >&2
+  exit 2
+fi
+if [ "$LEAN_FIXTURE_FAIL" = silent ]; then exit 2; fi
+`, { mode: 0o700 });
+  const env = { ...process.env, HOME: home, SHELL: "/bin/bash", XDG_CONFIG_HOME: config,
+    PATH: fixtures + ":/usr/bin:/bin", LC_ALL: "C", BASH_ENV: undefined, ENV: undefined,
+    NODE_OPTIONS: undefined, RIPGREP_CONFIG_PATH: undefined };
+  const bin = join(config, "hugr-lean", "global", "bin");
+  const existingProfile = `# Existing profile\nexport PATH=${quote(fixtures)}:"$PATH"\n`;
+  await writeFile(join(home, ".profile"), existingProfile);
+  const cli = (...args: string[]) => exec(process.execPath, [join(build, "cli/index.js"), ...args], { cwd: home, env });
+  const login = (invocation: string) => exec("/bin/bash", ["-lc", invocation], { cwd: home, env, timeout: 15_000 });
+  const terminal = (failure?: "yes" | "silent", script = command) => {
+    const invocation = script + '; printf "LEAN_TEST_STATUS=%s\\n" "$?"';
+    const scripts = process.platform === "darwin"
+      ? ["-q", "/dev/null", "/bin/bash", "-lic", invocation]
+      : ["-q", "-e", "-c", "/bin/bash -lic '" + invocation + "'", "/dev/null"];
+    const result = spawnSync("script", scripts, { cwd: home, env: { ...env, LEAN_FIXTURE_FAIL: failure },
+      stdio: ["ignore", "pipe", "pipe"], encoding: "utf8", timeout: 12_000 });
+    assert.ifError(result.error);
+    assert.equal(result.stderr, "");
+    assert.equal(result.status, 0);
+    const output = result.stdout.replace(/^\^D\x08\x08/, "").replaceAll("\r\n", "\n");
+    const footer = `LEAN_TEST_STATUS=${failure ? 2 : 0}\n`;
+    assert.ok(output.endsWith(footer), output);
+    return output.slice(0, -footer.length);
+  };
+  assert.equal((await cli("status")).stdout, "off\n");
+  assert.equal(terminal(), original);
+  assert.equal((await login("bash -c '" + command + "'")).stdout, original);
+  assert.equal((await cli("on")).stdout, "on\n");
+  assert.equal((await login("command -v rg")).stdout.trim(), join(bin, "rg"));
+  assert.equal((await login("bash -c '" + command + "'")).stdout, reduced);
+  assert.equal(terminal(), reduced);
+  assert.equal(terminal("yes"), original + diagnostic);
+  assert.equal(terminal("silent"), original);
+  assert.equal(terminal(undefined, "rg -n -- --color=never --with-filename --no-heading"), "native tty\n");
+  assert.equal((await login(command + " | cat")).stdout, original);
+  assert.equal((await login("bash -c '" + command + " | cat'")).stdout, original);
+  await assert.rejects(login("LEAN_FIXTURE_FAIL=yes bash -c '" + command + "'"), { code: 2, stdout: original, stderr: diagnostic });
+  await writeFile(join(home, "fd"), "inherited data\n");
+  assert.equal((await login(`bash -c 'printf "%s\\n" "$0"; cat <&3' 3<fd`)).stdout, "bash\ninherited data\n");
+  const alias = join(home, "aliases");
+  await symlink(bin, alias);
+  const aliasPrefix = `PATH=${quote(alias)}:"$PATH"; export PATH; `;
+  assert.equal((await login(aliasPrefix + "bash -c '" + command + "'")).stdout, reduced);
+  const profile = await readFile(join(home, ".profile"));
+  assert.ok(profile.toString().startsWith(existingProfile));
+  await assert.rejects(stat(join(home, ".bash_profile")), { code: "ENOENT" });
+  assert.equal((await cli("on")).stdout, "on\n");
+  assert.deepEqual(await readFile(join(home, ".profile")), profile);
+  assert.equal((await cli("off")).stdout, "off\n");
+  assert.equal((await cli("status")).stdout, "off\n");
+  assert.equal((await login("command -v rg")).stdout.trim(), join(bin, "rg"));
+  assert.equal(terminal(), original);
+  assert.equal((await login("bash -c '" + command + "'")).stdout, original);
+  assert.equal((await login(aliasPrefix + "bash -c '" + command + "'")).stdout, original);
+  assert.equal((await login(aliasPrefix + "NODE_CHANNEL_FD=bad bash -c 'printf native'")).stdout, "native");
+});

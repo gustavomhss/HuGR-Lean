@@ -68,9 +68,20 @@ function executable(file: string): boolean {
   }
 }
 
-export function resolveProgram(name: string, directories: readonly string[]): string | undefined {
+export function resolveProgram(name: string, directories: readonly string[], exclude?: string): string | undefined {
   const locations = name.includes("/") ? [resolve(name)] : directories.map((directory) => resolve(directory, name));
-  return locations.find(executable);
+  let excluded: ReturnType<typeof statSync> | undefined;
+  if (exclude) {
+    try { excluded = statSync(exclude); } catch { /* No installed shim to skip yet. */ }
+  }
+  return locations.find((file) => {
+    if (!executable(file)) return false;
+    if (!excluded) return true;
+    try {
+      const stat = statSync(file);
+      return stat.dev !== excluded.dev || stat.ino !== excluded.ino;
+    } catch { return false; }
+  });
 }
 
 function defaultShell(): string {

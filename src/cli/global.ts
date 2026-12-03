@@ -14,7 +14,7 @@ function globalDirectory(): string {
   return join(config && isAbsolute(config) ? config : join(homedir(), ".config"), "hugr-lean", "global");
 }
 
-export function isMissing(error: unknown): boolean {
+function isMissing(error: unknown): boolean {
   return (error as NodeJS.ErrnoException)?.code === "ENOENT";
 }
 
@@ -22,31 +22,37 @@ const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
 
 function shim(directory: string, program: string): string {
   const launcher = quote(process.execPath), script = quote(entry), installed = quote(directory);
-  return `#!/bin/sh -p
-set +p
-if [ -x ${launcher} ] && [ -r ${script} ] &&
+  const dispatch = `set +p
+extra_descriptors=
+for fd in /dev/fd/[0-9]*; do
+  case "$fd" in /dev/fd/0|/dev/fd/1|/dev/fd/2) continue ;; esac
+  if [ -e "$fd" ]; then extra_descriptors=yes; break; fi
+done
+if [ -z "$extra_descriptors" ] && [ -x ${launcher} ] && [ -r ${script} ] &&
    [ -z "\${NODE_OPTIONS-}\${NODE_DEBUG-}\${NODE_DEBUG_NATIVE-}\${NODE_REDIRECT_WARNINGS-}\${NODE_V8_COVERAGE-}\${NODE_CHANNEL_FD-}\${NODE_UNIQUE_ID-}" ]; then
   exec ${launcher} ${script} ${installed} ${program} "$@"
 fi
 # Recover the ordinary executable if the package is removed or Node cannot safely start.
 remaining=\${PATH-/usr/bin:/bin}
-kept=
-separator=
+target=
 while :; do
   part=\${remaining%%:*}
-  key=$part
-  while [ "\${key%/}" != "$key" ]; do key=\${key%/}; done
-  if [ "$key" != ${installed} ]; then
-    kept="$kept$separator$part"
-    separator=:
+  candidate=\${part:-.}/${program}
+  if [ -f "$candidate" ] && [ -x "$candidate" ] && ! [ "$candidate" -ef ${installed}/${program} ]; then
+    target=$candidate
+    break
   fi
   [ "$remaining" = "$part" ] && break
   remaining=\${remaining#*:}
 done
-[ -n "$separator" ] || exit 127
-target=$(PATH="$kept" command -v ${program}) || exit 127
+[ -n "$target" ] || exit 127
+if [ -x /bin/bash ]; then
+  exec /bin/bash -p -c 'set +p; exec -a "$0" "$1" "\${@:2}"' ${program} "$target" "$@"
+fi
 exec "$target" "$@"
 `;
+  // Execute the dispatcher without the file descriptor the interpreter opened for this script.
+  return `#!/bin/sh -p\nexec /bin/sh -p -c ${quote(dispatch)} ${program} "$@"\n`;
 }
 
 async function exists(file: string): Promise<boolean> {
@@ -106,7 +112,7 @@ async function stageGlobalPrograms(directory: string): Promise<void> {
   try {
     const paths = (process.env.PATH ?? "/usr/bin:/bin").split(":").filter((path) => resolve(path) !== directory);
     for (const program of globalPrograms) {
-      if (!resolveProgram(program, paths)) continue;
+      if (!resolveProgram(program, paths, join(directory, program))) continue;
       const pending = join(temp, program);
       await writeFile(pending, shim(directory, program), { mode: 0o700 });
       await rename(pending, join(directory, program));

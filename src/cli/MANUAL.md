@@ -40,6 +40,32 @@ hugr-lean --version
 
 ## Native shell selection
 
+### Global activation
+
+On Linux and macOS with Node.js 22.15 or newer, `hugr-lean on` installs executable
+entry points under `~/.config/hugr-lean/global/bin` (or under absolute `XDG_CONFIG_HOME`)
+and appends a marked PATH block to the configured login shell's startup files.
+Zsh uses `.zshrc` and `.zlogin` under `ZDOTDIR` or HOME. Bash uses `.bashrc` and its
+first existing login profile, creating `.bash_profile` only when none exists.
+Open a new normal terminal after the first setup. Subsequent `on` and `off` changes
+are observed by each command in all processes that already use this PATH.
+
+Through `bash` and `sh` lookup, Lean reuses the shell collector for supported literal
+calls. The direct terminal path initially admits `rg` with `-n` or `--line-number`,
+`--no-heading`, `--with-filename`, and `--color=never` as the first four arguments,
+followed by the pattern and a file or directory. It requires a shared stdout/stderr terminal
+and no `RIPGREP_CONFIG_PATH`. Terminal redirections, other direct commands and inherited
+descriptors beyond standard I/O take the original execution path. Failures and unknown
+output are passed through.
+
+`hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
+in sessions that have the PATH entry. Its entry points keep delegating to native tools.
+To remove the persistent PATH change, remove the marked block from the startup files and
+open a fresh terminal. Apps that start with a separate environment or use absolute shell
+and command paths use their original paths.
+
+### Explicit process launch
+
 On Linux and macOS with Node.js 22.15 or newer, `hugr-lean launch -- <program> [args...]`
 activates the collector through the launched process's environment. The launcher replaces
 itself with the executable and retains its PID, open standard descriptors, working directory and

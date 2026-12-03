@@ -9,8 +9,11 @@ import { admittedShellCommand, finishObserved, runObserved } from "./runner.js";
 
 function admittedTerminalSearch(args: readonly string[]): string | undefined {
   // Explicit presentation flags keep native rg output stable when its descriptors are piped.
-  if (process.env.RIPGREP_CONFIG_PATH || ![0, 1, 2].every(isatty) ||
-      !["--no-heading", "--with-filename", "--color=never"].every((option) => args.includes(option))) return;
+  if (process.env.RIPGREP_CONFIG_PATH || ![0, 1, 2].every(isatty)) return;
+  const options = args.slice(0, 4), operands = args.slice(4);
+  const numbering = options.includes("--line-number") ? "--line-number" : "-n";
+  if (![numbering, "--no-heading", "--with-filename", "--color=never"].every((option) => options.includes(option)) ||
+      operands.length < 2 || operands.some((operand) => operand.startsWith("-"))) return;
   const command = ["rg", ...args].join(" ");
   const argv = tokenizeCommand(command);
   if (!argv || argv.length !== args.length + 1 || args.some((arg, index) => argv[index + 1] !== arg) ||
@@ -32,7 +35,7 @@ async function main(): Promise<void> {
     throw new Error("Invalid global executable entry");
   }
   const paths = (process.env.PATH ?? "/usr/bin:/bin").split(":").filter((part) => resolve(part) !== directory);
-  const real = resolveProgram(program, paths);
+  const real = resolveProgram(program, paths, join(directory, program));
   if (!real) throw new Error("Executable not found: " + program);
   const terminal = program === "rg";
   const alreadyLaunched = !terminal && !!process.env.HUGR_LEAN_LAUNCH_SHELL;
