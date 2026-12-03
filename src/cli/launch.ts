@@ -114,15 +114,15 @@ export function launch(args: readonly string[]): never {
     prefix.push(directory);
   }
   accessSync(shellShim, constants.X_OK);
+  const launchEnv = {
+    ...env, PATH: [...prefix, ...basePaths].join(delimiter), SHELL: shellShim, HUGR_LEAN_LAUNCH_SHELL: realShell,
+    HUGR_LEAN_LAUNCH_COLLECTOR: collector, HUGR_LEAN_LAUNCH_NODE: process.execPath,
+  };
   // Restore the usual POSIX defaults for the signals Node ignores at startup.
   const reset = () => {};
   for (const signal of ["SIGPIPE", "SIGXFSZ"] as const) {
     process.on(signal, reset);
     process.off(signal, reset);
   }
-  // The dispatcher only execs literal argv. It reports ordinary exec errors even on Node versions whose execve aborts.
-  return execve("/bin/sh", ["sh", "-p", "-c", 'set +p; exec "$@"', "hugr-lean", entry, ...parameters], {
-    ...env, PATH: [...prefix, ...basePaths].join(delimiter), SHELL: shellShim, HUGR_LEAN_LAUNCH_SHELL: realShell,
-    HUGR_LEAN_LAUNCH_COLLECTOR: collector, HUGR_LEAN_LAUNCH_NODE: process.execPath,
-  });
+  return execve(entry, [program, ...parameters], launchEnv);
 }

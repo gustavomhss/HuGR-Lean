@@ -64,18 +64,23 @@ function exact(result: { code: number | null; stdout: Buffer; stderr: string }, 
 const launchHost = { skip: (process.platform !== "darwin" && process.platform !== "linux") || !("execve" in process) };
 
 test("launch retains the process, cwd, descriptors, exit status and literal argv", launchHost, async (t) => {
-  const { directory, start } = await sandbox(t, { SHELL: "/bin/sh" });
+  const { directory, start } = await sandbox(t, {
+    SHELL: "/bin/sh", SHELLOPTS: "xtrace", PATH: [dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter),
+  });
   const probe = `const data = require("node:fs").readFileSync(0, "utf8");
-    process.stdout.write(JSON.stringify({ pid: process.pid, cwd: process.cwd(), argv: process.argv.slice(1), data }));
+    const { pid, argv0, argv, env } = process;
+    process.stdout.write(JSON.stringify({ pid, cwd: process.cwd(), argv0, argv: argv.slice(1), shellopts: env.SHELLOPTS, data }));
     process.stderr.write("diagnostic\\n"); process.exitCode = 29;`;
   const argv = ["--", "two words", "$(false)", "🔥"];
-  const { child, done } = start(["launch", "--", process.execPath, "-e", probe, "--", ...argv]);
+  const { child, done } = start(["launch", "--", "node", "-e", probe, "--", ...argv]);
   const data = "stdin café\r\n";
   child.stdin.end(data);
   const result = await done;
   assert.equal(result.code, 29);
   assert.equal(result.stderr, "diagnostic\n");
-  assert.deepEqual(JSON.parse(result.stdout.toString()), { pid: child.pid, cwd: await realpath(directory), argv, data });
+  assert.deepEqual(JSON.parse(result.stdout.toString()), {
+    pid: child.pid, cwd: await realpath(directory), argv0: "node", argv, shellopts: "xtrace", data,
+  });
 });
 
 test("launch keeps stdout blocking under backpressure and restores SIGPIPE", launchHost, async (t) => {
@@ -102,6 +107,8 @@ test("launch leaves cwd-dependent PATH lookup to the launched process", launchHo
   const result = await run(["launch", "--", "/bin/sh", "-c", "cd elsewhere && sh -c 'printf changed'"]);
   assert.equal(result.code, 127);
   assert.equal(result.stdout.length, 0);
+  const relative = await run(["launch", "--", "./sh"]);
+  exact(relative, "cwd fallback should not run");
 });
 
 test("launch activates both inherited SHELL and PATH shell lookup while retaining failures", launchHost, async (t) => {
@@ -143,6 +150,7 @@ test("a PATH shell and nested launcher preserve the original SHELL selector", la
 
 test("PATH aliases still run the native shell when launch metadata is missing or Node cannot load the collector", launchHost, async (t) => {
   const { run } = await sandbox(t, { LC_ALL: "C", SHELL: "/bin/sh", PATH: "/usr/bin:/bin" });
+  exact(await run(["launch", "--", "sh", "-c", `printf '%s' "$0"`]), "sh");
   exact(await run(["launch", "--", "/bin/sh", "-c", `env -i PATH="$PATH" bash -c 'printf native-shell'`]), "native-shell");
   exact(await run(["launch", "--", "/bin/sh", "-c", `NODE_CHANNEL_FD=bad sh -c 'printf native-shell'`]), "native-shell");
 });

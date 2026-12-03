@@ -49,6 +49,9 @@ The `SHELL` entry delegates to the original absolute `SHELL` or the account's de
 Each PATH entry delegates to the corresponding executable resolved from the absolute portion of
 the caller's PATH before any relative entries. Relative entries keep their normal resolution at tool runtime.
 Shell paths passed directly by a harness continue through the harness's existing execution path.
+The package-local POSIX shell entry points can normalize shell startup variables such as
+`SHELLOPTS`. A missing executable is reported before launch. On Node versions that abort
+when `execve` fails, an executable with an invalid interpreter can terminate the launcher.
 
 ### Explicit shell selection
 
