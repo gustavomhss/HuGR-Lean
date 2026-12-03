@@ -7,6 +7,7 @@ import type { TerminalReport } from "./foreground-terminal.js";
 import { configCanRedirect, readLocalText } from "./package-script-config.js";
 import type { ScriptManager } from "./package-script.js";
 import { resolveProgram } from "./launch.js";
+import { pnpmScriptTarget } from "./pnpm-script-launcher.js";
 
 const js = [".js", ".cjs", ".mjs", ".ts", ".cts", ".mts"];
 const viteConfig = js.map(extension => "vite.config" + extension);
@@ -90,24 +91,6 @@ function binDirectories(cwd: string): string[] {
   }
 }
 
-function pnpmBinTarget(path: string): string | undefined {
-  const source = readLocalText(path);
-  if (!source?.startsWith("#!/bin/sh\n")) return;
-  const execs = source.split("\n").map(line => line.trim()).filter(line => line.startsWith("exec "));
-  const targets = new Set<string>();
-  for (const launch of execs) {
-    const match = /^exec (?:node(?:\.exe)?|"\$basedir\/node(?:\.exe)?") +(?:"\$basedir\/(\.\.\/[^"]+)"|"\$basedir_(?:abs|win)"\/'(\.\.\/[^']+)') "\$@"$/u.exec(launch);
-    const target = match?.[1] ?? match?.[2];
-    if (!target || !/^[A-Za-z0-9_@./+()-]+$/u.test(target)) return;
-    targets.add(target);
-  }
-  if (targets.size === 1) {
-    const [target] = targets;
-    const declared = /^# cmd-shim-target=(.+)$/mu.exec(source)?.[1];
-    if (!declared || declared === target) return resolve(dirname(path), target!);
-  }
-}
-
 function yarnOwnsBin(program: "vite" | "vitest", manifest: ScriptManifest, bins: readonly string[], executable: string): boolean {
   const dependencies = new Set<string>();
   for (const field of dependencyFields) {
@@ -116,26 +99,27 @@ function yarnOwnsBin(program: "vite" | "vitest", manifest: ScriptManifest, bins:
       for (const name of Object.keys(entry)) dependencies.add(name);
     }
   }
-  if (!dependencies.has(program) || dependencies.size > 400) return false;
+  if (!dependencies.has(program) || dependencies.size > 400 ||
+      bins.some(bin => [".pnp.cjs", ".pnp.js", ".pnp.data.json"].some(file => present(join(dirname(dirname(bin)), file))))) return false;
   // Yarn builds its own executable map from direct dependencies. A hoisted
   // .bin entry alone does not identify what Yarn will run in a workspace.
   for (const name of dependencies) {
     if (!/^(?:@[a-z0-9._-]+\/)?[a-z0-9][a-z0-9._-]*$/iu.test(name)) return false;
     const metadata = bins.map(bin => join(dirname(bin), name, "package.json")).find(present);
-    if (!metadata) {
-      if (name === program) return false;
-      continue;
-    }
+    if (!metadata) return false;
     const content = readLocalText(metadata);
     if (content === undefined) return false;
     const pkg = JSON.parse(content);
     if (!pkg || typeof pkg !== "object") return false;
     const bin = pkg.bin;
-    const declaration = typeof bin === "string" ? (basename(name) === program ? bin : undefined) : bin?.[program];
+    if (typeof bin === "string" && typeof pkg.name !== "string") return false;
+    const declarations = typeof bin === "string" ? [[pkg.name, bin]] : Object.entries(bin ?? {});
+    const matches = declarations.filter(([identifier]) => basename(identifier) === program);
     if (name === program) {
-      if (typeof declaration !== "string" ||
+      const declaration = matches[0]?.[1];
+      if (matches.length !== 1 || typeof declaration !== "string" ||
           realpathSync(resolve(dirname(metadata), declaration)) !== realpathSync(executable)) return false;
-    } else if (declaration !== undefined) return false;
+    } else if (matches.length) return false;
   }
   return true;
 }
@@ -153,13 +137,14 @@ export function scriptViteVitestReport(argv: readonly string[], manager: ScriptM
   try {
     if (!defaultsOnly(program)) return;
     const bins = binDirectories(process.cwd());
+    if (resolveProgram("node", bins)) return;
     const executable = resolveProgram(program, [...bins, ...(process.env.PATH ?? "").split(delimiter)]);
     if (!executable) return;
     if (manager === "bun" && bunCanRedirect()) return;
     if (manager === "yarn" && !yarnOwnsBin(program, manifest, bins, executable)) return;
     let version = directVersion(program, executable);
     if (!version && manager === "pnpm" && basename(dirname(executable)) === ".bin") {
-      const target = pnpmBinTarget(executable);
+      const target = pnpmScriptTarget(executable);
       if (target) version = directVersion(program, target);
     }
     if (version) return program === "vite" ? viteTerminalReport(version) : vitestTerminalReport(version);

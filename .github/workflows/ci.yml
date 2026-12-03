@@ -171,6 +171,12 @@ jobs:
           corepack_yarn="$yarn_root/corepack/node_modules/corepack/dist/yarn.js"
           python3 scripts/yarn-run-terminal-smoke.py "$INSTALLED_LEAN" "$corepack_yarn" "$yarn_bun" "$native_compilers" 1.22.22 classic
           python3 scripts/yarn-run-terminal-smoke.py "$INSTALLED_LEAN" "$corepack_yarn" "$yarn_bun" "$native_compilers" 4.19.0 pnp
+          python3 scripts/vite-vitest-scripts-smoke.py "$INSTALLED_LEAN" \
+            "bun=$yarn_bun" "npm=$npm_root/node_modules/.bin/npm" \
+            "pnpm-legacy=$RUNNER_TEMP/lean-pnpm-10.34.9/node_modules/.bin/pnpm" \
+            "pnpm-current=$RUNNER_TEMP/lean-pnpm-11.29.0/node_modules/.bin/pnpm" "pnpm-modern=$pnpm_bin" \
+            "yarn-classic=$yarn_root/classic/node_modules/.bin/yarn" \
+            "yarn-modern=$corepack_yarn" "yarn-pnp=$corepack_yarn"
       - name: Verify direct Vite and Vitest with the installed candidate
         if: matrix.os == 'ubuntu-latest'
         env:

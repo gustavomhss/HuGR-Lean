@@ -105,13 +105,21 @@ test("package managers preserve native frames around a streaming Vitest report",
   const path = join(bin, "vitest");
   rmSync(path);
   writeFileSync(path, '#!/bin/sh\nexec node  "$basedir/../vitest/vitest.mjs" "$@"\n', { mode: 0o700 });
-  assert.ok(pnpmRunTerminalReport(args, pnpm));
+  assert.equal(pnpmRunTerminalReport(args, pnpm), undefined);
   assert.equal(npmRunTerminalReport(args, npm), undefined);
   rmSync(path);
   symlinkSync(vitest, path);
-  mock("app/node_modules/shadow", "vitest", "5.1.2", "vitest.mjs");
+  const shadow = mock("app/node_modules/shadow", "vitest", "5.1.2", "vitest.mjs");
+  writeFileSync(join(dirname(shadow), "package.json"), JSON.stringify({ name: "@scope/vitest", bin: "vitest.mjs" }));
   writeFileSync("package.json", JSON.stringify({ ...initial, dependencies: { shadow: "workspace:*" } }));
   assert.equal(yarnRunTerminalReport(args, modern), undefined);
+  writeFileSync("package.json", JSON.stringify(initial));
+  writeFileSync(".pnp.cjs", "");
+  assert.equal(yarnRunTerminalReport(args, modern), undefined);
+  rmSync(".pnp.cjs");
+  writeFileSync(join(bin, "node"), "", { mode: 0o700 });
+  assert.equal(pnpmRunTerminalReport(args, pnpm), undefined);
+  rmSync(join(bin, "node"));
 
   writeFileSync("vite.config.ts", "export default {}");
   assert.equal(bunRunTerminalReport(args), undefined);
