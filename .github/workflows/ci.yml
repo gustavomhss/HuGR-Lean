@@ -171,6 +171,14 @@ jobs:
           corepack_yarn="$yarn_root/corepack/node_modules/corepack/dist/yarn.js"
           python3 scripts/yarn-run-terminal-smoke.py "$INSTALLED_LEAN" "$corepack_yarn" "$yarn_bun" "$native_compilers" 1.22.22 classic
           python3 scripts/yarn-run-terminal-smoke.py "$INSTALLED_LEAN" "$corepack_yarn" "$yarn_bun" "$native_compilers" 4.19.0 pnp
+      - name: Verify direct Vite and Vitest with the installed candidate
+        if: matrix.os == 'ubuntu-latest'
+        env:
+          INSTALLED_LEAN: ${{ runner.temp }}/lean-package/consumer/node_modules/.bin/hugr-lean
+        run: |
+          tools_root=$(mktemp -d "${RUNNER_TEMP}/lean-vite-vitest.XXXXXX")
+          npm install --prefix "$tools_root" --ignore-scripts --no-audit --no-fund --save-exact vite@8.4.1 vitest@5.1.2
+          python3 scripts/vite-vitest-terminal-smoke.py "$INSTALLED_LEAN" "$tools_root/node_modules"
       - name: Upload actual candidate package and complete license provenance
         if: matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@v4

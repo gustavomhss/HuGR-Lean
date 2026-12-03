@@ -147,6 +147,17 @@ covers direct Yarn 1.22.22 and 4.19.0, Corepack 0.33 with those versions, and bo
 Yarn 4 linkers. For Yarn 4 through Corepack, the project must pin Yarn in
 `packageManager`. After an upgrade, run `hugr-lean on` to stage the Yarn entry.
 
+Direct `vite build` and `vitest run` use the same activation. With a default
+configuration, Lean compacts alignment in Vite 8.4's artifact table and in
+Vitest 5.1's final summary. All paths, sizes, test rows, counts, timings and
+progress frames stay in their original order. Lean forwards recognized live
+progress before the final report. A simple Vite `--outDir` path, literal Vitest
+file selectors, and `--reporter=default` are supported. Custom configuration,
+other reporters, development/watch commands, warnings, and failures keep
+native output. These entries cover direct executable invocations in the
+activated PATH. The [installed smoke](../../scripts/vite-vitest-terminal-smoke.py)
+compares the native reports and build artifacts and checks progress before exit.
+
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.
 To remove the persistent PATH change, remove the marked block from the startup files and

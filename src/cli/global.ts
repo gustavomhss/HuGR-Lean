@@ -5,7 +5,7 @@ import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveProgram, supportsProcessReplacement } from "./launch.js";
 
-export const globalPrograms = ["bash", "sh", "rg", "bun", "tsc", "tsgo", "npm", "pnpm", "yarn"] as const;
+export const globalPrograms = ["bash", "sh", "rg", "bun", "tsc", "tsgo", "npm", "pnpm", "yarn", "vite", "vitest"] as const;
 const entry = fileURLToPath(new URL("./global-run.js", import.meta.url));
 const marker = "# >>> hugr-lean PATH >>>";
 
