@@ -63,4 +63,5 @@ test("Package lifecycle identity survives a user-agent override", () => {
   assert.equal(inPackageScript({ ...bun, npm_config_user_agent: "custom/1", npm_execpath: "/custom/bun", npm_package_json: "" }), true);
   assert.equal(inPackageScript({ ...bun, npm_package_json: undefined }), false);
   assert.equal(inPackageScript({ npm_config_user_agent: "bun/1.3.14" }), false);
+  assert.equal(inPackageScript({ ...bun, npm_config_user_agent: "npm/10.9.2", npm_execpath: "/npm/bin/npm-cli.js" }), true);
 });

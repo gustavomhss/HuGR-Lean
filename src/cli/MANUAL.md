@@ -115,9 +115,9 @@ report produced by a literal `tsc`, `tsgo`, `bun build` or `bun test` command in
 current directory's `package.json`. Bun chooses the executable and runs the original
 script. Lean retains Bun's command header and applies the existing filter only
 after a complete successful report. Scripts with pre/post hooks, shell compounds,
-extra CLI arguments or workspace flags run with their original output. Package
-script children use native execution, so a script outside this coverage retains its
-full output even when it reaches a managed compiler or Bun through PATH. The
+extra CLI arguments or workspace flags run with their original output. The
+interactive compiler and Bun filters also defer to the package script when its
+children resolve those commands through the managed PATH. The
 [installed script smoke](../../scripts/bun-run-terminal-smoke.py) compares local tool
 selection, artifacts, failures and hook output with Bun's native behavior.
 

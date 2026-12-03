@@ -63,15 +63,15 @@ async function main(): Promise<void> {
   const shell = program === "bash" || program === "sh";
   const bunCapture = { HUGR_LEAN_BUN_ACTIVE: "1" };
   const alreadyLaunched = shell && !!process.env.HUGR_LEAN_LAUNCH_SHELL;
-  // Package scripts can invoke our shims through inherited PATH. The top-level
-  // Bun report owns the whole script, including lifecycle output and unknown stages.
-  const active = !alreadyLaunched && !inPackageScript(process.env) && enabled(state);
+  const active = !alreadyLaunched && enabled(state);
   // The native shell owns exec failures and shebangless executable fallback.
   // The constant script passes the selected executable and all arguments literally.
   const dispatcher = existsSync("/bin/bash") ? "/bin/bash" : "/bin/sh";
   const script = dispatcher === "/bin/bash" ? nativeBashExec : 'set +p; exec "$@"';
   const argv = ["-p", "-c", script, program, real, ...args];
-  if (active && [0, 1, 2].every(isatty)) {
+  // The foreground script owns the compiler or Bun report, even when its
+  // children resolve our global shims. Other capture routes retain their checks.
+  if (active && !inPackageScript(process.env) && [0, 1, 2].every(isatty)) {
     const invoked = [program, ...args];
     const operation = bun && matchBunSession(invoked);
     const report = !bun ? terminalCompilerReport(invoked) : process.env.HUGR_LEAN_BUN_ACTIVE ? undefined
