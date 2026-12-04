@@ -234,6 +234,7 @@ def capture(env, root, work, script):
 
 PROMPT = re.compile(rb"\x1eLEAN_PROMPT (\d+) (\d+)\r\n\$")
 ZSH_PROMPT_SWEEP = re.compile(rb"\x1b\[1m\x1b\[7m[%#]\x1b\[27m\x1b\[1m\x1b\[0m +\r \r$")
+SYSTEMD_CONTEXT = re.compile(rb"\x1b\]3008;[^\x00-\x1f\x7f]*\x1b\\")
 
 
 def interactive(env, work, lean=None):
@@ -259,7 +260,7 @@ def interactive(env, work, lean=None):
                 new_pid = int(ready[2])
                 assert shell_pid in {None, new_pid}
                 shell_pid = new_pid
-                return ZSH_PROMPT_SWEEP.sub(b"", output), int(ready[1])
+                return SYSTEMD_CONTEXT.sub(b"", ZSH_PROMPT_SWEEP.sub(b"", output)), int(ready[1])
             if action:
                 action = action(pending)
             if select.select([fd], [], [], 0.1)[0]:

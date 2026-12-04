@@ -42,32 +42,46 @@ if [ -n "${dollar}{HUGR_LEAN_SESSION_TOKEN-}" ]; then
         typeset -ga preexec_functions precmd_functions
         preexec_functions=( _hugr_lean_zsh_before "${dollar}{preexec_functions[@]}" )
         precmd_functions=( _hugr_lean_zsh_after "${dollar}{precmd_functions[@]}" )
-      elif [ -z "${dollar}{PROMPT_COMMAND[*]-}" ] && [ -z "$(trap -p DEBUG)" ] &&
-           [[ $- != *[eT]* ]] && ! shopt -q extdebug && shopt -q promptvars; then
-        function _hugr_lean_bash_debug() {
-          if [ "${dollar}{_hugr_lean_armed-}" != 1 ] || [ -n "${dollar}{PROMPT_COMMAND[*]-}" ]; then return 0; fi
-          _hugr_lean_armed=0
-          local lean_line lean_number
-          lean_line=$(HISTTIMEFORMAT= builtin history 1 2>/dev/null) || return 0
-          while [[ $lean_line == [[:blank:]]* ]]; do lean_line=${dollar}{lean_line#?}; done
-          lean_number=${dollar}{lean_line%%[!0-9]*}
-          if [ "$lean_number" != "$_hugr_lean_prompt_history" ]; then return 0; fi
-          lean_line=${dollar}{lean_line#*[!0-9]}
-          while [[ $lean_line == [[:blank:]]* ]]; do lean_line=${dollar}{lean_line#?}; done
-          if [ "$1" = "$lean_line" ]; then _hugr_lean_begin "$1"; fi
+      else
+        function _hugr_lean_compatible_bash_prompt() {
+          local lean_hook lean_systemd=0
+          for lean_hook in "${dollar}{PROMPT_COMMAND[@]-}"; do
+            case $lean_hook in
+              '') ;;
+              __systemd_osc_context_precmdline)
+                [ "$lean_systemd" = 0 ] && typeset -f "$lean_hook" >/dev/null 2>&1 || return 1
+                lean_systemd=1 ;;
+              *) return 1 ;;
+            esac
+          done
         }
-        function _hugr_lean_bash_prompt() {
-          _hugr_lean_end "$1"
-          return "$1"
-        }
-        _hugr_lean_empty=
-        # Retain the status seen by expansions in the original prompt.
-        _hugr_lean_prompt_prefix='$(_hugr_lean_bash_prompt "$?")''${dollar}{_hugr_lean_empty:$((_hugr_lean_armed=1,_hugr_lean_prompt_history=HISTCMD,_hugr_lean_id=0,0)):0}'
-        PS1="$_hugr_lean_prompt_prefix${dollar}{PS1-}"
-        trap 'case "$BASH_COMMAND" in
-          *[!A-Za-z0-9_@./+\\ -]*) ;;
-          "bun install"|"bun build"|"bun test"|"bun install "*|"bun build "*|"bun test "*) _hugr_lean_bash_debug "$BASH_COMMAND" ;;
-        esac' DEBUG
+        if [ -z "$(trap -p DEBUG)" ] && [[ $- != *[eT]* ]] &&
+           ! shopt -q extdebug && shopt -q promptvars && _hugr_lean_compatible_bash_prompt; then
+          function _hugr_lean_bash_debug() {
+            if [ "${dollar}{_hugr_lean_armed-}" != 1 ] || ! _hugr_lean_compatible_bash_prompt; then return 0; fi
+            _hugr_lean_armed=0
+            local lean_line lean_number
+            lean_line=$(HISTTIMEFORMAT= builtin history 1 2>/dev/null) || return 0
+            while [[ $lean_line == [[:blank:]]* ]]; do lean_line=${dollar}{lean_line#?}; done
+            lean_number=${dollar}{lean_line%%[!0-9]*}
+            if [ "$lean_number" != "$_hugr_lean_prompt_history" ]; then return 0; fi
+            lean_line=${dollar}{lean_line#*[!0-9]}
+            while [[ $lean_line == [[:blank:]]* ]]; do lean_line=${dollar}{lean_line#?}; done
+            if [ "$1" = "$lean_line" ]; then _hugr_lean_begin "$1"; fi
+          }
+          function _hugr_lean_bash_prompt() {
+            _hugr_lean_end "$1"
+            return "$1"
+          }
+          _hugr_lean_empty=
+          # Retain the status seen by expansions in the original prompt.
+          _hugr_lean_prompt_prefix='$(_hugr_lean_bash_prompt "$?")''${dollar}{_hugr_lean_empty:$((_hugr_lean_armed=1,_hugr_lean_prompt_history=HISTCMD,_hugr_lean_id=0,0)):0}'
+          PS1="$_hugr_lean_prompt_prefix${dollar}{PS1-}"
+          trap 'case "$BASH_COMMAND" in
+            *[!A-Za-z0-9_@./+\\ -]*) ;;
+            "bun install"|"bun build"|"bun test"|"bun install "*|"bun build "*|"bun test "*) _hugr_lean_bash_debug "$BASH_COMMAND" ;;
+          esac' DEBUG
+        fi
       fi
       ;;
   esac

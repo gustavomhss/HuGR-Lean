@@ -8,6 +8,8 @@ const markerLimit = 512;
 const reportIdle = 500;
 // Zsh can emit its default end-of-line marker before running the precmd hook.
 const zshPromptSweep = /(?<=\n)\x1b\[1m\x1b\[7m[%#]\x1b\[27m\x1b\[1m\x1b\[0m {1,4095}\r \r$/u;
+const systemdCommandStart = /^\x1b\]3008;start=[0-9a-f-]{36};type=command(?:;[^\x00-\x1f\x7f]*)?\x1b\\/u;
+const systemdPromptContext = /(?<=\n)\x1b\]3008;end=[0-9a-f-]{36};exit=success\x1b\\\x1b\]3008;start=[0-9a-f-]{36};type=shell(?:;[^\x00-\x1f\x7f]*)?\x1b\\$/u;
 
 type Report = {
   id: string;
@@ -39,11 +41,12 @@ export class SessionOutput extends Transform {
     if (code === 0) {
       try {
         const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original);
-        const prompt = zshPromptSweep.exec(text)?.[0] ?? "";
-        const reportText = prompt ? text.slice(0, -prompt.length) : text;
+        const start = systemdCommandStart.exec(text)?.[0] ?? "";
+        const prompt = (zshPromptSweep.exec(text) ?? systemdPromptContext.exec(text))?.[0] ?? "";
+        const reportText = text.slice(start.length, text.length - prompt.length);
         const reduced = filterBunTerminal(report.command, reportText, code, true);
         if (reduced !== undefined) {
-          this.push(Buffer.from(reduced + prompt));
+          this.push(Buffer.from(start + reduced + prompt));
           return;
         }
       } catch {
@@ -66,7 +69,8 @@ export class SessionOutput extends Transform {
     try {
       const rows = (report.tail + report.decoder.decode(bytes, { stream: true })).split("\n");
       report.tail = rows.pop()!;
-      if (report.tail.length > 4096 || rows.some(row => !knownBunTerminalLine(report.operation, row.replace(/\r$/u, "")))) {
+      if (report.tail.length > 4096 || rows.some(row => !knownBunTerminalLine(report.operation,
+        row.replace(systemdCommandStart, "").replace(/\r$/u, "")))) {
         this.release();
         return;
       }

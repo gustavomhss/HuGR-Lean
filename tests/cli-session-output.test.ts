@@ -51,3 +51,16 @@ test("session forwards a default Zsh prompt sweep after the reduced report", asy
   const sweep = "\x1b[1m\x1b[7m%\x1b[27m\x1b[1m\x1b[0m" + " ".repeat(119) + "\r \r";
   assert.deepEqual(await render(begin(1, command) + output + sweep + end(1), 3), Buffer.from(expected + sweep));
 });
+
+test("session preserves systemd context around a reduced Bash report", async () => {
+  const { command, output, expected } = captures.find(capture => capture.name === "test")!;
+  const job = "09127a94-6b82-4b88-9d43-c65b7113d644";
+  const shell = "4ffcfe92-d613-4342-9cd2-40f2285e2384";
+  const start = `\x1b]3008;start=${job};type=command;cwd=/test\\x3bworkspace\x1b\\`;
+  const finish = `\x1b]3008;end=${job};exit=success\x1b\\\x1b]3008;start=${shell};type=shell;pid=10\x1b\\`;
+  assert.deepEqual(await render(begin(1, command) + start + output + finish + end(1), 3),
+    Buffer.from(start + expected + finish));
+  const failed = finish.replace("exit=success", "exit=failure;status=1");
+  assert.deepEqual(await render(begin(1, command) + start + output + failed + end(1), 3),
+    Buffer.from(start + output + failed));
+});

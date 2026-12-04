@@ -104,9 +104,10 @@ observes the terminal output outside the shell and compacts the expected
 colored report after a matching successful exit. Unknown, interrupted,
 incomplete, oversized and failed reports stay intact. Existing Bun aliases or
 functions, redirected descriptors and jobs outside the foreground session use
-their normal execution path. Bash capture requires a fresh history entry,
-prompt expansion, and a shell without an existing DEBUG or PROMPT_COMMAND
-hook. The smoke's `--require-filter` mode checks the
+their normal execution path. Bash capture requires a fresh history entry and
+prompt expansion. The standard systemd OSC 3008 prompt hook is supported.
+Shells with other prompt hooks or an existing DEBUG trap use native output for
+direct Bun commands. The smoke's `--require-filter` mode checks the
 installed session in addition to all of the native behavior controls.
 
 ### Other terminal tools
