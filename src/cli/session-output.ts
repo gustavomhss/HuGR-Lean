@@ -8,13 +8,16 @@ const markerLimit = 512;
 const reportIdle = 500;
 // Zsh can emit its default end-of-line marker before running the precmd hook.
 const zshPromptSweep = /(?<=\n)\x1b\[1m\x1b\[7m[%#]\x1b\[27m\x1b\[1m\x1b\[0m {1,4095}\r \r$/u;
-const systemdCommandStart = /^\x1b\]3008;start=[0-9a-f-]{36};type=command(?:;[^\x00-\x1f\x7f]*)?\x1b\\/u;
-const systemdPromptContext = /(?<=\n)\x1b\]3008;end=[0-9a-f-]{36};exit=success\x1b\\\x1b\]3008;start=[0-9a-f-]{36};type=shell(?:;[^\x00-\x1f\x7f]*)?\x1b\\$/u;
+const contextId = "[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}";
+const systemdCommandStart = new RegExp(String.raw`^\x1b\]3008;start=(${contextId});type=command(?:;[^\x00-\x1f\x7f]*)?\x1b\\`, "u");
+const systemdPromptContext = new RegExp(String.raw`(?<=\n)\x1b\]3008;end=(${contextId});exit=success\x1b\\\x1b\]3008;start=${contextId};type=shell(?:;[^\x00-\x1f\x7f]*)?\x1b\\$`, "u");
+const allowedContextId = new RegExp("^" + contextId + "$", "u");
 
 type Report = {
   id: string;
   command: string;
   operation: BunSessionCommand;
+  context: string;
   chunks: Buffer[];
   size: number;
   tail: string;
@@ -41,13 +44,16 @@ export class SessionOutput extends Transform {
     if (code === 0) {
       try {
         const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original);
-        const start = systemdCommandStart.exec(text)?.[0] ?? "";
-        const prompt = (zshPromptSweep.exec(text) ?? systemdPromptContext.exec(text))?.[0] ?? "";
-        const reportText = text.slice(start.length, text.length - prompt.length);
-        const reduced = filterBunTerminal(report.command, reportText, code, true);
-        if (reduced !== undefined) {
-          this.push(Buffer.from(start + reduced + prompt));
-          return;
+        const start = report.context ? systemdCommandStart.exec(text) : null;
+        const prompt = report.context ? systemdPromptContext.exec(text) : zshPromptSweep.exec(text);
+        if (!report.context || (prompt?.[1] === report.context && (!start || start[1] === report.context))) {
+          const head = start?.[0] ?? "", tail = prompt?.[0] ?? "";
+          const reportText = text.slice(head.length, text.length - tail.length);
+          const reduced = filterBunTerminal(report.command, reportText, code, true);
+          if (reduced !== undefined) {
+            this.push(Buffer.from(head + reduced + tail));
+            return;
+          }
         }
       } catch {
         // A malformed report stays byte-identical.
@@ -70,7 +76,7 @@ export class SessionOutput extends Transform {
       const rows = (report.tail + report.decoder.decode(bytes, { stream: true })).split("\n");
       report.tail = rows.pop()!;
       if (report.tail.length > 4096 || rows.some(row => !knownBunTerminalLine(report.operation,
-        row.replace(systemdCommandStart, "").replace(/\r$/u, "")))) {
+        (report.context ? row.replace(systemdCommandStart, "") : row).replace(/\r$/u, "")))) {
         this.release();
         return;
       }
@@ -84,15 +90,15 @@ export class SessionOutput extends Transform {
 
   private event(frame: Buffer): boolean {
     const text = frame.toString("latin1");
-    const begin = /^begin;([0-9]+);(bun(?: [A-Za-z0-9_@./+-]+)*)$/u.exec(text);
+    const begin = /^begin;([0-9]+);([0-9a-f-]*);(bun(?: [A-Za-z0-9_@./+-]+)*)$/u.exec(text);
     if (begin) {
-      const id = begin[1]!, command = begin[2]!;
+      const id = begin[1]!, context = begin[2]!, command = begin[3]!;
       const overlap = this.report !== undefined;
       this.release();
       const argv = tokenizeCommand(command);
       const operation = argv && matchBunSession(argv);
-      if (!overlap && operation) {
-        this.report = { id, command, operation, chunks: [], size: 0, tail: "",
+      if (!overlap && operation && (!context || allowedContextId.test(context))) {
+        this.report = { id, command, operation, context, chunks: [], size: 0, tail: "",
           decoder: new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }) };
       }
       return true;

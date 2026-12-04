@@ -7,7 +7,7 @@ import { SessionOutput } from "../src/cli/session-output.js";
 type Capture = { name: string; command: string; output: string; expected?: string };
 const captures = JSON.parse(readFileSync(new URL("../fixtures/bun-terminal/captures.json", import.meta.url), "utf8")) as Capture[];
 const marker = (body: string) => `\x1b]777;hugr-lean;test-token;${body}\x07`;
-const begin = (id: number, command: string) => marker(`begin;${id};${command}`);
+const begin = (id: number, command: string, context = "") => marker(`begin;${id};${context};${command}`);
 const end = (id: number, code = 0) => marker(`end;${id};${code}`);
 
 async function render(input: string | Buffer, chunkSize: number): Promise<Buffer> {
@@ -58,9 +58,15 @@ test("session preserves systemd context around a reduced Bash report", async () 
   const shell = "4ffcfe92-d613-4342-9cd2-40f2285e2384";
   const start = `\x1b]3008;start=${job};type=command;cwd=/test\\x3bworkspace\x1b\\`;
   const finish = `\x1b]3008;end=${job};exit=success\x1b\\\x1b]3008;start=${shell};type=shell;pid=10\x1b\\`;
-  assert.deepEqual(await render(begin(1, command) + start + output + finish + end(1), 3),
+  const frame = begin(1, command, job);
+  assert.deepEqual(await render(frame + start + output + finish + end(1), 3),
     Buffer.from(start + expected + finish));
+  assert.deepEqual(await render(frame + output + finish + end(1), 3), Buffer.from(expected + finish));
   const failed = finish.replace("exit=success", "exit=failure;status=1");
-  assert.deepEqual(await render(begin(1, command) + start + output + failed + end(1), 3),
+  assert.deepEqual(await render(frame + start + output + failed + end(1), 3),
     Buffer.from(start + output + failed));
+  assert.deepEqual(await render(frame + start + output + end(1), 3), Buffer.from(start + output));
+  assert.deepEqual(await render(begin(1, command) + output + finish + end(1), 3), Buffer.from(output + finish));
+  assert.deepEqual(await render(begin(1, command, shell) + start + output + finish + end(1), 3),
+    Buffer.from(start + output + finish));
 });

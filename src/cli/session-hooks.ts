@@ -13,6 +13,9 @@ if [ -n "${dollar}{HUGR_LEAN_SESSION_TOKEN-}" ]; then
     *i*)
       _hugr_lean_tty=$(/usr/bin/tty)
       function _hugr_lean_begin() {
+        local lean_context=${dollar}{2-}
+        case $lean_context in *[!0-9a-f-]*) return 0 ;; esac
+        if [ "${dollar}{#lean_context}" -gt 36 ]; then return 0; fi
         case "$1" in
           *[!A-Za-z0-9_@./+\\ -]*|*'  '*|*' ') return 0 ;;
           'bun install'|'bun build'|'bun test'|'bun install '*|'bun build '*|'bun test '*) ;;
@@ -28,7 +31,7 @@ if [ -n "${dollar}{HUGR_LEAN_SESSION_TOKEN-}" ]; then
         fi
         _hugr_lean_sequence=$((${dollar}{_hugr_lean_sequence:-0} + 1))
         _hugr_lean_id=$_hugr_lean_sequence
-        builtin printf '\\033]777;hugr-lean;%s;begin;%s;%s\\007' "$_hugr_lean_session_token" "$_hugr_lean_id" "$1" >/dev/tty
+        builtin printf '\\033]777;hugr-lean;%s;begin;%s;%s;%s\\007' "$_hugr_lean_session_token" "$_hugr_lean_id" "$lean_context" "$1" >/dev/tty
       }
       function _hugr_lean_end() {
         if [ "${dollar}{_hugr_lean_id:-0}" != 0 ]; then
@@ -45,12 +48,14 @@ if [ -n "${dollar}{HUGR_LEAN_SESSION_TOKEN-}" ]; then
       else
         function _hugr_lean_compatible_bash_prompt() {
           local lean_hook lean_systemd=0
+          _hugr_lean_systemd_id=
           for lean_hook in "${dollar}{PROMPT_COMMAND[@]-}"; do
             case $lean_hook in
               '') ;;
               __systemd_osc_context_precmdline)
                 [ "$lean_systemd" = 0 ] && typeset -f "$lean_hook" >/dev/null 2>&1 || return 1
-                lean_systemd=1 ;;
+                lean_systemd=1
+                _hugr_lean_systemd_id=${dollar}{systemd_osc_context_cmd_id-} ;;
               *) return 1 ;;
             esac
           done
@@ -67,7 +72,7 @@ if [ -n "${dollar}{HUGR_LEAN_SESSION_TOKEN-}" ]; then
             if [ "$lean_number" != "$_hugr_lean_prompt_history" ]; then return 0; fi
             lean_line=${dollar}{lean_line#*[!0-9]}
             while [[ $lean_line == [[:blank:]]* ]]; do lean_line=${dollar}{lean_line#?}; done
-            if [ "$1" = "$lean_line" ]; then _hugr_lean_begin "$1"; fi
+            if [ "$1" = "$lean_line" ]; then _hugr_lean_begin "$1" "$_hugr_lean_systemd_id"; fi
           }
           function _hugr_lean_bash_prompt() {
             _hugr_lean_end "$1"
