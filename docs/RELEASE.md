@@ -14,6 +14,31 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
+## 0.7.0 — 2026-12-03
+
+```sh
+npm install -g hugr-lean@0.7.0
+hugr-lean on --terminal
+```
+
+In the managed Bash or Zsh session, run `bun install`, `bun build` and
+`bun test` normally. Lean compacts supported reports and keeps Bun's
+foreground process, diagnostics, failures and exit status. Use
+`hugr-lean terminal` to open another managed session while Lean is on.
+The managed terminal requires Linux or macOS, Node.js 22.15 or newer
+and system Ruby.
+
+This release also adds coverage for supported verbose TypeScript reference
+builds, Vite, Vitest and ESLint. Supported scripts work through Bun, npm,
+pnpm and Yarn. The [CLI manual](https://github.com/gustavomhss/HuGR-Lean/blob/v0.7.0/src/cli/MANUAL.md#global-activation)
+lists the qualifying forms and configurations.
+
+The installed Bun terminal matrix exercised Bun 1.3.14 and 1.4.5 in Bash
+and Zsh on Ubuntu and macOS Intel. It verified report reduction, diagnostic
+and exit-code preservation, native SIGKILL behavior, one signal per resize,
+and identical lockfiles and build artifacts.
+[Verification for the managed terminal](https://github.com/gustavomhss/HuGR-Lean/pull/185).
+
 ## 0.6.0 — 2026-12-03
 
 ```sh
