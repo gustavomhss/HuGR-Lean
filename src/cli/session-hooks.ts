@@ -57,8 +57,10 @@ if [ -n "${dollar}{HUGR_LEAN_SESSION_TOKEN-}" ]; then
           if [ "$1" = "$lean_line" ]; then _hugr_lean_begin "$1"; fi
         }
         _hugr_lean_empty=
-        # The prompt expansion preserves both the preceding status and PIPESTATUS.
-        PS1='$(_hugr_lean_end "$?")''${dollar}{_hugr_lean_empty:$((_hugr_lean_armed=1,_hugr_lean_prompt_history=HISTCMD,_hugr_lean_id=0,0)):0}'"${dollar}{PS1-}"
+        # Save the status before expanding any work in the user's prompt.
+        _hugr_lean_prompt_status='${dollar}{_hugr_lean_empty:$((_hugr_lean_status=$?,0)):0}'
+        _hugr_lean_prompt_finish='$(_hugr_lean_end "$_hugr_lean_status")''${dollar}{_hugr_lean_empty:$((_hugr_lean_armed=1,_hugr_lean_prompt_history=HISTCMD,_hugr_lean_id=0,0)):0}'
+        PS1="$_hugr_lean_prompt_status${dollar}{PS1-}$_hugr_lean_prompt_finish"
         trap 'case "$BASH_COMMAND" in
           *[!A-Za-z0-9_@./+\\ -]*) ;;
           "bun install"|"bun build"|"bun test"|"bun install "*|"bun build "*|"bun test "*) _hugr_lean_bash_debug "$BASH_COMMAND" ;;
