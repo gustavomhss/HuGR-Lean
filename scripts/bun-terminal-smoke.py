@@ -28,6 +28,7 @@ CASES = [
     ("install", "bun install", 0),
     ("build", "bun build src/main.ts src/short.ts --outdir dist", 0),
     ("test", "bun test ./tests/pass.test.ts", 0),
+    ("compound", "bun test ./tests/pass.test.ts; true", 0),
     ("separate-pipes", PIPE_TEST, 0),
     ("log", "bun test ./tests/log.test.ts", 0),
     ("terminal-order", "bun test ./tests/terminal-order.test.ts", 0),
@@ -231,6 +232,128 @@ def capture(env, root, work, script):
     assert len(found) == len(frames), bytes(data)
     return found, identities
 
+PROMPT = re.compile(rb"\x1eLEAN_PROMPT (\d+) (\d+)\r\n")
+ZSH_PROMPT_SWEEP = re.compile(rb"\x1b\[1m\x1b\[7m[%#]\x1b\[27m\x1b\[1m\x1b\[0m +\r \r$")
+
+
+def interactive(env, work, lean=None):
+    pid, fd = pty.fork()
+    if pid == 0:
+        os.chdir(work)
+        os.closerange(3, os.sysconf("SC_OPEN_MAX"))
+        program = lean or env["SHELL"]
+        args = [str(program), "on", "--terminal"] if lean else [program, "-il"]
+        os.execve(program, args, env)
+    fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", ROWS, COLS, 0, 0))
+    pending = b""
+    shell_pid = None
+    identity = None
+
+    def read_prompt(action=None):
+        nonlocal pending, shell_pid
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
+            ready = PROMPT.search(pending)
+            if ready:
+                output, pending = pending[:ready.start()], pending[ready.end():]
+                new_pid = int(ready[2])
+                assert shell_pid in {None, new_pid}
+                shell_pid = new_pid
+                return ZSH_PROMPT_SWEEP.sub(b"", output), int(ready[1])
+            if action:
+                action = action(pending)
+            if select.select([fd], [], [], 0.1)[0]:
+                data = os.read(fd, 65536)
+                assert data, pending
+                pending += data
+        raise AssertionError(("No interactive prompt", pending))
+
+    def run(command, action=None):
+        os.write(fd, command.encode() + b"\n")
+        return read_prompt(action)
+
+    def response(case):
+        nonlocal identity
+        inputs = {"input": ("INPUT", b"yes\n"), "reopen": ("REOPEN", b"go\n"),
+                  "typeahead": ("QUEUE", b"next-shell-input\n"), "interrupt": ("INTERRUPT", b"\x03"),
+                  "suspend": ("SUSPEND", b"\x1a"), "resume": ("RESUMED", b"yes\n")}
+        signals = {"external": ("EXTERNAL", signal.SIGINT), "user-signal": ("USR2", signal.SIGUSR2),
+                   "killed": ("KILL", signal.SIGKILL)}
+        mode = inputs.get(case) or signals.get(case) or (("RESIZE", None) if case == "resize" else None)
+        if not mode:
+            return None
+        marker = ("LEAN_PTY_" + mode[0] + ">").encode()
+
+        def act(data):
+            nonlocal identity
+            if marker not in data:
+                return act
+            event = mode[1]
+            if isinstance(event, bytes):
+                os.write(fd, event)
+            elif event is None:
+                fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", 31, 100, 0, 0))
+            else:
+                target = foreground_child(shell_pid)
+                if case == "killed":
+                    matched = re.search(marker + rb"([0-9]+)\r\n", data)
+                    if not matched:
+                        return act
+                    identity = int(matched[1]), target
+                os.kill(target, event)
+                if case == "killed":
+                    (work / "kill-release").touch()
+            return None
+        return act
+
+    try:
+        read_prompt()
+        assert run('export LEAN_PROOF_TTY="$(tty)"')[1] == 0
+        if env["SHELL"].endswith("/bash"):
+            assert run("false | true")[1] == 0
+            assert run('printf "%s\\n" "${PIPESTATUS[*]}"') == (b"1 0\r\n", 0)
+        mode, _ = run("stty -g")
+        found = {}
+        for case, command, _ in CASES:
+            if case == "suspend":
+                output, status = run(command.splitlines()[0], response(case))
+                assert status == 128 + signal.SIGTSTP, (status, output)
+                resumed, status = run("fg", response("resume"))
+                found[case] = output + resumed, status
+            else:
+                found[case] = run("; ".join(command.splitlines()), response(case))
+            current, _ = run("stty -g")
+            assert current == mode, (case, mode, current)
+        if lean:
+            assert run(shlex.quote(str(lean)) + " off")[1] == 0
+            found["off"] = run("bun test ./tests/pass.test.ts")
+        os.write(fd, b"exit\n")
+        completed, status = 0, 0
+        deadline = time.monotonic() + 10
+        while not completed and time.monotonic() < deadline:
+            if select.select([fd], [], [], 0.1)[0]:
+                try:
+                    os.read(fd, 65536)
+                except OSError as error:
+                    if error.errno != errno.EIO:
+                        raise
+            completed, status = os.waitpid(pid, os.WNOHANG)
+        assert completed == pid and os.waitstatus_to_exitcode(status) == 0
+        pid = 0
+        return found, identity
+    finally:
+        os.close(fd)
+        if pid:
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                if os.waitpid(pid, os.WNOHANG)[0]:
+                    break
+                time.sleep(0.05)
+            else:
+                os.kill(pid, signal.SIGKILL)
+                os.waitpid(pid, 0)
+
+
 def compact_report(case, native):
     if not native.endswith(b"\r\n"):
         return native
@@ -252,7 +375,7 @@ def compare(before, after, native_root, active_root, cases, require_filter=False
     timing = rb" (?:\x1b\[0m\x1b\[2m)?\[(?:\x1b\[1m)?[0-9.]+(?:ms|s)(?:\x1b\[0m\x1b\[2m)?\](?:\x1b\[0m){0,2}"
     def canonical(out, root, case):
         out = out.replace(os.fsencode(root), b"<workspace>")
-        if case in {"test", "separate-pipes", "log", "terminal-order", "test-fail", "input", "typeahead", "modes", "foreground", "resize", "user-signal", "suspend", "reopen", "late", "off"}:
+        if case in {"test", "compound", "separate-pipes", "log", "terminal-order", "test-fail", "input", "typeahead", "modes", "foreground", "resize", "user-signal", "suspend", "reopen", "late", "off"}:
             out = re.sub(timing, b"", out)
             out = re.sub(rb"[ \t]+(?=\r\n)", b"", out)
         if case == "killed":
@@ -278,6 +401,9 @@ def compare(before, after, native_root, active_root, cases, require_filter=False
                 assert obs in {ref, expected}, (case, "terminal report changed beyond the expected formatting", obs, expected)
                 reductions[case] = len(ref) - len(obs)
                 continue
+        if case == "late" and require_filter:
+            assert obs in {ref, compact_report("test", ref)}, (case, actual, first)
+            continue
         assert obs == ref, (case, actual, first)
     assert b"UNKNOWN-FIRSTDIRECT-SECOND\r\n\r\n" in after["terminal-order"][0]
     assert after["late-check"][0] == b"Foreground returned\r\ndelayed-output\r\n"
@@ -334,9 +460,20 @@ def main():
                        + f'test "$(command -v bun)" = {managed}/bun || exit 95\n'
                        + session("active", active) + off)
         work = {"native": native, "active": active}
-        reports, identities = capture(env, root, work, script)
-        results = {mode: {name.removeprefix(mode + "-"): report for name, report in reports.items()
-                          if name.startswith(mode + "-")} for mode in work}
+        if options.require_filter:
+            if options.shell == "zsh":
+                (home / ".zshrc").write_text("unsetopt zle\nstty -echo\nPS1=$'\\036LEAN_PROMPT %? '$$$'\\n'\n")
+            else:
+                (home / ".profile").open("a").write(
+                    "set +o emacs\nset +o vi\nstty -echo\nPS1=$'\\036LEAN_PROMPT '"
+                    "'$? $$'$'\\n'\n")
+            results, identities = {}, {}
+            for mode, directory in work.items():
+                results[mode], identities[mode] = interactive(env, directory, lean if mode == "active" else None)
+        else:
+            reports, identities = capture(env, root, work, script)
+            results = {mode: {name.removeprefix(mode + "-"): report for name, report in reports.items()
+                              if name.startswith(mode + "-")} for mode in work}
         for mode in work:
             bun_pid, shell_job = identities[mode]
             assert bun_pid == shell_job, (mode, "Bun did not own the shell-visible PID", bun_pid, shell_job)

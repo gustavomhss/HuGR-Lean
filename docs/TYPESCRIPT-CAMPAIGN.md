@@ -16,13 +16,11 @@ The supported Vite, Vitest and ESLint package scripts run through Bun, npm, pnpm
 and Yarn. See the [CLI manual](../src/cli/MANUAL.md#global-activation) for the
 admitted commands, configurations and shell prerequisites.
 
-Direct `bun install`, `bun build` and `bun test` currently compact only with
-separate stdout and stderr capture pipes. In a terminal, Bun retains its
-original descriptors, job group, shell-visible PID and exit status. Passing
-the terminal preservation smoke alone does not demonstrate terminal filtering.
-The [installed Bash smoke](../scripts/bun-terminal-smoke.py) accepts
-`--require-filter` to require a measured reduction for each direct command in
-the same activation, alongside the native behavior checks.
+Direct `bun install`, `bun build` and `bun test` can compact when they use
+separate stdout and stderr pipes or run inside a managed session started with
+`hugr-lean on --terminal`. The [installed terminal smoke](../scripts/bun-terminal-smoke.py)
+uses `--require-filter` to check the reduction for all three commands in one
+managed session, alongside the native behavior checks.
 
 ## Expansion roadmap
 

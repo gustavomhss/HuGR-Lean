@@ -45,3 +45,9 @@ test("session preserves opaque bytes, malformed controls and interleaved observa
   assert.deepEqual(await render("\x1b]777;hugr-lean;someone-else;end;1;0\x07", 1),
     Buffer.from("\x1b]777;hugr-lean;someone-else;end;1;0\x07"));
 });
+
+test("session forwards a default Zsh prompt sweep after the reduced report", async () => {
+  const { command, output, expected } = captures.find(capture => capture.name === "test")!;
+  const sweep = "\x1b[1m\x1b[7m%\x1b[27m\x1b[1m\x1b[0m" + " ".repeat(119) + "\r \r";
+  assert.deepEqual(await render(begin(1, command) + output + sweep + end(1), 3), Buffer.from(expected + sweep));
+});

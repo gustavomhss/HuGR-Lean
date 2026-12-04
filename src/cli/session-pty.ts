@@ -3,6 +3,7 @@ export const sessionPtyProgram = String.raw`
 require "pty"
 require "io/console"
 require "socket"
+require "fcntl"
 
 control = Socket.for_fd(3)
 env = %w[RUBYOPT RUBYLIB].to_h do |name|
@@ -16,7 +17,7 @@ rows, columns = STDIN.winsize
 resize = true
 stop = false
 Signal.trap("WINCH") { resize = true }
-%w[HUP TERM].each { |name| Signal.trap(name) { stop = true } }
+%w[HUP INT TERM].each { |name| Signal.trap(name) { stop = true } }
 
 input, output, shell = PTY.spawn(env, "/bin/sh", "-c", <<~'SHELL', "hugr-lean", terminal_mode, rows.to_s, columns.to_s, *ARGV)
   [ -z "$1" ] || /bin/stty "$1"
@@ -28,55 +29,64 @@ input.binmode
 output.binmode
 result = nil
 exited_at = nil
-STDIN.raw do
-  begin
-    queued = "".b
-    until stop
-      if resize
-        resize = false
-        size = STDIN.winsize
-        input.winsize = size if size != input.winsize
-      end
-      unless result
-        reaped = Process.waitpid2(shell, Process::WNOHANG)
-        if reaped
-          result = reaped[1]
-          exited_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+input_flags = STDIN.fcntl(Fcntl::F_GETFL)
+begin
+  STDIN.raw do
+    begin
+      queued = "".b
+      until stop
+        if resize
+          resize = false
+          size = STDIN.winsize
+          input.winsize = size if size != input.winsize
         end
-      end
-      break if exited_at && Process.clock_gettime(Process::CLOCK_MONOTONIC) - exited_at > 0.15
-      readers = [input, control]
-      readers << STDIN if queued.bytesize < 65536
-      ready, writable = IO.select(readers, queued.empty? ? [] : [output], nil, 0.05)
-      break if ready&.include?(control)
-      if ready&.include?(input)
-        begin
-          data = input.read_nonblock(16384, exception: false)
+        unless result
+          reaped = Process.waitpid2(shell, Process::WNOHANG)
+          if reaped
+            result = reaped[1]
+            exited_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+          end
+        end
+        break if exited_at && Process.clock_gettime(Process::CLOCK_MONOTONIC) - exited_at > 0.15
+        readers = [input, control]
+        readers << STDIN if queued.bytesize < 65536
+        ready, writable = IO.select(readers, queued.empty? ? [] : [output], nil, 0.05)
+        break if ready&.include?(control)
+        if ready&.include?(input)
+          begin
+            data = input.read_nonblock(16384, exception: false)
+            break if data.nil?
+            STDOUT.write(data) unless data == :wait_readable
+          rescue Errno::EIO
+            break
+          end
+        end
+        if ready&.include?(STDIN)
+          data = STDIN.read_nonblock(16384, exception: false)
           break if data.nil?
-          STDOUT.write(data) unless data == :wait_readable
-        rescue Errno::EIO
-          break
+          queued << data unless data == :wait_readable
+        end
+        if writable&.include?(output)
+          written = output.write_nonblock(queued, exception: false)
+          queued = queued.byteslice(written..) unless written == :wait_writable
         end
       end
-      if ready&.include?(STDIN)
-        data = STDIN.read_nonblock(16384, exception: false)
-        break if data.nil?
-        queued << data unless data == :wait_readable
-      end
-      if writable&.include?(output)
-        written = output.write_nonblock(queued, exception: false)
-        queued = queued.byteslice(written..) unless written == :wait_writable
-      end
+    rescue Errno::EPIPE, Errno::EIO, Errno::ENXIO
+      # The outer terminal or the inner shell disappeared.
+    ensure
+      output.close
+      input.close
+      STDOUT.reopen(File::NULL, "w")
+      control.read(1) if IO.select([control], nil, nil, 5)
+      control.close
     end
-  rescue Errno::EPIPE, Errno::EIO, Errno::ENXIO
-    # The outer terminal or the inner shell disappeared.
-  ensure
-    output.close
-    input.close
-    STDOUT.close
-    control.read(1) if IO.select([control], nil, nil, 5)
-    control.close
   end
+rescue Errno::EIO, Errno::ENXIO
+  # There may be no outer device left on which to restore terminal modes.
+  output.close unless output.closed?
+  input.close unless input.closed?
+ensure
+  STDIN.fcntl(Fcntl::F_SETFL, input_flags)
 end
 unless result
   # Closing the PTY hangs up the inner shell. Bound teardown if it ignores HUP.

@@ -2,48 +2,67 @@ export const sessionTokenKey = "HUGR_LEAN_SESSION_TOKEN";
 export const sessionActiveKey = "HUGR_LEAN_SESSION_ACTIVE";
 
 const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
+const dollar = "$";
 
 export function sessionStartup(enabled: string): string {
   return `# >>> hugr-lean terminal session >>>
-if [ -n "${"$"}{HUGR_LEAN_SESSION_TOKEN-}" ]; then
+if [ -n "${dollar}{HUGR_LEAN_SESSION_TOKEN-}" ]; then
   _hugr_lean_session_token=$HUGR_LEAN_SESSION_TOKEN
   unset HUGR_LEAN_SESSION_TOKEN
   case $- in
     *i*)
-      if ! alias bun >/dev/null 2>&1 && ! typeset -f bun >/dev/null 2>&1; then
-        _hugr_lean_session_tty=$(/usr/bin/tty)
-        function bun() {
-          case ${"$"}{1-} in
-            install|build|test) ;;
-            *) command bun "$@"; return $? ;;
-          esac
-          if [ ! -f ${quote(enabled)} ] || [ ! -t 0 ] || [ ! -t 1 ] || [ ! -t 2 ] ||
-             [ ! /dev/fd/0 -ef "$_hugr_lean_session_tty" ] ||
-             [ ! /dev/fd/1 -ef "$_hugr_lean_session_tty" ] ||
-             [ ! /dev/fd/2 -ef "$_hugr_lean_session_tty" ] ||
-             [ "${"$"}{BASH_SUBSHELL:-${"$"}{ZSH_SUBSHELL:-0}}" != 0 ]; then
-            command bun "$@"
-            return $?
-          fi
-          local lean_arg lean_command=bun lean_code lean_id
-          for lean_arg in "$@"; do
-            case $lean_arg in
-              ''|*[!A-Za-z0-9_@./+-]*) command bun "$@"; return $? ;;
-            esac
-            lean_command="$lean_command $lean_arg"
-          done
-          if [ "${"$"}{#lean_command}" -gt 360 ] || [ -n "$(builtin jobs -p)" ]; then
-            command bun "$@"
-            return $?
-          fi
-          _hugr_lean_session_sequence=$((${"$"}{_hugr_lean_session_sequence:-0} + 1))
-          lean_id=$_hugr_lean_session_sequence
-          builtin printf '\\033]777;hugr-lean;%s;begin;%s;%s\\007' "$_hugr_lean_session_token" "$lean_id" "$lean_command"
-          command bun "$@"
-          lean_code=$?
-          builtin printf '\\033]777;hugr-lean;%s;end;%s;%s\\007' "$_hugr_lean_session_token" "$lean_id" "$lean_code"
-          return "$lean_code"
+      _hugr_lean_tty=$(/usr/bin/tty)
+      function _hugr_lean_begin() {
+        case "$1" in
+          *[!A-Za-z0-9_@./+\\ -]*|*'  '*|*' ') return 0 ;;
+          'bun install'|'bun build'|'bun test'|'bun install '*|'bun build '*|'bun test '*) ;;
+          *) return 0 ;;
+        esac
+        if [ ! -f ${quote(enabled)} ] || [ "${dollar}{#1}" -gt 360 ] ||
+           [ ! /dev/fd/0 -ef "$_hugr_lean_tty" ] ||
+           [ ! /dev/fd/1 -ef "$_hugr_lean_tty" ] ||
+           [ ! /dev/fd/2 -ef "$_hugr_lean_tty" ] ||
+           alias bun >/dev/null 2>&1 || typeset -f bun >/dev/null 2>&1 ||
+           [ -n "$(builtin jobs -rp; builtin jobs -sp)" ]; then
+          return 0
+        fi
+        _hugr_lean_sequence=$((${dollar}{_hugr_lean_sequence:-0} + 1))
+        _hugr_lean_id=$_hugr_lean_sequence
+        builtin printf '\\033]777;hugr-lean;%s;begin;%s;%s\\007' "$_hugr_lean_session_token" "$_hugr_lean_id" "$1" >/dev/tty
+      }
+      function _hugr_lean_end() {
+        if [ "${dollar}{_hugr_lean_id:-0}" != 0 ]; then
+          builtin printf '\\033]777;hugr-lean;%s;end;%s;%s\\007' "$_hugr_lean_session_token" "$_hugr_lean_id" "$1" >/dev/tty
+          _hugr_lean_id=
+        fi
+      }
+      if [ -n "${dollar}{ZSH_VERSION-}" ]; then
+        function _hugr_lean_zsh_before() { _hugr_lean_begin "$1"; }
+        function _hugr_lean_zsh_after() { _hugr_lean_end "$?"; }
+        typeset -ga preexec_functions precmd_functions
+        preexec_functions=( _hugr_lean_zsh_before "${dollar}{preexec_functions[@]}" )
+        precmd_functions=( _hugr_lean_zsh_after "${dollar}{precmd_functions[@]}" )
+      elif [ -z "${dollar}{PROMPT_COMMAND[*]-}" ] && [ -z "$(trap -p DEBUG)" ] &&
+           [[ $- != *[eT]* ]] && ! shopt -q extdebug && shopt -q promptvars; then
+        function _hugr_lean_bash_debug() {
+          if [ "${dollar}{_hugr_lean_armed-}" != 1 ] || [ -n "${dollar}{PROMPT_COMMAND[*]-}" ]; then return 0; fi
+          _hugr_lean_armed=0
+          local lean_line lean_number
+          lean_line=$(HISTTIMEFORMAT= builtin history 1 2>/dev/null) || return 0
+          while [[ $lean_line == [[:blank:]]* ]]; do lean_line=${dollar}{lean_line#?}; done
+          lean_number=${dollar}{lean_line%%[!0-9]*}
+          if [ "$lean_number" != "$_hugr_lean_prompt_history" ]; then return 0; fi
+          lean_line=${dollar}{lean_line#*[!0-9]}
+          while [[ $lean_line == [[:blank:]]* ]]; do lean_line=${dollar}{lean_line#?}; done
+          if [ "$1" = "$lean_line" ]; then _hugr_lean_begin "$1"; fi
         }
+        _hugr_lean_empty=
+        # The prompt expansion preserves both the preceding status and PIPESTATUS.
+        PS1='$(_hugr_lean_end "$?")''${dollar}{_hugr_lean_empty:$((_hugr_lean_armed=1,_hugr_lean_prompt_history=HISTCMD,_hugr_lean_id=0,0)):0}'"${dollar}{PS1-}"
+        trap 'case "$BASH_COMMAND" in
+          *[!A-Za-z0-9_@./+\\ -]*) ;;
+          "bun install"|"bun build"|"bun test"|"bun install "*|"bun build "*|"bun test "*) _hugr_lean_bash_debug "$BASH_COMMAND" ;;
+        esac' DEBUG
       fi
       ;;
   esac

@@ -6,6 +6,8 @@ import { filterBunTerminal, knownBunTerminalLine } from "../profiles/bun-termina
 const reportLimit = 4 * 1024 * 1024;
 const markerLimit = 512;
 const reportIdle = 500;
+// Zsh can emit its default end-of-line marker before running the precmd hook.
+const zshPromptSweep = /(?<=\n)\x1b\[1m\x1b\[7m[%#]\x1b\[27m\x1b\[1m\x1b\[0m {1,4095}\r \r$/u;
 
 type Report = {
   id: string;
@@ -37,9 +39,11 @@ export class SessionOutput extends Transform {
     if (code === 0) {
       try {
         const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original);
-        const reduced = filterBunTerminal(report.command, text, code, true);
+        const prompt = zshPromptSweep.exec(text)?.[0] ?? "";
+        const reportText = prompt ? text.slice(0, -prompt.length) : text;
+        const reduced = filterBunTerminal(report.command, reportText, code, true);
         if (reduced !== undefined) {
-          this.push(Buffer.from(reduced));
+          this.push(Buffer.from(reduced + prompt));
           return;
         }
       } catch {
