@@ -1,5 +1,10 @@
 # CLI manual
 
+Use the standalone CLI to reduce the output a coding agent receives from its shell. Enable Lean
+once for the shells that use your activation, then keep running the same commands. Start an agent
+from that environment if it uses shell lookup through PATH, or use the explicit process or shell
+setup below. Use `filter` when your integration already captures the output and execution facts.
+
 Requires Node 22+. Install with `npm install -g hugr-lean@0.7.0`, or build the
 checkout and run `node dist/cli/index.js`. `tests/cli.test.ts` exercises the compiled entry;
 clean-installed package/bin smoke is separate.
@@ -42,13 +47,21 @@ hugr-lean --version
 
 ### Global activation
 
+Install Lean and enable filtering for your user:
+
+```sh
+npm install -g hugr-lean
+hugr-lean on
+```
+
 On Linux and macOS with Node.js 22.15 or newer, `hugr-lean on` installs executable
 entry points under `~/.config/hugr-lean/global/bin` (or under absolute `XDG_CONFIG_HOME`)
 and appends a marked PATH block to the configured login shell's startup files.
 Zsh uses `.zshrc` and `.zlogin` under exported `ZDOTDIR` or HOME. Bash uses `.bashrc` and its
 first existing login profile, creating `.bash_profile` only when none exists.
 Open a new normal terminal after the first setup. Subsequent `on` and `off` changes
-are observed by each command in all processes that already use this PATH.
+are observed by each command in all processes that already use this PATH. Run `hugr-lean on`
+again after installing a covered direct command so Lean can stage its entry point.
 
 Through `bash` and `sh` lookup, Lean reuses the shell collector for supported literal
 calls. The direct terminal path initially admits `rg` with `-n` or `--line-number`,
@@ -199,9 +212,13 @@ at invocation time. [Installed terminal smoke](../../scripts/eslint-terminal-smo
 
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.
-To remove the persistent PATH change, remove the marked block from the startup files and
-open a fresh terminal. Apps that start with a separate environment or use absolute shell
-and command paths use their original paths.
+To uninstall, run `hugr-lean off` and remove the marked `hugr-lean PATH` and
+`hugr-lean terminal session` blocks from the startup files. Restore any harness or terminal
+profile configured to launch through Lean and remove its `HUGR_LEAN_REAL_SHELL` setting. Open a new terminal and run
+`npm uninstall -g hugr-lean`.
+
+Apps that start with a separate environment or use absolute shell and command paths use their
+original paths.
 If setup was interrupted and left an `install.lock` directory under the global configuration
 path, remove the empty directory after verifying that the installer has exited.
 
