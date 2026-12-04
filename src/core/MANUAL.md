@@ -1,5 +1,9 @@
 # Core manual
 
+Use `hugr-lean/core` at the point where your integration turns a tool result into model context.
+Pass the recorded execution facts and the captured output, then give the model the replacement
+when the filter returns one. Keep the original when filtering declines the observation.
+
 Requires Node 22+, not OpenCode. Install `hugr-lean` and import from `hugr-lean/core`;
 the package root exports the OpenCode plugin instead. All functions below are pure and
 synchronous. `RawStore` is a separate I/O API.
@@ -34,7 +38,7 @@ const text = "replacement" in result ? result.replacement : observation.output;
 
 ## `summarize(observation, options?)`
 
-The contract below describes the current **unreleased source**. Published 0.4.0 differs in the
+The contract below describes the current package. The historical 0.4.0 release differs in the
 cleanup, continuation, read-cap and recovery-footer cases noted below.
 
 `observation` is `{ tool, output, args?, metadata?, automatic? }`. Unlike the conservative APIs above,

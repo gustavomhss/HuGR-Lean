@@ -1,22 +1,32 @@
 # OpenCode manual
 
-Install the published package with `"plugin": ["hugr-lean@0.4.0"]` in `opencode.json`, or use
-a built plugin file URL as below, then quit/restart OpenCode. This example deliberately selects
-the conservative lossless mode and disables storage:
+The optional OpenCode adapter filters captured tool results before OpenCode sends them to the
+model. This gives the agent more room for its task as shell logs, file reads, searches, and other
+tool results accumulate. For shell-only use, see [standalone shell setup](../cli/MANUAL.md#native-shell-selection).
+
+Add `hugr-lean` to the existing `plugin` list in `opencode.json` and restart OpenCode. The default
+mode is `summarize`. This example pins 0.7.0, selects conservative filtering, and disables storage:
+
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": [["file:///absolute/path/to/hugr-lean/dist/index.js", {
-    "mode": "lossless", "enabled": true, "excludeCommands": ["git"], "raw": false
+  "plugin": [["hugr-lean@0.7.0", {
+    "mode": "lossless", "raw": false
   }]]
 }
 ```
+
+For an offline install, verify the `.tgz` against its `.sha256` from the
+[release assets](https://github.com/gustavomhss/HuGR-Lean/releases), install it with
+`npm install -g ./hugr-lean-0.7.0.tgz`, and use the `pluginURL` printed by `hugr-lean doctor`
+in place of the package specifier. A local build can use the absolute `file:` URL of `dist/index.js`.
+
 - Build locally with `npm ci && npm run build`; [package.json](../../package.json) requires Node >=22. The root exports only the default plugin; libraries use `hugr-lean/core` and `hugr-lean/raw`.
 - `default plugin(context, options?)` resolves to hook records; valid defaults register `tool.execute.after`, invalid options/setup failures resolve to `{}`.
 - Internal `createAfterHook(options = {}, dependencies = {})` returns `(input, output) => Promise<void>`; dependency injection is for tests, not a root named export.
 - `enabled` defaults true. `excludeCommands` defaults empty; leading whitespace is ignored for matching, then an exact literal or prefix followed by ASCII space/tab excludes the call. Matching does not change the executed command; it is not a glob, regex, or path resolver.
 - `maxInputBytes` defaults to 4 MiB and accepts safe integers from 1–16 MiB inclusive. In the
-  current unreleased source, every native string is measured in UTF-8 before any filtering,
+  current package, every native string is measured in UTF-8 before any filtering,
   summarization or storage. Input above the limit remains exact, including supported structured
   bindings; equality is admitted. MCP retains the aggregate text cap described below. This is
   an adapter boundary, not a memory guarantee for the host or standalone `summarize()`.
@@ -37,7 +47,7 @@ the conservative lossless mode and disables storage:
 - Disable with `enabled: false` or remove the plugin entry, then restart. Upgrade by replacing the compiled build and restarting; remove the entry before removing installed files.
 - Host compatibility evidence is [OpenCode 1.18.17 legacy CLI/macOS x86_64](../../docs/OPENCODE.md); the separate V2 route and broad package-install compatibility are not established by these module docs.
 
-## Summarize mode (0.4.0 default)
+## Summarize mode
 
 - `mode` is `"summarize"` (default) or `"lossless"`. The conservative admission rules above do not
   gate summarization: failed/unknown and host-truncated shell output can also be summarized.
@@ -50,7 +60,7 @@ the conservative lossless mode and disables storage:
   in a `RawStore` (`evict: true` unless overridden), then appends `recoveryLine(id)`. If storage
   fails, the previous text stays. `raw: false` disables storage and lossy summaries. Published
   0.4.0 incorrectly classifies destructive CR cleanup as `rewritten`, with no required recovery.
-  Its footer names `lean recall`; current unreleased source correctly emits
+  Its footer names `lean recall`; the current package emits
   `[full output: hugr-lean recall <id>]` and requires recovery for overwrite collapse. The actual
   model tool remains `lean_recall`.
 - When summaries can be recovered, the plugin also returns `tool: { lean_recall }`. Its args are legacy JSON-schema properties `id` and `lines` (`""` for the whole output, or `A-B`, `A-`, `A`); it returns the exact stored text or a line slice, or `unavailable: ...` for an expired/evicted id. The host may truncate a very large recall; use `lines` then.
@@ -60,8 +70,8 @@ the conservative lossless mode and disables storage:
   a promise that the host sends nothing. See [security guidance](../../SECURITY.md).
 - Published 0.4.0's automatic fallback from `summarize()` can bypass `automatic: false` or
   automatic input admission limits for file views. Do not rely on that release's option as a
-  complete summarize-mode control; the conservative lossless mode is separate. Current unreleased
-  source disables that fallback and checks the native input ceiling before either pipeline.
+  complete summarize-mode control; the conservative lossless mode is separate. The current package
+  disables that fallback and checks the native input ceiling before either pipeline.
 - Current-source read budgets include the host wrapper and mandatory suffix, exclude recall, and
   preserve the original if no complete row fits. Webfetch uses a content budget plus marker/recall
   overhead. Neither is a strict final model-message cap; see [core manual](../core/MANUAL.md).
