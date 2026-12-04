@@ -12,6 +12,13 @@ Preparation is outside capture/timing; every executed command and project modifi
 Cold/warm commands are distinct chronological cases. Missing tools/setup or unexpected exits are
 named failures, never skipped cases or empty-success substitutes. Network setup is not filter overhead.
 
+The Windows setup executor has an opt-in Omni pilot. With the locked
+`hugr-omni` and `@gmhs/hugr-omni-win32-x64-msvc` 0.1.0 artifacts installed
+in this checkout, set `HUGR_LEAN_WINDOWS_OMNI=1` to use its process tree
+cleanup. Run `node --test scripts/real-world/omni-pilot.test.mjs` on Windows
+x64 to compare the default and pilot executors. The test checks exit status,
+binary output on both streams, and descendant cleanup after a timeout.
+
 ## Capture and measurement
 Capture stdout/stderr arrival order, actual exit/signal, complete-versus-timeout facts and command
 wall time. Preserve exact captured bytes and UTF-8 roundtrip; archive original/filtered output.
