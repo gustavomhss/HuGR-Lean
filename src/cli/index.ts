@@ -142,11 +142,18 @@ async function main(): Promise<void> {
   else if (command === "raw") await raw(args);
   else if (command === "recall") await recall(args);
   else if (command === "launch") (await import("./launch.js")).launch(args);
+  else if (command === "terminal" || (command === "on" && args[0] === "--terminal")) {
+    const { globalActivation } = await import("./global.js");
+    const run = (await import("./session.js")).prepareTerminalSession(command === "on" ? args.slice(1) : args);
+    if (command === "on") await globalActivation("on", []);
+    else if (await globalActivation("status", []) !== "on") throw new Error("Turn Lean on before starting a managed terminal session");
+    process.exitCode = await run();
+  }
   else if (command === "on" || command === "off" || command === "status") {
     const { globalActivation } = await import("./global.js");
     await write(`${await globalActivation(command, args)}\n`);
   }
-  else throw new Error("Usage: hugr-lean --version|version|doctor|on|off|status|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|raw list|get ID|purge [--directory path]|recall ID [--lines A-B] [--directory path]");
+  else throw new Error("Usage: hugr-lean --version|version|doctor|on [--terminal]|off|status|terminal|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|raw list|get ID|purge [--directory path]|recall ID [--lines A-B] [--directory path]");
 }
 
 main().catch((error: unknown) => {

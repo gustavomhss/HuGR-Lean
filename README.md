@@ -241,8 +241,11 @@ For commands entered directly in a terminal, the initial coverage is numbered ri
 with explicit filenames, no headings, and no color, for example
 `rg -n --no-heading --with-filename --color=never needle sample.txt`.
 The same activation recognizes supported Bun install, build and test reports
-with separate capture pipes. When Bun uses a terminal descriptor, it runs with
-the original terminal and process identity.
+with separate capture pipes. For direct Bun report filtering in an interactive
+Bash or Zsh session on Linux or macOS, use `hugr-lean on --terminal` and run
+`bun install`, `bun build` or `bun test` normally inside the session. Bun owns
+its foreground process and the session's terminal descriptors. Use
+`hugr-lean terminal` to open another managed session while Lean is on.
 It also recognizes native verbose reference builds from `tsc` and `tsgo` in a
 foreground terminal, including the compilers' default colored presentation.
 The same foreground path covers `bun run <script>`, `npm run <script>`, `pnpm run <script>`, and `yarn run <script>`

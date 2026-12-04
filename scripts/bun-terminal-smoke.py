@@ -1,4 +1,4 @@
-"""Compare real Bun reports in one foreground interactive Bash per activation."""
+"""Compare real Bun reports in one foreground interactive shell per activation."""
 import argparse
 import errno
 import fcntl
@@ -40,7 +40,7 @@ CASES = [
     ("foreground", "bun test ./tests/foreground.test.ts", 0),
     ("resize", "bun test ./tests/resize.test.ts", 0),
     ("typeahead", "bun test ./tests/typeahead.test.ts\nIFS= read -r -t 5 queued && [ \"$queued\" = next-shell-input ]"
-     " && printf 'Queued input reached Bash\\n'", 0),
+     " && printf 'Queued input reached the shell\\n'", 0),
     ("suspend", "bun test ./tests/suspend.test.ts\n"
      f'test "$?" = {128 + signal.SIGTSTP} || exit 93\nfg', 0),
     ("interrupt", "bun test ./tests/interrupt.test.ts", 130),
@@ -143,7 +143,8 @@ def capture(env, root, work, script):
     if pid == 0:
         os.chdir(root)
         os.closerange(3, os.sysconf("SC_OPEN_MAX"))
-        os.execve("/bin/bash", ["bash", "-lic", script], env)
+        shell = env["SHELL"]
+        os.execve(shell, [pathlib.Path(shell).name, "-lic", script], env)
     fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", ROWS, COLS, 0, 0))
     data = bytearray()
     # Each action is keyed to its own frame, so baseline output cannot
@@ -164,6 +165,7 @@ def capture(env, root, work, script):
     actions = {**input_actions, **job_actions, ("resize", b"LEAN_PTY_RESIZE>"): None}
     waiting = {(mode, case, marker): action for mode in work for (case, marker), action in actions.items()}
     identities = {}
+    dimensions_reset = False
     deadline = time.monotonic() + 180
     try:
         while time.monotonic() < deadline:
@@ -178,6 +180,9 @@ def capture(env, root, work, script):
             if not chunk:
                 break
             data.extend(chunk)
+            if not dimensions_reset and b"\x1eEND native-killed " in data:
+                fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", ROWS, COLS, 0, 0))
+                dimensions_reset = True
             for key, action in list(waiting.items()):
                 mode, case, marker = key
                 label = f"{mode}-{case}".encode()
@@ -187,11 +192,12 @@ def capture(env, root, work, script):
                 content = content.partition(b"\x1eEND " + label + b" ")[0]
                 if marker not in content:
                     continue
+                shell_pid = int(content.split(b" ", 1)[0])
                 if case == "killed":
                     match = re.search(marker + rb"([0-9]+)\r\n", content)
                     if not match:
                         continue
-                    target = foreground_child(pid)
+                    target = foreground_child(shell_pid)
                     identities[mode] = int(match[1]), target
                     os.kill(target, action)
                     (work[mode] / "kill-release").touch()
@@ -200,7 +206,7 @@ def capture(env, root, work, script):
                 elif isinstance(action, bytes):
                     os.write(fd, action)
                 else:
-                    os.kill(foreground_child(pid), action)
+                    os.kill(foreground_child(shell_pid), action)
                 del waiting[key]
         else:
             os.kill(pid, signal.SIGKILL)
@@ -211,7 +217,8 @@ def capture(env, root, work, script):
     assert os.waitstatus_to_exitcode(status) == 0, (os.waitstatus_to_exitcode(status), bytes(data[-4096:]))
     assert not waiting, (waiting, bytes(data))
     frames = re.findall(rb"\x1eBEGIN ([a-z-]+) (\d+) (\S+)\r\n([\s\S]*?)\x1eEND \1 (\d+) (\S+)\r\n", data)
-    assert len({pid for _, pid, _, _, _, _ in frames}) == 1, bytes(data)
+    for mode in work:
+        assert len({pid for name, pid, _, _, _, _ in frames if name.startswith(mode.encode() + b"-")}) == 1, bytes(data)
     def terminal_state(state):
         # Darwin schedules input reprocessing when ICANON is re-enabled.
         # The kernel-managed PENDIN bit does not change restored modes.
@@ -282,6 +289,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("lean", type=pathlib.Path)
     parser.add_argument("bun", type=pathlib.Path)
+    parser.add_argument("--shell", choices=("bash", "zsh"), default="bash")
     parser.add_argument("--require-filter", action="store_true",
                         help="Require smaller foreground reports for all three direct Bun commands")
     options = parser.parse_args()
@@ -297,11 +305,12 @@ def main():
         bin_dir.mkdir()
         (bin_dir / "bun").symlink_to(bun)
         path = ":".join((str(bin_dir), str(pathlib.Path(node).parent), "/usr/bin", "/bin"))
-        (home / ".profile").write_text("export PATH=" + shlex.quote(path) + "\n")
+        startup = ".zprofile" if options.shell == "zsh" else ".profile"
+        (home / startup).write_text("export PATH=" + shlex.quote(path) + "\n")
         env = dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(root / "config"),
-                   PATH=path, SHELL="/bin/bash", TERM="xterm-256color", LC_ALL="C",
+                   PATH=path, SHELL="/bin/" + options.shell, TERM="xterm-256color", LC_ALL="C",
                    BUN_INSTALL_CACHE_DIR=str(root / "cache"))
-        for key in ("BASH_ENV", "ENV", "NO_COLOR", "FORCE_COLOR", "GITHUB_ACTIONS", "NODE_OPTIONS"):
+        for key in ("BASH_ENV", "ENV", "ZDOTDIR", "NO_COLOR", "FORCE_COLOR", "GITHUB_ACTIONS", "NODE_OPTIONS"):
             env.pop(key, None)
         native, active = root / "native-work", root / "active-work"
         fixture(native)
@@ -314,13 +323,16 @@ def main():
 
         command = shlex.quote(str(lean))
         managed = shlex.quote(str(root / "config/hugr-lean/global/bin"))
+        off = f'\ntest "$({command} off)" = off || exit 94\n' + frame("active-off", "bun test ./tests/pass.test.ts")
         script = (f'test "$(command -v bun)" = {shlex.quote(str(bin_dir / "bun"))} || exit 95\n'
-                  + session("native", native)
-                  + f'\ntest "$({command} on)" = on || exit 94\nexport PATH={managed}:"$PATH"\n'
-                  + f'test "$(command -v bun)" = {managed}/bun || exit 95\n'
-                  + session("active", active)
-                  + f'\ntest "$({command} off)" = off || exit 94\n'
-                  + frame("active-off", "bun test ./tests/pass.test.ts"))
+                  + session("native", native))
+        if options.require_filter:
+            inner = 'test "$(command -v bun)" = bun || exit 95\n' + session("active", active) + off
+            script += f'\n{command} on --terminal -- -lic {shlex.quote(inner)}'
+        else:
+            script += (f'\ntest "$({command} on)" = on || exit 94\nexport PATH={managed}:"$PATH"\n'
+                       + f'test "$(command -v bun)" = {managed}/bun || exit 95\n'
+                       + session("active", active) + off)
         work = {"native": native, "active": active}
         reports, identities = capture(env, root, work, script)
         results = {mode: {name.removeprefix(mode + "-"): report for name, report in reports.items()
