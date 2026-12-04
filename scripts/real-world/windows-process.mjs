@@ -1,10 +1,11 @@
 import { spawn } from "node:child_process";
+import { win32 } from "node:path";
 
-/** Windows setup only: native ChildProcess handles, never retained PID/taskkill authority.
+/** Default Windows setup: native ChildProcess handles, never retained PID/taskkill authority.
  * Node has no authenticated tree capability here. Timeout always reports that missing capability;
  * killing a live leader handle is only a fallback. POSIX native capture uses the group guardian. */
 export function runWindowsProcess(file, args, { cwd, env, timeout, onStdout, onStderr, onSpawn, onExit }) {
-  if (process.env.HUGR_LEAN_WINDOWS_OMNI === "1") {
+  if (process.env.HUGR_LEAN_WINDOWS_OMNI === "1" && win32.isAbsolute(file) && /\.exe$/i.test(file)) {
     return runOmniProcess(file, args, { cwd, env, timeout, onStdout, onStderr, onSpawn, onExit });
   }
   return new Promise((resolve) => {
@@ -65,39 +66,54 @@ async function runOmniProcess(file, args, { cwd, env, timeout, onStdout, onStder
     return { code: null, signal: null, nativeSpawned: false, nativeExitObserved: false, timedOut: false,
       spawnError: `${error.code}: ${error.message}`, killErrors, durationMs: elapsed(), durationBoundary: "launch-error" };
   }
-  let exit, exitDurationMs, timer;
+  let exit, exitDurationMs, timer, settled = false;
   const completed = Promise.all([
     child.wait().then((status) => {
       exit = status;
       exitDurationMs = elapsed();
-      onExit?.(status.exitCode, status.signal);
+      if (!settled) onExit?.(status.exitCode, status.signal);
     }),
     (async () => {
       for await (const chunk of child.output) {
         if (chunk.lostBefore) throw new Error("OMNI_OUTPUT_LOST");
         const consume = chunk.stream === "stdout" ? onStdout : onStderr;
-        consume?.(Buffer.from(chunk.data));
+        if (!settled) consume?.(Buffer.from(chunk.data));
       }
       if (child.droppedBytes.stdout || child.droppedBytes.stderr) throw new Error("OMNI_OUTPUT_LOST");
     })(),
-  ]).then(() => "pipe-close");
-  let durationBoundary;
+  ]).then(() => "pipe-close", (error) => {
+    if (!settled) killErrors.push(`OMNI_CAPTURE_FAILED: ${error.message}`);
+    return "omni-capture-error";
+  });
+  let durationBoundary, cleanupTimer;
   try {
     onSpawn?.(child.pid);
     durationBoundary = await Promise.race([completed, new Promise((resolve) => {
       timer = setTimeout(() => resolve("timeout-cleanup"), Math.max(0, timeout - elapsed()));
     })]);
-    if (durationBoundary === "timeout-cleanup") {
-      await child.stop({ graceMs: 0 });
-      await completed;
-      if ((await child.processes()).length) killErrors.push("OMNI_TREE_CLEANUP_UNCONFIRMED");
-    }
   } catch (error) {
-    await child.stop({ graceMs: 0 });
-    throw error;
+    durationBoundary = "omni-capture-error";
+    killErrors.push(`OMNI_CAPTURE_FAILED: ${error.message}`);
   } finally {
     clearTimeout(timer);
   }
-  return { code: exit.exitCode, signal: exit.signal, nativeSpawned: true, nativeExitObserved: true,
-    timedOut: durationBoundary === "timeout-cleanup", killErrors, durationMs: elapsed(), durationBoundary, exitDurationMs };
+  const timedOut = durationBoundary === "timeout-cleanup";
+  if (durationBoundary !== "pipe-close") {
+    try {
+      const cleaned = child.stop({ graceMs: 0 }).then(async () => {
+        await completed;
+        if ((await child.processes()).length) throw new Error("owned processes remain");
+      });
+      await Promise.race([cleaned, new Promise((_, reject) => {
+        cleanupTimer = setTimeout(() => reject(new Error("cleanup settlement exceeded 5 s")), 5_000);
+      })]);
+    } catch (error) {
+      killErrors.push(`OMNI_TREE_CLEANUP_UNCONFIRMED: ${error.message}`);
+    } finally {
+      clearTimeout(cleanupTimer);
+    }
+  }
+  settled = true;
+  return { code: exit?.exitCode ?? null, signal: exit?.signal ?? null, nativeSpawned: true,
+    nativeExitObserved: exit !== undefined, timedOut, killErrors, durationMs: elapsed(), durationBoundary, exitDurationMs };
 }

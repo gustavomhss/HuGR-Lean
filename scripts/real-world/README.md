@@ -15,7 +15,8 @@ named failures, never skipped cases or empty-success substitutes. Network setup 
 The Windows setup executor has an opt-in Omni pilot. With the locked
 `hugr-omni` and `@gmhs/hugr-omni-win32-x64-msvc` 0.1.0 artifacts installed
 in this checkout, set `HUGR_LEAN_WINDOWS_OMNI=1` to use its process tree
-cleanup. Run `node --test scripts/real-world/omni-pilot.test.mjs` on Windows
+cleanup for setup commands that pass an absolute `.exe` path.
+Run `node --test scripts/real-world/omni-pilot.test.mjs` on Windows
 x64 to compare the default and pilot executors. The test checks exit status,
 binary output on both streams, and descendant cleanup after a timeout.
 

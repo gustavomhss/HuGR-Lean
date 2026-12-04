@@ -1,22 +1,28 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { createServer } from "node:net";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { test } from "node:test";
-import { runOwnedProcess } from "./owned-process.mjs";
+import { isolatedEnv, setupRunner } from "./setup.mjs";
 
 const binaryCommand = [
-  "-e", "const fs = require('node:fs'); fs.writeSync(1, Buffer.from([0, 255, 65])); fs.writeSync(2, Buffer.from([128, 0])); process.exit(7);",
+  "-e", `const fs = require("node:fs");
+  if (process.env.LEAN_PILOT_MARKER !== "present" || process.env.LEAN_PILOT_AMBIENT) process.exit(8);
+  fs.writeFileSync("cwd-marker", "working directory");
+  fs.writeSync(1, Buffer.from([0, 255, 65])); fs.writeSync(2, Buffer.from([128, 0])); process.exit(7);`,
 ];
 const descendant = `
   const socket = require("node:net").connect(Number(process.argv[1]), "127.0.0.1");
   socket.on("data", (data) => socket.write(data));
   socket.on("end", () => socket.end());
-  socket.setTimeout(15_000, () => socket.end());
+  socket.setTimeout(25_000, () => socket.end());
 `;
 const leader = `
   const { spawn } = require("node:child_process");
   spawn(process.execPath, ["-e", process.argv[2], process.argv[1]], { stdio: ["ignore", "inherit", "inherit"] });
-  setTimeout(() => {}, 15_000);
+  setTimeout(() => {}, 25_000);
 `;
 
 function withDeadline(promise, message) {
@@ -26,17 +32,29 @@ function withDeadline(promise, message) {
   })]).finally(() => clearTimeout(timer));
 }
 
-async function checkExecutor(omni) {
-  process.env.HUGR_LEAN_WINDOWS_OMNI = omni ? "1" : "0";
-  const stdout = [], stderr = [];
-  const binary = await runOwnedProcess(process.execPath, binaryCommand, {
-    timeout: 5_000, onStdout: (chunk) => stdout.push(chunk), onStderr: (chunk) => stderr.push(chunk),
+async function failureRecord(invoke, message) {
+  let record;
+  await assert.rejects(invoke, (error) => {
+    assert.match(error.message, message);
+    record = error.record;
+    return true;
   });
-  assert.deepEqual(Buffer.concat(stdout), Buffer.from([0, 255, 65]));
-  assert.deepEqual(Buffer.concat(stderr), Buffer.from([128, 0]));
+  assert.equal(record.state, "finished");
+  return record;
+}
+
+async function checkExecutor(root, omni) {
+  process.env.HUGR_LEAN_WINDOWS_OMNI = omni ? "1" : "0";
+  const run = setupRunner(root, { ...isolatedEnv(root), LEAN_PILOT_MARKER: "present" });
+  const binary = await failureRecord(() => run("binary", process.execPath, binaryCommand, {
+    timeout: 5_000,
+  }), /SETUP_FAILED: binary: exit=7/);
+  assert.deepEqual(await readFile(binary.stdout), Buffer.from([0, 255, 65]));
+  assert.deepEqual(await readFile(binary.stderr), Buffer.from([128, 0]));
+  assert.equal(await readFile(path.join(root, "cwd-marker"), "utf8"), "working directory");
   assert.equal(binary.code, 7);
   assert.equal(binary.timedOut, false);
-  assert.deepEqual(binary.killErrors, []);
+  assert.equal(binary.killErrors, undefined);
 
   const server = createServer();
   let socket, closed;
@@ -49,22 +67,22 @@ async function checkExecutor(omni) {
   try {
     server.listen(0, "127.0.0.1");
     await once(server, "listening");
-    const record = await runOwnedProcess(process.execPath, ["-e", leader, String(server.address().port), descendant], {
-      timeout: 3_000,
-    });
+    const record = await failureRecord(() => run("timeout", process.execPath, [
+      "-e", leader, String(server.address().port), descendant,
+    ], { timeout: 5_000 }), /SETUP_FAILED: timeout: timeout/);
     assert.ok(socket, "descendant never connected");
     assert.equal(record.nativeSpawned, true);
     assert.equal(record.timedOut, true);
     if (omni) {
-      assert.deepEqual(record.killErrors, []);
+      assert.equal(record.killErrors, undefined);
       assert.equal(record.nativeExitObserved, true);
       await withDeadline(closed, "Omni returned while the descendant still held its connection");
     } else {
       assert.match(record.killErrors[0], /^SETUP_TREE_CLEANUP_UNSUPPORTED:/);
       const echoed = once(socket, "data");
-      socket.write("still alive");
+      socket.write("?");
       const [data] = await withDeadline(echoed, "legacy descendant did not answer after timeout");
-      assert.equal(data.toString(), "still alive");
+      assert.equal(data.toString(), "?");
     }
   } finally {
     socket?.end();
@@ -73,14 +91,20 @@ async function checkExecutor(omni) {
 }
 
 test("Lean Windows setup preserves bytes and Omni cleans the full tree on timeout", {
-  skip: process.platform !== "win32", timeout: 36_000,
+  skip: process.platform !== "win32", timeout: 45_000,
 }, async () => {
   const previous = process.env.HUGR_LEAN_WINDOWS_OMNI;
+  const previousAmbient = process.env.LEAN_PILOT_AMBIENT;
+  const root = await mkdtemp(path.join(tmpdir(), "lean omni pilot "));
   try {
-    await checkExecutor(false);
-    await checkExecutor(true);
+    process.env.LEAN_PILOT_AMBIENT = "must not enter the child";
+    await checkExecutor(await mkdtemp(path.join(root, "baseline-")), false);
+    await checkExecutor(await mkdtemp(path.join(root, "omni-")), true);
   } finally {
     if (previous === undefined) delete process.env.HUGR_LEAN_WINDOWS_OMNI;
     else process.env.HUGR_LEAN_WINDOWS_OMNI = previous;
+    if (previousAmbient === undefined) delete process.env.LEAN_PILOT_AMBIENT;
+    else process.env.LEAN_PILOT_AMBIENT = previousAmbient;
+    await rm(root, { recursive: true });
   }
 });
