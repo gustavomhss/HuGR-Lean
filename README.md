@@ -7,10 +7,9 @@ progress messages, and verbose reports accumulate alongside the code, instructio
 decisions the agent needs to keep working. HuGR-Lean compacts supported output before it reaches
 the model. Developers set it up once and keep using the same commands and tools.
 
-Lean runs locally as a standalone tool. It uses rules for recognized formats. A numbered search,
-for example, can show a file path once and keep every matching line with its line number. The
-conservative filter passes through failed commands and output it cannot validate. It preserves the
-evidence required by each format and accepts a replacement only when it is smaller.
+Lean runs locally as a standalone tool. It applies rules for recognized formats and preserves the
+evidence required by each format. The conservative filter passes through failed commands and
+output it cannot validate, and uses a replacement only when it is smaller.
 
 ## Install
 
@@ -38,15 +37,34 @@ passthrough, and complete setup and removal instructions.
   with `hugr-lean launch -- <harness> [args...]` on macOS or Linux. If the harness exposes a shell
   setting, you can select `hugr-lean-shell` there. Setup and compatibility details are in the
   [shell guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#native-shell-selection).
-- **Through OpenCode's tool results.** The optional plugin can also handle results for file reads,
-  searches, web fetches, and eligible MCP tools. Add `"hugr-lean"` to the `plugin` list in
-  `opencode.json` and restart OpenCode. The default summarize mode can shorten long shell, file,
-  and web output. Lossy summaries carry an ID to recall the text OpenCode captured, stored locally
-  in plaintext until expiry or eviction. Choose `mode: "lossless"` for conservative filtering. See the
-  [OpenCode guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/opencode/MANUAL.md) for configuration, recovery, and tested host scope.
 - **Through your own integration.** Call `hugr-lean/core` on captured tool output and send the
   returned replacement to the model when present. The [core manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/core/MANUAL.md) explains
   input facts, evidence preservation, and how to implement recovery.
+
+For tool-level filtering through an optional adapter, see the
+[OpenCode setup and recovery guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/opencode/MANUAL.md).
+
+## What the agent receives
+
+A numbered ripgrep search can print the same file path on every matching line.
+
+**Original output**
+
+```text
+src/search/index.ts:8:export const searchLimit = 20;
+src/search/index.ts:24:export function search(query: string) {
+```
+
+**Filtered output**
+
+```text
+src/search/index.ts:
+8:export const searchLimit = 20;
+24:export function search(query: string) {
+```
+
+The model gets one path and every matching line with its line number. Overall token savings depend
+on the workload, tokenizer, and follow-up tool calls. See the [benchmark notes](docs/BENCHMARK_REAL.md).
 
 ## What Lean covers
 
@@ -61,14 +79,6 @@ coverage with supported Bun installs, builds and tests, verbose `tsc` and `tsgo`
 Vite builds, Vitest runs, and ESLint reports. It also covers supported scripts run through Bun,
 npm, pnpm, and Yarn, including qualified React + TypeScript builds and tests. See the
 [terminal coverage guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#other-terminal-tools) for exact forms.
-
-## What the agent receives
-
-In one [recorded OpenCode test](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/AUTOMATIC-VERIFICATION.md#real-host-proof), Lean reduced a
-file listing from **415 to 209 UTF-8 bytes** and preserved the path associations. The compacted
-result was what reached the next model request. That measurement is for one tool result. Overall
-token savings depend on the workload, tokenizer, and any follow-up reads or recalls. The
-[benchmark notes](docs/BENCHMARK_REAL.md) describe the workloads and measurement limits.
 
 ## Standalone use
 
