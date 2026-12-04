@@ -309,11 +309,11 @@ def interactive(env, work, lean=None):
     try:
         read_prompt()
         assert run('export LEAN_PROOF_TTY="$(tty)"')[1] == 0
+        found = {}
         if env["SHELL"].endswith("/bash"):
             assert run("false | true")[1] == 0
-            assert run('printf "%s\\n" "${PIPESTATUS[*]}"') == (b"1 0\r\n", 0)
+            found["pipeline-status"] = run('printf "%s\\n" "${PIPESTATUS[*]}"')
         mode, _ = run("stty -g")
-        found = {}
         for case, command, _ in CASES:
             if case == "suspend":
                 output, stopped_status = run(command.splitlines()[0], response(case))
@@ -370,6 +370,9 @@ def compact_report(case, native):
 
 def compare(before, after, native_root, active_root, cases, require_filter=False):
     assert set(before) | {"off"} == set(after)
+    if "pipeline-status" in before:
+        assert before["pipeline-status"][1] == 0
+        assert after["pipeline-status"] == before["pipeline-status"], (before["pipeline-status"], after["pipeline-status"])
     # Bun may omit sub-centisecond timings. Normalize only elapsed fields;
     # the fixed native capture tests check that projection preserves timing text.
     timing = rb" (?:\x1b\[0m\x1b\[2m)?\[(?:\x1b\[1m)?[0-9.]+(?:ms|s)(?:\x1b\[0m\x1b\[2m)?\](?:\x1b\[0m){0,2}"
