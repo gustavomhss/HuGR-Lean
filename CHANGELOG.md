@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — 2026-12-03
+
+- Add `hugr-lean on --terminal` for a managed Bash or Zsh session. Run supported `bun install`, `bun build` and `bun test` commands normally and compact their recognized successful reports. Bun keeps its foreground PID, terminal descriptors, signals and exit status.
+- Add automatic filtering for supported verbose `tsc` and `tsgo` reference builds, Vite builds, Vitest runs and ESLint reports. The package-script paths cover recognized commands through Bun, npm, pnpm and Yarn, including the qualified React and TypeScript configurations.
+- Preserve unfamiliar output and failed reports in these paths. The managed session preserves terminal ordering, resize events and supported systemd OSC 3008 context sequences.
+
 ## 0.6.0 — 2026-12-03
 
 - Add `hugr-lean on`, `off` and `status` for per-user activation in Bash and Zsh on Linux and macOS. Supported shell calls use native tools through the configured PATH. Direct terminal filtering starts with explicitly formatted, numbered ripgrep output.
