@@ -454,6 +454,8 @@ def main():
         work = {"native": native, "active": active}
         if options.require_filter:
             if options.shell == "zsh":
+                # The test shell has no completion setup and must never answer compinit prompts.
+                (home / ".zshenv").write_text("skip_global_compinit=1\n")
                 (home / ".zshrc").write_text("unsetopt zle\nstty -echo\nPS1=$'\\036LEAN_PROMPT %? '$$$'\\n''$'\n")
             else:
                 (home / ".profile").open("a").write(
