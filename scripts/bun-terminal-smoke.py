@@ -316,10 +316,10 @@ def interactive(env, work, lean=None):
         found = {}
         for case, command, _ in CASES:
             if case == "suspend":
-                output, status = run(command.splitlines()[0], response(case))
-                assert status == 128 + signal.SIGTSTP, (status, output)
+                output, stopped_status = run(command.splitlines()[0], response(case))
+                assert re.search(rb"stopped|suspended", output, re.I), output
                 resumed, status = run("fg", response("resume"))
-                found[case] = output + resumed, status
+                found[case] = output + resumed + f"Stopped job status {stopped_status}\r\n".encode(), status
             else:
                 found[case] = run("; ".join(command.splitlines()), response(case))
             current, _ = run("stty -g")
@@ -447,18 +447,6 @@ def main():
                     + 'lean_expected_tty="$(stty -g)"\n'
                     + "\n".join(frame(f"{mode}-{case}", cmd) for case, cmd, _ in CASES))
 
-        command = shlex.quote(str(lean))
-        managed = shlex.quote(str(root / "config/hugr-lean/global/bin"))
-        off = f'\ntest "$({command} off)" = off || exit 94\n' + frame("active-off", "bun test ./tests/pass.test.ts")
-        script = (f'test "$(command -v bun)" = {shlex.quote(str(bin_dir / "bun"))} || exit 95\n'
-                  + session("native", native))
-        if options.require_filter:
-            inner = 'test "$(command -v bun)" = bun || exit 95\n' + session("active", active) + off
-            script += f'\n{command} on --terminal -- -lic {shlex.quote(inner)}'
-        else:
-            script += (f'\ntest "$({command} on)" = on || exit 94\nexport PATH={managed}:"$PATH"\n'
-                       + f'test "$(command -v bun)" = {managed}/bun || exit 95\n'
-                       + session("active", active) + off)
         work = {"native": native, "active": active}
         if options.require_filter:
             if options.shell == "zsh":
@@ -471,6 +459,15 @@ def main():
             for mode, directory in work.items():
                 results[mode], identities[mode] = interactive(env, directory, lean if mode == "active" else None)
         else:
+            command = shlex.quote(str(lean))
+            managed = shlex.quote(str(root / "config/hugr-lean/global/bin"))
+            script = (f'test "$(command -v bun)" = {shlex.quote(str(bin_dir / "bun"))} || exit 95\n'
+                      + session("native", native)
+                      + f'\ntest "$({command} on)" = on || exit 94\nexport PATH={managed}:"$PATH"\n'
+                      + f'test "$(command -v bun)" = {managed}/bun || exit 95\n'
+                      + session("active", active)
+                      + f'\ntest "$({command} off)" = off || exit 94\n'
+                      + frame("active-off", "bun test ./tests/pass.test.ts"))
             reports, identities = capture(env, root, work, script)
             results = {mode: {name.removeprefix(mode + "-"): report for name, report in reports.items()
                               if name.startswith(mode + "-")} for mode in work}
