@@ -121,11 +121,17 @@ jobs:
         env:
           INSTALLED_LEAN: ${{ runner.temp }}/lean-package/consumer/node_modules/.bin/hugr-lean
         run: |
+          if ! command -v zsh >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y zsh
+          fi
           for version in 1.3.14 1.4.5; do
             bun_prefix="$RUNNER_TEMP/lean-bun-$version"
             npm install --prefix "$bun_prefix" --ignore-scripts --no-audit --no-fund --save-exact "@oven/bun-linux-x64@$version"
             node scripts/bun-session-smoke.mjs "$INSTALLED_LEAN" "$bun_prefix/node_modules/@oven/bun-linux-x64/bin/bun"
             python3 scripts/bun-terminal-smoke.py "$INSTALLED_LEAN" "$bun_prefix/node_modules/@oven/bun-linux-x64/bin/bun"
+            python3 scripts/bun-terminal-smoke.py --require-filter "$INSTALLED_LEAN" "$bun_prefix/node_modules/@oven/bun-linux-x64/bin/bun"
+            python3 scripts/bun-terminal-smoke.py --require-filter --shell zsh "$INSTALLED_LEAN" "$bun_prefix/node_modules/@oven/bun-linux-x64/bin/bun"
           done
       - name: Verify native ESLint commands and scripts with the installed candidate
         if: matrix.os == 'ubuntu-latest'

@@ -6,7 +6,23 @@ the pure filter. Report activation routes separately from recognized output form
 Failures and unrecognized or incomplete results keep the original streams and exit
 status. Keep one package and the existing pure core.
 
-## Work in order
+## Integrated terminal coverage
+
+The [installed Ubuntu Bash verification](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47223902207)
+covers recognized verbose reference builds from `tsc` and `tsgo`, Vite build and
+Vitest run reports including the qualified React + TypeScript configuration, and
+ESLint warnings. The suites each activate Lean once for their commands.
+The supported Vite, Vitest and ESLint package scripts run through Bun, npm, pnpm
+and Yarn. See the [CLI manual](../src/cli/MANUAL.md#global-activation) for the
+admitted commands, configurations and shell prerequisites.
+
+Direct `bun install`, `bun build` and `bun test` can compact when they use
+separate stdout and stderr pipes or run inside a managed session started with
+`hugr-lean on --terminal`. The [installed terminal smoke](../scripts/bun-terminal-smoke.py)
+uses `--require-filter` to check the reduction for all three commands in one
+managed session, alongside the native behavior checks.
+
+## Expansion roadmap
 
 | Track | Producers and journeys | Next evidence |
 | --- | --- | --- |

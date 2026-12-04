@@ -1,4 +1,5 @@
-"""Compare real Bun reports in one foreground interactive Bash per activation."""
+"""Compare real Bun reports in one foreground interactive shell per activation."""
+import argparse
 import errno
 import fcntl
 import json
@@ -27,6 +28,7 @@ CASES = [
     ("install", "bun install", 0),
     ("build", "bun build src/main.ts src/short.ts --outdir dist", 0),
     ("test", "bun test ./tests/pass.test.ts", 0),
+    ("compound", "bun test ./tests/pass.test.ts; true", 0),
     ("separate-pipes", PIPE_TEST, 0),
     ("log", "bun test ./tests/log.test.ts", 0),
     ("terminal-order", "bun test ./tests/terminal-order.test.ts", 0),
@@ -39,7 +41,7 @@ CASES = [
     ("foreground", "bun test ./tests/foreground.test.ts", 0),
     ("resize", "bun test ./tests/resize.test.ts", 0),
     ("typeahead", "bun test ./tests/typeahead.test.ts\nIFS= read -r -t 5 queued && [ \"$queued\" = next-shell-input ]"
-     " && printf 'Queued input reached Bash\\n'", 0),
+     " && printf 'Queued input reached the shell\\n'", 0),
     ("suspend", "bun test ./tests/suspend.test.ts\n"
      f'test "$?" = {128 + signal.SIGTSTP} || exit 93\nfg', 0),
     ("interrupt", "bun test ./tests/interrupt.test.ts", 130),
@@ -83,7 +85,8 @@ def fixture(path):
             'test("foreground descriptors",async()=>{const child=Bun.spawn([' + json.dumps(sys.executable) + ', "-c",'
             + json.dumps('import os; foreground = os.getpgrp(); tty = os.open("/dev/tty", os.O_RDWR); '
                          'assert all(os.tcgetpgrp(fd) == foreground for fd in (0, 1, 2, tty)); '
-                         'assert len({(s.st_dev, s.st_ino, s.st_rdev) for s in map(os.fstat, (0, 1, 2))}) == 1; '
+                         'original = os.stat(os.environ["LEAN_PROOF_TTY"]); '
+                         'assert all(os.path.samestat(os.fstat(fd), original) for fd in (0, 1, 2)); '
                          'print("All descriptors belong to the controlling terminal")') + '],'
             '{stdin:"inherit",stdout:"inherit",stderr:"inherit"});expect(await child.exited).toBe(0);},8000);\n',
         "tests/resize.test.ts": 'import {expect,test} from "bun:test";\n'
@@ -141,7 +144,8 @@ def capture(env, root, work, script):
     if pid == 0:
         os.chdir(root)
         os.closerange(3, os.sysconf("SC_OPEN_MAX"))
-        os.execve("/bin/bash", ["bash", "-lic", script], env)
+        shell = env["SHELL"]
+        os.execve(shell, [pathlib.Path(shell).name, "-lic", script], env)
     fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", ROWS, COLS, 0, 0))
     data = bytearray()
     # Each action is keyed to its own frame, so baseline output cannot
@@ -162,6 +166,7 @@ def capture(env, root, work, script):
     actions = {**input_actions, **job_actions, ("resize", b"LEAN_PTY_RESIZE>"): None}
     waiting = {(mode, case, marker): action for mode in work for (case, marker), action in actions.items()}
     identities = {}
+    dimensions_reset = False
     deadline = time.monotonic() + 180
     try:
         while time.monotonic() < deadline:
@@ -176,6 +181,9 @@ def capture(env, root, work, script):
             if not chunk:
                 break
             data.extend(chunk)
+            if not dimensions_reset and b"\x1eEND native-killed " in data:
+                fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", ROWS, COLS, 0, 0))
+                dimensions_reset = True
             for key, action in list(waiting.items()):
                 mode, case, marker = key
                 label = f"{mode}-{case}".encode()
@@ -185,11 +193,12 @@ def capture(env, root, work, script):
                 content = content.partition(b"\x1eEND " + label + b" ")[0]
                 if marker not in content:
                     continue
+                shell_pid = int(content.split(b" ", 1)[0])
                 if case == "killed":
                     match = re.search(marker + rb"([0-9]+)\r\n", content)
                     if not match:
                         continue
-                    target = foreground_child(pid)
+                    target = foreground_child(shell_pid)
                     identities[mode] = int(match[1]), target
                     os.kill(target, action)
                     (work[mode] / "kill-release").touch()
@@ -198,7 +207,7 @@ def capture(env, root, work, script):
                 elif isinstance(action, bytes):
                     os.write(fd, action)
                 else:
-                    os.kill(foreground_child(pid), action)
+                    os.kill(foreground_child(shell_pid), action)
                 del waiting[key]
         else:
             os.kill(pid, signal.SIGKILL)
@@ -209,7 +218,8 @@ def capture(env, root, work, script):
     assert os.waitstatus_to_exitcode(status) == 0, (os.waitstatus_to_exitcode(status), bytes(data[-4096:]))
     assert not waiting, (waiting, bytes(data))
     frames = re.findall(rb"\x1eBEGIN ([a-z-]+) (\d+) (\S+)\r\n([\s\S]*?)\x1eEND \1 (\d+) (\S+)\r\n", data)
-    assert len({pid for _, pid, _, _, _, _ in frames}) == 1, bytes(data)
+    for mode in work:
+        assert len({pid for name, pid, _, _, _, _ in frames if name.startswith(mode.encode() + b"-")}) == 1, bytes(data)
     def terminal_state(state):
         # Darwin schedules input reprocessing when ICANON is re-enabled.
         # The kernel-managed PENDIN bit does not change restored modes.
@@ -222,14 +232,154 @@ def capture(env, root, work, script):
     assert len(found) == len(frames), bytes(data)
     return found, identities
 
-def compare(before, after, native_root, active_root, cases):
+PROMPT = re.compile(rb"\x1eLEAN_PROMPT (\d+) (\d+)\r\n\$")
+ZSH_PROMPT_SWEEP = re.compile(rb"\x1b\[1m\x1b\[7m[%#]\x1b\[27m\x1b\[1m\x1b\[0m +\r \r$")
+SYSTEMD_CONTEXT = re.compile(rb"\x1b\]3008;[^\x00-\x1f\x7f]*\x1b\\")
+
+
+def interactive(env, work, lean=None):
+    pid, fd = pty.fork()
+    if pid == 0:
+        os.chdir(work)
+        os.closerange(3, os.sysconf("SC_OPEN_MAX"))
+        program = lean or env["SHELL"]
+        args = [str(program), "on", "--terminal"] if lean else [program, "-il"]
+        os.execve(program, args, env)
+    fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", ROWS, COLS, 0, 0))
+    pending = b""
+    shell_pid = None
+    identity = None
+
+    def read_prompt(action=None):
+        nonlocal pending, shell_pid
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
+            ready = PROMPT.search(pending)
+            if ready:
+                output, pending = pending[:ready.start()], pending[ready.end():]
+                new_pid = int(ready[2])
+                assert shell_pid in {None, new_pid}
+                shell_pid = new_pid
+                return SYSTEMD_CONTEXT.sub(b"", ZSH_PROMPT_SWEEP.sub(b"", output)), int(ready[1])
+            if action:
+                action = action(pending)
+            if select.select([fd], [], [], 0.1)[0]:
+                data = os.read(fd, 65536)
+                assert data, pending
+                pending += data
+        raise AssertionError(("No interactive prompt", pending))
+
+    def run(command, action=None):
+        os.write(fd, command.encode() + b"\n")
+        return read_prompt(action)
+
+    def response(case):
+        nonlocal identity
+        inputs = {"input": ("INPUT", b"yes\n"), "reopen": ("REOPEN", b"go\n"),
+                  "typeahead": ("QUEUE", b"next-shell-input\n"), "interrupt": ("INTERRUPT", b"\x03"),
+                  "suspend": ("SUSPEND", b"\x1a"), "resume": ("RESUMED", b"yes\n")}
+        signals = {"external": ("EXTERNAL", signal.SIGINT), "user-signal": ("USR2", signal.SIGUSR2),
+                   "killed": ("KILL", signal.SIGKILL)}
+        mode = inputs.get(case) or signals.get(case) or (("RESIZE", None) if case == "resize" else None)
+        if not mode:
+            return None
+        marker = ("LEAN_PTY_" + mode[0] + ">").encode()
+
+        def act(data):
+            nonlocal identity
+            if marker not in data:
+                return act
+            event = mode[1]
+            if isinstance(event, bytes):
+                os.write(fd, event)
+            elif event is None:
+                fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", 31, 100, 0, 0))
+            else:
+                target = foreground_child(shell_pid)
+                if case == "killed":
+                    matched = re.search(marker + rb"([0-9]+)\r\n", data)
+                    if not matched:
+                        return act
+                    identity = int(matched[1]), target
+                os.kill(target, event)
+                if case == "killed":
+                    (work / "kill-release").touch()
+            return None
+        return act
+
+    try:
+        read_prompt()
+        assert run('export LEAN_PROOF_TTY="$(tty)"')[1] == 0
+        found = {}
+        if env["SHELL"].endswith("/bash"):
+            assert run("false | true")[1] == 0
+            found["pipeline-status"] = run('printf "%s\\n" "${PIPESTATUS[*]}"')
+        mode, _ = run("stty -g")
+        for case, command, _ in CASES:
+            if case == "suspend":
+                output, stopped_status = run(command.splitlines()[0], response(case))
+                assert re.search(rb"stopped|suspended", output, re.I), output
+                resumed, status = run("fg", response("resume"))
+                found[case] = output + resumed + f"Stopped job status {stopped_status}\r\n".encode(), status
+            else:
+                found[case] = run("; ".join(command.splitlines()), response(case))
+            current, _ = run("stty -g")
+            assert current == mode, (case, mode, current)
+        if lean:
+            assert run(shlex.quote(str(lean)) + " off")[1] == 0
+            found["off"] = run("bun test ./tests/pass.test.ts")
+        os.write(fd, b"exit\n")
+        completed, status = 0, 0
+        deadline = time.monotonic() + 10
+        while not completed and time.monotonic() < deadline:
+            if select.select([fd], [], [], 0.1)[0]:
+                try:
+                    os.read(fd, 65536)
+                except OSError as error:
+                    if error.errno != errno.EIO:
+                        raise
+            completed, status = os.waitpid(pid, os.WNOHANG)
+        assert completed == pid and os.waitstatus_to_exitcode(status) == 0
+        pid = 0
+        return found, identity
+    finally:
+        os.close(fd)
+        if pid:
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                if os.waitpid(pid, os.WNOHANG)[0]:
+                    break
+                time.sleep(0.05)
+            else:
+                os.kill(pid, signal.SIGKILL)
+                os.waitpid(pid, 0)
+
+
+def compact_report(case, native):
+    if not native.endswith(b"\r\n"):
+        return native
+    if case == "install":
+        progress = "  🔒 Saving lockfile... \x1b[26D\x1b[0K\r\n".encode()
+        return b"".join(row + b"\r\n" for row in native.split(b"\r\n")[:-1]
+                        if row and row + b"\r\n" != progress)
+    if case == "build":
+        alignment = rb"(?m)^  (\x1b\[34m[^\r\n]+?\x1b\[0m) {2,}([0-9.]+ (?:bytes|KB|MB|GB))  "
+        return re.sub(alignment, rb"\1 \2 ", native.replace(b"\r\n\r\n", b"\r\n"))
+    return re.sub(rb"(?m)^(\x1b\[0m\x1b\[32m\xe2\x9c\x93\x1b\[0m)\x1b\[0m(?=\x1b\[1m)",
+                  rb"\1", native)
+
+
+def compare(before, after, native_root, active_root, cases, require_filter=False):
     assert set(before) | {"off"} == set(after)
+    if "pipeline-status" in before:
+        assert before["pipeline-status"][1] == 0
+        assert after["pipeline-status"] == before["pipeline-status"], (before["pipeline-status"], after["pipeline-status"])
     # Bun may omit sub-centisecond timings. Normalize only elapsed fields;
     # the fixed native capture tests check that projection preserves timing text.
-    timing = rb" (?:\x1b\[0m\x1b\[2m)?\[(?:\x1b\[1m)?[0-9.]+ms(?:\x1b\[0m\x1b\[2m)?\](?:\x1b\[0m){0,2}"
+    timing = rb" (?:\x1b\[0m\x1b\[2m)?\[(?:\x1b\[1m)?[0-9.]+(?:ms|s)(?:\x1b\[0m\x1b\[2m)?\](?:\x1b\[0m){0,2}"
     def canonical(out, root, case):
         out = out.replace(os.fsencode(root), b"<workspace>")
-        if case in {"test", "separate-pipes", "log", "terminal-order", "test-fail", "input", "typeahead", "modes", "foreground", "resize", "user-signal", "suspend", "reopen", "late", "off"}:
+        if case in {"test", "compound", "separate-pipes", "log", "terminal-order", "test-fail", "input", "typeahead", "modes", "foreground", "resize", "user-signal", "suspend", "reopen", "late", "off"}:
             out = re.sub(timing, b"", out)
             out = re.sub(rb"[ \t]+(?=\r\n)", b"", out)
         if case == "killed":
@@ -237,6 +387,7 @@ def compare(before, after, native_root, active_root, cases):
             out = re.sub(rb"(?<=line )[0-9]+", b"<line>", out)
             out = re.sub(rb"(?<=LEAN_PTY_KILL>)[0-9]+", b"<bun-pid>", out)
         return TIME.sub(b"<time>", out)
+    reductions = {}
     for case, _, code in cases:
         first, first_status = before[case]
         actual, status = after[case]
@@ -246,16 +397,33 @@ def compare(before, after, native_root, active_root, cases):
         if case == "separate-pipes":
             assert len(obs) < len(ref), (case, first, actual)
             ref = ref.replace(b"(pass) ", b"+ ")
-        assert obs == ref, (case, actual, first)
         if case in {"install", "build", "test"}:
             assert b"\x1b[" in actual, (case, actual)
+            if require_filter:
+                expected = compact_report(case, ref)
+                assert len(expected) < len(ref), (case, "native report has no expected reduction", ref)
+                assert obs in {ref, expected}, (case, "terminal report changed beyond the expected formatting", obs, expected)
+                reductions[case] = len(ref) - len(obs)
+                continue
+        if case == "late" and require_filter:
+            assert obs in {ref, compact_report("test", ref)}, (case, actual, first)
+            continue
+        assert obs == ref, (case, actual, first)
     assert b"UNKNOWN-FIRSTDIRECT-SECOND\r\n\r\n" in after["terminal-order"][0]
     assert after["late-check"][0] == b"Foreground returned\r\ndelayed-output\r\n"
     assert after["off"][1] == 0
     assert canonical(after["off"][0], active_root, "off") == canonical(before["test"][0], native_root, "off")
+    return reductions
 
 def main():
-    lean, bun = map(pathlib.Path, sys.argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("lean", type=pathlib.Path)
+    parser.add_argument("bun", type=pathlib.Path)
+    parser.add_argument("--shell", choices=("bash", "zsh"), default="bash")
+    parser.add_argument("--require-filter", action="store_true",
+                        help="Require smaller foreground reports for all three direct Bun commands")
+    options = parser.parse_args()
+    lean, bun = options.lean, options.bun
     assert lean.is_absolute() and bun.is_absolute()
     node = shutil.which("node")
     assert node
@@ -267,41 +435,60 @@ def main():
         bin_dir.mkdir()
         (bin_dir / "bun").symlink_to(bun)
         path = ":".join((str(bin_dir), str(pathlib.Path(node).parent), "/usr/bin", "/bin"))
-        (home / ".profile").write_text("export PATH=" + shlex.quote(path) + "\n")
+        startup = ".zprofile" if options.shell == "zsh" else ".profile"
+        (home / startup).write_text("export PATH=" + shlex.quote(path) + "\n")
         env = dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(root / "config"),
-                   PATH=path, SHELL="/bin/bash", TERM="xterm-256color", LC_ALL="C",
+                   PATH=path, SHELL="/bin/" + options.shell, TERM="xterm-256color", LC_ALL="C",
                    BUN_INSTALL_CACHE_DIR=str(root / "cache"))
-        for key in ("BASH_ENV", "ENV", "NO_COLOR", "FORCE_COLOR", "GITHUB_ACTIONS", "NODE_OPTIONS"):
+        for key in ("BASH_ENV", "ENV", "ZDOTDIR", "NO_COLOR", "FORCE_COLOR", "GITHUB_ACTIONS", "NODE_OPTIONS"):
             env.pop(key, None)
         native, active = root / "native-work", root / "active-work"
         fixture(native)
         fixture(active)
         def session(mode, directory):
             return ("cd " + shlex.quote(str(directory)) + '\nstty rows 37 cols 120\n'
+                    + 'export LEAN_PROOF_TTY="$(tty)"\n'
                     + 'lean_expected_tty="$(stty -g)"\n'
                     + "\n".join(frame(f"{mode}-{case}", cmd) for case, cmd, _ in CASES))
 
-        command = shlex.quote(str(lean))
-        managed = shlex.quote(str(root / "config/hugr-lean/global/bin"))
-        script = (f'test "$(command -v bun)" = {shlex.quote(str(bin_dir / "bun"))} || exit 95\n'
-                  + session("native", native)
-                  + f'\ntest "$({command} on)" = on || exit 94\nexport PATH={managed}:"$PATH"\n'
-                  + f'test "$(command -v bun)" = {managed}/bun || exit 95\n'
-                  + session("active", active)
-                  + f'\ntest "$({command} off)" = off || exit 94\n'
-                  + frame("active-off", "bun test ./tests/pass.test.ts"))
         work = {"native": native, "active": active}
-        reports, identities = capture(env, root, work, script)
-        results = {mode: {name.removeprefix(mode + "-"): report for name, report in reports.items()
-                          if name.startswith(mode + "-")} for mode in work}
+        if options.require_filter:
+            if options.shell == "zsh":
+                # The test shell has no completion setup and must never answer compinit prompts.
+                (home / ".zshenv").write_text("skip_global_compinit=1\n")
+                (home / ".zshrc").write_text("unsetopt zle\nstty -echo\nPS1=$'\\036LEAN_PROMPT %? '$$$'\\n''$'\n")
+            else:
+                (home / ".profile").open("a").write(
+                    "set +o emacs\nset +o vi\nstty -echo\nPS1=$'\\036LEAN_PROMPT '"
+                    "'$? $$'$'\\n''$'\n")
+            results, identities = {}, {}
+            for mode, directory in work.items():
+                results[mode], identities[mode] = interactive(env, directory, lean if mode == "active" else None)
+        else:
+            command = shlex.quote(str(lean))
+            managed = shlex.quote(str(root / "config/hugr-lean/global/bin"))
+            script = (f'test "$(command -v bun)" = {shlex.quote(str(bin_dir / "bun"))} || exit 95\n'
+                      + session("native", native)
+                      + f'\ntest "$({command} on)" = on || exit 94\nexport PATH={managed}:"$PATH"\n'
+                      + f'test "$(command -v bun)" = {managed}/bun || exit 95\n'
+                      + session("active", active)
+                      + f'\ntest "$({command} off)" = off || exit 94\n'
+                      + frame("active-off", "bun test ./tests/pass.test.ts"))
+            reports, identities = capture(env, root, work, script)
+            results = {mode: {name.removeprefix(mode + "-"): report for name, report in reports.items()
+                              if name.startswith(mode + "-")} for mode in work}
         for mode in work:
             bun_pid, shell_job = identities[mode]
             assert bun_pid == shell_job, (mode, "Bun did not own the shell-visible PID", bun_pid, shell_job)
             assert not (work[mode] / "escaped-artifact").exists(), mode
-        compare(results["native"], results["active"], native, active, CASES)
+        reductions = compare(results["native"], results["active"], native, active, CASES, options.require_filter)
         for file in ("bun.lock", "node_modules/local-a/index.ts", "dist/main.js", "dist/short.js"):
             assert (native / file).read_bytes() == (active / file).read_bytes(), file
         print("One activation in a single foreground PTY verified native artifacts, terminal descriptors, output order, one resize signal, shell-visible Bun PID, SIGKILL, other signals and reduction on separate pipes")
+        if options.require_filter:
+            missing = [case for case, reduction in reductions.items() if reduction == 0]
+            assert not missing, "No foreground terminal reduction: " + ", ".join(missing)
+            print("Foreground report bytes saved after normalizing timings:", reductions)
 
 if __name__ == "__main__":
     main()

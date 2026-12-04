@@ -91,6 +91,27 @@ the shell-visible Bun PID, SIGKILL, one signal per resize, direct terminal outpu
 ordering, and separate-pipe reduction under that activation.
 See the [pipe capture notes](../../fixtures/bun-session/SOURCES.md) for producer pins.
 
+### Managed terminal session
+
+`hugr-lean on --terminal` enables Lean and opens a managed login shell using
+`SHELL` on Linux or macOS with system Ruby. Run admitted Bun commands normally
+inside it. For another managed session after activation, run `hugr-lean terminal`
+or set it as the terminal profile command. `exit` closes the managed shell.
+`hugr-lean off` stops filtering inside the current session immediately.
+
+The shell starts the real Bun foreground job on its controlling terminal. Lean
+observes the terminal output outside the shell and compacts the expected
+colored report after a matching successful exit. Unknown, interrupted,
+incomplete, oversized and failed reports stay intact. Existing Bun aliases or
+functions, redirected descriptors and jobs outside the foreground session use
+their normal execution path. Bash capture requires a fresh history entry and
+prompt expansion. The standard systemd OSC 3008 prompt hook is supported.
+Shells with other prompt hooks or an existing DEBUG trap use native output for
+direct Bun commands. The smoke's `--require-filter` mode checks the
+installed session in addition to all of the native behavior controls.
+
+### Other terminal tools
+
 The same activation exposes installed `tsc` and `tsgo` through PATH. In a foreground
 terminal with system Ruby, `tsc -b --verbose` and `tsgo -b --verbose` can compact
 complete successful reference builds from the classic tsc, native tsc and native

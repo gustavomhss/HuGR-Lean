@@ -4,6 +4,7 @@ import { homedir, userInfo } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveProgram, supportsProcessReplacement } from "./launch.js";
+import { sessionStartup } from "./session-hooks.js";
 
 export const globalPrograms = ["bash", "sh", "rg", "bun", "tsc", "tsgo", "npm", "pnpm", "yarn", "vite", "vitest", "eslint"] as const;
 const entry = fileURLToPath(new URL("./global-run.js", import.meta.url));
@@ -125,9 +126,15 @@ esac
     if (!isMissing(error)) throw error;
     existing = Buffer.alloc(0);
   }
-  if (existing.includes(block)) return undefined;
-  if (existing.includes(marker)) throw new Error("Startup file already has a different Hugr Lean PATH block");
-  return { file, block };
+  const hasPath = existing.includes(block);
+  if (!hasPath && existing.includes(marker)) throw new Error("Startup file already has a different Hugr Lean PATH block");
+  const session = sessionStartup(join(dirname(directory), "enabled"));
+  const hasSession = existing.includes(session);
+  if (!hasSession && existing.includes("# >>> hugr-lean terminal session >>>")) {
+    throw new Error("Startup file already has a different Hugr Lean terminal session block");
+  }
+  if (hasPath && hasSession) return undefined;
+  return { file, block: (hasPath ? "" : block) + (hasSession ? "" : session) };
 }
 
 async function stageGlobalPrograms(directory: string): Promise<void> {
