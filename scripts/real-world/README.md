@@ -18,7 +18,7 @@ in this checkout, set `HUGR_LEAN_WINDOWS_OMNI=1` to use its process tree
 cleanup for setup commands that pass an absolute `.exe` path.
 Run `node --test scripts/real-world/omni-pilot.test.mjs` on Windows
 x64 to compare the default and pilot executors. The test checks exit status,
-binary output on both streams, and descendant cleanup after a timeout.
+binary output on both streams, and cleanup of a detached descendant after a timeout.
 
 ## Capture and measurement
 Capture stdout/stderr arrival order, actual exit/signal, complete-versus-timeout facts and command

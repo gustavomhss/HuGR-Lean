@@ -52,12 +52,13 @@ export function runWindowsProcess(file, args, { cwd, env, timeout, onStdout, onS
 }
 
 async function runOmniProcess(file, args, { cwd, env, timeout, onStdout, onStderr, onSpawn, onExit }) {
-  const { spawn: omniSpawn } = await import("hugr-omni");
-  const start = performance.now();
+  let start = performance.now();
   const elapsed = () => performance.now() - start;
   const killErrors = [];
   let child;
   try {
+    const { spawn: omniSpawn } = await import("hugr-omni");
+    start = performance.now();
     child = omniSpawn(file, args, {
       cwd, env: env && Object.fromEntries(Object.entries(env).filter(([, value]) => value !== undefined)),
       inheritEnv: env === undefined, text: false, backpressure: true,

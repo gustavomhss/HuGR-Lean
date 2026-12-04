@@ -21,7 +21,8 @@ const descendant = `
 `;
 const leader = `
   const { spawn } = require("node:child_process");
-  spawn(process.execPath, ["-e", process.argv[2], process.argv[1]], { stdio: ["ignore", "inherit", "inherit"] });
+  // libuv already terminates its non-detached children when their parent exits.
+  spawn(process.execPath, ["-e", process.argv[2], process.argv[1]], { detached: true, stdio: "ignore" }).unref();
   setTimeout(() => {}, 25_000);
 `;
 
@@ -79,7 +80,10 @@ async function checkExecutor(root, omni) {
       await withDeadline(closed, "Omni returned while the descendant still held its connection");
     } else {
       assert.match(record.killErrors[0], /^SETUP_TREE_CLEANUP_UNSUPPORTED:/);
-      const echoed = once(socket, "data");
+      const echoed = Promise.race([
+        once(socket, "data"),
+        closed.then(() => { throw new Error("legacy detached descendant closed before the probe"); }),
+      ]);
       socket.write("?");
       const [data] = await withDeadline(echoed, "legacy descendant did not answer after timeout");
       assert.equal(data.toString(), "?");
