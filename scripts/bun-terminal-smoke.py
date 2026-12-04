@@ -232,7 +232,7 @@ def capture(env, root, work, script):
     assert len(found) == len(frames), bytes(data)
     return found, identities
 
-PROMPT = re.compile(rb"\x1eLEAN_PROMPT (\d+) (\d+)\r\n")
+PROMPT = re.compile(rb"\x1eLEAN_PROMPT (\d+) (\d+)\r\n\$")
 ZSH_PROMPT_SWEEP = re.compile(rb"\x1b\[1m\x1b\[7m[%#]\x1b\[27m\x1b\[1m\x1b\[0m +\r \r$")
 
 
@@ -450,11 +450,11 @@ def main():
         work = {"native": native, "active": active}
         if options.require_filter:
             if options.shell == "zsh":
-                (home / ".zshrc").write_text("unsetopt zle\nstty -echo\nPS1=$'\\036LEAN_PROMPT %? '$$$'\\n'\n")
+                (home / ".zshrc").write_text("unsetopt zle\nstty -echo\nPS1=$'\\036LEAN_PROMPT %? '$$$'\\n''$'\n")
             else:
                 (home / ".profile").open("a").write(
                     "set +o emacs\nset +o vi\nstty -echo\nPS1=$'\\036LEAN_PROMPT '"
-                    "'$? $$'$'\\n'\n")
+                    "'$? $$'$'\\n''$'\n")
             results, identities = {}, {}
             for mode, directory in work.items():
                 results[mode], identities[mode] = interactive(env, directory, lean if mode == "active" else None)
