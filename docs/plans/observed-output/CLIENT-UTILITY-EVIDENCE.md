@@ -1,9 +1,16 @@
 # Native client utility: evidence and limits
 
-Status: **corrected client tooling reviewed by House and Lamport; real utility remains blocked**.
+Status: **P2 corrected; native instrumentation HOLD; real utility remains blocked**.
 The implementation candidate stays at `3e9dc5ef99213efc9616e58ea1674d3b85b990d4`,
 with [successful CI155](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47535084432).
 This continuation adds evaluation tooling, not another production reducer.
+
+The final [House and Lamport review](HOUSE-LAMPORT-REVIEW.md) records a failed
+exact-SHA native CI and one unsuccessful official lifecycle experiment. The
+21 offline checks passed, but the current tooling CI on `712bfc` is **red**.
+Quota is therefore not the only unresolved gate: complete native observations
+are also unqualified. The successful local controls below remain historical;
+they do not override the failed captures.
 
 ## No-login access check
 
@@ -45,7 +52,7 @@ neutral directory and check the actual exported session directory.
 No provider retry was initiated by the operator after observing the block.
 No model, identity, runner or endpoint was rotated to circumvent it.
 
-## Native observation against a local fixture
+## Historical local observation controls
 
 The separate [smoke script](../../../scripts/observed-output/utility-client-smoke.mjs)
 runs the same official binary against a local deterministic completion endpoint.
@@ -57,7 +64,7 @@ The initial local probe with export batch size 1 received 72 OTLP posts but no
 AI spans before the CLI exited. Changing the batch to 512 and queue to 65,536
 with a 1 ms export schedule yielded 534 spans in 22 posts, including one
 `ai.streamText.doStream` and its `ai.streamText` parent. This closed the observed
-local instrumentation failure without a proxy or a new long-running service.
+local instrumentation failure in that individual sample.
 It is not a guarantee that every future process exit flushes every span.
 
 The reproducible smoke now checks all of the following in one local run:
@@ -73,11 +80,13 @@ The reproducible smoke now checks all of the following in one local run:
 - Complete CLI/export part identities and order, matching finished SDK attempts,
   and the exact answer, using the analyzer's own transcript reconciliation.
 
-The final local smoke passed. Its retained artifacts contain request bodies,
+The local control passed before the failed `712bfc` CI. Its retained artifacts contain request bodies,
 model spans, stdout/stderr, configuration, a read-only native session export and
 a report. It omits unrelated
-telemetry resources/logs, request headers and user IDs. The dedicated Linux CI
-repeats this smoke and uploads those artifacts with the exact tooling SHA.
+telemetry resources/logs, request headers and user IDs. The later Linux CI
+attempt received no model spans and correctly failed before export. A subsequent
+`serve` + `run --attach` fixture produced no CLI events and remained HOLD.
+Both attempts and the unqualified prototype are preserved in the linked review.
 
 ## Accounting and protocol review
 
@@ -141,7 +150,9 @@ native fixture records. Two additional [mutation probes](../../../fixtures/obser
 failed when transcript accounting problems were discarded or divergent CLI text
 was ignored; exact restoration returned 19/19 passing tests. The generic audit
 of `b04d2bc` remains historical and is not relabeled as a Lamport review.
-The current approvals cover the technical experimental implementation and
-offline evaluation tooling, not real utility or promotion.
+The approvals cover the technical experimental implementation and the P2
+correction. **Native observation qualification remains HOLD.** The separate
+lifecycle prototype was approved only for archival as an unsuccessful experiment,
+not for adoption or execution of the matrix. No real utility or promotion passed.
 The final tooling SHA, CI result and review verdict belong in the PR receipt.
 No merge, package publication or real-model utility pass is recorded here.

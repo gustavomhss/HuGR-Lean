@@ -5,6 +5,10 @@ This is a continuation record, not a replacement protocol or a promotion decisio
 The follow-up branch keeps the reviewed implementation and historical experiment intact.
 The later [native client evidence](CLIENT-UTILITY-EVIDENCE.md) records an actual
 no-login access check and the separate local instrumentation proof.
+The subsequent [House and Lamport review](HOUSE-LAMPORT-REVIEW.md) closes a
+transcript-accounting defect but leaves native instrumentation HOLD after two
+distinct failed qualification attempts. The latest tooling CI is red; the
+production candidate's earlier CI qualification remains unchanged.
 
 ## Reviewed candidate and frozen experiment
 
@@ -147,9 +151,10 @@ checkpoint; the implementation's CI remains the exact-SHA run identified above.
 The subsequent native tooling has its own Linux workflow and exact-SHA receipt,
 described in [the client evidence](CLIENT-UTILITY-EVIDENCE.md).
 
-Next: execute the complete frozen client matrices only when Big Pickle is
-legitimately available through its normal client route. The observed service
-limit remains a blocker; CI and the local fixture do not pass real utility.
+Next: keep corpus execution stopped until a reviewed method supplies complete
+native observations and Big Pickle is legitimately available through its normal
+client route. Availability alone does not resolve the observed instrumentation
+failures. No further attempt or replacement frontend is approved by this record.
 Use the existing grading template with accurate reviewer provenance. Preserve
 all attempts and apply the unchanged promotion criteria. No merge or publication
 is authorized by this continuation record.

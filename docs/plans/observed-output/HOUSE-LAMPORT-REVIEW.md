@@ -1,5 +1,10 @@
 # Dr. House and Leslie Lamport — adversarial agent review
 
+**Final decision: production candidate technically approved; P2 corrected;
+native utility instrumentation HOLD.** The current PR194 CI is red. This
+documentary checkpoint preserves the failed proofs without another native
+attempt and does not activate the experimental lifecycle prototype.
+
 The user requested this specific pair of independent agents: Dr. House
 (`dr_house_client_review`) and Leslie Lamport (`leslie_lamport_review`). These
 are review lenses used by agents, not endorsements by the named people. The
@@ -135,10 +140,64 @@ The old `b04d2bc` bundle remains in Git history; the revised harness and protoco
 are checked against the new archive. No production source, dependency, model,
 question, corpus or answer criterion changed.
 
-The exact published tooling SHA and its fresh Linux CI result must be recorded
-in [PR #194](https://github.com/gustavomhss/HuGR-Lean/pull/194) before handoff. The previous CI run
-on `b04d2bc` is historical and does not qualify this correction. The production
-candidate and its CI155 qualification remain at the implementation SHA above.
+The published tooling SHA is `712bfc90e50aa4e5fac54e12f572898ce356feef`.
+[Its Linux CI, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47546692149)
+passed the 21 tests, structure, typecheck, build and bundle checks, but **failed
+the native observation step**. The earlier green run on `b04d2bc` is historical
+and does not qualify this correction. The production candidate and its CI155
+qualification remain at the implementation SHA above.
+
+## Native qualification: two distinct failures, both preserved
+
+The standalone CI fixture completed one local request, printed its expected
+CLI response and exited zero. Its collector received 438 spans, **none of them
+model spans**, so the smoke rejected the evidence before export/reconciliation.
+The [eight original artifact files](../../../fixtures/observed-output/utility-client/failed-ci-712bfc/SOURCES.md)
+are preserved byte-for-byte. Artifact ZIP SHA-256:
+`02aa965a804021de31c6abb2b2da88db80ccc73c338786db776fbaaff16b7363`.
+
+The pinned [CLI entry point](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/opencode/src/index.ts)
+forces process exit, while its
+[tracing exporter](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/core/src/observability/otlp.ts)
+batches asynchronously. Source inspection supports a lifecycle race; the capture
+alone does not identify where each missing span was lost. Increasing batch size
+or waiting after the owner has exited does not establish a completion barrier.
+
+Both reviewers recommended investigating only the official temporary
+`serve` + `run --attach` lifecycle. The isolated prototype was designed to keep
+the SDK owner alive until evidence completion or failure, with one monotonic
+deadline, bounded cleanup and all P2 checks retained. One local fixture attempt
+was made:
+
+| Attached-mode observation | Result |
+| --- | --- |
+| Owned backend | PID 16; used its announced `http://127.0.0.1:4096` URL |
+| Fixture completion requests | 1; no real provider or corpus request |
+| CLI result | Exit 0; stdout 0 B; stderr 0 B |
+| Session ID / export / observation barrier | None / not reached / not reached |
+| Backend cleanup | Requested SIGTERM; no timeout or forced kill |
+
+The [pinned attach path](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/opencode/src/cli/cmd/run.ts)
+returns from `finish()` without awaiting the SSE consumer. The observed empty
+CLI transcript is consistent with that race and cannot be filled from export.
+This attempt also retained zero AI spans, but it was aborted before the
+collection barrier; that fact does **not** prove a second exporter flush failure.
+
+The [HOLD archive](../../../fixtures/observed-output/utility-client/lifecycle-hold/SOURCES.md)
+preserves the exact proposed sources, twelve captured/source/validation files,
+26 passing offline tests and two detected mutations. Archive SHA-256:
+`0276fc2f96333c19c5b15f8464b61df0163b348c89da1feec0ee62bd44d7d390`.
+Those unit checks do not qualify the native method. Proposed protocol 3 exists
+only inside this archived experiment; the active runner/protocol/bundle remain
+unchanged from `712bfc`.
+
+**Both Dr. House and Leslie Lamport confirmed HOLD after independently reading
+these receipts.** Neither failure reopens P2 or invalidates PR192's qualified
+native preservation proof. No further attempt, timing adjustment, synthesized
+CLI event, alternate frontend, model substitution or pin change was used to
+produce a green result. A documentary branch based on `712bfc` preserves this
+record without triggering another smoke on `codex/lean-utility-access-review`;
+the workflow and its evidence gate are unchanged.
 
 ## Limits that remain
 
