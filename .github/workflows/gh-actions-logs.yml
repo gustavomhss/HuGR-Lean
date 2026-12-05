@@ -1,0 +1,62 @@
+name: GitHub Actions log acceptance
+on:
+  push:
+    branches: [codex/lean-ci-matrix-logs]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gh-actions-logs-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      GH_TOKEN: ${{ github.token }}
+      GH_PROMPT_DISABLED: '1'
+      GH_PAGER: cat
+      CAPTURE_DIR: ${{ runner.temp }}/gh-actions-private-captures
+      EVIDENCE_DIR: ${{ runner.temp }}/gh-actions-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Verify the exact checkout and provision native tools
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$RUNNER_TEMP/gh-pinned"
+          chmod 700 "$CAPTURE_DIR"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby zsh strace
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-pinned/archive.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-pinned/archive.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-pinned/archive.tar.gz" -C "$RUNNER_TEMP/gh-pinned"
+          echo "$RUNNER_TEMP/gh-pinned/gh_2.79.0_linux_amd64/bin" >> "$GITHUB_PATH"
+          printf '%s\n' "$CANDIDATE_SHA" > "$EVIDENCE_DIR/candidate-sha.txt"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Capture the pinned public native baselines and measure the feature
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gh-tokenizer" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
+          TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-public-captures.mjs
+      - name: Run the focused feature and preservation checks
+        run: |
+          node --import tsx --test --test-concurrency=2 tests/profile-gh-actions*.test.ts tests/*gh-actions*.test.ts tests/json-references.test.ts tests/global-shell.test.ts tests/cli-global.test.ts
+          npm run structure
+          npm run smoke
+      - name: Retain bounded views and measurement receipts only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-actions-acceptance-${{ github.sha }}
+          path: ${{ runner.temp }}/gh-actions-evidence
+          if-no-files-found: error

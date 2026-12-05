@@ -1,0 +1,96 @@
+/** Public corpus only. Complete native logs and RawStore records stay in CAPTURE_DIR,
+ * never in the artifact directory. Artifacts contain bounded views and receipts. */
+import assert from 'node:assert/strict';
+import { spawnSync, execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { performance } from 'node:perf_hooks';
+import { RawStore } from '../dist/raw/index.js';
+
+const capture = path.resolve(process.env.CAPTURE_DIR ?? '.gh-actions-captures');
+const evidence = path.resolve(process.env.EVIDENCE_DIR ?? '.gh-actions-evidence');
+assert.notEqual(capture, evidence);
+mkdirSync(capture, { recursive: true, mode: 0o700 });
+mkdirSync(evidence, { recursive: true });
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const json = (name, value) => writeFileSync(path.join(evidence, name), JSON.stringify(value, null, 2) + '\n');
+const native = args => spawnSync('gh', args, { encoding: null, maxBuffer: 64 * 1024 * 1024, timeout: 240_000 });
+const version = execFileSync('gh', ['--version'], { encoding: 'utf8' }).split('\n')[0];
+assert.match(version, /2\.79\.0/);
+let tokenize;
+if (process.env.TOKENIZER_ROOT) {
+  const require = createRequire(path.join(process.env.TOKENIZER_ROOT, 'package.json'));
+  tokenize = require('@dqbd/tiktoken').get_encoding('o200k_base');
+}
+const metric = text => ({ bytes: Buffer.byteLength(text), tokens: tokenize ? tokenize.encode(text, [], []).length : null });
+const profilePath = new URL('../dist/profiles/gh-actions.js', import.meta.url);
+const profile = existsSync(profilePath) ? await import(profilePath.href) : undefined;
+const samples = [
+  ['lean-large', 'gustavomhss/HuGR-Lean', '47533390872', '--log', 'b8d5e477b2cd42b5135556f1a6d52e2646f0aed47348cc0c052ac8bbd4b56803'],
+  ['cli-pass', 'cli/cli', '47521766050', '--log', 'ca23653c3f335a4c44c4ef7ab528771c3d418dbc72f9f8f32a0e8698c15e1063'],
+  ['cli-mixed', 'cli/cli', '47482515888', '--log', 'f977f0b7c154544179b8a9d702e59d6ede470995e1d5d8adfcabcd3b02e4fe6e'],
+  ['cli-failed-only', 'cli/cli', '47482515888', '--log-failed', '23010aa45f1f2fedcf35b710e83691cf5b077a37f22a2264016f3dc23568a3d6'],
+  ['jq-holdout', 'jqlang/jq', '47538711099', '--log', null],
+];
+const report = { candidateSha: process.env.CANDIDATE_SHA ?? execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+  nativeVersion: version, platform: process.platform, arch: process.arch, node: process.version,
+  tokenizer: tokenize ? '@dqbd/tiktoken@1.0.22 o200k_base' : null,
+  scope: 'native public captures, pure view and exact RawStore round trip; installed terminal measured separately',
+  featureAvailable: !!profile, samples: [] };
+try {
+  for (const [name, repository, runId, flag, expectedHash] of samples) {
+    const args = ['run', 'view', runId, '-R', repository, flag];
+    const started = performance.now(), result = native(args), fetchMs = performance.now() - started;
+    assert.equal(result.error, undefined, name + ': native spawn failed');
+    assert.equal(result.status, 0, name + ': ' + result.stderr.toString());
+    const bytes = result.stdout, text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+    assert.deepEqual(Buffer.from(text), bytes);
+    writeFileSync(path.join(capture, name + '.log'), bytes, { mode: 0o600 });
+    // Readability sessions receive the actual first 16 KiB and the same task prompt.
+    writeFileSync(path.join(evidence, name + '.native-first-screen.txt'), bytes.subarray(0, 16 * 1024));
+    const metadata = native(['api', `repos/${repository}/actions/runs/${runId}`]);
+    assert.equal(metadata.status, 0);
+    const run = JSON.parse(metadata.stdout);
+    const item = { name, repository, runId, flag, args, nativeExecutions: 1, nativeStatus: result.status,
+      runHeadSha: run.head_sha, runAttempt: run.run_attempt, workflowPath: run.path,
+      originalSha256: sha(bytes), expectedHash, pinnedHashMatches: expectedHash === null ? null : sha(bytes) === expectedHash,
+      original: metric(text), fetchMs, nativeStderrBytes: result.stderr.length };
+    if (profile) {
+      const times = [], beforeRss = process.memoryUsage().rss;
+      let view;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const start = performance.now();
+        view = profile.createGhActionsView(text, { logFailed: flag === '--log-failed', maxViewBytes: 12 * 1024 });
+        times.push(performance.now() - start);
+      }
+      assert.ok(view, name + ': complete public matrix was not recognized');
+      assert.ok(Buffer.byteLength(view.text) <= 16 * 1024);
+      const lines = text.match(/[^\n]*\n|[^\n]+$/gu) ?? [];
+      for (const excerpt of view.excerpts) {
+        const original = lines.slice(excerpt.lineStart - 1, excerpt.lineEnd).join('');
+        assert.equal(text.slice(...excerpt.span), original, name + ': excerpt range differs');
+      }
+      const directory = path.join(capture, 'raw-' + name);
+      const raw = new RawStore({ directory });
+      const saveStart = performance.now(), id = await raw.put(text), recalled = await raw.get(id);
+      const saveAndReadbackMs = performance.now() - saveStart;
+      assert.equal(recalled, text);
+      assert.deepEqual(Buffer.from(recalled), bytes);
+      assert.equal(statSync(directory).mode & 0o777, 0o700);
+      assert.equal(statSync(path.join(directory, id + '.json')).mode & 0o777, 0o600);
+      writeFileSync(path.join(evidence, name + '.lean-first-screen.txt'), view.text);
+      Object.assign(item, { view: metric(view.text), viewSha256: sha(view.text), recoveredSha256: sha(Buffer.from(recalled)),
+        byteExact: true, sourceRangesVerified: view.excerpts.length, viewLatencyMs: times,
+        saveAndReadbackMs, rssDeltaBytes: process.memoryUsage().rss - beforeRss,
+        peakRssKiB: process.resourceUsage().maxRSS, rawDirectoryMode: '0700', rawFileMode: '0600' });
+    }
+    report.samples.push(item);
+    json('public-measurements.json', report);
+    console.log(JSON.stringify(item));
+  }
+} finally {
+  tokenize?.free();
+  json('public-measurements.json', report);
+}
