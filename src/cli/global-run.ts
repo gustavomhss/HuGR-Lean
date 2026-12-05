@@ -3,11 +3,9 @@ import { existsSync, fstatSync, statSync } from "node:fs";
 import { isAbsolute } from "node:path";
 import { isatty } from "node:tty";
 import { tokenizeCommand } from "../core/command.js";
-import { filter } from "../core/engine.js";
 import { getProfiles } from "../core/profile-selection.js";
 import { matchBunSession } from "../profiles/bun-session.js";
 import { terminalCompilerReport } from "../profiles/tsc.js";
-import { matchTurboCommand, turboLineGate, turboMaxLineLength } from "../profiles/turbo.js";
 import { bunRunTerminalReport } from "./bun-run.js";
 import { eslintTerminalReport } from "./eslint-terminal.js";
 import { runForegroundTerminal } from "./foreground-terminal.js";
@@ -78,23 +76,14 @@ async function main(): Promise<void> {
   const argv = ["-p", "-c", script, program, real, ...args];
   // The foreground script owns the compiler or Bun report, even when its
   // children resolve our global shims. Other capture routes retain their checks.
-  if (active && !inPackageScript(process.env) && [0, 1, 2].every(isatty)) {
+  // Turbo writes directly to its terminal so SIGKILL cannot discard held output.
+  if (active && program !== "turbo" && !inPackageScript(process.env) && [0, 1, 2].every(isatty)) {
     const invoked = [program, ...args];
     const report = program === "npm" ? npmRunTerminalReport(args, real)
       : program === "pnpm" ? pnpmRunTerminalReport(args, real)
       : program === "yarn" ? yarnRunTerminalReport(args, real)
       : program === "vite" || program === "vitest" ? viteVitestReport(program, args, real)
       : program === "eslint" ? eslintTerminalReport(args, real)
-      : program === "turbo" && matchTurboCommand(invoked) ? {
-        knownLine: turboLineGate(),
-        maxLineLength: turboMaxLineLength,
-        completeLineIdleMs: 5000,
-        reduce(output: string) {
-          const result = filter({ source: "shell", command: invoked.join(" "), output,
-            termination: { kind: "exited", code: 0 }, completeness: "complete", presentation: "unknown" });
-          return "replacement" in result ? result.replacement : undefined;
-        },
-      }
       : !bun ? terminalCompilerReport(invoked)
       : args[0] === "run" && !process.env.HUGR_LEAN_BUN_ACTIVE ? bunRunTerminalReport(args) : undefined;
     if (report) {

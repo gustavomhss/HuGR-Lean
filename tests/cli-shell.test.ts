@@ -161,6 +161,88 @@ test("Turbo shell capture preserves its version banner and declines unusual stde
   assert.equal((await prompt.done).code, 0);
 });
 
+test("foreground Turbo keeps native output and PID, including when that PID receives SIGKILL", {
+  skip: !["darwin", "linux"].includes(process.platform) || !("execve" in process),
+  timeout: 45_000,
+}, async (t) => {
+  try { await access("/usr/bin/ruby"); }
+  catch { t.skip("The system Ruby PTY is unavailable"); return; }
+  const { cwd } = await sandbox(t);
+  const corpus = JSON.parse(await readFile(join(root, "fixtures/profiles/turbo/cases.json"), "utf8"));
+  const { output } = corpus.cases[0] as { output: string };
+  const preamble = output.split("\n").slice(0, 5).join("\n") + "\n";
+  const banner = "• turbo 2.9.6\n";
+  const executable = join(cwd, "turbo");
+  const config = join(cwd, "config");
+  const shim = join(config, "hugr-lean", "global", "bin", "turbo");
+  const args = ["run", "lint", "build", "--log-order=stream", "--log-prefix=task"];
+  const env = { HOME: cwd, XDG_CONFIG_HOME: config, SHELL: "/bin/bash", TERM: "xterm", LC_ALL: "C",
+    PATH: `${cwd}:${dirname(process.execPath)}:/usr/bin:/bin` };
+  await writeFile(executable, `#!/usr/bin/env node
+const { fstatSync, renameSync, writeFileSync, writeSync } = require("node:fs");
+const marker = process.env.FIXTURE_MARKER;
+writeSync(2, ${JSON.stringify(banner)});
+writeSync(1, marker ? ${JSON.stringify(preamble)} : ${JSON.stringify(output)});
+if (marker) {
+  const tty = [0, 1, 2].map(fd => fstatSync(fd).rdev);
+  writeFileSync(marker + ".tmp", JSON.stringify({ pid: process.pid, argv: process.argv.slice(2), tty }));
+  renameSync(marker + ".tmp", marker);
+  setTimeout(() => process.exit(99), 9_000);
+}
+`, { mode: 0o700 });
+  execFileSync(process.execPath, [join(build!, "cli/index.js"), "on"], { cwd, env });
+  const pty = String.raw`
+require "json"
+require "pty"
+marker, program, *args = ARGV
+reader, _, pid = PTY.spawn("/bin/sh", "-c", 'stty rows 37 cols 120 && exec "$@"', "sh", program, *args)
+output = "".b
+killed = false
+deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 10
+loop do
+  if !marker.empty? && !killed && File.exist?(marker)
+    Process.kill(:KILL, pid)
+    killed = true
+  end
+  raise "Turbo PTY timed out" if Process.clock_gettime(Process::CLOCK_MONOTONIC) >= deadline
+  next unless IO.select([reader], nil, nil, 0.02)
+  output << reader.readpartial(16_384)
+rescue EOFError, Errno::EIO
+  break
+end
+_, status = Process.waitpid2(pid)
+puts JSON.generate([status.exitstatus, status.termsig, pid, output.unpack1("H*")])
+`;
+  async function run(program: string, mode: "success" | "kill", markerName: string) {
+    const marker = mode === "kill" ? join(cwd, markerName) : "";
+    const result = execFileSync("/usr/bin/ruby", ["--disable=gems", "-e", pty, "--", marker, program, ...args], {
+      cwd, env: { ...env, FIXTURE_MARKER: marker || undefined }, encoding: "utf8", timeout: 12_000,
+    });
+    const [code, signal, pid, hex] = JSON.parse(result) as [number | null, number | null, number, string];
+    const producer = marker ? JSON.parse(await readFile(marker, "utf8")) as { pid: number; argv: string[]; tty: number[] } : undefined;
+    return { code, signal, pid, output: Buffer.from(hex, "hex"), producer };
+  }
+  const native = await run(executable, "kill", "native-emitted");
+  const active = await run(shim, "kill", "active-emitted");
+  assert.equal(native.output.toString(), (banner + preamble).replaceAll("\n", "\r\n"));
+  assert.ok(active.output.equals(native.output),
+    `Activated Turbo emitted ${active.output.length} bytes, native Turbo emitted ${native.output.length}`);
+  for (const result of [native, active]) {
+    assert.equal(result.code, null);
+    assert.equal(result.signal, 9);
+    assert.equal(result.producer?.pid, result.pid);
+    assert.deepEqual(result.producer?.argv, args);
+    assert.ok(result.producer?.tty[0]);
+    assert.deepEqual(result.producer.tty, Array(3).fill(result.producer.tty[0]));
+  }
+  for (const program of [executable, shim]) {
+    const result = await run(program, "success", "");
+    assert.equal(result.code, 0);
+    assert.equal(result.signal, null);
+    assert.equal(result.output.toString(), (banner + output).replaceAll("\n", "\r\n"));
+  }
+});
+
 test("the shell collector indexes grouped Turbo warnings with the original command and banner", posixOnly, async (t) => {
   const { cwd, start } = await sandbox(t);
   const banner = "• turbo 2.8.21\n";

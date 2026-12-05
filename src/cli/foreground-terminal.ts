@@ -9,10 +9,8 @@ import { outputTerminalProgram } from "./foreground-terminal-child.js";
 type Exit = { code: number | null; signal: NodeJS.Signals | null };
 export type TerminalReport = {
   knownLine(line: string): boolean;
-  maxLineLength?: number;
   reduce(output: string): string | undefined;
   holdCompleteLines?: boolean;
-  completeLineIdleMs?: number;
   holdPartialLine?(line: string): boolean;
   forwardLine?(line: string): boolean;
   forwardTail?(partial: string): boolean;
@@ -79,7 +77,7 @@ function relayOutput(report: TerminalReport) {
         const rows = (tail + decoder.decode(chunk, { stream: true })).split("\n");
         tail = rows.pop()!;
         const logical = (row: string) => row.replace(/\r$/u, "");
-        if (tail.length > (report.maxLineLength ?? 4096) || rows.some(row => !report.knownLine(logical(row)))) {
+        if (tail.length > 4096 || rows.some(row => !report.knownLine(logical(row)))) {
           await flush();
           return;
         }
@@ -107,7 +105,7 @@ function relayOutput(report: TerminalReport) {
         clearTimeout(timer);
         timer = undefined;
         const partial = tail.length > publishedTail && !report.holdPartialLine?.(tail);
-        const idleMs = editing || partial ? 500 : report.completeLineIdleMs ?? (report.holdCompleteLines ? undefined : 500);
+        const idleMs = editing || partial ? 500 : report.holdCompleteLines ? undefined : 500;
         if (idleMs !== undefined) {
           timer = setTimeout(flush, idleMs);
           timer.unref();

@@ -106,18 +106,19 @@ See the [pipe capture notes](../../fixtures/bun-session/SOURCES.md) for producer
 
 ### Turborepo task reports
 
-With global activation and `turbo` on PATH, run `turbo run lint build`,
-`turbo run lint` or `turbo run build` normally. The filter recognizes complete
-successful Turbo 2.9.6 reports with task prefixes. Streamed and grouped
-reports retain their order. Each consecutive block keeps its first task prefix
-and indents subsequent payloads. Warning paths, positions, messages, counts and
-task/cache totals remain intact.
+With global activation, Turbo runs directly on its inherited terminal with its
+original arguments and shell-visible process ID. Output goes straight to the
+terminal, so bytes already written remain visible even if Turbo receives
+SIGKILL.
 
-A normal foreground terminal uses the existing system Ruby PTY when available.
-The shell collector needs separate output pipes and the Turbo version banner on
-stderr. Failed runs, unknown layouts, redirected files, and unsupported options
-keep native output. A foreground report falls back to native output when a
-partial row stalls or complete rows stop arriving for five seconds.
+The Bash and sh collector recognizes complete successful reports for admitted
+commands such as `turbo run lint build`, `turbo run lint` and `turbo run build`.
+It requires separate output pipes and a recognized Turbo version banner on
+stderr. Streamed and grouped reports retain their order. Each consecutive
+block keeps its first task prefix and indents subsequent payloads. Warning
+paths, positions, messages, counts and task/cache totals remain intact. Failed
+runs, unknown layouts, redirected files, and unsupported options keep native
+output.
 
 ### Managed terminal session
 
