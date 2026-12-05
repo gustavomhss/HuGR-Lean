@@ -234,7 +234,7 @@ def main():
                    "capturedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                    "dockerExecutable": docker, "image": args.image, "imageId": image,
                    "containerIds": containers, "cases": records, "checks": checks,
-                   "harness": {"status": "pending", "reason": "This runner does not supply an authenticated native harness"},
+                   "harness": {"status": "pending", "reason": "This Docker-only collector does not run a model harness; see the separate native OpenCode proof"},
                    "sourceCommit": os.environ.get("CANDIDATE_SHA") or os.environ.get("GITHUB_SHA")}
         write_json(output / "receipt.json", receipt)
         cases = []

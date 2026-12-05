@@ -103,15 +103,29 @@ the field oracle, off controls, native failure streams, redirection and signals.
 The exact-head CI run and its artifacts are linked from PR #189 so the reviewed
 source is not changed merely to record the run that verified it.
 
-## Native harness acceptance remains pending
+## Native harness qualification
 
 The separate requirement to execute the same literal command through the
 built-in shell tool of a normally started, already accessible model harness
-is **not proven** by fixture replay or a terminal PTY. OpenCode was unavailable;
-the existing Codex CLI failed during its normal startup before a model call.
-The [availability report](evidence/rtk-coverage/HARNESS-AVAILABILITY.md) records
-the observed failure and exact follow-up protocol. The installed Docker receipt
-keeps `harness.status = "pending"` until that native execution is available.
+is **not proven** by fixture replay or a terminal PTY. `ci.yml` has a separate
+`native_harness_only` mode that runs the official pinned OpenCode 1.18.17 binary
+with its real public `opencode/big-pickle` model and built-in `bash` tool. The
+same single production activation serves an ordinary terminal and the harness;
+there is no command prefix, shell setting in the harness, or Lean adapter.
+
+The proof records original Docker writes, the native tool result and exported
+session, all seven fields, before/after byte counts, exact argv, execution count,
+and initial/final off controls. A subsequent real model response must reproduce
+the random container IDs that it received only through that native tool result.
+Provider failure or missing compaction fails this acceptance job. The ordinary
+full CI matrix must separately pass at the same exact head SHA; PR #189 links
+both runs and their artifacts without modifying verified source to add receipts.
+
+The [qualification and availability report](evidence/rtk-coverage/HARNESS-AVAILABILITY.md)
+records the harness pin, environment history, reproduction protocol and scope.
+OpenCode v2.4.5's merged-descriptor process daemon remains outside this qualified
+route. The Docker-only collector's pending harness field remains scoped to that
+collector, rather than replacing the separate native-harness receipt.
 
 ## Donor record and later candidates
 
