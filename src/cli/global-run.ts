@@ -7,6 +7,7 @@ import { getProfiles } from "../core/profile-selection.js";
 import { matchBunSession } from "../profiles/bun-session.js";
 import { terminalCompilerReport } from "../profiles/tsc.js";
 import { bunRunTerminalReport } from "./bun-run.js";
+import { curlJsonTerminalReport } from "./curl-json.js";
 import { dockerPsTerminalReport } from "./docker-ps.js";
 import { literalDockerContext } from "./docker-context.js";
 import { eslintTerminalReport } from "./eslint-terminal.js";
@@ -92,6 +93,7 @@ async function main(): Promise<void> {
       : program === "yarn" ? yarnRunTerminalReport(args, real)
       : program === "vite" || program === "vitest" ? viteVitestReport(program, args, real)
       : program === "eslint" ? eslintTerminalReport(args, real)
+      : program === "curl" ? curlJsonTerminalReport(args)
       : program === "docker" ? literalDockerContext(dockerContext, invoked) ? dockerPsTerminalReport(invoked) : undefined
       : !bun ? terminalCompilerReport(invoked)
       : args[0] === "run" && !process.env.HUGR_LEAN_BUN_ACTIVE ? bunRunTerminalReport(args) : undefined;
