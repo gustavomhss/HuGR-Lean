@@ -40,10 +40,27 @@ function blocks(rows: readonly Line[], pattern: RegExp, allowed: readonly string
   return result;
 }
 
-function eventContainer(text: string, pod: ParsedPod): string | null {
-  const matches = [...text.matchAll(/\bspec\.(containers|initContainers)\{([a-z0-9.-]+)\}/gu)];
-  if (matches.length !== 1) return null;
-  const match = matches[0]!, kind = match[1] === "containers" ? "Containers" : "Init Containers";
+function eventMessage(row: string, header: string): string | undefined {
+  // The flushed native table fixes column offsets for every row. Splitting on
+  // spaces would misread a field path embedded in a reporter containing spaces.
+  const starts = ["Type", "Reason", "Age", "From", "Message"].map(name => header.indexOf(name));
+  if (starts[0] !== 2 || row.slice(0, 2) !== "  " || row.length <= starts[4]!) return;
+  const cells: string[] = [];
+  for (let column = 0; column < 4; column++) {
+    const padded = row.slice(starts[column]!, starts[column + 1]!), value = padded.trimEnd();
+    if (padded.length - value.length < 2 || value.startsWith(" ")) return;
+    cells.push(value);
+  }
+  if (!/^(?:Normal|Warning)$/u.test(cells[0]!) || !/^\S*$/u.test(cells[1]!) || !cells[2]) return;
+  const message = row.slice(starts[4]!);
+  return message.startsWith(" ") ? undefined : message;
+}
+
+function eventContainer(message: string, pod: ParsedPod): string | null {
+  // v0.37.0 DescribeEvents renders a nonempty FieldPath as a message prefix.
+  const match = /^spec\.(containers|initContainers)\{([a-z0-9.-]+)\}: /u.exec(message);
+  if (!match) return null;
+  const kind = match[1] === "containers" ? "Containers" : "Init Containers";
   return pod.containers.some(item => item.name === match[2] && item.kind === kind) ? match[2]! : null;
 }
 
@@ -138,8 +155,9 @@ function parsePod(source: string, rows: readonly Line[], start: number, end: num
         pod.events = "present";
         evidence("Events/header", a, a + 3);
         for (let i = a + 3; i < b; i++) {
-          if (!/^  (?:Normal|Warning) +\S+ +\S.*? {2,}\S.*? {2,}.+$/u.test(rows[i]!.text)) return;
-          evidence("Events/row", i, i + 1, eventContainer(rows[i]!.text, pod));
+          const message = eventMessage(rows[i]!.text, rows[a + 1]!.text);
+          if (!message) return;
+          evidence("Events/row", i, i + 1, eventContainer(message, pod));
         }
         continue;
       }
@@ -152,7 +170,7 @@ function parsePod(source: string, rows: readonly Line[], start: number, end: num
 /** A deliberately narrow grammar; unsupported or ambiguous input stays native. */
 export function parseKubectlPods(source: string): ParsedPod[] | undefined {
   if (!source.endsWith("\n") || Buffer.byteLength(source, "utf8") > 1024 * 1024 ||
-      /[\x00-\x09\x0b\x0c\x0e-\x1f\x7f-\x9f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufffd\ufeff]|\r(?!\n)/u.test(source)) return;
+      /[\x00-\x09\x0b\x0c\x0e-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufffd\ufeff]|\r(?!\n)/u.test(source)) return;
   for (const char of source) if (char.length === 1 && /[\ud800-\udfff]/u.test(char)) return;
   const rows = lines(source), starts: number[] = [];
   for (let i = 0; i < rows.length; i++) {

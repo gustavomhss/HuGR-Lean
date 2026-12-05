@@ -2,6 +2,12 @@ name: kubectl pods prototype
 on:
   push:
     branches: [codex/lean-kubectl-pods]
+    paths:
+      - '.github/workflows/kubectl-pods-prototype.yml'
+      - 'src/profiles/kubectl-pods*.ts'
+      - 'tests/kubectl-pods*.test.ts'
+      - 'scripts/kubectl-pods-*'
+      - 'package-lock.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,8 +25,12 @@ jobs:
         include:
           - client: v1.32.2
             sha256: 4f6a959dcc5b702135f8354cc7109b542a2933c46b808b248a214c1f69f817ea
+            kind: v0.30.0
+            kind_sha256: 517ab7fc89ddeed5fa65abf71530d90648d9638ef0c4cde22c2c11f8097b8889
           - client: v1.37.0
             sha256: 6129359f4e1f3848a5572ccb0b26cf28b8ca08cef38c95a765b2f64a2c961a2f
+            kind: v0.33.0
+            kind_sha256: aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
     defaults:
       run:
         shell: bash
@@ -62,12 +72,13 @@ jobs:
         env:
           CLIENT: ${{ matrix.client }}
           CLIENT_SHA256: ${{ matrix.sha256 }}
-          KIND_SHA256: 517ab7fc89ddeed5fa65abf71530d90648d9638ef0c4cde22c2c11f8097b8889
+          KIND_VERSION: ${{ matrix.kind }}
+          KIND_SHA256: ${{ matrix.kind_sha256 }}
         run: |
           curl --fail --location --retry 2 --max-time 180 \
             "https://dl.k8s.io/release/$CLIENT/bin/linux/amd64/kubectl" -o "$TOOL_ROOT/kubectl"
           curl --fail --location --retry 2 --max-time 180 \
-            https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64 -o "$TOOL_ROOT/kind"
+            "https://github.com/kubernetes-sigs/kind/releases/download/$KIND_VERSION/kind-linux-amd64" -o "$TOOL_ROOT/kind"
           printf '%s  %s\n' "$CLIENT_SHA256" "$TOOL_ROOT/kubectl" "$KIND_SHA256" "$TOOL_ROOT/kind" | sha256sum --check
           chmod 755 "$TOOL_ROOT/kubectl" "$TOOL_ROOT/kind"
           sha256sum "$TOOL_ROOT/kubectl" "$TOOL_ROOT/kind" > "$TOOL_ROOT/binary-hashes.txt"
@@ -97,7 +108,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: kubectl-pods-${{ matrix.client }}-${{ github.sha }}-${{ github.run_id }}
-          retention-days: 14
+          retention-days: 90
           if-no-files-found: error
           path: |
             ${{ env.PROOF_ROOT }}

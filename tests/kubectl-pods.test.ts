@@ -59,11 +59,12 @@ ${options.events === null ? "" : options.events ?? "Events:         <none>\n"}`;
 }
 
 function capture(...pods: string[]): string { return pods.join("\n\n"); }
-const warning = (message: string) => `Events:
-  Type     Reason     Age                From     Message
-  ----     ------     ----               ----     -------
-  Warning  Unhealthy  14s (x3 over 18s)  kubelet  ${message}
-`;
+const eventTable = (entries: string[][]) => {
+  const rows = [["Type", "Reason", "Age", "From", "Message"], ["----", "------", "----", "----", "-------"], ...entries];
+  const widths = [0, 1, 2, 3].map(column => Math.max(...rows.map(row => row[column]!.length)) + 2);
+  return "Events:\n" + rows.map(row => "  " + row.map((cell, column) => column < 4 ? cell.padEnd(widths[column]!) : cell).join("") + "\n").join("");
+};
+const warning = (message: string, reporter = "kubelet") => eventTable([["Warning", "Unhealthy", "14s (x3 over 18s)", reporter, message]]);
 
 test("compares replicas with literal source ownership and current readiness", () => {
   const raw = capture(pod("checkout-good"), pod("checkout-pull", { ready: false,
@@ -82,7 +83,7 @@ test("compares replicas with literal source ownership and current readiness", ()
   }
   assert.match(view.text, /checkout-probe: Ready=False/u);
   assert.match(view.text, /Reason:       ImagePullBackOff/u);
-  assert.match(view.text, /14s \(x3 over 18s\)  kubelet/u);
+  assert.match(view.text, /14s \(x3 over 18s\) +kubelet/u);
 });
 
 test("shares only exact complete fields inside the same compatible ReplicaSet", () => {
@@ -123,7 +124,8 @@ test("keeps multiline values and UTF-16 ranges without rewriting", () => {
 });
 
 test("retains last termination and repeated but distinct warnings", () => {
-  const events = warning("Readiness probe failed") + "  Warning  Unhealthy  5s (x2 over 9s)    kubelet  Readiness probe failed again\n";
+  const events = eventTable([["Warning", "Unhealthy", "14s (x3 over 18s)", "kubelet", "Readiness probe failed"],
+    ["Warning", "Unhealthy", "5s (x2 over 9s)", "kubelet", "Readiness probe failed again"]]);
   const one = pod("a", { events }).replace("    Ready:          True", "    Last State:     Terminated\n      Reason:       OOMKilled\n      Exit Code:    137\n    Ready:          True");
   const view = prototypeKubectlPods(capture(one, pod("b")))!;
   assert.ok(view);
@@ -154,4 +156,53 @@ test("does not group labels, controllers, namespaces or container identities by 
 test("missing readiness remains unknown instead of inferring it from Running", () => {
   const raw = capture(pod("a"), pod("b").replace("  Ready             True\n", ""));
   assert.equal(parseKubectlPods(raw)![1]!.ready, "Unknown");
+  const noConditions = pod("b").replace(/Conditions:\n(?:  .*\n)+/u, "");
+  assert.equal(parseKubectlPods(capture(pod("a"), noConditions))![1]!.ready, "Unknown");
+  const conflicting = pod("b", { ready: false }).replace("  Ready             False", "  Ready             True");
+  const parsed = parseKubectlPods(capture(pod("a"), conflicting))![1]!;
+  assert.equal(parsed.ready, "True");
+  assert.equal(parsed.containers[0]!.ready, "False");
+});
+
+test("attributes an event only from its literal message prefix", () => {
+  const messages = [
+    ["spec.containers{app}: Readiness probe failed", "app"],
+    ["Readiness failed; referenced spec.containers{app}: old message", null],
+    ['Quoted "spec.containers{app}: not an object field"', null],
+    ["spec.containers{missing}: Readiness probe failed", null],
+    ["spec.initContainers{app}: Readiness probe failed", null],
+    ["spec.containers{app} without native colon prefix", null],
+  ] as const;
+  for (const [message, expected] of messages) {
+    const view = prototypeKubectlPods(capture(pod("a", { events: warning(message) }), pod("b")))!;
+    assert.ok(view, message);
+    assert.equal(view.evidence.find(item => item.field === "Events/row")!.container, expected, message);
+  }
+  const reporter = warning("No explicit container evidence", "kubelet  spec.containers{app}:");
+  const view = prototypeKubectlPods(capture(pod("a", { events: reporter }), pod("b")))!;
+  assert.equal(view.evidence.find(item => item.field === "Events/row")!.container, null);
+});
+
+test("CRLF captures retain exact byte-representable source slices", () => {
+  const source = capture(pod("a"), pod("b", { events: warning("spec.containers{app}: Readiness probe failed") })).replaceAll("\n", "\r\n");
+  const view = prototypeKubectlPods(source)!;
+  assert.ok(view);
+  for (const evidence of view.evidence) {
+    assert.equal(evidence.text, source.slice(...evidence.span));
+    assert.ok(evidence.text.endsWith("\r\n"));
+    assert.equal(source.slice(0, evidence.span[0]).split("\n").length, evidence.line);
+  }
+});
+
+test("declines forged annotation, event and container boundaries", () => {
+  const base = capture(pod("a", { events: warning("Readiness probe failed") }), pod("b"));
+  for (const forged of [
+    base.replace("Annotations:      <none>", "Annotations:      test: harmless\n                  Containers:\n                    injected:"),
+    base.replace("Readiness probe failed\n", "Readiness probe failed\n  app:\n    Ready:          True\n"),
+    base.replace("Readiness probe failed\n", "Readiness probe failed\n\nName:             fabricated\nNamespace:        checkout\n"),
+    base.replace("      3600", "      3600\n\nName:             fabricated\nNamespace:        checkout"),
+    base.replace("  app:", "  :"),
+    base.replace("  app:", "  app:\n  app:"),
+    base.replace("Readiness probe failed", "Readiness\u2028probe failed"),
+  ]) assert.equal(prototypeKubectlPods(forged), undefined);
 });

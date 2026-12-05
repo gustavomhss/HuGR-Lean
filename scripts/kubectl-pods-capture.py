@@ -4,6 +4,8 @@
 Adapted from docs/benchmark/kubectl-pod-describe.md at e698e19ae313e6985b38edaffd449488a51569cc
 (HuGR-Lean, MIT). Adds held-out workload, init containers, retained warning control,
 separate stdout/stderr/exit receipts, material-state checks and exact artifact hashes.
+The 1.37.0 image requires kind 0.33.0's kubeadm v1beta4 support; the 1.32.2
+recipe retains kind 0.30.0. See the pinned official kind release in provenance.
 No cluster credentials are placed in the artifact directory. No Lean activation.
 """
 import argparse
@@ -24,6 +26,7 @@ NODE_IMAGES = {
     "v1.32.2": "kindest/node:v1.32.2@sha256:f226345927d7e348497136874b6d207e0b32cc52154ad8323129352923a3142f",
     "v1.37.0": "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5",
 }
+KIND_VERSIONS = {"v1.32.2": "v0.30.0", "v1.37.0": "v0.33.0"}
 
 
 def digest(data):
@@ -205,13 +208,15 @@ class Capture:
         if version not in NODE_IMAGES:
             raise ValueError("Unsupported capture client: " + version)
         kind = self.run([self.args.kind, "version"], capture="kind-version.txt").stdout.decode().strip()
-        if "v0.30.0" not in kind:
-            raise ValueError("Expected kind v0.30.0, got " + kind)
+        expected_kind = KIND_VERSIONS[version]
+        if kind.split()[:2] != ["kind", expected_kind]:
+            raise ValueError(f"Expected kind {expected_kind} for {version}, got {kind}")
         self.run(["docker", "version"], capture="docker-version.txt")
         write_json(self.out / "provenance.json", {"schema": 1, "scope": "native-prototype-captures",
             "candidateSha": os.environ.get("CANDIDATE_SHA"), "runId": os.environ.get("GITHUB_RUN_ID"),
             "runAttempt": os.environ.get("GITHUB_RUN_ATTEMPT"), "platform": platform.platform(),
             "python": platform.python_version(), "kubectl": version_info, "kind": kind,
+            "kindRelease": "https://github.com/kubernetes-sigs/kind/releases/tag/" + expected_kind,
             "nodeImage": NODE_IMAGES[version], "appImage": APP_IMAGE,
             "recipe": "gustavomhss/HuGR-Lean@e698e19ae313e6985b38edaffd449488a51569cc:docs/benchmark/kubectl-pod-describe.md",
             "license": "MIT", "modifications": __doc__})

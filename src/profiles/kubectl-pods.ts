@@ -25,6 +25,9 @@ function replicaGroups(pods: ParsedPod[]): ParsedPod[][] {
  * Pure research view. Callers must retain the original and add their actual recall
  * hint before measuring. It is intentionally absent from the shipped dispatcher.
  * Equal fields are factored only within a compatible, observed ReplicaSet group.
+ * The caller supplies a known-complete successful capture. This API has no argv,
+ * exit status, stderr, client version or stream-completeness metadata and MUST NOT
+ * be used as process admission. Those checks remain unimplemented behind K3.
  */
 export function prototypeKubectlPods(source: string): KubectlPodsPrototype | undefined {
   const parsed = parseKubectlPods(source);
