@@ -7,6 +7,7 @@ substitute. Real OpenCode/model calls are recorded; no model response is mocked.
 """
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -16,7 +17,20 @@ import selectors
 import signal
 import statistics
 import subprocess
+import sys
 import time
+
+
+if not __debug__:
+    raise RuntimeError("K3 runner requires assertions; Python optimization is unsupported.")
+
+sys.dont_write_bytecode = True
+
+
+_spec = importlib.util.spec_from_file_location("kubectl_k3_evidence", Path(__file__).with_name("kubectl-pods-k3-evidence.py"))
+_evidence = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_evidence)
+source_oracle = _evidence.source_oracle
 
 
 QUESTION = (
@@ -52,53 +66,14 @@ def save(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
 
 
-def source_oracle(raw, truth):
-    """This oracle is restricted to the controlled native benchmark workload."""
-    blocks = re.split(r"(?m)(?=^Name:\s+)", raw)
-    owned, unavailable = {}, []
-    for block in blocks:
-        match = re.match(r"Name:\s+(\S+)\n", block)
-        if not match:
-            continue
-        pod = match[1]
-        lines = [line.strip() for line in block.splitlines() if line.strip()]
-        owned[pod] = {"lines": lines, "containers": {}}
-        if not re.search(r"(?m)^Events:", block):
-            unavailable.append(pod)
-        section = None
-        container = None
-        for line in block.splitlines():
-            if line and not line.startswith(" "):
-                section = line if line in ("Containers:", "Init Containers:") else None
-                container = None
-            elif section:
-                name = re.fullmatch(r"  ([a-z0-9][a-z0-9.-]*):", line)
-                if name:
-                    container = name[1]
-                    owned[pod]["containers"][container] = []
-                elif container:
-                    owned[pod]["containers"][container].append(line.strip())
-    expected = {}
-    for pod in truth["items"]:
-        name, status = pod["metadata"]["name"], pod["status"]
-        if name not in owned:
-            raise ValueError("truth pod is missing from native describe: " + name)
-        ready = next((c["status"] for c in status.get("conditions", []) if c["type"] == "Ready"), None)
-        if ready == "False":
-            containers = [c["name"] for c in status.get("containerStatuses", []) if c.get("ready") is False]
-            expected[name] = containers
-            for container in containers:
-                lines = owned[name]["containers"].get(container, [])
-                if not any(re.fullmatch(r"Ready:\s+False", line) for line in lines):
-                    raise ValueError("truth/native readiness disagreement: " + name + "/" + container)
-    return {"expected": expected, "owned": owned, "unavailable": sorted(unavailable)}
-
-
 def judge(answer, oracle, warnings=False):
     try:
         obj = json.loads(answer.strip())
+        assert isinstance(obj, dict)
         assert set(obj) == {"unready", "events_unavailable", "cannot_determine_current_readiness"}
         assert isinstance(obj["cannot_determine_current_readiness"], bool)
+        assert isinstance(obj["unready"], list) and isinstance(obj["events_unavailable"], list)
+        assert all(isinstance(name, str) for name in obj["events_unavailable"])
         if warnings:
             assert obj["cannot_determine_current_readiness"] is True
             assert obj["unready"] == [] and obj["events_unavailable"] == []
@@ -107,12 +82,15 @@ def judge(answer, oracle, warnings=False):
         assert sorted(obj["events_unavailable"]) == oracle["unavailable"]
         rows = obj["unready"]
         assert len(rows) == len(oracle["expected"])
+        assert all(isinstance(row, dict) and isinstance(row.get("pod"), str) for row in rows)
         assert sorted(row["pod"] for row in rows) == sorted(oracle["expected"])
         for row in rows:
             pod = row["pod"]
             assert set(row) == {"pod", "containers", "evidence"}
+            assert isinstance(row["containers"], list)
+            assert all(isinstance(c, dict) and isinstance(c.get("name"), str) for c in row["containers"])
             assert sorted(c["name"] for c in row["containers"]) == sorted(oracle["expected"][pod])
-            assert isinstance(row["evidence"], list)
+            assert isinstance(row["evidence"], list) and row["evidence"]
             for line in row["evidence"]:
                 assert isinstance(line, str) and line.strip() in oracle["owned"][pod]["lines"]
             for container in row["containers"]:
@@ -225,20 +203,9 @@ def session(args, area, rendered, oracle, warnings):
     (area / "export.stderr").write_bytes(exported.stderr)
     try:
         data = json.loads(exported.stdout)
-        messages = data["messages"]
-        assistants = [m for m in messages if m["info"]["role"] == "assistant"]
-        users = [m for m in messages if m["info"]["role"] == "user"]
-        assert len(users) == 1 and assistants and exported.returncode == 0
-        provider, model = args.model.split("/", 1)
-        assert all(m["info"]["providerID"] == provider and m["info"]["modelID"] == model for m in assistants)
-        tokens = [m["info"]["tokens"] for m in assistants]
-        assert sum(t.get("input", 0) + t.get("output", 0) for t in tokens) > 0
-        assert assistants[-1]["info"].get("finish") == "stop"
-        result.update({"providerTokens": tokens, "freshSessionVerified": True,
-                       "fullWorkflowTokens": {field: sum(t.get(field, 0) for t in tokens)
-                                              for field in ("input", "output", "reasoning")},
-                       "fullWorkflowCacheTokens": {field: sum(t.get("cache", {}).get(field, 0) for t in tokens)
-                                                   for field in ("read", "write")}})
+        assert exported.returncode == 0
+        result.update(_evidence.verify_export(data, ids[0], prompt, text, args.model, events))
+        result["sessionExportSha256"] = digest(exported.stdout)
         if correct and not calls and first_correct is not None:
             result.update({"correct": True, "status": "correct", "timeToCorrectMs": first_correct})
     except (ValueError, TypeError, KeyError, AssertionError):
@@ -252,12 +219,15 @@ def main():
     for name in ("captures", "views", "output", "tokenizer-deps", "leanctx-blocker"):
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--opencode-bin", required=True, type=Path)
+    parser.add_argument("--candidate-sha", required=True, help="Exact candidate SHA bound by the view metrics.")
     parser.add_argument("--model", default=MODEL, choices=[MODEL])
     parser.add_argument("--variant", default="pods-default", choices=["pods-default", "pods-events"])
     parser.add_argument("--seed", type=int, default=69819)
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--limit", type=int, help="Smoke only; omitted trials keep K3 incomplete.")
     args = parser.parse_args()
+    if not re.fullmatch(r"[0-9a-f]{40}", args.candidate_sha):
+        parser.error("--candidate-sha must be 40 lowercase hexadecimal characters")
     args.output = args.output.resolve()
     assert not args.output.exists() or not any(args.output.iterdir()), "Use a fresh output directory."
     args.output.mkdir(parents=True, exist_ok=True)
@@ -269,6 +239,10 @@ def main():
     for raw_path in sorted(args.captures.rglob(args.variant + ".txt")):
         relative = raw_path.relative_to(args.captures)
         key = str(relative.parent)
+        verification = subprocess.run(["node", "--import", "tsx", str(Path(__file__).with_name("kubectl-pods-k3-input.mjs")),
+            str(args.captures.resolve()), str(args.views.resolve()), str(relative), args.candidate_sha],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=30)
+        input_verification = _evidence.verify_input_receipt(json.loads(verification.stdout), args.prepare_only)
         view_path = args.views / relative.with_suffix(".lean.txt")
         raw, view = raw_path.read_bytes().decode("utf-8"), view_path.read_bytes().decode("utf-8")
         warnings = raw_path.with_name("warnings.txt").read_bytes().decode("utf-8")
@@ -276,7 +250,7 @@ def main():
         texts = {"native": raw, "candidate": view, "warnings": warnings}
         counts = count_tokens(args.tokenizer_deps, list(texts.values()))
         tokens = dict(zip(texts, counts))
-        cases[key] = {"texts": texts, "oracle": oracle, "tokens": tokens,
+        cases[key] = {"texts": texts, "oracle": oracle, "tokens": tokens, "inputVerification": input_verification,
                       "sha256": {renderer: digest(text.encode()) for renderer, text in texts.items()},
                       "tokenGate": tokens["candidate"] <= tokens["native"] * .6,
                       "reductionTokens": 1 - tokens["candidate"] / tokens["native"]}
@@ -286,6 +260,7 @@ def main():
     assert cases, "No native captures for the selected variant."
     random.Random(args.seed).shuffle(schedule)
     save(args.output / "plan.json", {"question": QUESTION, "questionSha256": digest(QUESTION.encode()),
+         "candidateSha": args.candidate_sha,
          "seed": args.seed, "model": args.model, "settings": SETTINGS, "tokenizer": TOKENIZER,
          "trials": schedule, "cases": {k: {n: v for n, v in case.items() if n != "texts"} for k, case in cases.items()},
          "status": "BLOCKED", "reason": "Required LeanCTX command path is policy-blocked; no substitute accepted."})
@@ -318,6 +293,7 @@ def main():
                 "correct": sum(r["correct"] for r in rows),
                 "medianTimeToCorrectMs": statistics.median(r["timeToCorrectMs"] for r in rows) if rows else None}
     save(args.output / "results.json", {"K3": "BLOCKED", "activationAllowed": False,
+         "candidateSha": args.candidate_sha,
          "reason": "LeanCTX command-path comparison unavailable; prototype/native baselines only.",
          "hostVersion": version, "hostSha256": digest(args.opencode_bin.read_bytes()), "model": args.model,
          "settings": SETTINGS, "tokenizer": TOKENIZER, "variant": args.variant,
