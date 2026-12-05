@@ -9,9 +9,12 @@ assert.ok(archive, "Pass the log from Hexclave run 47321529831");
 const jobRow = /^lint_and_build \(24\)\t[^\t]+\t\uFEFF?\d{4}-\d{2}-\d{2}T[\d:.]+Z /u;
 const rows = readFileSync(archive, "utf8").split("\n").filter(line => jobRow.test(line))
   .map(line => line.replace(jobRow, ""));
-const from = rows.indexOf("   • Running build in 39 packages") - 2;
+const scope = rows.indexOf("   • Running build in 39 packages");
+const telemetry = rows.lastIndexOf("Attention:", scope);
+const from = telemetry - 1;
 const totals = rows.indexOf(" Tasks:    32 successful, 32 total", from);
-assert.ok(from >= 0 && totals > from && rows[totals + 3] === "");
+assert.ok(from >= 0 && scope > from && totals > scope && rows[totals + 3] === "");
+assert.ok(rows.slice(from, scope).some(line => line.startsWith(" WARNING ") && line.includes("/pnpm-lock.yaml.")));
 const original = rows.slice(from, totals + 4).map(line => line
   .replace(/^##\[group\](?=\S+:(?:build|codegen)$)/u, "::group::")
   .replace(/^##\[endgroup\]$/u, "::endgroup::"));
@@ -41,6 +44,11 @@ let removed = 0;
 const groups = new Map();
 let task;
 let warningsInBody = 0;
+let tsdownStart = false;
+let tsdownBuild = false;
+let pendingInventoryRows = 0;
+let pendingOmissions = 0;
+let unconfirmedOmissions = 0;
 for (let i = indexStart; i < original.length; i++) {
   const line = original[i];
   const plain = display(line);
@@ -49,9 +57,32 @@ for (let i = indexStart; i < original.length; i++) {
     assert.ok(!groups.has(task));
     groups.set(task, new Map());
   }
-  if (line === "::endgroup::") task = undefined;
+  if (line === "::endgroup::") {
+    assert.equal(unconfirmedOmissions, 0, "Omissions must belong to a completed tsdown build");
+    task = undefined;
+    tsdownStart = tsdownBuild = false;
+  }
+  if (plain.startsWith("ℹ tsdown v")) {
+    assert.equal(unconfirmedOmissions, 0, "A new reporter cannot close a previous build");
+    tsdownStart = true;
+    tsdownBuild = false;
+  }
+  if (tsdownStart && plain === "ℹ Build start") tsdownBuild = true;
+  if (tsdownBuild && /^✔ Build complete in \d+ms$/u.test(plain)) {
+    unconfirmedOmissions = 0;
+    tsdownBuild = tsdownStart = false;
+  }
   const artifact = plain.startsWith("ℹ ") && / (?:dist|build)\/\S+\s+\d/u.test(plain) &&
     / (?:B|kB|MB|GB)\s*$/u.test(plain);
+  if (artifact) {
+    pendingInventoryRows++;
+  } else {
+    if (pendingOmissions > 0) {
+      const count = / (\d+) files?, total: /u.exec(plain)?.[1];
+      assert.equal(Number(count), pendingInventoryRows, "Omitted rows must have the original inventory total");
+    }
+    pendingInventoryRows = pendingOmissions = 0;
+  }
   if (task && !artifact && warnings.test(plain)) warningsInBody++;
   if (task && !groups.get(task).has(plain)) groups.get(task).set(plain, i + 1);
   if (line === retained[cursor]) {
@@ -59,7 +90,9 @@ for (let i = indexStart; i < original.length; i++) {
     continue;
   }
   // Independently verify omissions as successful build inventory, never diagnostic lines.
-  assert.ok(task && artifact, `Unexpected omission at line ${i + 1}`);
+  assert.ok(task && tsdownBuild && artifact, `Unexpected omission at line ${i + 1}`);
+  pendingOmissions++;
+  unconfirmedOmissions++;
   removed++;
 }
 assert.equal(cursor, retained.length, "Unexpected additions or a change in task order");
@@ -81,7 +114,10 @@ for (let i = indexStart + 1; i < indexEnd - 1; i++) {
 }
 const locations = [...firstByPackage.values()];
 assert.ok(locations.length > 0);
-const median = values => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
+const median = values => {
+  values.sort((a, b) => a - b);
+  return (values[Math.floor((values.length - 1) / 2)] + values[Math.floor(values.length / 2)]) / 2;
+};
 const beforeBytes = Buffer.byteLength(before);
 const afterBytes = Buffer.byteLength(after);
 assert.ok(beforeBytes >= 1_000_000 && beforeBytes - afterBytes >= beforeBytes * 0.10);

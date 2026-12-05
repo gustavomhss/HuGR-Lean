@@ -3,6 +3,7 @@ import { iterateLines } from "../core/lines.js";
 import { normalize } from "../core/normalize.js";
 import { renderPieces } from "../core/structured-render.js";
 import type { Line, Observation, Piece, Profile, Reduction, Span } from "../core/types.js";
+import { knownTurboPreambleLine, readTurboPreamble } from "./turbo-preamble.js";
 import { readableTurboWarnings, removableTurboStyles, turboArtifactRows, turboWarnings, warningPreview, type TaskPayload } from "./turbo-warnings.js";
 
 export const turboBanners = ["• turbo 2.9.6", "• turbo 2.8.21"];
@@ -50,6 +51,7 @@ export function matchTurboCommand(argv: readonly string[]): boolean {
 
 export function turboLineGate(): (line: string) => boolean {
   let grouped = false;
+  let beforeScope = true;
   return line => {
     if (line.length > turboMaxLineLength) return false;
     if (cacheProgress.test(line)) return !grouped;
@@ -60,7 +62,8 @@ export function turboLineGate(): (line: string) => boolean {
       return !text.startsWith("::") || text === groupEnd;
     }
     if (groupStart.test(line)) { grouped = true; return true; }
-    return text === "" || turboBanners.includes(text) || scope.test(text) ||
+    if (scope.test(text)) { beforeScope = false; return true; }
+    return text === "" || turboBanners.includes(text) || (beforeScope && knownTurboPreambleLine(text)) ||
       /^   • Running /u.test(text) || /^   • Remote caching (?:disabled|enabled)$/u.test(text) ||
       taskLine.test(line) || taskTotals.test(text) || cacheTotals.test(text) || duration.test(text);
   };
@@ -131,7 +134,9 @@ function reduce(output: string, observation: Observation, withWarnings: boolean)
   const tasks = commandArgs(argv).filter(arg => !arg.startsWith("--"));
   const banner = rows[0]?.text;
   const terminalBanner = turboBanners.some(value => banner === value || banner === `\x1b[2m${value}\x1b[0m`);
-  let i = terminalBanner ? 1 : 0;
+  const reportStart = readTurboPreamble(rows, terminalBanner ? 1 : 0);
+  if (reportStart === undefined) return;
+  let i = reportStart;
   if (rows[i++]?.text !== "") return;
   const packages = scope.exec(visible(rows[i++]?.text ?? ""))?.[1]?.split(", ");
   if (!packages || new Set(packages).size !== packages.length ||

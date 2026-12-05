@@ -14,7 +14,7 @@ Historical post-implementation inventory at native integration baseline `20ce6cd
 One MIT TypeScript package: root default plugin only, library `hugr-lean/core`, storage `hugr-lean/raw`, bin `hugr-lean` at `dist/cli/index.js`; [package manifest](../package.json), [plan](../PLAN.md), and [shared types](../src/core/types.ts) define the boundary.
 
 ## Profile coverage
-The [default registry](../src/profiles/index.ts) contains 20 IDs below. Complete shell exit 0, supported identity, full admitted grammar, intact required evidence, and smaller UTF-8 bytes are necessary. Registration is not full-family support; Jest/Vitest plain streams preserve identity. [Manual](../src/profiles/MANUAL.md) records launchers, layout and version bounds.
+The [default registry](../src/profiles/index.ts) contains 21 IDs below. Complete shell exit 0, supported identity, full admitted grammar, intact required evidence, and smaller UTF-8 bytes are necessary. Registration is not full-family support; Jest/Vitest plain streams preserve identity. [Manual](../src/profiles/MANUAL.md) records launchers, layout and version bounds.
 | ID | Admitted scope | Witness |
 | --- | --- | --- |
 | `cargo-test` | Existing multisuite/doctest grammar delegated; bounded workspace/package/features/target/profile/libtest extension; finish, executables, skips/reasons and suite summaries retained | [source](../src/profiles/cargo-test.ts), [C02 cases/provenance](../fixtures/profiles/cargo-test/CASES.md) |

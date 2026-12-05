@@ -164,3 +164,21 @@ test("a wrapper around the public Turbo profile can still return ordered source 
   if (result.status !== "reduced") assert.fail("Wrapped public reduction should remain valid");
   assert.equal(result.replacement, grouped.split("\n").filter(line => !inventory.includes(line)).join("\n"));
 });
+
+
+test("keeps a native lockfile warning and its detail before the package index", () => {
+  const preambleWarning = [
+    " WARNING  An issue occurred while attempting to parse /workspace/pnpm-lock.yaml. Some features may be unavailable:",
+    "   x Could not resolve workspaces.",
+    "  |-> Unable to convert to yaml: expected a string",
+    "  |   at line 18, column 22",
+    "  `-> invalid type",
+    "      expected a string",
+    "", "",
+  ].join("\n");
+  const result = filter(groupedObservation(preambleWarning + grouped));
+  if (result.status !== "reduced") assert.fail("Expected a view with the lockfile diagnostic retained");
+  assert.ok(result.replacement.startsWith(preambleWarning + groupedPreamble.join("\n") + "\nWarnings by package"));
+  const ambiguous = preambleWarning.replace("  |   at line 18, column 22", "unexpected control output");
+  assert.ok(!("replacement" in filter(groupedObservation(ambiguous + grouped))));
+});
