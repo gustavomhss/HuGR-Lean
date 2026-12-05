@@ -111,14 +111,15 @@ original arguments and shell-visible process ID. Output goes straight to the
 terminal, so bytes already written remain visible even if Turbo receives
 SIGKILL.
 
-The Bash and sh collector recognizes complete successful reports for admitted
-commands such as `turbo run lint build`, `turbo run lint` and `turbo run build`.
-It requires separate output pipes and a recognized Turbo version banner on
-stderr. Streamed and grouped reports retain their order. Each consecutive
+The Bash and sh collector recognizes complete successful stdout reports for
+admitted commands such as `turbo run lint build`, `turbo run lint` and
+`turbo run build`. It requires separate output pipes and gives Turbo the
+caller's original stderr descriptor, including when the reader closes.
+Streamed and grouped stdout reports retain their order. Each consecutive
 block keeps its first task prefix and indents subsequent payloads. Warning
 paths, positions, messages, counts and task/cache totals remain intact. Failed
-runs, unknown layouts, redirected files, and unsupported options keep native
-output.
+runs, unknown stdout layouts, redirected files, and unsupported options keep
+native output.
 
 ### Managed terminal session
 

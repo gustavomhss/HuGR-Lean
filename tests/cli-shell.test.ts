@@ -76,8 +76,8 @@ if (mode === "hold") {
     }
     await rm(cwd, { recursive: true, force: true });
   });
-  function start(args: string[], stdio: StdioOptions = ["ignore", "pipe", "pipe"]) {
-    const child = spawn(process.execPath, [join(build!, "cli/shell.js"), ...args], {
+  function start(args: string[], stdio: StdioOptions = ["ignore", "pipe", "pipe"], native = false) {
+    const child = spawn(native ? "/bin/sh" : process.execPath, native ? args : [join(build!, "cli/shell.js"), ...args], {
       cwd, detached: true, stdio,
       env: { ...process.env, PATH: `${cwd}:${dirname(process.execPath)}:/usr/bin:/bin`, HUGR_LEAN_REAL_SHELL: "/bin/sh",
         FIXTURE_EXIT: String(options.code ?? 0), FIXTURE_MODE: options.mode ?? "" },
@@ -127,7 +127,7 @@ test("invalid UTF-8 and output above the byte limit are passed through exactly",
     Buffer.concat([Buffer.alloc(4 * 1024 * 1024 + 1, 0x78), Buffer.from(cargo)]));
 });
 
-test("Turbo shell capture preserves its version banner and declines unusual stderr and file sinks", posixOnly, async (t) => {
+test("Turbo shell capture leaves stderr native and declines failures, unknown stdout, and file sinks", posixOnly, async (t) => {
   const { cwd, start } = await sandbox(t);
   const corpus = JSON.parse(await readFile(join(root, "fixtures/profiles/turbo/cases.json"), "utf8"));
   const { output, expected } = corpus.cases[0] as { output: string; expected: string };
@@ -150,7 +150,7 @@ test("Turbo shell capture preserves its version banner and declines unusual stde
   for (const [stderr, code] of [[banner + "diagnostic\n", 0], [banner.slice(0, -1), 0], [banner, 1]] as const) {
     await writeTurbo(stderr, code);
     assert.deepEqual(await start(command).done,
-      { code, signal: null, stdout: Buffer.from(output), stderr: Buffer.from(stderr) });
+      { code, signal: null, stdout: Buffer.from(code === 0 ? expected : output), stderr: Buffer.from(stderr) });
   }
   await writeFile(executable, `#!/usr/bin/env node\nprocess.stderr.write(${JSON.stringify(banner)});` +
     `\nprocess.stdout.write("prompt before completion\\n"); process.stdin.once("data", () => process.exit(0));\n`);
@@ -159,6 +159,46 @@ test("Turbo shell capture preserves its version banner and declines unusual stde
   assert.equal(String(chunk[0]), "prompt before completion\n");
   prompt.child.stdin!.end("answer\n");
   assert.equal((await prompt.done).code, 0);
+});
+
+test("Turbo preserves the native exit code when the stderr reader closes", posixOnly, async (t) => {
+  const { cwd, start } = await sandbox(t);
+  const corpus = JSON.parse(await readFile(join(root, "fixtures/profiles/turbo/cases.json"), "utf8"));
+  const { output } = corpus.cases[0] as { output: string };
+  const banner = "• turbo 2.9.6\n";
+  const args = ["-c", "turbo run lint build --log-order=stream --log-prefix=task"];
+  for (const afterBanner of [false, true]) {
+    await writeFile(join(cwd, "turbo"), `#!/usr/bin/env node
+const { readSync, writeSync } = require("node:fs");
+const banner = ${JSON.stringify(banner)};
+if (${afterBanner}) writeSync(2, banner);
+readSync(0, Buffer.alloc(1), 0, 1, null);
+try {
+  writeSync(2, ${afterBanner} ? "later diagnostic\\n" : banner);
+} catch (error) {
+  if (error.code !== "EPIPE") throw error;
+  process.exitCode = 73;
+}
+writeSync(1, ${JSON.stringify(output)});
+`, { mode: 0o700 });
+    const observe = async (native: boolean) => {
+      const { child, done } = start(args, ["pipe", "pipe", "pipe"], native);
+      assert.ok(child.stdin && child.stderr);
+      if (afterBanner) {
+        const chunk = await Promise.race([once(child.stderr, "data"), sleep(4000, [], { ref: false })]);
+        assert.equal(String(chunk[0]), banner);
+      }
+      const closed = once(child.stderr, "close");
+      child.stderr.destroy();
+      await closed;
+      child.stdin.end("1");
+      return done;
+    };
+    const native = await observe(true);
+    assert.equal(native.code, 73);
+    assert.deepEqual(native.stdout, Buffer.from(output));
+    assert.deepEqual(await observe(false), native);
+  }
 });
 
 test("foreground Turbo keeps native output and PID, including when that PID receives SIGKILL", {

@@ -4,7 +4,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { filter } from "../core/index.js";
 import { tokenizeCommand } from "../core/command.js";
 import { filterBunSession, knownBunSessionLine, matchBunSession } from "../profiles/bun-session.js";
-import { matchTurboCommand, turboBanners, turboLineGate, turboMaxLineLength } from "../profiles/turbo.js";
+import { matchTurboCommand, turboLineGate, turboMaxLineLength } from "../profiles/turbo.js";
 
 const limit = 4 * 1024 * 1024;
 
@@ -49,22 +49,21 @@ function liveReport(knownLine: (line: string) => boolean, maxLineLength = 4096) 
 }
 
 async function relay(command: string) {
+  const argv = tokenizeCommand(command);
+  const turbo = argv && matchTurboCommand(argv);
   const stdout = new Socket({ fd: 0, readable: true, writable: false });
-  const stderr = new Socket({ fd: 3, readable: true, writable: false });
+  const stderr = turbo ? undefined : new Socket({ fd: 3, readable: true, writable: false });
   const status = new Promise<unknown>((resolve) => {
     process.once("message", (message: unknown) => {
       resolve(message && typeof message === "object" && "code" in message ? message.code : undefined);
     });
     process.once("disconnect", () => resolve(undefined));
   });
-  const argv = tokenizeCommand(command);
   const bun = argv && matchBunSession(argv);
-  let turboStderr = argv && matchTurboCommand(argv) ? turboBanners.map(banner => Buffer.from(banner + "\n")) : undefined;
-  let turboStderrBytes = 0;
   const liveOut = bun && liveReport(row => knownBunSessionLine(bun, "stdout", row));
   const liveErr = bun && liveReport(row => knownBunSessionLine(bun, "stderr", row));
   const knownTurboLine = turboLineGate();
-  const liveTurbo = turboStderr && liveReport(row => knownTurboLine(row.replace(/\r$/u, "")), turboMaxLineLength);
+  const liveTurbo = turbo && liveReport(row => knownTurboLine(row.replace(/\r$/u, "")), turboMaxLineLength);
   const immediateOut = bun === "test", immediateErr = bun === "install";
   let reportIdle: NodeJS.Timeout | undefined;
   let pendingStdout = Promise.resolve(), pendingStderr = Promise.resolve();
@@ -84,7 +83,7 @@ async function relay(command: string) {
     buffered.length = 0;
   };
   const flushStderr = async () => {
-    if (!immediateErr) for (const chunk of bufferedStderr) await forward(stderr, process.stderr, chunk);
+    if (stderr && !immediateErr) for (const chunk of bufferedStderr) await forward(stderr, process.stderr, chunk);
     bufferedStderr.length = 0;
   };
   function enqueueStdout(operation: () => Promise<void>) {
@@ -125,25 +124,14 @@ async function relay(command: string) {
       enablePassthrough();
     }
   }
-  async function consumeStderr() {
+  async function consumeStderr(input: Socket) {
     try {
-      for await (const chunk of stderr as AsyncIterable<Buffer>) {
-        // Turbo's version banner travels on stderr. Leave it there, and fall
-        // back to native streams as soon as stderr contains anything else.
-        if (turboStderr && !passthrough) {
-          turboStderr = turboStderr.filter(banner =>
-            chunk.equals(banner.subarray(turboStderrBytes, turboStderrBytes + chunk.length)));
-          if (turboStderr.length) {
-            turboStderrBytes += chunk.length;
-            await forward(stderr, process.stderr, chunk);
-            continue;
-          }
-        }
+      for await (const chunk of input as AsyncIterable<Buffer>) {
         if (bun && bun !== "build" && !passthrough && bytes + errBytes + chunk.length <= limit) {
           bufferedStderr.push(chunk);
           errBytes += chunk.length;
           if (liveErr) inspectReportChunk(liveErr(chunk), !immediateErr);
-          if (immediateErr) await forward(stderr, process.stderr, chunk);
+          if (immediateErr) await forward(input, process.stderr, chunk);
           continue;
         }
         const flushing = enablePassthrough();
@@ -151,7 +139,7 @@ async function relay(command: string) {
         // An unresponsive stdout sink must never stop stderr.
         if (flushing) await Promise.race([flushing, sleep(25, undefined, { ref: false })]);
         await pendingStderr;
-        await forward(stderr, process.stderr, chunk);
+        await forward(input, process.stderr, chunk);
       }
     } catch {
       enablePassthrough();
@@ -163,13 +151,13 @@ async function relay(command: string) {
   notify("ready");
   const passthroughOnFailure = status.then((code) => { if (code !== 0) enablePassthrough(); });
   try {
-    await Promise.all([consumeStdout(), consumeStderr()]);
+    await Promise.all([consumeStdout(), stderr && consumeStderr(stderr)]);
     clearTimeout(reportIdle);
     notify("drained");
     const code = await status;
     await passthroughOnFailure;
     await Promise.all([pendingStdout, pendingStderr]);
-    if (!passthrough && bun) {
+    if (!passthrough && bun && stderr) {
       let replacement: ReturnType<typeof filterBunSession>;
       try {
         replacement = filterBunSession(command, { stdout: decode(buffered, bytes),
@@ -182,15 +170,14 @@ async function relay(command: string) {
         replacement?.stderr === undefined ? flushStderr() : forward(stderr, process.stderr, replacement.stderr),
       ]);
     } else if (!passthrough) {
-      const complete = !turboStderr || turboStderr.some(banner => turboStderrBytes === banner.length);
-      const replacement = code === 0 && complete ? reduced(command, buffered, bytes) : undefined;
+      const replacement = code === 0 ? reduced(command, buffered, bytes) : undefined;
       if (replacement === undefined) await flush();
       else await forward(stdout, process.stdout, replacement);
     }
   } finally {
     clearTimeout(reportIdle);
     stdout.destroy();
-    stderr.destroy();
+    stderr?.destroy();
     if (process.connected) process.disconnect?.();
   }
 }
