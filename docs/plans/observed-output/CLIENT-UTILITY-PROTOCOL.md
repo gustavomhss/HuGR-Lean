@@ -24,7 +24,7 @@ subsets. W2 remains HOLD. Code Mode differentiation remains unverified.
 The method changes from direct nonstreaming HTTP to native streaming CLI
 execution and SDK-level observation. Native environment/system text counts in
 full. OpenCode's existing retries are observed rather than disabled or treated
-as free. The user requested Dr. House and other agents as reviewers; final
+as free. The user requested Dr. House and Leslie Lamport as agent reviewers; final
 semantic grading is therefore explicitly **agent grading, not human grading**.
 The original answer criteria and promotion thresholds do not change.
 
@@ -101,6 +101,17 @@ not establish a complete export: missing spans, dropped attributes/events,
 conflicting duplicate IDs, malformed telemetry or an incomplete process make
 accounting unknown. Identical repeated exports count once by trace/span ID.
 
+The full native transcript is also reconciled. Session, message and part IDs,
+part sequence and finished steps must agree between CLI events and session
+export, and the finished-step inventory must agree with the SDK attempts.
+This experiment admits one fresh user message and one assistant without tools
+or history; native retries may occur inside that assistant. An unmatched,
+missing or ambiguously correlated cost-bearing record makes primary cost unknown. A text-only
+disagreement invalidates the answer while retaining an otherwise complete SDK
+cost. The SDK does not expose a native message ID; provider response IDs must
+not be treated as native message IDs. The local fixture checks this same
+reconciliation against a read-only export of its completed native session.
+
 This evidence is the **AI SDK boundary after the compatible adapter and before
 OpenCode usage normalization**. Prompts are SDK messages, before provider
 middleware/wire serialization. Responses are SDK observations, not raw HTTP,
@@ -175,7 +186,7 @@ Its timeout and absent usage do not become a successful zero-token measurement.
 
 The output template starts ungraded. Record named agent reviewers, answer
 excerpts and oracle evidence for every original critical criterion, separating
-`answered` from `correct`. Dr. House and independent agents review claims and
+`answered` from `correct`. Dr. House and Leslie Lamport review claims and
 accounting; they are not human graders or formal GitHub approvals. Grading
 does not feed oracle material into the evaluated session or repair its answer.
 The native grouped Kafka result's missing event ID still leaves that factual

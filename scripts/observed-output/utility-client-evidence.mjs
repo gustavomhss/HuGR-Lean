@@ -92,6 +92,94 @@ function answer(text) {
   try { const x = JSON.parse(text); return object(x) && Object.hasOwn(x, "answer") && x.answer !== null && x.answer !== "" && Object.hasOwn(x, "limitations"); }
   catch { return false; }
 }
+export function reconcileTranscript({ events, exported, spans }) {
+  const problems = [], accountingProblems = [], matches = [];
+  const check = (ok, why, accounting = true) => { if (!ok) { problems.push(why); if (accounting) accountingProblems.push(why); } };
+  const id = x => typeof x === "string" && x.length > 0;
+  const equal = (a, b) => { try { assert.deepEqual(a, b); return true; } catch { return false; } };
+  const sid = exported?.info?.id, messages = exported?.messages ?? [], parts = [], groups = [], owners = new Map();
+  const messageIDs = new Set(), partIDs = new Set(), observedIDs = new Set();
+  const eventTypes = { "step-start": "step_start", "text": "text", "reasoning": "reasoning", "step-finish": "step_finish" };
+  check(id(sid), "transcript lacks session identity");
+  check(messages.length >= 2 && messages[0]?.info?.role === "user" && messages.slice(1).every(m => m.info?.role === "assistant"), "unexpected exported message inventory/order");
+  for (const [i, message] of messages.entries()) {
+    const info = message.info ?? {};
+    check(id(info.id) && !messageIDs.has(info.id) && info.sessionID === sid, "missing, duplicate or foreign exported message identity"); messageIDs.add(info.id);
+    check(Array.isArray(message.parts), "missing exported parts inventory");
+    if (i > 0) {
+      check(info.parentID === messages[0]?.info?.id, "assistant parent does not identify the frozen user");
+      check(integer(info.time?.created) && integer(info.time?.completed) && info.time.created <= info.time.completed, "incomplete assistant lifetime");
+      owners.set(info.id, info);
+    }
+    let group;
+    for (const part of message.parts ?? []) {
+      check(id(part.id) && !partIDs.has(part.id) && part.messageID === info.id && part.sessionID === sid, "missing, duplicate or foreign exported part identity"); partIDs.add(part.id);
+      if (i === 0) { check(part.type === "text", "unexpected frozen user part"); continue; }
+      parts.push(part);
+      check(Object.hasOwn(eventTypes, part.type), "unrecognized exported assistant part");
+      if (part.type === "step-start") {
+        check(!group, "unclosed exported step before another step");
+        group = { messageID: info.id, start: part, content: [] }; groups.push(group);
+      } else if (part.type === "step-finish") {
+        check(!!group && typeof part.reason === "string", "exported step finish lacks its start/reason");
+        if (group) group.finish = part; group = undefined;
+      } else if (["text", "reasoning"].includes(part.type)) {
+        check(!!group, "exported content lies outside a step");
+        check(typeof part.text === "string" && integer(part.time?.start) && integer(part.time?.end) && part.time.start <= part.time.end, "incomplete exported content part");
+        group?.content.push(part);
+      }
+    }
+    check(!group, "unclosed exported step cannot be correlated unambiguously");
+    const finishes = (message.parts ?? []).filter(p => p.type === "step-finish");
+    if (i > 0 && finishes.length) check(info.finish === finishes.at(-1).reason, "assistant finish disagrees with its final step");
+  }
+  const observed = []; let previousTimestamp = -1;
+  for (const event of events) {
+    check(event.sessionID === sid, "CLI event lacks the same session identity");
+    check(integer(event.timestamp) && event.timestamp >= previousTimestamp, "CLI event timestamps are missing or out of order"); previousTimestamp = event.timestamp;
+    if (event.type === "error") { check(false, "CLI error", false); continue; }
+    const part = event.part ?? {};
+    check(id(part.id) && !observedIDs.has(part.id) && part.sessionID === sid && owners.has(part.messageID), "missing, duplicate or foreign CLI part identity"); observedIDs.add(part.id);
+    check(Object.hasOwn(eventTypes, part.type) && event.type === eventTypes[part.type], "unrecognized or inconsistent CLI part type"); observed.push(part);
+  }
+  check(equal(observed.map(p => p.id), parts.map(p => p.id)), "CLI and exported part inventory/order differ");
+  for (const part of observed) {
+    const expected = parts.find(p => p.id === part.id);
+    if (!expected) continue;
+    const { text: actualText, ...actualIdentity } = part, { text: expectedText, ...expectedIdentity } = expected;
+    check(equal(actualIdentity, expectedIdentity), "CLI and exported part identity/metadata differ");
+    check(actualText === expectedText, "CLI and exported content differ", false);
+  }
+  let calls = [];
+  try {
+    calls = uniqueSpans(spans).filter(s => s.name === "ai.streamText.doStream").map(s => {
+      assert(/^\d+$/.test(s.startTimeUnixNano) && /^\d+$/.test(s.endTimeUnixNano), "missing SDK attempt lifetime");
+      return { span: s, start: BigInt(s.startTimeUnixNano), end: BigInt(s.endTimeUnixNano) };
+    }).sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : 0);
+  } catch (e) { check(false, e.message); }
+  for (const [i, call] of calls.entries()) {
+    check(call.span.attributes["session.id"] === sid && call.start <= call.end, "foreign or invalid SDK attempt lifetime");
+    check(i === 0 || calls[i - 1].end <= call.start && calls[i - 1].start < call.start, "SDK attempts overlap or have ambiguous order");
+    // The SDK exposes session.id, not messageID. Only unambiguous ordered lifetimes
+    // correlate a call with a native message; response.id is never a message ID.
+    const candidates = [...owners.values()].filter(m => integer(m.time?.created) && integer(m.time?.completed) &&
+      BigInt(m.time.created) * 1000000n <= call.start && call.end < BigInt(m.time.completed + 1) * 1000000n);
+    check(candidates.length === 1, "SDK attempt does not have one unambiguous native assistant lifetime"); call.owner = candidates[0]?.id;
+  }
+  for (const owner of owners.keys()) check(calls.some(c => c.owner === owner), "exported assistant has no observed SDK attempt");
+  const completed = calls.filter(c => typeof c.span.attributes["ai.response.finishReason"] === "string");
+  check(groups.length === completed.length && groups.every(g => g.finish), "exported steps and completed SDK attempts disagree");
+  for (const [i, group] of groups.entries()) {
+    const call = completed[i]; if (!call || !group.finish) continue;
+    const paired = call.owner === group.messageID && call.span.attributes["ai.response.finishReason"] === group.finish.reason;
+    check(paired, "ordered SDK attempt and native step identities/reasons differ");
+    const text = group.content.filter(p => p.type === "text").map(p => p.text).join("");
+    check((call.span.attributes["ai.response.text"] ?? "") === text, "SDK and exported step text differ", false);
+    if (paired) matches.push({ traceId: call.span.traceId, spanId: call.span.spanId, messageID: group.messageID, startPartID: group.start.id, finishPartID: group.finish.id });
+  }
+  const text = (messages.at(-1)?.parts ?? []).filter(p => p.type === "text").map(p => p.text).join("");
+  return { problems, accountingProblems, answer: text, matches };
+}
 export function analyze({ spans, events, exported, user, system, cwd, exitCode, signal, collectorErrors = [] }) {
   const problems = [...collectorErrors], accountingProblems = [...collectorErrors];
   const check = (ok, why, accounting = false) => { if (!ok) { problems.push(why); if (accounting) accountingProblems.push(why); } };
@@ -134,16 +222,15 @@ export function analyze({ spans, events, exported, user, system, cwd, exitCode, 
   const messages = exported?.messages ?? [], users = messages.filter(m => m.info?.role === "user"), assistants = messages.filter(m => m.info?.role === "assistant");
   check(users.length === 1 && users[0].parts?.length === 1 && users[0].parts[0]?.type === "text" && users[0].parts[0]?.text === user, "exported user message differs");
   check(assistants.length > 0 && assistants.every(m => m.info.providerID === "opencode" && m.info.modelID === "big-pickle" && m.info.agent === "utility-replay"), "exported agent/model differs");
+  check(assistants.length === 1, "more than one assistant in the frozen no-history replay");
   check(messages.every(m => ["user", "assistant"].includes(m.info?.role)) && messages.every(m => m.parts?.every(p => p.type !== "tool")), "unexpected exported role/tool execution");
-  check(events.length > 0 && events.every(e => !e.sessionID || e.sessionID === sessionID), "CLI session mismatch", true);
-  const finishes = events.filter(e => e.type === "step_finish"), successful = attempts.filter(a => !a.failed);
-  check(finishes.length === attempts.filter(a => typeof a.finishReason === "string").length, "finished model calls and CLI steps disagree", true);
-  check(!events.some(e => e.type === "tool_use" || e.type === "error"), "CLI tool use/error");
-  const final = assistants.at(-1), text = (final?.parts ?? []).filter(p => p.type === "text").map(p => p.text).join("");
+  const transcript = reconcileTranscript({ spans: all, events, exported });
+  problems.push(...transcript.problems); accountingProblems.push(...transcript.accountingProblems);
+  const successful = attempts.filter(a => !a.failed), text = transcript.answer;
   check(successful.length === 1 && successful[0].text === text && answer(text), "final model answer incomplete or differs from session export");
   const known = attempts.length > 0 && attempts.every(a => integer(a.usage.primaryTokens));
   return { sessionID, structuralSuccess: problems.length === 0, problems, accountingProblems,
-    attempts, observedModelCalls: calls.length, nativeRetries: Math.max(0, roots.length - 1), providerRequestCount: null,
+    attempts, transcriptMatches: transcript.matches, observedModelCalls: calls.length, nativeRetries: Math.max(0, roots.length - 1), providerRequestCount: null,
     usage: { primaryTokens: known && accountingProblems.length === 0 ? attempts.reduce((n, a) => n + a.usage.primaryTokens, 0) : null,
       reason: known && accountingProblems.length === 0 ? undefined : "unknown/incomplete SDK accounting; see attempts and problems" }, answer: text };
 }

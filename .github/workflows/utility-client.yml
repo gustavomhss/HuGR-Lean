@@ -58,7 +58,7 @@ jobs:
           root = pathlib.Path('fixtures/observed-output/utility-client/prepared')
           digest = lambda data: hashlib.sha256(data).hexdigest()
           archive = root / 'client-bundle.tar.gz'
-          assert digest(archive.read_bytes()) == '32560c87c370f6770aacdf72d28fb793af3c943c8807eeefa188c8975f4b5dec'
+          assert digest(archive.read_bytes()) == 'dd6a9fe336943d5576a8a71c15732669a977f492f38a10406cd93de42fe3e704'
           assert (root / 'archive.sha256').read_text() == digest(archive.read_bytes()) + '  client-bundle.tar.gz\n'
           with tarfile.open(archive, 'r:gz') as frozen:
               members = frozen.getmembers()
@@ -66,7 +66,7 @@ jobs:
               read = lambda name: frozen.extractfile('client-bundle/' + name).read()
               raw = read('manifest.json')
               assert raw == (root / 'manifest.json').read_bytes()
-              assert digest(raw) == '8152da2de39a01b98f8003caabde8897d38d4bc47e4208843578b40564934baf'
+              assert digest(raw) == '602966a8a53cc5d4e5ce619cb5b76844b95cf4c28140b2d7a99f14fa1493ecd3'
               assert read('manifest.sha256').decode().strip() == digest(raw)
               manifest = json.loads(raw)
               assert len(manifest['files']) == 117 and len(manifest['sessions']) == 34 and len(manifest['cells']) == 40
@@ -107,4 +107,6 @@ jobs:
             ${{ runner.temp }}/utility-native-fixture/model-spans.json
             ${{ runner.temp }}/utility-native-fixture/stdout.jsonl
             ${{ runner.temp }}/utility-native-fixture/stderr.txt
+            ${{ runner.temp }}/utility-native-fixture/session.json
+            ${{ runner.temp }}/utility-native-fixture/export.stderr
           if-no-files-found: error

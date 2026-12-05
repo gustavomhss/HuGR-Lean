@@ -18,17 +18,27 @@ const usage = () => ({ "ai.usage.inputTokens": 100, "ai.usage.outputTokens": 20,
   "ai.usage.inputTokenDetails.cacheReadTokens": 60, "ai.usage.outputTokenDetails.reasoningTokens": 12,
   "gen_ai.usage.input_tokens": 100, "gen_ai.usage.output_tokens": 20 });
 function fixture(): Data {
-  const root = { name: "ai.streamText", traceId: "trace", spanId: "root", parentSpanId: "outside", startTimeUnixNano: "1", endTimeUnixNano: "4",
+  const root = { name: "ai.streamText", traceId: "trace", spanId: "root", parentSpanId: "outside", startTimeUnixNano: "100000000", endTimeUnixNano: "150000000",
     attributes: { "session.id": sid, ...usage() }, status: { code: 1 }, events: [], droppedAttributesCount: 0, droppedEventsCount: 0, droppedLinksCount: 0 };
-  const leaf = { ...root, name: "ai.streamText.doStream", spanId: "call", parentSpanId: "root", endTimeUnixNano: "3",
+  const leaf = { ...root, name: "ai.streamText.doStream", spanId: "call", parentSpanId: "root", startTimeUnixNano: "110000000", endTimeUnixNano: "140000000",
     attributes: { ...root.attributes, "ai.model.id": "big-pickle", "ai.model.provider": "opencode.chat",
       "gen_ai.request.max_tokens": 4096, "gen_ai.request.temperature": 0,
       "ai.prompt.messages": JSON.stringify([{ role: "system", content: system }, { role: "user", content: [{ type: "text", text: user }] }]),
       "ai.response.text": text, "ai.response.finishReason": "stop", "ai.response.model": "mutable-big-pickle-backend", "ai.response.id": "response_fixture" } };
+  const parts = [
+    { id: "prt_start", messageID: "msg_assistant", sessionID: sid, type: "step-start" },
+    { id: "prt_text", messageID: "msg_assistant", sessionID: sid, type: "text", text, time: { start: 120, end: 130 } },
+    { id: "prt_finish", messageID: "msg_assistant", sessionID: sid, type: "step-finish", reason: "stop",
+      tokens: { total: 120, input: 40, output: 8, reasoning: 12, cache: { read: 60, write: 0 } }, cost: 0 },
+  ];
   return { user, system, cwd, exitCode: 0, signal: null, collectorErrors: [], spans: [root, leaf],
-    events: [{ type: "step_start", sessionID: sid }, { type: "text", sessionID: sid, part: { type: "text", text } }, { type: "step_finish", sessionID: sid }],
-    exported: { info: { id: sid, directory: cwd }, messages: [{ info: { role: "user" }, parts: [{ type: "text", text: user }] },
-      { info: { role: "assistant", providerID: "opencode", modelID: "big-pickle", agent: "utility-replay" }, parts: [{ type: "text", text }] }] } };
+    events: parts.map((part, i) => ({ type: part.type.replace("-", "_"), sessionID: sid, timestamp: 210 + i, part: structuredClone(part) })),
+    exported: { info: { id: sid, directory: cwd }, messages: [
+      { info: { role: "user", id: "msg_user", sessionID: sid },
+        parts: [{ id: "prt_user", messageID: "msg_user", sessionID: sid, type: "text", text: user }] },
+      { info: { role: "assistant", id: "msg_assistant", parentID: "msg_user", sessionID: sid, finish: "stop", time: { created: 1, completed: 200 },
+        providerID: "opencode", modelID: "big-pickle", agent: "utility-replay" }, parts },
+    ] } };
 }
 function envelope(attributes: Data): Data {
   const encode = (x: any): Data => typeof x === "string" ? { stringValue: x } : typeof x === "number" ? { intValue: String(x) } : { arrayValue: { values: x.map(encode) } };
@@ -105,23 +115,73 @@ test("question, directory, tool and model guards preserve the frozen study", () 
 
 test("unsuccessful answer retains known actual attempt cost", () => {
   const data = fixture(); data.spans[1].attributes["ai.response.text"] = "not JSON";
-  data.exported.messages[1].parts[0].text = "not JSON";
+  data.exported.messages[1].parts[1].text = "not JSON"; data.events[1].part.text = "not JSON";
   const result = analyze(data); assert.equal(result.structuralSuccess, false); assert.equal(result.usage.primaryTokens, 120);
 });
 
 test("a fully observed output-length cap is unsuccessful but its usage still counts", () => {
   const data = fixture(); data.spans[1].attributes["ai.response.finishReason"] = "length";
+  data.exported.messages[1].info.finish = "length"; data.exported.messages[1].parts[2].reason = "length"; data.events[2].part.reason = "length";
   const result = analyze(data); assert.equal(result.structuralSuccess, false); assert.equal(result.usage.primaryTokens, 120);
 });
 
 test("native retry attempts count separately without summing outer spans again", () => {
   const data = fixture(), failed = structuredClone(data.spans);
   failed[0].spanId = "earlier-root"; failed[1].spanId = "earlier-call"; failed[1].parentSpanId = "earlier-root";
+  failed[0].startTimeUnixNano = "10000000"; failed[0].endTimeUnixNano = "50000000";
+  failed[1].startTimeUnixNano = "20000000"; failed[1].endTimeUnixNano = "40000000";
   failed[1].status.code = 2; delete failed[1].attributes["ai.response.finishReason"];
   data.spans.unshift(...failed);
   const result = analyze(data); assert.equal(result.usage.primaryTokens, 240); assert.equal(result.nativeRetries, 1);
   delete failed[1].attributes["ai.usage.outputTokens"];
   assert.equal(analyze(data).usage.primaryTokens, null);
+});
+
+test("divergent CLI answer fails the trial while complete SDK usage remains known", () => {
+  const data = fixture(); data.events[1].part.text = '{"answer":"WRONG","limitations":[]}';
+  const result = analyze(data); assert.equal(result.structuralSuccess, false); assert.equal(result.usage.primaryTokens, 120);
+});
+
+test("extra exported attempt without CLI or SDK evidence leaves accounting unknown", () => {
+  const data = fixture(), previous = structuredClone(data.exported.messages[1]);
+  previous.info.id = "msg_earlier"; previous.info.finish = "length";
+  previous.parts.forEach((p: Data) => { p.id += "_earlier"; p.messageID = "msg_earlier"; });
+  previous.parts[1].text = "earlier incomplete answer"; previous.parts[2].reason = "length";
+  previous.parts[2].tokens = { total: 1100, input: 700, output: 400, reasoning: 0, cache: { write: 0, read: 0 } };
+  data.exported.messages.splice(1, 0, previous);
+  const result = analyze(data); assert.equal(result.structuralSuccess, false); assert.equal(result.usage.primaryTokens, null);
+});
+
+test("missing, duplicate, foreign or reordered transcript identities cannot close the inventory", () => {
+  const mutations: Array<(d: Data) => void> = [
+    d => { d.events.splice(1, 1); }, d => { delete d.events[1].sessionID; },
+    d => { d.events[2].part.messageID = "msg_wrong"; }, d => { delete d.events[1].part.id; },
+    d => { d.events.push(structuredClone(d.events[1])); }, d => { d.events.reverse(); },
+    d => { d.exported.messages.reverse(); }, d => { d.exported.messages[1].parts.reverse(); },
+    d => { d.exported.messages[1].info.id = "msg_user"; }, d => { delete d.exported.messages[1].info.parentID; },
+    d => { d.exported.messages[1].parts[1].sessionID = "ses_foreign"; },
+    d => { d.exported.messages[1].parts.push({ id: "prt_unrecognized", messageID: "msg_assistant", sessionID: sid, type: "unknown" }); },
+    d => { d.events[2].part.reason = "length"; },
+    d => { d.events[2].part.reason = "length"; d.exported.messages[1].parts[2].reason = "length"; d.exported.messages[1].info.finish = "length"; },
+    d => { d.spans[1].startTimeUnixNano = "300000000"; d.spans[1].endTimeUnixNano = "400000000"; },
+  ];
+  for (const mutate of mutations) { const data = fixture(); mutate(data); const result = analyze(data);
+    assert.equal(result.structuralSuccess, false); assert.equal(result.usage.primaryTokens, null); }
+});
+
+test("fully observed extra assistant remains unsuccessful but every attempt cost counts", () => {
+  const data = fixture(), previous = structuredClone(data.exported.messages[1]), earlier = structuredClone(data.spans);
+  data.exported.messages[1].info.time.created = 100;
+  previous.info.id = "msg_earlier"; previous.info.finish = "length"; previous.info.time = { created: 1, completed: 60 };
+  previous.parts.forEach((p: Data) => { p.id += "_earlier"; p.messageID = "msg_earlier"; });
+  previous.parts[1].time = { start: 30, end: 35 }; previous.parts[1].text = "earlier answer"; previous.parts[2].reason = "length";
+  earlier[0].spanId = "earlier-root"; earlier[0].startTimeUnixNano = "10000000"; earlier[0].endTimeUnixNano = "50000000";
+  earlier[1].spanId = "earlier-call"; earlier[1].parentSpanId = "earlier-root";
+  earlier[1].startTimeUnixNano = "20000000"; earlier[1].endTimeUnixNano = "40000000";
+  earlier[1].attributes["ai.response.finishReason"] = "length"; earlier[1].attributes["ai.response.text"] = "earlier answer";
+  data.exported.messages.splice(1, 0, previous); data.spans.unshift(...earlier);
+  data.events.unshift(...previous.parts.map((part: Data, i: number) => ({ type: part.type.replace("-", "_"), sessionID: sid, timestamp: 70 + i, part: structuredClone(part) })));
+  const result = analyze(data); assert.equal(result.structuralSuccess, false); assert.equal(result.usage.primaryTokens, 240);
 });
 
 test("native configuration validation rejects fallback agents and provider rewrites", () => {

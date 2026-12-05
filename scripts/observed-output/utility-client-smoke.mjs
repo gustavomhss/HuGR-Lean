@@ -2,11 +2,13 @@
 // Official client, local deterministic HTTP fixture. No real model/provider calls.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { spawn } from "node:child_process";
+import { spawn, execFile } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
+import { promisify } from "node:util";
+import { reconcileTranscript, selectSpans } from "./utility-client-evidence.mjs";
 
 const [binaryArg, outArg] = process.argv.slice(2);
 assert(binaryArg && outArg, "Usage: utility-client-smoke.mjs /absolute/opencode /new/output");
@@ -105,4 +107,20 @@ assert(messages[0].content.includes(`Working directory: ${cwd}`));
 const events = Buffer.concat(stdout).toString().trim().split("\n").map(JSON.parse);
 assert(events.every(event => event.sessionID === values["session.id"]));
 assert.equal(events.filter(e => e.type === "text").map(e => e.part.text).join(""), answer);
+// Export the already completed fixture session; this command performs no inference.
+const exportedRun = await promisify(execFile)(binary, ["export", values["session.id"]], {
+  cwd, env: { ...env, OPENCODE_CONFIG_CONTENT: JSON.stringify({ ...config, experimental: { openTelemetry: false } }) },
+  timeout: 30000, maxBuffer: 4 * 1024 * 1024,
+});
+await writeFile(path.join(out, "session.json"), exportedRun.stdout);
+await writeFile(path.join(out, "export.stderr"), exportedRun.stderr);
+const exported = JSON.parse(exportedRun.stdout);
+assert.equal(exported.info.id, values["session.id"]); assert.equal(exported.info.directory, cwd);
+const selected = selectSpans({ resourceSpans: [{ scopeSpans: [{ spans }] }] });
+const transcript = reconcileTranscript({ events, exported, spans: selected });
+assert.deepEqual(transcript.problems, []); assert.deepEqual(transcript.accountingProblems, []);
+assert.equal(transcript.answer, answer);
+report.transcript = "complete CLI/export/SDK inventories and answer matched";
+report.readOnlyExport = true;
+await writeFile(path.join(out, "report.json"), JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify({ status: "passed", scope: report.scope, requests: 1, completeModelSpans: 2, syntheticUsage: report.syntheticUsage }));
