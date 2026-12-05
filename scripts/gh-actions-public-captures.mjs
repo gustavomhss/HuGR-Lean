@@ -9,6 +9,7 @@ import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { RawStore } from '../dist/raw/index.js';
 import { verifyGhActionsRenderedEvidence } from './gh-actions-render-proof.mjs';
+import { verifyGhActionsNamedEvidence } from './gh-actions-named-proof.mjs';
 
 const capture = path.resolve(process.env.CAPTURE_DIR ?? '.gh-actions-captures');
 const evidence = path.resolve(process.env.EVIDENCE_DIR ?? '.gh-actions-evidence');
@@ -28,6 +29,7 @@ if (process.env.TOKENIZER_ROOT) {
 const metric = text => ({ bytes: Buffer.byteLength(text), tokens: tokenize ? tokenize.encode(text, [], []).length : null });
 const profilePath = new URL('../dist/profiles/gh-actions.js', import.meta.url);
 const profile = existsSync(profilePath) ? await import(profilePath.href) : undefined;
+const namedExpectation = JSON.parse(readFileSync(new URL('../fixtures/gh-actions/jq-mixed-step-expectation.json', import.meta.url)));
 const samples = [
   ['lean-large', 'gustavomhss/HuGR-Lean', '47533390872', '--log', 'b8d5e477b2cd42b5135556f1a6d52e2646f0aed47348cc0c052ac8bbd4b56803'],
   ['lean-large-attempt1', 'gustavomhss/HuGR-Lean', '47533390872', '--log', 'b8d5e477b2cd42b5135556f1a6d52e2646f0aed47348cc0c052ac8bbd4b56803'],
@@ -35,6 +37,7 @@ const samples = [
   ['cli-mixed', 'cli/cli', '47482515888', '--log', 'f977f0b7c154544179b8a9d702e59d6ede470995e1d5d8adfcabcd3b02e4fe6e'],
   ['cli-failed-only', 'cli/cli', '47482515888', '--log-failed', '23010aa45f1f2fedcf35b710e83691cf5b077a37f22a2264016f3dc23568a3d6'],
   ['jq-holdout', 'jqlang/jq', '47538711099', '--log', null],
+  ['jq-mixed', 'jqlang/jq', '46908238911', '--log', null],
 ];
 const report = { candidateSha: process.env.CANDIDATE_SHA ?? execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
   nativeVersion: version, platform: process.platform, arch: process.arch, node: process.version,
@@ -44,7 +47,7 @@ const report = { candidateSha: process.env.CANDIDATE_SHA ?? execFileSync('git', 
 try {
   for (const [name, repository, runId, flag, expectedHash] of samples) {
     const args = ['run', 'view', runId, '-R', repository, flag];
-    if (name.endsWith('-attempt1')) args.push('--attempt', '1');
+    if (name.endsWith('-attempt1') || name === 'jq-mixed') args.push('--attempt', '1');
     const started = performance.now(), result = native(args), fetchMs = performance.now() - started;
     assert.equal(result.error, undefined, name + ': native spawn failed');
     assert.equal(result.status, 0, name + ': ' + result.stderr.toString());
@@ -60,6 +63,33 @@ try {
       runHeadSha: run.head_sha, runAttempt: run.run_attempt, workflowPath: run.path,
       originalSha256: sha(bytes), expectedHash, pinnedHashMatches: expectedHash === null ? null : sha(bytes) === expectedHash,
       original: metric(text), fetchMs, nativeStderrBytes: result.stderr.length };
+    report.samples.push(item);
+    const archive = spawnSync('python3', [new URL('./gh-actions-archive-proof.py', import.meta.url).pathname,
+      '--run-id', runId, '--output', path.join(evidence, name + '.archive-inventory.json')], { encoding: 'utf8' });
+    assert.equal(archive.status, 0, archive.stderr);
+    if (name === 'jq-mixed') {
+      assert.equal(run.head_sha, '824d180c66e7ed77d90a57979529fc59ca42ef66');
+      assert.equal(run.run_attempt, 1);
+      const jobsResult = native(['api', `repos/${repository}/actions/runs/${runId}/attempts/1/jobs?per_page=100`]);
+      assert.equal(jobsResult.status, 0);
+      const jobs = JSON.parse(jobsResult.stdout);
+      assert.equal(jobs.total_count, 25);
+      const relevantJobs = [];
+      for (const [label, id, conclusion] of [
+        ['macos (arm64)', 143556238235, 'success'], ['windows (arm64)', 143556238688, 'failure'],
+        ['windows (i386)', 143556238785, 'failure'], ['linux (amd64)', 143556238914, 'success'],
+        ['windows (amd64)', 143556239075, 'failure'], ['macos (amd64)', 143556239163, 'success']]) {
+        const job = jobs.jobs.find(job => job.id === id);
+        assert.equal(job?.name, label);
+        assert.equal(job.conclusion, conclusion);
+        const step = job.steps.find(step => step.name === namedExpectation.step);
+        assert.equal(step?.conclusion, conclusion);
+        relevantJobs.push({ label, id, conclusion, step: { name: step.name, number: step.number, conclusion: step.conclusion } });
+      }
+      item.sourceMetadata = { totalJobs: jobs.total_count, relevantJobs,
+        conclusionCounts: jobs.jobs.reduce((counts, job) => ({ ...counts, [job.conclusion]: (counts[job.conclusion] ?? 0) + 1 }), {}),
+        scope: 'separate API provenance; never used to rewrite native labels or product conclusions' };
+    }
     if (profile) {
       const times = [], beforeRss = process.memoryUsage().rss;
       let view;
@@ -70,7 +100,22 @@ try {
       }
       assert.ok(view, name + ': complete public matrix was not recognized');
       assert.ok(Buffer.byteLength(view.text) <= 16 * 1024);
+      writeFileSync(path.join(evidence, name + '.lean-first-screen.txt'), view.text);
       const rendered = verifyGhActionsRenderedEvidence(text, view.text);
+      if (name === 'jq-mixed') {
+        // Only native tab-separated labels qualify this branch. API metadata
+        // cannot repair or rename UNKNOWN STEP in the actual command output.
+        const nativeHasTest = /^[^\t\r\n]+\tTest\t/mu.test(text);
+        try {
+          item.namedStepQualification = nativeHasTest
+            ? { status: 'passed', ...verifyGhActionsNamedEvidence(text, view.text, namedExpectation) }
+            : { status: 'pending-native-label', expectedStep: namedExpectation.step,
+              reason: 'native gh did not emit Test; metadata names are not substituted' };
+        } catch (error) {
+          item.namedStepQualification = { status: 'failed', reason: String(error.message).slice(0, 4096) };
+          throw error;
+        }
+      }
       const lines = text.match(/[^\n]*\n|[^\n]+$/gu) ?? [];
       for (const excerpt of view.excerpts) {
         const original = lines.slice(excerpt.lineStart - 1, excerpt.lineEnd).join('');
@@ -84,7 +129,6 @@ try {
       assert.deepEqual(Buffer.from(recalled), bytes);
       assert.equal(statSync(directory).mode & 0o777, 0o700);
       assert.equal(statSync(path.join(directory, id + '.json')).mode & 0o777, 0o600);
-      writeFileSync(path.join(evidence, name + '.lean-first-screen.txt'), view.text);
       Object.assign(item, { view: metric(view.text), viewSha256: sha(view.text), recoveredSha256: sha(Buffer.from(recalled)),
         sourceRows: view.sourceLines, observedBlocks: view.jobs,
         stepLabels: [...new Set(profile.parseGhActionsLog(text).rows.map(row => row.step))],
@@ -93,7 +137,6 @@ try {
         saveAndReadbackMs, rssDeltaBytes: process.memoryUsage().rss - beforeRss,
         peakRssKiB: process.resourceUsage().maxRSS, rawDirectoryMode: '0700', rawFileMode: '0600' });
     }
-    report.samples.push(item);
     json('public-measurements.json', report);
     console.log(JSON.stringify(item));
   }

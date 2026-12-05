@@ -3,6 +3,7 @@ import { ghActionsVisibleBody as visible } from "./gh-actions-parser.js";
 
 const panic = /^(?:panic:|fatal error:)/u;
 const packageResult = /^(?:FAIL|ok|\?)\s+\S/u;
+const automakeResult = /^(?:FAIL|PASS): \S+$/u;
 const processEnd = /^##\[error\]Process completed with exit code \d+\./u;
 
 /** Original contiguous diagnostic rows, before display-budget selection. */
@@ -13,7 +14,7 @@ export function ghActionsFailureContext(job: GhActionsJob, position: number,
     const body = visible(row);
     return row.step !== first.step || body.startsWith("##[group]") || body === "##[endgroup]" || isCommand(body);
   };
-  if (processEnd.test(firstBody)) return [first];
+  if (processEnd.test(firstBody) || automakeResult.test(firstBody)) return [first];
   let end = position + 1;
 
   if (/^not ok \d/u.test(firstBody)) {

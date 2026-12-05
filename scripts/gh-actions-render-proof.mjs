@@ -40,7 +40,7 @@ export function verifyGhActionsRenderedEvidence(original, viewText) {
   const view = viewText.split('\n');
   let renderedRows = 0, renderedExcerpts = 0;
   let excerptSection = true;
-  const excerptHeading = /^(?:Emitted failure|Emitted package result|Observed command(?: or first source row| anchor)|Last source row|Exact common command anchor|Same command anchor; observed package result|Reported step comparison: .+) — #[1-9]\d* /u;
+  const excerptHeading = /^(?:Emitted failure|Emitted (?:package|test) result|Observed command(?: or first source row| anchor)|Last source row|Exact common command anchor|Same command anchor; observed (?:package|test) result|Reported step comparison: .+) — #[1-9]\d* /u;
   for (let index = 0; index < view.length; index++) {
     const heading = view[index];
     if (heading === 'Observed blocks (labels may repeat; each occurrence stays separate)' ||

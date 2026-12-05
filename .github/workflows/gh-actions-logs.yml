@@ -65,6 +65,17 @@ jobs:
         run: |
           python3 scripts/gh_actions_trace.py
           python3 scripts/gh-actions-native-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js"
+      - name: Retain bounded public holdout evidence before the full regression suite
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-actions-holdout-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/gh-actions-evidence/public-measurements.json
+            ${{ runner.temp }}/gh-actions-evidence/*archive-inventory.json
+            ${{ runner.temp }}/gh-actions-evidence/jq-mixed.*-first-screen.txt
+            ${{ runner.temp }}/gh-actions-evidence/native-terminal-measurements.json
+          if-no-files-found: error
       - name: Retain bounded native diagnosis before later checks
         if: ${{ !cancelled() && steps.native.outcome == 'failure' }}
         uses: actions/upload-artifact@v4

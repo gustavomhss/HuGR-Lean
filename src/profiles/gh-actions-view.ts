@@ -19,14 +19,21 @@ export interface GhActionsView {
   readonly jobs: number;
   readonly failureLines: readonly number[];
 }
-const failure = /^(?:--- FAIL:|panic:|fatal error:|FAIL(?:\s|$)|##\[error\]|Error:|error(?:\[|:)|npm ERR!|not ok \d|FAILED(?:\s|$)|E\s{3,})/u;
+const failure = /^(?:--- FAIL:|panic:|fatal error:|FAIL(?:: \S+$|\s|$)|##\[error\]|Error:|error(?:\[|:)|npm ERR!|not ok \d|FAILED(?:\s|$)|E\s{3,})/u;
 const command = /^(?:##\[group\])?(?:Run )?(?:go test|(?:npm|pnpm|yarn|bun) (?:test|run|build)|cargo (?:test|build)|pytest|python[0-9.]* -m pytest|dotnet (?:test|build)|make|cmake --build|ctest)(?:\s|$)/u;
 const packageResult = /^(?:FAIL|ok|\?)\s+(\S+)/u;
+const automakeResult = /^(?:FAIL|PASS): (\S+)$/u;
 function range(rows: readonly GhActionsRow[], start = 0, end = rows.length): string {
   return end - start === 1 ? `L${rows[start]!.line}` : `L${rows[start]!.line}–L${rows[end - 1]!.line}`;
 }
 function locator(row: GhActionsRow): string { return `#${row.occurrence} L${row.line}`; }
-function resultSubject(row: GhActionsRow): string | undefined { return packageResult.exec(visible(row))?.[1]; }
+function resultSubject(row: GhActionsRow): string | undefined {
+  const body = visible(row), test = automakeResult.exec(body)?.[1];
+  if (test !== undefined) return `automake:${test}`;
+  const pkg = packageResult.exec(body)?.[1];
+  return pkg === undefined ? undefined : `go:${pkg}`;
+}
+function resultNoun(row: GhActionsRow): string { return automakeResult.test(visible(row)) ? "test" : "package"; }
 const ending = "\nAll omitted text, original ordering and line endings remain in the verified recovery entry.\n";
 const endingBytes = Buffer.byteLength(ending);
 function excerptTitle(rows: readonly GhActionsRow[], title: string, count = rows.length): string {
@@ -116,7 +123,7 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
     const unambiguous = ownScope && ownIndex.anchors.get(ownScope.key)?.length === 1;
     if (!named && !prior) continue;
     if (resultSubject(failed) && !covered.has(failed.line) && !emitted.has(failed.line)) {
-      if (excerpt([failed], "Emitted package result")) emitted.add(failed.line);
+      if (excerpt([failed], `Emitted ${resultNoun(failed)} result`)) emitted.add(failed.line);
     }
     if (prior && !emitted.has(prior.line)) {
       if (excerpt([prior], "Observed command anchor")) emitted.add(prior.line);
@@ -132,7 +139,9 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
       if (!anchor && !sameStep) continue;
       const scope = siblingScope?.rows ?? stepRows(siblingIndex, failed.step);
       const results = scope.filter(row => failureSubjects.has(resultSubject(row) ?? ""));
-      if (!results.length && sameStep) {
+      // A named-step tail is context only when no recognized failed subject is
+      // known. It cannot substitute an unrelated test/package for that subject.
+      if (!results.length && sameStep && failureSubjects.size === 0) {
         const last = scope.at(-1);
         if (last) results.push(last);
       }
@@ -145,7 +154,9 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
       }
       for (const result of results.slice(0, 2)) {
         if (emitted.has(result.line)) continue;
-        if (excerpt([result], named ? `Reported step comparison: ${safe(failed.step)}` : "Same command anchor; observed package result")) emitted.add(result.line);
+        const title = sameStep && result.step === failed.step ? `Reported step comparison: ${safe(failed.step)}` :
+          `Same command anchor; observed ${resultNoun(result)} result`;
+        if (excerpt([result], title)) emitted.add(result.line);
       }
     }
     if (bytes > budget * 0.78) break;
@@ -271,7 +282,7 @@ function commandScopes(job: GhActionsJob): CommandScope[] {
 function failurePriority(row: GhActionsRow): number {
   const body = visible(row);
   if (/^(?:--- FAIL:|panic:|fatal error:|not ok \d|FAILED(?:\s|$))/u.test(body)) return 0;
-  if (/^FAIL\s+\S/u.test(body)) return 1;
+  if (/^FAIL(?:: \S+$|\s+\S)/u.test(body)) return 1;
   if (/^##\[error\]/u.test(body)) return 2;
   return 3;
 }

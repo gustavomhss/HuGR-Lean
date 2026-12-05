@@ -83,6 +83,17 @@ test("render oracle keeps a Braille job label after the final native progress ep
   assert.ok(verify(source, view.text).renderedRows > 0);
 });
 
+test("render oracle requires bodies under Automake result headings", () => {
+  const source = row("linux", "PASS: tests/shtest", "Test");
+  for (const title of ["Emitted test result", "Same command anchor; observed test result"]) {
+    const heading = `${title} — #1 linux | Test | L1\n`;
+    const body = "  L1 2026-12-05T12:00:00.000Z PASS: tests/shtest\n";
+    assert.deepEqual(verify(source, heading + body), { renderedRows: 1, renderedExcerpts: 1 });
+    assert.throws(() => verify(source, heading), { code: "ERR_ASSERTION" });
+    assert.throws(() => verify(source, heading + body.replace("shtest", "another-test")), { code: "ERR_ASSERTION" });
+  }
+});
+
 const python = process.platform === "win32" ? "python" : "python3";
 const available = spawnSync(python, ["--version"], { timeout: 5_000 }).status === 0;
 test("native harness proof rejects missing activation and unavailable model consumption", { skip: !available }, () => {
