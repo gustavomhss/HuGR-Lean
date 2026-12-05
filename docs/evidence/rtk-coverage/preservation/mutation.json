@@ -1,0 +1,12 @@
+{
+  "schema": "hugr-lean/docker-preservation-probe/1",
+  "file": "src/profiles/docker-ps.ts",
+  "test": "docker ps preserves every cell header row order and empty ports through the default registry",
+  "mutation": "Remove the closing COMMAND quote from both emitted and required source spans",
+  "sourceBeforeSha256": "c1f6cfe7e4e71e1a48e83ed0dd6560b97dff904a908f6e3ca8efc9afe68f4e28",
+  "mutatedSha256": "68110a47a4393a75bcf338d6f8f843ffe3eb087eed733793e4c6dfe06718503d",
+  "restoredSha256": "c1f6cfe7e4e71e1a48e83ed0dd6560b97dff904a908f6e3ca8efc9afe68f4e28",
+  "exactRestoration": true,
+  "mutantExit": 1,
+  "restoredExit": 0
+}

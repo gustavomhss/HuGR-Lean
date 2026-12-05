@@ -37,3 +37,12 @@ the installed tarball byte-for-byte and retains copies with their SHA-256 hashes
 the archive and package-provenance.json in lean-package-<candidate-sha>.
 Producer license references in SOURCES.md describe repository evidence, not
 shipment of those producers or their assets.
+
+RTK coverage reference: rtk-ai/rtk v1.3.0 at
+b3693b49c56ce2bf8d6529600a8a586345a6f226,
+src/cmds/cloud/container.rs (docker_ps and docker_ps_all), Apache-2.0.
+This slice uses the donor only to identify use cases. No RTK source, comments,
+fixtures, engine or proxy were copied or adapted; no RTK code is shipped.
+The docker-ps parser, tests and collectors are original HuGR-Lean code.
+Native Docker captures and producer source references are recorded separately
+in fixtures/profiles/docker-ps/SOURCES.md.

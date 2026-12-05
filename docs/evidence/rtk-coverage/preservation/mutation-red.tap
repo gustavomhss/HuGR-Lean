@@ -1,0 +1,51 @@
+TAP version 13
+# Subtest: docker ps preserves every cell header row order and empty ports through the default registry
+not ok 1 - docker ps preserves every cell header row order and empty ports through the default registry
+  ---
+  duration_ms: 17.349256
+  type: 'test'
+  location: '/workspace/scratch/4a5060ca59f0/hugr-lean-rtk-coverage/tests/profile-docker-ps.test.ts:1:2395'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+      'CONTAINER ID\tIMAGE\tCOMMAND\tCREATED\tSTATUS\tPORTS\tNAMES\n' +
+    +   'abcdef123456\tregistry.example:5000/team/web:latest\t"sleep  3600\t2 hours ago\tUp 2 hours (healthy)\t127.0.0.1:8080->80/tcp, [::]:8080->80/tcp, 443/tcp\tweb-1\n' +
+    +   '123456abcdef\tworker:local\t"sh -c \\"echo  x\\"\t3 days ago\tExited (7) 2 hours ago\t\tworker_1\n' +
+    +   '654321fedcba\t<no image>\t"\tLess than a second ago\tCreated\t8000-8002/udp, 9000/sctp\tpending\n'
+    -   'abcdef123456\tregistry.example:5000/team/web:latest\t"sleep  3600"\t2 hours ago\tUp 2 hours (healthy)\t127.0.0.1:8080->80/tcp, [::]:8080->80/tcp, 443/tcp\tweb-1\n' +
+    -   '123456abcdef\tworker:local\t"sh -c \\"echo  x\\""\t3 days ago\tExited (7) 2 hours ago\t\tworker_1\n' +
+    -   '654321fedcba\t<no image>\t""\tLess than a second ago\tCreated\t8000-8002/udp, 9000/sctp\tpending\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    CONTAINER ID	IMAGE	COMMAND	CREATED	STATUS	PORTS	NAMES
+    abcdef123456	registry.example:5000/team/web:latest	"sleep  3600"	2 hours ago	Up 2 hours (healthy)	127.0.0.1:8080->80/tcp, [::]:8080->80/tcp, 443/tcp	web-1
+    123456abcdef	worker:local	"sh -c \"echo  x\""	3 days ago	Exited (7) 2 hours ago		worker_1
+    654321fedcba	<no image>	""	Less than a second ago	Created	8000-8002/udp, 9000/sctp	pending
+    
+  actual: |-
+    CONTAINER ID	IMAGE	COMMAND	CREATED	STATUS	PORTS	NAMES
+    abcdef123456	registry.example:5000/team/web:latest	"sleep  3600	2 hours ago	Up 2 hours (healthy)	127.0.0.1:8080->80/tcp, [::]:8080->80/tcp, 443/tcp	web-1
+    123456abcdef	worker:local	"sh -c \"echo  x\"	3 days ago	Exited (7) 2 hours ago		worker_1
+    654321fedcba	<no image>	"	Less than a second ago	Created	8000-8002/udp, 9000/sctp	pending
+    
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/4a5060ca59f0/hugr-lean-rtk-coverage/tests/profile-docker-ps.test.ts:52:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 493.374038

@@ -33,7 +33,8 @@ passthrough, and complete setup and removal instructions.
 ## Use Lean with a coding agent
 
 - **Through the agent's shell.** A harness that uses supported shell calls through the activated
-  PATH can keep its existing command tool. For a specific process tree, start a compatible harness
+  PATH or the exported `SHELL` can keep its existing command tool after `hugr-lean on`.
+  Lean retains the original absolute shell executable. For a specific process tree, start a compatible harness
   with `hugr-lean launch -- <harness> [args...]` on macOS or Linux. If the harness exposes a shell
   setting, you can select `hugr-lean-shell` there. Setup and compatibility details are in the
   [shell guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#native-shell-selection).

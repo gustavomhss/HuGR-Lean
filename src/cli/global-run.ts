@@ -7,6 +7,8 @@ import { getProfiles } from "../core/profile-selection.js";
 import { matchBunSession } from "../profiles/bun-session.js";
 import { terminalCompilerReport } from "../profiles/tsc.js";
 import { bunRunTerminalReport } from "./bun-run.js";
+import { dockerPsTerminalReport } from "./docker-ps.js";
+import { literalDockerContext } from "./docker-context.js";
 import { eslintTerminalReport } from "./eslint-terminal.js";
 import { runForegroundTerminal } from "./foreground-terminal.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
@@ -59,13 +61,19 @@ function enabled(file: string): boolean {
 }
 
 async function main(): Promise<void> {
-  const [state, program, real, ...args] = process.argv.slice(2);
-  if (!state || !isAbsolute(state) || !program || !real || !globalPrograms.some((name) => name === program)) {
+  const supplied = process.argv.slice(2);
+  const shellEntry = supplied[0] === "--shell-entry";
+  if (shellEntry) supplied.shift();
+  const dockerContext = supplied[0] === "--docker-context" ? (supplied.shift(), supplied.shift()) : undefined;
+  const [state, program, real, ...args] = supplied;
+  if (!state || !isAbsolute(state) || !program || !real ||
+      !(globalPrograms.some((name) => name === program) || shellEntry && program === "zsh") ||
+      shellEntry && (!isAbsolute(real) || !["bash", "zsh"].includes(program))) {
     throw new Error("Invalid global executable entry");
   }
   const terminal = program === "rg";
   const bun = program === "bun";
-  const shell = program === "bash" || program === "sh";
+  const shell = program === "bash" || program === "sh" || shellEntry;
   const bunCapture = { HUGR_LEAN_BUN_ACTIVE: "1" };
   const alreadyLaunched = shell && !!process.env.HUGR_LEAN_LAUNCH_SHELL;
   const active = !alreadyLaunched && enabled(state);
@@ -73,7 +81,7 @@ async function main(): Promise<void> {
   // The constant script passes the selected executable and all arguments literally.
   const dispatcher = existsSync("/bin/bash") ? "/bin/bash" : "/bin/sh";
   const script = dispatcher === "/bin/bash" ? nativeBashExec : 'set +p; exec "$@"';
-  const argv = ["-p", "-c", script, program, real, ...args];
+  const argv = ["-p", "-c", script, shellEntry ? real : program, real, ...args];
   // The foreground script owns the compiler or Bun report, even when its
   // children resolve our global shims. Other capture routes retain their checks.
   if (active && !inPackageScript(process.env) && [0, 1, 2].every(isatty)) {
@@ -83,6 +91,7 @@ async function main(): Promise<void> {
       : program === "yarn" ? yarnRunTerminalReport(args, real)
       : program === "vite" || program === "vitest" ? viteVitestReport(program, args, real)
       : program === "eslint" ? eslintTerminalReport(args, real)
+      : program === "docker" ? literalDockerContext(dockerContext, invoked) ? dockerPsTerminalReport(invoked) : undefined
       : !bun ? terminalCompilerReport(invoked)
       : args[0] === "run" && !process.env.HUGR_LEAN_BUN_ACTIVE ? bunRunTerminalReport(args) : undefined;
     if (report) {

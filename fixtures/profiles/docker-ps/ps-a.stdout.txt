@@ -1,0 +1,4 @@
+CONTAINER ID   IMAGE            COMMAND               CREATED         STATUS                              PORTS                       NAMES
+c77d60a5b5f8   busybox:1.37.0   "sh -c 'exit 7'"      1 second ago    Exited (7) Less than a second ago                               lean-proof-2319-1796432110840279057-stopped
+272e9f3e1971   busybox:1.37.0   "sh -c 'sleep 600'"   1 second ago    Up Less than a second               127.0.0.1:32768->8080/tcp   lean-proof-2319-1796432110840279057-running-ports
+01d080e8f108   busybox:1.37.0   "sh -c 'sleep 600'"   3 seconds ago   Up Less than a second                                           lean-proof-2319-1796432110840279057-running-empty
