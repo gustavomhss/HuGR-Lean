@@ -35,25 +35,63 @@ def execute(argv, env, cwd, timeout=120):
                           capture_output=True, timeout=timeout)
 
 
-def successful_calls(trace, native):
+def successful_execs(trace):
     # Adapted from this repository's MIT scripts/gh-actions-native-smoke.py at
     # 26c492d8ef8162286b2b6cf6d9b337297c5dd42b. Preserve unfinished/resumed execve
-    # handling; retain only exact native-gh argv, never host trace content.
+    # handling. Keep host trace content private; publish only verified counts/hashes.
     found, unfinished = [], {}
-    pattern = re.compile(r'execve\(("(?:\\.|[^"\\])*"), (\[.*?\]), .*?\)\s+= 0')
+    pattern = re.compile(r'execve\(("(?:\\.|[^"\\])*")\s*,\s*(\[.*\])\s*,\s*(?:0x[0-9a-f]+|NULL)(?: /\* \d+ vars \*/)?\s*\)\s+= 0')
     for line in trace.read_text().splitlines():
         tagged = re.match(r"\s*(\d+)\s+(.*)", line)
+        pid = None
         if tagged:
             pid, line = tagged.groups()
             if line.endswith("<unfinished ...>"):
+                assert pid not in unfinished, "overlapping native execve trace"
                 unfinished[pid] = line[:-len("<unfinished ...>")]
                 continue
             if line.startswith("<... execve resumed>"):
-                line = unfinished.pop(pid, "") + line[len("<... execve resumed>"):]
-        event = pattern.search(line)
-        if event and Path(json.loads(event[1])).resolve() == native:
-            found.append(json.loads(event[2]))
+                assert pid in unfinished, "unmatched resumed native execve trace"
+                line = unfinished.pop(pid) + line[len("<... execve resumed>"):]
+        if not line.startswith("execve(") or not re.search(r"\)\s+= 0$", line):
+            continue
+        event = pattern.fullmatch(line)
+        assert event and pid, "unrecognized successful execve trace"
+        try:
+            executable, argv = json.loads(event[1]), json.loads(event[2])
+        except json.JSONDecodeError:
+            raise AssertionError("truncated or unknown execve arguments") from None
+        assert isinstance(executable, str) and isinstance(argv, list) and all(isinstance(arg, str) for arg in argv)
+        found.append({"pid": int(pid), "executable": Path(executable).resolve(), "argv": argv})
+    assert not unfinished, "incomplete native execve trace"
     return found
+
+
+def successful_calls(trace, native):
+    return [event["argv"] for event in successful_execs(trace) if event["executable"] == native.resolve()]
+
+
+def activation_proof(trace, native, node, lean, global_root):
+    """Require gh's own shim -> installed CLI -> native exec chain, in one PID."""
+    events = successful_execs(trace)
+    shim, entry, enabled = global_root / "bin/gh", lean.with_name("global-run.js"), global_root / "enabled"
+    shims = [(index, event) for index, event in enumerate(events) if event["executable"] == shim.resolve()]
+    assert len(shims) == 1, "activated gh shim was not executed exactly once"
+    collectors = [(index, event) for index, event in enumerate(events)
+                  if event["executable"] == Path(node).resolve() and len(event["argv"]) >= 4
+                  and event["argv"][1] == str(entry) and event["argv"][3] == "gh"]
+    assert len(collectors) == 1, "installed gh CLI was not executed exactly once"
+    calls = [(index, event) for index, event in enumerate(events) if event["executable"] == native.resolve()]
+    assert len(calls) == 1, "native gh was not executed exactly once"
+    (shim_index, shim_event), (cli_index, cli_event), (native_index, native_event) = shims[0], collectors[0], calls[0]
+    assert shim_index < cli_index < native_index, "activation exec order differs"
+    assert shim_event["pid"] == cli_event["pid"] == native_event["pid"], "activation is unrelated to the native gh process"
+    args = cli_event["argv"]
+    assert len(args) == 5 + len(ARGV) and args[2] == str(enabled) and Path(args[4]).resolve() == native.resolve()
+    assert args[5:] == shim_event["argv"][1:] == native_event["argv"][1:] == ARGV, "activation argv differs"
+    assert enabled.is_file(), "observed global activation is not enabled"
+    return {"shimExecutions": 1, "installedGhCliExecutions": 1, "sameProcessActivationChain": True,
+            "shimSHA256": SHA(shim.read_bytes()), "installedGlobalRunSHA256": SHA(entry.read_bytes())}
 
 
 def consumption(export, live, expected, model):
@@ -172,6 +210,7 @@ def prove(args, receipt, area):
     calls = [event for event in events if event.get("type") == "tool_use"]
     assert len(calls) == 1 and calls[0]["part"]["tool"] == "bash", "model did not use one native bash tool"
     assert len(native_calls) == 1 and native_calls[0][1:] == ARGV, "native argv differs"
+    receipt.update(activation_proof(trace, native, args.node, args.lean, config / "hugr-lean/global"))
     live = calls[0]
     state = live["part"]["state"]
     assert state["status"] == "completed" and state["input"]["command"] == COMMAND, "native tool call differs"
@@ -211,6 +250,7 @@ def main():
             prove(args, receipt, Path(scratch))
     except ProviderUnavailable as error:
         receipt.update({"status": "pending_provider", "reason": str(error), "nativeToolByteExact": False})
+        code = 1
     except Exception as error:
         receipt.update({"status": "failed", "reason": type(error).__name__, "detail": str(error)[:500], "nativeToolByteExact": False})
         code = 1

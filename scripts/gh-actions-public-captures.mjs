@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { RawStore } from '../dist/raw/index.js';
+import { verifyGhActionsRenderedEvidence } from './gh-actions-render-proof.mjs';
 
 const capture = path.resolve(process.env.CAPTURE_DIR ?? '.gh-actions-captures');
 const evidence = path.resolve(process.env.EVIDENCE_DIR ?? '.gh-actions-evidence');
@@ -69,6 +70,7 @@ try {
       }
       assert.ok(view, name + ': complete public matrix was not recognized');
       assert.ok(Buffer.byteLength(view.text) <= 16 * 1024);
+      const rendered = verifyGhActionsRenderedEvidence(text, view.text);
       const lines = text.match(/[^\n]*\n|[^\n]+$/gu) ?? [];
       for (const excerpt of view.excerpts) {
         const original = lines.slice(excerpt.lineStart - 1, excerpt.lineEnd).join('');
@@ -87,6 +89,7 @@ try {
         sourceRows: view.sourceLines, observedBlocks: view.jobs,
         stepLabels: [...new Set(profile.parseGhActionsLog(text).rows.map(row => row.step))],
         byteExact: true, sourceRangesVerified: view.excerpts.length, viewLatencyMs: times,
+        renderedRowsVerified: rendered.renderedRows, renderedExcerptsVerified: rendered.renderedExcerpts,
         saveAndReadbackMs, rssDeltaBytes: process.memoryUsage().rss - beforeRss,
         peakRssKiB: process.resourceUsage().maxRSS, rawDirectoryMode: '0700', rawFileMode: '0600' });
     }

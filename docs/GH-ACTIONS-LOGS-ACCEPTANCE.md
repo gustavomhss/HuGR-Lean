@@ -12,7 +12,20 @@ complete original is saved, read back and compared byte for byte. The independen
 collector from [#191](https://github.com/gustavomhss/HuGR-Lean/pull/191) still owns
 the original and the terminal writer if the Node process dies.
 
-**The terminal path and native harness boundary have passed hosted qualification.**
+## Follow-up review status
+
+Review after published candidate `3afec0ada0e6bd585c1c9a40526a8fc620f9f1ce`
+found truncated Error/panic/TAP diagnostics, repeated-block work that could exceed
+the broker response window, a single-space `make test` anchor mismatch, and an
+overstated `--log-failed` absence message. The follow-up fixes have focused
+regressions and stronger rendered-source and native-harness proof gates. Their
+exact-SHA hosted qualification is pending; earlier green receipts do not cover
+these newly reproduced cases. The changed profile also requires new view hashes
+before the earlier readability or named-step results can qualify its output.
+
+## Earlier completed qualification
+
+**The earlier terminal path and native harness boundary passed hosted qualification.**
 The recorded snapshot is candidate `ec035466e5047a3d54887b37f78d001b7b186159`,
 [CI run 47546978489](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47546978489).
 Its [retained receipts](evidence/gh-actions-logs/ec035466/README.md) bind the installed
@@ -73,7 +86,7 @@ The governing contract is [A1–A6 in the brief](GH-ACTIONS-LOGS-BRIEF.md).
 | ID | Implemented evidence | Qualification and limits |
 | --- | --- | --- |
 | A1 — Invocation | Strict admission, exact original argv, explicit run and job-only forms, `--attempt`, `-a`, `--repo`, `-R`, equals and separate values; unsupported native routes | Eight real compact invocations, four pipe/redirection comparisons and four unsupported native forms pass, with one native execution per call. Run + job remains native. The final CI separately requires the prompt-enabled warning, as explained below. Live interactive selection is not automated. |
-| A2 — Evidence | Mixed and successful public matrices, an earlier named-step holdout, repeated labels/anchors, retry boundaries, full short failure body, UTF-16 spans, UTF-8/BOM, tabs, CRLF/LF, Unicode and controls | Public source ranges and raw round trips pass. The earlier named-step receipt uses identical pure-profile source; the latest holdout emits `UNKNOWN STEP`. Unknown boundaries decline; no inferred job IDs or conclusions. Retry ambiguity is tested with controlled fixtures. |
+| A2 — Evidence | Mixed and successful public matrices, an earlier named-step holdout, repeated labels/anchors, retry boundaries, full short failure body, UTF-16 spans, UTF-8/BOM, tabs, CRLF/LF, Unicode and controls | Public source ranges and raw round trips pass at the recorded snapshot. The earlier named-step receipt used identical pure-profile source through `3afec0ad`; it does not qualify the changed follow-up profile. The latest holdout emits `UNKNOWN STEP`. Unknown boundaries decline; no inferred job IDs or conclusions. Retry ambiguity is tested with controlled fixtures. |
 | A3 — Readability and scale | First views under 16 KiB; public captures, pinned tokenizer, view/save timings; five fresh-agent first-view observations; native and gh-bench baselines | Pilot supports evidence availability, not a statistical or human speedup. Historical 7.2 MB hash was not reproduced; current public capture and separate 7.209 MB controlled test are identified below. |
 | A4 — Exact recovery | Save plus readback before replacement, printed receipt, byte equality and SHA-256, owner-only modes, finite TTL/capacity, mismatch/save/full/expiry/encoding/boundary/stall/oversize checks | All eight installed real-`gh` recalls match the independently observed merged PTY stream from that invocation, including native progress bytes. Public and controlled round trips also pass. Raw logs and raw-store entries are excluded from artifacts. |
 | A5 — Process boundary | Bash/Zsh PTYs; stdout/stderr pipes and files; pipefail; native nonzero status; Ctrl-C/SIGTERM; SIGINT/SIGTERM during readback; three Node SIGKILL stages; startup fault and one-execution checks | 44 controlled process checks, existing curl collector smoke and the full shared regression suite pass. Keyboard Ctrl-C byte comparison uses echo off and `NOFLSH`; its scope is stated below. |

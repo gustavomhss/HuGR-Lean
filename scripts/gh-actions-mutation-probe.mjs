@@ -37,6 +37,17 @@ probe('src/cli/gh-actions.ts', 'recalled === undefined || !Buffer.from(recalled,
 probe('src/cli/gh-actions-recovery.ts', 'return join(dirname(defaultRawDirectory()), "gh-actions");',
   'return defaultRawDirectory();', ['tests/gh-actions-recovery.test.ts'],
   /not ok .*published gh receipt survives default-namespace eviction/u);
+probe('src/profiles/gh-actions-view.ts', 'return `  L${row.line} ${row.timestamp ?',
+  'return `  L${row.line + 1} ${row.timestamp ?', ['tests/gh-actions-proof.test.ts'],
+  /not ok .*rendered source lines are independently verified/u);
+probe('src/profiles/gh-actions-view.ts',
+  'const after = ghActionsFailureContext(job, position, body => command.test(body));',
+  'const after = ghActionsFailureContext(job, position, body => command.test(body)).slice(0, 4);',
+  ['tests/gh-actions-failure-context.test.ts'], /not ok .*short Error cause chains retain/u);
+probe('src/profiles/gh-actions-view.ts',
+  'const continuation = (count: number) => count < after.length ?',
+  'const continuation = (count: number) => false ?',
+  ['tests/gh-actions-failure-context.test.ts'], /not ok .*a bounded TAP excerpt identifies/u);
 const report = { candidateSha: process.env.CANDIDATE_SHA, restored: true, checks };
 writeFileSync(path.join(process.env.EVIDENCE_DIR, 'mutation-preservation.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report));

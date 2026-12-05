@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+import { createGhActionsView } from "../src/profiles/gh-actions.js";
+
+const { verifyGhActionsRenderedEvidence: verify } = await import(new URL("../scripts/gh-actions-render-proof.mjs", import.meta.url).href);
+const row = (job: string, body: string, step = "UNKNOWN STEP") =>
+  `${job}\t${step}\t2026-12-05T12:00:00.000Z ${body}\r\n`;
+const original = ["linux", "windows"].map(job => row(job, "##[group]Run go test ./...") +
+  Array.from({ length: 40 }, (_, index) => row(job, `detail ${index} ${"x".repeat(60)}`)).join("") +
+  row(job, `${job === "windows" ? "FAIL" : "ok"}\tacme/pkg\t0.123s`) +
+  (job === "windows" ? row(job, "##[error] café 😀\t\x1b[31mexact evidence\x1b[0m\u202e") +
+    "windows\tUNKNOWN STEP\t    timestamp-less continuation\tkept\r\n" : "")).join("");
+
+test("rendered source lines are independently verified against the captured bytes", () => {
+  const view = createGhActionsView(original)!;
+  assert.ok(view);
+  const proof = verify(original, view.text);
+  assert.ok(proof.renderedRows > 0 && proof.renderedExcerpts > 0);
+  const mutations = [
+    view.text.replace(/(  L)([1-9]\d*)/u, (_: string, prefix: string, number: string) => prefix + (Number(number) + 1)),
+    view.text.replace("exact evidence", "corrupted evidence"),
+    view.text.replace(/(  L\d+ )2026/u, (_: string, prefix: string) => prefix + "2025"),
+    view.text.replace(/(Emitted failure — #[1-9]\d* )windows/u, "$1linux"),
+    view.text.replace(/^(  L\d+ .*\n)/mu, "$1$1"),
+    view.text.replace(/^  L\d+ .*\n/mu, ""),
+  ];
+  for (const mutant of mutations) {
+    assert.notEqual(mutant, view.text, "rendered-evidence mutation must apply");
+    // Source and metadata remain correct: only the consumer-visible evidence is damaged.
+    assert.throws(() => verify(original, mutant), { code: "ERR_ASSERTION" });
+  }
+  assert.deepEqual(verify(original, view.text), proof);
+});
+
+test("render oracle keeps native progress, BOM, control escaping and missing timestamps distinct", () => {
+  const episode = "\x1b[?25l\r\x1b[K\r\x1b[36m⣾\x1b[0m\x1b[?25h\r\x1b[K";
+  const preamble = episode.repeat(3);
+  const source = preamble + "\ufeff" + original;
+  const view = createGhActionsView(source)!;
+  assert.ok(view);
+  assert.ok(verify(source, view.text).renderedRows > 0);
+  const first = "Build — #1 linux | Set up job | L1\n  L1 \ufeff2026-12-05T12:00:00.000Z café\n";
+  const firstSource = preamble + "linux\tSet up job\t\ufeff2026-12-05T12:00:00.000Z café\r\n";
+  assert.deepEqual(verify(firstSource, first), { renderedRows: 1, renderedExcerpts: 1 });
+  assert.throws(() => verify(firstSource, first.replace("café", "cafe")), { code: "ERR_ASSERTION" });
+});
+
+test("render oracle keeps a Braille job label after the final native progress episode", () => {
+  const source = "\x1b[?25l\x1b[?25h\r\x1b[K".repeat(3) + original.replace(/^linux\t/gmu, "⣾linux\t");
+  const view = createGhActionsView(source)!;
+  assert.ok(view);
+  assert.match(view.text, /Exact common command anchor — #1 ⣾linux/u);
+  assert.ok(verify(source, view.text).renderedRows > 0);
+});
+
+const python = process.platform === "win32" ? "python" : "python3";
+const available = spawnSync(python, ["--version"], { timeout: 5_000 }).status === 0;
+test("native harness proof rejects missing activation and unavailable model consumption", { skip: !available }, () => {
+  const result = spawnSync(python, [fileURLToPath(new URL("./gh-actions-harness-proof.py", import.meta.url))],
+    { encoding: "utf8", timeout: 15_000 });
+  assert.equal(result.error, undefined);
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+});

@@ -38,11 +38,11 @@ test("named steps compare observed labels without inventing a step for unknown",
   assert.doesNotMatch(createGhActionsView(matrix())!.text, /reported step comparison:.*UNKNOWN STEP/iu);
 });
 
-test("failed-only view explicitly states sibling logs were not captured", () => {
+test("failed-only view explicitly states that successful sibling context may be absent", () => {
   const source = matrix().split("\n").filter(line => line.startsWith("build (windows-latest)\t")).join("\n") + "\n";
   const view = createGhActionsView(source, { logFailed: true });
   assert.ok(view);
-  assert.match(view.text, /sibling.*not captured/iu);
+  assert.match(view.text, /successful sibling.*may be absent/iu);
 });
 
 test("parser retains UTF16 spans, BOM, Unicode, tabs, endings and repeated occurrences", () => {

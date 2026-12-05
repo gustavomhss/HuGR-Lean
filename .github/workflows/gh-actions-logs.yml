@@ -90,6 +90,13 @@ jobs:
           tar -xzf "$RUNNER_TEMP/gh-harness/opencode.tar.gz" -C "$RUNNER_TEMP/gh-harness"
           python3 scripts/gh-actions-opencode-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" \
             --opencode-bin "$RUNNER_TEMP/gh-harness/opencode" --model opencode/big-pickle
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          receipt = json.loads((Path(os.environ["EVIDENCE_DIR"]) / "opencode-native-receipt.json").read_text())
+          assert receipt["status"] == "passed_native_boundary", "native harness consumption remains unqualified"
+          assert receipt["sameProcessActivationChain"] and receipt["installedGhCliExecutions"] == receipt["shimExecutions"] == 1
+          PY
       - name: Run the full regression suite and installed package checks
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |

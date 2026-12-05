@@ -1,6 +1,7 @@
 import type { Span } from "../core/types.js";
 import { parseGhActionsLog, ghActionsDisplay as safe, ghActionsVisibleBody as visible } from "./gh-actions-parser.js";
 import type { GhActionsJob, GhActionsRow } from "./gh-actions-parser.js";
+import { ghActionsFailureContext } from "./gh-actions-failure.js";
 
 export interface GhActionsViewOptions { readonly maxViewBytes?: number; readonly logFailed?: boolean }
 export interface GhActionsExcerpt {
@@ -18,14 +19,23 @@ export interface GhActionsView {
   readonly jobs: number;
   readonly failureLines: readonly number[];
 }
-const failure = /^(?:--- FAIL:|FAIL(?:\s|$)|##\[error\]|Error:|error(?:\[|:)|npm ERR!|not ok \d|FAILED(?:\s|$)|E\s{3,})/u;
-const command = /^(?:##\[group\])?(?:Run )?(?:go test|(?:npm|pnpm|yarn|bun) (?:test|run|build)|cargo (?:test|build)|pytest|python[0-9.]* -m pytest|dotnet (?:test|build)|make(?: |$)|cmake --build|ctest)(?:\s|$)/u;
+const failure = /^(?:--- FAIL:|panic:|fatal error:|FAIL(?:\s|$)|##\[error\]|Error:|error(?:\[|:)|npm ERR!|not ok \d|FAILED(?:\s|$)|E\s{3,})/u;
+const command = /^(?:##\[group\])?(?:Run )?(?:go test|(?:npm|pnpm|yarn|bun) (?:test|run|build)|cargo (?:test|build)|pytest|python[0-9.]* -m pytest|dotnet (?:test|build)|make|cmake --build|ctest)(?:\s|$)/u;
 const packageResult = /^(?:FAIL|ok|\?)\s+(\S+)/u;
-function range(rows: readonly GhActionsRow[]): string {
-  return rows.length === 1 ? `L${rows[0]!.line}` : `L${rows[0]!.line}–L${rows[rows.length - 1]!.line}`;
+function range(rows: readonly GhActionsRow[], start = 0, end = rows.length): string {
+  return end - start === 1 ? `L${rows[start]!.line}` : `L${rows[start]!.line}–L${rows[end - 1]!.line}`;
 }
 function locator(row: GhActionsRow): string { return `#${row.occurrence} L${row.line}`; }
 function resultSubject(row: GhActionsRow): string | undefined { return packageResult.exec(visible(row))?.[1]; }
+const ending = "\nAll omitted text, original ordering and line endings remain in the verified recovery entry.\n";
+const endingBytes = Buffer.byteLength(ending);
+function excerptTitle(rows: readonly GhActionsRow[], title: string, count = rows.length): string {
+  const first = rows[0]!;
+  return `${title} — #${first.occurrence} ${safe(first.job)} | ${safe(first.step)} | ${range(rows, 0, count)}\n`;
+}
+function displayedRow(row: GhActionsRow): string {
+  return `  L${row.line} ${row.timestamp ? safe(row.timestamp) : "[timestamp unavailable]"} ${safe(row.body)}\n`;
+}
 
 /** The caller must verify an exact per-invocation recovery receipt before using this view. */
 export function createGhActionsView(output: string, options: GhActionsViewOptions = {}): GhActionsView | undefined {
@@ -37,14 +47,13 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
   let bytes = 0;
   function add(text: string): boolean {
     const size = Buffer.byteLength(text);
-    if (bytes + size > budget) return false;
+    if (bytes + size + endingBytes > budget) return false;
     chunks.push(text); bytes += size; return true;
   }
-  function excerpt(rows: readonly GhActionsRow[], title: string): boolean {
+  function excerpt(rows: readonly GhActionsRow[], title: string, continuation = ""): boolean {
     if (!rows.length) return false;
     const first = rows[0]!, last = rows[rows.length - 1]!;
-    const text = `${title} — #${first.occurrence} ${safe(first.job)} | ${safe(first.step)} | ${range(rows)}\n` +
-      rows.map(row => `  L${row.line} ${row.timestamp ? safe(row.timestamp) : "[timestamp unavailable]"} ${safe(row.body)}\n`).join("");
+    const text = excerptTitle(rows, title) + rows.map(displayedRow).join("") + continuation;
     if (!add(text)) return false;
     excerpts.push({ lineStart: first.line, lineEnd: last.line, span: [first.span[0], last.span[1]],
       job: first.job, occurrence: first.occurrence, step: first.step });
@@ -52,7 +61,7 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
   }
   if (!add(`GitHub Actions — compact evidence\n${log.rows.length} original lines; ${log.jobs.length} observed job blocks. Job IDs and conclusions: unknown.\n`)) return;
   if (log.terminalPreamble) add(`${Buffer.byteLength(output.slice(...log.terminalPreamble))} bytes of native progress controls retained in original source line 1.\n`);
-  if (options.logFailed) add("Only --log-failed output captured; sibling logs were not captured.\n");
+  if (options.logFailed) add("Only --log-failed output captured; successful sibling jobs or steps may be absent.\n");
   if (log.rows.some(row => row.step === "UNKNOWN STEP")) add("UNKNOWN STEP is the native label; matching commands below are anchors, not inferred steps.\n");
   add("L numbers refer to the original returned by the recovery receipt. Controls are escaped for safe display.\n\n");
 
@@ -62,15 +71,19 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
     if (covered.has(event.line)) continue;
     const job = log.jobs[event.occurrence - 1]!;
     const position = job.rows.indexOf(event);
-    const after = failureContext(job, position);
-    let shown = 0;
-    for (let count = Math.min(after.length, 128); count >= 1; count--) {
-      if (Buffer.byteLength(after.slice(0, count).map(row => `${row.timestamp} ${safe(row.body)}\n`).join("")) > budget * 0.6) continue;
-      if (excerpt(after.slice(0, count), "Emitted failure")) { shown = count; break; }
+    const after = ghActionsFailureContext(job, position, body => command.test(body));
+    const continuation = (count: number) => count < after.length ? `Failure continuation: ${range(after, count)} in the original recovery entry.\n` : "";
+    let shown = 0, rowBytes = 0;
+    for (let count = 1; count <= after.length; count++) {
+      rowBytes += Buffer.byteLength(displayedRow(after[count - 1]!));
+      const size = Buffer.byteLength(excerptTitle(after, "Emitted failure", count)) + rowBytes;
+      if (rowBytes > budget * 0.6 || bytes + size + endingBytes > budget) break;
+      if (bytes + size + Buffer.byteLength(continuation(count)) + endingBytes <= budget) shown = count;
     }
-    if (!shown) add(`Emitted failure — #${event.occurrence} ${safe(event.job)} | ${safe(event.step)} | L${event.line} (body in original)\n`);
+    if (shown) excerpt(after.slice(0, shown), "Emitted failure", continuation(shown));
+    if (!shown) add(`Emitted failure — #${event.occurrence} ${safe(event.job)} | ${safe(event.step)} | L${event.line} (body in original)\n` +
+      `Failure continuation: ${range(after)} in the original recovery entry.\n`);
     after.slice(0, shown).forEach(row => covered.add(row.line));
-    if (shown < after.length) add(`Failure continuation: ${range(after.slice(shown))} in the original recovery entry.\n`);
     if (bytes > budget * 0.44) break;
   }
   if (!failures.length) {
@@ -86,49 +99,53 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
 
   // Explicitly align recognized result subjects, preserving each native result.
   // With UNKNOWN STEP, an exact preceding command anchor is required.
-  const scopes = new Map(log.jobs.map(job => [job.occurrence, commandScopes(job)]));
+  const indexes = log.jobs.map(indexJob);
+  const failureCounts = new Map<number, number>();
+  for (const row of failures) failureCounts.set(row.occurrence, (failureCounts.get(row.occurrence) ?? 0) + 1);
   const emitted = new Set<number>(), missing = new Set<string>();
   for (const failed of prioritized.slice(0, 32)) {
+    if (bytes > budget * 0.78) break;
     const failedJob = log.jobs[failed.occurrence - 1]!;
-    const ownScopes = scopes.get(failed.occurrence)!;
-    const ownScope = ownScopes.find(scope => scope.rows[0]!.line <= failed.line && scope.rows.at(-1)!.line >= failed.line);
+    const ownIndex = indexes[failed.occurrence - 1]!;
+    const ownScope = scopeAt(ownIndex.scopes, failed.line);
     const prior = ownScope?.anchor;
-    const failureSubjects = new Set((ownScope?.rows ?? failedJob.rows.filter(row => row.step === failed.step))
+    const failureSubjects = new Set((ownScope?.rows ?? stepRows(ownIndex, failed.step))
       .filter(row => failure.test(visible(row))).map(resultSubject).filter((x): x is string => x !== undefined));
     const named = failed.step !== "UNKNOWN STEP";
+    const ownStepUnique = named && uniqueStep(ownIndex, failed.step);
+    const unambiguous = ownScope && ownIndex.anchors.get(ownScope.key)?.length === 1;
     if (!named && !prior) continue;
     if (resultSubject(failed) && !covered.has(failed.line) && !emitted.has(failed.line)) {
-      excerpt([failed], "Emitted package result"); emitted.add(failed.line);
+      if (excerpt([failed], "Emitted package result")) emitted.add(failed.line);
     }
     if (prior && !emitted.has(prior.line)) {
-      excerpt([prior], "Observed command anchor"); emitted.add(prior.line);
+      if (excerpt([prior], "Observed command anchor")) emitted.add(prior.line);
     }
     for (const sibling of log.jobs) {
+      if (bytes > budget * 0.78) break;
       if (sibling.occurrence === failed.occurrence || sibling.label === failedJob.label) continue;
-      const anchorCandidates = prior ? scopes.get(sibling.occurrence)!.filter(scope => scope.anchor.body === prior.body && scope.anchor.step === prior.step) : [];
-      const unambiguous = prior && ownScopes.filter(scope => scope.anchor.body === prior.body && scope.anchor.step === prior.step).length === 1;
-      const siblingScope = unambiguous && anchorCandidates.length === 1 ? anchorCandidates[0] : undefined;
+      const siblingIndex = indexes[sibling.occurrence - 1]!;
+      const anchorCandidates = ownScope ? siblingIndex.anchors.get(ownScope.key) : undefined;
+      const siblingScope = unambiguous && anchorCandidates?.length === 1 ? anchorCandidates[0] : undefined;
       const anchor = siblingScope?.anchor;
-      const sameStep = named && uniqueStep(failedJob, failed.step) && uniqueStep(sibling, failed.step);
+      const sameStep = ownStepUnique && uniqueStep(siblingIndex, failed.step);
       if (!anchor && !sameStep) continue;
-      const scope = siblingScope?.rows ?? sibling.rows.filter(row => row.step === failed.step);
+      const scope = siblingScope?.rows ?? stepRows(siblingIndex, failed.step);
       const results = scope.filter(row => failureSubjects.has(resultSubject(row) ?? ""));
       if (!results.length && sameStep) {
         const last = scope.at(-1);
         if (last) results.push(last);
       }
       if (anchor && !emitted.has(anchor.line)) {
-        excerpt([anchor], "Exact common command anchor"); emitted.add(anchor.line);
+        if (excerpt([anchor], "Exact common command anchor")) emitted.add(anchor.line);
       }
       const key = `${failed.occurrence}:${sibling.occurrence}:${anchor?.line ?? failed.step}`;
       if (!results.length && !missing.has(key)) {
-        add(`No matching result captured for #${sibling.occurrence} ${safe(sibling.label)} within ${range(scope)}; sibling context is incomplete.\n`);
-        missing.add(key);
+        if (add(`No matching result captured for #${sibling.occurrence} ${safe(sibling.label)} within ${range(scope)}; sibling context is incomplete.\n`)) missing.add(key);
       }
       for (const result of results.slice(0, 2)) {
         if (emitted.has(result.line)) continue;
-        excerpt([result], named ? `Reported step comparison: ${safe(failed.step)}` : "Same command anchor; observed package result");
-        emitted.add(result.line);
+        if (excerpt([result], named ? `Reported step comparison: ${safe(failed.step)}` : "Same command anchor; observed package result")) emitted.add(result.line);
       }
     }
     if (bytes > budget * 0.78) break;
@@ -138,7 +155,7 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
     (otherMarkers.length > 32 ? `; ${otherMarkers.length - 32} more retained in original` : "") + "\n");
   add("\nObserved blocks (labels may repeat; each occurrence stays separate)\n");
   for (const job of log.jobs.slice(0, 30)) {
-    const count = failures.filter(row => row.occurrence === job.occurrence).length;
+    const count = failureCounts.get(job.occurrence) ?? 0;
     add(`#${job.occurrence} ${safe(job.label)} — L${job.lineStart}–L${job.lineEnd}; ${count} emitted failure marker(s); conclusion unknown\n`);
   }
   if (log.jobs.length > 30) add(`${log.jobs.length - 30} more blocks are retained in the original.\n`);
@@ -160,49 +177,60 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
     if (!add(`${safe(first.step)}: ${safe(first.body)}\n  ${locations}${extra}\n`)) break;
   }
   // Reserve a complete ending, never print a deceptively complete clipped line.
-  add("\nAll omitted text, original ordering and line endings remain in the verified recovery entry.\n");
+  chunks.push(ending);
   const text = chunks.join("");
   if (Buffer.byteLength(text) >= log.inputBytes || !excerpts.length) return;
   return { text, excerpts, sourceLines: log.rows.length, jobs: log.jobs.length, failureLines: failures.map(row => row.line) };
 }
 
-function uniqueStep(job: GhActionsJob, step: string): boolean {
-  let runs = 0, previous = "";
+interface CommandScope { anchor: GhActionsRow; rows: GhActionsRow[]; key: string }
+interface JobIndex {
+  job: GhActionsJob;
+  scopes: CommandScope[];
+  anchors: ReadonlyMap<string, CommandScope[]>;
+  /** Absent for the common one-contiguous-step case, including one-row blocks. */
+  stepRuns?: Map<string, number>;
+}
+const noAnchors: ReadonlyMap<string, CommandScope[]> = new Map();
+function indexJob(job: GhActionsJob): JobIndex {
+  const scopes = commandScopes(job);
+  const anchors = scopes.length ? new Map<string, CommandScope[]>() : undefined;
+  for (const scope of scopes) {
+    const same = anchors!.get(scope.key);
+    if (same) same.push(scope); else anchors!.set(scope.key, [scope]);
+  }
+  let previous = job.rows[0]!.step, stepRuns: Map<string, number> | undefined;
   for (const row of job.rows) {
-    if (row.step === step && previous !== step) runs++;
-    previous = row.step;
-  }
-  return runs === 1;
-}
-
-
-function failureContext(job: GhActionsJob, position: number): GhActionsRow[] {
-  const first = job.rows[position]!;
-  if (!visible(first).startsWith("--- FAIL:")) {
-    const rows: GhActionsRow[] = [first];
-    for (const row of job.rows.slice(position + 1, position + 4)) {
-      if (row.step !== first.step || visible(row).startsWith("##[group]")) break;
-      rows.push(row);
+    if (row.step !== previous) {
+      stepRuns ??= new Map([[job.rows[0]!.step, 1]]);
+      stepRuns.set(row.step, (stepRuns.get(row.step) ?? 0) + 1);
+      previous = row.step;
     }
-    return rows;
   }
-  let end = position + 1;
-  while (end < job.rows.length) {
-    const row = job.rows[end]!, body = visible(row);
-    if (row.step !== first.step || !(/^[ \t]/u.test(body) || !body || /^FAIL(?:\s|$)/u.test(body))) break;
-    end++;
-  }
-  return job.rows.slice(position, end);
+  return { job, scopes, anchors: anchors ?? noAnchors, ...(stepRuns ? { stepRuns } : {}) };
 }
-
-
-interface CommandScope { anchor: GhActionsRow; rows: GhActionsRow[] }
+function uniqueStep(index: JobIndex, step: string): boolean {
+  return index.stepRuns ? index.stepRuns.get(step) === 1 : index.job.rows[0]!.step === step;
+}
+function stepRows(index: JobIndex, step: string): GhActionsRow[] {
+  return index.stepRuns ? index.job.rows.filter(row => row.step === step) : index.job.rows[0]!.step === step ? index.job.rows : [];
+}
+function scopeAt(scopes: readonly CommandScope[], line: number): CommandScope | undefined {
+  let lo = 0, hi = scopes.length - 1;
+  while (lo <= hi) {
+    const middle = (lo + hi) >>> 1, scope = scopes[middle]!;
+    if (line < scope.anchor.line) hi = middle - 1;
+    else if (line > scope.rows.at(-1)!.line) lo = middle + 1;
+    else return scope;
+  }
+  return undefined;
+}
 function commandScopes(job: GhActionsJob): CommandScope[] {
   const result: CommandScope[] = [];
   let current: CommandScope | undefined, headerOpen = false, echoed = false, shell = false, headerOnly = false;
   const canonical = (body: string) => body.replace(/^##\[group\]Run /u, "");
   const start = (row: GhActionsRow, header: boolean) => {
-    current = { anchor: row, rows: [row] };
+    current = { anchor: row, rows: [row], key: JSON.stringify([row.step, row.body]) };
     result.push(current);
     headerOpen = header; echoed = false; shell = false; headerOnly = header;
   };
@@ -242,7 +270,7 @@ function commandScopes(job: GhActionsJob): CommandScope[] {
 
 function failurePriority(row: GhActionsRow): number {
   const body = visible(row);
-  if (/^(?:--- FAIL:|not ok \d|FAILED(?:\s|$))/u.test(body)) return 0;
+  if (/^(?:--- FAIL:|panic:|fatal error:|not ok \d|FAILED(?:\s|$))/u.test(body)) return 0;
   if (/^FAIL\s+\S/u.test(body)) return 1;
   if (/^##\[error\]/u.test(body)) return 2;
   return 3;
