@@ -1,18 +1,19 @@
 import type { JsonNode } from "../core/structured-json.js";
+import { jsonRowTemplate, type JsonObject } from "./json-reference-rows.js";
 
 const prefixCandidates = 8;
 const urlOrigin = /^"https?:\/\/[A-Za-z0-9._:-]+\//u;
 const pathFolders = /^(?:[A-Za-z0-9._~%-]+\/)*/u;
 
-type Group = { readonly literal: string; readonly nodes: JsonNode[]; readonly saved: number };
+type Group<Node extends JsonNode> = { readonly literal: string; readonly nodes: Node[]; readonly saved: number };
 
-function record(groups: Map<string, JsonNode[]>, literal: string, node: JsonNode): void {
+function record<Node extends JsonNode>(groups: Map<string, Node[]>, literal: string, node: Node): void {
   const group = groups.get(literal);
   if (group) group.push(node);
   else groups.set(literal, [node]);
 }
 
-function repeated(groups: Map<string, JsonNode[]>, bytes: (literal: string) => number): Group[] {
+function repeated<Node extends JsonNode>(groups: Map<string, Node[]>, bytes: (literal: string) => number): Group<Node>[] {
   return [...groups].filter(([, nodes]) => nodes.length > 1).map(([literal, nodes]) => ({
     literal, nodes, saved: bytes(literal) * (nodes.length - 1),
   })).sort((left, right) => right.saved - left.saved);
@@ -34,7 +35,7 @@ function urlPrefixes(lexeme: string, origin: string): string[] {
 }
 
 export function jsonLayout(nodes: Iterable<JsonNode>, source: (node: JsonNode) => string) {
-  const schemas = new Map<string, JsonNode[]>();
+  const schemas = new Map<string, JsonObject[]>();
   const origins = new Map<string, JsonNode[]>();
   for (const node of nodes) {
     if (node.kind === "object" && node.entries.length > 0) {
@@ -56,12 +57,16 @@ export function jsonLayout(nodes: Iterable<JsonNode>, source: (node: JsonNode) =
   }
 
   const definitions: string[] = [];
-  const rows = new Map<JsonNode, string>();
+  const derivedDefinitions = new Map<number, string>();
+  const rows = new Map<JsonNode, { readonly label: string; readonly indices?: readonly number[] }>();
   for (const { literal, nodes, saved } of repeated(schemas, Buffer.byteLength)) {
     const label = "%" + (definitions.length + 1);
     // An object with N keys has N colons and N-1 commas in the key list.
     if (saved + nodes.length <= label.length * (nodes.length + 1) + 6) continue;
-    for (const node of nodes) rows.set(node, label);
+    const template = jsonRowTemplate(nodes, source);
+    if (template) derivedDefinitions.set(definitions.length, label + " = [" + template.rules.join(",") + "]");
+    const row = template ? { label, indices: template.indices } : { label };
+    for (const node of nodes) rows.set(node, row);
     definitions.push(label + " = [" + literal + "]");
   }
 
@@ -75,5 +80,5 @@ export function jsonLayout(nodes: Iterable<JsonNode>, source: (node: JsonNode) =
     for (const node of fresh) strings.set(node, { label, prefix: literal });
     definitions.push(label + " = " + JSON.stringify(literal));
   }
-  return { definitions, rows, strings };
+  return { definitions, derivedDefinitions, rows, strings };
 }

@@ -6,6 +6,7 @@ export const jsonReferencesHeader = "Lean JSON | @N refers to a value defined ab
 const minimumValue = 32;
 const maximumValue = 8192;
 const minimumLayoutSavings = 64;
+type Layout = "references" | "rows" | "derived";
 
 function children(node: JsonNode): readonly JsonNode[] {
   return node.kind === "array" ? node.items : node.kind === "object" ? node.entries.map(entry => entry.value) : [];
@@ -66,29 +67,40 @@ export function jsonReferences(output: string): string | undefined {
   }
   const layout = jsonLayout(visibleNodes(root), source);
 
-  function render(node: JsonNode, useLayout: boolean): string {
+  function render(node: JsonNode, style: Layout): string {
     const id = references.get(node);
     if (id !== undefined) return "@" + id;
     if (node.kind === "scalar") {
-      const string = useLayout ? layout.strings.get(node) : undefined;
+      const string = style === "references" ? undefined : layout.strings.get(node);
       return string ? string.label + '"' + source(node).slice(string.prefix.length + 1) : source(node);
     }
-    if (node.kind === "array") return "[" + node.items.map(item => render(item, useLayout)).join(node === root ? ",\n" : ",") + "]";
-    const row = useLayout ? layout.rows.get(node) : undefined;
-    if (row) return row + "[" + node.entries.map(entry => render(entry.value, useLayout)).join(",") + "]";
-    return "{" + node.entries.map(entry => source(entry.key) + ":" + render(entry.value, useLayout)).join(",") + "}";
+    if (node.kind === "array") return "[" + node.items.map(item => render(item, style)).join(node === root ? ",\n" : ",") + "]";
+    const row = style === "references" ? undefined : layout.rows.get(node);
+    if (row) {
+      const indices = style === "derived" ? row.indices : undefined;
+      const fields = indices ? indices.map(index => node.entries[index]!) : node.entries;
+      return row.label + "[" + fields.map(entry => render(entry.value, style)).join(",") + "]";
+    }
+    return "{" + node.entries.map(entry => source(entry.key) + ":" + render(entry.value, style)).join(",") + "}";
   }
   const size = Buffer.byteLength(output);
   let replacement: string | undefined;
   if (definitions.length > 1) {
-    const candidate = definitions.join("\n") + "\n---\n" + render(root, false) + "\n";
+    const candidate = definitions.join("\n") + "\n---\n" + render(root, "references") + "\n";
     if (Buffer.byteLength(candidate) < size) replacement = candidate;
   }
   if (layout.definitions.length) {
-    const candidate = [jsonReferencesHeader + ". %N lists row keys. ^N prefixes a string.",
-      ...definitions.slice(1), ...layout.definitions, "---", render(root, true), ""].join("\n");
+    const heading = jsonReferencesHeader + ". %N lists row keys. ^N prefixes a string.";
+    const candidate = [heading, ...definitions.slice(1), ...layout.definitions, "---", render(root, "rows"), ""].join("\n");
     const baseline = replacement === undefined ? size : Buffer.byteLength(replacement);
-    if (baseline - Buffer.byteLength(candidate) >= minimumLayoutSavings) return candidate;
+    if (baseline - Buffer.byteLength(candidate) >= minimumLayoutSavings) replacement = candidate;
+    if (layout.derivedDefinitions.size) {
+      const derivedHeading = heading + ' In %N, [key,value] fixes a field and [key,prefix,anchor,suffix] builds a URL from the named field.';
+      const rows = layout.definitions.map((definition, index) => layout.derivedDefinitions.get(index) ?? definition);
+      const derived = [derivedHeading, ...definitions.slice(1), ...rows, "---", render(root, "derived"), ""].join("\n");
+      const current = replacement === undefined ? size : Buffer.byteLength(replacement);
+      if (current - Buffer.byteLength(derived) >= minimumLayoutSavings) replacement = derived;
+    }
   }
   return replacement;
 }

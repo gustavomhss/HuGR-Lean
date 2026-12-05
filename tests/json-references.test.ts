@@ -61,6 +61,24 @@ test("row schemas and URL prefixes preserve escaped and reordered JSON lexemes",
   assert.throws(() => expandJsonReferences(invalidSchema), /invalid schema/);
 });
 
+test("rows elide fixed lexemes and URLs only when every named anchor rebuilds them", () => {
+  const rows = Array.from({ length: 20 }, (_, index) => {
+    const fullName = "organizations/project-" + index;
+    const base = "https://example.com/a/long/repository/prefix/" + fullName;
+    return '{"full_name":"' + fullName + '","issues_url":"' + base +
+      '/issues{\\u002fnumber}","others_url":"' + (index === 9 ? base + "/different" : base + "/other") +
+      '","exact":9223372036854775807,"private":false,"variance":' + (index === 1 ? "0" : "-0") + '}';
+  });
+  const data = "[" + rows.join(",") + "]";
+  const view = jsonReferences(data);
+  assert.ok(view);
+  assert.match(view, /\["issues_url","https:\/\/example.com\/a\/long\/repository\/prefix\/","full_name",/u);
+  assert.match(view, /\["exact",9223372036854775807\]/u);
+  assert.doesNotMatch(view, /\["others_url","https:/u);
+  assert.doesNotMatch(view, /\["variance",/u);
+  assert.equal(jsonLexemes(expandJsonReferences(view)), data);
+});
+
 test("round-trip proof handles Unicode separators and rejects unconsumed syntax", () => {
   const value = "value with a literal " + String.fromCharCode(0x2028, 0x2029) + " separator";
   const data = JSON.stringify(Array.from({ length: 30 }, (_, index) => ({ ["key" + String.fromCharCode(0x2028)]: index, value })));
