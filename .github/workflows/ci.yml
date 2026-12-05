@@ -270,8 +270,6 @@ jobs:
       run:
         shell: bash
     env:
-      PROOF_DIR: ${{ runner.temp }}/docker-harness-proof
-      HARNESS_DIR: ${{ runner.temp }}/docker-harness-bin
       CANDIDATE_SHA: ${{ inputs.candidate_sha }}
     steps:
       - uses: actions/checkout@v4
@@ -284,6 +282,8 @@ jobs:
           cache: npm
       - name: Verify workflow and installed candidate identity
         env:
+          PROOF_DIR: ${{ runner.temp }}/docker-harness-proof
+          HARNESS_DIR: ${{ runner.temp }}/docker-harness-bin
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_WORKFLOW_SHA: ${{ github.workflow_sha }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -291,6 +291,7 @@ jobs:
           CI_PROVENANCE_PATH: ${{ runner.temp }}/docker-harness-proof/candidate-identity.json
         run: |
           mkdir -p "$PROOF_DIR" "$HARNESS_DIR"
+          printf '%s\n' "PROOF_DIR=$PROOF_DIR" "HARNESS_DIR=$HARNESS_DIR" >> "$GITHUB_ENV"
           node scripts/ci-candidate.mjs
       - name: Install native proof prerequisites
         run: |
