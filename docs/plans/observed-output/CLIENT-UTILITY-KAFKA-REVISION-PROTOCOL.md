@@ -112,7 +112,15 @@ Use the same authorized OpenRouter identity through the environment only.
 Never write a credential into argv, config, an archive, the repository or CI.
 The same fixed four-second start interval, five-minute inclusive per-session
 deadline, unchanged native retry policy and all access/instrumentation/policy
-stops apply. Preserve every SDK attempt and inclusive input/output usage;
+stops apply. Protocol 7 additionally stops the remaining matrix whenever the
+observer's `structuralSuccess` is not true, even when the captured token cost is
+known. This includes a fully observed invalid JSON or capped formal answer:
+retain that session's real cost and unsuccessful result, then retain all
+remaining sessions as unattempted/unknown. This conservative rule avoids
+classifying error strings or allowing changed prompts/history/observations to
+continue merely because accounting succeeded. It is declared before revised
+answers and does not reclassify the complete first-round captures.
+Preserve every SDK attempt and inclusive input/output usage;
 parent aggregates and cache/reasoning subcounts are not added twice. Missing
 primary accounting stays unknown. Positive reported price violates the free
 contract and stops remaining sessions while retaining known tokens. Any block

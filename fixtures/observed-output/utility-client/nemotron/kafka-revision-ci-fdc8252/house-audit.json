@@ -1,0 +1,487 @@
+{
+  "reviewer": "Dr. House independent agent",
+  "verdict": "APPROVE exact-SHA candidate native preservation and CI resource gates; protocol7 matrix remains a separate blocked gate",
+  "scope": "Offline audit of existing captured CI artifacts. No client, producer, model or CI invocation by reviewer.",
+  "candidateSHA": "fdc8252ba9b10cbbada55083a9bbc90b30a32297",
+  "sourceTree": "cc96242d24a44fc9551daf9163ad0c600f330541",
+  "workflowSHA256": "f196fe0a1dd94501b00f113f45ffa47b3f232bef09d4a0a2c9b47f4796e4f874",
+  "run": {
+    "id": 47568794086,
+    "attempt": 1,
+    "event": "push",
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47568794086",
+    "independentlyReadGitHubJobs": [
+      {
+        "id": 145826580976,
+        "name": "check",
+        "conclusion": "success"
+      },
+      {
+        "id": 145826735386,
+        "name": "revised Kafka native preservation",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "identities": {
+    "native": {
+      "scope": "candidate identity only; revised Kafka notation, no real-model inference",
+      "status": "verified",
+      "candidateSha": "fdc8252ba9b10cbbada55083a9bbc90b30a32297",
+      "checkoutSha": "fdc8252ba9b10cbbada55083a9bbc90b30a32297",
+      "githubSha": "fdc8252ba9b10cbbada55083a9bbc90b30a32297",
+      "workflowSha": "fdc8252ba9b10cbbada55083a9bbc90b30a32297",
+      "sourceTree": "cc96242d24a44fc9551daf9163ad0c600f330541",
+      "repository": "gustavomhss/HuGR-Lean",
+      "event": "push",
+      "runId": "47568794086",
+      "runAttempt": "1",
+      "node": "v22.17.1",
+      "platform": "linux"
+    },
+    "tooling": {
+      "scope": "utility replay tooling and reviewed Kafka notation revision; no real provider requests",
+      "head": "fdc8252ba9b10cbbada55083a9bbc90b30a32297",
+      "workflowSHA": "fdc8252ba9b10cbbada55083a9bbc90b30a32297",
+      "sourceTree": "cc96242d24a44fc9551daf9163ad0c600f330541",
+      "historicalImplementation": "3e9dc5ef99213efc9616e58ea1674d3b85b990d4",
+      "historicalSourceTree": "e5a69c3cbfea67883664e379e33161c044b1f9fd",
+      "run": "47568794086",
+      "attempt": "1",
+      "node": "v22.17.1",
+      "platform": "linux"
+    }
+  },
+  "artifacts": [
+    {
+      "file": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native.zip",
+      "sha256": "752a48ca5399f0a94dcc1ad645026b8ad21a51d9798cf46b46d1ae213e6a65c9",
+      "bytes": 3686013,
+      "extractedFilesVerified": 1487
+    },
+    {
+      "file": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/tooling.zip",
+      "sha256": "c1446c2ac5274cc5fedf251a2687c1829059cbc2724a8558fd1f9b643e584167",
+      "bytes": 18517,
+      "extractedFilesVerified": 20
+    }
+  ],
+  "toolingTests": {
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "logSHA256": "6fefea9409451510faab6eb7e683a3280631609df44597aa029fb1403af2a8f9"
+  },
+  "package": {
+    "tarballSHA256": "0efcbbb0fb2902b73e892551338b3827614cf2560b46e4d54c93f09ce47d7cee",
+    "tarballBytes": 297088,
+    "allExtractedFilesVerified": 285,
+    "builtJSFilesVerified": 97,
+    "builtTreeSHA256": "da6578622bd5a7cc24fe199ad050e2c9aadd74c579fb7b5457b7043378de8025",
+    "packAndInstallExitZero": true
+  },
+  "preparedViews": {
+    "manifestSHA256": "62f7eb7313df069c38950edfb363d7388963546c23efa192b0de2b6ff111ec52",
+    "indexedFilesVerified": 77,
+    "physicalSessions": 34,
+    "logicalCells": 40,
+    "sourceRevision": "fdc8252ba9b10cbbada55083a9bbc90b30a32297"
+  },
+  "nativeCases": [
+    {
+      "case": "search-difference",
+      "beforeBytes": 5681,
+      "afterBytes": 2277,
+      "nextModelBytes": 2277,
+      "beforeSHA256": "f5b12a3554c9ce20a2a28ede379941ebf4ba5a6746853322667aa8391bb4abad",
+      "afterSHA256": "b6f5ee01eb90c116caf9636f3164b3103616270b69b5d16f58f845708b98c808",
+      "nextModelSHA256": "b6f5ee01eb90c116caf9636f3164b3103616270b69b5d16f58f845708b98c808",
+      "nativeCalls": 1,
+      "producerExecs": 1,
+      "threadsClosedNormally": 10,
+      "argv": [
+        "/home/runner/work/_temp/observed-producers/kafka-mcp",
+        "--endpoint",
+        "w0"
+      ],
+      "transportMetadata": {
+        "progressToken": 2
+      },
+      "argumentsUnchanged": true,
+      "metadataStructuredContentAndAnnotationsPreserved": true,
+      "hookCompletionAndNextModelExact": true,
+      "controlUnchanged": false,
+      "traceReplaySHA256": "dcfb49c8d299ebf4dfe110ddf5862e56255196b6ff7aefec6d3f3978e20a2a84",
+      "independentReconstructionVerified": true
+    },
+    {
+      "case": "search-limited",
+      "beforeBytes": 1542,
+      "afterBytes": 1256,
+      "nextModelBytes": 1256,
+      "beforeSHA256": "8225161782b06b4f70a7b8bcd30ddf72cd016a40a2d8559dd408eb6d6f278b7b",
+      "afterSHA256": "a611d5fd93a3c9898ebb10f7dbe8af7ba090acd7a1768e6d2825e2fd3e655e33",
+      "nextModelSHA256": "a611d5fd93a3c9898ebb10f7dbe8af7ba090acd7a1768e6d2825e2fd3e655e33",
+      "nativeCalls": 1,
+      "producerExecs": 1,
+      "threadsClosedNormally": 10,
+      "argv": [
+        "/home/runner/work/_temp/observed-producers/kafka-mcp",
+        "--endpoint",
+        "w0"
+      ],
+      "transportMetadata": {
+        "progressToken": 2
+      },
+      "argumentsUnchanged": true,
+      "metadataStructuredContentAndAnnotationsPreserved": true,
+      "hookCompletionAndNextModelExact": true,
+      "controlUnchanged": false,
+      "traceReplaySHA256": "36796f5e4aab4229ac63e03802cf3a4a0c2ded00647a929166b38dc5a8ae404f",
+      "independentReconstructionVerified": true
+    },
+    {
+      "case": "search-no-gain",
+      "beforeBytes": 154,
+      "afterBytes": 154,
+      "nextModelBytes": 154,
+      "beforeSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "afterSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "nextModelSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "nativeCalls": 1,
+      "producerExecs": 1,
+      "threadsClosedNormally": 10,
+      "argv": [
+        "/home/runner/work/_temp/observed-producers/kafka-mcp",
+        "--endpoint",
+        "w0"
+      ],
+      "transportMetadata": {
+        "progressToken": 2
+      },
+      "argumentsUnchanged": true,
+      "metadataStructuredContentAndAnnotationsPreserved": true,
+      "hookCompletionAndNextModelExact": true,
+      "controlUnchanged": true,
+      "traceReplaySHA256": "95ea9787b92f55ee9559407e4c205e3aa8df9dc9a857ab3462e734f1063d5790",
+      "independentReconstructionVerified": false
+    },
+    {
+      "case": "search-disabled",
+      "beforeBytes": 5681,
+      "afterBytes": 5681,
+      "nextModelBytes": 5681,
+      "beforeSHA256": "f5b12a3554c9ce20a2a28ede379941ebf4ba5a6746853322667aa8391bb4abad",
+      "afterSHA256": "f5b12a3554c9ce20a2a28ede379941ebf4ba5a6746853322667aa8391bb4abad",
+      "nextModelSHA256": "f5b12a3554c9ce20a2a28ede379941ebf4ba5a6746853322667aa8391bb4abad",
+      "nativeCalls": 1,
+      "producerExecs": 1,
+      "threadsClosedNormally": 10,
+      "argv": [
+        "/home/runner/work/_temp/observed-producers/kafka-mcp",
+        "--endpoint",
+        "w0"
+      ],
+      "transportMetadata": {
+        "progressToken": 2
+      },
+      "argumentsUnchanged": true,
+      "metadataStructuredContentAndAnnotationsPreserved": true,
+      "hookCompletionAndNextModelExact": true,
+      "controlUnchanged": true,
+      "traceReplaySHA256": "41397e1e328455cc48a71b84fd81cea0da768401f7f22c0c6a24d58be1d7fd77",
+      "independentReconstructionVerified": false
+    },
+    {
+      "case": "copy-versions",
+      "beforeBytes": 31214,
+      "afterBytes": 15916,
+      "nextModelBytes": 15916,
+      "beforeSHA256": "8315288b2da6602f537cf7a284a388c8373edc04a42b55190e9dc4e2700e8178",
+      "afterSHA256": "c7a8a209a290368d290948a5c9766c1862c0f83d30f86b12b875a6398b26abea",
+      "nextModelSHA256": "c7a8a209a290368d290948a5c9766c1862c0f83d30f86b12b875a6398b26abea",
+      "nativeCalls": 1,
+      "producerExecs": 1,
+      "threadsClosedNormally": 12,
+      "argv": [
+        "/home/runner/work/_temp/observed-producers/kafka-mcp",
+        "--endpoint",
+        "w0-multihop"
+      ],
+      "transportMetadata": {
+        "progressToken": 2
+      },
+      "argumentsUnchanged": true,
+      "metadataStructuredContentAndAnnotationsPreserved": true,
+      "hookCompletionAndNextModelExact": true,
+      "controlUnchanged": false,
+      "traceReplaySHA256": "d31842509fc19fe3d6ae38aa010182dd98aac993c40388cebd993bee301b015b",
+      "independentReconstructionVerified": true
+    },
+    {
+      "case": "copy-partial",
+      "beforeBytes": 5449,
+      "afterBytes": 3348,
+      "nextModelBytes": 3348,
+      "beforeSHA256": "736cbc82221bba06635eb6f73f8bf606d008f02f5a7b7dd538b3d9a8c1a82c3a",
+      "afterSHA256": "79c4f7100a717852aa666f98732c2c254716fdc019bac246524c9bfc226573c6",
+      "nextModelSHA256": "79c4f7100a717852aa666f98732c2c254716fdc019bac246524c9bfc226573c6",
+      "nativeCalls": 1,
+      "producerExecs": 1,
+      "threadsClosedNormally": 11,
+      "argv": [
+        "/home/runner/work/_temp/observed-producers/kafka-mcp",
+        "--endpoint",
+        "w0-multihop"
+      ],
+      "transportMetadata": {
+        "progressToken": 2
+      },
+      "argumentsUnchanged": true,
+      "metadataStructuredContentAndAnnotationsPreserved": true,
+      "hookCompletionAndNextModelExact": true,
+      "controlUnchanged": false,
+      "traceReplaySHA256": "24395d02a80304e1512dabb07b90a8a82736088c8c08dbe54c1e681e1eaa490e",
+      "independentReconstructionVerified": true
+    },
+    {
+      "case": "copy-no-gain",
+      "beforeBytes": 1409,
+      "afterBytes": 1409,
+      "nextModelBytes": 1409,
+      "beforeSHA256": "3cceb8cbb173231ceacdb6741cfda7e254dd26a6fc14e69285af9e9c44c318fc",
+      "afterSHA256": "3cceb8cbb173231ceacdb6741cfda7e254dd26a6fc14e69285af9e9c44c318fc",
+      "nextModelSHA256": "3cceb8cbb173231ceacdb6741cfda7e254dd26a6fc14e69285af9e9c44c318fc",
+      "nativeCalls": 1,
+      "producerExecs": 1,
+      "threadsClosedNormally": 10,
+      "argv": [
+        "/home/runner/work/_temp/observed-producers/kafka-mcp",
+        "--endpoint",
+        "w0-multihop"
+      ],
+      "transportMetadata": {
+        "progressToken": 2
+      },
+      "argumentsUnchanged": true,
+      "metadataStructuredContentAndAnnotationsPreserved": true,
+      "hookCompletionAndNextModelExact": true,
+      "controlUnchanged": true,
+      "traceReplaySHA256": "ebe184aed86b168593c0df9950771aeae354a93832dce8479eb4566ed47a7f96",
+      "independentReconstructionVerified": false
+    },
+    {
+      "case": "copy-disabled",
+      "beforeBytes": 31214,
+      "afterBytes": 31214,
+      "nextModelBytes": 31214,
+      "beforeSHA256": "c955b43ef39e5324e1a0c74fcf8aab18c9c67f658f85211931aa4ae3f0c61de6",
+      "afterSHA256": "c955b43ef39e5324e1a0c74fcf8aab18c9c67f658f85211931aa4ae3f0c61de6",
+      "nextModelSHA256": "c955b43ef39e5324e1a0c74fcf8aab18c9c67f658f85211931aa4ae3f0c61de6",
+      "nativeCalls": 1,
+      "producerExecs": 1,
+      "threadsClosedNormally": 11,
+      "argv": [
+        "/home/runner/work/_temp/observed-producers/kafka-mcp",
+        "--endpoint",
+        "w0-multihop"
+      ],
+      "transportMetadata": {
+        "progressToken": 2
+      },
+      "argumentsUnchanged": true,
+      "metadataStructuredContentAndAnnotationsPreserved": true,
+      "hookCompletionAndNextModelExact": true,
+      "controlUnchanged": true,
+      "traceReplaySHA256": "4171c0a2a7d0bc2c98b21005fb9e27ce53ba743e5001cff3e0f9d605af94d769",
+      "independentReconstructionVerified": false
+    }
+  ],
+  "resources": {
+    "reportSHA256": "08f902a70c20e2c746ddcdff996f9bd9466c7e1a47bfbbe6b1776e8744c8eaf9",
+    "cases": [
+      {
+        "case": "search-4MiB-repetitive",
+        "reportedInputBytes": 4194304,
+        "reportedInputSHA256": "51cad3961ada74d0ac65a8a7d25615c6c6418af3c8978ebf11cc5eefa3aa4c6a",
+        "pairedTimedSamples": 30,
+        "p95IncrementMilliseconds": 1.5739739999999784,
+        "p95LimitMilliseconds": 250.0,
+        "peakRSSIncrementMiB": 6.9609375,
+        "rssLimitMiB": 64.0,
+        "enabledStatus": "reduced",
+        "enabledProfile": "auto-kafka-search",
+        "disabledProfile": "auto-json",
+        "admission": "new reducer accepted",
+        "pass": true
+      },
+      {
+        "case": "search-4MiB-high-cardinality",
+        "reportedInputBytes": 4194304,
+        "reportedInputSHA256": "1b99bc590a50d88ce13c918a86d873400b0867b697dbcc5a16682a4cb99eff07",
+        "pairedTimedSamples": 30,
+        "p95IncrementMilliseconds": 4.632068999999973,
+        "p95LimitMilliseconds": 250.0,
+        "peakRSSIncrementMiB": 26.70703125,
+        "rssLimitMiB": 64.0,
+        "enabledStatus": "reduced",
+        "enabledProfile": "auto-kafka-search",
+        "disabledProfile": "auto-json",
+        "admission": "new reducer accepted",
+        "pass": true
+      },
+      {
+        "case": "search-4MiB-deep-json-decline",
+        "reportedInputBytes": 4194304,
+        "reportedInputSHA256": "18a04ce0945f0cd2928c47574579addc73494b8ec0c70e5a6806b14bf775f710",
+        "pairedTimedSamples": 30,
+        "p95IncrementMilliseconds": 3.3040169999999875,
+        "p95LimitMilliseconds": 250.0,
+        "peakRSSIncrementMiB": 3.58203125,
+        "rssLimitMiB": 64.0,
+        "enabledStatus": "reduced",
+        "enabledProfile": "auto-json",
+        "disabledProfile": "auto-json",
+        "admission": "new reducer declined; not compression evidence",
+        "pass": true
+      },
+      {
+        "case": "search-16MiB-repetitive",
+        "reportedInputBytes": 16777216,
+        "reportedInputSHA256": "e3432491c98669e067b33ad6c861e2aeaebfe4a042c71cc0d91aa2d8516a988d",
+        "pairedTimedSamples": 30,
+        "p95IncrementMilliseconds": 3.7523649999999975,
+        "p95LimitMilliseconds": 1000.0,
+        "peakRSSIncrementMiB": 18.65234375,
+        "rssLimitMiB": 256.0,
+        "enabledStatus": "reduced",
+        "enabledProfile": "auto-kafka-search",
+        "disabledProfile": "auto-json",
+        "admission": "new reducer accepted",
+        "pass": true
+      },
+      {
+        "case": "search-16MiB-high-cardinality",
+        "reportedInputBytes": 16777216,
+        "reportedInputSHA256": "93222044cad46c9dacd6df77a6490db32c9ba05da741fa7bebd7620f476207df",
+        "pairedTimedSamples": 30,
+        "p95IncrementMilliseconds": 27.272703999999976,
+        "p95LimitMilliseconds": 1000.0,
+        "peakRSSIncrementMiB": 204.92578125,
+        "rssLimitMiB": 256.0,
+        "enabledStatus": "reduced",
+        "enabledProfile": "auto-kafka-search",
+        "disabledProfile": "auto-json",
+        "admission": "new reducer accepted",
+        "pass": true
+      },
+      {
+        "case": "search-16MiB-deep-json-decline",
+        "reportedInputBytes": 16777216,
+        "reportedInputSHA256": "d64236e5d63b4000d84c471034198078bc1ef718000b92b9ce7137b315a4163f",
+        "pairedTimedSamples": 30,
+        "p95IncrementMilliseconds": 12.796627999999998,
+        "p95LimitMilliseconds": 1000.0,
+        "peakRSSIncrementMiB": 8.953125,
+        "rssLimitMiB": 256.0,
+        "enabledStatus": "reduced",
+        "enabledProfile": "auto-json",
+        "disabledProfile": "auto-json",
+        "admission": "new reducer declined; not compression evidence",
+        "pass": true
+      },
+      {
+        "case": "copy-4MiB-repetitive",
+        "reportedInputBytes": 4194304,
+        "reportedInputSHA256": "d58b49327b1396936fd720556ccce2f1414172fd2159f9fc2a3b720a061bf6f3",
+        "pairedTimedSamples": 30,
+        "p95IncrementMilliseconds": 3.2770659999999907,
+        "p95LimitMilliseconds": 250.0,
+        "peakRSSIncrementMiB": 16.359375,
+        "rssLimitMiB": 64.0,
+        "enabledStatus": "reduced",
+        "enabledProfile": "auto-kafka-copy",
+        "disabledProfile": "auto-json",
+        "admission": "new reducer accepted",
+        "pass": true
+      },
+      {
+        "case": "copy-4MiB-high-cardinality",
+        "reportedInputBytes": 4194304,
+        "reportedInputSHA256": "7b4d14d55fc4c96cefee8c96b6d9df8df72d78fc9a054ceaf2e99c1ecbd33286",
+        "pairedTimedSamples": 30,
+        "p95IncrementMilliseconds": 7.187403999999987,
+        "p95LimitMilliseconds": 250.0,
+        "peakRSSIncrementMiB": 9.28125,
+        "rssLimitMiB": 64.0,
+        "enabledStatus": "reduced",
+        "enabledProfile": "auto-json",
+        "disabledProfile": "auto-json",
+        "admission": "new reducer declined; not compression evidence",
+        "pass": true
+      },
+      {
+        "case": "copy-16MiB-repetitive",
+        "reportedInputBytes": 16777216,
+        "reportedInputSHA256": "fc7bf0aec7ac19dee0b80a81f99dba4ffb5719c14ab15bed31ab0420103aeee9",
+        "pairedTimedSamples": 30,
+        "p95IncrementMilliseconds": 5.065744999999993,
+        "p95LimitMilliseconds": 1000.0,
+        "peakRSSIncrementMiB": 13.91796875,
+        "rssLimitMiB": 256.0,
+        "enabledStatus": "reduced",
+        "enabledProfile": "auto-kafka-copy",
+        "disabledProfile": "auto-json",
+        "admission": "new reducer accepted",
+        "pass": true
+      },
+      {
+        "case": "copy-16MiB-high-cardinality",
+        "reportedInputBytes": 16777216,
+        "reportedInputSHA256": "1bfb5862b9ea60137dd3126f38d9265d9f283939b90ab9335d5e862161dcab68",
+        "pairedTimedSamples": 30,
+        "p95IncrementMilliseconds": 17.64025700000002,
+        "p95LimitMilliseconds": 1000.0,
+        "peakRSSIncrementMiB": 20.1328125,
+        "rssLimitMiB": 256.0,
+        "enabledStatus": "reduced",
+        "enabledProfile": "auto-json",
+        "disabledProfile": "auto-json",
+        "admission": "new reducer declined; not compression evidence",
+        "pass": true
+      }
+    ],
+    "overLimit": {
+      "bytes": 16777217,
+      "reason": "input_limit",
+      "unchanged": true
+    },
+    "method": "Paired separate processes, same built runner and input; 5 warmups + 30 timed calls. Absolute process peak RSS includes input loading and cold call equally in both conditions. Cold filter time reported separately; no claim about service/host startup.",
+    "artifactBoundary": "Per-case raw measurements and aggregate report are retained; generated 4/16 MiB observation inputs are intentionally not uploaded. Input hashes here are recorded CI values, not independently rehashed files."
+  },
+  "toolingFixture": {
+    "sseBytes": 14843,
+    "eventRecords": 72,
+    "SDKSpans": 2,
+    "observedModelCalls": 1,
+    "fixtureRequests": 1,
+    "syntheticPrimaryTokens": 49,
+    "rawSSEMatchesLedger": true,
+    "reanalysisEqualsSaved": true,
+    "nativeEmptySession": true,
+    "exactPromptAndRoute": true,
+    "normalRequestedCleanup": true,
+    "unknownProviderHTTPCount": null,
+    "realModelUtility": false
+  },
+  "findings": [],
+  "limitations": [
+    "Existing MCP plugin integration only; this does not establish global shell activation.",
+    "Two local fixture-controller HTTP requests per native case prove byte passage; they are not real model utility.",
+    "Native timestamps and copy written offsets belong to fresh disposable-broker executions; they need not equal the frozen semantic corpus bytes.",
+    "The resource artifact retains measurements, not generated input payloads. Acceptance arithmetic, paired samples, positive/decline controls and thresholds were independently verified.",
+    "Resource measurements are synthetic 4/16 MiB loads on this CI host, not universal performance bounds.",
+    "No approval of the separate protocol7 entrypoint, frozen bundle or 18-session model matrix."
+  ]
+}

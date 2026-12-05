@@ -52,7 +52,7 @@ jobs:
       - run: npm run structure
       - run: npm run typecheck
       - run: npm run build
-      - name: Verify historical and active frozen replay bundles
+      - name: Verify original frozen replay bundles
         run: |
           python3 - <<'PY_BUNDLE'
           import hashlib, json, pathlib, tarfile
@@ -114,10 +114,51 @@ jobs:
                       assert read('client-model.json') == pathlib.Path('docs/plans/observed-output/client-model-nemotron.json').read_bytes()
               print(f'{relative}: verified {len(members)} frozen files; manifest {manifest_hash}; archive {archive_hash}; zero provider calls.')
           PY_BUNDLE
+      - name: Verify the frozen single Kafka revision
+        env:
+          KAFKA_REVISION_BUNDLE: ${{ runner.temp }}/kafka-revision-v7
+        run: |
+          python3 - <<'PY_REVISION'
+          import hashlib, json, os, pathlib, tarfile
+          root = pathlib.Path('fixtures/observed-output/utility-client/nemotron/kafka-revision-prepared')
+          archive = root / 'client-bundle.tar.gz'
+          digest = lambda data: hashlib.sha256(data).hexdigest()
+          pinned = '9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d'
+          archived = '54bb2d89662fd825e362d5a35f5a58685dcf23539c27d151f9164a925bc31c8f'
+          assert digest(archive.read_bytes()) == archived
+          assert (root / 'archive.sha256').read_text() == archived + '  client-bundle.tar.gz\n'
+          target = pathlib.Path(os.environ['KAFKA_REVISION_BUNDLE'])
+          target.mkdir()
+          with tarfile.open(archive, 'r:gz') as frozen:
+              members = frozen.getmembers()
+              assert len(members) == 259 == len({m.name for m in members})
+              for member in members:
+                  p = pathlib.PurePosixPath(member.name)
+                  assert member.isfile() and not p.is_absolute() and '..' not in p.parts
+                  assert p.parts[0] == 'client-bundle' and len(p.parts) > 1
+                  dest = target.joinpath(*p.parts[1:])
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  with dest.open('xb') as output:
+                      output.write(frozen.extractfile(member).read())
+          raw = (target / 'manifest.json').read_bytes()
+          assert raw == (root / 'manifest.json').read_bytes() and digest(raw) == pinned
+          for name in ('manifest.sha256', 'report.json'):
+              assert (target / name).read_bytes() == (root / name).read_bytes()
+          protocol = 'CLIENT-UTILITY-KAFKA-REVISION-PROTOCOL.md'
+          assert (target / protocol).read_bytes() == pathlib.Path('docs/plans/observed-output', protocol).read_bytes()
+          print(f'Kafka revision: {len(members)} exact frozen files; manifest {pinned}; archive {archived}.')
+          PY_REVISION
+          node --input-type=module <<'NODE_REVISION'
+          import { validateBundle } from './scripts/observed-output/utility-kafka-revision.mjs';
+          const { manifest } = await validateBundle(process.env.KAFKA_REVISION_BUNDLE,
+            '9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d');
+          console.log(`Protocol ${manifest.protocol}: ${manifest.sessions.length} physical sessions / ${manifest.cells.length} logical cells validated; zero provider calls.`);
+          NODE_REVISION
       - name: Check frozen corpus and native replay tooling without a provider
         run: |
           node --import tsx --test tests/observed-output-corpus.test.ts tests/observed-output-utility-client.test.ts \
             tests/observed-output-native-events.test.ts \
+            tests/observed-output-kafka-revision.test.ts \
             | tee "$RUNNER_TEMP/utility-tests.log"
           git diff --exit-code
       - name: Install the pinned native observer client

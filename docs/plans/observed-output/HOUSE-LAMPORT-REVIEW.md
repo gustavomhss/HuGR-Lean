@@ -413,3 +413,35 @@ Their original grades remain immutable. Any subsequent peer adjudication or
 single permitted Kafka presentation revision receives its own record. Neither
 review treats a technically reconstructible result as proof that the model
 interpreted it correctly. W2 stays HOLD; no merge or publication is authorized.
+
+## Protocol 7: final single Kafka revision preparation
+
+Both independent agents approved the final entry, source/method and complete
+frozen bundle before the revised matrix. House
+[entry/bundle receipt](../../../fixtures/observed-output/utility-client/nemotron/kafka-revision-tooling/reviews/house-entry-bundle-review.json)
+is `c291d9dd311f55758cb3488f1d98a741afc26f9541e252ff59efa3cd0811ace1`;
+Lamport's [bundle/archive/workflow receipt](../../../fixtures/observed-output/utility-client/nemotron/kafka-revision-tooling/reviews/lamport-bundle-audit.json)
+is `bbaaafa3ffe8713cba1b63dd8677dd151b96573150380a32ad7615995b92d095`.
+
+The bundle manifest is `9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d`;
+archive is `54bb2d89662fd825e362d5a35f5a58685dcf23539c27d151f9164a925bc31c8f`.
+All 259 files are retained, including the full original bundle, all 97 qualified
+JavaScript files, raw CI receipts, adjudication, unchanged baselines and the six
+candidate prompts whose only change is 177 extra bytes of generic table notation.
+
+Lamport found two concrete tooling defects before any revised model session:
+a coherently edited build manifest could certify an unqualified build, and an
+invalid observation with known token cost could leave the matrix running.
+The final entry checks four raw qualified CI receipt hashes before parsing or
+import, and stops whenever structural success is not true without discarding
+known cost. Original findings, diagnostic snapshot, independent closure and
+two red/restore/green mutation records remain in the
+[tooling evidence](../../../fixtures/observed-output/utility-client/nemotron/kafka-revision-tooling/SOURCES.md).
+Both agents found no remaining blocker. This is permission to proceed through
+the exact published-SHA CI gate, not a semantic grade or promotion decision.
+
+The revised production source already passed native qualification on
+[fdc8252, run 47568794086](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47568794086).
+House independently verified all eight native calls and ten resource limits in
+the [retained CI evidence](../../../fixtures/observed-output/utility-client/nemotron/kafka-revision-ci-fdc8252/SOURCES.md).
+No revised model call had occurred at this preparation checkpoint.

@@ -1,0 +1,370 @@
+{
+  "kind": "mcp-observed-output",
+  "status": "proved",
+  "root": "/home/runner/work/_temp/observed-native/automatic-host-FBiSBC",
+  "tool": {
+    "type": "tool",
+    "tool": "kafka_copy_message",
+    "callID": "automatic_call",
+    "state": {
+      "status": "completed",
+      "input": {
+        "confirm": true,
+        "items": [
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 0,
+            "destination_topic": "lean-w0-mh-native-proof-fanout-a"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 0,
+            "destination_topic": "lean-w0-mh-native-proof-missing-destination"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 0,
+            "destination_topic": "lean-w0-mh-native-proof-fanout-b"
+          }
+        ]
+      },
+      "output": "copy_message: =N repeats the exact same field path from results[index=N] in this block.\n{\"applied\":2,\"atomic\":false,\"failed\":1,\"results\":[{\"index\":0,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-native-proof-fanout-a\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T21:03:04Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"0\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-native-proof-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T21:03:04Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":0,\"partition\":0,\"timestamp\":\"2026-12-05T21:03:04.548Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"café 🚦\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-native-proof-fanout-a partition 0 offset 1\",\"source_cluster\":\"w0-local\",\"source_offset\":0,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-native-proof-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":1,\"written_partition\":0}},{\"error\":\"destination topic \\\"lean-w0-mh-native-proof-missing-destination\\\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make\",\"index\":1},{\"index\":2,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-native-proof-fanout-b\",\"message\":=0,\"note\":\"copied to cluster w0-local topic lean-w0-mh-native-proof-fanout-b partition 0 offset 1\",\"source_cluster\":\"w0-local\",\"source_offset\":0,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-native-proof-stage\",\"warnings\":=0,\"written_offset\":1,\"written_partition\":0}}],\"succeeded\":2}",
+      "metadata": {
+        "truncated": false
+      },
+      "title": "",
+      "time": {
+        "start": 1796504617777,
+        "end": 1796504617858
+      }
+    },
+    "id": "prt_24805032a001wzA65yRPtTg88x",
+    "sessionID": "ses_db7fb015effeWVPF2Nuw41FzT5",
+    "messageID": "msg_248050093001VfpiYLKdYLst12"
+  },
+  "hooks": [
+    {
+      "at": 1796504617847,
+      "phase": "before",
+      "input": {
+        "tool": "kafka_copy_message",
+        "sessionID": "ses_db7fb015effeWVPF2Nuw41FzT5",
+        "callID": "automatic_call",
+        "args": {
+          "confirm": true,
+          "items": [
+            {
+              "source_topic": "lean-w0-mh-native-proof-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-native-proof-fanout-a"
+            },
+            {
+              "source_topic": "lean-w0-mh-native-proof-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-native-proof-missing-destination"
+            },
+            {
+              "source_topic": "lean-w0-mh-native-proof-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-native-proof-fanout-b"
+            }
+          ]
+        }
+      },
+      "output": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"applied\":2,\"atomic\":false,\"failed\":1,\"results\":[{\"index\":0,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-native-proof-fanout-a\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T21:03:04Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"0\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-native-proof-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T21:03:04Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":0,\"partition\":0,\"timestamp\":\"2026-12-05T21:03:04.548Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"café 🚦\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-native-proof-fanout-a partition 0 offset 1\",\"source_cluster\":\"w0-local\",\"source_offset\":0,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-native-proof-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":1,\"written_partition\":0}},{\"error\":\"destination topic \\\"lean-w0-mh-native-proof-missing-destination\\\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make\",\"index\":1},{\"index\":2,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-native-proof-fanout-b\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T21:03:04Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"0\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-native-proof-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T21:03:04Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":0,\"partition\":0,\"timestamp\":\"2026-12-05T21:03:04.548Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"café 🚦\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-native-proof-fanout-b partition 0 offset 1\",\"source_cluster\":\"w0-local\",\"source_offset\":0,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-native-proof-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":1,\"written_partition\":0}}],\"succeeded\":2}"
+          }
+        ],
+        "structuredContent": {
+          "applied": 2,
+          "atomic": false,
+          "failed": 1,
+          "results": [
+            {
+              "index": 0,
+              "result": {
+                "applied": true,
+                "destination_cluster": "w0-local",
+                "destination_topic": "lean-w0-mh-native-proof-fanout-a",
+                "message": {
+                  "encoding": "utf8",
+                  "format": "json",
+                  "headers": {
+                    "kafka-mcp-copied-at": "2026-12-05T21:03:04Z",
+                    "kafka-mcp-copied-by-client": "hugr-lean-w0-multihop",
+                    "kafka-mcp-copied-by-principal": "anonymous",
+                    "kafka-mcp-copied-by-tool": "copy_message",
+                    "kafka-mcp-copied-from-cluster": "w0-local",
+                    "kafka-mcp-copied-from-offset": "0",
+                    "kafka-mcp-copied-from-partition": "0",
+                    "kafka-mcp-copied-from-topic": "lean-w0-mh-native-proof-source-a",
+                    "kafka-mcp-produced-at": "2026-12-05T21:03:04Z",
+                    "kafka-mcp-produced-by-client": "hugr-lean-w0-multihop",
+                    "kafka-mcp-produced-by-principal": "anonymous",
+                    "kafka-mcp-produced-by-tool": "produce_message",
+                    "purpose": "w0-qualification"
+                  },
+                  "key": "order-42",
+                  "offset": 0,
+                  "partition": 0,
+                  "timestamp": "2026-12-05T21:03:04.548Z",
+                  "truncated": false,
+                  "value": "{\"event\":\"order-42\",\"version\":1,\"status\":\"accepted\",\"currency\":\"EUR\",\"amount\":\"125.00\",\"detail\":\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\",\"unicode\":\"café 🚦\",\"optional\":null,\"tags\":[\"fixture\",\"not-production\"]}",
+                  "value_bytes": 277
+                },
+                "note": "copied to cluster w0-local topic lean-w0-mh-native-proof-fanout-a partition 0 offset 1",
+                "source_cluster": "w0-local",
+                "source_offset": 0,
+                "source_partition": 0,
+                "source_topic": "lean-w0-mh-native-proof-stage",
+                "warnings": [
+                  "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+                ],
+                "written_offset": 1,
+                "written_partition": 0
+              }
+            },
+            {
+              "error": "destination topic \"lean-w0-mh-native-proof-missing-destination\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make",
+              "index": 1
+            },
+            {
+              "index": 2,
+              "result": {
+                "applied": true,
+                "destination_cluster": "w0-local",
+                "destination_topic": "lean-w0-mh-native-proof-fanout-b",
+                "message": {
+                  "encoding": "utf8",
+                  "format": "json",
+                  "headers": {
+                    "kafka-mcp-copied-at": "2026-12-05T21:03:04Z",
+                    "kafka-mcp-copied-by-client": "hugr-lean-w0-multihop",
+                    "kafka-mcp-copied-by-principal": "anonymous",
+                    "kafka-mcp-copied-by-tool": "copy_message",
+                    "kafka-mcp-copied-from-cluster": "w0-local",
+                    "kafka-mcp-copied-from-offset": "0",
+                    "kafka-mcp-copied-from-partition": "0",
+                    "kafka-mcp-copied-from-topic": "lean-w0-mh-native-proof-source-a",
+                    "kafka-mcp-produced-at": "2026-12-05T21:03:04Z",
+                    "kafka-mcp-produced-by-client": "hugr-lean-w0-multihop",
+                    "kafka-mcp-produced-by-principal": "anonymous",
+                    "kafka-mcp-produced-by-tool": "produce_message",
+                    "purpose": "w0-qualification"
+                  },
+                  "key": "order-42",
+                  "offset": 0,
+                  "partition": 0,
+                  "timestamp": "2026-12-05T21:03:04.548Z",
+                  "truncated": false,
+                  "value": "{\"event\":\"order-42\",\"version\":1,\"status\":\"accepted\",\"currency\":\"EUR\",\"amount\":\"125.00\",\"detail\":\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\",\"unicode\":\"café 🚦\",\"optional\":null,\"tags\":[\"fixture\",\"not-production\"]}",
+                  "value_bytes": 277
+                },
+                "note": "copied to cluster w0-local topic lean-w0-mh-native-proof-fanout-b partition 0 offset 1",
+                "source_cluster": "w0-local",
+                "source_offset": 0,
+                "source_partition": 0,
+                "source_topic": "lean-w0-mh-native-proof-stage",
+                "warnings": [
+                  "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+                ],
+                "written_offset": 1,
+                "written_partition": 0
+              }
+            }
+          ],
+          "succeeded": 2
+        }
+      },
+      "metadataSame": true,
+      "inputSame": true,
+      "untouchedBlocksSame": true
+    },
+    {
+      "at": 1796504617854,
+      "phase": "after",
+      "input": {
+        "tool": "kafka_copy_message",
+        "sessionID": "ses_db7fb015effeWVPF2Nuw41FzT5",
+        "callID": "automatic_call",
+        "args": {
+          "confirm": true,
+          "items": [
+            {
+              "source_topic": "lean-w0-mh-native-proof-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-native-proof-fanout-a"
+            },
+            {
+              "source_topic": "lean-w0-mh-native-proof-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-native-proof-missing-destination"
+            },
+            {
+              "source_topic": "lean-w0-mh-native-proof-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-native-proof-fanout-b"
+            }
+          ]
+        }
+      },
+      "output": {
+        "content": [
+          {
+            "type": "text",
+            "text": "copy_message: =N repeats the exact same field path from results[index=N] in this block.\n{\"applied\":2,\"atomic\":false,\"failed\":1,\"results\":[{\"index\":0,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-native-proof-fanout-a\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T21:03:04Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"0\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-native-proof-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T21:03:04Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":0,\"partition\":0,\"timestamp\":\"2026-12-05T21:03:04.548Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"café 🚦\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-native-proof-fanout-a partition 0 offset 1\",\"source_cluster\":\"w0-local\",\"source_offset\":0,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-native-proof-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":1,\"written_partition\":0}},{\"error\":\"destination topic \\\"lean-w0-mh-native-proof-missing-destination\\\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make\",\"index\":1},{\"index\":2,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-native-proof-fanout-b\",\"message\":=0,\"note\":\"copied to cluster w0-local topic lean-w0-mh-native-proof-fanout-b partition 0 offset 1\",\"source_cluster\":\"w0-local\",\"source_offset\":0,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-native-proof-stage\",\"warnings\":=0,\"written_offset\":1,\"written_partition\":0}}],\"succeeded\":2}"
+          }
+        ],
+        "structuredContent": {
+          "applied": 2,
+          "atomic": false,
+          "failed": 1,
+          "results": [
+            {
+              "index": 0,
+              "result": {
+                "applied": true,
+                "destination_cluster": "w0-local",
+                "destination_topic": "lean-w0-mh-native-proof-fanout-a",
+                "message": {
+                  "encoding": "utf8",
+                  "format": "json",
+                  "headers": {
+                    "kafka-mcp-copied-at": "2026-12-05T21:03:04Z",
+                    "kafka-mcp-copied-by-client": "hugr-lean-w0-multihop",
+                    "kafka-mcp-copied-by-principal": "anonymous",
+                    "kafka-mcp-copied-by-tool": "copy_message",
+                    "kafka-mcp-copied-from-cluster": "w0-local",
+                    "kafka-mcp-copied-from-offset": "0",
+                    "kafka-mcp-copied-from-partition": "0",
+                    "kafka-mcp-copied-from-topic": "lean-w0-mh-native-proof-source-a",
+                    "kafka-mcp-produced-at": "2026-12-05T21:03:04Z",
+                    "kafka-mcp-produced-by-client": "hugr-lean-w0-multihop",
+                    "kafka-mcp-produced-by-principal": "anonymous",
+                    "kafka-mcp-produced-by-tool": "produce_message",
+                    "purpose": "w0-qualification"
+                  },
+                  "key": "order-42",
+                  "offset": 0,
+                  "partition": 0,
+                  "timestamp": "2026-12-05T21:03:04.548Z",
+                  "truncated": false,
+                  "value": "{\"event\":\"order-42\",\"version\":1,\"status\":\"accepted\",\"currency\":\"EUR\",\"amount\":\"125.00\",\"detail\":\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\",\"unicode\":\"café 🚦\",\"optional\":null,\"tags\":[\"fixture\",\"not-production\"]}",
+                  "value_bytes": 277
+                },
+                "note": "copied to cluster w0-local topic lean-w0-mh-native-proof-fanout-a partition 0 offset 1",
+                "source_cluster": "w0-local",
+                "source_offset": 0,
+                "source_partition": 0,
+                "source_topic": "lean-w0-mh-native-proof-stage",
+                "warnings": [
+                  "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+                ],
+                "written_offset": 1,
+                "written_partition": 0
+              }
+            },
+            {
+              "error": "destination topic \"lean-w0-mh-native-proof-missing-destination\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make",
+              "index": 1
+            },
+            {
+              "index": 2,
+              "result": {
+                "applied": true,
+                "destination_cluster": "w0-local",
+                "destination_topic": "lean-w0-mh-native-proof-fanout-b",
+                "message": {
+                  "encoding": "utf8",
+                  "format": "json",
+                  "headers": {
+                    "kafka-mcp-copied-at": "2026-12-05T21:03:04Z",
+                    "kafka-mcp-copied-by-client": "hugr-lean-w0-multihop",
+                    "kafka-mcp-copied-by-principal": "anonymous",
+                    "kafka-mcp-copied-by-tool": "copy_message",
+                    "kafka-mcp-copied-from-cluster": "w0-local",
+                    "kafka-mcp-copied-from-offset": "0",
+                    "kafka-mcp-copied-from-partition": "0",
+                    "kafka-mcp-copied-from-topic": "lean-w0-mh-native-proof-source-a",
+                    "kafka-mcp-produced-at": "2026-12-05T21:03:04Z",
+                    "kafka-mcp-produced-by-client": "hugr-lean-w0-multihop",
+                    "kafka-mcp-produced-by-principal": "anonymous",
+                    "kafka-mcp-produced-by-tool": "produce_message",
+                    "purpose": "w0-qualification"
+                  },
+                  "key": "order-42",
+                  "offset": 0,
+                  "partition": 0,
+                  "timestamp": "2026-12-05T21:03:04.548Z",
+                  "truncated": false,
+                  "value": "{\"event\":\"order-42\",\"version\":1,\"status\":\"accepted\",\"currency\":\"EUR\",\"amount\":\"125.00\",\"detail\":\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\",\"unicode\":\"café 🚦\",\"optional\":null,\"tags\":[\"fixture\",\"not-production\"]}",
+                  "value_bytes": 277
+                },
+                "note": "copied to cluster w0-local topic lean-w0-mh-native-proof-fanout-b partition 0 offset 1",
+                "source_cluster": "w0-local",
+                "source_offset": 0,
+                "source_partition": 0,
+                "source_topic": "lean-w0-mh-native-proof-stage",
+                "warnings": [
+                  "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                  "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+                ],
+                "written_offset": 1,
+                "written_partition": 0
+              }
+            }
+          ],
+          "succeeded": 2
+        }
+      },
+      "metadataSame": true,
+      "inputSame": true,
+      "untouchedBlocksSame": true
+    }
+  ],
+  "result": {
+    "role": "tool",
+    "tool_call_id": "automatic_call",
+    "content": "copy_message: =N repeats the exact same field path from results[index=N] in this block.\n{\"applied\":2,\"atomic\":false,\"failed\":1,\"results\":[{\"index\":0,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-native-proof-fanout-a\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T21:03:04Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"0\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-native-proof-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T21:03:04Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":0,\"partition\":0,\"timestamp\":\"2026-12-05T21:03:04.548Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"café 🚦\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-native-proof-fanout-a partition 0 offset 1\",\"source_cluster\":\"w0-local\",\"source_offset\":0,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-native-proof-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":1,\"written_partition\":0}},{\"error\":\"destination topic \\\"lean-w0-mh-native-proof-missing-destination\\\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make\",\"index\":1},{\"index\":2,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-native-proof-fanout-b\",\"message\":=0,\"note\":\"copied to cluster w0-local topic lean-w0-mh-native-proof-fanout-b partition 0 offset 1\",\"source_cluster\":\"w0-local\",\"source_offset\":0,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-native-proof-stage\",\"warnings\":=0,\"written_offset\":1,\"written_partition\":0}}],\"succeeded\":2}"
+  },
+  "requests": 2
+}
