@@ -11,6 +11,7 @@ export type TerminalReport = {
   knownLine(line: string): boolean;
   reduce(output: string): string | undefined;
   holdCompleteLines?: boolean;
+  maxPartialLine?: number;
   holdPartialLine?(line: string): boolean;
   forwardLine?(line: string): boolean;
   forwardTail?(partial: string): boolean;
@@ -77,7 +78,7 @@ function relayOutput(report: TerminalReport) {
         const rows = (tail + decoder.decode(chunk, { stream: true })).split("\n");
         tail = rows.pop()!;
         const logical = (row: string) => row.replace(/\r$/u, "");
-        if (tail.length > 4096 || rows.some(row => !report.knownLine(logical(row)))) {
+        if (tail.length > (report.maxPartialLine ?? 4096) || rows.some(row => !report.knownLine(logical(row)))) {
           await flush();
           return;
         }

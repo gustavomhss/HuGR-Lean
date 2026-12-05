@@ -1,0 +1,97 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { curlJsonTerminalReport } from "../src/cli/curl-json.js";
+import { jsonReferences, jsonReferencesHeader } from "../src/profiles/json-references.js";
+import { runDockerTerminal } from "./docker-terminal-helper.js";
+
+const shared = '{"spaces":"  kept  ","tag":"@1","id":9223372036854775807,"empty":[],"null":null,"utf8":"☀", "escape":"\\u0061"}';
+const raw = "[" + Array.from({ length: 54 }, (_, index) => '{"i":' + index + ',"owner":' + shared + ',"zero":-0}').join(",") + "]";
+const tokens = (s: string) => s.replace(/("(?:[^"\\]|\\.)*")|[\t\n\r ]+/gu, (_, literal: string | undefined) => literal ?? "");
+const url = "https://example.com/data?x=y";
+const argv = ["-q", "-fsS", url];
+
+function expanded(view: string) {
+  const [definitions, body] = view.trim().split("\n---\n");
+  assert.ok(definitions && body);
+  const [header, ...lines] = definitions.split("\n");
+  assert.equal(header, jsonReferencesHeader);
+  const entries = new Map(lines.map(line => {
+    const match = /^(@[1-9]\d*) = (.+)$/u.exec(line);
+    assert.ok(match);
+    JSON.parse(match[2]!);
+    return [match[1]!, match[2]!];
+  }));
+  return body.replace(/("(?:[^"\\]|\\.)*")|(@[1-9]\d*)/gu, (match, literal: string | undefined, reference: string | undefined) => {
+    if (literal !== undefined) return match;
+    assert.ok(entries.has(reference!), "undefined reference");
+    return entries.get(reference!)!;
+  });
+}
+
+test("reference expansion preserves every source token including large numeric lexemes and repeated values", () => {
+  const compact = jsonReferences(raw);
+  assert.ok(compact);
+  assert.ok(Buffer.byteLength(compact) < Buffer.byteLength(raw) / 2);
+  assert.equal(tokens(expanded(compact)), tokens(raw));
+  assert.equal(jsonReferences('[{"id":1},{"id":2}]'), undefined);
+  assert.equal(jsonReferences(raw.slice(0, -1)), undefined);
+  assert.equal(jsonReferences(raw + "\n{}"), undefined);
+  assert.equal(jsonReferences('{"a":' + raw + ',"a":' + raw + '}'), undefined);
+  assert.equal(jsonReferences('{"jsonrpc":"2.0","id":42,"error":{"code":-1,"message":"stop"},"data":' + raw + '}'), undefined);
+});
+
+test("native admission is limited to a single quiet HTTPS call with config disabled", () => {
+  assert.ok(curlJsonTerminalReport(argv));
+  for (const args of [[...argv, url], ["-fsS", url], ["-q", "-sS", url],
+    ["-q", "-fsS", "https://user@example.com"], ["-q", "-fsS", "https://example.com/{one,two}"],
+    ["-q", "-fsS", "http://example.com"], ["-q", "-fsS", "file:///tmp/output"]]) {
+    assert.equal(curlJsonTerminalReport(args), undefined);
+  }
+});
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const supported = ["darwin", "linux"].includes(process.platform) && "execve" in process && existsSync("/usr/bin/ruby");
+test("lean on compacts the same interactive curl and bypasses pipes, files, errors and unsupported calls", { skip: !supported }, async t => {
+  const work = await mkdtemp(join(tmpdir(), "hugr-lean-curl-"));
+  t.after(() => rm(work, { recursive: true, force: true }));
+  const home = join(work, "user"), native = join(work, "native"), build = join(work, "build");
+  await Promise.all([mkdir(home), mkdir(native), mkdir(build)]);
+  await writeFile(join(build, "package.json"), '{"type":"module"}');
+  execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json", "--outDir", build], { cwd: root });
+  const path = [native, dirname(process.execPath), "/usr/bin", "/bin"].join(":");
+  await writeFile(join(home, ".bash_profile"),
+    "export PATH=" + path + "\nunset PROMPT_COMMAND\nset +o emacs\nset +o vi\nstty -echo\nPS1=$'\\036LEAN_PROMPT ''$?'$'\\037'\n");
+  await writeFile(join(native, "curl"), `#!${process.execPath}
+const { appendFileSync, writeSync } = require("node:fs");
+const args = process.argv.slice(2);
+appendFileSync("calls.jsonl", JSON.stringify(args) + "\\n");
+writeSync(1, ${JSON.stringify(raw)});
+if (args.at(-1).endsWith("failure")) {
+  writeSync(2, "curl: controlled failure\\n");
+  process.exitCode = 22;
+}
+`, { mode: 0o700 });
+  const env = { HOME: home, XDG_CONFIG_HOME: join(work, "config"), SHELL: "/bin/bash", PATH: path, TERM: "dumb" };
+  const command = "curl -q -fsS '" + url + "'";
+  const terminal = (commands: string[]) => runDockerTerminal("/bin/bash", work, env, commands)
+    .map(result => ({ ...result, output: result.output.replaceAll("\r\n", "\n") }));
+  assert.deepEqual(terminal([command]), [{ output: raw, status: 0 }]);
+  execFileSync(process.execPath, [join(build, "cli/index.js"), "on"], { cwd: work, env });
+  const failure = "curl -q -fsS https://example.com/failure";
+  const [filtered, pipe, file, failed, declined] = terminal([command, command + " | cat", command + " > response.json", failure, "curl -fsS '" + url + "'"]);
+  assert.equal(filtered?.status, 0);
+  assert.equal(tokens(expanded(filtered!.output)), tokens(raw));
+  assert.deepEqual(pipe, { output: raw, status: 0 });
+  assert.deepEqual(file, { output: "", status: 0 });
+  assert.equal(await readFile(join(work, "response.json"), "utf8"), raw);
+  assert.deepEqual(failed, { output: raw + "curl: controlled failure\n", status: 22 });
+  assert.deepEqual(declined, { output: raw, status: 0 });
+  const calls = (await readFile(join(work, "calls.jsonl"), "utf8")).trim().split("\n").map(line => JSON.parse(line));
+  assert.deepEqual(calls, [argv, argv, argv, argv, ["-q", "-fsS", "https://example.com/failure"], ["-fsS", url]]);
+});
