@@ -110,6 +110,15 @@ test("preserves incomplete and ambiguous grouped reports and artifact lists", ()
     groupedObservation(grouped.replaceAll(":build", ":codegen")),
     groupedObservation(grouped, { command: "turbo build --log-order=stream" }),
     groupedObservation(grouped.replace(inventory[4]!, inventory[4]!.replace("1.00", ".,,"))),
+    groupedObservation(grouped.replace("✔ Build complete in 50ms",
+      "ℹ [CJS] dist/malformed.js\n✔ Build complete in 50ms")),
+    groupedObservation(grouped.replace("✔ Build complete in 50ms",
+      "ℹ [CJS] dist/brotli.js 0.15 kB │ brotli: 0.05 kB\n✔ Build complete in 50ms")),
+    groupedObservation(grouped.replace("✔ Build complete in 50ms",
+      "ℹ [CJS] 1 file, total: invalid\n✔ Build complete in 50ms")),
+    groupedObservation(grouped.replace(inventory.join("\n"), [0, 1, 2]
+      .map(i => `ℹ [ESM] dist/boundary-${i}.js 0.33 kB`).join("\n"))
+      .replace(table, "ℹ [ESM] 3 files, total: 1.01 kB")),
     groupedObservation(grouped.replace(context, "::error::unexpected GitHub workflow command")),
     groupedObservation(grouped.replace(diagnostic, "\x1b[2K" + diagnostic)),
     groupedObservation(grouped.replace(table, table.replace("20 files", "21 files"))),
@@ -178,7 +187,7 @@ test("interprets terminal controls before normalizing any Turbo output", () => {
 test("allows tsdown file-size rounding in a validated artifact table", () => {
   const smaller = grouped.replace(inventory.join("\n"),
     "ℹ [ESM] dist/a.js 0.33 kB\nℹ [ESM] dist/b.js 0.33 kB")
-    .replace(table, "ℹ [ESM] 2 files, total: 669 B");
+    .replace(table, "ℹ [ESM] 2 files, total: 0.67 kB");
   const result = filter(groupedObservation(smaller));
   if (result.status !== "reduced") assert.fail("Expected the rounded inventory to reduce");
   assert.equal(result.replacement, smaller.replace(/ℹ \[ESM\] dist\/[ab]\.js[^\n]*\n/g, ""));

@@ -6,13 +6,13 @@ export interface TaskPayload {
 }
 
 const reporter = /^ℹ tsdown v\d+\.\d+\.\d+ powered by rolldown v\d+\.\d+\.\d+$/u;
-const decimal = String.raw`(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?`;
-const unit = "(?:B|kB|MB|GB)";
+const decimal = String.raw`\d+\.\d{2}`;
+const unit = "(?:kB|MB)";
 const amount = `(${decimal}) (${unit})`;
 const format = String.raw`(?:\[(CJS|ESM|IIFE|UMD)\] )?`;
 const file = new RegExp(`^ℹ ${format}(?:dist|build)/[\\w./@+~-]+ +${amount}(?: +│ gzip: +${decimal} ${unit})? *$`, "u");
 const total = new RegExp(`^ℹ ${format}(\\d+) files?, total: ${amount} *$`, "u");
-const units = new Map([["B", 1], ["kB", 1_000], ["MB", 1_000_000], ["GB", 1_000_000_000]]);
+const inventoryLine = /^ℹ (?:\[[^\]]+\] )?(?:\S+\/|\d+ files?\b)/u;
 const done = /^✔ Build complete in \d+ms$/u;
 const codedWarning = /^(?:\([^()]{1,100} plugin\) )?\[(SOURCEMAP_BROKEN|MIXED_EXPORTS|PLUGIN_TIMINGS|INEFFECTIVE_DYNAMIC_IMPORT)\]/u;
 const warning = /^(?:\[WARN\]|WARN\b|⚠|Warning:|\(node:\d+\) (?:\[\w+\] )?\w*Warning:|\d+:\d+ +warning +)/iu;
@@ -94,16 +94,21 @@ export function warningPreview(output: string, span: Span): Span[] {
   return parts;
 }
 
-/** Integer byte counts compatible with the reporter's rounded decimal display. */
+/** Invert the kB/MB display used by tsdown 0.22's artifact reporter. */
 function displayedBytes(value: string, unit: string): readonly [number, number] | undefined {
-  const multiplier = units.get(unit)!;
-  const [integer, fraction = ""] = value.replaceAll(",", "").split(".");
-  const precision = 10 ** fraction.length;
-  const numerator = Number(integer! + fraction) * multiplier;
+  const kilobytes = unit === "kB";
+  const multiplier = kilobytes ? 1_000 : 1_000_000;
+  const numerator = Number(value.replace(".", "")) * multiplier;
   if (!Number.isSafeInteger(2 * numerator + multiplier)) return;
-  const radius = multiplier === 1 && !fraction ? 0 : multiplier;
-  const lower = Math.max(0, Math.ceil((2 * numerator - radius) / (2 * precision)));
-  const upper = Math.floor((2 * numerator + radius) / (2 * precision));
+  let lower = Math.max(kilobytes ? 0 : 1_000_001, Math.ceil((2 * numerator - multiplier) / 200));
+  let upper = Math.floor((2 * numerator + multiplier) / 200);
+  if (kilobytes) upper = Math.min(upper, 1_000_000);
+  if (lower > upper) return;
+  // A tie can round up or down in toFixed, depending on the binary representation.
+  // Interior byte counts are strictly within the rounding interval.
+  const shown = Number(value);
+  if (Number((lower / multiplier).toFixed(2)) !== shown) lower++;
+  if (Number((upper / multiplier).toFixed(2)) !== shown) upper--;
   if (lower <= upper) return [lower, upper];
 }
 
@@ -153,6 +158,7 @@ export function turboArtifactRows(rows: readonly TaskPayload[]): Set<number> | u
       interleaved = false;
       continue;
     }
+    if (inventoryLine.test(row.text)) return;
     if (done.test(row.text)) {
       if (table.length > 0) return;
       for (const offset of pending) omitted.add(offset);
