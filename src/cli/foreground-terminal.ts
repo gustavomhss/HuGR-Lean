@@ -4,6 +4,7 @@ import { constants as osConstants } from "node:os";
 import { createInterface } from "node:readline";
 import type { Duplex } from "node:stream";
 import { isatty } from "node:tty";
+import { documentTerminalProgram } from "./foreground-document-child.js";
 import { outputTerminalProgram } from "./foreground-terminal-child.js";
 
 type Exit = { code: number | null; signal: NodeJS.Signals | null };
@@ -23,21 +24,23 @@ const limit = 4 * 1024 * 1024;
 const forwarded = ["SIGHUP", "SIGINT", "SIGQUIT", "SIGTERM"] as const;
 const present = (value: string | undefined) => value === undefined ? "" : "=" + value;
 
-function foreground(): boolean {
+function foreground(document: boolean): boolean {
   if (![0, 1, 2].every(isatty)) return false;
   try {
     accessSync(broker, constants.X_OK);
     const [input, ...outputs] = [0, 1, 2].map(fd => fstatSync(fd, { bigint: true }));
     if (!outputs.every(fd => fd.dev === input!.dev && fd.ino === input!.ino && fd.rdev === input!.rdev)) return false;
-    const groups = spawnSync("/bin/ps", ["-o", "pgid=,tpgid=", "-p", String(process.pid)], { encoding: "utf8" });
-    const [processGroup, terminalGroup] = groups.stdout?.trim().split(/\s+/u) ?? [];
-    return groups.status === 0 && !!processGroup && processGroup !== "0" && processGroup === terminalGroup;
+    const groups = spawnSync("/bin/ps", ["-o", document ? "pgid=,tpgid=,stat=" : "pgid=,tpgid=", "-p", String(process.pid)], { encoding: "utf8" });
+    const [processGroup, terminalGroup, state] = groups.stdout?.trim().split(/\s+/u) ?? [];
+    // A session leader's death can close the controlling terminal itself.
+    return groups.status === 0 && !!processGroup && processGroup !== "0" && processGroup === terminalGroup &&
+      (!document || !!state && !state.includes("s"));
   } catch {
     return false;
   }
 }
 
-function relayOutput(report: ForegroundReport) {
+function relayOutput(report: TerminalReport) {
   const chunks: Buffer[] = [];
   const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
   let tail = "", size = 0, passthrough = false, timer: NodeJS.Timeout | undefined;
@@ -76,18 +79,10 @@ function relayOutput(report: ForegroundReport) {
       size += chunk.length;
       chunks.push(chunk);
       try {
-        const knownLine = report.knownLine;
-        if (!knownLine) {
-          // Complete structured documents only need one UTF-8 decode after drain.
-          clearTimeout(timer);
-          timer = setTimeout(flush, 500);
-          timer.unref();
-          return;
-        }
         const rows = (tail + decoder.decode(chunk, { stream: true })).split("\n");
         tail = rows.pop()!;
         const logical = (row: string) => row.replace(/\r$/u, "");
-        if (tail.length > 4096 || rows.some(row => !knownLine(logical(row)))) {
+        if (tail.length > 4096 || rows.some(row => !report.knownLine(logical(row)))) {
           await flush();
           return;
         }
@@ -149,17 +144,38 @@ function relayOutput(report: ForegroundReport) {
   };
 }
 
+function replyToDocument(reply: Duplex, chunks: readonly Buffer[], report: ForegroundReport, complete: boolean): void {
+  let frame: Buffer | undefined;
+  if (complete && chunks.length > 0) {
+    try {
+      const original = Buffer.concat(chunks);
+      const view = report.reduce(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original));
+      const bytes = view === undefined ? undefined : Buffer.from(view);
+      if (bytes?.length && bytes.length < original.length) {
+        const header = Buffer.alloc(4);
+        header.writeUInt32BE(bytes.length);
+        frame = Buffer.concat([header, bytes]);
+      }
+    } catch {
+      // No complete reply means the independent broker prints the original.
+    }
+  }
+  reply.end(frame);
+}
+
 export async function runForegroundTerminal(executable: string, args: string[], report: ForegroundReport): Promise<Exit | undefined> {
-  if (!foreground()) return;
+  if (!foreground(report.knownLine === undefined)) return;
   const { rows, columns } = process.stdout;
   if (!rows || !columns) return;
-  const terminal = relayOutput(report);
+  const terminal = report.knownLine === undefined ? undefined : relayOutput(report);
+  const program = terminal ? outputTerminalProgram : documentTerminalProgram + outputTerminalProgram;
+  const chunks: Buffer[] = [];
   let child: ReturnType<typeof spawn>;
   try {
-    child = spawn(broker, ["--disable=gems", "-e", outputTerminalProgram, "--",
-      String(rows), String(columns), executable, present(process.env.RUBYOPT), present(process.env.RUBYLIB), ...args], {
+    child = spawn(broker, ["--disable=gems", "-e", program, "--",
+      String(rows), String(columns), terminal ? "lines" : "document", executable, present(process.env.RUBYOPT), present(process.env.RUBYLIB), ...args], {
       env: { ...process.env, ...report.env, RUBYOPT: undefined, RUBYLIB: undefined },
-      stdio: ["inherit", "pipe", "ignore", "pipe", 1],
+      stdio: ["inherit", "pipe", "ignore", "pipe", 1, ...(terminal ? [] : ["pipe" as const])],
     });
   } catch {
     return;
@@ -168,6 +184,8 @@ export async function runForegroundTerminal(executable: string, args: string[], 
   let handedOff: (() => void) | undefined;
   const lateOutput = new Promise<void>(resolve => { handedOff = resolve; });
   const control = child.stdio[3] as Duplex;
+  const reply = (child.stdio as readonly unknown[])[5] as Duplex | undefined;
+  reply?.on("error", () => {});
   const messages = createInterface({ input: control });
   control.on("error", () => {});
   const resize = () => {
@@ -194,7 +212,7 @@ export async function runForegroundTerminal(executable: string, args: string[], 
   const handlers = forwarded.map(signal => {
     const handle = () => {
       pending ??= signal;
-      void terminal.flush();
+      void terminal?.flush();
       if (began && !control.destroyed) control.write("signal " + signal.slice(3) + "\n");
     };
     process.on(signal, handle);
@@ -209,23 +227,28 @@ export async function runForegroundTerminal(executable: string, args: string[], 
   try {
     try {
       if (!child.stdout) drained = false;
-      else for await (const chunk of child.stdout) await terminal.take(chunk as Buffer);
+      else for await (const chunk of child.stdout) {
+        if (terminal) await terminal.take(chunk as Buffer);
+        else chunks.push(chunk as Buffer);
+      }
     } catch { drained = false; }
+    if (reply && !reply.destroyed) replyToDocument(reply, chunks, report, drained && !pending);
     const outcome = await Promise.race([closed, lateOutput]);
     if (!outcome && result) {
-      await terminal.finish(result, false);
+      await terminal?.finish(result, false);
       if (!control.destroyed) await new Promise<void>(resolve => control.write("handoff\n", () => resolve()));
       child.unref();
       return result;
     }
     if (!began && !pending) return;
     const exit = result ?? { code: !pending ? outcome?.code || 125 : null, signal: pending ?? outcome?.signal ?? null };
-    await terminal.finish(exit, drained && result?.code === 0 && outcome?.code === 0 && !pending);
+    await terminal?.finish(exit, drained && result?.code === 0 && outcome?.code === 0 && !pending);
     return exit;
   } finally {
     clearTimeout(startDeadline);
     messages.close();
     control.destroy();
+    reply?.destroy();
     process.stdout.removeListener("resize", resize);
     for (const { signal, handle } of handlers) process.removeListener(signal, handle);
   }

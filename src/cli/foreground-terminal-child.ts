@@ -5,7 +5,7 @@ require "pty"
 require "io/console"
 require "socket"
 
-rows, cols, executable, rubyopt, rubylib, *arguments = ARGV
+rows, cols, mode, executable, rubyopt, rubylib, *arguments = ARGV
 control = Socket.for_fd(3)
 control.sync = true
 STDOUT.binmode
@@ -21,11 +21,19 @@ pending_signals = {}
 end
 target = nil
 master = slave = nil
+connected = true
+document = mode == "document" ? LeanTerminalDocument.new : nil
 
 def forward_signal(target, signal)
   Process.kill(signal, target) if target
 rescue Errno::ESRCH
   # The target can exit before a forwarded signal arrives.
+end
+
+def notify_wrapper(control, message)
+  control.puts message
+rescue Errno::EPIPE, Errno::ECONNRESET
+  # The terminal broker can finish after its wrapper is gone.
 end
 
 begin
@@ -36,6 +44,9 @@ begin
   exit 125 unless control.gets == "start\n"
   target = Process.spawn(environment, executable, *arguments,
                          in: STDIN, out: slave, err: slave, close_others: true)
+  # When the shell recovers the foreground after wrapper death, the broker
+  # still needs to drain to that terminal, even with stty tostop.
+  Signal.trap("TTOU", "IGNORE") if document
   output = true
   status = nil
   exited_at = nil
@@ -46,17 +57,26 @@ begin
       exited_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       slave.close
     end
-    inputs = [control]
+    inputs = []
+    inputs << control if connected
     inputs << master if output
     readable = IO.select(inputs, nil, nil, 0.025)&.first || []
     if readable.include?(control)
-      line = control.gets
-      break unless line
-      if (size = /\A([1-9][0-9]{0,4}) ([1-9][0-9]{0,4})\n\z/.match(line))
+      line = begin
+        control.gets
+      rescue Errno::ECONNRESET
+        nil
+      end
+      if !line
+        break unless document
+        connected = false
+        document.flush
+      elsif (size = /\A([1-9][0-9]{0,4}) ([1-9][0-9]{0,4})\n\z/.match(line))
         master.winsize = [size[1].to_i, size[2].to_i]
         # Bun may have received the real terminal SIGWINCH before this update.
         forward_signal(target, "WINCH")
       elsif (forward = /\Asignal (INT|QUIT|TERM|HUP)\n\z/.match(line))
+        document.flush if document
         pending_signals[forward[1]] = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       end
     end
@@ -71,12 +91,25 @@ begin
     end
     if readable.include?(master)
       begin
-        STDOUT.write(master.readpartial(16384))
+        chunk = master.readpartial(16384)
+        if document
+          document.take(chunk, now)
+        else
+          STDOUT.write(chunk)
+        end
       rescue EOFError, Errno::EIO
         output = false
       end
     end
+    document.idle(now) if document
     if output && exited_at && now - exited_at >= 0.15
+      if document
+        document.flush
+        notify_wrapper(control, "late #{status.exitstatus || "-"} #{status.termsig || "-"}") if connected
+        STDOUT.reopen(File::NULL, "w")
+        exited_at = nil
+        next
+      end
       # A descendant can outlive Bun. Finish the foreground command without
       # dropping its later output or holding the user's shell on the PTY.
       control.puts "late #{status.exitstatus || "-"} #{status.termsig || "-"}"
@@ -95,7 +128,12 @@ begin
     end
   end
   if status && !output
-    control.puts "done #{status.exitstatus || "-"} #{status.termsig || "-"}"
+    document.finish(connected && status.success?) if document
+    if document
+      notify_wrapper(control, "done #{status.exitstatus || "-"} #{status.termsig || "-"}") if connected
+    else
+      control.puts "done #{status.exitstatus || "-"} #{status.termsig || "-"}"
+    end
   end
 rescue Errno::EPIPE, Errno::ECONNRESET
   # If the foreground wrapper disappeared, leave cleanup to ensure below.

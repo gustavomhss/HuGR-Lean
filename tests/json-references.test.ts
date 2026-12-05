@@ -153,4 +153,12 @@ if (args.at(-1).endsWith("failure")) {
   assert.deepEqual(declined, { output: raw, status: 0 });
   const calls = (await readFile(join(work, "calls.jsonl"), "utf8")).trim().split("\n").map(line => JSON.parse(line));
   assert.deepEqual(calls, [argv, argv, argv, argv, ["-q", "-fsS", "https://example.com/failure"], ["-fsS", url]]);
+
+  const smoke = execFileSync("python3", [join(root, "scripts/curl-terminal-sigkill-smoke.py"),
+    process.execPath, join(build, "cli/index.js")], { encoding: "utf8", timeout: 75_000 });
+  const proof = JSON.parse(smoke) as { normal_status: number; killed_collector_status: number; exact: string[] };
+  assert.equal(proof.normal_status, 0);
+  assert.equal(proof.killed_collector_status, 137);
+  assert.deepEqual(proof.exact, ["kill-during-transfer", "kill-after-curl-exit", "pipe", "redirect"]);
+  t.diagnostic(smoke.trim());
 });
