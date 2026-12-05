@@ -6,7 +6,7 @@ import type { FilterOptions, FilterResult, Observation, Profile, Span } from "./
 const MIN_LIMIT = 1024 * 1024;
 const DEFAULT_LIMIT = 4 * MIN_LIMIT;
 const MAX_LIMIT = 16 * MIN_LIMIT;
-const FORMATTING = new Set(["", " ", "\n", ":\n", "- ", "+ "]);
+const FORMATTING = new Set(["", " ", "\t", "\n", ":\n", "- ", "+ "]);
 const bytes = (text: string): number => Buffer.byteLength(text, "utf8");
 function ensure(condition: unknown): asserts condition {
   if (!condition) throw new Error("Invalid filter input or reduction");

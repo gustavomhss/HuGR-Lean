@@ -19,9 +19,13 @@ export function admittedShellCommand(args: readonly string[]): string | undefine
     : args.length === 3 && args[0] === "-l" && args[1] === "-c" ? args[2] : undefined;
   if (command === undefined) return;
   const argv = tokenizeCommand(command);
-  if (!argv || !getProfiles().some((profile) => profile.match(argv))) return;
+  const profile = argv && getProfiles().find((candidate) => candidate.match(argv));
+  if (!profile) return;
   try {
     const stdout = fstatSync(1, { bigint: true }), stderr = fstatSync(2, { bigint: true });
+    // A caller can redirect the shell itself without putting redirection in the
+    // observed command. Docker tables belong only to separate captured pipes.
+    if (profile.id === "docker-ps" && ![stdout, stderr].every(fd => fd.isFIFO() || fd.isSocket())) return;
     // Leave already-merged sinks intact, including their original write ordering.
     if (stdout.dev !== stderr.dev || stdout.ino !== stderr.ino) return command;
   } catch {
