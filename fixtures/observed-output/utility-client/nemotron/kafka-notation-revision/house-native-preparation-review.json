@@ -1,0 +1,38 @@
+{
+  "reviewer": "Dr. House agent",
+  "reviewedAtUTC": "2026-12-05T20:59:25.579199+00:00",
+  "verdict": "APPROVE narrow production patch and native-CI preparation only",
+  "sourceCommit": "8b8f10f0ca7f57ba502ba0431a3f03c1058c9db7",
+  "sourceTree": "cc96242d24a44fc9551daf9163ad0c600f330541",
+  "workflowSHA256": "f196fe0a1dd94501b00f113f45ffa47b3f232bef09d4a0a2c9b47f4796e4f874",
+  "files": {
+    "src/profiles/auto-kafka-search.ts": "02360b8724e4d69ff6d5f986f5131956b5f3bb6ebb298e5d37f9919feb913471",
+    "src/core/structured-render.ts": "4c43a1ff2d4d8eb93ea96628888fdeb7a28b2a420b959aa785428b2b812b720f",
+    "tests/helpers/kafka-search-oracle.ts": "d3ae38604203dc7a80c45c6d657f7de1fd846c7fb2ef8163f4e58e501314ca4a",
+    "tests/auto-kafka-search.test.ts": "f83aaa14f0b2eea7709c306c044752d18f6237618260ba095205024088c5c63e"
+  },
+  "change": "Constant generic 212-byte table-reading explanation moved before columns/rows; fixed renderer literal and independent reconstruction oracle updated. Source guards, span extraction, key/value order, identity handling, copy reducer and fail-open/no-gain paths unchanged.",
+  "offlineChecks": {
+    "focusedKafkaTests": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "loader": "Existing tsx loader in hugr-lean-observed-output; no dependency installation or source mutation. First local-package invocation failed before tests because this worktree lacks node_modules."
+    },
+    "mutationReceiptSHA256": "bc49480ed8df261b23010c4f66dab3ff0d1a5bc2f5cbc2b5c6e67fc214c3a3b6",
+    "mutationEvidence": "All three referenced log hashes checked; address-label mutation RED, exact source restoration and15testsGREEN.",
+    "bytesReceiptSHA256": "0b0f60cbc451ad4054872c64e9b30db986e8f3e678dc024eff291cc16fd4bf33",
+    "nativeCorpusBytes": 9356,
+    "revisedBytes": 4825,
+    "noGainBytes": 154,
+    "yaml": "Parsed workflow and checked permissions, current-SHA checkout, needs/check, exact source-tree assertion, event capture, native proof without transport-only flag, original resource gate and offline utility preparation.",
+    "diffWhitespace": "git diff --check passed"
+  },
+  "findings": [],
+  "limits": [
+    "No native client, producer, provider or CI job executed by this reviewer.",
+    "Native CI result must still be verified on the published exact SHA.",
+    "Protocol7 tooling/frozen inputs and its18-session Kafka matrix require their own review before inference.",
+    "No semantic improvement, utility promotion, merge or publication is claimed by this receipt."
+  ]
+}

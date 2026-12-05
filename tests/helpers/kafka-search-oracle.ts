@@ -50,10 +50,10 @@ function lexical(node: Node): string {
 function expand(table: Node): Node {
   assert.equal(table.kind, "object", "Expected Kafka matches table");
   if (table.kind !== "object") throw new Error("unreachable");
-  assert.deepEqual(table.entries.map(entry => JSON.parse(entry.key)), ["columns", "rows", "cellEncoding"]);
-  const [columns, rows, encoding] = table.entries.map(entry => entry.value);
+  assert.deepEqual(table.entries.map(entry => JSON.parse(entry.key)), ["cellEncoding", "columns", "rows"]);
+  const [encoding, columns, rows] = table.entries.map(entry => entry.value);
   assert.equal(columns?.kind, "array"); assert.equal(rows?.kind, "array");
-  assert.ok(encoding?.kind === "scalar" && JSON.parse(encoding.raw) === "[] repeats previous row same column");
+  assert.ok(encoding?.kind === "scalar" && JSON.parse(encoding.raw) === "Each row is one distinct returned record. Match cells to columns in order; never swap offset and partition. [] copies the previous row's exact value in that column, including payloads; it is not empty or missing.");
   if (columns?.kind !== "array" || rows?.kind !== "array") throw new Error("unreachable");
   const keys = columns.items.map(column => {
     assert.ok(column.kind === "scalar" && typeof JSON.parse(column.raw) === "string");

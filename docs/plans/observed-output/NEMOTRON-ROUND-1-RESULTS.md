@@ -57,10 +57,26 @@ model-provider judgments or formal GitHub approvals.
 | Multi-hop candidate | 3/8 | 2/8 |
 
 The independent counts differ in how concise contextual identities and certain
-extra claims satisfy the rubric. Both original files remain immutable; a peer
-adjudication, if added, is a separate record. **Both judgments independently
-block promotion on unambiguous critical failures**, without needing to select
-the more favorable grader or resolve a marginal omission.
+extra claims satisfy the rubric. Both original files remain immutable. The
+[separate peer adjudication](../../../fixtures/observed-output/utility-client/nemotron/corpus-v6/peer-review/PEER-ADJUDICATION.md)
+now resolves all critical-criterion differences before revised trials. It
+preserves four remaining interpretations of extra Kafka claims as explicit
+disagreements. No disputed answer is jointly approved.
+
+| Logical condition | Consensual critical passes | All critical criteria satisfied | Jointly approved whole answers |
+| --- | ---: | ---: | ---: |
+| Kafka native | 25/30 | 4/8 | 2/8 |
+| Kafka candidate | 24/30 | 4/8 | 0/8 |
+| Kafka task workflow | 23/30 | 4/8 | 2/8 |
+| Multi-hop native | 25/32 | 2/8 | 2/8 |
+| Multi-hop candidate | 25/32 | 2/8 | 2/8 |
+
+The agreed rule separates complete answers from the truth of partial assertions:
+`answered AND correct` is required. An omitted requested cluster is incomplete;
+correct facts alone do not supply the missing identity. Blanket equality of
+different provenance headers is a contradiction. **Both original judgments and
+the adjudication block promotion on unambiguous failures**; none selects a
+favorable grade to rescue the candidate.
 
 Concrete failures include:
 

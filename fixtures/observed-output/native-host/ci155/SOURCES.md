@@ -54,5 +54,6 @@ explicit relationships within one batch; equal payloads do not create a relation
 These live native executions have their own timestamps, destinations and offsets.
 Their byte sizes must not replace the distinct frozen-corpus sizes used in the
 Nemotron utility replay. Retention and offline audit made no new producer call,
-copy/write or model invocation. Production source is unchanged in the later
-Nemotron evaluation checkpoint.
+copy/write or model invocation. Production source was unchanged between this
+implementation and the first Nemotron execution at ee8fec5a933ef9da86520079b20ad332b3435e76.
+The later Kafka notation revision has separate source and qualification records.

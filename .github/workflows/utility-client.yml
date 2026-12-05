@@ -38,11 +38,12 @@ jobs:
           assert.equal(head, process.env.GITHUB_SHA);
           assert.equal(head, process.env.WORKFLOW_SHA);
           const sourceTree = git('rev-parse', 'HEAD:src');
-          assert.equal(sourceTree, 'e5a69c3cbfea67883664e379e33161c044b1f9fd');
+          assert.equal(sourceTree, 'cc96242d24a44fc9551daf9163ad0c600f330541');
           writeFileSync(`${process.env.RUNNER_TEMP}/utility-identity.json`, JSON.stringify({
-            scope: 'utility replay tooling; no real provider requests',
+            scope: 'utility replay tooling and reviewed Kafka notation revision; no real provider requests',
             head, workflowSHA: process.env.WORKFLOW_SHA, sourceTree,
-            retainedImplementation: '3e9dc5ef99213efc9616e58ea1674d3b85b990d4',
+            historicalImplementation: '3e9dc5ef99213efc9616e58ea1674d3b85b990d4',
+            historicalSourceTree: 'e5a69c3cbfea67883664e379e33161c044b1f9fd',
             run: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT,
             node: process.version, platform: process.platform,
           }, null, 2) + '\n', { flag: 'wx' });
@@ -153,4 +154,95 @@ jobs:
             ${{ runner.temp }}/utility-native-fixture/backend.stdout
             ${{ runner.temp }}/utility-native-fixture/backend.stderr
             ${{ runner.temp }}/utility-native-fixture/backend-process.json
+          if-no-files-found: error
+  kafka_revision_native:
+    name: revised Kafka native preservation
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Bind native proof to the actual push and checkout
+        env:
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { writeFileSync } from 'node:fs';
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+          const head = git('rev-parse', 'HEAD'), sourceTree = git('rev-parse', 'HEAD:src');
+          assert.equal(process.env.GITHUB_REPOSITORY, 'gustavomhss/HuGR-Lean');
+          assert(['push', 'workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME));
+          assert.equal(head, process.env.GITHUB_SHA);
+          assert.equal(head, process.env.WORKFLOW_SHA);
+          assert.equal(sourceTree, 'cc96242d24a44fc9551daf9163ad0c600f330541');
+          writeFileSync(`${process.env.RUNNER_TEMP}/observed-candidate.json`, JSON.stringify({
+            scope: 'candidate identity only; revised Kafka notation, no real-model inference',
+            status: 'verified', candidateSha: head, checkoutSha: head,
+            githubSha: process.env.GITHUB_SHA, workflowSha: process.env.WORKFLOW_SHA,
+            sourceTree, repository: process.env.GITHUB_REPOSITORY,
+            event: process.env.GITHUB_EVENT_NAME, runId: process.env.GITHUB_RUN_ID,
+            runAttempt: process.env.GITHUB_RUN_ATTEMPT, node: process.version,
+            platform: process.platform,
+          }, null, 2) + '\n', { flag: 'wx' });
+          NODE
+      - run: npm ci
+      - run: npm run build
+      - name: Verify unchanged corpus and independent preservation
+        run: |
+          (cd fixtures/observed-output/kafka && sha256sum --check SHA256SUMS)
+          (cd fixtures/observed-output/multihop && sha256sum --check SHA256SUMS)
+          (cd fixtures/observed-output/events && sha256sum --check SHA256SUMS)
+          node --import tsx --test tests/auto-kafka-search.test.ts tests/auto-kafka-copy.test.ts tests/automatic-plugin.test.ts
+      - name: Install the original native proof prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y strace ripgrep
+          npm install --prefix "$RUNNER_TEMP/observed-deps" --save-exact --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.18.17 @opencode-ai/plugin@1.18.17
+          python3 scripts/observed-output/setup-native.py "$RUNNER_TEMP/observed-producers"
+      - name: Prove one original call and exact next-request bytes
+        env:
+          CANDIDATE_SHA: ${{ github.sha }}
+          KAFKA_DIST: ${{ runner.temp }}/observed-producers/kafka_2.13-4.1.2
+          KAFKA_MCP_BIN: ${{ runner.temp }}/observed-producers/kafka-mcp
+          HUGR_OPENCODE_BINARY: ${{ runner.temp }}/observed-deps/node_modules/opencode-linux-x64/bin/opencode
+          HUGR_SMOKE_DEPS: ${{ runner.temp }}/observed-deps
+          OBSERVED_NATIVE_ROOT: ${{ runner.temp }}/observed-native
+        run: bash scripts/observed-output/native-run.sh
+      - name: Verify the original paired resource budgets
+        env:
+          CANDIDATE_SHA: ${{ github.sha }}
+        run: node scripts/observed-output/resources.mjs "$RUNNER_TEMP/observed-resources"
+      - name: Freeze candidate views without model calls
+        run: node scripts/observed-output/utility.mjs --out "$RUNNER_TEMP/observed-utility"
+      - name: Retain exact candidate proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kafka-revision-native-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/observed-candidate.json
+            ${{ runner.temp }}/observed-producers/runtime.json
+            ${{ runner.temp }}/observed-native
+            ${{ runner.temp }}/observed-resources/*measurement.json
+            ${{ runner.temp }}/observed-resources/report.json
+            ${{ runner.temp }}/observed-utility
+            !${{ runner.temp }}/observed-native/broker/data/**
+            !${{ runner.temp }}/observed-native/**/node_modules/**
+            !${{ runner.temp }}/observed-native/**/cache/**
           if-no-files-found: error
