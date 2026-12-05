@@ -8,6 +8,7 @@ import { matchBunSession } from "../profiles/bun-session.js";
 import { terminalCompilerReport } from "../profiles/tsc.js";
 import { bunRunTerminalReport } from "./bun-run.js";
 import { dockerPsTerminalReport } from "./docker-ps.js";
+import { literalDockerContext } from "./docker-context.js";
 import { eslintTerminalReport } from "./eslint-terminal.js";
 import { runForegroundTerminal } from "./foreground-terminal.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
@@ -60,7 +61,9 @@ function enabled(file: string): boolean {
 }
 
 async function main(): Promise<void> {
-  const [state, program, real, ...args] = process.argv.slice(2);
+  const supplied = process.argv.slice(2);
+  const dockerContext = supplied[0] === "--docker-context" ? (supplied.shift(), supplied.shift()) : undefined;
+  const [state, program, real, ...args] = supplied;
   if (!state || !isAbsolute(state) || !program || !real || !globalPrograms.some((name) => name === program)) {
     throw new Error("Invalid global executable entry");
   }
@@ -84,7 +87,7 @@ async function main(): Promise<void> {
       : program === "yarn" ? yarnRunTerminalReport(args, real)
       : program === "vite" || program === "vitest" ? viteVitestReport(program, args, real)
       : program === "eslint" ? eslintTerminalReport(args, real)
-      : program === "docker" ? dockerPsTerminalReport(invoked)
+      : program === "docker" ? literalDockerContext(dockerContext, invoked) ? dockerPsTerminalReport(invoked) : undefined
       : !bun ? terminalCompilerReport(invoked)
       : args[0] === "run" && !process.env.HUGR_LEAN_BUN_ACTIVE ? bunRunTerminalReport(args) : undefined;
     if (report) {

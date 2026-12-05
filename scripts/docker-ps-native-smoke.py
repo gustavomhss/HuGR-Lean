@@ -4,31 +4,23 @@ This is developer proof tooling, not a runtime adapter. Only named disposable
 containers are removed. An unavailable native model harness remains pending.
 """
 import argparse
-import errno
-import fcntl
 import hashlib
 import json
 import os
 import pathlib
 import platform
-import pty
-import re
-import select
-import shlex
 import shutil
 import signal
 import socket
-import struct
 import subprocess
-import tempfile
-import termios
 import threading
 import time
+
+from docker_ps_terminal import verify as verify_terminal
 
 HEADERS = [b"CONTAINER ID", b"IMAGE", b"COMMAND", b"CREATED", b"STATUS", b"PORTS", b"NAMES"]
 COMMANDS = {"ps": ["docker", "ps"], "ps-a": ["docker", "ps", "-a"],
             "ps-all": ["docker", "ps", "--all"]}
-FRAME = re.compile(rb"\x1eBEGIN ([a-z-]+) (\d+)\r\n([\s\S]*?)\x1eEND \1 (\d+)\r\n")
 
 
 def digest(data):
@@ -94,43 +86,6 @@ process.stdout.write(JSON.stringify(filter(input)));
                             input=json.dumps(observation).encode(), capture_output=True, timeout=30)
     assert result.returncode == 0, result.stderr
     return json.loads(result.stdout)
-
-
-def frame(key, command):
-    return (f"printf '\\036BEGIN {key} %s\\n' \"$$\"\n{command}\n"
-            f"printf '\\036END {key} %s\\n' \"$?\"")
-
-
-def terminal(env, body):
-    pid, fd = pty.fork()
-    if pid == 0:
-        os.closerange(3, os.sysconf("SC_OPEN_MAX"))
-        fcntl.ioctl(0, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 220, 0, 0))
-        os.execve("/bin/bash", ["bash", "-lic", body], env)
-    data, deadline = bytearray(), time.monotonic() + 90
-    try:
-        while time.monotonic() < deadline:
-            if not select.select([fd], [], [], 0.2)[0]:
-                continue
-            try:
-                chunk = os.read(fd, 65536)
-            except OSError as exc:
-                if exc.errno != errno.EIO:
-                    raise
-                break
-            if not chunk:
-                break
-            data.extend(chunk)
-        else:
-            os.kill(pid, signal.SIGKILL)
-            raise AssertionError(("Docker terminal timed out", bytes(data[-4096:])))
-    finally:
-        os.close(fd)
-        _, status = os.waitpid(pid, 0)
-    assert os.waitstatus_to_exitcode(status) == 0, bytes(data)
-    records = {key.decode(): (value.replace(b"\r\n", b"\n"), int(code))
-               for key, _, value, code in FRAME.findall(data)}
-    return bytes(data), records
 
 
 def interrupted_native(env):
@@ -201,64 +156,7 @@ def verify_installed(lean, output, records, env):
         result = filter_installed(lean, raw, command, status, completeness)
         assert "replacement" not in result, (name, result)
         checks.append({"name": name, "status": result["status"], "exact": True})
-    with tempfile.TemporaryDirectory(prefix="lean-docker-user-") as temp:
-        area = pathlib.Path(temp)
-        home, config = area / "home", area / "config"
-        home.mkdir()
-        isolated = dict(env, HOME=str(home), XDG_CONFIG_HOME=str(config), SHELL="/bin/bash",
-                        TERM="xterm-256color", LC_ALL="C", TZ="UTC")
-        for key in ("BASH_ENV", "ENV", "NODE_OPTIONS", "HUGR_LEAN_LAUNCH_SHELL"):
-            isolated.pop(key, None)
-        (home / ".profile").write_text("export PATH=" + shlex.quote(isolated["PATH"]) + "\n")
-        assert run([str(lean), "status"], isolated).stdout == b"off\n"
-        failed = dict(isolated, DOCKER_HOST="unix://" + str(area / "missing.sock"))
-        failure_off = run(["bash", "-c", "docker ps"], failed, check=False)
-        signal_off = interrupted_native(isolated)
-        body = "\n".join(frame(key, " ".join(command)) for key, command in COMMANDS.items())
-        native_transcript, native = terminal(isolated, body)
-        (output / "terminal-off.transcript").write_bytes(native_transcript)
-        # One activation. The next normal login terminal loads the managed startup.
-        assert run([str(lean), "on"], isolated).stdout == b"on\n"
-        inherited_path = run(["/bin/bash", "-lc", 'printf "%s" "$PATH"'], isolated).stdout.decode()
-        inherited = dict(isolated, PATH=inherited_path)
-        failure_on = run(["bash", "-c", "docker ps"], dict(failed, PATH=inherited_path), check=False)
-        assert failure_off.returncode == failure_on.returncode != 0
-        assert (failure_off.stdout, failure_off.stderr) == (failure_on.stdout, failure_on.stderr)
-        assert failure_on.stderr
-        (output / "failure-global.stdout").write_bytes(failure_on.stdout)
-        (output / "failure-global.stderr").write_bytes(failure_on.stderr)
-        checks.append({"name": "global-native-failure", "exact": True, "command": "docker ps",
-                       "stdoutBytes": len(failure_on.stdout), "stderrBytes": len(failure_on.stderr),
-                       "status": failure_on.returncode})
-        signal_on = interrupted_native(inherited)
-        assert signal_on == signal_off
-        checks.append({"name": "global-native-signal", "exact": True, "command": "docker ps",
-                       "signal": "SIGTERM", "returncode": signal_on[2],
-                       "stdoutBytes": len(signal_on[0]), "stderrBytes": len(signal_on[1]),
-                       "endpoint": "controlled blocked TCP connection; no successful Docker response"})
-        active_transcript, active = terminal(isolated, body)
-        (output / "terminal-on.transcript").write_bytes(active_transcript)
-        for name in COMMANDS:
-            before, code = native[name]
-            after, after_code = active[name]
-            assert code == after_code == 0
-            assert after == compact_oracle(before), (name, before, after)
-            checks.append({"name": "terminal/" + name, "inputBytes": len(before),
-                           "outputBytes": len(after), "fieldEquivalence": True,
-                           "command": " ".join(COMMANDS[name]), "onActivations": 1})
-        redirect = "docker ps -a > " + shlex.quote(str(area / "redirect.stdout"))
-        redirect += " 2> " + shlex.quote(str(area / "redirect.stderr"))
-        transcript, redirected = terminal(isolated, frame("redirected", redirect))
-        assert redirected["redirected"] == (b"", 0)
-        redirected_stdout = (area / "redirect.stdout").read_bytes()
-        assert redirected_stdout == native["ps-a"][0]
-        assert (area / "redirect.stderr").read_bytes() == b""
-        (output / "redirected.stdout.txt").write_bytes(redirected_stdout)
-        checks.append({"name": "redirected", "exact": True, "status": 0})
-        assert run([str(lean), "off"], isolated).stdout == b"off\n"
-        off_transcript, off = terminal(isolated, frame("ps-a", "docker ps -a"))
-        assert off["ps-a"] == native["ps-a"]
-        (output / "terminal-disabled.transcript").write_bytes(off_transcript)
+    checks.extend(verify_terminal(lean, output, env, COMMANDS, compact_oracle, run, interrupted_native))
     return checks
 
 
@@ -294,10 +192,6 @@ def main():
         stopped_run = run([docker, "start", "--attach", stopped], env, check=False)
         assert stopped_run.returncode in (0, 7), stopped_run.stderr
         assert run([docker, "inspect", "--format", "{{.State.ExitCode}}", stopped], env).stdout == b"7\n"
-        if not args.capture_only:
-            # Docker's human age strings are stable for the comparison window.
-            # Keep both runs inside the same minute without changing any producer output.
-            time.sleep(70)
         for name, argv in COMMANDS.items():
             records.append(capture_record(output, name, argv, env, version))
         for name, argv in {

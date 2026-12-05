@@ -43,9 +43,11 @@ test("missing binary and stalled process are loud failures", async () => {
 });
 
 // This fake host tests harness failure paths only. Real-host compatibility is a separate executable proof.
-const HOST = `import { readFile, writeFile } from "node:fs/promises";
+const HOST = `import { readFile, rename, writeFile } from "node:fs/promises";
 if (process.env.LAUNCH_GATE) {
-  await writeFile(process.env.PID_FILE + ".waiting", "HUGR_LAUNCH_HELD");
+  // Publish readiness only after the marker payload is complete; file creation alone can be observed mid-write.
+  await writeFile(process.env.PID_FILE + ".waiting.tmp", "HUGR_LAUNCH_HELD");
+  await rename(process.env.PID_FILE + ".waiting.tmp", process.env.PID_FILE + ".waiting");
   for (;;) {
     try { await readFile(process.env.LAUNCH_GATE); break; }
     catch (error) { if (error.code !== "ENOENT") throw error; }

@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { execFile, spawnSync, type SpawnSyncReturns } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, before, test, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { runDockerTerminal } from "./docker-terminal-helper.js";
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -44,8 +45,9 @@ before(async () => {
 after(async () => { if (build) await rm(build, { recursive: true, force: true }); });
 
 type Call = { argv: string[]; cwd: string; marker: string; tty: boolean[]; extra: string | null; kinds: string[]; environment: Record<string, string> };
+type Outcome = Pick<SpawnSyncReturns<string>, "error" | "stdout" | "stderr" | "status" | "signal">;
 async function sandbox(t: TestContext) {
-  const work = await mkdtemp(join(tmpdir(), "hugr-lean-docker-route-"));
+  const work = await realpath(await mkdtemp(join(tmpdir(), "hugr-lean-docker-route-")));
   t.after(() => rm(work, { recursive: true, force: true }));
   const home = join(work, "user"), fixtures = join(work, "native"), config = join(work, "config");
   const callsFile = join(work, "calls.jsonl");
@@ -81,7 +83,7 @@ if (process.env.LEAN_DOCKER_MODE === 'silent-failure') process.exitCode = 18;
     try { return (await readFile(callsFile, "utf8")).trim().split("\n").map(line => JSON.parse(line) as Call); }
     catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return []; throw error; }
   };
-  const once = async (args: string[], run: () => SpawnSyncReturns<string>) => {
+  const once = async (args: string[], run: () => Outcome) => {
     const before = (await calls()).length;
     const result = run();
     assert.ifError(result.error);
@@ -91,6 +93,7 @@ if (process.env.LEAN_DOCKER_MODE === 'silent-failure') process.exitCode = 18;
     assert.deepEqual(call.argv, args);
     assert.equal(call.cwd, work);
     assert.equal(call.marker, env.LEAN_DOCKER_MARKER);
+    assert.equal(call.environment.HUGR_LEAN_DOCKER_CONTEXT, undefined, "private shell context must not reach the producer");
     return { result, call };
   };
   return { work, cli, login, shell, once, env, home, config, nativeDocker: join(fixtures, "docker") };
@@ -200,37 +203,43 @@ test("unsupported argv, composite commands, redirects and extra descriptors reta
 });
 
 test("the ordinary foreground terminal uses the same registry and preserves unsupported sinks and failures", {
-  skip: !supported || !existsSync("/usr/bin/ruby"),
+  skip: !supported,
 }, async t => {
   const box = await sandbox(t);
+  const broker = existsSync("/usr/bin/ruby");
+  if (!broker) t.diagnostic("Ruby broker unavailable: foreground capture declines; hook admission and native boundaries still run");
+  await writeFile(join(box.home, ".profile"), await readFile(join(box.home, ".profile"), "utf8") +
+    "set +o emacs\nset +o vi\nstty -echo\nPS1=$'\\036LEAN_PROMPT ''$?'$'\\037'\n");
   const terminal = (command: string, mode?: string) => {
-    const invocation = "stty rows 37 cols 240; " + closeExtraDescriptors + command + '; printf "LEAN_STATUS=%s\\n" "$?"';
-    const scripts = process.platform === "darwin"
-      ? ["-q", "/dev/null", "/bin/bash", "-lic", invocation]
-      : ["-q", "-e", "-c", "/bin/bash -lic " + quote(invocation), "/dev/null"];
-    const result = spawnSync("script", scripts, { cwd: box.work, env: { ...box.env, LEAN_DOCKER_MODE: mode },
-      stdio: ["ignore", "pipe", "pipe"], encoding: "utf8", timeout: 15_000 });
-    result.stdout = result.stdout.replace(/^\^D\x08\x08/u, "").replaceAll("\r\n", "\n");
-    return result;
+    const report = runDockerTerminal("/bin/bash", box.work, { ...box.env, LEAN_DOCKER_MODE: mode }, [command])[0]!;
+    return { stdout: report.output.replaceAll("\r\n", "\n"), stderr: "", status: report.status, signal: null };
   };
   const baseline = await box.once(["ps", "-a"], () => terminal("docker ps -a"));
-  assert.equal(baseline.result.stdout, table(true) + "LEAN_STATUS=0\n");
+  assert.equal(baseline.result.stdout, table(true));
   await box.cli("on");
   for (const flag of ["", " -a", " --all"]) {
     const { result, call } = await box.once(flag ? ["ps", flag.trim()] : ["ps"], () => terminal("docker ps" + flag));
     assert.equal(result.status, 0);
     assert.equal(result.stderr, "");
-    assert.equal(result.stdout, compact(!!flag) + "LEAN_STATUS=0\n");
+    assert.equal(result.stdout, broker ? compact(!!flag) : table(!!flag));
     assert.deepEqual(call.tty, [true, true, true]);
   }
   for (const mode of ["unknown", "truncated", "failure", "silent-failure"]) {
     const { result } = await box.once(["ps", "-a"], () => terminal("docker ps -a", mode));
     const output = mode === "unknown" ? table(true) + "unknown producer row\n" : mode === "truncated" ? table(true).slice(0, -8) : table(true);
     const status = mode === "failure" ? 17 : mode === "silent-failure" ? 18 : 0;
-    assert.equal(result.stdout, output + (mode === "failure" ? diagnostic : "") + `LEAN_STATUS=${status}\n`);
+    assert.equal(result.stdout, output + (mode === "failure" ? diagnostic : ""));
+    assert.equal(result.status, status);
   }
+  for (const command of ["docker ps && true", "docker ps; true", "docker ps | cat", "(docker ps)"]) {
+    const { result } = await box.once(["ps"], () => terminal(command));
+    assert.equal(result.stdout, table(false), command);
+    assert.equal(result.status, 0);
+  }
+  const unsupported = await box.once(["ps", "-q"], () => terminal("docker ps -q"));
+  assert.equal(unsupported.result.stdout, table(true));
   const redirect = await box.once(["ps"], () => terminal("docker ps >terminal.out"));
-  assert.equal(redirect.result.stdout, "LEAN_STATUS=0\n");
+  assert.equal(redirect.result.stdout, "");
   assert.equal(await readFile(join(box.work, "terminal.out"), "utf8"), table(false));
   assert.deepEqual(redirect.call.tty, [true, false, true]);
   await box.cli("off");

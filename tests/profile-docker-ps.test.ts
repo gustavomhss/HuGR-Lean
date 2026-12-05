@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { filter, getProfiles, tokenizeCommand } from "../src/core/index.js";
 import { dockerPsProfile } from "../src/profiles/docker-ps.js";
@@ -10,6 +12,8 @@ const containers = [
   ["123456abcdef", "worker:local", '"sh -c \\"echo  x\\""', "3 days ago", "Exited (7) 2 hours ago", "", "worker_1"],
   ["654321fedcba", "<no image>", '""', "Less than a second ago", "Created", "8000-8002/udp, 9000/sctp", "pending"],
 ];
+const nativeRoot = new URL("../fixtures/profiles/docker-ps/", import.meta.url);
+const native = (file: string) => readFileSync(new URL(file, nativeRoot));
 // Original controlled formatter fixture. Native captures are a separate witness.
 function table(rows = containers, ending = "\n", extraPadding = 0): string {
   const all = [heading, ...rows];
@@ -131,4 +135,32 @@ test("docker ps keeps valid statuses and full exposed and mapped port ranges wit
   exact(table([invalid]));
   const second = [...containers[0]!]; second[3] = "1 second ago";
   assert.equal(compact(table([second])), golden([second]));
+});
+
+test("docker ps native Docker 29.4.2 captures preserve independent goldens and bind both stream hashes", () => {
+  const receipt = JSON.parse(native("receipt.json").toString());
+  assert.equal(receipt.captureState, "complete");
+  const digest = (value: Buffer) => createHash("sha256").update(value).digest("hex");
+  for (const record of receipt.cases) {
+    const raw = native(record.stdout), stderr = native(record.stderr);
+    assert.equal(raw.length, record.boundary.bytes);
+    assert.equal(digest(raw), record.boundary.sha256);
+    assert.equal(stderr.length, record.stderrBoundary.bytes);
+    assert.equal(digest(stderr), record.stderrBoundary.sha256);
+    const patch = { command: record.command.join(" "), termination: record.termination };
+    if (["ps", "ps-a", "ps-all"].includes(record.name)) {
+      const expected = native(record.name + ".expected.txt").toString();
+      assert.equal(compact(raw.toString(), patch), expected);
+      const fields = expected.trimEnd().split("\n").map(row => row.split("\t"));
+      assert.deepEqual(fields[0], heading);
+      assert.ok(fields.every(row => row.length === 7));
+      assert.ok(fields.slice(1).some(row => row[5] === ""));
+      assert.ok(fields.slice(1).some(row => row[5] === "127.0.0.1:32768->8080/tcp"));
+      if (record.name !== "ps") assert.ok(fields.slice(1).some(row => row[4]!.startsWith("Exited (7)")));
+    } else exact(raw.toString(), patch);
+  }
+  const source = native("ps-a.stdout.txt").toString();
+  exact(source + "unknown native producer row\n");
+  exact(source.slice(0, -1));
+  exact(source, { completeness: "truncated" });
 });

@@ -71,6 +71,25 @@ and no `RIPGREP_CONFIG_PATH`. Terminal session leaders, redirections, other dire
 and missing or extra standard descriptors take the native path. Failures and unknown output
 are passed through. Terminal filtering requires `ps` to verify the terminal session.
 
+The same activation admits the literal commands `docker ps`, `docker ps -a`,
+and `docker ps --all`. The original Docker command runs once with its original
+arguments. Successful default ASCII tables keep all seven headers and fields,
+empty ports and row order; Lean replaces only alignment padding with tabs.
+Unknown layouts, Unicode, failures, incomplete output and other flags retain
+their native output. Captured shell calls require separate stdout/stderr pipes
+or sockets; files, devices and shell redirections use native execution.
+
+In a normal foreground Bash or Zsh terminal, the Docker route also requires
+system Ruby and the complete literal command entered at the prompt. The marked
+`hugr-lean Docker context` startup block records that context. Bash needs prompt
+expansion, a fresh history entry and compatible prompt hooks; an existing DEBUG
+trap, suppressed history entry or unsupported hook makes Docker use native
+execution. Zsh requires compatible preexec/precmd hooks. Compounds, aliases,
+functions, missing context and redirected descriptors retain native behavior.
+The context is tied to the parent shell and removed before Docker starts.
+See the [Docker implementation and evidence](../../docs/RTK-COVERAGE-IMPLEMENTATION.md)
+and [installed native smoke](../../scripts/docker-ps-native-smoke.py).
+
 The same activation exposes the native `bun` command through PATH. With separate
 non-interactive output pipes, Lean recognizes the following complete successful results:
 
@@ -212,8 +231,8 @@ at invocation time. [Installed terminal smoke](../../scripts/eslint-terminal-smo
 
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.
-To uninstall, run `hugr-lean off` and remove the marked `hugr-lean PATH` and
-`hugr-lean terminal session` blocks from the startup files. Restore any harness or terminal
+To uninstall, run `hugr-lean off` and remove the marked `hugr-lean PATH`,
+`hugr-lean Docker context` and `hugr-lean terminal session` blocks from the startup files. Restore any harness or terminal
 profile configured to launch through Lean and remove its `HUGR_LEAN_REAL_SHELL` setting. Open a new terminal and run
 `npm uninstall -g hugr-lean`.
 

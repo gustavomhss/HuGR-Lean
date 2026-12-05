@@ -31,18 +31,6 @@ jobs:
         with:
           node-version: 22.17.1
           cache: npm
-      - name: Capture real Docker tables for initial coverage evidence
-        if: matrix.os == 'ubuntu-latest'
-        env:
-          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
-        run: python3 scripts/docker-ps-native-smoke.py --capture-only --output "$RUNNER_TEMP/docker-native"
-      - name: Upload native Docker coverage captures
-        if: always() && matrix.os == 'ubuntu-latest'
-        uses: actions/upload-artifact@v4
-        with:
-          name: docker-native-${{ inputs.candidate_sha }}
-          path: ${{ runner.temp }}/docker-native
-          if-no-files-found: error
       - name: Verify candidate identity and record provenance
         env:
           CANDIDATE_SHA: ${{ inputs.candidate_sha }}
@@ -52,6 +40,13 @@ jobs:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           CI_PROVENANCE_PATH: ${{ runner.temp }}/ci-candidate-${{ matrix.os }}.json
         run: node scripts/ci-candidate.mjs
+      - name: Ensure native Docker terminal proof prerequisites
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          if ! test -x /usr/bin/ruby || ! command -v strace >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ruby strace
+          fi
       - run: npm ci
       - run: npm run structure
       - run: npm run typecheck
@@ -60,6 +55,16 @@ jobs:
       - run: npm run build
       - run: npm run smoke
       - run: npm pack --dry-run
+      - name: Probe Docker field preservation and restore exact source
+        id: docker_preservation
+        run: node scripts/docker-ps-mutation-probe.mjs "$RUNNER_TEMP/docker-preservation"
+      - name: Upload Docker preservation probe
+        if: always() && steps.docker_preservation.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-preservation-${{ matrix.os }}-${{ inputs.candidate_sha }}
+          path: ${{ runner.temp }}/docker-preservation
+          if-no-files-found: error
       - name: Probe snapshot preservation and restore exact source
         run: |
           node --input-type=module <<'NODE'
@@ -128,6 +133,20 @@ jobs:
             materials: materials.map(file => ({ path: file, sha256: createHash('sha256').update(readFileSync(file)).digest('hex') })) }, null, 2) + '\n');
           cpSync(process.env.IDENTITY_PATH, path.join(dir, 'candidate-identity.json'));
           NODE
+      - name: Verify native Docker tables and terminal with the installed candidate
+        id: docker_native
+        if: matrix.os == 'ubuntu-latest'
+        env:
+          INSTALLED_LEAN: ${{ runner.temp }}/lean-package/consumer/node_modules/.bin/hugr-lean
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+        run: python3 scripts/docker-ps-native-smoke.py "$INSTALLED_LEAN" --output "$RUNNER_TEMP/docker-installed"
+      - name: Upload installed native Docker proof
+        if: always() && matrix.os == 'ubuntu-latest' && steps.docker_native.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-installed-${{ inputs.candidate_sha }}
+          path: ${{ runner.temp }}/docker-installed
+          if-no-files-found: error
       - name: Verify native Bun session with the installed candidate
         if: matrix.os == 'ubuntu-latest'
         env:

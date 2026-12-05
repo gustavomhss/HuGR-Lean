@@ -5,6 +5,7 @@ import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveProgram, supportsProcessReplacement } from "./launch.js";
 import { sessionStartup } from "./session-hooks.js";
+import { dockerContextStartup } from "./docker-context.js";
 
 export const globalPrograms = ["bash", "sh", "rg", "bun", "tsc", "tsgo", "npm", "pnpm", "yarn", "vite", "vitest", "eslint", "docker"] as const;
 const entry = fileURLToPath(new URL("./global-run.js", import.meta.url));
@@ -37,7 +38,15 @@ function shim(directory: string, program: string): string {
   // Dash keeps exported Bash startup settings intact until the real Bash receives them.
   const dash = existsSync("/bin/dash");
   const interpreter = dash ? "/bin/dash" : "/bin/sh -p";
-  const dispatch = `${dash ? "" : "set +p\n"}remaining=\${PATH-/usr/bin:/bin}
+  const context = program === "docker" ? `
+lean_docker_context=
+case "\${HUGR_LEAN_DOCKER_CONTEXT-}" in
+  "v1:$PPID:docker ps"|"v1:$PPID:docker ps -a"|"v1:$PPID:docker ps --all")
+    lean_docker_context=$HUGR_LEAN_DOCKER_CONTEXT
+    unset HUGR_LEAN_DOCKER_CONTEXT ;;
+esac
+` : "";
+  const dispatch = `${dash ? "" : "set +p\n"}${context}remaining=\${PATH-/usr/bin:/bin}
 target=
 blocked=
 while :; do
@@ -72,7 +81,7 @@ if [ -f ${enabled} ] && [ -z "$extra_descriptors" ] &&
    [ -x ${launcher} ] && [ -r ${script} ] &&
    [ -z "\${SHELLOPTS-}\${BASHOPTS-}\${NODE_OPTIONS-}\${NODE_DEBUG-}\${NODE_DEBUG_NATIVE-}\${NODE_REDIRECT_WARNINGS-}\${NODE_V8_COVERAGE-}\${NODE_CHANNEL_FD-}\${NODE_UNIQUE_ID-}" ] &&
    ascii_args "$target" "$@"; then
-  exec ${launcher} ${script} ${enabled} ${program} "$target" "$@"
+  exec ${launcher} ${script} ${program === "docker" ? '--docker-context "$lean_docker_context" ' : ""}${enabled} ${program} "$target" "$@"
 fi
 if [ -x /bin/bash ] && [ -z "\${SHELLOPTS-}\${BASHOPTS-}" ]; then
   exec /bin/bash -p -c ${quote(nativeBashExec)} ${program} "$target" "$@"
@@ -133,8 +142,13 @@ esac
   if (!hasSession && existing.includes("# >>> hugr-lean terminal session >>>")) {
     throw new Error("Startup file already has a different Hugr Lean terminal session block");
   }
-  if (hasPath && hasSession) return undefined;
-  return { file, block: (hasPath ? "" : block) + (hasSession ? "" : session) };
+  const docker = dockerContextStartup(join(dirname(directory), "enabled"), join(directory, "docker"));
+  const hasDocker = existing.includes(docker);
+  if (!hasDocker && existing.includes("# >>> hugr-lean Docker context >>>")) {
+    throw new Error("Startup file already has a different Hugr Lean Docker context block");
+  }
+  if (hasPath && hasSession && hasDocker) return undefined;
+  return { file, block: (hasPath ? "" : block) + (hasSession ? "" : session) + (hasDocker ? "" : docker) };
 }
 
 async function stageGlobalPrograms(directory: string): Promise<void> {

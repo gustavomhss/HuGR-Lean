@@ -1,0 +1,236 @@
+{
+  "schema": "hugr-lean/native-cases/1",
+  "cases": [
+    {
+      "name": "docker-ps/ps",
+      "family": "docker-ps",
+      "command": [
+        "docker",
+        "ps"
+      ],
+      "file": "ps.stdout.txt",
+      "status": "reduced",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "version": "Docker version 29.4.2, build 055a478",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "provenance": {
+        "kind": "native",
+        "receipt": "receipt.json",
+        "case": "ps",
+        "sha256": "82cc3e856303d4918c01d6506454cc9e9a1e18b9871efbd1582a2c4564a94d32"
+      },
+      "expectedFile": "ps.expected.txt"
+    },
+    {
+      "name": "docker-ps/ps-a",
+      "family": "docker-ps",
+      "command": [
+        "docker",
+        "ps",
+        "-a"
+      ],
+      "file": "ps-a.stdout.txt",
+      "status": "reduced",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "version": "Docker version 29.4.2, build 055a478",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "provenance": {
+        "kind": "native",
+        "receipt": "receipt.json",
+        "case": "ps-a",
+        "sha256": "53afebbbb9b0b359b7dd115fc430794d612d6246570ca9a441b63e5189892bc0"
+      },
+      "expectedFile": "ps-a.expected.txt"
+    },
+    {
+      "name": "docker-ps/ps-all",
+      "family": "docker-ps",
+      "command": [
+        "docker",
+        "ps",
+        "--all"
+      ],
+      "file": "ps-all.stdout.txt",
+      "status": "reduced",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "version": "Docker version 29.4.2, build 055a478",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "provenance": {
+        "kind": "native",
+        "receipt": "receipt.json",
+        "case": "ps-all",
+        "sha256": "53afebbbb9b0b359b7dd115fc430794d612d6246570ca9a441b63e5189892bc0"
+      },
+      "expectedFile": "ps-all.expected.txt"
+    },
+    {
+      "name": "docker-ps/quiet",
+      "family": "docker-ps",
+      "command": [
+        "docker",
+        "ps",
+        "-q"
+      ],
+      "file": "quiet.stdout.txt",
+      "status": "passthrough",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "version": "Docker version 29.4.2, build 055a478",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "provenance": {
+        "kind": "native",
+        "receipt": "receipt.json",
+        "case": "quiet",
+        "sha256": "e9ff76505339a8d99218669592a8f6e6338cac3753bbc9cf26873aa58331b30f"
+      }
+    },
+    {
+      "name": "docker-ps/format",
+      "family": "docker-ps",
+      "command": [
+        "docker",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "file": "format.stdout.txt",
+      "status": "passthrough",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "version": "Docker version 29.4.2, build 055a478",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "provenance": {
+        "kind": "native",
+        "receipt": "receipt.json",
+        "case": "format",
+        "sha256": "626621bdd68902ac708577ed8ff76ca043a4357db9b7ee7c3628eeb01f87ec8b"
+      }
+    },
+    {
+      "name": "docker-ps/no-trunc",
+      "family": "docker-ps",
+      "command": [
+        "docker",
+        "ps",
+        "--no-trunc"
+      ],
+      "file": "no-trunc.stdout.txt",
+      "status": "passthrough",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "version": "Docker version 29.4.2, build 055a478",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "provenance": {
+        "kind": "native",
+        "receipt": "receipt.json",
+        "case": "no-trunc",
+        "sha256": "740677b75ca81dfca48106f8feafc87ca224c3160eab031223f7c7c9786231ee"
+      }
+    },
+    {
+      "name": "docker-ps/filter",
+      "family": "docker-ps",
+      "command": [
+        "docker",
+        "ps",
+        "--filter",
+        "status=running"
+      ],
+      "file": "filter.stdout.txt",
+      "status": "passthrough",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "version": "Docker version 29.4.2, build 055a478",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "provenance": {
+        "kind": "native",
+        "receipt": "receipt.json",
+        "case": "filter",
+        "sha256": "82cc3e856303d4918c01d6506454cc9e9a1e18b9871efbd1582a2c4564a94d32"
+      }
+    },
+    {
+      "name": "docker-ps/failure",
+      "family": "docker-ps",
+      "command": [
+        "docker",
+        "ps"
+      ],
+      "file": "failure.stdout.txt",
+      "status": "passthrough",
+      "termination": {
+        "kind": "exited",
+        "code": 1
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "version": "Docker version 29.4.2, build 055a478",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "provenance": {
+        "kind": "native",
+        "receipt": "receipt.json",
+        "case": "failure",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "docker-ps/unicode",
+      "family": "docker-ps",
+      "command": [
+        "docker",
+        "ps",
+        "-a"
+      ],
+      "file": "unicode.stdout.txt",
+      "status": "passthrough",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "version": "Docker version 29.4.2, build 055a478",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "provenance": {
+        "kind": "native",
+        "receipt": "receipt.json",
+        "case": "unicode",
+        "sha256": "56a9cee9adcbb5610b4fc92c5e9abc5d297b1f1053d0b365fa7d186112cdfed4"
+      }
+    }
+  ],
+  "archives": [
+    "docker-version.txt"
+  ]
+}
