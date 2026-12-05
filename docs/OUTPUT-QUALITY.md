@@ -22,7 +22,7 @@ the right issue and next action with fewer follow-up calls.
   results against Lean's existing preservation contract. Track scope separately
   for pure replay, native terminal and the model-visible harness result.
 
-## Candidate for product discovery
+## Turborepo validation
 
 Compact the combined output of parallel monorepo checks by package and task.
 For an eligible complete `turbo run lint build` report, retain every substantive
@@ -34,14 +34,14 @@ outer command result. Preserve the original command, repository config and runne
 
 A Turborepo user reports difficulty following individual tasks in interleaved
 output. Turbo documents task-level verbosity, and Nx's agent summary reports
-counts and links to failing task logs. The proposed view keeps diagnostics from
-successful tasks visible alongside the totals, without configuring a new reporter.
-First validate it against one native Turbo fixture with clean and warning-bearing
-packages and compare with the native full and grouped views. Adoption and
-advantage over existing options are open questions.
+counts and links to failing task logs. Lean's view keeps diagnostics from
+successful tasks visible alongside the totals using the existing reporter.
+The [Hexclave replay](benchmark/turbo-warnings.md) verifies inventory reduction
+and diagnostic preservation. A smaller workspace verifies the native Bash and
+OpenCode shell paths. Adoption and time to a correct diagnosis remain unmeasured.
 
 Dejavu already replaces repeated command results with a delta. Its approach is
-a reference for repeat-run compression. The candidate above works on a single
+a reference for repeat-run compression. The Turborepo view works on a single
 combined report, including the first run.
 
 [Turborepo user report](https://github.com/vercel/turborepo/discussions/11368) · [Turborepo logging options](https://turborepo.dev/docs/reference/configuration#outputlogs) · [Nx output styles](https://nx.dev/docs/reference/nx-commands#nx-run-many)

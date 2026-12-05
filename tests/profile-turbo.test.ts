@@ -113,6 +113,9 @@ test("preserves incomplete and ambiguous grouped reports and artifact lists", ()
     groupedObservation(grouped.replace(context, "::error::unexpected GitHub workflow command")),
     groupedObservation(grouped.replace(diagnostic, "\x1b[2K" + diagnostic)),
     groupedObservation(grouped.replace(table, table.replace("20 files", "21 files"))),
+    groupedObservation(grouped.replace(table, "ℹ [ESM] 20 files, total: 1 B")),
+    groupedObservation(grouped.replace("✔ Build complete in 50ms",
+      "ℹ [ESM] dist/unfinished.js 1.00 kB\n✔ Build complete in 50ms")),
     groupedObservation(grouped.replace("✔ Build complete in 50ms", "Build stopped before the artifact report finished")),
     groupedObservation(grouped.replace(inventory[4]!, inventory[4]!.replace("[ESM]", "[CJS]"))),
     groupedObservation(grouped.replace(inventory[4]!, "WARNING: artifact generated unexpectedly")),
@@ -156,6 +159,30 @@ test("keeps terminal state changes without exposing concealed diagnostic text in
   assert.ok(concealed.replacement.includes("WARN \x1b[8mconcealed diagnostic text\x1b[28m"));
 });
 
+
+test("interprets terminal controls before normalizing any Turbo output", () => {
+  for (const controls of [["\x1b[8m", "\x1b[28m"], ["\x1b[30m", "\x1b[40m"]]) {
+    const open = controls[0]!;
+    const warning = controls[1] === "\x1b[28m"
+      ? `WARN ${open}hidden warning${controls[1]}`
+      : `${open}${controls[1]}WARN hidden warning\x1b[0m`;
+    for (const presentation of ["unknown", "terminal-rendered"] as const) {
+      const result = filter(groupedObservation(grouped.replace(crash, warning), { presentation }));
+      if (result.status !== "reduced") assert.fail("Expected the validated inventory to reduce");
+      assert.ok(!result.replacement.includes("Warnings by package"));
+      assert.ok(result.replacement.includes(warning));
+    }
+  }
+});
+
+test("allows tsdown file-size rounding in a validated artifact table", () => {
+  const smaller = grouped.replace(inventory.join("\n"),
+    "ℹ [ESM] dist/a.js 0.33 kB\nℹ [ESM] dist/b.js 0.33 kB")
+    .replace(table, "ℹ [ESM] 2 files, total: 669 B");
+  const result = filter(groupedObservation(smaller));
+  if (result.status !== "reduced") assert.fail("Expected the rounded inventory to reduce");
+  assert.equal(result.replacement, smaller.replace(/ℹ \[ESM\] dist\/[ab]\.js[^\n]*\n/g, ""));
+});
 
 test("a wrapper around the public Turbo profile can still return ordered source evidence", () => {
   const profile = getProfiles().find(entry => entry.id === "turbo");

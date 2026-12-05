@@ -165,7 +165,9 @@ function reduce(output: string, observation: Observation, withWarnings: boolean)
   const omissions = new Set<number>();
   const warningsByPackage = new Map<string, Map<string, WarningExample>>();
   for (const task of body.tasks.values()) {
-    for (const offset of turboArtifactRows(task.rows)) omissions.add(offset);
+    const artifactRows = turboArtifactRows(task.rows);
+    if (!artifactRows) return;
+    for (const offset of artifactRows) omissions.add(offset);
     if (!mayIndex) continue;
     const warnings = turboWarnings(task.rows);
     if (!warnings.size) continue;

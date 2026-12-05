@@ -6,10 +6,13 @@ export interface TaskPayload {
 }
 
 const reporter = /^ℹ tsdown v\d+\.\d+\.\d+ powered by rolldown v\d+\.\d+\.\d+$/u;
-const amount = String.raw`(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)? (?:B|kB|MB|GB)`;
+const decimal = String.raw`(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?`;
+const unit = "(?:B|kB|MB|GB)";
+const amount = `(${decimal}) (${unit})`;
 const format = String.raw`(?:\[(CJS|ESM|IIFE|UMD)\] )?`;
-const file = new RegExp(`^ℹ ${format}(?:dist|build)/[\\w./@+~-]+ +${amount}(?: +│ gzip: +${amount})? *$`, "u");
+const file = new RegExp(`^ℹ ${format}(?:dist|build)/[\\w./@+~-]+ +${amount}(?: +│ gzip: +${decimal} ${unit})? *$`, "u");
 const total = new RegExp(`^ℹ ${format}(\\d+) files?, total: ${amount} *$`, "u");
+const units = new Map([["B", 1], ["kB", 1_000], ["MB", 1_000_000], ["GB", 1_000_000_000]]);
 const done = /^✔ Build complete in \d+ms$/u;
 const codedWarning = /^(?:\([^()]{1,100} plugin\) )?\[(SOURCEMAP_BROKEN|MIXED_EXPORTS|PLUGIN_TIMINGS|INEFFECTIVE_DYNAMIC_IMPORT)\]/u;
 const warning = /^(?:\[WARN\]|WARN\b|⚠|Warning:|\(node:\d+\) (?:\[\w+\] )?\w*Warning:|\d+:\d+ +warning +)/iu;
@@ -32,10 +35,23 @@ const sgr = /\x1b\[([\d;]*)m/gu;
 // even when inherited from an earlier row rather than written on the warning itself.
 export function readableTurboWarnings(output: string): boolean {
   const style = /^(?:|0|1|2|3|4|9|21|22|23|24|29|3[0-7]|39|4[0-7]|49|9[0-7]|10[0-7]|(?:38|48);(?:5;\d+|2;\d+;\d+;\d+))$/u;
-  for (const match of output.matchAll(sgr)) if (!style.test(match[1]!)) return false;
+  let foreground = false;
+  let background = false;
+  for (const match of output.matchAll(sgr)) {
+    const parameters = match[1]!;
+    if (!style.test(parameters)) return false;
+    if (parameters === "" || parameters === "0") {
+      foreground = background = false;
+      continue;
+    }
+    const color = parameters.split(";", 1)[0]!;
+    if (/^(?:3[0-9]|9[0-7])$/u.test(color)) foreground = color !== "39";
+    if (/^(?:4[0-9]|10[0-7])$/u.test(color)) background = color !== "49";
+    // Terminal palettes can map different color codes to the same color.
+    if (foreground && background) return false;
+  }
   return true;
 }
-
 
 /** Only drop lines whose controls leave the incoming foreground and intensity unchanged. */
 export function removableTurboStyles(rows: readonly Line[]): Set<number> {
@@ -78,47 +94,73 @@ export function warningPreview(output: string, span: Span): Span[] {
   return parts;
 }
 
-/** Only collapse complete artifact tables in an identified, completed tsdown build. */
-export function turboArtifactRows(rows: readonly TaskPayload[]): Set<number> {
+/** Integer byte counts compatible with the reporter's rounded decimal display. */
+function displayedBytes(value: string, unit: string): readonly [number, number] | undefined {
+  const multiplier = units.get(unit)!;
+  const [integer, fraction = ""] = value.replaceAll(",", "").split(".");
+  const precision = 10 ** fraction.length;
+  const numerator = Number(integer! + fraction) * multiplier;
+  if (!Number.isSafeInteger(2 * numerator + multiplier)) return;
+  const radius = multiplier === 1 && !fraction ? 0 : multiplier;
+  const lower = Math.max(0, Math.ceil((2 * numerator - radius) / (2 * precision)));
+  const upper = Math.floor((2 * numerator + radius) / (2 * precision));
+  if (lower <= upper) return [lower, upper];
+}
+
+/** Validate the whole inventory before deleting any contiguous output table. */
+export function turboArtifactRows(rows: readonly TaskPayload[]): Set<number> | undefined {
   const omitted = new Set<number>();
   let inReporter = false;
   let building = false;
   let pending: number[] = [];
-  let runStart = -1;
-  let runFormat: string | undefined;
-  for (const [index, row] of rows.entries()) {
+  let table: number[] = [];
+  let format: string | undefined;
+  let lower = 0;
+  let upper = 0;
+  let interleaved = false;
+  for (const row of rows) {
     if (reporter.test(row.text)) {
+      if (building) return;
       inReporter = true;
-      building = false;
-      pending = [];
-      runStart = -1;
     } else if (inReporter && row.text === "ℹ Build start") {
+      if (building) return;
       building = true;
       pending = [];
-      runStart = -1;
     }
     if (!building) continue;
     const entry = file.exec(row.text);
     if (entry) {
-      if (runStart === -1) {
-        runStart = index;
-        runFormat = entry[1];
-      } else if (runFormat !== entry[1]) {
-        // Leave a mixed table intact even if its final count happens to match.
-        runFormat = "";
-      }
+      const bytes = displayedBytes(entry[2]!, entry[3]!);
+      if (!bytes || (table.length > 0 && format !== entry[1])) return;
+      format = entry[1];
+      table.push(row.span[0]);
+      lower += bytes[0];
+      upper += bytes[1];
+      if (!Number.isSafeInteger(upper)) return;
       continue;
     }
     const summary = total.exec(row.text);
-    if (runStart !== -1 && summary && summary[1] === runFormat && Number(summary[2]) === index - runStart) {
-      for (let at = runStart; at < index; at++) pending.push(rows[at]!.span[0]);
+    if (summary) {
+      const bytes = displayedBytes(summary[3]!, summary[4]!);
+      if (!bytes || summary[1] !== format || Number(summary[2]) !== table.length ||
+          lower > bytes[1] || upper < bytes[0]) return;
+      // Diagnostics can interrupt the artifact writer. Validate that table too
+      // and preserve every row when the artifact lines are interleaved.
+      if (!interleaved) for (const offset of table) pending.push(offset);
+      table = [];
+      format = undefined;
+      lower = upper = 0;
+      interleaved = false;
+      continue;
     }
-    runStart = -1;
     if (done.test(row.text)) {
+      if (table.length > 0) return;
       for (const offset of pending) omitted.add(offset);
       building = false;
       inReporter = false;
+    } else if (table.length > 0) {
+      interleaved = true;
     }
   }
-  return omitted;
+  if (!building) return omitted;
 }

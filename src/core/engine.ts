@@ -126,10 +126,13 @@ export function filter(observation: Observation, options: FilterOptions = {}): F
       }
     }
     if (!matched) return unchanged("passthrough", "no_profile");
-    const baseline = normalize(frozen.output, frozen.presentation);
+    const turbo = matched.reduce === turboProfile.reduce;
+    // Turbo must inspect rendition controls before copying any text into its warning index.
+    const baseline = turbo || matched.match === turboProfile.match
+      ? frozen.output : normalize(frozen.output, frozen.presentation);
     const input = Object.freeze({ ...frozen, output: baseline });
     let replacement: string | undefined;
-    if (matched.reduce === turboProfile.reduce) {
+    if (turbo) {
       replacement = renderTurboReport(baseline, input);
     } else {
       const reduction = matched.reduce(baseline, input);
