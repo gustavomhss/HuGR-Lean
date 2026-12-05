@@ -104,8 +104,10 @@ function relayOutput(report: TerminalReport) {
       if (!editing || !timer) {
         clearTimeout(timer);
         timer = undefined;
-        if (editing || (tail.length > publishedTail && !report.holdPartialLine?.(tail)) || !report.holdCompleteLines) {
-          timer = setTimeout(flush, 500);
+        const partial = tail.length > publishedTail && !report.holdPartialLine?.(tail);
+        const idleMs = editing || partial ? 500 : report.holdCompleteLines ? undefined : 500;
+        if (idleMs !== undefined) {
+          timer = setTimeout(flush, idleMs);
           timer.unref();
         }
       }

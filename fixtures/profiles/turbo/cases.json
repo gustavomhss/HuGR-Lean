@@ -1,0 +1,59 @@
+{
+  "schema": "hugr-lean/native-cases/1",
+  "cases": [
+    {
+      "name": "turbo-stream",
+      "family": "turbo",
+      "version": "Turborepo 2.9.6",
+      "platform": "darwin-x64",
+      "command": [
+        "turbo",
+        "run",
+        "lint",
+        "build",
+        "--log-order=stream",
+        "--log-prefix=task"
+      ],
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "status": "reduced",
+      "output": "\n   • Packages in scope: @lean/api, @lean/shared, @lean/web\n   • Running lint, build in 3 packages\n   • Remote caching disabled\n\n@lean/api:build: cache miss, executing fee4c338066c9dac\n@lean/api:lint: cache miss, executing a9144f47b7c359c5\n@lean/shared:lint: cache miss, executing 5e4d331d2653826b\n@lean/web:lint: cache miss, executing 17f568f2149618a3\n@lean/web:build: cache miss, executing 90774d18a70efd7d\n@lean/shared:build: cache miss, executing 5abc83a54e3c7c39\n@lean/web:build: \n@lean/web:build: > @lean/web@1.0.0 build\n@lean/web:build: > tsc --noEmit --allowJs index.js\n@lean/web:build: \n@lean/api:lint: \n@lean/api:lint: > @lean/api@1.0.0 lint\n@lean/api:lint: > eslint index.js\n@lean/api:lint: \n@lean/web:lint: \n@lean/web:lint: > @lean/web@1.0.0 lint\n@lean/web:lint: > eslint index.js\n@lean/web:lint: \n@lean/shared:lint: \n@lean/shared:lint: > @lean/shared@1.0.0 lint\n@lean/shared:lint: > eslint index.js\n@lean/shared:lint: \n@lean/shared:build: \n@lean/shared:build: > @lean/shared@1.0.0 build\n@lean/shared:build: > tsc --noEmit --allowJs index.js\n@lean/shared:build: \n@lean/api:build: \n@lean/api:build: > @lean/api@1.0.0 build\n@lean/api:build: > tsc --noEmit --allowJs index.js\n@lean/api:build: \n@lean/web:lint: \n@lean/web:lint: /project/packages/web/index.js\n@lean/web:lint:   1:7  warning  'unused_web' is assigned a value but never used  no-unused-vars\n@lean/web:lint: \n@lean/web:lint: ✖ 1 problem (0 errors, 1 warning)\n@lean/web:lint: \n@lean/api:lint: \n@lean/api:lint: /project/packages/api/index.js\n@lean/api:lint:   1:7  warning  'unused_api' is assigned a value but never used  no-unused-vars\n@lean/api:lint: \n@lean/api:lint: ✖ 1 problem (0 errors, 1 warning)\n@lean/api:lint: \n\n Tasks:    6 successful, 6 total\nCached:    0 cached, 6 total\n  Time:    8.127s \n\n",
+      "expected": "\n   • Packages in scope: @lean/api, @lean/shared, @lean/web\n   • Running lint, build in 3 packages\n   • Remote caching disabled\n\nWarnings by package (examples)\n@lean/api:lint:   1:7  warning  'unused_api' is assigned a value but never used  no-unused-vars\n@lean/web:lint:   1:7  warning  'unused_web' is assigned a value but never used  no-unused-vars\n\nTask output\n@lean/api:build: cache miss, executing fee4c338066c9dac\n@lean/api:lint: cache miss, executing a9144f47b7c359c5\n@lean/shared:lint: cache miss, executing 5e4d331d2653826b\n@lean/web:lint: cache miss, executing 17f568f2149618a3\n@lean/web:build: cache miss, executing 90774d18a70efd7d\n@lean/shared:build: cache miss, executing 5abc83a54e3c7c39\n@lean/web:build: \n > @lean/web@1.0.0 build\n > tsc --noEmit --allowJs index.js\n \n@lean/api:lint: \n > @lean/api@1.0.0 lint\n > eslint index.js\n \n@lean/web:lint: \n > @lean/web@1.0.0 lint\n > eslint index.js\n \n@lean/shared:lint: \n > @lean/shared@1.0.0 lint\n > eslint index.js\n \n@lean/shared:build: \n > @lean/shared@1.0.0 build\n > tsc --noEmit --allowJs index.js\n \n@lean/api:build: \n > @lean/api@1.0.0 build\n > tsc --noEmit --allowJs index.js\n \n@lean/web:lint: \n /project/packages/web/index.js\n   1:7  warning  'unused_web' is assigned a value but never used  no-unused-vars\n \n ✖ 1 problem (0 errors, 1 warning)\n \n@lean/api:lint: \n /project/packages/api/index.js\n   1:7  warning  'unused_api' is assigned a value but never used  no-unused-vars\n \n ✖ 1 problem (0 errors, 1 warning)\n \n\n Tasks:    6 successful, 6 total\nCached:    0 cached, 6 total\n  Time:    8.127s \n\n",
+      "provenance": {
+        "record": "SOURCES.md",
+        "sha256": "58e6bde932ed1472adfebaa3c3652f09b1cc8235ead792fadff35d936f72f7b0"
+      }
+    },
+    {
+      "name": "turbo-grouped",
+      "family": "turbo",
+      "version": "Turborepo 2.9.6",
+      "platform": "darwin-x64",
+      "command": [
+        "turbo",
+        "run",
+        "lint",
+        "build",
+        "--log-order=grouped",
+        "--log-prefix=task"
+      ],
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "status": "reduced",
+      "output": "\n   • Packages in scope: @lean/api, @lean/shared, @lean/web\n   • Running lint, build in 3 packages\n   • Remote caching disabled\n\n@lean/shared:lint: cache miss, executing f26e45e210a19db9\n@lean/shared:lint: \n@lean/shared:lint: > @lean/shared@1.0.0 lint\n@lean/shared:lint: > eslint index.js\n@lean/shared:lint: \n@lean/api:lint: cache miss, executing f300cf8fe0b54d45\n@lean/api:lint: \n@lean/api:lint: > @lean/api@1.0.0 lint\n@lean/api:lint: > eslint index.js\n@lean/api:lint: \n@lean/api:lint: \n@lean/api:lint: /project/packages/api/index.js\n@lean/api:lint:   1:7  warning  'unused_api' is assigned a value but never used  no-unused-vars\n@lean/api:lint: \n@lean/api:lint: ✖ 1 problem (0 errors, 1 warning)\n@lean/api:lint: \n@lean/web:lint: cache miss, executing 7cf407e181f2e253\n@lean/web:lint: \n@lean/web:lint: > @lean/web@1.0.0 lint\n@lean/web:lint: > eslint index.js\n@lean/web:lint: \n@lean/web:lint: \n@lean/web:lint: /project/packages/web/index.js\n@lean/web:lint:   1:7  warning  'unused_web' is assigned a value but never used  no-unused-vars\n@lean/web:lint: \n@lean/web:lint: ✖ 1 problem (0 errors, 1 warning)\n@lean/web:lint: \n@lean/shared:build: cache miss, executing a5cdfc4e90f0906d\n@lean/shared:build: \n@lean/shared:build: > @lean/shared@1.0.0 build\n@lean/shared:build: > tsc --noEmit --allowJs index.js\n@lean/shared:build: \n@lean/web:build: cache miss, executing b141a8f7308fc587\n@lean/web:build: \n@lean/web:build: > @lean/web@1.0.0 build\n@lean/web:build: > tsc --noEmit --allowJs index.js\n@lean/web:build: \n@lean/api:build: cache miss, executing 9d962c878cc351cf\n@lean/api:build: \n@lean/api:build: > @lean/api@1.0.0 build\n@lean/api:build: > tsc --noEmit --allowJs index.js\n@lean/api:build: \n\n Tasks:    6 successful, 6 total\nCached:    0 cached, 6 total\n  Time:    6.466s \n\n",
+      "expected": "\n   • Packages in scope: @lean/api, @lean/shared, @lean/web\n   • Running lint, build in 3 packages\n   • Remote caching disabled\n\nWarnings by package (examples)\n@lean/api:lint:   1:7  warning  'unused_api' is assigned a value but never used  no-unused-vars\n@lean/web:lint:   1:7  warning  'unused_web' is assigned a value but never used  no-unused-vars\n\nTask output\n@lean/shared:lint: cache miss, executing f26e45e210a19db9\n \n > @lean/shared@1.0.0 lint\n > eslint index.js\n \n@lean/api:lint: cache miss, executing f300cf8fe0b54d45\n \n > @lean/api@1.0.0 lint\n > eslint index.js\n \n \n /project/packages/api/index.js\n   1:7  warning  'unused_api' is assigned a value but never used  no-unused-vars\n \n ✖ 1 problem (0 errors, 1 warning)\n \n@lean/web:lint: cache miss, executing 7cf407e181f2e253\n \n > @lean/web@1.0.0 lint\n > eslint index.js\n \n \n /project/packages/web/index.js\n   1:7  warning  'unused_web' is assigned a value but never used  no-unused-vars\n \n ✖ 1 problem (0 errors, 1 warning)\n \n@lean/shared:build: cache miss, executing a5cdfc4e90f0906d\n \n > @lean/shared@1.0.0 build\n > tsc --noEmit --allowJs index.js\n \n@lean/web:build: cache miss, executing b141a8f7308fc587\n \n > @lean/web@1.0.0 build\n > tsc --noEmit --allowJs index.js\n \n@lean/api:build: cache miss, executing 9d962c878cc351cf\n \n > @lean/api@1.0.0 build\n > tsc --noEmit --allowJs index.js\n \n\n Tasks:    6 successful, 6 total\nCached:    0 cached, 6 total\n  Time:    6.466s \n\n",
+      "provenance": {
+        "record": "SOURCES.md",
+        "sha256": "f813945196bc9da43a2b56adc44f5d2197eed249dc852673036ec0257f86d9eb"
+      }
+    }
+  ]
+}

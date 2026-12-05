@@ -76,8 +76,8 @@ if (mode === "hold") {
     }
     await rm(cwd, { recursive: true, force: true });
   });
-  function start(args: string[], stdio: StdioOptions = ["ignore", "pipe", "pipe"]) {
-    const child = spawn(process.execPath, [join(build!, "cli/shell.js"), ...args], {
+  function start(args: string[], stdio: StdioOptions = ["ignore", "pipe", "pipe"], native = false) {
+    const child = spawn(native ? "/bin/sh" : process.execPath, native ? args : [join(build!, "cli/shell.js"), ...args], {
       cwd, detached: true, stdio,
       env: { ...process.env, PATH: `${cwd}:${dirname(process.execPath)}:/usr/bin:/bin`, HUGR_LEAN_REAL_SHELL: "/bin/sh",
         FIXTURE_EXIT: String(options.code ?? 0), FIXTURE_MODE: options.mode ?? "" },
@@ -125,6 +125,188 @@ test("invalid UTF-8 and output above the byte limit are passed through exactly",
     Buffer.concat([Buffer.from([0xff, 0xc3, 0x28]), Buffer.from(cargo)]));
   assert.deepEqual((await large.start(["-c", "cargo build"]).done).stdout,
     Buffer.concat([Buffer.alloc(4 * 1024 * 1024 + 1, 0x78), Buffer.from(cargo)]));
+});
+
+test("Turbo shell capture leaves stderr native and declines failures, unknown stdout, and file sinks", posixOnly, async (t) => {
+  const { cwd, start } = await sandbox(t);
+  const corpus = JSON.parse(await readFile(join(root, "fixtures/profiles/turbo/cases.json"), "utf8"));
+  const { output, expected } = corpus.cases[0] as { output: string; expected: string };
+  const executable = join(cwd, "turbo");
+  const banner = "• turbo 2.9.6\n";
+  const command = ["-c", "turbo run lint build --log-order=stream --log-prefix=task"];
+  const writeTurbo = async (stderr: string, code: number) => {
+    await writeFile(executable, `#!/usr/bin/env node\nprocess.stderr.write(${JSON.stringify(stderr)});` +
+      `\nprocess.stdout.write(${JSON.stringify(output)});\nprocess.exitCode = ${code};\n`, { mode: 0o700 });
+  };
+  await writeTurbo(banner, 0);
+  assert.deepEqual(await start(command).done,
+    { code: 0, signal: null, stdout: Buffer.from(expected), stderr: Buffer.from(banner) });
+  const out = await open(join(cwd, "stdout"), "w");
+  const err = await open(join(cwd, "stderr"), "w");
+  try { assert.equal((await start(command, ["ignore", out.fd, err.fd]).done).code, 0); }
+  finally { await Promise.all([out.close(), err.close()]); }
+  assert.equal(await readFile(join(cwd, "stdout"), "utf8"), output);
+  assert.equal(await readFile(join(cwd, "stderr"), "utf8"), banner);
+  for (const [stderr, code] of [[banner + "diagnostic\n", 0], [banner.slice(0, -1), 0], [banner, 1]] as const) {
+    await writeTurbo(stderr, code);
+    assert.deepEqual(await start(command).done,
+      { code, signal: null, stdout: Buffer.from(code === 0 ? expected : output), stderr: Buffer.from(stderr) });
+  }
+  await writeFile(executable, `#!/usr/bin/env node\nprocess.stderr.write(${JSON.stringify(banner)});` +
+    `\nprocess.stdout.write("prompt before completion\\n"); process.stdin.once("data", () => process.exit(0));\n`);
+  const prompt = start(command, ["pipe", "pipe", "pipe"]);
+  const chunk = await Promise.race([once(prompt.child.stdout!, "data"), sleep(3000, [], { ref: false })]);
+  assert.equal(String(chunk[0]), "prompt before completion\n");
+  prompt.child.stdin!.end("answer\n");
+  assert.equal((await prompt.done).code, 0);
+});
+
+test("Turbo preserves the native exit code when the stderr reader closes", posixOnly, async (t) => {
+  const { cwd, start } = await sandbox(t);
+  const corpus = JSON.parse(await readFile(join(root, "fixtures/profiles/turbo/cases.json"), "utf8"));
+  const { output } = corpus.cases[0] as { output: string };
+  const banner = "• turbo 2.9.6\n";
+  const args = ["-c", "turbo run lint build --log-order=stream --log-prefix=task"];
+  for (const afterBanner of [false, true]) {
+    await writeFile(join(cwd, "turbo"), `#!/usr/bin/env node
+const { readSync, writeSync } = require("node:fs");
+const banner = ${JSON.stringify(banner)};
+if (${afterBanner}) writeSync(2, banner);
+readSync(0, Buffer.alloc(1), 0, 1, null);
+try {
+  writeSync(2, ${afterBanner} ? "later diagnostic\\n" : banner);
+} catch (error) {
+  if (error.code !== "EPIPE") throw error;
+  process.exitCode = 73;
+}
+writeSync(1, ${JSON.stringify(output)});
+`, { mode: 0o700 });
+    const observe = async (native: boolean) => {
+      const { child, done } = start(args, ["pipe", "pipe", "pipe"], native);
+      assert.ok(child.stdin && child.stderr);
+      if (afterBanner) {
+        const chunk = await Promise.race([once(child.stderr, "data"), sleep(4000, [], { ref: false })]);
+        assert.equal(String(chunk[0]), banner);
+      }
+      const closed = once(child.stderr, "close");
+      child.stderr.destroy();
+      await closed;
+      child.stdin.end("1");
+      return done;
+    };
+    const native = await observe(true);
+    assert.equal(native.code, 73);
+    assert.deepEqual(native.stdout, Buffer.from(output));
+    assert.deepEqual(await observe(false), native);
+  }
+});
+
+test("foreground Turbo keeps native output and PID, including when that PID receives SIGKILL", {
+  skip: !["darwin", "linux"].includes(process.platform) || !("execve" in process),
+  timeout: 45_000,
+}, async (t) => {
+  try { await access("/usr/bin/ruby"); }
+  catch { t.skip("The system Ruby PTY is unavailable"); return; }
+  const { cwd } = await sandbox(t);
+  const corpus = JSON.parse(await readFile(join(root, "fixtures/profiles/turbo/cases.json"), "utf8"));
+  const { output } = corpus.cases[0] as { output: string };
+  const preamble = output.split("\n").slice(0, 5).join("\n") + "\n";
+  const banner = "• turbo 2.9.6\n";
+  const executable = join(cwd, "turbo");
+  const config = join(cwd, "config");
+  const shim = join(config, "hugr-lean", "global", "bin", "turbo");
+  const args = ["run", "lint", "build", "--log-order=stream", "--log-prefix=task"];
+  const env = { HOME: cwd, XDG_CONFIG_HOME: config, SHELL: "/bin/bash", TERM: "xterm", LC_ALL: "C",
+    PATH: `${cwd}:${dirname(process.execPath)}:/usr/bin:/bin` };
+  await writeFile(executable, `#!/usr/bin/env node
+const { fstatSync, renameSync, writeFileSync, writeSync } = require("node:fs");
+const marker = process.env.FIXTURE_MARKER;
+writeSync(2, ${JSON.stringify(banner)});
+writeSync(1, marker ? ${JSON.stringify(preamble)} : ${JSON.stringify(output)});
+if (marker) {
+  const tty = [0, 1, 2].map(fd => fstatSync(fd).rdev);
+  writeFileSync(marker + ".tmp", JSON.stringify({ pid: process.pid, argv: process.argv.slice(2), tty }));
+  renameSync(marker + ".tmp", marker);
+  setTimeout(() => process.exit(99), 9_000);
+}
+`, { mode: 0o700 });
+  execFileSync(process.execPath, [join(build!, "cli/index.js"), "on"], { cwd, env });
+  const pty = String.raw`
+require "json"
+require "pty"
+marker, program, *args = ARGV
+reader, _, pid = PTY.spawn("/bin/sh", "-c", 'stty rows 37 cols 120 && exec "$@"', "sh", program, *args)
+output = "".b
+killed = false
+deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 10
+loop do
+  if !marker.empty? && !killed && File.exist?(marker)
+    Process.kill(:KILL, pid)
+    killed = true
+  end
+  raise "Turbo PTY timed out" if Process.clock_gettime(Process::CLOCK_MONOTONIC) >= deadline
+  next unless IO.select([reader], nil, nil, 0.02)
+  output << reader.readpartial(16_384)
+rescue EOFError, Errno::EIO
+  break
+end
+_, status = Process.waitpid2(pid)
+puts JSON.generate([status.exitstatus, status.termsig, pid, output.unpack1("H*")])
+`;
+  async function run(program: string, mode: "success" | "kill", markerName: string) {
+    const marker = mode === "kill" ? join(cwd, markerName) : "";
+    const result = execFileSync("/usr/bin/ruby", ["--disable=gems", "-e", pty, "--", marker, program, ...args], {
+      cwd, env: { ...env, FIXTURE_MARKER: marker || undefined }, encoding: "utf8", timeout: 12_000,
+    });
+    const [code, signal, pid, hex] = JSON.parse(result) as [number | null, number | null, number, string];
+    const producer = marker ? JSON.parse(await readFile(marker, "utf8")) as { pid: number; argv: string[]; tty: number[] } : undefined;
+    return { code, signal, pid, output: Buffer.from(hex, "hex"), producer };
+  }
+  const native = await run(executable, "kill", "native-emitted");
+  const active = await run(shim, "kill", "active-emitted");
+  assert.equal(native.output.toString(), (banner + preamble).replaceAll("\n", "\r\n"));
+  assert.ok(active.output.equals(native.output),
+    `Activated Turbo emitted ${active.output.length} bytes, native Turbo emitted ${native.output.length}`);
+  for (const result of [native, active]) {
+    assert.equal(result.code, null);
+    assert.equal(result.signal, 9);
+    assert.equal(result.producer?.pid, result.pid);
+    assert.deepEqual(result.producer?.argv, args);
+    assert.ok(result.producer?.tty[0]);
+    assert.deepEqual(result.producer.tty, Array(3).fill(result.producer.tty[0]));
+  }
+  for (const program of [executable, shim]) {
+    const result = await run(program, "success", "");
+    assert.equal(result.code, 0);
+    assert.equal(result.signal, null);
+    assert.equal(result.output.toString(), (banner + output).replaceAll("\n", "\r\n"));
+  }
+});
+
+test("the shell collector indexes grouped Turbo warnings with the original command and banner", posixOnly, async (t) => {
+  const { cwd, start } = await sandbox(t);
+  const banner = "• turbo 2.8.21\n";
+  const header = ["", "   • Packages in scope: @lean/app", "   • Running build in 1 packages", "   • Remote caching disabled", ""];
+  const group = ["::group::@lean/app:build", "cache miss, executing 0123456789abcdef",
+    "ℹ tsdown v0.22.14 powered by rolldown v1.1.2", "ℹ Build start"];
+  const table = Array.from({ length: 40 }, (_, index) => `ℹ dist/bundle-${index}.js 1.00 kB`);
+  const warning = "[SOURCEMAP_BROKEN] could not read input";
+  const tail = ["ℹ 40 files, total: 40.00 kB", warning, "  ↳ /workspace/app.ts:15",
+    "✔ Build complete in 10ms", "::endgroup::", "", " Tasks:    1 successful, 1 total", "Cached:    0 cached, 1 total",
+    "  Time:    21ms", "", ""];
+  const original = [...header, ...group, ...table, ...tail].join("\n");
+  const expected = [...header, "Warnings by package (examples)", `@lean/app:build: ${warning}`, "",
+    "Task output", ...group, ...tail].join("\n");
+  await writeFile(join(cwd, "turbo"), `#!/usr/bin/env node
+if (JSON.stringify(process.argv.slice(2)) !== '["build"]') process.exit(90);
+process.stderr.write(${JSON.stringify(banner)});
+process.stdout.write(${JSON.stringify(original)});
+`, { mode: 0o700 });
+  const result = await start(["-c", "turbo build"]).done;
+  assert.equal(result.code, 0);
+  assert.equal(result.signal, null);
+  assert.equal(result.stdout.toString(), expected);
+  assert.equal(result.stderr.toString(), banner);
 });
 
 async function expectOutputMarker(cwd: string) {

@@ -1,6 +1,7 @@
 import { tokenizeCommand } from "./command.js";
 import { normalize } from "./normalize.js";
 import { profiles } from "../profiles/index.js";
+import { renderTurboReport, turboProfile } from "../profiles/turbo.js";
 import type { FilterOptions, FilterResult, Observation, Profile, Span } from "./types.js";
 
 const MIN_LIMIT = 1024 * 1024;
@@ -125,11 +126,22 @@ export function filter(observation: Observation, options: FilterOptions = {}): F
       }
     }
     if (!matched) return unchanged("passthrough", "no_profile");
-    const baseline = normalize(frozen.output, frozen.presentation);
-    const reduction = matched.reduce(baseline, Object.freeze({ ...frozen, output: baseline }));
-    if (reduction === undefined) return unchanged("passthrough", "unsupported_output");
-    reason = "invalid_reduction";
-    const replacement = render(reduction, baseline);
+    const turbo = matched.reduce === turboProfile.reduce;
+    // Turbo must inspect rendition controls before copying any text into its warning index.
+    const baseline = turbo || matched.match === turboProfile.match
+      ? frozen.output : normalize(frozen.output, frozen.presentation);
+    const input = Object.freeze({ ...frozen, output: baseline });
+    let replacement: string | undefined;
+    if (turbo) {
+      replacement = renderTurboReport(baseline, input);
+    } else {
+      const reduction = matched.reduce(baseline, input);
+      if (reduction !== undefined) {
+        reason = "invalid_reduction";
+        replacement = render(reduction, baseline);
+      }
+    }
+    if (replacement === undefined) return unchanged("passthrough", "unsupported_output");
     const outputBytes = bytes(replacement), baselineBytes = bytes(baseline);
     if (outputBytes < baselineBytes)
       return { status: "reduced", replacement, profile: matched.id, inputBytes, outputBytes, reason: "profile_reduction" };

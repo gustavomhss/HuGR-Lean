@@ -146,6 +146,23 @@ the shell-visible Bun PID, SIGKILL, one signal per resize, direct terminal outpu
 ordering, and separate-pipe reduction under that activation.
 See the [pipe capture notes](../../fixtures/bun-session/SOURCES.md) for producer pins.
 
+### Turborepo task reports
+
+With global activation, Turbo runs directly on its inherited terminal with its
+original arguments and shell-visible process ID. Output goes straight to the
+terminal, so bytes already written remain visible even if Turbo receives
+SIGKILL.
+
+The Bash and sh collector recognizes complete successful stdout reports for
+admitted commands such as `turbo run lint build`, `turbo run lint` and
+`turbo run build`. It requires separate output pipes and gives Turbo the
+caller's original stderr descriptor, including when the reader closes.
+Streamed and grouped stdout reports retain their order. Each consecutive
+block keeps its first task prefix and indents subsequent payloads. Warning
+paths, positions, messages, counts and task/cache totals remain intact. Failed
+runs, unknown stdout layouts, redirected files, and unsupported options keep
+native output.
+
 ### Managed terminal session
 
 `hugr-lean on --terminal` enables Lean and opens a managed login shell using

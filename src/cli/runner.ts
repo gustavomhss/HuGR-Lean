@@ -5,6 +5,7 @@ import { isatty } from "node:tty";
 import { fileURLToPath } from "node:url";
 import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
+import { matchTurboCommand } from "../profiles/turbo.js";
 import { restoreIgnoredSignal } from "./launch.js";
 
 const relayEntry = fileURLToPath(new URL("./shell-relay.js", import.meta.url));
@@ -26,9 +27,10 @@ export function admittedShellCommand(args: readonly string[]): string | undefine
   if (profile.id === "docker-ps" && command !== argv.join(" ")) return;
   try {
     const stdout = fstatSync(1, { bigint: true }), stderr = fstatSync(2, { bigint: true });
-    // A caller can redirect the shell itself without putting redirection in the
-    // observed command. Docker tables belong only to separate captured pipes.
-    if (profile.id === "docker-ps" && ![stdout, stderr].every(fd => fd.isFIFO() || fd.isSocket())) return;
+    // These reports use separate captured pipes. A caller can redirect the
+    // shell itself without putting redirection in the observed command.
+    if ((profile.id === "docker-ps" || profile.id === "turbo") &&
+        ![stdout, stderr].every(fd => fd.isFIFO() || fd.isSocket())) return;
     // Leave already-merged sinks intact, including their original write ordering.
     if (stdout.dev !== stderr.dev || stdout.ino !== stderr.ino) return command;
   } catch {
@@ -46,9 +48,12 @@ async function within<T>(value: Promise<T>, timeoutMs: number): Promise<T | unde
 }
 
 async function startRelay(command: string) {
+  const argv = tokenizeCommand(command);
+  // Turbo needs the caller's actual stderr so a failed write reaches the producer.
+  const inheritStderr = argv !== undefined && matchTurboCommand(argv);
   const relay = spawn(process.execPath, [relayEntry, command], {
     detached: true,
-    stdio: ["pipe", "inherit", "inherit", "pipe", "ipc"],
+    stdio: ["pipe", "inherit", inheritStderr ? "ignore" : "inherit", inheritStderr ? "ignore" : "pipe", "ipc"],
   });
   const finished = new Promise<void>((resolve) => {
     relay.once("exit", () => resolve());
@@ -62,8 +67,10 @@ async function startRelay(command: string) {
     relay.once("message", (message: unknown) => resolve(message === "ready"));
     finished.then(() => resolve(false));
   }), 5_000);
-  const stdout = relay.stdin, stderr = relay.stdio[3];
-  if (ready && relay.connected && stdout && stderr) return { relay, drained, finished, stdout, stderr };
+  const stdout = relay.stdin, stderr = inheritStderr ? undefined : relay.stdio[3];
+  if (ready && relay.connected && stdout && (inheritStderr || stderr)) {
+    return { relay, drained, finished, stdout, stderr };
+  }
   stdout?.destroy();
   stderr?.destroy();
   relay.kill("SIGKILL");
@@ -88,8 +95,9 @@ export async function runObserved(executable: string, args: string[], options: {
   let exit: Exit = { code: null, signal: null };
   try {
     if (!interrupted) {
+      const stderr = capture?.stderr;
       const stdio: StdioOptions = capture
-        ? ["inherit", capture.stdout, mergeOutput ? capture.stdout : capture.stderr]
+        ? ["inherit", capture.stdout, stderr && mergeOutput ? capture.stdout : stderr ?? "inherit"]
         : "inherit";
       // The executable keeps its original arguments and process group. The relay owns the captured pipes.
       const launched = child = spawn(executable, args, { stdio, env, argv0 });
@@ -99,13 +107,13 @@ export async function runObserved(executable: string, args: string[], options: {
       });
       // Destroy our copies without shutting down the sockets shared with the child.
       capture?.stdout.destroy();
-      capture?.stderr.destroy();
+      capture?.stderr?.destroy();
       exit = await exited;
     }
   } finally {
     if (capture) {
       capture.stdout.destroy();
-      capture.stderr.destroy();
+      capture.stderr?.destroy();
       // A descendant can hold a writer after the shell exits. Authorize a reduction
       // only after the relay reports EOF while this process is still alive.
       const drained = exit.code === 0 && await within(capture.drained, drainGraceMs);

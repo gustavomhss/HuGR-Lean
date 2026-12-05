@@ -84,7 +84,8 @@ async function main(): Promise<void> {
   const argv = ["-p", "-c", script, shellEntry ? real : program, real, ...args];
   // The foreground script owns the compiler or Bun report, even when its
   // children resolve our global shims. Other capture routes retain their checks.
-  if (active && !inPackageScript(process.env) && [0, 1, 2].every(isatty)) {
+  // Turbo writes directly to its terminal so SIGKILL cannot discard held output.
+  if (active && program !== "turbo" && !inPackageScript(process.env) && [0, 1, 2].every(isatty)) {
     const invoked = [program, ...args];
     const report = program === "npm" ? npmRunTerminalReport(args, real)
       : program === "pnpm" ? pnpmRunTerminalReport(args, real)

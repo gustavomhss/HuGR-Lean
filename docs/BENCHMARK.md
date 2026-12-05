@@ -1,5 +1,8 @@
 # Benchmark and installed-package proof
 
+The [output quality evaluation plan](OUTPUT-QUALITY.md) covers diagnosis accuracy
+and follow-up calls with the same tool results shown in different forms.
+
 ## Current campaign boundary
 
 Reconciled runtime `66454e470862c71a43bc70adfdfd2c85bba41a24` has a current local
