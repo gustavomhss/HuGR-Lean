@@ -5,8 +5,6 @@ export const jsonReferencesHeader = "Lean JSON | @N refers to a value defined ab
 const minimumValue = 32;
 const maximumValue = 8192;
 
-type Reference = { readonly value: JsonNode; count: number; visible: number; id?: number };
-
 function children(node: JsonNode): readonly JsonNode[] {
   return node.kind === "array" ? node.items : node.kind === "object" ? node.entries.map(entry => entry.value) : [];
 }
@@ -15,47 +13,55 @@ function children(node: JsonNode): readonly JsonNode[] {
 export function jsonReferences(output: string): string | undefined {
   const root = parseJson(output);
   if (!root || root.kind === "scalar" || protocolError(root)) return;
-  const references = new Map<string, Reference>();
-  const byNode = new Map<JsonNode, Reference>();
+  const groups = new Map<string, JsonNode[]>();
+  const parents = new Map<JsonNode, JsonNode>();
+  const references = new Map<JsonNode, number>();
   const source = (node: JsonNode) => output.slice(...node.span);
   const compact = (node: JsonNode) => compactPieces(node)
     .map(piece => "text" in piece ? piece.text : output.slice(...piece)).join("");
 
-  function collect(node: JsonNode): void {
-    const size = node.span[1] - node.span[0];
-    if (size >= minimumValue && size <= maximumValue) {
+  const spanLength = (node: JsonNode) => node.span[1] - node.span[0];
+  function collect(node: JsonNode, parent: JsonNode): void {
+    parents.set(node, parent);
+    const units = spanLength(node);
+    if (units <= maximumValue && units * 3 >= minimumValue) {
       const key = source(node);
-      const reference = references.get(key) ?? { value: node, count: 0, visible: 0 };
-      reference.count++;
-      references.set(key, reference);
-      byNode.set(node, reference);
+      const bytes = Buffer.byteLength(key);
+      if (bytes >= minimumValue && bytes <= maximumValue) {
+        const group = groups.get(key);
+        if (group) group.push(node);
+        else groups.set(key, [node]);
+      }
     }
-    for (const child of children(node)) collect(child);
+    for (const child of children(node)) collect(child, node);
   }
-  for (const child of children(root)) collect(child);
+  for (const child of children(root)) collect(child, root);
 
-  // A repeated outer value already covers all the values inside it.
-  function countVisible(node: JsonNode): void {
-    const reference = byNode.get(node);
-    if (reference && reference.count > 1) reference.visible++;
-    else for (const child of children(node)) countVisible(child);
+  // Promote outer values first. Their definitions carry nested values intact.
+  function visible(node: JsonNode): boolean {
+    for (let parent = parents.get(node); parent; parent = parents.get(parent)) {
+      if (references.has(parent)) return false;
+    }
+    return true;
   }
-  countVisible(root);
+  const repeated = [...groups.values()].filter(group => group.length > 1)
+    .sort((left, right) => spanLength(right[0]!) - spanLength(left[0]!));
   const definitions = [jsonReferencesHeader];
-  for (const reference of references.values()) {
-    if (reference.visible < 2) continue;
+  for (const group of repeated) {
+    const occurrences = group.filter(visible);
+    if (occurrences.length < 2) continue;
     const id = definitions.length;
-    const value = compact(reference.value);
     const label = "@" + id;
-    if (Buffer.byteLength(value) * (reference.visible - 1) <= label.length * (reference.visible + 1) + 4) continue;
-    reference.id = id;
+    const value = compact(occurrences[0]!);
+    if (Buffer.byteLength(value) * (occurrences.length - 1) <= label.length * (occurrences.length + 1) + 4) continue;
+    for (const node of occurrences) references.set(node, id);
     definitions.push(label + " = " + value);
   }
   if (definitions.length === 1) return;
 
   function render(node: JsonNode): string {
-    const reference = byNode.get(node);
-    if (reference?.id !== undefined) return "@" + reference.id;
+    const id = references.get(node);
+    if (id !== undefined) return "@" + id;
     if (node.kind === "scalar") return source(node);
     if (node.kind === "array") return "[" + node.items.map(render).join(node === root ? ",\n" : ",") + "]";
     return "{" + node.entries.map(entry => source(entry.key) + ":" + render(entry.value)).join(",") + "}";

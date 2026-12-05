@@ -15,6 +15,7 @@ const raw = "[" + Array.from({ length: 54 }, (_, index) => '{"i":' + index + ',"
 const tokens = (s: string) => s.replace(/("(?:[^"\\]|\\.)*")|[\t\n\r ]+/gu, (_, literal: string | undefined) => literal ?? "");
 const url = "https://example.com/data?x=y";
 const argv = ["-q", "-fsS", url];
+const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
 
 function expanded(view: string) {
   const [definitions, body] = view.trim().split("\n---\n");
@@ -39,11 +40,27 @@ test("reference expansion preserves every source token including large numeric l
   assert.ok(compact);
   assert.ok(Buffer.byteLength(compact) < Buffer.byteLength(raw) / 2);
   assert.equal(tokens(expanded(compact)), tokens(raw));
+  const unicode = JSON.stringify(Array<string>(12).fill("😀".repeat(10)));
+  const unicodeView = jsonReferences(unicode);
+  assert.ok(unicodeView);
+  assert.equal(tokens(expanded(unicodeView)), unicode);
+  assert.equal(jsonReferences(JSON.stringify(Array<string>(12).fill("😀".repeat(3000)))), undefined);
   assert.equal(jsonReferences('[{"id":1},{"id":2}]'), undefined);
   assert.equal(jsonReferences(raw.slice(0, -1)), undefined);
   assert.equal(jsonReferences(raw + "\n{}"), undefined);
   assert.equal(jsonReferences('{"a":' + raw + ',"a":' + raw + '}'), undefined);
   assert.equal(jsonReferences('{"jsonrpc":"2.0","id":42,"error":{"code":-1,"message":"stop"},"data":' + raw + '}'), undefined);
+});
+
+test("an outer reference leaves independently repeated children eligible", () => {
+  const item = "sample".repeat(24);
+  const nested = [item, true];
+  const outer = [nested, null];
+  const data = JSON.stringify([outer, outer, nested, item]);
+  const view = jsonReferences(data);
+  assert.ok(view);
+  assert.match(view, /\n@2 = "sample/);
+  assert.equal(tokens(expanded(view)), data);
 });
 
 test("native admission is limited to a single quiet HTTPS call with config disabled", () => {
@@ -66,7 +83,7 @@ test("lean on compacts the same interactive curl and bypasses pipes, files, erro
   execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json", "--outDir", build], { cwd: root });
   const path = [native, dirname(process.execPath), "/usr/bin", "/bin"].join(":");
   await writeFile(join(home, ".bash_profile"),
-    "export PATH=" + path + "\nunset PROMPT_COMMAND\nset +o emacs\nset +o vi\nstty -echo\nPS1=$'\\036LEAN_PROMPT ''$?'$'\\037'\n");
+    "export PATH=" + quote(path) + "\nunset PROMPT_COMMAND\nset +o emacs\nset +o vi\nstty -echo\nPS1=$'\\036LEAN_PROMPT ''$?'$'\\037'\n");
   await writeFile(join(native, "curl"), `#!${process.execPath}
 const { appendFileSync, writeSync } = require("node:fs");
 const args = process.argv.slice(2);
