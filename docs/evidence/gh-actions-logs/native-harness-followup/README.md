@@ -44,3 +44,11 @@ pinned Codex 0.108–0.117 sources relevant to the local proxy-bridge limitation
 A successful inference response from Nemotron does not prove that a native
 terminal command executed. Hosted interactive-PTY/model consumption is a
 separate gate described in the [follow-up procedure](../../../benchmark/gh-actions-native-harness.md).
+
+The native Codex verifier has 12 independent negative tests. They reject replay,
+incorrect session/call linkage, pre-supplied answers, missing model consumption,
+surrounding raw logs, incorrect original locations and a Bash process replaced
+by its collector. Three isolated mutations were rejected; their
+[receipt](codex-proof-negative-mutations.json) records temporary-copy restoration.
+These checks validate the proof machinery. They do not stand in for an actual
+hosted model/tool execution.
