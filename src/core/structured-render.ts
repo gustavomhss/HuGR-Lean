@@ -1,7 +1,10 @@
 import type { Reduction, Span } from "./types.js";
 
 // Fixed representation syntax only. Every input-specific label/value remains a source span.
-const FORMATTING = new Set(["", " ", "\t", "\n", ":", ",", "[", "]", "{", "}", "-", "=", ": ", '"scope":', '"columns":', '"rows":', '"cellEncoding":"optional"', "text"]);
+const FORMATTING = new Set(["", " ", "\t", "\n", ":", ",", "[", "]", "{", "}", "-", "=", ": ", '"scope":', '"columns":', '"rows":', '"cellEncoding":"optional"', "text",
+  '"cellEncoding":"[] repeats previous row same column"',
+  "copy_message: =N repeats the exact same field path from results[index=N] in this block.\n",
+]);
 const record = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === "object" && !Array.isArray(value);
 function ensure(condition: unknown): asserts condition { if (!condition) throw new Error("Invalid source-backed reduction"); }
 const splitsPair = (output: string, index: number): boolean => {

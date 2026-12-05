@@ -1,6 +1,6 @@
 # Execution and qualification
 
-Status: W0 in progress. The user authorized execution on 2026-12-05, requested agent parallelism and committed Git checkpoints. This subsequent instruction authorizes execution of the reviewed plan; it does not authorize merging or publication.
+Status: W0 complete; W1/W3 candidate implementation authorized, W2 held. Utility promotion is blocked by the real model provider's free-usage limit. The user authorized execution on 2026-12-05, requested agent parallelism and committed Git checkpoints. This subsequent instruction authorizes execution of the reviewed plan; it does not authorize merging or publication.
 
 - Reviewed planning commit: `4be5942f1283781c70131cb5cc98d11be97e695c`.
 - Reviewed PLAN.md SHA-256: `143b9003ed8af792c71e3d8de675a9a771f4ad39446a70039577e625ceb4fc42`.
@@ -17,26 +17,52 @@ Status: W0 in progress. The user authorized execution on 2026-12-05, requested a
 | W0/W3 related results | `execute_multihop` | `agent/lean-multihop-w0` | `qualification/multihop.md`, `fixtures/observed-output/multihop/**`, `scripts/observed-output/multihop*` |
 | W0 integration and W4 | root | `codex/lean-observed-output` | This manifest, common proof/CI entry points, shared registry/core/host seams and integration documentation |
 
-Qualification notes are under this document's directory. Other assigned paths are relative to the repository root. Each agent uses its own worktree. Production format/test file ownership is assigned only after a real capture establishes its grammar. Shared-seam edits belong to the integrator and are explicit dependencies of the format work. The root publishes committed checkpoints and manages PRs/CI; agents do not race remote branch updates.
+Qualification notes are under this document's directory. Other assigned paths are relative to the repository root. Each agent uses its own worktree. After real captures and the native-host preflight, production ownership is frozen as follows:
+
+- `execute_kafka`: `src/profiles/auto-kafka-search.ts`, `tests/auto-kafka-search.test.ts`, optional `tests/helpers/kafka-search-oracle.ts`, plus its W0 paths.
+- `execute_multihop`: `src/profiles/auto-kafka-copy.ts`, `tests/auto-kafka-copy.test.ts`, optional `tests/helpers/kafka-copy-oracle.ts`, plus its W0 paths.
+- `execute_events`: independent preservation and evaluation review; no event reducer.
+- Root: registry entries before generic JSON, the explicitly requested fixed renderer notation, existing installed-host proof extension, common benchmarks/evaluation scripts, CI and integration documents. No new public type, adapter or collector is required. Share a helper only after two actual consumers justify it.
+
+The root publishes committed checkpoints and manages PRs/CI; agents do not race remote branch updates.
 
 ## Qualification decisions
 
-| Objective | Primary investigation | Current state | Required before reducer work |
+| Objective | Native investigation | W0 decision | Qualified boundary |
 | --- | --- | --- | --- |
-| Kafka distributed result | `denizgursoy/kafka-mcp` at `0988c0c220d909d40643632ef875c4a568a0f089` | Investigating real capture | Pin native producer, exact source unit, fields, scope and writable result boundary; freeze four cases and baseline. |
-| Bounded live event result | Real browser tool with CDP/network/WS observations | Investigating real capture | Capture successive bounded windows from the live producer, preserve identities/order and pin native host route. |
-| Explicit related result batch | Real existing producer's read/write receipts | Investigating real capture | Capture one actual batch with declared source/destination or operation relationships and count original producer operations. |
+| Kafka distributed result | `kafka-mcp` 0.2.8, `0988c0c220d909d40643632ef875c4a568a0f089`, real Kafka 4.1.2 | **GO for candidate** | Native `search_messages` result, several identified **partitions within one topic/endpoint**; four frozen captures, 9,356 bytes total. No multi-cluster message claim. |
+| CDP/network snapshots | Chrome DevTools MCP 1.15.0, `73a2583e5c78860e73e3ec23f30a75463643a307` | **HOLD** for bounded event objective | Real successive HTTP state snapshots omit transition history. No new reducer. |
+| WebSocket events | Existing fork at `78148ee9603ece58103653fd4e39a3e95e748203` | **HOLD** | Preview normalization/truncation and lifecycle in a separate call. Before/after closure message windows are byte-identical; joining calls is outside scope. |
+| SSE messages | Same two browser producers | **HOLD** | A live SSE request is visible, its received messages are not exposed in the eligible result. |
+| Explicit related result batch | Same real `kafka-mcp`, native `copy_message` | **GO for candidate** | One batch result with producer indices, source/destination receipts, partial failures and earlier provenance; four frozen captures, 43,412 bytes total. |
+| Finite Kafka CLI pilot | Optional only | **DEFERRED** | Distributed MCP input already qualified. No shell registration or terminal claim is added. |
 
-No family is qualified by this checkpoint. A table pilot does not fulfill the distributed objective, a metadata comparison does not prove message delivery, and protocol coverage is recorded separately. A primary and one alternative producer are the investigation limit for each family.
+Detailed pins, checksums, original operations and limitations are in [Kafka](qualification/kafka.md), [related results](qualification/multihop.md) and [events](qualification/events.md). Kafka's frozen corpus SHA-256 is `ff7d078a7fa190dad0532690414a48e841ae40440094fd73098d753dfe479c1f`; the related-result oracle SHA-256 is `81c7483848da5e24ebe4ab7059b0f895c2c6e7c1dfe591a708c34ebf6611b25c`. Neither may be tuned after seeing reducer/model results.
+
+### Native host and origin decision
+
+The real, unchanged OpenCode 1.18.17 host executed each real producer tool once, with unchanged parameters. An observing before/after hook and the actual next-model HTTP request contained identical text: **5,684 bytes** for `kafka_search_messages`, **31,118 bytes** for `kafka_copy_message`. Fresh copy destination offsets explain the difference from the frozen 31,098-byte case. See [native evidence](../../../fixtures/observed-output/native-host/preflight.json) and its exact text files.
+
+This preflight uses a deterministic model controller to request the native tool. It proves the writable host boundary and next-request bytes, not real-model diagnostic utility or candidate reduction. W4 must repeat with the installed candidate tarball and `mode: "lossless", automatic: true, raw: false`; observers are the only other output plugins.
+
+Independent House review approved the existing boundary: **recognizes the host tool-name/schema contract tested with kafka-mcp 0.2.8; does not attest the runtime binary or physical cluster identity.** Require an exact method name within the documented host namespace convention and the entire known schema, parameter/result consistency and existing complete-success packet guards. Emit no inferred producer, cluster, coverage or causal facts. A format-local decline retains existing generic fallback.
 
 ## Common evaluation commitments
 
 The plan's criteria remain unchanged: four model cases per admitted family, at most three conditions and two fresh sessions per condition/case, at most two follow-up calls and five minutes per session. Wholly rejected conservative outputs must remain exact; format-local declines retain existing fallback behavior. Promotion requires correct critical answers, non-regressed diagnostic results and at least 20% fewer total model-visible tokens independently for each family, including the no-gain control and follow-ups.
 
-W0 must fill producer/host pins, capture hashes, actual corpus questions/answers, baseline commands, configuration and resource measurement method before production reducers begin. Those fields are not inferred from this initial checkpoint. Real captures may run on an isolated Linux CI runner when local native dependencies are unavailable; fixture-only mocks do not qualify native support.
+The [evaluation pins](evaluation-pins.json) freeze producer/host references, corpus matrices, model identifier, token accounting and paired resource method before reducer work. The native/current Lean lossless baseline is identical on these captures. Kafka additionally compares the existing `group_by` workflow: its 510-byte difference result already answers that question. It is a task-level comparison with different available evidence, not equivalent lossless compression. Code Mode differentiation for related receipts is unverified, so competitive promotion is unavailable on current evidence.
+
+The utility replay will use minimal complete real-provider requests, with the exact request manifest and script commit frozen before trials; no shared overhead is subtracted. Primary cost is actual provider-reported prompt plus completion usage across every request, including cached input and reasoning as applicable. `js-tiktoken` 1.0.21 / `cl100k_base` is a separately labeled diagnostic proxy, not Big Pickle's tokenizer. The service exposes a mutable `big-pickle` alias, not immutable weights. A controlled replay result cannot establish savings for an entire default OpenCode session.
+
+**Current blocker:** OpenCode's real `opencode/big-pickle` connectivity preflight returned `FreeUsageLimitError`. No frozen-corpus utility session has run. Do not evade the service limit with another identity or runner. Candidate code, native proofs and deterministic verification may proceed, but the utility gate remains unpassed; no promoted feature or competitive gain is claimed. Resume the frozen matrix only when legitimate model access is available.
+
+Resource checks use paired enabled/disabled runs of the same built runner, 30 warmed observations per shape and cold start separately, at 4 MiB and configured 16 MiB. Both repetitive and high-cardinality inputs retain existing parser limits; an admission-limit decline is reported as a decline, never a large-output compression success.
 
 ## Progress
 
 - Planning and two-round adversarial review are complete at the recorded planning commit.
-- Three independent qualification agents are active on isolated worktrees.
-- This checkpoint changes execution documentation only. Native captures, reducer implementation, model evaluation and candidate CI are not yet complete.
+- Three independent W0 investigations are committed and integrated; events are held on native evidence.
+- Kafka and related receipts passed the native OpenCode preflight. Strict reversible candidate work is assigned in isolated worktrees; root owns shared seams.
+- This checkpoint adds qualification evidence, not production reducers. Preservation, candidate native reduction, resource checks, real-model utility and final exact-SHA CI are still pending.
+- Draft PR: [#192](https://github.com/gustavomhss/HuGR-Lean/pull/192). Stop for review before any merge or publication.

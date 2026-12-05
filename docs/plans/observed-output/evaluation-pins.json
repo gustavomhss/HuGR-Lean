@@ -1,0 +1,150 @@
+{
+  "status": "frozen before reducers; hosted utility currently blocked",
+  "model": {
+    "provider": "opencode",
+    "id": "big-pickle",
+    "immutableWeightsRevision": "not exposed by service; alias may change",
+    "catalogSHA256": "a30106a80730ffab4aca7d69fafee53a1319f6e2ad88970f5eaa7e343d9ea56f",
+    "catalogEntry": {
+      "id": "big-pickle",
+      "object": "model",
+      "created": 1796449339,
+      "owned_by": "opencode",
+      "name": "Big Pickle",
+      "type": "chat",
+      "description": "Reasoning model for deliberate analysis, multi-step problem solving, and tool use",
+      "family": "big-pickle",
+      "open_weights": false,
+      "knowledge": "2025-01",
+      "release_date": "2025-10-17",
+      "last_updated": "2025-10-17",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "tools": {
+          "supported": true
+        },
+        "reasoning": {
+          "supported": true
+        },
+        "structured_output": true,
+        "temperature": true,
+        "system_updates": false,
+        "effort_updates": false
+      },
+      "limit": {
+        "context": 200000,
+        "input": 160000,
+        "output": 32000
+      },
+      "cost": {
+        "text": {
+          "input": {
+            "price": 0,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          },
+          "output": {
+            "price": 0
+          }
+        }
+      },
+      "api": {
+        "chat-completions": {
+          "base_url": "https://opencode.ai/inference/openai/v1",
+          "sdk": {
+            "aisdk": "@ai-sdk/openai-compatible",
+            "opencodeai": "@opencode/ai/providers/openai-compatible"
+          },
+          "compatibility": {
+            "reasoning_field": "reasoning_content"
+          },
+          "capabilities": {
+            "tools": {
+              "updates": []
+            }
+          }
+        }
+      },
+      "recommended_api": "chat-completions"
+    }
+  },
+  "nativeHost": {
+    "name": "OpenCode",
+    "version": "1.18.17",
+    "source": "02546dfc2e4515a4f90aaf9ceb3890df2ac2b479",
+    "sdk": "@opencode-ai/plugin@1.18.17",
+    "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2"
+  },
+  "primaryTokenMetric": "Sum every request prompt_tokens (including cached input) and completion_tokens. Include reasoning where reported separately only if not already included. Missing/ambiguous usage blocks the actual-token gate. No common overhead subtraction.",
+  "diagnosticTokenizer": {
+    "name": "js-tiktoken",
+    "version": "1.0.21",
+    "encoding": "cl100k_base",
+    "npmIntegrity": "sha512-biOj/6M5qdgx5TKjDnFT1ymSpM5tbd3ylwDtrQvFQSu0Z7bBYko2dF+W/aUkXUPuk6IVpRxk/3Q2sHOzGlS36g==",
+    "scope": "Reference proxy on decoded message content plus explicit framing; not Big Pickle actual tokenizer and never sufficient for promotion."
+  },
+  "replayHarness": "Minimal real-provider request replay, separate from native OpenCode integration. Script/commit and exact request manifest must be frozen before any corpus trial. Complete requests/responses count; no claim about total OpenCode-session savings.",
+  "matrix": {
+    "kafka": {
+      "conditions": [
+        "native/current Lean lossless",
+        "proposed Lean",
+        "strongest native workflow"
+      ],
+      "cases": 4,
+      "trialsEach": 2,
+      "sessions": 24,
+      "taskBaseline": "group_by status on difference; native baseline on the other three cases"
+    },
+    "multihop": {
+      "conditions": [
+        "native/current Lean lossless",
+        "proposed Lean"
+      ],
+      "cases": 4,
+      "trialsEach": 2,
+      "sessions": 16,
+      "competition": "Existing Code Mode workflow not available/pinned. Differentiation remains unverified; experimental at most."
+    },
+    "events": {
+      "sessions": 0,
+      "status": "HOLD at W0"
+    },
+    "cap": {
+      "followUpCalls": 2,
+      "minutes": 5,
+      "revisions": 1
+    }
+  },
+  "availability": {
+    "status": "blocked",
+    "realUtilityTrials": 0,
+    "observedError": "FreeUsageLimitError: Free usage limit reached (OpenCode real provider preflight).",
+    "action": "Do not retry another identity, endpoint, IP or runner to evade this quota. Resume only with legitimately available access. Preserve the utility gate; deterministic/native tests do not replace it."
+  },
+  "resourceMethod": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "node": "v24.22.3",
+    "method": "Same built filterAutomatic runner and input, paired enabled/disabled new reducers; separate processes measure process.resourceUsage().maxRSS, performance.now for filtering; 30 warm observations per shape plus cold process separately.",
+    "shapes": [
+      "repetitive at 4 MiB",
+      "high-cardinality/no-gain at 4 MiB",
+      "repetitive at 16 MiB",
+      "high-cardinality/no-gain at 16 MiB",
+      "over-limit passthrough"
+    ],
+    "parserLimits": "Retain existing node/depth/format-local limits; exceeding them is a measured decline, not successful large-output compression.",
+    "p95IncrementMs": 250,
+    "incrementalPeakRSSMiB": 64,
+    "multiplierAt16MiB": 4
+  }
+}
