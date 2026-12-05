@@ -186,3 +186,11 @@ test("keeps a native lockfile warning and its detail before the package index", 
     preambleWarning.replace("  |-> Unable to convert to yaml: expected a string", "      WARNING: unrelated output"),
   ]) assert.ok(!("replacement" in filter(groupedObservation(ambiguous + grouped))));
 });
+
+
+test("keeps a modified startup notice and report completely intact", () => {
+  const notice = ["", "Attention:", "Turborepo now collects different information.",
+    "This information is used for anything.", "You can learn more, maybe.",
+    "https://turborepo.dev/docs/telemetry", "", ""].join("\n");
+  assert.ok(!("replacement" in filter(groupedObservation(notice + grouped))));
+});
