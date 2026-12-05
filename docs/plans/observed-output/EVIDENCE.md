@@ -7,6 +7,7 @@ Status: W0 complete; W1/W3 candidates implemented, W2 held. Utility promotion is
 - Reconciled delivery base: `29b7d343b2a5c68e615390ca90186220becadd2c` (2026-12-05).
 - Integration branch: `codex/lean-observed-output`.
 - Preserve [the reviewed plan](PLAN.md) and its [review record](REVIEW.md); execution findings are recorded here and in the owned qualification notes.
+- The subsequent [Dr. House agent implementation review](HOUSE-REVIEW.md) records the final adversarial findings, corrections and re-review separately from planning approval. The exact published SHA and CI receipt remain in PR #192.
 
 ## Ownership and isolation
 
