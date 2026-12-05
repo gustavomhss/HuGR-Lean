@@ -5,7 +5,8 @@ It describes a prototype measurement, not a supported `hugr-lean on` route.
 No kubectl activation may be added until **every** required K3 comparison passes.
 The [third-round receipt](kubectl-pods-round-3-2026-12-05.md) supersedes the earlier
 token measurements: all 12 fixed and all 12 fresh variants now meet the token
-threshold. Timed correctness remains blocked; token success alone is not K3 PASS.
+threshold. The completed Nemotron baseline does not establish faster correct
+answers, and LeanCTX remains unavailable; token success alone is not K3 PASS.
 
 ## Observed comparator blocker
 
@@ -145,6 +146,21 @@ python3 scripts/kubectl-pods-k3-openrouter.py \
 The credential is provided only in the child process environment as
 `OPENROUTER_API_KEY`; no command argument or artifact contains it.
 `--prepare-only` writes the plan with no network request or credential requirement.
+
+The frozen runtime `35dd7f7dacf4c22b2840c1a579a3f6c067514f7b` completed all 30
+planned requests. All returned HTTP 200 and the declared model/provider with
+reported cost zero. Under the unchanged rubric, native and candidate each scored
+0/5 in each workload; Warning events scored 2/5 correct abstentions per workload.
+The penalty-based median is therefore 60,000 ms for every arm, not an observed
+60-second response latency. No native comparison passes. Complete timings, raw
+usage categories, failure explanations and the distinction between object
+recognition and literal evidence compliance are in the third-round receipt.
+The plan hashes to `d9db18588012ac13d31110c3ba0426b264cd687c6fcd68179a6962c42add9a06`;
+the results hash to `d2a6cc3b359c5000f374c9c9227f05088826ddeeab470f7b2ac24cd3052b5301`.
+Provider-reported prompt caching occurred despite the endpoint catalog advertising
+no implicit cache support. These timings must not be described as cold-cache
+measurements. No model, question, scorer or settings were changed after responses
+were observed, and no failed trial was discarded.
 
 ### LeanCTX authorization prepared for human review
 
