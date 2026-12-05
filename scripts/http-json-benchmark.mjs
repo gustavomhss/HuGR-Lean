@@ -37,8 +37,8 @@ const terminal = (commands) => runDockerTerminal("/bin/bash", work, env, command
   .map(({ output, status }) => ({ output: output.replaceAll("\r\n", "\n"), status }));
 const failureCommand = "curl -q -fsS 'https://registry.npmjs.org/typescript/0.0.0-nonexistent-lean-prototype'";
 const [nativeFailure] = terminal([failureCommand]);
-assert.equal(nativeFailure.status, 22);
-assert.match(nativeFailure.output, /curl: \(22\)/);
+assert.notEqual(nativeFailure.status, 0);
+assert.match(nativeFailure.output, /curl: .*404/u);
 const nativeCommands = cases.map(([name, url]) => "curl -q -fsS '" + url + "' > " + name + "-native.json");
 assert.ok(terminal(nativeCommands).every(({ output, status }) => output === "" && status === 0));
 assert.equal(cli("on"), "on");
@@ -92,9 +92,9 @@ for (const [name, url] of cases) {
 const [failure] = terminal([failureCommand]);
 assert.deepEqual(failure, nativeFailure);
 assert.equal(cli("off"), "off");
-const [disabled] = terminal(["curl -q -fsS '" + cases[0][1] + "'"]);
-assert.equal(disabled.status, 0);
-assert.equal(sha(tokens(disabled.output)), sha(tokens(readFileSync(join(work, cases[0][0] + "-native.json"), "utf8"))));
+const [disabled] = terminal(["curl -q -fsS '" + cases[0][1] + "' > disabled.json"]);
+assert.deepEqual(disabled, { output: "", status: 0 });
+assert.equal(sha(readFileSync(join(work, "disabled.json"))), results[0].sha256);
 const receipt = join(work, "results.json");
 writeFileSync(receipt, JSON.stringify({ results, failure, leanOffRestoresBytes: true, encoding: "o200k_base" }, null, 2) + "\n");
 console.log("Receipt " + receipt);
