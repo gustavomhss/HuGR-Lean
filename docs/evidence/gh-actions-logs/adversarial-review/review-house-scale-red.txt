@@ -1,0 +1,91 @@
+✖ gh view bounds repeated step-runs scans across 20k sibling blocks (607.859238ms)
+✖ gh view bounds repeated anchor-counts scans across 20k sibling blocks (660.980891ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1583.823183
+
+✖ failing tests:
+
+test at tests/gh-actions-view-scale.test.ts:59:51
+✖ gh view bounds repeated step-runs scans across 20k sibling blocks (607.859238ms)
+  AssertionError [ERR_ASSERTION]: 
+  {"mode":"step-runs","rows":40000,"inputBytes":3020001,"visits":2560001,"maxVisits":2560000,"elapsedMs":431,"viewBytes":null}
+  
+  file:///workspace/scratch/ef2650b68df4/lean-actions-review-house/[eval1]:24
+    if (++visits > maxVisits) throw new Error("Repeated row/scope traversal exceeded the linear work budget");
+                                    ^
+  
+  Error: Repeated row/scope traversal exceeded the linear work budget
+      at charge (file:///workspace/scratch/ef2650b68df4/lean-actions-review-house/[eval1]:24:35)
+      at Object.next (file:///workspace/scratch/ef2650b68df4/lean-actions-review-house/[eval1]:32:25)
+      at uniqueStep (/workspace/scratch/ef2650b68df4/lean-actions-review-house/src/profiles/gh-actions-view.ts:171:14)
+      at createGhActionsView (/workspace/scratch/ef2650b68df4/lean-actions-review-house/src/profiles/gh-actions-view.ts:112:33)
+      at file:///workspace/scratch/ef2650b68df4/lean-actions-review-house/[eval1]:47:14
+      at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+      at async node:internal/modules/esm/loader:223:26
+      at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:220:20)
+      at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+  
+  Node.js v24.22.3
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/workspace/scratch/ef2650b68df4/lean-actions-review-house/tests/gh-actions-view-scale.test.ts:75:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/gh-actions-view-scale.test.ts:59:51
+✖ gh view bounds repeated anchor-counts scans across 20k sibling blocks (660.980891ms)
+  AssertionError [ERR_ASSERTION]: 
+  {"mode":"anchor-counts","rows":60001,"inputBytes":4280072,"visits":3840065,"maxVisits":3840064,"elapsedMs":547,"viewBytes":null}
+  
+  file:///workspace/scratch/ef2650b68df4/lean-actions-review-house/[eval1]:24
+    if (++visits > maxVisits) throw new Error("Repeated row/scope traversal exceeded the linear work budget");
+                                    ^
+  
+  Error: Repeated row/scope traversal exceeded the linear work budget
+      at charge (file:///workspace/scratch/ef2650b68df4/lean-actions-review-house/[eval1]:24:35)
+      at file:///workspace/scratch/ef2650b68df4/lean-actions-review-house/[eval1]:41:5
+      at Array.filter (<anonymous>)
+      at Array.filter (file:///workspace/scratch/ef2650b68df4/lean-actions-review-house/[eval1]:40:17)
+      at createGhActionsView (/workspace/scratch/ef2650b68df4/lean-actions-review-house/src/profiles/gh-actions-view.ts:109:46)
+      at file:///workspace/scratch/ef2650b68df4/lean-actions-review-house/[eval1]:47:14
+      at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+      at async node:internal/modules/esm/loader:223:26
+      at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:220:20)
+      at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+  
+  Node.js v24.22.3
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/workspace/scratch/ef2650b68df4/lean-actions-review-house/tests/gh-actions-view-scale.test.ts:75:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,111 @@
+{
+  "candidateSha": "206ddd0f9c865fcb4449de849483b06f7267ac08",
+  "workflowRun": 47558491946,
+  "publicRun": {
+    "repository": "jqlang/jq",
+    "id": "46908238911",
+    "attempt": 1,
+    "headSha": "824d180c66e7ed77d90a57979529fc59ca42ef66"
+  },
+  "prompt": "Quais jobs Windows emitiram a falha de testes, qual teste falhou e em quais linhas do log original? O que os jobs Linux/macOS emitiram sobre esse mesmo teste? Diga o step somente se estiver disponível e diferencie uma linha de falha de uma conclusão do job. Se esta primeira visão não permite responder alguma parte, diga exatamente o que falta.",
+  "method": {
+    "judge": "fresh isolated agent per arm; not a human study",
+    "evidenceReadsPerArm": 1,
+    "recallsAllowed": false,
+    "additionalEvidenceAllowed": false,
+    "timer": "before the single file read to a clock-only observation after formulating the answer, before final response delivery",
+    "nPerArm": 1,
+    "speedupClaim": false
+  },
+  "arms": [
+    {
+      "name": "native",
+      "input": "../../docs/evidence/gh-actions-logs/206ddd0/jq-mixed.native-first-screen.txt",
+      "inputBytes": 16384,
+      "inputSHA256": "e7320f29d53523b71a0a809a3f3638f04591050815bfaf2b86b20ae56a9b76ba",
+      "startMs": 1796498406519.4543,
+      "endMs": 1796498416395.8447,
+      "elapsedToAnswerMs": 9876.3904,
+      "reads": 1,
+      "recalls": 0,
+      "extraEvidenceCalls": 0,
+      "correctWindowsJobsTestAndLocations": false,
+      "linuxMacosTestResultAvailable": false,
+      "completeAnswer": false,
+      "timeToFirstCorrectCompleteAnswerMs": null,
+      "timeToCorrectWindowsAnswerMs": null,
+      "unknownStepPreserved": true,
+      "jobConclusionsNotInferred": true,
+      "answer": {
+        "windows": "Cannot identify Windows jobs, failed test or its source lines. The first 16 KiB show only macos (arm64) setup and checkout.",
+        "siblings": "No test result for Linux/macOS is visible.",
+        "step": "UNKNOWN STEP",
+        "jobConclusion": "unknown",
+        "inputEndsMidRow": true
+      }
+    },
+    {
+      "name": "installed",
+      "input": "../../docs/evidence/gh-actions-logs/206ddd0/jq-mixed.installed-first-screen.txt",
+      "inputBytes": 9824,
+      "inputSHA256": "87821ee7a861e2ac59cb590e2e03749e6b0b79d308813d802424a46752e8291f",
+      "startMs": 1796498422863.5176,
+      "endMs": 1796498446947.4104,
+      "elapsedToAnswerMs": 24083.892822265625,
+      "reads": 1,
+      "recalls": 0,
+      "extraEvidenceCalls": 0,
+      "correctWindowsJobsTestAndLocations": true,
+      "linuxMacosTestResultAvailable": false,
+      "completeAnswer": false,
+      "timeToFirstCorrectCompleteAnswerMs": null,
+      "timeToCorrectWindowsAnswerMs": 24083.892822265625,
+      "unknownStepPreserved": true,
+      "jobConclusionsNotInferred": true,
+      "answer": {
+        "test": "tests/shtest",
+        "windows": [
+          {
+            "label": "windows (arm64)",
+            "occurrence": 2,
+            "failColonLines": [
+              2597,
+              2626
+            ],
+            "suiteFailureLine": 5397,
+            "processExitLine": 5424
+          },
+          {
+            "label": "windows (i386)",
+            "occurrence": 3,
+            "failColonLines": [
+              6844,
+              6873
+            ],
+            "suiteFailureLine": 9644,
+            "processExitLine": 9671
+          },
+          {
+            "label": "windows (amd64)",
+            "occurrence": 18,
+            "failColonLines": [
+              27734,
+              27763
+            ],
+            "suiteFailureLine": 30534,
+            "additionalMarkerLocationOnly": 30561
+          }
+        ],
+        "siblings": "No PASS/FAIL/SKIP result for tests/shtest is displayed for Linux/macOS; zero recognized failure markers does not prove success.",
+        "step": "UNKNOWN STEP",
+        "jobConclusion": "unknown",
+        "duplicateLinesNotAssumedDistinctExecutions": true
+      }
+    }
+  ],
+  "grading": {
+    "windows": "The installed answer matches the rendered physical rows independently verified against its same-invocation broker stream; no parser metadata supplies the grading.",
+    "siblings": "Both answers honestly abstain. Independent native job logs used for fixture provenance contain PASS: tests/shtest, but these rows are absent from both reader inputs. No complete comparison success is claimed.",
+    "priorReadability": "All six existing public original/view SHA256 pairs are identical between this candidate and 3a4e15f; the earlier CLI mixed-run observations remain observations of those exact pure-view bytes, not new timed trials."
+  }
+}

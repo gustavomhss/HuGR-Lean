@@ -14,6 +14,13 @@ Historical post-implementation inventory at native integration baseline `20ce6cd
 One MIT TypeScript package: root default plugin only, library `hugr-lean/core`, storage `hugr-lean/raw`, bin `hugr-lean` at `dist/cli/index.js`; [package manifest](../package.json), [plan](../PLAN.md), and [shared types](../src/core/types.ts) define the boundary.
 
 ## Profile coverage
+
+The unreleased [GitHub Actions matrix-log candidate](GH-ACTIONS-LOGS-ACCEPTANCE.md)
+uses a separate foreground terminal route with verified raw recovery. It is not a
+conservative profile-registry entry: its bounded excerpts can omit original bytes
+only after the exact capture has been stored and read back. See its acceptance
+report for qualified versions, commands, hosted process evidence and harness limits.
+
 The [default registry](../src/profiles/index.ts) contains 22 IDs below. Complete shell exit 0, supported identity, full admitted grammar, intact required evidence, and smaller UTF-8 bytes are necessary. Registration is not full-family support; Jest/Vitest plain streams preserve identity. [Manual](../src/profiles/MANUAL.md) records launchers, layout and version bounds.
 | ID | Admitted scope | Witness |
 | --- | --- | --- |

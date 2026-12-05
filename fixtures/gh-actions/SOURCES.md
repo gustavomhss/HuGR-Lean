@@ -1,0 +1,107 @@
+# GitHub Actions matrix fixtures
+
+The controlled fixtures in `tests/profile-gh-actions.test.ts` are original MIT test
+material, authored for this repository. They use GitHub CLI's documented tab-separated
+`gh run view --log` output shape and deliberately include retries, duplicate labels,
+UTF-8/BOM, mixed line endings, terminal controls, and unknown boundaries. They are not
+copied public logs or evidence of a real native execution. Public captures are kept
+outside Git and are recorded with their repository/run/version/hash by the benchmark.
+
+## Native terminal progress grammar
+
+The terminal preamble grammar is independently implemented from these pinned
+upstream formatting contracts. No upstream implementation is copied:
+
+- GitHub CLI 2.79.0, commit
+  `6b19a854710ff2c81070f109f35434cd20e40115` (MIT):
+  [`pkg/cmd/run/view/view.go`](https://github.com/cli/cli/blob/6b19a854710ff2c81070f109f35434cd20e40115/pkg/cmd/run/view/view.go),
+  [`pkg/iostreams/iostreams.go`](https://github.com/cli/cli/blob/6b19a854710ff2c81070f109f35434cd20e40115/pkg/iostreams/iostreams.go)
+  and `go.mod`. The admitted noninteractive log path uses unlabelled progress
+  indicators, `spinner.CharSets[11]`, cyan, with a 120 ms update interval.
+- `briandowns/spinner` 1.23.2, commit
+  `55430861f77b20de3f456775b00c706519464f36` (Apache-2.0):
+  [`spinner.go`](https://github.com/briandowns/spinner/blob/55430861f77b20de3f456775b00c706519464f36/spinner.go),
+  [`character_sets.go`](https://github.com/briandowns/spinner/blob/55430861f77b20de3f456775b00c706519464f36/character_sets.go).
+  These define cursor hide/show, line erasure, the ordered eight-frame Braille
+  cycle, and optional cyan/reset escapes on the qualified POSIX terminal path.
+
+Local tests construct small controlled sequences from the format, preserving the
+original prefix in the same UTF-16 source spans and recovery entry. Unsupported
+colors, cursor instructions, ordering, warnings or incomplete progress frames
+remain native. Real terminal capture hashes and CLI versions belong to the
+separate native-process evidence; source inspection alone does not qualify an
+actual terminal execution.
+
+## Public benchmark material
+
+Only bounded public excerpts and measurement receipts are retained as evidence;
+full captures and private recovery records are not committed or uploaded. No
+upstream implementation is copied. The reproducible commands, hashes, modifications
+(source-linked selection and escaped display controls), and exact source ranges
+are recorded in [the acceptance report](../../docs/GH-ACTIONS-LOGS-ACCEPTANCE.md)
+and [the readability receipt](readability.json).
+The corrected views and new judgments are recorded in the
+[follow-up readability receipt](readability-followup.json) and the
+[d7844c5 hosted snapshot](../../docs/evidence/gh-actions-logs/d7844c5/README.md).
+They derive from the same pinned runs below; modifications remain source-linked
+selection, control escaping and added local recovery metadata. Diagnostic and
+repeated-scan regression inputs are original controlled MIT test material.
+
+| Repository / run | Pinned source head and workflow path | Applicable source license |
+| --- | --- | --- |
+| `cli/cli`, 47482515888 (full and failed-only) | `f9d394efff6aa48ea198dfeae5369cdcac6b248e`, `.github/workflows/go.yml`; failing test `internal/ghcmd/feature_flags_test.go` | [MIT, Copyright 2019 GitHub Inc.](https://github.com/cli/cli/blob/f9d394efff6aa48ea198dfeae5369cdcac6b248e/LICENSE) |
+| `cli/cli`, 47521766050 (successful matrix) | `8ad84d7f9ac0362e5f64e56925d229028e0d5bc8`, `.github/workflows/go.yml` | MIT, GitHub Inc. |
+| `gustavomhss/HuGR-Lean`, 47533390872 | `39eee518d18a17a0d25833d79fac64482fb2058f`, `.github/workflows/ci.yml` | [Repository MIT license](../../LICENSE) |
+| `jqlang/jq`, 47538711099 (earlier named-step holdout; later capture emits `UNKNOWN STEP`) | `2d7a0a36d6198ddc9968a2d88cbc3e3dc00dd7a4`, `.github/workflows/ci.yml` | [MIT for jq, Copyright 2012 Stephen Dolan; component notices in COPYING](https://github.com/jqlang/jq/blob/2d7a0a36d6198ddc9968a2d88cbc3e3dc00dd7a4/COPYING) |
+| `jqlang/jq`, 46908238911, attempt 1 (mixed Automake holdout) | `824d180c66e7ed77d90a57979529fc59ca42ef66`, `.github/workflows/ci.yml`; test subject `tests/shtest` | [MIT for jq; component notices in COPYING](https://github.com/jqlang/jq/blob/824d180c66e7ed77d90a57979529fc59ca42ef66/COPYING) |
+| `scipy/scipy`, 47558883126, attempt 1 (fresh native-label probe) | `b10959c5dc32c5f3f00d248a43cea2cb47dd71c8`, `.github/workflows/array_api.yml`; `scipy/integrate/tests/test_tanhsinh.py` | [BSD 3-Clause and component notices](https://github.com/scipy/scipy/blob/b10959c5dc32c5f3f00d248a43cea2cb47dd71c8/LICENSE.txt) |
+
+The SciPy probe selects native `Test` evidence independently from public job logs
+145795345104 and 145795345118. The former reports a failing torch special case;
+the latter reports the aggregate JAX test result. It does not assert that the
+torch-specific case passed under JAX. The full run completed at
+2026-12-05T19:50:04Z; each native capture records its UTC start and elapsed age.
+API step names do not qualify the capture: `Test` must occur in the actual
+tab-separated `gh` output and the independent named-step oracle must verify the
+displayed failure and sibling result. Otherwise qualification remains pending.
+As with the other public sources, only bounded excerpts, escaped display controls
+and measurement receipts are retained; no upstream implementation is copied.
+
+The mixed jq expectation is pinned independently of the view. The public job log
+for Windows amd64 (`143556239075`) emits `FAIL: tests/shtest`; Linux amd64
+(`143556238914`), macOS amd64 (`143556239163`) and macOS arm64 (`143556238235`)
+emit `PASS: tests/shtest`. These observations select a test subject, not run-log
+line numbers. The native capture must establish every printed location. Separate
+run/attempt API metadata fixes 25 jobs (21 success, 3 failure, 1 skipped) and the
+native `Test` step in those six matrix jobs. That metadata never substitutes for
+a step label in `gh` output. Named-step qualification requires actual native
+`Test` rows and the independently verified failure/sibling excerpts; otherwise
+it remains pending. The Automake and named-proof tests are small original MIT
+fixtures, not modified public captures. Archive diagnostics read only ZIP entry
+metadata and hashes; no full archive or recovery record is uploaded.
+The two additional first-view observations and their exact input hashes are in
+[readability-jq-followup.json](readability-jq-followup.json). They report correct
+Windows identification and incomplete sibling evidence separately.
+
+The complete-script follow-up pins the two native command echoes
+`make check VERBOSE=yes` and `git diff --exit-code` in
+`jq-mixed-script-expectation.json`. Qualification requires original Run/echo
+excerpts and the exact Automake result from all three Windows and all three
+Linux/macOS jobs. It retains `UNKNOWN STEP` and compares the complete observed
+script, not an inferred step or job conclusion. The new scope and oracle tests
+are original controlled MIT fixtures informed by the same pinned jq source;
+no upstream parser implementation or complete public capture is copied.
+The [new six-job readability receipt](readability-jq-run-script.json) retains
+fresh isolated judgments, the preselected comparison scope and both input hashes.
+The reused native prefix was subsequently confirmed byte-identical to the new
+capture; the installed arm reads the corrected candidate's view. The receipt
+distinguishes a complete comparison for these six jobs from unavailable results
+for other Linux architectures, and makes no human or statistical speedup claim.
+
+The historical Lean capture's unavailable bytes are not represented as recovered.
+The independent 7,209,048-byte controlled case is generated by
+`scripts/gh_actions_fixture.py`, original MIT test material, and has its own hash.
+The [earlier named-step receipt](../../docs/evidence/gh-actions-logs/named-step-holdout.json)
+preserves its candidate, capture hash, bounded view and identical pure-profile source
+comparison with the earlier `ec035466` qualification. It does not qualify the
+changed follow-up profile by source identity. Differing captures keep separate identities.

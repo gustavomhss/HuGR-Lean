@@ -1,0 +1,363 @@
+"""Qualify a real Codex native interactive PTY after one normal Lean activation.
+
+Usage: NODE INSTALLED_LEAN --codex-bin PATH --model nvidia/nemotron-3-ultra-550b-a55b:free
+Only bounded, independently verified evidence is published. Provider credentials,
+rollouts, syscall traces and original logs stay private. This script is a test,
+not a tool adapter, model proxy, modified harness, or alternate product launcher.
+"""
+import argparse
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shlex
+import shutil
+import signal
+import stat
+import subprocess
+import tempfile
+import time
+
+from docker_ps_trace import events, executable
+from gh_actions_trace import trace_diagnostics
+from gh_actions_codex_proof import (ARCHIVE_SHA, ARGV, BINARY_SHA, COMMAND, MODEL,
+                                   SOURCE, VERSION, SHA, ProofError, check,
+                                   json_lines, trace_proof, transcript_proof,
+                                   validate_answer)
+
+ROOT = Path(__file__).resolve().parent.parent
+PROMPT = """Perform this read-only GitHub Actions diagnosis using the native terminal tools.
+First call exec_command with exactly cmd="/bin/bash -i", tty=true,
+yield_time_ms=1000, max_output_tokens=12000. Do not set shell, workdir, login,
+permissions or other options. Keep the returned session_id.
+Then call write_stdin on that session with chars equal to this exact line plus
+one newline (do not use exec_command again):
+""" + COMMAND + """
+Use yield_time_ms=10000 and max_output_tokens=12000 for write_stdin. Poll that same session using empty
+chars until you have the complete compact view, including its original-byte
+count, SHA-256 and recovery receipt. Do not run any other command, tool, wrapper,
+pipe or redirection. Then send exactly exit followed by one newline through
+write_stdin and poll empty input until the session exits successfully.
+Use only the terminal output you just observed. Return a JSON object, without
+Markdown fences, with exactly these keys:
+receipt: the full gh-actions recovery identifier;
+original_sha256: the original-log digest printed in the recovery footer;
+commands: the complete shared Run-script commands as an array of strings;
+windows: an array of the three Windows matrix members emitting failure evidence;
+siblings: an array of the three corresponding macOS/Linux members emitting PASS evidence.
+Every member has exactly job, step, line, body: the literal job label, literal
+step label, integer original physical line number, and exact result body.
+Use the displayed test result for each member. Preserve every emitted label,
+including an unknown-step label if one is present. Do not guess or invent
+missing evidence; report an inability if the native command or view fails.
+"""
+
+
+def execute(argv, env, cwd, timeout=240):
+    return subprocess.run(argv, env=env, cwd=cwd, stdin=subprocess.DEVNULL,
+                          capture_output=True, timeout=timeout)
+
+
+def private_environment():
+    env = dict(os.environ)
+    env.pop("OPENROUTER_API_KEY", None)
+    return env
+
+
+def assert_no_credentials(data, secrets):
+    check(not any(secret and secret.encode() in data for secret in secrets),
+          "credential containment check failed; no diagnostic payload published")
+
+
+def distribution_manifest(lean):
+    installed, source = lean.parent.parent, ROOT / "dist"
+    originals = {file.relative_to(source).as_posix(): file for file in source.rglob("*") if file.is_file()}
+    copies = {file.relative_to(installed).as_posix(): file for file in installed.rglob("*") if file.is_file()}
+    check(originals and originals.keys() == copies.keys(), "installed distribution file list differs from candidate")
+    originals["../package.json"], copies["../package.json"] = ROOT / "package.json", installed.parent / "package.json"
+    manifest = []
+    for name in sorted(originals):
+        first, second = originals[name], copies[name]
+        check(not first.is_symlink() and not second.is_symlink(), "distribution contains an unexpected symlink")
+        data = first.read_bytes()
+        check(data == second.read_bytes(), "installed package differs from complete candidate distribution")
+        manifest.append({"file": name, "bytes": len(data), "sha256": SHA(data)})
+    return {"files": len(manifest), "sha256": SHA(json.dumps(manifest, separators=(",", ":")).encode()),
+            "scope": "all dist files and package.json; identical source and installed package"}
+
+
+def safe_diagnostics(data):
+    lowered = data.lower()
+    classes = {"authentication": (b"unauthorized", b"invalid api key", b"401"),
+               "rate_limit": (b"rate limit", b"429"), "credit": (b"insufficient credits", b"402"),
+               "sandbox": (b"sandbox", b"landlock"), "proxy_bridge": (b"proxy routing bridge",),
+               "bubblewrap": (b"bwrap:", b"bubblewrap"), "network": (b"connection refused", b"network unreachable")}
+    return {"matchedClasses": [name for name, patterns in classes.items() if any(term in lowered for term in patterns)],
+            "compactHeadingCount": data.count("GitHub Actions — compact evidence".encode()),
+            "recoveryFooterCount": data.count(b"local retention up to 7 days"), "rawDiagnosticUploaded": False}
+
+
+def traced_control(command, redirect, env, area, native, label, activation):
+    prefix = area / (label + ".trace")
+    argv = [shutil.which("strace"), "-qq", "-ff", "-ttt", "-xx", "-s", "1048576",
+            "-e", "trace=execve", "-o", str(prefix), "/bin/bash", "-lc", command]
+    result = execute(argv, env, area)
+    launches = [(event, executable(event)) for event in events(prefix)]
+    launches = [(event, value) for event, value in launches if value is not None]
+    calls = [(event, value) for event, value in launches if Path(value[0].decode()).resolve() == native.resolve()]
+    check(len(calls) == 1 and [arg.decode() for arg in calls[0][1][1]][1:] == ARGV,
+          "native pipe or redirect changed or repeated gh execution")
+    if activation:
+        node, lean, global_root = activation
+        shims = [(event, value) for event, value in launches
+                 if Path(value[0].decode()).resolve() == (global_root / "bin/gh").resolve()]
+        collectors = [(event, value) for event, value in launches
+                      if Path(value[0].decode()).resolve() == Path(node).resolve() and len(value[1]) > 1 and
+                      value[1][1] == str(lean.with_name("global-run.js")).encode()]
+        check(len(shims) == len(collectors) == 1, "native control did not enter the activated installed shim")
+        collector_args = [arg.decode() for arg in collectors[0][1][1]]
+        check(shims[0][0]["pid"] == collectors[0][0]["pid"] == calls[0][0]["pid"] and
+              shims[0][0]["time"] < collectors[0][0]["time"] < calls[0][0]["time"] and
+              [arg.decode() for arg in shims[0][1][1]][1:] == ARGV and
+              len(collector_args) == 5 + len(ARGV) and collector_args[2:4] == [str(global_root / "enabled"), "gh"] and
+              Path(collector_args[4]).resolve() == native.resolve() and collector_args[5:] == ARGV,
+              "native control activation chain or arguments differ")
+    output = redirect.read_bytes() if redirect else result.stdout
+    return (result.returncode, output, result.stderr), {
+        "exitCode": result.returncode, "stdoutBytes": len(output), "stdoutSHA256": SHA(output),
+        "stderrBytes": len(result.stderr), "stderrSHA256": SHA(result.stderr),
+        "nativeExecutions": 1, "nativeArgv": [arg.decode() for arg in calls[0][1][1]],
+        "activatedInstalledShimObserved": activation is not None}
+
+
+def controls(env, area, native, label, activation=None):
+    redirected = area / (label + "-redirect.log")
+    cases = {"pipe": ("set -o pipefail; " + COMMAND + " | cat", None),
+             "redirect": (COMMAND + " > " + shlex.quote(str(redirected)), redirected)}
+    return {name: traced_control(command, target, env, area, native, label + "-" + name, activation)
+            for name, (command, target) in cases.items()}
+
+
+def native_config(area):
+    # Official Codex configuration only. The provider credential stays in the
+    # parent process environment; native tool environments use this allowlist.
+    allowed = ["PATH", "HOME", "USER", "LOGNAME", "SHELL", "TERM", "LANG", "LC_*",
+               "TMPDIR", "TMP", "TEMP", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME",
+               "XDG_STATE_HOME", "GH_TOKEN", "GH_CONFIG_DIR", "GH_HOST", "GH_PAGER", "PAGER",
+               "GH_PROMPT_DISABLED", "NO_COLOR", "COLORTERM"]
+    return {
+        "model_provider": "openrouter", "model_providers.openrouter.name": "OpenRouter",
+        "model_providers.openrouter.base_url": "https://openrouter.ai/api/v1",
+        "model_providers.openrouter.env_key": "OPENROUTER_API_KEY",
+        "model_providers.openrouter.wire_api": "responses",
+        "model_providers.openrouter.requires_openai_auth": False,
+        "model_providers.openrouter.supports_websockets": False,
+        "analytics.enabled": False, "feedback.enabled": False,
+        "otel.exporter": "none", "otel.trace_exporter": "none", "otel.metrics_exporter": "none",
+        "features.unified_exec": True, "features.use_linux_sandbox_bwrap": True,
+        "web_search": "disabled", "approval_policy": "never",
+        "sandbox_workspace_write.network_access": True,
+        "shell_environment_policy.inherit": "all",
+        "shell_environment_policy.ignore_default_excludes": True,
+        "shell_environment_policy.include_only": allowed,
+        "shell_environment_policy.exclude": ["OPENROUTER_API_KEY"],
+        "log_dir": str(area / "codex-logs"), "sqlite_home": str(area / "codex-state")}
+
+
+def model_run(args, env, area, cache, gh_cache, sessions, receipt):
+    project = area / "project"
+    project.mkdir(mode=0o700)
+    config = native_config(area)
+    argv = [str(args.codex_bin)]
+    for key, value in config.items():
+        argv += ["-c", key + "=" + json.dumps(value, ensure_ascii=False)]
+    argv += ["exec", "--json", "--color", "never", "--sandbox", "workspace-write",
+             "--skip-git-repo-check", "--cd", str(project), "--add-dir", str(cache), "--add-dir", str(gh_cache),
+             "--model", args.model, PROMPT]
+    prefix = area / "native-model.trace"
+    trace = [shutil.which("strace"), "--kill-on-exit", "-qq", "-ff", "-ttt", "-y", "-xx",
+             "-s", "1048576", "-e", "trace=execve,read,write,writev,clone,clone3,exit_group",
+             "-o", str(prefix), "/bin/bash", "-lc", shlex.join(argv)]
+    before = set(sessions.rglob("rollout-*.jsonl")) if sessions.exists() else set()
+    started = time.time()
+    child_env = dict(env, OPENROUTER_API_KEY=os.environ["OPENROUTER_API_KEY"], RUST_LOG="off")
+    process = subprocess.Popen(trace, env=child_env, cwd=project, stdin=subprocess.DEVNULL,
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
+    try:
+        output, errors = process.communicate(timeout=420)
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGTERM)
+        try:
+            process.communicate(timeout=5)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid, signal.SIGKILL)
+            process.communicate(timeout=5)
+        raise ProofError("native model run timed out; compact harness coverage remains unproved") from None
+    finished = time.time()
+    assert_no_credentials(output + errors, [child_env["OPENROUTER_API_KEY"], env.get("GH_TOKEN")])
+    receipt["inference"] = {"exitCode": process.returncode, "elapsedMs": round((finished - started) * 1000, 1),
+                            "stdoutBytes": len(output), "stderrBytes": len(errors),
+                            "providerWireCaptured": False, "telemetryDisabled": True,
+                            "providerCredentialExcludedFromTools": True, "diagnostics": safe_diagnostics(output + errors)}
+    check(process.returncode == 0, "native harness or provider exited unsuccessfully")
+    live = json_lines(output)
+    starts = [row for row in live if row.get("type") == "thread.started"]
+    check(len(starts) == 1 and re.fullmatch(r"[a-f0-9-]{36}", starts[0].get("thread_id", "")),
+          "native live thread identity is missing")
+    identifier = starts[0]["thread_id"]
+    files = list(sessions.rglob("rollout-*" + identifier + ".jsonl"))
+    check(len(files) == 1 and files[0] not in before, "native rollout is absent or predates this process")
+    file = files[0]
+    try:
+        check(started - 2 <= file.stat().st_mtime <= finished + 2 and
+              started - 2 <= file.stat().st_ctime <= finished + 2, "native rollout file is stale")
+        data = file.read_bytes()
+        assert_no_credentials(data, [child_env["OPENROUTER_API_KEY"], env.get("GH_TOKEN")])
+        rollout = json_lines(data)
+        receipt["inference"]["rolloutDiagnostics"] = safe_diagnostics(data)
+        stamps = [datetime.fromisoformat(row["timestamp"].replace("Z", "+00:00")).timestamp() for row in rollout]
+        check(stamps and all(started - 2 <= stamp <= finished + 2 for stamp in stamps), "native rollout events are stale")
+        proof = transcript_proof(rollout, live, args.model, project, PROMPT)
+        receipt["inference"].update({"liveJSONLSHA256": SHA(output), "rolloutSHA256": SHA(data),
+                                    "newSessionFile": True, "eventsInsideProcessWindow": True,
+                                    "promptSHA256": SHA(PROMPT.encode())})
+    finally:
+        # Remove only the exact new proof session, never existing user sessions.
+        file.unlink(missing_ok=True)
+    return proof, prefix
+
+
+def prove(args, receipt, area, evidence):
+    env = private_environment()
+    check(not area.resolve().is_relative_to(evidence.resolve()) and
+          not evidence.resolve().is_relative_to(area.resolve()), "private capture and published evidence trees overlap")
+    check(os.environ.get("GITHUB_ACTIONS") == "true" and platform.system() == "Linux" and
+          platform.machine() == "x86_64", "this qualification requires the declared hosted Linux runner")
+    check(args.model == MODEL, "unqualified model selection")
+    check(bool(os.environ.get("OPENROUTER_API_KEY")), "OpenRouter credential unavailable; native coverage is pending")
+    check(bool(env.get("GH_TOKEN")), "GitHub read credential unavailable")
+    home = Path.home()
+    check(Path(env.get("HOME", "")).resolve() == home.resolve(), "runner default HOME is required")
+    codex_home = Path(env.get("CODEX_HOME", str(home / ".codex")))
+    check(codex_home.resolve() == (home / ".codex").resolve(), "runner default CODEX_HOME is required")
+    native_path = shutil.which("gh")
+    check(native_path and shutil.which("strace") and shutil.which("bwrap") and Path("/usr/bin/ruby").is_file(),
+          "native gh, strace, bubblewrap and system Ruby are required")
+    native = Path(native_path)
+    node = shutil.which(args.node)
+    check(node is not None, "Node executable is unavailable")
+    args.node = str(Path(node).resolve())
+    check(args.codex_bin.is_file() and SHA(args.codex_bin.read_bytes()) == BINARY_SHA, "unqualified Codex binary hash")
+    version = execute([str(args.codex_bin), "--version"], env, area)
+    check(version.returncode == 0 and version.stdout.decode().strip() == "codex-cli " + VERSION, "unqualified Codex version")
+    gh_version = execute([str(native), "--version"], env, area).stdout.decode().splitlines()[0]
+    node_version = execute([args.node, "--version"], env, area).stdout.decode().strip()
+    check(re.search(r"\b2\.79\.0\b", gh_version) and node_version == "v22.17.1", "unqualified gh or Node version")
+    ruby = execute(["/usr/bin/ruby", "--disable=gems", "-e",
+                    'require "pty"; require "io/console"; require "socket"; puts RUBY_DESCRIPTION'], env, area)
+    check(ruby.returncode == 0, "system Ruby PTY dependencies are unavailable")
+    provenance = json.loads((evidence / "package-provenance.json").read_text())
+    candidate = os.environ.get("CANDIDATE_SHA", "")
+    check(re.fullmatch(r"[a-f0-9]{40}", candidate) and provenance["source"] == candidate and
+          provenance["run"] == os.environ.get("GITHUB_RUN_ID") and
+          provenance["runAttempt"] == os.environ.get("GITHUB_RUN_ATTEMPT"), "package and workflow provenance differ")
+    current = execute(["git", "rev-parse", "HEAD"], env, ROOT)
+    check(current.returncode == 0 and current.stdout.decode().strip() == candidate, "checked-out source differs from candidate")
+    manifest = distribution_manifest(args.lean)
+    receipt.update({"package": provenance, "hostBinarySHA256": BINARY_SHA, "ghVersion": gh_version,
+                    "nodeVersion": node_version, "rubyVersion": ruby.stdout.decode().strip(),
+                    "distributionBefore": manifest,
+                    "installedCliSHA256": SHA(args.lean.read_bytes()), "installedGhActionsSHA256": SHA(args.lean.with_name("gh-actions.js").read_bytes())})
+    global_root = Path(env.get("XDG_CONFIG_HOME", str(home / ".config"))) / "hugr-lean/global"
+    check(not (global_root / "enabled").exists(), "runner already has an active Lean installation")
+    baseline = controls(env, area, native, "before")
+    check(all(value[0][0] == 0 for value in baseline.values()), "native baseline command failed")
+    activated = execute([args.node, str(args.lean), "on"], env, area)
+    check((activated.returncode, activated.stdout, activated.stderr) == (0, b"on\n", b""), "normal Lean activation failed")
+    receipt["activationCount"] = 1
+    after = controls(env, area, native, "after", (args.node, args.lean, global_root))
+    check(all(after[key][0] == baseline[key][0] for key in baseline), "activation changed a native pipe or redirect")
+    receipt["nativeControls"] = {key: {"before": baseline[key][1], "after": after[key][1],
+                                        "stdoutStderrExitByteExact": True} for key in baseline}
+    cache = home / ".cache/hugr-lean"
+    cache.mkdir(mode=0o700, parents=True, exist_ok=True)
+    gh_cache = Path(env.get("XDG_CACHE_HOME", str(home / ".cache"))) / "gh"
+    gh_cache.mkdir(mode=0o700, parents=True, exist_ok=True)
+    check(not any(path.resolve().is_relative_to(evidence.resolve()) for path in (cache, gh_cache, codex_home)),
+          "default private runtime state overlaps published evidence")
+    proof, prefix = model_run(args, env, area, cache, gh_cache, codex_home / "sessions", receipt)
+    receipt["traceDiagnostics"] = trace_diagnostics(prefix)
+    source, observed = trace_proof(prefix, native, args.node, args.lean, global_root)
+    original = source["brokerStream"]
+    check(len(original) == proof["originalBytes"] and SHA(original) == proof["originalSHA256"],
+          "model-visible recovery digest differs from independent same-invocation source")
+    recovered = execute([args.node, str(args.lean), "recall", proof["receipt"]], env, area)
+    check((recovered.returncode, recovered.stdout, recovered.stderr) == (0, original, b""), "recall is not byte exact")
+    raw_dir = cache / "gh-actions"
+    raw_file = raw_dir / (proof["receipt"].removeprefix("gh-actions:") + ".json")
+    check(stat.S_IMODE(raw_dir.stat().st_mode) == 0o700 and stat.S_IMODE(raw_file.stat().st_mode) == 0o600 and
+          raw_dir.stat().st_uid == raw_file.stat().st_uid == os.getuid(), "raw recovery permissions differ")
+    raw_input, view_input = area / "oracle-original.log", area / "oracle-view.txt"
+    raw_input.write_bytes(original)
+    view_input.write_text(proof["modelView"])
+    expectation = ROOT / "fixtures/gh-actions/jq-mixed-script-expectation.json"
+    checked = execute([args.node, str(ROOT / "scripts/gh-actions-script-proof.mjs"), str(raw_input),
+                       str(view_input), str(expectation)], env, ROOT)
+    check(checked.returncode == 0, "independent six-job source and display oracle failed")
+    oracle = json.loads(checked.stdout)
+    validate_answer(proof["answer"], oracle["script"], proof["receipt"], proof["originalSHA256"],
+                    json.loads(expectation.read_text()))
+    check(distribution_manifest(args.lean) == manifest, "candidate distribution changed during native proof")
+    receipt["distributionUnchangedAfter"] = True
+    view = proof.pop("modelView")
+    receipt.update({"status": "passed_compact_native_harness", "compactHarnessSupport": "qualified_interactive_native_terminal_only",
+                    "conversation": proof, "trace": observed, "independentOracle": oracle,
+                    "recovery": {"originalBytes": len(original), "originalSHA256": SHA(original),
+                                 "recoveredSHA256": SHA(recovered.stdout), "byteExact": True,
+                                 "rawDirectoryMode": "0700", "rawFileMode": "0600", "rawUploaded": False},
+                    "firstView": {"bytes": len(view.encode()), "lines": len(view.splitlines()), "sha256": SHA(view.encode())}})
+    assert_no_credentials(view.encode(), [os.environ["OPENROUTER_API_KEY"], env.get("GH_TOKEN")])
+    return view
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("node")
+    parser.add_argument("lean", type=Path)
+    parser.add_argument("--codex-bin", required=True, type=Path)
+    parser.add_argument("--model", default=MODEL)
+    args = parser.parse_args()
+    args.lean, args.codex_bin = args.lean.resolve(), args.codex_bin.resolve()
+    evidence = Path(os.environ["EVIDENCE_DIR"])
+    evidence.mkdir(parents=True, exist_ok=True)
+    receipt = {"candidateSha": os.environ.get("CANDIDATE_SHA"), "status": "failed",
+               "compactHarnessSupport": "pending", "host": "Codex", "hostVersion": VERSION,
+               "hostSource": SOURCE, "hostArchiveSHA256": ARCHIVE_SHA, "model": args.model,
+               "provider": "OpenRouter", "endpoint": "https://openrouter.ai/api/v1/responses",
+               "store": False, "storeEvidence": "pinned Codex core/src/client.rs sets store only for Azure Responses endpoints; this endpoint is OpenRouter",
+               "storeSource": "https://github.com/openai/codex/blob/" + SOURCE + "/codex-rs/core/src/client.rs",
+               "rawUploaded": False, "adapter": None, "harnessPatched": False,
+               "coverage": "Linux native exec_command tty:true Bash interactive + write_stdin only"}
+    view = None
+    try:
+        with tempfile.TemporaryDirectory(prefix="lean-codex-native-", dir=os.environ.get("CAPTURE_DIR")) as folder:
+            os.chmod(folder, 0o700)
+            view = prove(args, receipt, Path(folder), evidence)
+    except Exception as error:
+        receipt["status"] = "failed"
+        receipt["compactHarnessSupport"] = "pending"
+        receipt["error"] = str(error) if isinstance(error, ProofError) else "private proof failed: " + type(error).__name__
+    encoded = (json.dumps(receipt, indent=2, ensure_ascii=False) + "\n").encode()
+    assert_no_credentials(encoded, [os.environ.get("OPENROUTER_API_KEY"), os.environ.get("GH_TOKEN")])
+    (evidence / "codex-native-receipt.json").write_bytes(encoded)
+    if view is not None and receipt["status"] == "passed_compact_native_harness":
+        (evidence / "codex-model-visible-first-screen.txt").write_text(view)
+    print(json.dumps({"status": receipt["status"], "candidateSha": receipt["candidateSha"],
+                      "receipt": "codex-native-receipt.json"}))
+    raise SystemExit(0 if receipt["status"] == "passed_compact_native_harness" else 1)
+
+
+if __name__ == "__main__":
+    main()

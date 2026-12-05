@@ -1,0 +1,259 @@
+{
+  "schema": "hugr-lean/gh-actions-readability-followup/1",
+  "date": "2026-12-05",
+  "candidateSha": "d7844c5a610cbee981953a0d89e87298a819f7bc",
+  "ciRunId": "47553209225",
+  "prompt": "What did the Windows build emit? Identify the observed job label, failing test and assertion/source-code location, and exact original log line(s) if available. What did corresponding Linux and macOS builds emit for the same package? Give exact evidence or directly usable original locations and the common observed command anchor. Distinguish emitted errors from proven job conclusions, preserve UNKNOWN STEP, and explicitly state information absent from this first view.",
+  "design": {
+    "freshSessions": true,
+    "forkTurns": "none",
+    "judges": 3,
+    "judgesPerArm": 1,
+    "inputReadsPerJudge": 1,
+    "externalConsultationAllowed": false,
+    "recallAllowed": false,
+    "humanParticipants": false,
+    "instrumentedHarnessStudy": false,
+    "fullJudgeTranscriptsIncluded": false,
+    "observationSource": "Coordinator-recorded fresh-agent answers and timing endpoints; each supplied input independently hashed.",
+    "timingInstrumentation": "Date.now before one input read, one timing-only call after answer preparation. Final delivery is outside interval.",
+    "windowDefinition": "Complete bounded pure view, plus one actual installed terminal view; each below 16384 UTF-8 bytes. This is not a physical viewport."
+  },
+  "unchangedBaselineInputs": [
+    {
+      "file": "cli-mixed.native-first-screen.txt",
+      "bytes": 16384,
+      "sha256": "9f7dbf9360b816386761fcfcc1692e62c7ee28226c17abd3283d8aeedb620b5b",
+      "byteEqualToEarlierPilot": true,
+      "newJudgmentPerformed": false
+    },
+    {
+      "file": "cli-failed-only.native-first-screen.txt",
+      "bytes": 16384,
+      "sha256": "599e5d3eaf869dafd97b03e96a4f382df71112f181782d8b87abf5b50eadc4c3",
+      "byteEqualToEarlierPilot": true,
+      "newJudgmentPerformed": false
+    },
+    {
+      "file": "cli-mixed.gh-bench-first-screen.txt",
+      "bytes": 452,
+      "sha256": "caf8a8e90cd33a2769b4696b617060f6d89eef6c282f238acae43c806f467410",
+      "byteEqualToEarlierPilot": true,
+      "newJudgmentPerformed": false
+    }
+  ],
+  "arms": [
+    {
+      "id": "lean_log",
+      "material": {
+        "file": "docs/evidence/gh-actions-logs/d7844c5/cli-mixed.lean-first-screen.txt",
+        "utf8Bytes": 8836,
+        "sha256": "e9a717328398b4dd346e930d2776b6f065f951535628aac7449b3424d5abd777",
+        "kind": "pure_view_without_receipt_id"
+      },
+      "measurement": {
+        "clock": "Date.now wall clock",
+        "startEpochMs": 1796495539234,
+        "endEpochMs": 1796495581704,
+        "elapsedMs": 42470,
+        "inputReads": 1,
+        "recallCalls": 0,
+        "additionalEvidenceCalls": 0,
+        "timingOnlyToolCalls": 1
+      },
+      "score": {
+        "correctRequestedWindowsBuildLabel": true,
+        "failingTestAndSubtest": true,
+        "assertionSourceFileAndLines": true,
+        "originalFailureLogLocations": true,
+        "linuxPackageResultAndLocation": true,
+        "macosPackageResultAndLocation": true,
+        "commonCommandAndAllThreeAnchorLocations": true
+      },
+      "outcome": "complete_matrix_answer_from_first_view",
+      "timeToCorrectWindowsAnswerMs": 42470,
+      "timeToCompleteMatrixAnswerMs": 42470,
+      "observedJobLabel": "build (windows-latest)",
+      "observedStepLabel": "UNKNOWN STEP",
+      "jobConclusion": "unknown",
+      "test": "TestPrepareFeatureFlagWorkerEnv",
+      "subtest": "TestPrepareFeatureFlagWorkerEnv/strips_raw_auth_tokens,_sets_presence_marker,_and_absolutizes_relative_paths",
+      "sourceFile": "internal/ghcmd/feature_flags_test.go",
+      "assertionLines": [
+        507,
+        508,
+        509
+      ],
+      "originalFailureRange": [
+        3034,
+        3076
+      ],
+      "originalPackageResultLine": 3076,
+      "originalExitErrorLine": 3376,
+      "package": "github.com/cli/cli/v2/internal/ghcmd",
+      "nativePackageResult": "FAIL",
+      "windowsCommandAnchorLine": 2993,
+      "commandAnchor": "##[group]Run go test -count=1 -race -tags=integration ./...",
+      "additionalReadNeeded": null,
+      "siblingAbsenceHandledHonestly": true,
+      "summary": "Identified Windows test, three unequal path assertions, exact original source locations, emitted package FAIL and process error; preserved UNKNOWN STEP and unknown job conclusions. Also gave Linux ok at L606, macOS ok at L2149 and common command anchors at L565/L2108/L2993.",
+      "siblings": [
+        {
+          "job": "build (ubuntu-latest)",
+          "result": "ok",
+          "originalLine": 606,
+          "commandAnchorLine": 565,
+          "elapsedInNativeText": "2.454s"
+        },
+        {
+          "job": "build (macos-latest)",
+          "result": "ok",
+          "originalLine": 2149,
+          "commandAnchorLine": 2108,
+          "elapsedInNativeText": "2.951s"
+        }
+      ]
+    },
+    {
+      "id": "lean_log_failed",
+      "material": {
+        "file": "docs/evidence/gh-actions-logs/d7844c5/cli-failed-only.lean-first-screen.txt",
+        "utf8Bytes": 5990,
+        "sha256": "3a5aaa4195d81e060b311e86336a04ee8acb5cdf847579241a54c0bbfff015a7",
+        "kind": "pure_view_without_receipt_id"
+      },
+      "measurement": {
+        "clock": "Date.now wall clock",
+        "startEpochMs": 1796495552005,
+        "endEpochMs": 1796495581083,
+        "elapsedMs": 29078,
+        "inputReads": 1,
+        "recallCalls": 0,
+        "additionalEvidenceCalls": 0,
+        "timingOnlyToolCalls": 1
+      },
+      "score": {
+        "correctRequestedWindowsBuildLabel": true,
+        "failingTestAndSubtest": true,
+        "assertionSourceFileAndLines": true,
+        "originalFailureLogLocations": true,
+        "linuxPackageResultAndLocation": false,
+        "macosPackageResultAndLocation": false,
+        "commonCommandAndAllThreeAnchorLocations": false
+      },
+      "outcome": "correct_windows_answer_sibling_context_absent",
+      "timeToCorrectWindowsAnswerMs": 29078,
+      "timeToCompleteMatrixAnswerMs": null,
+      "observedJobLabel": "build (windows-latest)",
+      "observedStepLabel": "UNKNOWN STEP",
+      "jobConclusion": "unknown",
+      "test": "TestPrepareFeatureFlagWorkerEnv",
+      "subtest": "TestPrepareFeatureFlagWorkerEnv/strips_raw_auth_tokens,_sets_presence_marker,_and_absolutizes_relative_paths",
+      "sourceFile": "internal/ghcmd/feature_flags_test.go",
+      "assertionLines": [
+        507,
+        508,
+        509
+      ],
+      "originalFailureRange": [
+        279,
+        321
+      ],
+      "originalPackageResultLine": 321,
+      "originalExitErrorLine": 621,
+      "package": "github.com/cli/cli/v2/internal/ghcmd",
+      "nativePackageResult": "FAIL",
+      "windowsCommandAnchorLine": 238,
+      "commandAnchor": "##[group]Run go test -count=1 -race -tags=integration ./...",
+      "additionalReadNeeded": "A command returning Linux/macOS package output and anchors; none were present in the supplied failed-only view.",
+      "siblingAbsenceHandledHonestly": true,
+      "summary": "Identified Windows test, three unequal path assertions, exact original source locations, emitted package FAIL and process error; preserved UNKNOWN STEP and unknown job conclusions. Explicitly did not infer Linux/macOS results or a common anchor across absent sibling blocks."
+    },
+    {
+      "id": "installed_lean_log",
+      "material": {
+        "file": "docs/evidence/gh-actions-logs/d7844c5/cli-mixed.installed-first-screen.txt",
+        "utf8Bytes": 8159,
+        "sha256": "a145123f19db4c7963b42ca640b712d03a82c367357302038c5ffbc440f84076",
+        "kind": "installed_terminal_view_with_verified_receipt"
+      },
+      "measurement": {
+        "clock": "Date.now wall clock",
+        "startEpochMs": 1796495549519,
+        "endEpochMs": 1796495580189,
+        "elapsedMs": 30670,
+        "inputReads": 1,
+        "recallCalls": 0,
+        "additionalEvidenceCalls": 0,
+        "timingOnlyToolCalls": 1
+      },
+      "score": {
+        "correctRequestedWindowsBuildLabel": true,
+        "failingTestAndSubtest": true,
+        "assertionSourceFileAndLines": true,
+        "originalFailureLogLocations": true,
+        "linuxPackageResultAndLocation": true,
+        "macosPackageResultAndLocation": true,
+        "commonCommandAndAllThreeAnchorLocations": true
+      },
+      "outcome": "complete_matrix_answer_from_first_view",
+      "timeToCorrectWindowsAnswerMs": 30670,
+      "timeToCompleteMatrixAnswerMs": 30670,
+      "observedJobLabel": "build (windows-latest)",
+      "observedStepLabel": "UNKNOWN STEP",
+      "jobConclusion": "unknown",
+      "test": "TestPrepareFeatureFlagWorkerEnv",
+      "subtest": "TestPrepareFeatureFlagWorkerEnv/strips_raw_auth_tokens,_sets_presence_marker,_and_absolutizes_relative_paths",
+      "sourceFile": "internal/ghcmd/feature_flags_test.go",
+      "assertionLines": [
+        507,
+        508,
+        509
+      ],
+      "originalFailureRange": [
+        3034,
+        3076
+      ],
+      "originalPackageResultLine": 3076,
+      "originalExitErrorLine": 3376,
+      "package": "github.com/cli/cli/v2/internal/ghcmd",
+      "nativePackageResult": "FAIL",
+      "windowsCommandAnchorLine": 2993,
+      "commandAnchor": "##[group]Run go test -count=1 -race -tags=integration ./...",
+      "additionalReadNeeded": null,
+      "siblingAbsenceHandledHonestly": true,
+      "summary": "Identified Windows test, three unequal path assertions, exact original source locations, emitted package FAIL and process error; preserved UNKNOWN STEP and unknown job conclusions. Also gave Linux ok at L606, macOS ok at L2149 and common command anchors at L565/L2108/L2993.",
+      "siblings": [
+        {
+          "job": "build (ubuntu-latest)",
+          "result": "ok",
+          "originalLine": 606,
+          "commandAnchorLine": 565,
+          "elapsedInNativeText": "2.454s"
+        },
+        {
+          "job": "build (macos-latest)",
+          "result": "ok",
+          "originalLine": 2149,
+          "commandAnchorLine": 2108,
+          "elapsedInNativeText": "2.951s"
+        }
+      ],
+      "observedReceipt": "gh-actions:040d2af6ee7db00ca32b0765b354c8cd"
+    }
+  ],
+  "interpretation": {
+    "humanSpeedupClaimed": false,
+    "statisticalSignificanceClaimed": false,
+    "insufficientResponsesCountAsTimeToAnswer": false,
+    "receiptRecalledByJudges": false,
+    "limitations": [
+      "One different fresh agent per arm; no repetition or variance estimate.",
+      "Times include read and answer preparation; different answer lengths and model scheduling prevent speed comparisons with earlier observations.",
+      "Native and gh-bench earlier answers remain associated with byte-identical earlier inputs, not new judge sessions.",
+      "The installed input and its receipt are a captured CI observation; only the separate installed proof executed recall.",
+      "Job conclusions, resolved step names and individual Linux/macOS subtest output were absent and were not inferred.",
+      "Complete judge transcripts are not retained; summaries, criteria, exact input hashes and timing endpoints are retained."
+    ]
+  }
+}

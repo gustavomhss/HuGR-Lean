@@ -83,6 +83,13 @@ npm, pnpm, and Yarn, including qualified React + TypeScript builds and tests. Se
 
 ## Standalone use
 
+The unreleased [GitHub Actions matrix-log candidate](docs/GH-ACTIONS-LOGS-ACCEPTANCE.md)
+adds a bounded view of supported `gh run view --log` and `--log-failed` terminal
+captures after one activation. It puts original failure evidence and corresponding
+job locations first, and prints a verified local receipt for the complete original.
+Its acceptance report records the qualified commands, recovery checks, platform
+coverage, first-view measurements and remaining harness limits.
+
 For captured output, supply the actual command, exit status, and completeness:
 
 ```sh

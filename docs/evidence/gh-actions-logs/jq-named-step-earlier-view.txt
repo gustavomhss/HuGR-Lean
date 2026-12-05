@@ -1,0 +1,71 @@
+GitHub Actions — compact evidence
+34009 original lines; 24 observed job blocks. Job IDs and conclusions: unknown.
+L numbers refer to the original returned by the recovery receipt. Controls are escaped for safe display.
+
+No recognized failure marker in this capture; this does not establish job success.
+Observed command or first source row — #1 macos (arm64) | Set up job | L1
+  L1 ﻿2026-12-05T15:52:34.0672030Z Current runner version: '2.338.2'
+Last source row — #1 macos (arm64) | Complete job | L1091
+  L1091 ﻿2026-12-05T15:54:07.4110660Z Cleaning up orphan processes
+Observed command or first source row — #2 windows (i386) | Build | L1971
+  L1971 2026-12-05T15:54:42.6086828Z make  all-recursive
+Last source row — #2 windows (i386) | Complete job | L2482
+  L2482 ﻿2026-12-05T15:56:09.0163547Z Cleaning up orphan processes
+Observed command or first source row — #3 linux (mips64el) | Build | L3285
+  L3285 2026-12-05T15:53:17.3521610Z make  all-recursive
+Last source row — #3 linux (mips64el) | Complete job | L3611
+  L3611 ﻿2026-12-05T15:53:36.0463876Z Cleaning up orphan processes
+Observed command or first source row — #4 dist | Create dist | L4124
+  L4124 2026-12-05T15:53:04.1815481Z make  dist-gzip am__post_remove_distdir='@:'
+Last source row — #4 dist | Complete job | L5744
+  L5744 ﻿2026-12-05T15:54:20.4606497Z Cleaning up orphan processes
+Observed command or first source row — #5 windows (amd64) | Build | L6644
+  L6644 2026-12-05T15:54:25.1255086Z make  all-recursive
+Last source row — #5 windows (amd64) | Complete job | L7164
+  L7164 ﻿2026-12-05T15:55:38.0575685Z Cleaning up orphan processes
+Observed command or first source row — #6 macos (amd64) | Set up job | L7165
+  L7165 ﻿2026-12-05T15:52:33.3939890Z Current runner version: '2.338.2'
+Last source row — #6 macos (amd64) | Complete job | L8268
+  L8268 ﻿2026-12-05T15:54:23.4008940Z Cleaning up orphan processes
+
+Observed blocks (labels may repeat; each occurrence stays separate)
+#1 macos (arm64) — L1–L1091; 0 emitted failure marker(s); conclusion unknown
+#2 windows (i386) — L1092–L2482; 0 emitted failure marker(s); conclusion unknown
+#3 linux (mips64el) — L2483–L3611; 0 emitted failure marker(s); conclusion unknown
+#4 dist — L3612–L5744; 0 emitted failure marker(s); conclusion unknown
+#5 windows (amd64) — L5745–L7164; 0 emitted failure marker(s); conclusion unknown
+#6 macos (amd64) — L7165–L8268; 0 emitted failure marker(s); conclusion unknown
+#7 windows (arm64) — L8269–L9797; 0 emitted failure marker(s); conclusion unknown
+#8 linux (armel) — L9798–L10854; 0 emitted failure marker(s); conclusion unknown
+#9 linux (arm64) — L10855–L11956; 0 emitted failure marker(s); conclusion unknown
+#10 linux (mips64r6el) — L11957–L13088; 0 emitted failure marker(s); conclusion unknown
+#11 linux (mips) — L13089–L14215; 0 emitted failure marker(s); conclusion unknown
+#12 linux (s390x) — L14216–L15311; 0 emitted failure marker(s); conclusion unknown
+#13 linux (powerpc) — L15312–L16397; 0 emitted failure marker(s); conclusion unknown
+#14 linux (amd64) — L16398–L17557; 0 emitted failure marker(s); conclusion unknown
+#15 linux (mipsr6) — L17558–L18686; 0 emitted failure marker(s); conclusion unknown
+#16 linux (mipsr6el) — L18687–L19815; 0 emitted failure marker(s); conclusion unknown
+#17 linux (armhf) — L19816–L20899; 0 emitted failure marker(s); conclusion unknown
+#18 linux (riscv64) — L20900–L21996; 0 emitted failure marker(s); conclusion unknown
+#19 linux (i386) — L21997–L23083; 0 emitted failure marker(s); conclusion unknown
+#20 linux (mips64) — L23084–L24212; 0 emitted failure marker(s); conclusion unknown
+#21 linux (mipsel) — L24213–L25339; 0 emitted failure marker(s); conclusion unknown
+#22 linux (mips64r6) — L25340–L26468; 0 emitted failure marker(s); conclusion unknown
+#23 linux (ppc64el) — L26469–L27572; 0 emitted failure marker(s); conclusion unknown
+#24 docker — L27573–L34009; 0 emitted failure marker(s); conclusion unknown
+
+Shared payloads (exact text; source occurrences below)
+Build: make  all-recursive
+  #2 L1971, #3 L3285, #5 L6644, #7 L9192, #8 L10528, #9 L11630, #10 L12762, #11 L13886, #12 L14985, #13 L16065, #14 L17021, #15 L18360, #16 L19489, #17 L20570, #18 L21670; 5 additional occurrences retained in original
+Build: make  all-am
+  #2 L1977, #3 L3291, #5 L6650, #7 L9198, #8 L10534, #9 L11636, #10 L12768, #11 L13892, #12 L14991, #13 L16071, #14 L17027, #15 L18366, #16 L19495, #17 L20576, #18 L21676; 5 additional occurrences retained in original
+Test: make  check-TESTS
+  #2 L2252, #2 L2344, #2 L2384, #5 L6934, #5 L7026, #5 L7066, #7 L9555, #7 L9659, #7 L9699, #14 L17330, #14 L17415, #14 L17455
+Test: make  check-recursive
+  #2 L2185, #5 L6867, #7 L9483, #14 L17290
+Test: make  tests/man.test
+  #2 L2380, #5 L7062, #7 L9695, #14 L17451
+Test: make  test_utf8.exe test_syntax.exe test_options.exe testc.exe testcu.exe test_regset.exe test_back.exe
+  #2 L2194, #5 L6876, #7 L9492
+
+All omitted text, original ordering and line endings remain in the verified recovery entry.

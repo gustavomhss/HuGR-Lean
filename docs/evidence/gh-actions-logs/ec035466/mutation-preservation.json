@@ -1,0 +1,44 @@
+{
+  "candidateSha": "ec035466e5047a3d54887b37f78d001b7b186159",
+  "restored": true,
+  "checks": [
+    {
+      "file": "src/profiles/gh-actions-parser.ts",
+      "originalSha256": "6713c4d02d235db55e4f37a08f88719011fe1ccaab71926b322b846a27ae88e3",
+      "restoredSha256": "6713c4d02d235db55e4f37a08f88719011fe1ccaab71926b322b846a27ae88e3",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 1 - first view identifies exact original failure and corresponding job evidence",
+        "not ok 4 - parser retains UTF16 spans, BOM, Unicode, tabs, endings and repeated occurrences",
+        "not ok 7 - control bytes are never emitted as live terminal commands in reordered excerpts",
+        "not ok 9 - large capture has bounded view and every shown source location exists",
+        "not ok 13 - native timestamp-less payloads stay inside a verified job and step boundary"
+      ]
+    },
+    {
+      "file": "src/cli/gh-actions.ts",
+      "originalSha256": "2efc5c8348ffdbdc0b48761dc7b9af86547605430581eff2d141327809efc61c",
+      "restoredSha256": "2efc5c8348ffdbdc0b48761dc7b9af86547605430581eff2d141327809efc61c",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 4 - storage failure, capacity and missing or different recovery keep original output"
+      ]
+    },
+    {
+      "file": "src/cli/gh-actions-recovery.ts",
+      "originalSha256": "07f49c790fccfec5813d05b2afd000966536c367555e830126eb947036fa7887",
+      "restoredSha256": "07f49c790fccfec5813d05b2afd000966536c367555e830126eb947036fa7887",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 1 - published gh receipt survives default-namespace eviction and recalls the exact bytes",
+        "not ok 3 - expired namespaced receipts are unavailable without emitting original bytes"
+      ]
+    }
+  ]
+}

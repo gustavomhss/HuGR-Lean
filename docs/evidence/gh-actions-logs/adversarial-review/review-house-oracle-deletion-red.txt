@@ -1,0 +1,24 @@
+{"baseline":{"renderedRows":40,"renderedExcerpts":2},"heading":"Emitted failure — #1 windows | Build | L1–L39","removedRows":39,"mutantAccepted":true,"accepted":{"renderedRows":1,"renderedExcerpts":1}}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: oracle accepted an entire missing failure body while retaining its promised range
++ actual - expected
+
++ {
++   renderedExcerpts: 1,
++   renderedRows: 1
++ }
+- undefined
+
+    at <anonymous> (/workspace/scratch/ef2650b68df4/lean-actions-review-house/review-house-oracle-deletion.mjs:25:8) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: { renderedRows: 1, renderedExcerpts: 1 },
+  expected: undefined,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

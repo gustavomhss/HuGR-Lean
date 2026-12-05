@@ -1,0 +1,78 @@
+{
+  "schema": "review-house-gh-actions/1",
+  "baseCandidate": "3afec0ada0e6bd585c1c9a40526a8fc620f9f1ce",
+  "testCommit": "4ec31e3f5e2d00d9097e88309f728a5389e6b810",
+  "fixedCandidate": "45b5c227144bb9d3b97ac404cbd4d7df9b28ccf0",
+  "runtime": "v24.22.3",
+  "nativeRubyProofExecutedLocally": false,
+  "finding": "P2: synchronous repeated row/scope scans delay wrapper beyond independent broker reply deadline",
+  "sourceHashes": {
+    "oldView": "6d67ed0791446b3a45d4cab1f6f65f137445d00676154d9982b1e0e4b183ccea",
+    "fixedView": "62a26d55787e41256d417d2b5ef879de729e45f9fdef5e4a3624fb8744a11932",
+    "fixedFailureHelper": "b7fbabacecffeb1053a566af4b947784822a7ce61b661ac5a952255322801faf",
+    "regressionTest": "3bc51705196361ef8bb20d0e90650e4a39b793ce6f879514c5c3d7072a7ef3c4"
+  },
+  "deterministicRegression": {
+    "scenarios": [
+      "step-runs: 20000+20000 rows, 3020001 bytes",
+      "anchor-counts: 60001 rows, 4280072 bytes"
+    ],
+    "workLimit": "64 visits per original source row; row/scope iterator and filter visits; not a universal timing proof",
+    "red": {
+      "pass": 0,
+      "fail": 2,
+      "visitsBeforeFailure": [
+        2560001,
+        3840065
+      ]
+    },
+    "green": {
+      "pass": 2,
+      "fail": 0
+    },
+    "watchdogSeconds": 30
+  },
+  "largeProbe": {
+    "producerLabels": 2,
+    "largeBlockRows": 80000,
+    "siblingBlocks": 80000,
+    "inputBytes": 12800001,
+    "red": {
+      "externalTimeoutSeconds": 12,
+      "exitCode": 124,
+      "completed": false
+    },
+    "green": {
+      "externalTimeoutSeconds": 12,
+      "exitCode": 0,
+      "completed": true,
+      "viewElapsedMs": 974,
+      "viewBytes": 12265
+    },
+    "command": "timeout 12s node --import tsx review-house-performance.ts 80000 80000 runner-blocks [fixed absolute profile module for GREEN]"
+  },
+  "otherFocusedChecks": {
+    "boundaryAndRecovery": {
+      "pass": 9,
+      "fail": 0
+    },
+    "typecheckExitCode": 0
+  },
+  "logs": {
+    "review-house-scale-red.log": {
+      "sha256": "f484fe880b54e262cb0bdb435b97aa0cd57814921dd066d2c702740c39cba43c"
+    },
+    "review-house-scale-green.log": {
+      "sha256": "3dc773d979bd14ce9981d6537244a61c99150ac409507d89d12efe8663d3f112"
+    },
+    "review-house-performance-red.log": {
+      "sha256": "ebcb59edeb5be1243317394f98ae52bad3ef3852d07d26179d425edcb1eee2dd"
+    },
+    "review-house-performance-green.log": {
+      "sha256": "3162fb57e79ab902f8392782443a2b9d65c370a166f5a139ae3948f876b1bbe0"
+    },
+    "review-house-recovery-check.log": {
+      "sha256": "73d29e79665de2892ad16c419da49d693cbb80f3f9b8357754bb330c5e0e17a6"
+    }
+  }
+}
