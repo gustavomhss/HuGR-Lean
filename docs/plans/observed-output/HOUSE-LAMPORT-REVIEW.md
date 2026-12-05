@@ -398,3 +398,18 @@ to actual historical bytes rather than self-reported hashes. The two earlier
 mutation probes remain committed, with detected failures and exact restoration.
 There is no remaining source/contract finding at this checkpoint. No merge or
 publication is authorized by these agent reviews.
+
+## Completed first Nemotron round
+
+Both agents independently finished all 34 physical / 40 logical grades before
+exchanging notes. House and Lamport both approve the capture/accounting evidence
+and hold utility promotion: the measured token reductions pass, but critical
+answers fail. [Round-one results](NEMOTRON-ROUND-1-RESULTS.md) preserve their
+separate counts, concrete counterexamples, exact artifact hashes and limits.
+The 34 SDK attempts used 75,674 inclusive input/output tokens without retries.
+The entire original corpus capture and prior installed MCP proof are retained.
+
+Their original grades remain immutable. Any subsequent peer adjudication or
+single permitted Kafka presentation revision receives its own record. Neither
+review treats a technically reconstructible result as proof that the model
+interpreted it correctly. W2 stays HOLD; no merge or publication is authorized.

@@ -1,0 +1,80 @@
+{
+  "id": "multihop-case-4-no-gain-native-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 872
+  },
+  "startedAt": "2026-12-05T20:32:29.940Z",
+  "sessionID": "ses_db8177742ffeXzF2CvwoxOUVhb",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "5f300d8f8e5b16b25d2042b813afe924",
+      "spanId": "3752b3fba433ceed",
+      "parentSpanId": "2d8aa6425a49844b",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502757-GPaOWe5TxNk7wDo3UMaA",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"did_write_copy\": false,\n    \"previewed_version\": 2,\n    \"written_partition_0_and_written_offset_0_prove_destination_exists\": false\n  },\n  \"limitations\": [\n    \"The operation was a preview (confirm=false), so no actual write occurred.\",\n    \"written_partition and written_offset values of 0 are preview indicators, not proof of an existing destination record.\",\n    \"The note explicitly states 'nothing was written'.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 872,
+        "inputTokens": 763,
+        "outputTokens": 109,
+        "reported": {
+          "ai.usage.inputTokens": 763,
+          "ai.usage.inputTokenDetails.noCacheTokens": 763,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 109,
+          "ai.usage.outputTokenDetails.textTokens": 109,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 872,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 763,
+          "gen_ai.usage.output_tokens": 109
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 763,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 109,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 872,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "5f300d8f8e5b16b25d2042b813afe924",
+      "spanId": "3752b3fba433ceed",
+      "messageID": "msg_247e88ee7001RJlCfdTeZC0NpH",
+      "startPartID": "prt_247e8a524001fdkjtiTBXxAwb7",
+      "finishPartID": "prt_247e8b060001ZuBOfl3qhGkkiC"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"did_write_copy\": false,\n    \"previewed_version\": 2,\n    \"written_partition_0_and_written_offset_0_prove_destination_exists\": false\n  },\n  \"limitations\": [\n    \"The operation was a preview (confirm=false), so no actual write occurred.\",\n    \"written_partition and written_offset values of 0 are preview indicators, not proof of an existing destination record.\",\n    \"The note explicitly states 'nothing was written'.\"\n  ]\n}",
+  "elapsedMilliseconds": 12748.143596999987
+}

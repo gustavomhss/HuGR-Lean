@@ -88,8 +88,21 @@ prompts/case/cell/session records. The active archive's harness, protocol and
 model metadata must also equal current source. It runs deterministic tests and
 the native local fixture with no real API credential or inference.
 
-The exact-SHA CI receipt and subsequent corpus/agent grading results are recorded
-separately when observed. A successful availability preflight is not a utility
-result. No corpus total, accuracy, token reduction or competitive advantage is
-claimed at this checkpoint. W1/W3 remain experimental, W2 remains HOLD, and no
-merge or publication is authorized.
+The [exact-SHA Linux CI](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47564892789),
+attempt 1, passed on **ee8fec5a933ef9da86520079b20ad332b3435e76** before the
+first corpus session. Checkout and workflow identity both equal that SHA. All
+40 tests passed, with no failures or skips; structure, typecheck, build, the
+three frozen-bundle checks and native fixture also passed. The
+[preserved receipt](../../../fixtures/observed-output/utility-client/nemotron/ci-ee8fec5a/SOURCES.md)
+indexes twenty byte-exact artifact members. Archive SHA-256:
+`3fb099b544b736883a694f55d6a2e47ac4ce10d21ff1b7c5c453bb2c6902ffdd`.
+House independently reconciled its 14,843 original SSE bytes / 72 events, one
+local request, one SDK attempt plus parent and 49 synthetic tokens with the
+native export. This is tooling evidence, not a real-provider utility result.
+
+The subsequent [completed first round](NEMOTRON-ROUND-1-RESULTS.md) records all
+34 physical sessions / 40 logical cells, 75,674 primary tokens and independent
+House/Lamport grades. Both families passed the 20% token target but failed the
+critical-answer gate and remain **HOLD for utility promotion**. The complete
+captures and both independent verdicts are retained; no response was repaired
+or excluded. W2 remains HOLD, and no merge or publication is authorized.

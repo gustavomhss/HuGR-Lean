@@ -1,0 +1,96 @@
+{
+  "argv": [
+    "/home/runner/work/_temp/observed-producers/kafka-mcp",
+    "--endpoint",
+    "w0-multihop"
+  ],
+  "producerPID": 4791,
+  "threads": [
+    4791,
+    4796,
+    4797,
+    4798,
+    4799,
+    4800,
+    4801,
+    4802,
+    4803,
+    4804,
+    4814
+  ],
+  "terminalBoundaries": {
+    "4803": {
+      "code": 0,
+      "signal": null
+    },
+    "4796": {
+      "code": 0,
+      "signal": null
+    },
+    "4804": {
+      "code": 0,
+      "signal": null
+    },
+    "4814": {
+      "code": 0,
+      "signal": null
+    },
+    "4802": {
+      "code": 0,
+      "signal": null
+    },
+    "4801": {
+      "code": 0,
+      "signal": null
+    },
+    "4800": {
+      "code": 0,
+      "signal": null
+    },
+    "4799": {
+      "code": 0,
+      "signal": null
+    },
+    "4798": {
+      "code": 0,
+      "signal": null
+    },
+    "4797": {
+      "code": 0,
+      "signal": null
+    },
+    "4791": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "completeObservedLifetime": true,
+  "producerExecs": 1,
+  "nativeToolCalls": 1,
+  "method": "copy_message",
+  "transportMetadata": {
+    "progressToken": 2
+  },
+  "argumentsUnchanged": true,
+  "producerPacketEqualsBeforeHook": true,
+  "nativeTextBytes": 31212,
+  "nativeTextSHA256": "0aa584147984838807fabcdc67de45ba1ae0c31d026eaeca170e70ee4418f181",
+  "audit": {
+    "time": "2026-12-05T15:16:44.765330918Z",
+    "level": "INFO",
+    "msg": "tool call",
+    "tool": "copy_message",
+    "outcome": "ok",
+    "duration_ms": 186,
+    "endpoint": "w0-multihop",
+    "cluster": "w0-local",
+    "read_only": false,
+    "principal": "anonymous",
+    "client": "opencode",
+    "client_version": "1.18.17",
+    "confirm": true,
+    "item_count": 12,
+    "targets": "lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-versions p0, lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-versions p0, lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-versions p0, lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-versions p0, lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-versions p0, lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-versions p0, lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-versions p0, lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-versions p0, lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-versions p0, lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-versions p0, and 2 more"
+  },
+  "scope": "One original MCP call. Producer-internal Kafka reads/writes remain its native behavior; no claim that one MCP call is one broker operation."
+}

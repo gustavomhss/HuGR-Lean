@@ -1,5 +1,10 @@
 # Utility and competitive follow-up
 
+The [first Nemotron round is now complete](NEMOTRON-ROUND-1-RESULTS.md):
+34 physical sessions / 40 logical cells, complete native accounting, token gates
+passed and critical-answer gates failed. Both families remain held for utility
+promotion. The historical access records below are not that later evaluation.
+
 The active user-selected model is now **Nemotron 3 Ultra**. See the
 [protocol 6 evidence](CLIENT-UTILITY-NEMOTRON-EVIDENCE.md) for its successful
 neutral native preflight, reviewed fixed corpus and subsequent CI/evaluation

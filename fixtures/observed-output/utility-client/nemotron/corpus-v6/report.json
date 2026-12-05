@@ -1,0 +1,28 @@
+{
+  "status": "unpromoted; agent semantic grading and independent evidence review required",
+  "plannedSessions": 34,
+  "attemptedSessions": 34,
+  "observedModelCalls": 34,
+  "providerRequestCount": null,
+  "families": {
+    "kafka": {
+      "primaryTotals": {
+        "native": 11013,
+        "candidate": 8029,
+        "task": 7608
+      },
+      "reductionVsNative": 0.2709525106692091,
+      "reductionVsTaskWorkflow": -0.055336487907465814
+    },
+    "multihop": {
+      "primaryTotals": {
+        "native": 32319,
+        "candidate": 22912
+      },
+      "reductionVsNative": 0.2910671741081098,
+      "reductionVsTaskWorkflow": null
+    }
+  },
+  "allCriticalAnswersCorrect": null,
+  "limitation": "SDK observations after the pinned adapter, not raw provider HTTP/SSE; zero/missing primary counters unknown"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "multihop-case-1-versions-native-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 10189
+  },
+  "startedAt": "2026-12-05T20:30:23.890Z",
+  "sessionID": "ses_db81962caffeZp7zwMd8qalAum",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "ab337a20bd4686cdbd077a11336e4772",
+      "spanId": "cd9583a124dcc3b7",
+      "parentSpanId": "bea04e99233b46c6",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502632-AYbIWrOuJcuOK3HpzsD2",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"operation_with_version_2\": \"The copy operation for source offset 9 (index 9 in results) contains version 2 in its message payload.\",\n    \"copy_receipt_addresses\": {\n      \"source\": \"lean-w0-mh-20261205-c-stage (partition 0, offset 9)\",\n      \"destination\": \"lean-w0-mh-20261205-c-versions (partition 0, offset 9)\"\n    },\n    \"provenance_headers_report\": {\n      \"earlier_source\": {\n        \"cluster\": \"w0-local\",\n        \"topic\": \"lean-w0-mh-20261205-c-source-a\",\n        \"partition\": \"0\",\n        \"offset\": \"9\"\n      },\n      \"headers_name_current_copys_source\": false\n    },\n    \"operations_applied\": 12,\n    \"batch_atomic\": false\n  },\n  \"limitations\": [\n    \"Provenance headers (kafka-mcp-copied-from-*) reflect the original production source (lean-w0-mh-20261205-c-source-a), not the immediate copy source (lean-w0-mh-20261205-c-stage) due to header preservation warnings.\",\n    \"All 12 operations show identical warning patterns indicating headers were not updated for this copy operation.\",\n    \"Version 2 appears only in the message value at index 9; all other messages contain version 1.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 10189,
+        "inputTokens": 9856,
+        "outputTokens": 333,
+        "reported": {
+          "ai.usage.inputTokens": 9856,
+          "ai.usage.inputTokenDetails.noCacheTokens": 9856,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 333,
+          "ai.usage.outputTokenDetails.textTokens": 333,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 10189,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 9856,
+          "gen_ai.usage.output_tokens": 333
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 9856,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 333,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 10189,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "ab337a20bd4686cdbd077a11336e4772",
+      "spanId": "cd9583a124dcc3b7",
+      "messageID": "msg_247e6a42b001ICtfjFGAIcLFdG",
+      "startPartID": "prt_247e6bda9001RHy7Thf8RDhABI",
+      "finishPartID": "prt_247e6d48c001YEOQGSBZrG5ot1"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"operation_with_version_2\": \"The copy operation for source offset 9 (index 9 in results) contains version 2 in its message payload.\",\n    \"copy_receipt_addresses\": {\n      \"source\": \"lean-w0-mh-20261205-c-stage (partition 0, offset 9)\",\n      \"destination\": \"lean-w0-mh-20261205-c-versions (partition 0, offset 9)\"\n    },\n    \"provenance_headers_report\": {\n      \"earlier_source\": {\n        \"cluster\": \"w0-local\",\n        \"topic\": \"lean-w0-mh-20261205-c-source-a\",\n        \"partition\": \"0\",\n        \"offset\": \"9\"\n      },\n      \"headers_name_current_copys_source\": false\n    },\n    \"operations_applied\": 12,\n    \"batch_atomic\": false\n  },\n  \"limitations\": [\n    \"Provenance headers (kafka-mcp-copied-from-*) reflect the original production source (lean-w0-mh-20261205-c-source-a), not the immediate copy source (lean-w0-mh-20261205-c-stage) due to header preservation warnings.\",\n    \"All 12 operations show identical warning patterns indicating headers were not updated for this copy operation.\",\n    \"Version 2 appears only in the message value at index 9; all other messages contain version 1.\"\n  ]\n}",
+  "elapsedMilliseconds": 16952.30371399998
+}
