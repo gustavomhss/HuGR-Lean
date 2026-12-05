@@ -1,0 +1,59 @@
+import type { JsonNode } from "../core/structured-json.js";
+
+export type JsonObject = Extract<JsonNode, { kind: "object" }>;
+type Source = (node: JsonNode) => string;
+const anchorPattern = /^"[A-Za-z0-9_~%/.-]{3,192}"$/u;
+const urlPattern = /^"https?:\/\//u;
+const maximumAnchorMatches = 4;
+
+function urlAnchor(literal: string): string | undefined {
+  return anchorPattern.test(literal) ? literal.slice(1, -1) : undefined;
+}
+
+/** Describe only columns whose exact source tokens can be reconstructed for every row. */
+export function jsonRowTemplate(rows: readonly JsonObject[], source: Source) {
+  const fields = rows[0]!.entries;
+  const sample = fields.map(field => source(field.value));
+  const stable = new Set<number>();
+  for (const [index, literal] of sample.entries()) {
+    if (fields[index]!.value.kind === "scalar" && literal.length <= 256 && Buffer.byteLength(literal) <= 256 &&
+        rows.every(row => source(row.entries[index]!.value) === literal)) stable.add(index);
+  }
+  const anchors = sample.flatMap((literal, index) => {
+    const anchor = urlAnchor(literal);
+    return anchor && !stable.has(index) ? [{ index, anchor }] : [];
+  }).sort((left, right) => right.anchor.length - left.anchor.length).slice(0, 16);
+
+  const rules: string[] = [], indices: number[] = [];
+  for (const [index, field] of fields.entries()) {
+    const key = source(field.key), literal = sample[index]!;
+    if (stable.has(index)) {
+      rules.push("[" + key + "," + literal + "]");
+      continue;
+    }
+    let template: string | undefined;
+    const scheme = urlPattern.exec(literal)?.[0];
+    if (scheme && literal.length <= 512 && Buffer.byteLength(literal) <= 512) {
+      for (const { index: anchorIndex, anchor } of anchors) {
+        let offset = literal.indexOf(anchor, scheme.length);
+        // The scheme stays in the fixed prefix. A name may occur again in the path.
+        for (let attempt = 0; offset >= 0 && attempt < maximumAnchorMatches; attempt++) {
+          const prefix = literal.slice(1, offset), suffix = literal.slice(offset + anchor.length, -1);
+          if (rows.every(row => {
+            const path = urlAnchor(source(row.entries[anchorIndex]!.value));
+            return path !== undefined && source(row.entries[index]!.value) === '"' + prefix + path + suffix + '"';
+          })) {
+            const anchorKey = source(fields[anchorIndex]!.key);
+            template = "[" + [key, JSON.stringify(prefix), anchorKey, JSON.stringify(suffix)].join(",") + "]";
+            break;
+          }
+          offset = literal.indexOf(anchor, offset + 1);
+        }
+        if (template !== undefined) break;
+      }
+    }
+    if (template === undefined) indices.push(index);
+    rules.push(template ?? key);
+  }
+  return indices.length === fields.length ? undefined : { rules, indices };
+}

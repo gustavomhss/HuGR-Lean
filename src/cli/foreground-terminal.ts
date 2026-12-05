@@ -16,6 +16,8 @@ export type TerminalReport = {
   forwardTail?(partial: string): boolean;
   env?: NodeJS.ProcessEnv | undefined;
 };
+export type TerminalDocumentReport = Omit<TerminalReport, "knownLine"> & { knownLine?: never };
+type ForegroundReport = TerminalReport | TerminalDocumentReport;
 const broker = "/usr/bin/ruby";
 const limit = 4 * 1024 * 1024;
 const forwarded = ["SIGHUP", "SIGINT", "SIGQUIT", "SIGTERM"] as const;
@@ -35,7 +37,7 @@ function foreground(): boolean {
   }
 }
 
-function relayOutput(report: TerminalReport) {
+function relayOutput(report: ForegroundReport) {
   const chunks: Buffer[] = [];
   const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
   let tail = "", size = 0, passthrough = false, timer: NodeJS.Timeout | undefined;
@@ -74,10 +76,18 @@ function relayOutput(report: TerminalReport) {
       size += chunk.length;
       chunks.push(chunk);
       try {
+        const knownLine = report.knownLine;
+        if (!knownLine) {
+          // Complete structured documents only need one UTF-8 decode after drain.
+          clearTimeout(timer);
+          timer = setTimeout(flush, 500);
+          timer.unref();
+          return;
+        }
         const rows = (tail + decoder.decode(chunk, { stream: true })).split("\n");
         tail = rows.pop()!;
         const logical = (row: string) => row.replace(/\r$/u, "");
-        if (tail.length > 4096 || rows.some(row => !report.knownLine(logical(row)))) {
+        if (tail.length > 4096 || rows.some(row => !knownLine(logical(row)))) {
           await flush();
           return;
         }
@@ -139,7 +149,7 @@ function relayOutput(report: TerminalReport) {
   };
 }
 
-export async function runForegroundTerminal(executable: string, args: string[], report: TerminalReport): Promise<Exit | undefined> {
+export async function runForegroundTerminal(executable: string, args: string[], report: ForegroundReport): Promise<Exit | undefined> {
   if (!foreground()) return;
   const { rows, columns } = process.stdout;
   if (!rows || !columns) return;
