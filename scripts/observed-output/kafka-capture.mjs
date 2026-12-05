@@ -117,15 +117,19 @@ try {
     ["no-gain", { topic: topics.noGain, ...defaults }],
   ];
   const hook = createAfterHook({ mode: "lossless", automatic: true, raw: false });
+  const measureBaseline = process.env.HUGR_W0_SKIP_HOOK_BASELINE !== "1";
   for (const [label, args] of cases) {
     const result = await call("search_messages", args, label), parsed = output(result);
     const text = result.content[0].text;
     await writeFile(path.join(directory, `${label}.text.json`), text);
-    const baseline = structuredClone(result);
-    await hook({ tool: "kafka_search_messages", args }, baseline);
-    assert.deepEqual(baseline, result, "Current lossless Lean baseline unexpectedly differs from native compact JSON");
+    if (measureBaseline) {
+      const baseline = structuredClone(result);
+      await hook({ tool: "kafka_search_messages", args }, baseline);
+      assert.deepEqual(baseline, result, "Current lossless Lean baseline unexpectedly differs from native compact JSON");
+    }
     manifest.cases.push({ name: label, textBytes: Buffer.byteLength(text),
-      textSha256: createHash("sha256").update(text).digest("hex"), baseline: "native=current Lean lossless; byte-identical text",
+      textSha256: createHash("sha256").update(text).digest("hex"),
+      baseline: measureBaseline ? "native=current Lean lossless; byte-identical text" : "not measured; native capture only",
       matchCount: parsed.match_count, scannedMessages: parsed.scanned_messages, complete: parsed.complete, stoppedReason: parsed.stopped_reason });
   }
   // Existing task-level workflow; counts/examples are not a preservation-equivalent replacement.

@@ -1,9 +1,11 @@
-# W0 — explicit multi-hop batch qualification
+# Explicit multi-hop batch — W0 qualification and W3 candidate
 
 Date: 2026-12-05. Lean base: `4be5942f1283781c70131cb5cc98d11be97e695c`.
 Owner: `execute_multihop`; integrator and native OpenCode proof owner: root.
-Assigned files: this document, `fixtures/observed-output/multihop/**`, and
-`scripts/observed-output/multihop*`. No production source changed.
+W0 assigned files: this document, `fixtures/observed-output/multihop/**`, and
+`scripts/observed-output/multihop*`. W3 additionally owns
+`src/profiles/auto-kafka-copy.ts`, `tests/auto-kafka-copy.test.ts` and
+`tests/helpers/kafka-copy-oracle.ts`. Root owns registry/renderer seams.
 
 ## Decision
 
@@ -14,19 +16,25 @@ batch is one native MCP text block, with matching `structuredContent` alongside.
 The records qualify as explicitly related copy results. This is not a claim that
 the producer supports arbitrary transaction graphs or read/write/read batches.
 
-**HOLD W3 implementation until the integrator freezes W0 and completes the exact
-native host proof.** This package verifies the existing lossless hook offline;
-an installed OpenCode hook-to-next-model-request capture is root-owned and was
-not yet available when this document was written. No reducer, compression gain,
-model utility, resource budget, or feature promotion is claimed here.
+**W0 is complete and W3 candidate work is authorized** by the common freeze at
+`6b50f61`. The real OpenCode 1.18.17 preflight subsequently executed
+`kafka_copy_message` once with unchanged arguments and delivered 31,118 bytes to
+the actual next model request; fresh destination offsets explain the difference
+from the frozen case. See [native preflight](../../../../fixtures/observed-output/native-host/preflight.json).
+This establishes the host method/schema boundary, not binary or physical-cluster
+attestation. W3's candidate and deterministic byte results are recorded below.
+**Promotion remains held:** real-model utility is blocked by the provider's
+reported free-usage limit; installed-candidate proof and common resource/CI gates
+remain integrator-owned. Byte savings do not establish model utility.
 
 | Gate | Evidence | Current outcome |
 | --- | --- | --- |
 | Real producer with explicit identities and relations | Four native `copy_message` calls, source/destination receipts and existing provenance | GO |
 | Single mutable text boundary | Each native result has one `content` text block plus `structuredContent` | GO for packet shape |
 | Current conservative MCP admission | Existing hook admits all four blocks offline, including the successful outer result with one nested failure | GO for offline eligibility |
-| Native OpenCode boundary | Integrator owns installed-host configuration, arguments, once-only execution and next model request | HOLD pending actual proof |
-| Production W3 work and promotion | No reducer written; preservation mutations, model trials and budgets have not run | HOLD pending W0 freeze and remaining gates |
+| Native OpenCode boundary | Real OpenCode 1.18.17, one original call, unchanged arguments, 31,118 bytes in the next request | GO for the existing boundary; candidate-installed proof is separate |
+| Production W3 candidate | Source-span factoring, full-byte independent reconstruction and four meaningful mutation probes | Implemented; unpromoted candidate |
+| Utility and promotion | No frozen-corpus model session has run; real provider returned its usage-limit error | HOLD; no quota workarounds or competitive claim |
 
 ## Pins and real output
 
@@ -164,9 +172,10 @@ All four reach the automatic pipeline exactly once and remain exact with
 `unsupported_or_not_smaller`. The hook's nested-error guard does not mistake
 case 2 for a top-level protocol error. This is an offline eligibility check;
 its placeholder host tool name `w0_multihop_copy_message` is not claimed as an
-observed OpenCode registration. Root's installed-host proof must record the
-actual name, unchanged parameters, complete original text before host clipping,
-next model-visible bytes, output processors and original execution count.
+observed OpenCode registration. The subsequent root-owned native preflight
+records actual `kafka_copy_message` and the unchanged next-request text.
+Installed-candidate proof must repeat the original/reduced/next-model accounting
+with lossless mode and no unrecorded output processors.
 
 Native output and current Lean lossless are the same baseline for this frozen
 corpus, so they form one condition. The native tool already batches work and
@@ -190,20 +199,21 @@ It binds all four case byte hashes, questions, answers and proposed trial bounds
 
 The proposed matrix has two conditions, four cases and two fresh sessions per
 case/condition: 16 sessions, each capped at two follow-ups and five minutes.
-Root must pin the model, evaluation harness and tokenizer in the common manifest
-before trials. All critical questions must be correct in both proposed-view
+Root froze the model, evaluation method and separately labeled diagnostic token
+proxy in [evaluation-pins.json](../evaluation-pins.json) before reducer work.
+All critical questions must be correct in both proposed-view
 trials; full-corpus model-visible tokens, including this no-gain control and all
 notation/follow-ups, must fall at least 20%, with accuracy and follow-ups no worse
-than the comparable baseline. No sessions have run and no gain is claimed.
+than the comparable baseline. No frozen-corpus model sessions have run; only
+deterministic byte savings are reported below.
 
-After native host qualification and W0 freeze, prospective ownership is a
-format-local reducer and focused tests assigned by the integrator. Any registry
-binding or structured rendering path is integrator-owned. Do not weaken
-monotonic span requirements or add a universal graph/helper prematurely.
-W3 still needs the full independent lexical reconstruction oracle, bounded
-unknown/duplicate/conflicting fields, outer failure/truncation/limit controls,
-no-gain fallback, meaningful preservation mutations, and paired Linux resource
-measurements. A hash-only test does not replace that reconstruction proof.
+After W0 freeze, the integrator assigned the format-local reducer and focused
+tests listed above. The candidate uses the existing structured renderer, whose
+source spans may be reordered, plus one fixed notation literal supplied by root.
+The original monotonic profile contract is unchanged. Independent full-byte
+reconstruction, negative/boundary checks and preservation mutations are complete
+for this local candidate. Paired resource measurements and installed-candidate
+proof remain common integration gates. No universal graph/helper was added.
 
 ## Bounded investigation and validation
 
@@ -220,5 +230,100 @@ offline baseline verification, script syntax checks, `npm run build`,
 through `node --import tsx --test tests/automatic-plugin.test.ts`. The `tsx` CLI
 form was blocked by this environment's Unix-socket IPC permission; the equivalent
 Node import form passed. Existing structure-size warnings are unchanged.
-Preservation mutation probes and feature resource/model gates
-belong to a future admitted reducer; W0 added none.
+W0 added no reducer or preservation mutation. W3 verification follows.
+
+## W3 candidate and exact notation
+
+`reduceAutomaticKafkaCopy` accepts MCP `copy_message` or an alphanumeric-leading
+host namespace of ASCII letters, digits, underscores or hyphens followed by the
+exact suffix `_copy_message` (at most 256 characters). This follows the tested
+host namespace convention and does not claim runtime producer authentication.
+Other names and shell observations decline.
+
+The reducer validates the complete observed plain UTF-8 batch/message schema,
+native `items`/`confirm` arguments, contiguous producer indices, totals,
+`atomic: false`, per-item source/destination agreement, source-message addresses,
+preview flags and value byte limits. It accepts safe nonnegative decimal integer
+addresses and calendar-consistent UTC timestamps, including Gregorian leap-year
+rules. Declared JSON bodies must pass the existing complete, tree-free scanner
+within 64 levels and 25,000 syntax nodes; their fields remain uninterpreted payload
+data, including any JSON-RPC-shaped error object. Declared text remains opaque.
+Unsafe/alternate numeric spellings, schema-decoded/binary messages,
+truncated messages, unknown fields, duplicates and inconsistent results decline
+locally. Optional-field presence is retained; unsupported null variants decline
+to the existing generic pipeline. Duplicate keys, nesting and node limits use
+the existing bounded JSON parser: 64 levels and 25,000 syntax nodes. Global
+4 MiB/default and 16 MiB/configured byte limits remain unchanged.
+
+The complete reduced block begins with this fixed explanation:
+
+```text
+copy_message: =N repeats the exact same field path from results[index=N] in this block.
+```
+
+The remaining text preserves the original JSON characters, replacing exact
+repeated values only at `result.message`, `result.message.value`,
+`result.message.headers`, `result.warnings` or `result.provenance_headers` with
+`=N`. Each N is a producer-supplied earlier operation index emitted from its
+source span. The earlier target remains fully inline at the same field path;
+whole messages containing child references cannot become targets. There are no
+reference chains, generated identifiers or cross-call state. A quoted `"=0"`
+inside user data remains a normal JSON string.
+
+All current source/destination addresses, indices, errors, applied facts and
+outer receipt/occurrence fields remain inline. Keys inside a referenced whole
+message resolve locally with that message; all key lexemes, member/occurrence
+order and whitespace reconstruct exactly. Matching uses
+entire raw lexemes, including internal whitespace and escapes. Source-span
+factoring shares representation; it does not merge equal-payload operations or
+resolve conflicting observations. The complete notation must be smaller; the
+singleton and high-entropy controls decline without changing fallback behavior.
+
+| Frozen case | Original bytes | Candidate bytes, including explanation |
+| --- | ---: | ---: |
+| Versions and earlier provenance | 31,098 | 15,800 |
+| Partial fan-out | 5,431 | 3,332 |
+| Equal values on unrelated sources | 5,477 | 3,255 |
+| No-gain preview | 1,406 | 1,406 |
+| **Total** | **43,412** | **23,793** |
+
+This is **19,619 fewer bytes (45.19%)**, measured by deterministic replay of the
+unchanged frozen corpus. It is not a token or real-model utility result.
+[reduction-results.json](../../../../fixtures/observed-output/multihop/w3/reduction-results.json)
+records source/input/output hashes and per-case outcomes.
+
+## W3 preservation evidence
+
+The test-only `kafka-copy-oracle.ts` imports no production parser, spans or
+factoring logic. Its own lexer locates reference nodes, checks that each points
+to an earlier fully inline field at the same path, expands the original lexemes,
+and compares the **entire reconstructed string** with the original. This retains
+all whitespace as well as field names, lexical values, member order, array order,
+occurrences and explicit relationships. `assertCopyEquivalent(original, compact)`
+is exported only for test/native evidence scripts, not as a packaged API.
+
+Twelve focused tests cover the native corpus and its independent expectations,
+older provenance collisions, per-item failure, preview semantics, equal and
+conflicting observations, reference-shaped strings, Unicode and escaped keys,
+missing/empty/null handling, exact method/argument admission, malformed and
+unknown grammar, duplicate keys/indices, count/address consistency, conservative
+fallback, 4 MiB equality versus one-byte overflow, and preservation of native MCP
+arguments, non-text blocks, annotations and `structuredContent`.
+Valid leap-year/nanosecond timestamps and inner-JSON node/depth boundaries have
+positive controls; invalid dates/times and malformed, duplicate-key, over-depth
+or over-node-limit JSON bodies decline without changing generic fallback.
+
+`multihop-mutations.mjs` ran four source mutations sequentially with restoration
+in `finally`: shortening long emitted **and required** spans together made the
+independent reconstruction test fail after the renderer had accepted the view;
+removing source-message offset agreement, UTC calendar consistency and bounded
+JSON-body validation each made its admission test fail. All four were
+green before, red with exit 1 under mutation, and green after exact-byte source
+restoration. [Mutation receipts](../../../../fixtures/observed-output/multihop/w3/mutation-results.json)
+record the edits, test names and restored source hash. No expected fixture or
+snapshot was mutated.
+
+The candidate passes those twelve tests and the 12 existing automatic-plugin tests,
+plus typecheck, build and structure. No frozen W0 fixture, oracle or checksum
+manifest changed. The common manifest governs remaining native, resource,
+utility and final-candidate CI decisions; this remains an unpromoted draft.

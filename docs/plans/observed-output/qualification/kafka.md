@@ -1,9 +1,10 @@
-# W0 Kafka qualification
+# Kafka qualification and W1 candidate
 
 Date: 2026-12-05. Lean base: `4be5942f1283781c70131cb5cc98d11be97e695c`.
-Owner: Kafka agent; native host/registry integration: lead integrator. This change
-contains capture evidence and decisions only. No reducer, registration, collector
-or production API is added.
+Owner: Kafka agent; native host/registry integration: lead integrator. W0 input
+qualification is frozen. The lead released W1 after the real native host preflight
+and origin review; the candidate below adds one pure format-local reducer and its
+independent tests. No collector, adapter or public API is added.
 
 ## Decision
 
@@ -17,7 +18,7 @@ replica delivery, all expected consumers, or causal order across partitions.
 | Objective | W0 decision | Evidence or exact missing capability |
 | --- | --- | --- |
 | Producer-grouped multi-partition message observations | Input GO | Four successful native captures; one result has 9 records across partitions 0, 1 and 2, with source identities, displayed payloads and finite scan metadata. |
-| Existing MCP host route | Integrator gate | Native producer text exists. Direct current-hook replay is exact. Installed OpenCode hook-to-next-model-request proof and origin admission must still be recorded by the integrator before implementation is promoted. |
+| Existing MCP host route | Preflight GO; candidate proof remains an integrator gate | Real OpenCode 1.18.17 executed the native tool once with intact arguments and sent 5,684 bytes to the next model request. Candidate installed-tarball reduction proof remains separate. |
 | Multi-cluster message-delivery observation | HOLD | This producer's `search_messages` searches one endpoint/topic. `compare_clusters` compares topic metadata, not message occurrences. No native multi-cluster message-search envelope was found. |
 | Optional single-source consumer-group CLI pilot | Deferred | It is unnecessary for the selected MCP route. No pilot capture, shell profile or terminal qualification is claimed. |
 | Product differentiation and model utility | HOLD | Native `group_by` already answers the anomaly/location/count question in 510 bytes. The frozen task-level comparison must be included; raw replay alone cannot establish additional utility. |
@@ -84,10 +85,11 @@ clipping, tool arguments and actual next-model-request bytes there.
 
 `search_messages` does **not** put cluster identity, producer version, requested
 partitions or expected membership into the result. The initialization and pinned
-host configuration establish the captured producer. The integrator must decide
-whether the native hook exposes enough origin information for narrow production
-admission; an arbitrary similarly named tool must not establish producer/version
-identity by assertion. Do not add a new public identity API to rescue this route.
+host configuration establish the captured producer. The lead's origin review
+approved recognizing the exact method within the tested host namespace convention
+plus the entire known schema and parameter/result consistency. This recognizes the
+host tool-name/schema contract tested with kafka-mcp 0.2.8; it does not attest the
+runtime binary or physical cluster identity. No new identity API is introduced.
 
 `hugr-lean on` does not activate an MCP server or configure this plugin. The
 existing `src/cli/global.ts` program inventory has no Kafka binding. Captured
@@ -143,8 +145,10 @@ the same cap. No new query engine is proposed.
 The plan permits at most 24 sessions for Kafka: four cases, up to three conditions,
 two fresh sessions each, varied order; at most two follow-up calls and five minutes
 per session. Identical conditions need not be duplicated if the integrator freezes
-that choice before trials. The lead must pin the actual model, host and tokenizer
-before any trial; none ran here. Every critical identity/completeness answer must
+that choice before trials. The lead froze the actual model, host and token-accounting
+method in the common evaluation pins before implementation. The real model
+connectivity preflight hit the provider's free-usage quota; no frozen-corpus model
+trials ran. Every critical identity/completeness answer must
 be correct twice, overall accuracy/follow-ups must be no worse than the strongest
 baseline, and the proposed view must meet the family's 20% total token gate,
 including notation, prompts and follow-ups. The task-level native workflow still
@@ -173,14 +177,100 @@ truncated-value variants without changing existing fallback behavior. W0 does
 not authorize ignoring extra fields or treating an inner `complete:false` as
 outer transport truncation.
 
-Suggested implementation allocation, subject to the lead's W0 freeze:
-Kafka owner gets one format-local profile and independent tests; the lead owns
-the existing registry/host binding. No shared helper until another admitted
-format actually needs it. The current owned capture paths are this document,
-`fixtures/observed-output/kafka/**` and `scripts/observed-output/kafka*`.
-
-Implementation and promotion remain blocked until the lead freezes the native
-origin/host decision and assigns those format/test paths. Then reconstruction,
-mutation, no-gain, malformed/unknown/failure/limit controls and the fixed utility
-matrix decide whether the slice earns promotion. Multi-cluster and CLI claims
+The lead froze ownership of `src/profiles/auto-kafka-search.ts`,
+`tests/auto-kafka-search.test.ts` and `tests/helpers/kafka-search-oracle.ts` to the
+Kafka owner. The lead owns the existing registry, fixed renderer token and host
+binding. No shared parsing helper was extracted. Multi-cluster and CLI claims
 remain held/deferred independently.
+
+## W1 candidate representation and admission
+
+The original outer object is retained as source spans. Only the `matches` array
+becomes a table with source-backed `columns`, ordered `rows`, and the fixed
+instruction `cellEncoding: "[] repeats previous row same column"`. Every row is
+retained. An empty array cell refers to the preceding row's value in that column;
+the first row has only literal values. No array-valued message field is admitted,
+so the marker cannot collide with a literal. Strings such as `"[]"`, empty
+strings, empty header objects and field absence remain distinct.
+
+Partition, offset and timestamp are always explicit in every row. Other values
+may share only when their complete original source substring is identical,
+including string escapes and header member order. This handles repeated payloads
+and headers, while the one differing payload remains inline. A return to an older
+value after a different value is emitted literally. References never cross a
+result, text block or call. All message rows must have the same exact ordered key
+lexemes; sparse or reordered fieldsets decline instead of inventing missing cells.
+
+The initial grammar admits only the captured argument family: `topic`,
+`direction`, `max_matches`, `max_messages_scanned`, `max_value_bytes` and
+`timeout_seconds`, including documented omission/zero defaults. Unknown arguments,
+predicates, explicit partition/offset filters, grouping, count-only, parallelism,
+downloads and schema-decoding variants decline. Admitted records have string keys
+and values, `encoding:"utf8"`, `format:"text"` or `"json"`, `truncated:false`, and
+optional string-map headers. JSON-formatted bodies must be valid JSON, but their
+original string lexemes are emitted without reserialization. Embedded JSON uses
+the existing non-tree scanner's depth-64 and 25,000-node admission bounds; duplicate
+inner object keys also conservatively decline. Unsupported bodies retain the
+existing generic fallback without parsing their contents into an object graph.
+
+Closed schema checks bind topic and limits to the original parameters, preserve
+the distinction between returned bodies and per-partition counts, and validate
+scope/stop consistency, range membership and the producer's timestamp/partition/
+offset presentation order. Offset and range comparisons use exact source integer
+lexemes through `BigInt`, including addresses above JavaScript's precise-number
+range. No expected partition membership or causal/physical cluster fact is inferred.
+Unknown inputs retain the existing automatic fallback, including generic lexical
+JSON compaction when it was already eligible.
+
+## Candidate results and verification
+
+| Frozen case | Native bytes | Candidate bytes | Native question workflow bytes |
+| --- | ---: | ---: | ---: |
+| Difference | 5,684 | 2,103 | 510, existing grouped query |
+| Equal values, distinct identities | 1,976 | 958 | 1,976 |
+| Limited search | 1,542 | 1,079 | 1,542 |
+| No gain | 154 | 154, unchanged | 154 |
+| **Total** | **9,356** | **4,294** | **4,182** |
+
+The candidate saves **54.1% of the frozen native text bytes**. It is **2.7% larger
+in total bytes** than the selected existing task workflow. These are byte counts,
+not provider-token, correctness, end-to-end investigation-cost or promotion
+results. The frozen model quota blocker remains; this candidate does not claim
+to satisfy the utility gate or outperform the native workflow.
+
+The independent test oracle imports no production parser or reducer. It validates
+JSON independently, retains raw key/string/number lexemes and order, expands the
+documented table, and compares the complete reconstructed token sequence with the
+original. All three reduced native cases reconstruct exactly; the fourth stays
+unchanged. Focused controls cover unknown schemas/arguments, absent/null/empty,
+Unicode and escaped key lexemes, int64 addresses, malformed/duplicate-key input,
+scope/count inconsistencies, limits, failed/truncated packets, unchanged arguments,
+non-text blocks, annotations, metadata, `structuredContent` and generic fallback.
+
+Three production mutation probes were observed red, restored byte-for-byte, then
+rerun green: comparing only the first 24 source characters falsely merged unequal
+payload/provenance values; separately, removing the first payload character from
+both emitted and required spans retained valid JSON and satisfied renderer span
+coverage but failed independent lexical reconstruction. The committed tests also
+exercise this latter corruption directly, so a reducer's own required list cannot
+serve as its sole proof. Restoring the earlier unbounded `JSON.parse(body)` check
+also failed both the embedded-depth and embedded-node admission regressions.
+
+Independent review found that the initial embedded-body `JSON.parse` check could
+build a large object graph despite the outer JSON's limits. Four values, each
+containing 500,000 nested arrays around one scalar, fit inside the 4 MiB input
+budget and exceeded the resource target. The fix reuses `scanJson` without
+emission, so it rejects those contents at the existing depth bound without
+building the embedded arrays. Boundary controls admit depth 64 and exactly
+25,000 nodes, reject depth 65 and 25,001 nodes, and retain the complete four-row
+adversarial observation unchanged. The lead owns the independent paired resource
+remeasurement; a successful preservation test alone is not a resource-budget claim.
+
+Verification at the owned candidate: 14 focused Kafka tests, typecheck and build;
+the lead runs integrated registry/native/resource/package/CI gates. The frozen W0
+fixtures and oracle are unchanged. `kafka-capture.mjs` now accepts the explicit
+qualification-only environment setting `HUGR_W0_SKIP_HOOK_BASELINE=1` for fresh
+native setup after a new reducer is registered. It skips only the old-baseline
+replay assertion and marks that measurement `not measured; native capture only`;
+producer operations and parameters are identical. The default retains the
+historical W0 assertion.

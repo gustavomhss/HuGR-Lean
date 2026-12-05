@@ -17,6 +17,81 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  observed_output:
+    name: native Kafka results and preservation
+    if: ${{ !inputs.native_harness_only }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify workflow and candidate identity
+        env:
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_WORKFLOW_SHA: ${{ github.workflow_sha }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          CI_PROVENANCE_PATH: ${{ runner.temp }}/observed-candidate.json
+        run: node scripts/ci-candidate.mjs
+      - run: npm ci
+      - run: npm run build
+      - name: Verify frozen inputs and independent reconstruction
+        run: |
+          (cd fixtures/observed-output/kafka && sha256sum --check SHA256SUMS)
+          (cd fixtures/observed-output/multihop && sha256sum --check SHA256SUMS)
+          (cd fixtures/observed-output/events && sha256sum --check SHA256SUMS)
+          node --import tsx --test tests/auto-kafka-search.test.ts tests/auto-kafka-copy.test.ts tests/automatic-plugin.test.ts
+      - name: Install native proof prerequisites and pinned host
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y strace
+          npm install --prefix "$RUNNER_TEMP/observed-deps" --save-exact --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.18.17 @opencode-ai/plugin@1.18.17
+          python3 scripts/observed-output/setup-native.py "$RUNNER_TEMP/observed-producers"
+      - name: Prove installed native calls and exact model-boundary bytes
+        env:
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          KAFKA_DIST: ${{ runner.temp }}/observed-producers/kafka_2.13-4.1.2
+          KAFKA_MCP_BIN: ${{ runner.temp }}/observed-producers/kafka-mcp
+          HUGR_OPENCODE_BINARY: ${{ runner.temp }}/observed-deps/node_modules/opencode-linux-x64/bin/opencode
+          HUGR_SMOKE_DEPS: ${{ runner.temp }}/observed-deps
+          OBSERVED_NATIVE_ROOT: ${{ runner.temp }}/observed-native
+        run: bash scripts/observed-output/native-run.sh
+      - name: Measure paired resource budgets
+        env:
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+        run: node scripts/observed-output/resources.mjs "$RUNNER_TEMP/observed-resources"
+      - name: Freeze complete utility requests without provider calls
+        run: node scripts/observed-output/utility.mjs --out "$RUNNER_TEMP/observed-utility"
+      - name: Upload exact candidate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: observed-output-${{ inputs.candidate_sha }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/observed-candidate.json
+            ${{ runner.temp }}/observed-producers/runtime.json
+            ${{ runner.temp }}/observed-native
+            ${{ runner.temp }}/observed-resources/*measurement.json
+            ${{ runner.temp }}/observed-resources/report.json
+            ${{ runner.temp }}/observed-utility
+            !${{ runner.temp }}/observed-native/broker/data/**
+            !${{ runner.temp }}/observed-native/**/node_modules/**
+            !${{ runner.temp }}/observed-native/**/cache/**
+          if-no-files-found: error
   check:
     if: ${{ !inputs.native_harness_only }}
     timeout-minutes: 40
