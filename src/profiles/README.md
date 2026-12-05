@@ -2,6 +2,12 @@
 
 Internal, pure full-stream parsers for narrow native success grammars and explicit structured interchange formats; the core owns final size acceptance.
 
+The `kubectl-pods*.ts` files are an **unregistered research prototype** for known-complete
+benchmark captures. They are not a `Profile`, public package export, automatic reducer,
+or `hugr-lean on` route. K3 has not passed; source ownership in arbitrary multiline
+native output and default self-contained recovery are not established. See the
+[K1–K6 prototype report](../../docs/benchmark/kubectl-pods-results-2026-12-05.md).
+
 ## Scope
 - [runners.ts](runners.ts) is a compatibility collection; defaults delegate existing Cargo/Go behavior through [cargo-test.ts](cargo-test.ts), [cargo-build.ts](cargo-build.ts) and [go-test-text.ts](go-test-text.ts), and reuse [pytest.ts](pytest.ts) plus [node-test.ts](node-test.ts) TAP.
 - [formats.ts](formats.ts): `jest`, `vitest`, `git-status`, `rg`; its compatibility `tsc` stub is excluded from defaults. [tsc.ts](tsc.ts) supplies actual T01 timestamp-only reduction.
