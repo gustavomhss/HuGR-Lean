@@ -113,8 +113,9 @@ class Terminal:
         with contextlib.suppress(ProcessLookupError):
             os.killpg(self.job, signal.SIGKILL)
         os.close(self.close)
-        os.waitpid(self.driver, 0)
+        # Close the PTY before reaping the session leader, including on an assertion.
         os.close(self.fd)
+        os.waitpid(self.driver, 0)
         self.status.close()
 
 
