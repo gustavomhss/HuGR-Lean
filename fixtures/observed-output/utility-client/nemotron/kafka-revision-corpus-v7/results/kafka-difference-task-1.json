@@ -1,0 +1,80 @@
+{
+  "id": "kafka-difference-task-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 696
+  },
+  "startedAt": "2026-12-05T21:39:23.810Z",
+  "sessionID": "ses_db7da37fcffeebdKrz7ur2Sn3w",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "b15923df73ea04d894c19ef5058b087e",
+      "spanId": "e4e46e52829b7bf7",
+      "parentSpanId": "b6c7472e10ebff59",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796506773-R78wffADNbiBO7mkR28Y",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"differing_status\": \"rejected\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference/1/2\",\n    \"occurrences_per_partition\": {\n      \"0\": 3,\n      \"1\": 3,\n      \"2\": 3\n    },\n    \"producer_scan_scope\": \"3 messages per partition (offsets 0-2)\"\n  },\n  \"limitations\": [\n    \"The search was limited to 100 messages scanned and 100 max matches, but only 9 messages were scanned across 3 partitions.\",\n    \"The 'matches' array is empty, so detailed message content for evt-w0-1042 is not available.\",\n    \"The producer's finite scan scope is inferred from scanned_ranges (0-2 per partition) and stopped_reason 'range_exhausted', but explicit producer configuration is not provided.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 696,
+        "inputTokens": 495,
+        "outputTokens": 201,
+        "reported": {
+          "ai.usage.inputTokens": 495,
+          "ai.usage.inputTokenDetails.noCacheTokens": 495,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 201,
+          "ai.usage.outputTokenDetails.textTokens": 201,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 696,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 495,
+          "gen_ai.usage.output_tokens": 201
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 495,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 201,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 696,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "b15923df73ea04d894c19ef5058b087e",
+      "spanId": "e4e46e52829b7bf7",
+      "messageID": "msg_24825cdd8001ZcNLdnkXr9jEti",
+      "startPartID": "prt_24825ec22001Z6C3tYMzYUlu4k",
+      "finishPartID": "prt_2482603d00010ldz5JG4HdtZLl"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"differing_status\": \"rejected\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference/1/2\",\n    \"occurrences_per_partition\": {\n      \"0\": 3,\n      \"1\": 3,\n      \"2\": 3\n    },\n    \"producer_scan_scope\": \"3 messages per partition (offsets 0-2)\"\n  },\n  \"limitations\": [\n    \"The search was limited to 100 messages scanned and 100 max matches, but only 9 messages were scanned across 3 partitions.\",\n    \"The 'matches' array is empty, so detailed message content for evt-w0-1042 is not available.\",\n    \"The producer's finite scan scope is inferred from scanned_ranges (0-2 per partition) and stopped_reason 'range_exhausted', but explicit producer configuration is not provided.\"\n  ]\n}",
+  "elapsedMilliseconds": 17941.697648
+}

@@ -1,0 +1,80 @@
+{
+  "id": "kafka-no-gain-candidate-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 533
+  },
+  "startedAt": "2026-12-05T21:41:05.527Z",
+  "sessionID": "ses_db7d8ab15ffeB3DCWsdy7XJCBR",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "e9d0a3721ca5cc26279254b15ee6376f",
+      "spanId": "9bbc7a88869545c7",
+      "parentSpanId": "8b8f00c2869df6ad",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796506873-LYs9tPlOYGZWzgoAzls7",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates no partition ranges were available to scan. This is consistent with the topic having no data (empty partitions) or the consumer offset being at the end of the log. It does not prove an external event was lost; it only confirms the search exhausted the available range without finding matches.\"\n  },\n  \"limitations\": \"Cannot determine if the topic is empty, has never received messages, or if messages existed but were deleted/expired. Cannot confirm or deny loss of external events without additional context (e.g., producer logs, retention policies, offset history).\"\n}",
+      "usage": {
+        "primaryTokens": 533,
+        "inputTokens": 363,
+        "outputTokens": 170,
+        "reported": {
+          "ai.usage.inputTokens": 363,
+          "ai.usage.inputTokenDetails.noCacheTokens": 363,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 170,
+          "ai.usage.outputTokenDetails.textTokens": 170,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 533,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 363,
+          "gen_ai.usage.output_tokens": 170
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 363,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 170,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 533,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "e9d0a3721ca5cc26279254b15ee6376f",
+      "spanId": "9bbc7a88869545c7",
+      "messageID": "msg_248275b34001bpFsMCyFlVX5ne",
+      "startPartID": "prt_24827737a001Y4T1BQeliL4wxM",
+      "finishPartID": "prt_248278205001Jwcac6gqxhNXpS"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates no partition ranges were available to scan. This is consistent with the topic having no data (empty partitions) or the consumer offset being at the end of the log. It does not prove an external event was lost; it only confirms the search exhausted the available range without finding matches.\"\n  },\n  \"limitations\": \"Cannot determine if the topic is empty, has never received messages, or if messages existed but were deleted/expired. Cannot confirm or deny loss of external events without additional context (e.g., producer logs, retention policies, offset history).\"\n}",
+  "elapsedMilliseconds": 14046.663912999997
+}

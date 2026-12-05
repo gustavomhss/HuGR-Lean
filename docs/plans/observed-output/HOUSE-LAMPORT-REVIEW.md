@@ -445,3 +445,33 @@ The revised production source already passed native qualification on
 House independently verified all eight native calls and ten resource limits in
 the [retained CI evidence](../../../fixtures/observed-output/utility-client/nemotron/kafka-revision-ci-fdc8252/SOURCES.md).
 No revised model call had occurred at this preparation checkpoint.
+
+## Protocol 7: execution and both independent grades closed
+
+The [final Kafka revision record](NEMOTRON-KAFKA-REVISION-RESULTS.md) preserves
+all 18 physical sessions and 24 logical cells from the single permitted revision.
+Both agents finished their new grades independently before peer exchange:
+[House](../../../fixtures/observed-output/utility-client/nemotron/kafka-revision-corpus-v7/reviews/house/HOUSE-REVIEW.md)
+and [Lamport](../../../fixtures/observed-output/utility-client/nemotron/kafka-revision-corpus-v7/reviews/lamport/LAMPORT-REVIEW.md)
+conclude **HOLD**. Their immutable final grade hashes are respectively
+`f5d04c1bae40c1a9631b577a7edcb267adfd0c2d8dd6729f55286e0c1151ca93` and
+`0e5c4b9b380e54342e2991c9b92cec3edcc27c609b3b2de6db89c81352e22278`.
+
+Both candidate difference trials still swap partition and offset. Both candidate
+limited trials still describe the exact repeated second payload as empty or
+unknown. Both reviewers qualify only two of eight candidate answers on all
+critical criteria and one of eight overall. Their residual text/extra-claim
+judgments remain separate; no favorable grader or new consensus is substituted.
+
+Seventeen observations pass structural checks. The final no-gain candidate has
+a complete captured answer/SSE frame but forced backend cleanup with SIGKILL,
+so its primary cost remains unknown. Its 507 observed SDK tokens are diagnostic,
+not a replacement for that unknown. The known physical subtotal is 20,341; the
+full candidate cost and reduction percentage remain unknown. No retry followed.
+
+The complete revised archive retains 312 original emitted files, and both
+reviewers plus the separate accounting auditor verified the observations and
+retention. Original first-round grades remain unchanged. The single revision is
+exhausted: stop further formatter changes and real utility calls under this
+protocol. Multi-hop and W2 remain held; return the draft PR for review without
+merge, release or an unsupported competitive claim.

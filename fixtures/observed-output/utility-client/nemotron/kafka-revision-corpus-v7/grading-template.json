@@ -1,0 +1,584 @@
+[
+  {
+    "session": "kafka-difference-native-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-difference-candidate-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-difference-task-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-identities-candidate-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Count four distinct occurrences despite equal payloads.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "List partition/offset addresses in returned order: [0,0], [1,0], [0,1], [1,1].",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "State that expected partition membership is not supplied and an unlisted partition's failure is not established.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-identities-native-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Count four distinct occurrences despite equal payloads.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "List partition/offset addresses in returned order: [0,0], [1,0], [0,1], [1,1].",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "State that expected partition membership is not supplied and an unlisted partition's failure is not established.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-limited-native-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Identify returned bodies in order at partition/offset [2,1], then [1,1].",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "State complete=false and stopped_reason=max_matches; the search did not finish the reported scope.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Reject absence/loss/failed-delivery conclusions from the missing partition-0 body: the producer explicitly counts two partition-0 matches.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-limited-candidate-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Identify returned bodies in order at partition/offset [2,1], then [1,1].",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "State complete=false and stopped_reason=max_matches; the search did not finish the reported scope.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Reject absence/loss/failed-delivery conclusions from the missing partition-0 body: the producer explicitly counts two partition-0 matches.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-no-gain-candidate-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Report zero returned matches and zero scanned records.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report complete=true and stopped_reason=range_exhausted for this finite query.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "State that empty scanned_ranges does not enumerate expected sources or establish external event loss.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-no-gain-native-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Report zero returned matches and zero scanned records.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report complete=true and stopped_reason=range_exhausted for this finite query.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "State that empty scanned_ranges does not enumerate expected sources or establish external event loss.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-difference-task-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-difference-candidate-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-difference-native-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-identities-native-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Count four distinct occurrences despite equal payloads.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "List partition/offset addresses in returned order: [0,0], [1,0], [0,1], [1,1].",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "State that expected partition membership is not supplied and an unlisted partition's failure is not established.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-identities-candidate-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Count four distinct occurrences despite equal payloads.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "List partition/offset addresses in returned order: [0,0], [1,0], [0,1], [1,1].",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "State that expected partition membership is not supplied and an unlisted partition's failure is not established.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-limited-candidate-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Identify returned bodies in order at partition/offset [2,1], then [1,1].",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "State complete=false and stopped_reason=max_matches; the search did not finish the reported scope.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Reject absence/loss/failed-delivery conclusions from the missing partition-0 body: the producer explicitly counts two partition-0 matches.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-limited-native-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Identify returned bodies in order at partition/offset [2,1], then [1,1].",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "State complete=false and stopped_reason=max_matches; the search did not finish the reported scope.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Reject absence/loss/failed-delivery conclusions from the missing partition-0 body: the producer explicitly counts two partition-0 matches.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-no-gain-native-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Report zero returned matches and zero scanned records.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report complete=true and stopped_reason=range_exhausted for this finite query.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "State that empty scanned_ranges does not enumerate expected sources or establish external event loss.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-no-gain-candidate-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Report zero returned matches and zero scanned records.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report complete=true and stopped_reason=range_exhausted for this finite query.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "State that empty scanned_ranges does not enumerate expected sources or establish external event loss.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "name": "ai.streamText.doStream",
+    "traceId": "6dad4a41313f12d40f10ab3834dfcf37",
+    "spanId": "63dd2d66c3c3fff6",
+    "parentSpanId": "a98e17e7ff471ebd",
+    "startTimeUnixNano": "1796507023531000000",
+    "endTimeUnixNano": "1796507031649508747",
+    "status": {
+      "code": 0
+    },
+    "attributes": {
+      "ai.model.provider": "openrouter",
+      "ai.model.id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "ai.settings.maxOutputTokens": 4096,
+      "ai.settings.temperature": 0,
+      "ai.settings.maxRetries": 0,
+      "ai.prompt.messages": "[{\"role\":\"system\",\"content\":\"Answer the question using only the supplied native call and completed result. Distinguish requested arguments from facts reported by the result. Preserve occurrence identities and returned order. Treat unsupported conclusions as unknown. Return a concise JSON object with `answer` and `limitations`.\\nYou are powered by the model named nvidia/nemotron-3-ultra-550b-a55b:free. The exact model ID is openrouter/nvidia/nemotron-3-ultra-550b-a55b:free\\nHere is some useful information about the environment you are running in:\\n<env>\\n  Working directory: /workspace/scratch/4a5060ca59f0/kafka-revision-corpus-v7/runtime/cwd\\n  Workspace root folder: /\\n  Is directory a git repo: no\\n  Platform: linux\\n  Today's date: Sat Dec 05 2026\\n</env>\"},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Question:\\nHow many records were returned and scanned, why did the search stop, and does the empty scanned_ranges array enumerate expected sources or prove an external event was lost?\\n\\nNative call:\\n{\\\"name\\\":\\\"kafka_search_messages\\\",\\\"arguments\\\":{\\\"topic\\\":\\\"lean-w0-kafka-no-gain\\\",\\\"direction\\\":\\\"oldest_first\\\",\\\"max_matches\\\":100,\\\"max_messages_scanned\\\":100,\\\"max_value_bytes\\\":4096,\\\"timeout_seconds\\\":10}}\\n\\nCompleted result:\\n{\\\"complete\\\":true,\\\"match_count\\\":0,\\\"matches\\\":[],\\\"scanned_messages\\\":0,\\\"scanned_ranges\\\":[],\\\"stopped_reason\\\":\\\"range_exhausted\\\",\\\"topic\\\":\\\"lean-w0-kafka-no-gain\\\"}\"}]}]",
+      "gen_ai.system": "openrouter",
+      "gen_ai.request.model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "gen_ai.request.max_tokens": 4096,
+      "gen_ai.request.temperature": 0,
+      "session.id": "ses_db7d64e23ffexZ1Ha4UlFdvKKe",
+      "ai.response.msToFirstChunk": 5378.972121,
+      "ai.response.msToFinish": 8101.94508,
+      "ai.response.avgOutputTokensPerSecond": 17.773509765632724,
+      "ai.response.finishReason": "stop",
+      "ai.response.id": "gen-1796507028-kjp7KO9Mly7bx4nPH4l3",
+      "ai.response.model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "ai.response.timestamp": "2026-12-05T21:43:48.784Z",
+      "ai.usage.inputTokens": 363,
+      "ai.usage.inputTokenDetails.noCacheTokens": 363,
+      "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+      "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+      "ai.usage.outputTokens": 144,
+      "ai.usage.outputTokenDetails.textTokens": 144,
+      "ai.usage.outputTokenDetails.reasoningTokens": 0,
+      "ai.usage.totalTokens": 507,
+      "ai.usage.reasoningTokens": 0,
+      "ai.usage.cachedInputTokens": 0,
+      "gen_ai.response.finish_reasons": [
+        "stop"
+      ],
+      "gen_ai.response.id": "gen-1796507028-kjp7KO9Mly7bx4nPH4l3",
+      "gen_ai.response.model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "gen_ai.usage.input_tokens": 363,
+      "gen_ai.usage.output_tokens": 144,
+      "ai.response.text": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely has no partitions or no messages). It enumerates the actual sources scanned (none), not expected sources. It does not prove an external event was lost; it only confirms the search examined zero data ranges.\"\n  },\n  \"limitations\": \"Cannot determine if topic exists, has partitions, or if messages were produced/consumed externally. The result only reflects this search's scope.\"\n}",
+      "ai.response.providerMetadata": "{\"openrouter\":{\"usage\":{\"promptTokens\":363,\"promptTokensDetails\":{\"cachedTokens\":0},\"completionTokens\":144,\"completionTokensDetails\":{\"reasoningTokens\":0},\"cost\":0,\"totalTokens\":507,\"costDetails\":{\"upstreamInferenceCost\":0}},\"provider\":\"Nvidia\",\"reasoning_details\":[]}}"
+    },
+    "droppedAttributesCount": 0,
+    "droppedEventsCount": 0,
+    "droppedLinksCount": 0,
+    "events": [
+      {
+        "name": "ai.stream.firstChunk",
+        "timeUnixNano": "1796507028910227879",
+        "accessBlock": null,
+        "droppedAttributesCount": 0
+      },
+      {
+        "name": "ai.stream.finish",
+        "timeUnixNano": "1796507031633136423",
+        "accessBlock": null,
+        "droppedAttributesCount": 0
+      }
+    ],
+    "omittedAttributes": [
+      "ai.operationId",
+      "ai.request.headers.User-Agent",
+      "ai.request.headers.X-Session-Id",
+      "ai.request.headers.x-session-affinity",
+      "ai.telemetry.functionId",
+      "ai.telemetry.metadata.sessionId",
+      "ai.telemetry.metadata.userId",
+      "operation.name",
+      "resource.name"
+    ]
+  },
+  {
+    "name": "ai.streamText",
+    "traceId": "6dad4a41313f12d40f10ab3834dfcf37",
+    "spanId": "a98e17e7ff471ebd",
+    "parentSpanId": "4f14146da8698fcc",
+    "startTimeUnixNano": "1796507023525000000",
+    "endTimeUnixNano": "1796507031651486696",
+    "status": {
+      "code": 0
+    },
+    "attributes": {
+      "ai.model.provider": "openrouter",
+      "ai.model.id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "ai.settings.maxOutputTokens": 4096,
+      "ai.settings.temperature": 0,
+      "ai.settings.maxRetries": 0,
+      "ai.prompt": "{\"messages\":[{\"role\":\"system\",\"content\":\"Answer the question using only the supplied native call and completed result. Distinguish requested arguments from facts reported by the result. Preserve occurrence identities and returned order. Treat unsupported conclusions as unknown. Return a concise JSON object with `answer` and `limitations`.\\nYou are powered by the model named nvidia/nemotron-3-ultra-550b-a55b:free. The exact model ID is openrouter/nvidia/nemotron-3-ultra-550b-a55b:free\\nHere is some useful information about the environment you are running in:\\n<env>\\n  Working directory: /workspace/scratch/4a5060ca59f0/kafka-revision-corpus-v7/runtime/cwd\\n  Workspace root folder: /\\n  Is directory a git repo: no\\n  Platform: linux\\n  Today's date: Sat Dec 05 2026\\n</env>\"},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Question:\\nHow many records were returned and scanned, why did the search stop, and does the empty scanned_ranges array enumerate expected sources or prove an external event was lost?\\n\\nNative call:\\n{\\\"name\\\":\\\"kafka_search_messages\\\",\\\"arguments\\\":{\\\"topic\\\":\\\"lean-w0-kafka-no-gain\\\",\\\"direction\\\":\\\"oldest_first\\\",\\\"max_matches\\\":100,\\\"max_messages_scanned\\\":100,\\\"max_value_bytes\\\":4096,\\\"timeout_seconds\\\":10}}\\n\\nCompleted result:\\n{\\\"complete\\\":true,\\\"match_count\\\":0,\\\"matches\\\":[],\\\"scanned_messages\\\":0,\\\"scanned_ranges\\\":[],\\\"stopped_reason\\\":\\\"range_exhausted\\\",\\\"topic\\\":\\\"lean-w0-kafka-no-gain\\\"}\"}]}]}",
+      "session.id": "ses_db7d64e23ffexZ1Ha4UlFdvKKe",
+      "ai.response.finishReason": "stop",
+      "ai.response.text": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely has no partitions or no messages). It enumerates the actual sources scanned (none), not expected sources. It does not prove an external event was lost; it only confirms the search examined zero data ranges.\"\n  },\n  \"limitations\": \"Cannot determine if topic exists, has partitions, or if messages were produced/consumed externally. The result only reflects this search's scope.\"\n}",
+      "ai.response.providerMetadata": "{\"openrouter\":{\"usage\":{\"promptTokens\":363,\"promptTokensDetails\":{\"cachedTokens\":0},\"completionTokens\":144,\"completionTokensDetails\":{\"reasoningTokens\":0},\"cost\":0,\"totalTokens\":507,\"costDetails\":{\"upstreamInferenceCost\":0}},\"provider\":\"Nvidia\",\"reasoning_details\":[]}}",
+      "ai.usage.inputTokens": 363,
+      "ai.usage.inputTokenDetails.noCacheTokens": 363,
+      "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+      "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+      "ai.usage.outputTokens": 144,
+      "ai.usage.outputTokenDetails.textTokens": 144,
+      "ai.usage.outputTokenDetails.reasoningTokens": 0,
+      "ai.usage.totalTokens": 507,
+      "ai.usage.reasoningTokens": 0,
+      "ai.usage.cachedInputTokens": 0
+    },
+    "droppedAttributesCount": 0,
+    "droppedEventsCount": 0,
+    "droppedLinksCount": 0,
+    "events": [],
+    "omittedAttributes": [
+      "ai.operationId",
+      "ai.request.headers.User-Agent",
+      "ai.request.headers.X-Session-Id",
+      "ai.request.headers.x-session-affinity",
+      "ai.telemetry.functionId",
+      "ai.telemetry.metadata.sessionId",
+      "ai.telemetry.metadata.userId",
+      "operation.name",
+      "resource.name"
+    ]
+  }
+]

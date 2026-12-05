@@ -106,3 +106,22 @@ House/Lamport grades. Both families passed the 20% token target but failed the
 critical-answer gate and remain **HOLD for utility promotion**. The complete
 captures and both independent verdicts are retained; no response was repaired
 or excluded. W2 remains HOLD, and no merge or publication is authorized.
+
+## Sole Kafka revision: execution closed
+
+The [protocol 7 result](NEMOTRON-KAFKA-REVISION-RESULTS.md) now records the entire
+permitted Kafka-only revision, with the same Nemotron model and fixed criteria.
+Both agents approved the source, entry and complete frozen bundle before the
+[successful exact-SHA CI](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47572017622)
+on `50a0f1459644ac783e4db239701c57b03656d268`. All 18 physical sessions were
+attempted once, covering 24 logical cells through the six declared reuses;
+seventeen observations qualified structurally.
+
+The final backend required forced cleanup despite complete captured response
+and SSE frame. Its 507 observed SDK tokens remain diagnostic and its complete
+primary count remains unknown. The accepted physical subtotal is 20,341 across
+the other seventeen sessions; no full candidate saving is claimed. Critical
+interpretation errors also remain. All 312 original emitted files, independent
+reviews and accounting evidence are retained separately from the original run.
+The one permitted revision is exhausted. Kafka, multi-hop and W2 remain HOLD;
+stop for review without another campaign, merge or release.

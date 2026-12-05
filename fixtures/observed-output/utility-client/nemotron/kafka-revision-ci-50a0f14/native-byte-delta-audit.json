@@ -1,0 +1,620 @@
+{
+  "scope": "Read-only retained native CI byte/build comparison. No model, client, CI rerun or corpus semantic grading.",
+  "runs": [
+    {
+      "candidate": "fdc8252ba9b10cbbada55083a9bbc90b30a32297",
+      "sourceTree": "cc96242d24a44fc9551daf9163ad0c600f330541",
+      "runId": "47568794086",
+      "identity": {
+        "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-candidate.json",
+        "bytes": 569,
+        "sha256": "afca13d308f7c7fe2b690cc22322c2320aa88c459bfd3cf0d5baa3f12c0b0e0a"
+      },
+      "nativeReport": {
+        "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/report.json",
+        "bytes": 16634,
+        "sha256": "2b377f657599169e471a311b992d2133ef29a4e59f3671915f4c38725da55efb"
+      },
+      "utilityManifest": {
+        "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-utility/manifest.json",
+        "bytes": 75607,
+        "sha256": "62f7eb7313df069c38950edfb363d7388963546c23efa192b0de2b6ff111ec52"
+      },
+      "package": {
+        "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/automatic-installed-Uk6V4H/hugr-lean-0.7.0.tgz",
+        "bytes": 297088,
+        "sha256": "0efcbbb0fb2902b73e892551338b3827614cf2560b46e4d54c93f09ce47d7cee"
+      },
+      "actualDistJSFiles": 97,
+      "actualDistMatchesOwnQualifiedManifest": true,
+      "builtTreeSHA256": "da6578622bd5a7cc24fe199ad050e2c9aadd74c579fb7b5457b7043378de8025",
+      "cases": [
+        {
+          "case": "search-difference",
+          "inputBytes": 5681,
+          "outputBytes": 2277,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/search-difference/before.txt",
+              "bytes": 5681,
+              "sha256": "f5b12a3554c9ce20a2a28ede379941ebf4ba5a6746853322667aa8391bb4abad"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/search-difference/after.txt",
+              "bytes": 2277,
+              "sha256": "b6f5ee01eb90c116caf9636f3164b3103616270b69b5d16f58f845708b98c808"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/search-difference/next-model.txt",
+              "bytes": 2277,
+              "sha256": "b6f5ee01eb90c116caf9636f3164b3103616270b69b5d16f58f845708b98c808"
+            }
+          },
+          "independentReconstructionReportedByCI": true,
+          "untouchedControl": false
+        },
+        {
+          "case": "search-limited",
+          "inputBytes": 1542,
+          "outputBytes": 1256,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/search-limited/before.txt",
+              "bytes": 1542,
+              "sha256": "8225161782b06b4f70a7b8bcd30ddf72cd016a40a2d8559dd408eb6d6f278b7b"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/search-limited/after.txt",
+              "bytes": 1256,
+              "sha256": "a611d5fd93a3c9898ebb10f7dbe8af7ba090acd7a1768e6d2825e2fd3e655e33"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/search-limited/next-model.txt",
+              "bytes": 1256,
+              "sha256": "a611d5fd93a3c9898ebb10f7dbe8af7ba090acd7a1768e6d2825e2fd3e655e33"
+            }
+          },
+          "independentReconstructionReportedByCI": true,
+          "untouchedControl": false
+        },
+        {
+          "case": "search-no-gain",
+          "inputBytes": 154,
+          "outputBytes": 154,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/search-no-gain/before.txt",
+              "bytes": 154,
+              "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/search-no-gain/after.txt",
+              "bytes": 154,
+              "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/search-no-gain/next-model.txt",
+              "bytes": 154,
+              "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+            }
+          },
+          "independentReconstructionReportedByCI": false,
+          "untouchedControl": true
+        },
+        {
+          "case": "search-disabled",
+          "inputBytes": 5681,
+          "outputBytes": 5681,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/search-disabled/before.txt",
+              "bytes": 5681,
+              "sha256": "f5b12a3554c9ce20a2a28ede379941ebf4ba5a6746853322667aa8391bb4abad"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/search-disabled/after.txt",
+              "bytes": 5681,
+              "sha256": "f5b12a3554c9ce20a2a28ede379941ebf4ba5a6746853322667aa8391bb4abad"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/search-disabled/next-model.txt",
+              "bytes": 5681,
+              "sha256": "f5b12a3554c9ce20a2a28ede379941ebf4ba5a6746853322667aa8391bb4abad"
+            }
+          },
+          "independentReconstructionReportedByCI": false,
+          "untouchedControl": true
+        },
+        {
+          "case": "copy-versions",
+          "inputBytes": 31214,
+          "outputBytes": 15916,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/copy-versions/before.txt",
+              "bytes": 31214,
+              "sha256": "8315288b2da6602f537cf7a284a388c8373edc04a42b55190e9dc4e2700e8178"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/copy-versions/after.txt",
+              "bytes": 15916,
+              "sha256": "c7a8a209a290368d290948a5c9766c1862c0f83d30f86b12b875a6398b26abea"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/copy-versions/next-model.txt",
+              "bytes": 15916,
+              "sha256": "c7a8a209a290368d290948a5c9766c1862c0f83d30f86b12b875a6398b26abea"
+            }
+          },
+          "independentReconstructionReportedByCI": true,
+          "untouchedControl": false
+        },
+        {
+          "case": "copy-partial",
+          "inputBytes": 5449,
+          "outputBytes": 3348,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/copy-partial/before.txt",
+              "bytes": 5449,
+              "sha256": "736cbc82221bba06635eb6f73f8bf606d008f02f5a7b7dd538b3d9a8c1a82c3a"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/copy-partial/after.txt",
+              "bytes": 3348,
+              "sha256": "79c4f7100a717852aa666f98732c2c254716fdc019bac246524c9bfc226573c6"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/copy-partial/next-model.txt",
+              "bytes": 3348,
+              "sha256": "79c4f7100a717852aa666f98732c2c254716fdc019bac246524c9bfc226573c6"
+            }
+          },
+          "independentReconstructionReportedByCI": true,
+          "untouchedControl": false
+        },
+        {
+          "case": "copy-no-gain",
+          "inputBytes": 1409,
+          "outputBytes": 1409,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/copy-no-gain/before.txt",
+              "bytes": 1409,
+              "sha256": "3cceb8cbb173231ceacdb6741cfda7e254dd26a6fc14e69285af9e9c44c318fc"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/copy-no-gain/after.txt",
+              "bytes": 1409,
+              "sha256": "3cceb8cbb173231ceacdb6741cfda7e254dd26a6fc14e69285af9e9c44c318fc"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/copy-no-gain/next-model.txt",
+              "bytes": 1409,
+              "sha256": "3cceb8cbb173231ceacdb6741cfda7e254dd26a6fc14e69285af9e9c44c318fc"
+            }
+          },
+          "independentReconstructionReportedByCI": false,
+          "untouchedControl": true
+        },
+        {
+          "case": "copy-disabled",
+          "inputBytes": 31214,
+          "outputBytes": 31214,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/copy-disabled/before.txt",
+              "bytes": 31214,
+              "sha256": "c955b43ef39e5324e1a0c74fcf8aab18c9c67f658f85211931aa4ae3f0c61de6"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/copy-disabled/after.txt",
+              "bytes": 31214,
+              "sha256": "c955b43ef39e5324e1a0c74fcf8aab18c9c67f658f85211931aa4ae3f0c61de6"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-fdc8252/native/observed-native/proof/copy-disabled/next-model.txt",
+              "bytes": 31214,
+              "sha256": "c955b43ef39e5324e1a0c74fcf8aab18c9c67f658f85211931aa4ae3f0c61de6"
+            }
+          },
+          "independentReconstructionReportedByCI": false,
+          "untouchedControl": true
+        }
+      ]
+    },
+    {
+      "candidate": "50a0f1459644ac783e4db239701c57b03656d268",
+      "sourceTree": "cc96242d24a44fc9551daf9163ad0c600f330541",
+      "runId": "47572017622",
+      "identity": {
+        "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-candidate.json",
+        "bytes": 569,
+        "sha256": "936757ce4f8439e72ec56eb65efef946bb8554601b8b5cfa7b7c1c5252876627"
+      },
+      "nativeReport": {
+        "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/report.json",
+        "bytes": 16634,
+        "sha256": "eac5a738f2e0acfc673e057945eda86599165dceda4d10d17a2555c448de6e9a"
+      },
+      "utilityManifest": {
+        "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-utility/manifest.json",
+        "bytes": 75607,
+        "sha256": "b6958245a7579920bd2ab722f14780ee1ccab0beb7865f179f49f21976855138"
+      },
+      "package": {
+        "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/automatic-installed-6WFrPj/hugr-lean-0.7.0.tgz",
+        "bytes": 299963,
+        "sha256": "cb35409c147fa1595249a9da644717743da12f8d0943a4c8de2751371b91e439"
+      },
+      "actualDistJSFiles": 97,
+      "actualDistMatchesOwnQualifiedManifest": true,
+      "builtTreeSHA256": "da6578622bd5a7cc24fe199ad050e2c9aadd74c579fb7b5457b7043378de8025",
+      "cases": [
+        {
+          "case": "search-difference",
+          "inputBytes": 5684,
+          "outputBytes": 2089,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/search-difference/before.txt",
+              "bytes": 5684,
+              "sha256": "a91f5d98d11229717e177700df41cdfa9425a05b749e529cad8d16edc2d44936"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/search-difference/after.txt",
+              "bytes": 2089,
+              "sha256": "06a6f533c8444a9f0d257d64f2b022d05e1e19439268151458a0332e8ccdedd7"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/search-difference/next-model.txt",
+              "bytes": 2089,
+              "sha256": "06a6f533c8444a9f0d257d64f2b022d05e1e19439268151458a0332e8ccdedd7"
+            }
+          },
+          "independentReconstructionReportedByCI": true,
+          "untouchedControl": false
+        },
+        {
+          "case": "search-limited",
+          "inputBytes": 1542,
+          "outputBytes": 1256,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/search-limited/before.txt",
+              "bytes": 1542,
+              "sha256": "6ab792a83c6681320f017bc99fddad5cd538382880b5d81a68dbc0aa641659ee"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/search-limited/after.txt",
+              "bytes": 1256,
+              "sha256": "48e7c66613f7c195ac1d30e2521016c8bc758235064b16b925bcf9984041f5ed"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/search-limited/next-model.txt",
+              "bytes": 1256,
+              "sha256": "48e7c66613f7c195ac1d30e2521016c8bc758235064b16b925bcf9984041f5ed"
+            }
+          },
+          "independentReconstructionReportedByCI": true,
+          "untouchedControl": false
+        },
+        {
+          "case": "search-no-gain",
+          "inputBytes": 154,
+          "outputBytes": 154,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/search-no-gain/before.txt",
+              "bytes": 154,
+              "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/search-no-gain/after.txt",
+              "bytes": 154,
+              "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/search-no-gain/next-model.txt",
+              "bytes": 154,
+              "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+            }
+          },
+          "independentReconstructionReportedByCI": false,
+          "untouchedControl": true
+        },
+        {
+          "case": "search-disabled",
+          "inputBytes": 5684,
+          "outputBytes": 5684,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/search-disabled/before.txt",
+              "bytes": 5684,
+              "sha256": "a91f5d98d11229717e177700df41cdfa9425a05b749e529cad8d16edc2d44936"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/search-disabled/after.txt",
+              "bytes": 5684,
+              "sha256": "a91f5d98d11229717e177700df41cdfa9425a05b749e529cad8d16edc2d44936"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/search-disabled/next-model.txt",
+              "bytes": 5684,
+              "sha256": "a91f5d98d11229717e177700df41cdfa9425a05b749e529cad8d16edc2d44936"
+            }
+          },
+          "independentReconstructionReportedByCI": false,
+          "untouchedControl": true
+        },
+        {
+          "case": "copy-versions",
+          "inputBytes": 31215,
+          "outputBytes": 15917,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/copy-versions/before.txt",
+              "bytes": 31215,
+              "sha256": "8da8d08ff6dff3f31ce3bf69f42928e330a8c134edfca70b612d6f17a1ce6bee"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/copy-versions/after.txt",
+              "bytes": 15917,
+              "sha256": "f8fa906a65aa6cceb88d27d4bb855afb82820b0493fcd1c169aedf070d606c09"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/copy-versions/next-model.txt",
+              "bytes": 15917,
+              "sha256": "f8fa906a65aa6cceb88d27d4bb855afb82820b0493fcd1c169aedf070d606c09"
+            }
+          },
+          "independentReconstructionReportedByCI": true,
+          "untouchedControl": false
+        },
+        {
+          "case": "copy-partial",
+          "inputBytes": 5449,
+          "outputBytes": 3348,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/copy-partial/before.txt",
+              "bytes": 5449,
+              "sha256": "cf16536ffcef556d2e25c69a6af6fa8cf88323f38c5b563ea831cc71838b8721"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/copy-partial/after.txt",
+              "bytes": 3348,
+              "sha256": "212efa1750c8e695a4ab99ee10411be92e272ff270bb935741d7e7e5d0b08c65"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/copy-partial/next-model.txt",
+              "bytes": 3348,
+              "sha256": "212efa1750c8e695a4ab99ee10411be92e272ff270bb935741d7e7e5d0b08c65"
+            }
+          },
+          "independentReconstructionReportedByCI": true,
+          "untouchedControl": false
+        },
+        {
+          "case": "copy-no-gain",
+          "inputBytes": 1410,
+          "outputBytes": 1410,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/copy-no-gain/before.txt",
+              "bytes": 1410,
+              "sha256": "539f17230643e568c61d3c8f4710d6b82032e4fa5704fe9728eb725be6f17e7a"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/copy-no-gain/after.txt",
+              "bytes": 1410,
+              "sha256": "539f17230643e568c61d3c8f4710d6b82032e4fa5704fe9728eb725be6f17e7a"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/copy-no-gain/next-model.txt",
+              "bytes": 1410,
+              "sha256": "539f17230643e568c61d3c8f4710d6b82032e4fa5704fe9728eb725be6f17e7a"
+            }
+          },
+          "independentReconstructionReportedByCI": false,
+          "untouchedControl": true
+        },
+        {
+          "case": "copy-disabled",
+          "inputBytes": 31215,
+          "outputBytes": 31215,
+          "nextModelByteExact": true,
+          "files": {
+            "before.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/copy-disabled/before.txt",
+              "bytes": 31215,
+              "sha256": "1e0e64cfcfc26a173e4be8bc5b0e03208a420a9ea8d295ed3d9d9b91afe58cf1"
+            },
+            "after.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/copy-disabled/after.txt",
+              "bytes": 31215,
+              "sha256": "1e0e64cfcfc26a173e4be8bc5b0e03208a420a9ea8d295ed3d9d9b91afe58cf1"
+            },
+            "next-model.txt": {
+              "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-ci-50a0f14/native/observed-native/proof/copy-disabled/next-model.txt",
+              "bytes": 31215,
+              "sha256": "1e0e64cfcfc26a173e4be8bc5b0e03208a420a9ea8d295ed3d9d9b91afe58cf1"
+            }
+          },
+          "independentReconstructionReportedByCI": false,
+          "untouchedControl": true
+        }
+      ]
+    }
+  ],
+  "actual97DistJSFilesByteIdenticalAcrossPackages": true,
+  "searchDifferenceInputChangesOnly": [
+    {
+      "path": "/matches/0/headers/kafka-mcp-produced-at",
+      "before": "2026-12-05T21:03:03Z",
+      "after": "2026-12-05T21:36:57Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/0/timestamp",
+      "before": "2026-12-05T21:03:03.672Z",
+      "after": "2026-12-05T21:36:57.386Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/1/headers/kafka-mcp-produced-at",
+      "before": "2026-12-05T21:03:03Z",
+      "after": "2026-12-05T21:36:57Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/1/timestamp",
+      "before": "2026-12-05T21:03:03.979Z",
+      "after": "2026-12-05T21:36:57.727Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/2/headers/kafka-mcp-produced-at",
+      "before": "2026-12-05T21:03:03Z",
+      "after": "2026-12-05T21:36:57Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/2/timestamp",
+      "before": "2026-12-05T21:03:03.982Z",
+      "after": "2026-12-05T21:36:57.73Z",
+      "utf8Delta": -1
+    },
+    {
+      "path": "/matches/3/headers/kafka-mcp-produced-at",
+      "before": "2026-12-05T21:03:03Z",
+      "after": "2026-12-05T21:36:57Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/3/timestamp",
+      "before": "2026-12-05T21:03:03.984Z",
+      "after": "2026-12-05T21:36:57.732Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/4/headers/kafka-mcp-produced-at",
+      "before": "2026-12-05T21:03:03Z",
+      "after": "2026-12-05T21:36:57Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/4/timestamp",
+      "before": "2026-12-05T21:03:03.986Z",
+      "after": "2026-12-05T21:36:57.739Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/5/headers/kafka-mcp-produced-at",
+      "before": "2026-12-05T21:03:03Z",
+      "after": "2026-12-05T21:36:57Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/5/timestamp",
+      "before": "2026-12-05T21:03:03.994Z",
+      "after": "2026-12-05T21:36:57.743Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/6/headers/kafka-mcp-produced-at",
+      "before": "2026-12-05T21:03:03Z",
+      "after": "2026-12-05T21:36:57Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/6/timestamp",
+      "before": "2026-12-05T21:03:03.997Z",
+      "after": "2026-12-05T21:36:57.747Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/7/headers/kafka-mcp-produced-at",
+      "before": "2026-12-05T21:03:03Z",
+      "after": "2026-12-05T21:36:57Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/7/timestamp",
+      "before": "2026-12-05T21:03:03.999Z",
+      "after": "2026-12-05T21:36:57.749Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/8/headers/kafka-mcp-produced-at",
+      "before": "2026-12-05T21:03:04Z",
+      "after": "2026-12-05T21:36:57Z",
+      "utf8Delta": 0
+    },
+    {
+      "path": "/matches/8/timestamp",
+      "before": "2026-12-05T21:03:04Z",
+      "after": "2026-12-05T21:36:57.751Z",
+      "utf8Delta": 4
+    }
+  ],
+  "decomposition": {
+    "inputBytes": {
+      "before": 5681,
+      "after": 5684,
+      "delta": 3
+    },
+    "timestampLexemeDelta": 3,
+    "timestampDetails": "Row 2 timestamp loses one fractional digit (-1 B); row 8 gains .751 (+4 B). All other changed timestamp strings have equal lengths.",
+    "lastRowHeaderBytes": {
+      "before": 193,
+      "after": 2,
+      "delta": -191
+    },
+    "headerReason": "Earlier run crossed 21:03:03Z to 21:03:04Z before the last record. New run produced every record at 21:36:57Z, so the last row header exactly equals the preceding row and is represented by [].",
+    "outputBytes": {
+      "before": 2277,
+      "after": 2089,
+      "delta": -188
+    },
+    "equation": "2277 + 3 - 191 = 2089",
+    "allOtherReturnedFieldsAndNotationUnchanged": true
+  },
+  "independentLexicalReconstruction": {
+    "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-accounting-audit/native-ci-oracle.json",
+    "bytes": 1778,
+    "sha256": "97e364d1809f3db45770b80c7e25984ba7eafdbac1acefc838ac5c48ec04e6cc"
+  },
+  "frozenCampaignView": {
+    "input": {
+      "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-client-bundle-v7/prior/historical/inputs/fixtures/observed-output/kafka/native/difference.text.json",
+      "bytes": 5684,
+      "sha256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03"
+    },
+    "view": {
+      "path": "/workspace/scratch/4a5060ca59f0/kafka-revision-client-bundle-v7/views/kafka/difference.txt",
+      "bytes": 2280,
+      "sha256": "56b6e9a0076b5857492995e912bd35066b102d81e5cbf30007ee2d628226a6c4"
+    },
+    "note": "The campaign uses the original frozen data, not either newly produced CI input. Its independently fixed 5684 -> 2280 bytes remain unchanged."
+  },
+  "limitations": [
+    "Native proof uses existing MCP plugin integration and a fixture model controller.",
+    "This audit proves retained build equality, field changes, byte passage and lexical reconstruction; it does not grade real-model utility or prove global shell activation."
+  ]
+}

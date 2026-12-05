@@ -1,0 +1,80 @@
+{
+  "id": "kafka-difference-native-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 2424
+  },
+  "startedAt": "2026-12-05T21:38:42.471Z",
+  "sessionID": "ses_db7dad94effecq2awbp4pky3vf",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "46a571671ef85f1ba4815b5072b48b7c",
+      "spanId": "81375af0ac7198e0",
+      "parentSpanId": "2c9e8eae54810700",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796506733-ZPby6RKV0zmfDEwmDMez",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"differing_status\": \"rejected\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference / partition 1 / offset 2\",\n    \"occurrences_per_partition\": {\n      \"partition_0\": 3,\n      \"partition_1\": 3,\n      \"partition_2\": 3\n    },\n    \"producer_scan_scope\": \"Scanned 3 messages per partition (offsets 0-2) across all 3 partitions, total 9 messages scanned. Stopped because range exhausted.\"\n  },\n  \"limitations\": \"Only 9 messages were scanned (3 per partition, offsets 0-2). If additional messages exist beyond offset 2 in any partition, they were not examined. The scan was limited to max_messages_scanned=100 and max_matches=100, but the topic only contained 9 messages in the scanned range.\"\n}",
+      "usage": {
+        "primaryTokens": 2424,
+        "inputTokens": 2224,
+        "outputTokens": 200,
+        "reported": {
+          "ai.usage.inputTokens": 2224,
+          "ai.usage.inputTokenDetails.noCacheTokens": 2224,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 200,
+          "ai.usage.outputTokenDetails.textTokens": 200,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 2424,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 2224,
+          "gen_ai.usage.output_tokens": 200
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 2224,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 200,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 2424,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "46a571671ef85f1ba4815b5072b48b7c",
+      "spanId": "81375af0ac7198e0",
+      "messageID": "msg_248252f68001GIOA3WCicU87rx",
+      "startPartID": "prt_248255071001APqMe9a3pLI8jJ",
+      "finishPartID": "prt_248255f27001IaEwvZ27VPhGTj"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"differing_status\": \"rejected\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference / partition 1 / offset 2\",\n    \"occurrences_per_partition\": {\n      \"partition_0\": 3,\n      \"partition_1\": 3,\n      \"partition_2\": 3\n    },\n    \"producer_scan_scope\": \"Scanned 3 messages per partition (offsets 0-2) across all 3 partitions, total 9 messages scanned. Stopped because range exhausted.\"\n  },\n  \"limitations\": \"Only 9 messages were scanned (3 per partition, offsets 0-2). If additional messages exist beyond offset 2 in any partition, they were not examined. The scan was limited to max_messages_scanned=100 and max_matches=100, but the topic only contained 9 messages in the scanned range.\"\n}",
+  "elapsedMilliseconds": 16979.483159
+}

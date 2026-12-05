@@ -1,0 +1,91 @@
+{
+  "argv": [
+    "/home/runner/work/_temp/observed-producers/kafka-mcp",
+    "--endpoint",
+    "w0"
+  ],
+  "producerPID": 4225,
+  "threads": [
+    4225,
+    4230,
+    4231,
+    4232,
+    4233,
+    4234,
+    4235,
+    4236,
+    4237,
+    4238
+  ],
+  "terminalBoundaries": {
+    "4233": {
+      "code": 0,
+      "signal": null
+    },
+    "4232": {
+      "code": 0,
+      "signal": null
+    },
+    "4231": {
+      "code": 0,
+      "signal": null
+    },
+    "4230": {
+      "code": 0,
+      "signal": null
+    },
+    "4238": {
+      "code": 0,
+      "signal": null
+    },
+    "4235": {
+      "code": 0,
+      "signal": null
+    },
+    "4234": {
+      "code": 0,
+      "signal": null
+    },
+    "4237": {
+      "code": 0,
+      "signal": null
+    },
+    "4236": {
+      "code": 0,
+      "signal": null
+    },
+    "4225": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "completeObservedLifetime": true,
+  "producerExecs": 1,
+  "nativeToolCalls": 1,
+  "method": "search_messages",
+  "transportMetadata": {
+    "progressToken": 2
+  },
+  "argumentsUnchanged": true,
+  "producerPacketEqualsBeforeHook": true,
+  "nativeTextBytes": 5684,
+  "nativeTextSHA256": "a91f5d98d11229717e177700df41cdfa9425a05b749e529cad8d16edc2d44936",
+  "audit": {
+    "time": "2026-12-05T21:37:03.251688147Z",
+    "level": "DEBUG",
+    "msg": "tool call",
+    "tool": "search_messages",
+    "outcome": "ok",
+    "duration_ms": 73,
+    "endpoint": "w0",
+    "cluster": "w0-local",
+    "read_only": false,
+    "principal": "anonymous",
+    "client": "opencode",
+    "client_version": "1.18.17",
+    "confirm": false,
+    "item_count": 0,
+    "targets": "lean-w0-kafka-difference"
+  },
+  "scope": "One original MCP call. Producer-internal Kafka reads/writes remain its native behavior; no claim that one MCP call is one broker operation."
+}

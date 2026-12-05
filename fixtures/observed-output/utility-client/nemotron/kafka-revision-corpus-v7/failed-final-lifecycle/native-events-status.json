@@ -1,0 +1,23 @@
+{
+  "ready": true,
+  "intentionalClose": true,
+  "intentionalCloseAt": 1796507032813,
+  "ended": true,
+  "bytes": 26815,
+  "records": 113,
+  "errors": [
+    "Native SSE disconnect lacks complete frame and normal owned backend cleanup receipt"
+  ],
+  "reconnects": 0,
+  "termination": {
+    "kind": "error",
+    "receivedAt": 1796507034351,
+    "afterIntentionalClose": true,
+    "name": "TypeError",
+    "message": "terminated",
+    "causeCode": "UND_ERR_SOCKET",
+    "causeMessage": "other side closed",
+    "frameComplete": true,
+    "expected": false
+  }
+}

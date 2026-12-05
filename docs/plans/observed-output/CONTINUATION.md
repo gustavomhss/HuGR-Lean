@@ -1,15 +1,17 @@
 # Utility and competitive follow-up
 
+The [single permitted Kafka revision is complete](NEMOTRON-KAFKA-REVISION-RESULTS.md)
+and remains **HOLD**. All 18 sessions were attempted; 17 passed structural
+observation. The last backend required forced cleanup, leaving full candidate
+cost unknown. The revised notation also retained critical interpretation errors.
+The complete original captures and separate independent agent reviews are in Git.
+This protocol permits no further formatter revision or utility campaign; stop for
+review without merge or release. Multi-hop and W2 retain their earlier HOLDs.
+
 The [first Nemotron round is now complete](NEMOTRON-ROUND-1-RESULTS.md):
 34 physical sessions / 40 logical cells, complete native accounting, token gates
 passed and critical-answer gates failed. Both families remain held for utility
 promotion. The historical access records below are not that later evaluation.
-
-The [single permitted Kafka revision](CLIENT-UTILITY-KAFKA-REVISION-PROTOCOL.md)
-is now frozen in the [protocol 7 bundle](../../../fixtures/observed-output/utility-client/nemotron/kafka-revision-prepared/SOURCES.md).
-The revised source passed native CI on `fdc8252ba9b10cbbada55083a9bbc90b30a32297`.
-The 18-session replay still requires the published frozen-bundle CI gate before
-any revised answer. Multi-hop and W2 remain held.
 
 The active user-selected model is now **Nemotron 3 Ultra**. See the
 [protocol 6 evidence](CLIENT-UTILITY-NEMOTRON-EVIDENCE.md) for its successful

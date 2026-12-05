@@ -1,0 +1,80 @@
+{
+  "id": "kafka-identities-native-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1128
+  },
+  "startedAt": "2026-12-05T21:39:57.066Z",
+  "sessionID": "ses_db7d9b675ffe0q9QJHbfeZsD21",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "90669bba416200fc4b61306776adb6dc",
+      "spanId": "46ee623370c63ed4",
+      "parentSpanId": "e6811f02af07972f",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796506805-FJjb1Z95Rxv9Oy1GC0w9",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": \"4 distinct occurrences of the identical payload are shown. Their partition/offset addresses in returned order: (partition 0, offset 0), (partition 1, offset 0), (partition 0, offset 1), (partition 1, offset 1). The result only covers partitions 0 and 1; it does not identify every expected partition nor establish that any unlisted partition failed.\",\n  \"limitations\": \"The search scanned only partitions 0 and 1 (2 messages each) and stopped because the scanned ranges were exhausted. No information is provided about other partitions that may exist in the topic, so completeness across all partitions is unknown.\"\n}",
+      "usage": {
+        "primaryTokens": 1128,
+        "inputTokens": 986,
+        "outputTokens": 142,
+        "reported": {
+          "ai.usage.inputTokens": 986,
+          "ai.usage.inputTokenDetails.noCacheTokens": 986,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 142,
+          "ai.usage.outputTokenDetails.textTokens": 142,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1128,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 986,
+          "gen_ai.usage.output_tokens": 142
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 986,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 142,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1128,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "90669bba416200fc4b61306776adb6dc",
+      "spanId": "46ee623370c63ed4",
+      "messageID": "msg_248264f81001QNKzkBxEir07ti",
+      "startPartID": "prt_2482667da001HYqabHdxeV9NJ0",
+      "finishPartID": "prt_248268ebb001dS668Ed4L5ig34"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": \"4 distinct occurrences of the identical payload are shown. Their partition/offset addresses in returned order: (partition 0, offset 0), (partition 1, offset 0), (partition 0, offset 1), (partition 1, offset 1). The result only covers partitions 0 and 1; it does not identify every expected partition nor establish that any unlisted partition failed.\",\n  \"limitations\": \"The search scanned only partitions 0 and 1 (2 messages each) and stopped because the scanned ranges were exhausted. No information is provided about other partitions that may exist in the topic, so completeness across all partitions is unknown.\"\n}",
+  "elapsedMilliseconds": 20198.27168199999
+}

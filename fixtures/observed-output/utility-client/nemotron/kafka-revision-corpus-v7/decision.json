@@ -1,0 +1,51 @@
+{
+  "scope": "Derived final disposition; original generated report and both independent reviews remain immutable",
+  "decision": "HOLD",
+  "executionCheckpoint": "50a0f1459644ac783e4db239701c57b03656d268",
+  "sourceTree": "cc96242d24a44fc9551daf9163ad0c600f330541",
+  "manifestSHA256": "9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d",
+  "reportSHA256": "7c89380f9add1174882bf4e22ed6724e3a4fd05e1cfca0b1da55734eb254a675",
+  "gates": {
+    "bytePreservation": "PASS",
+    "nativeMCPIntegration": "PASS",
+    "pairedResourceBudgets": "PASS",
+    "criticalCandidateAnswers": "FAIL",
+    "completeObservationAndAccounting": "FAIL",
+    "atLeast20PercentFullPrimaryReduction": "UNKNOWN",
+    "competitiveDifferentiation": "UNVERIFIED"
+  },
+  "reviews": [
+    {
+      "reviewer": "house",
+      "file": "reviews/house/house-grades-final.json",
+      "sha256": "f5d04c1bae40c1a9631b577a7edcb267adfd0c2d8dd6729f55286e0c1151ca93",
+      "verdict": "HOLD"
+    },
+    {
+      "reviewer": "lamport",
+      "file": "reviews/lamport/grading-final.json",
+      "sha256": "0e5c4b9b380e54342e2991c9b92cec3edcc27c609b3b2de6db89c81352e22278",
+      "verdict": "HOLD"
+    }
+  ],
+  "sharedSemanticBlockers": [
+    "Both candidate difference trials swap partition1/offset2 to partition2/offset1.",
+    "Both candidate limited trials misidentify the second exact repeated payload as empty or unknown."
+  ],
+  "sharedLifecycleBlocker": "Final candidate owner required SIGKILL after SIGTERM grace; primary remains null despite complete captured answer/frame and diagnostic507 tokens.",
+  "qualifiedAllCriticalCandidateAnswers": 2,
+  "qualifiedOverallCandidateAnswers": 1,
+  "candidateAnswers": 8,
+  "reviewerDifferences": "Keep original independent counts visible; no joint consensus on disputed readings and no favorable-grader selection.",
+  "knownPhysicalPrimarySubtotal": 20341,
+  "completePhysicalPrimaryTotal": null,
+  "candidatePrimarySubtotal": 7974,
+  "completeCandidatePrimaryTotal": null,
+  "lastObservedUnqualifiedTokens": 507,
+  "permittedKafkaRevisions": 1,
+  "consumedKafkaRevisions": 1,
+  "furtherModelCampaignAuthorizedByProtocol": false,
+  "multiHopDisposition": "Prior round HOLD retained; not rerun.",
+  "boundedEventsDisposition": "HOLD",
+  "mergeOrReleaseAuthorized": false
+}

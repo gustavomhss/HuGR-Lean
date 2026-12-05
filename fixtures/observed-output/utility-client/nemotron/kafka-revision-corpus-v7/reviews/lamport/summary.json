@@ -1,0 +1,121 @@
+{
+  "reviewer": "Leslie Lamport lens, independent AI agent; not the real person or a human grader",
+  "status": "FINAL IMMUTABLE independent revision7 semantic and evidence review",
+  "completedAtUTC": "2026-12-05T22:02:32.712084+00:00",
+  "sourceSHA": "50a0f1459644ac783e4db239701c57b03656d268",
+  "manifestSHA256": "9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d",
+  "peerAdjudicationSHA256": "c915af37fd209b69061cb78652de4566903555277a40fb50e49b54b0e29b6dcb",
+  "reportSHA256": "7c89380f9add1174882bf4e22ed6724e3a4fd05e1cfca0b1da55734eb254a675",
+  "methodNotes": [
+    "answered evaluates coverage; correct evaluates assertions. Only their conjunction passes.",
+    "The task1 difference answer acknowledges absent content without an explicit event-id assignment; its event criterion remains unanswered. Task2 explicitly assigns evt-w0-1042 and is unsupported.",
+    "The limited candidates name the two addresses correctly but explicitly misidentify the second body as empty/unknown; this reviewer marks the body-identification criterion incorrect as well as recording the false content claim.",
+    "Finite-scope/internal-order wording is evaluated under the predeclared Lamport reading; residual peer differences may be recorded later in a separate addendum, never by overwriting this file.",
+    "Critical text counts include three assessable criteria from the failed final capture. That trial is never counted as evidence-qualified; allCriticalWithValidEvidence and overallCorrectWithValidEvidence remain separate.",
+    "No House revision7 semantic grade was read or exchanged before this final artifact was written."
+  ],
+  "conditionSummary": {
+    "native": {
+      "responses": 8,
+      "criticalPassedInCapturedText": 26,
+      "criticalCount": 30,
+      "allCriticalCapturedAnswers": 4,
+      "allCriticalWithValidEvidence": 4,
+      "overallCorrectWithValidEvidence": 2,
+      "structuralSuccesses": 8
+    },
+    "candidate": {
+      "responses": 8,
+      "criticalPassedInCapturedText": 25,
+      "criticalCount": 30,
+      "allCriticalCapturedAnswers": 3,
+      "allCriticalWithValidEvidence": 2,
+      "overallCorrectWithValidEvidence": 1,
+      "structuralSuccesses": 7
+    },
+    "task": {
+      "responses": 8,
+      "criticalPassedInCapturedText": 23,
+      "criticalCount": 30,
+      "allCriticalCapturedAnswers": 4,
+      "allCriticalWithValidEvidence": 4,
+      "overallCorrectWithValidEvidence": 2,
+      "structuralSuccesses": 8
+    }
+  },
+  "physicalSummary": {
+    "responses": 18,
+    "criticalPassedInCapturedText": 56,
+    "criticalCount": 70,
+    "allCriticalCapturedAnswers": 7,
+    "allCriticalWithValidEvidence": 6,
+    "overallCorrectWithValidEvidence": 3,
+    "structuralSuccesses": 17
+  },
+  "logicalSummary": {
+    "responses": 24,
+    "criticalPassedInCapturedText": 74,
+    "criticalCount": 90,
+    "allCriticalCapturedAnswers": 11,
+    "allCriticalWithValidEvidence": 10,
+    "overallCorrectWithValidEvidence": 5,
+    "structuralSuccesses": 23
+  },
+  "costs": {
+    "fullPhysicalPrimaryTokens": null,
+    "knownPhysicalSubtotal": 20341,
+    "knownPhysicalInputTokens": 15529,
+    "knownPhysicalOutputTokens": 4812,
+    "unknownPhysicalSessions": [
+      "kafka-no-gain-candidate-2"
+    ],
+    "rawObservedSDKInputTokens": 15892,
+    "rawObservedSDKOutputTokens": 4956,
+    "rawObservedSDKPrimaryCounters": 20848,
+    "rawFailedSessionCounter": 507,
+    "rawCounterLimitation": "Diagnostic only; final forced cleanup prevents using507 to complete qualified totals.",
+    "conditionPrimaryTotals": {
+      "native": 10975,
+      "candidate": null,
+      "task": 7519
+    },
+    "conditionKnownSubtotals": {
+      "native": 10975,
+      "candidate": 7974,
+      "task": 7519
+    },
+    "fullLogicalPrimaryTokens": null,
+    "knownLogicalSubtotal": 26468,
+    "reuseCostLogicalOnly": 6127,
+    "reductionVsNative": null,
+    "reductionVsTaskWorkflow": null,
+    "reportedMonetaryCostObserved": 0
+  },
+  "archiveAudit": {
+    "captureManifestSHA256": "a3b15cc683d76c9d90cdb7f787353a97dbb78c2b22546a810dda37825dcf0997",
+    "archiveSHA256": "9280d8fbd50c4f6c12d5a58926607ccc8945a24e2f1ea56fb9be900b02da9a1e",
+    "archiveBytes": 278230,
+    "originalRegularFiles": 312,
+    "originalBytes": 2105602,
+    "allOriginalsByteExact": true,
+    "readableResultsByteExact": 18,
+    "readableGlobalCopiesByteExact": 6
+  },
+  "verdict": {
+    "decision": "HOLD / DO NOT PROMOTE Kafka utility; stop after the single permitted revision.",
+    "criticalCandidateGate": false,
+    "completeTrialAndAccountingGate": false,
+    "fullTokenReductionGate": null,
+    "qualifiedCandidateOverallCorrect": 1,
+    "qualifiedComparableNativeOverallCorrect": 2,
+    "accuracyNonRegressionUnderThisIndependentReading": false,
+    "unambiguousBlockers": [
+      "Both candidate difference answers assign rejected to partition2/offset1 rather than partition1/offset2.",
+      "Both candidate limited answers render the second exact repeated body as empty and/or unknown despite its complete representation.",
+      "The final no-gain candidate has an unqualified forced owner cleanup, leaving its primary usage and whole candidate cost unknown."
+    ],
+    "nextAction": "Preserve both rounds and both independent reviews. No further model call, repair trial, formatter revision or route change; no merge/release/promotion follows.",
+    "scope": "The bounded experiment tests this frozen representation/client/model combination. No broader adoption or competitive claim is established."
+  },
+  "gradingFinalSHA256": "0e5c4b9b380e54342e2991c9b92cec3edcc27c609b3b2de6db89c81352e22278"
+}

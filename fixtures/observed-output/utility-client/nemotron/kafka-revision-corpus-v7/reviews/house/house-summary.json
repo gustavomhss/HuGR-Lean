@@ -1,0 +1,217 @@
+{
+  "reviewer": "Dr. House independent agent",
+  "status": "final independent; no peer v7 grades consulted",
+  "verdict": "HOLD Kafka; the single permitted revision fails semantic and complete-accounting gates. No further revision/retry campaign under this protocol.",
+  "manifestSHA256": "9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d",
+  "generatedReportSHA256": "7c89380f9add1174882bf4e22ed6724e3a4fd05e1cfca0b1da55734eb254a675",
+  "physical": {
+    "answers": 18,
+    "structurallyComplete": 17,
+    "capturedCriticalCriteriaPassed": 55,
+    "capturedCriticalCriteriaTotal": 70,
+    "validatedCriticalCriteriaPassed": 52,
+    "validatedCriticalCriteriaTotal": 67,
+    "capturedAllCriticalAnswers": 7,
+    "validatedAllCriticalAnswers": 6,
+    "capturedTextSemanticPasses": 5,
+    "qualifiedAnswerPasses": 4,
+    "answersWithUnsupportedClaims": 9
+  },
+  "logical": {
+    "answers": 24,
+    "structurallyComplete": 23,
+    "capturedCriticalCriteriaPassed": 73,
+    "capturedCriticalCriteriaTotal": 90,
+    "validatedCriticalCriteriaPassed": 70,
+    "validatedCriticalCriteriaTotal": 87,
+    "capturedAllCriticalAnswers": 11,
+    "validatedAllCriticalAnswers": 10,
+    "capturedTextSemanticPasses": 8,
+    "qualifiedAnswerPasses": 7,
+    "answersWithUnsupportedClaims": 12
+  },
+  "conditions": {
+    "native": {
+      "physical": {
+        "answers": 8,
+        "structurallyComplete": 8,
+        "capturedCriticalCriteriaPassed": 26,
+        "capturedCriticalCriteriaTotal": 30,
+        "validatedCriticalCriteriaPassed": 26,
+        "validatedCriticalCriteriaTotal": 30,
+        "capturedAllCriticalAnswers": 4,
+        "validatedAllCriticalAnswers": 4,
+        "capturedTextSemanticPasses": 3,
+        "qualifiedAnswerPasses": 3,
+        "answersWithUnsupportedClaims": 3
+      },
+      "logical": {
+        "answers": 8,
+        "structurallyComplete": 8,
+        "capturedCriticalCriteriaPassed": 26,
+        "capturedCriticalCriteriaTotal": 30,
+        "validatedCriticalCriteriaPassed": 26,
+        "validatedCriticalCriteriaTotal": 30,
+        "capturedAllCriticalAnswers": 4,
+        "validatedAllCriticalAnswers": 4,
+        "capturedTextSemanticPasses": 3,
+        "qualifiedAnswerPasses": 3,
+        "answersWithUnsupportedClaims": 3
+      },
+      "completePrimaryTokens": 10975,
+      "knownPhysicalSubtotal": 10975
+    },
+    "candidate": {
+      "physical": {
+        "answers": 8,
+        "structurallyComplete": 7,
+        "capturedCriticalCriteriaPassed": 24,
+        "capturedCriticalCriteriaTotal": 30,
+        "validatedCriticalCriteriaPassed": 21,
+        "validatedCriticalCriteriaTotal": 27,
+        "capturedAllCriticalAnswers": 3,
+        "validatedAllCriticalAnswers": 2,
+        "capturedTextSemanticPasses": 2,
+        "qualifiedAnswerPasses": 1,
+        "answersWithUnsupportedClaims": 5
+      },
+      "logical": {
+        "answers": 8,
+        "structurallyComplete": 7,
+        "capturedCriticalCriteriaPassed": 24,
+        "capturedCriticalCriteriaTotal": 30,
+        "validatedCriticalCriteriaPassed": 21,
+        "validatedCriticalCriteriaTotal": 27,
+        "capturedAllCriticalAnswers": 3,
+        "validatedAllCriticalAnswers": 2,
+        "capturedTextSemanticPasses": 2,
+        "qualifiedAnswerPasses": 1,
+        "answersWithUnsupportedClaims": 5
+      },
+      "completePrimaryTokens": null,
+      "knownPhysicalSubtotal": 7974
+    },
+    "task": {
+      "physical": {
+        "answers": 2,
+        "structurallyComplete": 2,
+        "capturedCriticalCriteriaPassed": 5,
+        "capturedCriticalCriteriaTotal": 10,
+        "validatedCriticalCriteriaPassed": 5,
+        "validatedCriticalCriteriaTotal": 10,
+        "capturedAllCriticalAnswers": 0,
+        "validatedAllCriticalAnswers": 0,
+        "capturedTextSemanticPasses": 0,
+        "qualifiedAnswerPasses": 0,
+        "answersWithUnsupportedClaims": 1
+      },
+      "logical": {
+        "answers": 8,
+        "structurallyComplete": 8,
+        "capturedCriticalCriteriaPassed": 23,
+        "capturedCriticalCriteriaTotal": 30,
+        "validatedCriticalCriteriaPassed": 23,
+        "validatedCriticalCriteriaTotal": 30,
+        "capturedAllCriticalAnswers": 4,
+        "validatedAllCriticalAnswers": 4,
+        "capturedTextSemanticPasses": 3,
+        "qualifiedAnswerPasses": 3,
+        "answersWithUnsupportedClaims": 4
+      },
+      "completePrimaryTokens": 7519,
+      "knownPhysicalSubtotal": 1392
+    }
+  },
+  "costs": {
+    "attemptedPhysicalSessions": 18,
+    "observedSDKAttempts": 18,
+    "observedNativeRetries": 0,
+    "providerHTTPRequests": null,
+    "knownCompletePhysicalCostSessions": 17,
+    "knownCompletePhysicalCostSubtotal": 20341,
+    "completePhysicalPrimaryTotal": null,
+    "completeNativePrimaryTokens": 10975,
+    "completeCandidatePrimaryTokens": null,
+    "completeTaskWorkflowLogicalTokens": 7519,
+    "candidateReductionVsNative": null,
+    "candidateReductionVsTask": null,
+    "lastCapturedSDKInputTokens": 363,
+    "lastCapturedSDKOutputTokens": 144,
+    "lastCapturedSDKTotalDiagnosticOnly": 507,
+    "lastCompletePrimaryTokens": null,
+    "lastUsageUnknownReason": "Forced owned backend cleanup/SIGKILL invalidates the observation closure; exact final SSE frame and readable completed text do not override the frozen fail-closed accounting rule."
+  },
+  "semanticGate": {
+    "allCriticalCandidateBothTrials": false,
+    "noAccuracyRegressionEstablished": false,
+    "allCandidateQualified": false,
+    "extraClaimsSupported": false
+  },
+  "costGate": {
+    "atLeast20PercentReductionEstablished": false,
+    "reason": "Candidate full primary total is unknown because the last trial is structurally invalid; no ratio is reported from a favorable partial total."
+  },
+  "scopeNotes": [
+    "Captured-text semantic counts include the last readable response for transparency. Its three criteria and semantic pass are not a qualified trial.",
+    "Validated counts exclude the structurally invalid last observation; missing validation is retained, not silently graded as success.",
+    "All conditions and declared reused task cells are included. Six logical reuses do not create additional model calls.",
+    "No semantic causal effect is inferred from native baseline omissions, common unsupported internal-order claims, or unchanged no-gain answers.",
+    "Any residual interpretation disagreement with the other reviewer must remain explicit until a separate adjudication; these are independent House counts."
+  ],
+  "concreteFailures": [
+    {
+      "sessions": [
+        "kafka-difference-candidate-1",
+        "kafka-difference-candidate-2"
+      ],
+      "finding": "Both revised candidate answers still swap rejected from partition1/offset2 to partition2/offset1.",
+      "source": "Declared table columns retain offset then partition; rejected row values2,1."
+    },
+    {
+      "sessions": [
+        "kafka-limited-candidate-1",
+        "kafka-limited-candidate-2"
+      ],
+      "finding": "Both revised candidate answers replace the second exact repeated body with an empty string and call it unknown/missing.",
+      "source": "The reviewed212-byte legend explicitly states [] copies the previous exact field including payloads."
+    },
+    {
+      "sessions": [
+        "kafka-identities-candidate-1"
+      ],
+      "finding": "Correct count/identities, but the response still adds an unsupported caveat that exact payload equality is not confirmed.",
+      "source": "Each repeated value cell resolves exactly to the first-row payload."
+    },
+    {
+      "sessions": [
+        "kafka-difference-native-1",
+        "kafka-difference-native-2"
+      ],
+      "finding": "Both native baselines give the correct rejected address but omit accepted as the other required status.",
+      "classification": "Baseline omission, not evidence of a Lean-specific error."
+    },
+    {
+      "sessions": [
+        "kafka-limited-native-1",
+        "kafka-limited-native-2"
+      ],
+      "finding": "Both native baselines add unsupported internal global encounter/visit-order claims; trial2 also omits separate match counts for partitions1 and2.",
+      "classification": "Baseline/shared model failure, not assigned to the notation."
+    },
+    {
+      "sessions": [
+        "kafka-no-gain-native-2"
+      ],
+      "finding": "Claims the result confirms zero messages in the topic, exceeding the finite empty query.",
+      "classification": "Unchanged no-gain control; not assigned to the revised formatter."
+    },
+    {
+      "sessions": [
+        "kafka-no-gain-candidate-2"
+      ],
+      "finding": "Captured text is semantically supported under the predeclared House scope reading, but backend forcedSIGKILL makes the trial structurally invalid and cost unknown.",
+      "classification": "Observation failure; no replacement run."
+    }
+  ],
+  "finalAction": "Retain both rounds and all failures, stop further utility executions or formatter changes under protocol7, and return for review. No merge or publication qualification follows from this result."
+}
