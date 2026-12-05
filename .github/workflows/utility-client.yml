@@ -1,0 +1,123 @@
+name: verify utility replay tooling
+
+on:
+  push:
+    branches: [codex/lean-utility-access-review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Record exact tooling and retained implementation identity
+        env:
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { writeFileSync } from 'node:fs';
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+          const head = git('rev-parse', 'HEAD');
+          assert.match(head, /^[0-9a-f]{40}$/);
+          assert.equal(head, process.env.GITHUB_SHA);
+          assert.equal(head, process.env.WORKFLOW_SHA);
+          const sourceTree = git('rev-parse', 'HEAD:src');
+          assert.equal(sourceTree, 'e5a69c3cbfea67883664e379e33161c044b1f9fd');
+          writeFileSync(`${process.env.RUNNER_TEMP}/utility-identity.json`, JSON.stringify({
+            scope: 'utility replay tooling; no real provider requests',
+            head, workflowSHA: process.env.WORKFLOW_SHA, sourceTree,
+            retainedImplementation: '3e9dc5ef99213efc9616e58ea1674d3b85b990d4',
+            run: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT,
+            node: process.version, platform: process.platform,
+          }, null, 2) + '\n', { flag: 'wx' });
+          NODE
+      - run: npm ci
+      - run: npm run structure
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Verify the committed frozen replay bundle
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, tarfile
+          root = pathlib.Path('fixtures/observed-output/utility-client/prepared')
+          digest = lambda data: hashlib.sha256(data).hexdigest()
+          archive = root / 'client-bundle.tar.gz'
+          assert digest(archive.read_bytes()) == '4c571d0884ccd31d01615000231901842bd8b27aa82bfc0cfbc894e7ddc091ba'
+          assert (root / 'archive.sha256').read_text() == digest(archive.read_bytes()) + '  client-bundle.tar.gz\n'
+          with tarfile.open(archive, 'r:gz') as frozen:
+              members = frozen.getmembers()
+              assert len(members) == 121 and all(item.isfile() for item in members)
+              read = lambda name: frozen.extractfile('client-bundle/' + name).read()
+              raw = read('manifest.json')
+              assert raw == (root / 'manifest.json').read_bytes()
+              assert digest(raw) == '42b943bb3fdef83d931710e70db4de833225d114494a6312c0bd06ef0dabf003'
+              assert read('manifest.sha256').decode().strip() == digest(raw)
+              manifest = json.loads(raw)
+              assert len(manifest['files']) == 118 and len(manifest['sessions']) == 34 and len(manifest['cells']) == 40
+              expected = {item['file'] for item in manifest['files']} | {'manifest.json', 'manifest.sha256', 'report.json'}
+              assert {item.name for item in members} == {'client-bundle/' + name for name in expected}
+              for item in manifest['files']:
+                  data = read(item['file'])
+                  assert len(data) == item['bytes'] and digest(data) == item['sha256'], item['file']
+              for name in ('utility-client.mjs', 'utility-client-evidence.mjs', 'utility-client-native-events.mjs'):
+                  assert read('harness/' + name) == pathlib.Path('scripts/observed-output', name).read_bytes()
+              assert read('CLIENT-UTILITY-PROTOCOL.md') == pathlib.Path('docs/plans/observed-output/CLIENT-UTILITY-PROTOCOL.md').read_bytes()
+          print('Frozen replay bundle verified: 121 files; 34 sessions; 40 cells; no client or provider executed.')
+          PY
+      - name: Check frozen corpus and native replay tooling without a provider
+        run: |
+          node --import tsx --test tests/observed-output-corpus.test.ts tests/observed-output-utility-client.test.ts \
+            tests/observed-output-native-events.test.ts \
+            | tee "$RUNNER_TEMP/utility-tests.log"
+          git diff --exit-code
+      - name: Install the pinned native observer client
+        run: |
+          npm install --prefix "$RUNNER_TEMP/utility-runtime" --ignore-scripts --no-audit --no-fund --save-exact opencode-linux-x64@1.18.17
+      - name: Prove native SDK observation against a local fixture
+        run: |
+          node scripts/observed-output/utility-client-smoke.mjs \
+            "$RUNNER_TEMP/utility-runtime/node_modules/opencode-linux-x64/bin/opencode" \
+            "$RUNNER_TEMP/utility-native-fixture"
+      - name: Upload tooling verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: utility-client-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/utility-identity.json
+            ${{ runner.temp }}/utility-tests.log
+            ${{ runner.temp }}/utility-native-fixture/report.json
+            ${{ runner.temp }}/utility-native-fixture/config.json
+            ${{ runner.temp }}/utility-native-fixture/requests.json
+            ${{ runner.temp }}/utility-native-fixture/sdk-spans.json
+            ${{ runner.temp }}/utility-native-fixture/telemetry-status.json
+            ${{ runner.temp }}/utility-native-fixture/stdout.jsonl
+            ${{ runner.temp }}/utility-native-fixture/stderr.txt
+            ${{ runner.temp }}/utility-native-fixture/process.json
+            ${{ runner.temp }}/utility-native-fixture/native-events.sse
+            ${{ runner.temp }}/utility-native-fixture/native-events.ndjson
+            ${{ runner.temp }}/utility-native-fixture/native-events-status.json
+            ${{ runner.temp }}/utility-native-fixture/native-session.json
+            ${{ runner.temp }}/utility-native-fixture/session.json
+            ${{ runner.temp }}/utility-native-fixture/export.stderr
+            ${{ runner.temp }}/utility-native-fixture/backend-ready.json
+            ${{ runner.temp }}/utility-native-fixture/backend.stdout
+            ${{ runner.temp }}/utility-native-fixture/backend.stderr
+            ${{ runner.temp }}/utility-native-fixture/backend-process.json
+          if-no-files-found: error

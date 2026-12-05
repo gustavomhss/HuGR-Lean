@@ -1,0 +1,126 @@
+[
+  {
+    "name": "ai.streamText.doStream",
+    "traceId": "f871348584fbecdb90ba5df5aad78e50",
+    "spanId": "be2b235662ddd284",
+    "parentSpanId": "a2e78b8aa551966a",
+    "startTimeUnixNano": "1796496505638000000",
+    "endTimeUnixNano": "1796496505696844491",
+    "status": {
+      "code": 0
+    },
+    "attributes": {
+      "ai.model.provider": "utility-fixture.chat",
+      "ai.model.id": "boundary",
+      "ai.settings.maxOutputTokens": 4096,
+      "ai.settings.temperature": 0,
+      "ai.settings.maxRetries": 0,
+      "ai.prompt.messages": "[{\"role\":\"system\",\"content\":\"Return the fixture answer.\\nYou are powered by the model named boundary. The exact model ID is utility-fixture/boundary\\nHere is some useful information about the environment you are running in:\\n<env>\\n  Working directory: /workspace/scratch/4a5060ca59f0/native-observation-v4-final-local/cwd\\n  Workspace root folder: /\\n  Is directory a git repo: no\\n  Platform: linux\\n  Today's date: Sat Dec 05 2026\\n</env>\"},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Return the fixture answer.\\n\"}]}]",
+      "gen_ai.system": "utility-fixture.chat",
+      "gen_ai.request.model": "boundary",
+      "gen_ai.request.max_tokens": 4096,
+      "gen_ai.request.temperature": 0,
+      "session.id": "ses_db876cef3ffeMkymI495nS1ZUV",
+      "ai.response.msToFirstChunk": 36.65562899999986,
+      "ai.response.msToFinish": 47.177764000000025,
+      "ai.response.avgOutputTokensPerSecond": 148.3749844524212,
+      "ai.response.finishReason": "stop",
+      "ai.response.id": "offline-fixture",
+      "ai.response.model": "boundary",
+      "ai.response.timestamp": "1970-01-01T00:00:01.000Z",
+      "ai.usage.inputTokens": 42,
+      "ai.usage.inputTokenDetails.noCacheTokens": 42,
+      "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+      "ai.usage.outputTokens": 7,
+      "ai.usage.outputTokenDetails.textTokens": 7,
+      "ai.usage.outputTokenDetails.reasoningTokens": 0,
+      "ai.usage.totalTokens": 49,
+      "ai.usage.reasoningTokens": 0,
+      "ai.usage.cachedInputTokens": 0,
+      "gen_ai.response.finish_reasons": [
+        "stop"
+      ],
+      "gen_ai.response.id": "offline-fixture",
+      "gen_ai.response.model": "boundary",
+      "gen_ai.usage.input_tokens": 42,
+      "gen_ai.usage.output_tokens": 7,
+      "ai.response.text": "{\"answer\":\"OK\",\"limitations\":[]}",
+      "ai.response.providerMetadata": "{\"utility-fixture\":{}}"
+    },
+    "droppedAttributesCount": 0,
+    "droppedEventsCount": 0,
+    "droppedLinksCount": 0,
+    "events": [
+      {
+        "name": "ai.stream.firstChunk",
+        "timeUnixNano": "1796496505674895354",
+        "accessBlock": null,
+        "droppedAttributesCount": 0
+      },
+      {
+        "name": "ai.stream.finish",
+        "timeUnixNano": "1796496505685379393",
+        "accessBlock": null,
+        "droppedAttributesCount": 0
+      }
+    ],
+    "omittedAttributes": [
+      "ai.operationId",
+      "ai.request.headers.User-Agent",
+      "ai.request.headers.X-Session-Id",
+      "ai.request.headers.x-session-affinity",
+      "ai.telemetry.functionId",
+      "ai.telemetry.metadata.sessionId",
+      "ai.telemetry.metadata.userId",
+      "operation.name",
+      "resource.name"
+    ]
+  },
+  {
+    "name": "ai.streamText",
+    "traceId": "f871348584fbecdb90ba5df5aad78e50",
+    "spanId": "a2e78b8aa551966a",
+    "parentSpanId": "e89ba8ba4bad5628",
+    "startTimeUnixNano": "1796496505632000000",
+    "endTimeUnixNano": "1796496505698216545",
+    "status": {
+      "code": 0
+    },
+    "attributes": {
+      "ai.model.provider": "utility-fixture.chat",
+      "ai.model.id": "boundary",
+      "ai.settings.maxOutputTokens": 4096,
+      "ai.settings.temperature": 0,
+      "ai.settings.maxRetries": 0,
+      "ai.prompt": "{\"messages\":[{\"role\":\"system\",\"content\":\"Return the fixture answer.\\nYou are powered by the model named boundary. The exact model ID is utility-fixture/boundary\\nHere is some useful information about the environment you are running in:\\n<env>\\n  Working directory: /workspace/scratch/4a5060ca59f0/native-observation-v4-final-local/cwd\\n  Workspace root folder: /\\n  Is directory a git repo: no\\n  Platform: linux\\n  Today's date: Sat Dec 05 2026\\n</env>\"},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Return the fixture answer.\\n\"}]}]}",
+      "session.id": "ses_db876cef3ffeMkymI495nS1ZUV",
+      "ai.response.finishReason": "stop",
+      "ai.response.text": "{\"answer\":\"OK\",\"limitations\":[]}",
+      "ai.response.providerMetadata": "{\"utility-fixture\":{}}",
+      "ai.usage.inputTokens": 42,
+      "ai.usage.inputTokenDetails.noCacheTokens": 42,
+      "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+      "ai.usage.outputTokens": 7,
+      "ai.usage.outputTokenDetails.textTokens": 7,
+      "ai.usage.outputTokenDetails.reasoningTokens": 0,
+      "ai.usage.totalTokens": 49,
+      "ai.usage.reasoningTokens": 0,
+      "ai.usage.cachedInputTokens": 0
+    },
+    "droppedAttributesCount": 0,
+    "droppedEventsCount": 0,
+    "droppedLinksCount": 0,
+    "events": [],
+    "omittedAttributes": [
+      "ai.operationId",
+      "ai.request.headers.User-Agent",
+      "ai.request.headers.X-Session-Id",
+      "ai.request.headers.x-session-affinity",
+      "ai.telemetry.functionId",
+      "ai.telemetry.metadata.sessionId",
+      "ai.telemetry.metadata.userId",
+      "operation.name",
+      "resource.name"
+    ]
+  }
+]

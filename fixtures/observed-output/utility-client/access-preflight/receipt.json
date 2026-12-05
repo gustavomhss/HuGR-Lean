@@ -1,0 +1,36 @@
+{
+  "scope": "one native-client access preflight, outside the frozen corpus; not utility evidence",
+  "startedAt": "2026-12-05T16:17:55.743666+00:00",
+  "elapsedSeconds": 300.102,
+  "clientVersion": "1.18.17",
+  "clientSHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+  "argv": [
+    "run",
+    "--format",
+    "json",
+    "--thinking",
+    "--model",
+    "opencode/big-pickle",
+    "--agent",
+    "utility-replay",
+    "--title",
+    "Utility access preflight"
+  ],
+  "clientInvocations": 1,
+  "providerRequestCount": null,
+  "model": "opencode/big-pickle",
+  "access": "normal builtin public route; no credential supplied and no browser login",
+  "configSHA256": "637e9ede2fe9da57227c437a1cc51e779668514eb24ad7fc7a7599ea042f6723",
+  "exitCode": -15,
+  "terminationReason": "deadline",
+  "streams": {
+    "run.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

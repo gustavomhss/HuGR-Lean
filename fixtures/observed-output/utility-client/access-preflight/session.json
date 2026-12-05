@@ -1,0 +1,109 @@
+{
+  "info": {
+    "id": "ses_db90086fdffeZpNdOnDF5nujbn",
+    "slug": "quiet-harbor",
+    "projectID": "global",
+    "directory": "/workspace/scratch/4a5060ca59f0",
+    "path": "workspace/scratch/4a5060ca59f0",
+    "title": "Utility access preflight",
+    "agent": "utility-replay",
+    "model": {
+      "id": "big-pickle",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "version": "1.18.17",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1796487477506,
+      "updated": 1796487478337
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1796487477563
+        },
+        "agent": "utility-replay",
+        "model": {
+          "providerID": "opencode",
+          "modelID": "big-pickle"
+        },
+        "id": "msg_246ff793b001wmsNblIEPcLMeC",
+        "sessionID": "ses_db90086fdffeZpNdOnDF5nujbn"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Reply with exactly OK.\n",
+          "id": "prt_246ff79440017mN5dJV7ckQJRy",
+          "sessionID": "ses_db90086fdffeZpNdOnDF5nujbn",
+          "messageID": "msg_246ff793b001wmsNblIEPcLMeC"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_246ff793b001wmsNblIEPcLMeC",
+        "role": "assistant",
+        "mode": "utility-replay",
+        "agent": "utility-replay",
+        "path": {
+          "cwd": "/workspace/scratch/4a5060ca59f0",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "time": {
+          "created": 1796487478293
+        },
+        "id": "msg_246ff7c15001jn4ubOH34sTkek",
+        "sessionID": "ses_db90086fdffeZpNdOnDF5nujbn"
+      },
+      "parts": []
+    }
+  ]
+}
