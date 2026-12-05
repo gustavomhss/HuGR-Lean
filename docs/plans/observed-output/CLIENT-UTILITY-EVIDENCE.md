@@ -1,5 +1,9 @@
 # Native client utility: evidence and limits
 
+This page records the historical Big Pickle arm. The later, explicitly authorized
+[OpenRouter continuation](CLIENT-UTILITY-NEMOTRON-EVIDENCE.md) has its own protocol,
+model pins and receipts; it does not change the observations below.
+
 Status: **protocol 4 is qualified locally and in exact-SHA Linux CI; real
 utility remains blocked by the observed Big Pickle free-usage limit**. The implementation candidate remains
 `3e9dc5ef99213efc9616e58ea1674d3b85b990d4`, with

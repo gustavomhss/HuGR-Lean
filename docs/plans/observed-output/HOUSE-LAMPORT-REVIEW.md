@@ -372,3 +372,29 @@ W1/W3 remain experimental. W2 and the competitive comparison remain held or
 unverified as recorded in the protocol. Technical approval does not establish
 real token savings, semantic correctness, competitive differentiation, or
 permission to merge or publish.
+
+
+## Authorized OpenRouter continuation and Nemotron selection
+
+The user supplied legitimate temporary OpenRouter access, then explicitly selected
+Nemotron 3 Ultra after the initial Gemma preflight was blocked upstream. The
+[Gemma record](CLIENT-UTILITY-OPENROUTER-EVIDENCE.md) preserves that failure and the
+[Nemotron record](CLIENT-UTILITY-NEMOTRON-EVIDENCE.md) identifies the active arm.
+No corpus answer was observed before either model selection.
+
+Both agent reviewers approved the protocol 6 (`5d2f40ef…`) and the two-file model
+delta at author commit `0b5f407…`. House approved the actual Nemotron local fixture
+and all 119 indexed files / 122 members of manifest `dee2a3de…`, including original
+77 files / 34 prompts / 40 cells. Lamport approved the real neutral preflight report
+`7d75f6aa…` and identity artifact `e4764ac0…` after independent hash, transcript, SDK
+usage and lifecycle reconciliation. Those approvals are separate from corpus
+grades and the later exact-SHA CI receipt.
+
+Findings resolved before trials: correct active versus historical model fields;
+exact native SDK provider identity; early OpenRouter quota stops; primary usage
+crosschecks without double counting; policy stops preserving known cost; response
+identity published only after a complete preflight; and a CI bundle gate anchored
+to actual historical bytes rather than self-reported hashes. The two earlier
+mutation probes remain committed, with detected failures and exact restoration.
+There is no remaining source/contract finding at this checkpoint. No merge or
+publication is authorized by these agent reviews.

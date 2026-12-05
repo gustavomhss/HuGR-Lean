@@ -2,7 +2,7 @@ name: verify utility replay tooling
 
 on:
   push:
-    branches: [codex/lean-utility-access-review]
+    branches: [codex/lean-utility-access-review, codex/lean-openrouter-utility]
   workflow_dispatch:
 
 permissions:
@@ -51,35 +51,68 @@ jobs:
       - run: npm run structure
       - run: npm run typecheck
       - run: npm run build
-      - name: Verify the committed frozen replay bundle
+      - name: Verify historical and active frozen replay bundles
         run: |
-          python3 - <<'PY'
+          python3 - <<'PY_BUNDLE'
           import hashlib, json, pathlib, tarfile
-          root = pathlib.Path('fixtures/observed-output/utility-client/prepared')
           digest = lambda data: hashlib.sha256(data).hexdigest()
-          archive = root / 'client-bundle.tar.gz'
-          assert digest(archive.read_bytes()) == '4c571d0884ccd31d01615000231901842bd8b27aa82bfc0cfbc894e7ddc091ba'
-          assert (root / 'archive.sha256').read_text() == digest(archive.read_bytes()) + '  client-bundle.tar.gz\n'
-          with tarfile.open(archive, 'r:gz') as frozen:
-              members = frozen.getmembers()
-              assert len(members) == 121 and all(item.isfile() for item in members)
-              read = lambda name: frozen.extractfile('client-bundle/' + name).read()
-              raw = read('manifest.json')
-              assert raw == (root / 'manifest.json').read_bytes()
-              assert digest(raw) == '42b943bb3fdef83d931710e70db4de833225d114494a6312c0bd06ef0dabf003'
-              assert read('manifest.sha256').decode().strip() == digest(raw)
-              manifest = json.loads(raw)
-              assert len(manifest['files']) == 118 and len(manifest['sessions']) == 34 and len(manifest['cells']) == 40
-              expected = {item['file'] for item in manifest['files']} | {'manifest.json', 'manifest.sha256', 'report.json'}
-              assert {item.name for item in members} == {'client-bundle/' + name for name in expected}
-              for item in manifest['files']:
-                  data = read(item['file'])
-                  assert len(data) == item['bytes'] and digest(data) == item['sha256'], item['file']
-              for name in ('utility-client.mjs', 'utility-client-evidence.mjs', 'utility-client-native-events.mjs'):
-                  assert read('harness/' + name) == pathlib.Path('scripts/observed-output', name).read_bytes()
-              assert read('CLIENT-UTILITY-PROTOCOL.md') == pathlib.Path('docs/plans/observed-output/CLIENT-UTILITY-PROTOCOL.md').read_bytes()
-          print('Frozen replay bundle verified: 121 files; 34 sessions; 40 cells; no client or provider executed.')
-          PY
+          base = pathlib.Path('fixtures/observed-output/utility-client')
+          bundles = [('prepared', 4, '42b943bb3fdef83d931710e70db4de833225d114494a6312c0bd06ef0dabf003', '4c571d0884ccd31d01615000231901842bd8b27aa82bfc0cfbc894e7ddc091ba'),
+                     ('openrouter/prepared', 5, '29ecd08bd38aac8fc98a2d9acdddbbfc0142a2301c78a11c128b94f380393d02', '8adc39c5a661f2dcdb24375ff4fcc73fb7508389540283b52c245db0444c542b'),
+                     ('nemotron/prepared', 6, 'dee2a3dedfee0ae64b8607478da3de07480c795e63eb6aa0c8d1856fc5440e25', '188604f8e4e827823290c0293e8d2eff5a8e919685c19f8d29fb818f7173c311')]
+          for relative, protocol_number, pinned_manifest, pinned_archive in bundles:
+              active = protocol_number == 6
+              root = base / relative
+              archive = root / 'client-bundle.tar.gz'
+              archive_hash = digest(archive.read_bytes())
+              assert (root / 'archive.sha256').read_text() == archive_hash + '  client-bundle.tar.gz\n'
+              if pinned_archive:
+                  assert archive_hash == pinned_archive
+              with tarfile.open(archive, 'r:gz') as frozen:
+                  members = frozen.getmembers()
+                  assert all(item.isfile() for item in members)
+                  read = lambda name: frozen.extractfile('client-bundle/' + name).read()
+                  raw = read('manifest.json')
+                  assert raw == (root / 'manifest.json').read_bytes()
+                  manifest_hash = digest(raw)
+                  assert read('manifest.sha256').decode().strip() == manifest_hash
+                  manifest = json.loads(raw)
+                  assert manifest['protocol'] == protocol_number
+                  if pinned_manifest:
+                      assert manifest_hash == pinned_manifest
+                  source_raw = read('historical/manifest.json')
+                  assert digest(source_raw) == 'e731d61208ec3944474e78747a030dc4d54def7f2d84b722053bd8d9f20b7f0d'
+                  source = json.loads(source_raw)
+                  assert len(source['files']) == 77
+                  for original in source['files']:
+                      original_bytes = read('historical/' + original['file'])
+                      assert len(original_bytes) == original['bytes'] and digest(original_bytes) == original['sha256']
+                  assert manifest['cases'] == source['cases'] and manifest['cells'] == source['cells']
+                  assert [{k: v for k, v in entry.items() if k != 'prompt'} for entry in manifest['sessions']] == source['sessions']
+                  for session in manifest['sessions']:
+                      request = json.loads(read('historical/' + session['request']['file']))
+                      assert read(session['prompt']['file']).decode('utf-8') == request['messages'][1]['content']
+                      assert manifest['system'] == request['messages'][0]['content']
+                  assert len(manifest['sessions']) == 34 and len(manifest['cells']) == 40
+                  assert manifest['sourceManifestSHA256'] == 'e731d61208ec3944474e78747a030dc4d54def7f2d84b722053bd8d9f20b7f0d'
+                  expected = {item['file'] for item in manifest['files']} | {'manifest.json', 'manifest.sha256', 'report.json'}
+                  assert len(expected) == len(manifest['files']) + 3 == len(members)
+                  assert {item.name for item in members} == {'client-bundle/' + name for name in expected}
+                  for item in manifest['files']:
+                      data = read(item['file'])
+                      assert len(data) == item['bytes'] and digest(data) == item['sha256'], item['file']
+                  if active:
+                      assert manifest['protocol'] == 6
+                      assert manifest['model']['native'] == 'openrouter/nvidia/nemotron-3-ultra-550b-a55b:free'
+                      model, provider = manifest['expectedResponseModel'], manifest['expectedResponseProvider']
+                      assert (model is None and provider is None) or (model in manifest['model']['allowedResponseModels'] and provider == 'Nvidia')
+                      for name in ('utility-client.mjs', 'utility-client-evidence.mjs', 'utility-client-native-events.mjs'):
+                          assert read('harness/' + name) == pathlib.Path('scripts/observed-output', name).read_bytes()
+                      protocol = 'CLIENT-UTILITY-NEMOTRON-PROTOCOL.md'
+                      assert read(protocol) == pathlib.Path('docs/plans/observed-output', protocol).read_bytes()
+                      assert read('client-model.json') == pathlib.Path('docs/plans/observed-output/client-model-nemotron.json').read_bytes()
+              print(f'{relative}: verified {len(members)} frozen files; manifest {manifest_hash}; archive {archive_hash}; zero provider calls.')
+          PY_BUNDLE
       - name: Check frozen corpus and native replay tooling without a provider
         run: |
           node --import tsx --test tests/observed-output-corpus.test.ts tests/observed-output-utility-client.test.ts \

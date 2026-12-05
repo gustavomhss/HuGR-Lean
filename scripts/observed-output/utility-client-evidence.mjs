@@ -8,7 +8,7 @@ const json = x => JSON.stringify(x);
 export function accessBlock(text) {
   if (/FreeUsageLimitError|Free usage limit reached/i.test(text)) return "free_usage_limit";
   if (/\b(?:HTTP[ /:]|statusCode[\\"'\s:=]+)(?:401|403)\b|AuthenticationError|UnauthorizedError/i.test(text)) return "access_denied";
-  if (/\b(?:HTTP[ /:]|statusCode[\\"'\s:=]+)429\b|RateLimitError/i.test(text)) return "rate_limit";
+  if (/\b(?:HTTP[ /:]|statusCode[\\"'\s:=]+)429\b|RateLimitError|\brate limit exceeded\b|\btemporarily rate-limited upstream\b/i.test(text)) return "rate_limit";
   return null;
 }
 export function nativeEventAccessBlock(event) {
@@ -69,11 +69,18 @@ export function uniqueSpans(spans) {
   }
   return [...seen.values()];
 }
-export function measureSpanUsage(attributes) {
+export function measureSpanUsage(attributes, { openRouter = attributes["ai.model.provider"] === "openrouter" } = {}) {
   const input = attributes["ai.usage.inputTokens"], output = attributes["ai.usage.outputTokens"];
   const reported = Object.fromEntries(Object.entries(attributes).filter(([k]) => k.startsWith("ai.usage.") || k.startsWith("gen_ai.usage.")));
-  const unknown = reason => ({ primaryTokens: null, reason, reported });
-  // The pinned compatible adapter maps missing provider counters to zero.
+  let providerMetadata, metadataError;
+  if (openRouter) try {
+    assert.equal(typeof attributes["ai.response.providerMetadata"], "string");
+    const metadata = JSON.parse(attributes["ai.response.providerMetadata"]);
+    assert(object(metadata) && object(metadata.openrouter), "missing OpenRouter metadata");
+    providerMetadata = metadata.openrouter;
+  } catch { metadataError = "missing or malformed SDK-delivered OpenRouter metadata"; }
+  const unknown = reason => ({ primaryTokens: null, reason, reported, providerMetadata });
+  // Both pinned adapters map missing provider counters to zero.
   // A nonempty prompt and answer cannot establish genuine zero-token usage.
   if (!integer(input) || input === 0 || !integer(output) || output === 0) return unknown("missing, zero or invalid SDK primary counter; adapter may mask absence");
   const total = input + output;
@@ -87,8 +94,26 @@ export function measureSpanUsage(attributes) {
     const limit = /inputTokenDetails|cachedInputTokens/.test(key) ? input : /outputTokenDetails|reasoningTokens/.test(key) ? output : total;
     if (n > limit) return unknown("SDK usage detail exceeds its inclusive total");
   }
-  return { primaryTokens: total, inputTokens: input, outputTokens: output, reported,
-    convention: "positive SDK input/output inclusive totals after compatible adapter; details not added twice" };
+  if (openRouter) {
+    if (metadataError) return unknown(metadataError);
+    const usage = providerMetadata.usage;
+    if (!object(usage) || usage.promptTokens !== input || usage.completionTokens !== output)
+      return unknown("missing or contradictory OpenRouter primary counters");
+    if (Object.keys(usage).some(key => !["promptTokens", "completionTokens", "totalTokens", "cost", "promptTokensDetails", "completionTokensDetails", "costDetails"].includes(key)))
+      return unknown("unrecognized OpenRouter usage field");
+    if (usage.totalTokens !== undefined && usage.totalTokens !== total) return unknown("contradictory OpenRouter total counter");
+    for (const [details, field, sdk, limit] of [
+      [usage.promptTokensDetails, "cachedTokens", "ai.usage.inputTokenDetails.cacheReadTokens", input],
+      [usage.completionTokensDetails, "reasoningTokens", "ai.usage.outputTokenDetails.reasoningTokens", output],
+    ]) {
+      if (details === undefined || details === null) continue;
+      if (!object(details)) return unknown("malformed OpenRouter usage details");
+      const n = details[field];
+      if (n !== undefined && (!integer(n) || n > limit || attributes[sdk] !== n)) return unknown("contradictory OpenRouter inclusive detail");
+    }
+  }
+  return { primaryTokens: total, inputTokens: input, outputTokens: output, reported, providerMetadata,
+    convention: "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice" };
 }
 export function parseEvents(stdout) {
   return stdout.split(/\r?\n/).filter(x => x.trim()).map(line => {
@@ -219,9 +244,12 @@ export function reconcileTranscript({ events, nativeEvents, exported, spans }) {
   return { problems, accountingProblems, answer: text, matches };
 }
 export function analyze({ spans, events, nativeEvents, exported, user, system, cwd, exitCode, signal, collectorErrors = [],
-  expectedModel = { providerID: "opencode", modelID: "big-pickle" } }) {
+  expectedModel = { providerID: "opencode", modelID: "big-pickle" }, expectedResponseModel = null, expectedResponseProvider = null,
+  allowedResponseModels = null }) {
   const problems = [...collectorErrors], accountingProblems = [...collectorErrors];
+  let policyViolation = false;
   const check = (ok, why, accounting = false) => { if (!ok) { problems.push(why); if (accounting) accountingProblems.push(why); } };
+  const policy = (ok, why) => { if (!ok) policyViolation = true; check(ok, why); };
   let all = [];
   try { all = uniqueSpans(spans); } catch (e) { problems.push(e.message); accountingProblems.push(e.message); }
   const roots = all.filter(s => s.name === "ai.streamText"), calls = all.filter(s => s.name === "ai.streamText.doStream");
@@ -240,10 +268,20 @@ export function analyze({ spans, events, nativeEvents, exported, user, system, c
   }
   for (const root of roots) check(calls.some(s => s.traceId === root.traceId && s.parentSpanId === root.spanId), "model attempt missing its child span", true);
   const attempts = calls.map(s => {
-    const a = s.attributes, usage = measureSpanUsage(a);
+    const a = s.attributes, usage = measureSpanUsage(a, { openRouter: expectedModel.providerID === "openrouter" });
+    check(usage.primaryTokens !== null, usage.reason ?? "unknown SDK primary usage", true);
     check(roots.some(r => r.traceId === s.traceId && r.spanId === s.parentSpanId), "orphan model call span", true);
-    check(a["ai.model.id"] === expectedModel.modelID && (typeof a["ai.model.provider"] === "string" && (a["ai.model.provider"] === expectedModel.providerID || a["ai.model.provider"].startsWith(expectedModel.providerID + "."))), "requested model/provider differs");
-    check(a["gen_ai.request.max_tokens"] === 4096 && a["gen_ai.request.temperature"] === 0, "effective model parameters differ");
+    const sdkProvider = a["ai.model.provider"], providerMatches = expectedModel.providerID === "openrouter" ? sdkProvider === "openrouter" :
+      typeof sdkProvider === "string" && (sdkProvider === expectedModel.providerID || sdkProvider.startsWith(expectedModel.providerID + "."));
+    policy(a["ai.model.id"] === expectedModel.modelID && providerMatches, "requested model/provider differs");
+    policy(a["gen_ai.request.max_tokens"] === 4096 && a["gen_ai.request.temperature"] === 0, "effective model parameters differ");
+    const responseModel = a["ai.response.model"] ?? null, responseProvider = usage.providerMetadata?.provider ?? null;
+    const reportedCost = usage.providerMetadata?.usage?.cost ?? null;
+    if (allowedResponseModels) policy(allowedResponseModels.includes(responseModel), "response model is outside the preselected identity spellings");
+    if (expectedResponseModel !== null) policy(responseModel === expectedResponseModel, "response model differs from the frozen preflight identity");
+    if (expectedResponseProvider !== null) policy(responseProvider === expectedResponseProvider, "response provider differs from the selected endpoint");
+    if (reportedCost !== null) policy(typeof reportedCost === "number" && Number.isFinite(reportedCost) && reportedCost === 0,
+      "reported monetary cost violates the free request contract");
     try {
       const messages = JSON.parse(a["ai.prompt.messages"]);
       assert(Array.isArray(messages), "SDK prompt is not an array");
@@ -255,13 +293,13 @@ export function analyze({ spans, events, nativeEvents, exported, user, system, c
     } catch (e) { problems.push("SDK prompt cannot be verified: " + e.message); }
     check(a["ai.response.toolCalls"] === undefined || a["ai.response.toolCalls"] === "[]", "model requested a tool");
     return { traceId: s.traceId, spanId: s.spanId, parentSpanId: s.parentSpanId,
-      responseModel: a["ai.response.model"] ?? null, responseID: a["ai.response.id"] ?? null,
+      responseModel, responseProvider, reportedCost, responseID: a["ai.response.id"] ?? null,
       finishReason: a["ai.response.finishReason"] ?? null, text: a["ai.response.text"] ?? null,
       usage, failed: s.status?.code === 2 || a["ai.response.finishReason"] !== "stop" };
   });
   const messages = exported?.messages ?? [], users = messages.filter(m => m.info?.role === "user"), assistants = messages.filter(m => m.info?.role === "assistant");
   check(users.length === 1 && users[0].parts?.length === 1 && users[0].parts[0]?.type === "text" && users[0].parts[0]?.text === user, "exported user message differs");
-  check(assistants.length > 0 && assistants.every(m => m.info.providerID === expectedModel.providerID && m.info.modelID === expectedModel.modelID && m.info.agent === "utility-replay"), "exported agent/model differs");
+  policy(assistants.length > 0 && assistants.every(m => m.info.providerID === expectedModel.providerID && m.info.modelID === expectedModel.modelID && m.info.agent === "utility-replay"), "exported agent/model differs");
   check(assistants.length === 1, "more than one assistant in the frozen no-history replay");
   check(messages.every(m => ["user", "assistant"].includes(m.info?.role)) && messages.every(m => m.parts?.every(p => p.type !== "tool")), "unexpected exported role/tool execution");
   const transcript = reconcileTranscript({ spans: all, events, nativeEvents, exported });
@@ -269,7 +307,7 @@ export function analyze({ spans, events, nativeEvents, exported, user, system, c
   const successful = attempts.filter(a => !a.failed), text = transcript.answer;
   check(successful.length === 1 && successful[0].text === text && answer(text), "final model answer incomplete or differs from session export");
   const known = attempts.length > 0 && attempts.every(a => integer(a.usage.primaryTokens));
-  return { sessionID, structuralSuccess: problems.length === 0, problems, accountingProblems,
+  return { sessionID, structuralSuccess: problems.length === 0, policyViolation, problems, accountingProblems,
     attempts, transcriptMatches: transcript.matches, observedModelCalls: calls.length, nativeRetries: Math.max(0, roots.length - 1), providerRequestCount: null,
     usage: { primaryTokens: known && accountingProblems.length === 0 ? attempts.reduce((n, a) => n + a.usage.primaryTokens, 0) : null,
       reason: known && accountingProblems.length === 0 ? undefined : "unknown/incomplete SDK accounting; see attempts and problems" }, answer: text };
@@ -289,5 +327,5 @@ export function summarize(manifest, rows) {
     attemptedSessions: rows.filter(r => r.attempted).length,
     observedModelCalls: rows.some(r => r.attempted && !integer(r.observedModelCalls)) ? null : rows.reduce((n, r) => n + (integer(r.observedModelCalls) ? r.observedModelCalls : 0), 0),
     providerRequestCount: null, families,
-    allCriticalAnswersCorrect: null, limitation: "SDK observations after compatible adapter, not raw HTTP/SSE; zero/missing primary counters unknown" };
+    allCriticalAnswersCorrect: null, limitation: "SDK observations after the pinned adapter, not raw provider HTTP/SSE; zero/missing primary counters unknown" };
 }

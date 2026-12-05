@@ -1,5 +1,16 @@
 # Utility and competitive follow-up
 
+The active user-selected model is now **Nemotron 3 Ultra**. See the
+[protocol 6 evidence](CLIENT-UTILITY-NEMOTRON-EVIDENCE.md) for its successful
+neutral native preflight, reviewed fixed corpus and subsequent CI/evaluation
+receipts. This does not reclassify the historical availability failures.
+
+The user subsequently authorized a temporary OpenRouter credential and a separate
+[OpenRouter evaluation arm](CLIENT-UTILITY-OPENROUTER-EVIDENCE.md). Its
+[protocol 5](CLIENT-UTILITY-OPENROUTER-PROTOCOL.md) preserves the historical
+Big Pickle experiment and explicitly declares the new model before corpus trials.
+The Big Pickle restrictions and outcomes below remain the history of that arm.
+
 Inspected 2026-12-05. **Utility and competitive differentiation remain unproved.**
 This is a continuation record, not a replacement protocol or a promotion decision.
 The follow-up branch keeps the reviewed implementation and historical experiment intact.

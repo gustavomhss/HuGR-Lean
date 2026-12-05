@@ -6,7 +6,7 @@ import test from "node:test";
 // @ts-expect-error Developer-only experiment scripts do not ship declarations.
 import { accessBlock, selectSpans, uniqueSpans, measureSpanUsage, parseEvents, analyze, summarize } from "../scripts/observed-output/utility-client-evidence.mjs";
 // @ts-expect-error Developer-only experiment scripts do not ship declarations.
-import { ARGV, clientConfig, validateConfiguration, validateModel, receiver, prepare, execute } from "../scripts/observed-output/utility-client.mjs";
+import { ARGV, MODEL, OPENROUTER_BODY, SESSION_INTERVAL, clientConfig, validateConfiguration, validateModel, validateResponseIdentity, receiver, prepare, execute } from "../scripts/observed-output/utility-client.mjs";
 
 type Data = Record<string, any>;
 // Synthetic boundary fixtures exercise accounting guards; they are not native/client evidence.
@@ -45,6 +45,84 @@ function envelope(attributes: Data): Data {
   return { resourceSpans: [{ scopeSpans: [{ spans: [{ name: "ai.streamText.doStream", traceId: "trace", spanId: "call", parentSpanId: "root",
     startTimeUnixNano: "1", endTimeUnixNano: "2", attributes: Object.entries(attributes).map(([key, x]) => ({ key, value: encode(x) })), events: [] }] }] }] };
 }
+function openRouterFixture(): Data {
+  const data = fixture();
+  data.expectedModel = { providerID: MODEL.providerID, modelID: MODEL.modelID };
+  data.expectedResponseModel = "nvidia/nemotron-3-ultra-550b-a55b-20260604";
+  data.expectedResponseProvider = MODEL.responseProvider; data.allowedResponseModels = MODEL.allowedResponseModels;
+  Object.assign(data.spans[1].attributes, { "ai.model.id": MODEL.modelID, "ai.model.provider": "openrouter",
+    "ai.response.model": data.expectedResponseModel,
+    "ai.response.providerMetadata": JSON.stringify({ openrouter: { provider: MODEL.responseProvider,
+      usage: { promptTokens: 100, completionTokens: 20, totalTokens: 120, cost: 0,
+        promptTokensDetails: { cachedTokens: 60 }, completionTokensDetails: { reasoningTokens: 12 } } } }) });
+  Object.assign(data.exported.messages[1].info, data.expectedModel);
+  return data;
+}
+
+test("OpenRouter inclusive usage crosschecks native adapter metadata without adding cache or reasoning twice", () => {
+  const data = openRouterFixture(), result = analyze(data);
+  assert.equal(result.structuralSuccess, true, JSON.stringify(result.problems)); assert.equal(result.usage.primaryTokens, 120);
+  assert.equal(result.attempts[0].responseModel, data.expectedResponseModel); assert.equal(result.attempts[0].responseProvider, "Nvidia");
+  assert.equal(result.attempts[0].reportedCost, 0); assert.equal(result.providerRequestCount, null);
+  const attrs = data.spans[1].attributes, metadata = JSON.parse(attrs["ai.response.providerMetadata"]);
+  delete metadata.openrouter.usage.totalTokens; delete metadata.openrouter.usage.cost;
+  attrs["ai.response.providerMetadata"] = JSON.stringify(metadata);
+  const absent = analyze(data); assert.equal(absent.structuralSuccess, true); assert.equal(absent.usage.primaryTokens, 120);
+  assert.equal(absent.attempts[0].reportedCost, null, "missing price stays unknown, never inferred as zero");
+  assert.equal(absent.attempts[0].usage.providerMetadata.usage.totalTokens, undefined, "missing upstream total is not fabricated");
+});
+
+test("OpenRouter contradictory, missing or unsupported counters remain unknown despite positive SDK totals", () => {
+  const mutations = [
+    (m: Data) => { m.usage.totalTokens = 121; },
+    (m: Data) => { m.usage.promptTokens = 99; },
+    (m: Data) => { m.usage.completionTokens = 0; },
+    (m: Data) => { delete m.usage.promptTokens; },
+    (m: Data) => { m.usage.totalTokens = null; },
+    (m: Data) => { m.usage.extraReasoningTokens = 5; },
+    (m: Data) => { m.usage.promptTokensDetails.cachedTokens = 61; },
+    (m: Data) => { m.usage.completionTokensDetails.reasoningTokens = 21; },
+  ];
+  for (const mutate of mutations) {
+    const data = openRouterFixture(), attrs = data.spans[1].attributes, metadata = JSON.parse(attrs["ai.response.providerMetadata"]);
+    mutate(metadata.openrouter); attrs["ai.response.providerMetadata"] = JSON.stringify(metadata);
+    const result = analyze(data); assert.equal(result.structuralSuccess, false); assert.equal(result.usage.primaryTokens, null);
+    assert(result.accountingProblems.length > 0);
+  }
+  for (const bad of [undefined, "broken", "{}", '{"openrouter":{"usage":{}}}']) {
+    const data = openRouterFixture(); data.spans[1].attributes["ai.response.providerMetadata"] = bad;
+    assert.equal(analyze(data).usage.primaryTokens, null);
+  }
+});
+
+test("OpenRouter response identity, effective parameters and paid responses stop the matrix with known token cost", () => {
+  for (const model of ["other/model", MODEL.modelID]) {
+    const data = openRouterFixture(); data.spans[1].attributes["ai.response.model"] = model;
+    const result = analyze(data); assert.equal(result.structuralSuccess, false); assert.equal(result.policyViolation, true);
+    assert.equal(result.usage.primaryTokens, 120, "a wrong literal identity does not erase known usage");
+  }
+  for (const update of [{ provider: "Another provider" }, { cost: 0.001 }]) {
+    const data = openRouterFixture(), attrs = data.spans[1].attributes, metadata = JSON.parse(attrs["ai.response.providerMetadata"]);
+    if (update.provider) metadata.openrouter.provider = update.provider; else metadata.openrouter.usage.cost = update.cost;
+    attrs["ai.response.providerMetadata"] = JSON.stringify(metadata);
+    const result = analyze(data); assert.equal(result.policyViolation, true); assert.equal(result.structuralSuccess, false); assert.equal(result.usage.primaryTokens, 120);
+  }
+  for (const [key, value] of [["gen_ai.request.temperature", 1], ["gen_ai.request.max_tokens", 8192], ["ai.model.provider", "openrouter.other"], ["ai.model.provider", "openrouter.chat"]]) {
+    const data = openRouterFixture(); data.spans[1].attributes[key as string] = value;
+    const result = analyze(data); assert.equal(result.policyViolation, true); assert.equal(result.usage.primaryTokens, 120);
+  }
+  for (const key of ["modelID", "providerID", "agent"]) {
+    const data = openRouterFixture(); data.exported.messages[1].info[key] = "different";
+    const result = analyze(data); assert.equal(result.policyViolation, true); assert.equal(result.usage.primaryTokens, 120);
+  }
+  const discovery = openRouterFixture(); discovery.expectedResponseModel = null;
+  assert.equal(analyze(discovery).structuralSuccess, true, "neutral preflight discovers only an allowed spelling");
+  discovery.spans[1].attributes["ai.response.model"] = "other/model";
+  assert.equal(analyze(discovery).policyViolation, true);
+  const invalid = openRouterFixture(); invalid.spans[1].attributes["ai.response.text"] = "invalid JSON";
+  invalid.events[1].part.text = "invalid JSON"; invalid.exported.messages[1].parts[1].text = "invalid JSON";
+  const result = analyze(invalid); assert.equal(result.structuralSuccess, false); assert.equal(result.policyViolation, false); assert.equal(result.usage.primaryTokens, 120);
+});
 
 test("client usage retains inclusive counters without doubling aggregate/cache/reasoning", () => {
   assert.equal(measureSpanUsage(usage()).primaryTokens, 120);
@@ -189,21 +267,39 @@ test("fully observed extra assistant remains unsuccessful but every attempt cost
 test("native configuration validation rejects fallback agents and provider rewrites", () => {
   const expected = clientConfig(system), actual = structuredClone(expected);
   actual.agent["utility-replay"].options = {};
-  const agent = { name: "utility-replay", mode: "primary", model: { providerID: "opencode", modelID: "big-pickle" }, prompt: system, temperature: 0, tools: { bash: false, read: false } };
+  const agent = { name: "utility-replay", mode: "primary", model: { providerID: MODEL.providerID, modelID: MODEL.modelID }, prompt: system, temperature: 0, tools: { bash: false, read: false } };
   assert.doesNotThrow(() => validateConfiguration(actual, agent, expected));
   assert.throws(() => validateConfiguration(actual, { ...agent, name: "build" }, expected));
   assert.throws(() => validateConfiguration(actual, { ...agent, tools: { bash: true } }, expected));
   assert.throws(() => validateConfiguration({ ...actual, provider: { opencode: { baseURL: "other" } } }, agent, expected));
+  assert.equal(expected.model, "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free");
+  assert.deepEqual(expected.provider.openrouter.options.extraBody, OPENROUTER_BODY);
+  assert.deepEqual(OPENROUTER_BODY, { provider: { only: ["nvidia"], allow_fallbacks: false, require_parameters: true,
+    max_price: { prompt: 0, completion: 0, request: 0 } }, reasoning: { enabled: false } });
+  for (const mutate of [(x: Data) => { x.provider.openrouter.options.extraBody.provider.allow_fallbacks = true; },
+    (x: Data) => { x.provider.openrouter.options.baseURL = "https://other.invalid"; },
+    (x: Data) => { x.provider.openrouter.options.extraBody.provider.only = ["another-provider"]; }]) {
+    const changed = structuredClone(actual); mutate(changed); assert.throws(() => validateConfiguration(changed, agent, expected));
+  }
+  assert.equal(SESSION_INTERVAL, 4000);
   assert(ARGV.includes("--dir") && !ARGV.includes("--continue") && ARGV.includes("--session") && ARGV.includes("--attach"));
 });
 
 test("native catalog validation freezes the actual adapter and temperature capability", () => {
-  const model = { id: "big-pickle", api: { npm: "@ai-sdk/openai-compatible" }, capabilities: { temperature: true } };
-  const output = "opencode/big-pickle\n" + JSON.stringify(model, null, 2) + "\nopencode/other\n{}\n";
+  const model = { id: MODEL.modelID, api: { npm: "@openrouter/ai-sdk-provider" }, capabilities: { temperature: true } };
+  const output = MODEL.native + "\n" + JSON.stringify(model, null, 2) + "\nopenrouter/other\n{}\n";
   assert.deepEqual(validateModel(output, model), model);
   assert.throws(() => validateModel(output, { ...model, capabilities: { temperature: false } }), /metadata changed/);
   assert.throws(() => validateModel(output + output, model), /ambiguous/);
   assert.throws(() => validateModel("opencode/other\n{}\n", model), /Missing/);
+});
+
+test("corpus identity freeze permits only the selected Nemotron spellings and exact provider", () => {
+  for (const model of MODEL.allowedResponseModels) assert.doesNotThrow(() => validateResponseIdentity(model, "Nvidia"));
+  assert.doesNotThrow(() => validateResponseIdentity(null, null, false));
+  for (const [model, provider] of [[null, null], ["other/model", "Nvidia"], ["google/gemma-4-31b-it:free", "Nvidia"],
+    [MODEL.modelID, "NVIDIA"], [MODEL.modelID, "Other provider"], [MODEL.modelID, null]])
+    assert.throws(() => validateResponseIdentity(model, provider));
 });
 
 test("local OTLP receiver catches quota logs even when CLI stdout is empty", async () => {
