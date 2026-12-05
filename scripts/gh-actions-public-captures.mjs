@@ -30,7 +30,9 @@ const metric = text => ({ bytes: Buffer.byteLength(text), tokens: tokenize ? tok
 const profilePath = new URL('../dist/profiles/gh-actions.js', import.meta.url);
 const profile = existsSync(profilePath) ? await import(profilePath.href) : undefined;
 const namedExpectation = JSON.parse(readFileSync(new URL('../fixtures/gh-actions/jq-mixed-step-expectation.json', import.meta.url)));
+const scipyExpectation = JSON.parse(readFileSync(new URL('../fixtures/gh-actions/scipy-fresh-step-expectation.json', import.meta.url)));
 const samples = [
+  ['scipy-fresh', 'scipy/scipy', '47558883126', '--log', null],
   ['lean-large', 'gustavomhss/HuGR-Lean', '47533390872', '--log', 'b8d5e477b2cd42b5135556f1a6d52e2646f0aed47348cc0c052ac8bbd4b56803'],
   ['lean-large-attempt1', 'gustavomhss/HuGR-Lean', '47533390872', '--log', 'b8d5e477b2cd42b5135556f1a6d52e2646f0aed47348cc0c052ac8bbd4b56803'],
   ['cli-pass', 'cli/cli', '47521766050', '--log', 'ca23653c3f335a4c44c4ef7ab528771c3d418dbc72f9f8f32a0e8698c15e1063'],
@@ -47,7 +49,8 @@ const report = { candidateSha: process.env.CANDIDATE_SHA ?? execFileSync('git', 
 try {
   for (const [name, repository, runId, flag, expectedHash] of samples) {
     const args = ['run', 'view', runId, '-R', repository, flag];
-    if (name.endsWith('-attempt1') || name === 'jq-mixed') args.push('--attempt', '1');
+    if (name.endsWith('-attempt1') || name === 'jq-mixed' || name === 'scipy-fresh') args.push('--attempt', '1');
+    const captureStartedAt = new Date().toISOString();
     const started = performance.now(), result = native(args), fetchMs = performance.now() - started;
     assert.equal(result.error, undefined, name + ': native spawn failed');
     assert.equal(result.status, 0, name + ': ' + result.stderr.toString());
@@ -62,11 +65,37 @@ try {
     const item = { name, repository, runId, flag, args, nativeExecutions: 1, nativeStatus: result.status,
       runHeadSha: run.head_sha, runAttempt: run.run_attempt, workflowPath: run.path,
       originalSha256: sha(bytes), expectedHash, pinnedHashMatches: expectedHash === null ? null : sha(bytes) === expectedHash,
-      original: metric(text), fetchMs, nativeStderrBytes: result.stderr.length };
+      original: metric(text), fetchMs, captureStartedAt, nativeStderrBytes: result.stderr.length };
     report.samples.push(item);
     const archive = spawnSync('python3', [new URL('./gh-actions-archive-proof.py', import.meta.url).pathname,
       '--run-id', runId, '--output', path.join(evidence, name + '.archive-inventory.json')], { encoding: 'utf8' });
     assert.equal(archive.status, 0, archive.stderr);
+    if (name === 'scipy-fresh') {
+      assert.equal(run.head_sha, 'b10959c5dc32c5f3f00d248a43cea2cb47dd71c8');
+      assert.equal(run.run_attempt, 1);
+      const jobsResult = native(['api', `repos/${repository}/actions/runs/${runId}/attempts/1/jobs?per_page=100`]);
+      assert.equal(jobsResult.status, 0);
+      const jobs = JSON.parse(jobsResult.stdout);
+      assert.equal(jobs.total_count, 3);
+      const relevantJobs = [];
+      for (const [id, label, conclusion] of [
+        [145795345104, scipyExpectation.failedJobs[0], 'failure'],
+        [145795345118, scipyExpectation.siblingJobs[0], 'success']]) {
+        const job = jobs.jobs.find(job => job.id === id);
+        assert.equal(job?.name, label);
+        assert.equal(job.conclusion, conclusion);
+        const step = job.steps.find(step => step.name === scipyExpectation.step);
+        assert.equal(step?.number, 6);
+        assert.equal(step.conclusion, conclusion);
+        relevantJobs.push({ id, label, conclusion, completedAt: job.completed_at,
+          step: { name: step.name, number: step.number, conclusion: step.conclusion } });
+      }
+      const completedAt = jobs.jobs.map(job => job.completed_at).sort().at(-1);
+      item.sourceMetadata = { totalJobs: jobs.total_count, relevantJobs, completedAt,
+        captureAgeAfterCompletionMs: Date.parse(captureStartedAt) - Date.parse(completedAt),
+        scope: 'separate API provenance; never used to rewrite native labels or product conclusions',
+        siblingMeaning: 'JAX step aggregate; no claim that the torch-specific failing case passed on JAX' };
+    }
     if (name === 'jq-mixed') {
       assert.equal(run.head_sha, '824d180c66e7ed77d90a57979529fc59ca42ef66');
       assert.equal(run.run_attempt, 1);
@@ -102,14 +131,15 @@ try {
       assert.ok(Buffer.byteLength(view.text) <= 16 * 1024);
       writeFileSync(path.join(evidence, name + '.lean-first-screen.txt'), view.text);
       const rendered = verifyGhActionsRenderedEvidence(text, view.text);
-      if (name === 'jq-mixed') {
+      if (name === 'jq-mixed' || name === 'scipy-fresh') {
         // Only native tab-separated labels qualify this branch. API metadata
         // cannot repair or rename UNKNOWN STEP in the actual command output.
         const nativeHasTest = /^[^\t\r\n]+\tTest\t/mu.test(text);
+        const expectation = name === 'scipy-fresh' ? scipyExpectation : namedExpectation;
         try {
           item.namedStepQualification = nativeHasTest
-            ? { status: 'passed', ...verifyGhActionsNamedEvidence(text, view.text, namedExpectation) }
-            : { status: 'pending-native-label', expectedStep: namedExpectation.step,
+            ? { status: 'passed', ...verifyGhActionsNamedEvidence(text, view.text, expectation) }
+            : { status: 'pending-native-label', expectedStep: expectation.step,
               reason: 'native gh did not emit Test; metadata names are not substituted' };
         } catch (error) {
           item.namedStepQualification = { status: 'failed', reason: String(error.message).slice(0, 4096) };

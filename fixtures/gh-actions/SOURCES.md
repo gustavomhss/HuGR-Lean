@@ -54,6 +54,18 @@ repeated-scan regression inputs are original controlled MIT test material.
 | `gustavomhss/HuGR-Lean`, 47533390872 | `39eee518d18a17a0d25833d79fac64482fb2058f`, `.github/workflows/ci.yml` | [Repository MIT license](../../LICENSE) |
 | `jqlang/jq`, 47538711099 (earlier named-step holdout; later capture emits `UNKNOWN STEP`) | `2d7a0a36d6198ddc9968a2d88cbc3e3dc00dd7a4`, `.github/workflows/ci.yml` | [MIT for jq, Copyright 2012 Stephen Dolan; component notices in COPYING](https://github.com/jqlang/jq/blob/2d7a0a36d6198ddc9968a2d88cbc3e3dc00dd7a4/COPYING) |
 | `jqlang/jq`, 46908238911, attempt 1 (mixed Automake holdout) | `824d180c66e7ed77d90a57979529fc59ca42ef66`, `.github/workflows/ci.yml`; test subject `tests/shtest` | [MIT for jq; component notices in COPYING](https://github.com/jqlang/jq/blob/824d180c66e7ed77d90a57979529fc59ca42ef66/COPYING) |
+| `scipy/scipy`, 47558883126, attempt 1 (fresh native-label probe) | `b10959c5dc32c5f3f00d248a43cea2cb47dd71c8`, `.github/workflows/array_api.yml`; `scipy/integrate/tests/test_tanhsinh.py` | [BSD 3-Clause and component notices](https://github.com/scipy/scipy/blob/b10959c5dc32c5f3f00d248a43cea2cb47dd71c8/LICENSE.txt) |
+
+The SciPy probe selects native `Test` evidence independently from public job logs
+145795345104 and 145795345118. The former reports a failing torch special case;
+the latter reports the aggregate JAX test result. It does not assert that the
+torch-specific case passed under JAX. The full run completed at
+2026-12-05T19:50:04Z; each native capture records its UTC start and elapsed age.
+API step names do not qualify the capture: `Test` must occur in the actual
+tab-separated `gh` output and the independent named-step oracle must verify the
+displayed failure and sibling result. Otherwise qualification remains pending.
+As with the other public sources, only bounded excerpts, escaped display controls
+and measurement receipts are retained; no upstream implementation is copied.
 
 The mixed jq expectation is pinned independently of the view. The public job log
 for Windows amd64 (`143556239075`) emits `FAIL: tests/shtest`; Linux amd64
