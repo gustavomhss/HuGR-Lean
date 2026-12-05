@@ -121,6 +121,8 @@ def prove(node, lean, capture, evidence, directory):
               "node": run([node, "--version"], baseline).stdout.decode().strip(),
               "bash": run(["/bin/bash", "--version"], baseline).stdout.decode().splitlines()[0],
               "zsh": run([shutil.which("zsh"), "--version"], baseline).stdout.decode().strip(),
+              "ruby": run(["/usr/bin/ruby", "--version"], baseline).stdout.decode().strip(),
+              "strace": run([shutil.which("strace"), "--version"], baseline).stdout.decode().splitlines()[0],
               "platform": "Linux", "activationCount": 1,
               "nativeBoundary": "same-invocation Ruby PTY-master read syscalls; native gh family writes for passthrough",
               "rawUploaded": False, "cases": []}

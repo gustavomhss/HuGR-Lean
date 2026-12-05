@@ -14,6 +14,7 @@ from docker_ps_trace import HEX, decode, events, executable, output_write
 def trace_diagnostics(prefix):
     """Counts only: never put a syscall payload or environment/configuration read in artifacts."""
     counts, pending, files, unfinished, resumed = {}, [], 0, 0, 0
+    descriptor_classes, terminal_paths = {}, set()
     for file in prefix.parent.glob(prefix.name + ".[0-9]*"):
         files += 1
         outstanding = None
@@ -23,9 +24,20 @@ def trace_diagnostics(prefix):
                 if match:
                     operation = match[1]
                     counts[operation] = counts.get(operation, 0) + 1
+                    annotated = re.match(r"\d+\.\d+ (?:read|writev?)\(\d+<([^>]+)>", line)
+                    if annotated:
+                        rendered = annotated[1]
+                        path = _descriptor_path(rendered)
+                        encoding = "hex" if re.fullmatch(HEX, rendered) else "literal"
+                        known = path in ("/dev/ptmx", "/dev/pts/ptmx", "/dev/tty") or bool(re.fullmatch(r"/dev/pts/\d+", path))
+                        key = encoding + ("-terminal" if known else "-other")
+                        descriptor_classes[key] = descriptor_classes.get(key, 0) + 1
+                        if known:
+                            terminal_paths.add(path)
                     if "<unfinished ...>" in line:
                         unfinished += 1
-                        fd_class = "PTY-master" if re.match(r"\d+\.\d+ read\(\d+<[^>]+/ptmx>", line) else "other"
+                        master = _fd(line.split(" ", 1)[1], "read")
+                        fd_class = "PTY-master" if master and master[1] in ("/dev/ptmx", "/dev/pts/ptmx") else "other"
                         outstanding = {"pid": int(file.name.rsplit(".", 1)[1]), "operation": operation, "fdClass": fd_class}
                 if re.match(r"\d+\.\d+ <\.\.\. [a-z0-9_]+ resumed>", line):
                     resumed += 1
@@ -33,12 +45,22 @@ def trace_diagnostics(prefix):
         if outstanding:
             pending.append(outstanding)
     return {"traceFiles": files, "operations": counts, "unfinishedCalls": unfinished,
-            "resumedCalls": resumed, "pendingAtEOF": pending}
+            "resumedCalls": resumed, "pendingAtEOF": pending, "descriptorEncodingClasses": descriptor_classes,
+            "qualifiedTerminalPaths": sorted(terminal_paths)}
+
+
+def _descriptor_path(rendered):
+    """-xx also hex-encodes -y descriptor paths; decode only exact known terminal paths."""
+    if rendered and re.fullmatch(HEX, rendered):
+        data = decode(rendered)
+        if data in (b"/dev/ptmx", b"/dev/pts/ptmx", b"/dev/tty") or re.fullmatch(rb"/dev/pts/\d+", data):
+            return data.decode("ascii")
+    return rendered
 
 
 def _fd(body, operation):
     found = re.match(operation + r"\((\d+)<([^>]+)>,", body)
-    return (int(found[1]), found[2]) if found else None
+    return (int(found[1]), _descriptor_path(found[2])) if found else None
 
 
 def inspect_trace(prefix, native, terminal_device):
@@ -61,7 +83,7 @@ def inspect_trace(prefix, native, terminal_device):
                 continue
             body = event["body"]
             fd = _fd(body, "read")
-            if not fd or not fd[1].endswith("/ptmx"):
+            if not fd or fd[1] not in ("/dev/ptmx", "/dev/pts/ptmx"):
                 continue
             master_fds.add(fd)
             assert len(master_fds) == 1, "multiple PTY masters in document broker"
@@ -135,6 +157,9 @@ def self_test():
         proof = inspect_trace(prefix, gh, "/dev/pts/3")
         assert proof["brokerStream"] == prefix_bytes + body_bytes and proof["brokerReadCalls"] == 2
         correct = ruby_file.read_text()
+        ruby_file.write_text(correct.replace("/dev/pts/ptmx", quoted(b"/dev/pts/ptmx")[1:-1]))
+        proof = inspect_trace(prefix, gh, "/dev/pts/3")
+        assert proof["brokerStream"] == prefix_bytes + body_bytes and proof["brokerMaster"] == "/dev/pts/ptmx"
         ruby_file.write_text(correct.replace("= 7\n", "= 8\n"))
         try:
             inspect_trace(prefix, gh, "/dev/pts/3")
@@ -148,7 +173,13 @@ def self_test():
         Path(str(prefix) + ".202").write_text(f'1.000005 write(1</dev/pts/3>, {quoted(body_bytes)}, {len(body_bytes)}) = {len(body_bytes)}\n')
         proof = inspect_trace(prefix, gh, "/dev/pts/3")
         assert proof["terminalSource"] == prefix_bytes + body_bytes and proof["nativeFamily"] == [201, 202]
-    print("same-invocation PTY oracle: exact bytes, truncated read rejection, native thread attribution PASS")
+        for file in prefix.parent.glob(prefix.name + ".[0-9]*"):
+            file.write_text(file.read_text().replace("/dev/pts/3", quoted(b"/dev/pts/3")[1:-1]))
+        proof = inspect_trace(prefix, gh, "/dev/pts/3")
+        assert proof["terminalSource"] == prefix_bytes + body_bytes and proof["nativeFamily"] == [201, 202]
+        assert trace_diagnostics(prefix)["descriptorEncodingClasses"] == {"hex-terminal": 2}
+        assert _descriptor_path(r"\x2fdev/pts/3") != "/dev/pts/3"
+    print("same-invocation PTY oracle: literal/hex descriptor paths, exact bytes, truncated read rejection, native thread attribution PASS")
 
 
 if __name__ == "__main__":

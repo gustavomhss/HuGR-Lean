@@ -108,6 +108,24 @@ actual named steps. The three CLI sample hashes reproduce the handoff references
 The public metadata, run attempt, source commit, timings, counts and per-excerpt
 validation totals belong to `public-measurements.json` in each exact-SHA CI artifact.
 
+At candidate `35c99f90c0c16c9df9a6a02e5f99d4699c4f79b5`, the median of three pure-view
+constructions and the single save/readback measurement were:
+
+| Capture | Native fetch, ms | Pure view median, ms | Save + verified readback, ms |
+| --- | ---: | ---: | ---: |
+| cli mixed | 1,521.35 | 17.04 | 9.59 |
+| cli failed-only | 893.12 | 2.98 | 5.74 |
+| cli successful | 1,652.23 | 21.07 | 12.50 |
+| Lean current | 1,491.08 | 281.23 | 104.69 |
+| jq holdout | 5,526.13 | 189.10 | 63.05 |
+
+These are observed phases on one runner, not an isolated end-to-end overhead
+estimate. The benchmark's cumulative maximum RSS reached 400,260 KiB and includes
+the tokenizer, successive captures and retained allocations; it is not the feature's
+isolated memory cost. Installed terminal timings are recorded separately. The
+7.209 MB controlled installed invocation completed in 940.13 ms with a 12,457-byte
+view in that run.
+
 ### The historical 7.2 MB discrepancy
 
 The [handoff benchmark](benchmark/gh-actions-matrix-logs.md) records **7,198,130 bytes**,
@@ -226,6 +244,13 @@ OpenCode. No other harness, provider, macOS or Windows execution is claimed here
 
 ## Reproduce and inspect evidence
 
+The [baseline replay receipt](evidence/gh-actions-logs/baseline-replay.json) checks
+the exact handoff in a separate detached worktree. The existing native invariants
+passed 25 checks; requesting the new compact outcome failed with the unchanged
+43,428-byte controlled output. This replay was performed **after implementation**
+and is explicitly retrospective. It is not a contemporaneous pre-implementation
+test record or a native `gh` compatibility proof. Its host lacked system Ruby.
+
 The branch workflow [gh-actions-logs.yml](../.github/workflows/gh-actions-logs.yml)
 checks out `github.sha` explicitly, verifies the checkout, packs the compiled
 candidate, installs it in a separate consumer and records commit/tree/tarball
@@ -240,8 +265,11 @@ and the pinned `gh` on PATH:
 npm ci
 npm run typecheck
 npm run build
-# CAPTURE_DIR and EVIDENCE_DIR must be different private/output directories.
-TOKENIZER_ROOT=/path/to/pinned-tokenizer node scripts/gh-actions-public-captures.mjs
+export CAPTURE_DIR="$(mktemp -d)" EVIDENCE_DIR="$(mktemp -d)"
+export CANDIDATE_SHA="$(git rev-parse HEAD)"
+export TOKENIZER_ROOT="$(mktemp -d)"
+npm install --prefix "$TOKENIZER_ROOT" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
+node scripts/gh-actions-public-captures.mjs
 python3 scripts/gh-actions-terminal-smoke.py "$(command -v node)" /installed/hugr-lean/dist/cli/index.js
 python3 scripts/gh-actions-native-smoke.py "$(command -v node)" /installed/hugr-lean/dist/cli/index.js
 python3 scripts/gh-actions-opencode-smoke.py "$(command -v node)" /installed/hugr-lean/dist/cli/index.js \
