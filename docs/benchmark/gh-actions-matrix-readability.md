@@ -251,3 +251,66 @@ arm. The native arm's shorter elapsed time is an incomplete answer, not a time t
 correct identification; no speedup or statistical generalization is claimed.
 The [retained snapshot](../evidence/gh-actions-logs/206ddd0/README.md) links the
 actual reader inputs and their independently verified source evidence.
+
+## Complete observed Run script: six-job comparison
+
+The next observation uses candidate `e5d2a470b34d2fadf909ecf526a189e51992ffbc`,
+[CI 47563951003](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47563951003),
+on the same jq run and unchanged ordinary-stdout capture. The fix retains the
+complete native script (`make check VERBOSE=yes`, then `git diff --exit-code`)
+through the internal make output. All six required jobs, command echoes and
+in-scope original results passed the independent oracle in both the pure view
+and the installed terminal invocation.
+
+Two new isolated agents each read exactly one input once, with the **same prompt
+quoted above**, no recall, web, repository reads or additional evidence. The
+six-job grading target was already pinned in
+`jq-mixed-script-expectation.json` before either judgment. It covers the three
+Windows jobs and the three Linux/macOS jobs reporting the same complete script.
+It does not assert specific test outcomes for every Linux architecture among
+all 24 observed blocks.
+
+The native reader started at **2026-12-05 20:09:51 UTC** on a reused prefix from
+the preceding jq capture, before e5d2a47 was committed. The subsequent e5d2a47
+recapture confirmed the same 16,384 bytes and hash. The compact reader started at
+**20:15:30 UTC** on the new installed view. The retained native input is therefore
+a byte-verified copy of the earlier observation's input, not a claim that its
+reader accessed a later artifact.
+
+| Input | Bytes | Elapsed to answer | Windows/test/locations | Three matching Linux/macOS results | Complete six-job comparison |
+| --- | ---: | ---: | --- | --- | --- |
+| Native --log prefix, ordinary stdout | 16,384 | 23,539.411 ms | Unavailable in this prefix | Unavailable | No |
+| Installed compact terminal view | 8,455 | 29,670.990 ms | Correct for all three Windows blocks | Correct PASS evidence and locations for all three | Yes |
+
+The installed reader identified these exact original results without another call:
+
+| Observed job | Result for `tests/shtest` | Original lines |
+| --- | --- | --- |
+| `windows (arm64)` | FAIL | L2597 and L2626; exit-status summary L5397 |
+| `windows (i386)` | FAIL | L6844 and L6873; exit-status summary L9644 |
+| `windows (amd64)` | FAIL | L27734 and L27763; exit-status summary L30534 |
+| `macos (arm64)` | PASS | L1014 |
+| `linux (amd64)` | PASS | L17310 |
+| `macos (amd64)` | PASS | L33900 |
+
+It retained `UNKNOWN STEP`, distinguished block occurrence numbers from job IDs,
+and declined to infer job conclusions. It also correctly reported that the other
+Linux blocks' summaries do not establish what they emitted about this particular
+test. The first view therefore answers the pinned corresponding-script comparison,
+with a declared limit for the remaining blocks. Neither reader produced complete
+test-result coverage for all 24 blocks.
+
+| Input | SHA-256 |
+| --- | --- |
+| Native prefix | `e7320f29d53523b71a0a809a3f3638f04591050815bfaf2b86b20ae56a9b76ba` |
+| Installed view | `e1a0c37a9ad44f6c4a88a6144a0e553b03e4a0d1e5c40fe3af97d98b853a8d66` |
+
+The [full machine-readable observation](../../fixtures/gh-actions/readability-jq-run-script.json)
+contains the prompt, answers, exact hashes, independent expected locations and
+clock endpoints. Timing starts immediately before the sole file read and ends
+when the prepared answer is written, before final response delivery. The native
+answer's shorter duration is an incomplete observation; no time to a correct
+six-job answer was established for that arm. This is one non-human observation
+per input and supports evidence availability, not a statistical or human speedup.
+The [hosted snapshot](../evidence/gh-actions-logs/e5d2a47/README.md) retains both
+inputs and the installed recovery/source-fidelity proof.

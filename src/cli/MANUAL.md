@@ -312,10 +312,15 @@ The first view identifies observed job blocks, original line numbers, native
 step labels, timestamps and exact failure evidence. Explicit test failures
 precede generic diagnostic markers. Shared payloads require literal equality.
 `UNKNOWN STEP` remains literal; an exact and unambiguous observed command anchor
-is required to compare results across those blocks. An anchor cannot cross a
-later command or unqualified group. Labels do not establish job identity or job
-conclusions, and a failed-only capture explicitly states that sibling logs were
-not captured. Controls in reordered excerpts are displayed as visible escapes.
+is required to compare results across those blocks. A validated native `Run`
+header can retain its complete reported script through internal command output.
+That comparison requires every echoed command to match and shows the Run plus
+all echoes on both sides. Different later commands, repeated anchors, malformed
+headers, a new group/Run, step or job boundary, and process completion prevent
+borrowing results from another execution. Exact Automake test subjects and Go
+package subjects are kept separate. Labels do not establish job identity or
+job conclusions. A failed-only capture states that successful sibling jobs or
+steps may be absent. Controls in reordered excerpts are displayed as visible escapes.
 
 Every compact view ends with `hugr-lean recall gh-actions:ID` and the original byte count
 and SHA-256. The entire original is saved and read back byte-for-byte before

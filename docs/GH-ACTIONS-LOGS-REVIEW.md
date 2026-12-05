@@ -1,5 +1,69 @@
 # GitHub Actions logs: follow-up review evidence
 
+## Complete observed scripts: e5d2a47
+
+Candidate `e5d2a470b34d2fadf909ecf526a189e51992ffbc`, tree
+`6a20989b5da06cc59a039a0cc09676bb6636f07d`, fixes the jq sibling-context gap
+observed in the later `206ddd0` snapshot. The native header reports two commands,
+`make check VERBOSE=yes` and `git diff --exit-code`. The earlier scope lost its
+header at the second echo and then selected repeated internal `make check-TESTS`
+commands. Retaining only the first `Run` line would falsely equate different
+second commands, so the new identity includes the entire original echo sequence.
+
+The pure scope module validates the complete header before assigning execution
+rows, retains that script through internal command output, and closes it at a
+new group/Run, step, observed job block or process completion. Repeated anchors
+remain ambiguous even when a later header is invalid. Expanded comparisons show
+the Run and every original echo on both sides before publishing a result.
+The strict Automake `FAIL <test> (exit status: <positive integer>)` form is a
+single test-result row rather than a Go package or an extended diagnostic.
+
+The initial controlled RED run had **6 failing feature tests and 8 passing
+invariants**. The finished product has **22 new tests**; its author ran 76 focused
+tests without failure or skip. The integrated root ran **127 focused tests: 125
+pass, zero fail, two local terminal-dependent skips**, plus typecheck, build and
+structure. Native terminal qualification belongs to
+[the exact-head hosted run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47563951003),
+not those local skips. That hosted run completed with **2,256 passed, zero failed
+and zero skipped**, 44 controlled process checks, 18 real-gh cases and all eight
+mutants killed/restored. Its [retained snapshot](evidence/gh-actions-logs/e5d2a47/README.md)
+includes exact source, package, artifact and recovery identities.
+
+Independent adversarial review found and retested these intermediate defects:
+
+| Finding | Corrected behavior |
+| --- | --- |
+| Both malformed headers could recover the old anchor fallback | Invalid native headers cannot recover a scope from their echoes or later output. |
+| A 1,024-byte budget could show `Exact common Run script` without the failed script | The complete own script is emitted before any comparative script title. |
+| Legacy uncolored/plain scopes could include results after process completion | The completion boundary closes every active scope. |
+| The new oracle ignored a repeated raw Run when its second header was invalid or different | It independently counts raw anchor occurrences before accepting a script. |
+| The oracle missed process completion, CSI-prefixed Run barriers and grouped runner restarts | Those boundaries are reconstructed directly from physical native frames. |
+| The generic render oracle did not check printed occurrence numbers | It derives observed blocks from label changes, timestamp rollback and runner restarts, then checks the heading and every row. |
+
+The new script oracle imports no production parser, spans or scopes. All six
+expected jobs must display their complete original script and in-scope result;
+every sibling PASS must have the script-comparison title. One valid manual
+six-job control passed and twelve independently constructed invalid variants
+were rejected after correction. Its 18 committed tests also reject omitted
+echoes, missing jobs, invented titles, byte/line changes and a false additional
+comparison even when the required six jobs are otherwise present.
+
+Root's eight automated mutation probes rejected shifted spans, omitted raw
+readback equality, the wrong recovery namespace, wrong displayed line numbers,
+truncated diagnostics, missing continuation, ignored second-command identity
+and ignored occurrence attribution. Every mutated file was restored byte for
+byte before publication. Additional author probes exercised header validation,
+unknown-group barriers, missing command echoes and corrupted displayed results.
+The hosted mutation receipt records its own exact source hashes and outcomes.
+
+The separate [fresh SciPy capture](evidence/gh-actions-logs/cb22bc1/README.md)
+qualifies an actual native `Test` label at `cb22bc1`; API metadata never replaces
+`UNKNOWN STEP`. Complete-script comparison, named-step correspondence, ordinary
+pipe behavior and model-visible native harness consumption retain separate
+evidence gates. The sections below describe earlier review snapshots.
+
+## Earlier diagnostic and scale review
+
 This review follows the pushed PR #193 candidate
 `3afec0ada0e6bd585c1c9a40526a8fc620f9f1ce`. It records four product corrections,
 local regression evidence and stronger acceptance gates. **The product correction

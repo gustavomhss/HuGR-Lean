@@ -12,7 +12,65 @@ complete original is saved, read back and compared byte for byte. The independen
 collector from [#191](https://github.com/gustavomhss/HuGR-Lean/pull/191) still owns
 the original and the terminal writer if the Node process dies.
 
-## Automake and native-coverage continuation
+## Complete script comparison and current named-step holdout
+
+Candidate `e5d2a470b34d2fadf909ecf526a189e51992ffbc` closes the measured jq
+sibling-context gap. It validates the full native Run header, compares every
+echoed command, and retains that script through internal make output. Expanded
+script comparisons display both complete scripts before a comparative result. Malformed or
+repeated headers, different later commands and execution boundaries abstain.
+`UNKNOWN STEP` remains literal. The
+[new snapshot](evidence/gh-actions-logs/e5d2a47/README.md) binds the public captures,
+installed calls, hashes and qualification gates to
+[CI 47563951003](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47563951003).
+The completed run passed **2,256 tests with zero failures or skips**, all 44
+controlled process checks and eight restored mutation probes. The complete
+artifact's SHA-256 was verified before retaining its bounded evidence.
+
+On jq run `46908238911`, all three Windows failures and all three matching
+Linux/macOS PASS results now appear in **8,175 bytes / 3,098 tokens** in the pure
+view and **8,455 bytes** in the installed view. The independent script oracle
+requires all six jobs, original command echoes, exact result subjects and correct
+physical line attribution. It rejects missing comparisons even if other displayed
+rows are valid. The generic render oracle now also checks observed block numbers.
+
+The [new first-view observation](benchmark/gh-actions-matrix-readability.md#complete-observed-run-script-six-job-comparison)
+identified the six-job comparison and all original locations in **29,670.990 ms**,
+with one read and no recall. The native first 16 KiB did not contain those results.
+The reader retained unknown step/job conclusions and identified the unavailable
+specific test results in the other Linux blocks. The result qualifies the pinned
+six-job task; it is not complete test-result coverage for every observed block or
+a measured human/statistical speedup.
+
+**Current public named-step correspondence is qualified on SciPy.** Run
+`47558883126`, attempt 1, emits native `Test` rows for the failing torch matrix job
+and the JAX sibling. The installed **6,638-byte** view contains the exact failure
+at **L4565** and JAX aggregate result at **L7613**. Both the pure and installed
+named-step gates pass, without substituting API metadata. The first fresh capture
+was made 524,104 ms after the run finished; the integrated candidate recaptured
+the same 1,479,903 bytes at 1,332,381 ms. Its archive has 26 step entries. This
+demonstrates retained native labels on this run, without inferring a general
+service retention deadline. The JAX aggregate is not a claim that the torch
+parameterized failure passed under JAX.
+
+Current installed coverage comprises **18 real-gh cases**: ten compact calls,
+four pipe/redirection controls and four unsupported/native forms. All ten printed
+receipts recall the independently observed same-invocation PTY bytes exactly;
+all **406 displayed source-row occurrences in 69 excerpts** pass the independent
+render oracle. The remaining material limits are compact model-visible harness
+output, macOS/Windows host execution, live interactive-picker selection and the
+unavailable historical 7,198,130-byte capture. The current public large capture
+and separate 7,209,048-byte controlled test retain their own hashes.
+
+Native OpenCode command/model consumption is still qualified separately from
+compact terminal output. The later source review of OpenCode 2.4.5 still finds a
+pipe transport for its model tool. Codex exposes a native PTY option in the
+inspected source, but that capability alone does not qualify an executed route.
+The [route receipt](evidence/gh-actions-logs/harness-terminal-route.json) records
+the exact pins, local terminal probe and remaining admission question; foreground
+checks and the independent collector were not relaxed.
+
+## Previous Automake and native-coverage snapshot
 
 Candidate `206ddd0f9c865fcb4449de849483b06f7267ac08` adds conservative Automake
 `FAIL: <test>` / `PASS: <test>` recognition, keeps test and Go package subjects
@@ -28,7 +86,7 @@ Its pure view is **9,540 bytes / 3,659 tokens**; the installed view is **9,824 b
 The separate same-invocation terminal stream is **5,079,389 bytes**, including
 303 native progress bytes, and has its own identical original/recall digest.
 
-**Current public named-step qualification remains pending.** The actual new
+**At that snapshot, public named-step qualification remained pending.** Its actual
 capture emits only `UNKNOWN STEP`. Its complete archive inventory contains 24
 job logs and 24 `system.txt` entries, without per-step log entries. The pinned
 CLI source falls back to a job-wide segment when those entries are absent.
@@ -55,7 +113,7 @@ without the required system Ruby. The normal admission checks remain in force.
 Actual OpenCode command/model consumption is qualified separately by each CI
 receipt; no harness/provider adapter was introduced.
 
-## Follow-up qualification
+## Earlier diagnostic and scale qualification
 
 Review after published candidate `3afec0ada0e6bd585c1c9a40526a8fc620f9f1ce`
 found truncated Error/panic/TAP diagnostics, repeated-block work that could exceed
@@ -84,8 +142,9 @@ every promised excerpt body is now required. That correction was published as
 The [review record](GH-ACTIONS-LOGS-REVIEW.md) explains all corrections and RED/GREEN
 proof. The draft PR links the latest exact-head CI and artifact; each retained
 receipt qualifies its own SHA. The earlier named-step holdout does not qualify
-the changed profile through its former source-identity argument. Current public
-captures preserve `UNKNOWN STEP`; named-step regression coverage is controlled.
+the changed profile through its former source-identity argument. Public captures
+in that snapshot preserved `UNKNOWN STEP`; its named-step regression coverage was
+controlled. The current SciPy qualification is recorded above.
 
 ## Earlier completed qualification
 

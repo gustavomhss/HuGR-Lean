@@ -1,0 +1,169 @@
+{
+  "candidateSha": "e5d2a470b34d2fadf909ecf526a189e51992ffbc",
+  "workflowRun": 47563951003,
+  "publicRun": {
+    "repository": "jqlang/jq",
+    "id": "46908238911",
+    "attempt": 1,
+    "headSha": "824d180c66e7ed77d90a57979529fc59ca42ef66"
+  },
+  "prompt": "Quais jobs Windows emitiram a falha de testes, qual teste falhou e em quais linhas do log original? O que os jobs Linux/macOS emitiram sobre esse mesmo teste? Diga o step somente se estiver disponível e diferencie uma linha de falha de uma conclusão do job. Se esta primeira visão não permite responder alguma parte, diga exatamente o que falta.",
+  "method": {
+    "judge": "fresh isolated agent per arm; not a human study",
+    "evidenceReadsPerArm": 1,
+    "recallsAllowed": false,
+    "additionalEvidenceAllowed": false,
+    "timer": "Python epoch milliseconds immediately before the single file read until the prepared answer is written; before final response delivery",
+    "nPerArm": 1,
+    "speedupClaim": false,
+    "gradingScope": "Three Windows jobs and the three Linux/macOS jobs with the same complete observed Run script, independently pinned in jq-mixed-script-expectation.json before either judgment. This is not a result claim for every Linux architecture in all 24 observed blocks."
+  },
+  "independentScriptIdentitySHA256": "191e27c3baa448589b9ec434eccc85d8ef49af1a517601f8692c6cc3eabe35fd",
+  "expectedLocations": [
+    {
+      "job": "windows (arm64)",
+      "role": "failure",
+      "occurrence": 2,
+      "step": "UNKNOWN STEP",
+      "runLine": 2367,
+      "echoStartLine": 2368,
+      "echoEndLine": 2369,
+      "headerEndLine": 2375,
+      "scopeEndLine": 5423,
+      "nativeResultRows": 2,
+      "displayedResultRows": 2,
+      "resultLines": [
+        2597,
+        2626
+      ]
+    },
+    {
+      "job": "windows (i386)",
+      "role": "failure",
+      "occurrence": 3,
+      "step": "UNKNOWN STEP",
+      "runLine": 6631,
+      "echoStartLine": 6632,
+      "echoEndLine": 6633,
+      "headerEndLine": 6639,
+      "scopeEndLine": 9670,
+      "nativeResultRows": 2,
+      "displayedResultRows": 2,
+      "resultLines": [
+        6844,
+        6873
+      ]
+    },
+    {
+      "job": "windows (amd64)",
+      "role": "failure",
+      "occurrence": 18,
+      "step": "UNKNOWN STEP",
+      "runLine": 27521,
+      "echoStartLine": 27522,
+      "echoEndLine": 27523,
+      "headerEndLine": 27529,
+      "scopeEndLine": 30560,
+      "nativeResultRows": 2,
+      "displayedResultRows": 2,
+      "resultLines": [
+        27734,
+        27763
+      ]
+    },
+    {
+      "job": "macos (arm64)",
+      "role": "sibling",
+      "occurrence": 1,
+      "step": "UNKNOWN STEP",
+      "runLine": 862,
+      "echoStartLine": 863,
+      "echoEndLine": 864,
+      "headerEndLine": 870,
+      "scopeEndLine": 1031,
+      "nativeResultRows": 1,
+      "displayedResultRows": 1,
+      "resultLines": [
+        1014
+      ]
+    },
+    {
+      "job": "macos (amd64)",
+      "role": "sibling",
+      "occurrence": 21,
+      "step": "UNKNOWN STEP",
+      "runLine": 33748,
+      "echoStartLine": 33749,
+      "echoEndLine": 33750,
+      "headerEndLine": 33756,
+      "scopeEndLine": 33917,
+      "nativeResultRows": 1,
+      "displayedResultRows": 1,
+      "resultLines": [
+        33900
+      ]
+    },
+    {
+      "job": "linux (amd64)",
+      "role": "sibling",
+      "occurrence": 9,
+      "step": "UNKNOWN STEP",
+      "runLine": 17128,
+      "echoStartLine": 17129,
+      "echoEndLine": 17130,
+      "headerEndLine": 17139,
+      "scopeEndLine": 17331,
+      "nativeResultRows": 1,
+      "displayedResultRows": 1,
+      "resultLines": [
+        17310
+      ]
+    }
+  ],
+  "arms": [
+    {
+      "name": "native",
+      "input": "../../docs/evidence/gh-actions-logs/e5d2a47/jq-mixed.native-first-screen.txt",
+      "started_epoch_ms": 1796501391541.5986,
+      "input_bytes": 16384,
+      "input_sha256": "e7320f29d53523b71a0a809a3f3638f04591050815bfaf2b86b20ae56a9b76ba",
+      "answer": "Esta primeira visão não permite responder quais jobs Windows emitiram a falha, qual teste falhou ou em quais linhas do log original isso ocorreu.\n\nO recorte contém 16.384 bytes, somente do job `macos (arm64)`, com preparação do runner, checkout e configuração de submódulos. Ele termina no meio de uma linha, após `macos (arm64)\\tUNK`.\n\n| Parte solicitada | O que esta primeira visão permite afirmar | O que falta |\n|---|---|---|\n| Jobs Windows que emitiram a falha | Nenhum job Windows está visível. | Os trechos dos jobs Windows com seus nomes e as mensagens de falha. |\n| Teste que falhou e linhas originais | Nenhuma saída de teste ou linha de falha está visível. | A mensagem que identifica o teste e sua posição verificável no log original. |\n| Saída Linux/macOS sobre o mesmo teste | Não há trecho Linux; o trecho macOS não chega à execução dos testes. Não é possível afirmar aprovação, falha ou ausência de execução desse teste. | As saídas do teste nos jobs Linux/macOS, com identificação dos jobs. |\n| Step da falha | Indisponível. A coluna de step das linhas completas visíveis contém `UNKNOWN STEP`. | A identificação do step associado à falha. |\n\nTambém não há uma conclusão final de job visível. A mensagem `Complete job name: macos (arm64)`, em `2026-12-02T14:55:16.3351580Z`, informa o nome completo do job; ela não é uma linha de falha nem uma conclusão de sucesso ou fracasso. Portanto, não atribuo status final a nenhum job.\n\nEsta é uma observação única de agente, com uma leitura e sem evidência adicional ou recall; o tempo medido não representa velocidade humana.",
+      "evidence_reads": 1,
+      "extra_evidence_calls": 0,
+      "recall_used": false,
+      "finished_epoch_ms": 1796501415081.01,
+      "elapsed_ms": 23539.411376953125,
+      "correctWindowsJobsTestAndLocations": false,
+      "correctMatchingLinuxMacosJobsTestAndLocations": false,
+      "completePinnedSixJobComparison": false,
+      "completeResultCoverageForAll24Blocks": false,
+      "timeToFirstCorrectPinnedComparisonMs": null,
+      "unknownStepPreserved": true,
+      "jobConclusionsNotInferred": true,
+      "otherLinuxSpecificResultsUnavailable": true,
+      "inputProvenance": "Reused preceding native-prefix capture, read at 2026-12-05T20:09:51Z before candidate e5d2a47. Later e5d2a47 recapture was byte-identical; input points to that verified retained copy."
+    },
+    {
+      "name": "installed",
+      "input": "../../docs/evidence/gh-actions-logs/e5d2a47/jq-mixed.installed-first-screen.txt",
+      "started_epoch_ms": 1796501730638.9924,
+      "finished_epoch_ms": 1796501760309.982,
+      "elapsed_ms": 29670.989501953125,
+      "input_bytes": 8455,
+      "input_sha256": "e1a0c37a9ad44f6c4a88a6144a0e553b03e4a0d1e5c40fe3af97d98b853a8d66",
+      "answer": "O teste que aparece com falha é **`tests/shtest`**, em três blocos Windows. Os números `#2`, `#3` e `#18` identificam as ocorrências de blocos nesta primeira visão; os IDs reais dos jobs não estão disponíveis.\n\n| Bloco Windows | Linhas do log original com `FAIL: tests/shtest` | Linha com `FAIL tests/shtest (exit status: 1)` |\n|---|---|---|\n| #2 — windows (arm64) | L2597 e L2626 | L5397 |\n| #3 — windows (i386) | L6844 e L6873 | L9644 |\n| #18 — windows (amd64) | L27734 e L27763 | L30534 |\n\nEssas são **linhas emitidas pelo teste**, não conclusões dos jobs. O resumo também aponta outros marcadores de falha em #2 L5424, #3 L9671 e #18 L30561, mas não mostra seu texto; portanto, não posso identificá-los como resultados desse teste nem como conclusões de job.\n\nSobre o mesmo teste em Linux/macOS, esta primeira visão mostra:\n\n| Bloco | Emissão observada | Linha do log original |\n|---|---|---|\n| #1 — macos (arm64) | `PASS: tests/shtest` | L1014 |\n| #9 — linux (amd64) | `PASS: tests/shtest` | L17310 |\n| #21 — macos (amd64) | `PASS: tests/shtest` | L33900 |\n\nPara os demais blocos Linux, há apenas o resumo de **zero marcadores de falha emitidos**; faltam as linhas que mostram o que cada um emitiu especificamente sobre `tests/shtest`. Isso não permite afirmar que todos emitiram `PASS` para esse teste.\n\n**O step não pode ser identificado nesta primeira visão.** O material só fornece o rótulo nativo `UNKNOWN STEP`. As linhas de execução de `make check VERBOSE=yes` e `git diff --exit-code` são âncoras de um script observado; não fornecem o nome ou a identidade do step.\n\n**As conclusões finais dos jobs também faltam:** todos os blocos têm conclusão desconhecida. Assim, posso apontar as emissões `FAIL` e `PASS` acima, mas não declarar quais jobs terminaram com conclusão de falha ou sucesso. Para completar as partes indisponíveis, seriam necessários os resultados de `tests/shtest` dos demais blocos Linux, a identificação do step e os metadados de conclusão dos jobs. Esta observação foi feita com uma única leitura do material fornecido, sem consultar o original ou usar recall.",
+      "evidence_reads": 1,
+      "extra_evidence_calls": 0,
+      "recall_used": false,
+      "correctWindowsJobsTestAndLocations": true,
+      "correctMatchingLinuxMacosJobsTestAndLocations": true,
+      "completePinnedSixJobComparison": true,
+      "completeResultCoverageForAll24Blocks": false,
+      "timeToFirstCorrectPinnedComparisonMs": 29670.989501953125,
+      "unknownStepPreserved": true,
+      "jobConclusionsNotInferred": true,
+      "otherLinuxSpecificResultsUnavailable": true,
+      "inputProvenance": "Installed e5d2a47 first view, read at 2026-12-05T20:15:30Z after its hosted capture."
+    }
+  ]
+}
