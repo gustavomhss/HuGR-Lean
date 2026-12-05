@@ -1,7 +1,7 @@
 # Dr. House and Leslie Lamport — adversarial agent review
 
 **Production candidate technically approved; P2 corrected; protocol 4 local
-native observation approved by both agents.** The user then
+native observation approved by both agents and exact-SHA CI confirmed.** The user then
 authorized continuation with the same independent reviewers. The historical
 HOLD below remains evidence of failed methods; protocol 4 is reviewed separately
 in the resumption section. The PR receipt identifies the current exact tooling
@@ -315,13 +315,58 @@ and the same native fixture. It binds checkout and workflow SHA to GITHUB_SHA.
 The exact published SHA, run, attempt and captured CI proof belong in the PR
 receipt, with real access/utility kept as a separate gate.
 
+## Exact-SHA CI and ordinary access continuation
+
+The same reviewed tree was published as **434653ed9cb47e69fd2fbac1f64bfd3525fa89cb**,
+with source tree e5a69c3cbfea67883664e379e33161c044b1f9fd unchanged.
+[CI run 47556862665, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47556862665)
+passed on that exact source SHA and workflow SHA. All 36 focused tests passed,
+with no failures, skips or cancellations; structure, typecheck, build, bundle
+verification and native observation also passed. This later documentary checkpoint
+does not claim a new CI run of its own SHA.
+
+House independently audited the [20 original CI artifact files](../../../fixtures/observed-output/utility-client/ci-434653ed/SOURCES.md):
+14,599 B SSE / 72 events, the real transcript/export, one fixture request, one
+SDK attempt and its outer span, synthetic 42 + 7 usage, literal empty CLI streams
+and normal owner cleanup. The receiver's own AbortError after closure is recorded
+as expected with a complete frame. The artifact ZIP is 17,482 B, SHA-256
+`daf4af5cb9d965fbea6139bb2511102493736f7fd28a63adf4a307679861b7bc`.
+House confirmed qualification on Linux/Node 22.17.1 without rerunning anything.
+
+Lamport then reviewed the exact entrypoint for a single ordinary access preflight,
+SHA-256 `471dabbb817df1e7f3d517598cad3c789b360fdb882ce6b80a7f7d576644a055`.
+It verifies the same frozen bundle and invokes its shared observer once, after
+the same four native setup checks. The original system instruction remains;
+only a neutral question outside the corpus is supplied. The preflight snapshot
+is an execution artifact, not an additional product command or part of the
+already completed CI commit.
+
+The [new real preflight](../../../fixtures/observed-output/utility-client/access-v4-preflight/SOURCES.md)
+again encountered **free_usage_limit**. Its native retry status and the SDK
+exception channel agree. One failed doStream attempt was observed; the host's
+announced retry attempt 1 was interrupted before resumption. The access abort
+preceded cleanup intent, so expected:false remains correct for that SSE ending.
+CLI and backend received requested SIGTERM, with no timeout or force, after about
+17 seconds. The original CLI streams are empty; SSE is 10,904 B / 62 events.
+There was no export or completion barrier; primary usage and provider HTTP
+request count remain unknown. No later provider invocation or corpus trial ran.
+
+The archive preserves all 25 emitted files and the exact entrypoint. Report
+SHA-256 is `03ca29f456701cb67c2b15922afdcec6e4ecdb5bd412b2b723b0d52fcff2e1f4`;
+archive SHA-256 is `8105f4d335c447c532eda418473bf40ef3350dba76df219b2bd49697fb33fadf`.
+House and Lamport independently decoded all events and checked the identities,
+hashes, quota channels, unknown cost and process order. Lamport also reproduced
+the failed/unknown analysis exactly. Both verified the committed capture copies
+and approved the factual record and stopping decision, not access or utility.
+No code correction or new attempt was indicated by this blocked capture.
+
 ## Limits that remain
 
-The actual no-login Big Pickle preflight reached a free-usage-limit error. It
-produced 0 B stdout and 0 B stderr and required its 300-second watchdog; provider
-HTTP request count and token cost remain unknown. There are zero completed real
-corpus trials. The local completion fixture's 42 input and 7 output tokens are
-synthetic instrumentation checks only.
+The earlier no-login preflight required a 300-second watchdog after its limit
+error. The new reviewed observer detected the renewed limit and stopped in about
+17 seconds. Both receipts remain distinct and retain unknown cost. There are
+zero real corpus trials and no semantic grades. The local completion fixture's
+42 input and 7 output tokens are synthetic instrumentation checks only.
 
 W1/W3 remain experimental. W2 and the competitive comparison remain held or
 unverified as recorded in the protocol. Technical approval does not establish
