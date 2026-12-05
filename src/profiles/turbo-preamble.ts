@@ -8,13 +8,17 @@ const telemetryLines = [
   /^You can learn more,/u,
   /^https:\/\/turborepo\.dev\/docs\/telemetry$/u,
 ];
-const lockWarning = /^ WARNING +An issue occurred while attempting to parse [^\r\n]+\/pnpm-lock\.yaml\./u;
+const lockWarning = /^ WARNING +An issue occurred while attempting to parse [^\r\n]+\/pnpm-lock\.yaml\. Turborepo will still function, but some features may not be available:$/u;
 const workspaceError = /^   x Could not resolve workspaces\.$/u;
-const continuation = /^ {2}(?:\|-> |\| {3}|\x60-> )\S|^ {6}\S/u;
+const firstCause = /^ {2}\|-> Unable to convert to yaml: \S/u;
+const causeDetail = /^ {2}\| {3}\S/u;
+const lastCause = /^ {2}\x60-> \S/u;
+const lastDetail = /^ {6}\S/u;
 
 export function knownTurboPreambleLine(text: string): boolean {
   return telemetryLines.some(pattern => pattern.test(text)) || lockWarning.test(text) ||
-    workspaceError.test(text) || continuation.test(text);
+    workspaceError.test(text) || firstCause.test(text) || causeDetail.test(text) ||
+    lastCause.test(text) || lastDetail.test(text);
 }
 
 /** Read the native startup notices without consuming the report's own opening blank. */
@@ -32,12 +36,12 @@ export function readTurboPreamble(rows: readonly Line[], from: number): number |
     i++;
   }
   if (lockWarning.test(text(i) ?? "")) {
-    if (!workspaceError.test(text(++i) ?? "")) return;
-    let details = 0;
-    while (continuation.test(text(++i) ?? "")) {
-      if (++details > 64) return;
-    }
-    if (!details || text(i++) !== "") return;
+    if (!workspaceError.test(text(++i) ?? "") || !firstCause.test(text(++i) ?? "")) return;
+    const limit = i + 64;
+    while (i < limit && causeDetail.test(text(++i) ?? "")) continue;
+    if (i === limit || !lastCause.test(text(i) ?? "")) return;
+    while (i < limit && lastDetail.test(text(++i) ?? "")) continue;
+    if (i === limit || text(i++) !== "") return;
   }
   return i;
 }

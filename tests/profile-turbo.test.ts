@@ -168,7 +168,7 @@ test("a wrapper around the public Turbo profile can still return ordered source 
 
 test("keeps a native lockfile warning and its detail before the package index", () => {
   const preambleWarning = [
-    " WARNING  An issue occurred while attempting to parse /workspace/pnpm-lock.yaml. Some features may be unavailable:",
+    " WARNING  An issue occurred while attempting to parse /workspace/pnpm-lock.yaml. Turborepo will still function, but some features may not be available:",
     "   x Could not resolve workspaces.",
     "  |-> Unable to convert to yaml: expected a string",
     "  |   at line 18, column 22",
@@ -179,6 +179,10 @@ test("keeps a native lockfile warning and its detail before the package index", 
   const result = filter(groupedObservation(preambleWarning + grouped));
   if (result.status !== "reduced") assert.fail("Expected a view with the lockfile diagnostic retained");
   assert.ok(result.replacement.startsWith(preambleWarning + groupedPreamble.join("\n") + "\nWarnings by package"));
-  const ambiguous = preambleWarning.replace("  |   at line 18, column 22", "unexpected control output");
-  assert.ok(!("replacement" in filter(groupedObservation(ambiguous + grouped))));
+  for (const ambiguous of [
+    preambleWarning.replace("  |   at line 18, column 22", "unexpected control output"),
+    preambleWarning.replace("  `-> invalid type\n", ""),
+    preambleWarning.replace("Turborepo will still function, but some features may not be available:", "other notice:"),
+    preambleWarning.replace("  |-> Unable to convert to yaml: expected a string", "      WARNING: unrelated output"),
+  ]) assert.ok(!("replacement" in filter(groupedObservation(ambiguous + grouped))));
 });
