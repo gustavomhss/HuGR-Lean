@@ -79,6 +79,21 @@ test("rows elide fixed lexemes and URLs only when every named anchor rebuilds th
   assert.equal(jsonLexemes(expandJsonReferences(view)), data);
 });
 
+test("URL templates keep a literal scheme and can match a later path occurrence", () => {
+  const data = JSON.stringify(Array.from({ length: 30 }, (_, index) => {
+    const name = index === 0 ? "com" : "project" + index;
+    const pseudoScheme = index === 0 ? "https" : "not-a-scheme/path" + index;
+    return { name, pseudoScheme, url: "https://example.com/items/" + name + "/detail",
+      link: pseudoScheme + "://example.com/items/unique-detail", constant: "c".repeat(42) };
+  }));
+  const view = jsonReferences(data);
+  assert.ok(view);
+  assert.match(view, /\["url","https:\/\/example.com\/items\/","name","\/detail"\]/u);
+  assert.doesNotMatch(view, /\["link","",/u);
+  assert.doesNotMatch(view, /^@\d+ = /mu);
+  assert.equal(jsonLexemes(expandJsonReferences(view)), data);
+});
+
 test("round-trip proof handles Unicode separators and rejects unconsumed syntax", () => {
   const value = "value with a literal " + String.fromCharCode(0x2028, 0x2029) + " separator";
   const data = JSON.stringify(Array.from({ length: 30 }, (_, index) => ({ ["key" + String.fromCharCode(0x2028)]: index, value })));

@@ -67,16 +67,24 @@ export function jsonReferences(output: string): string | undefined {
   }
   const layout = jsonLayout(visibleNodes(root), source);
 
+  const usedDefinitions = new Set<string>();
   function render(node: JsonNode, style: Layout): string {
     const id = references.get(node);
-    if (id !== undefined) return "@" + id;
+    if (id !== undefined) {
+      const label = "@" + id;
+      if (style === "derived") usedDefinitions.add(label);
+      return label;
+    }
     if (node.kind === "scalar") {
       const string = style === "references" ? undefined : layout.strings.get(node);
-      return string ? string.label + '"' + source(node).slice(string.prefix.length + 1) : source(node);
+      if (!string) return source(node);
+      if (style === "derived") usedDefinitions.add(string.label);
+      return string.label + '"' + source(node).slice(string.prefix.length + 1);
     }
     if (node.kind === "array") return "[" + node.items.map(item => render(item, style)).join(node === root ? ",\n" : ",") + "]";
     const row = style === "references" ? undefined : layout.rows.get(node);
     if (row) {
+      if (style === "derived") usedDefinitions.add(row.label);
       const indices = style === "derived" ? row.indices : undefined;
       const fields = indices ? indices.map(index => node.entries[index]!) : node.entries;
       return row.label + "[" + fields.map(entry => render(entry.value, style)).join(",") + "]";
@@ -97,7 +105,10 @@ export function jsonReferences(output: string): string | undefined {
     if (layout.derivedDefinitions.size) {
       const derivedHeading = heading + ' In %N, [key,value] fixes a field and [key,prefix,anchor,suffix] builds a URL from the named field.';
       const rows = layout.definitions.map((definition, index) => layout.derivedDefinitions.get(index) ?? definition);
-      const derived = [derivedHeading, ...definitions.slice(1), ...rows, "---", render(root, "derived"), ""].join("\n");
+      const body = render(root, "derived");
+      const reachable = [...definitions.slice(1), ...rows]
+        .filter(definition => usedDefinitions.has(definition.slice(0, definition.indexOf(" "))));
+      const derived = [derivedHeading, ...reachable, "---", body, ""].join("\n");
       const current = replacement === undefined ? size : Buffer.byteLength(replacement);
       if (current - Buffer.byteLength(derived) >= minimumLayoutSavings) replacement = derived;
     }

@@ -4,6 +4,7 @@ export type JsonObject = Extract<JsonNode, { kind: "object" }>;
 type Source = (node: JsonNode) => string;
 const anchorPattern = /^"[A-Za-z0-9_~%/.-]{3,192}"$/u;
 const urlPattern = /^"https?:\/\//u;
+const maximumAnchorMatches = 4;
 
 function urlAnchor(literal: string): string | undefined {
   return anchorPattern.test(literal) ? literal.slice(1, -1) : undefined;
@@ -31,19 +32,24 @@ export function jsonRowTemplate(rows: readonly JsonObject[], source: Source) {
       continue;
     }
     let template: string | undefined;
-    if (urlPattern.test(literal) && literal.length <= 512 && Buffer.byteLength(literal) <= 512) {
+    const scheme = urlPattern.exec(literal)?.[0];
+    if (scheme && literal.length <= 512 && Buffer.byteLength(literal) <= 512) {
       for (const { index: anchorIndex, anchor } of anchors) {
-        const offset = literal.indexOf(anchor, 1);
-        if (offset < 0) continue;
-        const prefix = literal.slice(1, offset), suffix = literal.slice(offset + anchor.length, -1);
-        if (rows.every(row => {
-          const path = urlAnchor(source(row.entries[anchorIndex]!.value));
-          return path !== undefined && source(row.entries[index]!.value) === '"' + prefix + path + suffix + '"';
-        })) {
-          const anchorKey = source(fields[anchorIndex]!.key);
-          template = "[" + [key, JSON.stringify(prefix), anchorKey, JSON.stringify(suffix)].join(",") + "]";
-          break;
+        let offset = literal.indexOf(anchor, scheme.length);
+        // The scheme stays in the fixed prefix. A name may occur again in the path.
+        for (let attempt = 0; offset >= 0 && attempt < maximumAnchorMatches; attempt++) {
+          const prefix = literal.slice(1, offset), suffix = literal.slice(offset + anchor.length, -1);
+          if (rows.every(row => {
+            const path = urlAnchor(source(row.entries[anchorIndex]!.value));
+            return path !== undefined && source(row.entries[index]!.value) === '"' + prefix + path + suffix + '"';
+          })) {
+            const anchorKey = source(fields[anchorIndex]!.key);
+            template = "[" + [key, JSON.stringify(prefix), anchorKey, JSON.stringify(suffix)].join(",") + "]";
+            break;
+          }
+          offset = literal.indexOf(anchor, offset + 1);
         }
+        if (template !== undefined) break;
       }
     }
     if (template === undefined) indices.push(index);
