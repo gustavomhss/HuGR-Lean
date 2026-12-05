@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { filter } from "../src/core/index.js";
+import { filter, getProfiles } from "../src/core/index.js";
 import type { Observation } from "../src/types.js";
 
 const command = "turbo run lint build";
@@ -69,4 +69,98 @@ test("retains terminal controls, payloads and task changes in the supported term
   assert.ok(changed.replacement.includes(`\x1b[91m@lean/api:lint: \x1b[0m${warning}`));
   assert.equal("replacement" in filter(observe(input + "hidden output")), false);
   assert.equal("replacement" in filter(observe(input.replace("\x1b[2m• turbo", "\x1b[8m• turbo"))), false);
+});
+
+const groupedPreamble = ["", "   • Packages in scope: @lean/api, @lean/web",
+  "   • Running build in 2 packages", "   • Remote caching disabled", ""];
+const inventory = Array.from({ length: 20 }, (_, i) => `ℹ [ESM] dist/file-${i}.js       1.00 kB │ gzip: 0.30 kB`);
+const table = "ℹ [ESM] 20 files, total: 20.00 kB";
+const crash = "\x1b[43m WARN \x1b[49m deprecated package export";
+const diagnostic = "(rolldown-plugin-dts:fake-js plugin) [SOURCEMAP_BROKEN] could not read 🦀.ts";
+const context = "  ↳ /repo/packages/web/generated.ts:42";
+const grouped = [...groupedPreamble,
+  "::group::@lean/api:build", "cache miss, executing 0123456789abcdef",
+  "ℹ tsdown v0.22.14 powered by rolldown v1.1.2", "ℹ Build start", ...inventory, table,
+  crash, "context text for export", "✔ Build complete in 50ms", "::endgroup::",
+  "::group::@lean/web:build", "cache hit, replaying logs abcdef0123456789",
+  diagnostic, context, diagnostic, "  ↳ /repo/packages/web/other.ts:12", "::endgroup::", ...footer,
+].join("\n");
+const groupedObservation = (output = grouped, overrides: Partial<Observation> = {}): Observation =>
+  observe(output, { command: "turbo build", ...overrides });
+
+test("indexes representative warnings by package while retaining every diagnostic and its context", () => {
+  const result = filter(groupedObservation());
+  assert.equal(result.status, "reduced");
+  if (result.status !== "reduced") assert.fail("Grouped Turbo report did not reduce");
+  const [summary, taskOutput] = result.replacement.split("\nTask output\n");
+  assert.equal(summary, [...groupedPreamble, "Warnings by package (examples)",
+    `@lean/api:build:  WARN  deprecated package export`, `@lean/web:build: ${diagnostic}`, ""].join("\n"));
+  assert.equal(taskOutput, grouped.split("\n").slice(groupedPreamble.length)
+    .filter(line => !inventory.includes(line)).join("\n"));
+  assert.equal(result.inputBytes - result.outputBytes, Buffer.byteLength(grouped) - Buffer.byteLength(result.replacement));
+});
+
+test("preserves incomplete and ambiguous grouped reports and artifact lists", () => {
+  for (const input of [
+    groupedObservation(grouped, { termination: { kind: "exited", code: 1 } }),
+    groupedObservation(grouped, { completeness: "truncated" }),
+    groupedObservation(grouped.replace("\n::endgroup::\n", "\n")),
+    groupedObservation(grouped.replace("@lean/web:build", "@unknown:build")),
+    groupedObservation(grouped.replace("Running build", "Running lint"), { command: "turbo lint" }),
+    groupedObservation(grouped.replaceAll(":build", ":codegen")),
+    groupedObservation(grouped, { command: "turbo build --log-order=stream" }),
+    groupedObservation(grouped.replace(inventory[4]!, inventory[4]!.replace("1.00", ".,,"))),
+    groupedObservation(grouped.replace(context, "::error::unexpected GitHub workflow command")),
+    groupedObservation(grouped.replace(diagnostic, "\x1b[2K" + diagnostic)),
+    groupedObservation(grouped.replace(table, table.replace("20 files", "21 files"))),
+    groupedObservation(grouped.replace("✔ Build complete in 50ms", "Build stopped before the artifact report finished")),
+    groupedObservation(grouped.replace(inventory[4]!, inventory[4]!.replace("[ESM]", "[CJS]"))),
+    groupedObservation(grouped.replace(inventory[4]!, "WARNING: artifact generated unexpectedly")),
+  ]) assert.equal("replacement" in filter(input), false);
+});
+
+test("keeps warnings from a package together even when task output interleaves", () => {
+  const args = "turbo run lint build";
+  const header = preamble.join("\n") + "\n";
+  const extra = "@lean/api:build: cache miss, executing def0123456789abc";
+  const digest = ["", " Tasks:    3 successful, 3 total", "Cached:    1 cached, 3 total", "  Time:    131ms ", "", ""];
+  const lines = [
+    ...markers, extra, "@lean/api:lint: WARN unused import", "@lean/web:build: Warning: outdated compiler",
+    "@lean/api:build: WARN sourcemap unavailable",
+    ...Array.from({ length: 60 }, (_, index) => `@lean/web:build: informational message number ${index}`),
+    ...digest,
+  ];
+  const result = filter(observe(header + lines.join("\n"), { command: args }));
+  if (result.status !== "reduced") assert.fail("Expected a warnings view");
+  assert.ok(result.replacement.startsWith(header + [
+    "Warnings by package (examples)", "@lean/api:lint: WARN unused import", "@lean/api:build: WARN sourcemap unavailable",
+    "@lean/web:build: Warning: outdated compiler", "", "Task output", "",
+  ].join("\n")));
+});
+
+
+test("keeps terminal state changes without exposing concealed diagnostic text in the index", () => {
+  const styled = grouped.replace("ℹ Build start", "ℹ Build start\x1b[8m")
+    .replace(inventory[0]!, "\x1b[28m" + inventory[0])
+    .replace(crash, crash + "\x1b[8m")
+    .replace("context text for export", "\x1b[28mcontext text for export");
+  const result = filter(groupedObservation(styled));
+  if (result.status !== "reduced") assert.fail("Expected reduced output");
+  assert.ok(!result.replacement.includes("Warnings by package"));
+  assert.ok(result.replacement.includes("ℹ Build start\x1b[8m\n\x1b[28m" + inventory[0]));
+  assert.ok(result.replacement.includes(crash + "\x1b[8m\n\x1b[28mcontext text for export"));
+  const hidden = grouped.replace(crash, "WARN \x1b[8mconcealed diagnostic text\x1b[28m");
+  const concealed = filter(groupedObservation(hidden));
+  if (concealed.status !== "reduced") assert.fail("Expected condensed inventory");
+  assert.ok(!concealed.replacement.includes("Warnings by package"));
+  assert.ok(concealed.replacement.includes("WARN \x1b[8mconcealed diagnostic text\x1b[28m"));
+});
+
+
+test("a wrapper around the public Turbo profile can still return ordered source evidence", () => {
+  const profile = getProfiles().find(entry => entry.id === "turbo");
+  assert.ok(profile);
+  const result = filter(groupedObservation(), { profiles: [{ ...profile, reduce: (...args) => profile.reduce(...args) }] });
+  if (result.status !== "reduced") assert.fail("Wrapped public reduction should remain valid");
+  assert.equal(result.replacement, grouped.split("\n").filter(line => !inventory.includes(line)).join("\n"));
 });

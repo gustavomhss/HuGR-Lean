@@ -15,6 +15,7 @@ the resulting bytes are in `cases.json`. The original SHA-256 values were
 `c6d8370fe76b9807c730ef2c29d9f9c7c17924b25dcb1cfc08b1906144c604d5` (grouped).
 
 The expected views were assembled independently by retaining the first prefix
-in each consecutive block and leaving every payload in order. The packages are
+in each consecutive block, copying one warning example from each lint package
+into the index, and leaving every payload in its original task order. The packages are
 native test producers. The fixture contains generated output and no upstream
 source or executables.

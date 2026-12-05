@@ -4,7 +4,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { filter } from "../core/index.js";
 import { tokenizeCommand } from "../core/command.js";
 import { filterBunSession, knownBunSessionLine, matchBunSession } from "../profiles/bun-session.js";
-import { knownTurboLine, matchTurboCommand, turboBanner } from "../profiles/turbo.js";
+import { matchTurboCommand, turboBanners, turboLineGate, turboMaxLineLength } from "../profiles/turbo.js";
 
 const limit = 4 * 1024 * 1024;
 
@@ -34,14 +34,14 @@ function reduced(command: string, chunks: readonly Buffer[], size: number): stri
   }
 }
 
-function liveReport(knownLine: (line: string) => boolean) {
+function liveReport(knownLine: (line: string) => boolean, maxLineLength = 4096) {
   const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
   let partial = "";
   return (chunk: Buffer): boolean => {
     try {
       const complete = (partial + decoder.decode(chunk, { stream: true })).split("\n");
       partial = complete.pop()!;
-      return partial.length <= 4096 && complete.every(knownLine);
+      return partial.length <= maxLineLength && complete.every(knownLine);
     } catch {
       return false;
     }
@@ -59,11 +59,12 @@ async function relay(command: string) {
   });
   const argv = tokenizeCommand(command);
   const bun = argv && matchBunSession(argv);
-  const turboStderr = argv && matchTurboCommand(argv) ? Buffer.from(turboBanner + "\n") : undefined;
+  let turboStderr = argv && matchTurboCommand(argv) ? turboBanners.map(banner => Buffer.from(banner + "\n")) : undefined;
   let turboStderrBytes = 0;
   const liveOut = bun && liveReport(row => knownBunSessionLine(bun, "stdout", row));
   const liveErr = bun && liveReport(row => knownBunSessionLine(bun, "stderr", row));
-  const liveTurbo = turboStderr && liveReport(row => knownTurboLine(row.replace(/\r$/u, "")));
+  const knownTurboLine = turboLineGate();
+  const liveTurbo = turboStderr && liveReport(row => knownTurboLine(row.replace(/\r$/u, "")), turboMaxLineLength);
   const immediateOut = bun === "test", immediateErr = bun === "install";
   let reportIdle: NodeJS.Timeout | undefined;
   let pendingStdout = Promise.resolve(), pendingStderr = Promise.resolve();
@@ -129,11 +130,14 @@ async function relay(command: string) {
       for await (const chunk of stderr as AsyncIterable<Buffer>) {
         // Turbo's version banner travels on stderr. Leave it there, and fall
         // back to native streams as soon as stderr contains anything else.
-        if (turboStderr && !passthrough &&
-            chunk.equals(turboStderr.subarray(turboStderrBytes, turboStderrBytes + chunk.length))) {
-          turboStderrBytes += chunk.length;
-          await forward(stderr, process.stderr, chunk);
-          continue;
+        if (turboStderr && !passthrough) {
+          turboStderr = turboStderr.filter(banner =>
+            chunk.equals(banner.subarray(turboStderrBytes, turboStderrBytes + chunk.length)));
+          if (turboStderr.length) {
+            turboStderrBytes += chunk.length;
+            await forward(stderr, process.stderr, chunk);
+            continue;
+          }
         }
         if (bun && bun !== "build" && !passthrough && bytes + errBytes + chunk.length <= limit) {
           bufferedStderr.push(chunk);
@@ -178,7 +182,7 @@ async function relay(command: string) {
         replacement?.stderr === undefined ? flushStderr() : forward(stderr, process.stderr, replacement.stderr),
       ]);
     } else if (!passthrough) {
-      const complete = !turboStderr || turboStderrBytes === turboStderr.length;
+      const complete = !turboStderr || turboStderr.some(banner => turboStderrBytes === banner.length);
       const replacement = code === 0 && complete ? reduced(command, buffered, bytes) : undefined;
       if (replacement === undefined) await flush();
       else await forward(stdout, process.stdout, replacement);

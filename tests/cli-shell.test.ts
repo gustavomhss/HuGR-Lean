@@ -161,6 +161,32 @@ test("Turbo shell capture preserves its version banner and declines unusual stde
   assert.equal((await prompt.done).code, 0);
 });
 
+test("the shell collector indexes grouped Turbo warnings with the original command and banner", posixOnly, async (t) => {
+  const { cwd, start } = await sandbox(t);
+  const banner = "• turbo 2.8.21\n";
+  const header = ["", "   • Packages in scope: @lean/app", "   • Running build in 1 packages", "   • Remote caching disabled", ""];
+  const group = ["::group::@lean/app:build", "cache miss, executing 0123456789abcdef",
+    "ℹ tsdown v0.22.14 powered by rolldown v1.1.2", "ℹ Build start"];
+  const table = Array.from({ length: 40 }, (_, index) => `ℹ dist/bundle-${index}.js 1.00 kB`);
+  const warning = "[SOURCEMAP_BROKEN] could not read input";
+  const tail = ["ℹ 40 files, total: 40.00 kB", warning, "  ↳ /workspace/app.ts:15",
+    "✔ Build complete in 10ms", "::endgroup::", "", " Tasks:    1 successful, 1 total", "Cached:    0 cached, 1 total",
+    "  Time:    21ms", "", ""];
+  const original = [...header, ...group, ...table, ...tail].join("\n");
+  const expected = [...header, "Warnings by package (examples)", `@lean/app:build: ${warning}`, "",
+    "Task output", ...group, ...tail].join("\n");
+  await writeFile(join(cwd, "turbo"), `#!/usr/bin/env node
+if (JSON.stringify(process.argv.slice(2)) !== '["build"]') process.exit(90);
+process.stderr.write(${JSON.stringify(banner)});
+process.stdout.write(${JSON.stringify(original)});
+`, { mode: 0o700 });
+  const result = await start(["-c", "turbo build"]).done;
+  assert.equal(result.code, 0);
+  assert.equal(result.signal, null);
+  assert.equal(result.stdout.toString(), expected);
+  assert.equal(result.stderr.toString(), banner);
+});
+
 async function expectOutputMarker(cwd: string) {
   for (let attempt = 0; ; attempt++) {
     try { await access(join(cwd, "emitted")); break; }

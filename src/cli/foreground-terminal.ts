@@ -9,6 +9,7 @@ import { outputTerminalProgram } from "./foreground-terminal-child.js";
 type Exit = { code: number | null; signal: NodeJS.Signals | null };
 export type TerminalReport = {
   knownLine(line: string): boolean;
+  maxLineLength?: number;
   reduce(output: string): string | undefined;
   holdCompleteLines?: boolean;
   completeLineIdleMs?: number;
@@ -78,7 +79,7 @@ function relayOutput(report: TerminalReport) {
         const rows = (tail + decoder.decode(chunk, { stream: true })).split("\n");
         tail = rows.pop()!;
         const logical = (row: string) => row.replace(/\r$/u, "");
-        if (tail.length > 4096 || rows.some(row => !report.knownLine(logical(row)))) {
+        if (tail.length > (report.maxLineLength ?? 4096) || rows.some(row => !report.knownLine(logical(row)))) {
           await flush();
           return;
         }

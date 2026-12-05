@@ -7,7 +7,7 @@ import { filter } from "../core/engine.js";
 import { getProfiles } from "../core/profile-selection.js";
 import { matchBunSession } from "../profiles/bun-session.js";
 import { terminalCompilerReport } from "../profiles/tsc.js";
-import { knownTurboLine, matchTurboCommand } from "../profiles/turbo.js";
+import { matchTurboCommand, turboLineGate, turboMaxLineLength } from "../profiles/turbo.js";
 import { bunRunTerminalReport } from "./bun-run.js";
 import { eslintTerminalReport } from "./eslint-terminal.js";
 import { runForegroundTerminal } from "./foreground-terminal.js";
@@ -86,7 +86,8 @@ async function main(): Promise<void> {
       : program === "vite" || program === "vitest" ? viteVitestReport(program, args, real)
       : program === "eslint" ? eslintTerminalReport(args, real)
       : program === "turbo" && matchTurboCommand(invoked) ? {
-        knownLine: knownTurboLine,
+        knownLine: turboLineGate(),
+        maxLineLength: turboMaxLineLength,
         completeLineIdleMs: 5000,
         reduce(output: string) {
           const result = filter({ source: "shell", command: invoked.join(" "), output,
