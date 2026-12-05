@@ -1,0 +1,157 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { lines } from "../src/core/lines.js";
+import { prototypeKubectlPods, type KubectlPodsPrototype } from "../src/profiles/kubectl-pods.js";
+
+// Authored layout fixtures. Real native captures remain outside the repository.
+function events(messages: string[]): string {
+  const rows = [["Type", "Reason", "Age", "From", "Message"], ["----", "------", "----", "----", "-------"],
+    ...messages.map(message => ["Warning", "Unhealthy", "4s (x2 over 8s)", "kubelet", message])];
+  const widths = [0, 1, 2, 3].map(column => Math.max(...rows.map(row => row[column]!.length)) + 2);
+  return "Events:\n" + rows.map(row => "  " + row.map((cell, column) => column < 4 ? cell.padEnd(widths[column]!) : cell).join("") + "\n").join("");
+}
+
+function pod(index: number, owner = "worker-old", messages: string[] = ["spec.containers{app}: Readiness probe failed"]): string {
+  const container = (name: string) => `  ${name}:
+    Container ID:  containerd://unique-${index}-${name}
+    Image:         image:stable
+    Image ID:      image@sha256:shared
+    Command:
+      sleep
+      3600
+    State:          Running
+      Started:      Sat, 05 Dec 2026 17:18:${String(10 + index).padStart(2, "0")} +0000
+    Ready:          ${index === 1 && name === "app" ? "False" : "True"}
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-${index} (ro)
+`;
+  return `Name:             worker-${index}
+Namespace:        checkout
+Priority:         0
+Node:             ${index % 2 ? "node-a" : "node-b"}/10.0.0.1
+Labels:           app=worker
+Annotations:      <none>
+Status:           Running
+Controlled By:    ReplicaSet/${owner}
+Containers:
+${container("app")}${container("observer")}Conditions:
+  Type               Status
+  Initialized        True
+  Ready              ${index === 1 ? "False" : "True"}
+  ContainersReady    ${index === 1 ? "False" : "True"}
+  PodScheduled       True
+Volumes:
+  kube-api-access-${index}:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:       BestEffort
+Node-Selectors:  <none>
+Tolerations:     node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+${events(messages)}`;
+}
+
+const join = (...pods: string[]): string => pods.join("\n\n");
+const identities = new Set(["Name", "Namespace", "Controlled By"]);
+const add = (map: Map<string, number>, key: string) => map.set(key, (map.get(key) ?? 0) + 1);
+
+/** Independent text decoder: verifies every displayed witness against the raw
+ * original and reconstructs the complete multiset of parsed observation lines.
+ * It intentionally does not claim reconstruction of the whole native document. */
+function observations(source: string, view: KubectlPodsPrototype): Map<string, number> {
+  const original = lines(source), displayed = view.text.match(/[^\n]*\n/gu)!;
+  const result = new Map<string, number>(), podNames = new Map<string, string>();
+  let container: string | null = null;
+  for (let index = 0; index < displayed.length; index++) {
+    const row = displayed[index]!;
+    if (row.startsWith("# Group ")) podNames.clear();
+    const name = /^(P\d+) ([^:]+): Ready=/u.exec(row);
+    if (name) { podNames.set(name[1]!, name[2]!); continue; }
+    const subject = /^# (?:Init container|Container) ([^ /\n]+)/u.exec(row);
+    const event = /^# Events; container ([^\n]+)/u.exec(row);
+    if (subject) container = subject[1]!;
+    else if (event) container = event[1] === "unknown" ? null : event[1]!;
+    else if (row.startsWith("# Pod")) container = null;
+    const marker = /^@ ((?:P\d+:\d+(?:-\d+)? ?)+)\n$/u.exec(row);
+    if (!marker) continue;
+    const body: string[] = [];
+    while (index + 1 < displayed.length && !/^[@#] /u.test(displayed[index + 1]!)) body.push(displayed[++index]!);
+    assert.ok(body.length, "Empty literal source block");
+    for (const reference of marker[1]!.split(" ")) {
+      const parsed = /^(P\d+):(\d+)(?:-(\d+))?$/u.exec(reference)!;
+      const name = podNames.get(parsed[1]!);
+      assert.ok(name, "A source occurrence references an unknown pod");
+      const first = Number(parsed[2]), last = Number(parsed[3] ?? parsed[2]);
+      assert.equal(last - first + 1, body.length, "Range length differs from literal block");
+      for (const [offset, literal] of body.entries()) {
+        const number = first + offset, line = original[number - 1];
+        assert.ok(line, "Source reference is outside original");
+        assert.equal(literal, source.slice(...line.span), "Displayed literal changed original bytes");
+        add(result, JSON.stringify([name, container, number, literal]));
+      }
+    }
+  }
+  return result;
+}
+
+function checkObservationMultiset(source: string, view: KubectlPodsPrototype): void {
+  const expected = new Map<string, number>();
+  for (const evidence of view.evidence) {
+    if (identities.has(evidence.field)) continue;
+    for (const [offset, literal] of evidence.text.match(/[^\n]*\n/gu)!.entries()) {
+      add(expected, JSON.stringify([`${evidence.namespace}/${evidence.pod}`, evidence.container, evidence.line + offset, literal]));
+    }
+  }
+  assert.deepEqual([...observations(source, view)].sort(), [...expected].sort(),
+    "The view must reconstruct every observation occurrence exactly once, with its original ownership");
+}
+
+test("layout reconstruction preserves every field and event occurrence with original ownership", () => {
+  const duplicate = "spec.containers{app}: Readiness probe failed";
+  const source = join(...Array.from({ length: 12 }, (_, index) => pod(index + 1, "worker-old", index === 0 ?
+    [duplicate, duplicate, "Readiness failed without explicit container", "spec.containers{observer}: Previous failure"] : [duplicate])));
+  const view = prototypeKubectlPods(source)!;
+  assert.ok(view);
+  checkObservationMultiset(source, view);
+  assert.match(view.text, /Controlled capture only; native text does not authenticate pod boundaries\./u);
+  assert.match(view.text, /# Pod \/ Volumes/u);
+  assert.equal(view.evidence.filter(evidence => evidence.pod === "worker-1" && evidence.field === "Events/row").length, 4);
+  assert.ok(view.text.indexOf("P12 checkout/worker-12:") < view.text.indexOf("# Differences"), "Full pod index precedes differences");
+});
+
+test("never relabels a partial cohort as shared or mixes same names across ReplicaSets", () => {
+  const source = join(pod(1), pod(2), pod(3), pod(4, "worker-new"), pod(5, "worker-new"));
+  const view = prototypeKubectlPods(source)!;
+  checkObservationMultiset(source, view);
+  assert.equal(view.groups.length, 2);
+  for (const shared of view.shared) {
+    const group = view.groups.find(group => group.id === shared.group)!;
+    assert.deepEqual(shared.sources.map(source => source.pod).sort(), [...group.pods].sort());
+    assert.ok(shared.sources.every(source => source.text === shared.text));
+  }
+  assert.ok(!view.shared.some(field => field.group === "g1" && field.container === "app" && field.field === "Containers/Ready"));
+});
+
+test("factoring preserves CRLF, all event variants and repeated distinct observations", () => {
+  const source = join(pod(1, "worker-old", ["spec.containers{app}: Readiness failed"]),
+    pod(2, "worker-old", ["spec.containers{app}: Readiness failed later"]))
+    .replace("4s (x2 over 8s)", "7s (x3 over 9s)").replaceAll("\n", "\r\n");
+  const view = prototypeKubectlPods(source)!;
+  checkObservationMultiset(source, view);
+  assert.equal(view.evidence.filter(evidence => evidence.field === "Events/row").length, 2);
+});
+
+test("unknown events and malformed or one-pod inputs retain the conservative boundary", () => {
+  const without = pod(1).replace(/Events:\n[\s\S]*$/u, "");
+  const source = join(without, pod(2));
+  const view = prototypeKubectlPods(source)!;
+  checkObservationMultiset(source, view);
+  assert.equal(view.pods[0]!.events, "unavailable");
+  assert.match(view.text, /Events: unavailable for P1/u);
+  assert.equal(prototypeKubectlPods(pod(1)), undefined);
+  assert.equal(prototypeKubectlPods(source.replace("    Ready:          False", "    Ready:          Unexpected")), undefined);
+});

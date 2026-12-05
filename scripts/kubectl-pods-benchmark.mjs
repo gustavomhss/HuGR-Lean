@@ -110,7 +110,8 @@ try {
     const reductionTokens = original.tokens ? 1 - view.tokens / original.tokens : 0;
     const truth = candidate ? verifyTruth(file, candidate) : { status: "not_admitted" };
     const result = { id, original, view, admitted: Boolean(candidate), reductionTokens,
-      tokenGate: Boolean(candidate) && reductionTokens >= 0.4, evidencePath,
+      tokenGate: Boolean(candidate) && reductionTokens >= 0.4 && truth.status === "verified", evidencePath,
+      claimScope: "Controlled-capture token experiment; arbitrary native source ownership is not established",
       sourceSpansVerified: Boolean(candidate), truth,
       recovery: { path: recoveryPath, sha256, verified: true, selfContained: false, productionReceipt: false },
       latencyMs: { samples: times.slice(1), median: median(times.slice(1)), min: Math.min(...times.slice(1)), max: Math.max(...times.slice(1)) } };
@@ -121,8 +122,11 @@ try {
   assert.ok(inputs.length, "No native pod describe captures found");
   json(join(output, "metrics.json"), { schema: "hugr-lean/kubectl-prototype-metrics/1", candidateSha:
     execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
+    workingTreeDirty: Boolean(execFileSync("git", ["status", "--porcelain", "--untracked-files=no"], { encoding: "utf8" }).trim()),
+    prototypeSourceHashes: Object.fromEntries(["kubectl-pods-model.ts", "kubectl-pods-parser.ts", "kubectl-pods.ts"]
+      .map(name => ["src/profiles/" + name, hash(readFileSync(new URL("../src/profiles/" + name, import.meta.url)))])),
     tokenizer: { package: "@dqbd/tiktoken", version: "1.0.22", encoding: "o200k_base" },
     activation: false, prototypeOnly: true, measuredAt: new Date().toISOString(),
     timingScope: "Pure parser and renderer, one warmup excluded; not process or model latency",
-    k3: "Token gate only. Timed native and LeanCTX comparisons are separate and required.", inputs });
+    k3: "Controlled-capture token threshold only, requiring matching independent truth. Boundary safety and timed native/LeanCTX comparisons are separate and required.", inputs });
 } finally { encoding.free(); }

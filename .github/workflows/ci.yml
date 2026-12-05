@@ -11,6 +11,11 @@ on:
         required: false
         default: false
         type: boolean
+      linux_only:
+        description: Run the complete check job on Linux only
+        required: false
+        default: false
+        type: boolean
 concurrency:
   group: verify-${{ github.run_id }}-${{ github.run_attempt }}
   cancel-in-progress: false
@@ -23,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: ${{ fromJSON(inputs.linux_only && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest","windows-latest"]') }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
