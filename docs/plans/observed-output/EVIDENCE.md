@@ -96,3 +96,42 @@ House's focused re-review closed the complete-lifetime finding: missing producer
 The first [exact-head CI run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47489664314) at `8d0f2c2` passed the frozen checksums and 38 focused family/adapter tests, then its new native job failed before producer invocation because the runner lacked `rg`. The workflow now installs `ripgrep` with `strace`; no test or proof gate was relaxed. The [failed job artifact](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47489664314/artifacts/15920495032) preserves the attempt. A subsequent run must validate the final published SHA; the final PR receipt records that exact run separately.
 
 The [second CI run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47490318918) reached the real traced producer and exposed an overly strict proof-envelope comparison: OpenCode's native `tools/call` includes `_meta: { progressToken: 2 }` beside the unchanged name/arguments. The [retained artifact](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47490318918/artifacts/15920630642) contains the full native trace and host report. The decoder now separately recognizes only the observed optional progress metadata tied to the request ID, records it, and still requires exact tool name/arguments, packet equality, one call and complete termination evidence. This correction affects proof instrumentation only.
+
+### Native observer lifecycle correction
+
+[CI run 151](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47491155284) at
+`c5675e110058659e60fd69d8b75601cd6f8884d2` passed the full existing matrix:
+Linux 2,146 passed / 2 skipped, macOS 2,148 passed / 1 skipped, and Windows
+2,068 passed / 76 skipped; all had zero failures. The new native job remained
+failed. Its first attempt passed five cases before rejecting an unfinished
+teardown trace in `copy-partial`. One bounded same-SHA native-only retry passed
+six cases, including `copy-partial`, then rejected an unfinished stdin read in
+`copy-no-gain`. These are failed attempts, not an eight-case native pass.
+
+Both artifacts are retained separately:
+
+| Attempt | Artifact | ZIP SHA-256 |
+| --- | --- | --- |
+| 1 | [15920433222](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47491155284/artifacts/15920433222) | `c920b7fed578de42119c1352917dd76c74289675215642c6307967f960afb099` |
+| 2 | [15920917616](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47491155284/artifacts/15920917616) | `37f9f0e20eccd761a48fe4028da056f4b32977c2be906e583f03e0f7bd1a809e` |
+
+The trace records OpenCode sending the producer `SIGTERM` before its stdin
+closed, followed by `exit_group(143)` and terminal records for all producer
+threads. The host helper's final process-group cleanup occurred later. The
+[pinned OpenCode finalizer](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/opencode/src/mcp/index.ts)
+first signals descendants of the MCP transport PID, then closes the client.
+Running strace as the producer's parent had inserted the producer into that
+descendant list. The
+[pinned producer](https://github.com/denizgursoy/kafka-mcp/blob/0988c0c220d909d40643632ef875c4a568a0f089/cmd/server/main.go)
+supports normal stdin EOF and closes its Kafka clients on return.
+
+The proof now uses strace's [documented](https://github.com/strace/strace/blob/v6.8/doc/strace.1.in)
+`--daemonize=pgroup` mode: the original
+producer remains OpenCode's direct child, while the observer runs in a separate
+process group. The latter also protects the observer's final flush from the
+existing host helper's group cleanup. Producer argv, tool arguments, syscall
+selection and all eight cases stay unchanged. No syscall-status filter or
+decoder exception is added; unresolved/unknown traces and missing terminal
+records still fail. This corrects the process topology introduced by the
+observer, and requires a fresh exact-head CI result before it is considered
+validated. The final SHA/run/artifact receipt belongs in [PR #192](https://github.com/gustavomhss/HuGR-Lean/pull/192).

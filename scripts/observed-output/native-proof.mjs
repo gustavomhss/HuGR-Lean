@@ -50,7 +50,9 @@ for (const item of cases) {
   const toolName = search ? "kafka_search_messages" : "kafka_copy_message";
   const trace = path.join(area, "producer.strace");
   // strace is proof instrumentation around the unchanged producer, not a new MCP server or per-call tool prefix.
-  const command = syscallTrace ? ["strace", "-ff", "-ttt", "-s", "1048576", "-xx", "-e",
+  // Keep the producer as OpenCode's direct child so its SDK closes stdin before fallback signals.
+  // A separate tracer process group protects its final flush from the harness's group cleanup.
+  const command = syscallTrace ? ["strace", "--daemonize=pgroup", "-ff", "-ttt", "-s", "1048576", "-xx", "-e",
     "trace=execve,read,write,writev,clone,clone3,exit_group", "-o", trace, "--", binary, "--endpoint", endpoint]
     : [binary, "--endpoint", endpoint];
   const report = await runHostCase({ binary: env.HUGR_OPENCODE_BINARY, dependencies: env.HUGR_SMOKE_DEPS,
