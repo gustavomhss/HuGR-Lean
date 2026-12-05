@@ -40,7 +40,7 @@ The [default registry](../src/profiles/index.ts) contains 22 IDs below. Complete
 The compatibility `tsc` stub in `formats.ts` is excluded from defaults; T01 is active. Producer pins describe captured versions, not binary authentication; only explicit banner/schema checks (pytest, pnpm, Pyright) bind version text.
 
 ## Native exact-evidence inventory
-The [index](../fixtures/profiles/index.json) enrolls 42 bounded native families, including the 17 runtime-family directories above. Its explicit 25-family `exactFamilies` ledger below requires raw identity, not new runtime stubs. [Reader](../scripts/native-corpus.mjs) checks nonempty/missing/extra correspondence, local references, declared receipt bindings, supplied hashes, EOF facts and independent goldens; it does not authenticate every historical collector. Fixture-local historical status notes are checkpoint records; current index/registry determine integration.
+The [index](../fixtures/profiles/index.json) enrolls 43 bounded native families, including the 18 runtime-family directories above. Its explicit 25-family `exactFamilies` ledger below requires raw identity, not new runtime stubs. [Reader](../scripts/native-corpus.mjs) checks nonempty/missing/extra correspondence, local references, declared receipt bindings, supplied hashes, EOF facts and independent goldens; it does not authenticate every historical collector. Fixture-local historical status notes are checkpoint records; current index/registry determine integration.
 
 | Exact family | Finite cases / source pins and modification record | Current boundary |
 | --- | --- | --- |
