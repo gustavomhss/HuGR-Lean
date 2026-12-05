@@ -17,12 +17,12 @@ The records qualify as explicitly related copy results. This is not a claim that
 the producer supports arbitrary transaction graphs or read/write/read batches.
 
 **W0 is complete and W3 candidate work is authorized** by the common freeze at
-`6b50f61`. The real OpenCode 1.18.17 preflight subsequently executed
-`kafka_copy_message` once with unchanged arguments and delivered 31,118 bytes to
+`6b50f61`. The real OpenCode 1.18.17 preflight subsequently recorded one completed
+host `kafka_copy_message` result with unchanged observed arguments and delivered 31,118 bytes to
 the actual next model request; fresh destination offsets explain the difference
 from the frozen case. See [native preflight](../../../../fixtures/observed-output/native-host/preflight.json).
-This establishes the host method/schema boundary, not binary or physical-cluster
-attestation. W3's candidate and deterministic byte results are recorded below.
+This establishes the host method/schema boundary, not native execution counting,
+binary or physical-cluster attestation. W3's candidate and deterministic byte results are recorded below.
 **Promotion remains held:** real-model utility is blocked by the provider's
 reported free-usage limit; installed-candidate proof and common resource/CI gates
 remain integrator-owned. Byte savings do not establish model utility.
@@ -32,7 +32,7 @@ remain integrator-owned. Byte savings do not establish model utility.
 | Real producer with explicit identities and relations | Four native `copy_message` calls, source/destination receipts and existing provenance | GO |
 | Single mutable text boundary | Each native result has one `content` text block plus `structuredContent` | GO for packet shape |
 | Current conservative MCP admission | Existing hook admits all four blocks offline, including the successful outer result with one nested failure | GO for offline eligibility |
-| Native OpenCode boundary | Real OpenCode 1.18.17, one original call, unchanged arguments, 31,118 bytes in the next request | GO for the existing boundary; candidate-installed proof is separate |
+| Native OpenCode boundary | Real OpenCode 1.18.17, one completed host tool result, unchanged observed arguments, 31,118 bytes in the next request | GO for the existing boundary; native execution counting and candidate-installed proof are separate |
 | Production W3 candidate | Source-span factoring, full-byte independent reconstruction and four meaningful mutation probes | Implemented; unpromoted candidate |
 | Utility and promotion | No frozen-corpus model session has run; real provider returned its usage-limit error | HOLD; no quota workarounds or competitive claim |
 

@@ -18,10 +18,10 @@ replica delivery, all expected consumers, or causal order across partitions.
 | Objective | W0 decision | Evidence or exact missing capability |
 | --- | --- | --- |
 | Producer-grouped multi-partition message observations | Input GO | Four successful native captures; one result has 9 records across partitions 0, 1 and 2, with source identities, displayed payloads and finite scan metadata. |
-| Existing MCP host route | Preflight GO; candidate proof remains an integrator gate | Real OpenCode 1.18.17 executed the native tool once with intact arguments and sent 5,684 bytes to the next model request. Candidate installed-tarball reduction proof remains separate. |
+| Existing MCP host route | Preflight GO; candidate proof remains an integrator gate | Real OpenCode 1.18.17 recorded one completed host tool result with unchanged observed arguments and sent 5,684 bytes to the next model request. Native execution counting and installed-tarball reduction proof remain separate gates. |
 | Multi-cluster message-delivery observation | HOLD | This producer's `search_messages` searches one endpoint/topic. `compare_clusters` compares topic metadata, not message occurrences. No native multi-cluster message-search envelope was found. |
 | Optional single-source consumer-group CLI pilot | Deferred | It is unnecessary for the selected MCP route. No pilot capture, shell profile or terminal qualification is claimed. |
-| Product differentiation and model utility | HOLD | Native `group_by` already answers the anomaly/location/count question in 510 bytes. The frozen task-level comparison must be included; raw replay alone cannot establish additional utility. |
+| Product differentiation and model utility | HOLD | Native `group_by` returns status counts and example addresses in 510 bytes, but omits event membership required by the full question. The frozen task-level comparison must be included; raw replay alone cannot establish additional utility. |
 
 Only the primary producer was investigated. It supplies the needed multi-source
 boundary with partition as the explicit source unit, so an alternative producer
@@ -134,6 +134,10 @@ counts and an example address per status. It already identifies eight accepted
 and one rejected occurrence and the rejected address `(1,2)`, with the same finite
 range facts. Its smaller output omits the full list of occurrence bodies. That is
 an existing workflow with changed operations/evidence, not a lossless replay.
+Independent review also established that this result omits `event_id` and the
+request has no event-ID predicate. Its counts therefore do not establish the
+event-specific membership required by the full frozen question; that limitation
+is graded explicitly in the [utility protocol](../UTILITY-PROTOCOL.md).
 
 Use it for the difference question. The other three questions use the direct
 native search because exact occurrence enumeration or the original limited
