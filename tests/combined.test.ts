@@ -123,6 +123,8 @@ function listFixtures(path = ""): string[] {
     if (path === "" && (item.name === "utility" || item.name === "profiles")) continue;
     // Automatic native-view captures are replayed by tests/auto-*.test.ts and tests/automatic-*.test.ts.
     if (path === "" && item.name === "automatic") continue;
+    // MCP captures have their own frozen inventory and default-route checks in observed-output-corpus.test.ts.
+    if (path === "" && item.name === "observed-output") continue;
     const name = path ? `${path}/${item.name}` : item.name;
     assert.ok(item.isDirectory() || item.isFile(), `Cannot enumerate fixture entry: ${name}`);
     if (item.isDirectory()) files.push(...listFixtures(name));

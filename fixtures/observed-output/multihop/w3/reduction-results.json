@@ -1,0 +1,57 @@
+{
+  "kind": "deterministic-candidate-byte-replay",
+  "checkedAt": "2026-12-05T06:24:02.728Z",
+  "sourceSha256": "305e6080665dfd11d7d9c3ae7e55253558d64987ab805899f327bc8efbd2c00a",
+  "frozenOracleSha256": "81c7483848da5e24ebe4ab7059b0f895c2c6e7c1dfe591a708c34ebf6611b25c",
+  "includesReferenceInstructions": true,
+  "cases": [
+    {
+      "id": "case-1-versions",
+      "status": "reduced",
+      "profile": "auto-kafka-copy",
+      "inputBytes": 31098,
+      "outputBytes": 15800,
+      "inputSha256": "ccfe832e40809734d50ad301cbf4420b22be28cd6ee4ac45787a4f9e8285f9bd",
+      "outputSha256": "aa2053f145a128540d177a186033131feac2eac90aec2c5367024853243ebba4",
+      "independentFullStringEquality": true
+    },
+    {
+      "id": "case-2-partial-fanout",
+      "status": "reduced",
+      "profile": "auto-kafka-copy",
+      "inputBytes": 5431,
+      "outputBytes": 3332,
+      "inputSha256": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695",
+      "outputSha256": "f4ef03efe50708274fc8da4794da934a5a5f2360566c8dc7e0f6d87997a34158",
+      "independentFullStringEquality": true
+    },
+    {
+      "id": "case-3-unrelated-equal",
+      "status": "reduced",
+      "profile": "auto-kafka-copy",
+      "inputBytes": 5477,
+      "outputBytes": 3255,
+      "inputSha256": "0d11bf2c9dd1c7230da5345fd83cab7a58d32c92757f556557194b130df9511d",
+      "outputSha256": "154e8a5442bbf3c1e1dc605d7552860fb06c1501434c2f7cfcd0e38d53a774e5",
+      "independentFullStringEquality": true
+    },
+    {
+      "id": "case-4-no-gain",
+      "status": "passthrough",
+      "profile": null,
+      "inputBytes": 1406,
+      "outputBytes": 1406,
+      "inputSha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+      "outputSha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+      "independentFullStringEquality": true
+    }
+  ],
+  "totals": {
+    "inputBytes": 43412,
+    "outputBytes": 23793,
+    "savedBytes": 19619,
+    "fractionSaved": 0.4519257348198654
+  },
+  "modelUtility": "not run; root-owned provider quota blocker",
+  "tokenUtilityClaim": false
+}

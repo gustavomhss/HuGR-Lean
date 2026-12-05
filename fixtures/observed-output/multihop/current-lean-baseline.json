@@ -1,0 +1,68 @@
+{
+  "kind": "offline-existing-hook-eligibility-only",
+  "nativeHostProof": false,
+  "leanCommit": "4be5942f1283781c70131cb5cc98d11be97e695c",
+  "options": {
+    "mode": "lossless",
+    "automatic": true,
+    "raw": false
+  },
+  "cases": [
+    {
+      "case": "case-1-versions",
+      "eligibleTextBlockCalls": 1,
+      "currentLean": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 31098,
+          "outputBytes": 31098
+        }
+      ],
+      "packetUnchanged": true,
+      "structuredContentUnchanged": true
+    },
+    {
+      "case": "case-2-partial-fanout",
+      "eligibleTextBlockCalls": 1,
+      "currentLean": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 5431,
+          "outputBytes": 5431
+        }
+      ],
+      "packetUnchanged": true,
+      "structuredContentUnchanged": true
+    },
+    {
+      "case": "case-3-unrelated-equal",
+      "eligibleTextBlockCalls": 1,
+      "currentLean": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 5477,
+          "outputBytes": 5477
+        }
+      ],
+      "packetUnchanged": true,
+      "structuredContentUnchanged": true
+    },
+    {
+      "case": "case-4-no-gain",
+      "eligibleTextBlockCalls": 1,
+      "currentLean": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 1406,
+          "outputBytes": 1406
+        }
+      ],
+      "packetUnchanged": true,
+      "structuredContentUnchanged": true
+    }
+  ]
+}

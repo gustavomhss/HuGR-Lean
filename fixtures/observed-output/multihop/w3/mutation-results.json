@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-12-05T06:23:39.937Z",
+  "node": "v24.22.3",
+  "sourceSha256": "305e6080665dfd11d7d9c3ae7e55253558d64987ab805899f327bc8efbd2c00a",
+  "frozenOracleSha256": "81c7483848da5e24ebe4ab7059b0f895c2c6e7c1dfe591a708c34ebf6611b25c",
+  "exactSourceRestored": true,
+  "probes": [
+    {
+      "name": "Shorten emitted and required source runs together",
+      "before": "const span: Span = [start, end];",
+      "after": "const span: Span = [start, end - (end - start > 20 ? 1 : 0)];",
+      "test": "^native Kafka copy corpus reconstructs every original byte, occurrence and explicit receipt$",
+      "greenBefore": 0,
+      "red": 1,
+      "greenRestored": 0,
+      "expectedFailure": "kafka-copy-oracle",
+      "independentReconstructionFailure": true,
+      "redOutputSha256": "efeb834898429722d4c33928c7bd4d89afd5cffcf5a2cf4cf72007bfc6bfee87",
+      "restoredSourceSha256": "305e6080665dfd11d7d9c3ae7e55253558d64987ab805899f327bc8efbd2c00a"
+    },
+    {
+      "name": "Remove source-message offset agreement",
+      "before": " || integer(message.get(\"offset\")) !== item.source_offset",
+      "after": "",
+      "test": "^closed copy schema, source relationships, order and native totals have conservative refusals$",
+      "greenBefore": 0,
+      "red": 1,
+      "greenRestored": 0,
+      "expectedFailure": "The format-specific guard must decline",
+      "independentReconstructionFailure": false,
+      "redOutputSha256": "02de3b7302a7ce9c2d2d5c283d6938c51636ec7290574f9d197d84fa601c45a1",
+      "restoredSourceSha256": "305e6080665dfd11d7d9c3ae7e55253558d64987ab805899f327bc8efbd2c00a"
+    },
+    {
+      "name": "Remove UTC calendar consistency",
+      "before": "!utcTimestamp(timestamp)",
+      "after": "typeof timestamp !== \"string\"",
+      "test": "^copy message UTC dates require a consistent calendar including leap years$",
+      "greenBefore": 0,
+      "red": 1,
+      "greenRestored": 0,
+      "expectedFailure": "The format-specific guard must decline",
+      "independentReconstructionFailure": false,
+      "redOutputSha256": "919ef65fefe7fcf8c6636e39362cbcbbe23201187a35b848d2ee1196bc01c059",
+      "restoredSourceSha256": "305e6080665dfd11d7d9c3ae7e55253558d64987ab805899f327bc8efbd2c00a"
+    },
+    {
+      "name": "Remove bounded JSON payload validation",
+      "before": "  if (scalar(message.get(\"format\")) === \"json\" && scanJson(value, 0, 25000) < 0) return;\n",
+      "after": "",
+      "test": "^copy JSON bodies use bounded complete syntax validation without interpreting payload fields$",
+      "greenBefore": 0,
+      "red": 1,
+      "greenRestored": 0,
+      "expectedFailure": "The format-specific guard must decline",
+      "independentReconstructionFailure": false,
+      "redOutputSha256": "1d198266e846cf6b9f149dc9f812d6fba099b090b36c6110288722e413cbc572",
+      "restoredSourceSha256": "305e6080665dfd11d7d9c3ae7e55253558d64987ab805899f327bc8efbd2c00a"
+    }
+  ]
+}

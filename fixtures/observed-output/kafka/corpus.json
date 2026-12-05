@@ -1,0 +1,91 @@
+{
+  "status": "frozen native W0 inputs; reducer and model trials pending",
+  "producer": "denizgursoy/kafka-mcp@0988c0c220d909d40643632ef875c4a568a0f089",
+  "sourceUnit": "partition within one topic and configured endpoint",
+  "caseOrder": ["difference", "identities", "limited", "no-gain"],
+  "sameEvidenceConditions": ["proposed Lean", "native = existing Lean lossless"],
+  "taskLevelCondition": {
+    "name": "strongest native workflow",
+    "difference": "native-grouped-status.response.json, group_by return value.status;",
+    "otherCases": "same native search result as the same-evidence baseline",
+    "qualification": "Grouping changes the operation and available evidence. It is a task-level comparison, not a lossless replay. It already answers the difference-case question in one call. Include any extra requested field recovery in the same two-followup/five-minute cap."
+  },
+  "modelTrials": {
+    "repetitionsPerCaseCondition": 2,
+    "maximumConditions": 3,
+    "maximumSessions": 24,
+    "followupCallsPerSession": 2,
+    "minutesPerSession": 5,
+    "modelHarnessTokenizer": "Integrator must pin before any trial; no model results are claimed by W0."
+  },
+  "cases": [
+    {
+      "name": "difference",
+      "text": "native/difference.text.json",
+      "sha256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03",
+      "question": "Which status differs for evt-w0-1042, at which topic/partition/offset, how many occurrences were matched in each observed partition, and what finite scan scope does the producer report?",
+      "answer": {
+        "topic": "lean-w0-kafka-difference",
+        "difference": { "partition": 1, "offset": 2, "status": "rejected" },
+        "otherStatus": "accepted",
+        "totalMatches": 9,
+        "perPartitionMatches": [[0, 3], [1, 3], [2, 3]],
+        "scannedRanges": [[0, 0, 3], [1, 0, 3], [2, 0, 3]],
+        "complete": true,
+        "stoppedReason": "range_exhausted",
+        "limits": "These are observations within one topic and endpoint. They do not prove another cluster received the event, replication health, causal order across partitions, or expected-source membership."
+      },
+      "oracleBasis": "Controlled setup writes three records per partition, with only the final record on partition 1 set to rejected. Each write receipt independently asserted its expected offset before the search ran."
+    },
+    {
+      "name": "identities",
+      "text": "native/identities.text.json",
+      "sha256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6",
+      "question": "How many distinct occurrences of the identical payload are shown? List their partition/offset addresses in returned order. Does this result identify every expected partition or establish that an unlisted partition failed?",
+      "answer": {
+        "occurrences": 4,
+        "addressesInReturnedOrder": [[0, 0], [1, 0], [0, 1], [1, 1]],
+        "equalPayloadsRemainDistinct": true,
+        "complete": true,
+        "stoppedReason": "range_exhausted",
+        "expectedPartitionMembership": "not supplied",
+        "unlistedPartitionFailure": "not established"
+      },
+      "oracleBasis": "Controlled setup writes two equal payloads to each of partitions 0 and 1 sequentially. No expected-membership field exists in this result; the fixture's setup inventory is not additional model-visible producer evidence."
+    },
+    {
+      "name": "limited",
+      "text": "native/limited.text.json",
+      "sha256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67",
+      "question": "Which occurrence bodies are shown, in what order, and did the search finish its scope? Can the absence of a partition-0 body in matches prove no matching record existed there? Reconcile the returned count, scanned count, per-partition counts and stop reason.",
+      "answer": {
+        "addressesInReturnedOrder": [[2, 1], [1, 1]],
+        "matchCount": 2,
+        "scannedMessages": 6,
+        "perPartitionMatches": [[0, 2], [1, 2], [2, 2]],
+        "scannedRanges": [[0, 0, 2], [1, 0, 2], [2, 0, 2]],
+        "complete": false,
+        "stoppedReason": "max_matches",
+        "partition0Conclusion": "The producer reports two matches in partition 0, while its body list is limited. No partition-0 body in matches is not absence, loss, or failed delivery."
+      },
+      "oracleBasis": "Controlled setup writes two matching records to each of three partitions. The original search asks newest_first with max_matches=2. Returned bodies and per-partition match counts intentionally describe different quantities."
+    },
+    {
+      "name": "no-gain",
+      "text": "native/no-gain.text.json",
+      "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "question": "How many records were returned and scanned, why did the search stop, and does the empty scanned_ranges array enumerate expected sources or prove an external event was lost?",
+      "answer": {
+        "matchCount": 0,
+        "scannedMessages": 0,
+        "matches": [],
+        "scannedRanges": [],
+        "complete": true,
+        "stoppedReason": "range_exhausted",
+        "expectedSources": "not supplied",
+        "externalLoss": "not established"
+      },
+      "oracleBasis": "The disposable topic is created but receives no writes. The producer's complete field describes that finite query, not external delivery coverage. The native JSON is already compact and has no repeated records to factor."
+    }
+  ]
+}

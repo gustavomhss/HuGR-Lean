@@ -1,0 +1,32 @@
+{
+  "name": "copy_message",
+  "arguments": {
+    "confirm": true,
+    "items": [
+      {
+        "source_topic": "lean-w0-mh-20261205-c-source-a",
+        "source_partition": 0,
+        "source_offset": 0,
+        "destination_topic": "lean-w0-mh-20261205-c-equal-a"
+      },
+      {
+        "source_topic": "lean-w0-mh-20261205-c-source-b",
+        "source_partition": 0,
+        "source_offset": 0,
+        "destination_topic": "lean-w0-mh-20261205-c-equal-b"
+      },
+      {
+        "source_topic": "lean-w0-mh-20261205-c-source-a",
+        "source_partition": 0,
+        "source_offset": 1,
+        "destination_topic": "lean-w0-mh-20261205-c-equal-b"
+      },
+      {
+        "source_topic": "lean-w0-mh-20261205-c-source-b",
+        "source_partition": 0,
+        "source_offset": 0,
+        "destination_topic": "lean-w0-mh-20261205-c-equal-a"
+      }
+    ]
+  }
+}

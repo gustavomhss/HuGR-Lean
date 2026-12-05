@@ -1,0 +1,8 @@
+clusters:
+  w0-local:
+    brokers: [127.0.0.1:19092]
+endpoints:
+  w0:
+    cluster: w0-local
+    path: /mcp/w0
+    description: Disposable HuGR-Lean W0 Kafka fixture endpoint
