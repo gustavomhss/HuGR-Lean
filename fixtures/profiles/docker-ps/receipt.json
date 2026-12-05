@@ -1,0 +1,266 @@
+{
+  "schema": "hugr-lean/docker-native-receipt/1",
+  "captureState": "complete",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "capturedAt": "2026-12-05T00:55:16Z",
+  "dockerExecutable": "/usr/bin/docker",
+  "image": "busybox:1.37.0",
+  "imageId": "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+  "containerIds": [
+    "01d080e8f1085c90b479c0e9ca2d5a72459834504ec487584545f2caf84f8235",
+    "272e9f3e19719d3af143c70c6caffa52d604d61592de7c9640c495fccc1ab831",
+    "c77d60a5b5f82e68b44f2c3a594228ff784f5729aec869c0e0c0e11f50eb4497",
+    "57c93d298d40bcdfceccb25b474102906c79bb4e2923d2af27a174b3cd533b9c"
+  ],
+  "cases": [
+    {
+      "name": "ps",
+      "command": [
+        "docker",
+        "ps"
+      ],
+      "version": "Docker version 29.4.2, build 055a478",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "stdout": "ps.stdout.txt",
+      "stderr": "ps.stderr",
+      "boundary": {
+        "bytes": 472,
+        "sha256": "82cc3e856303d4918c01d6506454cc9e9a1e18b9871efbd1582a2c4564a94d32",
+        "readThroughEOF": true,
+        "finalLF": true
+      },
+      "stderrBoundary": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "ps-a",
+      "command": [
+        "docker",
+        "ps",
+        "-a"
+      ],
+      "version": "Docker version 29.4.2, build 055a478",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "stdout": "ps-a.stdout.txt",
+      "stderr": "ps-a.stderr",
+      "boundary": {
+        "bytes": 686,
+        "sha256": "53afebbbb9b0b359b7dd115fc430794d612d6246570ca9a441b63e5189892bc0",
+        "readThroughEOF": true,
+        "finalLF": true
+      },
+      "stderrBoundary": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "ps-all",
+      "command": [
+        "docker",
+        "ps",
+        "--all"
+      ],
+      "version": "Docker version 29.4.2, build 055a478",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "stdout": "ps-all.stdout.txt",
+      "stderr": "ps-all.stderr",
+      "boundary": {
+        "bytes": 686,
+        "sha256": "53afebbbb9b0b359b7dd115fc430794d612d6246570ca9a441b63e5189892bc0",
+        "readThroughEOF": true,
+        "finalLF": true
+      },
+      "stderrBoundary": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "quiet",
+      "command": [
+        "docker",
+        "ps",
+        "-q"
+      ],
+      "version": "Docker version 29.4.2, build 055a478",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "stdout": "quiet.stdout.txt",
+      "stderr": "quiet.stderr",
+      "boundary": {
+        "bytes": 26,
+        "sha256": "e9ff76505339a8d99218669592a8f6e6338cac3753bbc9cf26873aa58331b30f",
+        "readThroughEOF": true,
+        "finalLF": true
+      },
+      "stderrBoundary": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "format",
+      "command": [
+        "docker",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "version": "Docker version 29.4.2, build 055a478",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "stdout": "format.stdout.txt",
+      "stderr": "format.stderr",
+      "boundary": {
+        "bytes": 827,
+        "sha256": "626621bdd68902ac708577ed8ff76ca043a4357db9b7ee7c3628eeb01f87ec8b",
+        "readThroughEOF": true,
+        "finalLF": true
+      },
+      "stderrBoundary": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "no-trunc",
+      "command": [
+        "docker",
+        "ps",
+        "--no-trunc"
+      ],
+      "version": "Docker version 29.4.2, build 055a478",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "stdout": "no-trunc.stdout.txt",
+      "stderr": "no-trunc.stderr",
+      "boundary": {
+        "bytes": 628,
+        "sha256": "740677b75ca81dfca48106f8feafc87ca224c3160eab031223f7c7c9786231ee",
+        "readThroughEOF": true,
+        "finalLF": true
+      },
+      "stderrBoundary": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "filter",
+      "command": [
+        "docker",
+        "ps",
+        "--filter",
+        "status=running"
+      ],
+      "version": "Docker version 29.4.2, build 055a478",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "stdout": "filter.stdout.txt",
+      "stderr": "filter.stderr",
+      "boundary": {
+        "bytes": 472,
+        "sha256": "82cc3e856303d4918c01d6506454cc9e9a1e18b9871efbd1582a2c4564a94d32",
+        "readThroughEOF": true,
+        "finalLF": true
+      },
+      "stderrBoundary": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "failure",
+      "command": [
+        "docker",
+        "ps"
+      ],
+      "version": "Docker version 29.4.2, build 055a478",
+      "termination": {
+        "kind": "exited",
+        "code": 1
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "stdout": "failure.stdout.txt",
+      "stderr": "failure.stderr",
+      "boundary": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "readThroughEOF": true,
+        "finalLF": false
+      },
+      "stderrBoundary": {
+        "bytes": 254,
+        "sha256": "34656baeca786a4c8b9595148bbcb1f903e6adc436d70a98d9e5bf4a5717d60d"
+      }
+    },
+    {
+      "name": "unicode",
+      "command": [
+        "docker",
+        "ps",
+        "-a"
+      ],
+      "version": "Docker version 29.4.2, build 055a478",
+      "termination": {
+        "kind": "exited",
+        "code": 0
+      },
+      "completeness": "complete",
+      "presentation": "unknown",
+      "stdout": "unicode.stdout.txt",
+      "stderr": "unicode.stderr",
+      "boundary": {
+        "bytes": 910,
+        "sha256": "56a9cee9adcbb5610b4fc92c5e9abc5d297b1f1053d0b365fa7d186112cdfed4",
+        "readThroughEOF": true,
+        "finalLF": true
+      },
+      "stderrBoundary": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "checks": [],
+  "harness": {
+    "status": "pending",
+    "reason": "This runner does not supply an authenticated native harness"
+  },
+  "sourceCommit": "102cd36d04103939823769a30d6b0f5b4a59b025"
+}

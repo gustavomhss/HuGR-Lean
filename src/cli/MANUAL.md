@@ -56,12 +56,26 @@ hugr-lean on
 
 On Linux and macOS with Node.js 22.15 or newer, `hugr-lean on` installs executable
 entry points under `~/.config/hugr-lean/global/bin` (or under absolute `XDG_CONFIG_HOME`)
-and appends a marked PATH block to the configured login shell's startup files.
+and appends marked PATH and shell-selection blocks to the configured login shell's startup files.
 Zsh uses `.zshrc` and `.zlogin` under exported `ZDOTDIR` or HOME. Bash uses `.bashrc` and its
 first existing login profile, creating `.bash_profile` only when none exists.
 Open a new normal terminal after the first setup. Subsequent `on` and `off` changes
 are observed by each command in all processes that already use this PATH. Run `hugr-lean on`
 again after installing a covered direct command so Lean can stage its entry point.
+
+The `hugr-lean SHELL` block also covers applications that select their shell from
+an exported `SHELL` instead of searching PATH. It advertises a separate managed
+entry only when the exported, mutable value matches the registered native shell.
+That entry retains the original absolute executable even when PATH contains a
+different executable with the same name. It restores the native `SHELL` value
+before execution and reuses the existing collector, without a harness-specific
+adapter or command prefix. Missing, unexported, readonly or independently changed
+shell selections remain untouched. `on` is idempotent from an activated session.
+
+After `off`, existing processes can still point at the managed entry, which
+delegates to the native shell without capturing. The next startup restores the
+original exported `SHELL`. This does not change the account's login shell or
+override an application's hardcoded absolute shell path.
 
 Through `bash` and `sh` lookup, Lean reuses the shell collector for supported literal
 calls. The direct terminal path initially admits `rg` with `-n` or `--line-number`,
@@ -70,6 +84,34 @@ followed by the pattern and a file or directory. It requires a shared stdout/std
 and no `RIPGREP_CONFIG_PATH`. Terminal session leaders, redirections, other direct commands,
 and missing or extra standard descriptors take the native path. Failures and unknown output
 are passed through. Terminal filtering requires `ps` to verify the terminal session.
+
+The same activation admits the literal commands `docker ps`, `docker ps -a`,
+and `docker ps --all`. The original Docker command runs once with its original
+arguments. Successful default ASCII tables keep all seven headers and fields,
+empty ports and row order; Lean replaces only alignment padding with tabs.
+Unknown layouts, Unicode, failures, incomplete output and other flags retain
+their native output. Captured shell calls require separate stdout/stderr pipes
+or sockets; files, devices and shell redirections use native execution.
+
+In a normal foreground Bash or Zsh terminal, the Docker route also requires
+system Ruby and the complete literal command entered at the prompt. The marked
+`hugr-lean Docker context` startup block records that context. Bash needs prompt
+expansion, a fresh history entry and compatible prompt hooks; an existing DEBUG
+trap, suppressed history entry or unsupported hook makes Docker use native
+execution. Zsh requires compatible preexec/precmd hooks. Compounds, aliases,
+functions, missing context and redirected descriptors retain native behavior.
+Before installing a Bash prompt or DEBUG hook, Lean checks in a subshell that
+DEBUG traps preserve `PIPESTATUS`. Bash 3.2 fails this check and keeps native
+foreground execution with its prompt and trap unchanged. Qualified Bash 5 and
+Zsh sessions can compact the three commands. Noninteractive shell capture is
+unaffected by this terminal check.
+The context is tied to the parent shell and removed before Docker starts.
+See the [Docker implementation and evidence](../../docs/RTK-COVERAGE-IMPLEMENTATION.md),
+[installed native smoke](../../scripts/docker-ps-native-smoke.py), and
+[native OpenCode proof](../../scripts/docker-ps-opencode-smoke.py). The latter
+qualifies the pinned OpenCode 1.18.17 host through its built-in `bash` tool and a
+real model. Hosts with merged output descriptors, including the OpenCode 2.4.5
+process daemon, retain native output; the separate-stream requirement is unchanged.
 
 The same activation exposes the native `bun` command through PATH. With separate
 non-interactive output pipes, Lean recognizes the following complete successful results:
@@ -229,13 +271,14 @@ at invocation time. [Installed terminal smoke](../../scripts/eslint-terminal-smo
 
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.
-To uninstall, run `hugr-lean off` and remove the marked `hugr-lean PATH` and
-`hugr-lean terminal session` blocks from the startup files. Restore any harness or terminal
+To uninstall, run `hugr-lean off` and remove the marked `hugr-lean PATH`,
+`hugr-lean SHELL`, `hugr-lean Docker context` and `hugr-lean terminal session` blocks from the startup files. Restore any harness or terminal
 profile configured to launch through Lean and remove its `HUGR_LEAN_REAL_SHELL` setting. Open a new terminal and run
 `npm uninstall -g hugr-lean`.
 
-Apps that start with a separate environment or use absolute shell and command paths use their
-original paths.
+Apps that start with a separate environment or hardcode absolute shell and command
+paths use their original paths. An application that honors the exported `SHELL`
+inherits the managed selection after normal shell startup.
 If setup was interrupted and left an `install.lock` directory under the global configuration
 path, remove the empty directory after verifying that the installer has exited.
 

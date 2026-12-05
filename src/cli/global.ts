@@ -1,14 +1,17 @@
 import { constants, existsSync } from "node:fs";
-import { access, appendFile, lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, rmdir, unlink, writeFile } from "node:fs/promises";
+import { access, appendFile, lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, rmdir, stat, unlink, writeFile } from "node:fs/promises";
 import { homedir, userInfo } from "node:os";
-import { basename, dirname, isAbsolute, join, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveProgram, supportsProcessReplacement } from "./launch.js";
 import { sessionStartup } from "./session-hooks.js";
+import { dockerContextStartup } from "./docker-context.js";
 
-export const globalPrograms = ["bash", "sh", "rg", "bun", "tsc", "tsgo", "npm", "pnpm", "yarn", "vite", "vitest", "eslint", "turbo"] as const;
+export const globalPrograms = ["bash", "sh", "rg", "bun", "tsc", "tsgo", "npm", "pnpm", "yarn", "vite", "vitest", "eslint", "docker", "turbo"] as const;
 const entry = fileURLToPath(new URL("./global-run.js", import.meta.url));
 const marker = "# >>> hugr-lean PATH >>>";
+const shellMarker = "# >>> hugr-lean SHELL >>>";
+type ShellRoute = { version: 1; native: string; program: "bash" | "zsh"; entry: string };
 
 function globalDirectory(): string {
   const config = process.env.XDG_CONFIG_HOME;
@@ -31,13 +34,21 @@ if [[ -r "$1" ]] && {
 fi
 exec -a "$0" -- "$1" "\${@:2}"`;
 
-function shim(directory: string, program: string): string {
+function shim(directory: string, program: string, nativeShell?: string): string {
   const launcher = quote(process.execPath), script = quote(entry), installed = quote(directory);
   const enabled = quote(join(dirname(directory), "enabled"));
   // Dash keeps exported Bash startup settings intact until the real Bash receives them.
   const dash = existsSync("/bin/dash");
   const interpreter = dash ? "/bin/dash" : "/bin/sh -p";
-  const dispatch = `${dash ? "" : "set +p\n"}remaining=\${PATH-/usr/bin:/bin}
+  const context = program === "docker" ? `
+lean_docker_context=
+case "\${HUGR_LEAN_DOCKER_CONTEXT-}" in
+  "v1:$PPID:docker ps"|"v1:$PPID:docker ps -a"|"v1:$PPID:docker ps --all")
+    lean_docker_context=$HUGR_LEAN_DOCKER_CONTEXT
+    unset HUGR_LEAN_DOCKER_CONTEXT ;;
+esac
+` : "";
+  const select = nativeShell === undefined ? `remaining=\${PATH-/usr/bin:/bin}
 target=
 blocked=
 while :; do
@@ -56,7 +67,15 @@ if [ -z "$target" ]; then
   printf '%s: command not found\\n' ${program} >&2
   exit 127
 fi
-extra_descriptors=
+` : `target=${quote(nativeShell)}
+if [ "\${SHELL-}" = ${installed}/${program} ]; then
+  SHELL=$target
+  export SHELL
+fi
+if ! [ -f "$target" ] || ! [ -x "$target" ]; then exec "$target" "$@"; fi
+`;
+  const argv0 = nativeShell === undefined ? program : quote(nativeShell);
+  const dispatch = `${dash ? "" : "set +p\n"}${context}${select}extra_descriptors=
 for fd in /dev/fd/[0-9]*; do
   case "$fd" in /dev/fd/0|/dev/fd/1|/dev/fd/2) continue ;; esac
   if [ -e "$fd" ]; then extra_descriptors=yes; break; fi
@@ -72,15 +91,15 @@ if [ -f ${enabled} ] && [ -z "$extra_descriptors" ] &&
    [ -x ${launcher} ] && [ -r ${script} ] &&
    [ -z "\${SHELLOPTS-}\${BASHOPTS-}\${NODE_OPTIONS-}\${NODE_DEBUG-}\${NODE_DEBUG_NATIVE-}\${NODE_REDIRECT_WARNINGS-}\${NODE_V8_COVERAGE-}\${NODE_CHANNEL_FD-}\${NODE_UNIQUE_ID-}" ] &&
    ascii_args "$target" "$@"; then
-  exec ${launcher} ${script} ${enabled} ${program} "$target" "$@"
+  exec ${launcher} ${script} ${nativeShell === undefined ? "" : "--shell-entry "}${program === "docker" ? '--docker-context "$lean_docker_context" ' : ""}${enabled} ${program} "$target" "$@"
 fi
 if [ -x /bin/bash ] && [ -z "\${SHELLOPTS-}\${BASHOPTS-}" ]; then
-  exec /bin/bash -p -c ${quote(nativeBashExec)} ${program} "$target" "$@"
+  exec /bin/bash -p -c ${quote(nativeBashExec)} ${argv0} "$target" "$@"
 fi
 exec "$target" "$@"
 `;
   // Execute the dispatcher without the file descriptor the interpreter opened for this script.
-  return `#!${interpreter}\nexec ${interpreter} -c ${quote(dispatch)} ${program} "$@"\n`;
+  return `#!${interpreter}\nexec ${interpreter} -c ${quote(dispatch)} ${argv0} "$@"\n`;
 }
 
 async function exists(file: string): Promise<boolean> {
@@ -88,9 +107,36 @@ async function exists(file: string): Promise<boolean> {
   catch (error) { if (isMissing(error)) return false; throw error; }
 }
 
-async function startupFiles(): Promise<string[]> {
+async function configuredShell(root: string): Promise<ShellRoute> {
+  const file = join(root, "shell.json");
+  let saved: { version: 1; native: string; program: "bash" | "zsh" } | undefined;
+  try {
+    const info = await lstat(file);
+    if (!info.isFile() || info.uid !== process.getuid?.() || info.size > 4096) throw new Error("Invalid global native shell record");
+    const value = JSON.parse(await readFile(file, "utf8")) as Partial<ShellRoute> | null;
+    if (!value || value.version !== 1 || typeof value.native !== "string" ||
+        (value.program !== "bash" && value.program !== "zsh") || basename(value.native) !== value.program) {
+      throw new Error("Invalid global native shell record");
+    }
+    saved = { version: 1, native: value.native, program: value.program };
+  } catch (error) { if (!isMissing(error)) throw error; }
+  const inherited = process.env.SHELL || userInfo().shell || "";
+  const native = saved && inherited === join(root, "shell", saved.program) ? saved.native : inherited;
+  if (saved && native !== saved.native) throw new Error("Global activation already has a different native SHELL");
+  const program = basename(native);
+  if ((program !== "bash" && program !== "zsh") || !isAbsolute(native)) {
+    throw new Error("Global activation supports Bash and Zsh login shells");
+  }
+  await access(native, constants.X_OK);
+  if (!(await stat(native)).isFile()) throw new Error("The native SHELL must be an executable file");
+  const target = await realpath(native), managed = await realpath(root);
+  if (target === managed || target.startsWith(managed + sep)) throw new Error("The native SHELL cannot be a managed global entry");
+  return { version: 1, native, program, entry: join(root, "shell", program) };
+}
+
+async function startupFiles(nativeShell: string): Promise<string[]> {
   const home = homedir();
-  const shell = basename(process.env.SHELL || userInfo().shell || "");
+  const shell = basename(nativeShell);
   if (shell === "zsh") {
     const dotdir = process.env.ZDOTDIR || home;
     if (!isAbsolute(dotdir)) throw new Error("ZDOTDIR must be absolute");
@@ -106,7 +152,7 @@ async function startupFiles(): Promise<string[]> {
   throw new Error("Global activation supports Bash and Zsh login shells");
 }
 
-async function startupPathChange(path: string, directory: string): Promise<{ file: string; block: string } | undefined> {
+async function startupPathChange(path: string, directory: string, route: ShellRoute): Promise<{ file: string; block: string } | undefined> {
   // Resolve dotfile symlinks without replacing the link or existing bytes.
   const file = await exists(path) ? await realpath(path) : path;
   const shellPath = quote(directory);
@@ -116,6 +162,22 @@ case "\${PATH-}" in
   *) export PATH=${shellPath}\${PATH:+":$PATH"} ;;
 esac
 # <<< hugr-lean PATH <<<
+`;
+  // Advertise the configured absolute shell to callers that honor SHELL. Leave
+  // unset, unexported, readonly and user-overridden values alone.
+  const shell = `${shellMarker}
+case "$(builtin typeset -p SHELL 2>/dev/null)" in
+  'declare -x SHELL='*|'export SHELL='*)
+    case "$SHELL" in
+      ${quote(route.native)}|${quote(route.entry)})
+        if [ -f ${quote(join(dirname(directory), "enabled"))} ] && [ -x ${quote(route.entry)} ] && [ -x ${quote(route.native)} ]; then
+          export SHELL=${quote(route.entry)}
+        elif [ "$SHELL" = ${quote(route.entry)} ]; then
+          export SHELL=${quote(route.native)}
+        fi ;;
+    esac ;;
+esac
+# <<< hugr-lean SHELL <<<
 `;
   let existing: Buffer;
   try {
@@ -128,16 +190,23 @@ esac
   }
   const hasPath = existing.includes(block);
   if (!hasPath && existing.includes(marker)) throw new Error("Startup file already has a different Hugr Lean PATH block");
+  const hasShell = existing.includes(shell);
+  if (!hasShell && existing.includes(shellMarker)) throw new Error("Startup file already has a different Hugr Lean SHELL block");
   const session = sessionStartup(join(dirname(directory), "enabled"));
   const hasSession = existing.includes(session);
   if (!hasSession && existing.includes("# >>> hugr-lean terminal session >>>")) {
     throw new Error("Startup file already has a different Hugr Lean terminal session block");
   }
-  if (hasPath && hasSession) return undefined;
-  return { file, block: (hasPath ? "" : block) + (hasSession ? "" : session) };
+  const docker = dockerContextStartup(join(dirname(directory), "enabled"), join(directory, "docker"));
+  const hasDocker = existing.includes(docker);
+  if (!hasDocker && existing.includes("# >>> hugr-lean Docker context >>>")) {
+    throw new Error("Startup file already has a different Hugr Lean Docker context block");
+  }
+  if (hasPath && hasShell && hasSession && hasDocker) return undefined;
+  return { file, block: (hasPath ? "" : block) + (hasShell ? "" : shell) + (hasSession ? "" : session) + (hasDocker ? "" : docker) };
 }
 
-async function stageGlobalPrograms(directory: string): Promise<void> {
+async function stageGlobalPrograms(directory: string, route: ShellRoute): Promise<void> {
   const root = dirname(directory);
   await mkdir(directory, { recursive: true, mode: 0o700 });
   // Temporary files live on the same filesystem as the shims so existing sessions see complete files.
@@ -150,6 +219,12 @@ async function stageGlobalPrograms(directory: string): Promise<void> {
       await writeFile(pending, shim(directory, program), { mode: 0o700 });
       await rename(pending, join(directory, program));
     }
+    await mkdir(dirname(route.entry), { recursive: true, mode: 0o700 });
+    const pendingShell = join(temp, "configured-shell"), pendingRecord = join(temp, "shell.json");
+    await writeFile(pendingShell, shim(dirname(route.entry), route.program, route.native), { mode: 0o700 });
+    await writeFile(pendingRecord, JSON.stringify({ version: route.version, native: route.native, program: route.program }) + "\n", { mode: 0o600 });
+    await rename(pendingShell, route.entry);
+    await rename(pendingRecord, join(root, "shell.json"));
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
@@ -166,7 +241,7 @@ export async function globalActivation(command: "on" | "off" | "status", args: r
   }
   if (!supportsProcessReplacement()) throw new Error("Global activation requires Linux or macOS and Node.js 22.15 or newer");
   if (/[:\r\n]/.test(root)) throw new Error("The global activation directory cannot contain colons or newlines");
-  const files = await startupFiles(), directory = join(root, "bin");
+  const directory = join(root, "bin");
   await access(entry, constants.R_OK);
   await mkdir(root, { recursive: true, mode: 0o700 });
   const lock = join(root, "install.lock");
@@ -178,12 +253,13 @@ export async function globalActivation(command: "on" | "off" | "status", args: r
     throw error;
   }
   try {
+    const route = await configuredShell(root), files = await startupFiles(route.native);
     const changes = new Map<string, string>();
     for (const file of files) {
-      const change = await startupPathChange(file, directory);
+      const change = await startupPathChange(file, directory, route);
       if (change) changes.set(change.file, change.block);
     }
-    await stageGlobalPrograms(directory);
+    await stageGlobalPrograms(directory, route);
     for (const [file, block] of changes) {
       await mkdir(dirname(file), { recursive: true });
       await appendFile(file, "\n" + block, { flag: constants.O_WRONLY | constants.O_APPEND | constants.O_CREAT | constants.O_NOFOLLOW, mode: 0o600 });

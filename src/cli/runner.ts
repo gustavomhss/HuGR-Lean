@@ -20,11 +20,17 @@ export function admittedShellCommand(args: readonly string[]): string | undefine
     : args.length === 3 && args[0] === "-l" && args[1] === "-c" ? args[2] : undefined;
   if (command === undefined) return;
   const argv = tokenizeCommand(command);
-  if (!argv || !getProfiles().some((profile) => profile.match(argv))) return;
+  if (!argv) return;
+  const profile = getProfiles().find((candidate) => candidate.match(argv));
+  if (!profile) return;
+  // Reject nonliteral spellings before replacing the original descriptors.
+  if (profile.id === "docker-ps" && command !== argv.join(" ")) return;
   try {
     const stdout = fstatSync(1, { bigint: true }), stderr = fstatSync(2, { bigint: true });
-    if (matchTurboCommand(argv) &&
-        (!(stdout.isFIFO() || stdout.isSocket()) || !(stderr.isFIFO() || stderr.isSocket()))) return;
+    // These reports use separate captured pipes. A caller can redirect the
+    // shell itself without putting redirection in the observed command.
+    if ((profile.id === "docker-ps" || profile.id === "turbo") &&
+        ![stdout, stderr].every(fd => fd.isFIFO() || fd.isSocket())) return;
     // Leave already-merged sinks intact, including their original write ordering.
     if (stdout.dev !== stderr.dev || stdout.ino !== stderr.ino) return command;
   } catch {

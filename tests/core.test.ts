@@ -101,13 +101,13 @@ test("required coverage scales over disjoint ranges, shared covering spans and a
   }
 });
 
-test("fixed formatting admits only the six closed pieces, outside required evidence", () => {
-  for (const text of ["", " ", "\n", ":\n", "- ", "+ "]) {
+test("fixed formatting admits only the seven closed pieces, outside required evidence", () => {
+  for (const text of ["", " ", "\t", "\n", ":\n", "- ", "+ "]) {
     const result = filter(observation(), { profiles: [profile(() => ({ pieces: [{ text }, critical, summary], required: [critical, summary] }))] });
     assert.equal(result.status, "reduced");
     if (result.status === "reduced") assert.equal(result.replacement, text + output.slice(critical[0]));
   }
-  for (const text of ["+---", ":", "  ", "\n\n", "...", "...\n", "• ", "OK", "1", "\t", "\r"]) {
+  for (const text of ["+---", ":", "  ", "\n\n", "...", "...\n", "• ", "OK", "1", "\r"]) {
     exact(filter(observation(), { profiles: [profile(() => ({ pieces: [{ text }, critical], required: [critical] }))] }), "failed_open");
   }
 });
