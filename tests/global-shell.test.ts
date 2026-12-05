@@ -21,6 +21,15 @@ const widths = cells[0]!.map((_, column) => Math.max(10, ...cells.map(row => row
 const original = cells.map(row => row.map((cell, column) => column === 6 ? cell : cell.padEnd(widths[column]!)).join("")).join("\n") + "\n";
 const compact = cells.map(row => row.join("\t")).join("\n") + "\n";
 const identify = "fd => { const s = fstatSync(fd, { bigint: true }); return `${s.dev}:${s.ino}:${s.mode}`; }";
+// Ordinary-call fixtures start with only standard descriptors. CI can inherit a
+// runner FIFO at fd142; explicit descriptor cases open theirs after this cleanup.
+const closeExtraDescriptors = process.platform === "linux" ? `
+for lean_shell_fd_path in /proc/$$/fd/[0-9]*; do
+  lean_shell_fd=\${lean_shell_fd_path##*/}
+  case "$lean_shell_fd" in 0|1|2) continue ;; esac
+  [ -e "$lean_shell_fd_path" ] && exec {lean_shell_fd}>&-
+done
+` : "";
 let build: string | undefined;
 
 before(async () => {
@@ -87,7 +96,7 @@ else process.exitCode = result.status;
 `);
   const cli = (command: string, extra: NodeJS.ProcessEnv = {}) => exec(process.execPath,
     [join(build!, "cli/index.js"), command], { cwd: work, env: { ...env, ...extra } });
-  const login = (command: string, extra: NodeJS.ProcessEnv = {}) => spawnSync(shell, ["-lc", command],
+  const login = (command: string, extra: NodeJS.ProcessEnv = {}) => spawnSync(shell, ["-lc", closeExtraDescriptors + command],
     { cwd: work, env: { ...env, ...extra }, encoding: "utf8", timeout: 15_000 });
   const call = (command: string, control = false, mode?: string, args: string[] = []) => login(
     "exec " + [process.execPath, host, control ? "native" : "managed", command, ...args].map(quote).join(" "),
@@ -175,7 +184,7 @@ test("configured-shell capture keeps failure, unknown, compound, nonliteral and 
   assert.equal(await readFile(join(box.work, "diagnostic"), "utf8"), "native diagnostic\n");
 });
 
-test("configured-shell decline retains original descriptors including outer files, merged pipes and fd3", { skip: !supported }, async t => {
+test("configured-shell decline retains original descriptors including outer files, merged pipes, fd3 and fd142", { skip: !supported }, async t => {
   const box = await fixture(t);
   await box.cli("on");
   const probe = "const {fstatSync,writeFileSync}=require('node:fs'); writeFileSync('fds.json', JSON.stringify([3,4,5].map(" + identify + ")));";
@@ -198,8 +207,22 @@ test("configured-shell decline retains original descriptors including outer file
   assert.equal(mergedCall.descriptors[1], mergedCall.descriptors[2]);
   assert.deepEqual(mergedCall.descriptors, JSON.parse(await readFile(join(box.work, "fds.json"), "utf8")));
   await writeFile(join(box.work, "extra"), "inherited extra descriptor\n");
-  assert.equal(box.login('exec "$SHELL" -c \'cat <&3\' 3<extra').stdout, "inherited extra descriptor\n");
-  assert.equal(box.login('exec "$SHELL" -c \'docker ps\' 3<extra').stdout, original);
+  for (const fd of [3, 142]) {
+    const read = box.login(`exec "$SHELL" -c 'cat <&${fd}' ${fd}<extra`);
+    assert.ifError(read.error);
+    assert.equal(read.status, 0, read.stderr);
+    assert.equal(read.stdout, "inherited extra descriptor\n");
+    assert.equal(read.stderr, "");
+    const before = (await box.calls()).length;
+    const declined = box.login(`exec "$SHELL" -c 'docker ps' ${fd}<extra`);
+    assert.ifError(declined.error);
+    assert.equal(declined.status, 0, declined.stderr);
+    assert.equal(declined.stdout, original);
+    assert.equal(declined.stderr, "");
+    const calls = await box.calls();
+    assert.equal(calls.length, before + 1, `fd${fd} decline executes the producer once`);
+    assert.deepEqual(calls.at(-1)!.argv, ["ps"]);
+  }
 });
 
 test("on is idempotent from its advertised shell, while off covers existing processes and new logins", { skip: !supported }, async t => {
