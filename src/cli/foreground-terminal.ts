@@ -11,6 +11,7 @@ export type TerminalReport = {
   knownLine(line: string): boolean;
   reduce(output: string): string | undefined;
   holdCompleteLines?: boolean;
+  completeLineIdleMs?: number;
   holdPartialLine?(line: string): boolean;
   forwardLine?(line: string): boolean;
   forwardTail?(partial: string): boolean;
@@ -104,8 +105,10 @@ function relayOutput(report: TerminalReport) {
       if (!editing || !timer) {
         clearTimeout(timer);
         timer = undefined;
-        if (editing || (tail.length > publishedTail && !report.holdPartialLine?.(tail)) || !report.holdCompleteLines) {
-          timer = setTimeout(flush, 500);
+        const partial = tail.length > publishedTail && !report.holdPartialLine?.(tail);
+        const idleMs = editing || partial ? 500 : report.completeLineIdleMs ?? (report.holdCompleteLines ? undefined : 500);
+        if (idleMs !== undefined) {
+          timer = setTimeout(flush, idleMs);
           timer.unref();
         }
       }

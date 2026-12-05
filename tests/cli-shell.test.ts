@@ -127,6 +127,40 @@ test("invalid UTF-8 and output above the byte limit are passed through exactly",
     Buffer.concat([Buffer.alloc(4 * 1024 * 1024 + 1, 0x78), Buffer.from(cargo)]));
 });
 
+test("Turbo shell capture preserves its version banner and declines unusual stderr and file sinks", posixOnly, async (t) => {
+  const { cwd, start } = await sandbox(t);
+  const corpus = JSON.parse(await readFile(join(root, "fixtures/profiles/turbo/cases.json"), "utf8"));
+  const { output, expected } = corpus.cases[0] as { output: string; expected: string };
+  const executable = join(cwd, "turbo");
+  const banner = "• turbo 2.9.6\n";
+  const command = ["-c", "turbo run lint build --log-order=stream --log-prefix=task"];
+  const writeTurbo = async (stderr: string, code: number) => {
+    await writeFile(executable, `#!/usr/bin/env node\nprocess.stderr.write(${JSON.stringify(stderr)});` +
+      `\nprocess.stdout.write(${JSON.stringify(output)});\nprocess.exitCode = ${code};\n`, { mode: 0o700 });
+  };
+  await writeTurbo(banner, 0);
+  assert.deepEqual(await start(command).done,
+    { code: 0, signal: null, stdout: Buffer.from(expected), stderr: Buffer.from(banner) });
+  const out = await open(join(cwd, "stdout"), "w");
+  const err = await open(join(cwd, "stderr"), "w");
+  try { assert.equal((await start(command, ["ignore", out.fd, err.fd]).done).code, 0); }
+  finally { await Promise.all([out.close(), err.close()]); }
+  assert.equal(await readFile(join(cwd, "stdout"), "utf8"), output);
+  assert.equal(await readFile(join(cwd, "stderr"), "utf8"), banner);
+  for (const [stderr, code] of [[banner + "diagnostic\n", 0], [banner.slice(0, -1), 0], [banner, 1]] as const) {
+    await writeTurbo(stderr, code);
+    assert.deepEqual(await start(command).done,
+      { code, signal: null, stdout: Buffer.from(output), stderr: Buffer.from(stderr) });
+  }
+  await writeFile(executable, `#!/usr/bin/env node\nprocess.stderr.write(${JSON.stringify(banner)});` +
+    `\nprocess.stdout.write("prompt before completion\\n"); process.stdin.once("data", () => process.exit(0));\n`);
+  const prompt = start(command, ["pipe", "pipe", "pipe"]);
+  const chunk = await Promise.race([once(prompt.child.stdout!, "data"), sleep(3000, [], { ref: false })]);
+  assert.equal(String(chunk[0]), "prompt before completion\n");
+  prompt.child.stdin!.end("answer\n");
+  assert.equal((await prompt.done).code, 0);
+});
+
 async function expectOutputMarker(cwd: string) {
   for (let attempt = 0; ; attempt++) {
     try { await access(join(cwd, "emitted")); break; }

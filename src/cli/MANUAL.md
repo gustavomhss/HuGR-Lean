@@ -104,6 +104,21 @@ the shell-visible Bun PID, SIGKILL, one signal per resize, direct terminal outpu
 ordering, and separate-pipe reduction under that activation.
 See the [pipe capture notes](../../fixtures/bun-session/SOURCES.md) for producer pins.
 
+### Turborepo task reports
+
+With global activation and `turbo` on PATH, run `turbo run lint build`,
+`turbo run lint` or `turbo run build` normally. The filter recognizes complete
+successful Turbo 2.9.6 reports with task prefixes. Streamed and grouped
+reports retain their order. Each consecutive block keeps its first task prefix
+and indents subsequent payloads. Warning paths, positions, messages, counts and
+task/cache totals remain intact.
+
+A normal foreground terminal uses the existing system Ruby PTY when available.
+The shell collector needs separate output pipes and the Turbo version banner on
+stderr. Failed runs, unknown layouts, redirected files, and unsupported options
+keep native output. A foreground report falls back to native output when a
+partial row stalls or complete rows stop arriving for five seconds.
+
 ### Managed terminal session
 
 `hugr-lean on --terminal` enables Lean and opens a managed login shell using

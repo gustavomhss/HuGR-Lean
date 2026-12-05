@@ -5,6 +5,7 @@ import { isatty } from "node:tty";
 import { fileURLToPath } from "node:url";
 import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
+import { matchTurboCommand } from "../profiles/turbo.js";
 import { restoreIgnoredSignal } from "./launch.js";
 
 const relayEntry = fileURLToPath(new URL("./shell-relay.js", import.meta.url));
@@ -22,6 +23,8 @@ export function admittedShellCommand(args: readonly string[]): string | undefine
   if (!argv || !getProfiles().some((profile) => profile.match(argv))) return;
   try {
     const stdout = fstatSync(1, { bigint: true }), stderr = fstatSync(2, { bigint: true });
+    if (matchTurboCommand(argv) &&
+        (!(stdout.isFIFO() || stdout.isSocket()) || !(stderr.isFIFO() || stderr.isSocket()))) return;
     // Leave already-merged sinks intact, including their original write ordering.
     if (stdout.dev !== stderr.dev || stdout.ino !== stderr.ino) return command;
   } catch {
