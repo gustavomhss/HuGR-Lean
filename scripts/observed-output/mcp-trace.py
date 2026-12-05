@@ -67,7 +67,13 @@ def prove(prefix, binary, endpoint, report_file, destination):
     report = json.loads(pathlib.Path(report_file).read_text())
     before = report["hooks"][0]
     method = before["input"]["tool"].removeprefix("kafka_")
-    assert call["params"] == {"name": method, "arguments": before["input"]["args"]}
+    assert isinstance(call["params"], dict), "Invalid MCP parameters"
+    params = dict(call["params"])
+    transport_metadata = params.pop("_meta", None)
+    # Pinned OpenCode adds this progress token to the MCP envelope, outside tool arguments.
+    if "_meta" in call["params"]:
+        assert transport_metadata == {"progressToken": call["id"]}, "Unknown MCP transport metadata"
+    assert params == {"name": method, "arguments": before["input"]["args"]}, "Native tool arguments changed"
     assert responses[0]["result"] == before["output"], "Native producer packet differs from before-hook packet"
     audit = [json.loads(line) for line in raw[2].splitlines() if line.startswith(b"{")]
     audit_calls = [entry for entry in audit if entry.get("msg") == "tool call"]
@@ -79,6 +85,7 @@ def prove(prefix, binary, endpoint, report_file, destination):
     result = {"argv": argv, "producerPID": begin["pid"], "threads": sorted(members),
               "terminalBoundaries": terminal, "completeObservedLifetime": True,
               "producerExecs": 1, "nativeToolCalls": 1, "method": method,
+              "transportMetadata": transport_metadata,
               "argumentsUnchanged": True, "producerPacketEqualsBeforeHook": True,
               "nativeTextBytes": len(text), "nativeTextSHA256": hashlib.sha256(text).hexdigest(),
               "audit": audit_calls[0],
