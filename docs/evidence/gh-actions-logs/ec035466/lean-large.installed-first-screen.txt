@@ -1,0 +1,44 @@
+GitHub Actions — compact evidence
+64286 original lines; 3 observed job blocks. Job IDs and conclusions: unknown.
+218 bytes of native progress controls retained in original source line 1.
+UNKNOWN STEP is the native label; matching commands below are anchors, not inferred steps.
+L numbers refer to the original returned by the recovery receipt. Controls are escaped for safe display.
+
+Emitted failure — #1 check (ubuntu-latest) | UNKNOWN STEP | L20975–L20978
+  L20975 2026-12-05T15:03:58.5183020Z not ok 1 - public snapshots are detached frozen arrays and records retaining real functions
+  L20976 2026-12-05T15:03:58.5183622Z   ---
+  L20977 2026-12-05T15:03:58.5183969Z   duration_ms: 29.634254
+  L20978 2026-12-05T15:03:58.5184314Z   type: 'test'
+Emitted failure — #2 check (windows-latest) | UNKNOWN STEP | L43104–L43107
+  L43104 2026-12-05T15:10:58.8308541Z not ok 1 - public snapshots are detached frozen arrays and records retaining real functions
+  L43105 2026-12-05T15:10:58.8308875Z   ---
+  L43106 2026-12-05T15:10:58.8309267Z   duration_ms: 16.9957
+  L43107 2026-12-05T15:10:58.8309507Z   type: 'test'
+Emitted failure — #3 check (macos-latest) | UNKNOWN STEP | L64173–L64176
+  L64173 2026-12-05T15:04:57.2417480Z not ok 1 - public snapshots are detached frozen arrays and records retaining real functions
+  L64174 2026-12-05T15:04:57.2417860Z   ---
+  L64175 2026-12-05T15:04:57.2418030Z   duration_ms: 15.199584
+  L64176 2026-12-05T15:04:57.2418230Z   type: 'test'
+
+Observed blocks (labels may repeat; each occurrence stays separate)
+#1 check (ubuntu-latest) — L1–L22177; 1 emitted failure marker(s); conclusion unknown
+#2 check (windows-latest) — L22178–L43216; 1 emitted failure marker(s); conclusion unknown
+#3 check (macos-latest) — L43217–L64286; 1 emitted failure marker(s); conclusion unknown
+
+Shared payloads (exact text; source occurrences below)
+UNKNOWN STEP: ##[group]Run npm run structure
+  #1 L193, #2 L22347, #3 L43385
+UNKNOWN STEP: \x1b[36;1mnpm run structure\x1b[0m
+  #1 L194, #2 L22348, #3 L43386
+UNKNOWN STEP: ##[group]Run npm run typecheck
+  #1 L217, #2 L22371, #3 L43409
+UNKNOWN STEP: \x1b[36;1mnpm run typecheck\x1b[0m
+  #1 L218, #2 L22372, #3 L43410
+UNKNOWN STEP: ##[group]Run npm run build
+  #1 L13117, #2 L35246, #3 L56315
+UNKNOWN STEP: \x1b[36;1mnpm run build\x1b[0m
+  #1 L13118, #2 L35247, #3 L56316
+
+All omitted text, original ordering and line endings remain in the verified recovery entry.
+[full output: hugr-lean recall gh-actions:21c0734a6383dd12b3ca657dde4e8f34]
+[original: 6144015 bytes; SHA-256 6c56e6b52fde3d216d5654eba57fa7ff348bff41fc1f353714475bb94623bbbf; local retention up to 7 days]

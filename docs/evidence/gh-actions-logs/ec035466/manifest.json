@@ -1,0 +1,125 @@
+{
+  "schema": "hugr-lean/gh-actions-qualification-snapshot/1",
+  "candidateSha": "ec035466e5047a3d54887b37f78d001b7b186159",
+  "runId": 47546978489,
+  "jobId": 145757683560,
+  "conclusion": "success",
+  "artifactId": 15943973291,
+  "artifactSHA256": "fea61e3ee3c8f19f944506f61c1b3d832887112751b137a54b1fb26f7c5de3e4",
+  "regression": {
+    "tests": 2166,
+    "passed": 2166,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 406036.232606,
+    "typecheck": "passed",
+    "build": "passed",
+    "structure": "passed",
+    "installedPackageSmoke": "passed",
+    "preservationMutantsKilledAndRestored": 3
+  },
+  "rawLogsOrRawStoreEntriesRetained": false,
+  "readabilityInputComparisons": [
+    {
+      "file": "cli-failed-only.lean-first-screen.txt",
+      "bytes": 6193,
+      "sha256": "de2f8792b831c78e81494b081c81d665a063336d9fb01ce3a92a65de4040cbf0",
+      "byteEqualToJudgedInput": true
+    },
+    {
+      "file": "cli-failed-only.native-first-screen.txt",
+      "bytes": 16384,
+      "sha256": "599e5d3eaf869dafd97b03e96a4f382df71112f181782d8b87abf5b50eadc4c3",
+      "byteEqualToJudgedInput": true
+    },
+    {
+      "file": "cli-mixed.gh-bench-first-screen.txt",
+      "bytes": 452,
+      "sha256": "caf8a8e90cd33a2769b4696b617060f6d89eef6c282f238acae43c806f467410",
+      "byteEqualToJudgedInput": true
+    },
+    {
+      "file": "cli-mixed.lean-first-screen.txt",
+      "bytes": 8239,
+      "sha256": "8d7a39046aad02c4424ec2dd95f14ed9932f0b1e1493b12b789f26e240b2905b",
+      "byteEqualToJudgedInput": true
+    },
+    {
+      "file": "cli-mixed.native-first-screen.txt",
+      "bytes": 16384,
+      "sha256": "9f7dbf9360b816386761fcfcc1692e62c7ee28226c17abd3283d8aeedb620b5b",
+      "byteEqualToJudgedInput": true
+    }
+  ],
+  "retainedFiles": [
+    {
+      "file": "package-provenance.json",
+      "bytes": 408,
+      "sha256": "78810d0288401f87478a7d31d89e1fea41a43a71fd5ae56b794afd4a788c5338"
+    },
+    {
+      "file": "public-measurements.json",
+      "bytes": 9495,
+      "sha256": "13f75c56f27df3f5b8f0a69ead1966d59a956fa3f429858d14b5ea5de3b8d320"
+    },
+    {
+      "file": "native-terminal-measurements.json",
+      "bytes": 43798,
+      "sha256": "95d43b7a18caefb6bbc13dfaad8e92f1a5896f2ea5d39fd7cc1bced7f8918f50"
+    },
+    {
+      "file": "process-proof.json",
+      "bytes": 10159,
+      "sha256": "54cbf4c1c1fd17eb1e1b7d7b3f2c5e60e35fa5fe5fb4ede7b43aff25508da89f"
+    },
+    {
+      "file": "opencode-native-receipt.json",
+      "bytes": 2855,
+      "sha256": "79e37b352564c9b654e92e05cbcd03933b8d8cfc575311604b3bd85e51a39d28"
+    },
+    {
+      "file": "mutation-preservation.json",
+      "bytes": 1943,
+      "sha256": "2abfb9293e30af232544dafca0acee868613b420c63e424c8ca83896edad86e2"
+    },
+    {
+      "file": "gh-bench-measurements.json",
+      "bytes": 509,
+      "sha256": "94b59e1da5176d4d30864b8b365adf189fb6c0bcf8138ed619f2caed96f630e0"
+    },
+    {
+      "file": "curl-regression.txt",
+      "bytes": 254,
+      "sha256": "4ba326164cf113265635bf454970a65143811ee04992c590740fb3d7abeb25eb"
+    },
+    {
+      "file": "cli-mixed.installed-first-screen.txt",
+      "bytes": 8518,
+      "sha256": "967b9387c5a0a148862ccaaeafb972c8e1f71622e9810a6960f454378af0c468"
+    },
+    {
+      "file": "cli-failed-only.installed-first-screen.txt",
+      "bytes": 6471,
+      "sha256": "7933db55726bec48a83f24f2b86522d26d49214dcdc5f993cfd719bb9a0789e3"
+    },
+    {
+      "file": "lean-large.installed-first-screen.txt",
+      "bytes": 2660,
+      "sha256": "40ea6aa387cfe7be95e6a9646c6c9f62982be1c60fbc92a82fc6b6054b8e456e"
+    },
+    {
+      "file": "jq-holdout.installed-first-screen.txt",
+      "bytes": 5604,
+      "sha256": "07fe69eaa0e102f221a656ed00c837fef0c9abf7a83a86b8db55171e1643e9d9"
+    }
+  ],
+  "runner": {
+    "distribution": "Ubuntu 26.04.1 LTS",
+    "image": "ubuntu-26.04",
+    "imageVersion": "20261129.15.1",
+    "kernel": "7.0.0-1020-azure",
+    "arch": "x86_64",
+    "glibc": "2.43",
+    "source": "CI job setup log and native harness receipt"
+  }
+}

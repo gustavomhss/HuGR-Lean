@@ -62,7 +62,9 @@ jobs:
       - name: Prove the unchanged native gh invocation through installed Bash and Zsh
         id: native
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
-        run: python3 scripts/gh-actions-native-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js"
+        run: |
+          python3 scripts/gh_actions_trace.py
+          python3 scripts/gh-actions-native-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js"
       - name: Retain bounded native diagnosis before later checks
         if: ${{ !cancelled() && steps.native.outcome == 'failure' }}
         uses: actions/upload-artifact@v4
@@ -83,7 +85,7 @@ jobs:
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
           mkdir -p "$RUNNER_TEMP/gh-harness"
-          curl -fsSL --retry 2 --max-time 180 https://github.com/anomalyco/opencode/releases/download/v1.18.17/opencode-linux-x64.tar.gz -o "$RUNNER_TEMP/gh-harness/opencode.tar.gz"
+          curl -fsSL --retry 2 --retry-all-errors --max-time 180 https://github.com/anomalyco/opencode/releases/download/v1.18.17/opencode-linux-x64.tar.gz -o "$RUNNER_TEMP/gh-harness/opencode.tar.gz"
           echo '3f14a4c61c7f6b0d3b6d933d1d212e64e19683eba6fa453ad98e46303afe144a  '"$RUNNER_TEMP/gh-harness/opencode.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/gh-harness/opencode.tar.gz" -C "$RUNNER_TEMP/gh-harness"
           python3 scripts/gh-actions-opencode-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" \

@@ -129,6 +129,8 @@ def inspect_trace(prefix, native, terminal_device):
             if match:
                 payload, requested, received = decode(match[1]), int(match[2]), int(match[3])
                 assert len(payload) == received <= requested, "truncated broker master read"
+                if requested == 0:
+                    continue  # A zero-byte read does not establish EOF.
                 assert not complete or received == 0, "PTY bytes arrived after EOF"
                 chunks.append(payload)
                 if received == 0:
@@ -201,6 +203,13 @@ def self_test():
         proof = inspect_trace(prefix, gh, "/dev/pts/3")
         assert proof["brokerStream"] == prefix_bytes + body_bytes and proof["brokerReadCalls"] == 2
         correct = ruby_file.read_text()
+        ruby_file.write_text(correct.replace('read(6</dev/pts/ptmx>, 0x1234, 16384) = -1 EIO (Input/output error)',
+                                            'read(6</dev/pts/ptmx>, "", 0) = 0'))
+        try:
+            inspect_trace(prefix, gh, "/dev/pts/3")
+            raise AssertionError("zero-length read authorized EOF")
+        except AssertionError as error:
+            assert error.args[0][0] == "incomplete broker PTY oracle"
         ruby_file.write_text(correct.replace("/dev/pts/ptmx", quoted(b"/dev/pts/ptmx")[1:-1]))
         proof = inspect_trace(prefix, gh, "/dev/pts/3")
         assert proof["brokerStream"] == prefix_bytes + body_bytes and proof["brokerMaster"] == "/dev/pts/ptmx"

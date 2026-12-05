@@ -1,0 +1,116 @@
+{
+  "schema": "hugr-lean/gh-actions-earlier-named-step-evidence/1",
+  "candidateSha": "35c99f90c0c16c9df9a6a02e5f99d4699c4f79b5",
+  "runId": 47544290893,
+  "artifactId": 15941914744,
+  "sourceReceipt": "public-measurements.json",
+  "sourceReceiptSHA256": "7cfd860895faf2946750dad980e8dc9b19f87dea0352567ef593a1de368dbe5a",
+  "scope": "Earlier public pure-profile recovery and named-step correspondence; not current installed named-step coverage. Later gh capture emits UNKNOWN STEP. Cause not established.",
+  "qualifiedSnapshotSha": "ec035466e5047a3d54887b37f78d001b7b186159",
+  "identicalPureProfileSource": [
+    {
+      "path": "src/profiles/gh-actions-parser.ts",
+      "earlierSHA256": "6713c4d02d235db55e4f37a08f88719011fe1ccaab71926b322b846a27ae88e3",
+      "qualifiedSnapshotSHA256": "6713c4d02d235db55e4f37a08f88719011fe1ccaab71926b322b846a27ae88e3",
+      "byteEqual": true
+    },
+    {
+      "path": "src/profiles/gh-actions-preamble.ts",
+      "earlierSHA256": "502f059af251f4a0571a10bfaca8c2ca243899987ed5528228f1eb5c615fef44",
+      "qualifiedSnapshotSHA256": "502f059af251f4a0571a10bfaca8c2ca243899987ed5528228f1eb5c615fef44",
+      "byteEqual": true
+    },
+    {
+      "path": "src/profiles/gh-actions-view.ts",
+      "earlierSHA256": "6d67ed0791446b3a45d4cab1f6f65f137445d00676154d9982b1e0e4b183ccea",
+      "qualifiedSnapshotSHA256": "6d67ed0791446b3a45d4cab1f6f65f137445d00676154d9982b1e0e4b183ccea",
+      "byteEqual": true
+    },
+    {
+      "path": "src/profiles/gh-actions.ts",
+      "earlierSHA256": "48ec44310c22e88796768e826e5e31ef19e93f35af1a1a0737823162d04ed81d",
+      "qualifiedSnapshotSHA256": "48ec44310c22e88796768e826e5e31ef19e93f35af1a1a0737823162d04ed81d",
+      "byteEqual": true
+    }
+  ],
+  "sample": {
+    "name": "jq-holdout",
+    "repository": "jqlang/jq",
+    "runId": "47538711099",
+    "flag": "--log",
+    "args": [
+      "run",
+      "view",
+      "47538711099",
+      "-R",
+      "jqlang/jq",
+      "--log"
+    ],
+    "nativeExecutions": 1,
+    "nativeStatus": 0,
+    "runHeadSha": "2d7a0a36d6198ddc9968a2d88cbc3e3dc00dd7a4",
+    "runAttempt": 1,
+    "workflowPath": ".github/workflows/ci.yml",
+    "originalSha256": "26f2e985bbc831f8b222b983d51c6dddde627265c536cff6a3e326879414a1d7",
+    "expectedHash": null,
+    "pinnedHashMatches": null,
+    "original": {
+      "bytes": 4352730,
+      "tokens": 1697119
+    },
+    "fetchMs": 5526.130184999998,
+    "nativeStderrBytes": 0,
+    "view": {
+      "bytes": 5133,
+      "tokens": 1736
+    },
+    "viewSha256": "e445d2d1bfe01290964f1f13b1597fbd75afaf222bd7a2714c4e15ba6a637050",
+    "recoveredSha256": "26f2e985bbc831f8b222b983d51c6dddde627265c536cff6a3e326879414a1d7",
+    "sourceRows": 34009,
+    "observedBlocks": 24,
+    "stepLabels": [
+      "Set up job",
+      "Clone repository",
+      "Install packages",
+      "Set CC",
+      "Build",
+      "Test",
+      "Upload artifacts",
+      "Post Clone repository",
+      "Complete job",
+      "Prepare git config",
+      "Run msys2/setup-msys2@v2",
+      "Create dist",
+      "Download executables",
+      "Move executables",
+      "Create Dockerfile",
+      "Docker metadata",
+      "Set up QEMU",
+      "Set up Docker Buildx",
+      "Login to GitHub Container Registry",
+      "Build and release Docker image",
+      "Post Build and release Docker image",
+      "Post Login to GitHub Container Registry",
+      "Post Set up Docker Buildx",
+      "Post Set up QEMU"
+    ],
+    "byteExact": true,
+    "sourceRangesVerified": 12,
+    "viewLatencyMs": [
+      156.09742800000095,
+      207.41361200000028,
+      189.09561600000234
+    ],
+    "saveAndReadbackMs": 63.052788999997574,
+    "rssDeltaBytes": -51773440,
+    "peakRssKiB": 400260,
+    "rawDirectoryMode": "0700",
+    "rawFileMode": "0600"
+  },
+  "boundedView": {
+    "path": "jq-named-step-earlier-view.txt",
+    "bytes": 5133,
+    "sha256": "e445d2d1bfe01290964f1f13b1597fbd75afaf222bd7a2714c4e15ba6a637050"
+  },
+  "rawRetained": false
+}

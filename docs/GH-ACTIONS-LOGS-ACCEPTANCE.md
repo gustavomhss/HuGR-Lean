@@ -12,11 +12,15 @@ complete original is saved, read back and compared byte for byte. The independen
 collector from [#191](https://github.com/gustavomhss/HuGR-Lean/pull/191) still owns
 the original and the terminal writer if the Node process dies.
 
-**Qualification is still in progress.** Controlled process, recovery and real
-OpenCode native-tool observations have passed. The complete real `gh` PTY oracle
-and final exact-head regression run remain to be closed. The final reviewed scope
-must follow the receipts linked below, rather than treating a compiling build or
-a pure parser measurement as installed feature coverage.
+**The terminal path and native harness boundary have passed hosted qualification.**
+The recorded snapshot is candidate `ec035466e5047a3d54887b37f78d001b7b186159`,
+[CI run 47546978489](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47546978489).
+Its [retained receipts](evidence/gh-actions-logs/ec035466/README.md) bind the installed
+package, real `gh` invocation, same-invocation PTY recovery, public measurements,
+process faults and actual OpenCode model consumption to that SHA. The draft PR
+links the latest exact-head rerun; a receipt always qualifies its own candidate.
+Compact output inside OpenCode, other operating systems and recovery of the
+unavailable historical 7.2 MB capture remain outside the proved scope.
 
 ## What changes after activation
 
@@ -57,8 +61,8 @@ the source range displayed by the full mixed-run example. Reordered display text
 escapes terminal controls; recall is the exact original stream. A native terminal
 progress prefix is retained in recovery and does not shift physical line numbers.
 
-Run-plus-job syntax deliberately stays native: `gh 2.79.0` warns and ignores the
-run ID when `--job` is supplied. No-ID selection, normal summaries, JSON, help and
+Run-plus-job syntax deliberately stays native: `gh 2.79.0` ignores the run ID when
+`--job` is supplied, and warns on a prompt-enabled terminal. No-ID selection, normal summaries, JSON, help and
 unqualified grammar also stay native. The implementation does not claim every
 GitHub CLI version or every terminal-output shape.
 
@@ -68,12 +72,25 @@ The governing contract is [A1–A6 in the brief](GH-ACTIONS-LOGS-BRIEF.md).
 
 | ID | Implemented evidence | Qualification and limits |
 | --- | --- | --- |
-| A1 — Invocation | Strict admission, exact original argv, explicit run and job-only forms, `--attempt`, `-a`, `--repo`, `-R`, equals and separate values; unsupported native routes | Controlled installed Bash/Zsh checks pass. Real native per-invocation trace proof is being finalized. Live interactive selection is not automated. |
-| A2 — Evidence | Mixed and successful public matrices, named-step holdout, repeated labels/anchors, retry boundaries, full short failure body, UTF-16 spans, UTF-8/BOM, tabs, CRLF/LF, Unicode and controls | Public source ranges and raw round trips pass. Unknown boundaries decline; no inferred job IDs or conclusions. Retry ambiguity is tested with controlled fixtures. |
+| A1 — Invocation | Strict admission, exact original argv, explicit run and job-only forms, `--attempt`, `-a`, `--repo`, `-R`, equals and separate values; unsupported native routes | Eight real compact invocations, four pipe/redirection comparisons and four unsupported native forms pass, with one native execution per call. Run + job remains native. The final CI separately requires the prompt-enabled warning, as explained below. Live interactive selection is not automated. |
+| A2 — Evidence | Mixed and successful public matrices, an earlier named-step holdout, repeated labels/anchors, retry boundaries, full short failure body, UTF-16 spans, UTF-8/BOM, tabs, CRLF/LF, Unicode and controls | Public source ranges and raw round trips pass. The earlier named-step receipt uses identical pure-profile source; the latest holdout emits `UNKNOWN STEP`. Unknown boundaries decline; no inferred job IDs or conclusions. Retry ambiguity is tested with controlled fixtures. |
 | A3 — Readability and scale | First views under 16 KiB; public captures, pinned tokenizer, view/save timings; five fresh-agent first-view observations; native and gh-bench baselines | Pilot supports evidence availability, not a statistical or human speedup. Historical 7.2 MB hash was not reproduced; current public capture and separate 7.209 MB controlled test are identified below. |
-| A4 — Exact recovery | Save plus readback before replacement, printed receipt, byte equality and SHA-256, owner-only modes, finite TTL/capacity, mismatch/save/full/expiry/encoding/boundary/stall/oversize checks | Public pure-view recovery and controlled installed recovery pass. Independent real merged-PTY verification remains a separate gate. Raw logs and raw-store entries are excluded from artifacts. |
-| A5 — Process boundary | Bash/Zsh PTYs; stdout/stderr pipes and files; pipefail; native nonzero status; Ctrl-C/SIGTERM; SIGINT/SIGTERM during readback; three Node SIGKILL stages; startup fault and one-execution checks | Controlled installed suite and existing curl collector smoke pass at `35c99f9`. Final shared-broker regression suite is pending. |
-| A6 — Native tool and package | Exact-SHA pack/install, native OpenCode 1.18.17 Bash invocation, distinct subsequent model response, pipe/redirection controls, mutation and byte-exact restoration | Actual native tool consumption passed without an adapter. Compact OpenCode support stays pending because its ordinary non-PTY tool cannot safely be distinguished from user pipes. Final exact-head CI is pending. |
+| A4 — Exact recovery | Save plus readback before replacement, printed receipt, byte equality and SHA-256, owner-only modes, finite TTL/capacity, mismatch/save/full/expiry/encoding/boundary/stall/oversize checks | All eight installed real-`gh` recalls match the independently observed merged PTY stream from that invocation, including native progress bytes. Public and controlled round trips also pass. Raw logs and raw-store entries are excluded from artifacts. |
+| A5 — Process boundary | Bash/Zsh PTYs; stdout/stderr pipes and files; pipefail; native nonzero status; Ctrl-C/SIGTERM; SIGINT/SIGTERM during readback; three Node SIGKILL stages; startup fault and one-execution checks | 44 controlled process checks, existing curl collector smoke and the full shared regression suite pass. Keyboard Ctrl-C byte comparison uses echo off and `NOFLSH`; its scope is stated below. |
+| A6 — Native tool and package | Exact-SHA pack/install, native OpenCode 1.18.17 Bash invocation, distinct subsequent model response, pipe/redirection controls, mutation and byte-exact restoration | Actual native tool consumption passed without an adapter. Compact OpenCode support stays pending because its ordinary non-PTY tool cannot safely be distinguished from user pipes. The recorded snapshot and final PR-head CI are identified separately. |
+
+## Qualified execution environment
+
+| Surface | Observed version and scope |
+| --- | --- |
+| Host | Ubuntu 26.04.1 LTS, x86_64; runner image `ubuntu-26.04` / `20261129.15.1`; Linux `7.0.0-1020-azure`, glibc 2.43 |
+| Native shells | Bash 5.3.9 and Zsh 5.9; foreground PTY compact route and ordinary native pipes/redirections |
+| GitHub CLI | 2.79.0 only; official Linux amd64 archive pinned by SHA-256 |
+| Runtime and broker | Node 22.17.1; system Ruby 3.3.8; strace 6.19 used for independent observation |
+| Harness | OpenCode 1.18.17, `opencode/big-pickle`; actual native Bash tool and later model consumption, with native output |
+
+The OS labels inside matrix logs describe remote GitHub jobs, not operating systems
+on which Lean itself was qualified. No macOS or Windows host qualification is claimed.
 
 ## Public corpus and exact recovery hashes
 
@@ -88,7 +105,7 @@ receipt and can describe a qualified terminal progress prefix.
 | Same run, `--log-failed` | 79,377 | 31,072 | 6,193 | 2,132 |
 | [cli/cli successful run 47521766050](https://github.com/cli/cli/actions/runs/47521766050) | 464,232 | 186,994 | 3,367 | 1,200 |
 | [Lean run 47533390872](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47533390872), current capture | 6,143,797 | 2,326,189 | 2,380 | 837 |
-| [jqlang/jq holdout 47538711099](https://github.com/jqlang/jq/actions/runs/47538711099) | 4,352,730 | 1,697,119 | 5,133 | 1,736 |
+| [jqlang/jq holdout 47538711099](https://github.com/jqlang/jq/actions/runs/47538711099), current capture | 4,302,668 | 1,687,237 | 5,324 | 1,790 |
 
 Each row above was reconstructed by the existing RawStore and compared as a
 buffer, not only as a decoded string or a matching digest. Every selected excerpt
@@ -101,30 +118,87 @@ Original and recovered SHA-256 values were equal:
 | cli failed-only | `23010aa45f1f2fedcf35b710e83691cf5b077a37f22a2264016f3dc23568a3d6` |
 | cli successful | `ca23653c3f335a4c44c4ef7ab528771c3d418dbc72f9f8f32a0e8698c15e1063` |
 | Lean current | `79f882f535b1de4534e85b9c94a8d475fd3c82b7da80261c89a99c080093e545` |
-| jq holdout | `26f2e985bbc831f8b222b983d51c6dddde627265c536cff6a3e326879414a1d7` |
+| jq current holdout | `1cf4e4deb7959804b626dd0c3d592f3f3f1c3c7c2b175b9afd74f6b2155452ae` |
 
-The mixed capture has six observed blocks; the jq holdout has 24 and includes
-actual named steps. The three CLI sample hashes reproduce the handoff references.
+The mixed capture has six observed blocks; the current jq holdout has 24 and emits
+`UNKNOWN STEP`. The three CLI sample hashes reproduce the handoff references.
 The public metadata, run attempt, source commit, timings, counts and per-excerpt
 validation totals belong to `public-measurements.json` in each exact-SHA CI artifact.
 
-At candidate `35c99f90c0c16c9df9a6a02e5f99d4699c4f79b5`, the median of three pure-view
+The [earlier named-step holdout receipt](evidence/gh-actions-logs/named-step-holdout.json)
+from candidate `35c99f90c0c16c9df9a6a02e5f99d4699c4f79b5` records the same jq run
+with actual `Build` and `Test` labels: **4,352,730 bytes / 1,697,119 tokens**, a
+**5,133-byte / 1,736-token** view, and original = recovered SHA-256
+`26f2e985bbc831f8b222b983d51c6dddde627265c536cff6a3e326879414a1d7`.
+Its 12 selected source ranges and complete raw round trip passed. The parser,
+preamble and view source files are byte-identical between that candidate and the
+recorded `ec035466` snapshot. This is public pure-profile evidence for named-step
+correspondence, not a claim that the latest installed holdout contained named steps.
+The later bytes and labels differ; the cause was not established, and neither
+capture is silently substituted for the other.
+
+At candidate `ec035466e5047a3d54887b37f78d001b7b186159`, the median of three pure-view
 constructions and the single save/readback measurement were:
 
 | Capture | Native fetch, ms | Pure view median, ms | Save + verified readback, ms |
 | --- | ---: | ---: | ---: |
-| cli mixed | 1,521.35 | 17.04 | 9.59 |
-| cli failed-only | 893.12 | 2.98 | 5.74 |
-| cli successful | 1,652.23 | 21.07 | 12.50 |
-| Lean current | 1,491.08 | 281.23 | 104.69 |
-| jq holdout | 5,526.13 | 189.10 | 63.05 |
+| cli mixed | 1,716.23 | 17.21 | 9.82 |
+| cli failed-only | 1,027.82 | 2.90 | 6.12 |
+| cli successful | 1,796.75 | 17.62 | 15.78 |
+| Lean current | 1,782.33 | 283.02 | 106.48 |
+| jq current holdout | 3,296.64 | 158.88 | 61.05 |
 
 These are observed phases on one runner, not an isolated end-to-end overhead
-estimate. The benchmark's cumulative maximum RSS reached 400,260 KiB and includes
+estimate. The benchmark's cumulative maximum RSS reached 407,776 KiB and includes
 the tokenizer, successive captures and retained allocations; it is not the feature's
 isolated memory cost. Installed terminal timings are recorded separately. The
-7.209 MB controlled installed invocation completed in 940.13 ms with a 12,457-byte
+7.209 MB controlled installed invocation completed in 965.11 ms with a 12,468-byte
 view in that run.
+
+### Installed native terminal measurements
+
+The [native receipt](evidence/gh-actions-logs/ec035466/native-terminal-measurements.json)
+records one original `gh` execution per call, exact argument values and order,
+confirmed master-PTY EOF, owner-only recall entries, and a byte comparison against
+the independently reconstructed stream from that **same invocation**. All eight
+compact calls exited 0 and produced a view below 16 KiB, including the usable receipt.
+
+| Case | Shell | Captured PTY bytes | Complete view bytes | Separate native call, ms | Activated call, ms |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `cli-mixed` | bash | 435,067 | 8,518 | 1,479.70 | 2,001.68 |
+| `lean-large` | zsh | 6,144,015 | 2,660 | 6,129.28 | 7,278.63 |
+| `cli-failed-only` | bash | 79,612 | 6,471 | 1,324.22 | 1,902.01 |
+| `cli-pass` | zsh | 464,450 | 3,646 | 1,602.06 | 2,186.57 |
+| `jq-holdout` | bash | 4,302,988 | 5,604 | 4,564.05 | 5,475.11 |
+| `attempt-ordering` | zsh | 435,067 | 8,518 | 1,534.07 | 2,179.99 |
+| `job-equals` | bash | 79,595 | 6,404 | 1,084.36 | 1,863.35 |
+| `job-separate` | zsh | 79,578 | 6,471 | 1,164.96 | 1,803.99 |
+
+Both elapsed columns include network retrieval and strace observation. They are one
+observation per call, not an isolated estimate of Lean overhead. The captured PTY
+includes progress-control bytes absent from ordinary stdout. Separate invocations
+can produce different animation bytes; their hashes are not required to match.
+
+| Same-invocation capture | Original PTY = recalled SHA-256 |
+| --- | --- |
+| `cli-mixed` | `0919e2427d1dcdf6b40e02f8263043fbfccccc61a2df5819f600adfb236403c9` |
+| `lean-large` | `6c56e6b52fde3d216d5654eba57fa7ff348bff41fc1f353714475bb94623bbbf` |
+| `cli-failed-only` | `511786a4d3e6f2f70ee3a26c578dc34aea1a934e305312e0f0fb826df175528c` |
+| `cli-pass` | `1efcdd898b03f5859bbedce4496ca3abed1f315b90061165ae43a18215738500` |
+| `jq-holdout` | `db1840bcb3f063c7b5f1ecbfad2bffbd578c828095e073475bd02b2ab24a397d` |
+| `attempt-ordering` | `0919e2427d1dcdf6b40e02f8263043fbfccccc61a2df5819f600adfb236403c9` |
+| `job-equals` | `55e2299efbb3c4d77881a4ff8b00800fc35e0bcd756479c0bad0205f8a46cde0` |
+| `job-separate` | `df7725eaa222821dbcc0aab4c40f48991c827c1ad183b44ebf69df2f0f5ac77c` |
+
+Four additional real cases prove Bash/Zsh pipe and file redirection byte equality.
+Four native passthrough cases cover run + job, help, summary and
+JSON, comparing each terminal output to that invocation's actual producer writes.
+No-ID admission remains native; live picker selection was not automated.
+The recorded snapshot inherited `GH_PROMPT_DISABLED=1`, so its run + job case
+does not prove emission of the warning itself. The final proof removes that setting
+only for this explicit-ID case and requires the native warning exactly once,
+before the first log row, in both the baseline and activated invocation. The final
+PR-head CI receipt records that observation separately.
 
 ### The historical 7.2 MB discrepancy
 
@@ -160,7 +234,8 @@ All three preserve `UNKNOWN STEP`. The shared observed command is
 Failed-only logs use different source offsets and explicitly lack sibling logs.
 
 The [fresh-agent readability pilot](benchmark/gh-actions-matrix-readability.md)
-uses the same prompt and one read per independent agent:
+uses the same prompt and one read per independent agent. Here, “first view” means
+the bounded initial text of up to 16 KiB, not a physical terminal viewport:
 
 | First view | Time until answer readiness | Requested evidence available without another evidence call |
 | --- | ---: | --- |
@@ -176,6 +251,9 @@ the full Lean view exposed the required evidence in that observation. It does no
 establish statistical significance, a repeatable latency advantage or human speedup.
 The pure views used in this pilot do not themselves contain a usable receipt ID;
 installed receipt publication and recall are tested separately.
+All five exact pilot input files were byte-compared with the `ec035466` artifact
+and remain identical. The [snapshot manifest](evidence/gh-actions-logs/ec035466/manifest.json)
+records these comparisons and their SHA-256 values; no second judgment is implied.
 
 ## Collection, failures and storage
 
@@ -235,12 +313,12 @@ adapter or shell override. Its literal command was:
 gh run view --job 145738785274 --repo cli/cli --log
 ```
 
-At candidate `1c86f6a9638207621b7c65d82a3c7ccbf11de697`, the independent stdout
+At the recorded candidate `ec035466e5047a3d54887b37f78d001b7b186159`, the independent stdout
 baseline, native tool output and exported completed tool state had the same
-**20,886 bytes**, SHA-256
-`64df58cca3d934e2de0c3ce2f06a0700e248693fd3b40134076f08980b91fc8e`.
+**19,565 bytes**, SHA-256
+`64afdce89d70c4f90bb7052ba0d33c5ad2ed9cfa95405ea5abe8c2c9d3f7aaff`.
 Native `execve` observation established one execution and unchanged argv. A
-distinct subsequent model response reproduced `dispatch`, `Set up job` and runner
+distinct subsequent model response reproduced `dispatch`, `UNKNOWN STEP` and runner
 version `2.338.2`, with actual recorded token usage. Matched ordinary pipe and
 redirection controls were byte-equal. The receipt binds tool/session/message IDs
 and package CLI hash to the candidate SHA; no provider network payload was recorded.
@@ -259,6 +337,8 @@ passed 25 checks; requesting the new compact outcome failed with the unchanged
 43,428-byte controlled output. This replay was performed **after implementation**
 and is explicitly retrospective. It is not a contemporaneous pre-implementation
 test record or a native `gh` compatibility proof. Its host lacked system Ruby.
+The brief's requested ordering of the integrated red/green baseline before
+implementation was not met; this later replay does not retroactively meet it.
 
 The branch workflow [gh-actions-logs.yml](../.github/workflows/gh-actions-logs.yml)
 checks out `github.sha` explicitly, verifies the checkout, packs the compiled

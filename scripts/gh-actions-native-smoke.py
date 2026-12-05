@@ -218,15 +218,31 @@ def prove(node, lean, capture, evidence, directory):
         ]
         for name, args in unsupported:
             command = "gh " + shlex.join(args)
-            original, _, native_status, _, native_source = observed("/bin/bash", command, args, baseline, native, directory)
-            output, _, status, _, source = observed("/bin/bash", command, args, active, native, directory)
+            native_env, active_env = dict(baseline), dict(active)
+            if name == "run-and-job-warning":
+                # gh emits this warning only when prompts are enabled. Both IDs
+                # remain explicit, so enabling that condition cannot open a picker.
+                native_env.pop("GH_PROMPT_DISABLED", None)
+                active_env.pop("GH_PROMPT_DISABLED", None)
+            original, _, native_status, _, native_source = observed("/bin/bash", command, args, native_env, native, directory)
+            output, _, status, _, source = observed("/bin/bash", command, args, active_env, native, directory)
             assert status == native_status and source["nativeArgv"] == native_source["nativeArgv"]
             assert source["brokerStream"] is None and output == source["terminalSource"], (name, "native terminal output changed")
+            warning_proof = {}
+            if name == "run-and-job-warning":
+                warning = b"both run and job IDs specified; ignoring run ID"
+                assert native_status == status == 0
+                assert original.count(warning) == output.count(warning) == 1, "native run/job warning was not observed once"
+                assert 0 <= original.index(warning) < original.find(b"\t"), "native warning did not precede log rows"
+                assert 0 <= output.index(warning) < output.find(b"\t"), "active warning did not precede log rows"
+                warning_proof = {"warningText": warning.decode(), "nativeWarningOccurrences": 1,
+                                 "activeWarningOccurrences": 1, "warningPrecedesLogRows": True,
+                                 "promptsEnabledWithExplicitIds": True}
             report["cases"].append({"name": name, "argv": args, "byteExact": True, "status": status,
                                     "mergedPTY_SHA256": SHA(output), "producerSHA256": SHA(source["terminalSource"]),
                                     "baselineMergedSHA256": SHA(original), "separateInvocationsEqual": output == original,
                                     "restartedTerminalWrites": source["restartedTerminalWrites"],
-                                    "nativeExecutions": 1, "activeExecutions": 1})
+                                    "nativeExecutions": 1, "activeExecutions": 1, **warning_proof})
             publish()
         report["interactivePicker"] = {"coverage": "strict no-ID passthrough is covered by controlled process and admission tests; live selection not automated"}
         publish()
