@@ -59,7 +59,10 @@ case $- in
           lean_declaration=${dollar}{lean_declaration%% *}
           case $lean_declaration in *r*) return 1 ;; esac
         }
-        if _hugr_lean_docker_bash_compatible; then
+        # Older Bash DEBUG handlers overwrite PIPESTATUS even on a declined call.
+        # Qualify that behavior in a subshell before changing any parent hooks.
+        if (builtin trap ':' DEBUG; builtin false | builtin true; [[ "${dollar}{PIPESTATUS[*]}" == '1 0' ]]) &&
+           _hugr_lean_docker_bash_compatible; then
           function _hugr_lean_docker_bash_prompt() {
             local lean_previous=$?
             _hugr_lean_docker_clear

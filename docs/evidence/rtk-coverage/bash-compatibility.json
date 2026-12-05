@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Explain and validate the Bash DEBUG capability gate using an isolated native-shell reproduction, without changing the status-preservation oracle.",
+  "source": {
+    "url": "https://ftp.gnu.org/gnu/bash/bash-3.2.tar.gz",
+    "sha256": "26c99025b59e30779300b68adb764f824974d267a4d7cc1b347d14a2393f9fb4",
+    "version": "GNU bash, version 3.2.0(2)-release (x86_64-unknown-linux-gnu)",
+    "sourcePatches": [],
+    "configureEnvironment": {
+      "CFLAGS": "-O0 -std=gnu89",
+      "ac_cv_func_working_mktime": "yes"
+    },
+    "configureArguments": [
+      "--prefix=<private-task-directory>/installed",
+      "--without-bash-malloc",
+      "--disable-nls"
+    ],
+    "makeCommand": "make -j4 CC='gcc -std=gnu89' CC_FOR_BUILD='gcc -std=gnu89'",
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "buildNote": "After make distclean removed bundled parser files, y.tab.c and y.tab.h were restored verbatim from the same archive; their timestamps were refreshed to avoid requiring yacc. No system installation or source edits.",
+    "comparisonShell": "GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)",
+    "scope": "GNU Bash on Linux only. This does not assert an Apple Bash patchlevel result."
+  },
+  "fixture": {
+    "startupSourceCommit": "334bae4c670886ce9223aa00aadfa27ce4964b3b",
+    "startupSource": "src/cli/docker-context.ts:dockerContextStartup",
+    "driverSource": "tests/docker-terminal-helper.ts:runDockerTerminal",
+    "transport": "Real interactive login PTY, one typed command per observed prompt, not shell -c.",
+    "setup": [
+      "Separate temporary HOME and PATH for each run",
+      "Fake docker executable only observes the shell context environment",
+      "PROMPT_COMMAND and PS0 unset",
+      "emacs and vi editing disabled",
+      "history explicitly enabled in every mode",
+      "Same status-bearing PS1 in native and active modes"
+    ],
+    "historyNote": "The first exploratory GNU 3.2 run disabled history when line editing was disabled, so it never installed the hook. Those vacuous results are excluded from this receipt.",
+    "commands": [
+      "docker ps",
+      "false",
+      "printf \"status=%s\\n\" \"$?\"",
+      "false | true",
+      "printf \"pipe=%s\\n\" \"${PIPESTATUS[*]-}\"",
+      "docker(){ printf \"function-pipe=%s\\n\" \"${PIPESTATUS[*]-}\"; }",
+      "false | true",
+      "docker ps"
+    ],
+    "additionalGuardObservationCommands": [
+      "printf \"HOOK=%s\\n\" \"${_hugr_lean_docker_hook-none}\"",
+      "trap -p DEBUG"
+    ],
+    "modes": {
+      "native": "No Docker startup block.",
+      "active": "Unmodified Docker startup block at the recorded commit.",
+      "case-guard": "Only the DEBUG trap was wrapped in a case matching the three literal Docker commands.",
+      "capability-guard": "Before installing DEBUG, PS1 or PROMPT_COMMAND changes, require (builtin trap ':' DEBUG; builtin false | builtin true; [[ ${PIPESTATUS[*]} == '1 0' ]]) && _hugr_lean_docker_bash_compatible."
+    }
+  },
+  "observations": [
+    {
+      "shell": "GNU Bash 3.2.0(2)",
+      "mode": "native",
+      "literalContext": "CTX=unset",
+      "falseStatus": 1,
+      "nextCommandStatus": "status=1\r\n",
+      "pipelineStatus": "pipe=1 0\r\n",
+      "declinedDockerFunctionPipelineStatus": "function-pipe=1 0\r\n",
+      "capabilityExit": 1
+    },
+    {
+      "shell": "GNU Bash 3.2.0(2)",
+      "mode": "active",
+      "literalContext": "CTX=v1:34:docker ps",
+      "falseStatus": 1,
+      "nextCommandStatus": "status=1\r\n",
+      "pipelineStatus": "pipe=0\r\n",
+      "declinedDockerFunctionPipelineStatus": "function-pipe=0\r\n",
+      "capabilityExit": 1
+    },
+    {
+      "shell": "GNU Bash 3.2.0(2)",
+      "mode": "case-guard",
+      "literalContext": "CTX=v1:60:docker ps",
+      "falseStatus": 1,
+      "nextCommandStatus": "status=1\r\n",
+      "pipelineStatus": "pipe=1 0\r\n",
+      "declinedDockerFunctionPipelineStatus": "function-pipe=0\r\n",
+      "capabilityExit": 1
+    },
+    {
+      "shell": "GNU Bash 5.2.37(1)",
+      "mode": "native",
+      "literalContext": "CTX=unset",
+      "falseStatus": 1,
+      "nextCommandStatus": "status=1\r\n",
+      "pipelineStatus": "pipe=1 0\r\n",
+      "declinedDockerFunctionPipelineStatus": "function-pipe=1 0\r\n",
+      "capabilityExit": 0
+    },
+    {
+      "shell": "GNU Bash 5.2.37(1)",
+      "mode": "active",
+      "literalContext": "CTX=v1:100:docker ps",
+      "falseStatus": 1,
+      "nextCommandStatus": "status=1\r\n",
+      "pipelineStatus": "pipe=1 0\r\n",
+      "declinedDockerFunctionPipelineStatus": "function-pipe=1 0\r\n",
+      "capabilityExit": 0
+    },
+    {
+      "shell": "GNU Bash 5.2.37(1)",
+      "mode": "case-guard",
+      "literalContext": "CTX=v1:124:docker ps",
+      "falseStatus": 1,
+      "nextCommandStatus": "status=1\r\n",
+      "pipelineStatus": "pipe=1 0\r\n",
+      "declinedDockerFunctionPipelineStatus": "function-pipe=1 0\r\n",
+      "capabilityExit": 0
+    },
+    {
+      "shell": "GNU Bash 3.2.0(2)",
+      "mode": "capability-guard",
+      "literalContext": "CTX=unset",
+      "falseStatus": 1,
+      "nextCommandStatus": "status=1\r\n",
+      "pipelineStatus": "pipe=1 0\r\n",
+      "declinedDockerFunctionPipelineStatus": "function-pipe=1 0\r\n",
+      "capabilityExit": 1,
+      "installedHook": "HOOK=none\r\n",
+      "parentDebugTrap": ""
+    },
+    {
+      "shell": "GNU Bash 5.2.37(1)",
+      "mode": "capability-guard",
+      "literalContext": "CTX=v1:68:docker ps",
+      "falseStatus": 1,
+      "nextCommandStatus": "status=1\r\n",
+      "pipelineStatus": "pipe=1 0\r\n",
+      "declinedDockerFunctionPipelineStatus": "function-pipe=1 0\r\n",
+      "capabilityExit": 0,
+      "installedHook": "HOOK=bash\r\n",
+      "parentDebugTrap": "trap -- '_hugr_lean_docker_bash_debug \"$BASH_COMMAND\"' DEBUG\r\n"
+    }
+  ],
+  "interpretation": [
+    "GNU 3.2 native PIPESTATUS is 1 0. The unguarded hook changes it to 0; scalar exit status remains 1.",
+    "Limiting DEBUG to literal Docker input preserves the ordinary printf case, but still changes the prior pipeline status observed by a user-defined docker function, even though that function is declined.",
+    "The capability gate rejects GNU 3.2 before installing prompt or DEBUG hooks. The parent has no Docker hook identifier or DEBUG trap, and observed status/pipeline/function output matches the native control.",
+    "The same gate accepts GNU 5.2; literal context remains enabled, and observed status/pipeline/function output matches the native control.",
+    "The fixture starts without a custom PROMPT_COMMAND callback. This receipt makes no additional claim about custom callback preservation or Docker output filtering."
+  ],
+  "rawExperimentDigests": {
+    "comparison-history-enabled.json": "f05f615eb4a48c378e2ec059104c67b924c6842b0cc04603148da2ca2b34e068",
+    "comparison-capability-guard.json": "7c9e6df7f61263b822a6c2e9359bbe4eec5f3a617afd3870a761f50ab6bdfbf4"
+  }
+}

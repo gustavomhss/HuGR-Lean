@@ -59,6 +59,17 @@ finally:
 
 
 export type DockerTerminalResult = { output: string; status: number };
+/** Measure the shell's native DEBUG behavior independently from generated startup. */
+export function dockerBashContextSupported(shell: string): boolean {
+  const result = spawnSync(shell, ["--noprofile", "--norc", "-c",
+    "builtin trap ':' DEBUG\nbuiltin false | builtin true\nbuiltin printf '%s\\n' \"${PIPESTATUS[*]}\""],
+  { env: { PATH: "/usr/bin:/bin" }, encoding: "utf8", timeout: 5000 });
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  return result.stdout === "1 0\n";
+}
+
 export function runDockerTerminal(shell: string, work: string, env: NodeJS.ProcessEnv, commands: string[]): DockerTerminalResult[] {
   const result = spawnSync("python3", ["-c", interactiveDockerTerminal, shell, work, JSON.stringify(commands)],
     { env, cwd: work, encoding: "utf8", timeout: 35_000 });

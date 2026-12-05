@@ -19,8 +19,11 @@ export function admittedShellCommand(args: readonly string[]): string | undefine
     : args.length === 3 && args[0] === "-l" && args[1] === "-c" ? args[2] : undefined;
   if (command === undefined) return;
   const argv = tokenizeCommand(command);
-  const profile = argv && getProfiles().find((candidate) => candidate.match(argv));
+  if (!argv) return;
+  const profile = getProfiles().find((candidate) => candidate.match(argv));
   if (!profile) return;
+  // Reject nonliteral spellings before replacing the original descriptors.
+  if (profile.id === "docker-ps" && command !== argv.join(" ")) return;
   try {
     const stdout = fstatSync(1, { bigint: true }), stderr = fstatSync(2, { bigint: true });
     // A caller can redirect the shell itself without putting redirection in the

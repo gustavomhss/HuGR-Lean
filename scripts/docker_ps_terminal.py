@@ -149,6 +149,7 @@ def record(output, key, command, visible, source, reduced, activations=1):
                 "input": "original producer stdout/stderr write syscall bytes",
                 "output": "visible UTF-8 text; terminal CRLF transport normalized to LF",
                 "excluded": ["readline command echo", "prompt"],
+                "shellFraming": "owned .profile clears PS0 and unsets PROMPT_COMMAND before Lean startup",
                 "rawTranscript": source["terminalTranscript"],
             },
             "sourceBoundary": "strace of this exact native Docker exec and its Go threads"}
@@ -163,10 +164,13 @@ def verify(lean, output, env, commands, oracle, run, interrupted_native):
         home.mkdir()
         isolated = dict(env, HOME=str(home), XDG_CONFIG_HOME=str(config), SHELL="/bin/bash",
                         TERM="xterm-256color", LC_ALL="C", TZ="UTC")
-        for key in ("BASH_ENV", "ENV", "NODE_OPTIONS", "HUGR_LEAN_LAUNCH_SHELL", "PS1", "PROMPT_COMMAND"):
+        for key in ("BASH_ENV", "ENV", "NODE_OPTIONS", "HUGR_LEAN_LAUNCH_SHELL", "PS0", "PS1", "PROMPT_COMMAND"):
             isolated.pop(key, None)
         (home / ".profile").write_text(
             "export PATH=" + shlex.quote(isolated["PATH"]) + "\n"
+            # Own the shell's framing before Lean appends its startup block.
+            # No producer bytes or terminal escape sequences are stripped.
+            "unset PROMPT_COMMAND\nPS0=''\n"
             "PS1=$'\\036LEAN_DOCKER_PROMPT:${?}\\037 '\nPS2='continuation> '\n"
             "bind 'set enable-bracketed-paste off'\n")
         assert run([str(lean), "status"], isolated).stdout == b"off\n"

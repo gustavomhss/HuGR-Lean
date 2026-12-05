@@ -86,6 +86,11 @@ expansion, a fresh history entry and compatible prompt hooks; an existing DEBUG
 trap, suppressed history entry or unsupported hook makes Docker use native
 execution. Zsh requires compatible preexec/precmd hooks. Compounds, aliases,
 functions, missing context and redirected descriptors retain native behavior.
+Before installing a Bash prompt or DEBUG hook, Lean checks in a subshell that
+DEBUG traps preserve `PIPESTATUS`. Bash 3.2 fails this check and keeps native
+foreground execution with its prompt and trap unchanged. Qualified Bash 5 and
+Zsh sessions can compact the three commands. Noninteractive shell capture is
+unaffected by this terminal check.
 The context is tied to the parent shell and removed before Docker starts.
 See the [Docker implementation and evidence](../../docs/RTK-COVERAGE-IMPLEMENTATION.md)
 and [installed native smoke](../../scripts/docker-ps-native-smoke.py).

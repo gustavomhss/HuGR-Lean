@@ -42,6 +42,13 @@ without reliable Bash/Zsh context, capture declines. The context is consumed
 before the real program starts. The original argv is never rewritten and the
 command is never rerun to obtain another format.
 
+Bash must also preserve `PIPESTATUS` across DEBUG traps. A subshell capability
+probe checks this before installing the Docker prompt or trap. GNU Bash 3.2
+fails that check and retains native foreground behavior; qualified Bash 5 and
+Zsh retain compaction. The [compatibility receipt](evidence/rtk-coverage/bash-compatibility.json)
+records the native control, the observed regression and the guarded result.
+The noninteractive shell path remains available independently of this check.
+
 ## Native source witness
 
 The committed [corpus](../fixtures/profiles/docker-ps/cases.json) contains nine

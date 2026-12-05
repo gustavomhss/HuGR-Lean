@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 import { after, before, test, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { runDockerTerminal } from "./docker-terminal-helper.js";
+import { dockerBashContextSupported, runDockerTerminal } from "./docker-terminal-helper.js";
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -206,10 +206,10 @@ test("the ordinary foreground terminal uses the same registry and preserves unsu
   skip: !supported,
 }, async t => {
   const box = await sandbox(t);
-  const broker = existsSync("/usr/bin/ruby");
+  const broker = existsSync("/usr/bin/ruby"), qualified = dockerBashContextSupported("/bin/bash");
   if (!broker) t.diagnostic("Ruby broker unavailable: foreground capture declines; hook admission and native boundaries still run");
   await writeFile(join(box.home, ".profile"), await readFile(join(box.home, ".profile"), "utf8") +
-    "set +o emacs\nset +o vi\nstty -echo\nPS1=$'\\036LEAN_PROMPT ''$?'$'\\037'\n");
+    "unset PROMPT_COMMAND\nPS0=\nset +o emacs\nset +o vi\nset -o history\nstty -echo\nPS1=$'\\036LEAN_PROMPT ''$?'$'\\037'\n");
   const terminal = (command: string, mode?: string) => {
     const report = runDockerTerminal("/bin/bash", box.work, { ...box.env, LEAN_DOCKER_MODE: mode }, [command])[0]!;
     return { stdout: report.output.replaceAll("\r\n", "\n"), stderr: "", status: report.status, signal: null };
@@ -221,7 +221,7 @@ test("the ordinary foreground terminal uses the same registry and preserves unsu
     const { result, call } = await box.once(flag ? ["ps", flag.trim()] : ["ps"], () => terminal("docker ps" + flag));
     assert.equal(result.status, 0);
     assert.equal(result.stderr, "");
-    assert.equal(result.stdout, broker ? compact(!!flag) : table(!!flag));
+    assert.equal(result.stdout, broker && qualified ? compact(!!flag) : table(!!flag));
     assert.deepEqual(call.tty, [true, true, true]);
   }
   for (const mode of ["unknown", "truncated", "failure", "silent-failure"]) {
