@@ -39,17 +39,25 @@ export function verifyGhActionsRenderedEvidence(original, viewText) {
   if (original.endsWith('\n')) source.pop();
   const view = viewText.split('\n');
   let renderedRows = 0, renderedExcerpts = 0;
+  let excerptSection = true;
+  const excerptHeading = /^(?:Emitted failure|Emitted package result|Observed command(?: or first source row| anchor)|Last source row|Exact common command anchor|Same command anchor; observed package result|Reported step comparison: .+) — #[1-9]\d* /u;
   for (let index = 0; index < view.length; index++) {
-    if (!view[index].startsWith('  L')) continue;
-    const heading = view[index - 1] ?? '';
+    const heading = view[index];
+    if (heading === 'Observed blocks (labels may repeat; each occurrence stays separate)' ||
+        heading === 'Shared payloads (exact text; source occurrences below)') excerptSection = false;
+    // Shared payloads contain arbitrary native text, which can resemble a heading.
+    if (!excerptSection) continue;
+    assert.ok(!heading.startsWith('  L'), 'rendered source row lacks an excerpt heading');
+    if (!excerptHeading.test(heading)) continue;
+    if (/^Emitted failure — .+ \| L[1-9]\d* \(body in original\)$/u.test(heading)) continue;
     const location = / \| L([1-9]\d*)(?:–L([1-9]\d*))?$/u.exec(heading);
-    assert.ok(location, 'rendered source row lacks an exact excerpt range');
+    assert.ok(location, 'rendered excerpt heading lacks an exact source range');
     const start = Number(location[1]), end = Number(location[2] ?? location[1]);
     assert.ok(Number.isSafeInteger(end) && end >= start && end <= source.length, 'invalid rendered excerpt range');
     const first = sourceRow(source, start);
-    assert.match(heading, /^.+ — #[1-9]\d* /u, 'rendered source row lacks job attribution');
     assert.ok(heading.endsWith(` ${displayed(first.job)} | ${displayed(first.step)} | L${start}` +
       (end === start ? '' : `–L${end}`)), 'rendered job/step differs from capture');
+    index++;
     for (let number = start; number <= end; number++, index++) {
       const row = sourceRow(source, number);
       assert.ok(row.job === first.job, 'rendered excerpt crosses native job labels');
