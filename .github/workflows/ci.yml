@@ -314,6 +314,11 @@ jobs:
           sha256sum "$HARNESS_DIR/opencode.tar.gz" "$HARNESS_DIR/opencode" > "$PROOF_DIR/opencode-sha256.txt"
           curl --fail --location --retry 2 --max-time 30 https://opencode.ai/inference/v1/models -o "$PROOF_DIR/provider-catalog.json"
       - run: npm ci
+      - name: Verify configured shell boundaries and retain execution trace
+        run: |
+          strace -qq -f -ttt -s 2048 -e trace=execve,execveat,newfstatat,statx \
+            -o "$PROOF_DIR/global-shell-exec.trace" \
+            node --import tsx --test tests/global-shell.test.ts 2>&1 | tee "$PROOF_DIR/global-shell-tests.log"
       - run: npm run build
       - name: Pack and install this exact candidate
         run: |
