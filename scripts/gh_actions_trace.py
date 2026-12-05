@@ -1,0 +1,130 @@
+"""Independent same-invocation oracle from unmodified native processes' syscalls.
+
+Raw strace files must remain in a private temporary directory. A compact gh route
+is checked against Ruby's reads from its PTY master, including stderr and pager
+bytes. Passthrough is checked against the native gh process family's terminal
+writes. Unknown, truncated, incomplete, or ambiguous trace shapes fail the proof.
+"""
+from pathlib import Path
+import re
+
+from docker_ps_trace import HEX, decode, events, executable, output_write
+
+
+def _fd(body, operation):
+    found = re.match(operation + r"\((\d+)<([^>]+)>,", body)
+    return (int(found[1]), found[2]) if found else None
+
+
+def inspect_trace(prefix, native, terminal_device):
+    observed = events(prefix)
+    launches = [(event, executable(event)) for event in observed if event["body"].startswith("execve(")]
+    launches = [(event, launch) for event, launch in launches if launch is not None]
+    native_launches = [(event, launch) for event, launch in launches if Path(launch[0].decode()).resolve() == native.resolve()]
+    assert len(native_launches) == 1, ("native gh execution count", len(native_launches))
+    begin, launch = native_launches[0]
+    brokers = [(event, entry) for event, entry in launches
+               if entry[0] == b"/usr/bin/ruby" and any(b"class LeanTerminalDocument" in arg and b"PTY.open" in arg for arg in entry[1])]
+    assert len(brokers) <= 1, ("ambiguous document brokers", len(brokers))
+    result = {"nativePid": begin["pid"], "nativeArgv": [arg.decode("utf-8") for arg in launch[1]],
+              "nativeExecutions": 1, "brokerStream": None, "terminalSource": None}
+    if brokers:
+        broker, _ = brokers[0]
+        chunks, master_fds, complete = [], set(), False
+        for event in observed:
+            if event["pid"] != broker["pid"] or event["time"] < broker["time"]:
+                continue
+            body = event["body"]
+            fd = _fd(body, "read")
+            if not fd or not fd[1].endswith("/ptmx"):
+                continue
+            master_fds.add(fd)
+            assert len(master_fds) == 1, "multiple PTY masters in document broker"
+            match = re.fullmatch(r'read\(\d+<[^>]+>, "(' + HEX + r')", (\d+)\)\s+= (\d+)', body)
+            if match:
+                payload, requested, received = decode(match[1]), int(match[2]), int(match[3])
+                assert len(payload) == received <= requested, "truncated broker master read"
+                assert not complete or received == 0, "PTY bytes arrived after EOF"
+                chunks.append(payload)
+                if received == 0:
+                    complete = True
+                continue
+            if re.fullmatch(r"read\(\d+<[^>]+>, .*, \d+\)\s+= -1 EIO \(.*\)", body):
+                complete = True
+                continue
+            if re.fullmatch(r"read\(\d+<[^>]+>, .*, \d+\)\s+= -1 (?:EAGAIN|EINTR|ERESTARTSYS) \(.*\)", body):
+                continue
+            raise AssertionError("unrecognized broker PTY read framing")
+        assert chunks and complete, ("incomplete broker PTY oracle", len(chunks), complete)
+        result.update({"brokerStream": b"".join(chunks), "brokerPid": broker["pid"],
+                       "brokerMaster": next(iter(master_fds))[1], "brokerReadCalls": len(chunks), "brokerEOF": complete})
+        return result
+
+    # Unsupported commands retain their native path. Attribute every terminal write
+    # to gh or its actual descendants (Go threads and its pager), with exact exec/clone evidence.
+    family, writes, terminal_fds = {begin["pid"]}, [], set()
+    for event in observed:
+        if event["pid"] not in family or event["time"] < begin["time"]:
+            continue
+        body = event["body"]
+        if body.startswith(("clone(", "clone3(")):
+            child = re.search(r"\)\s+= (\d+)$", body)
+            if child:
+                family.add(int(child[1]))
+        fd = _fd(body, r"writev?")
+        if not fd or not re.fullmatch(r"/dev/pts/\d+", fd[1]):
+            continue
+        if terminal_device is not None and fd[1] != terminal_device:
+            continue
+        terminal_fds.add(fd[1])
+        assert len(terminal_fds) == 1, "multiple terminal sinks for native gh"
+        plain = re.sub(r"^(writev?\(\d+)<[^>]+>", r"\1", body)
+        try:
+            write = output_write(plain)
+        except AssertionError as error:
+            raise AssertionError("unrecognized or truncated native terminal write") from error
+        assert write is not None
+        if write[1]:
+            writes.append(write[1])
+    result.update({"terminalSource": b"".join(writes), "terminalWriteCalls": len(writes),
+                   "nativeFamily": sorted(family), "terminalDevice": next(iter(terminal_fds), None)})
+    return result
+
+
+def self_test():
+    import tempfile
+    def quoted(value):
+        return '"' + "".join("\\x%02x" % byte for byte in value) + '"'
+    gh = Path("/controlled/gh")
+    native_exec = f'execve({quoted(str(gh).encode())}, [{quoted(b"gh")}, {quoted(b"run")}], 0x0 /* 3 vars */) = 0'
+    ruby_exec = f'execve({quoted(b"/usr/bin/ruby")}, [{quoted(b"ruby")}, {quoted(b"class LeanTerminalDocument; PTY.open")}], 0x0 /* 3 vars */) = 0'
+    prefix_bytes, body_bytes = b"\x1b[?25l\r", "job\tUNKNOWN STEP\tcafé\n".encode()
+    with tempfile.TemporaryDirectory(prefix="lean-gh-trace-oracle-") as temporary:
+        prefix = Path(temporary) / "trace"
+        native_file, ruby_file = Path(str(prefix) + ".201"), Path(str(prefix) + ".200")
+        native_file.write_text("1.000002 " + native_exec + "\n")
+        ruby_file.write_text("1.000001 " + ruby_exec + "\n" +
+                            f'1.000003 read(6</dev/pts/ptmx>, {quoted(prefix_bytes)}, 16384) = {len(prefix_bytes)}\n' +
+                            f'1.000004 read(6</dev/pts/ptmx>, {quoted(body_bytes)}, 16384) = {len(body_bytes)}\n' +
+                            '1.000005 read(6</dev/pts/ptmx>, 0x1234, 16384) = -1 EIO (Input/output error)\n')
+        proof = inspect_trace(prefix, gh, "/dev/pts/3")
+        assert proof["brokerStream"] == prefix_bytes + body_bytes and proof["brokerReadCalls"] == 2
+        correct = ruby_file.read_text()
+        ruby_file.write_text(correct.replace("= 7\n", "= 8\n"))
+        try:
+            inspect_trace(prefix, gh, "/dev/pts/3")
+            raise AssertionError("truncated master read was accepted")
+        except AssertionError as error:
+            assert str(error) == "truncated broker master read"
+        ruby_file.unlink()
+        native_file.write_text("1.000002 " + native_exec + "\n" +
+                              '1.000003 clone(child_stack=NULL, flags=CLONE_THREAD) = 202\n' +
+                              f'1.000004 write(2</dev/pts/3>, {quoted(prefix_bytes)}, {len(prefix_bytes)}) = {len(prefix_bytes)}\n')
+        Path(str(prefix) + ".202").write_text(f'1.000005 write(1</dev/pts/3>, {quoted(body_bytes)}, {len(body_bytes)}) = {len(body_bytes)}\n')
+        proof = inspect_trace(prefix, gh, "/dev/pts/3")
+        assert proof["terminalSource"] == prefix_bytes + body_bytes and proof["nativeFamily"] == [201, 202]
+    print("same-invocation PTY oracle: exact bytes, truncated read rejection, native thread attribution PASS")
+
+
+if __name__ == "__main__":
+    self_test()

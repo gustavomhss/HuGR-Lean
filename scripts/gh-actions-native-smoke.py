@@ -18,6 +18,7 @@ import tempfile
 import time
 
 from gh_actions_terminal import Terminal
+from gh_actions_trace import inspect_trace
 
 SHA = lambda data: hashlib.sha256(data).hexdigest()
 RUN, JOB, REPO = "47482515888", "145556516920", "cli/cli"
@@ -27,44 +28,45 @@ def run(argv, env, **options):
     return subprocess.run(argv, env=env, capture_output=True, timeout=240, **options)
 
 
-def calls(trace, native):
-    result = []
-    unfinished = {}
-    pattern = re.compile(r'execve\(("(?:\\.|[^"\\])*"), (\[.*?\]), .*?\)\s+= 0')
-    for line in trace.read_text().splitlines():
-        tagged = re.match(r"\s*(\d+)\s+(.*)", line)
-        if tagged:
-            pid, line = tagged.groups()
-            if line.endswith("<unfinished ...>"):
-                unfinished[pid] = line[:-len("<unfinished ...>")]
-                continue
-            if line.startswith("<... execve resumed>"):
-                line = unfinished.pop(pid, "") + line[len("<... execve resumed>"):]
-        found = pattern.search(line)
-        if not found:
-            continue
-        path, argv = json.loads(found[1]), json.loads(found[2])
-        if Path(path).resolve() == native.resolve():
-            result.append(argv)
-    return result
-
-
 def observed(shell, command, args, env, native, directory, terminal=True):
     trace = directory / ("exec-" + str(time.monotonic_ns()) + ".txt")
-    argv = [shutil.which("strace"), "-qq", "-f", "-s", "65536", "-e", "trace=execve", "-o", str(trace), shell, "-c", command]
+    argv = [shutil.which("strace"), "-qq", "-ff", "-ttt", "-y", "-xx", "-s", "1048576", "-e",
+            "trace=execve,read,write,writev,clone,clone3,exit_group", "-o", str(trace), shell, "-c", command]
     started = time.monotonic()
+    terminal_device = None
     if terminal:
         with Terminal(argv[0], argv[1:], env) as session:
+            try:
+                terminal_device = os.readlink(f"/proc/{session.job}/fd/0")
+            except FileNotFoundError:
+                pass
             output, status = session.finish(timeout=240)
         stderr = b""
     else:
         process = run(argv, env)
         output, stderr, status = process.stdout, process.stderr, process.returncode
     elapsed = (time.monotonic() - started) * 1000
-    actual = calls(trace, native)
-    assert len(actual) == 1 and actual[0][1:] == args, ("native gh argv/count changed", actual, args)
-    trace.unlink()
-    return output, stderr, status, elapsed
+    try:
+        source = inspect_trace(trace, native, terminal_device)
+        assert source["nativeArgv"][1:] == args, ("native gh argv changed", source["nativeArgv"], args)
+        if terminal and source["brokerStream"] is None:
+            assert output == source["terminalSource"], ("native terminal differs from its own producer writes",
+                                                       len(output), len(source["terminalSource"]))
+    except Exception as error:
+        # Trace buffers can include private configuration reads; decoder errors must
+        # never copy an unknown raw syscall line into the uploaded diagnostic.
+        label = error.args[0] if isinstance(error, AssertionError) and error.args and isinstance(error.args[0], str) and len(error.args[0]) < 150 else "syscall framing or attribution could not be verified"
+        if os.environ.get("EVIDENCE_DIR"):
+            evidence = Path(os.environ["EVIDENCE_DIR"])
+            evidence.mkdir(parents=True, exist_ok=True)
+            (evidence / "native-trace-failure.json").write_text(json.dumps({"status": status, "argv": args,
+                "outputBytes": len(output), "outputSHA256": SHA(output), "first256Hex": output[:256].hex(),
+                "last256Hex": output[-256:].hex(), "error": label}, indent=2) + "\n")
+        raise AssertionError(label) from None
+    finally:
+        for file in trace.parent.glob(trace.name + ".[0-9]*"):
+            file.unlink()
+    return output, stderr, status, elapsed, source
 
 
 def recover(node, lean, env, view, native_bytes):
@@ -110,7 +112,8 @@ def prove(node, lean, capture, evidence, directory):
               "node": run([node, "--version"], baseline).stdout.decode().strip(),
               "bash": run(["/bin/bash", "--version"], baseline).stdout.decode().splitlines()[0],
               "zsh": run([shutil.which("zsh"), "--version"], baseline).stdout.decode().strip(),
-              "platform": "Linux", "activationCount": 1, "nativeBoundary": "independent native gh execve trace + raw merged PTY",
+              "platform": "Linux", "activationCount": 1,
+              "nativeBoundary": "same-invocation Ruby PTY-master read syscalls; native gh family writes for passthrough",
               "rawUploaded": False, "cases": []}
 
     def publish():
@@ -130,7 +133,7 @@ def prove(node, lean, capture, evidence, directory):
         for index, (name, args, capture_file) in enumerate(cases):
             shell = "/bin/bash" if index % 2 == 0 else shutil.which("zsh")
             command = "gh " + shlex.join(args)
-            original, _, native_status, native_ms = observed(shell, command, args, baseline, native, directory)
+            original, _, native_status, native_ms, native_source = observed(shell, command, args, baseline, native, directory)
             assert native_status == 0, (name, "native gh failed", native_status)
             pending = {"name": name, "stage": "independent-native-PTY-captured", "argv": args,
                        "nativeMergedBytes": len(original), "nativeMergedSHA256": SHA(original),
@@ -146,17 +149,32 @@ def prove(node, lean, capture, evidence, directory):
                                 "prefixFirst256Hex": prefix[:256].hex() if suffix else None})
             report["cases"].append(pending)
             publish()
-            view, _, status, elapsed = observed(shell, command, args, active, native, directory)
+            view, _, status, elapsed, source = observed(shell, command, args, active, native, directory)
             pending.update({"stage": "active-PTY-captured", "activeStatus": status, "activeBytes": len(view),
                             "activeFirst256Hex": view[:256].hex(), "activeFirst256": view[:256].decode("utf-8", "backslashreplace")})
             publish()
             assert status == native_status
-            assert 0 < len(view) < len(original) and len(view) <= 16 * 1024, (name, len(view), len(original))
-            proof = recover(node, lean, active, view, original)
+            assert source["nativeArgv"] == native_source["nativeArgv"], "native argv differs across activation"
+            actual_original = source["brokerStream"]
+            assert actual_original is not None, "supported invocation did not use the document PTY collector"
+            pending.update({"sameInvocationBytes": len(actual_original), "sameInvocationSHA256": SHA(actual_original),
+                            "sameInvocationFirst256Hex": actual_original[:256].hex(),
+                            "actualNativeArgv": source["nativeArgv"], "nativePid": source["nativePid"],
+                            "brokerPid": source["brokerPid"], "brokerMaster": source["brokerMaster"],
+                            "brokerReadCalls": source["brokerReadCalls"], "brokerEOF": source["brokerEOF"]})
+            if capture_file:
+                suffix = actual_original.endswith(stdout_capture)
+                prefix = actual_original[:-len(stdout_capture)] if suffix else b""
+                pending.update({"activePTYEndsWithSeparateStdout": suffix, "activePrefixBytes": len(prefix) if suffix else None,
+                                "activePrefixLFs": prefix.count(b"\n") if suffix else None,
+                                "activePrefixFirst256Hex": prefix[:256].hex() if suffix else None})
+            publish()
+            assert 0 < len(view) < len(actual_original) and len(view) <= 16 * 1024, (name, len(view), len(actual_original))
+            proof = recover(node, lean, active, view, actual_original)
             (evidence / (name + ".installed-first-screen.txt")).write_bytes(view)
             pending.update({"stage": "verified", "shell": Path(shell).name, "command": command,
                                     "argv": args, "nativeExecutions": 1, "activeExecutions": 1, "status": status,
-                                    "originalBytes": len(original), "viewBytes": len(view),
+                                    "originalBytes": len(actual_original), "viewBytes": len(view),
                                     "nativeElapsedMs": native_ms, "activeElapsedMs": elapsed, **proof})
             publish()
         # The same real command continues to own separate stdout/stderr when piped or redirected.
@@ -166,11 +184,12 @@ def prove(node, lean, capture, evidence, directory):
             for kind in ("pipe", "redirect"):
                 target = directory / "redirect.stdout"
                 command = "set -o pipefail; " + call + (" | cat" if kind == "pipe" else " > " + shlex.quote(str(target)))
-                original, native_err, native_status, _ = observed(shell, command, args, baseline, native, directory, terminal=False)
+                original, native_err, native_status, _, native_source = observed(shell, command, args, baseline, native, directory, terminal=False)
                 if kind == "redirect": original = target.read_bytes()
-                output, stderr, status, _ = observed(shell, command, args, active, native, directory, terminal=False)
+                output, stderr, status, _, source = observed(shell, command, args, active, native, directory, terminal=False)
                 if kind == "redirect": output = target.read_bytes()
                 assert (output, stderr, status) == (original, native_err, native_status)
+                assert source["nativeArgv"] == native_source["nativeArgv"]
                 report["cases"].append({"name": kind, "shell": Path(shell).name, "argv": args, "byteExact": True,
                                         "stdoutSHA256": SHA(output), "stderrSHA256": SHA(stderr), "status": status,
                                         "nativeExecutions": 1, "activeExecutions": 1})
@@ -183,11 +202,14 @@ def prove(node, lean, capture, evidence, directory):
         ]
         for name, args in unsupported:
             command = "gh " + shlex.join(args)
-            original, _, native_status, _ = observed("/bin/bash", command, args, baseline, native, directory)
-            output, _, status, _ = observed("/bin/bash", command, args, active, native, directory)
-            assert (output, status) == (original, native_status), (name, "native terminal output changed")
+            original, _, native_status, _, native_source = observed("/bin/bash", command, args, baseline, native, directory)
+            output, _, status, _, source = observed("/bin/bash", command, args, active, native, directory)
+            assert status == native_status and source["nativeArgv"] == native_source["nativeArgv"]
+            assert source["brokerStream"] is None and output == source["terminalSource"], (name, "native terminal output changed")
             report["cases"].append({"name": name, "argv": args, "byteExact": True, "status": status,
-                                    "mergedPTY_SHA256": SHA(output), "nativeExecutions": 1, "activeExecutions": 1})
+                                    "mergedPTY_SHA256": SHA(output), "producerSHA256": SHA(source["terminalSource"]),
+                                    "baselineMergedSHA256": SHA(original), "separateInvocationsEqual": output == original,
+                                    "nativeExecutions": 1, "activeExecutions": 1})
             publish()
         report["interactivePicker"] = {"coverage": "strict no-ID passthrough is covered by controlled process and admission tests; live selection not automated"}
         publish()

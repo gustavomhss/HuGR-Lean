@@ -219,6 +219,9 @@ export async function runForegroundTerminal(executable: string, args: string[], 
   reply?.on("error", () => {});
   const messages = createInterface({ input: control });
   control.on("error", () => {});
+  // readline re-emits input errors on its own Interface. The broker can close
+  // this channel while an interrupt cancels readback; retain the native result.
+  messages.on("error", () => { drained = false; });
   const resize = () => {
     const { rows, columns } = process.stdout;
     if (began && !control.destroyed && rows && columns) control.write(rows + " " + columns + "\n");
