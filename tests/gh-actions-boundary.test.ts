@@ -48,7 +48,7 @@ test("replacement is withheld until exact raw publication and verification compl
   const view = await ghActionsTerminalReport(args, store)!.reduce(raw);
   assert.ok(view);
   assert.ok(Buffer.byteLength(view) <= 16 * 1024);
-  const id = /\[full output: hugr-lean recall ([a-f0-9]{32})\]/u.exec(view)?.[1];
+  const id = /\[full output: hugr-lean recall gh-actions:([a-f0-9]{32})\]/u.exec(view)?.[1];
   assert.ok(id, view);
   const recovered = await store.get(id);
   assert.equal(recovered, raw);

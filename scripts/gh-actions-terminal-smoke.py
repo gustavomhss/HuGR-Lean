@@ -95,13 +95,14 @@ def assert_native(expected, actual, name):
 
 
 def check_recovery(node, lean, env, view, original, checks):
-    ids = re.findall(rb"\[full output: hugr-lean recall ([a-f0-9]{32})\]", view)
+    ids = re.findall(rb"\[full output: hugr-lean recall (gh-actions:[a-f0-9]{32})\]", view)
     assert len(ids) == 1, ("one usable recall receipt required", view[:512])
     receipt = ids[0].decode()
+    identifier = receipt.removeprefix("gh-actions:")
     recovered = cli(node, lean, env, "recall", receipt)
     assert (recovered.returncode, recovered.stdout, recovered.stderr) == (0, original, b"")
-    root = Path(env["HOME"]) / ".cache/hugr-lean/raw"
-    record = root / (receipt + ".json")
+    root = Path(env["HOME"]) / ".cache/hugr-lean/gh-actions"
+    record = root / (identifier + ".json")
     assert stat.S_IMODE(root.stat().st_mode) == 0o700 and stat.S_IMODE(record.stat().st_mode) == 0o600
     assert root.stat().st_uid == os.getuid() and record.stat().st_uid == os.getuid()
     checks.append({"case": "recall", "inputBytes": len(original), "viewBytes": len(view),
@@ -255,7 +256,7 @@ def signals(native, active, directory, checks):
 
 
 def storage_faults(node, lean, active, directory, checks):
-    raw = Path(active["HOME"]) / ".cache/hugr-lean/raw"
+    raw = Path(active["HOME"]) / ".cache/hugr-lean/gh-actions"
     shutil.rmtree(raw, ignore_errors=True)
     raw.mkdir(parents=True, mode=0o755)
     os.chmod(raw, 0o755)

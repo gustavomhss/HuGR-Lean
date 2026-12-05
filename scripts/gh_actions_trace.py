@@ -11,6 +11,33 @@ import re
 from docker_ps_trace import HEX, decode, events, executable, output_write
 
 
+class NativeWriteTraceError(AssertionError):
+    def __init__(self, diagnostic):
+        super().__init__("unrecognized or truncated native terminal write")
+        self.diagnostic = diagnostic
+
+
+def _write_diagnostic(plain, error, pid):
+    strings = re.compile(r'"((?:\\.|[^"\\])*)"')
+    lengths = []
+    def redacted(match):
+        encoded = match[1]
+        size = len(decode(encoded)) if re.fullmatch(HEX, encoded) else None
+        lengths.append(size)
+        return '"<hex:' + str(size) + 'bytes>"' if size is not None else '"<unverified:' + str(len(encoded)) + 'chars>"'
+    shape = strings.sub(redacted, plain)
+    result = re.search(r"\)\s+=\s+(\S+)", shape)
+    simple = re.match(r'write\(\d+, "<[^>]+>", (\d+)\)', shape)
+    vectors = re.findall(r"iov_len=(\d+)", shape)
+    first = error.args[0] if error.args else None
+    reason = first[0] if isinstance(first, tuple) and first else first
+    return {"pid": pid, "shape": shape[:1024], "quotedDecodedLengths": lengths,
+            "requestedBytes": int(simple[1]) if simple else sum(map(int, vectors)) if vectors else None,
+            "writtenBytes": int(result[1]) if result and re.fullmatch(r"-?\d+", result[1]) else None,
+            "returnToken": result[1] if result else None,
+            "decoderReason": reason if isinstance(reason, str) and len(reason) < 100 else "native write framing rejected"}
+
+
 def trace_diagnostics(prefix):
     """Counts only: never put a syscall payload or environment/configuration read in artifacts."""
     counts, pending, files, unfinished, resumed = {}, [], 0, 0, 0
@@ -129,7 +156,7 @@ def inspect_trace(prefix, native, terminal_device):
         try:
             write = output_write(plain)
         except AssertionError as error:
-            raise AssertionError("unrecognized or truncated native terminal write") from error
+            raise NativeWriteTraceError(_write_diagnostic(plain, error, event["pid"])) from None
         assert write is not None
         if write[1]:
             writes.append(write[1])
@@ -179,6 +206,14 @@ def self_test():
         assert proof["terminalSource"] == prefix_bytes + body_bytes and proof["nativeFamily"] == [201, 202]
         assert trace_diagnostics(prefix)["descriptorEncodingClasses"] == {"hex-terminal": 2}
         assert _descriptor_path(r"\x2fdev/pts/3") != "/dev/pts/3"
+        restarted = f'write(2, {quoted(prefix_bytes)}, {len(prefix_bytes)}) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)'
+        try:
+            output_write(restarted)
+            raise AssertionError("unknown write return was accepted")
+        except AssertionError as error:
+            diagnostic = _write_diagnostic(restarted, error, 201)
+            assert diagnostic["returnToken"] == "?" and diagnostic["quotedDecodedLengths"] == [len(prefix_bytes)]
+            assert "\\x" not in diagnostic["shape"]
     print("same-invocation PTY oracle: literal/hex descriptor paths, exact bytes, truncated read rejection, native thread attribution PASS")
 
 

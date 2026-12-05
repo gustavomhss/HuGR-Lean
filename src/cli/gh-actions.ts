@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { createGhActionsView } from "../profiles/gh-actions.js";
 import { RawStore } from "../raw/index.js";
 import type { TerminalDocumentReport } from "./foreground-terminal.js";
+import { ghActionsRawDirectory } from "./gh-actions-recovery.js";
 
 const inputLimit = 16 * 1024 * 1024;
 const viewLimit = 16 * 1024;
@@ -54,13 +55,13 @@ export function ghActionsTerminalReport(args: readonly string[], recovery?: Reco
         if (!candidate) return;
         const bytes = Buffer.from(original, "utf8");
         const digest = createHash("sha256").update(bytes).digest("hex");
-        const store = recovery ?? new RawStore();
+        const store = recovery ?? new RawStore({ directory: ghActionsRawDirectory() });
         const id = await store.put(original);
         if (!/^[a-f0-9]{32}$/u.test(id)) return;
         const recalled = await store.get(id);
         if (recalled === undefined || !Buffer.from(recalled, "utf8").equals(bytes)) return;
         const view = candidate.text + (candidate.text.endsWith("\n") ? "" : "\n") +
-          `[full output: hugr-lean recall ${id}]\n` +
+          `[full output: hugr-lean recall gh-actions:${id}]\n` +
           `[original: ${bytes.length} bytes; SHA-256 ${digest}; local retention up to 7 days]\n`;
         if (Buffer.byteLength(view, "utf8") <= viewLimit && Buffer.byteLength(view, "utf8") < bytes.length) return view;
       } catch {

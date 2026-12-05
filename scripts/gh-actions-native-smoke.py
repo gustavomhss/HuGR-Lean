@@ -61,6 +61,8 @@ def observed(shell, command, args, env, native, directory, terminal=True):
         counters = [part for part in first[1:] if isinstance(part, (int, bool))] if isinstance(first, tuple) else []
         diagnostic = {"exceptionType": type(error).__name__, "error": label, "assertionCounts": counters,
                       **trace_diagnostics(trace)}
+        if hasattr(error, "diagnostic"):
+            diagnostic["nativeWrite"] = error.diagnostic
         if "source" in locals():
             diagnostic.update({"nativePid": source["nativePid"], "nativeFamily": source.get("nativeFamily"),
                                "terminalSourceBytes": len(source["terminalSource"]) if source["terminalSource"] is not None else None,
@@ -79,13 +81,14 @@ def observed(shell, command, args, env, native, directory, terminal=True):
 
 
 def recover(node, lean, env, view, native_bytes):
-    ids = re.findall(rb"\[full output: hugr-lean recall ([a-f0-9]{32})\]", view)
+    ids = re.findall(rb"\[full output: hugr-lean recall (gh-actions:[a-f0-9]{32})\]", view)
     assert len(ids) == 1, "compact view must print exactly one usable receipt"
     receipt = ids[0].decode()
+    identifier = receipt.removeprefix("gh-actions:")
     restored = run([node, str(lean), "recall", receipt], env)
     assert (restored.returncode, restored.stdout, restored.stderr) == (0, native_bytes, b""), "receipt differs from independently observed native PTY bytes"
-    directory = Path(env["HOME"]) / ".cache/hugr-lean/raw"
-    file = directory / (receipt + ".json")
+    directory = Path(env["HOME"]) / ".cache/hugr-lean/gh-actions"
+    file = directory / (identifier + ".json")
     assert stat.S_IMODE(directory.stat().st_mode) == 0o700 and stat.S_IMODE(file.stat().st_mode) == 0o600
     assert directory.stat().st_uid == file.stat().st_uid == os.getuid()
     return {"originalSHA256": SHA(native_bytes), "recoveredSHA256": SHA(restored.stdout), "byteExact": True,

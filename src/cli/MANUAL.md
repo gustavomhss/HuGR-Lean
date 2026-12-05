@@ -37,6 +37,9 @@ hugr-lean --version
 - Raw defaults are 64 MiB serialized records and seven-day lazy TTL. Callers must restrict ACLs on every OS; see [raw manual](../raw/MANUAL.md) and [coverage](../../docs/COVERAGE.md) for the implemented-versus-installed evidence boundary.
 
 - `recall ID` prints the stored original, or a 1-based inclusive `A-B`, `A-` or `A` line range.
+  A `gh-actions:ID` receipt selects `~/.cache/hugr-lean/gh-actions` automatically;
+  ordinary IDs retain the default raw directory. An explicit `--directory` overrides
+  the directory for either form.
   The 0.4.0 footer says `lean recall`. Since 0.4.1, the footer names the executable
   `hugr-lean`. Use the
   same custom `--directory` as the writer. Missing, expired or evicted IDs exit 2 with `unavailable`.
@@ -314,13 +317,15 @@ later command or unqualified group. Labels do not establish job identity or job
 conclusions, and a failed-only capture explicitly states that sibling logs were
 not captured. Controls in reordered excerpts are displayed as visible escapes.
 
-Every compact view ends with `hugr-lean recall ID` and the original byte count
+Every compact view ends with `hugr-lean recall gh-actions:ID` and the original byte count
 and SHA-256. The entire original is saved and read back byte-for-byte before
 the collector is allowed to publish the view. Recall without a range reproduces
 the complete original, including BOM, tabs, Unicode, control bytes and line
-endings. `hugr-lean recall ID --lines A-B` selects inclusive original lines.
-The default owner-only store has a 64 MiB serialized capacity, seven-day TTL,
-and no eviction for this route. Storage failure, capacity exhaustion, invalid
+endings. `hugr-lean recall gh-actions:ID --lines A-B` selects inclusive original lines.
+The dedicated owner-only store at `~/.cache/hugr-lean/gh-actions` has a 64 MiB
+serialized capacity, seven-day TTL, and no eviction. Its namespace isolates these
+receipts from eviction or shorter TTL in the ordinary summary store.
+Storage failure, capacity exhaustion, invalid
 encoding or unrecognized framing releases the native original.
 
 This route has a 16 MiB capture limit, a two-second output inactivity limit,

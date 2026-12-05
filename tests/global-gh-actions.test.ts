@@ -59,7 +59,7 @@ if (args.includes("owner/failure")) { writeSync(2, ${JSON.stringify(failure)}); 
     assert.equal(view?.status, 0);
     assert.ok(view!.output.length < raw.length);
     assert.ok(Buffer.byteLength(view!.output) <= 16 * 1024);
-    const id = /\[full output: hugr-lean recall ([a-f0-9]{32})\]/u.exec(view!.output)?.[1];
+    const id = /\[full output: hugr-lean recall (gh-actions:[a-f0-9]{32})\]/u.exec(view!.output)?.[1];
     assert.ok(id, view!.output);
     const recalled = execFileSync(process.execPath, [join(build, "cli/index.js"), "recall", id], { cwd: work, env });
     assert.equal(hash(recalled), hash(raw));
@@ -73,7 +73,7 @@ if (args.includes("owner/failure")) { writeSync(2, ${JSON.stringify(failure)}); 
     assert.deepEqual(picker, { output: raw, status: 0 });
     assert.deepEqual(json, { output: raw, status: 0 });
     assert.equal(jobView?.status, 0);
-    assert.match(jobView!.output, /hugr-lean recall [a-f0-9]{32}/u);
+    assert.match(jobView!.output, /hugr-lean recall gh-actions:[a-f0-9]{32}/u);
     // A pipeline has independent stdout/stderr writers: their combined terminal
     // order is not a native guarantee. Verify each stream and pipefail separately.
     assert.deepEqual(failedPipe, { output: raw, status: 27 });

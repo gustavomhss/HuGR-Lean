@@ -47,12 +47,12 @@ unless the captured text establishes them; a package `FAIL` is an emitted result
 The receipt printed at the end is executable:
 
 ```text
-[full output: hugr-lean recall <32-hex-character-id>]
+[full output: hugr-lean recall gh-actions:<32-hex-character-id>]
 [original: <bytes> bytes; SHA-256 <digest>; local retention up to 7 days]
 ```
 
-`hugr-lean recall <id>` returns the complete original, with original ordering,
-line endings and control bytes. `hugr-lean recall <id> --lines 3034-3076` can inspect
+`hugr-lean recall gh-actions:<id>` returns the complete original, with original ordering,
+line endings and control bytes. `hugr-lean recall gh-actions:<id> --lines 3034-3076` can inspect
 the source range displayed by the full mixed-run example. Reordered display text
 escapes terminal controls; recall is the exact original stream. A native terminal
 progress prefix is retained in recovery and does not shift physical line numbers.
@@ -185,9 +185,13 @@ reserves **12 KiB**, and the complete displayed view including receipt is capped
 **16 KiB**. This route uses a **2-second** idle release and a **12-second** complete
 broker exchange budget. The existing curl limits remain scoped to curl.
 
-The original is stored under the existing default **64 MiB aggregate serialized
-capacity**, with **seven-day TTL**, owner-only **0700 directory / 0600 file** modes
-on the tested POSIX host, and no eviction of unexpired entries to make room. A
+The original uses the existing RawStore in the dedicated
+`~/.cache/hugr-lean/gh-actions` directory, with **64 MiB aggregate serialized
+capacity**, **seven-day TTL**, owner-only **0700 directory / 0600 file** modes
+on the tested POSIX host, and no eviction of unexpired entries to make room. The
+`gh-actions:` receipt prefix directs recall to this directory automatically. The
+existing summary store's eviction and shorter reader TTL operate in its separate
+default directory and cannot remove these records. A
 missing, expired, mismatched or unsavable receipt cannot authorize a replacement.
 An interrupted candidate may leave an unreferenced valid record until ordinary
 expiry cleanup. A stalled asynchronous reducer is abandoned only after the broker
@@ -200,7 +204,11 @@ frame. It checks original bytes reaching a still-live terminal exactly once,
 native invocation count, terminal survival and process status. It also covers
 warnings/mixed diagnostics, nonzero exit, invalid encoding, BOM/CRLF, ANSI,
 unknown boundary, oversize, stalls, startup failure, storage capacity/save/mismatch,
-expiry, Ctrl-C, SIGTERM and pending-readback SIGINT/SIGTERM.
+expiry, Ctrl-C, SIGTERM and pending-readback SIGINT/SIGTERM. The byte-equal keyboard
+Ctrl-C check disables terminal key echo and enables `NOFLSH` to compare producer
+bytes, recording those flags in its receipt. It proves producer output and signal
+status in that configuration; default terminal key echo and queue flushing are
+outside that exact-byte observation.
 
 The real `gh` terminal produces a merged stdout/stderr PTY stream, including an
 animated progress prefix absent from an ordinary stdout capture. Equality between
@@ -211,8 +219,9 @@ Native passthrough is checked against that invocation's actual `gh` family write
 Raw traces, complete public logs and RawStore entries remain private temporary
 data and are excluded from uploaded artifacts.
 
-Two preservation mutants deliberately damage source spans and disable raw
-readback equality. Their designated tests must fail, then restored source hashes
+Three preservation mutants deliberately damage source spans, disable raw
+readback equality and put gh records back in the evicting summary namespace.
+Their designated tests must fail, then restored source hashes
 and tests must match and pass. A separate parser test rejects reordered spinner
 frames. The full regression suite also covers the shared terminal integration.
 

@@ -34,6 +34,9 @@ probe('src/profiles/gh-actions-parser.ts', 'span: source.span', 'span: [source.s
   ['tests/profile-gh-actions.test.ts'], /not ok .*parser retains UTF16 spans/u);
 probe('src/cli/gh-actions.ts', 'recalled === undefined || !Buffer.from(recalled, "utf8").equals(bytes)',
   'recalled === undefined', ['tests/gh-actions-boundary.test.ts'], /not ok .*storage failure, capacity/u);
+probe('src/cli/gh-actions-recovery.ts', 'return join(dirname(defaultRawDirectory()), "gh-actions");',
+  'return defaultRawDirectory();', ['tests/gh-actions-recovery.test.ts'],
+  /not ok .*published gh receipt survives default-namespace eviction/u);
 const report = { candidateSha: process.env.CANDIDATE_SHA, restored: true, checks };
 writeFileSync(path.join(process.env.EVIDENCE_DIR, 'mutation-preservation.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report));
