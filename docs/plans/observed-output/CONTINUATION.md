@@ -1,0 +1,144 @@
+# Utility and competitive follow-up
+
+Inspected 2026-12-05. **Utility and competitive differentiation remain unproved.**
+This is a continuation record, not a replacement protocol or a promotion decision.
+The follow-up branch keeps the reviewed implementation and historical experiment intact.
+
+## Reviewed candidate and frozen experiment
+
+- Implementation: `3e9dc5ef99213efc9616e58ea1674d3b85b990d4`,
+  [draft PR #192](https://github.com/gustavomhss/HuGR-Lean/pull/192).
+- [CI 155](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47535084432)
+  succeeded on that exact SHA. Its installed native proof, preservation and resource
+  results qualify that candidate. They are not a real-model utility result.
+- [Evidence artifact](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47535084432/artifacts/15938378964):
+  ZIP SHA-256 `12f71bdb8c48a6e3dcc48b8ca3d589fdbd51fb03f754cebd636df943400e73d8`.
+- Prepared utility manifest SHA-256:
+  `e731d61208ec3944474e78747a030dc4d54def7f2d84b722053bd8d9f20b7f0d`;
+  script SHA-256 `e7783a6eb5cf826cbd4a5672a6ba0a2af09ef4fe0d0b60260f4adb02d6b5ef27`.
+- **34 prepared requests, 40 logical cells, zero real corpus trials.** Primary
+  tokens remain unknown. W1/W3 remain experimental; W2 remains HOLD.
+
+The [plan](PLAN.md), [protocol](UTILITY-PROTOCOL.md),
+[pins](evaluation-pins.json), [rubric](utility-grading.json), captures and runner
+are unchanged by this follow-up. CI 155 is evidence for the implementation SHA
+above, not a CI run of a later documentation commit.
+
+## Access is a method issue, not just a missing key
+
+Keep the earlier observed `FreeUsageLimitError` from the real OpenCode preflight
+as historical evidence. No provider call was made during this follow-up.
+
+Current [OpenCode authentication documentation](https://opencode.ai/docs/console/api/inference/)
+limits free chat models to the OpenCode client and documents HTTP 403 for other
+clients even with an API key. [Big Pickle is listed as free](https://opencode.ai/docs/console/models).
+Thus a key alone does not make the frozen direct HTTP replay executable by the
+documented route. This is a documentation finding, not a newly observed 403.
+
+The same API documentation describes additional `usage.cost` and `usage.opencode`
+fields. The runner's `measureUsage()` rejects unrecognized top-level usage fields.
+Responses with those documented additions would therefore retain
+`primaryTokens: null`. This compatibility finding comes from documentation and
+code inspection, not a measured response.
+
+The user selected **authenticated OpenCode/Big Pickle** during this follow-up.
+Keep that model and use the actual OpenCode client. Authentication and usable
+model access have not yet been established in this environment. Before any corpus
+trial, revise the method to account for the client's actual requests, prompts,
+tools and usage, then freeze a new reviewed bundle. This is not the original
+minimal HTTP replay, and the access choice alone does not prove quota availability.
+
+Preserve the original bundle as history. Do not silently replace its hardcoded
+`big-pickle` model, relax accounting, impersonate the client, or rotate identities,
+endpoints, IPs or runners to work around a limit. Do not substitute another model.
+A subscription to a chat product is not itself
+evidence of an API credential available to this experiment.
+
+### Grading provenance
+
+The original protocol and rubric require human semantic grading and exclude a
+model judge. The user explicitly requested agent reviews, with Dr. House as an
+agent. If agents are also to perform the final semantic grading, declare that
+method change before trials and record the graders and answer evidence accurately.
+Do not describe agent grading as human review. No semantic grade has been assigned.
+
+Keep the frozen questions, oracle, corpus, no-gain controls, two trials and
+per-family 20% full-token target. Every critical candidate answer still needs to be
+answered correctly in both trials; missing or ambiguous usage still blocks the
+token gate. An access or grading revision does not authorize outcome-driven tuning.
+
+## Code Mode: pertinent competitor, executable comparison still pending
+
+The [official browser integration](https://developers.cloudflare.com/agents/tools/codemode/browser/)
+provides an executor for model-generated JavaScript. The inspected package is
+[`@cloudflare/codemode@0.5.7`](https://github.com/cloudflare/agents/releases/tag/%40cloudflare/codemode%400.5.7),
+released 2026-12-04. Annotated tag `a6b0c15ee52e3ba33718e7c72cccbf918459c065`
+points to commit `fdaa297333fd51877eedd91eca9d4590e7f3a990`.
+Its [package](https://github.com/cloudflare/agents/blob/fdaa297333fd51877eedd91eca9d4590e7f3a990/packages/codemode/package.json)
+and [license](https://github.com/cloudflare/agents/blob/fdaa297333fd51877eedd91eca9d4590e7f3a990/LICENSE)
+declare MIT. No donor code was copied into Lean.
+
+| Pin-relative source | Material behavior |
+| --- | --- |
+| [`browser-tool.ts`](https://github.com/cloudflare/agents/blob/fdaa297333fd51877eedd91eca9d4590e7f3a990/packages/codemode/src/browser-tool.ts) | `createBrowserCodeTool` supplies generated tool types and accepts the model's program; host functions provide the tools. |
+| [`iframe-executor.ts`](https://github.com/cloudflare/agents/blob/fdaa297333fd51877eedd91eca9d4590e7f3a990/packages/codemode/src/iframe-executor.ts) | `IframeSandboxExecutor` executes in the browser. A new Cloudflare service is not required for this executor. |
+| [`run-code.ts`](https://github.com/cloudflare/agents/blob/fdaa297333fd51877eedd91eca9d4590e7f3a990/packages/codemode/src/run-code.ts) | Returns executor results and logs without the MCP wrapper's 24,000-character response shaping. |
+| [`mcp.ts`](https://github.com/cloudflare/agents/blob/fdaa297333fd51877eedd91eca9d4590e7f3a990/packages/codemode/src/mcp.ts) | Prioritizes compatibility `toolResult`, then external `isError`, then `structuredContent`; normalizes text and shapes model-facing results to a 24,000-character budget. |
+
+The MCP wrapper is therefore not an exact-byte preservation baseline. Its external
+`isError` path throws; the frozen copy case instead contains a partial failure
+inside an externally successful MCP result. Keep applied operations, missing
+receipts and previews distinct. A failed receipt must not become an inferred write.
+
+The smallest comparison to investigate uses the official browser executor with
+the **four existing completed batches and their original arguments**. Do not rerun
+`copy_message` writes. This would compare processing of already captured receipts,
+not live multi-hop orchestration or a native OpenCode integration. A manually
+written program can check the setup but cannot count as measured model utility.
+
+In the inspected implementation worktree, Code Mode and `acorn` did not resolve.
+Playwright 1.62.1 was available, but its expected Chromium binary was absent. The
+system Chromium launcher exited 127 because its target binary was also absent.
+No runtime was installed and no benchmark was run. If this comparison is selected,
+pin the runtime, representation and task condition in the revised protocol before
+the first trial, within the plan's
+existing condition/session limits; do not append a favorable condition afterward.
+
+### Testable distinction
+
+Code Mode can compute a task-specific answer outside the model's context. Lean's
+potential benefit is an automatically reduced complete representation, without
+generating a program for each question. Measure the existing questions and
+criteria, including the no-gain control; count descriptions, instructions,
+generated code, every model request, returned results/logs/errors and the final
+answer. Until answer correctness and total cost are measured, neither approach has a
+demonstrated incremental advantage here.
+
+The Kafka grouped capture remains 510 bytes and omits `event_id`; its arguments
+also do not filter that ID. This limits that capture's answer to the frozen
+question, not Kafka MCP's general capabilities. No query or question was revised.
+
+## Review and next action
+
+| Agent | Review scope | Verdict |
+| --- | --- | --- |
+| `house_utility_gate_review` (Dr. House) | Protocol, access, usage accounting and grading provenance | APPROVE this documentary record; no promotion decision. |
+| `lean_competition_followup` | Primary Code Mode sources, pins and local availability | APPROVE after precise wording of answer correctness and inspected runtime paths. |
+| `utility_followup_audit` | Independent scope, unchanged frozen files and artifact identity | APPROVE; rechecked all 77 bundle file hashes/sizes, manifest and ZIP. |
+
+The requested wording corrections are applied. These are agent reviews, not human
+semantic grading or formal GitHub approvals. They identify method/access issues,
+not a reason for another production abstraction or reducer.
+
+Local validation passed: `npm run structure`, `npm run typecheck`, and both tests
+in `tests/observed-output-corpus.test.ts`. Structure retains its existing size
+warnings. Local document links resolve and the historical protocol/pins/rubric,
+runner and plan remain byte-identical. No CI was dispatched for this documentation
+branch; the implementation's CI remains the exact-SHA run identified above.
+
+Next: establish authenticated Big Pickle access in the actual OpenCode client,
+then review and freeze the smallest explicit protocol revision before executing
+the complete affected matrices.
+Use the existing grading template with accurate reviewer provenance. Preserve
+all attempts and apply the unchanged promotion criteria. No merge or publication
+is authorized by this continuation record.
