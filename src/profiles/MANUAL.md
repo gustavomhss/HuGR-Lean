@@ -1,5 +1,11 @@
 # Profile manual
 
+The internal `gh-actions*` parser/view is separate from the conservative registry
+below. Its bounded first view omits bytes and is eligible only behind the CLI's
+verified whole-output receipt. It exposes exact UTF-16 source spans and original
+line locations; it performs no filesystem, network or model I/O. See the
+[native terminal contract](../cli/MANUAL.md#github-actions-matrix-logs-unreleased-candidate).
+
 `profiles`, `runnerProfiles`, and `formatProfiles` are internal readonly arrays, not package subpath exports. Consumers use `filter` from `hugr-lean/core`.
 Each entry implements `match(argv): boolean` and `reduce(output, observation): Reduction | undefined`; core resolves identity and validates/renders the result.
 

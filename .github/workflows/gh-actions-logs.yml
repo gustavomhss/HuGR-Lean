@@ -60,8 +60,18 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/gh-tokenizer" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
           TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-public-captures.mjs
       - name: Prove the unchanged native gh invocation through installed Bash and Zsh
+        id: native
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: python3 scripts/gh-actions-native-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js"
+      - name: Retain bounded native diagnosis before later checks
+        if: ${{ !cancelled() && steps.native.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-actions-native-diagnostic-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/gh-actions-evidence/native-trace-failure.json
+            ${{ runner.temp }}/gh-actions-evidence/native-terminal-measurements.json
+          if-no-files-found: warn
       - name: Compare the available native gh-bench baseline
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
@@ -78,10 +88,10 @@ jobs:
           tar -xzf "$RUNNER_TEMP/gh-harness/opencode.tar.gz" -C "$RUNNER_TEMP/gh-harness"
           python3 scripts/gh-actions-opencode-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" \
             --opencode-bin "$RUNNER_TEMP/gh-harness/opencode" --model opencode/big-pickle
-      - name: Run the focused feature and preservation checks
+      - name: Run the full regression suite and installed package checks
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
-          node --import tsx --test --test-concurrency=2 tests/*gh-actions*.test.ts tests/json-references.test.ts tests/global-shell.test.ts tests/cli-global.test.ts
+          node --import tsx --test --test-concurrency=2 tests/*.test.ts
           npm run structure
           npm run smoke
       - name: Kill evidence-preservation mutants and restore exact source

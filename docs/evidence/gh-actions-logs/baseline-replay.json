@@ -1,0 +1,419 @@
+{
+  "kind": "retrospective-handoff-replay",
+  "timing": "Executed after feature implementation; not contemporaneous pre-implementation evidence.",
+  "startedAt": "2026-12-05T13:53:47.528814-03:00",
+  "finishedAt": "2026-12-05T13:53:59.971502-03:00",
+  "source": {
+    "commit": "7a8ece164d370befee6d12c0e4ed74e6fd440185",
+    "tree": "49eb51de854ae564be520f15c87c9e24eee90ed7",
+    "trackedDiffBefore": "",
+    "installedCLI_SHA256": "16f1dc8595f0443f51d52a253e2b55eee002f701d36a7901858a1df2e021afc8",
+    "proofScript_SHA256": "0c5cce4a8b160ffa2e30e5836ce1ab3cef9f8847b51f9f82469ce8da1a95562d",
+    "proofScriptRepositoryHEAD": "492da368c877512c6c70f96e500dc6c057f4c7d1"
+  },
+  "host": {
+    "node": "v24.22.3",
+    "bash": "GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)",
+    "zsh": "zsh 5.9 (x86_64-debian-linux-gnu)",
+    "rubyBrokerAvailable": false,
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "preparation": {
+    "commands": [
+      [
+        "npm",
+        "ci",
+        "--ignore-scripts"
+      ],
+      [
+        "npm",
+        "run",
+        "build"
+      ]
+    ],
+    "workingDirectory": "/workspace/scratch/ef2650b68df4/lean-matrix-handoff",
+    "exitCodes": [
+      0,
+      0
+    ]
+  },
+  "executions": [
+    {
+      "case": "baseline",
+      "argv": [
+        "python3",
+        "/workspace/scratch/ef2650b68df4/lean-matrix/scripts/gh-actions-terminal-smoke.py",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/ef2650b68df4/lean-matrix-handoff/dist/cli/index.js",
+        "--baseline"
+      ],
+      "workingDirectory": "/workspace/scratch/ef2650b68df4/lean-matrix-handoff",
+      "startedAt": "2026-12-05T13:53:47.603978-03:00",
+      "finishedAt": "2026-12-05T13:53:59.194771-03:00",
+      "elapsedMs": 11590,
+      "exitCode": 0,
+      "stdoutSHA256": "de81bf8ef0418e742632df775206dcaa5464d295fef0844cb490d96ec5fa7224",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report": {
+        "baseline": true,
+        "producer": "controlled Python fixture (not native-gh compatibility evidence)",
+        "activationCount": 1,
+        "installedCLI_SHA256": "16f1dc8595f0443f51d52a253e2b55eee002f701d36a7901858a1df2e021afc8",
+        "proofCLI_SHA256": "16f1dc8595f0443f51d52a253e2b55eee002f701d36a7901858a1df2e021afc8",
+        "rawArtifacts": false,
+        "versions": {
+          "node": "v24.22.3",
+          "bash": "GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)",
+          "zsh": "zsh 5.9 (x86_64-debian-linux-gnu)"
+        },
+        "checks": [
+          {
+            "case": "pipe-redirect",
+            "shell": "bash",
+            "mode": "normal",
+            "status": 0,
+            "stdoutSHA256": "b67c0f34447b04ad3d14e2e7ec827e487655f26f7a0e111c958145b46995147f",
+            "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "exact": true,
+            "executionsPerCall": 1
+          },
+          {
+            "case": "pipe-redirect",
+            "shell": "bash",
+            "mode": "failure",
+            "status": 7,
+            "stdoutSHA256": "b9318e36a4ddf2baca105b79c8b28160db633cf6c92f011acabddf742d6764b5",
+            "stderrSHA256": "52ee482df0240d774f4cf684422d2383daec12177c31085f9077e4567f7ea90d",
+            "exact": true,
+            "executionsPerCall": 1
+          },
+          {
+            "case": "pipe-redirect",
+            "shell": "bash",
+            "mode": "warning",
+            "status": 0,
+            "stdoutSHA256": "b67c0f34447b04ad3d14e2e7ec827e487655f26f7a0e111c958145b46995147f",
+            "stderrSHA256": "eeafb0b6d06bcd4d898a94140b3ab5f0b45f9f19329b04b0d11ea859ae66d573",
+            "exact": true,
+            "executionsPerCall": 1
+          },
+          {
+            "case": "pipe-redirect",
+            "shell": "zsh",
+            "mode": "normal",
+            "status": 0,
+            "stdoutSHA256": "b67c0f34447b04ad3d14e2e7ec827e487655f26f7a0e111c958145b46995147f",
+            "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "exact": true,
+            "executionsPerCall": 1
+          },
+          {
+            "case": "pipe-redirect",
+            "shell": "zsh",
+            "mode": "failure",
+            "status": 7,
+            "stdoutSHA256": "b9318e36a4ddf2baca105b79c8b28160db633cf6c92f011acabddf742d6764b5",
+            "stderrSHA256": "52ee482df0240d774f4cf684422d2383daec12177c31085f9077e4567f7ea90d",
+            "exact": true,
+            "executionsPerCall": 1
+          },
+          {
+            "case": "pipe-redirect",
+            "shell": "zsh",
+            "mode": "warning",
+            "status": 0,
+            "stdoutSHA256": "b67c0f34447b04ad3d14e2e7ec827e487655f26f7a0e111c958145b46995147f",
+            "stderrSHA256": "eeafb0b6d06bcd4d898a94140b3ab5f0b45f9f19329b04b0d11ea859ae66d573",
+            "exact": true,
+            "executionsPerCall": 1
+          },
+          {
+            "case": "terminal",
+            "shell": "bash",
+            "argv": [
+              "run",
+              "view",
+              "123",
+              "--log",
+              "--repo",
+              "example/controlled"
+            ],
+            "compact": false,
+            "status": 0,
+            "executions": 1
+          },
+          {
+            "case": "terminal",
+            "shell": "bash",
+            "argv": [
+              "run",
+              "view",
+              "--log-failed",
+              "123",
+              "--attempt=2",
+              "--repo=example/controlled"
+            ],
+            "compact": false,
+            "status": 0,
+            "executions": 1
+          },
+          {
+            "case": "terminal",
+            "shell": "bash",
+            "argv": [
+              "run",
+              "view",
+              "--job=456",
+              "--log"
+            ],
+            "compact": false,
+            "status": 0,
+            "executions": 1
+          },
+          {
+            "case": "terminal",
+            "shell": "bash",
+            "argv": [
+              "run",
+              "view",
+              "-j",
+              "456",
+              "--log-failed",
+              "-a",
+              "1",
+              "-R",
+              "example/controlled"
+            ],
+            "compact": false,
+            "status": 0,
+            "executions": 1
+          },
+          {
+            "case": "terminal",
+            "shell": "zsh",
+            "argv": [
+              "run",
+              "view",
+              "123",
+              "--log",
+              "--repo",
+              "example/controlled"
+            ],
+            "compact": false,
+            "status": 0,
+            "executions": 1
+          },
+          {
+            "case": "terminal",
+            "shell": "zsh",
+            "argv": [
+              "run",
+              "view",
+              "--log-failed",
+              "123",
+              "--attempt=2",
+              "--repo=example/controlled"
+            ],
+            "compact": false,
+            "status": 0,
+            "executions": 1
+          },
+          {
+            "case": "terminal",
+            "shell": "zsh",
+            "argv": [
+              "run",
+              "view",
+              "--job=456",
+              "--log"
+            ],
+            "compact": false,
+            "status": 0,
+            "executions": 1
+          },
+          {
+            "case": "terminal",
+            "shell": "zsh",
+            "argv": [
+              "run",
+              "view",
+              "-j",
+              "456",
+              "--log-failed",
+              "-a",
+              "1",
+              "-R",
+              "example/controlled"
+            ],
+            "compact": false,
+            "status": 0,
+            "executions": 1
+          },
+          {
+            "case": "native-boundary",
+            "mode": "failure",
+            "status": 7,
+            "bytes": 51,
+            "originalSHA256": "b0ed2df0faa84255d50f61dc9ba4e5b3c4a349c5191be1c0d60fb2738386f8c3",
+            "exact": true,
+            "display": "native"
+          },
+          {
+            "case": "native-boundary",
+            "mode": "warning",
+            "status": 0,
+            "bytes": 43465,
+            "originalSHA256": "9825152cedd22444b84d97209f8e4d4b89275efa34e25cb4abe8a807b476a148",
+            "exact": true,
+            "display": "native"
+          },
+          {
+            "case": "native-boundary",
+            "mode": "invalid",
+            "status": 0,
+            "bytes": 43430,
+            "originalSHA256": "8119380b48bbc5b3dcd42fd6c300464c147f21067d52091b97e63c774cfd52aa",
+            "exact": true,
+            "display": "native"
+          },
+          {
+            "case": "native-boundary",
+            "mode": "unknown",
+            "status": 0,
+            "bytes": 43452,
+            "originalSHA256": "1cf598e797da88130a34419fc1f5e8863e16a63df8341497490d4306d9141653",
+            "exact": true,
+            "display": "native"
+          },
+          {
+            "case": "native-boundary",
+            "mode": "ansi",
+            "status": 0,
+            "bytes": 43437,
+            "originalSHA256": "1e38e78b9f701ddc9731f1ce06adcfbb8923950c6e5494c86b94fa25c91e73aa",
+            "exact": true,
+            "display": "native"
+          },
+          {
+            "case": "native-boundary",
+            "mode": "bom-crlf",
+            "status": 0,
+            "bytes": 43801,
+            "originalSHA256": "6651594154ca6731f66aa7e0913ac2a53f018569633774fcfb181eb57c3c29be",
+            "exact": true,
+            "display": "native"
+          },
+          {
+            "case": "native-boundary",
+            "mode": "oversize",
+            "status": 0,
+            "bytes": 16850064,
+            "originalSHA256": "ab6943534e0c4fa6f622e9c51ceca19adac7c6e92fb55bf79e4634824a631325",
+            "exact": true,
+            "display": "native"
+          },
+          {
+            "case": "native-boundary",
+            "mode": "stall",
+            "status": 0,
+            "bytes": 43428,
+            "originalSHA256": "b67c0f34447b04ad3d14e2e7ec827e487655f26f7a0e111c958145b46995147f",
+            "exact": true,
+            "display": "native"
+          },
+          {
+            "case": "controlled-large",
+            "source": "repeated controlled valid gh frames; not the historic public capture",
+            "originalBytes": 7209048,
+            "originalSHA256": "500f32523c4c89ad887ea1dcc547cd90263b18f58692def47282a72bad7cef89",
+            "viewBytes": 7209048,
+            "compact": false,
+            "activeElapsedMs": 234.82564599999023,
+            "rawUploaded": false
+          },
+          {
+            "case": "signal",
+            "name": "SIGTERM",
+            "status": -15,
+            "bytes": 21714,
+            "exact": true,
+            "terminalKeyEcho": null,
+            "terminalNoFlush": null
+          },
+          {
+            "case": "signal",
+            "name": "Ctrl-C",
+            "status": -2,
+            "bytes": 21714,
+            "exact": true,
+            "terminalKeyEcho": false,
+            "terminalNoFlush": true
+          }
+        ]
+      },
+      "stderr": "",
+      "stdoutNonJSON": null
+    },
+    {
+      "case": "feature-red",
+      "argv": [
+        "python3",
+        "/workspace/scratch/ef2650b68df4/lean-matrix/scripts/gh-actions-terminal-smoke.py",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/ef2650b68df4/lean-matrix-handoff/dist/cli/index.js"
+      ],
+      "workingDirectory": "/workspace/scratch/ef2650b68df4/lean-matrix-handoff",
+      "startedAt": "2026-12-05T13:53:59.194910-03:00",
+      "finishedAt": "2026-12-05T13:53:59.971389-03:00",
+      "elapsedMs": 776,
+      "exitCode": 1,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "1fab4e5a3fd706ddc7971803613aaba5a933526214a37d51a7ea22e84b748ff2",
+      "report": null,
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/ef2650b68df4/lean-matrix/scripts/gh-actions-terminal-smoke.py\", line 398, in <module>\n    report = prove(args.node, args.lean.resolve(), Path(scratch), args.baseline)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ef2650b68df4/lean-matrix/scripts/gh-actions-terminal-smoke.py\", line 373, in prove\n    terminal_cases(node, lean, native, active, directory, baseline, checks)\n  File \"/workspace/scratch/ef2650b68df4/lean-matrix/scripts/gh-actions-terminal-smoke.py\", line 146, in terminal_cases\n    assert len(view) < len(BODY) and len(view) <= 16 * 1024, (\"compact first view required\", shell, args, len(view), len(BODY))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('compact first view required', '/bin/bash', ['run', 'view', '123', '--log', '--repo', 'example/controlled'], 43428, 43428)\n",
+      "stdoutNonJSON": ""
+    }
+  ],
+  "sourceAfter": {
+    "commit": "7a8ece164d370befee6d12c0e4ed74e6fd440185",
+    "tree": "49eb51de854ae564be520f15c87c9e24eee90ed7",
+    "trackedDiff": "",
+    "installedCLI_SHA256": "16f1dc8595f0443f51d52a253e2b55eee002f701d36a7901858a1df2e021afc8",
+    "proofScript_SHA256": "0c5cce4a8b160ffa2e30e5836ce1ab3cef9f8847b51f9f82469ce8da1a95562d"
+  },
+  "limitations": [
+    "Controlled Python producer; not evidence of native GitHub CLI compatibility.",
+    "Ruby is absent on this host. Baseline intentionally exercises native passthrough; feature RED must occur at missing compaction assertion before any Ruby prerequisite check.",
+    "No SIGKILL collector, RawStore receipt or native harness success is claimed for the handoff.",
+    "Ephemeral proof HOME is generated by the test; no user HOME or credentials inspected.",
+    "Dependency hashes beyond the top-level proof script were recorded after replay; they are not represented as before-and-after measurements."
+  ],
+  "summary": {
+    "baselinePassed": true,
+    "reportedChecks": 25,
+    "reportedCheckKinds": {
+      "pipe-redirect": 6,
+      "terminal": 8,
+      "native-boundary": 8,
+      "controlled-large": 1,
+      "signal": 2
+    },
+    "featureExpectationFailed": true,
+    "failureAssertion": "compact first view required",
+    "actualViewBytes": 43428,
+    "originalBytes": 43428,
+    "maximumExpectedViewBytes": 16384,
+    "rubyPrerequisiteReached": false,
+    "sourceUnchanged": true,
+    "installedCLIUnchanged": true,
+    "scriptUnchanged": true,
+    "retrospectiveOnly": true
+  },
+  "proofDependenciesObservedAfterReplay": {
+    "gh-actions-terminal-smoke.py": "0c5cce4a8b160ffa2e30e5836ce1ab3cef9f8847b51f9f82469ce8da1a95562d",
+    "gh_actions_fixture.py": "fb8c4fb39609bb02bf2d061805a2b3e3c622d03039577b148d0633dd942a499f",
+    "gh_actions_terminal.py": "0ef2a7d3e283266f5e2c413c7ec388ccfb2f8c8e8c660a91207340a8f2e9e139",
+    "curl-terminal-sigkill-smoke.py": "20fd1dd9e61c182602bc343cf1365bc011e698d7d3ef4464cd9c135c6bae414d"
+  }
+}

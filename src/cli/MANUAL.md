@@ -282,6 +282,60 @@ inherits the managed selection after normal shell startup.
 If setup was interrupted and left an `install.lock` directory under the global configuration
 path, remove the empty directory after verifying that the installer has exited.
 
+### GitHub Actions matrix logs (unreleased candidate)
+
+After installing this candidate, run `hugr-lean on` once and open a normal new
+Bash or Zsh terminal. Keep the original command:
+
+```sh
+gh run view 47482515888 --log -R cli/cli
+gh run view 47482515888 --log-failed --repo cli/cli
+gh run view --job=145556516920 --log --repo=cli/cli
+gh run view --attempt=1 --log 47482515888 -R cli/cli
+```
+
+The foreground-terminal route requires the same live terminal on stdin, stdout
+and stderr, Node.js 22.15+ and `/usr/bin/ruby`. It captures the merged native PTY
+stream, retaining the actual argv and running `gh` once. Pipes, redirections,
+non-PTY shell tools, interactive selection without an ID, summaries, JSON, help
+and unsupported argument forms retain the native path. Giving both run ID and
+job ID also stays native, including `gh`'s warning that it ignores the run ID.
+Numeric `--job`/`-j`, `--attempt`/`-a`, and `--repo`/`-R` are accepted after
+`run view`; long options also accept `--name=value`. Duplicate or ambiguous
+options decline compaction. Actual tested versions and routes are recorded in
+the [acceptance report](../../docs/GH-ACTIONS-LOGS-ACCEPTANCE.md).
+
+The first view identifies observed job blocks, original line numbers, native
+step labels, timestamps and exact failure evidence. Explicit test failures
+precede generic diagnostic markers. Shared payloads require literal equality.
+`UNKNOWN STEP` remains literal; an exact and unambiguous observed command anchor
+is required to compare results across those blocks. An anchor cannot cross a
+later command or unqualified group. Labels do not establish job identity or job
+conclusions, and a failed-only capture explicitly states that sibling logs were
+not captured. Controls in reordered excerpts are displayed as visible escapes.
+
+Every compact view ends with `hugr-lean recall ID` and the original byte count
+and SHA-256. The entire original is saved and read back byte-for-byte before
+the collector is allowed to publish the view. Recall without a range reproduces
+the complete original, including BOM, tabs, Unicode, control bytes and line
+endings. `hugr-lean recall ID --lines A-B` selects inclusive original lines.
+The default owner-only store has a 64 MiB serialized capacity, seven-day TTL,
+and no eviction for this route. Storage failure, capacity exhaustion, invalid
+encoding or unrecognized framing releases the native original.
+
+This route has a 16 MiB capture limit, a two-second output inactivity limit,
+and a twelve-second broker response deadline. Beyond a limit the broker releases
+the original. The independent broker owns those bytes through collector death;
+only a complete replacement frame can replace them. After a stalled receipt is
+abandoned, the wrapper exits only after the broker finishes terminal delivery;
+existing RawStore dead-owner recovery handles any interrupted local save.
+
+The pure view is internal and is not registered in the conservative
+`hugr-lean filter` profile registry. The same verified recovery contract would
+be required before admitting an additional host route. Ordinary non-PTY
+OpenCode tools therefore remain native; a shell command string and pipe-shaped
+descriptors alone do not prove a harness identity.
+
 ### Explicit process launch
 
 On Linux and macOS with Node.js 22.15 or newer, `hugr-lean launch -- <program> [args...]`

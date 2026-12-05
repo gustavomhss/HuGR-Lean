@@ -11,6 +11,31 @@ import re
 from docker_ps_trace import HEX, decode, events, executable, output_write
 
 
+def trace_diagnostics(prefix):
+    """Counts only: never put a syscall payload or environment/configuration read in artifacts."""
+    counts, pending, files, unfinished, resumed = {}, [], 0, 0, 0
+    for file in prefix.parent.glob(prefix.name + ".[0-9]*"):
+        files += 1
+        outstanding = None
+        with file.open() as lines:
+            for line in lines:
+                match = re.match(r"\d+\.\d+ ([a-z0-9_]+)\(", line)
+                if match:
+                    operation = match[1]
+                    counts[operation] = counts.get(operation, 0) + 1
+                    if "<unfinished ...>" in line:
+                        unfinished += 1
+                        fd_class = "PTY-master" if re.match(r"\d+\.\d+ read\(\d+<[^>]+/ptmx>", line) else "other"
+                        outstanding = {"pid": int(file.name.rsplit(".", 1)[1]), "operation": operation, "fdClass": fd_class}
+                if re.match(r"\d+\.\d+ <\.\.\. [a-z0-9_]+ resumed>", line):
+                    resumed += 1
+                    outstanding = None
+        if outstanding:
+            pending.append(outstanding)
+    return {"traceFiles": files, "operations": counts, "unfinishedCalls": unfinished,
+            "resumedCalls": resumed, "pendingAtEOF": pending}
+
+
 def _fd(body, operation):
     found = re.match(operation + r"\((\d+)<([^>]+)>,", body)
     return (int(found[1]), found[2]) if found else None

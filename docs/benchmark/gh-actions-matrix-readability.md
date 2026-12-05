@@ -1,0 +1,159 @@
+# GitHub Actions matrix logs: first-view readability pilot
+
+On the pinned mixed-result GitHub CLI run, the fresh agent reading the Lean `--log`
+view answered the Windows failure and the corresponding Linux/macOS package results
+with original locations in **7,561 ms**, without another read or recall. The agents
+reading the two native first screens and `gh-bench failures` could not complete that
+same task from their supplied material. Lean `--log-failed` exposed the Windows
+failure in **6,882 ms** and correctly reported that sibling logs were absent.
+
+This is a five-agent pilot with **one observation per arm**, not a human usability
+study or evidence of a statistically established speedup. The machine-readable
+[receipt](../../fixtures/gh-actions/readability.json) contains the common prompt,
+source hashes, per-criterion results and raw timing endpoints.
+
+## Question and method
+
+Every fresh agent received the same task:
+
+> What did the Windows build emit? Identify the observed job label, failing test and assertion/source-code location, and exact original log line(s) if available. What did corresponding Linux and macOS builds emit for the same package? Give exact evidence or directly usable original locations and the common observed command anchor. Distinguish emitted errors from proven job conclusions, preserve UNKNOWN STEP, and explicitly state information absent from this first view.
+
+Five agents were started independently with `fork_turns=none`, one for each arm.
+Each could read its supplied file once. No external consultation, recall or second
+file read was used. Each agent recorded `Date.now()` before reading its input and
+when its answer was ready; the coordinator collected those endpoints and answers.
+This report independently
+hashes the supplied material; it does not include full judge transcripts or model
+identity metadata.
+
+The two native inputs were the first **16,384 UTF-8 bytes** of their captures.
+The Lean inputs were the complete bounded **pure views**, without a usable raw-recall
+receipt ID. The `gh-bench` input was its entire 452-byte response. “First view” here
+is a byte budget, not a physical terminal viewport. These observations do not
+instrument a native harness and do not independently prove installed collection,
+receipt publication or recall; those have separate process-boundary measurements.
+
+## What each first view enabled
+
+| Arm | Requested Windows job | Test + assertions | Exact original failure location | Linux/macOS package evidence + locations | Additional access needed | Response elapsed |
+| --- | --- | --- | --- | --- | --- | ---: |
+| Native `--log` | No; visible job was `integration-tests (windows-latest)` | Absent | Absent | Absent | Yes, for the Windows build and siblings | 9,561 ms |
+| Native `--log-failed` | `build (windows-latest)` | Absent from prefix | Absent from prefix | Absent | Yes; later failure lines and another command for siblings | 4,857 ms |
+| Lean `--log` | `build (windows-latest)` | Test/subtest and `feature_flags_test.go:507–509` | `L3034–L3076`; package `FAIL` at `L3076` | Linux `ok` at `L606`; macOS `ok` at `L2149` | No | **7,561 ms** |
+| Lean `--log-failed` | `build (windows-latest)` | Test/subtest and `feature_flags_test.go:507–509` | `L279–L321`; exit error at `L621` | Explicitly absent from capture | Another command for sibling logs | 6,882 ms |
+| `gh-bench failures` | Absent | Both test names; assertion file/lines absent | Timestamp only; no original log line | Absent | Yes | 6,943 ms |
+
+The native and `gh-bench` timings are **times to an insufficient or partial response**.
+They are not times to a correct complete answer, and must not be used as if those
+arms completed the task faster or slower. The Lean failed-only timing establishes
+the observed correct Windows answer and honest absence report, not completion of
+the full matrix comparison. No participant made an additional call during the test.
+
+The JSON receipt scores seven task criteria separately: the requested Windows job,
+failing test/subtest, assertion source location, original failure location, Linux
+result/location, macOS result/location, and all three common-command locations.
+A missing sibling criterion in `--log-failed` describes source coverage; the agent
+was correct to say it was missing.
+
+## Evidence read from the Lean views
+
+The failure was attributed to the observed label **`build (windows-latest)`**, with
+native step label **`UNKNOWN STEP`**. The reported test was
+`TestPrepareFeatureFlagWorkerEnv` and its subtest
+`strips_raw_auth_tokens,_sets_presence_marker,_and_absolutizes_relative_paths`.
+Assertions at `internal/ghcmd/feature_flags_test.go:507`, `:508` and `:509`
+showed expected paths containing `runneradmin` versus actual paths containing
+`RUNNER~1`, for `rel-config`, `rel-xdg-cfg` and `rel-cache` respectively.
+
+In the full capture, the view located this body at **`L3034–L3076`** and the native
+`FAIL` result for `github.com/cli/cli/v2/internal/ghcmd` at **`L3076`**. The
+Linux result for that same package was `ok`, `2.454s`, at **`L606`**; the macOS result
+was `ok`, `2.951s`, at **`L2149`**. The directly usable common command locations were:
+
+| Observed job label | Original command-anchor line | Original package-result line |
+| --- | ---: | ---: |
+| `build (ubuntu-latest)` | `L565` | `L606` (`ok`, `2.454s`) |
+| `build (macos-latest)` | `L2108` | `L2149` (`ok`, `2.951s`) |
+| `build (windows-latest)` | `L2993` | `L3076` (`FAIL`, `0.883s`) |
+
+All three anchors contained the exact observed command:
+
+```text
+##[group]Run go test -count=1 -race -tags=integration ./...
+```
+
+These are command anchors, not inferred step names. The Lean views preserved
+`UNKNOWN STEP` and left job conclusions **unknown**. An emitted package `ok` or
+`FAIL`, or an emitted process-exit error, is not by itself a verified conclusion
+for the entire job. The `gh-bench` comparator exposed its own named step,
+`Run unit and integration tests`; its supplied output did not expose the native
+`UNKNOWN STEP` label, job/OS attribution or the assertion body.
+
+The failed-only capture has its own line numbering: the failure body is
+**`L279–L321`**, the command anchor **`L238`**, and the process-exit error **`L621`**.
+Those offsets must not be applied to the full capture. Its first view explicitly
+said that sibling logs were not captured. Another call is required to obtain them.
+
+## Material identity and provenance
+
+The source was [cli/cli run 47482515888](https://github.com/cli/cli/actions/runs/47482515888),
+at head `f9d394efff6aa48ea198dfeae5369cdcac6b248e`, attempt 1, captured with
+**GitHub CLI 2.79.0**. The full native capture hash was
+`f977f0b7c154544179b8a9d702e59d6ede470995e1d5d8adfcabcd3b02e4fe6e`;
+the failed-only native capture hash was
+`23010aa45f1f2fedcf35b710e83691cf5b077a37f22a2264016f3dc23568a3d6`.
+These are whole-capture hashes; the first-view hashes below identify exactly what
+the agents read.
+
+| First-view material | UTF-8 bytes | SHA-256 |
+| --- | ---: | --- |
+| Native --log | 16,384 | `9f7dbf9360b816386761fcfcc1692e62c7ee28226c17abd3283d8aeedb620b5b` |
+| Native --log-failed | 16,384 | `599e5d3eaf869dafd97b03e96a4f382df71112f181782d8b87abf5b50eadc4c3` |
+| Lean --log | 8,239 | `8d7a39046aad02c4424ec2dd95f14ed9932f0b1e1493b12b789f26e240b2905b` |
+| Lean --log-failed | 6,193 | `de2f8792b831c78e81494b081c81d665a063336d9fb01ce3a92a65de4040cbf0` |
+| gh-bench failures | 452 | `caf8a8e90cd33a2769b4696b617060f6d89eef6c282f238acae43c806f467410` |
+
+Native prefixes came from candidate
+[`2fdea48abdb663ba0404fbaaacd36742d5db784c`](https://github.com/gustavomhss/HuGR-Lean/commit/2fdea48abdb663ba0404fbaaacd36742d5db784c),
+[CI run 47541908188](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47541908188).
+Lean and `gh-bench` views came from candidate
+[`7645e4c1fbef39bad5c8937f97dead834de6313e`](https://github.com/gustavomhss/HuGR-Lean/commit/7645e4c1fbef39bad5c8937f97dead834de6313e),
+[CI run 47542692534](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47542692534).
+Both native prefixes were separately checked to be byte-identical between those
+candidate artifacts, so this comparison does not substitute different native
+first screens. The Lean views are tied to the later candidate; this report does
+not relabel the earlier views as current output.
+
+The comparator was **gh-bench v0.1.14**, binary SHA-256
+`921a32433f9de15c09d08e378c41bdc45da305cf4494808ca9022b246087da21`, invoked
+as `gh-bench failures --runs 47482515888`. Existing capture receipts measured the
+Lean full view at **2,946 tokens**, Lean failed-only at **2,132 tokens**, and
+`gh-bench` at **147 tokens**, using `@dqbd/tiktoken@1.0.22`, `o200k_base`.
+Token counts for the two 16-KiB native prefixes were not measured in this pilot;
+whole-log token counts must not be substituted for them.
+
+## Timing receipt
+
+Each elapsed value is the arithmetic difference between the recorded wall-clock
+endpoints. These measurements include the allowed read and preparation of the
+answer, ending before final response delivery. They exclude the earlier native-log
+download and construction of the supplied view. The timing-only tool call did not
+provide additional evidence to the judge.
+
+| Arm | Start (`Date.now()`, epoch ms) | End (epoch ms) | Elapsed ms |
+| --- | ---: | ---: | ---: |
+| Native --log | 1796488472586 | 1796488482147 | 9,561 |
+| Native --log-failed | 1796488479466 | 1796488484323 | 4,857 |
+| Lean --log | 1796488744955 | 1796488752516 | 7,561 |
+| Lean --log-failed | 1796488937988 | 1796488944870 | 6,882 |
+| gh-bench failures | 1796488806471 | 1796488813414 | 6,943 |
+
+Only the Lean full-view arm produced a complete, evidence-backed answer to both
+sides of the requested matrix comparison in this observation. That supports the
+specific claim that this first view contained and exposed the needed evidence.
+It does not establish a human speedup, a repeatable latency advantage, statistical
+significance, or general performance over other runs. The named-step public
+holdout, large-log scale checks, native harness observation and installed recall
+verification remain separate evidence sets. For source capture reproduction see
+[the matrix-log benchmark](gh-actions-matrix-logs.md); for the acceptance contract
+see [A3 in the brief](../GH-ACTIONS-LOGS-BRIEF.md).

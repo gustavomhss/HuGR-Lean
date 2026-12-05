@@ -18,7 +18,7 @@ import tempfile
 import time
 
 from gh_actions_terminal import Terminal
-from gh_actions_trace import inspect_trace
+from gh_actions_trace import inspect_trace, trace_diagnostics
 
 SHA = lambda data: hashlib.sha256(data).hexdigest()
 RUN, JOB, REPO = "47482515888", "145556516920", "cli/cli"
@@ -55,14 +55,23 @@ def observed(shell, command, args, env, native, directory, terminal=True):
     except Exception as error:
         # Trace buffers can include private configuration reads; decoder errors must
         # never copy an unknown raw syscall line into the uploaded diagnostic.
-        label = error.args[0] if isinstance(error, AssertionError) and error.args and isinstance(error.args[0], str) and len(error.args[0]) < 150 else "syscall framing or attribution could not be verified"
+        first = error.args[0] if error.args else None
+        candidate = first[0] if isinstance(first, tuple) and first else first
+        label = candidate if isinstance(error, AssertionError) and isinstance(candidate, str) and len(candidate) < 150 else "syscall framing or attribution could not be verified"
+        counters = [part for part in first[1:] if isinstance(part, (int, bool))] if isinstance(first, tuple) else []
+        diagnostic = {"exceptionType": type(error).__name__, "error": label, "assertionCounts": counters,
+                      **trace_diagnostics(trace)}
+        if "source" in locals():
+            diagnostic.update({"nativePid": source["nativePid"], "nativeFamily": source.get("nativeFamily"),
+                               "terminalSourceBytes": len(source["terminalSource"]) if source["terminalSource"] is not None else None,
+                               "brokerReadCalls": source.get("brokerReadCalls")})
         if os.environ.get("EVIDENCE_DIR"):
             evidence = Path(os.environ["EVIDENCE_DIR"])
             evidence.mkdir(parents=True, exist_ok=True)
             (evidence / "native-trace-failure.json").write_text(json.dumps({"status": status, "argv": args,
                 "outputBytes": len(output), "outputSHA256": SHA(output), "first256Hex": output[:256].hex(),
-                "last256Hex": output[-256:].hex(), "error": label}, indent=2) + "\n")
-        raise AssertionError(label) from None
+                "last256Hex": output[-256:].hex(), **diagnostic}, indent=2) + "\n")
+        raise AssertionError((type(error).__name__, label, counters)) from None
     finally:
         for file in trace.parent.glob(trace.name + ".[0-9]*"):
             file.unlink()
