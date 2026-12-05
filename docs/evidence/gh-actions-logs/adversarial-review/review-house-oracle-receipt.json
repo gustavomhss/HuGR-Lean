@@ -1,0 +1,42 @@
+{
+  "schema": "review-house-gh-actions-oracle/1",
+  "baseCandidate": "837170cf97ebc9802c2c07a87e79f8c6a8763699",
+  "fixedCommit": "831cf7b930f34b0544b95d0264b63163b69fe5d3",
+  "finding": "P2 proof gap: complete rendered failure-body deletion accepted while its range heading remained",
+  "oldOracleSHA256": "65dc14388da4bee9c9fa45ac2e7b4aa75b8dfaac884935e335548d9168e28924",
+  "fixedOracleSHA256": "f27a9088e5a75a0fa7436dde6d2b73eee24ca6ae1c881ba8c5900db2e44e78dc",
+  "red": {
+    "baseline": {
+      "renderedRows": 40,
+      "renderedExcerpts": 2
+    },
+    "heading": "Emitted failure — #1 windows | Build | L1–L39",
+    "removedRows": 39,
+    "mutantAccepted": true,
+    "accepted": {
+      "renderedRows": 1,
+      "renderedExcerpts": 1
+    }
+  },
+  "green": {
+    "baseline": {
+      "renderedRows": 40,
+      "renderedExcerpts": 2
+    },
+    "heading": "Emitted failure — #1 windows | Build | L1–L39",
+    "removedRows": 39,
+    "mutantAccepted": false,
+    "rejection": "rendered source line L1 differs from capture"
+  },
+  "logs": {
+    "review-house-oracle-deletion-red.log": "9e806c6809d5572edd610373d97d9910230039f696289f69cfb7c7ba40b6a1af",
+    "review-house-oracle-deletion-green.log": "4456a346a2d5f10025a8e3fef0bf2313b7150bbcc257684554e2b5a184e4dd8a"
+  },
+  "nativeHarnessOrProviderExecutedLocally": false,
+  "activationAndProviderGateReview": "Source and workflow inspection; no additional concrete false pass/fail confirmed",
+  "limitations": [
+    "Does not independently prove model wire payload",
+    "Rendered evidence oracle does not independently validate job occurrence numbers, inventories or shared-payload claims",
+    "CI preceding the fix is not proof of missing-body rejection"
+  ]
+}

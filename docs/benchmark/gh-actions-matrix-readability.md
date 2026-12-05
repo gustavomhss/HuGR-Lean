@@ -1,5 +1,50 @@
 # GitHub Actions matrix logs: first-view readability pilot
 
+## Follow-up after the diagnostic corrections
+
+Candidate `d7844c5a610cbee981953a0d89e87298a819f7bc`,
+[CI 47553209225](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47553209225),
+changed both Lean inputs. Three new agents received the **same prompt below**, each
+in a fresh `fork_turns=none` session with one permitted evidence read and no recall
+or external evidence. Two judged the changed pure views; the third judged the
+actual first view produced by the installed Bash command, including its receipt.
+The [follow-up receipt](../../fixtures/gh-actions/readability-followup.json) records
+the exact inputs, independently recomputed hashes, scores and timing endpoints.
+
+| New arm | Input bytes | Requested Windows job, test, assertion and source location | Linux/macOS package results and original locations | Additional evidence needed | Answer-ready elapsed |
+| --- | ---: | --- | --- | --- | ---: |
+| Lean `--log`, pure view | 8,836 | Correct: `build (windows-latest)`, test/subtest, `feature_flags_test.go:507–509`, L3034–L3076 | Correct: Linux L606, macOS L2149; all three common command anchors | No, for the emitted-output comparison | 42,470 ms |
+| Lean `--log-failed`, pure view | 5,990 | Correct, using that capture's L279–L321 | Honest absence; no sibling result or common sibling anchor inferred | Another command for sibling output | 29,078 ms |
+| Installed Lean `--log`, captured terminal view | 8,159 | Correct, with exact original locations and an observed recovery receipt | Correct: Linux L606, macOS L2149 and command anchors L565/L2108/L2993 | No, for the emitted-output comparison | 30,670 ms |
+
+Each agent preserved `UNKNOWN STEP`, distinguished emitted package results from
+unknown job conclusions, and identified information absent from its first view.
+The installed-view agent read the receipt but did not execute recall. Actual
+installed recall is established by the separate same-invocation PTY proof.
+
+| Exact new input | SHA-256 | Start epoch ms | End epoch ms |
+| --- | --- | ---: | ---: |
+| [Pure full](../evidence/gh-actions-logs/d7844c5/cli-mixed.lean-first-screen.txt) | `e9a717328398b4dd346e930d2776b6f065f951535628aac7449b3424d5abd777` | 1796495539234 | 1796495581704 |
+| [Pure failed-only](../evidence/gh-actions-logs/d7844c5/cli-failed-only.lean-first-screen.txt) | `3a5aaa4195d81e060b311e86336a04ee8acb5cdf847579241a54c0bbfff015a7` | 1796495552005 | 1796495581083 |
+| [Installed full](../evidence/gh-actions-logs/d7844c5/cli-mixed.installed-first-screen.txt) | `a145123f19db4c7963b42ca640b712d03a82c367357302038c5ffbc440f84076` | 1796495549519 | 1796495580189 |
+
+The native full/failed-only prefixes and gh-bench response were compared byte for
+byte with this artifact and remain identical to the earlier pilot inputs. Their
+earlier observations remain attached to those exact inputs; **they were not judged
+again**. Both changed Lean arms were judged again, so their old 7,561/6,882 ms
+observations are not reused as timings of the corrected views. One new installed
+arm extends the observation to a captured real terminal first view.
+
+This remains **one observation per arm**, with different agents and answer lengths.
+The timings include reading and answer preparation and do not establish a human
+or statistical speed advantage. The native/comparator partial responses below
+still have no observed time to a complete correct answer. Complete judge session
+transcripts are not retained; the receipt retains coordinator-recorded summaries,
+criteria, exact input hashes and clock endpoints. The measured window is bounded
+text under 16 KiB, not a physical viewport or an instrumented native harness study.
+
+## Earlier five-arm observation
+
 On the pinned mixed-result GitHub CLI run, the fresh agent reading the Lean `--log`
 view answered the Windows failure and the corresponding Linux/macOS package results
 with original locations in **7,561 ms**, without another read or recall. The agents

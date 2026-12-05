@@ -1,0 +1,149 @@
+{
+  "schema": "hugr-lean/gh-actions-hosted-evidence/1",
+  "candidateSha": "d7844c5a610cbee981953a0d89e87298a819f7bc",
+  "tree": "72a12fb33b345cdbcc1834c0d22159f158964afc",
+  "ciRunId": "47553209225",
+  "ciJobId": "145777364519",
+  "ciConclusion": "success",
+  "tests": {
+    "count": 2181,
+    "pass": 2181,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 372153.475741
+  },
+  "artifact": {
+    "id": "15946768199",
+    "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47553209225/artifacts/15946768199",
+    "zipBytes": 61503,
+    "zipSha256": "03908085046d9db7f4964894c4192c047da7865e3c524104bc3b11a28eebb49f"
+  },
+  "scope": "Product correction snapshot. The stricter missing-body rendered oracle correction was published later as 5deb92a60818e26a50c2f3a31b3a93baf4933ccb; this snapshot does not qualify that later proof regression. Only bounded views and receipts retained; native first-screen prefixes omitted here because unchanged copies already exist in readability evidence. Full raw logs, raw records and syscall traces excluded.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6694,
+      "sha256": "21557996f86b74cbc9730871c28b12d3474fa564821d5b89f1a75316f37f6211"
+    },
+    {
+      "path": "attempt-ordering.installed-first-screen.txt",
+      "bytes": 8159,
+      "sha256": "3b5269547659ab17ef824d60324772c3d1d753ca030247c6a7386bbf37244063"
+    },
+    {
+      "path": "candidate-sha.txt",
+      "bytes": 41,
+      "sha256": "99c98f443f6af19879c32cc0c34e8c730559233292f412e8092eb77419a67c07"
+    },
+    {
+      "path": "cli-failed-only.installed-first-screen.txt",
+      "bytes": 6132,
+      "sha256": "bfda35368678d42ec4d165862b1e7a523527d0b8030e18e478ab71657d196039"
+    },
+    {
+      "path": "cli-failed-only.lean-first-screen.txt",
+      "bytes": 5990,
+      "sha256": "3a5aaa4195d81e060b311e86336a04ee8acb5cdf847579241a54c0bbfff015a7"
+    },
+    {
+      "path": "cli-mixed.gh-bench-first-screen.txt",
+      "bytes": 452,
+      "sha256": "caf8a8e90cd33a2769b4696b617060f6d89eef6c282f238acae43c806f467410"
+    },
+    {
+      "path": "cli-mixed.installed-first-screen.txt",
+      "bytes": 8159,
+      "sha256": "a145123f19db4c7963b42ca640b712d03a82c367357302038c5ffbc440f84076"
+    },
+    {
+      "path": "cli-mixed.lean-first-screen.txt",
+      "bytes": 8836,
+      "sha256": "e9a717328398b4dd346e930d2776b6f065f951535628aac7449b3424d5abd777"
+    },
+    {
+      "path": "cli-pass.installed-first-screen.txt",
+      "bytes": 4802,
+      "sha256": "54b6aca75397ec923f59f904fb9f8db227555883163e006344e531cfc01539ef"
+    },
+    {
+      "path": "cli-pass.lean-first-screen.txt",
+      "bytes": 4523,
+      "sha256": "b68381a7db740c47bf0ed9f47388e01fab007f0fdc77515ae31d1f083508c31b"
+    },
+    {
+      "path": "curl-regression.txt",
+      "bytes": 254,
+      "sha256": "4ba326164cf113265635bf454970a65143811ee04992c590740fb3d7abeb25eb"
+    },
+    {
+      "path": "gh-bench-measurements.json",
+      "bytes": 509,
+      "sha256": "c7aacb4b11bd3ddf751f20c440c8cc74247ef0a832115554d965807b6572ad81"
+    },
+    {
+      "path": "job-equals.installed-first-screen.txt",
+      "bytes": 6185,
+      "sha256": "c019d59419138e4b729c79002e672d2a35c34ccd6c2417321eeb62d6b161d7ef"
+    },
+    {
+      "path": "job-separate.installed-first-screen.txt",
+      "bytes": 6132,
+      "sha256": "d0eb314a3d0c4bf2079146c3241c9dc77186ef4801c5785d4764f5ded02b827b"
+    },
+    {
+      "path": "jq-holdout.installed-first-screen.txt",
+      "bytes": 5843,
+      "sha256": "55598ffcfca35123bfcfeafe2c3944e6d575ab006dba4fe15e0b4a312e9e4da6"
+    },
+    {
+      "path": "jq-holdout.lean-first-screen.txt",
+      "bytes": 5563,
+      "sha256": "868642f10b9278c690600c497bc927c904a23955a27ea2ea1d0c43927a155b9a"
+    },
+    {
+      "path": "lean-large-attempt1.lean-first-screen.txt",
+      "bytes": 6579,
+      "sha256": "8998aee63079c0ddf9d9cc43420220ca98f5de80ae3e8c5aa5ceaefcd1d37d7c"
+    },
+    {
+      "path": "lean-large.installed-first-screen.txt",
+      "bytes": 6859,
+      "sha256": "de640b557f11c42fb6165049c7a9db13ce15a7075df3ebd6727c08b59cb22f27"
+    },
+    {
+      "path": "lean-large.lean-first-screen.txt",
+      "bytes": 6579,
+      "sha256": "8998aee63079c0ddf9d9cc43420220ca98f5de80ae3e8c5aa5ceaefcd1d37d7c"
+    },
+    {
+      "path": "mutation-preservation.json",
+      "bytes": 3977,
+      "sha256": "e874a2f8448f673ccc98081c72866df58b6b35eab25d3cb1f16a8376d0ad76c4"
+    },
+    {
+      "path": "native-terminal-measurements.json",
+      "bytes": 44434,
+      "sha256": "4d79d55e2273e340112e9f64d21f8a73f452068ae657987c45191115c51b3b15"
+    },
+    {
+      "path": "opencode-native-receipt.json",
+      "bytes": 3140,
+      "sha256": "4e36088a7e6060576e9d5585423f924085e8b72aa2f638c2b581c0027d332a7b"
+    },
+    {
+      "path": "package-provenance.json",
+      "bytes": 408,
+      "sha256": "4b7e1b6acab1218ec44b7b84dd1571623e8c2e3419e538017a70692282a5288e"
+    },
+    {
+      "path": "process-proof.json",
+      "bytes": 10158,
+      "sha256": "3cb6ee2613adc09c74612d2260db089e9dd919e0ce4179cafcbaf1efac7d9a79"
+    },
+    {
+      "path": "public-measurements.json",
+      "bytes": 9930,
+      "sha256": "69ed9f23dc0cf15f600cf3ceb3e7a1828d1f5969a8e3d2f166f1ab7cd3b5330b"
+    }
+  ]
+}

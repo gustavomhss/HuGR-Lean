@@ -2,8 +2,9 @@
 
 This review follows the pushed PR #193 candidate
 `3afec0ada0e6bd585c1c9a40526a8fc620f9f1ce`. It records four product corrections,
-local regression evidence and stronger acceptance gates. **Hosted qualification
-of the follow-up is pending.** The earlier [acceptance report](GH-ACTIONS-LOGS-ACCEPTANCE.md)
+local regression evidence and stronger acceptance gates. **The product correction
+snapshot passed hosted qualification at `d7844c5`**, with 2,181 tests and no failures
+or skips; the later oracle correction is identified separately below. The earlier [acceptance report](GH-ACTIONS-LOGS-ACCEPTANCE.md)
 and its receipts retain their own commit identities; they do not qualify these changes.
 
 The product fixes were tested locally at
@@ -139,8 +140,10 @@ The integration includes `837170cf97ebc9802c2c07a87e79f8c6a8763699`:
   model consumption. The fault test is named `native harness proof rejects
   missing activation and unavailable model consumption`.
 
-These describe implemented gates inspected during this review. Their new hosted
-receipts and results must be attached to the new exact candidate. Compact output
+These gates are exercised by the exact-SHA workflow. The
+[d7844c5 receipts](evidence/gh-actions-logs/d7844c5/README.md) prove the stronger
+activation/provider gate and corrected product, before the subsequent missing-body
+oracle correction below. The draft PR links the latest exact-head result. Compact output
 inside ordinary non-PTY OpenCode remains pending; the proof concerns its native
 boundary and subsequent model consumption.
 
@@ -156,6 +159,13 @@ unaltered 40-row, two-excerpt view remains valid. The
 [RED](evidence/gh-actions-logs/adversarial-review/review-house-oracle-deletion-red.txt)
 and [GREEN](evidence/gh-actions-logs/adversarial-review/review-house-oracle-deletion-green.txt)
 outputs are retained. Candidate `d7844c5` predates this oracle correction.
+The correction was published in `5deb92a60818e26a50c2f3a31b3a93baf4933ccb`,
+with [CI 47553865555](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47553865555).
+The [independent review receipt](evidence/gh-actions-logs/adversarial-review/review-house-oracle-receipt.json)
+records the exact oracle hash. Its scope is rendered excerpt fidelity; occurrence
+numbers, inventories, shared-payload claims and comparison selection have separate
+profile tests. The harness receipt observes its exported tool output and subsequent
+model response, not the provider's wire payload.
 
 ## Evidence identities and remaining limits
 
@@ -171,9 +181,11 @@ they identify the inspected evidence, not qualification of the follow-up:
 
 The selected local reproduction receipts and short test outputs are retained in
 [adversarial-review](evidence/gh-actions-logs/adversarial-review/manifest.json),
-without complete raw captures. They are not hosted artifact receipts. No new human or fresh-agent readability
-judgment was performed in this review. Changed views need fresh measurements and
-either new judgments or explicit byte equality to previously judged inputs. The
+without complete raw captures. They are not hosted artifact receipts. The later
+[follow-up readability observation](benchmark/gh-actions-matrix-readability.md)
+judged both changed pure views and the actual installed full view in three new
+sessions, using the same prompt and one read per agent. Native/comparator inputs
+remain byte-identical to the earlier pilot; no human speedup is claimed. The
 old named-step holdout cannot qualify changed profile source through its former
 byte-identical-source argument.
 
@@ -188,5 +200,8 @@ this review. The earlier 7,209,048-byte controlled recovery test and this new
 12,800,001-byte reducer stress case remain separate forms of synthetic evidence;
 neither resolves the historical capture gap.
 
-New exact-SHA hosted CI, installed process/recovery results, public measurements
-and readability observations remain to be recorded after the pending run.
+The [corrected-product snapshot](evidence/gh-actions-logs/d7844c5/README.md) records
+new installed process/recovery results and public measurements. Its large public
+view now includes all three 23-line TAP diagnostics, rather than only their first
+four rows. The final PR-head CI independently runs the missing-body oracle gate,
+six mutation probes and the complete acceptance workflow.

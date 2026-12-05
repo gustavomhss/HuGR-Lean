@@ -12,18 +12,43 @@ complete original is saved, read back and compared byte for byte. The independen
 collector from [#191](https://github.com/gustavomhss/HuGR-Lean/pull/191) still owns
 the original and the terminal writer if the Node process dies.
 
-## Follow-up review status
+## Follow-up qualification
 
 Review after published candidate `3afec0ada0e6bd585c1c9a40526a8fc620f9f1ce`
 found truncated Error/panic/TAP diagnostics, repeated-block work that could exceed
 the broker response window, a single-space `make test` anchor mismatch, and an
-overstated `--log-failed` absence message. The follow-up fixes have focused
-regressions and stronger rendered-source and native-harness proof gates. Their
-exact-SHA hosted qualification is pending; earlier green receipts do not cover
-these newly reproduced cases. The changed profile also requires new view hashes
-before the earlier readability or named-step results can qualify its output.
+overstated `--log-failed` absence message. The follow-up fixes passed
+[CI 47553209225](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47553209225)
+at `d7844c5a610cbee981953a0d89e87298a819f7bc`: **2,181 tests, zero failures/skips**,
+typecheck, build, structure, installed-package smoke, 44 process checks, 16 real-gh
+cases, actual OpenCode native-tool/model consumption and six restored mutants.
+The [retained corrected-product snapshot](evidence/gh-actions-logs/d7844c5/README.md)
+contains the new hashes, sizes, phase timings, native recovery and package receipts.
+
+The real large capture now exposes the complete three TAP diagnostics, including
+cause, expected/actual, source location and stack, in **6,579 bytes / 2,687 tokens**.
+The mixed pure view is **8,836 bytes / 3,159 tokens**; failed-only is **5,990 bytes /
+2,038 tokens**. A [fresh follow-up readability observation](benchmark/gh-actions-matrix-readability.md)
+judged both changed pure views and an **8,159-byte installed terminal view**. The
+full views answered the Windows and sibling questions with exact locations in
+42,470 ms (pure) and 30,670 ms (installed), each without another evidence read.
+Failed-only identified Windows in 29,078 ms and reported the missing siblings.
+These single observations are not a speedup claim.
+
+Independent cross-review also closed a false pass in the rendered-source oracle:
+every promised excerpt body is now required. That correction was published as
+`5deb92a60818e26a50c2f3a31b3a93baf4933ccb`, separately from the snapshot above.
+The [review record](GH-ACTIONS-LOGS-REVIEW.md) explains all corrections and RED/GREEN
+proof. The draft PR links the latest exact-head CI and artifact; each retained
+receipt qualifies its own SHA. The earlier named-step holdout does not qualify
+the changed profile through its former source-identity argument. Current public
+captures preserve `UNKNOWN STEP`; named-step regression coverage is controlled.
 
 ## Earlier completed qualification
+
+The measurements and tables in the remainder of this original implementation
+record use the earlier snapshot explicitly identified below. Use the follow-up
+snapshot and readability section above for the corrected product measurements.
 
 **The earlier terminal path and native harness boundary passed hosted qualification.**
 The recorded snapshot is candidate `ec035466e5047a3d54887b37f78d001b7b186159`,
