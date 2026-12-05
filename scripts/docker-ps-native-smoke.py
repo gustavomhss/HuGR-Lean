@@ -283,8 +283,9 @@ def main():
     try:
         run([docker, "pull", args.image], env)
         image = run([docker, "image", "inspect", args.image, "--format", "{{.Id}}"], env).stdout.decode().strip()
-        for name, ports in [("running-empty", []), ("running-ports", ["--expose", "8080/tcp"])]:
-            command = [docker, "run", "--detach", "--network", "none", "--name", prefix + "-" + name,
+        for name, network, ports in [("running-empty", "none", []),
+                                     ("running-ports", "bridge", ["--publish", "127.0.0.1::8080"])]:
+            command = [docker, "run", "--detach", "--network", network, "--name", prefix + "-" + name,
                        *ports, args.image, "sh", "-c", "sleep 600"]
             containers.append(run(command, env).stdout.decode().strip())
         stopped = run([docker, "create", "--network", "none", "--name", prefix + "-stopped",
@@ -310,6 +311,14 @@ def main():
         failure = capture_record(output, "failure", ["docker", "ps"], failed_env, version)
         assert failure["termination"]["code"] != 0 and failure["stderrBoundary"]["bytes"] > 0
         records.append(failure)
+        # Preserve truthful raw provenance even if later coverage or installed checks fail.
+        write_json(output / "receipt.json", {
+            "schema": "hugr-lean/docker-native-receipt/1", "captureState": "incomplete",
+            "platform": platform.platform(), "dockerExecutable": docker,
+            "image": args.image, "imageId": image, "containerIds": containers, "cases": records,
+            "checks": [], "harness": {"status": "pending"},
+            "sourceCommit": os.environ.get("CANDIDATE_SHA") or os.environ.get("GITHUB_SHA"),
+        })
         checks = [] if args.capture_only else verify_installed(args.lean, output, records, env)
         unicode_id = run([docker, "create", "--network", "none", "--name", prefix + "-unicode",
                           args.image, "echo", "café"], env).stdout.decode().strip()
@@ -327,7 +336,7 @@ def main():
         assert any(b"Exited (7)" in row[4] for row in all_rows)
         assert any(row[5] for row in all_rows) and any(not row[5] for row in all_rows)
         assert any(b" " in row[2] for row in all_rows)
-        receipt = {"schema": "hugr-lean/docker-native-receipt/1", "platform": platform.platform(),
+        receipt = {"schema": "hugr-lean/docker-native-receipt/1", "captureState": "complete", "platform": platform.platform(),
                    "capturedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                    "dockerExecutable": docker, "image": args.image, "imageId": image,
                    "containerIds": containers, "cases": records, "checks": checks,
