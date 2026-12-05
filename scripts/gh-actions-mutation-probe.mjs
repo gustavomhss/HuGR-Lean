@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const checks = [];
+function probe(file, before, after, tests, expected) {
+  const original = readFileSync(file), source = original.toString('utf8');
+  assert.equal(source.split(before).length, 2, 'mutation point must be unique: ' + file);
+  const run = () => spawnSync(process.execPath, ['--import', 'tsx', '--test', '--test-reporter=tap', ...tests],
+    { encoding: 'utf8', timeout: 60_000, maxBuffer: 2 * 1024 * 1024 });
+  let red;
+  try {
+    writeFileSync(file, source.replace(before, after));
+    red = run();
+    assert.equal(red.error, undefined);
+    assert.equal(red.signal, null);
+    assert.equal(red.status, 1, 'preservation mutation survived');
+    assert.match(red.stdout, expected, 'expected preservation check did not fail');
+  } finally {
+    writeFileSync(file, original);
+    assert.deepEqual(readFileSync(file), original, 'source bytes were not restored');
+  }
+  const green = run();
+  assert.equal(green.error, undefined);
+  assert.equal(green.status, 0, 'restored tests failed');
+  checks.push({ file, originalSha256: hash(original), restoredSha256: hash(readFileSync(file)),
+    mutationKilled: true, redExit: red.status, greenExit: green.status,
+    failingTests: red.stdout.split('\n').filter(line => /^not ok /u.test(line)) });
+}
+probe('src/profiles/gh-actions-parser.ts', 'span: source.span', 'span: [source.span[0] + 1, source.span[1]]',
+  ['tests/profile-gh-actions.test.ts'], /not ok .*parser retains UTF16 spans/u);
+probe('src/cli/gh-actions.ts', 'recalled === undefined || !Buffer.from(recalled, "utf8").equals(bytes)',
+  'recalled === undefined', ['tests/gh-actions-boundary.test.ts'], /not ok .*storage failure, capacity/u);
+const report = { candidateSha: process.env.CANDIDATE_SHA, restored: true, checks };
+writeFileSync(path.join(process.env.EVIDENCE_DIR, 'mutation-preservation.json'), JSON.stringify(report, null, 2) + '\n');
+console.log(JSON.stringify(report));

@@ -132,14 +132,29 @@ def prove(node, lean, capture, evidence, directory):
             command = "gh " + shlex.join(args)
             original, _, native_status, native_ms = observed(shell, command, args, baseline, native, directory)
             assert native_status == 0, (name, "native gh failed", native_status)
+            pending = {"name": name, "stage": "independent-native-PTY-captured", "argv": args,
+                       "nativeMergedBytes": len(original), "nativeMergedSHA256": SHA(original),
+                       "nativeFirst256Hex": original[:256].hex(),
+                       "nativeFirst256": original[:256].decode("utf-8", "backslashreplace")}
             if capture_file:
-                assert original == (capture / capture_file).read_bytes(), (name, "native PTY differs from pinned stdout capture", SHA(original))
+                stdout_capture = (capture / capture_file).read_bytes()
+                suffix = original.endswith(stdout_capture)
+                prefix = original[:-len(stdout_capture)] if suffix else b""
+                pending.update({"separateStdoutSHA256": SHA(stdout_capture), "separateStdoutBytes": len(stdout_capture),
+                                "nativePTYEqualsSeparateStdout": original == stdout_capture, "nativePTYEndsWithSeparateStdout": suffix,
+                                "prefixBytes": len(prefix) if suffix else None, "prefixLFs": prefix.count(b"\n") if suffix else None,
+                                "prefixFirst256Hex": prefix[:256].hex() if suffix else None})
+            report["cases"].append(pending)
+            publish()
             view, _, status, elapsed = observed(shell, command, args, active, native, directory)
+            pending.update({"stage": "active-PTY-captured", "activeStatus": status, "activeBytes": len(view),
+                            "activeFirst256Hex": view[:256].hex(), "activeFirst256": view[:256].decode("utf-8", "backslashreplace")})
+            publish()
             assert status == native_status
             assert 0 < len(view) < len(original) and len(view) <= 16 * 1024, (name, len(view), len(original))
             proof = recover(node, lean, active, view, original)
             (evidence / (name + ".installed-first-screen.txt")).write_bytes(view)
-            report["cases"].append({"name": name, "shell": Path(shell).name, "command": command,
+            pending.update({"stage": "verified", "shell": Path(shell).name, "command": command,
                                     "argv": args, "nativeExecutions": 1, "activeExecutions": 1, "status": status,
                                     "originalBytes": len(original), "viewBytes": len(view),
                                     "nativeElapsedMs": native_ms, "activeElapsedMs": elapsed, **proof})

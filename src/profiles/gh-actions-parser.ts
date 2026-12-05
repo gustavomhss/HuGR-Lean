@@ -1,5 +1,6 @@
 import { iterateLines } from "../core/lines.js";
 import type { Span } from "../core/types.js";
+import { ghActionsPreambleLength } from "./gh-actions-preamble.js";
 
 export const GH_ACTIONS_MAX_INPUT_BYTES = 16 * 1024 * 1024;
 export interface GhActionsRow {
@@ -25,6 +26,8 @@ export interface GhActionsLog {
   readonly rows: GhActionsRow[];
   readonly jobs: GhActionsJob[];
   readonly inputBytes: number;
+  /** Qualified progress controls on physical source line 1, retained in rows[0].span. */
+  readonly terminalPreamble?: Span;
 }
 
 const unsafeLabel = /[\x00-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069]/u;
@@ -43,11 +46,14 @@ function validTimestamp(value: string): boolean {
 export function parseGhActionsLog(output: string): GhActionsLog | undefined {
   const inputBytes = Buffer.byteLength(output, "utf8");
   if (!output || inputBytes > GH_ACTIONS_MAX_INPUT_BYTES || /[\ud800-\udfff]/u.test(output)) return;
+  const preamble = ghActionsPreambleLength(output);
+  if (preamble === undefined) return;
   const rows: GhActionsRow[] = [], jobs: GhActionsJob[] = [];
   let current: GhActionsJob | undefined, previousTimestamp = "";
   for (const source of iterateLines(output)) {
-    const firstBom = rows.length === 0 && source.text.startsWith("\ufeff") ? 1 : 0;
-    const match = metadata.exec(source.text.slice(firstBom));
+    const progress = rows.length === 0 ? preamble : 0;
+    const firstBom = rows.length === 0 && source.text.startsWith("\ufeff", progress) ? 1 : 0;
+    const match = metadata.exec(source.text.slice(progress + firstBom));
     if (!match) return;
     const [, job, step, payload] = match;
     if (job === undefined || step === undefined || payload === undefined || unsafeLabel.test(job) || unsafeLabel.test(step)) return;
@@ -65,7 +71,7 @@ export function parseGhActionsLog(output: string): GhActionsLog | undefined {
       current = { occurrence: jobs.length + 1, label: job, rows: [], lineStart: rows.length + 1, lineEnd: rows.length + 1 };
       jobs.push(current);
     }
-    const bodyStart = source.span[0] + firstBom + job.length + step.length + originalTime.length + space.length + 2;
+    const bodyStart = source.span[0] + progress + firstBom + job.length + step.length + originalTime.length + space.length + 2;
     const row: GhActionsRow = { line: rows.length + 1, span: source.span, bodySpan: [bodyStart, bodyStart + body.length],
       job, step, timestamp: originalTime, body, occurrence: current.occurrence };
     rows.push(row);
@@ -73,7 +79,7 @@ export function parseGhActionsLog(output: string): GhActionsLog | undefined {
     current.lineEnd = row.line;
     if (timestamp) previousTimestamp = timestamp;
   }
-  return rows.length ? { rows, jobs, inputBytes } : undefined;
+  return rows.length ? { rows, jobs, inputBytes, ...(preamble ? { terminalPreamble: [0, preamble] as Span } : {}) } : undefined;
 }
 
 /** Escape controls, rather than replaying terminal instructions from moved excerpts. */

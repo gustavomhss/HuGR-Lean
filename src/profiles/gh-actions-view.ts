@@ -51,6 +51,7 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
     return true;
   }
   if (!add(`GitHub Actions — compact evidence\n${log.rows.length} original lines; ${log.jobs.length} observed job blocks. Job IDs and conclusions: unknown.\n`)) return;
+  if (log.terminalPreamble) add(`${Buffer.byteLength(output.slice(...log.terminalPreamble))} bytes of native progress controls retained in original source line 1.\n`);
   if (options.logFailed) add("Only --log-failed output captured; sibling logs were not captured.\n");
   if (log.rows.some(row => row.step === "UNKNOWN STEP")) add("UNKNOWN STEP is the native label; matching commands below are anchors, not inferred steps.\n");
   add("L numbers refer to the original returned by the recovery receipt. Controls are escaped for safe display.\n\n");

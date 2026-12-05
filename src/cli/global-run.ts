@@ -105,7 +105,7 @@ async function main(): Promise<void> {
         finishObserved(result);
         // Only after the independent broker has completed terminal delivery.
         // RawStore's existing dead-owner recovery covers an interrupted save.
-        if (result.abandonPendingReduction) process.exit();
+        if (result.abandonPendingReduction && !result.signal) process.exit();
         return;
       }
     }

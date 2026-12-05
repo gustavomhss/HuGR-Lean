@@ -17,6 +17,7 @@ import shutil
 import signal
 import stat
 import subprocess
+import sys
 import tempfile
 import termios
 import time
@@ -296,6 +297,17 @@ def signal_readback(active, directory, checks):
             os.kill(collector, signum)
             output, status = terminal.finish(timeout=5)
             elapsed = (time.monotonic() - started) * 1000
+            if (output, status) != (BODY, -signum):
+                extra = output[len(BODY):] if output.startswith(BODY) else output[-1024:]
+                diagnostic = {"case": "signal-before-readback", "signal": name, "status": status,
+                              "outputBytes": len(output), "expectedBytes": len(BODY), "startsWithOriginal": output.startswith(BODY),
+                              "outputSHA256": SHA(output), "extraBytes": len(extra),
+                              "controlledExtraFirst1024": extra[:1024].decode("utf-8", "backslashreplace")}
+                if os.environ.get("EVIDENCE_DIR"):
+                    evidence = Path(os.environ["EVIDENCE_DIR"])
+                    evidence.mkdir(parents=True, exist_ok=True)
+                    (evidence / "process-failure-diagnostic.json").write_text(json.dumps(diagnostic, indent=2) + "\n")
+                print(json.dumps(diagnostic), file=sys.stderr, flush=True)
             assert (output, status) == (BODY, -signum), (name, len(output), status)
         emitted = invocations(directory)[before:]
         assert len(emitted) == 1 and emitted[0]["argv"] == ARGS
