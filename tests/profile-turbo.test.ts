@@ -68,4 +68,5 @@ test("retains terminal controls, payloads and task changes in the supported term
   if (changed.status !== "reduced") assert.fail("Styled report did not reduce");
   assert.ok(changed.replacement.includes(`\x1b[91m@lean/api:lint: \x1b[0m${warning}`));
   assert.equal("replacement" in filter(observe(input + "hidden output")), false);
+  assert.equal("replacement" in filter(observe(input.replace("\x1b[2m• turbo", "\x1b[8m• turbo"))), false);
 });

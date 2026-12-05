@@ -49,7 +49,8 @@ function reduce(output: string, observation: Observation): Reduction | undefined
   const argv = tokenizeCommand(observation.command);
   if (!argv || !matchTurboCommand(argv)) return;
   const tasks = requestedTasks(argv);
-  const terminalBanner = visible(rows[0]?.text ?? "") === turboBanner;
+  const banner = rows[0]?.text;
+  const terminalBanner = banner === turboBanner || banner === `\x1b[2m${turboBanner}\x1b[0m`;
   let i = terminalBanner ? 1 : 0;
   if (rows[i++]?.text !== "") return;
   const packages = scope.exec(visible(rows[i++]?.text ?? ""))?.[1]?.split(", ");
