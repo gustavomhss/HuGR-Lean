@@ -7,8 +7,8 @@ export { parseKubectlPods } from "./kubectl-pods-parser.js";
 const identityFields = new Set(["Name", "Namespace", "Controlled By"]);
 const fieldKey = (field: PodEvidence): string => `${field.container ?? ""}\0${field.field}`;
 
-interface Witness { pod: string; line: number; last: number; start: number; end: number }
-interface ViewBlock { subject: string; text: string; witnesses: Witness[]; shared: boolean }
+interface Witness { pod: string; container: string | null; line: number; last: number; start: number; end: number }
+interface ViewBlock { subject: string; scope: string; fragment: boolean; text: string; witnesses: Witness[]; shared: boolean }
 
 function subject(field: PodEvidence): string {
   if (field.field.startsWith("Events")) return `Events; container ${field.container ?? "unknown"}`;
@@ -39,8 +39,8 @@ function cohortBlocks(fields: PodEvidence[], shared: boolean, fragments = false)
   for (const cohort of cohorts.values()) {
     const field = cohort[0]!;
     result.push({ subject: subject(field) + (fragments ? ` / ${field.field.slice(field.field.lastIndexOf("/") + 1)}` : ""),
-      text: field.text, shared,
-      witnesses: cohort.map(source => ({ pod: source.pod, line: source.line,
+      scope: field.field, fragment: fragments, text: field.text, shared,
+      witnesses: cohort.map(source => ({ pod: source.pod, container: source.container, line: source.line,
         last: source.line + (source.text.match(/\n/gu)?.length ?? 1) - 1, start: source.span[0], end: source.span[1] })) });
   }
   return result;
@@ -95,7 +95,7 @@ function mergeAdjacent(blocks: ViewBlock[]): ViewBlock[] {
     if (previous && previous.subject === block.subject && previous.shared === block.shared &&
         previous.witnesses.length === block.witnesses.length && previous.witnesses.every((witness, index) => {
           const next = block.witnesses[index]!;
-          return witness.pod === next.pod && witness.end === next.start;
+          return witness.pod === next.pod && witness.container === next.container && witness.end === next.start;
         })) {
       previous.text += block.text;
       previous.witnesses = previous.witnesses.map((witness, index) => ({ ...witness,
@@ -112,8 +112,51 @@ function renderBlocks(chunks: string[], list: ViewBlock[], names: Map<string, st
       chunks.push(`# ${block.subject}\n`);
       currentSubject = block.subject;
     }
-    chunks.push(`@ ${block.witnesses.map(witness => `${names.get(witness.pod)}:${witness.line}${witness.last === witness.line ? "" : `-${witness.last}`}`).join(" ")}\n`, block.text);
+    const reference = (witness: Witness) => `${names.get(witness.pod)}:${witness.line}${witness.last === witness.line ? "" : `-${witness.last}`}`;
+    if (block.subject === "Containers" || block.subject.startsWith("Containers / ")) {
+      const containers = new Map<string, Witness[]>();
+      for (const witness of block.witnesses) {
+        const entries = containers.get(witness.container!) ?? [];
+        entries.push(witness); containers.set(witness.container!, entries);
+      }
+      chunks.push(`@ ${[...containers].map(([name, witnesses]) => `${name}[${witnesses.map(reference).join(" ")}]`).join(" ")}\n`, block.text);
+    } else chunks.push(`@ ${block.witnesses.map(reference).join(" ")}\n`, block.text);
   }
+}
+
+function factorContainers(list: ViewBlock[], names: Map<string, string>): ViewBlock[] {
+  // Configurations can coincide across regular containers, but ownership does
+  // not. Keep each occurrence's container explicit, and never cross a field,
+  // group, init-container boundary or sharedness class. Events stay separate.
+  const key = (block: ViewBlock) => JSON.stringify([block.scope, block.fragment, block.shared, block.text]);
+  const candidates = new Map<string, Set<string>>();
+  for (const block of list) {
+    if (!block.scope.startsWith("Containers/") || !block.subject.startsWith("Container ")) continue;
+    const containers = candidates.get(key(block)) ?? new Set<string>();
+    for (const witness of block.witnesses) containers.add(witness.container!);
+    candidates.set(key(block), containers);
+  }
+  const cost = (blocks: ViewBlock[]) => {
+    const chunks: string[] = []; renderBlocks(chunks, blocks, names);
+    return Buffer.byteLength(chunks.join(""));
+  };
+  let result = list, bytes = cost(list);
+  for (const [identity, containers] of candidates) {
+    if (containers.size < 2) continue;
+    const members = result.filter(block => key(block) === identity), first = members[0]!;
+    const combined: ViewBlock = { ...first, subject: "Containers" + (first.fragment ? ` / ${first.scope.slice(first.scope.lastIndexOf("/") + 1)}` : ""),
+      witnesses: members.flatMap(block => block.witnesses) };
+    const selected = new Set(members), proposed: ViewBlock[] = [];
+    for (const block of result) {
+      if (block === first) proposed.push(combined);
+      else if (!selected.has(block)) proposed.push(block);
+    }
+    const candidateBytes = cost(proposed);
+    // Joining containers can split useful adjacent ranges. Keep the original
+    // layout when the complete rendered replacement would become larger.
+    if (candidateBytes < bytes) { result = proposed; bytes = candidateBytes; }
+  }
+  return result;
 }
 
 function replicaGroups(pods: ParsedPod[]): ParsedPod[][] {
@@ -148,6 +191,7 @@ export function prototypeKubectlPods(source: string): KubectlPodsPrototype | und
     "Controlled capture only; native text does not authenticate pod boundaries.\n",
     "Ready uses rendered conditions; events are historical. Missing evidence is unknown.\n",
     "@ Pn:first-last identifies original lines for every occurrence of the exact block below. Only listed pods supply that block.\n",
+    "@ name[...] binds each enclosed source occurrence to that container.\n",
   ];
   for (const [index, members] of buckets.entries()) {
     const first = members[0]!, id = `g${index + 1}`;
@@ -174,10 +218,10 @@ export function prototypeKubectlPods(source: string): KubectlPodsPrototype | und
     }
     const rendered = blocks(members, common);
     chunks.push(`# Differences and observed events — ${id}\n`);
-    renderBlocks(chunks, rendered.filter(block => !block.shared), names);
+    renderBlocks(chunks, factorContainers(rendered.filter(block => !block.shared), names), names);
     if (common.size) {
       chunks.push(`# Exactly equal in every observed pod — ${id}\n`);
-      renderBlocks(chunks, rendered.filter(block => block.shared), names);
+      renderBlocks(chunks, factorContainers(rendered.filter(block => block.shared), names), names);
     }
   }
   const text = chunks.join("");

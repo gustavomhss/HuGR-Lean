@@ -65,7 +65,7 @@ const add = (map: Map<string, number>, key: string) => map.set(key, (map.get(key
 function observations(source: string, view: KubectlPodsPrototype): Map<string, number> {
   const original = lines(source), displayed = view.text.match(/[^\n]*\n/gu)!;
   const result = new Map<string, number>(), podNames = new Map<string, string>();
-  let container: string | null = null;
+  let container: string | null = null, mixedContainers = false;
   for (let index = 0; index < displayed.length; index++) {
     const row = displayed[index]!;
     if (row.startsWith("# Group ")) podNames.clear();
@@ -73,16 +73,26 @@ function observations(source: string, view: KubectlPodsPrototype): Map<string, n
     if (name) { podNames.set(name[1]!, name[2]!); continue; }
     const subject = /^# (?:Init container|Container) ([^ /\n]+)/u.exec(row);
     const event = /^# Events; container ([^\n]+)/u.exec(row);
+    if (row.startsWith("# ")) mixedContainers = /^# Containers(?: \/ [^\n]+)?\n$/u.test(row);
     if (subject) container = subject[1]!;
     else if (event) container = event[1] === "unknown" ? null : event[1]!;
     else if (row.startsWith("# Pod")) container = null;
     const marker = /^@ ((?:P\d+:\d+(?:-\d+)? ?)+)\n$/u.exec(row);
-    if (!marker) continue;
+    const mixed: RegExpExecArray | null = mixedContainers ? /^@ ([^\n]+)\n$/u.exec(row) : null;
+    if (!marker && !mixed) continue;
+    const references: { container: string | null; value: string }[] = [];
+    if (mixed) {
+      const groups: RegExpExecArray[] = [...mixed[1]!.matchAll(/([a-z0-9.-]+)\[((?:P\d+:\d+(?:-\d+)? ?)+)\]/gu)];
+      assert.equal(groups.map(group => group[0]).join(" "), mixed[1], "Invalid container-qualified witness syntax");
+      for (const group of groups) {
+        for (const value of group[2]!.split(" ")) references.push({ container: group[1]!, value });
+      }
+    } else for (const value of marker![1]!.split(" ")) references.push({ container, value });
     const body: string[] = [];
     while (index + 1 < displayed.length && !/^[@#] /u.test(displayed[index + 1]!)) body.push(displayed[++index]!);
     assert.ok(body.length, "Empty literal source block");
-    for (const reference of marker[1]!.split(" ")) {
-      const parsed = /^(P\d+):(\d+)(?:-(\d+))?$/u.exec(reference)!;
+    for (const reference of references) {
+      const parsed = /^(P\d+):(\d+)(?:-(\d+))?$/u.exec(reference.value)!;
       const name = podNames.get(parsed[1]!);
       assert.ok(name, "A source occurrence references an unknown pod");
       const first = Number(parsed[2]), last = Number(parsed[3] ?? parsed[2]);
@@ -91,7 +101,7 @@ function observations(source: string, view: KubectlPodsPrototype): Map<string, n
         const number = first + offset, line = original[number - 1];
         assert.ok(line, "Source reference is outside original");
         assert.equal(literal, source.slice(...line.span), "Displayed literal changed original bytes");
-        add(result, JSON.stringify([name, container, number, literal]));
+        add(result, JSON.stringify([name, reference.container, number, literal]));
       }
     }
   }
@@ -154,4 +164,54 @@ test("unknown events and malformed or one-pod inputs retain the conservative bou
   assert.match(view.text, /Events: unavailable for P1/u);
   assert.equal(prototypeKubectlPods(pod(1)), undefined);
   assert.equal(prototypeKubectlPods(source.replace("    Ready:          False", "    Ready:          Unexpected")), undefined);
+});
+
+test("equal regular-container blocks retain each owner when native container order differs", () => {
+  let reversed = pod(2);
+  const app = reversed.indexOf("  app:\n"), observer = reversed.indexOf("  observer:\n"), end = reversed.indexOf("Conditions:\n");
+  reversed = reversed.slice(0, app) + reversed.slice(observer, end) + reversed.slice(app, observer) + reversed.slice(end);
+  const source = join(pod(1), reversed, pod(3));
+  const view = prototypeKubectlPods(source)!;
+  checkObservationMultiset(source, view);
+  assert.match(view.text, /^# Containers\n@ app\[P1:/mu);
+  assert.match(view.text, / observer\[P1:/u);
+  const reassigned = { ...view, text: view.text.replace("@ app[", "@ fabricated[") };
+  assert.throws(() => checkObservationMultiset(source, reassigned), /observation occurrence/u);
+});
+
+test("partial cohorts and multiline container values keep every occurrence and sharedness", () => {
+  const environment = "    Environment:\n      MODE:    review\n      MESSAGE: a deliberately long native value repeated without editing its characters\n";
+  const first = pod(1).replaceAll("    Environment:    <none>\n", environment);
+  const second = pod(2).replaceAll("    Environment:    <none>\n", environment)
+    .replace("    Image ID:      image@sha256:shared", "    Image ID:      image@sha256:different");
+  const source = join(first, second, pod(3).replaceAll("    Environment:    <none>\n", environment));
+  const view = prototypeKubectlPods(source)!;
+  checkObservationMultiset(source, view);
+  assert.ok(!view.shared.some(field => field.container === "app" && field.field === "Containers/Image ID"));
+  assert.ok(view.shared.some(field => field.container === "observer" && field.field === "Containers/Image ID"));
+  assert.match(view.text, /image@sha256:different/u);
+});
+
+test("container factoring never crosses an init-container or event boundary", () => {
+  const init = `Init Containers:
+  setup:
+    Image:         image:stable
+    Image ID:      image@sha256:shared
+    Command:
+      sleep
+      3600
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+`;
+  const source = join(pod(1).replace("Containers:\n", init + "Containers:\n"),
+    pod(2).replace("Containers:\n", init + "Containers:\n"));
+  const view = prototypeKubectlPods(source)!;
+  checkObservationMultiset(source, view);
+  assert.doesNotMatch(view.text, /^@ .*setup\[/mu);
+  assert.match(view.text, /^# Init container setup$/mu);
+  assert.match(view.text, /^# Events; container app$/mu);
 });
