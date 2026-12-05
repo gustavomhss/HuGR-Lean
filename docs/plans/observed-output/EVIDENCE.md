@@ -1,6 +1,6 @@
 # Execution and qualification
 
-Status: W0 complete; W1/W3 candidate implementation authorized, W2 held. Utility promotion is blocked by the real model provider's free-usage limit. The user authorized execution on 2026-12-05, requested agent parallelism and committed Git checkpoints. This subsequent instruction authorizes execution of the reviewed plan; it does not authorize merging or publication.
+Status: W0 complete; W1/W3 candidates implemented, W2 held. Utility promotion is blocked by the real model provider's free-usage limit. The user authorized execution on 2026-12-05, requested agent parallelism and committed Git checkpoints. This subsequent instruction authorizes execution of the reviewed plan; it does not authorize merging or publication.
 
 - Reviewed planning commit: `4be5942f1283781c70131cb5cc98d11be97e695c`.
 - Reviewed PLAN.md SHA-256: `143b9003ed8af792c71e3d8de675a9a771f4ad39446a70039577e625ceb4fc42`.
@@ -71,3 +71,26 @@ Resource checks use paired enabled/disabled runs of the same built runner, 30 wa
 - The full local suite initially recorded 2,098 passes, three failures and one skipped test. The new namespace exposed an old shell-fixture inventory assumption; its MCP captures now have their own frozen inventory/default-routing test, and the combined/family/adapter integration run passes all 81 tests. The two other failures reproduce independently on exact unchanged base `29b7d343b2a5c68e615390ca90186220becadd2c`: Bun session test-runner SIGKILL (cause unproven), and a Bash bad-interpreter stderr line-number mismatch. No existing CLI test/gate was relaxed. Final CI uses its pinned Node 22.17.1 environment.
 - Independent review also strengthened syscall evidence: the decoder requires terminal trace records for the complete observed producer/thread lifetime, then compares the one native request/response with host hooks and model bytes. Its claim is one MCP call to that producer, not an enumeration of all broker traffic. Producer-internal reads/writes remain native behavior.
 - Draft PR: [#192](https://github.com/gustavomhss/HuGR-Lean/pull/192). Stop for review before any merge or publication.
+
+## Installed candidate and validation checkpoint
+
+The installed candidate at `8d0f2c2b50352db3aa0fb166cf1854cbf5ebd8c6` passed all eight native OpenCode cases in local **transport-only** mode. Each case recorded one completed native tool result and two fixture-model HTTP requests. The exact after-hook text reached the next request. Four positive cases passed independent reconstruction; all four no-gain/disabled controls were exact. This local run does not attest native syscall counts or argv: its report intentionally records `syscallTrace: false` and `nativeToolCalls: null`.
+
+| Installed case | Before bytes | After / next-model bytes |
+| --- | ---: | ---: |
+| Search difference | 5,685 | 1,913 |
+| Search limited | 1,542 | 1,079 |
+| Search no-gain | 154 | 154 |
+| Search disabled | 5,685 | 5,685 |
+| Copy versions | 31,214 | 15,916 |
+| Copy partial failure | 5,449 | 3,348 |
+| Copy no-gain | 1,409 | 1,409 |
+| Copy disabled | 31,214 | 31,214 |
+
+The [complete transport report](../../../fixtures/observed-output/native-host/installed-transport-only/report.json) is retained unchanged with SHA-256 `94f1a74ad715522d7991551c715fb11251bf2f96ab8ec578d9cab920493d8f49`. Its installed tarball SHA-256 is `07a594fc78c46c33de6db04dbe7b5421d4fd7683b778339dec19ceaf7557ee4a`. Selected actual bytes are committed alongside it: [search before](../../../fixtures/observed-output/native-host/installed-transport-only/search-difference.before.txt), [search after](../../../fixtures/observed-output/native-host/installed-transport-only/search-difference.after.txt), [copy before](../../../fixtures/observed-output/native-host/installed-transport-only/copy-versions.before.txt), [copy after](../../../fixtures/observed-output/native-host/installed-transport-only/copy-versions.after.txt). The saved after files also matched the independently saved next-model files exactly. Fresh producer timestamps, topic names and destination offsets can change these sizes from the frozen corpus; the report hashes identify this run's actual bytes.
+
+All ten synthetic local resource cases passed. The [local validation record](LOCAL-VALIDATION.md) retains the full measurement report, its missing runtime SHA field, exact tree comparison, initial full-suite failures, focused repair and unchanged-base CLI reproduction. The offline utility preparer also completed 34 immutable requests / 40 logical cells without any provider call. None of these is a real-model utility pass.
+
+House's focused re-review closed the complete-lifetime finding: missing producer or child-thread terminal records are rejected; complete normal and signal-terminated lifetimes are accepted and recorded. Actual full syscall proof remains a CI requirement.
+
+The first [exact-head CI run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47489664314) at `8d0f2c2` passed the frozen checksums and 38 focused family/adapter tests, then its new native job failed before producer invocation because the runner lacked `rg`. The workflow now installs `ripgrep` with `strace`; no test or proof gate was relaxed. The [failed job artifact](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47489664314/artifacts/15920495032) preserves the attempt. A subsequent run must validate the final published SHA; the final PR receipt records that exact run separately.

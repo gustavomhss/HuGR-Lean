@@ -58,7 +58,7 @@ jobs:
       - name: Install native proof prerequisites and pinned host
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y strace
+          sudo apt-get install -y strace ripgrep
           npm install --prefix "$RUNNER_TEMP/observed-deps" --save-exact --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.18.17 @opencode-ai/plugin@1.18.17
           python3 scripts/observed-output/setup-native.py "$RUNNER_TEMP/observed-producers"
       - name: Prove installed native calls and exact model-boundary bytes
