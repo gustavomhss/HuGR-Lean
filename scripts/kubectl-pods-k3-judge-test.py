@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 
@@ -54,6 +56,79 @@ class RunnerControls(unittest.TestCase):
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn(b"K3 runner requires assertions", result.stderr)
+
+
+class ConsumedInputBinding(unittest.TestCase):
+    def setUp(self):
+        self.buffers = {"input": b"original observation\n", "view": "compacta: réplica\n".encode(),
+                        "truth": b'{"items":[]}\n', "warnings": b"original warning\n"}
+        self.receipt = {"status": "verified", "runtimeWorkingTreeDirty": False}
+        self.receipt.update({name: {"path": "/fixture/" + name, "sha256": module.digest(data), "bytes": len(data)}
+                             for name, data in self.buffers.items()})
+
+    def validate(self):
+        return module._evidence.verify_consumed_inputs(self.receipt, self.buffers)
+
+    def test_the_exact_four_byte_buffers_are_bound(self):
+        result = self.validate()
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(set(result["inputs"]), set(self.buffers))
+        self.assertEqual(result["inputs"]["view"]["bytes"], len(self.buffers["view"]))
+
+    def test_replaced_bytes_of_the_same_size_are_rejected(self):
+        for name in self.buffers:
+            self.setUp()
+            self.buffers[name] = self.buffers[name][:-1] + b"!"
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Consumed bytes differ"):
+                self.validate()
+
+    def test_preflight_records_fail_closed_on_missing_or_wrong_shapes(self):
+        for record in (None, [], "verified", {}, {"path": "/fixture/input", "sha256": "0" * 64, "bytes": False},
+                       {"path": "/fixture/input", "sha256": ["0" * 64], "bytes": 1}):
+            self.setUp()
+            self.receipt["input"] = record
+            with self.subTest(record=record), self.assertRaises(ValueError):
+                self.validate()
+        for name in self.buffers:
+            self.setUp()
+            del self.receipt[name]
+            with self.subTest(missing=name), self.assertRaises(ValueError):
+                self.validate()
+
+    def test_consumed_input_types_and_set_are_exact(self):
+        for invalid in ([], {}, self.buffers | {"extra": b""}, self.buffers | {"truth": "{}"}):
+            with self.subTest(invalid=type(invalid).__name__), self.assertRaises(ValueError):
+                module._evidence.verify_consumed_inputs(self.receipt, invalid)
+
+    def test_runner_rejects_each_changed_file_before_oracle_or_inference(self):
+        for changed in self.buffers:
+            with self.subTest(changed=changed), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                captures, views = root / "captures", root / "views"
+                paths = {"input": captures / "checkout/pods-default.txt", "truth": captures / "checkout/truth.json",
+                         "view": views / "checkout/pods-default.lean.txt", "warnings": captures / "checkout/warnings.txt"}
+                for name, path in paths.items():
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(self.buffers[name])
+                blocker = root / "blocker.json"
+                blocker.write_text(json.dumps({"status": "blocked", "commandExecuted": False, "policyChanged": False}))
+                argv = ["k3-run.py", "--captures", str(captures), "--views", str(views), "--output", str(root / "output"),
+                        "--tokenizer-deps", str(root / "tokens"), "--leanctx-blocker", str(blocker),
+                        "--opencode-bin", str(root / "never-executed"), "--candidate-sha", "5" * 40, "--prepare-only"]
+
+                def preflight(command, **_):
+                    self.assertEqual(command[:3], ["node", "--import", "tsx"])
+                    paths[changed].write_bytes(self.buffers[changed][:-1] + b"!")
+                    return subprocess.CompletedProcess(command, 0, json.dumps(self.receipt).encode(), b"")
+
+                with patch.object(sys, "argv", argv), patch.object(module.subprocess, "run", side_effect=preflight), \
+                     patch.object(module, "source_oracle") as oracle, patch.object(module, "count_tokens") as tokens, \
+                     patch.object(module, "session") as inference:
+                    with self.assertRaisesRegex(ValueError, "Consumed bytes differ"):
+                        module.main()
+                    oracle.assert_not_called()
+                    tokens.assert_not_called()
+                    inference.assert_not_called()
 
 
 def observation(name, ready=True, app=True, observer=True, init=True, events=True):
@@ -214,12 +289,15 @@ class ExportBinding(unittest.TestCase):
         self.prompt, self.answer, self.session_id = "Fixed question and observation", '{"answer":"literal"}', "ses-one"
         self.export = {"info": {"id": self.session_id}, "messages": [
             {"info": {"id": "user-one", "sessionID": self.session_id, "role": "user"},
-             "parts": [{"type": "text", "text": self.prompt, "sessionID": self.session_id, "messageID": "user-one"}]},
+             "parts": [{"id": "user-part", "type": "text", "text": self.prompt,
+                        "sessionID": self.session_id, "messageID": "user-one"}]},
             {"info": {"id": "assistant-one", "sessionID": self.session_id, "role": "assistant", "parentID": "user-one",
-                      "providerID": "opencode", "modelID": "big-pickle", "finish": "stop", "time": {"completed": 2},
+                      "providerID": "opencode", "modelID": "big-pickle", "finish": "stop", "time": {"created": 1, "completed": 2},
                       "tokens": {"input": 10, "output": 8, "reasoning": 0, "cache": {"read": 0, "write": 0}}},
-             "parts": [{"type": "text", "text": self.answer, "sessionID": self.session_id, "messageID": "assistant-one"}]}]}
-        self.events = [{"type": "text", "sessionID": self.session_id, "part": {"text": self.answer}}]
+             "parts": [{"id": "answer-part", "type": "text", "text": self.answer, "sessionID": self.session_id,
+                        "messageID": "assistant-one", "time": {"start": 1, "end": 2}}]}]}
+        self.events = [{"type": "text", "timestamp": 2, "sessionID": self.session_id,
+                        "part": copy.deepcopy(self.export["messages"][1]["parts"][0])}]
 
     def validate(self):
         return module._evidence.verify_export(self.export, self.session_id, self.prompt, self.answer, module.MODEL, self.events)
@@ -227,7 +305,107 @@ class ExportBinding(unittest.TestCase):
     def test_exact_export_binding_retains_usage(self):
         result = self.validate()
         self.assertTrue(result["freshSessionVerified"] and result["exportBindingVerified"])
+        self.assertTrue(result["livePartBindingVerified"])
+        self.assertEqual(result["boundLivePartCount"], 1)
         self.assertEqual(result["fullWorkflowTokens"], {"input": 10, "output": 8, "reasoning": 0})
+
+    def test_required_parent_and_part_identity_cannot_be_defaulted(self):
+        for field in ("parentID", "id", "sessionID", "messageID"):
+            self.setUp()
+            if field == "parentID":
+                del self.export["messages"][1]["info"][field]
+            else:
+                for message in self.export["messages"]:
+                    del message["parts"][0][field]
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.validate()
+
+    def test_all_native_usage_fields_are_required_and_finite(self):
+        paths = [("input",), ("output",), ("reasoning",), ("cache",), ("cache", "read"), ("cache", "write")]
+        for path in paths:
+            self.setUp()
+            usage = self.export["messages"][1]["info"]["tokens"]
+            target = usage if len(path) == 1 else usage["cache"]
+            del target[path[-1]]
+            with self.subTest(missing=path), self.assertRaises(ValueError):
+                self.validate()
+        for value in (None, "0", False, -1, float("inf"), float("nan")):
+            self.setUp()
+            self.export["messages"][1]["info"]["tokens"]["output"] = value
+            with self.subTest(output=value), self.assertRaises(ValueError):
+                self.validate()
+
+    def test_live_part_ownership_and_identity_are_required(self):
+        for field in ("id", "sessionID", "messageID", "type"):
+            for action in ("remove", "replace"):
+                self.setUp()
+                part = self.events[0]["part"]
+                if action == "remove":
+                    del part[field]
+                else:
+                    part[field] = "different-" + field
+                with self.subTest(field=field, action=action), self.assertRaises(ValueError):
+                    self.validate()
+
+    def test_live_event_requires_its_own_session_and_timestamp(self):
+        for field in ("sessionID", "timestamp"):
+            self.setUp()
+            del self.events[0][field]
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.validate()
+
+    def test_repeated_part_ids_or_live_text_events_are_rejected(self):
+        for target in ("export", "live"):
+            self.setUp()
+            if target == "export":
+                self.export["messages"][0]["parts"][0]["id"] = "answer-part"
+            else:
+                self.events.append(copy.deepcopy(self.events[0]))
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                self.validate()
+
+    def test_array_and_record_shapes_fail_closed(self):
+        for target in ("messages", "info", "parts", "part", "tokens", "cache", "events", "event"):
+            self.setUp()
+            if target in ("messages", "info"):
+                self.export[target] = {} if target == "messages" else []
+            elif target == "parts":
+                self.export["messages"][1]["parts"] = {}
+            elif target == "part":
+                self.events[0]["part"] = []
+            elif target == "tokens":
+                self.export["messages"][1]["info"]["tokens"] = []
+            elif target == "cache":
+                self.export["messages"][1]["info"]["tokens"]["cache"] = []
+            elif target == "events":
+                self.events = {}
+            else:
+                self.events = [[]]
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                self.validate()
+
+    def test_completed_native_text_timing_must_bind_to_export(self):
+        for target in ("absent", "incomplete", "different", "exported-boolean"):
+            self.setUp()
+            if target == "absent":
+                del self.events[0]["part"]["time"]
+            elif target == "incomplete":
+                del self.events[0]["part"]["time"]["end"]
+            elif target == "exported-boolean":
+                self.export["messages"][1]["parts"][0]["time"]["start"] = True
+            else:
+                self.events[0]["part"]["time"]["end"] = 3
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                self.validate()
+
+    def test_native_step_events_bind_to_exported_assistant_parts(self):
+        start = {"id": "step-part", "sessionID": self.session_id, "messageID": "assistant-one", "type": "step-start"}
+        self.export["messages"][1]["parts"].insert(0, start)
+        self.events.insert(0, {"type": "step_start", "timestamp": 1, "sessionID": self.session_id, "part": copy.deepcopy(start)})
+        self.assertEqual(self.validate()["boundLivePartCount"], 2)
+        self.events[0]["part"]["messageID"] = "user-one"
+        with self.assertRaises(ValueError):
+            self.validate()
 
     def test_wrong_export_or_message_session_is_rejected(self):
         for target in ("export", "message", "part", "parent"):
@@ -251,7 +429,8 @@ class ExportBinding(unittest.TestCase):
                 self.validate()
 
     def test_unreported_tool_call_in_export_is_rejected(self):
-        self.export["messages"][1]["parts"].append({"type": "tool", "tool": "bash"})
+        self.export["messages"][1]["parts"].append({"id": "tool-part", "sessionID": self.session_id,
+                                                  "messageID": "assistant-one", "type": "tool", "tool": "bash"})
         with self.assertRaises(ValueError):
             self.validate()
 

@@ -3,6 +3,7 @@
 This is a benchmark oracle, not a production parser or arbitrary-boundary proof.
 It never invokes a process, reads credentials, or changes comparator policy.
 """
+import hashlib
 import math
 import re
 
@@ -132,26 +133,60 @@ def verify_input_receipt(value, prepare_only):
     return value
 
 
+def verify_consumed_inputs(receipt, consumed):
+    """Bind the exact buffers used by the scorer/model, after preflight reads."""
+    require(isinstance(receipt, dict) and receipt.get("status") == "verified", "Input preflight did not verify")
+    require(isinstance(consumed, dict) and set(consumed) == {"input", "view", "truth", "warnings"},
+            "Consumed inputs must contain the four verified buffers")
+    verified = {}
+    for name, data in consumed.items():
+        record = receipt.get(name)
+        require(isinstance(record, dict), "Missing input preflight record: " + name)
+        require(isinstance(record.get("path"), str) and bool(record["path"]), "Missing input path: " + name)
+        require(type(record.get("bytes")) is int and record["bytes"] >= 0, "Invalid input byte count: " + name)
+        require(isinstance(record.get("sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", record["sha256"]),
+                "Invalid input SHA256: " + name)
+        require(type(data) is bytes, "Consumed input must be bytes: " + name)
+        actual = {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
+        require(actual["sha256"] == record["sha256"] and actual["bytes"] == record["bytes"],
+                "Consumed bytes differ from input preflight: " + name)
+        verified[name] = actual
+    return {"status": "verified", "inputs": verified}
+
+
+def part_identity(part, session_id, message_id=None):
+    # OpenCode 1.18.17 session.ts partBase requires all three IDs, including text.
+    require(isinstance(part, dict), "Unknown message part")
+    require(all(isinstance(part.get(key), str) and bool(part[key]) for key in ("id", "sessionID", "messageID")),
+            "Missing part identity")
+    require(part["sessionID"] == session_id and (message_id is None or part["messageID"] == message_id),
+            "Part ownership disagrees with message")
+    require(part.get("ignored", False) is False and part.get("synthetic", False) is False,
+            "Export includes synthetic or ignored content")
+    return part["id"]
+
+
+def native_usage(usage):
+    require(isinstance(usage, dict) and isinstance(usage.get("cache"), dict), "Missing native token usage")
+    require(all(field in usage and numeric(usage[field]) for field in ("input", "output", "reasoning")),
+            "Missing or invalid native token usage")
+    require(all(field in usage["cache"] and numeric(usage["cache"][field]) for field in ("read", "write")),
+            "Missing or invalid native cache usage")
+    require("total" not in usage or numeric(usage["total"]), "Invalid native total token usage")
+    return usage
+
+
 def verify_export(data, session_id, prompt, answer, model, events):
     """Validate existing export/transcript data, without invoking the harness."""
     require(isinstance(session_id, str) and bool(session_id), "Missing live session ID")
     require(all(isinstance(value, str) for value in (prompt, answer, model)) and "/" in model, "Invalid comparison identity")
     require(isinstance(data, dict) and isinstance(data.get("info"), dict), "Unknown OpenCode export schema")
-    require(data["info"].get("id") == session_id and not data["info"].get("parentID"), "Export session identity is not fresh")
-    require(isinstance(events, list) and all(isinstance(event, dict) for event in events), "Unknown transcript event schema")
-    require(not any(event.get("type") in ("tool_use", "error") for event in events), "Transcript includes a tool or error")
-    require(all(event.get("sessionID", session_id) == session_id for event in events), "Transcript spans sessions")
-    require(any(event.get("sessionID") == session_id for event in events), "Missing native session event")
-    live_text = []
-    for event in events:
-        if event.get("type") == "text":
-            part = event.get("part")
-            require(isinstance(part, dict) and isinstance(part.get("text"), str), "Invalid native text event")
-            live_text.append(part["text"])
-    require("".join(live_text) == answer, "Answer differs from native text events")
+    require(data["info"].get("id") == session_id and "parentID" not in data["info"], "Export session identity is not fresh")
+    require(isinstance(events, list) and bool(events) and all(isinstance(event, dict) for event in events),
+            "Unknown transcript event schema")
     messages = data.get("messages")
     require(isinstance(messages, list) and bool(messages), "Missing exported messages")
-    users, assistants, message_ids = [], [], set()
+    users, assistants, message_ids, exported_parts = [], [], set(), {}
     for message in messages:
         require(isinstance(message, dict) and isinstance(message.get("info"), dict), "Unknown message schema")
         info, parts = message["info"], message.get("parts")
@@ -161,10 +196,9 @@ def verify_export(data, session_id, prompt, answer, model, events):
         message_ids.add(identifier)
         require(isinstance(parts, list) and bool(parts), "Missing message parts")
         for part in parts:
-            require(isinstance(part, dict), "Unknown message part")
-            require(part.get("sessionID", session_id) == session_id and part.get("messageID", identifier) == identifier,
-                    "Part ownership disagrees with message")
-            require(not part.get("ignored") and not part.get("synthetic"), "Export includes synthetic or ignored content")
+            part_id = part_identity(part, session_id, identifier)
+            require(part_id not in exported_parts, "Repeated exported part ID")
+            exported_parts[part_id] = part
         role = info.get("role")
         require(role in ("user", "assistant"), "Unexpected exported message role")
         (users if role == "user" else assistants).append(message)
@@ -173,29 +207,55 @@ def verify_export(data, session_id, prompt, answer, model, events):
             "User prompt includes other content")
     require("".join(part["text"] for part in users[0]["parts"]) == prompt, "Exported prompt differs from submitted prompt")
     provider, model_id = model.split("/", 1)
-    tokens, exported_text = [], []
+    tokens, exported_text, exported_text_ids = [], [], []
     for message in assistants:
         info = message["info"]
         require(info.get("providerID") == provider and info.get("modelID") == model_id, "Exported model differs")
-        require(not info.get("error") and info.get("parentID", users[0]["info"]["id"]) == users[0]["info"]["id"],
+        require("error" not in info and info.get("parentID") == users[0]["info"]["id"],
                 "Assistant error or unexpected parent turn")
         for part in message["parts"]:
             require(part.get("type") in ("text", "reasoning", "step-start", "step-finish"), "Export includes tool or unsupported content")
             if part["type"] == "text":
                 require(isinstance(part.get("text"), str), "Assistant text is invalid")
                 exported_text.append(part["text"])
-        usage = info.get("tokens")
-        require(isinstance(usage, dict) and isinstance(usage.get("cache", {}), dict), "Missing native token usage")
-        require(all(numeric(usage.get(field, 0)) for field in ("input", "output", "reasoning")), "Invalid native token usage")
-        require(all(numeric(usage.get("cache", {}).get(field, 0)) for field in ("read", "write")), "Invalid native cache usage")
-        tokens.append(usage)
+                exported_text_ids.append(part["id"])
+        tokens.append(native_usage(info.get("tokens")))
     require("".join(exported_text) == answer, "Exported answer differs from streamed answer")
-    require(sum(t.get("input", 0) + t.get("output", 0) for t in tokens) > 0, "No real model token usage")
+    assistant_ids = {message["info"]["id"] for message in assistants}
+    event_types = {"text": "text", "reasoning": "reasoning", "step_start": "step-start", "step_finish": "step-finish"}
+    live_text, live_text_ids = [], []
+    for event in events:
+        kind = event.get("type")
+        require(isinstance(kind, str) and kind in event_types, "Transcript includes a tool, error or unsupported event")
+        require(event.get("sessionID") == session_id, "Transcript spans sessions or lacks ownership")
+        require(type(event.get("timestamp")) is int and event["timestamp"] > 0, "Missing native event timestamp")
+        part = event.get("part")
+        part_id = part_identity(part, session_id)
+        require(part["messageID"] in assistant_ids and part_id in exported_parts, "Live part is absent from assistant export")
+        exported = exported_parts[part_id]
+        require(part["messageID"] == exported["messageID"] and part.get("type") == exported.get("type") == event_types[kind],
+                "Live/exported part identity or type differs")
+        if kind in ("text", "reasoning"):
+            require(isinstance(part.get("text"), str) and part["text"] == exported.get("text"), "Live/exported part text differs")
+            timing = part.get("time")
+            require(isinstance(timing, dict) and all(type(timing.get(key)) is int for key in ("start", "end"))
+                    and 0 <= timing["start"] <= timing["end"] and timing["end"] > 0,
+                    "Native text/reasoning part was not completed")
+            exported_timing = exported.get("time")
+            require(isinstance(exported_timing, dict) and all(type(exported_timing.get(key)) is int for key in ("start", "end"))
+                    and timing == exported_timing, "Live/exported part timing differs")
+        if kind == "text":
+            live_text.append(part["text"])
+            live_text_ids.append(part_id)
+    require(live_text_ids == exported_text_ids and "".join(live_text) == answer,
+            "Streamed answer does not bind exactly to exported text parts")
+    require(sum(t["input"] + t["output"] for t in tokens) > 0, "No real model token usage")
     completed = assistants[-1]["info"].get("time")
     require(isinstance(completed, dict) and numeric(completed.get("completed")) and completed["completed"] > 0,
             "Final assistant completion time is missing")
     require(assistants[-1]["info"].get("finish") == "stop",
             "Final assistant message is incomplete")
     return {"providerTokens": tokens, "freshSessionVerified": True, "exportBindingVerified": True,
-            "fullWorkflowTokens": {field: sum(t.get(field, 0) for t in tokens) for field in ("input", "output", "reasoning")},
-            "fullWorkflowCacheTokens": {field: sum(t.get("cache", {}).get(field, 0) for t in tokens) for field in ("read", "write")}}
+            "livePartBindingVerified": True, "boundLivePartCount": len(events),
+            "fullWorkflowTokens": {field: sum(t[field] for t in tokens) for field in ("input", "output", "reasoning")},
+            "fullWorkflowCacheTokens": {field: sum(t["cache"][field] for t in tokens) for field in ("read", "write")}}

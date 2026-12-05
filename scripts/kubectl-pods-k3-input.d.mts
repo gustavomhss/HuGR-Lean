@@ -12,6 +12,9 @@ export interface K3InputVerification {
   view: FileRecord;
   truth: FileRecord;
   recall: FileRecord;
+  warnings: FileRecord;
+  warningsReceipt: FileRecord;
+  warningsStderr: FileRecord | null;
   hint: { relativePath: string; sha256: string; bytes: number };
   metrics: FileRecord;
   sourceMatching: { status: "verified"; sources: Record<string, {

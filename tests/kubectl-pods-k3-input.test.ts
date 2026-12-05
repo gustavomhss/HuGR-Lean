@@ -19,8 +19,8 @@ const prototypeSourceHashes = Object.fromEntries(["kubectl-pods-model.ts", "kube
   }));
 
 // Small ordinary layout fixtures, authored here; not native boundary controls.
-const pod = (index: number): string => `Name:             worker-${index}
-Namespace:        checkout
+const pod = (index: number, namespace: string): string => `Name:             worker-${index}
+Namespace:        ${namespace}
 Labels:           app=worker
 Status:           Running
 Controlled By:    ReplicaSet/worker-old
@@ -38,22 +38,29 @@ Tolerations:     <none>
 Events:             <none>
 `;
 
-function fixture(t: TestContext) {
+function fixture(t: TestContext, namespace = "checkout") {
   const directory = mkdtempSync(join(tmpdir(), "lean-k3-input-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const captures = join(directory, "captures"), views = join(directory, "views"), id = "checkout/pods-default.txt";
-  const raw = pod(1) + "\n\n" + pod(2), prototype = prototypeKubectlPods(raw);
+  const raw = pod(1, namespace) + "\n\n" + pod(2, namespace), prototype = prototypeKubectlPods(raw);
   assert.ok(prototype, "The ordinary layout fixture must render");
   const recallId = id.replace(/\.txt$/u, ".original.bin");
   const hint = `\nOriginal: ${recallId} (SHA-256 ${hash(raw)}). Read this local file for complete evidence.\n`;
   const rendered = prototype.text + hint;
-  const truth = JSON.stringify({ items: [1, 2].map(index => ({ metadata: { name: `worker-${index}`, namespace: "checkout",
+  const truth = JSON.stringify({ items: [1, 2].map(index => ({ metadata: { name: `worker-${index}`, namespace,
     ownerReferences: [{ kind: "ReplicaSet", name: "worker-old", controller: true }] },
     status: { conditions: [{ type: "Ready", status: index === 1 ? "False" : "True" }],
       containerStatuses: [{ name: "app", ready: index !== 1 }] } })) });
+  const warnings = "LAST SEEN   TYPE      REASON      OBJECT         MESSAGE\n" +
+    "4s          Warning   Unhealthy   pod/worker-1   Readiness probe failed\n";
+  const warningReceipt = { argv: ["/offline/bin/kubectl", "events", "-n", "checkout", "--types=Warning"], exitCode: 0,
+    stdoutBytes: Buffer.byteLength(warnings), stdoutSha256: hash(warnings), stderrBytes: 0, stderrSha256: hash("") };
   const paths = { raw: join(captures, id), view: join(views, id.replace(/\.txt$/u, ".lean.txt")),
-    truth: join(captures, "checkout/truth.json"), recall: join(views, recallId), metrics: join(views, "metrics.json") };
-  for (const [path, content] of [[paths.raw, raw], [paths.view, rendered], [paths.truth, truth], [paths.recall, raw]]) {
+    truth: join(captures, "checkout/truth.json"), recall: join(views, recallId), metrics: join(views, "metrics.json"),
+    warnings: join(captures, "checkout/warnings.txt"), warningsReceipt: join(captures, "checkout/warnings.txt.receipt.json"),
+    warningsStderr: join(captures, "checkout/warnings.txt.stderr") };
+  for (const [path, content] of [[paths.raw, raw], [paths.view, rendered], [paths.truth, truth], [paths.recall, raw],
+    [paths.warnings, warnings], [paths.warningsStderr, ""]]) {
     mkdirSync(dirname(path!), { recursive: true }); writeFileSync(path!, content!);
   }
   const item = { id, admitted: true,
@@ -65,8 +72,9 @@ function fixture(t: TestContext) {
     prototypeSourceHashes: { ...prototypeSourceHashes }, tokenizer: { package: "@dqbd/tiktoken", version: "1.0.22", encoding: "o200k_base" },
     activation: false, prototypeOnly: true, inputs: [item] };
   const save = () => writeFileSync(paths.metrics, JSON.stringify(metrics));
-  save();
-  return { captures, views, id, raw, rendered, hint, paths, item, metrics, save,
+  const saveWarnings = () => writeFileSync(paths.warningsReceipt, JSON.stringify(warningReceipt));
+  save(); saveWarnings();
+  return { captures, views, id, raw, rendered, hint, paths, item, metrics, save, warningReceipt, saveWarnings,
     run: (sha = candidateSha) => verifyK3Input(captures, views, id, sha) };
 }
 
@@ -84,6 +92,9 @@ test("preflight verifies relocated input, exact hint and every visible observati
   assert.equal(result.hint.sha256, hash(f.hint));
   assert.equal(result.hint.relativePath, "checkout/pods-default.original.bin");
   assert.equal(result.recall.bytes, result.input.bytes);
+  assert.equal(result.warnings.sha256, hash(readFileSync(f.paths.warnings)));
+  assert.equal(result.warningsReceipt.sha256, hash(readFileSync(f.paths.warningsReceipt)));
+  assert.deepEqual(result.warningsStderr, { path: f.paths.warningsStderr, sha256: hash(""), bytes: 0 });
   assert.equal(result.sourceMatching.status, "verified");
   assert.equal(result.visibleVerification.status, "verified");
   assert.equal(result.visibleVerification.identityEntries, 2);
@@ -152,6 +163,52 @@ test("a rehashed recall file must still match the original bytes", t => {
   const f = fixture(t), changed = f.raw + "\n";
   writeFileSync(f.paths.recall, changed); f.item.recovery.sha256 = hash(changed); f.save();
   assert.throws(() => f.run(), /Recall copy differs byte for byte/u);
+});
+
+test("warnings stdout and its native receipt must exist and retain captured bytes", t => {
+  const f = fixture(t), original = readFileSync(f.paths.warnings);
+  writeFileSync(f.paths.warnings, original.toString() + "altered\n");
+  assert.throws(() => f.run(), /Warnings: SHA-256 mismatch/u);
+  writeFileSync(f.paths.warnings, original);
+  f.warningReceipt.stdoutBytes++; f.saveWarnings();
+  assert.throws(() => f.run(), /Warnings: byte count mismatch/u);
+  f.warningReceipt.stdoutBytes--; f.saveWarnings();
+  rmSync(f.paths.warnings);
+  assert.throws(() => f.run(), /ENOENT/u);
+  writeFileSync(f.paths.warnings, original); rmSync(f.paths.warningsReceipt);
+  assert.throws(() => f.run(), /ENOENT/u);
+});
+
+test("warnings receipt must identify the literal command and this namespace with exit zero", t => {
+  const f = fixture(t), argv = [...f.warningReceipt.argv];
+  for (const invalid of [[...argv, "--all-namespaces"], [argv[0]!, "get", "events", "-n", "checkout"],
+    [argv[0]!, "events", "-n", "billing", "--types=Warning"], ["", ...argv.slice(1)]]) {
+    f.warningReceipt.argv = invalid; f.saveWarnings();
+    assert.throws(() => f.run(), /Warnings receipt: (argv or namespace differs|missing kubectl executable path)/u);
+  }
+  f.warningReceipt.argv = argv; f.warningReceipt.exitCode = 1; f.saveWarnings();
+  assert.throws(() => f.run(), /native command did not exit zero/u);
+});
+
+test("warnings case namespace must also match the described pods", t => {
+  const f = fixture(t, "billing");
+  assert.throws(() => f.run(), /case namespace differs from the described pods/u);
+});
+
+test("warnings stderr is hash-bound when present and cannot disappear if nonempty", t => {
+  const f = fixture(t), stderr = "Warning: retained native diagnostic\n";
+  writeFileSync(f.paths.warningsStderr, stderr);
+  assert.throws(() => f.run(), /Warnings stderr: SHA-256 mismatch/u);
+  f.warningReceipt.stderrBytes = Buffer.byteLength(stderr); f.warningReceipt.stderrSha256 = hash(stderr); f.saveWarnings();
+  assert.equal(f.run().warningsStderr?.sha256, hash(stderr));
+  f.warningReceipt.stderrBytes++; f.saveWarnings();
+  assert.throws(() => f.run(), /Warnings stderr: byte count mismatch/u);
+  rmSync(f.paths.warningsStderr);
+  assert.throws(() => f.run(), /nonempty stderr file is missing/u);
+  f.warningReceipt.stderrBytes = 0; f.saveWarnings();
+  assert.throws(() => f.run(), /absent stderr must have the empty hash/u);
+  f.warningReceipt.stderrSha256 = hash(""); f.saveWarnings();
+  assert.equal(f.run().warningsStderr, null);
 });
 
 test("CLI emits a machine-readable receipt and fails closed on invalid input", t => {

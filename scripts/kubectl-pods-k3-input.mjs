@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { prototypeKubectlPods } from "../src/profiles/kubectl-pods.ts";
@@ -24,6 +24,28 @@ function checkedFile(path, metadata, label, requireBytes = false) {
     assert.equal(bytes.length, metadata.bytes, `${label}: byte count mismatch`);
   }
   return { bytes, record: { path, sha256, bytes: bytes.length } };
+}
+
+function checkedWarnings(captures, caseId) {
+  const namespace = dirname(caseId), path = join(captures, namespace, "warnings.txt");
+  const receiptPath = path + ".receipt.json", receiptBytes = readFileSync(receiptPath);
+  const receipt = JSON.parse(receiptBytes.toString("utf8"));
+  assert.equal(receipt.exitCode, 0, "Warnings receipt: native command did not exit zero");
+  assert.ok(Array.isArray(receipt.argv) && typeof receipt.argv[0] === "string" && receipt.argv[0].length > 0,
+    "Warnings receipt: missing kubectl executable path");
+  assert.deepEqual(receipt.argv.slice(1), ["events", "-n", namespace, "--types=Warning"],
+    "Warnings receipt: argv or namespace differs from this case");
+  const warnings = checkedFile(path, { sha256: receipt.stdoutSha256, bytes: receipt.stdoutBytes }, "Warnings", true);
+  const stderrPath = path + ".stderr";
+  let stderr = null;
+  if (existsSync(stderrPath)) {
+    stderr = checkedFile(stderrPath, { sha256: receipt.stderrSha256, bytes: receipt.stderrBytes }, "Warnings stderr", true).record;
+  } else {
+    assert.equal(receipt.stderrBytes, 0, "Warnings receipt: nonempty stderr file is missing");
+    assert.equal(receipt.stderrSha256, hash(Buffer.alloc(0)), "Warnings receipt: absent stderr must have the empty hash");
+  }
+  return { warnings: warnings.record, warningsReceipt: { path: receiptPath, sha256: hash(receiptBytes), bytes: receiptBytes.length },
+    warningsStderr: stderr };
 }
 
 /** Validate local, already captured input against the requested Git candidate.
@@ -68,6 +90,7 @@ export function verifyK3Input(captureRoot, viewRoot, caseId, expectedCandidateSh
   const input = checkedFile(join(captures, caseId), item.original, "Input", true);
   const view = checkedFile(join(views, caseId.replace(/\.txt$/u, ".lean.txt")), item.view, "View", true);
   const truth = checkedFile(join(captures, dirname(caseId), "truth.json"), item.truth, "Truth");
+  const warnings = checkedWarnings(captures, caseId);
   const recallId = caseId.replace(/\.txt$/u, ".original.bin");
   const recall = checkedFile(join(views, recallId), item.recovery, "Recall");
   assert.ok(recall.bytes.equals(input.bytes), "Recall copy differs byte for byte from the original input");
@@ -77,6 +100,8 @@ export function verifyK3Input(captureRoot, viewRoot, caseId, expectedCandidateSh
   assert.ok(Buffer.from(raw).equals(input.bytes), "Input decoding did not preserve original bytes");
   const prototype = prototypeKubectlPods(raw);
   assert.ok(prototype, "Runtime prototype did not admit the captured input");
+  assert.ok(prototype.pods.every(pod => pod.namespace === dirname(caseId)),
+    "Warnings receipt: case namespace differs from the described pods");
   const hint = `\nOriginal: ${recallId} (SHA-256 ${input.record.sha256}). Read this local file for complete evidence.\n`;
   const regenerated = Buffer.from(prototype.text + hint);
   assert.ok(regenerated.equals(view.bytes), "Regenerated prototype plus exact recall hint differs from the supplied view");
@@ -86,7 +111,7 @@ export function verifyK3Input(captureRoot, viewRoot, caseId, expectedCandidateSh
   return {
     schema: "hugr-lean/kubectl-k3-input-verification/1", status: "verified", caseId,
     candidateSha: expectedCandidateSha, runtimeCommit, runtimeWorkingTreeDirty,
-    input: input.record, view: view.record, truth: truth.record, recall: recall.record,
+    input: input.record, view: view.record, truth: truth.record, recall: recall.record, ...warnings,
     hint: { relativePath: recallId, sha256: hash(hint), bytes: Buffer.byteLength(hint) },
     metrics: { path: metricsPath, sha256: hash(metricsBytes), bytes: metricsBytes.length },
     sourceMatching: { status: "verified", sources: sourceMatches }, visibleVerification,

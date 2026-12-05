@@ -244,13 +244,17 @@ def main():
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=30)
         input_verification = _evidence.verify_input_receipt(json.loads(verification.stdout), args.prepare_only)
         view_path = args.views / relative.with_suffix(".lean.txt")
-        raw, view = raw_path.read_bytes().decode("utf-8"), view_path.read_bytes().decode("utf-8")
-        warnings = raw_path.with_name("warnings.txt").read_bytes().decode("utf-8")
-        oracle = source_oracle(raw, json.loads(raw_path.with_name("truth.json").read_text()))
+        consumed = {"input": raw_path.read_bytes(), "view": view_path.read_bytes(),
+                    "truth": raw_path.with_name("truth.json").read_bytes(),
+                    "warnings": raw_path.with_name("warnings.txt").read_bytes()}
+        consumed_verification = _evidence.verify_consumed_inputs(input_verification, consumed)
+        raw, view, warnings = (consumed[name].decode("utf-8") for name in ("input", "view", "warnings"))
+        oracle = source_oracle(raw, json.loads(consumed["truth"]))
         texts = {"native": raw, "candidate": view, "warnings": warnings}
         counts = count_tokens(args.tokenizer_deps, list(texts.values()))
         tokens = dict(zip(texts, counts))
         cases[key] = {"texts": texts, "oracle": oracle, "tokens": tokens, "inputVerification": input_verification,
+                      "consumedInputVerification": consumed_verification,
                       "sha256": {renderer: digest(text.encode()) for renderer, text in texts.items()},
                       "tokenGate": tokens["candidate"] <= tokens["native"] * .6,
                       "reductionTokens": 1 - tokens["candidate"] / tokens["native"]}

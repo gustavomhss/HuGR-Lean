@@ -63,6 +63,11 @@ jobs:
       - run: npm run typecheck
       - name: Test with bounded file concurrency
         run: node --import tsx --test --test-concurrency=2 tests/*.test.ts
+      - name: Check offline kubectl benchmark evidence
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python3 scripts/kubectl-pods-k3-judge-test.py
+          python3 scripts/kubectl-pods-k3-openrouter-test.py
       - run: npm run build
       - run: npm run smoke
       - run: npm pack --dry-run
