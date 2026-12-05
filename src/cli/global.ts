@@ -7,7 +7,7 @@ import { resolveProgram, supportsProcessReplacement } from "./launch.js";
 import { sessionStartup } from "./session-hooks.js";
 import { dockerContextStartup } from "./docker-context.js";
 
-export const globalPrograms = ["bash", "sh", "rg", "bun", "tsc", "tsgo", "npm", "pnpm", "yarn", "vite", "vitest", "eslint", "docker", "turbo", "curl"] as const;
+export const globalPrograms = ["bash", "sh", "rg", "bun", "tsc", "tsgo", "npm", "pnpm", "yarn", "vite", "vitest", "eslint", "docker", "turbo", "curl", "gh"] as const;
 const entry = fileURLToPath(new URL("./global-run.js", import.meta.url));
 const marker = "# >>> hugr-lean PATH >>>";
 const shellMarker = "# >>> hugr-lean SHELL >>>";

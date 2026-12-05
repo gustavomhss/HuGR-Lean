@@ -12,6 +12,7 @@ import { dockerPsTerminalReport } from "./docker-ps.js";
 import { literalDockerContext } from "./docker-context.js";
 import { eslintTerminalReport } from "./eslint-terminal.js";
 import { runForegroundTerminal } from "./foreground-terminal.js";
+import { ghActionsTerminalReport } from "./gh-actions.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
 import { replaceProcess } from "./launch.js";
 import { npmRunTerminalReport } from "./npm-run.js";
@@ -94,6 +95,7 @@ async function main(): Promise<void> {
       : program === "vite" || program === "vitest" ? viteVitestReport(program, args, real)
       : program === "eslint" ? eslintTerminalReport(args, real)
       : program === "curl" ? curlJsonTerminalReport(args)
+      : program === "gh" ? ghActionsTerminalReport(args)
       : program === "docker" ? literalDockerContext(dockerContext, invoked) ? dockerPsTerminalReport(invoked) : undefined
       : !bun ? terminalCompilerReport(invoked)
       : args[0] === "run" && !process.env.HUGR_LEAN_BUN_ACTIVE ? bunRunTerminalReport(args) : undefined;

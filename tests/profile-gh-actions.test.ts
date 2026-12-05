@@ -104,3 +104,47 @@ test("successful captures expose source evidence without inferring conclusions",
   assert.match(view.text, /Last source row/u);
   assert.match(view.text, /conclusion unknown/u);
 });
+
+
+test("short complete failure body is retained, longer body has an explicit continuation", () => {
+  const extra = Array.from({ length: 24 }, (_, i) => row("build (windows-latest)", "UNKNOWN STEP", `    stack frame ${i}`, 3)).join("");
+  const source = matrix().replace(/(build \(windows-latest\)\tUNKNOWN STEP\t[^\n]+FAIL\t)/u, extra + "$1");
+  const view = createGhActionsView(source);
+  assert.ok(view);
+  assert.match(view.text, /stack frame 23/u);
+  const huge = source.replace("    stack frame 0", "    " + "very long detail ".repeat(2000));
+  const bounded = createGhActionsView(huge);
+  assert.ok(bounded);
+  assert.match(bounded.text, /Failure continuation: L[0-9]+/u);
+});
+
+test("repeated command anchors do not infer UNKNOWN STEP correspondence", () => {
+  const source = matrix().replaceAll(row("build (ubuntu-latest)", "UNKNOWN STEP", "##[group]Run go test ./...", 0),
+    row("build (ubuntu-latest)", "UNKNOWN STEP", "##[group]Run go test ./...", 0).repeat(2));
+  const view = createGhActionsView(source);
+  assert.ok(view);
+  const comparisons = view.text.split("Observed blocks")[0]!;
+  assert.doesNotMatch(comparisons, /Exact common command anchor — #1 /u);
+});
+
+
+test("native timestamp-less payloads stay inside a verified job and step boundary", () => {
+  const source = row("A", "UNKNOWN STEP", "cache directory", 1) + "A\tUNKNOWN STEP\tC:\\Users\\runneradmin\\AppData\\Local\\go-build\r\n" +
+    "A\tUNKNOWN STEP\t\n" + row("A", "UNKNOWN STEP", "done", 2);
+  const log = parseGhActionsLog(source);
+  assert.ok(log);
+  assert.equal(log.rows[1]!.timestamp, "");
+  assert.equal(log.rows[1]!.body, "C:\\Users\\runneradmin\\AppData\\Local\\go-build");
+  assert.equal(log.rows.map(row => source.slice(...row.span)).join(""), source);
+  assert.equal(parseGhActionsLog("A\tUNKNOWN STEP\tno verified boundary\n"), undefined);
+  assert.equal(parseGhActionsLog(source + "B\tUNKNOWN STEP\tnew unverified job\n"), undefined);
+  assert.equal(parseGhActionsLog(source + "A\tDifferent step\tnew unverified step\n"), undefined);
+});
+
+test("bare carriage returns and Unicode line separators in payloads are safely displayed", () => {
+  const source = matrix().replace("--- FAIL: TestConfig", "--- FAIL: TestConfig\r\u2028\u2029");
+  const view = createGhActionsView(source);
+  assert.ok(view);
+  assert.doesNotMatch(view.text, /[\r\u2028\u2029]/u);
+  assert.match(view.text, /\\x0d\\u2028\\u2029/u);
+});

@@ -28,7 +28,8 @@ export interface GhActionsLog {
 }
 
 const unsafeLabel = /[\x00-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069]/u;
-const frame = /^([^\t]+)\t([^\t]+)\t(\ufeff?(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z))( ?)(.*)$/u;
+const metadata = /^([^\t]+)\t([^\t]+)\t(.*)$/su;
+const timestampFrame = /^(\ufeff?(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z))( ?)(.*)$/su;
 function validTimestamp(value: string): boolean {
   const [date, time] = value.split("T");
   if (!date || !time || !/^\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z$/u.test(time)) return false;
@@ -46,15 +47,21 @@ export function parseGhActionsLog(output: string): GhActionsLog | undefined {
   let current: GhActionsJob | undefined, previousTimestamp = "";
   for (const source of iterateLines(output)) {
     const firstBom = rows.length === 0 && source.text.startsWith("\ufeff") ? 1 : 0;
-    const match = frame.exec(source.text.slice(firstBom));
+    const match = metadata.exec(source.text.slice(firstBom));
     if (!match) return;
-    const [, job, step, originalTime, timestamp, space, body] = match;
-    if (job === undefined || step === undefined || originalTime === undefined || timestamp === undefined || space === undefined || body === undefined ||
-        unsafeLabel.test(job) || unsafeLabel.test(step) || !validTimestamp(timestamp)) return;
+    const [, job, step, payload] = match;
+    if (job === undefined || step === undefined || payload === undefined || unsafeLabel.test(job) || unsafeLabel.test(step)) return;
+    const time = timestampFrame.exec(payload);
+    const originalTime = time?.[1] ?? "", timestamp = time?.[2] ?? "", space = time?.[3] ?? "", body = time?.[4] ?? payload;
+    if (time ? !validTimestamp(timestamp) :
+        /^\ufeff?\d{4}-\d{2}-\d{2}T/u.test(payload) || !current || current.label !== job || rows.at(-1)?.step !== step) return;
+    // gh also prefixes embedded newlines from a log record. Such payload rows
+    // have no timestamp. Admit them only inside a previously verified frame;
+    // missing/malformed timestamps cannot establish a new source boundary.
     const runner = /^(?:##\[group\])?Current runner version:/u.test(body);
     // Label changes, clock rollback and runner restarts are separate observations.
     // Equal labels are never treated as proof of GitHub identity or a retry relation.
-    if (!current || current.label !== job || timestamp < previousTimestamp || (runner && current.rows.length > 0)) {
+    if (!current || current.label !== job || (timestamp !== "" && timestamp < previousTimestamp) || (runner && current.rows.length > 0)) {
       current = { occurrence: jobs.length + 1, label: job, rows: [], lineStart: rows.length + 1, lineEnd: rows.length + 1 };
       jobs.push(current);
     }
@@ -64,7 +71,7 @@ export function parseGhActionsLog(output: string): GhActionsLog | undefined {
     rows.push(row);
     current.rows.push(row);
     current.lineEnd = row.line;
-    previousTimestamp = timestamp;
+    if (timestamp) previousTimestamp = timestamp;
   }
   return rows.length ? { rows, jobs, inputBytes } : undefined;
 }

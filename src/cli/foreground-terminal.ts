@@ -17,7 +17,11 @@ export type TerminalReport = {
   forwardTail?(partial: string): boolean;
   env?: NodeJS.ProcessEnv | undefined;
 };
-export type TerminalDocumentReport = Omit<TerminalReport, "knownLine"> & { knownLine?: never };
+export type TerminalDocumentReport = Omit<TerminalReport, "knownLine" | "reduce"> & {
+  knownLine?: never;
+  reduce(output: string): string | undefined | Promise<string | undefined>;
+  document?: { maxBytes: number; idleMs: number; replyMs: number };
+};
 type ForegroundReport = TerminalReport | TerminalDocumentReport;
 const broker = "/usr/bin/ruby";
 const limit = 4 * 1024 * 1024;
@@ -144,12 +148,23 @@ function relayOutput(report: TerminalReport) {
   };
 }
 
-function replyToDocument(reply: Duplex, chunks: readonly Buffer[], report: ForegroundReport, complete: boolean): void {
+async function replyToDocument(reply: Duplex, chunks: readonly Buffer[], report: TerminalDocumentReport,
+  complete: () => boolean, replyMs: number, interrupted: AbortSignal): Promise<void> {
   let frame: Buffer | undefined;
-  if (complete && chunks.length > 0) {
+  let timer: NodeJS.Timeout | undefined;
+  let cancel: (() => void) | undefined;
+  if (complete() && chunks.length > 0) {
     try {
       const original = Buffer.concat(chunks);
-      const view = report.reduce(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original));
+      const decoded = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original);
+      if (!Buffer.from(decoded, "utf8").equals(original)) { reply.end(); return; }
+      const expired = new Promise<undefined>(resolve => { timer = setTimeout(() => resolve(undefined), Math.max(1, replyMs - 1000)).unref(); });
+      const cancelled = new Promise<undefined>(resolve => {
+        cancel = () => resolve(undefined);
+        interrupted.addEventListener("abort", cancel, { once: true });
+        if (interrupted.aborted) cancel();
+      });
+      const view = await Promise.race([Promise.resolve(report.reduce(decoded)), expired, cancelled]);
       const bytes = view === undefined ? undefined : Buffer.from(view);
       if (bytes?.length && bytes.length < original.length) {
         const header = Buffer.alloc(4);
@@ -158,9 +173,12 @@ function replyToDocument(reply: Duplex, chunks: readonly Buffer[], report: Foreg
       }
     } catch {
       // No complete reply means the independent broker prints the original.
+    } finally {
+      clearTimeout(timer);
+      if (cancel) interrupted.removeEventListener("abort", cancel);
     }
   }
-  reply.end(frame);
+  if (!reply.destroyed) reply.end(complete() ? frame : undefined);
 }
 
 export async function runForegroundTerminal(executable: string, args: string[], report: ForegroundReport): Promise<Exit | undefined> {
@@ -168,7 +186,13 @@ export async function runForegroundTerminal(executable: string, args: string[], 
   const { rows, columns } = process.stdout;
   if (!rows || !columns) return;
   const terminal = report.knownLine === undefined ? undefined : relayOutput(report);
-  const program = terminal ? outputTerminalProgram : documentTerminalProgram + outputTerminalProgram;
+  const bounds = report.knownLine === undefined ? report.document : undefined;
+  const maxBytes = bounds?.maxBytes ?? limit, idleMs = bounds?.idleMs ?? 500, replyMs = bounds?.replyMs ?? 2000;
+  if (![maxBytes, idleMs, replyMs].every(Number.isSafeInteger) || maxBytes <= 0 || maxBytes > 16 * 1024 * 1024 ||
+      idleMs < 100 || idleMs > 5000 || replyMs < 1000 || replyMs > 15000) return;
+  const program = terminal ? outputTerminalProgram :
+    `LEAN_DOCUMENT_LIMIT = ${maxBytes}\nLEAN_DOCUMENT_IDLE = ${idleMs / 1000}\nLEAN_DOCUMENT_REPLY = ${replyMs / 1000}\n` +
+    documentTerminalProgram + outputTerminalProgram;
   const chunks: Buffer[] = [];
   let child: ReturnType<typeof spawn>;
   try {
@@ -181,6 +205,7 @@ export async function runForegroundTerminal(executable: string, args: string[], 
     return;
   }
   let result: Exit | undefined, began = false, pending: NodeJS.Signals | undefined, drained = true;
+  const interrupted = new AbortController();
   let handedOff: (() => void) | undefined;
   const lateOutput = new Promise<void>(resolve => { handedOff = resolve; });
   const control = child.stdio[3] as Duplex;
@@ -212,6 +237,7 @@ export async function runForegroundTerminal(executable: string, args: string[], 
   const handlers = forwarded.map(signal => {
     const handle = () => {
       pending ??= signal;
+      interrupted.abort();
       void terminal?.flush();
       if (began && !control.destroyed) control.write("signal " + signal.slice(3) + "\n");
     };
@@ -232,7 +258,9 @@ export async function runForegroundTerminal(executable: string, args: string[], 
         else chunks.push(chunk as Buffer);
       }
     } catch { drained = false; }
-    if (reply && !reply.destroyed) replyToDocument(reply, chunks, report, drained && !pending);
+    if (reply && !reply.destroyed && report.knownLine === undefined) {
+      await replyToDocument(reply, chunks, report, () => drained && !pending, replyMs, interrupted.signal);
+    }
     const outcome = await Promise.race([closed, lateOutput]);
     if (!outcome && result) {
       await terminal?.finish(result, false);

@@ -43,7 +43,7 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
     if (!rows.length) return false;
     const first = rows[0]!, last = rows[rows.length - 1]!;
     const text = `${title} — #${first.occurrence} ${safe(first.job)} | ${safe(first.step)} | ${range(rows)}\n` +
-      rows.map(row => `  L${row.line} ${safe(row.timestamp)} ${safe(row.body)}\n`).join("");
+      rows.map(row => `  L${row.line} ${row.timestamp ? safe(row.timestamp) : "[timestamp unavailable]"} ${safe(row.body)}\n`).join("");
     if (!add(text)) return false;
     excerpts.push({ lineStart: first.line, lineEnd: last.line, span: [first.span[0], last.span[1]],
       job: first.job, occurrence: first.occurrence, step: first.step });
@@ -60,14 +60,15 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
     if (covered.has(event.line)) continue;
     const job = log.jobs[event.occurrence - 1]!;
     const position = job.rows.indexOf(event);
-    const after = job.rows.slice(position, position + 8).filter(row => row.step === event.step);
+    const after = failureContext(job, position);
     let shown = 0;
-    for (let count = after.length; count >= 1; count--) {
-      if (Buffer.byteLength(after.slice(0, count).map(row => safe(row.body)).join("\n")) > 2400) continue;
+    for (let count = Math.min(after.length, 128); count >= 1; count--) {
+      if (Buffer.byteLength(after.slice(0, count).map(row => `${row.timestamp} ${safe(row.body)}\n`).join("")) > budget * 0.6) continue;
       if (excerpt(after.slice(0, count), "Emitted failure")) { shown = count; break; }
     }
     if (!shown) add(`Emitted failure — #${event.occurrence} ${safe(event.job)} | ${safe(event.step)} | L${event.line} (body in original)\n`);
     after.slice(0, shown).forEach(row => covered.add(row.line));
+    if (shown < after.length) add(`Failure continuation: ${range(after.slice(shown))} in the original recovery entry.\n`);
     if (bytes > budget * 0.44) break;
   }
   if (!failures.length) {
@@ -87,15 +88,21 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
   const emitted = new Set<number>();
   for (const failed of failures.slice(0, 32)) {
     const failedJob = log.jobs[failed.occurrence - 1]!;
-    const prior = failedJob.rows.filter(row => row.line < failed.line && command.test(visible(row))).at(-1);
+    const commands = failedJob.rows.filter(row => row.line < failed.line && command.test(visible(row)));
+    const prior = commands.filter(row => visible(row).startsWith("##[group]Run ")).at(-1) ?? commands.at(-1);
     const named = failed.step !== "UNKNOWN STEP";
     if (!named && !prior) continue;
+    if (resultSubject(failed) && !covered.has(failed.line) && !emitted.has(failed.line)) {
+      excerpt([failed], "Emitted package result"); emitted.add(failed.line);
+    }
     if (prior && !emitted.has(prior.line)) {
       excerpt([prior], "Observed command anchor"); emitted.add(prior.line);
     }
     for (const sibling of log.jobs) {
       if (sibling.occurrence === failed.occurrence || sibling.label === failedJob.label) continue;
-      const anchor = prior ? sibling.rows.find(row => row.body === prior.body && row.step === prior.step) : undefined;
+      const anchorCandidates = prior ? sibling.rows.filter(row => row.body === prior.body && row.step === prior.step) : [];
+      const unambiguous = prior && failedJob.rows.filter(row => row.body === prior.body && row.step === prior.step).length === 1;
+      const anchor = unambiguous && anchorCandidates.length === 1 ? anchorCandidates[0] : undefined;
       const sameStep = named && uniqueStep(failedJob, failed.step) && uniqueStep(sibling, failed.step);
       if (!anchor && !sameStep) continue;
       const scope = sibling.rows.filter(row => row.step === failed.step && (!anchor || row.line >= anchor.line));
@@ -152,4 +159,17 @@ function uniqueStep(job: GhActionsJob, step: string): boolean {
     previous = row.step;
   }
   return runs === 1;
+}
+
+
+function failureContext(job: GhActionsJob, position: number): GhActionsRow[] {
+  const first = job.rows[position]!;
+  if (!visible(first).startsWith("--- FAIL:")) return job.rows.slice(position, position + 4).filter(row => row.step === first.step);
+  let end = position + 1;
+  while (end < job.rows.length) {
+    const row = job.rows[end]!, body = visible(row);
+    if (row.step !== first.step || !(/^[ \t]/u.test(body) || !body || /^FAIL(?:\s|$)/u.test(body))) break;
+    end++;
+  }
+  return job.rows.slice(position, end);
 }

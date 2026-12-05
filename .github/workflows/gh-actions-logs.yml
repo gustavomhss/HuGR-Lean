@@ -18,8 +18,6 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_PROMPT_DISABLED: '1'
       GH_PAGER: cat
-      CAPTURE_DIR: ${{ runner.temp }}/gh-actions-private-captures
-      EVIDENCE_DIR: ${{ runner.temp }}/gh-actions-evidence
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,6 +30,9 @@ jobs:
       - name: Verify the exact checkout and provision native tools
         run: |
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          CAPTURE_DIR="$RUNNER_TEMP/gh-actions-private-captures"
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-actions-evidence"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
           mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$RUNNER_TEMP/gh-pinned"
           chmod 700 "$CAPTURE_DIR"
           sudo apt-get update -qq
@@ -44,13 +45,24 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
+        id: build
+      - name: Pack and install the exact candidate
+        id: package
+        run: node scripts/gh-actions-package.mjs
+      - name: Prove installed process boundaries and collector death
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          python3 scripts/gh-actions-terminal-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/process-proof.json"
+          python3 scripts/curl-terminal-sigkill-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/curl-regression.txt"
       - name: Capture the pinned public native baselines and measure the feature
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           npm install --prefix "$RUNNER_TEMP/gh-tokenizer" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
           TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-public-captures.mjs
       - name: Run the focused feature and preservation checks
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
-          node --import tsx --test --test-concurrency=2 tests/profile-gh-actions*.test.ts tests/*gh-actions*.test.ts tests/json-references.test.ts tests/global-shell.test.ts tests/cli-global.test.ts
+          node --import tsx --test --test-concurrency=2 tests/*gh-actions*.test.ts tests/json-references.test.ts tests/global-shell.test.ts tests/cli-global.test.ts
           npm run structure
           npm run smoke
       - name: Retain bounded views and measurement receipts only
