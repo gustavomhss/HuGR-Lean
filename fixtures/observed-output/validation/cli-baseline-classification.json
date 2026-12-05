@@ -1,0 +1,24 @@
+{
+  "baseline": "29b7d343b2a5c68e615390ca90186220becadd2c",
+  "integrationCompared": "7f88e74b1367f75a2f784fd522b397ff6da2f679",
+  "unchangedPaths": [
+    "src/cli",
+    "tests/cli-bun-session.test.ts",
+    "tests/cli-global.test.ts",
+    "package-lock.json"
+  ],
+  "worktreeClean": true,
+  "node": "v24.22.3",
+  "bash": "GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)",
+  "rubyAvailable": false,
+  "execution": "Two separate single-file TAP invocations, launched concurrently in separate exec namespaces; source/tests unchanged.",
+  "classification": {
+    "cli-bun-session": "Reproduced on unchanged base: file-level SIGKILL, runner exit 1. Underlying SIGKILL cause is not established.",
+    "cli-global": "Reproduced on unchanged base at test line 147: native Bash stderr line 7 versus shim stderr line 1; runner exit 1."
+  },
+  "conclusion": "Neither symptom requires the observed-output changes. This does not establish cause or replace exact-head CI on its pinned Node 22.17.1 environment.",
+  "logs": {
+    "cli-bun-session.tap.log": "6b3d44f5a80340ae8f64ce5fb8817399f4deb883fa010530d611f83f5f239827",
+    "cli-global.tap.log": "f2785001949b0769c35363297ef01442f20f25f1e956e336b995291b07257de2"
+  }
+}

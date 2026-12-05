@@ -202,7 +202,7 @@ export function assertSnapshot(source, changed, tool) {
   assert.ok(refs.length >= 2 && new Set(refs).size === refs.length, "Missing/duplicate native references");
   assert.equal(changed, source.slice(0, start) + "### Snapshot\n```text\n" + body + source.slice(end), "Snapshot lost refs/hierarchy/payload/preamble/suffix");
 }
-export function assertObservation(before, after, result, expected = "preserved", anchors = []) {
+export function assertObservation(before, after, result, expected = "preserved", anchors = [], verifyView) {
   assert.deepEqual(after.input, before.input, "Hook changed actual arguments");
   assert.equal(after.metadataSame, true, "Hook replaced metadata reference");
   assert.equal(after.inputSame, true, "Hook mutated arguments");
@@ -226,7 +226,8 @@ export function assertObservation(before, after, result, expected = "preserved",
     const pairs = before.output.content ? before.output.content.flatMap((block, i) => block.type === "text" ? [[block.text, after.output.content[i].text]] : []) : [[raw, changed]];
     for (const [original, replacement] of pairs) {
       if (original === replacement) continue;
-      if (expected === "json") assertJsonEquivalent(original, replacement);
+      if (expected === "custom") { assert.equal(typeof verifyView, "function"); verifyView(original, replacement); }
+      else if (expected === "json") assertJsonEquivalent(original, replacement);
       else if (expected === "snapshot") assertSnapshot(original, replacement, before.input.tool);
     }
     for (const anchor of anchors) assert.ok(changed.includes(anchor), `Lost native path/location evidence: ${anchor}`);
@@ -234,7 +235,7 @@ export function assertObservation(before, after, result, expected = "preserved",
 }
 
 export async function runHostCase({ binary = "/Users/gustavoschneiter/.opencode/bin/opencode", dependencies = process.env.HUGR_SMOKE_DEPS,
-  plugin, observe = false, disabled = false, kind = "glob", mcp, toolName, toolArgs, timeout = 60000, logLevel = "INFO" } = {}) {
+  plugin, pluginOptions, verifyView, observe = false, disabled = false, kind = "glob", mcp, toolName, toolArgs, timeout = 60000, logLevel = "INFO" } = {}) {
   assert.equal(stopping, false, "Harness stopped; refusing another case");
   const root = await mkdtemp(path.join(TEMP, "automatic-host-")), cwd = path.join(root, "project"), directory = path.join(cwd, "owned-inventory");
   return await caseDeadline(root, timeout, async (signal) => {
@@ -271,7 +272,7 @@ export async function runHostCase({ binary = "/Users/gustavoschneiter/.opencode/
       shell: "/bin/sh", autoupdate: false, snapshot: false, share: "disabled", permission: { "*": "allow", edit: "deny", question: "deny" },
       compaction: { auto: false }, lsp: false, formatter: false, agent: { title: { disable: true }, summary: { disable: true } },
       provider: { "hugr-mock": { npm: "@ai-sdk/openai-compatible", options: { baseURL: mock.url + "/v1", apiKey: "local-only" }, models: { boundary: { tool_call: true, modalities: { input: ["text", "image"], output: ["text"] }, limit: { context: 128000, output: 4096 } } } } },
-      plugin: [pathToFileURL(before).href, ...(observe ? [] : [disabled ? [spec, { automatic: false }] : spec]), pathToFileURL(after).href],
+      plugin: [pathToFileURL(before).href, ...(observe ? [] : [disabled ? [spec, { ...pluginOptions, automatic: false }] : pluginOptions ? [spec, pluginOptions] : spec]), pathToFileURL(after).href],
       mcp: mcp ?? { proof: { type: "local", command: [process.execPath, path.join(ROOT, "scripts/automatic-proof-server.mjs"), directory, path.join(root, "mcp.jsonl")], enabled: true } },
       ...(kind === "truncation" ? { tool_output: { max_lines: 3, max_bytes: 128 } } : {}) };
     await writeFile(env.OPENCODE_CONFIG, JSON.stringify(config, null, 2));
@@ -304,9 +305,9 @@ export async function runHostCase({ binary = "/Users/gustavoschneiter/.opencode/
       assert.equal(completed.state.status, "completed"); assert.equal(hooks.length, 2, "Missing before/after source hooks");
       assert.equal(result.content, completed.state.output, "Next request differs from actual completion");
       const positive = ["json", "glob", "grep", "read", "mcp-json", "mcp-attachments", "snapshot"].includes(kind);
-      const expected = observe || disabled || !positive ? "preserved" : kind === "snapshot" ? "snapshot" : kind.includes("json") || kind === "mcp-attachments" ? "json" : "paths";
+      const expected = observe || disabled ? "preserved" : verifyView ? "custom" : !positive ? "preserved" : kind === "snapshot" ? "snapshot" : kind.includes("json") || kind === "mcp-attachments" ? "json" : "paths";
       const rows = await inventory(directory), anchors = expected === "paths" ? rows.flatMap((r) => [path.basename(r.path), ...(kind === "grep" ? [r.text.trim()] : [])]) : [];
-      assertObservation(hooks[0], hooks[1], result, expected, anchors);
+      assertObservation(hooks[0], hooks[1], result, expected, anchors, verifyView);
       if (expected === "paths") assertNativePaths(hooks[0], result.content);
       const images = hooks[0].output.content?.filter((b) => b.type === "image") ?? [];
       const modelImages = mock.requests[1].messages.flatMap((m) => Array.isArray(m.content) ? m.content.filter((b) => b.type === "image_url") : []);

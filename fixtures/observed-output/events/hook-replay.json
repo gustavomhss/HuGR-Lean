@@ -1,0 +1,335 @@
+{
+  "base": "4be5942f1283781c70131cb5cc98d11be97e695c",
+  "configuration": {
+    "mode": "lossless",
+    "automatic": true,
+    "raw": false
+  },
+  "nativeHost": false,
+  "scope": "In-process existing adapter replay of actual native packets; not OpenCode-to-model qualification",
+  "results": [
+    {
+      "producer": "upstream-1.15.0",
+      "label": "window-1-network",
+      "requestId": 5,
+      "args": {
+        "pageId": 2,
+        "pageSize": 50,
+        "resourceTypes": [
+          "fetch"
+        ]
+      },
+      "isError": false,
+      "automaticInvocations": 1,
+      "observations": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 506,
+          "outputBytes": 506
+        }
+      ],
+      "packetPreserved": true,
+      "nativeTextSha256": "a8a7547b7947a107b7155c18ca97d1ac22fdae70f6d7a5de0cbe9569a44324a9"
+    },
+    {
+      "producer": "upstream-1.15.0",
+      "label": "window-2-network",
+      "requestId": 7,
+      "args": {
+        "pageId": 2,
+        "pageSize": 50,
+        "resourceTypes": [
+          "fetch"
+        ]
+      },
+      "isError": false,
+      "automaticInvocations": 1,
+      "observations": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 622,
+          "outputBytes": 622
+        }
+      ],
+      "packetPreserved": true,
+      "nativeTextSha256": "c0de152b94e68addd29e85cce6f66bda64a887db7deb7411c6cde7d6d80621d6"
+    },
+    {
+      "producer": "upstream-1.15.0",
+      "label": "window-3-network-interrupted",
+      "requestId": 9,
+      "args": {
+        "pageId": 2,
+        "pageSize": 50,
+        "resourceTypes": [
+          "fetch"
+        ]
+      },
+      "isError": false,
+      "automaticInvocations": 1,
+      "observations": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 631,
+          "outputBytes": 631
+        }
+      ],
+      "packetPreserved": true,
+      "nativeTextSha256": "986813adf7ee9080d41eb290ce40821e0b2c3e316a2928aef8389f017efd4cf1"
+    },
+    {
+      "producer": "upstream-1.15.0",
+      "label": "window-4-network-one-row",
+      "requestId": 10,
+      "args": {
+        "pageId": 2,
+        "pageSize": 1,
+        "pageIdx": 0,
+        "resourceTypes": [
+          "fetch"
+        ]
+      },
+      "isError": false,
+      "automaticInvocations": 1,
+      "observations": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 129,
+          "outputBytes": 129
+        }
+      ],
+      "packetPreserved": true,
+      "nativeTextSha256": "6471fafc427650f126cefc75356b09013ed27b556f3e56df9a5d75f6149f9f9d"
+    },
+    {
+      "producer": "upstream-1.15.0",
+      "label": "network-eventsource-scope",
+      "requestId": 12,
+      "args": {
+        "pageId": 2,
+        "resourceTypes": [
+          "eventsource"
+        ]
+      },
+      "isError": false,
+      "automaticInvocations": 1,
+      "observations": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 97,
+          "outputBytes": 97
+        }
+      ],
+      "packetPreserved": true,
+      "nativeTextSha256": "02653bf9551af11892819d83db98163470aefd1b4cf7ea1ab7bfbb00104d8411"
+    },
+    {
+      "producer": "upstream-1.15.0",
+      "label": "control-invalid-page",
+      "requestId": 13,
+      "args": {
+        "pageId": 999999,
+        "pageSize": 1
+      },
+      "isError": true,
+      "automaticInvocations": 0,
+      "observations": [],
+      "packetPreserved": true,
+      "nativeTextSha256": "d305017b3434ece09880139835f6f660d1316581b2f529c344581f2e3190ed1c"
+    },
+    {
+      "producer": "fork-78148ee",
+      "label": "window-1-ws-recovery",
+      "requestId": 6,
+      "args": {
+        "pageId": 2,
+        "wsId": 1,
+        "pageSize": 50
+      },
+      "isError": false,
+      "automaticInvocations": 1,
+      "observations": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 891,
+          "outputBytes": 891
+        }
+      ],
+      "packetPreserved": true,
+      "nativeTextSha256": "e987cfe7b2eb6b9bdeda6e15c2de328cdaaaf32a7351a47b96cf18848fbf847b"
+    },
+    {
+      "producer": "fork-78148ee",
+      "label": "window-2-ws-order",
+      "requestId": 9,
+      "args": {
+        "pageId": 2,
+        "wsId": 1,
+        "pageSize": 50
+      },
+      "isError": false,
+      "automaticInvocations": 1,
+      "observations": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 1160,
+          "outputBytes": 1160
+        }
+      ],
+      "packetPreserved": true,
+      "nativeTextSha256": "ee7525c32833fea6b28bf1b366033c75ee044cf8591f9e81d49ba1dc059c367f"
+    },
+    {
+      "producer": "fork-78148ee",
+      "label": "connections-3-interrupted",
+      "requestId": 11,
+      "args": {
+        "pageId": 2,
+        "includePreservedConnections": true
+      },
+      "isError": false,
+      "automaticInvocations": 1,
+      "observations": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 147,
+          "outputBytes": 147
+        }
+      ],
+      "packetPreserved": true,
+      "nativeTextSha256": "ce8e01ab6425c2594ba414e0291df39a8b55d6dd8b441e4a648abd97c21d3c21"
+    },
+    {
+      "producer": "fork-78148ee",
+      "label": "window-3-ws-interrupted",
+      "requestId": 12,
+      "args": {
+        "pageId": 2,
+        "wsId": 1,
+        "pageSize": 50
+      },
+      "isError": false,
+      "automaticInvocations": 1,
+      "observations": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 1160,
+          "outputBytes": 1160
+        }
+      ],
+      "packetPreserved": true,
+      "nativeTextSha256": "ee7525c32833fea6b28bf1b366033c75ee044cf8591f9e81d49ba1dc059c367f"
+    },
+    {
+      "producer": "fork-78148ee",
+      "label": "window-4-ws-one-row",
+      "requestId": 14,
+      "args": {
+        "pageId": 2,
+        "wsId": 2,
+        "pageSize": 50
+      },
+      "isError": false,
+      "automaticInvocations": 1,
+      "observations": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 157,
+          "outputBytes": 157
+        }
+      ],
+      "packetPreserved": true,
+      "nativeTextSha256": "d1a1a32c56b66aa2f691f905f19f8740dfdad7693c08f186382328ebb1c389fc"
+    },
+    {
+      "producer": "fork-78148ee",
+      "label": "control-ws-retention",
+      "requestId": 15,
+      "args": {
+        "pageId": 2,
+        "wsId": 2,
+        "pageSize": 3
+      },
+      "isError": false,
+      "automaticInvocations": 1,
+      "observations": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 292,
+          "outputBytes": 292
+        }
+      ],
+      "packetPreserved": true,
+      "nativeTextSha256": "161c501a9b95ecc6d7d61b2dcfa179448fceef565b97f52f7d771e73f08017a3"
+    },
+    {
+      "producer": "fork-78148ee",
+      "label": "control-ws-previews",
+      "requestId": 16,
+      "args": {
+        "pageId": 2,
+        "wsId": 2,
+        "filter": "long:"
+      },
+      "isError": false,
+      "automaticInvocations": 1,
+      "observations": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 277,
+          "outputBytes": 277
+        }
+      ],
+      "packetPreserved": true,
+      "nativeTextSha256": "adb456037fed3426f6532e1a626ff067861e65aeceb4a5f86cc76d0a0b80256d"
+    },
+    {
+      "producer": "fork-78148ee",
+      "label": "control-ws-newlines",
+      "requestId": 17,
+      "args": {
+        "pageId": 2,
+        "wsId": 2,
+        "filter": "line one"
+      },
+      "isError": false,
+      "automaticInvocations": 1,
+      "observations": [
+        {
+          "status": "passthrough",
+          "reason": "unsupported_or_not_smaller",
+          "inputBytes": 130,
+          "outputBytes": 130
+        }
+      ],
+      "packetPreserved": true,
+      "nativeTextSha256": "89e998a27f6d5633c505193eeed75cd10a9c5a063e316f1402ec3aaaddfe0b14"
+    },
+    {
+      "producer": "fork-78148ee",
+      "label": "control-invalid-page",
+      "requestId": 18,
+      "args": {
+        "pageId": 999999,
+        "pageSize": 1
+      },
+      "isError": true,
+      "automaticInvocations": 0,
+      "observations": [],
+      "packetPreserved": true,
+      "nativeTextSha256": "d305017b3434ece09880139835f6f660d1316581b2f529c344581f2e3190ed1c"
+    }
+  ]
+}
