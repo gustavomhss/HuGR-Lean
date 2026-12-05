@@ -299,7 +299,13 @@ gh run view --attempt=1 --log 47482515888 -R cli/cli
 
 The foreground-terminal route requires the same live terminal on stdin, stdout
 and stderr, Node.js 22.15+ and `/usr/bin/ruby`. It captures the merged native PTY
-stream, retaining the actual argv and running `gh` once. Pipes, redirections,
+stream, retaining the actual argv and running `gh` once. The collector must not
+be the terminal session leader. A persistent interactive shell provides that
+separate session owner; a one-shot tool can instead exec the command as the
+session leader, in which case the output stays native. This preserves the
+native session lifetime and signals received by descendants.
+
+Pipes, redirections,
 non-PTY shell tools, interactive selection without an ID, summaries, JSON, help
 and unsupported argument forms retain the native path. Giving both run ID and
 job ID also stays native, including `gh`'s warning that it ignores the run ID.

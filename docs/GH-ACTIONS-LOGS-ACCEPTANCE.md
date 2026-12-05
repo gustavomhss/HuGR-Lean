@@ -12,6 +12,12 @@ complete original is saved, read back and compared byte for byte. The independen
 collector from [#191](https://github.com/gustavomhss/HuGR-Lean/pull/191) still owns
 the original and the terminal writer if the Node process dies.
 
+The [native-harness follow-up](benchmark/gh-actions-native-harness.md) adds a
+separate interactive-PTY qualification gate and stronger session-leading
+passthrough checks. Its exact-head CI receipts determine coverage. The
+production collector and foreground admission remain unchanged; a replacement
+session-owner experiment was rejected after a descendant-SIGHUP regression.
+
 ## Complete script comparison and current named-step holdout
 
 Candidate `e5d2a470b34d2fadf909ecf526a189e51992ffbc` closes the measured jq
@@ -57,8 +63,9 @@ Current installed coverage comprises **18 real-gh cases**: ten compact calls,
 four pipe/redirection controls and four unsupported/native forms. All ten printed
 receipts recall the independently observed same-invocation PTY bytes exactly;
 all **406 displayed source-row occurrences in 69 excerpts** pass the independent
-render oracle. The remaining material limits are compact model-visible harness
-output, macOS/Windows host execution, live interactive-picker selection and the
+render oracle. Compact model-visible harness output has a separate
+[qualification gate](benchmark/gh-actions-native-harness.md). Other material limits
+are macOS/Windows host execution, live interactive-picker selection and the
 unavailable historical 7,198,130-byte capture. The current public large capture
 and separate 7,209,048-byte controlled test retain their own hashes.
 

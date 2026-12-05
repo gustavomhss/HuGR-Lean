@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-05",
+  "scope": "Primary-source inspection of official openai/codex tags 0.108.0 through 0.117.0; no product, credential, home, or sandbox-policy changes and no model calls.",
+  "baseline": {
+    "version": "0.107.0",
+    "commit": "19f8797c0f62abecb347e817aac36d18c5fc554e",
+    "source": "https://github.com/openai/codex/blob/19f8797c0f62abecb347e817aac36d18c5fc554e/codex-rs/linux-sandbox/src/proxy_routing.rs"
+  },
+  "proxy": {
+    "path": "codex-rs/linux-sandbox/src/proxy_routing.rs",
+    "bytes": 25023,
+    "sha256": "ae0dcb47027b69d156bf4efdf5d5640531ba73fb151ec276bc3efb061ece5bfc",
+    "gitBlobSHA1": "f57472c8a1509b8e01eaa9b6247c07da8b2749c5",
+    "allTenVersionsExactlyEqualToBaseline": true,
+    "requiredOperation": "run_host_bridge calls UnixListener::bind before writing HOST_BRIDGE_READY",
+    "runHostBridgeLine": 452,
+    "readinessFailure": "Child exits 1 on run_host_bridge error; parent read_exact then observes EOF."
+  },
+  "versions": [
+    {
+      "version": "0.108.0",
+      "tag": "rust-v0.108.0",
+      "commit": "89b79419a1e0720856d4450cf17379221e5a3b1d",
+      "tagDate": "2026-03-04T19:55:41Z",
+      "proxyEqualToBaseline": true,
+      "proxySource": "https://github.com/openai/codex/blob/89b79419a1e0720856d4450cf17379221e5a3b1d/codex-rs/linux-sandbox/src/proxy_routing.rs",
+      "memoriesMkdirCondition": "WorkspaceWrite sandbox policy; independent of memories feature toggle",
+      "memoriesMkdirLine": 1810,
+      "configSource": "https://github.com/openai/codex/blob/89b79419a1e0720856d4450cf17379221e5a3b1d/codex-rs/core/src/config/mod.rs"
+    },
+    {
+      "version": "0.109.0",
+      "tag": "rust-v0.109.0",
+      "commit": "37133fb8455766068008b8453a1da1dacae4274c",
+      "tagDate": "2026-03-04T23:13:24Z",
+      "proxyEqualToBaseline": true,
+      "proxySource": "https://github.com/openai/codex/blob/37133fb8455766068008b8453a1da1dacae4274c/codex-rs/linux-sandbox/src/proxy_routing.rs",
+      "memoriesMkdirCondition": "WorkspaceWrite sandbox policy; independent of memories feature toggle",
+      "memoriesMkdirLine": 1810,
+      "configSource": "https://github.com/openai/codex/blob/37133fb8455766068008b8453a1da1dacae4274c/codex-rs/core/src/config/mod.rs"
+    },
+    {
+      "version": "0.110.0",
+      "tag": "rust-v0.110.0",
+      "commit": "77aabe4218ab7ddaf4b6d471887bda043a4c16e6",
+      "tagDate": "2026-03-05T01:39:17Z",
+      "proxyEqualToBaseline": true,
+      "proxySource": "https://github.com/openai/codex/blob/77aabe4218ab7ddaf4b6d471887bda043a4c16e6/codex-rs/linux-sandbox/src/proxy_routing.rs",
+      "memoriesMkdirCondition": "WorkspaceWrite sandbox policy; independent of memories feature toggle",
+      "memoriesMkdirLine": 1810,
+      "configSource": "https://github.com/openai/codex/blob/77aabe4218ab7ddaf4b6d471887bda043a4c16e6/codex-rs/core/src/config/mod.rs"
+    },
+    {
+      "version": "0.111.0",
+      "tag": "rust-v0.111.0",
+      "commit": "8c75cd9afcd405d134530e53c78e5e0e4e5312a3",
+      "tagDate": "2026-03-05T18:03:10Z",
+      "proxyEqualToBaseline": true,
+      "proxySource": "https://github.com/openai/codex/blob/8c75cd9afcd405d134530e53c78e5e0e4e5312a3/codex-rs/linux-sandbox/src/proxy_routing.rs",
+      "memoriesMkdirCondition": "WorkspaceWrite sandbox policy; independent of memories feature toggle",
+      "memoriesMkdirLine": 1810,
+      "configSource": "https://github.com/openai/codex/blob/8c75cd9afcd405d134530e53c78e5e0e4e5312a3/codex-rs/core/src/config/mod.rs"
+    },
+    {
+      "version": "0.112.0",
+      "tag": "rust-v0.112.0",
+      "commit": "0ec16b2d9dd7d92f5661b132afdf4df3abb3d443",
+      "tagDate": "2026-03-08T19:47:47Z",
+      "proxyEqualToBaseline": true,
+      "proxySource": "https://github.com/openai/codex/blob/0ec16b2d9dd7d92f5661b132afdf4df3abb3d443/codex-rs/linux-sandbox/src/proxy_routing.rs",
+      "memoriesMkdirCondition": "WorkspaceWrite sandbox policy; independent of memories feature toggle",
+      "memoriesMkdirLine": 1810,
+      "configSource": "https://github.com/openai/codex/blob/0ec16b2d9dd7d92f5661b132afdf4df3abb3d443/codex-rs/core/src/config/mod.rs"
+    },
+    {
+      "version": "0.113.0",
+      "tag": "rust-v0.113.0",
+      "commit": "81c4928825d1e468447a17d6bc74b9abb48743f4",
+      "tagDate": "2026-03-10T04:17:47Z",
+      "proxyEqualToBaseline": true,
+      "proxySource": "https://github.com/openai/codex/blob/81c4928825d1e468447a17d6bc74b9abb48743f4/codex-rs/linux-sandbox/src/proxy_routing.rs",
+      "memoriesMkdirCondition": "Unconditional during config load before permission-policy selection",
+      "memoriesMkdirLine": 1938,
+      "configSource": "https://github.com/openai/codex/blob/81c4928825d1e468447a17d6bc74b9abb48743f4/codex-rs/core/src/config/mod.rs"
+    },
+    {
+      "version": "0.114.0",
+      "tag": "rust-v0.114.0",
+      "commit": "b9904c0ae4ecb773549efd6ea3fb05229402fdb9",
+      "tagDate": "2026-03-10T23:35:03Z",
+      "proxyEqualToBaseline": true,
+      "proxySource": "https://github.com/openai/codex/blob/b9904c0ae4ecb773549efd6ea3fb05229402fdb9/codex-rs/linux-sandbox/src/proxy_routing.rs",
+      "memoriesMkdirCondition": "Unconditional during config load before permission-policy selection",
+      "memoriesMkdirLine": 1938,
+      "configSource": "https://github.com/openai/codex/blob/b9904c0ae4ecb773549efd6ea3fb05229402fdb9/codex-rs/core/src/config/mod.rs"
+    },
+    {
+      "version": "0.115.0",
+      "tag": "rust-v0.115.0",
+      "commit": "f028679abb30051cec2434e624cd99975986b41b",
+      "tagDate": "2026-03-16T18:43:13Z",
+      "proxyEqualToBaseline": true,
+      "proxySource": "https://github.com/openai/codex/blob/f028679abb30051cec2434e624cd99975986b41b/codex-rs/linux-sandbox/src/proxy_routing.rs",
+      "memoriesMkdirCondition": "Unconditional during config load before permission-policy selection",
+      "memoriesMkdirLine": 2190,
+      "configSource": "https://github.com/openai/codex/blob/f028679abb30051cec2434e624cd99975986b41b/codex-rs/core/src/config/mod.rs"
+    },
+    {
+      "version": "0.116.0",
+      "tag": "rust-v0.116.0",
+      "commit": "38771c9082535aa16b4c4d0395d3532f32f656ff",
+      "tagDate": "2026-03-19T16:49:10Z",
+      "proxyEqualToBaseline": true,
+      "proxySource": "https://github.com/openai/codex/blob/38771c9082535aa16b4c4d0395d3532f32f656ff/codex-rs/linux-sandbox/src/proxy_routing.rs",
+      "memoriesMkdirCondition": "Unconditional during config load before permission-policy selection",
+      "memoriesMkdirLine": 2238,
+      "configSource": "https://github.com/openai/codex/blob/38771c9082535aa16b4c4d0395d3532f32f656ff/codex-rs/core/src/config/mod.rs"
+    },
+    {
+      "version": "0.117.0",
+      "tag": "rust-v0.117.0",
+      "commit": "4c70bff480af37b1bf1a9b352b8341060fe55755",
+      "tagDate": "2026-03-26T21:22:10Z",
+      "proxyEqualToBaseline": true,
+      "proxySource": "https://github.com/openai/codex/blob/4c70bff480af37b1bf1a9b352b8341060fe55755/codex-rs/linux-sandbox/src/proxy_routing.rs",
+      "memoriesMkdirCondition": "Unconditional during config load before permission-policy selection",
+      "memoriesMkdirLine": 2138,
+      "configSource": "https://github.com/openai/codex/blob/4c70bff480af37b1bf1a9b352b8341060fe55755/codex-rs/core/src/config/mod.rs"
+    }
+  ],
+  "introduction": {
+    "commit": "f72ab43fd193b31208cd3c306293b1b71a52a709",
+    "date": "2026-03-04T13:00:26Z",
+    "source": "https://github.com/openai/codex/commit/f72ab43fd193b31208cd3c306293b1b71a52a709",
+    "change": "Introduced create_dir_all for memories under WorkspaceWrite; included by 0.108.0."
+  },
+  "conclusion": "None of these ten versions changes the host proxy bridge requiring an AF_UNIX listener. A local policy denying that socket operation cannot be solved by choosing one of these versions. Versions 0.113.0 onward additionally create memories unconditionally. Choosing another sandbox policy in 0.108–0.112 is not a bridge fix and was not attempted.",
+  "qualification": "Source equivalence only. Runtime AF_UNIX EPERM diagnosis is separately reported by native_harness_options; this receipt does not claim a successful native-harness execution."
+}

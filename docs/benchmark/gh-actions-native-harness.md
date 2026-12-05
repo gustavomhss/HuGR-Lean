@@ -1,0 +1,88 @@
+# Native harness follow-up
+
+This follow-up keeps the production implementation from candidate
+`492294706b5bde7ec7f031d4bf1a41c4c03a09c0`. Its purpose is to qualify a native
+interactive terminal route and strengthen the unsupported-session boundary.
+The [draft PR](https://github.com/gustavomhss/HuGR-Lean/pull/193) and its exact-head
+Actions receipts record execution outcomes. A prepared test is not a passing
+compatibility claim.
+
+## Routes remain distinct
+
+| Route | Required behavior and evidence |
+| --- | --- |
+| Bash or Zsh foreground job with a persistent terminal session owner | Existing compact view, independent broker and verified byte-exact recall. |
+| Command that is itself the terminal session leader | Native output, argv, status and descendant signals. No compact claim. |
+| Ordinary pipe, redirection or captured stdout/stderr | Native bytes and process result. |
+| Codex native interactive PTY | Open an ordinary interactive Bash using `exec_command` with `tty: true`, then send the unchanged `gh run view` command through native `write_stdin`. Require actual tool output and a later model answer before qualifying. |
+| OpenCode native non-PTY `bash` tool | Existing native command/model-consumption proof. It remains a passthrough route. |
+
+The interactive route uses the harness's existing tools and a normal persistent
+shell. No shell-tool adapter, provider shim, command rewriting, harness identity
+exception or weaker foreground check is added to HuGR-Lean. Opening the shell
+and sending its command are separate native tool calls; this does not qualify a
+single-call, session-leading `exec_command` invocation.
+
+The selected inference model is
+`nvidia/nemotron-3-ultra-550b-a55b:free`, through OpenRouter's standard Responses
+API and the official Codex provider configuration, as requested by the user.
+The inference credential belongs only to the harness process and is excluded
+from tool environments and published evidence. Raw logs, traces and raw-store
+entries remain outside the artifact directory.
+
+## Why the session-owner experiment was rejected
+
+A local experiment replaced a session-leading Node shim with a persistent Ruby
+owner and delegated reduction to another Node worker. It passed 56 controlled
+mechanics checks, including worker SIGKILL, signals, byte-exact recall and
+startup faults. Those observations used an isolated runtime-path substitution
+and were never qualification of an installed, byte-identical candidate.
+
+An independent descendant-lifecycle test then rejected all four combinations
+of a 50/400 ms delayed writer and default/ignored SIGHUP. When the original
+session leader exits, native descendants receive SIGHUP. Keeping the replacement
+owner alive changed that event. Default-HUP children consequently added 19 bytes
+that were absent from native output; HUP-ignoring children kept the same bytes
+but still lost the signal. Checking output and status alone would miss the
+second defect.
+
+The [bounded counterexample](../evidence/gh-actions-logs/native-harness-followup/session-leader-rejected.json)
+records both streams' hashes, lengths, statuses, events and the runtime-path
+substitutions. The experiment is excluded from the production branch. The
+permanent session-boundary smoke instead requires native behavior, including
+descendant SIGHUP, from the unchanged installed product.
+
+## Local model access does not establish tool execution
+
+The local Codex 0.107.0 probe reached Nemotron through OpenRouter after disabling
+optional analytics through official configuration. Its attempted native tool
+execution was blocked before the command started: the environment requires a
+network proxy bridge, while an AF_UNIX listener is unavailable. The read-only
+configuration directory also prevents initialization of later tested releases.
+No protection, requirement, authentication file or home directory was changed.
+
+The [pinned source comparison](../evidence/gh-actions-logs/native-harness-followup/local-runtime-compatibility.json)
+found identical proxy-bridge code in official versions 0.107.0 through 0.117.0.
+That investigation rules out attributing tool support to those local attempts;
+it does not predict hosted behavior. Hosted execution uses an ordinary fresh
+Linux runner, the pinned official harness and the exact installed PR candidate.
+
+## Qualification gates
+
+The hosted proof must identify the candidate SHA, complete installed package,
+Codex binary and model; record one activation; observe the installed shim and
+real `gh` with unchanged arguments; retain the bounded native tool view; and
+observe a distinct subsequent model answer using the displayed evidence.
+An independently observed original stream must match the printed receipt's
+recall byte for byte. The ordinary pipe/redirection controls remain native.
+
+For jq run `46908238911`, the model is asked to identify Windows failure evidence
+and the corresponding observed Linux/macOS results without being given their
+locations. `UNKNOWN STEP` remains the native label. The independent script
+oracle verifies the displayed six-job comparison against that same invocation.
+This is separate from the [earlier fresh-session readability measurement](gh-actions-matrix-readability.md),
+and does not by itself establish a human or statistical speedup.
+
+The final exact-head CI artifact and PR coverage table determine which gates
+passed. A missing credential, blocked command, absent compact output, missing
+model consumption or failed recall is reported as unqualified, never a pass.

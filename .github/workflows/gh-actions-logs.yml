@@ -59,6 +59,10 @@ jobs:
         run: |
           python3 scripts/gh-actions-terminal-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/process-proof.json"
           python3 scripts/curl-terminal-sigkill-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/curl-regression.txt"
+      - name: Preserve one-shot session ownership and descendant hangup
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          python3 scripts/gh-actions-session-boundary-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/session-boundary-proof.json"
       - name: Prove the unchanged native gh invocation through installed Bash and Zsh
         id: native
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
