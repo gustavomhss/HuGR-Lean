@@ -205,3 +205,49 @@ holdout, large-log scale checks, native harness observation and installed recall
 verification remain separate evidence sets. For source capture reproduction see
 [the matrix-log benchmark](gh-actions-matrix-logs.md); for the acceptance contract
 see [A3 in the brief](../GH-ACTIONS-LOGS-BRIEF.md).
+
+## Mixed jq follow-up
+
+This observation uses candidate `206ddd0f9c865fcb4449de849483b06f7267ac08`,
+[CI 47558491946](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47558491946),
+and public `jqlang/jq` run `46908238911`, attempt 1, head
+`824d180c66e7ed77d90a57979529fc59ca42ef66`. The native ordinary-stdout capture is
+5,079,086 bytes, SHA-256
+`fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9`.
+The installed view was independently checked against its same-invocation broker
+stream, which ends with those exact ordinary-stdout bytes and has a 303-byte
+native progress prefix. Its printed physical line numbers remain unchanged.
+
+Two fresh isolated agents each read exactly one input, once, without recall,
+web search, repository reads or additional evidence. They received the same task:
+
+> Quais jobs Windows emitiram a falha de testes, qual teste falhou e em quais linhas do log original? O que os jobs Linux/macOS emitiram sobre esse mesmo teste? Diga o step somente se estiver disponível e diferencie uma linha de falha de uma conclusão do job. Se esta primeira visão não permite responder alguma parte, diga exatamente o que falta.
+
+| Input | Bytes | Elapsed to answer | Windows job/test/original locations | Linux/macOS test result | Complete comparison |
+| --- | ---: | ---: | --- | --- | --- |
+| Native --log prefix, ordinary stdout | 16,384 | 9,876.390 ms | Unavailable; only macOS setup/checkout appears | Unavailable | No |
+| Installed compact terminal view | 9,824 | 24,083.893 ms | Correct for all three Windows blocks | Unavailable; judge explicitly abstained | No |
+
+The installed answer identified `tests/shtest` at `L2597`/`L2626` for
+`windows (arm64)`, `L6844`/`L6873` for `windows (i386)`, and
+`L27734`/`L27763` for `windows (amd64)`. It also reported the visible suite-failure
+rows `L5397`, `L9644` and `L30534`, preserved `UNKNOWN STEP`, and did not equate a
+test/process failure with a job conclusion. Both readers correctly declined to
+infer successful sibling tests from an absence of recognized failure markers.
+The underlying native job logs contain `PASS: tests/shtest`, but neither supplied
+first view displays those sibling result rows. Named-step coverage is not proved
+by this observation.
+
+| Input | SHA-256 |
+| --- | --- |
+| Native prefix | `e7320f29d53523b71a0a809a3f3638f04591050815bfaf2b86b20ae56a9b76ba` |
+| Installed compact view | `87821ee7a861e2ac59cb590e2e03749e6b0b79d308813d802424a46752e8291f` |
+
+The [machine-readable receipt](../../fixtures/gh-actions/readability-jq-followup.json)
+contains the prompt, exact inputs, clock endpoints, answers and grading. Timing
+starts before the only file read and ends with a clock-only call after preparing
+the answer, before final response delivery. This is one non-human observation per
+arm. The native arm's shorter elapsed time is an incomplete answer, not a time to
+correct identification; no speedup or statistical generalization is claimed.
+The [retained snapshot](../evidence/gh-actions-logs/206ddd0/README.md) links the
+actual reader inputs and their independently verified source evidence.

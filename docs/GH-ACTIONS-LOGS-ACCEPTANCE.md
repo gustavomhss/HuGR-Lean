@@ -12,6 +12,49 @@ complete original is saved, read back and compared byte for byte. The independen
 collector from [#191](https://github.com/gustavomhss/HuGR-Lean/pull/191) still owns
 the original and the terminal writer if the Node process dies.
 
+## Automake and native-coverage continuation
+
+Candidate `206ddd0f9c865fcb4449de849483b06f7267ac08` adds conservative Automake
+`FAIL: <test>` / `PASS: <test>` recognition, keeps test and Go package subjects
+separate, and declines an unrelated last row when a known subject is missing.
+Its [hosted snapshot](evidence/gh-actions-logs/206ddd0/README.md) records a second
+mixed public matrix, nine installed compact calls and 17 real-gh cases. Every
+installed printed row now passes the independent rendered-source oracle against
+that invocation's broker stream, in addition to complete byte-exact recall.
+
+The new jq run `46908238911`, attempt 1, captures **5,079,086 bytes**, recovered
+exactly with SHA-256 `fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9`.
+Its pure view is **9,540 bytes / 3,659 tokens**; the installed view is **9,824 bytes**.
+The separate same-invocation terminal stream is **5,079,389 bytes**, including
+303 native progress bytes, and has its own identical original/recall digest.
+
+**Current public named-step qualification remains pending.** The actual new
+capture emits only `UNKNOWN STEP`. Its complete archive inventory contains 24
+job logs and 24 `system.txt` entries, without per-step log entries. The pinned
+CLI source falls back to a job-wide segment when those entries are absent.
+Metadata declaring `Test` does not repair or rename that native output. The new
+semantic gate qualifies only actual native named steps with displayed original
+failure and sibling results; controlled deletion, title and attribution faults
+are rejected. The inventory diagnoses the current archive shape, not why older
+captures differed or how to recover their unavailable bytes.
+
+The [new first-view observation](benchmark/gh-actions-matrix-readability.md#mixed-jq-follow-up)
+identified all three Windows blocks, `tests/shtest` and exact original locations
+from the installed view in **24,083.893 ms**, without recall. The native first
+16 KiB did not expose those failures. Neither input exposed Linux/macOS results
+for the test, so neither produced a complete matrix comparison. This is a
+measured coverage limit, not a success inferred from compression. The six prior
+public original/view hash pairs are unchanged; their earlier readability inputs
+remain the same bytes.
+
+The [native-harness route investigation](evidence/gh-actions-logs/harness-terminal-route.json)
+keeps compact harness support pending. OpenCode 1.18.17's native model tool uses
+pipes and offers no PTY argument. The additional native `exec_command(tty=true)`
+probe in this workspace exposes `/dev/console` without a foreground group and
+without the required system Ruby. The normal admission checks remain in force.
+Actual OpenCode command/model consumption is qualified separately by each CI
+receipt; no harness/provider adapter was introduced.
+
 ## Follow-up qualification
 
 Review after published candidate `3afec0ada0e6bd585c1c9a40526a8fc620f9f1ce`

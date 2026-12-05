@@ -1,0 +1,46 @@
+{
+  "status": "compact-native-harness-pending",
+  "observedDate": "2026-12-05",
+  "scope": "Additional route investigation; does not replace the exact-SHA hosted OpenCode receipt",
+  "foregroundContract": {
+    "file": "src/cli/foreground-terminal.ts",
+    "sha256": "131ea95569710aa91ae9107202c8ade0232bd25aab9ad7b258bd118dc8d49318",
+    "unchangedBetween": ["3a4e15f49a592ff7e6be96025ed1dccdae097062", "206ddd0f9c865fcb4449de849483b06f7267ac08"],
+    "requires": ["same terminal for descriptors 0, 1 and 2", "process group equals terminal foreground group", "document collector is not a session leader", "executable /usr/bin/ruby"]
+  },
+  "openCodeSource": {
+    "version": "1.18.17",
+    "commit": "02546dfc2e4515a4f90aaf9ceb3890df2ac2b479",
+    "nativeModelTool": "bash",
+    "argumentFields": ["command", "timeout", "workdir"],
+    "ptyArgument": false,
+    "stdin": "ignore",
+    "stdoutAndStderrDefault": "pipe",
+    "separatePtyServiceQualifiesModelTool": false,
+    "sources": [
+      "https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/opencode/src/tool/shell/prompt.ts",
+      "https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/opencode/src/tool/shell.ts",
+      "https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/core/src/cross-spawn-spawner.ts",
+      "https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/opencode/src/tool/registry.ts",
+      "https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/protocol/src/groups/pty.ts"
+    ]
+  },
+  "additionalNativeToolProbe": {
+    "tool": "exec_command",
+    "tty": true,
+    "terminalWrapper": false,
+    "shellOverride": false,
+    "isGhExecution": false,
+    "fds": [
+      {"fd": 0, "isatty": true, "name": "/dev/console", "foregroundPgrp": {"errno": 25, "error": "Inappropriate ioctl for device"}},
+      {"fd": 1, "isatty": true, "name": "/dev/console", "foregroundPgrp": {"errno": 25, "error": "Inappropriate ioctl for device"}},
+      {"fd": 2, "isatty": true, "name": "/dev/console", "foregroundPgrp": {"errno": 25, "error": "Inappropriate ioctl for device"}}
+    ],
+    "pgrp": 1,
+    "sid": 1,
+    "psGroups": "1      -1 S",
+    "systemRubyExecutable": false,
+    "admissionConditionsMet": false
+  },
+  "conclusion": "Native OpenCode consumption remains qualified only by each hosted receipt. Neither its pinned shell tool nor the additional local terminal probe proves compact model-visible output. No harness/provider adapter, identity exception or relaxed foreground check was added."
+}
