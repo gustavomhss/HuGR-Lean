@@ -28,6 +28,47 @@ def run(argv, env, **options):
     return subprocess.run(argv, env=env, capture_output=True, timeout=240, **options)
 
 
+def diagnostic_tail(output, env):
+    """Bounded display-only failure context; never an original-log replacement."""
+    text = output.decode("utf-8", "replace")
+    # Normalize before redaction: a control sequence must not split a credential
+    # or URL and then reveal it when the diagnostic is displayed.
+    text = re.sub(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", "", text)
+    text = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", text)
+    text = text.replace("\r", "\n")
+    text = re.sub(r"[\x00-\x08\x0b-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]", "", text)
+    values = {value for key, value in env.items() if value and
+              re.search(r"TOKEN|SECRET|PASSWORD|CREDENTIAL|AUTH|(?:^|_)KEY(?:$|_)", key, re.I)}
+    for value in sorted(values, key=len, reverse=True):
+        text = text.replace(value, "<credential>")
+    text = re.sub(r"\b[A-Za-z][A-Za-z0-9+.-]*://[^\s<>\"']+", "<url>", text)
+    text = re.sub(r"(?i)\b(?:github_pat_|gh[pousr]_|sk-or-v1-)[A-Za-z0-9_-]+", "<credential>", text)
+    text = re.sub(r"(?im)(\b(?:authorization|proxy-authorization|cookie|set-cookie|api[-_]key)\s*[:=])[^\n]*",
+                  r"\1 <credential>", text)
+    lines = [line.strip() for line in text.splitlines() if line.strip() and
+             not re.fullmatch(r"[\s\u2800-\u28ff]+", line)]
+    tail = "\n".join(lines[-4:]).encode("utf-8")[-1024:].decode("utf-8", "ignore")
+    return {"text": tail, "maxBytes": 1024, "maxLines": 4,
+            "normalization": "terminal controls removed; CR to LF; credentials and complete URLs redacted"}
+
+
+def native_observation(source, output):
+    # inspect_trace has already validated these identities and read/write bytes.
+    # It does not decode the native process's wait status; a Go thread can call
+    # exit_group, so the installed shell status must never be substituted here.
+    broker = source["brokerStream"]
+    original = broker if broker is not None else source["terminalSource"]
+    return {"nativePid": source["nativePid"], "nativeArgv": source["nativeArgv"],
+            "nativeExecutions": source["nativeExecutions"], "nativeExitStatus": "unknown",
+            "nativeExitReason": "current syscall oracle does not attribute a native process wait status",
+            "boundary": "document PTY-master reads" if broker is not None else "native family terminal writes",
+            "brokerPid": source.get("brokerPid"), "brokerEOF": source.get("brokerEOF"),
+            "brokerReadCalls": source.get("brokerReadCalls"), "brokerMaster": source.get("brokerMaster"),
+            "sourceBytes": len(original) if original is not None else None,
+            "sourceSHA256": SHA(original) if original is not None else None,
+            "installedOutputEqualsSource": output == original if original is not None else None}
+
+
 def observed(shell, command, args, env, native, directory, terminal=True):
     trace = directory / ("exec-" + str(time.monotonic_ns()) + ".txt")
     argv = [shutil.which("strace"), "-qq", "-ff", "-ttt", "-y", "-xx", "-s", "1048576", "-e",
@@ -168,7 +209,12 @@ def prove(node, lean, capture, evidence, directory):
             publish()
             view, _, status, elapsed, source = observed(shell, command, args, active, native, directory)
             pending.update({"stage": "active-PTY-captured", "activeStatus": status, "activeBytes": len(view),
-                            "activeFirst256Hex": view[:256].hex(), "activeFirst256": view[:256].decode("utf-8", "backslashreplace")})
+                            "activeFirst256Hex": view[:256].hex(), "activeFirst256": view[:256].decode("utf-8", "backslashreplace"),
+                            "nativeObservation": native_observation(source, view)})
+            if status != native_status:
+                pending.pop("activeFirst256Hex")
+                pending.pop("activeFirst256")
+                pending["activeDiagnosticTail"] = diagnostic_tail(view, active)
             publish()
             assert status == native_status
             assert source["nativeArgv"] == native_source["nativeArgv"], "native argv differs across activation"
