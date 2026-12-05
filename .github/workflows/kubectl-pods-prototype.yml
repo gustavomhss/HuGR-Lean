@@ -1,0 +1,92 @@
+name: kubectl pods prototype
+on:
+  push:
+    branches: [codex/lean-kubectl-pods]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kubectl-pods-prototype-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  capture:
+    name: native captures kubectl ${{ matrix.client }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - client: v1.32.2
+            sha256: 4f6a959dcc5b702135f8354cc7109b542a2933c46b808b248a214c1f69f817ea
+          - client: v1.37.0
+            sha256: 6129359f4e1f3848a5572ccb0b26cf28b8ca08cef38c95a765b2f64a2c961a2f
+    defaults:
+      run:
+        shell: bash
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      PROOF_ROOT: ${{ runner.temp }}/kubectl-pods-${{ matrix.client }}
+      TOOL_ROOT: ${{ runner.temp }}/kubectl-pods-bin
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Record exact candidate and workflow identity
+        env:
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          mkdir -p "$TOOL_ROOT"
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert head == os.environ['CANDIDATE_SHA'] == os.environ['WORKFLOW_SHA']
+          pathlib.Path(os.environ['TOOL_ROOT'], 'candidate-identity.json').write_text(json.dumps({
+            'candidateSha': head, 'workflowSha': os.environ['WORKFLOW_SHA'],
+            'runId': os.environ['GITHUB_RUN_ID'], 'event': os.environ['GITHUB_EVENT_NAME'],
+            'scope': 'prototype capture only; not K1/K3/K6 activation acceptance'
+          }, indent=2) + '\n')
+          PY
+      - name: Install pinned clients with verified checksums
+        env:
+          CLIENT: ${{ matrix.client }}
+          CLIENT_SHA256: ${{ matrix.sha256 }}
+          KIND_SHA256: 517ab7fc89ddeed5fa65abf71530d90648d9638ef0c4cde22c2c11f8097b8889
+        run: |
+          curl --fail --location --retry 2 --max-time 180 \
+            "https://dl.k8s.io/release/$CLIENT/bin/linux/amd64/kubectl" -o "$TOOL_ROOT/kubectl"
+          curl --fail --location --retry 2 --max-time 180 \
+            https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64 -o "$TOOL_ROOT/kind"
+          printf '%s  %s\n' "$CLIENT_SHA256" "$TOOL_ROOT/kubectl" "$KIND_SHA256" "$TOOL_ROOT/kind" | sha256sum --check
+          chmod 755 "$TOOL_ROOT/kubectl" "$TOOL_ROOT/kind"
+          sha256sum "$TOOL_ROOT/kubectl" "$TOOL_ROOT/kind" > "$TOOL_ROOT/binary-hashes.txt"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Generate original outputs, truth, variants and warning alternate
+        run: |
+          bash scripts/kubectl-pods-capture.sh --output "$PROOF_ROOT/captures" \
+            --kubectl "$TOOL_ROOT/kubectl" --kind "$TOOL_ROOT/kind"
+      - name: Measure prototype when supplied by candidate
+        run: |
+          if test -f scripts/kubectl-pods-benchmark.mjs; then
+            node scripts/kubectl-pods-benchmark.mjs "$PROOF_ROOT/captures" "$PROOF_ROOT/measurements"
+          else
+            printf '%s\n' 'Capture-only checkpoint: prototype metrics not yet supplied.' > "$TOOL_ROOT/measurement-status.txt"
+          fi
+      - name: Preserve native captures and identity even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubectl-pods-${{ matrix.client }}-${{ github.sha }}-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            ${{ env.PROOF_ROOT }}
+            ${{ env.TOOL_ROOT }}/*.json
+            ${{ env.TOOL_ROOT }}/*.txt
