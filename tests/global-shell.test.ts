@@ -100,6 +100,19 @@ else process.exitCode = result.status;
   return { work, home, profile, nativeShell, shell, entry, global, env, host, cli, login, call, calls, callerEnv };
 }
 
+async function expectCaptured(box: Awaited<ReturnType<typeof fixture>>, result: ReturnType<typeof box.call>) {
+  assert.ifError(result.error);
+  const caller = await box.callerEnv(), producer = (await box.calls()).at(-1);
+  assert.equal(caller.SHELL, box.entry, "normal startup must advertise the configured native shell entry");
+  const guarded = ["SHELLOPTS", "BASHOPTS", "NODE_OPTIONS", "NODE_DEBUG", "NODE_DEBUG_NATIVE", "NODE_REDIRECT_WARNINGS",
+    "NODE_V8_COVERAGE", "NODE_CHANNEL_FD", "NODE_UNIQUE_ID", "HUGR_LEAN_LAUNCH_SHELL"];
+  const context = { status: result.status, signal: result.signal, stderr: result.stderr,
+    callerShell: caller.SHELL, producerShell: producer?.env.SHELL, argv: producer?.argv,
+    descriptors: producer?.descriptors, guardedCallerVariables: guarded.filter(key => caller[key]),
+    guardedProducerVariables: guarded.filter(key => producer?.env[key]) };
+  assert.equal(result.stdout, compact, JSON.stringify(context));
+}
+
 test("global on advertises the exact native SHELL independently of the PATH shell and captures literal Docker calls", { skip: !supported }, async t => {
   const box = await fixture(t);
   assert.equal(box.call("docker ps -a").stdout, original);
@@ -110,9 +123,8 @@ test("global on advertises the exact native SHELL independently of the PATH shel
     const result = box.call(command);
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(result.stdout, compact);
+    await expectCaptured(box, result);
     assert.equal(result.stderr, "");
-    assert.equal((await box.callerEnv()).SHELL, box.entry);
     const calls = await box.calls();
     assert.equal(calls.length, count + 1);
     assert.deepEqual(calls.at(-1)!.argv, command.split(" ").slice(1));
@@ -193,7 +205,7 @@ test("configured-shell decline retains original descriptors including outer file
 test("on is idempotent from its advertised shell, while off covers existing processes and new logins", { skip: !supported }, async t => {
   const box = await fixture(t);
   await box.cli("on");
-  assert.equal(box.call("docker ps").stdout, compact);
+  await expectCaptured(box, box.call("docker ps"));
   const inherited = await box.callerEnv();
   const profile = await readFile(box.profile), record = await readFile(join(box.global, "shell.json"));
   const again = box.login([process.execPath, join(build!, "cli/index.js"), "on"].map(quote).join(" "));
@@ -213,7 +225,7 @@ test("on is idempotent from its advertised shell, while off covers existing proc
   assert.equal(inheritedLogin.stdout, original);
   assert.equal((await box.callerEnv()).SHELL, box.nativeShell);
   await box.cli("on", { SHELL: box.entry });
-  assert.equal(box.call("docker ps").stdout, compact);
+  await expectCaptured(box, box.call("docker ps"));
   assert.deepEqual(await readFile(box.profile), profile);
   assert.deepEqual(await readFile(join(box.global, "shell.json")), record);
 });
@@ -244,7 +256,7 @@ test("native shell state cannot be replaced by a different or recursive SHELL du
   assert.deepEqual(await readFile(box.profile), profile);
   await writeFile(join(box.global, "shell.json"), record);
   await box.cli("on", { SHELL: box.entry });
-  assert.equal(box.call("docker ps").stdout, compact);
+  await expectCaptured(box, box.call("docker ps"));
 });
 
 test("installation without exported SHELL records the account's existing login shell", { skip: !supported }, async t => {
@@ -262,8 +274,7 @@ test("the configured Zsh entry keeps its absolute shell identity and native decl
 }, async t => {
   const box = await fixture(t, "/bin/zsh");
   await box.cli("on");
-  assert.equal(box.call("docker ps -a").stdout, compact);
-  assert.equal((await box.callerEnv()).SHELL, box.entry);
+  await expectCaptured(box, box.call("docker ps -a"));
   assert.equal((await box.calls()).at(-1)!.env.SHELL, box.nativeShell);
   const command = 'printf "%s\\n" "$0" "$SHELL"';
   const native = box.call(command, true), managed = box.call(command);
