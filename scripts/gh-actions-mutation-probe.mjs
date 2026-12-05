@@ -48,6 +48,13 @@ probe('src/profiles/gh-actions-view.ts',
   'const continuation = (count: number) => count < after.length ?',
   'const continuation = (count: number) => false ?',
   ['tests/gh-actions-failure-context.test.ts'], /not ok .*a bounded TAP excerpt identifies/u);
+probe('src/profiles/gh-actions-view.ts',
+  'ownScope.run.signature !== siblingScope.run.signature', 'false',
+  ['tests/gh-actions-run-script.test.ts'], /not ok .*different second commands abstain/u);
+probe('scripts/gh-actions-render-proof.mjs',
+  'heading.endsWith(` — #${first.occurrence} ${displayed(first.job)}',
+  'heading.endsWith(` ${displayed(first.job)}',
+  ['tests/gh-actions-proof.test.ts'], /not ok .*independently verifies occurrence numbers/u);
 const report = { candidateSha: process.env.CANDIDATE_SHA, restored: true, checks };
 writeFileSync(path.join(process.env.EVIDENCE_DIR, 'mutation-preservation.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report));

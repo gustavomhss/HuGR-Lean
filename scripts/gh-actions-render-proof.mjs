@@ -37,6 +37,18 @@ export function verifyGhActionsRenderedEvidence(original, viewText) {
   assert.equal(typeof viewText, 'string');
   const source = original.split('\n');
   if (original.endsWith('\n')) source.pop();
+  let occurrence = 0, previousJob, previousTime = '';
+  const rows = source.map((_, index) => {
+    const row = sourceRow(source, index + 1);
+    const time = row.timestamp === '[timestamp unavailable]' ? '' : row.timestamp.replace(/^\ufeff/u, '');
+    // Independently derive observed blocks from physical frames. Equal labels
+    // do not merge a return, clock rollback or a new runner announcement.
+    if (!index || row.job !== previousJob || (time && time < previousTime) ||
+        /^(?:##\[group\])?Current runner version:/u.test(row.body)) occurrence++;
+    previousJob = row.job;
+    if (time) previousTime = time;
+    return { ...row, occurrence };
+  });
   const view = viewText.split('\n');
   let renderedRows = 0, renderedExcerpts = 0;
   let excerptSection = true;
@@ -54,13 +66,14 @@ export function verifyGhActionsRenderedEvidence(original, viewText) {
     assert.ok(location, 'rendered excerpt heading lacks an exact source range');
     const start = Number(location[1]), end = Number(location[2] ?? location[1]);
     assert.ok(Number.isSafeInteger(end) && end >= start && end <= source.length, 'invalid rendered excerpt range');
-    const first = sourceRow(source, start);
-    assert.ok(heading.endsWith(` ${displayed(first.job)} | ${displayed(first.step)} | L${start}` +
+    const first = rows[start - 1];
+    assert.ok(heading.endsWith(` — #${first.occurrence} ${displayed(first.job)} | ${displayed(first.step)} | L${start}` +
       (end === start ? '' : `–L${end}`)), 'rendered job/step differs from capture');
     index++;
     for (let number = start; number <= end; number++, index++) {
-      const row = sourceRow(source, number);
+      const row = rows[number - 1];
       assert.ok(row.job === first.job, 'rendered excerpt crosses native job labels');
+      assert.ok(row.occurrence === first.occurrence, 'rendered excerpt crosses observed native blocks');
       assert.ok(row.step === first.step, 'rendered excerpt crosses native step labels');
       assert.ok(view[index] === `  L${number} ${displayed(row.timestamp)} ${displayed(row.body)}`,
         `rendered source line L${number} differs from capture`);

@@ -37,7 +37,7 @@ test("named proof independently locates exact native failure and corresponding s
       displayedFailureRows: 1, displayedComparisonRows: 1,
       failure: { job: "windows (amd64)", step: "Test", line: 1 },
       comparison: { job: "macos (arm64)", step: "Test", line: 3 } } });
-  const alternate = failure + `Reported step comparison: Test — #3 linux (amd64) | Test | L8\n` +
+  const alternate = failure + `Reported step comparison: Test — #7 linux (amd64) | Test | L8\n` +
     `  L8 ${timestamp} PASS: tests/shtest\n`;
   assert.equal(verify(original, alternate, expectation).named.comparison.line, 8,
     "locations must come from native rows, not a hardcoded capture line");
@@ -71,7 +71,7 @@ test("a correct source row from an unapproved job or another native step is insu
   for (const replacement of [
     `Reported step comparison: Test — #3 linux (amd64) | Build | L4\n  L4 ${timestamp} PASS: tests/shtest\n`,
     `Reported step comparison: Test — #4 freebsd (amd64) | Test | L5\n  L5 ${timestamp} PASS: tests/shtest\n`,
-    `Reported step comparison: Test — #5 macos (amd64) | Test | L7\n  L7 ${timestamp} PASS: tests/shtest extra\n`,
+    `Reported step comparison: Test — #6 macos (amd64) | Test | L7\n  L7 ${timestamp} PASS: tests/shtest extra\n`,
   ]) {
     const mutant = view.replace(comparison, replacement);
     assert.equal(rendered(original, mutant).renderedRows, 3);
@@ -81,6 +81,7 @@ test("a correct source row from an unapproved job or another native step is insu
 
 test("the rendered oracle always rejects wrong attribution, line refs and source bodies", () => {
   for (const mutant of [
+    view.replace("#2 macos (arm64)", "#1 macos (arm64)"),
     view.replace("#2 macos (arm64)", "#2 linux (amd64)"),
     view.replace("  L3 ", "  L8 "),
     view.replace("PASS: tests/shtest", "PASS: tests/altered"),

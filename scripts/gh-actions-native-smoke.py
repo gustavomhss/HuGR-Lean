@@ -140,6 +140,7 @@ def prove(node, lean, capture, evidence, directory):
         ("cli-pass", ["run", "view", "47521766050", "-R", REPO, "--log"], "cli-pass.log"),
         ("jq-holdout", ["run", "view", "47538711099", "--log", "-R", "jqlang/jq"], "jq-holdout.log"),
         ("jq-mixed", ["run", "view", "46908238911", "--log", "--attempt", "1", "--repo", "jqlang/jq"], "jq-mixed.log"),
+        ("scipy-fresh", ["run", "view", "47558883126", "--log", "--repo", "scipy/scipy", "--attempt", "1"], "scipy-fresh.log"),
         ("attempt-ordering", ["run", "view", "--repo=" + REPO, "--attempt=1", "--log", RUN], None),
         ("job-equals", ["run", "view", "--job=" + JOB, "--log", "-R", REPO], None),
         ("job-separate", ["run", "view", "-j", JOB, "--log-failed", "-a", "1", "--repo", REPO], None),
@@ -192,22 +193,30 @@ def prove(node, lean, capture, evidence, directory):
             raw_file, view_file = directory / "proof-original.log", directory / "proof-view.txt"
             raw_file.write_bytes(actual_original)
             view_file.write_bytes(view)
-            verifier = Path(__file__).with_name("gh-actions-named-proof.mjs")
+            qualification_case = name in ("jq-mixed", "scipy-fresh")
+            named = qualification_case and re.search(rb"^[^\t\r\n]+\tTest\t", actual_original, re.MULTILINE)
+            script_case = name == "jq-mixed" and not named
+            verifier = Path(__file__).with_name("gh-actions-script-proof.mjs" if script_case else "gh-actions-named-proof.mjs")
             verify_args = [node, str(verifier), str(raw_file), str(view_file)]
-            named = name == "jq-mixed" and re.search(rb"^[^\t\r\n]+\tTest\t", actual_original, re.MULTILINE)
             if named:
-                verify_args.append(str(verifier.parent.parent / "fixtures/gh-actions/jq-mixed-step-expectation.json"))
+                verify_args.append(str(verifier.parent.parent / ("fixtures/gh-actions/" + name + "-step-expectation.json")))
+            elif script_case:
+                verify_args.append(str(verifier.parent.parent / "fixtures/gh-actions/jq-mixed-script-expectation.json"))
             checked = run(verify_args, active)
             pending.update({**proof, "stage": "recovery-verified-awaiting-display-proof",
                             "renderedEvidenceCheck": {"returncode": checked.returncode,
                                 "stderr": checked.stderr.decode("utf-8", "replace")[:4096]}})
-            if name == "jq-mixed":
+            if qualification_case:
                 pending["namedStepQualification"] = ("awaiting-proof" if checked.returncode == 0 else "failed") if named else "pending-native-label"
+            if script_case:
+                pending["scriptComparisonQualification"] = "awaiting-proof" if checked.returncode == 0 else "failed"
             publish()
             assert checked.returncode == 0, (name, "independent rendered evidence failed", checked.stderr.decode())
             proof["renderedEvidence"] = json.loads(checked.stdout)
-            if name == "jq-mixed":
+            if qualification_case:
                 proof["namedStepQualification"] = "passed" if named else "pending-native-label"
+            if script_case:
+                proof["scriptComparisonQualification"] = "passed"
             pending.update({"stage": "verified", "shell": Path(shell).name, "command": command,
                                     "argv": args, "nativeExecutions": 1, "activeExecutions": 1, "status": status,
                                     "originalBytes": len(actual_original), "viewBytes": len(view),

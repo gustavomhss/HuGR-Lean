@@ -42,5 +42,40 @@
     "systemRubyExecutable": false,
     "admissionConditionsMet": false
   },
-  "conclusion": "Native OpenCode consumption remains qualified only by each hosted receipt. Neither its pinned shell tool nor the additional local terminal probe proves compact model-visible output. No harness/provider adapter, identity exception or relaxed foreground check was added."
+  "additionalPinnedSourceReview": {
+    "observedDate": "2026-12-05",
+    "scope": "Source inspection only; these versions were not added to hosted model-consumption coverage",
+    "openCode": {
+      "version": "2.4.5",
+      "publishedAt": "2026-12-04T23:55:08Z",
+      "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+      "argumentFields": ["command", "workdir", "timeout", "background"],
+      "ptyArgument": false,
+      "nativeShellTransport": "PersistentPty.createPipe; the service name does not imply a terminal for the model tool",
+      "sources": [
+        "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
+        "https://github.com/anomalyco/opencode/blob/891bb1ba27226896e237752663fa4d9e5067ed1d/packages/core/src/tool/plugin/shell.ts",
+        "https://github.com/anomalyco/opencode/blob/891bb1ba27226896e237752663fa4d9e5067ed1d/packages/core/src/shell.ts"
+      ]
+    },
+    "codex": {
+      "version": "0.172.0-alpha.2",
+      "commit": "3abf31016e5dce07567454292571151829135df0",
+      "nativeTool": "exec_command",
+      "nativeTtyArgument": true,
+      "ptySource": "Same PTY slave on descriptors 0, 1 and 2; setsid and controlling-terminal setup",
+      "qualification": "Source capability only; no additional model-visible gh execution was performed",
+      "remainingAdmissionQuestion": "The spawned process is a session leader and Bash/Zsh use -lc or -c. An exec-optimized literal command may retain that identity. Actual execution must establish the collector's non-session-leader condition; this is an inference requiring a native probe.",
+      "sources": [
+        "https://github.com/openai/codex/blob/3abf31016e5dce07567454292571151829135df0/codex-rs/core/src/tools/handlers/shell_spec.rs",
+        "https://github.com/openai/codex/blob/3abf31016e5dce07567454292571151829135df0/codex-rs/utils/pty/src/pty.rs",
+        "https://github.com/openai/codex/blob/3abf31016e5dce07567454292571151829135df0/codex-rs/core/src/shell.rs"
+      ]
+    },
+    "freeModelAccess": {
+      "scope": "OpenCode's documented free tier is restricted to OpenCode; its working hosted model does not establish access from Codex",
+      "source": "https://github.com/anomalyco/opencode/blob/891bb1ba27226896e237752663fa4d9e5067ed1d/services/site/src/docs/content/console/harnesses/index.mdx"
+    }
+  },
+  "conclusion": "Native OpenCode consumption remains qualified only by each hosted receipt. Neither its tested shell tool, the additional local terminal probe nor the later source review proves compact model-visible output. No harness/provider adapter, identity exception or relaxed foreground check was added."
 }

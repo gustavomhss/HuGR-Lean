@@ -10,6 +10,7 @@ import { performance } from 'node:perf_hooks';
 import { RawStore } from '../dist/raw/index.js';
 import { verifyGhActionsRenderedEvidence } from './gh-actions-render-proof.mjs';
 import { verifyGhActionsNamedEvidence } from './gh-actions-named-proof.mjs';
+import { verifyGhActionsScriptEvidence } from './gh-actions-script-proof.mjs';
 
 const capture = path.resolve(process.env.CAPTURE_DIR ?? '.gh-actions-captures');
 const evidence = path.resolve(process.env.EVIDENCE_DIR ?? '.gh-actions-evidence');
@@ -31,6 +32,7 @@ const profilePath = new URL('../dist/profiles/gh-actions.js', import.meta.url);
 const profile = existsSync(profilePath) ? await import(profilePath.href) : undefined;
 const namedExpectation = JSON.parse(readFileSync(new URL('../fixtures/gh-actions/jq-mixed-step-expectation.json', import.meta.url)));
 const scipyExpectation = JSON.parse(readFileSync(new URL('../fixtures/gh-actions/scipy-fresh-step-expectation.json', import.meta.url)));
+const scriptExpectation = JSON.parse(readFileSync(new URL('../fixtures/gh-actions/jq-mixed-script-expectation.json', import.meta.url)));
 const samples = [
   ['scipy-fresh', 'scipy/scipy', '47558883126', '--log', null],
   ['lean-large', 'gustavomhss/HuGR-Lean', '47533390872', '--log', 'b8d5e477b2cd42b5135556f1a6d52e2646f0aed47348cc0c052ac8bbd4b56803'],
@@ -141,8 +143,13 @@ try {
             ? { status: 'passed', ...verifyGhActionsNamedEvidence(text, view.text, expectation) }
             : { status: 'pending-native-label', expectedStep: expectation.step,
               reason: 'native gh did not emit Test; metadata names are not substituted' };
+          if (name === 'jq-mixed' && !nativeHasTest) {
+            item.scriptComparisonQualification = { status: 'passed',
+              ...verifyGhActionsScriptEvidence(text, view.text, scriptExpectation) };
+          }
         } catch (error) {
-          item.namedStepQualification = { status: 'failed', reason: String(error.message).slice(0, 4096) };
+          const field = name === 'jq-mixed' && !nativeHasTest ? 'scriptComparisonQualification' : 'namedStepQualification';
+          item[field] = { status: 'failed', reason: String(error.message).slice(0, 4096) };
           throw error;
         }
       }

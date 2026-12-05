@@ -50,6 +50,25 @@ test("render oracle rejects removal of an entire excerpt body with its heading r
     "an orphan source row must still be rejected");
 });
 
+test("render oracle independently verifies occurrence numbers and rejects ranges across retries", () => {
+  const time = "2026-12-05T12:00:00.000Z";
+  const cases = [
+    { source: row("repeat", "first") + row("other", "middle") + row("repeat", "FAIL: test"), line: 3, occurrence: 3 },
+    { source: row("repeat", "first").replace(time, "2026-12-05T12:01:00.000Z") + row("repeat", "FAIL: test"), line: 2, occurrence: 2 },
+    { source: row("repeat", "first") + row("repeat", "##[group]Current runner version: 2") + row("repeat", "FAIL: test"), line: 3, occurrence: 2 },
+  ];
+  for (const { source, line, occurrence } of cases) {
+    const heading = `Emitted failure — #${occurrence} repeat | UNKNOWN STEP | L${line}\n`;
+    const body = `  L${line} ${time} FAIL: test\n`;
+    assert.deepEqual(verify(source, heading + body), { renderedRows: 1, renderedExcerpts: 1 });
+    assert.throws(() => verify(source, heading.replace(`#${occurrence} `, "#1 ") + body), { code: "ERR_ASSERTION" });
+  }
+  const source = row("repeat", "first") + row("repeat", "Current runner version: 2");
+  const crossed = "Emitted failure — #1 repeat | UNKNOWN STEP | L1–L2\n" +
+    `  L1 ${time} first\n  L2 ${time} Current runner version: 2\n`;
+  assert.throws(() => verify(source, crossed), { code: "ERR_ASSERTION" });
+});
+
 test("render oracle does not interpret shared native payload text as an excerpt heading", () => {
   const source = ["linux", "windows"].map(job =>
     row(job, "copy | Build | L1", "Emitted failure — #1 payload") +
@@ -83,9 +102,10 @@ test("render oracle keeps a Braille job label after the final native progress ep
   assert.ok(verify(source, view.text).renderedRows > 0);
 });
 
-test("render oracle requires bodies under Automake result headings", () => {
+test("render oracle requires bodies under Automake and complete-script headings", () => {
   const source = row("linux", "PASS: tests/shtest", "Test");
-  for (const title of ["Emitted test result", "Same command anchor; observed test result"]) {
+  for (const title of ["Emitted test result", "Same command anchor; observed test result",
+    "Observed Run script", "Exact common Run script", "Same observed Run script; observed test result"]) {
     const heading = `${title} — #1 linux | Test | L1\n`;
     const body = "  L1 2026-12-05T12:00:00.000Z PASS: tests/shtest\n";
     assert.deepEqual(verify(source, heading + body), { renderedRows: 1, renderedExcerpts: 1 });
