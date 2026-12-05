@@ -3,6 +3,8 @@
 Inspected 2026-12-05. **Utility and competitive differentiation remain unproved.**
 This is a continuation record, not a replacement protocol or a promotion decision.
 The follow-up branch keeps the reviewed implementation and historical experiment intact.
+The later [native client evidence](CLIENT-UTILITY-EVIDENCE.md) records an actual
+no-login access check and the separate local instrumentation proof.
 
 ## Reviewed candidate and frozen experiment
 
@@ -27,7 +29,8 @@ above, not a CI run of a later documentation commit.
 ## Access is a method issue, not just a missing key
 
 Keep the earlier observed `FreeUsageLimitError` from the real OpenCode preflight
-as historical evidence. No provider call was made during this follow-up.
+as historical evidence. The initial documentary checkpoint `38a6d58` made no
+provider call. The subsequent no-login check is recorded separately below.
 
 Current [OpenCode authentication documentation](https://opencode.ai/docs/console/api/inference/)
 limits free chat models to the OpenCode client and documents HTTP 403 for other
@@ -41,12 +44,18 @@ Responses with those documented additions would therefore retain
 `primaryTokens: null`. This compatibility finding comes from documentation and
 code inspection, not a measured response.
 
-The user selected **authenticated OpenCode/Big Pickle** during this follow-up.
-Keep that model and use the actual OpenCode client. Authentication and usable
-model access have not yet been established in this environment. Before any corpus
-trial, revise the method to account for the client's actual requests, prompts,
-tools and usage, then freeze a new reviewed bundle. This is not the original
-minimal HTTP replay, and the access choice alone does not prove quota availability.
+The user first selected the authenticated Big Pickle option, then explicitly
+clarified that **OpenCode login is unnecessary** and authorized continuation.
+The [pinned native loader](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/opencode/src/provider/provider.ts)
+supports a public route for free models when no key is configured. Use that
+ordinary client route; no browser login or invented existing authentication is
+required. The actual no-login check reached a service error reporting its free
+usage limit. This is an availability block, not proof that login was required.
+
+Keep Big Pickle and the original experiment as history. The separate
+[client protocol](CLIENT-UTILITY-PROTOCOL.md) accounts for the actual client's
+prompts, SDK observations and usage. Its reviewed bundle must be frozen before
+any corpus trial; it is not the original minimal HTTP replay.
 
 Preserve the original bundle as history. Do not silently replace its hardcoded
 `big-pickle` model, relax accounting, impersonate the client, or rotate identities,
@@ -118,7 +127,7 @@ The Kafka grouped capture remains 510 bytes and omits `event_id`; its arguments
 also do not filter that ID. This limits that capture's answer to the frozen
 question, not Kafka MCP's general capabilities. No query or question was revised.
 
-## Review and next action
+## Review of documentary checkpoint `38a6d58` and next action
 
 | Agent | Review scope | Verdict |
 | --- | --- | --- |
@@ -130,15 +139,17 @@ The requested wording corrections are applied. These are agent reviews, not huma
 semantic grading or formal GitHub approvals. They identify method/access issues,
 not a reason for another production abstraction or reducer.
 
-Local validation passed: `npm run structure`, `npm run typecheck`, and both tests
+At documentary checkpoint `38a6d58`, local validation passed: `npm run structure`, `npm run typecheck`, and both tests
 in `tests/observed-output-corpus.test.ts`. Structure retains its existing size
 warnings. Local document links resolve and the historical protocol/pins/rubric,
-runner and plan remain byte-identical. No CI was dispatched for this documentation
-branch; the implementation's CI remains the exact-SHA run identified above.
+runner and plan remained byte-identical. No CI was dispatched for that documentary
+checkpoint; the implementation's CI remains the exact-SHA run identified above.
+The subsequent native tooling has its own Linux workflow and exact-SHA receipt,
+described in [the client evidence](CLIENT-UTILITY-EVIDENCE.md).
 
-Next: establish authenticated Big Pickle access in the actual OpenCode client,
-then review and freeze the smallest explicit protocol revision before executing
-the complete affected matrices.
+Next: execute the complete frozen client matrices only when Big Pickle is
+legitimately available through its normal client route. The observed service
+limit remains a blocker; CI and the local fixture do not pass real utility.
 Use the existing grading template with accurate reviewer provenance. Preserve
 all attempts and apply the unchanged promotion criteria. No merge or publication
 is authorized by this continuation record.
