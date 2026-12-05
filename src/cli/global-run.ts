@@ -101,7 +101,13 @@ async function main(): Promise<void> {
       : args[0] === "run" && !process.env.HUGR_LEAN_BUN_ACTIVE ? bunRunTerminalReport(args) : undefined;
     if (report) {
       const result = await runForegroundTerminal(dispatcher, argv, report);
-      if (result) return finishObserved(result);
+      if (result) {
+        finishObserved(result);
+        // Only after the independent broker has completed terminal delivery.
+        // RawStore's existing dead-owner recovery covers an interrupted save.
+        if (result.abandonPendingReduction) process.exit();
+        return;
+      }
     }
   }
   const command = active ? (terminal ? admittedTerminalSearch(args)

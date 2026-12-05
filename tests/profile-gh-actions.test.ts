@@ -148,3 +148,48 @@ test("bare carriage returns and Unicode line separators in payloads are safely d
   assert.doesNotMatch(view.text, /[\r\u2028\u2029]/u);
   assert.match(view.text, /\\x0d\\u2028\\u2029/u);
 });
+
+test("native Run header closes before results without losing a verified command anchor", () => {
+  const header = (job: string) => row(job, "UNKNOWN STEP", "##[group]Run go test ./...", 0) +
+    row(job, "UNKNOWN STEP", "\x1b[36;1mgo test ./...\x1b[0m", 0) +
+    row(job, "UNKNOWN STEP", "shell: /usr/bin/bash -e {0}", 0) + row(job, "UNKNOWN STEP", "##[endgroup]", 0);
+  const source = matrix().replace(row("build (ubuntu-latest)", "UNKNOWN STEP", "##[group]Run go test ./...", 0), header("build (ubuntu-latest)"))
+    .replace(row("build (windows-latest)", "UNKNOWN STEP", "##[group]Run go test ./...", 0), header("build (windows-latest)"));
+  const view = createGhActionsView(source)!;
+  assert.ok(view);
+  assert.match(view.text, /Same command anchor; observed package result — #1 build \(ubuntu-latest\)/u);
+});
+
+test("missing result inside matching command is explicit instead of borrowing later output", () => {
+  const source = matrix().replace(row("build (ubuntu-latest)", "UNKNOWN STEP", "ok\tgithub.com/acme/example/config\t0.012s", 4),
+    row("build (ubuntu-latest)", "UNKNOWN STEP", "##[group]Run ./unrecognized-command", 4) +
+    row("build (ubuntu-latest)", "UNKNOWN STEP", "ok\tgithub.com/acme/example/config\tLATER", 4));
+  const view = createGhActionsView(source)!;
+  assert.ok(view);
+  assert.match(view.text, /No matching result captured for #1 build \(ubuntu-latest\).*sibling context is incomplete/u);
+  assert.doesNotMatch(view.text, /Same command anchor; observed package result — #1 /u);
+});
+
+test("failed side cannot borrow a command anchor across a later unrecognized Run group", () => {
+  const source = matrix().replace(row("build (windows-latest)", "UNKNOWN STEP", "--- FAIL: TestConfig (0.01s)", 2),
+    row("build (windows-latest)", "UNKNOWN STEP", "##[group]Run ./unrecognized-command", 2) +
+    row("build (windows-latest)", "UNKNOWN STEP", "--- FAIL: TestConfig (0.01s)", 2));
+  const view = createGhActionsView(source)!;
+  assert.ok(view);
+  assert.doesNotMatch(view.text, /Same command anchor; observed package result/u);
+});
+
+
+test("explicit test failure precedes generic diagnostics without losing their source locations", () => {
+  const diagnostics = Array.from({ length: 3 }, (_, i) => row(`integration ${i}`, "UNKNOWN STEP", "Error: expected negative test diagnostic", 0)).join("");
+  const source = diagnostics + matrix();
+  const view = createGhActionsView(source)!;
+  assert.ok(view);
+  const heading = view.text.indexOf("Emitted failure —");
+  assert.match(view.text.slice(heading).split("\n")[0]!, /build \(windows-latest\)/u);
+  assert.match(view.text, /--- FAIL: TestConfig/u);
+  for (const line of [1, 2, 3]) {
+    assert.ok(view.text.includes(`L${line} `) || view.text.includes(`L${line},`) || view.text.includes(`L${line}\n`));
+  }
+  assert.deepEqual(view.failureLines.slice(0, 3), [1, 2, 3]);
+});

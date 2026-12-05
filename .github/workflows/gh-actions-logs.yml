@@ -59,6 +59,16 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/gh-tokenizer" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
           TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-public-captures.mjs
+      - name: Prove the unchanged native gh invocation through installed Bash and Zsh
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: python3 scripts/gh-actions-native-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js"
+      - name: Compare the available native gh-bench baseline
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          curl -fsSL --retry 2 https://github.com/undont/gh-bench/releases/download/v0.1.14/gh-bench-linux-amd64 -o "$RUNNER_TEMP/gh-bench"
+          echo '921a32433f9de15c09d08e378c41bdc45da305cf4494808ca9022b246087da21  '"$RUNNER_TEMP/gh-bench" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/gh-bench"
+          GH_BENCH_BIN="$RUNNER_TEMP/gh-bench" TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-competitor.mjs
       - name: Run the focused feature and preservation checks
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |

@@ -38,6 +38,7 @@ if mode == "invalid": body = body[:111] + b"\xff\xfe" + body[111:]
 if mode == "unknown": body += b"unknown native boundary\n"
 if mode == "ansi": body = body.replace(b"expected", b"\x1b[31mexpected\x1b[0m")
 if mode == "bom-crlf": body = b"\xef\xbb\xbf" + body.replace(b"\n", b"\r\n")
+if mode == "large": body *= (7198130 // len(body)) + 1
 if mode == "oversize": body *= (16 * 1024 * 1024 // len(body)) + 2
 if mode == "failure":
     os.write(1, b"native partial stdout\n")

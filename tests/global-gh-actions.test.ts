@@ -54,7 +54,7 @@ if (args.includes("owner/failure")) { writeSync(2, ${JSON.stringify(failure)}); 
     const job = "gh run view --job=456 --attempt=2 --repo=owner/project --log-failed";
     const commands = [command, command + " | cat", command + " > raw.log", failed, warned,
       "gh run view 123 --job=456 --log", "gh run view --log", "gh run view 123 --json jobs", job,
-      "set -o pipefail", failed + " | cat"];
+      "set -o pipefail", failed + " 2> pipe.err | cat"];
     const [view, pipe, file, error, diagnostic, ambiguous, picker, json, jobView, , failedPipe] = terminal(commands);
     assert.equal(view?.status, 0);
     assert.ok(view!.output.length < raw.length);
@@ -74,7 +74,10 @@ if (args.includes("owner/failure")) { writeSync(2, ${JSON.stringify(failure)}); 
     assert.deepEqual(json, { output: raw, status: 0 });
     assert.equal(jobView?.status, 0);
     assert.match(jobView!.output, /hugr-lean recall [a-f0-9]{32}/u);
-    assert.deepEqual(failedPipe, { output: raw + failure, status: 27 });
+    // A pipeline has independent stdout/stderr writers: their combined terminal
+    // order is not a native guarantee. Verify each stream and pipefail separately.
+    assert.deepEqual(failedPipe, { output: raw, status: 27 });
+    assert.equal(await readFile(join(work, "pipe.err"), "utf8"), failure);
     const calls = (await readFile(join(work, "calls.jsonl"), "utf8")).trim().split("\n").map(line => JSON.parse(line));
     assert.deepEqual(calls, [base, base, base, base,
       base.map(arg => arg === "owner/project" ? "owner/failure" : arg),

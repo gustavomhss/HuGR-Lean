@@ -29,6 +29,7 @@ const profilePath = new URL('../dist/profiles/gh-actions.js', import.meta.url);
 const profile = existsSync(profilePath) ? await import(profilePath.href) : undefined;
 const samples = [
   ['lean-large', 'gustavomhss/HuGR-Lean', '47533390872', '--log', 'b8d5e477b2cd42b5135556f1a6d52e2646f0aed47348cc0c052ac8bbd4b56803'],
+  ['lean-large-attempt1', 'gustavomhss/HuGR-Lean', '47533390872', '--log', 'b8d5e477b2cd42b5135556f1a6d52e2646f0aed47348cc0c052ac8bbd4b56803'],
   ['cli-pass', 'cli/cli', '47521766050', '--log', 'ca23653c3f335a4c44c4ef7ab528771c3d418dbc72f9f8f32a0e8698c15e1063'],
   ['cli-mixed', 'cli/cli', '47482515888', '--log', 'f977f0b7c154544179b8a9d702e59d6ede470995e1d5d8adfcabcd3b02e4fe6e'],
   ['cli-failed-only', 'cli/cli', '47482515888', '--log-failed', '23010aa45f1f2fedcf35b710e83691cf5b077a37f22a2264016f3dc23568a3d6'],
@@ -42,6 +43,7 @@ const report = { candidateSha: process.env.CANDIDATE_SHA ?? execFileSync('git', 
 try {
   for (const [name, repository, runId, flag, expectedHash] of samples) {
     const args = ['run', 'view', runId, '-R', repository, flag];
+    if (name.endsWith('-attempt1')) args.push('--attempt', '1');
     const started = performance.now(), result = native(args), fetchMs = performance.now() - started;
     assert.equal(result.error, undefined, name + ': native spawn failed');
     assert.equal(result.status, 0, name + ': ' + result.stderr.toString());
@@ -82,6 +84,8 @@ try {
       assert.equal(statSync(path.join(directory, id + '.json')).mode & 0o777, 0o600);
       writeFileSync(path.join(evidence, name + '.lean-first-screen.txt'), view.text);
       Object.assign(item, { view: metric(view.text), viewSha256: sha(view.text), recoveredSha256: sha(Buffer.from(recalled)),
+        sourceRows: view.sourceLines, observedBlocks: view.jobs,
+        stepLabels: [...new Set(profile.parseGhActionsLog(text).rows.map(row => row.step))],
         byteExact: true, sourceRangesVerified: view.excerpts.length, viewLatencyMs: times,
         saveAndReadbackMs, rssDeltaBytes: process.memoryUsage().rss - beforeRss,
         peakRssKiB: process.resourceUsage().maxRSS, rawDirectoryMode: '0700', rawFileMode: '0600' });

@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import re
+import select
 import shlex
 import shutil
 import signal
@@ -157,13 +158,17 @@ def terminal_cases(node, lean, native, active, directory, baseline, checks):
         original, original_code, _ = observe_terminal(native, ARGS, env, directory)
         actual, code, call = observe_terminal("/bin/bash", ["-c", "gh " + shlex.join(ARGS)], env, directory)
         assert call["argv"] == ARGS and code == original_code
-        # BOM/CRLF are valid exact text: either a verified receipt or native bytes is safe.
-        if mode == "bom-crlf" and actual != original:
+        # Valid UTF-8 controls may be safely escaped in the view, with exact raw recall.
+        if mode in ("bom-crlf", "ansi") and actual != original:
+            if mode == "ansi":
+                assert not any((ord(char) < 32 and char not in "\n\t") or 0x7f <= ord(char) <= 0x9f
+                               for char in actual.decode("utf-8")), "live display control survived reordering"
             check_recovery(node, lean, active, actual, original, checks)
         else:
             assert actual == original, (mode, len(original), len(actual))
         checks.append({"case": "native-boundary", "mode": mode, "status": code,
-                       "bytes": len(original), "originalSHA256": SHA(original), "exact": True})
+                       "bytes": len(original), "originalSHA256": SHA(original), "exact": True,
+                       "display": "native" if actual == original else "verified-safe-compact"})
 
 
 def kill_collector(active, directory, checks, before_readback=False):
@@ -198,6 +203,24 @@ def kill_collector(active, directory, checks, before_readback=False):
                    "exact": True, "executions": 1, "terminalSurvived": True})
 
 
+def large_stream(node, lean, native, active, directory, baseline, checks):
+    env = dict(active, GH_MATRIX_MODE="large")
+    original, code, _ = observe_terminal(native, ARGS, env, directory)
+    assert code == 0 and 7198130 <= len(original) < 16 * 1024 * 1024
+    started = time.monotonic()
+    view, code, call = observe_terminal("/bin/bash", ["-c", "gh " + shlex.join(ARGS)], env, directory)
+    elapsed = (time.monotonic() - started) * 1000
+    assert code == 0 and call["argv"] == ARGS
+    if baseline:
+        assert view == original
+    else:
+        assert 0 < len(view) < len(original) and len(view) <= 16 * 1024, ("controlled7.2MB first view", len(view))
+        check_recovery(node, lean, env, view, original, checks)
+    checks.append({"case": "controlled-large", "source": "repeated controlled valid gh frames; not the historic public capture",
+                   "originalBytes": len(original), "originalSHA256": SHA(original), "viewBytes": len(view),
+                   "compact": not baseline, "activeElapsedMs": elapsed, "rawUploaded": False})
+
+
 def signals(native, active, directory, checks):
     for name, signum, keyboard in (("SIGTERM", signal.SIGTERM, False), ("Ctrl-C", signal.SIGINT, True)):
         outcomes = []
@@ -209,8 +232,14 @@ def signals(native, active, directory, checks):
                 if keyboard:
                     attrs = termios.tcgetattr(terminal.fd)
                     attrs[3] &= ~termios.ECHO
+                    attrs[3] |= termios.NOFLSH
                     termios.tcsetattr(terminal.fd, termios.TCSANOW, attrs)
-                wait_file(directory / "ready")
+                # Native output has no broker reader; drain its PTY while awaiting the gate.
+                deadline = time.monotonic() + 8
+                while not (directory / "ready").exists() and time.monotonic() < deadline:
+                    if select.select([terminal.fd], [], [], .02)[0]:
+                        terminal.output.extend(os.read(terminal.fd, 65536))
+                wait_file(directory / "ready", timeout=.1)
                 if keyboard:
                     os.write(terminal.fd, b"\x03")
                 else:
@@ -219,7 +248,9 @@ def signals(native, active, directory, checks):
         assert outcomes[0] == outcomes[1], (name, [(len(data), code) for data, code in outcomes])
         assert outcomes[0][1] == -signum
         checks.append({"case": "signal", "name": name, "status": -signum,
-                       "bytes": len(outcomes[0][0]), "exact": True})
+                       "bytes": len(outcomes[0][0]), "exact": True,
+                       "terminalKeyEcho": False if keyboard else None,
+                       "terminalNoFlush": True if keyboard else None})
 
 
 def storage_faults(node, lean, active, directory, checks):
@@ -252,23 +283,70 @@ def storage_faults(node, lean, active, directory, checks):
                    "existingRecordRetained": True, "expiryUnavailable": True})
 
 
+def signal_readback(active, directory, checks):
+    for name, signum in (("SIGINT", signal.SIGINT), ("SIGTERM", signal.SIGTERM)):
+        reset_gate(directory)
+        env = dict(active, GH_MATRIX_MODE="normal", GH_MATRIX_READBACK=str(directory / "readback"))
+        before = len(invocations(directory))
+        with Terminal("/bin/bash", ["-c", "exec gh " + shlex.join(ARGS)], env) as terminal:
+            wait_file(directory / "readback")
+            collector = until(lambda: collector_under(terminal.job))
+            assert terminal.quiet(), "no unverified compact receipt may escape"
+            started = time.monotonic()
+            os.kill(collector, signum)
+            output, status = terminal.finish(timeout=5)
+            elapsed = (time.monotonic() - started) * 1000
+            assert (output, status) == (BODY, -signum), (name, len(output), status)
+        emitted = invocations(directory)[before:]
+        assert len(emitted) == 1 and emitted[0]["argv"] == ARGS
+        checks.append({"case": "signal-before-readback", "signal": name, "exact": True,
+                       "status": status, "signalToCompletionMs": elapsed, "executions": 1})
+
+
+def stalled_readback(active, directory, checks):
+    reset_gate(directory)
+    env = dict(active, GH_MATRIX_MODE="normal", GH_MATRIX_READBACK=str(directory / "readback"))
+    before = len(invocations(directory))
+    with Terminal("/bin/bash", ["-c", "exec gh " + shlex.join(ARGS)], env) as terminal:
+        wait_file(directory / "readback")
+        started = time.monotonic()
+        while len(terminal.output) < len(BODY) and time.monotonic() - started < 13:
+            if select.select([terminal.fd], [], [], .02)[0]:
+                terminal.output.extend(os.read(terminal.fd, 65536))
+        appeared_ms = (time.monotonic() - started) * 1000
+        assert bytes(terminal.output) == BODY, ("storage stall: original not released by13s", len(terminal.output), appeared_ms)
+        try:
+            output, status = terminal.finish(timeout=max(.1, 14 - (time.monotonic() - started)))
+        except AssertionError as error:
+            raise AssertionError(("storage stall: original released but wrapper still alive after14s",
+                                  {"originalAppearedMs": appeared_ms, "bytes": len(terminal.output)})) from error
+        elapsed_ms = (time.monotonic() - started) * 1000
+        assert (output, status) == (BODY, 0)
+    emitted = invocations(directory)[before:]
+    assert len(emitted) == 1 and emitted[0]["argv"] == ARGS
+    checks.append({"case": "stalled-readback", "originalAppearedMs": appeared_ms, "completedMs": elapsed_ms,
+                   "status": status, "exact": True, "executions": 1})
+
+
 def injected_faults(node, lean, active, directory, checks):
     raw_module = lean.parent.parent / "raw/index.js"
     delayed = 'async get(id) {\n        await (await import("node:fs/promises")).writeFile(process.env.GH_MATRIX_READBACK, "get started");\n        await new Promise(resolve => setTimeout(resolve, 30000));'
     with fault(raw_module, "async get(id) {", delayed):
         kill_collector(active, directory, checks, before_readback=True)
+        signal_readback(active, directory, checks)
+        stalled_readback(active, directory, checks)
     with fault(raw_module, "async get(id) {", 'async get(id) {\n        return "wrong readback";'):
         view, code, _ = observe_terminal("/bin/bash", ["-c", "gh " + shlex.join(ARGS)], active, directory)
         assert (view, code) == (BODY, 0)
     module = lean.parent / "foreground-document-child.js"
-    with fault(module, 'String.raw`', 'String.raw`\nraise "controlled startup fault"\n'):
+    with fault(module, 'class LeanTerminalDocument', 'raise "controlled startup fault"\nclass LeanTerminalDocument'):
         view, code, call = observe_terminal("/bin/bash", ["-c", "gh " + shlex.join(ARGS)], active, directory)
         assert (view, code, call["argv"]) == (BODY, 0, ARGS)
     # Kill only Node after its first replacement bytes reach the pipe. The independent
     # broker sees an incomplete frame and must print the original to the still-live PTY.
     module = lean.parent / "foreground-terminal.js"
-    partial_kill = 'if (frame) reply.write(frame.subarray(0, 7), () => process.kill(process.pid, "SIGKILL")); else reply.end();'
-    with fault(module, "reply.end(frame);", partial_kill):
+    partial_kill = '{ if (complete() && frame) reply.write(frame.subarray(0, 7), () => process.kill(process.pid, "SIGKILL")); else reply.end(); }'
+    with fault(module, "reply.end(complete() ? frame : undefined);", partial_kill):
         view, code, call = observe_terminal("/bin/bash", ["-c", "exec gh " + shlex.join(ARGS)], active, directory)
         assert (view, code, call["argv"]) == (BODY, -signal.SIGKILL, ARGS)
     checks.append({"case": "isolated-injections", "readbackMismatchNative": True,
@@ -281,10 +359,11 @@ def prove(node, original_lean, directory, baseline):
     checks = []
     native_invariants(native, active, directory, checks)
     terminal_cases(node, lean, native, active, directory, baseline, checks)
+    large_stream(node, lean, native, active, directory, baseline, checks)
+    signals(native, active, directory, checks)
     if not baseline:
         assert Path("/usr/bin/ruby").is_file(), "system Ruby required: do not call native passthrough a feature pass"
         assert shutil.which("zsh"), "Zsh required for the acceptance proof"
-        signals(native, active, directory, checks)
         kill_collector(active, directory, checks)
         storage_faults(node, lean, active, directory, checks)
         injected_faults(node, lean, active, directory, checks)

@@ -32,6 +32,7 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
   const log = parseGhActionsLog(output), budget = options.maxViewBytes ?? 12 * 1024;
   if (!log || !Number.isSafeInteger(budget) || budget < 512 || budget > 16 * 1024) return;
   const failures = log.rows.filter(row => failure.test(visible(row)));
+  const prioritized = [...failures].sort((a, b) => failurePriority(a) - failurePriority(b) || a.line - b.line);
   const chunks: string[] = [], excerpts: GhActionsExcerpt[] = [];
   let bytes = 0;
   function add(text: string): boolean {
@@ -56,7 +57,7 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
 
   // First failure and its original body precede all inventories and sharing data.
   const covered = new Set<number>();
-  for (const event of failures.slice(0, 8)) {
+  for (const event of prioritized.slice(0, 8)) {
     if (covered.has(event.line)) continue;
     const job = log.jobs[event.occurrence - 1]!;
     const position = job.rows.indexOf(event);
@@ -84,12 +85,15 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
 
   // Explicitly align recognized result subjects, preserving each native result.
   // With UNKNOWN STEP, an exact preceding command anchor is required.
-  const failureSubjects = new Set(failures.map(resultSubject).filter((x): x is string => x !== undefined));
-  const emitted = new Set<number>();
-  for (const failed of failures.slice(0, 32)) {
+  const scopes = new Map(log.jobs.map(job => [job.occurrence, commandScopes(job)]));
+  const emitted = new Set<number>(), missing = new Set<string>();
+  for (const failed of prioritized.slice(0, 32)) {
     const failedJob = log.jobs[failed.occurrence - 1]!;
-    const commands = failedJob.rows.filter(row => row.line < failed.line && command.test(visible(row)));
-    const prior = commands.filter(row => visible(row).startsWith("##[group]Run ")).at(-1) ?? commands.at(-1);
+    const ownScopes = scopes.get(failed.occurrence)!;
+    const ownScope = ownScopes.find(scope => scope.rows[0]!.line <= failed.line && scope.rows.at(-1)!.line >= failed.line);
+    const prior = ownScope?.anchor;
+    const failureSubjects = new Set((ownScope?.rows ?? failedJob.rows.filter(row => row.step === failed.step))
+      .filter(row => failure.test(visible(row))).map(resultSubject).filter((x): x is string => x !== undefined));
     const named = failed.step !== "UNKNOWN STEP";
     if (!named && !prior) continue;
     if (resultSubject(failed) && !covered.has(failed.line) && !emitted.has(failed.line)) {
@@ -100,12 +104,13 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
     }
     for (const sibling of log.jobs) {
       if (sibling.occurrence === failed.occurrence || sibling.label === failedJob.label) continue;
-      const anchorCandidates = prior ? sibling.rows.filter(row => row.body === prior.body && row.step === prior.step) : [];
-      const unambiguous = prior && failedJob.rows.filter(row => row.body === prior.body && row.step === prior.step).length === 1;
-      const anchor = unambiguous && anchorCandidates.length === 1 ? anchorCandidates[0] : undefined;
+      const anchorCandidates = prior ? scopes.get(sibling.occurrence)!.filter(scope => scope.anchor.body === prior.body && scope.anchor.step === prior.step) : [];
+      const unambiguous = prior && ownScopes.filter(scope => scope.anchor.body === prior.body && scope.anchor.step === prior.step).length === 1;
+      const siblingScope = unambiguous && anchorCandidates.length === 1 ? anchorCandidates[0] : undefined;
+      const anchor = siblingScope?.anchor;
       const sameStep = named && uniqueStep(failedJob, failed.step) && uniqueStep(sibling, failed.step);
       if (!anchor && !sameStep) continue;
-      const scope = sibling.rows.filter(row => row.step === failed.step && (!anchor || row.line >= anchor.line));
+      const scope = siblingScope?.rows ?? sibling.rows.filter(row => row.step === failed.step);
       const results = scope.filter(row => failureSubjects.has(resultSubject(row) ?? ""));
       if (!results.length && sameStep) {
         const last = scope.at(-1);
@@ -113,6 +118,11 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
       }
       if (anchor && !emitted.has(anchor.line)) {
         excerpt([anchor], "Exact common command anchor"); emitted.add(anchor.line);
+      }
+      const key = `${failed.occurrence}:${sibling.occurrence}:${anchor?.line ?? failed.step}`;
+      if (!results.length && !missing.has(key)) {
+        add(`No matching result captured for #${sibling.occurrence} ${safe(sibling.label)} within ${range(scope)}; sibling context is incomplete.\n`);
+        missing.add(key);
       }
       for (const result of results.slice(0, 2)) {
         if (emitted.has(result.line)) continue;
@@ -122,6 +132,9 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
     }
     if (bytes > budget * 0.78) break;
   }
+  const otherMarkers = failures.filter(row => !covered.has(row.line) && !emitted.has(row.line));
+  if (otherMarkers.length) add(`\nOther emitted failure markers (original locations): ${otherMarkers.slice(0, 32).map(locator).join(", ")}` +
+    (otherMarkers.length > 32 ? `; ${otherMarkers.length - 32} more retained in original` : "") + "\n");
   add("\nObserved blocks (labels may repeat; each occurrence stays separate)\n");
   for (const job of log.jobs.slice(0, 30)) {
     const count = failures.filter(row => row.occurrence === job.occurrence).length;
@@ -164,7 +177,14 @@ function uniqueStep(job: GhActionsJob, step: string): boolean {
 
 function failureContext(job: GhActionsJob, position: number): GhActionsRow[] {
   const first = job.rows[position]!;
-  if (!visible(first).startsWith("--- FAIL:")) return job.rows.slice(position, position + 4).filter(row => row.step === first.step);
+  if (!visible(first).startsWith("--- FAIL:")) {
+    const rows: GhActionsRow[] = [first];
+    for (const row of job.rows.slice(position + 1, position + 4)) {
+      if (row.step !== first.step || visible(row).startsWith("##[group]")) break;
+      rows.push(row);
+    }
+    return rows;
+  }
   let end = position + 1;
   while (end < job.rows.length) {
     const row = job.rows[end]!, body = visible(row);
@@ -172,4 +192,57 @@ function failureContext(job: GhActionsJob, position: number): GhActionsRow[] {
     end++;
   }
   return job.rows.slice(position, end);
+}
+
+
+interface CommandScope { anchor: GhActionsRow; rows: GhActionsRow[] }
+function commandScopes(job: GhActionsJob): CommandScope[] {
+  const result: CommandScope[] = [];
+  let current: CommandScope | undefined, headerOpen = false, echoed = false, shell = false, headerOnly = false;
+  const canonical = (body: string) => body.replace(/^##\[group\]Run /u, "");
+  const start = (row: GhActionsRow, header: boolean) => {
+    current = { anchor: row, rows: [row] };
+    result.push(current);
+    headerOpen = header; echoed = false; shell = false; headerOnly = header;
+  };
+  for (const row of job.rows) {
+    const body = visible(row);
+    if (current && row.step !== current.anchor.step) current = undefined;
+    if (body.startsWith("##[group]")) {
+      current = undefined;
+      if (command.test(body)) start(row, body.startsWith("##[group]Run "));
+      continue;
+    }
+    if (body === "##[endgroup]") {
+      current?.rows.push(row);
+      // A native Actions Run header closes before execution. Continue only for
+      // its verified command echo + shell metadata grammar, never a body group.
+      if (!(headerOpen && headerOnly && echoed && shell)) current = undefined;
+      headerOpen = false;
+      continue;
+    }
+    if (command.test(body)) {
+      if (current && headerOpen && canonical(body) === canonical(visible(current.anchor))) {
+        current.rows.push(row); echoed = true;
+      } else start(row, false);
+      continue;
+    }
+    if (current) {
+      current.rows.push(row);
+      if (headerOpen) {
+        if (/^shell: \S/u.test(body)) shell = true;
+        else if (!/^(?:env:|working-directory: .+|  [A-Za-z_][A-Za-z0-9_]*: .*)$/u.test(body)) headerOnly = false;
+      }
+    }
+  }
+  return result;
+}
+
+
+function failurePriority(row: GhActionsRow): number {
+  const body = visible(row);
+  if (/^(?:--- FAIL:|not ok \d|FAILED(?:\s|$))/u.test(body)) return 0;
+  if (/^FAIL\s+\S/u.test(body)) return 1;
+  if (/^##\[error\]/u.test(body)) return 2;
+  return 3;
 }
