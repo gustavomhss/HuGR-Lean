@@ -24,3 +24,10 @@ The manifest indexes every original size and SHA-256. The archive contains only
 sorted regular files with zero timestamps and owners. Source files are original
 HuGR-Lean MIT code; no upstream implementation was copied. The current protocol
 and joint review identify the pinned primary sources and subsequent outcome.
+
+The adjacent `native-events.sse` is a byte-exact readable copy of the archive's
+`native/native-events.sse` (13,528 bytes; SHA-256
+`afa7f0d46ed5e90f553361cfa2042934e9b9665e263f3bd22f193138e95d07f8`).
+Offline regression tests replay its original events and verify that hash.
+Recognizing its pinned registration metadata does not supply the missing export
+or turn this failed attempt into a qualified end-to-end observation.

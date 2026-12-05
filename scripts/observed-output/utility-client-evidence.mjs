@@ -1,5 +1,6 @@
 // Evidence at the SDK boundary, never a substitute for missing provider usage.
 import assert from "node:assert/strict";
+import { nativeTranscript } from "./utility-client-native-events.mjs";
 
 const object = x => x !== null && typeof x === "object" && !Array.isArray(x);
 const integer = x => Number.isSafeInteger(x) && x >= 0;
@@ -9,6 +10,17 @@ export function accessBlock(text) {
   if (/\b(?:HTTP[ /:]|statusCode[\\"'\s:=]+)(?:401|403)\b|AuthenticationError|UnauthorizedError/i.test(text)) return "access_denied";
   if (/\b(?:HTTP[ /:]|statusCode[\\"'\s:=]+)429\b|RateLimitError/i.test(text)) return "rate_limit";
   return null;
+}
+export function nativeEventAccessBlock(event) {
+  if (event?.type === "session.error") return accessBlock(json(event.properties?.error ?? {}));
+  if (event?.type === "session.status" && event.properties?.status?.type === "retry") return accessBlock(String(event.properties.status.message ?? ""));
+  return null;
+}
+export function cliAccessBlock(stdout, stderr, failed) {
+  let events = [];
+  try { events = parseEvents(stdout); } catch { /* Invalid CLI framing is not an access error by itself. */ }
+  for (const event of events) if (event.type === "error") { const block = accessBlock(json(event.error ?? {})); if (block) return block; }
+  return failed ? accessBlock(stderr) : null;
 }
 function value(v) {
   assert(object(v) && Object.keys(v).length === 1, "Malformed OTLP value");
@@ -41,7 +53,7 @@ export function selectSpans(envelope) {
         droppedAttributesCount: span.droppedAttributesCount ?? 0,
         droppedEventsCount: span.droppedEventsCount ?? 0, droppedLinksCount: span.droppedLinksCount ?? 0,
         events: (span.events ?? []).map(e => ({ name: e.name, timeUnixNano: e.timeUnixNano,
-          accessBlock: accessBlock(json(e.attributes ?? [])),
+          accessBlock: e.name === "exception" ? accessBlock(json((e.attributes ?? []).filter(a => ["exception.message", "exception.type"].includes(a.key)))) : null,
           droppedAttributesCount: e.droppedAttributesCount ?? 0 })), omittedAttributes: omitted.sort() });
     }
   }
@@ -92,7 +104,7 @@ function answer(text) {
   try { const x = JSON.parse(text); return object(x) && Object.hasOwn(x, "answer") && x.answer !== null && x.answer !== "" && Object.hasOwn(x, "limitations"); }
   catch { return false; }
 }
-export function reconcileTranscript({ events, exported, spans }) {
+export function reconcileTranscript({ events, nativeEvents, exported, spans }) {
   const problems = [], accountingProblems = [], matches = [];
   const check = (ok, why, accounting = true) => { if (!ok) { problems.push(why); if (accounting) accountingProblems.push(why); } };
   const id = x => typeof x === "string" && x.length > 0;
@@ -133,22 +145,30 @@ export function reconcileTranscript({ events, exported, spans }) {
     const finishes = (message.parts ?? []).filter(p => p.type === "step-finish");
     if (i > 0 && finishes.length) check(info.finish === finishes.at(-1).reason, "assistant finish disagrees with its final step");
   }
-  const observed = []; let previousTimestamp = -1;
-  for (const event of events) {
-    check(event.sessionID === sid, "CLI event lacks the same session identity");
-    check(integer(event.timestamp) && event.timestamp >= previousTimestamp, "CLI event timestamps are missing or out of order"); previousTimestamp = event.timestamp;
-    if (event.type === "error") { check(false, "CLI error", false); continue; }
-    const part = event.part ?? {};
-    check(id(part.id) && !observedIDs.has(part.id) && part.sessionID === sid && owners.has(part.messageID), "missing, duplicate or foreign CLI part identity"); observedIDs.add(part.id);
-    check(Object.hasOwn(eventTypes, part.type) && event.type === eventTypes[part.type], "unrecognized or inconsistent CLI part type"); observed.push(part);
+  let observed = [], native;
+  const boundary = nativeEvents ? "Native SSE" : "CLI";
+  if (nativeEvents) {
+    check(events === undefined, "Ambiguous transcript observation sources");
+    native = nativeTranscript({ records: nativeEvents.records, sessionID: nativeEvents.sessionID, exported });
+    problems.push(...native.problems); accountingProblems.push(...native.accountingProblems); observed = native.parts;
+  } else {
+    let previousTimestamp = -1;
+    for (const event of events ?? []) {
+      check(event.sessionID === sid, "CLI event lacks the same session identity");
+      check(integer(event.timestamp) && event.timestamp >= previousTimestamp, "CLI event timestamps are missing or out of order"); previousTimestamp = event.timestamp;
+      if (event.type === "error") { check(false, "CLI error", false); continue; }
+      const part = event.part ?? {};
+      check(id(part.id) && !observedIDs.has(part.id) && part.sessionID === sid && owners.has(part.messageID), "missing, duplicate or foreign CLI part identity"); observedIDs.add(part.id);
+      check(Object.hasOwn(eventTypes, part.type) && event.type === eventTypes[part.type], "unrecognized or inconsistent CLI part type"); observed.push(part);
+    }
   }
-  check(equal(observed.map(p => p.id), parts.map(p => p.id)), "CLI and exported part inventory/order differ");
+  check(equal(observed.map(p => p.id), parts.map(p => p.id)), `${boundary} and exported part inventory/order differ`);
   for (const part of observed) {
     const expected = parts.find(p => p.id === part.id);
     if (!expected) continue;
     const { text: actualText, ...actualIdentity } = part, { text: expectedText, ...expectedIdentity } = expected;
-    check(equal(actualIdentity, expectedIdentity), "CLI and exported part identity/metadata differ");
-    check(actualText === expectedText, "CLI and exported content differ", false);
+    check(equal(actualIdentity, expectedIdentity), `${boundary} and exported part identity/metadata differ`);
+    check(actualText === expectedText, `${boundary} and exported content differ`, false);
   }
   let calls = [];
   try {
@@ -166,6 +186,24 @@ export function reconcileTranscript({ events, exported, spans }) {
       BigInt(m.time.created) * 1000000n <= call.start && call.end < BigInt(m.time.completed + 1) * 1000000n);
     check(candidates.length === 1, "SDK attempt does not have one unambiguous native assistant lifetime"); call.owner = candidates[0]?.id;
   }
+  const retryPairs = new Set(), retryCounts = new Map(); let previousRetryIndex = -1;
+  for (const retry of native?.retries ?? []) {
+    const next = retry.status.next;
+    check(integer(next), "Native retry lacks its scheduled resume time");
+    if (!integer(next)) continue;
+    const pivot = BigInt(next) * 1000000n;
+    const candidates = calls.slice(0, -1).filter((call, i) => call.owner === calls[i + 1].owner &&
+      (call.span.status?.code === 2 || call.span.attributes["ai.response.finishReason"] === "error") &&
+      call.end <= pivot && calls[i + 1].start >= pivot);
+    check(candidates.length === 1 && !retryPairs.has(candidates[0]), "Native retry has no unique ended SDK attempt and resumption");
+    if (candidates.length === 1) {
+      const pairIndex = calls.indexOf(candidates[0]);
+      check(pairIndex > previousRetryIndex, "Native retries and SDK resumptions are out of order"); previousRetryIndex = pairIndex;
+      const owner = candidates[0].owner, count = (retryCounts.get(owner) ?? 0) + 1;
+      check(retry.status.attempt === count, "Native retry counter is incomplete or out of order for its assistant");
+      retryCounts.set(owner, count); retryPairs.add(candidates[0]);
+    }
+  }
   for (const owner of owners.keys()) check(calls.some(c => c.owner === owner), "exported assistant has no observed SDK attempt");
   const completed = calls.filter(c => typeof c.span.attributes["ai.response.finishReason"] === "string");
   check(groups.length === completed.length && groups.every(g => g.finish), "exported steps and completed SDK attempts disagree");
@@ -180,7 +218,8 @@ export function reconcileTranscript({ events, exported, spans }) {
   const text = (messages.at(-1)?.parts ?? []).filter(p => p.type === "text").map(p => p.text).join("");
   return { problems, accountingProblems, answer: text, matches };
 }
-export function analyze({ spans, events, exported, user, system, cwd, exitCode, signal, collectorErrors = [] }) {
+export function analyze({ spans, events, nativeEvents, exported, user, system, cwd, exitCode, signal, collectorErrors = [],
+  expectedModel = { providerID: "opencode", modelID: "big-pickle" } }) {
   const problems = [...collectorErrors], accountingProblems = [...collectorErrors];
   const check = (ok, why, accounting = false) => { if (!ok) { problems.push(why); if (accounting) accountingProblems.push(why); } };
   let all = [];
@@ -195,14 +234,15 @@ export function analyze({ spans, events, exported, user, system, cwd, exitCode, 
   check(all.every(s => ["ai.streamText", "ai.streamText.doStream"].includes(s.name)), "unexpected model/tool operation", true);
   for (const s of all) {
     check(s.attributes["session.id"] === sessionID, "span belongs to another or unidentified session", true);
-    check(s.startTimeUnixNano && s.endTimeUnixNano && BigInt(s.endTimeUnixNano) >= BigInt(s.startTimeUnixNano), "missing or invalid span lifetime", true);
+    check(/^\d+$/.test(s.startTimeUnixNano ?? "") && /^\d+$/.test(s.endTimeUnixNano ?? "") &&
+      BigInt(s.endTimeUnixNano) >= BigInt(s.startTimeUnixNano), "missing or invalid span lifetime", true);
     check(!s.droppedAttributesCount && !s.droppedEventsCount && !s.droppedLinksCount && s.events.every(e => !e.droppedAttributesCount), "SDK exporter dropped evidence", true);
   }
   for (const root of roots) check(calls.some(s => s.traceId === root.traceId && s.parentSpanId === root.spanId), "model attempt missing its child span", true);
   const attempts = calls.map(s => {
     const a = s.attributes, usage = measureSpanUsage(a);
     check(roots.some(r => r.traceId === s.traceId && r.spanId === s.parentSpanId), "orphan model call span", true);
-    check(a["ai.model.id"] === "big-pickle" && /^opencode(?:\.|$)/.test(a["ai.model.provider"] ?? ""), "requested model/provider differs");
+    check(a["ai.model.id"] === expectedModel.modelID && (typeof a["ai.model.provider"] === "string" && (a["ai.model.provider"] === expectedModel.providerID || a["ai.model.provider"].startsWith(expectedModel.providerID + "."))), "requested model/provider differs");
     check(a["gen_ai.request.max_tokens"] === 4096 && a["gen_ai.request.temperature"] === 0, "effective model parameters differ");
     try {
       const messages = JSON.parse(a["ai.prompt.messages"]);
@@ -221,10 +261,10 @@ export function analyze({ spans, events, exported, user, system, cwd, exitCode, 
   });
   const messages = exported?.messages ?? [], users = messages.filter(m => m.info?.role === "user"), assistants = messages.filter(m => m.info?.role === "assistant");
   check(users.length === 1 && users[0].parts?.length === 1 && users[0].parts[0]?.type === "text" && users[0].parts[0]?.text === user, "exported user message differs");
-  check(assistants.length > 0 && assistants.every(m => m.info.providerID === "opencode" && m.info.modelID === "big-pickle" && m.info.agent === "utility-replay"), "exported agent/model differs");
+  check(assistants.length > 0 && assistants.every(m => m.info.providerID === expectedModel.providerID && m.info.modelID === expectedModel.modelID && m.info.agent === "utility-replay"), "exported agent/model differs");
   check(assistants.length === 1, "more than one assistant in the frozen no-history replay");
   check(messages.every(m => ["user", "assistant"].includes(m.info?.role)) && messages.every(m => m.parts?.every(p => p.type !== "tool")), "unexpected exported role/tool execution");
-  const transcript = reconcileTranscript({ spans: all, events, exported });
+  const transcript = reconcileTranscript({ spans: all, events, nativeEvents, exported });
   problems.push(...transcript.problems); accountingProblems.push(...transcript.accountingProblems);
   const successful = attempts.filter(a => !a.failed), text = transcript.answer;
   check(successful.length === 1 && successful[0].text === text && answer(text), "final model answer incomplete or differs from session export");
@@ -246,6 +286,8 @@ export function summarize(manifest, rows) {
       reductionVsTaskWorkflow: totals.task > 0 && totals.candidate !== null ? 1 - totals.candidate / totals.task : null };
   }
   return { status: "unpromoted; agent semantic grading and independent evidence review required", plannedSessions: manifest.sessions.length,
-    attemptedSessions: rows.filter(r => r.attempted).length, observedModelCalls: rows.reduce((n, r) => n + (r.observedModelCalls ?? 0), 0), providerRequestCount: null, families,
+    attemptedSessions: rows.filter(r => r.attempted).length,
+    observedModelCalls: rows.some(r => r.attempted && !integer(r.observedModelCalls)) ? null : rows.reduce((n, r) => n + (integer(r.observedModelCalls) ? r.observedModelCalls : 0), 0),
+    providerRequestCount: null, families,
     allCriticalAnswersCorrect: null, limitation: "SDK observations after compatible adapter, not raw HTTP/SSE; zero/missing primary counters unknown" };
 }

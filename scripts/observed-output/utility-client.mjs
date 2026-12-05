@@ -8,7 +8,8 @@ import { mkdir, readFile, writeFile, lstat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { selectSpans, uniqueSpans, accessBlock, parseEvents, analyze, summarize } from "./utility-client-evidence.mjs";
+import { selectSpans, uniqueSpans, accessBlock, nativeEventAccessBlock, cliAccessBlock, analyze, summarize } from "./utility-client-evidence.mjs";
+import { nativeJSON, nativeTranscript, subscribeNativeEvents } from "./utility-client-native-events.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "../..");
 export const SOURCE_MANIFEST = "e731d61208ec3944474e78747a030dc4d54def7f2d84b722053bd8d9f20b7f0d";
@@ -18,6 +19,7 @@ export const MODEL_METADATA_SHA256 = "2b16a69f18f6dc54b793f64ba4dc9ede1f55187ae3
 const DEADLINE = 300000, LIMIT = 16 * 1024 * 1024;
 const json = x => JSON.stringify(x, null, 2) + "\n";
 const hash = x => createHash("sha256").update(x).digest("hex");
+const remaining = deadline => { const ms = deadline - performance.now(); assert(Number.isFinite(ms) && ms > 0, "Native session deadline exhausted"); return ms; };
 const safe = name => { assert(typeof name === "string" && name && !path.isAbsolute(name) && !name.split(/[\\/]/).includes("..")); return name; };
 async function put(root, name, bytes) {
   const file = path.join(root, safe(name)); await mkdir(path.dirname(file), { recursive: true });
@@ -45,7 +47,12 @@ export const ENVIRONMENT = {
   OTEL_BSP_MAX_EXPORT_BATCH_SIZE: "512", OTEL_BSP_MAX_QUEUE_SIZE: "65536", OTEL_BSP_SCHEDULE_DELAY: "1", OTEL_BSP_EXPORT_TIMEOUT: "3000",
   OTEL_EXPORTER_OTLP_HEADERS: "", OTEL_RESOURCE_ATTRIBUTES: "",
 };
-export const ARGV = ["run", "--format", "json", "--thinking", "--model", "opencode/big-pickle", "--agent", "utility-replay", "--title", "Utility replay", "--dir", "{neutral-cwd}"];
+export const SERVER_ARGV = ["serve", "--hostname", "127.0.0.1", "--port", "0", "--no-mdns"];
+export const ARGV = ["run", "--format", "json", "--thinking", "--model", "opencode/big-pickle", "--agent", "utility-replay", "--title", "Utility replay", "--dir", "{neutral-cwd}", "--attach", "{native-server}", "--session", "{native-session}"];
+export const LIFECYCLE = { serverArgv: SERVER_ARGV, server: "one owned native backend per session; URL from child readiness only",
+  transcript: "native /event stream ready before fresh empty session creation; one attached CLI submission; no reconstructed CLI events",
+  deadline: "one monotonic five-minute cap includes startup, attached client, export and evidence collection",
+  cleanup: "stop backend after evidence or failure; SIGTERM then SIGKILL after 1500ms; retain receiver until backend closes; reanalyze final evidence" };
 export async function prepare({ bundle, out }) {
   bundle = path.resolve(bundle); out = path.resolve(out);
   const raw = await readFile(path.join(bundle, "manifest.json")); assert.equal(hash(raw), SOURCE_MANIFEST, "Use the reviewed CI155 bundle");
@@ -68,10 +75,10 @@ export async function prepare({ bundle, out }) {
   const modelBytes = await readFile(path.join(ROOT, "docs/plans/observed-output/client-model.json")); assert.equal(hash(modelBytes), MODEL_METADATA_SHA256);
   const nativeModel = await save("client-model.json", modelBytes);
   await save("CLIENT-UTILITY-PROTOCOL.md", await readFile(path.join(ROOT, "docs/plans/observed-output/CLIENT-UTILITY-PROTOCOL.md")));
-  for (const name of ["utility-client.mjs", "utility-client-evidence.mjs"]) await save("harness/" + name, await readFile(path.join(HERE, name)));
-  const manifest = { protocol: 2, sourceManifestSHA256: SOURCE_MANIFEST, preparedAt: new Date().toISOString(), client: CLIENT,
+  for (const name of ["utility-client.mjs", "utility-client-evidence.mjs", "utility-client-native-events.mjs"]) await save("harness/" + name, await readFile(path.join(HERE, name)));
+  const manifest = { protocol: 4, sourceManifestSHA256: SOURCE_MANIFEST, preparedAt: new Date().toISOString(), client: CLIENT,
     model: source.model, nativeModel, candidate: source.candidate, system, config, environment: ENVIRONMENT, argv: ARGV,
-    cap: { milliseconds: DEADLINE, followupToolCalls: 0, nativeRetries: "unchanged pinned host policy; every attempt counts" },
+    lifecycle: LIFECYCLE, cap: { milliseconds: DEADLINE, followupToolCalls: 0, nativeRetries: "unchanged pinned host policy; every attempt counts" },
     cases: source.cases, sessions, cells: source.cells, grading: "agent semantic grading, not human; original critical criteria unchanged",
     observation: "SDK prompts and SDK-observed usage after compatible adapter, before OpenCode normalization; not raw HTTP/SSE", files };
   await put(out, "manifest.json", json(manifest)); await put(out, "manifest.sha256", hash(json(manifest)) + "\n");
@@ -79,7 +86,8 @@ export async function prepare({ bundle, out }) {
   return manifest;
 }
 export async function receiver(onAccessBlock = () => {}) {
-  const spans = [], errors = [], accessBlocks = []; let bytes = 0, closing;
+  const spans = [], errors = [], accessBlocks = [], listeners = new Set(); let bytes = 0, closing;
+  const changed = () => { for (const listener of listeners) listener(); };
   const recordBlock = block => { if (block && !accessBlocks.includes(block)) { accessBlocks.push(block); onAccessBlock(block); } };
   const server = createServer(async (req, res) => {
     if (req.method !== "POST" || !["/v1/traces", "/v1/logs"].includes(req.url)) { res.writeHead(404).end(); return; }
@@ -93,28 +101,46 @@ export async function receiver(onAccessBlock = () => {}) {
         for (const span of added) for (const event of span.events) recordBlock(event.accessBlock);
       } else {
         const logs = JSON.parse(Buffer.concat(chunks).toString("utf8"));
-        for (const resource of logs.resourceLogs ?? []) for (const scope of resource.scopeLogs ?? []) for (const log of scope.logRecords ?? []) recordBlock(accessBlock(json(log.body ?? {})));
+        for (const resource of logs.resourceLogs ?? []) for (const scope of resource.scopeLogs ?? []) for (const log of scope.logRecords ?? [])
+          if (log.severityNumber >= 17 || /^(?:ERROR|FATAL)$/.test(log.severityText ?? "")) recordBlock(accessBlock(json(log.body ?? {})));
       }
       res.writeHead(200, { "Content-Type": "application/json" }).end("{}");
     } catch (e) { errors.push(e.message); res.writeHead(400).end(); }
+    finally { changed(); }
   });
   await new Promise((resolve, reject) => { server.once("error", reject); server.listen(0, "127.0.0.1", resolve); });
   return { spans, errors, accessBlocks, endpoint: `http://127.0.0.1:${server.address().port}`,
-    close: () => closing ??= new Promise(resolve => server.close(resolve)) };
+    waitFor: (predicate, { deadline, signal }) => new Promise((resolve, reject) => {
+      let timer;
+      const finish = (error, result) => { clearTimeout(timer); listeners.delete(update); signal?.removeEventListener("abort", update); error ? reject(error) : resolve(result); };
+      const update = () => {
+        try {
+          assert(!signal?.aborted, "Native evidence collection aborted"); assert(!closing, "Native evidence receiver closed"); remaining(deadline);
+          assert(!errors.length && !accessBlocks.length, "Native collector/access failure");
+          const result = predicate(); assert(!result || typeof result.then !== "function", "Evidence predicate must be synchronous");
+          if (result) finish(null, result);
+          else { clearTimeout(timer); timer = setTimeout(update, Math.max(1, Math.ceil(deadline - performance.now()))); }
+        } catch (e) { finish(e); }
+      };
+      listeners.add(update); signal?.addEventListener("abort", update, { once: true });
+      timer = setTimeout(update, Math.max(0, deadline - performance.now())); update();
+    }),
+    close: () => { closing ??= new Promise(resolve => server.close(resolve)); changed(); return closing; } };
 }
-export async function execute(binary, argv, { cwd, env, input = "", timeout = DEADLINE, signal }) {
-  const started = performance.now(); let timedOut = false, truncated = false, failure, killTimer;
+export async function execute(binary, argv, { cwd, env, input = "", timeout = DEADLINE, signal, onStdout }) {
+  const started = performance.now(); let timedOut = false, truncated = false, forced = false, failure, killTimer;
   if (signal?.aborted) return { spawned: false, exitCode: null, signal: "ABORTED", stdout: "", stderr: "", timedOut: false, truncated: false, elapsedMilliseconds: 0 };
   const child = spawn(binary, argv, { cwd, env, stdio: ["pipe", "pipe", "pipe"], detached: process.platform !== "win32" });
   const chunks = [[], []], sizes = [0, 0];
   const kill = () => {
     const send = s => { try { process.kill(process.platform === "win32" ? child.pid : -child.pid, s); } catch {} };
-    send("SIGTERM"); killTimer ??= setTimeout(() => send("SIGKILL"), 1500);
+    send("SIGTERM"); killTimer ??= setTimeout(() => { forced = true; send("SIGKILL"); }, 1500);
   };
   const timer = setTimeout(() => { timedOut = true; kill(); }, timeout);
   signal?.addEventListener("abort", kill, { once: true });
   for (const [i, stream] of [child.stdout, child.stderr].entries()) stream.on("data", data => {
     sizes[i] += data.length; if (sizes[i] <= LIMIT) chunks[i].push(data); else { truncated = true; kill(); }
+    if (i === 0 && !truncated && onStdout) { try { onStdout(data.toString("utf8")); } catch (e) { failure = e.message; kill(); } }
   });
   child.stdin.on("error", e => { if (e.code !== "EPIPE") failure = e.message; }); child.stdin.end(input);
   const result = await new Promise(resolve => {
@@ -122,8 +148,122 @@ export async function execute(binary, argv, { cwd, env, input = "", timeout = DE
     child.once("close", (exitCode, exitSignal) => resolve({ exitCode, signal: exitSignal }));
   });
   clearTimeout(timer); clearTimeout(killTimer); signal?.removeEventListener("abort", kill);
-  return { ...result, spawned: Number.isInteger(child.pid), stdout: Buffer.concat(chunks[0]).toString("utf8"), stderr: Buffer.concat(chunks[1]).toString("utf8"),
-    timedOut, truncated, failure, elapsedMilliseconds: performance.now() - started };
+  return { ...result, spawned: Number.isInteger(child.pid), pid: child.pid, stdout: Buffer.concat(chunks[0]).toString("utf8"), stderr: Buffer.concat(chunks[1]).toString("utf8"),
+    timedOut, truncated, forced, failure, elapsedMilliseconds: performance.now() - started };
+}
+export async function startNativeServer(binary, { cwd, env, deadline, signal, argv = SERVER_ARGV }) {
+  const stop = new AbortController(), ended = new AbortController(); let pending = "", url, readyAt, closing = false, resolveReady;
+  const ready = new Promise(resolve => { resolveReady = resolve; });
+  const result = execute(binary, argv, { cwd, env, timeout: remaining(deadline), signal: signal ? AbortSignal.any([signal, stop.signal]) : stop.signal,
+    onStdout: chunk => {
+      pending += chunk; const lines = pending.split(/\r?\n/); pending = lines.pop();
+      for (const line of lines) {
+        const match = /^opencode server listening on (\S+)$/.exec(line); if (!match) continue;
+        assert(!url, "Ambiguous native backend readiness"); const parsed = new URL(match[1]);
+        assert(parsed.protocol === "http:" && parsed.hostname === "127.0.0.1" && Number(parsed.port) > 0 && parsed.pathname === "/" &&
+          !parsed.username && !parsed.password && !parsed.search && !parsed.hash, "Native backend readiness is not an owned loopback URL");
+        url = parsed.origin; readyAt = new Date().toISOString(); resolveReady();
+      }
+    } }).then(receipt => {
+      if (!closing) ended.abort(new Error("Native backend exited before evidence completion"));
+      return { ...receipt, argv, url: url ?? null, readyAt: readyAt ?? null, closedAt: new Date().toISOString(), cleanupRequested: closing };
+    });
+  const close = () => { closing = true; stop.abort(); return result; };
+  try {
+    await Promise.race([ready, result.then(() => { throw new Error("Native backend closed before readiness"); })]);
+    assert(!signal?.aborted && !ended.signal.aborted, "Native backend aborted during readiness"); remaining(deadline);
+    return { url, readyAt, result, signal: ended.signal, close };
+  } catch (e) { e.backend = await close(); throw e; }
+}
+export async function observeNativeSession({ opencode, cwd, env, user, system, model = "opencode/big-pickle", title = "Utility replay",
+  timeout = DEADLINE, signal, onAccessBlock = () => {}, save = async () => {} }) {
+  const started = performance.now(), deadline = started + timeout, stop = new AbortController();
+  const studySignal = AbortSignal.any([stop.signal, signal].filter(Boolean));
+  const [providerID, ...modelParts] = model.split("/"), expectedModel = { providerID, modelID: modelParts.join("/") };
+  let backend, backendReceipt, stream, nativeSessionID, sessionReceipt, execution, exportReceipt, exported, failure, evidenceReadyAt, finalAnalysis;
+  assert(Number.isFinite(timeout) && timeout > 0, "Native session timeout must be positive");
+  const config = JSON.parse(env.OPENCODE_CONFIG_CONTENT);
+  const observer = await receiver(block => { onAccessBlock(block); stop.abort(); });
+  const localEnv = { ...env, OTEL_EXPORTER_OTLP_ENDPOINT: "", OPENCODE_CONFIG_CONTENT:
+    json({ ...config, experimental: { ...config.experimental, openTelemetry: false } }) };
+  const headers = env.OPENCODE_SERVER_PASSWORD ? { Authorization: "Basic " + Buffer.from(
+    (env.OPENCODE_SERVER_USERNAME ?? "opencode") + ":" + env.OPENCODE_SERVER_PASSWORD).toString("base64") } : {};
+  const review = extra => analyze({ spans: observer.spans, nativeEvents: { records: stream?.records ?? [], sessionID: nativeSessionID },
+    exported, user, system, cwd, expectedModel, exitCode: execution?.exitCode, signal: execution?.signal,
+    collectorErrors: [...observer.errors, ...(stream?.errors ?? []), ...extra] });
+  try {
+    backend = await startNativeServer(opencode, { cwd, env: { ...env, OTEL_EXPORTER_OTLP_ENDPOINT: observer.endpoint }, deadline, signal: studySignal });
+    const live = AbortSignal.any([studySignal, backend.signal]);
+    await save("backend-ready.json", json({ argv: SERVER_ARGV, url: backend.url, readyAt: backend.readyAt, lifecycle: LIFECYCLE }));
+    stream = await subscribeNativeEvents(backend.url, { cwd, deadline, signal: live, headers, onFailure: () => stop.abort(),
+      onEvent: event => { const block = nativeEventAccessBlock(event); if (block) { onAccessBlock(block); stop.abort(); }
+        if (event.type === "session.error") stop.abort(); } });
+    const created = await nativeJSON(backend.url, "/session", { cwd, deadline, signal: live, headers,
+      body: { title, permission: ["question", "plan_enter", "plan_exit"].map(permission => ({ permission, action: "deny", pattern: "*" })) } });
+    assert(typeof created.id === "string" && /^ses_[A-Za-z0-9]+$/.test(created.id), "Missing native session identity");
+    nativeSessionID = created.id;
+    assert(created.directory === cwd && created.title === title && !created.parentID, "Native fresh session has unexpected scope/title/history");
+    await stream.waitFor(() => stream.records.some(r => r.event.type === "session.created" && r.event.properties.info?.id === nativeSessionID));
+    const empty = await nativeJSON(backend.url, `/session/${nativeSessionID}/message`, { cwd, deadline, signal: live, headers });
+    assert.deepEqual(empty, [], "Native fresh session contains history");
+    const argv = ARGV.map(a => a === "{neutral-cwd}" ? cwd : a === "{native-server}" ? backend.url : a === "{native-session}" ? nativeSessionID :
+      a === "opencode/big-pickle" ? model : a === "Utility replay" ? title : a);
+    sessionReceipt = { sessionID: nativeSessionID, created, initialMessages: empty, subscriptionReady: true, argv,
+      submitted: false, observation: "official native SSE stream; CLI stdout retained separately" };
+    const initial = nativeTranscript({ records: stream.records, sessionID: nativeSessionID, requireComplete: false });
+    assert.deepEqual(initial.problems, [], "Native session creation stream is inconsistent");
+    execution = await execute(opencode, argv, { cwd, env: localEnv, input: user, timeout: remaining(deadline), signal: live });
+    sessionReceipt.submitted = execution.spawned;
+    const block = cliAccessBlock(execution.stdout, execution.stderr, execution.exitCode !== 0);
+    if (block) { onAccessBlock(block); stop.abort(); }
+    assert(execution.exitCode === 0 && !execution.signal && !execution.timedOut && !execution.truncated && !execution.failure, "Native attached client did not finish normally");
+    await stream.waitFor(() => {
+      const transcript = nativeTranscript({ records: stream.records, sessionID: nativeSessionID, requireComplete: false });
+      assert.deepEqual(transcript.accountingProblems, [], "Native transcript stream is invalid"); return transcript.ready;
+    });
+    exportReceipt = await execute(opencode, ["export", nativeSessionID], { cwd, env: localEnv, timeout: remaining(deadline), signal: live });
+    assert(exportReceipt.exitCode === 0 && !exportReceipt.signal && !exportReceipt.timedOut && !exportReceipt.truncated && !exportReceipt.failure, "Native read-only session export failed");
+    exported = JSON.parse(exportReceipt.stdout);
+    const transcript = nativeTranscript({ records: stream.records, sessionID: nativeSessionID, exported });
+    assert.deepEqual(transcript.accountingProblems, [], "Native/export transcript inventory is incomplete");
+    await observer.waitFor(() => {
+      const result = review([]); return result.attempts.length && !result.accountingProblems.length ? result : false;
+    }, { deadline, signal: live });
+    evidenceReadyAt = new Date().toISOString();
+  } catch (e) { failure = e.message; backendReceipt = e.backend; stream ??= e.nativeEvents; }
+  finally {
+    // Intentional EOF starts only once the observation barrier passed or the attempt failed.
+    stream?.beginClose();
+    if (backend) backendReceipt = await backend.close();
+    await stream?.close(backendReceipt); await observer.close();
+    const faults = [failure, studySignal.aborted && "native session interrupted", !evidenceReadyAt && "native evidence barrier incomplete",
+      (!backendReceipt?.cleanupRequested || backendReceipt?.timedOut || backendReceipt?.truncated || backendReceipt?.forced || backendReceipt?.failure) &&
+        "native backend cleanup failed or exceeded its bound"].filter(Boolean);
+    if (execution) {
+      await save("stdout.jsonl", execution.stdout); await save("stderr.txt", execution.stderr);
+      await save("process.json", json({ ...execution, stdout: undefined, stderr: undefined }));
+    }
+    if (sessionReceipt) await save("native-session.json", json(sessionReceipt));
+    if (stream) {
+      await save("native-events.sse", stream.raw());
+      await save("native-events.ndjson", stream.records.map(r => JSON.stringify(r)).join("\n") + "\n");
+      await save("native-events-status.json", json(stream.status()));
+    }
+    if (exportReceipt) { await save("session.json", exportReceipt.stdout); await save("export.stderr", exportReceipt.stderr); }
+    if (backendReceipt) {
+      await save("backend.stdout", backendReceipt.stdout); await save("backend.stderr", backendReceipt.stderr);
+      await save("backend-process.json", json({ ...backendReceipt, stdout: undefined, stderr: undefined, evidenceReadyAt }));
+    }
+    await save("sdk-spans.json", json(observer.spans));
+    await save("telemetry-status.json", json({ errors: observer.errors, accessBlocks: observer.accessBlocks, evidenceReadyAt }));
+    try { finalAnalysis = review(faults); }
+    catch (e) { failure ??= e.message; finalAnalysis = { structuralSuccess: false, usage: { primaryTokens: null },
+      problems: [...faults, "Analysis rejected malformed native evidence: " + e.message], accountingProblems: [...faults, e.message],
+      observedModelCalls: null, providerRequestCount: null, attempts: [] }; }
+  }
+  return { attempted: !!execution?.spawned, execution, backendReceipt, nativeSessionID,
+    nativeEventsStatus: stream?.status(), analysis: finalAnalysis, error: failure, evidenceReadyAt,
+    elapsedMilliseconds: performance.now() - started };
 }
 function environment(root, config, endpoint = "") {
   const env = { ...process.env };
@@ -153,8 +293,9 @@ export async function run({ bundle, out, opencode }) {
   assert.equal(process.platform, "linux", "This client qualification is pinned to Linux");
   bundle = path.resolve(bundle); out = path.resolve(out); opencode = path.resolve(opencode);
   const raw = await readFile(path.join(bundle, "manifest.json")); assert.equal(hash(raw), (await readFile(path.join(bundle, "manifest.sha256"), "utf8")).trim());
-  const manifest = JSON.parse(raw); assert.equal(manifest.protocol, 2); assert.equal(manifest.sourceManifestSHA256, SOURCE_MANIFEST);
+  const manifest = JSON.parse(raw); assert.equal(manifest.protocol, 4); assert.equal(manifest.sourceManifestSHA256, SOURCE_MANIFEST);
   assert.deepEqual(manifest.client, CLIENT); assert.deepEqual(manifest.argv, ARGV); assert.deepEqual(manifest.environment, ENVIRONMENT);
+  assert.deepEqual(manifest.lifecycle, LIFECYCLE);
   for (const item of manifest.files) await verified(bundle, item);
   const historical = await readFile(path.join(bundle, "historical/manifest.json")); assert.equal(hash(historical), SOURCE_MANIFEST);
   const source = JSON.parse(historical); assert.deepEqual(manifest.cells, source.cells); assert.deepEqual(manifest.cases, source.cases);
@@ -164,7 +305,7 @@ export async function run({ bundle, out, opencode }) {
     assert.equal((await verified(bundle, item.prompt)).toString("utf8"), original.messages[1].content);
     assert.equal(manifest.system, original.messages[0].content);
   }
-  for (const name of ["utility-client.mjs", "utility-client-evidence.mjs"]) assert.equal(hash(await readFile(path.join(HERE, name))), manifest.files.find(f => f.file === "harness/" + name)?.sha256, "Run the frozen harness");
+  for (const name of ["utility-client.mjs", "utility-client-evidence.mjs", "utility-client-native-events.mjs"]) assert.equal(hash(await readFile(path.join(HERE, name))), manifest.files.find(f => f.file === "harness/" + name)?.sha256, "Run the frozen harness");
   assert.equal(hash(await readFile(opencode)), CLIENT.binarySHA256, "Native client binary differs");
   const config = JSON.parse(await verified(bundle, manifest.config)); assert.deepEqual(config, clientConfig(manifest.system));
   const modelBytes = await verified(bundle, manifest.nativeModel); assert.equal(hash(modelBytes), MODEL_METADATA_SHA256);
@@ -193,32 +334,16 @@ export async function run({ bundle, out, opencode }) {
     let row = { id: planned.id, attempted: false, structuralSuccess: false, usage: { primaryTokens: null } };
     if (blocked || stop.signal.aborted) row.error = setupError ?? "not attempted after access/instrumentation block or interruption";
     else {
-      const user = (await verified(bundle, planned.prompt)).toString("utf8"), sessionStop = new AbortController();
-      const observer = await receiver(() => { blocked = true; sessionStop.abort(); });
-      row.attempted = true; row.startedAt = new Date().toISOString();
-      await put(out, `${planned.id}/started.json`, json(row));
-      let execution;
-      try {
-        execution = await execute(opencode, ARGV.map(a => a === "{neutral-cwd}" ? cwd : a), { cwd, env: environment(runtime, config, observer.endpoint), input: user,
-          signal: AbortSignal.any([stop.signal, sessionStop.signal]) });
-        row.attempted = execution.spawned;
-        await observer.close();
-        await put(out, `${planned.id}/stdout.jsonl`, execution.stdout); await put(out, `${planned.id}/stderr.txt`, execution.stderr);
-        await put(out, `${planned.id}/sdk-spans.json`, json(observer.spans));
-        await put(out, `${planned.id}/telemetry-status.json`, json({ errors: observer.errors, accessBlocks: observer.accessBlocks }));
-        row.observedModelCalls = uniqueSpans(observer.spans).filter(s => s.name === "ai.streamText.doStream").length;
-        await put(out, `${planned.id}/process.json`, json({ ...execution, stdout: undefined, stderr: undefined }));
-        const events = parseEvents(execution.stdout), ids = [...new Set(events.map(e => e.sessionID).filter(Boolean))];
-        assert.equal(ids.length, 1, "Missing or ambiguous native session"); assert(!usedSessions.has(ids[0]), "Native session was reused"); usedSessions.add(ids[0]);
-        const exported = await execute(opencode, ["export", ids[0]], { cwd, env, timeout: 60000, signal: stop.signal });
-        await put(out, `${planned.id}/session.json`, exported.stdout); assert.equal(exported.exitCode, 0, "Native session export failed");
-        const result = analyze({ spans: observer.spans, events, exported: JSON.parse(exported.stdout), user, system: manifest.system, cwd,
-          exitCode: execution.exitCode, signal: execution.signal, collectorErrors: [...observer.errors,
-            ...((execution.timedOut || execution.truncated || execution.failure) ? ["native process exceeded limit or failed"] : [])] });
-        row = { ...row, ...result, elapsedMilliseconds: execution.elapsedMilliseconds };
-        if (result.usage.primaryTokens === null) blocked = true;
-        if (accessBlock(execution.stdout + execution.stderr)) blocked = true;
-      } catch (e) { row.error = e.message; blocked = true; await observer.close(); }
+      const user = (await verified(bundle, planned.prompt)).toString("utf8");
+      row.startedAt = new Date().toISOString(); await put(out, `${planned.id}/started.json`, json(row));
+      const result = await observeNativeSession({ opencode, cwd, env, user, system: manifest.system, signal: stop.signal,
+        onAccessBlock: () => { blocked = true; }, save: (name, bytes) => put(out, `${planned.id}/${name}`, bytes) });
+      row = { ...row, ...result.analysis, attempted: result.attempted, error: result.error, elapsedMilliseconds: result.elapsedMilliseconds };
+      if (result.nativeSessionID) {
+        if (usedSessions.has(result.nativeSessionID)) { row.error = "Native session was reused"; row.usage.primaryTokens = null; row.structuralSuccess = false; }
+        usedSessions.add(result.nativeSessionID);
+      }
+      if (result.error || row.usage.primaryTokens === null) blocked = true;
     }
     rows.push(row); await put(out, `${planned.id}/result.json`, json(row));
     console.log(`${planned.id}: ${row.structuralSuccess ? "awaiting agent semantic grading" : "unsuccessful/unattempted"}`);

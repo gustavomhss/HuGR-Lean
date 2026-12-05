@@ -58,31 +58,32 @@ jobs:
           root = pathlib.Path('fixtures/observed-output/utility-client/prepared')
           digest = lambda data: hashlib.sha256(data).hexdigest()
           archive = root / 'client-bundle.tar.gz'
-          assert digest(archive.read_bytes()) == 'dd6a9fe336943d5576a8a71c15732669a977f492f38a10406cd93de42fe3e704'
+          assert digest(archive.read_bytes()) == '4c571d0884ccd31d01615000231901842bd8b27aa82bfc0cfbc894e7ddc091ba'
           assert (root / 'archive.sha256').read_text() == digest(archive.read_bytes()) + '  client-bundle.tar.gz\n'
           with tarfile.open(archive, 'r:gz') as frozen:
               members = frozen.getmembers()
-              assert len(members) == 120 and all(item.isfile() for item in members)
+              assert len(members) == 121 and all(item.isfile() for item in members)
               read = lambda name: frozen.extractfile('client-bundle/' + name).read()
               raw = read('manifest.json')
               assert raw == (root / 'manifest.json').read_bytes()
-              assert digest(raw) == '602966a8a53cc5d4e5ce619cb5b76844b95cf4c28140b2d7a99f14fa1493ecd3'
+              assert digest(raw) == '42b943bb3fdef83d931710e70db4de833225d114494a6312c0bd06ef0dabf003'
               assert read('manifest.sha256').decode().strip() == digest(raw)
               manifest = json.loads(raw)
-              assert len(manifest['files']) == 117 and len(manifest['sessions']) == 34 and len(manifest['cells']) == 40
+              assert len(manifest['files']) == 118 and len(manifest['sessions']) == 34 and len(manifest['cells']) == 40
               expected = {item['file'] for item in manifest['files']} | {'manifest.json', 'manifest.sha256', 'report.json'}
               assert {item.name for item in members} == {'client-bundle/' + name for name in expected}
               for item in manifest['files']:
                   data = read(item['file'])
                   assert len(data) == item['bytes'] and digest(data) == item['sha256'], item['file']
-              for name in ('utility-client.mjs', 'utility-client-evidence.mjs'):
+              for name in ('utility-client.mjs', 'utility-client-evidence.mjs', 'utility-client-native-events.mjs'):
                   assert read('harness/' + name) == pathlib.Path('scripts/observed-output', name).read_bytes()
               assert read('CLIENT-UTILITY-PROTOCOL.md') == pathlib.Path('docs/plans/observed-output/CLIENT-UTILITY-PROTOCOL.md').read_bytes()
-          print('Frozen replay bundle verified: 120 files; 34 sessions; 40 cells; no client or provider executed.')
+          print('Frozen replay bundle verified: 121 files; 34 sessions; 40 cells; no client or provider executed.')
           PY
       - name: Check frozen corpus and native replay tooling without a provider
         run: |
           node --import tsx --test tests/observed-output-corpus.test.ts tests/observed-output-utility-client.test.ts \
+            tests/observed-output-native-events.test.ts \
             | tee "$RUNNER_TEMP/utility-tests.log"
           git diff --exit-code
       - name: Install the pinned native observer client
@@ -104,9 +105,19 @@ jobs:
             ${{ runner.temp }}/utility-native-fixture/report.json
             ${{ runner.temp }}/utility-native-fixture/config.json
             ${{ runner.temp }}/utility-native-fixture/requests.json
-            ${{ runner.temp }}/utility-native-fixture/model-spans.json
+            ${{ runner.temp }}/utility-native-fixture/sdk-spans.json
+            ${{ runner.temp }}/utility-native-fixture/telemetry-status.json
             ${{ runner.temp }}/utility-native-fixture/stdout.jsonl
             ${{ runner.temp }}/utility-native-fixture/stderr.txt
+            ${{ runner.temp }}/utility-native-fixture/process.json
+            ${{ runner.temp }}/utility-native-fixture/native-events.sse
+            ${{ runner.temp }}/utility-native-fixture/native-events.ndjson
+            ${{ runner.temp }}/utility-native-fixture/native-events-status.json
+            ${{ runner.temp }}/utility-native-fixture/native-session.json
             ${{ runner.temp }}/utility-native-fixture/session.json
             ${{ runner.temp }}/utility-native-fixture/export.stderr
+            ${{ runner.temp }}/utility-native-fixture/backend-ready.json
+            ${{ runner.temp }}/utility-native-fixture/backend.stdout
+            ${{ runner.temp }}/utility-native-fixture/backend.stderr
+            ${{ runner.temp }}/utility-native-fixture/backend-process.json
           if-no-files-found: error

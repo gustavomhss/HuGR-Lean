@@ -1,7 +1,7 @@
 {
-  "protocol": 2,
+  "protocol": 4,
   "sourceManifestSHA256": "e731d61208ec3944474e78747a030dc4d54def7f2d84b722053bd8d9f20b7f0d",
-  "preparedAt": "2026-12-05T17:11:33.554Z",
+  "preparedAt": "2026-12-05T18:49:04.536Z",
   "client": {
     "version": "1.18.17",
     "source": "02546dfc2e4515a4f90aaf9ceb3890df2ac2b479",
@@ -530,8 +530,26 @@
     "--title",
     "Utility replay",
     "--dir",
-    "{neutral-cwd}"
+    "{neutral-cwd}",
+    "--attach",
+    "{native-server}",
+    "--session",
+    "{native-session}"
   ],
+  "lifecycle": {
+    "serverArgv": [
+      "serve",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--no-mdns"
+    ],
+    "server": "one owned native backend per session; URL from child readiness only",
+    "transcript": "native /event stream ready before fresh empty session creation; one attached CLI submission; no reconstructed CLI events",
+    "deadline": "one monotonic five-minute cap includes startup, attached client, export and evidence collection",
+    "cleanup": "stop backend after evidence or failure; SIGTERM then SIGKILL after 1500ms; retain receiver until backend closes; reanalyze final evidence"
+  },
   "cap": {
     "milliseconds": 300000,
     "followupToolCalls": 0,
@@ -2658,18 +2676,23 @@
     },
     {
       "file": "CLIENT-UTILITY-PROTOCOL.md",
-      "bytes": 13018,
-      "sha256": "204f73b39c928ac02f3bf30682f914d450de1baf8bce0442366f2a10c4193f30"
+      "bytes": 18907,
+      "sha256": "ddb3fd89214160ebdd0d502c033bd9409b33447b8940024b568fff68e22ea20d"
     },
     {
       "file": "harness/utility-client.mjs",
-      "bytes": 21281,
-      "sha256": "f33324e8c592c8dc6841323797f28305dd6ead96d5a6bd6d15ba4019b7775c5c"
+      "bytes": 32147,
+      "sha256": "2a5333e5fe08c5d641e26e48588c9820e72a5de3405263b02983ce2b6b25f999"
     },
     {
       "file": "harness/utility-client-evidence.mjs",
-      "bytes": 19846,
-      "sha256": "2fd994bab4e1821caee390c4cc36ee661dcbf6371120979563b17d363778437b"
+      "bytes": 22791,
+      "sha256": "73d73bf932462aa5df71b96ff7c4fa3badc9690a1bbf205c1e71b2e58533dc82"
+    },
+    {
+      "file": "harness/utility-client-native-events.mjs",
+      "bytes": 17751,
+      "sha256": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1"
     }
   ]
 }

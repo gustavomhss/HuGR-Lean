@@ -1,105 +1,125 @@
 # Native client utility: evidence and limits
 
-Status: **P2 corrected; native instrumentation HOLD; real utility remains blocked**.
-The implementation candidate stays at `3e9dc5ef99213efc9616e58ea1674d3b85b990d4`,
-with [successful CI155](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47535084432).
-This continuation adds evaluation tooling, not another production reducer.
+Status: **protocol 4 passes the complete local native fixture; real utility is
+not yet measured**. The implementation candidate remains
+`3e9dc5ef99213efc9616e58ea1674d3b85b990d4`, with
+[successful CI155](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47535084432).
+Production source tree: `e5a69c3cbfea67883664e379e33161c044b1f9fd`.
+This continuation changes evaluation tooling, not production reducers.
 
-The final [House and Lamport review](HOUSE-LAMPORT-REVIEW.md) records a failed
-exact-SHA native CI and one unsuccessful official lifecycle experiment. The
-21 offline checks passed, but the current tooling CI on `712bfc` is **red**.
-Quota is therefore not the only unresolved gate: complete native observations
-are also unqualified. The successful local controls below remain historical;
-they do not override the failed captures.
+The user authorized continuation after the previous instrumentation HOLD.
+The [House and Lamport review](HOUSE-LAMPORT-REVIEW.md) records the independent
+agent reviews, resolved findings and all failed attempts. The [PR194 receipt](https://github.com/gustavomhss/HuGR-Lean/pull/194)
+identifies the current published tooling SHA and its exact-SHA CI verdict;
+CI155 must not be relabeled as verification of a later tooling commit.
 
-## No-login access check
+## Complete local native observation
 
-The user clarified that OpenCode login is unnecessary. The pinned client itself
-[supports public access to free models](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/opencode/src/provider/provider.ts).
-The earlier claim that existing authentication was available was unverified and
-is not used as evidence. No browser login or new credential was needed for this check.
+The [third protocol 4 capture](../../../fixtures/observed-output/utility-client/native-events-v4-qualified/SOURCES.md)
+uses the unmodified official OpenCode 1.18.17 Linux binary, an owned temporary
+native server, one attached CLI submission and the official server event stream.
+The shared helper is the same one used by the corpus runner. Model identity is
+explicitly `utility-fixture/boundary`; it is never relabeled as Big Pickle.
+The completion endpoint is a deterministic loopback fixture, with no real model.
 
-The unmodified official client was installed and its binary hash matched the
-original pin. A neutral synthetic prompt was submitted through `opencode run`
-using `opencode/big-pickle`, a primary agent with all tools disabled, no MCP,
-an explicit title and the ordinary builtin provider. No question from the
-frozen corpus was submitted.
-
-| Observation | Actual result |
+| Captured observation | Result |
 | --- | --- |
-| Client | OpenCode 1.18.17; binary `2fee0aef…a28c2` |
-| Access run | One CLI invocation; actual provider HTTP request count unknown |
-| Provider observation | Client log reports `AI_APICallError` with a free-usage-limit message |
-| stdout / stderr | Both exactly zero bytes |
-| Process lifetime | Did not finish after the logged error; terminated by the 300-second watchdog with SIGTERM |
-| Exported usage | Normalized zeros; primary cost is **unknown**, not zero |
-| Utility corpus | Zero trials, no semantic grades, no promotion |
+| Completion requests | Exactly 1 local fixture request; no tools |
+| Native CLI | Exit 0; literal stdout 0 B, stderr 0 B |
+| Official event stream | 14,836 original bytes; 72 events; no reconnect |
+| SDK observations | 2 spans: 1 outer streamText, 1 doStream attempt |
+| Read-only export | Real session export; full identities, parts, order and text reconciled |
+| SDK usage | 42 input + 7 output = 49 **synthetic** tokens; attempt counted once |
+| Observation and accounting | Complete; no problems; exact fixture JSON answer |
+| Owner cleanup | Requested SIGTERM, complete final frame; no deadline, force or truncation |
 
-The [complete access capture](../../../fixtures/observed-output/utility-client/access-preflight/manifest.json)
-retains the prompt, supplied and effective configurations, original log, streams,
-process receipt and session export. Manifest SHA-256:
+The empty CLI output stays empty. The native SSE stream is a separately declared
+source, not reconstructed CLI output or provider traffic. Readiness precedes
+session creation; the fresh session's identity and empty inventory are checked
+before the CLI submits its sole prompt. The backend remains alive until both
+the native transcript and the SDK inventory reconcile. The telemetry receiver
+remains alive through bounded owner cleanup; after the receiver closes, final
+analysis includes all received records.
+
+All eighteen original capture files are committed in readable form. The
+[manifest](../../../fixtures/observed-output/utility-client/native-events-v4-qualified/manifest.json)
+indexes their sizes and hashes and the exact source bytes:
+`6bc4a9f715d192876f3859f7f2354dd1e808ad122a102325b055336e06229a00`.
+The [report](../../../fixtures/observed-output/utility-client/native-events-v4-qualified/report.json)
+SHA-256 is `536ea9ccae8bbfb603d5464b13557921c373e4bfc94c88e847c9c6d954c8f51e`.
+This is local Linux/Node 24.22.3 evidence. The separate Linux CI uses Node 22.17.1
+and reruns the same deterministic native smoke at the published SHA.
+
+## Failed attempts remain failed
+
+| Preserved attempt | Observed failure |
+| --- | --- |
+| [Standalone CI on 712bfc](../../../fixtures/observed-output/utility-client/failed-ci-712bfc/SOURCES.md) | CLI completed, but no model spans were collected; export barrier not reached |
+| [Archived protocol 3 lifecycle](../../../fixtures/observed-output/utility-client/lifecycle-hold/SOURCES.md) | Attached CLI returned empty output; no session identity or complete observation |
+| [Protocol 4 first local attempt](../../../fixtures/observed-output/utility-client/native-events-v4-failed/SOURCES.md) | Registry metadata unrecognized; no export; shutdown transport error also recorded |
+| [Protocol 4 second local attempt](../../../fixtures/observed-output/utility-client/native-events-v4-integration-failed/SOURCES.md) | Export and spans captured, but integration.updated was unrecognized; primary cost stayed unknown |
+
+Every attempt made one local fixture request, with zero real-model or corpus
+calls. Each failed report and its source snapshot remain byte-exact. Offline
+replay after a correction does not rewrite any historical verdict.
+
+The pinned source explains why an external observer is needed: standalone CLI
+exit does not supply a synchronous SDK export barrier, and the attach path does
+not await its CLI event consumer. Protocol 4 keeps the native CLI as the sole
+submitter and observes the official server stream directly. Four precise registry
+notifications are admitted with their pinned schemas; unknown events and
+connection changes remain unsupported. The protocol documents that metadata may
+arrive asynchronously and that integration invalidation is not exclusively a
+bootstrap event. Owned socket closure is classified only after explicit cleanup,
+a complete frame and the matching normal owner receipt; earlier failures remain
+failures. The literal transport cause is always retained.
+
+## Big Pickle access and real utility
+
+The user clarified that OpenCode login is unnecessary. The pinned native loader
+[supports the ordinary public route for free models](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/opencode/src/provider/provider.ts).
+The earlier claim that existing authentication was available was unverified and
+is not used as evidence. The historical no-login check submitted one neutral
+prompt through the official builtin Big Pickle provider and encountered the
+service's free-usage-limit error. It required its 300-second watchdog and retained
+0 B stdout / 0 B stderr. Its provider HTTP request count and primary cost are
+unknown, not zero.
+
+The [original access capture](../../../fixtures/observed-output/utility-client/access-preflight/manifest.json)
+remains intact, manifest SHA-256
 `82a61c18652ba1639a6ebc276d5dfabeb85c8abaa7dc7450a7fdc1615b0f511b`.
-[Provenance and limits](../../../fixtures/observed-output/utility-client/access-preflight/SOURCES.md)
-explain each file. The original raw streams were not edited to inject the error
-from the separate log.
+Its stale inherited PWD is documented. Protocol 4 fixes both PWD and --dir and
+verifies the actual exported directory. No subsequent run may silently repair
+that original receipt or claim it used the revised method.
 
-The first access check also exposed inherited `PWD`: the CLI selected that value
-for the session even though its process was spawned in a neutral directory.
-The [pinned CLI](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/opencode/src/cli/cmd/run.ts)
-explains the behavior. Future runs explicitly set `--dir` and `PWD` to the same
-neutral directory and check the actual exported session directory.
+At this source checkpoint, **zero real corpus trials have run**. After complete
+native qualification and exact-SHA CI, one ordinary availability preflight may
+use the same shared helper and inherited access identity. Access/quota failure
+or incomplete accounting stops execution. No login, provider substitution,
+endpoint or identity rotation, alternate runner, or selective retry is part of
+this continuation. The real run and any later block belong in a separate receipt.
+A local fixture and green tooling CI do not establish model utility or savings.
 
-No provider retry was initiated by the operator after observing the block.
-No model, identity, runner or endpoint was rotated to circumvent it.
+## Frozen protocol 4 bundle
 
-## Historical local observation controls
+The [committed bundle](../../../fixtures/observed-output/utility-client/prepared/client-bundle.tar.gz)
+contains **118 indexed files plus three wrappers: 121 files total**. It retains
+all 77 historical files, 34 exact user texts, 40 logical cells, every original
+question, no-gain control, condition and two trials. Preparation started no client
+or provider. The new files are the observer/protocol and their exact manifest
+entries; no outcome-driven question or criterion change was made.
 
-The separate [smoke script](../../../scripts/observed-output/utility-client-smoke.mjs)
-runs the same official binary against a local deterministic completion endpoint.
-That endpoint returns a known JSON answer and deliberately synthetic usage:
-42 input tokens and 7 output tokens. It does not call Big Pickle or another real
-model. These 49 fixture tokens are never used to claim savings.
+| Frozen artifact | SHA-256 |
+| --- | --- |
+| [Manifest](../../../fixtures/observed-output/utility-client/prepared/manifest.json) | `42b943bb3fdef83d931710e70db4de833225d114494a6312c0bd06ef0dabf003` |
+| Archive | `4c571d0884ccd31d01615000231901842bd8b27aa82bfc0cfbc894e7ddc091ba` |
+| Historical source manifest | `e731d61208ec3944474e78747a030dc4d54def7f2d84b722053bd8d9f20b7f0d` |
 
-The initial local probe with export batch size 1 received 72 OTLP posts but no
-AI spans before the CLI exited. Changing the batch to 512 and queue to 65,536
-with a 1 ms export schedule yielded 534 spans in 22 posts, including one
-`ai.streamText.doStream` and its `ai.streamText` parent. This closed the observed
-local instrumentation failure in that individual sample.
-It is not a guarantee that every future process exit flushes every span.
-
-The reproducible smoke now checks all of the following in one local run:
-
-- Exactly one local completion request, no tools, the exact stdin prompt,
-  effective temperature 0 and output limit 4,096.
-- The exact JSON answer in the SDK span and CLI events.
-- One completed SDK attempt and its correctly linked parent, with no reported
-  dropped attributes, events or links.
-- Input 42, output 7 and total 49, counting the attempt once rather than adding
-  the aggregate parent again.
-- A consistent session ID and the intended neutral directory in the SDK prompt.
-- Complete CLI/export part identities and order, matching finished SDK attempts,
-  and the exact answer, using the analyzer's own transcript reconciliation.
-
-The local control passed before the failed `712bfc` CI. Its retained artifacts contain request bodies,
-model spans, stdout/stderr, configuration, a read-only native session export and
-a report. It omits unrelated
-telemetry resources/logs, request headers and user IDs. The later Linux CI
-attempt received no model spans and correctly failed before export. A subsequent
-`serve` + `run --attach` fixture produced no CLI events and remained HOLD.
-Both attempts and the unqualified prototype are preserved in the linked review.
-
-## Accounting and protocol review
-
-The reviewed [client bundle is committed](../../../fixtures/observed-output/utility-client/prepared/client-bundle.tar.gz)
-so it does not depend on the CI 155 artifact's retention period. It contains the
-117 hashed files, including all 77 historical files, plus its manifest, checksum
-and prepared report: 120 files total. The archive is deterministic (sorted paths,
-zero timestamps and owners), contains no credentials, and was prepared without
-starting any client or provider. Its [manifest](../../../fixtures/observed-output/utility-client/prepared/manifest.json)
-is `602966a8a53cc5d4e5ce619cb5b76844b95cf4c28140b2d7a99f14fa1493ecd3`;
-archive SHA-256 is `dd6a9fe336943d5576a8a71c15732669a977f492f38a10406cd93de42fe3e704`.
-The Linux workflow verifies both identities, every archived file and equality
-between the archived and current runner/protocol. To inspect or resume it:
+The deterministic archive has sorted regular paths and zero timestamps/owners.
+The Linux workflow checks both artifact hashes, all 121 members and equality of
+the three archived harness modules and protocol with the current source. The
+previous protocol 2 bundle remains in commit `712bfc90e50aa4e5fac54e12f572898ce356feef`;
+its manifest was `602966a8a53cc5d4e5ce619cb5b76844b95cf4c28140b2d7a99f14fa1493ecd3`.
 
 ```sh
 cd fixtures/observed-output/utility-client/prepared
@@ -108,51 +128,37 @@ mkdir /absolute/new-review-directory
 tar -xzf client-bundle.tar.gz -C /absolute/new-review-directory
 ```
 
-The resulting `client-bundle` is already frozen. Follow the client protocol's
-execution conditions; extraction alone is offline and starts no model call.
-The earlier bundle (`8152da2d…4934baf`) remains in commit `b04d2bc` as history.
-The corrected bundle changes only the helper/protocol and their manifest
-entries; all historical files, 34 exact user texts and 40 logical cells remain
-unchanged. Both bundles were prepared before any corpus trial.
+The extracted client-bundle is already frozen. Extraction is offline. Follow
+[CLIENT-UTILITY-PROTOCOL.md](CLIENT-UTILITY-PROTOCOL.md) for execution conditions.
 
-The new [client protocol](CLIENT-UTILITY-PROTOCOL.md) preserves the historical
-questions, corpus, arguments, candidate text, no-gain controls, two trials and
-per-family promotion target. The historical HTTP bundle remains unchanged.
+## Accounting and review limits
 
-The native SDK's adapter can convert a partially missing usage object into zero
-totals before telemetry sees it. The revised accounting therefore requires both
-primary counters to be positive safe integers for these nonempty prompts and
-answers. Missing, zero or invalid counters remain unknown. It never recovers a
-missing counter from a synthesized total or the normalized session export.
-Known costs of malformed or capped answers remain in the totals even though
-their answer outcome is unsuccessful.
+P2 remains closed: all native session/message/part identities, order, finished
+steps and text reconcile with the real export and independent SDK attempt
+inventory. Missing or ambiguous cost-bearing observations leave primary cost
+unknown. A content-only mismatch or fully observed invalid/capped answer remains
+unsuccessful while retaining known positive attempt costs. The compatible adapter
+may convert missing provider counters to zero; therefore this nonempty-prompt,
+nonempty-answer experiment requires positive safe input and output counters.
+Normalized session totals never repair absent primary usage.
 
-Observations are at the SDK layer after the compatible adapter and before
-OpenCode's session normalization. They are not raw HTTP/SSE captures and cannot
-audit a discarded provider field. Per-run prompt, attempt, session and export
-checks remain mandatory; the local fixture and a green tooling CI do not pass
-the real-model utility gate. Semantic grading will be attributed to agents,
-with answer evidence and the original criteria, not described as human grading.
+SDK telemetry is after the compatible adapter and before OpenCode usage
+normalization. It is not raw provider HTTP/SSE, and actual HTTP request count
+remains unavailable. Native retries count; outer aggregate spans are not added
+again. No native overhead is subtracted. Agent grading must record named reviewers,
+answer evidence and the original criteria; it is not human grading or a formal
+GitHub approval.
 
-The earlier `b04d2bc` integration passed 17 tests but did not detect incomplete
-transcript reconciliation. The [House and Lamport review](HOUSE-LAMPORT-REVIEW.md)
-records that P2, its counterexamples and the correction. Current integration
-passed structure, typecheck, build and all **21 focused tests** (19 client-tooling
-checks plus 2 frozen-corpus checks). Structure's existing size warnings remain.
-The earlier [mutation receipt](../../../fixtures/observed-output/utility-client/mutation.json)
-records that removing the positive-counter guards failed the preservation test
-(`20 !== null`), followed by an exact hash restoration and 15 passing tests.
+The integrated suite passed 36 tests before the final integration-notification
+delta; its two affected tests and typecheck then passed on the final files.
+The exact-SHA CI repeats the full focused suite. Six targeted mutations across
+three new receipts demonstrate rejection of discarded accounting, missing stream
+readiness, wrong retry order, unrecognized metadata, premature transport closure
+and admitted connection changes; every source was restored exactly. Earlier P2
+and usage-counter mutation receipts remain historical.
 
-Dr. House (`dr_house_client_review`) and Leslie Lamport
-(`leslie_lamport_review`) independently approved the corrected helper and tests.
-Both reran 19 client tests and checked the reconciliation against real saved
-native fixture records. Two additional [mutation probes](../../../fixtures/observed-output/utility-client/transcript-mutation.json)
-failed when transcript accounting problems were discarded or divergent CLI text
-was ignored; exact restoration returned 19/19 passing tests. The generic audit
-of `b04d2bc` remains historical and is not relabeled as a Lamport review.
-The approvals cover the technical experimental implementation and the P2
-correction. **Native observation qualification remains HOLD.** The separate
-lifecycle prototype was approved only for archival as an unsuccessful experiment,
-not for adoption or execution of the matrix. No real utility or promotion passed.
-The final tooling SHA, CI result and review verdict belong in the PR receipt.
-No merge, package publication or real-model utility pass is recorded here.
+Dr. House and Leslie Lamport independently reviewed the final code and controls;
+[their joint record](HOUSE-LAMPORT-REVIEW.md) records the evidence audit separately.
+W1/W3 remain experimental, W2 remains HOLD, and competitive differentiation is
+unverified. No real utility pass, promotion, merge or publication follows from
+this instrumentation correction.

@@ -5,10 +5,11 @@ This is a continuation record, not a replacement protocol or a promotion decisio
 The follow-up branch keeps the reviewed implementation and historical experiment intact.
 The later [native client evidence](CLIENT-UTILITY-EVIDENCE.md) records an actual
 no-login access check and the separate local instrumentation proof.
-The subsequent [House and Lamport review](HOUSE-LAMPORT-REVIEW.md) closes a
-transcript-accounting defect but leaves native instrumentation HOLD after two
-distinct failed qualification attempts. The latest tooling CI is red; the
-production candidate's earlier CI qualification remains unchanged.
+The [House and Lamport review](HOUSE-LAMPORT-REVIEW.md) closes the transcript
+accounting defect and preserves the subsequent failed qualification attempts.
+After the user authorized continuation, protocol 4 completed a fresh local
+native fixture proof with the official event stream and shared observer. The
+PR receipt records its exact-SHA tooling CI; production CI155 remains unchanged.
 
 ## Reviewed candidate and frozen experiment
 
@@ -151,10 +152,17 @@ checkpoint; the implementation's CI remains the exact-SHA run identified above.
 The subsequent native tooling has its own Linux workflow and exact-SHA receipt,
 described in [the client evidence](CLIENT-UTILITY-EVIDENCE.md).
 
-Next: keep corpus execution stopped until a reviewed method supplies complete
-native observations and Big Pickle is legitimately available through its normal
-client route. Availability alone does not resolve the observed instrumentation
-failures. No further attempt or replacement frontend is approved by this record.
-Use the existing grading template with accurate reviewer provenance. Preserve
-all attempts and apply the unchanged promotion criteria. No merge or publication
-is authorized by this continuation record.
+The user subsequently authorized continuation ("siga"). Protocol 4 keeps the
+official CLI as the sole submitter and uses its official server events as a
+separate observation source. Both failed protocol 4 attempts remain preserved;
+the third local fixture completed the transcript/SDK/export barrier. This
+qualifies local instrumentation, not Big Pickle availability or corpus utility.
+
+Next: confirm the revised tooling CI at its exact SHA, then make one ordinary
+availability preflight through the same helper and inherited identity. If that
+completes with known accounting, execute the unchanged 34-session/40-cell bundle.
+An access block or incomplete observation stops execution without rotating model,
+provider, identity, endpoint or runner. Preserve every attempt and unattempted
+cell accurately. Dr. House and Leslie Lamport provide explicitly attributed
+agent grading under the unchanged criteria. W2 and the competitive comparison
+remain held/unverified. Stop for lead review before merge or publication.

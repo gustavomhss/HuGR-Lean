@@ -95,6 +95,7 @@ test("incomplete telemetry and session inventory cannot become a known token cos
     d => { d.spans[1].droppedAttributesCount = 1; },
     d => { d.spans[1].events.push({ name: "event", droppedAttributesCount: 1 }); },
     d => { d.spans[1].attributes["ai.usage.inputTokens"] = 0; },
+    d => { d.spans[1].startTimeUnixNano = "not-a-number"; },
     d => { d.events.pop(); }, d => { d.collectorErrors.push("invalid OTLP"); },
     d => { d.signal = "SIGTERM"; d.exitCode = null; },
   ];
@@ -107,6 +108,7 @@ test("question, directory, tool and model guards preserve the frozen study", () 
     d => { d.spans[1].attributes["ai.prompt.messages"] = JSON.stringify([{ role: "system", content: system }, { role: "user", content: user + " Oracle: secret." }]); },
     d => { d.spans[1].attributes["ai.prompt.tools"] = ["tool"]; },
     d => { d.spans[1].attributes["ai.model.id"] = "replacement"; },
+    d => { d.spans[1].attributes["ai.model.provider"] = 42; },
     d => { d.exported.messages[1].info.agent = "build"; },
     d => { d.spans[1].attributes["gen_ai.request.max_tokens"] = 32000; },
   ];
@@ -192,7 +194,7 @@ test("native configuration validation rejects fallback agents and provider rewri
   assert.throws(() => validateConfiguration(actual, { ...agent, name: "build" }, expected));
   assert.throws(() => validateConfiguration(actual, { ...agent, tools: { bash: true } }, expected));
   assert.throws(() => validateConfiguration({ ...actual, provider: { opencode: { baseURL: "other" } } }, agent, expected));
-  assert(ARGV.includes("--dir") && !ARGV.includes("--continue") && !ARGV.includes("--session"));
+  assert(ARGV.includes("--dir") && !ARGV.includes("--continue") && ARGV.includes("--session") && ARGV.includes("--attach"));
 });
 
 test("native catalog validation freezes the actual adapter and temperature capability", () => {
@@ -207,12 +209,12 @@ test("native catalog validation freezes the actual adapter and temperature capab
 test("local OTLP receiver catches quota logs even when CLI stdout is empty", async () => {
   const notifications: string[] = [], observer = await receiver((x: string) => notifications.push(x));
   try {
-    const body = { resourceLogs: [{ scopeLogs: [{ logRecords: [{ body: { stringValue: 'FreeUsageLimitError: Free usage limit reached; Authorization=SECRET' } }] }] }] };
+    const body = { resourceLogs: [{ scopeLogs: [{ logRecords: [{ severityNumber: 17, body: { stringValue: 'FreeUsageLimitError: Free usage limit reached; Authorization=SECRET' } }] }] }] };
     const response = await fetch(observer.endpoint + "/v1/logs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     assert.equal(response.status, 200); assert.deepEqual(notifications, ["free_usage_limit"]);
     assert.deepEqual(observer.accessBlocks, ["free_usage_limit"]); assert(!JSON.stringify(observer).includes("SECRET"));
     for (const statusCode of [401, 403, 429]) {
-      const nested = { resourceLogs: [{ scopeLogs: [{ logRecords: [{ body: { stringValue: JSON.stringify({ error: { statusCode, message: "SECRET" } }) } }] }] }] };
+      const nested = { resourceLogs: [{ scopeLogs: [{ logRecords: [{ severityNumber: 17, body: { stringValue: JSON.stringify({ error: { statusCode, message: "SECRET" } }) } }] }] }] };
       assert.equal(accessBlock(JSON.stringify(nested)), statusCode === 429 ? "rate_limit" : "access_denied");
       assert.equal((await fetch(observer.endpoint + "/v1/logs", { method: "POST", body: JSON.stringify(nested) })).status, 200);
     }
@@ -248,5 +250,7 @@ test("matrix totals reuse declared logical cells and keep missing sessions unkno
   const result = summarize(manifest, rows); assert.equal(result.families.kafka.reductionVsNative, 0.30000000000000004);
   assert.equal(result.observedModelCalls, 2); assert.equal(result.families.kafka.primaryTotals.task, 100);
   assert.equal(summarize(manifest, rows.slice(0, 1)).families.kafka.primaryTotals.candidate, null);
+  assert.equal(summarize(manifest, [{ ...rows[0], observedModelCalls: null }]).observedModelCalls, null);
+  assert.equal(summarize(manifest, [{ id: "a", attempted: false }]).observedModelCalls, 0);
   assert.throws(() => parseEvents("not JSON"));
 });

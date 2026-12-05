@@ -1,10 +1,17 @@
-# Native-client utility replay — protocol revision 2
+# Native-client utility replay — protocol revision 4
 
 This revision runs the existing completed-result experiment through the actual
 OpenCode client. Preparation is offline and makes **zero provider requests**.
 The historical [protocol](UTILITY-PROTOCOL.md), [pins](evaluation-pins.json),
 [rubric](utility-grading.json), captures and original runner remain unchanged.
 This is developer test tooling; it adds no product service or dependency.
+
+Revision 4 is declared before any corpus trial. After the user authorized
+continuation, it replaces the incomplete CLI-output observation with the pinned
+server's official native event stream. The CLI remains the sole prompt submitter.
+Revision 2's failed standalone CI and the unsuccessful revision 3 lifecycle
+prototype remain preserved in the [House/Lamport checkpoint](HOUSE-LAMPORT-REVIEW.md)
+and its linked captures. Neither is reclassified as successful evidence.
 
 ## Frozen experiment and explicit changes
 
@@ -21,8 +28,8 @@ sessions and 40 logical cells**. Six Kafka task cells still reuse their identica
 native sessions. There are no new queries, writes, repair turns or favorable
 subsets. W2 remains HOLD. Code Mode differentiation remains unverified.
 
-The method changes from direct nonstreaming HTTP to native streaming CLI
-execution and SDK-level observation. Native environment/system text counts in
+The method uses one native CLI submission to an owned temporary OpenCode server,
+official session events and SDK-level observation. Native environment/system text counts in
 full. OpenCode's existing retries are observed rather than disabled or treated
 as free. The user requested Dr. House and Leslie Lamport as agent reviewers; final
 semantic grading is therefore explicitly **agent grading, not human grading**.
@@ -38,16 +45,27 @@ The original answer criteria and promotion thresholds do not change.
 | Model | `opencode/big-pickle`; hosted alias, immutable weights not exposed |
 | AI SDK / compatible adapter | `ai@6.0.168` / `@ai-sdk/openai-compatible@2.0.41` |
 
-The fixed invocation is:
+The fixed backend and submission invocations are:
 
 ```sh
+opencode serve --hostname 127.0.0.1 --port 0 --no-mdns
 opencode run --format json --thinking --model opencode/big-pickle \
-  --agent utility-replay --title 'Utility replay' --dir /absolute/neutral/cwd
+  --agent utility-replay --title 'Utility replay' --dir /absolute/neutral/cwd \
+  --attach http://127.0.0.1:OWNED_PORT --session FRESH_SESSION_ID
 ```
 
-There is no continued, forked or selected session. Every session must have a new
-native ID. Explicit title avoids a title-generation model call. JSON is the
-CLI event format; no structured-output tool or response-schema tool is enabled.
+The loopback URL must come from that owned backend's readiness output; a known
+port is not evidence of ownership. Before any prompt, the observer opens the
+official `/event` stream for the neutral directory and waits for
+`server.connected`. The pinned handler registers its listener before this event.
+Only then does the observer create one session through the server's official
+session API, using the explicit title and the CLI's unchanged noninteractive
+permission rules. Its ID, directory, creation event and empty message inventory
+must agree. The CLI selects that newly created empty session; there is no
+continued history, fork, second prompt submission or replay. Explicit title
+avoids a title-generation model call. JSON remains the literal CLI output
+format, but empty CLI output is not converted into invented CLI events.
+No structured-output tool or response-schema tool is enabled.
 The primary agent uses the unchanged common prompt, temperature zero, no MCP,
 no tools and no additional/external plugins. Builtin provider/runtime plugins
 remain part of the native client. The output cap is 4096 via the pinned runtime's
@@ -72,7 +90,8 @@ are disabled; the archived SDK prompt is checked for the exact sole user text,
 the common instruction and absence of external instruction markers/history.
 The native data directory, HOME and existing access identity are retained for
 the entire campaign. Fresh sessions do not rotate credentials or account state.
-The runner does not implement login, a provider proxy, custom authentication,
+The observer's HTTP calls only manage/read the owned native server. The runner
+does not implement login, a provider proxy, custom provider authentication,
 provider headers, endpoint substitution or client impersonation. An official
 free-model route may work without browser login; that does not prove available
 quota or authenticated access.
@@ -82,35 +101,76 @@ quota or authenticated access.
 OpenCode's pinned `experimental.openTelemetry` path uses its official OTLP HTTP
 JSON exporter. A temporary loopback receiver accepts `/v1/traces` and
 `/v1/logs`; it never handles provider traffic. Each session archives selected
-SDK spans, native JSON events, session export and process/collector status.
-Trace/span IDs, `session.id`, response ID/model and CLI session ID link the
-records. Only SDK model spans and an allowlist of model/prompt/response/usage
+SDK spans, the actual official server events in received order, literal CLI
+stdout/stderr, read-only session export and process/collector status.
+Trace/span IDs, `session.id`, response ID/model and native session/message/part
+identities link the records. Only SDK model spans and an allowlist of model/prompt/response/usage
 attributes are retained. Request-header values and unrelated telemetry are
 excluded. Logs are inspected for access/quota classification then discarded;
 credentials, environment snapshots and resolved credential values are not saved.
 
 Sampling is `always_on`; attribute count and length limits are fixed at 512 and
 1 MiB. Batch size 512, queue 65536, schedule delay 1 ms and export timeout 3000 ms
-are explicit. A local deterministic completion fixture with the pinned binary
-qualified this export route: one native call produced both the parent and
-`ai.streamText.doStream` span with its session ID and supplied 42 input plus
-7 output tokens. Batch size 1 stranded model spans behind startup exports at
-CLI exit; it is not the qualified setting. This local fixture verifies collection,
-not Big Pickle access, usage truthfulness or corpus utility. Exit zero alone does
-not establish a complete export: missing spans, dropped attributes/events,
+are explicit. They do not establish an export barrier. The standalone run on
+`712bfc` received no model spans, despite a successful CLI exit and earlier local
+controls. Revision 4 keeps the SDK-owning server alive until the observed native
+session has completed and its entire SDK attempt inventory can be reconciled.
+CLI exit zero, an idle event or a quiet interval alone is insufficient.
+The shared observation helper must qualify against a deterministic local fixture
+before real trials; that fixture verifies collection, not Big Pickle access,
+usage truthfulness or corpus utility. Missing spans, dropped attributes/events,
 conflicting duplicate IDs, malformed telemetry or an incomplete process make
 accounting unknown. Identical repeated exports count once by trace/span ID.
 
-The full native transcript is also reconciled. Session, message and part IDs,
-part sequence and finished steps must agree between CLI events and session
-export, and the finished-step inventory must agree with the SDK attempts.
+The native stream is subscribed before session creation and is never silently
+reconnected. Its real message/part updates build an observation ledger in
+received order. This is explicitly server-event evidence, not reconstructed CLI
+output or raw provider SSE. Unknown mutation/removal events, conflicting
+identities, missing readiness/lifecycle, truncation or unexpected stream closure
+make observation incomplete. The completed assistant and its finished steps,
+together with the session lifecycle, must precede acceptance. A session error
+or access block stops the invocation and remaining matrix.
+
+Four known registration/invalidation notifications are retained as metadata:
+`plugin.added` with exactly one `id` from the 45 builtin IDs verified in the
+pinned registries, and `catalog.updated` / `reference.updated` / `integration.updated` with empty
+payloads. They cannot carry session, message or part fields. Their emitters do
+not represent model attempts or message changes. They may arrive at any phase
+after stream readiness because native plugin boot is asynchronous; inventing a
+before-step ordering rule would add a timing-dependent rejection. Unknown IDs,
+extra fields, other event types and malformed records remain unsupported.
+`integration.updated` can also accompany credential bookkeeping; it is not
+exclusively a bootstrap event. The distinct `integration.connection.updated`
+notification remains unsupported and invalidates observation. Recognizing an
+empty registry notification does not authorize a login or credential change.
+
+The full native transcript is reconciled. Session, message and part IDs, part
+sequence, final content/metadata and finished steps must agree between the
+server-event ledger and the separately obtained read-only export. These two views share
+the native session origin and are not independent cost evidence: the SDK
+attempt inventory and lifetimes must also agree using the existing P2 checks.
+The stream's JSON event IDs identify records; they are not a contiguous sequence
+or a transport replay cursor. No gap-free delivery claim follows from those IDs.
 This experiment admits one fresh user message and one assistant without tools
 or history; native retries may occur inside that assistant. An unmatched,
 missing or ambiguously correlated cost-bearing record makes primary cost unknown. A text-only
 disagreement invalidates the answer while retaining an otherwise complete SDK
 cost. The SDK does not expose a native message ID; provider response IDs must
-not be treated as native message IDs. The local fixture checks this same
-reconciliation against a read-only export of its completed native session.
+not be treated as native message IDs. The same helper, lifecycle and analyzer
+are used by the local fixture, availability preflight and corpus runner; fixture
+model identities are explicitly passed and never relabeled as Big Pickle.
+
+One monotonic deadline covers backend startup, stream readiness, session
+creation, CLI submission, export and SDK observation. On completion or failure,
+the owned backend is shut down within a bounded cleanup interval while the
+collector remains alive. The final evidence is analyzed again after closure so
+late records cannot disappear from accounting. Operator abort, quota, stream
+failure or exceeded limits cannot leave a backend running or advance the matrix.
+An owned backend shutdown can terminate the HTTP stream with a transport EOF or
+socket-close error. Such an end is planned only after explicit cleanup, a normal
+owner process receipt and a complete final SSE frame. Its literal cause and
+phase remain recorded. Earlier transport errors, parser errors and deadlines
+cannot be reclassified as successful cleanup.
 
 This evidence is the **AI SDK boundary after the compatible adapter and before
 OpenCode usage normalization**. Prompts are SDK messages, before provider
@@ -162,7 +222,7 @@ node scripts/observed-output/utility-client.mjs \
 ```
 
 Preparation checks the source manifest, copies the historical bundle, extracts
-the exact 34 user texts, and freezes this protocol, both runner files, client
+the exact 34 user texts, and freezes this protocol, every runner/observer file, client
 config, argv, environment controls and matrix. Review and preserve the new
 manifest hash before any corpus trial. Exclusive read-only output files and
 revalidation catch modifications; this is tamper detection, not a security
@@ -204,10 +264,21 @@ both rounds retained. No merge or publication follows from preparing this tool.
 ## Source basis
 
 - Pinned OpenCode [run command](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/opencode/src/cli/cmd/run.ts),
+  [official event stream](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/opencode/src/server/routes/instance/httpapi/handlers/event.ts),
+  [session API](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/opencode/src/server/routes/instance/httpapi/handlers/session.ts),
   [LLM integration](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/opencode/src/session/llm.ts),
   and [OTLP exporter](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/core/src/observability/otlp.ts).
 - AI SDK [streaming telemetry](https://github.com/vercel/ai/blob/ai%406.0.168/packages/ai/src/generate-text/stream-text.ts)
   and compatible adapter [usage conversion](https://github.com/vercel/ai/blob/%40ai-sdk%2Fopenai-compatible%402.0.41/packages/openai-compatible/src/chat/convert-openai-compatible-chat-usage.ts).
+- OpenCode metadata schemas: [plugin](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/schema/src/plugin.ts),
+  [catalog](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/schema/src/catalog.ts),
+  [reference](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/schema/src/reference.ts),
+  [integration](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/schema/src/integration.ts).
+  The finite identifiers come from the [internal registry](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/core/src/plugin/internal.ts)
+  and [provider registry](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/packages/core/src/plugin/provider.ts)
+  and their pinned imports; notification emitters are `packages/core/src/plugin.ts`,
+  `catalog.ts`, `reference.ts` and `integration.ts`. This format/identifier reference is under
+  OpenCode's [MIT license](https://github.com/anomalyco/opencode/blob/02546dfc2e4515a4f90aaf9ceb3890df2ac2b479/LICENSE).
 
 No upstream implementation was copied into Lean; these pinned sources define
 the observation method and its limits.

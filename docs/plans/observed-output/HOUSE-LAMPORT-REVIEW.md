@@ -1,9 +1,11 @@
 # Dr. House and Leslie Lamport — adversarial agent review
 
-**Final decision: production candidate technically approved; P2 corrected;
-native utility instrumentation HOLD.** The current PR194 CI is red. This
-documentary checkpoint preserves the failed proofs without another native
-attempt and does not activate the experimental lifecycle prototype.
+**Production candidate technically approved; P2 corrected; protocol 4 local
+native observation approved by both agents.** The user then
+authorized continuation with the same independent reviewers. The historical
+HOLD below remains evidence of failed methods; protocol 4 is reviewed separately
+in the resumption section. The PR receipt identifies the current exact tooling
+SHA and CI result. No local fixture is a real-model utility result.
 
 The user requested this specific pair of independent agents: Dr. House
 (`dr_house_client_review`) and Leslie Lamport (`leslie_lamport_review`). These
@@ -89,7 +91,7 @@ These are previously captured native bytes, not new model-utility results.
 qualifies the implementation commit above. The native route uses the existing
 MCP plugin; it does not add global Kafka shell activation.
 
-## Correction and final verification
+## Historical P2 correction and verification
 
 **Both reviewers approve the corrected content; P2 is closed.** The author
 worked in an isolated worktree. Four new regression tests failed on the old
@@ -147,7 +149,7 @@ the native observation step**. The earlier green run on `b04d2bc` is historical
 and does not qualify this correction. The production candidate and its CI155
 qualification remain at the implementation SHA above.
 
-## Native qualification: two distinct failures, both preserved
+## Historical qualification: two distinct failures, both preserved
 
 The standalone CI fixture completed one local request, printed its expected
 CLI response and exited zero. Its collector received 438 spans, **none of them
@@ -188,8 +190,8 @@ preserves the exact proposed sources, twelve captured/source/validation files,
 26 passing offline tests and two detected mutations. Archive SHA-256:
 `0276fc2f96333c19c5b15f8464b61df0163b348c89da1feec0ee62bd44d7d390`.
 Those unit checks do not qualify the native method. Proposed protocol 3 exists
-only inside this archived experiment; the active runner/protocol/bundle remain
-unchanged from `712bfc`.
+only inside this archived experiment. At that checkpoint, the active
+runner/protocol/bundle remained unchanged from `712bfc`.
 
 **Both Dr. House and Leslie Lamport confirmed HOLD after independently reading
 these receipts.** Neither failure reopens P2 or invalidates PR192's qualified
@@ -198,6 +200,120 @@ CLI event, alternate frontend, model substitution or pin change was used to
 produce a green result. A documentary branch based on `712bfc` preserves this
 record without triggering another smoke on `codex/lean-utility-access-review`;
 the workflow and its evidence gate are unchanged.
+
+## Protocol 4 resumption after the user's authorization
+
+The user authorized continuation with the same independent agent pair. The
+replacement observation method is explicit in protocol 4 before any corpus
+trial: subscribe to the owned server's official event stream before creating a
+fresh empty session, let the official attached CLI submit once, then reconcile
+native events, read-only export and SDK attempts before shutting down the owner.
+CLI bytes remain literal, including empty output. The real-model campaign keeps
+its ordinary native provider, model, access identity and endpoint. The separate
+local fixture explicitly uses utility-fixture/boundary on loopback, with no real
+model call. No login or provider proxy was introduced for the real campaign.
+
+The author used isolated worktree commits `591f6706d72cd06a27f7b72098fc24c6a8a552fe`,
+`f7eb4128589e3f9974306b869bc1c456f4895477` and
+`076f270e73391cdbfe2ef00e0c35e8fb90a3441f`. These local commits identify author
+checkpoints; the published integrated source and tree are identified in PR194.
+The failed-attempt archives include the exact relevant source bytes, so evidence
+does not depend on unpublished author branches.
+
+### Adversarial findings and corrections
+
+Both reviewers required actual server readiness before session creation, a single
+prompt submitter, a monotonic whole-session deadline, bounded owner cleanup and
+final reanalysis after closure. Idle events and quiet intervals do not prove an
+export barrier. Each retry must match ordered SDK lifetimes; repeated busy status
+is state, not an extra attempt. Unknown cost-bearing observations remain unknown.
+Content-only disagreement, invalid JSON and output-length failures retain an
+otherwise fully observed positive cost while making the answer unsuccessful.
+
+The review also closed error-path gaps: malformed SDK lifetimes cannot escape
+before receipts are saved; access-limit words inside ordinary prompts/answers do
+not classify a quota block; only native error/retry and failed telemetry/process
+channels do. Config parsing precedes receiver creation. Spawn receipts determine
+whether the CLI was started; native events, export and SDK records establish
+prompt acceptance. Unknown observedModelCalls remain null.
+
+The first fresh local attempt exposed native registry notifications. Static
+inspection of the pinned schemas, emitters and 43 modules defining 45 builtin
+plugins established a finite rule: plugin.added with its exact known id;
+catalog.updated, reference.updated and integration.updated with empty payloads.
+No wildcard or arbitrary event ignore was added. Metadata may arrive after a
+model step because bootstrap is asynchronous. Integration invalidation can also
+accompany credential bookkeeping; the separate connection notification stays
+rejected. Models-dev refresh stays rejected because the frozen environment
+explicitly disables that path. The second capture identified integration.updated;
+its single-entry correction was reviewed independently before a third attempt.
+
+Owned shutdown may close the stream with TypeError / terminated / UND_ERR_SOCKET.
+Its classification requires prior cleanup intent, a complete final frame and a
+matching normal owner process receipt. The original cause and phase stay saved.
+Premature closure, missing/foreign receipts, forced termination, parser error,
+external abort and deadline remain fatal. Lamport separately checked a deadline
+after beginClose; a later normal receipt did not convert it into success.
+
+### Three distinct local attempts, no erased failures
+
+| Protocol 4 attempt | Fixture requests | Native SSE | Export | Outcome |
+| --- | ---: | --- | --- | --- |
+| [First](../../../fixtures/observed-output/utility-client/native-events-v4-failed/SOURCES.md) | 1 | 13,528 B / 68 events | Not reached | Failed; primary cost unknown |
+| [Second](../../../fixtures/observed-output/utility-client/native-events-v4-integration-failed/SOURCES.md) | 1 | 14,810 B / 72 events | Captured | Failed on unsupported integration notification; primary cost unknown |
+| [Third](../../../fixtures/observed-output/utility-client/native-events-v4-qualified/SOURCES.md) | 1 | 14,836 B / 72 events | Captured and reconciled | Complete local proof; 49 synthetic tokens |
+
+All three CLI invocations exited zero with original stdout and stderr of 0 B.
+The third attempt captured one doStream attempt and its outer span, the exact
+fixture JSON and synthetic usage 42 input + 7 output. There was no reconnect,
+timeout, force or truncation. Native event order, full transcript, final parts,
+export and SDK inventory reconciled before normal owned cleanup. It is a new
+proof on corrected source, not a replayed report from either failed attempt.
+The eighteen readable capture files and source hashes are indexed by manifest
+`6bc4a9f715d192876f3859f7f2354dd1e808ad122a102325b055336e06229a00`.
+Report SHA-256: `536ea9ccae8bbfb603d5464b13557921c373e4bfc94c88e847c9c6d954c8f51e`.
+
+**Dr. House and Leslie Lamport independently approve this third local capture.**
+Each decoded the original SSE and compared all 72 objects with the saved NDJSON,
+then reconciled the real export and SDK records without relabeling the fixture.
+The final two messages and four parts, one attempt, synthetic usage and normal
+cleanup agreed. Lamport reproduced report.analysis exactly from the saved data.
+Neither reviewer reran OpenCode or a model. Their audit distinguishes CLI spawn
+from native prompt acceptance and keeps the real campaign separate from the
+local completion endpoint. These are agent verdicts, not human endorsements or
+formal GitHub approvals; exact-SHA CI and real utility remain separate gates.
+
+### Reviewed bytes and verification
+
+| Final integrated file | SHA-256 |
+| --- | --- |
+| utility-client.mjs | `2a5333e5fe08c5d641e26e48588c9820e72a5de3405263b02983ce2b6b25f999` |
+| utility-client-evidence.mjs | `73d73bf932462aa5df71b96ff7c4fa3badc9690a1bbf205c1e71b2e58533dc82` |
+| utility-client-native-events.mjs | `be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1` |
+| utility-client-smoke.mjs | `a2fc65f22bececd8fbe77dce733639a68093ea8451ab650cbbcbf5c819cc5ff3` |
+| observed-output-utility-client.test.ts | `06ab9e5405ee6cef0bac22aaa6091e4147b94061d85a6e7c0ec5015ee78ed208` |
+| observed-output-native-events.test.ts | `64b3bd8e2b6d2fc14c388c897e0102ff5383a7042271990e4e6bc5b11ba70789` |
+| CLIENT-UTILITY-PROTOCOL.md | `ddb3fd89214160ebdd0d502c033bd9409b33447b8940024b568fff68e22ea20d` |
+
+Both reviewers approved the exact code deltas and independently ran the affected
+checks. The integrated suite passed 36 tests before the final metadata entry;
+its two changed tests and typecheck then passed. Three preserved mutation
+receipts cover six faults: [accounting/readiness/retry order](../../../fixtures/observed-output/utility-client/native-events-mutation.json),
+[metadata/transport closure](../../../fixtures/observed-output/utility-client/native-events-metadata-mutation.json)
+and [connection notifications](../../../fixtures/observed-output/utility-client/native-events-integration-mutation.json).
+Each mutation failed a relevant check, followed by exact restoration and green
+checks. Reviewer counterexamples and mock transports are offline work, not
+extra native fixture requests or real-model trials.
+
+The protocol 4 bundle is frozen at manifest
+`42b943bb3fdef83d931710e70db4de833225d114494a6312c0bd06ef0dabf003`, archive
+`4c571d0884ccd31d01615000231901842bd8b27aa82bfc0cfbc894e7ddc091ba`.
+It has 118 indexed files and three wrappers, retaining all 77 historical files,
+34 sessions and 40 logical cells. The workflow checks the complete archive and
+all three harness modules against current source, then runs the focused suite
+and the same native fixture. It binds checkout and workflow SHA to GITHUB_SHA.
+The exact published SHA, run, attempt and captured CI proof belong in the PR
+receipt, with real access/utility kept as a separate gate.
 
 ## Limits that remain
 

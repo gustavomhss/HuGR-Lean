@@ -1,0 +1,36 @@
+{
+  "createdAt": "2026-12-05T18:46:32.233007+00:00",
+  "base": "f7eb4128589e3f9974306b869bc1c456f4895477",
+  "originalSha256": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1",
+  "nativeExecution": false,
+  "probe": {
+    "name": "connection-update-admitted",
+    "command": [
+      "node",
+      "--import",
+      "/workspace/scratch/4a5060ca59f0/hugr-lean-observed-output/node_modules/tsx/dist/loader.mjs",
+      "--test",
+      "--test-name-pattern",
+      "only pinned registry metadata",
+      "tests/observed-output-native-events.test.ts"
+    ],
+    "exitCode": 1,
+    "stdout": "✖ only pinned registry metadata with exact payloads is admitted after readiness (25.442377ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 232.962311\n\n✖ failing tests:\n\ntest at tests/observed-output-native-events.test.ts:1:8843\n✖ only pinned registry metadata with exact payloads is admitted after readiness (25.442377ms)\n  AssertionError [ERR_ASSERTION]: {\"type\":\"integration.connection.updated\",\"properties\":{}}\n  \n  120 !== null\n  \n      at TestContext.<anonymous> (/workspace/scratch/4a5060ca59f0/hugr-lean-native-observer/tests/observed-output-native-events.test.ts:154:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.start (node:internal/test_runner/test:1262:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 120,\n    expected: null,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+    "stderr": ""
+  },
+  "restoredSha256": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1",
+  "restoredTests": {
+    "command": [
+      "node",
+      "--import",
+      "/workspace/scratch/4a5060ca59f0/hugr-lean-observed-output/node_modules/tsx/dist/loader.mjs",
+      "--test",
+      "--test-name-pattern",
+      "captured failed v4|only pinned registry metadata",
+      "tests/observed-output-native-events.test.ts"
+    ],
+    "exitCode": 0,
+    "stdout": "✔ captured failed v4 streams replay native registry metadata without qualifying the attempts (3.532895ms)\n✔ only pinned registry metadata with exact payloads is admitted after readiness (16.545899ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 154.515749\n",
+    "stderr": ""
+  }
+}
