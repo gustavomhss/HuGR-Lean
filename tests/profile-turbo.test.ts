@@ -52,8 +52,8 @@ test("fails open on unknown envelopes, unsupported invocations and incomplete or
 });
 
 test("retains terminal controls, payloads and task changes in the supported terminal report", () => {
-  const banner = "• turbo 2.9.6\r\n";
-  const progress = "    ...Finishing writing to cache...    \r\x1b[2K>   ...Finishing writing to cache...    \r\x1b[2K";
+  const banner = "\x1b[2m• turbo 2.9.6\x1b[0m\r\n";
+  const progress = "    ...Finishing writing to cache...    \r\x1b[2K\x1b[2m>  \x1b[0m ...Finishing writing to cache...    \r\x1b[2K";
   const colored = native.replaceAll(/(@lean\/\w+:(?:lint|build): )/gu, "\x1b[36m$1\x1b[0m");
   const input = banner + colored.replaceAll("\n", "\r\n") + progress;
   const result = filter(observe(input));

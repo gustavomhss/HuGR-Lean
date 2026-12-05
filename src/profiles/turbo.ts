@@ -11,7 +11,7 @@ const start = /^cache (miss, executing|hit, replaying logs|bypass, force executi
 const taskTotals = /^ Tasks:    (\d+) successful, (\d+) total$/u;
 const cacheTotals = /^Cached:    (\d+) cached, (\d+) total$/u;
 const duration = /^  Time:    (?:\d+m\s*)?\d+(?:\.\d+)?(?:ms|s)(?: >>> FULL TURBO)? ?$/u;
-const cacheProgress = /^    \.\.\.Finishing writing to cache\.\.\. *\r(?:\x1b\[2K>   \.\.\.Finishing writing to cache\.\.\. *\r)*\x1b\[2K$/u;
+const cacheProgress = /^    \.\.\.Finishing writing to cache\.\.\. *\r(?:\x1b\[2K(?:>   |\x1b\[2m>  \x1b\[0m )\.\.\.Finishing writing to cache\.\.\. *\r)*\x1b\[2K$/u;
 const flags = new Set(["--log-order=stream", "--log-order=grouped", "--log-prefix=task", "--no-color"]);
 const controls = /[\x00-\x1f\x7f-\x9f\p{Cf}]/u;
 
@@ -49,7 +49,7 @@ function reduce(output: string, observation: Observation): Reduction | undefined
   const argv = tokenizeCommand(observation.command);
   if (!argv || !matchTurboCommand(argv)) return;
   const tasks = requestedTasks(argv);
-  const terminalBanner = rows[0]?.text === turboBanner;
+  const terminalBanner = visible(rows[0]?.text ?? "") === turboBanner;
   let i = terminalBanner ? 1 : 0;
   if (rows[i++]?.text !== "") return;
   const packages = scope.exec(visible(rows[i++]?.text ?? ""))?.[1]?.split(", ");
