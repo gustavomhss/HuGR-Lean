@@ -93,7 +93,20 @@ The controlled-workload scorer checks all of the following:
 3. Quoted readiness lines are present inside that pod's actual container block.
 4. Unavailable event sections are identified exactly; they are not scored empty.
 5. Warning-only observations correctly state that current readiness cannot be
-   determined. This is a practical alternative, not equivalent diagnostic proof.
+   determined and return empty `unready` and `events_unavailable` arrays. A warning
+   listing does not establish per-pod describe-section availability. Invented
+   unavailable-pod names cannot receive correct credit. This is a practical
+   alternative, not equivalent diagnostic proof.
+
+The second round corrected that warning-only scorer check and clarified the fixed
+question before any valid trial was run. Three offline scorer controls pass; restoring
+the earlier permissive check makes the invented-availability test fail. This change
+does not revise historical scores: there were zero valid timed model trials.
+
+The pinned LeanCTX [approval documentation](https://github.com/yvgude/lean-ctx/blob/d47f9783f1c214b81bd0e2111d6db7edccdbb1ce/docs/reference/13-security-and-governance.md#22-approving-a-command-outside-the-allowlist-shell_approval)
+describes a genuine human `Allow once` flow through MCP `ctx_shell`. No such grant
+was requested, synthesized or obtained in this continuation. No comparator policy,
+account or model-provider quota was changed. The original command-path blocker remains.
 
 This is mechanically checked task correctness. Subjective readability is a
 separate judgment and must not be reported as mechanically proved. The scorer

@@ -1,5 +1,8 @@
 # kubectl replica comparison: prototype review, 2026-12-05
 
+This is the historical first-round report. The [second-round report](kubectl-pods-round-2-2026-12-05.md)
+records the later layout, fixed-input replay and continuing acceptance blockers.
+
 ## Decision
 
 **Do not activate this prototype.** The first native two-workload experiment misses

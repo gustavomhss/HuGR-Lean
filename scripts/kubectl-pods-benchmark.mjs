@@ -7,6 +7,7 @@ import { createRequire } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 import { prototypeKubectlPods } from "../src/profiles/kubectl-pods.ts";
+import { verifyVisibleObservations } from "./kubectl-pods-observations.mjs";
 
 const [captureArg, outputArg, dependenciesArg] = process.argv.slice(2);
 assert.ok(captureArg && outputArg && dependenciesArg && process.argv.length === 5,
@@ -109,10 +110,11 @@ try {
     const view = { path: viewPath, sha256: hash(rendered), ...count(rendered) };
     const reductionTokens = original.tokens ? 1 - view.tokens / original.tokens : 0;
     const truth = candidate ? verifyTruth(file, candidate) : { status: "not_admitted" };
+    const visibleObservations = candidate ? verifyVisibleObservations(source, candidate) : { status: "not_admitted" };
     const result = { id, original, view, admitted: Boolean(candidate), reductionTokens,
       tokenGate: Boolean(candidate) && reductionTokens >= 0.4 && truth.status === "verified", evidencePath,
       claimScope: "Controlled-capture token experiment; arbitrary native source ownership is not established",
-      sourceSpansVerified: Boolean(candidate), truth,
+      sourceSpansVerified: Boolean(candidate), truth, visibleObservations,
       recovery: { path: recoveryPath, sha256, verified: true, selfContained: false, productionReceipt: false },
       latencyMs: { samples: times.slice(1), median: median(times.slice(1)), min: Math.min(...times.slice(1)), max: Math.max(...times.slice(1)) } };
     inputs.push(result);

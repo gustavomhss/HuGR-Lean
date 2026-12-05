@@ -90,6 +90,8 @@ jobs:
           shopt -s nullglob
           focused=(tests/profile-selection.test.ts tests/kubectl-pods*.test.ts)
           node --import tsx --test "${focused[@]}" 2>&1 | tee "$TOOL_ROOT/focused-tests.txt"
+      - name: Check K3 scoring without model calls
+        run: python3 scripts/kubectl-pods-k3-judge-test.py
       - run: npm run build
       - name: Generate original outputs, truth, variants and warning alternate
         run: |

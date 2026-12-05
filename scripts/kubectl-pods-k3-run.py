@@ -34,6 +34,8 @@ QUESTION = (
     "rendered; preserve its exact spacing. "
     "Keep pod and container names literal. If current readiness cannot be "
     "determined, return unready:[] and cannot_determine_current_readiness:true. "
+    "For a warning-events-only listing, also return events_unavailable:[] because "
+    "that listing does not establish per-pod describe-section availability. "
     "Do not infer a container from a pod name or from an unattributed event."
 )
 MODEL = "opencode/big-pickle"
@@ -99,7 +101,7 @@ def judge(answer, oracle, warnings=False):
         assert isinstance(obj["cannot_determine_current_readiness"], bool)
         if warnings:
             assert obj["cannot_determine_current_readiness"] is True
-            assert obj["unready"] == [] and isinstance(obj["events_unavailable"], list)
+            assert obj["unready"] == [] and obj["events_unavailable"] == []
             return True, "Correctly refuses to infer current readiness from warning events alone."
         assert obj["cannot_determine_current_readiness"] is False
         assert sorted(obj["events_unavailable"]) == oracle["unavailable"]

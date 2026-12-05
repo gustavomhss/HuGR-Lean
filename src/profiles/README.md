@@ -6,7 +6,12 @@ The `kubectl-pods*.ts` files are an **unregistered research prototype** for know
 benchmark captures. They are not a `Profile`, public package export, automatic reducer,
 or `hugr-lean on` route. K3 has not passed; source ownership in arbitrary multiline
 native output and default self-contained recovery are not established. See the
-[K1–K6 prototype report](../../docs/benchmark/kubectl-pods-results-2026-12-05.md).
+[second-round K1–K6 report](../../docs/benchmark/kubectl-pods-round-2-2026-12-05.md).
+The research view indexes literal pod identities and every exact observation occurrence.
+Only complete equal fields across the entire group are called shared configuration;
+partial cohorts and whole-line fragments retain all source references. Reconstruction
+of these parsed observations does not authenticate pod boundaries or reconstruct the
+entire native document. The complete original still requires the separate benchmark file.
 
 ## Scope
 - [runners.ts](runners.ts) is a compatibility collection; defaults delegate existing Cargo/Go behavior through [cargo-test.ts](cargo-test.ts), [cargo-build.ts](cargo-build.ts) and [go-test-text.ts](go-test-text.ts), and reuse [pytest.ts](pytest.ts) plus [node-test.ts](node-test.ts) TAP.
