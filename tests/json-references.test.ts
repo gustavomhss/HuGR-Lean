@@ -7,43 +7,25 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { curlJsonTerminalReport } from "../src/cli/curl-json.js";
-import { jsonReferences, jsonReferencesHeader } from "../src/profiles/json-references.js";
+import { jsonReferences } from "../src/profiles/json-references.js";
 import { runDockerTerminal } from "./docker-terminal-helper.js";
+import { expandJsonReferences, jsonLexemes } from "./json-reference-proof.js";
 
 const shared = '{"spaces":"  kept  ","tag":"@1","id":9223372036854775807,"empty":[],"null":null,"utf8":"☀", "escape":"\\u0061"}';
 const raw = "[" + Array.from({ length: 54 }, (_, index) => '{"i":' + index + ',"owner":' + shared + ',"zero":-0}').join(",") + "]";
-const tokens = (s: string) => s.replace(/("(?:[^"\\]|\\.)*")|[\t\n\r ]+/gu, (_, literal: string | undefined) => literal ?? "");
 const url = "https://example.com/data?x=y";
 const argv = ["-q", "-fsS", url];
 const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
-
-function expanded(view: string) {
-  const [definitions, body] = view.trim().split("\n---\n");
-  assert.ok(definitions && body);
-  const [header, ...lines] = definitions.split("\n");
-  assert.equal(header, jsonReferencesHeader);
-  const entries = new Map(lines.map(line => {
-    const match = /^(@[1-9]\d*) = (.+)$/u.exec(line);
-    assert.ok(match);
-    JSON.parse(match[2]!);
-    return [match[1]!, match[2]!];
-  }));
-  return body.replace(/("(?:[^"\\]|\\.)*")|(@[1-9]\d*)/gu, (match, literal: string | undefined, reference: string | undefined) => {
-    if (literal !== undefined) return match;
-    assert.ok(entries.has(reference!), "undefined reference");
-    return entries.get(reference!)!;
-  });
-}
 
 test("reference expansion preserves every source token including large numeric lexemes and repeated values", () => {
   const compact = jsonReferences(raw);
   assert.ok(compact);
   assert.ok(Buffer.byteLength(compact) < Buffer.byteLength(raw) / 2);
-  assert.equal(tokens(expanded(compact)), tokens(raw));
+  assert.equal(jsonLexemes(expandJsonReferences(compact)), jsonLexemes(raw));
   const unicode = JSON.stringify(Array<string>(12).fill("😀".repeat(10)));
   const unicodeView = jsonReferences(unicode);
   assert.ok(unicodeView);
-  assert.equal(tokens(expanded(unicodeView)), unicode);
+  assert.equal(jsonLexemes(expandJsonReferences(unicodeView)), unicode);
   assert.equal(jsonReferences(JSON.stringify(Array<string>(12).fill("😀".repeat(3000)))), undefined);
   assert.equal(jsonReferences('[{"id":1},{"id":2}]'), undefined);
   assert.equal(jsonReferences(raw.slice(0, -1)), undefined);
@@ -60,7 +42,34 @@ test("an outer reference leaves independently repeated children eligible", () =>
   const view = jsonReferences(data);
   assert.ok(view);
   assert.match(view, /\n@2 = "sample/);
-  assert.equal(tokens(expanded(view)), data);
+  assert.equal(jsonLexemes(expandJsonReferences(view)), data);
+});
+
+test("row schemas and URL prefixes preserve escaped and reordered JSON lexemes", () => {
+  const origin = "https://example.com/a/long/collection/";
+  const rows = Array.from({ length: 18 }, (_, index) =>
+    '{"id":' + index + ',"target_url":"' + origin + index + '\\u002Fdetail","meta":{"name":"^1","null":null}}');
+  rows.push('{"target_url":"https:\\/\\/example.com/unique","id":-0,"\\u006deta":{"name":"%1","null":null}}');
+  const data = "[" + rows.join(",") + "]";
+  const view = jsonReferences(data);
+  assert.ok(view);
+  assert.match(view, /\n%[1-9]\d* = \["id","target_url","meta"\]/u);
+  assert.match(view, /\n\^[1-9]\d* = "https:\/\/example.com\//u);
+  assert.ok(Buffer.byteLength(view) < Buffer.byteLength(data) * 0.6);
+  assert.equal(jsonLexemes(expandJsonReferences(view)), data);
+  const invalidSchema = view.replace(/(%[1-9]\d* = )\["id","target_url","meta"\]/u, '$1["id",0,"target_url","meta"]');
+  assert.throws(() => expandJsonReferences(invalidSchema), /invalid schema/);
+});
+
+test("round-trip proof handles Unicode separators and rejects unconsumed syntax", () => {
+  const value = "value with a literal " + String.fromCharCode(0x2028, 0x2029) + " separator";
+  const data = JSON.stringify(Array.from({ length: 30 }, (_, index) => ({ ["key" + String.fromCharCode(0x2028)]: index, value })));
+  const view = jsonReferences(data);
+  assert.ok(view);
+  assert.equal(jsonLexemes(expandJsonReferences(view)), data);
+  for (const invalid of ["@", "%", "^", String.fromCharCode(0xa0)]) {
+    assert.throws(() => expandJsonReferences(view + invalid), /unknown syntax/);
+  }
 });
 
 test("native admission is limited to a single quiet HTTPS call with config disabled", () => {
@@ -103,7 +112,7 @@ if (args.at(-1).endsWith("failure")) {
   const failure = "curl -q -fsS https://example.com/failure";
   const [filtered, pipe, file, failed, declined] = terminal([command, command + " | cat", command + " > response.json", failure, "curl -fsS '" + url + "'"]);
   assert.equal(filtered?.status, 0);
-  assert.equal(tokens(expanded(filtered!.output)), tokens(raw));
+  assert.equal(jsonLexemes(expandJsonReferences(filtered!.output)), jsonLexemes(raw));
   assert.deepEqual(pipe, { output: raw, status: 0 });
   assert.deepEqual(file, { output: "", status: 0 });
   assert.equal(await readFile(join(work, "response.json"), "utf8"), raw);

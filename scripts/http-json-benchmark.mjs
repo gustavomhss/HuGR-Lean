@@ -5,6 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { expandJsonReferences, jsonLexemes } from "../tests/json-reference-proof.ts";
 import { runDockerTerminal } from "../tests/docker-terminal-helper.ts";
 
 const cases = [
@@ -46,7 +47,6 @@ const [route] = terminal(["command -v curl"]);
 assert.equal(route.output.trim(), join(work, "config/hugr-lean/global/bin/curl"));
 const encoding = get_encoding("o200k_base");
 const measure = (output) => ({ bytes: Buffer.byteLength(output), tokens: encoding.encode(output, [], []).length });
-const tokens = (s) => s.replace(/("(?:[^"\\]|\\.)*")|[\t\n\r ]+/gu, (_, literal) => literal ?? "");
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const results = [];
 for (const [name, url] of cases) {
@@ -54,38 +54,26 @@ for (const [name, url] of cases) {
   const file = name + "-live.json";
   const pipeFile = name + "-pipe.json";
   const [visible, pipe, redirected] = terminal([command, command + " | cat > " + pipeFile, command + " > " + file]);
-  const raw = readFileSync(join(work, file), "utf8");
-  const baseline = readFileSync(join(work, name + "-native.json"), "utf8");
+  const rawBytes = readFileSync(join(work, file));
+  const raw = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(rawBytes);
+  const baseline = readFileSync(join(work, name + "-native.json"));
   assert.deepEqual([visible.status, pipe.status, redirected.status], [0, 0, 0], name);
   assert.equal(redirected.output, "");
   assert.equal(pipe.output, "");
-  assert.equal(sha(readFileSync(join(work, pipeFile))), sha(raw), name + " active pipe differs from active redirection");
-  assert.equal(sha(raw), sha(baseline), name + " live bytes differ from native (pre-activation) snapshot");
+  assert.equal(sha(readFileSync(join(work, pipeFile))), sha(rawBytes), name + " active pipe differs from active redirection");
+  assert.equal(sha(rawBytes), sha(baseline), name + " live bytes differ from native (pre-activation) snapshot");
 
-  let reconstructed = visible.output;
-  const acted = reconstructed.startsWith("Lean JSON |");
-  if (acted) {
-    const [head, body] = reconstructed.split("\n---\n");
-    const refs = new Map(head.split("\n").slice(1).map(line => {
-      const [, key, value] = /^(@\d+) = (.+)$/u.exec(line);
-      return [key, value];
-    }));
-    reconstructed = body.replace(/("(?:[^"\\]|\\.)*")|(@[1-9]\d*)/gu, (match, literal, reference) => {
-      if (literal !== undefined) return match;
-      assert.ok(refs.has(reference), "unresolved reference");
-      return refs.get(reference);
-    });
-  }
-  assert.equal(sha(tokens(reconstructed)), sha(tokens(raw)), name + " lexical round trip");
-  
+  const acted = visible.output.startsWith("Lean JSON |");
+  const reconstructed = acted ? expandJsonReferences(visible.output) : visible.output;
+  assert.equal(sha(jsonLexemes(reconstructed)), sha(jsonLexemes(raw)), name + " lexical round trip");
   const jq = execFileSync("jq", ["-c", "."], { input: raw }).toString();
   const value = JSON.parse(raw);
   const toon = encode(value) + "\n";
   assert.deepEqual(decode(toon), value, name + " TOON data-model round trip");
   assert.deepEqual(JSON.parse(jq), value, name + " jq data-model round trip");
   writeFileSync(join(work, name + "-lean.txt"), visible.output);
-  const result = { name, url, sha256: sha(raw), acted, raw: measure(raw), jq: measure(jq), toon: measure(toon), lean: measure(visible.output),
-    lexicalRoundtrip: true, activePipeAndFileExact: true, jqLexemesEqual: tokens(jq) === tokens(raw) };
+  const result = { name, url, sha256: sha(rawBytes), acted, raw: measure(raw), jq: measure(jq), toon: measure(toon), lean: measure(visible.output),
+    lexicalRoundtrip: true, activePipeAndFileExact: true, jqLexemesEqual: jsonLexemes(jq) === jsonLexemes(raw) };
   results.push(result);
   console.log(JSON.stringify(result));
 }
