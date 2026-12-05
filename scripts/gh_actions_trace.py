@@ -90,6 +90,17 @@ def _fd(body, operation):
     return (int(found[1]), _descriptor_path(found[2])) if found else None
 
 
+def _terminal_write(body):
+    restart = re.fullmatch(r"(writev?\(.*\))\s+= \? ERESTARTSYS \(To be restarted if SA_RESTART is set\)", body)
+    if restart:
+        # Linux tty writes return a positive count if any byte was transferred.
+        # This exact internal restart result contributes zero bytes; a later retry
+        # is its own observed syscall. Validate the entire buffer/iovec framing.
+        # https://man7.org/linux/man-pages/man2/write.2.html (NOTES, interrupted writes)
+        return output_write(restart[1] + " = 0"), True
+    return output_write(body), False
+
+
 def inspect_trace(prefix, native, terminal_device):
     observed = events(prefix)
     launches = [(event, executable(event)) for event in observed if event["body"].startswith("execve(")]
@@ -104,7 +115,7 @@ def inspect_trace(prefix, native, terminal_device):
               "nativeExecutions": 1, "brokerStream": None, "terminalSource": None}
     if brokers:
         broker, _ = brokers[0]
-        chunks, master_fds, complete = [], set(), False
+        chunks, master_fds, complete, restarted_reads = [], set(), False, 0
         for event in observed:
             if event["pid"] != broker["pid"] or event["time"] < broker["time"]:
                 continue
@@ -126,17 +137,21 @@ def inspect_trace(prefix, native, terminal_device):
             if re.fullmatch(r"read\(\d+<[^>]+>, .*, \d+\)\s+= -1 EIO \(.*\)", body):
                 complete = True
                 continue
+            if re.fullmatch(r'read\(\d+<[^>]+>, (?:0x[0-9a-f]+|NULL|"' + HEX + r'"), [1-9]\d*\)\s+= \? ERESTARTSYS \(To be restarted if SA_RESTART is set\)', body):
+                restarted_reads += 1
+                continue
             if re.fullmatch(r"read\(\d+<[^>]+>, .*, \d+\)\s+= -1 (?:EAGAIN|EINTR|ERESTARTSYS) \(.*\)", body):
                 continue
             raise AssertionError("unrecognized broker PTY read framing")
         assert chunks and complete, ("incomplete broker PTY oracle", len(chunks), complete)
         result.update({"brokerStream": b"".join(chunks), "brokerPid": broker["pid"],
-                       "brokerMaster": next(iter(master_fds))[1], "brokerReadCalls": len(chunks), "brokerEOF": complete})
+                       "brokerMaster": next(iter(master_fds))[1], "brokerReadCalls": len(chunks), "brokerEOF": complete,
+                       "restartedMasterReads": restarted_reads})
         return result
 
     # Unsupported commands retain their native path. Attribute every terminal write
     # to gh or its actual descendants (Go threads and its pager), with exact exec/clone evidence.
-    family, writes, terminal_fds = {begin["pid"]}, [], set()
+    family, writes, terminal_fds, restarted_writes = {begin["pid"]}, [], set(), 0
     for event in observed:
         if event["pid"] not in family or event["time"] < begin["time"]:
             continue
@@ -154,14 +169,16 @@ def inspect_trace(prefix, native, terminal_device):
         assert len(terminal_fds) == 1, "multiple terminal sinks for native gh"
         plain = re.sub(r"^(writev?\(\d+)<[^>]+>", r"\1", body)
         try:
-            write = output_write(plain)
+            write, restarted = _terminal_write(plain)
         except AssertionError as error:
             raise NativeWriteTraceError(_write_diagnostic(plain, error, event["pid"])) from None
         assert write is not None
+        restarted_writes += int(restarted)
         if write[1]:
             writes.append(write[1])
     result.update({"terminalSource": b"".join(writes), "terminalWriteCalls": len(writes),
-                   "nativeFamily": sorted(family), "terminalDevice": next(iter(terminal_fds), None)})
+                   "nativeFamily": sorted(family), "terminalDevice": next(iter(terminal_fds), None),
+                   "restartedTerminalWrites": restarted_writes})
     return result
 
 
@@ -207,6 +224,20 @@ def self_test():
         assert trace_diagnostics(prefix)["descriptorEncodingClasses"] == {"hex-terminal": 2}
         assert _descriptor_path(r"\x2fdev/pts/3") != "/dev/pts/3"
         restarted = f'write(2, {quoted(prefix_bytes)}, {len(prefix_bytes)}) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)'
+        write, was_restarted = _terminal_write(restarted)
+        assert write == (2, b"") and was_restarted
+        partial = f'write(2, {quoted(prefix_bytes)}, {len(prefix_bytes)}) = 3'
+        assert _terminal_write(partial) == ((2, prefix_bytes[:3]), False)
+        for unknown in ("EINTR", "ERESTARTNOHAND", "UNKNOWN"):
+            try:
+                _terminal_write(restarted.replace("ERESTARTSYS", unknown))
+                raise AssertionError("unknown restart result was accepted")
+            except AssertionError as error:
+                assert error.args[0][0] == "Unknown or truncated native write"
+        native_file.write_text(native_file.read_text().replace('1.000004 write(',
+            '1.0000035 ' + restarted.replace('write(2,', 'write(2<' + quoted(b"/dev/pts/3")[1:-1] + '>,') + '\n1.000004 write('))
+        proof = inspect_trace(prefix, gh, "/dev/pts/3")
+        assert proof["terminalSource"] == prefix_bytes + body_bytes and proof["restartedTerminalWrites"] == 1
         try:
             output_write(restarted)
             raise AssertionError("unknown write return was accepted")
@@ -214,7 +245,7 @@ def self_test():
             diagnostic = _write_diagnostic(restarted, error, 201)
             assert diagnostic["returnToken"] == "?" and diagnostic["quotedDecodedLengths"] == [len(prefix_bytes)]
             assert "\\x" not in diagnostic["shape"]
-    print("same-invocation PTY oracle: literal/hex descriptor paths, exact bytes, truncated read rejection, native thread attribution PASS")
+    print("same-invocation PTY oracle: literal/hex descriptors, exact bytes, restart+retry once, positive partial counts, unknown/truncated rejection PASS")
 
 
 if __name__ == "__main__":

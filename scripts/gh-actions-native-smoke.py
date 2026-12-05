@@ -151,6 +151,7 @@ def prove(node, lean, capture, evidence, directory):
             assert native_status == 0, (name, "native gh failed", native_status)
             pending = {"name": name, "stage": "independent-native-PTY-captured", "argv": args,
                        "nativeMergedBytes": len(original), "nativeMergedSHA256": SHA(original),
+                       "nativeRestartedTerminalWrites": native_source.get("restartedTerminalWrites", 0),
                        "nativeFirst256Hex": original[:256].hex(),
                        "nativeFirst256": original[:256].decode("utf-8", "backslashreplace")}
             if capture_file:
@@ -175,7 +176,8 @@ def prove(node, lean, capture, evidence, directory):
                             "sameInvocationFirst256Hex": actual_original[:256].hex(),
                             "actualNativeArgv": source["nativeArgv"], "nativePid": source["nativePid"],
                             "brokerPid": source["brokerPid"], "brokerMaster": source["brokerMaster"],
-                            "brokerReadCalls": source["brokerReadCalls"], "brokerEOF": source["brokerEOF"]})
+                            "brokerReadCalls": source["brokerReadCalls"], "brokerEOF": source["brokerEOF"],
+                            "restartedMasterReads": source["restartedMasterReads"]})
             if capture_file:
                 suffix = actual_original.endswith(stdout_capture)
                 prefix = actual_original[:-len(stdout_capture)] if suffix else b""
@@ -223,6 +225,7 @@ def prove(node, lean, capture, evidence, directory):
             report["cases"].append({"name": name, "argv": args, "byteExact": True, "status": status,
                                     "mergedPTY_SHA256": SHA(output), "producerSHA256": SHA(source["terminalSource"]),
                                     "baselineMergedSHA256": SHA(original), "separateInvocationsEqual": output == original,
+                                    "restartedTerminalWrites": source["restartedTerminalWrites"],
                                     "nativeExecutions": 1, "activeExecutions": 1})
             publish()
         report["interactivePicker"] = {"coverage": "strict no-ID passthrough is covered by controlled process and admission tests; live selection not automated"}

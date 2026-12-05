@@ -26,6 +26,9 @@ This report independently
 hashes the supplied material; it does not include full judge transcripts or model
 identity metadata.
 
+The [five exact input files](../evidence/gh-actions-logs/readability) are retained
+with the hashes below. These are bounded public first views, not complete raw logs.
+
 The two native inputs were the first **16,384 UTF-8 bytes** of their captures.
 The Lean inputs were the complete bounded **pure views**, without a usable raw-recall
 receipt ID. The `gh-bench` input was its entire 452-byte response. “First view” here

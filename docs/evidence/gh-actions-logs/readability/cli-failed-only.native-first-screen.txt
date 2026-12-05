@@ -1,0 +1,146 @@
+build (windows-latest)	UNKNOWN STEP	﻿2026-12-05T05:11:17.1491244Z Current runner version: '2.338.2'
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1513001Z ##[group]Runner Image Provisioner
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1513664Z Hosted Compute Agent
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1514102Z Version: 20261111.635
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1514603Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1515179Z Build Date: 2026-11-11T01:49:01Z
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1515692Z Worker ID: {7d5e0d5c-6daf-4bf0-8158-63587e84299e}
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1516235Z Region: eastus2
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1516643Z Cloud: Azure
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1517036Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1518053Z ##[group]Operating System
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1518532Z Microsoft Windows Server 2025
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1518990Z 10.0.26100
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1519386Z Datacenter
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1519775Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1520217Z ##[group]Runner Image
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1520653Z Image: windows-2025-vs2026
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1521099Z Version: 20261129.326.1
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1522266Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1523569Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1524318Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1525142Z ##[group]GITHUB_TOKEN Permissions
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1526739Z Contents: read
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1527208Z Metadata: read
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1527632Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1529643Z Secret source: Actions
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1530420Z Cache mode: write
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1530955Z Prepare workflow directory
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1875659Z Prepare all required actions
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.1931915Z Getting action download info
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.3353123Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.5350282Z Complete job name: build (windows-latest)
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6719085Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6720103Z with:
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6720404Z   repository: cli/cli
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6723729Z   token: ***
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6724036Z   ssh-strict: true
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6724351Z   ssh-user: git
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6724663Z   persist-credentials: true
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6725008Z   clean: true
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6725323Z   sparse-checkout-cone-mode: true
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6725693Z   fetch-depth: 1
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6725994Z   fetch-tags: false
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6726304Z   show-progress: true
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6726620Z   lfs: false
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6726909Z   submodules: false
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6727488Z   set-safe-directory: true
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6727918Z   allow-unsafe-pr-checkout: false
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6728493Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.7932242Z Syncing repository: cli/cli
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.7933511Z ##[group]Getting Git version info
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.7934009Z Working directory is 'D:\a\cli\cli'
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8485838Z [command]"C:\Program Files\Git\bin\git.exe" version
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.1559595Z git version 2.56.1.windows.1
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.1612496Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.1626718Z Temporarily overriding HOME='D:\a\_temp\f02dd7a4-8d42-4e87-b0fc-93673fde0f3b' before making global git config changes
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.1628589Z Adding repository directory to the temporary git global config as a safe directory
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.1635706Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\cli\cli
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.2440710Z Deleting the contents of 'D:\a\cli\cli'
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.2445091Z ##[group]Determining repository object format
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.2446958Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.2447591Z ##[group]Initializing the repository
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.2454422Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\cli\cli
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.3181553Z Initialized empty Git repository in D:/a/cli/cli/.git/
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.3223279Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/cli/cli
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.3771801Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.3772470Z ##[group]Disabling automatic garbage collection
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.3779789Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.4115028Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.4115756Z ##[group]Setting up auth
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.4116261Z Removing SSH command configuration
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.4124357Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.4442901Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:19.6651566Z Removing HTTP extra header
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:19.6659306Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:19.6992408Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.1520535Z Removing includeIf entries pointing to credentials config files
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.1529736Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.1856899Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.6545149Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-81172b0f-a2cc-423d-aacc-18e105aee1c7.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.6928988Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/cli/cli/.git.path D:\a\_temp\git-credentials-81172b0f-a2cc-423d-aacc-18e105aee1c7.config
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.7239848Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/cli/cli/.git/worktrees/*.path D:\a\_temp\git-credentials-81172b0f-a2cc-423d-aacc-18e105aee1c7.config
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.7589188Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-81172b0f-a2cc-423d-aacc-18e105aee1c7.config
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.7902309Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-81172b0f-a2cc-423d-aacc-18e105aee1c7.config
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.8213858Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.8214345Z ##[group]Fetching the repository
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.8225520Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a1cee3f77b0a1d960a5d61d35ea99f10d097632a:refs/remotes/pull/15249/merge
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.9285109Z From https://github.com/cli/cli
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.9323365Z  * [new ref]         a1cee3f77b0a1d960a5d61d35ea99f10d097632a -> pull/15249/merge
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.9324668Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.9325096Z ##[group]Determining the checkout info
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.9325666Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.9334069Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.9769807Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.0089418Z ##[group]Checking out the ref
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.0102060Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/15249/merge
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4969223Z Note: switching to 'refs/remotes/pull/15249/merge'.
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4969684Z 
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4969999Z You are in 'detached HEAD' state. You can look around, make experimental
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4971560Z changes and commit them, and you can discard any commits you make in this
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4972104Z state without impacting any branches by switching back to a branch.
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4972451Z 
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4972646Z If you want to create a new branch to retain commits you create, you may
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4973170Z do so (now or later) by using -c with the switch command. Example:
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4973462Z 
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4973573Z   git switch -c <new-branch-name>
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4973761Z 
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4973867Z Or undo this operation with:
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4974041Z 
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4974174Z   git switch -
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4974318Z 
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4974561Z Turn off this advice by setting config variable advice.detachedHead to false
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4974916Z 
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4975419Z HEAD is now at a1cee3f Merge f9d394efff6aa48ea198dfeae5369cdcac6b248e into b721b6631ba590edb4dcfcf987d6348b3717155d
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.5063080Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.5513831Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.5826146Z a1cee3f77b0a1d960a5d61d35ea99f10d097632a
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.6279542Z Prepare all required actions
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.6280273Z Getting action download info
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.7035283Z Download action repository 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5' (SHA:d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9377107Z Download action repository 'actions/cache@caa296126883cff596d87d8935842f9db880ef25' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.2019469Z ##[group]Run ./.github/actions/setup-go
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.2019748Z with:
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.2019900Z   cache-key-prefix: go-race
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.2020079Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.2068657Z ##[start-action display=Install Go;id=__self.__actions_setup-go]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.2231689Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.2231990Z with:
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.2232140Z   go-version-file: go.mod
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.2232305Z   cache: false
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.2232488Z   check-latest: false
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.2234539Z   token: ***
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.2234687Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.3433054Z ##[group]Installed version
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.3433618Z Setup go version spec 1.27.4
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.3553575Z Found in cache @ C:\hostedtoolcache\windows\go\1.27.4\x64
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.3557171Z Added go to the path
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.3559199Z Successfully set up Go version 1.27.4
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.3560070Z ##[endgroup]
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:28.4740659Z go version go1.27.4 windows/amd64
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:28.4740845Z 
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:28.4741097Z ##[group]go env
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:28.5378747Z set AR=ar
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:28.5379005Z set CC=gcc
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:28.5379279Z set CGO_CFLAGS=-O2 -g
+build (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:

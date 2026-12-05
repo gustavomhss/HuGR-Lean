@@ -1,0 +1,129 @@
+integration-tests (windows-latest)	UNKNOWN STEP	﻿2026-12-05T05:11:17.0350931Z Current runner version: '2.338.2'
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0373165Z ##[group]Runner Image Provisioner
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0374659Z Hosted Compute Agent
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0375470Z Version: 20261111.635
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0376245Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0377042Z Build Date: 2026-11-11T01:49:01Z
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0377864Z Worker ID: {a077672e-ff75-40ce-a3f1-f5a97e4e941d}
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0378919Z Region: northcentralus
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0379548Z Cloud: Azure
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0380143Z ##[endgroup]
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0381763Z ##[group]Operating System
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0382523Z Microsoft Windows Server 2025
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0383230Z 10.0.26100
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0383776Z Datacenter
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0384329Z ##[endgroup]
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0384927Z ##[group]Runner Image
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0385591Z Image: windows-2025-vs2026
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0386219Z Version: 20261129.326.1
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0388140Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0390188Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0391379Z ##[endgroup]
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0392671Z ##[group]GITHUB_TOKEN Permissions
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0394905Z Contents: read
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0395545Z Metadata: read
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0396127Z ##[endgroup]
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0398436Z Secret source: Actions
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0399440Z Cache mode: write
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0400235Z Prepare workflow directory
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0839099Z Prepare all required actions
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.0881008Z Getting action download info
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.3668765Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.6436006Z Complete job name: integration-tests (windows-latest)
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8841279Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8842279Z with:
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8842585Z   repository: cli/cli
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8845861Z   token: ***
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8846172Z   ssh-strict: true
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8846480Z   ssh-user: git
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8846794Z   persist-credentials: true
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8847146Z   clean: true
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8847462Z   sparse-checkout-cone-mode: true
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8847833Z   fetch-depth: 1
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8848132Z   fetch-tags: false
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8848446Z   show-progress: true
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8848759Z   lfs: false
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8849053Z   submodules: false
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8849366Z   set-safe-directory: true
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8849729Z   allow-unsafe-pr-checkout: false
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8850250Z env:
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8853424Z   GH_TOKEN: ***
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:17.8853718Z ##[endgroup]
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.0016620Z Syncing repository: cli/cli
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.0017915Z ##[group]Getting Git version info
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.0018353Z Working directory is 'D:\a\cli\cli'
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.0733835Z [command]"C:\Program Files\Git\bin\git.exe" version
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.4546753Z git version 2.56.1.windows.1
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.4633606Z ##[endgroup]
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.4639041Z Temporarily overriding HOME='D:\a\_temp\befa1fbe-ef19-4844-afbf-894f8c7c9619' before making global git config changes
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.4640660Z Adding repository directory to the temporary git global config as a safe directory
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.4641915Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\cli\cli
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.6900108Z Deleting the contents of 'D:\a\cli\cli'
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.6904557Z ##[group]Determining repository object format
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.6906400Z ##[endgroup]
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.6907339Z ##[group]Initializing the repository
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.6913631Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\cli\cli
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.9217381Z Initialized empty Git repository in D:/a/cli/cli/.git/
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.9255646Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/cli/cli
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.9746129Z ##[endgroup]
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.9746623Z ##[group]Disabling automatic garbage collection
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:18.9753302Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:19.0036843Z ##[endgroup]
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:19.0037331Z ##[group]Setting up auth
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:19.0037636Z Removing SSH command configuration
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:19.0045572Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:19.0341231Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.1611963Z Removing HTTP extra header
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.1624687Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.1932773Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.6363732Z Removing includeIf entries pointing to credentials config files
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.6365234Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:20.6662601Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.1282462Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-c2835ac9-fe1a-4c73-b67f-54d52e63c036.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.1585804Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/cli/cli/.git.path D:\a\_temp\git-credentials-c2835ac9-fe1a-4c73-b67f-54d52e63c036.config
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.1893195Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/cli/cli/.git/worktrees/*.path D:\a\_temp\git-credentials-c2835ac9-fe1a-4c73-b67f-54d52e63c036.config
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.2234050Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c2835ac9-fe1a-4c73-b67f-54d52e63c036.config
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.2541762Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c2835ac9-fe1a-4c73-b67f-54d52e63c036.config
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.2852607Z ##[endgroup]
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.2853209Z ##[group]Fetching the repository
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:21.2863173Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a1cee3f77b0a1d960a5d61d35ea99f10d097632a:refs/remotes/pull/15249/merge
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.3976755Z From https://github.com/cli/cli
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.3978067Z  * [new ref]         a1cee3f77b0a1d960a5d61d35ea99f10d097632a -> pull/15249/merge
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4009737Z ##[endgroup]
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4010214Z ##[group]Determining the checkout info
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4010695Z ##[endgroup]
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4019116Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4440554Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4732124Z ##[group]Checking out the ref
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.4739194Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/15249/merge
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9954736Z Note: switching to 'refs/remotes/pull/15249/merge'.
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9956221Z 
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9956423Z You are in 'detached HEAD' state. You can look around, make experimental
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9956915Z changes and commit them, and you can discard any commits you make in this
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9957258Z state without impacting any branches by switching back to a branch.
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9957466Z 
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9957602Z If you want to create a new branch to retain commits you create, you may
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9957925Z do so (now or later) by using -c with the switch command. Example:
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9958112Z 
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9958187Z   git switch -c <new-branch-name>
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9958325Z 
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9958398Z Or undo this operation with:
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9958514Z 
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9958572Z   git switch -
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9958669Z 
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9958840Z Turn off this advice by setting config variable advice.detachedHead to false
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9959075Z 
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:22.9959400Z HEAD is now at a1cee3f Merge f9d394efff6aa48ea198dfeae5369cdcac6b248e into b721b6631ba590edb4dcfcf987d6348b3717155d
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.0026477Z ##[endgroup]
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.0387474Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.0668732Z a1cee3f77b0a1d960a5d61d35ea99f10d097632a
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.1073056Z Prepare all required actions
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.1073612Z Getting action download info
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.1958977Z Download action repository 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5' (SHA:d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.5002588Z Download action repository 'actions/cache@caa296126883cff596d87d8935842f9db880ef25' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.6275347Z ##[group]Run ./.github/actions/setup-go
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.6275576Z with:
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.6275724Z   cache-key-prefix: go
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.6275878Z env:
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.6278027Z   GH_TOKEN: ***
+integration-tests (windows-latest)	UNKNOWN STEP	2026-12-05T05:11:23.6278197Z ##[endgroup]
