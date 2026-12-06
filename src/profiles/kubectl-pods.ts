@@ -175,6 +175,22 @@ function replicaGroups(pods: ParsedPod[]): ParsedPod[][] {
   return [...buckets.values()];
 }
 
+function podIndex(members: ParsedPod[], names: Map<string, string>): { expanded: string; grouped: string } {
+  const expanded: string[] = [], identities: string[] = [], cohorts = new Map<string, string[]>();
+  for (const pod of members) {
+    const name = names.get(pod.name)!;
+    const status = `Ready=${pod.ready}; ${pod.containers.map(container =>
+      `${container.kind === "Init Containers" ? "init " : ""}${container.name}.Ready=${container.ready}`).join(", ")}; events=${pod.events}`;
+    expanded.push(`${name} ${pod.name}: ${status}\n`);
+    identities.push(`${name} ${pod.name}\n`);
+    const entries = cohorts.get(status) ?? [];
+    entries.push(name); cohorts.set(status, entries);
+  }
+  return { expanded: expanded.join(""), grouped: identities.join("") +
+    "Generated status index (not source quotes):\n" +
+    [...cohorts].map(([status, pods]) => `${pods.join(" ")}: ${status}\n`).join("") };
+}
+
 /**
  * Pure research view. Callers must retain the original and add their actual recall
  * hint before measuring. It is intentionally absent from the shipped dispatcher.
@@ -188,6 +204,7 @@ export function prototypeKubectlPods(source: string): KubectlPodsPrototype | und
   if (!parsed) return;
   const buckets = replicaGroups(parsed);
   if (!buckets.some(group => group.length > 1)) return;
+  const indexAlternatives: { position: number; grouped: string }[] = [];
   const groups: PodGroup[] = [], shared: SharedPodField[] = [], chunks: string[] = [
     "Observed pod comparison — prototype\n",
     "Controlled capture only; native text does not authenticate pod boundaries.\n",
@@ -201,10 +218,9 @@ export function prototypeKubectlPods(source: string): KubectlPodsPrototype | und
     groups.push({ id, namespace: first.namespace, controller: first.controller, pods: members.map(pod => pod.name) });
     chunks.push(`# Group ${id}: namespace ${first.namespace}; ${first.controller ?? "controller unavailable"}; ${members.length} observed pod(s)\n`);
     const names = new Map(members.map((pod, index) => [pod.name, `P${index + 1}`]));
-    for (const pod of members) {
-      chunks.push(`${names.get(pod.name)} ${pod.name}: Ready=${pod.ready}; ${pod.containers.map(container =>
-        `${container.kind === "Init Containers" ? "init " : ""}${container.name}.Ready=${container.ready}`).join(", ")}; events=${pod.events}\n`);
-    }
+    const indexRows = podIndex(members, names);
+    indexAlternatives.push({ position: chunks.length, grouped: indexRows.grouped });
+    chunks.push(indexRows.expanded);
     const unavailable = members.filter(pod => pod.events === "unavailable");
     if (unavailable.length) chunks.push(`Events: unavailable for ${unavailable.map(pod => names.get(pod.name)).join(" ")} (section not rendered).\n`);
     const common = new Set<string>();
@@ -235,7 +251,17 @@ export function prototypeKubectlPods(source: string): KubectlPodsPrototype | und
       renderBlocks(chunks, factorContainers(selected, names), names);
     }
   }
-  const text = chunks.join("");
+  let text = chunks.join("");
+  for (const { position, grouped } of indexAlternatives) {
+    const expanded = chunks[position]!;
+    chunks[position] = grouped;
+    const proposed = chunks.join("");
+    // The generated index is navigation, never source evidence. Keep all literal
+    // blocks and warnings unchanged, and accept grouping only when the complete
+    // view becomes smaller. Unique statuses retain the existing expanded form.
+    if (Buffer.byteLength(proposed) < Buffer.byteLength(text)) text = proposed;
+    else chunks[position] = expanded;
+  }
   return { text, pods: parsed.map(({ name, namespace, controller, ready, events, containers }) =>
     ({ name, namespace, controller, ready, events, containers })), groups, evidence: parsed.flatMap(pod => pod.fields), shared,
   inputBytes: Buffer.byteLength(source, "utf8"), outputBytes: Buffer.byteLength(text, "utf8") };

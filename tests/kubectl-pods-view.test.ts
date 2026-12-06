@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { verifyVisibleObservations } from "../scripts/kubectl-pods-observations.mjs";
 import { lines } from "../src/core/lines.js";
 import { prototypeKubectlPods, type KubectlPodsPrototype } from "../src/profiles/kubectl-pods.js";
 
@@ -65,14 +66,15 @@ const add = (map: Map<string, number>, key: string) => map.set(key, (map.get(key
 function observations(source: string, view: KubectlPodsPrototype): Map<string, number> {
   const original = lines(source), displayed = view.text.match(/[^\n]*\n/gu)!;
   const result = new Map<string, number>(), podNames = new Map<string, string>();
-  let container: string | null = null, mixedContainers = false, namespace: string | undefined;
+  let container: string | null = null, mixedContainers = false, namespace: string | undefined, statusCohorts = false;
   for (let index = 0; index < displayed.length; index++) {
     const row = displayed[index]!;
     if (row.startsWith("# Group ")) {
-      podNames.clear(); namespace = /^# Group g\d+: namespace ([^;]+);/u.exec(row)?.[1];
+      podNames.clear(); statusCohorts = false; namespace = /^# Group g\d+: namespace ([^;]+);/u.exec(row)?.[1];
       assert.ok(namespace);
     }
-    const name = /^(P\d+) ([^:]+): Ready=/u.exec(row);
+    if (row === "Generated status index (not source quotes):\n") { statusCohorts = true; continue; }
+    const name = statusCohorts ? null : /^(P\d+) ([^:\s]+)(?:: Ready=|\n)/u.exec(row);
     if (name) { podNames.set(name[1]!, `${namespace}/${name[2]!}`); continue; }
     const subject = /^# (?:Init container|Container) ([^ /\n]+)/u.exec(row);
     const event = /^# Events; container ([^\n]+)/u.exec(row);
@@ -112,6 +114,7 @@ function observations(source: string, view: KubectlPodsPrototype): Map<string, n
 }
 
 function checkObservationMultiset(source: string, view: KubectlPodsPrototype): void {
+  assert.equal(verifyVisibleObservations(source, view).status, "verified");
   const expected = new Map<string, number>();
   for (const evidence of view.evidence) {
     if (identities.has(evidence.field)) continue;
@@ -133,9 +136,40 @@ test("layout reconstruction preserves every field and event occurrence with orig
   assert.match(view.text, /Controlled capture only; native text does not authenticate pod boundaries\./u);
   assert.match(view.text, /# Pod \/ Volumes/u);
   assert.equal(view.evidence.filter(evidence => evidence.pod === "worker-1" && evidence.field === "Events/row").length, 4);
-  assert.ok(view.text.indexOf("P12 worker-12:") < view.text.indexOf("# Readiness"), "Full pod index precedes original readiness evidence");
+  assert.ok(view.text.indexOf("P12 worker-12\n") < view.text.indexOf("# Readiness"), "Full pod index precedes original readiness evidence");
   assert.match(view.text, /Index is generated; quote only original blocks below @ references\./u);
   assert.doesNotMatch(view.text, /^P\d+ checkout\//mu);
+});
+
+test("groups repeated navigation states without altering literal evidence or event availability", () => {
+  const source = join(...Array.from({ length: 12 }, (_, index) => {
+    let value = pod(index + 1);
+    if (index === 2 || index === 3) value = value.replace("  Ready              True\n", "");
+    if (index === 4 || index === 5) value = value.replace(/Events:\n[\s\S]*$/u, "");
+    if (index === 6 || index === 7) value = value.replace(/Events:\n[\s\S]*$/u, "Events: <none>\n");
+    return value;
+  }));
+  const view = prototypeKubectlPods(source)!;
+  checkObservationMultiset(source, view);
+  assert.match(view.text, /Generated status index \(not source quotes\):\n/u);
+  assert.match(view.text, /^P3 P4: Ready=Unknown; app.Ready=True, observer.Ready=True; events=present$/mu);
+  assert.match(view.text, /^P5 P6: Ready=True; app.Ready=True, observer.Ready=True; events=unavailable$/mu);
+  assert.match(view.text, /^P7 P8: Ready=True; app.Ready=True, observer.Ready=True; events=none$/mu);
+  assert.match(view.text, /^Events: unavailable for P5 P6 \(section not rendered\)\.$/mu);
+  assert.equal(view.outputBytes, Buffer.byteLength(view.text));
+});
+
+test("retains the expanded index when distinct statuses make grouping larger", () => {
+  const source = join(pod(1), pod(2)), view = prototypeKubectlPods(source)!;
+  checkObservationMultiset(source, view);
+  assert.doesNotMatch(view.text, /Generated status index/u);
+  assert.match(view.text, /^P1 worker-1: Ready=False; app.Ready=False, observer.Ready=True; events=present$/mu);
+  assert.match(view.text, /^P2 worker-2: Ready=True; app.Ready=True, observer.Ready=True; events=present$/mu);
+  const expanded = /^P\d+ [^\n]+\n/gmu;
+  const grouped = "P1 worker-1\nP2 worker-2\nGenerated status index (not source quotes):\n" +
+    view.text.match(expanded)!.map(row => row.replace(/^(P\d+) [^:]+:/u, "$1:")).join("");
+  const alternative = view.text.replace(/(?:^P\d+ [^\n]+\n)+/mu, grouped);
+  assert.ok(Buffer.byteLength(alternative) > view.outputBytes, "The complete grouped view would be larger");
 });
 
 test("original shared readiness precedes events once with all pod witnesses", () => {
@@ -211,7 +245,7 @@ test("equal regular-container blocks retain each owner when native container ord
   assert.match(view.text, /^# Containers\n@ app\[P1:/mu);
   assert.match(view.text, / observer\[P1:/u);
   const reassigned = { ...view, text: view.text.replace("@ app[", "@ fabricated[") };
-  assert.throws(() => checkObservationMultiset(source, reassigned), /observation occurrence/u);
+  assert.throws(() => checkObservationMultiset(source, reassigned), /container identity|observation occurrence/u);
 });
 
 test("partial cohorts and multiline container values keep every occurrence and sharedness", () => {

@@ -81,7 +81,7 @@ test("compares replicas with literal source ownership and current readiness", ()
     assert.equal(raw.slice(...evidence.span), evidence.text);
     assert.equal(raw.slice(0, evidence.span[0]).split("\n").length, evidence.line);
   }
-  assert.match(view.text, /checkout-probe: Ready=False/u);
+  assert.match(view.text, /^P3 checkout-probe(?:: Ready=False|\n)/mu);
   assert.match(view.text, /Reason:       ImagePullBackOff/u);
   assert.match(view.text, /14s \(x3 over 18s\) +kubelet/u);
 });

@@ -8,8 +8,9 @@ interface ObservationField {
 }
 export interface VisibleObservationInput {
   text: string;
-  pods: { namespace: string; name: string; ready: string; events: string;
+  pods: { namespace: string; name: string; controller: string | null; ready: string; events: string;
     containers: { kind: string; name: string; ready: string }[] }[];
+  groups: { id: string; namespace: string; controller: string | null; pods: string[] }[];
   evidence: ObservationField[];
   shared: { sources: ObservationField[] }[];
 }
