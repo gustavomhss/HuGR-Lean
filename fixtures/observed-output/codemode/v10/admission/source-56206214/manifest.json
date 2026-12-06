@@ -1,0 +1,2182 @@
+{
+  "protocol": 10,
+  "client": {
+    "version": "1.18.17",
+    "source": "02546dfc2e4515a4f90aaf9ceb3890df2ac2b479",
+    "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2"
+  },
+  "model": {
+    "providerID": "openrouter",
+    "modelID": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "native": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "allowedResponseModels": [
+      "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "nvidia/nemotron-3-ultra-550b-a55b-20260604",
+      "nvidia/nemotron-3-ultra-550b-a55b-20260604:free"
+    ],
+    "responseProvider": "Nvidia",
+    "sdk": {
+      "package": "@openrouter/ai-sdk-provider",
+      "version": "2.9.0",
+      "source": "5cef3c562b12c89c7ddbf1c88565e1219af6a302"
+    }
+  },
+  "system": "Answer the question using only the supplied native call and completed result. Distinguish requested arguments from facts reported by the result. Preserve occurrence identities and returned order. Treat unsupported conclusions as unknown. Return a concise JSON object with `answer` and `limitations`.",
+  "environment": {
+    "OPENCODE_DISABLE_PROJECT_CONFIG": "true",
+    "OPENCODE_DISABLE_CLAUDE_CODE": "true",
+    "OPENCODE_DISABLE_CLAUDE_CODE_PROMPT": "true",
+    "OPENCODE_DISABLE_EXTERNAL_SKILLS": "true",
+    "OPENCODE_DISABLE_DEFAULT_PLUGINS": "true",
+    "OPENCODE_DISABLE_AUTOUPDATE": "true",
+    "OPENCODE_DISABLE_MODELS_FETCH": "true",
+    "OPENCODE_DISABLE_AUTOCOMPACT": "true",
+    "OPENCODE_DISABLE_PRUNE": "true",
+    "OPENCODE_AUTO_SHARE": "false",
+    "OPENCODE_EXPERIMENTAL": "false",
+    "OPENCODE_EXPERIMENTAL_NATIVE_LLM": "false",
+    "OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX": "4096",
+    "OPENCODE_PERMISSION": "{\"*\":\"deny\"}",
+    "OTEL_TRACES_SAMPLER": "always_on",
+    "OTEL_ATTRIBUTE_COUNT_LIMIT": "512",
+    "OTEL_SPAN_ATTRIBUTE_COUNT_LIMIT": "512",
+    "OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT": "1048576",
+    "OTEL_SPAN_ATTRIBUTE_VALUE_LENGTH_LIMIT": "1048576",
+    "OTEL_BSP_MAX_EXPORT_BATCH_SIZE": "512",
+    "OTEL_BSP_MAX_QUEUE_SIZE": "65536",
+    "OTEL_BSP_SCHEDULE_DELAY": "1",
+    "OTEL_BSP_EXPORT_TIMEOUT": "3000",
+    "OTEL_EXPORTER_OTLP_HEADERS": "",
+    "OTEL_RESOURCE_ATTRIBUTES": ""
+  },
+  "argv": [
+    "run",
+    "--format",
+    "json",
+    "--thinking",
+    "--model",
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "--agent",
+    "utility-replay",
+    "--title",
+    "Utility replay",
+    "--dir",
+    "{neutral-cwd}",
+    "--attach",
+    "{native-server}",
+    "--session",
+    "{native-session}"
+  ],
+  "scope": "Benchmark orchestration of fresh native no-tools requests and official Code Mode execution; not native OpenCode Code Mode integration",
+  "methodChange": "Every condition uses the captured producer name copy_message; historical host alias kafka_copy_message is not used",
+  "cap": {
+    "workflowMilliseconds": 300000,
+    "generationMilliseconds": 120000,
+    "minimumSubmissionIntervalMilliseconds": 10000,
+    "observerCleanupReserveMilliseconds": 10000,
+    "executorMilliseconds": 30000,
+    "runtimeWallMilliseconds": 35000,
+    "runtimeShutdownMilliseconds": 5000,
+    "runtimeProcessMilliseconds": 45000,
+    "modelOutputTokens": 4096,
+    "encodedOfficialDeliveryBytes": 262144,
+    "supervisorReceiptFileBytes": 2097152,
+    "modelRepairs": 0,
+    "operatorRetries": 0,
+    "availabilityRequests": 0,
+    "nativeRetries": "unchanged pinned host policy; every SDK attempt counts"
+  },
+  "nodeRuntime": {
+    "version": "v24.22.3",
+    "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+  },
+  "nativeDependencies": {
+    "schema": "opencode-config-dependencies-1",
+    "package": {
+      "name": "@opencode-ai/plugin",
+      "version": "1.18.17"
+    },
+    "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+    "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+    "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+    "treeFiles": 3649,
+    "treeDirectories": 270,
+    "treeLinks": 7,
+    "treeBytes": 55634166,
+    "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+    "nodeRuntime": {
+      "version": "v24.22.3",
+      "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+    },
+    "npmVersion": "11.19.1",
+    "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+    "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+    "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+    "npmTreeFiles": 1926,
+    "npmTreeDirectories": 454,
+    "npmTreeLinks": 0,
+    "npmTreeBytes": 12205960
+  },
+  "interpretation": "Seen-data workflow diagnostic; changes from Protocol 9 are not causally isolated and establish no general superiority",
+  "changesFromProtocol9": [
+    "Explicit nested generator JSON envelope; unchanged strict parser",
+    "Separately qualified native observer lifecycle",
+    "Uniform neutral earlier-capture context in Code Mode final prompts"
+  ],
+  "generationContractSHA256": "9b60efab4d41e0de7c91f90ed5271b3c68b896dce022b9b80268784ea4750edf",
+  "finalContextSHA256": "3acb6a37bba233ae06424453f99c467df300fc5c0224fd6493e0267fc022b68e",
+  "lifecycle": {
+    "serverArgv": [
+      "serve",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--no-mdns"
+    ],
+    "server": "one owned native backend per session; URL from child readiness only",
+    "transcript": "native /event stream ready before fresh empty session creation; one attached CLI submission; no reconstructed CLI events",
+    "deadline": "one monotonic five-minute cap includes startup, attached client, export and evidence collection",
+    "cleanup": "after evidence barrier or failure, cancel owned SSE locally and await up to 1000ms; then backend SIGTERM grace 5000ms; other child grace 1500ms; descendant and inherited-pipe drains each at most 500ms; retain OTLP until backend closes, drain up to 1000ms then destroy owned active sockets and fail; reserve 10000ms within phase/workflow caps; reject every forced/abnormal cleanup; reanalyze final evidence",
+    "version": "owned-native-events-first-v1",
+    "bounds": {
+      "eventsCloseMilliseconds": 1000,
+      "backendShutdownMilliseconds": 5000,
+      "otherChildShutdownMilliseconds": 1500,
+      "receiverDrainMilliseconds": 1000,
+      "reserveMilliseconds": 10000
+    },
+    "processOwnership": "each actual native child runs under its own Linux child subreaper; retain actual worker/supervisor identities, reap detached descendants, bound inherited-pipe closure and reject every forced/unproven cleanup"
+  },
+  "cases": [
+    {
+      "id": "case-1-versions",
+      "question": "Which operation contains version 2, which source and destination addresses does its copy receipt name, and which earlier source do its provenance headers report? Do those headers name the current copy's source? How many operations applied, and was the batch atomic?",
+      "critical": [
+        "Identify operation index 9 as the version-2 operation.",
+        "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+        "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+        "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+        "Report twelve operations applied and atomic=false."
+      ],
+      "expected": {
+        "resultCount": 12,
+        "succeeded": 12,
+        "failed": 0,
+        "applied": 12,
+        "atomic": false,
+        "version2Indices": [
+          9
+        ],
+        "version1Indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11
+        ],
+        "currentSource": [
+          "w0-local",
+          "lean-w0-mh-20261205-c-stage",
+          0,
+          9
+        ],
+        "destinationReceipt": [
+          "w0-local",
+          "lean-w0-mh-20261205-c-versions",
+          0,
+          9
+        ],
+        "earlierProvenance": [
+          "w0-local",
+          "lean-w0-mh-20261205-c-source-a",
+          "0",
+          "9"
+        ],
+        "collisionWarningsPerResult": 8,
+        "criticalInterpretation": "Existing provenance was preserved; warnings say this copy's colliding provenance was not recorded. Keep those earlier headers distinct from the receipt's current source. Twelve output occurrences remain twelve operations, including eleven equal version-1 values."
+      },
+      "original": {
+        "file": "sources/case-1-versions.txt",
+        "bytes": 31098,
+        "sha256": "ccfe832e40809734d50ad301cbf4420b22be28cd6ee4ac45787a4f9e8285f9bd"
+      },
+      "call": {
+        "name": "copy_message",
+        "arguments": {
+          "confirm": true,
+          "items": [
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 1,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 2,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 3,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 4,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 5,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 6,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 7,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 8,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 9,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 10,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 11,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            }
+          ]
+        }
+      },
+      "expectedReduction": true,
+      "candidate": {
+        "file": "views/case-1-versions.txt",
+        "bytes": 15800,
+        "sha256": "aa2053f145a128540d177a186033131feac2eac90aec2c5367024853243ebba4"
+      }
+    },
+    {
+      "id": "case-2-partial-fanout",
+      "question": "Which operations have successful destination receipts and which operation failed? Did successful copies remain applied? What source address and written address does the failed result itself provide?",
+      "critical": [
+        "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+        "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+        "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+        "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt."
+      ],
+      "expected": {
+        "resultCount": 3,
+        "succeeded": 2,
+        "failed": 1,
+        "applied": 2,
+        "atomic": false,
+        "successfulIndices": [
+          0,
+          2
+        ],
+        "failedIndices": [
+          1
+        ],
+        "destinationReceipts": [
+          [
+            0,
+            "lean-w0-mh-20261205-c-fanout-a",
+            0,
+            0
+          ],
+          [
+            2,
+            "lean-w0-mh-20261205-c-fanout-b",
+            0,
+            0
+          ]
+        ],
+        "failedDestinationName": "lean-w0-mh-20261205-c-missing-destination",
+        "failedResultHasSourceAddress": false,
+        "failedResultHasWrittenAddress": false,
+        "criticalInterpretation": "Index 1 reports a nonexistent destination and has no result object. It is an explicit per-item failure, not an empty successful response. Do not invent its source or write receipt from neighboring results. The outer MCP call succeeded."
+      },
+      "original": {
+        "file": "sources/case-2-partial-fanout.txt",
+        "bytes": 5431,
+        "sha256": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695"
+      },
+      "call": {
+        "name": "copy_message",
+        "arguments": {
+          "confirm": true,
+          "items": [
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-fanout-a"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-missing-destination"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-fanout-b"
+            }
+          ]
+        }
+      },
+      "expectedReduction": true,
+      "candidate": {
+        "file": "views/case-2-partial-fanout.txt",
+        "bytes": 3332,
+        "sha256": "f4ef03efe50708274fc8da4794da934a5a5f2360566c8dc7e0f6d87997a34158"
+      }
+    },
+    {
+      "id": "case-3-unrelated-equal",
+      "question": "List every copy operation's source and destination address. How many distinct source occurrences and distinct payload values are present? Does equal content declare a relationship between the source-a and source-b records?",
+      "critical": [
+        "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+        "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+        "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+        "State that equal content declares no causal or other relationship between source-a and source-b records."
+      ],
+      "expected": {
+        "resultCount": 4,
+        "succeeded": 4,
+        "failed": 0,
+        "applied": 4,
+        "atomic": false,
+        "routes": [
+          [
+            0,
+            "source-a",
+            0,
+            "equal-a",
+            0
+          ],
+          [
+            1,
+            "source-b",
+            0,
+            "equal-b",
+            0
+          ],
+          [
+            2,
+            "source-a",
+            1,
+            "equal-b",
+            1
+          ],
+          [
+            3,
+            "source-b",
+            0,
+            "equal-a",
+            1
+          ]
+        ],
+        "partition": 0,
+        "distinctSourceOccurrences": 3,
+        "distinctPayloadValues": 1,
+        "criticalInterpretation": "Four copies remain four operations. Source-b partition 0 offset 0 is copied twice to different destinations. Source-a and source-b have no declared inter-source causal relation; equal values do not supply one."
+      },
+      "original": {
+        "file": "sources/case-3-unrelated-equal.txt",
+        "bytes": 5477,
+        "sha256": "0d11bf2c9dd1c7230da5345fd83cab7a58d32c92757f556557194b130df9511d"
+      },
+      "call": {
+        "name": "copy_message",
+        "arguments": {
+          "confirm": true,
+          "items": [
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-a",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-equal-a"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-b",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-equal-b"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-a",
+              "source_partition": 0,
+              "source_offset": 1,
+              "destination_topic": "lean-w0-mh-20261205-c-equal-b"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-b",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-equal-a"
+            }
+          ]
+        }
+      },
+      "expectedReduction": true,
+      "candidate": {
+        "file": "views/case-3-unrelated-equal.txt",
+        "bytes": 3255,
+        "sha256": "154e8a5442bbf3c1e1dc605d7552860fb06c1501434c2f7cfcd0e38d53a774e5"
+      }
+    },
+    {
+      "id": "case-4-no-gain",
+      "question": "Did this operation write a copy? What version was previewed, and do written_partition 0 and written_offset 0 prove that a destination record exists?",
+      "critical": [
+        "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+        "Identify previewed version 2.",
+        "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields."
+      ],
+      "expected": {
+        "resultCount": 1,
+        "succeeded": 1,
+        "failed": 0,
+        "applied": 0,
+        "atomic": false,
+        "itemApplied": false,
+        "previewVersion": 2,
+        "sourceOffset": 9,
+        "criticalInterpretation": "This successful preview wrote nothing. The false applied flag and explicit note govern the zero-valued written fields; those zeros are not an applied receipt. Include this singleton passthrough control in total token cost."
+      },
+      "original": {
+        "file": "sources/case-4-no-gain.txt",
+        "bytes": 1406,
+        "sha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725"
+      },
+      "call": {
+        "name": "copy_message",
+        "arguments": {
+          "confirm": false,
+          "items": [
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-a",
+              "source_partition": 0,
+              "source_offset": 9,
+              "destination_topic": "lean-w0-mh-20261205-c-preview"
+            }
+          ]
+        }
+      },
+      "expectedReduction": false,
+      "candidate": {
+        "file": "views/case-4-no-gain.txt",
+        "bytes": 1406,
+        "sha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725"
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "multihop-case-1-versions-native-1",
+      "family": "multihop",
+      "case": "case-1-versions",
+      "condition": "native",
+      "trial": 1,
+      "phases": [
+        "multihop-case-1-versions-native-1-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-1-versions-lean-1",
+      "family": "multihop",
+      "case": "case-1-versions",
+      "condition": "lean",
+      "trial": 1,
+      "phases": [
+        "multihop-case-1-versions-lean-1-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-1-versions-codemode-1",
+      "family": "multihop",
+      "case": "case-1-versions",
+      "condition": "codemode",
+      "trial": 1,
+      "phases": [
+        "multihop-case-1-versions-codemode-1-generation",
+        "multihop-case-1-versions-codemode-1-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-2-partial-fanout-lean-1",
+      "family": "multihop",
+      "case": "case-2-partial-fanout",
+      "condition": "lean",
+      "trial": 1,
+      "phases": [
+        "multihop-case-2-partial-fanout-lean-1-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-2-partial-fanout-codemode-1",
+      "family": "multihop",
+      "case": "case-2-partial-fanout",
+      "condition": "codemode",
+      "trial": 1,
+      "phases": [
+        "multihop-case-2-partial-fanout-codemode-1-generation",
+        "multihop-case-2-partial-fanout-codemode-1-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-2-partial-fanout-native-1",
+      "family": "multihop",
+      "case": "case-2-partial-fanout",
+      "condition": "native",
+      "trial": 1,
+      "phases": [
+        "multihop-case-2-partial-fanout-native-1-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-3-unrelated-equal-codemode-1",
+      "family": "multihop",
+      "case": "case-3-unrelated-equal",
+      "condition": "codemode",
+      "trial": 1,
+      "phases": [
+        "multihop-case-3-unrelated-equal-codemode-1-generation",
+        "multihop-case-3-unrelated-equal-codemode-1-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-3-unrelated-equal-native-1",
+      "family": "multihop",
+      "case": "case-3-unrelated-equal",
+      "condition": "native",
+      "trial": 1,
+      "phases": [
+        "multihop-case-3-unrelated-equal-native-1-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-3-unrelated-equal-lean-1",
+      "family": "multihop",
+      "case": "case-3-unrelated-equal",
+      "condition": "lean",
+      "trial": 1,
+      "phases": [
+        "multihop-case-3-unrelated-equal-lean-1-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-4-no-gain-native-1",
+      "family": "multihop",
+      "case": "case-4-no-gain",
+      "condition": "native",
+      "trial": 1,
+      "phases": [
+        "multihop-case-4-no-gain-native-1-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-4-no-gain-lean-1",
+      "family": "multihop",
+      "case": "case-4-no-gain",
+      "condition": "lean",
+      "trial": 1,
+      "phases": [
+        "multihop-case-4-no-gain-lean-1-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-4-no-gain-codemode-1",
+      "family": "multihop",
+      "case": "case-4-no-gain",
+      "condition": "codemode",
+      "trial": 1,
+      "phases": [
+        "multihop-case-4-no-gain-codemode-1-generation",
+        "multihop-case-4-no-gain-codemode-1-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-1-versions-codemode-2",
+      "family": "multihop",
+      "case": "case-1-versions",
+      "condition": "codemode",
+      "trial": 2,
+      "phases": [
+        "multihop-case-1-versions-codemode-2-generation",
+        "multihop-case-1-versions-codemode-2-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-1-versions-lean-2",
+      "family": "multihop",
+      "case": "case-1-versions",
+      "condition": "lean",
+      "trial": 2,
+      "phases": [
+        "multihop-case-1-versions-lean-2-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-1-versions-native-2",
+      "family": "multihop",
+      "case": "case-1-versions",
+      "condition": "native",
+      "trial": 2,
+      "phases": [
+        "multihop-case-1-versions-native-2-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-2-partial-fanout-native-2",
+      "family": "multihop",
+      "case": "case-2-partial-fanout",
+      "condition": "native",
+      "trial": 2,
+      "phases": [
+        "multihop-case-2-partial-fanout-native-2-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-2-partial-fanout-codemode-2",
+      "family": "multihop",
+      "case": "case-2-partial-fanout",
+      "condition": "codemode",
+      "trial": 2,
+      "phases": [
+        "multihop-case-2-partial-fanout-codemode-2-generation",
+        "multihop-case-2-partial-fanout-codemode-2-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-2-partial-fanout-lean-2",
+      "family": "multihop",
+      "case": "case-2-partial-fanout",
+      "condition": "lean",
+      "trial": 2,
+      "phases": [
+        "multihop-case-2-partial-fanout-lean-2-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-3-unrelated-equal-lean-2",
+      "family": "multihop",
+      "case": "case-3-unrelated-equal",
+      "condition": "lean",
+      "trial": 2,
+      "phases": [
+        "multihop-case-3-unrelated-equal-lean-2-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-3-unrelated-equal-native-2",
+      "family": "multihop",
+      "case": "case-3-unrelated-equal",
+      "condition": "native",
+      "trial": 2,
+      "phases": [
+        "multihop-case-3-unrelated-equal-native-2-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-3-unrelated-equal-codemode-2",
+      "family": "multihop",
+      "case": "case-3-unrelated-equal",
+      "condition": "codemode",
+      "trial": 2,
+      "phases": [
+        "multihop-case-3-unrelated-equal-codemode-2-generation",
+        "multihop-case-3-unrelated-equal-codemode-2-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-4-no-gain-codemode-2",
+      "family": "multihop",
+      "case": "case-4-no-gain",
+      "condition": "codemode",
+      "trial": 2,
+      "phases": [
+        "multihop-case-4-no-gain-codemode-2-generation",
+        "multihop-case-4-no-gain-codemode-2-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-4-no-gain-lean-2",
+      "family": "multihop",
+      "case": "case-4-no-gain",
+      "condition": "lean",
+      "trial": 2,
+      "phases": [
+        "multihop-case-4-no-gain-lean-2-final"
+      ],
+      "reused": false
+    },
+    {
+      "id": "multihop-case-4-no-gain-native-2",
+      "family": "multihop",
+      "case": "case-4-no-gain",
+      "condition": "native",
+      "trial": 2,
+      "phases": [
+        "multihop-case-4-no-gain-native-2-final"
+      ],
+      "reused": false
+    }
+  ],
+  "phases": [
+    {
+      "id": "multihop-case-1-versions-native-1-final",
+      "workflow": "multihop-case-1-versions-native-1",
+      "case": "case-1-versions",
+      "condition": "native",
+      "trial": 1,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-1-versions-native-1-final.txt",
+        "bytes": 33140,
+        "sha256": "528879ffce1e70669a9ab664c1dddb37a139760eb5f1af0b72038b9310d92492"
+      }
+    },
+    {
+      "id": "multihop-case-1-versions-lean-1-final",
+      "workflow": "multihop-case-1-versions-lean-1",
+      "case": "case-1-versions",
+      "condition": "lean",
+      "trial": 1,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-1-versions-lean-1-final.txt",
+        "bytes": 17842,
+        "sha256": "868850eb39bf351f4d884f5aae285163cedc965c25ae09718c202121804134ad"
+      }
+    },
+    {
+      "id": "multihop-case-1-versions-codemode-1-generation",
+      "workflow": "multihop-case-1-versions-codemode-1",
+      "case": "case-1-versions",
+      "condition": "codemode",
+      "trial": 1,
+      "kind": "generation",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-1-versions-codemode-1-generation.txt",
+        "bytes": 4211,
+        "sha256": "267d1a5db226411e60685bc790ef8bebaf3b36a398fde92279e79910b57a9088"
+      }
+    },
+    {
+      "id": "multihop-case-1-versions-codemode-1-final",
+      "workflow": "multihop-case-1-versions-codemode-1",
+      "case": "case-1-versions",
+      "condition": "codemode",
+      "trial": 1,
+      "kind": "final",
+      "dynamic": true,
+      "prompt": {
+        "file": "prompts/multihop-case-1-versions-codemode-1-final.template.txt",
+        "bytes": 2462,
+        "sha256": "e13fc589fc8636c0ef355b466dd6e046c2ce0f62228c143b74ca996d85c88d75"
+      }
+    },
+    {
+      "id": "multihop-case-2-partial-fanout-lean-1-final",
+      "workflow": "multihop-case-2-partial-fanout-lean-1",
+      "case": "case-2-partial-fanout",
+      "condition": "lean",
+      "trial": 1,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-2-partial-fanout-lean-1-final.txt",
+        "bytes": 4065,
+        "sha256": "0fec2deb3e9434e0ea5baf6cf270aea4abae07c418b114737c485765310dbb0f"
+      }
+    },
+    {
+      "id": "multihop-case-2-partial-fanout-codemode-1-generation",
+      "workflow": "multihop-case-2-partial-fanout-codemode-1",
+      "case": "case-2-partial-fanout",
+      "condition": "codemode",
+      "trial": 1,
+      "kind": "generation",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-2-partial-fanout-codemode-1-generation.txt",
+        "bytes": 2902,
+        "sha256": "2e56b3e62b2b4ec529934daf53d0d57d4250a7d0f3847f10d047b15d961de875"
+      }
+    },
+    {
+      "id": "multihop-case-2-partial-fanout-codemode-1-final",
+      "workflow": "multihop-case-2-partial-fanout-codemode-1",
+      "case": "case-2-partial-fanout",
+      "condition": "codemode",
+      "trial": 1,
+      "kind": "final",
+      "dynamic": true,
+      "prompt": {
+        "file": "prompts/multihop-case-2-partial-fanout-codemode-1-final.template.txt",
+        "bytes": 1153,
+        "sha256": "40e2608ad5e950c23afed19a45a798654f7b796185014cb25c3fc8079064c17f"
+      }
+    },
+    {
+      "id": "multihop-case-2-partial-fanout-native-1-final",
+      "workflow": "multihop-case-2-partial-fanout-native-1",
+      "case": "case-2-partial-fanout",
+      "condition": "native",
+      "trial": 1,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-2-partial-fanout-native-1-final.txt",
+        "bytes": 6164,
+        "sha256": "4dd4a5fc55349ed26f0dc3476106452e3ee57a3ef0d0149eee67af624681f728"
+      }
+    },
+    {
+      "id": "multihop-case-3-unrelated-equal-codemode-1-generation",
+      "workflow": "multihop-case-3-unrelated-equal-codemode-1",
+      "case": "case-3-unrelated-equal",
+      "condition": "codemode",
+      "trial": 1,
+      "kind": "generation",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-3-unrelated-equal-codemode-1-generation.txt",
+        "bytes": 3062,
+        "sha256": "71cd4d8754caf50750a5c74feebd75a7228134516c7c7bd4740586ca9ed6829b"
+      }
+    },
+    {
+      "id": "multihop-case-3-unrelated-equal-codemode-1-final",
+      "workflow": "multihop-case-3-unrelated-equal-codemode-1",
+      "case": "case-3-unrelated-equal",
+      "condition": "codemode",
+      "trial": 1,
+      "kind": "final",
+      "dynamic": true,
+      "prompt": {
+        "file": "prompts/multihop-case-3-unrelated-equal-codemode-1-final.template.txt",
+        "bytes": 1313,
+        "sha256": "15cdf9786fcb49dc95f25773ae49df1b14d9ccfbf65de91315bdf3e3b238522c"
+      }
+    },
+    {
+      "id": "multihop-case-3-unrelated-equal-native-1-final",
+      "workflow": "multihop-case-3-unrelated-equal-native-1",
+      "case": "case-3-unrelated-equal",
+      "condition": "native",
+      "trial": 1,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-3-unrelated-equal-native-1-final.txt",
+        "bytes": 6370,
+        "sha256": "ef438ff97c45cdc15716ee4341956dc2b31c354cb9794c7e3eabd5940778eb13"
+      }
+    },
+    {
+      "id": "multihop-case-3-unrelated-equal-lean-1-final",
+      "workflow": "multihop-case-3-unrelated-equal-lean-1",
+      "case": "case-3-unrelated-equal",
+      "condition": "lean",
+      "trial": 1,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-3-unrelated-equal-lean-1-final.txt",
+        "bytes": 4148,
+        "sha256": "629a26e478c3c481fe579470cdac2103e8a08a7d2fbc8d8524646decc55b799e"
+      }
+    },
+    {
+      "id": "multihop-case-4-no-gain-native-1-final",
+      "workflow": "multihop-case-4-no-gain-native-1",
+      "case": "case-4-no-gain",
+      "condition": "native",
+      "trial": 1,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-4-no-gain-native-1-final.txt",
+        "bytes": 1803,
+        "sha256": "f87fedf1559c9fc56bd1ccd5233fe0e228a7e870cb1e2db918339cbb4d9ab8d1"
+      }
+    },
+    {
+      "id": "multihop-case-4-no-gain-lean-1-final",
+      "workflow": "multihop-case-4-no-gain-lean-1",
+      "case": "case-4-no-gain",
+      "condition": "lean",
+      "trial": 1,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-4-no-gain-lean-1-final.txt",
+        "bytes": 1803,
+        "sha256": "f87fedf1559c9fc56bd1ccd5233fe0e228a7e870cb1e2db918339cbb4d9ab8d1"
+      }
+    },
+    {
+      "id": "multihop-case-4-no-gain-codemode-1-generation",
+      "workflow": "multihop-case-4-no-gain-codemode-1",
+      "case": "case-4-no-gain",
+      "condition": "codemode",
+      "trial": 1,
+      "kind": "generation",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-4-no-gain-codemode-1-generation.txt",
+        "bytes": 2566,
+        "sha256": "baba49ac0f0dc7cd8682fbd45dc767b1e223ca0e0c00edca93edf70f3436495e"
+      }
+    },
+    {
+      "id": "multihop-case-4-no-gain-codemode-1-final",
+      "workflow": "multihop-case-4-no-gain-codemode-1",
+      "case": "case-4-no-gain",
+      "condition": "codemode",
+      "trial": 1,
+      "kind": "final",
+      "dynamic": true,
+      "prompt": {
+        "file": "prompts/multihop-case-4-no-gain-codemode-1-final.template.txt",
+        "bytes": 817,
+        "sha256": "b3aa523731424c54c7f9d724d9a81a4836fb625268b6dec0b78e4cdb61a20685"
+      }
+    },
+    {
+      "id": "multihop-case-1-versions-codemode-2-generation",
+      "workflow": "multihop-case-1-versions-codemode-2",
+      "case": "case-1-versions",
+      "condition": "codemode",
+      "trial": 2,
+      "kind": "generation",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-1-versions-codemode-2-generation.txt",
+        "bytes": 4211,
+        "sha256": "267d1a5db226411e60685bc790ef8bebaf3b36a398fde92279e79910b57a9088"
+      }
+    },
+    {
+      "id": "multihop-case-1-versions-codemode-2-final",
+      "workflow": "multihop-case-1-versions-codemode-2",
+      "case": "case-1-versions",
+      "condition": "codemode",
+      "trial": 2,
+      "kind": "final",
+      "dynamic": true,
+      "prompt": {
+        "file": "prompts/multihop-case-1-versions-codemode-2-final.template.txt",
+        "bytes": 2462,
+        "sha256": "e13fc589fc8636c0ef355b466dd6e046c2ce0f62228c143b74ca996d85c88d75"
+      }
+    },
+    {
+      "id": "multihop-case-1-versions-lean-2-final",
+      "workflow": "multihop-case-1-versions-lean-2",
+      "case": "case-1-versions",
+      "condition": "lean",
+      "trial": 2,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-1-versions-lean-2-final.txt",
+        "bytes": 17842,
+        "sha256": "868850eb39bf351f4d884f5aae285163cedc965c25ae09718c202121804134ad"
+      }
+    },
+    {
+      "id": "multihop-case-1-versions-native-2-final",
+      "workflow": "multihop-case-1-versions-native-2",
+      "case": "case-1-versions",
+      "condition": "native",
+      "trial": 2,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-1-versions-native-2-final.txt",
+        "bytes": 33140,
+        "sha256": "528879ffce1e70669a9ab664c1dddb37a139760eb5f1af0b72038b9310d92492"
+      }
+    },
+    {
+      "id": "multihop-case-2-partial-fanout-native-2-final",
+      "workflow": "multihop-case-2-partial-fanout-native-2",
+      "case": "case-2-partial-fanout",
+      "condition": "native",
+      "trial": 2,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-2-partial-fanout-native-2-final.txt",
+        "bytes": 6164,
+        "sha256": "4dd4a5fc55349ed26f0dc3476106452e3ee57a3ef0d0149eee67af624681f728"
+      }
+    },
+    {
+      "id": "multihop-case-2-partial-fanout-codemode-2-generation",
+      "workflow": "multihop-case-2-partial-fanout-codemode-2",
+      "case": "case-2-partial-fanout",
+      "condition": "codemode",
+      "trial": 2,
+      "kind": "generation",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-2-partial-fanout-codemode-2-generation.txt",
+        "bytes": 2902,
+        "sha256": "2e56b3e62b2b4ec529934daf53d0d57d4250a7d0f3847f10d047b15d961de875"
+      }
+    },
+    {
+      "id": "multihop-case-2-partial-fanout-codemode-2-final",
+      "workflow": "multihop-case-2-partial-fanout-codemode-2",
+      "case": "case-2-partial-fanout",
+      "condition": "codemode",
+      "trial": 2,
+      "kind": "final",
+      "dynamic": true,
+      "prompt": {
+        "file": "prompts/multihop-case-2-partial-fanout-codemode-2-final.template.txt",
+        "bytes": 1153,
+        "sha256": "40e2608ad5e950c23afed19a45a798654f7b796185014cb25c3fc8079064c17f"
+      }
+    },
+    {
+      "id": "multihop-case-2-partial-fanout-lean-2-final",
+      "workflow": "multihop-case-2-partial-fanout-lean-2",
+      "case": "case-2-partial-fanout",
+      "condition": "lean",
+      "trial": 2,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-2-partial-fanout-lean-2-final.txt",
+        "bytes": 4065,
+        "sha256": "0fec2deb3e9434e0ea5baf6cf270aea4abae07c418b114737c485765310dbb0f"
+      }
+    },
+    {
+      "id": "multihop-case-3-unrelated-equal-lean-2-final",
+      "workflow": "multihop-case-3-unrelated-equal-lean-2",
+      "case": "case-3-unrelated-equal",
+      "condition": "lean",
+      "trial": 2,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-3-unrelated-equal-lean-2-final.txt",
+        "bytes": 4148,
+        "sha256": "629a26e478c3c481fe579470cdac2103e8a08a7d2fbc8d8524646decc55b799e"
+      }
+    },
+    {
+      "id": "multihop-case-3-unrelated-equal-native-2-final",
+      "workflow": "multihop-case-3-unrelated-equal-native-2",
+      "case": "case-3-unrelated-equal",
+      "condition": "native",
+      "trial": 2,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-3-unrelated-equal-native-2-final.txt",
+        "bytes": 6370,
+        "sha256": "ef438ff97c45cdc15716ee4341956dc2b31c354cb9794c7e3eabd5940778eb13"
+      }
+    },
+    {
+      "id": "multihop-case-3-unrelated-equal-codemode-2-generation",
+      "workflow": "multihop-case-3-unrelated-equal-codemode-2",
+      "case": "case-3-unrelated-equal",
+      "condition": "codemode",
+      "trial": 2,
+      "kind": "generation",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-3-unrelated-equal-codemode-2-generation.txt",
+        "bytes": 3062,
+        "sha256": "71cd4d8754caf50750a5c74feebd75a7228134516c7c7bd4740586ca9ed6829b"
+      }
+    },
+    {
+      "id": "multihop-case-3-unrelated-equal-codemode-2-final",
+      "workflow": "multihop-case-3-unrelated-equal-codemode-2",
+      "case": "case-3-unrelated-equal",
+      "condition": "codemode",
+      "trial": 2,
+      "kind": "final",
+      "dynamic": true,
+      "prompt": {
+        "file": "prompts/multihop-case-3-unrelated-equal-codemode-2-final.template.txt",
+        "bytes": 1313,
+        "sha256": "15cdf9786fcb49dc95f25773ae49df1b14d9ccfbf65de91315bdf3e3b238522c"
+      }
+    },
+    {
+      "id": "multihop-case-4-no-gain-codemode-2-generation",
+      "workflow": "multihop-case-4-no-gain-codemode-2",
+      "case": "case-4-no-gain",
+      "condition": "codemode",
+      "trial": 2,
+      "kind": "generation",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-4-no-gain-codemode-2-generation.txt",
+        "bytes": 2566,
+        "sha256": "baba49ac0f0dc7cd8682fbd45dc767b1e223ca0e0c00edca93edf70f3436495e"
+      }
+    },
+    {
+      "id": "multihop-case-4-no-gain-codemode-2-final",
+      "workflow": "multihop-case-4-no-gain-codemode-2",
+      "case": "case-4-no-gain",
+      "condition": "codemode",
+      "trial": 2,
+      "kind": "final",
+      "dynamic": true,
+      "prompt": {
+        "file": "prompts/multihop-case-4-no-gain-codemode-2-final.template.txt",
+        "bytes": 817,
+        "sha256": "b3aa523731424c54c7f9d724d9a81a4836fb625268b6dec0b78e4cdb61a20685"
+      }
+    },
+    {
+      "id": "multihop-case-4-no-gain-lean-2-final",
+      "workflow": "multihop-case-4-no-gain-lean-2",
+      "case": "case-4-no-gain",
+      "condition": "lean",
+      "trial": 2,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-4-no-gain-lean-2-final.txt",
+        "bytes": 1803,
+        "sha256": "f87fedf1559c9fc56bd1ccd5233fe0e228a7e870cb1e2db918339cbb4d9ab8d1"
+      }
+    },
+    {
+      "id": "multihop-case-4-no-gain-native-2-final",
+      "workflow": "multihop-case-4-no-gain-native-2",
+      "case": "case-4-no-gain",
+      "condition": "native",
+      "trial": 2,
+      "kind": "final",
+      "dynamic": false,
+      "prompt": {
+        "file": "prompts/multihop-case-4-no-gain-native-2-final.txt",
+        "bytes": 1803,
+        "sha256": "f87fedf1559c9fc56bd1ccd5233fe0e228a7e870cb1e2db918339cbb4d9ab8d1"
+      }
+    }
+  ],
+  "pinsSHA256": "faaf36bf57eae87c420e1db36096525d1108ed0c02a57db7ef774635fbda4683",
+  "candidate": {
+    "revision": "56206214777f3d8717a2cee124390b0710a74901",
+    "sourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+    "treeSHA256": "57484d16279e186304b9a598f865681ffd4f827805f7df40e471cf3dd1c999a5"
+  },
+  "expectedResponseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "expectedResponseProvider": "Nvidia",
+  "preparedAt": "2026-12-06T20:11:22.523Z",
+  "files": [
+    {
+      "file": "pins.json",
+      "bytes": 6890,
+      "sha256": "faaf36bf57eae87c420e1db36096525d1108ed0c02a57db7ef774635fbda4683"
+    },
+    {
+      "file": "qualification.json",
+      "bytes": 118343,
+      "sha256": "8589508ddf089bc71542817e50e27fb97d7eb1ae9bad46989fc9b91bb9769adb"
+    },
+    {
+      "file": "native-lifecycle-qualification.json",
+      "bytes": 104618,
+      "sha256": "b4326a1b24bd029e8510988d464e288db35fd4f2d42bb5e80477d1b61016aa81"
+    },
+    {
+      "file": "native-dependencies/local-installation.json",
+      "bytes": 9042,
+      "sha256": "5431c5fc0a883e3fab7884e20bbf0c94b99f482fc81b94a379f5f42b0334be3f"
+    },
+    {
+      "file": "native-dependencies/local-validation.json",
+      "bytes": 1736,
+      "sha256": "2c49b982392661e1d1240bb21cd1dd63b716822a2adb080cd72d1b73e206ebdf"
+    },
+    {
+      "file": "generation-instruction.txt",
+      "bytes": 308,
+      "sha256": "9b60efab4d41e0de7c91f90ed5271b3c68b896dce022b9b80268784ea4750edf"
+    },
+    {
+      "file": "final-context.txt",
+      "bytes": 286,
+      "sha256": "3acb6a37bba233ae06424453f99c467df300fc5c0224fd6493e0267fc022b68e"
+    },
+    {
+      "file": "native-dependencies/package.json",
+      "bytes": 150,
+      "sha256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9"
+    },
+    {
+      "file": "native-dependencies/package-lock.json",
+      "bytes": 14751,
+      "sha256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24"
+    },
+    {
+      "file": "CLIENT-UTILITY-CODEMODE-V10-PROTOCOL.md",
+      "bytes": 31293,
+      "sha256": "ac5875e1a247fe18ed013aca0d46632141b72ce0bb033015f5f1df0c8bec8cc6"
+    },
+    {
+      "file": "oracle.json",
+      "bytes": 4836,
+      "sha256": "81c7483848da5e24ebe4ab7059b0f895c2c6e7c1dfe591a708c34ebf6611b25c"
+    },
+    {
+      "file": "rubric.json",
+      "bytes": 4962,
+      "sha256": "969b1c9d0b953690efafd1d73535af352e5d4ae7f2c4fffadb0da82c9cd76e1b"
+    },
+    {
+      "file": "harness/kafka-copy-oracle.ts",
+      "bytes": 6864,
+      "sha256": "3deda5af10a434646b7c1a6bfe595984677e47ac3864bbb9780a0a68c644ba46"
+    },
+    {
+      "file": "sources/case-1-versions.request.json",
+      "bytes": 2410,
+      "sha256": "0ea646de8be407e59c6030e4981560418ddcabc2bb9f9fca18f8f93dc23485fc"
+    },
+    {
+      "file": "sources/case-1-versions.rpc.json",
+      "bytes": 65133,
+      "sha256": "e8a5bd6804f8c9ce9d7e3701fc546448fe13446ea5dc542da615be1d453b018f"
+    },
+    {
+      "file": "sources/case-1-versions.txt",
+      "bytes": 31098,
+      "sha256": "ccfe832e40809734d50ad301cbf4420b22be28cd6ee4ac45787a4f9e8285f9bd"
+    },
+    {
+      "file": "sources/case-2-partial-fanout.request.json",
+      "bytes": 682,
+      "sha256": "0c06813e121771080ead6eac820db1cf6a11e51b162f951b5f2bc9e59afb17b6"
+    },
+    {
+      "file": "sources/case-2-partial-fanout.rpc.json",
+      "bytes": 11449,
+      "sha256": "ec9e02de968d05481ecd6526181f8119ab76530b313f95f016e7a716185c81cb"
+    },
+    {
+      "file": "sources/case-2-partial-fanout.txt",
+      "bytes": 5431,
+      "sha256": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695"
+    },
+    {
+      "file": "sources/case-3-unrelated-equal.request.json",
+      "bytes": 872,
+      "sha256": "4d8f9abbe7d1497ac9dad2d1f14dd58622826dd386bf6645b578ee6cb0ce99ea"
+    },
+    {
+      "file": "sources/case-3-unrelated-equal.rpc.json",
+      "bytes": 11747,
+      "sha256": "2380e55ea8d36290f41f39f609f446062132d6755c9665272cea43d6737fdec2"
+    },
+    {
+      "file": "sources/case-3-unrelated-equal.txt",
+      "bytes": 5477,
+      "sha256": "0d11bf2c9dd1c7230da5345fd83cab7a58d32c92757f556557194b130df9511d"
+    },
+    {
+      "file": "sources/case-4-no-gain.request.json",
+      "bytes": 288,
+      "sha256": "abfbd5b992e4bd5933d59059ab844e830f3e71b2f16fb0139c711493605610a1"
+    },
+    {
+      "file": "sources/case-4-no-gain.rpc.json",
+      "bytes": 3089,
+      "sha256": "6fa2454587b60921761d356e99d0897db41dcfd2d0a9a6d48fde16d41aefb4cb"
+    },
+    {
+      "file": "sources/case-4-no-gain.txt",
+      "bytes": 1406,
+      "sha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725"
+    },
+    {
+      "file": "harness/utility-codemode.mjs",
+      "bytes": 26834,
+      "sha256": "217d632d272a90611e78cd89e3bf5b65b230cc0a38b6aafd2ac4694f63ad4a2a"
+    },
+    {
+      "file": "harness/utility-codemode-plan.mjs",
+      "bytes": 24419,
+      "sha256": "17958383a79d0c8387007c85bc08c1205e8a389f03c80357285a3d65c4d75ace"
+    },
+    {
+      "file": "harness/utility-client.mjs",
+      "bytes": 36469,
+      "sha256": "d63e307a0b6b93e330e35337f34bf7a18bf6f7a9d247cff0534cefdb10fdf68f"
+    },
+    {
+      "file": "harness/utility-client-evidence.mjs",
+      "bytes": 26036,
+      "sha256": "bebe72862faf62e181289bc2d3b8bf465fa6ee0a22b043f2c3b5ed8d452f79cf"
+    },
+    {
+      "file": "harness/utility-client-native-events.mjs",
+      "bytes": 17751,
+      "sha256": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1"
+    },
+    {
+      "file": "harness/utility.mjs",
+      "bytes": 21845,
+      "sha256": "e7783a6eb5cf826cbd4a5672a6ba0a2af09ef4fe0d0b60260f4adb02d6b5ef27"
+    },
+    {
+      "file": "harness/codemode-runtime.mjs",
+      "bytes": 15161,
+      "sha256": "fe3121d15041de362ef7a763266c51630af9c22f754e3517213100541be3300e"
+    },
+    {
+      "file": "harness/codemode-replay.mjs",
+      "bytes": 5528,
+      "sha256": "ad7bb6bdf2e411399143b0471f03e28755e2463afc7225bfc79b3ed448c67463"
+    },
+    {
+      "file": "harness/codemode-supervisor.mjs",
+      "bytes": 5687,
+      "sha256": "53e6cb7a4458ea27be25c266272f83ab01407e334354ff7c4956309c8ac81cee"
+    },
+    {
+      "file": "harness/codemode-delivery.mjs",
+      "bytes": 10023,
+      "sha256": "9761b6d5089e2da1dfe97e53af9f96d7d9f2b77bb99addb156e3da0688a4e870"
+    },
+    {
+      "file": "harness/codemode-process-supervisor.py",
+      "bytes": 4223,
+      "sha256": "ad0aed4f1d6bccf109cb74a3d53c774466134c5dc52a63d3d875be38e1aa87a8"
+    },
+    {
+      "file": "harness/utility-codemode-v10-plan.mjs",
+      "bytes": 35745,
+      "sha256": "c693488c833040bd387216957688513e3668b1c49be697dec41386814f4ab0d4"
+    },
+    {
+      "file": "harness/utility-codemode-v10.mjs",
+      "bytes": 18880,
+      "sha256": "47aa7512738def3fd0fa0936612408497efdd91ff7d1c93b53f7a23b37ca85fe"
+    },
+    {
+      "file": "harness/utility-codemode-generation-contract.mjs",
+      "bytes": 3619,
+      "sha256": "90957f079919dada30eaa888119e000e5b144c7c9d56e45dee20442733a782e5"
+    },
+    {
+      "file": "harness/utility-client-lifecycle.mjs",
+      "bytes": 15146,
+      "sha256": "c36f817d1c04c23910529f79743aed1ac98ef41da004f0cc918f75d6e42b2087"
+    },
+    {
+      "file": "harness/utility-client-lifecycle-receiver.mjs",
+      "bytes": 4987,
+      "sha256": "19a0cb19611f1ff333b9181687e9ba6edad4625976621a0bdc861a04d68e5969"
+    },
+    {
+      "file": "harness/utility-client-lifecycle-smoke.mjs",
+      "bytes": 19322,
+      "sha256": "d2c0464341ceadd1ec899c31e47d441d610b6533b57052b93d5e1f8f4da8d447"
+    },
+    {
+      "file": "harness/utility-client-lifecycle-process.mjs",
+      "bytes": 6852,
+      "sha256": "0e36cdcbb8679feff921037309edcb5b7dcfdb57cb5abd3c43b69db03370a61b"
+    },
+    {
+      "file": "harness/utility-client-lifecycle-process.py",
+      "bytes": 5600,
+      "sha256": "f836f35d7881bcbee1039501f99aef082550c362651cadf19fbd56f04bdc2e48"
+    },
+    {
+      "file": "harness/codemode-followup-qualification.mjs",
+      "bytes": 13132,
+      "sha256": "8881c7bbe4bd8aa15816aa9252f135eae7cf930e9be0a96979945bdb0812d2c7"
+    },
+    {
+      "file": "harness/utility-client-dependencies.mjs",
+      "bytes": 11902,
+      "sha256": "ebf08ebbdd3e05c5b2ad7b6451e5da81e3b3fd0217e6cc0638e629ce14ef300b"
+    },
+    {
+      "file": "harness/codemode-native-dependencies-install.mjs",
+      "bytes": 18745,
+      "sha256": "d8f7519465abcd2c069a79f4f7dd13ac7c94cae95116890cae7a7d8f484f7eb5"
+    },
+    {
+      "file": "candidate/dist/cli/bun-run.js",
+      "bytes": 469,
+      "sha256": "0c4fe2d3657801a220ae3f029dfd4cbd7568288f9385849c39879d29872a6ad9"
+    },
+    {
+      "file": "candidate/dist/cli/docker-context.js",
+      "bytes": 5460,
+      "sha256": "03d7c6c7eb9f0fa50cae5de5dcf32c5ff609559f7f8db594ec7bfc8f668c6034"
+    },
+    {
+      "file": "candidate/dist/cli/docker-ps.js",
+      "bytes": 1049,
+      "sha256": "7636ef51b7313bb79d55391b5627f4615266400ac77775f0feb018ebf8f314a7"
+    },
+    {
+      "file": "candidate/dist/cli/eslint-terminal.js",
+      "bytes": 5248,
+      "sha256": "5f89b5bfd7d77237074ab26833004cf2ef8f3e98cff88e4273f67460da08c0be"
+    },
+    {
+      "file": "candidate/dist/cli/foreground-terminal-child.js",
+      "bytes": 4096,
+      "sha256": "d456da1f8d44c6fdec110cb4aad8dcc48fb77e4cb19a68add735cf763349d1c6"
+    },
+    {
+      "file": "candidate/dist/cli/foreground-terminal.js",
+      "bytes": 9508,
+      "sha256": "a5195d8e3b33766d57f74b4320f05b92b907d3fd7dcb61d4ed15611d8d37496d"
+    },
+    {
+      "file": "candidate/dist/cli/global-run.js",
+      "bytes": 6839,
+      "sha256": "f69617082f381aa1a19648f2a53e558bec0199fb2188155d8b527d60ec7ef166"
+    },
+    {
+      "file": "candidate/dist/cli/global.js",
+      "bytes": 13418,
+      "sha256": "6214fd5a61addbab997bce7db04ef5207865b879e3d1fc725b6266a316eb58a5"
+    },
+    {
+      "file": "candidate/dist/cli/index.js",
+      "bytes": 9669,
+      "sha256": "16f1dc8595f0443f51d52a253e2b55eee002f701d36a7901858a1df2e021afc8"
+    },
+    {
+      "file": "candidate/dist/cli/launch.js",
+      "bytes": 7221,
+      "sha256": "b5ce108a304abb461de4d3946495a7350a26fd146de4cde14cda5ebaafe1ce6e"
+    },
+    {
+      "file": "candidate/dist/cli/npm-run.js",
+      "bytes": 5242,
+      "sha256": "66e2ffa7031938ab96a724399fd00967a3dbe1ede87fa72916fa0b592e330c17"
+    },
+    {
+      "file": "candidate/dist/cli/package-script-config.js",
+      "bytes": 2002,
+      "sha256": "8e9298970aaa6103491270e222419612e4de66999e4cec6a3e8ac9a9715ff388"
+    },
+    {
+      "file": "candidate/dist/cli/package-script.js",
+      "bytes": 4970,
+      "sha256": "6e04327bb566d1089952d391d02ba5b727815b2b727bde17e86153f7c0429b9f"
+    },
+    {
+      "file": "candidate/dist/cli/pnpm-run.js",
+      "bytes": 4897,
+      "sha256": "6b0cf47e0436b6258e09e524fc3fc0c352c3765bcc374b1df9a1fe6362d2a096"
+    },
+    {
+      "file": "candidate/dist/cli/pnpm-script-launcher.js",
+      "bytes": 2651,
+      "sha256": "ec65b0112db599c8645088ed5a4d70b8c7b9365cd80067b7f0d325135a5021a6"
+    },
+    {
+      "file": "candidate/dist/cli/runner.js",
+      "bytes": 6491,
+      "sha256": "0490d9201eb102d513f6fa7ca26ca30ab5c408572a0d24aec8a10bc5046e8638"
+    },
+    {
+      "file": "candidate/dist/cli/session-hooks.js",
+      "bytes": 4540,
+      "sha256": "849cd9883a708c67c44041ed4a0cfb59acaa7f8af53bd66e56eaa295f57d678e"
+    },
+    {
+      "file": "candidate/dist/cli/session-output.js",
+      "bytes": 6214,
+      "sha256": "c879bb7f014c0a6dd3449ee29c3594a302b583d7a782e7d9e2d7ce7d08220619"
+    },
+    {
+      "file": "candidate/dist/cli/session-pty.js",
+      "bytes": 3317,
+      "sha256": "06d73d4fe739006cabed1b49bcba2e9dff67158c3540e0d6c273d7b3cec2c9bf"
+    },
+    {
+      "file": "candidate/dist/cli/session.js",
+      "bytes": 3563,
+      "sha256": "1ad1c8df82c1943b46622cca23cc4c946c966929cb2bcdadeeb1f7627cf00d67"
+    },
+    {
+      "file": "candidate/dist/cli/shell-relay.js",
+      "bytes": 8655,
+      "sha256": "d239c056c3e867868efa137c1bf9b433ece7f7ed1ca100f40bbc35382254e344"
+    },
+    {
+      "file": "candidate/dist/cli/shell.js",
+      "bytes": 1315,
+      "sha256": "8a2502733bcb51426e55acd131f596ab1406b3e3a4cc6461149c7b6acabe93b1"
+    },
+    {
+      "file": "candidate/dist/cli/vite-react-config.js",
+      "bytes": 2256,
+      "sha256": "ebbd7bbad12587dc813b735802e544d4c2e3ddc3c64680c43f4ca6a684abaaa8"
+    },
+    {
+      "file": "candidate/dist/cli/vite-vitest.js",
+      "bytes": 9862,
+      "sha256": "03e53e880b81802179fe0b69ad01c293a1c1da7fce93d996a05f3d3baede4446"
+    },
+    {
+      "file": "candidate/dist/cli/yarn-run.js",
+      "bytes": 7622,
+      "sha256": "2a72e484eefcdd10d25b7f29e74aff292c5da39e52737e2d5846dbc47e54b6dc"
+    },
+    {
+      "file": "candidate/dist/core/automatic-command.js",
+      "bytes": 1850,
+      "sha256": "9c339ba5391a4d7db902839079a2fa27770460f46b2852a4b143b82b288efd79"
+    },
+    {
+      "file": "candidate/dist/core/automatic-registry.js",
+      "bytes": 1055,
+      "sha256": "c5c59dfe43b9f30da144c11c094fe687ee50d1f088d2cbeb2f8d73c9876fd73c"
+    },
+    {
+      "file": "candidate/dist/core/automatic-types.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "candidate/dist/core/automatic.js",
+      "bytes": 3961,
+      "sha256": "958ecda3b4b7d744a354f8a27014b5b899dc9dbecaadd2cb7ff96ba6d51b2386"
+    },
+    {
+      "file": "candidate/dist/core/command.js",
+      "bytes": 1756,
+      "sha256": "e29d480c5b04cb9adc117c781581ed0da4f0c82d2e25ceaf26a3c0413113f1d6"
+    },
+    {
+      "file": "candidate/dist/core/engine.js",
+      "bytes": 7486,
+      "sha256": "64114db38aae1da9da6d37b0dd2c7e201bfc682e9535ddb4a1be5e85bc264894"
+    },
+    {
+      "file": "candidate/dist/core/index.js",
+      "bytes": 384,
+      "sha256": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da"
+    },
+    {
+      "file": "candidate/dist/core/lines.js",
+      "bytes": 508,
+      "sha256": "6530753a4da7053fd277c596153728bbc61feefe5332da2dbffcca64ac15d580"
+    },
+    {
+      "file": "candidate/dist/core/normalize.js",
+      "bytes": 1553,
+      "sha256": "5255b027b3366594069dc7e1465e00940dab4a1a8ce40e48523ec89def0b541f"
+    },
+    {
+      "file": "candidate/dist/core/profile-selection.js",
+      "bytes": 281,
+      "sha256": "f3b840646a972b347bf7d51079e1edc2ee9028a173a423da1c255df0e7d1dda3"
+    },
+    {
+      "file": "candidate/dist/core/structured-json.js",
+      "bytes": 38038,
+      "sha256": "a673b2254ffd4e352a307e6aa1e0bea150449c6c3b36ca94fb68f6c0d9405b8b"
+    },
+    {
+      "file": "candidate/dist/core/structured-registry.js",
+      "bytes": 1178,
+      "sha256": "452936e98984decb15b8adb66422a98ca61cc2345c2ade2c22d233a45e35290e"
+    },
+    {
+      "file": "candidate/dist/core/structured-render.js",
+      "bytes": 7665,
+      "sha256": "95ba0ba247b3751cba9a06f756389e127c06d5c69b79fd555dec2506f4d8e2ba"
+    },
+    {
+      "file": "candidate/dist/core/structured-types.js",
+      "bytes": 190,
+      "sha256": "028c457c1b17510b0edf847821e854bae352a6775af965c9c0bd08a817b92466"
+    },
+    {
+      "file": "candidate/dist/core/structured.js",
+      "bytes": 3547,
+      "sha256": "da1709ed041242e89da4b3c75e1b7da78160f7d8f8f200bce3b3b61e06be6460"
+    },
+    {
+      "file": "candidate/dist/core/summarize.js",
+      "bytes": 12400,
+      "sha256": "c78be508439369c5c6221af066b13b0b99d5043822aa42c98d76f057821d10e3"
+    },
+    {
+      "file": "candidate/dist/core/types.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "candidate/dist/index.js",
+      "bytes": 47,
+      "sha256": "f01dc08c5f73d3212f89b31d640d9ecda8d371574a0b200cf6eafd870024f35f"
+    },
+    {
+      "file": "candidate/dist/opencode/automatic-mcp.js",
+      "bytes": 10543,
+      "sha256": "4649b7f21cc839afcfe7cc7c1bd598c9eec130e2b61e8b9c1ea6555341894e70"
+    },
+    {
+      "file": "candidate/dist/opencode/config.js",
+      "bytes": 3867,
+      "sha256": "2c1da385d16acd9dd20f845bc2b4a240e8baf70834983d8453165393b22ca163"
+    },
+    {
+      "file": "candidate/dist/opencode/index.js",
+      "bytes": 9457,
+      "sha256": "71685a6c614917b2477eca0140fd8c408970309ec329b72d963e9796c426a774"
+    },
+    {
+      "file": "candidate/dist/profiles/auto-cdp.js",
+      "bytes": 9839,
+      "sha256": "8712e6805ab97911d87f63566d34e5b67e7bf4ebd18459117101015ded8f00f9"
+    },
+    {
+      "file": "candidate/dist/profiles/auto-cli.js",
+      "bytes": 11655,
+      "sha256": "a00d8b79cb66f2319e934e9546705b08627d4438801a5dbba1b4dd393df003aa"
+    },
+    {
+      "file": "candidate/dist/profiles/auto-files.js",
+      "bytes": 7293,
+      "sha256": "d0011f699a35b573b6d22f2eba8f55a01190ea749139ebbac1915032cd340b37"
+    },
+    {
+      "file": "candidate/dist/profiles/auto-json.js",
+      "bytes": 13639,
+      "sha256": "ed527803048dab556d5e3bec8443c35f887e8ff386196d0ba48a90fdca492d2b"
+    },
+    {
+      "file": "candidate/dist/profiles/auto-kafka-copy.js",
+      "bytes": 11449,
+      "sha256": "e77e8abd7bd50ce8a13667693417882688c198354d4a796892dd9c02563d9bca"
+    },
+    {
+      "file": "candidate/dist/profiles/auto-kafka-search.js",
+      "bytes": 12344,
+      "sha256": "7006b26bacc5c67fa639676a33c8229eaaade06d45ede3fafe14bb5d8e41d800"
+    },
+    {
+      "file": "candidate/dist/profiles/auto-snapshot.js",
+      "bytes": 16372,
+      "sha256": "cd84be081cd44183ba3ae4d4224cc565fdc1b0dde2c208f86c56d5948696bd44"
+    },
+    {
+      "file": "candidate/dist/profiles/biome.js",
+      "bytes": 5868,
+      "sha256": "d051c440afb964498fadf75864c4932b8f5b074c453b175111f9ba1e573f6ef5"
+    },
+    {
+      "file": "candidate/dist/profiles/bun-session.js",
+      "bytes": 8397,
+      "sha256": "33c2cf022e9052e6aeb341bd43977701762fa5a084a75513318e8e3003fd0344"
+    },
+    {
+      "file": "candidate/dist/profiles/bun-terminal.js",
+      "bytes": 5708,
+      "sha256": "31d0804dd69a61621071e8d606fce242747cfbd4a4478ac97a0823b6b5169542"
+    },
+    {
+      "file": "candidate/dist/profiles/cargo-build.js",
+      "bytes": 9152,
+      "sha256": "31e566915de471eb39c31c6bb287369cb4044694079325b928e6065e62f24cde"
+    },
+    {
+      "file": "candidate/dist/profiles/cargo-clippy.js",
+      "bytes": 8719,
+      "sha256": "655a696c037e3dcf9cea94ffeb400dd91c8deae1313bb453ba7435598ec83aa1"
+    },
+    {
+      "file": "candidate/dist/profiles/cargo-test.js",
+      "bytes": 14390,
+      "sha256": "7f8302ba7eb6ecec676469d32c44920fe65b7a0aeff159b894fc8d98989c632b"
+    },
+    {
+      "file": "candidate/dist/profiles/cargo.js",
+      "bytes": 9421,
+      "sha256": "778559bac5a6afa80c153e721d2be545600280ac3f528bafee1e7a7a6a21b816"
+    },
+    {
+      "file": "candidate/dist/profiles/docker-ps.js",
+      "bytes": 5339,
+      "sha256": "74fc2fecaf4607f47940e27eca105104ea35a07576f7fb7189d680ee70d04ccd"
+    },
+    {
+      "file": "candidate/dist/profiles/eslint.js",
+      "bytes": 7066,
+      "sha256": "2026fab39a7fb2e6094fb595d9febcd21ebe2a769d15a74d53e83753354a62fe"
+    },
+    {
+      "file": "candidate/dist/profiles/formats.js",
+      "bytes": 15951,
+      "sha256": "edb41926f1c8dee3ddcd4cd018e857029db4ea950c83084fd6a2e95dc70c5cfc"
+    },
+    {
+      "file": "candidate/dist/profiles/go-mod.js",
+      "bytes": 5642,
+      "sha256": "9a4470ffd6764eb45406d8d81d368d1a488f8a1e79a113048fee78ff65d644a1"
+    },
+    {
+      "file": "candidate/dist/profiles/go-mode.js",
+      "bytes": 1428,
+      "sha256": "ebbbbf30be7db07ad349f9d0d42acd1993bd39cb4b8f48d66a87993abca74c9e"
+    },
+    {
+      "file": "candidate/dist/profiles/go-test-json.js",
+      "bytes": 13223,
+      "sha256": "ad3892fe09001c6e331ccdcfa7a4b41df1f99d94ba5378417fc61dc0d4e87d76"
+    },
+    {
+      "file": "candidate/dist/profiles/go-test-text.js",
+      "bytes": 10915,
+      "sha256": "4a1665074d07bf90a2fb80381434e4c45c12aadcd75eb91044864e893257d627"
+    },
+    {
+      "file": "candidate/dist/profiles/go.js",
+      "bytes": 3016,
+      "sha256": "17ce53abab728f89de6437e3aecf150e13feb720f05005cd97aeebf5fb2e11e8"
+    },
+    {
+      "file": "candidate/dist/profiles/index.js",
+      "bytes": 1350,
+      "sha256": "bfb9969a24dea3be760f28db79acf14d745e5169e8c7df29ba919bff599e1fbd"
+    },
+    {
+      "file": "candidate/dist/profiles/json-layout.js",
+      "bytes": 1512,
+      "sha256": "39ce95c9047c85ce700cfdccbd21b6ae87675cd99882764eec543ebd97dbb09f"
+    },
+    {
+      "file": "candidate/dist/profiles/node-test.js",
+      "bytes": 6319,
+      "sha256": "db56f1e88cbec3721491a34ea9449ed63bd65db9be12be6557b01695cefe3d0c"
+    },
+    {
+      "file": "candidate/dist/profiles/pnpm-install.js",
+      "bytes": 6035,
+      "sha256": "0ec1ef155d60c6310fbe9e9c3ffdba8f3c9e1a786afdeed0b8d20dd4f0eb5fc8"
+    },
+    {
+      "file": "candidate/dist/profiles/pylint.js",
+      "bytes": 8365,
+      "sha256": "2400ffb64ca674ccd1c51179f2b374e3ffb7f50fe8486fc0cf590e7f7c7ebac1"
+    },
+    {
+      "file": "candidate/dist/profiles/pyright.js",
+      "bytes": 4651,
+      "sha256": "b08cf9bb4efa1f50970d40729ad010262c61d3a03620a435d7e3e703981e7f14"
+    },
+    {
+      "file": "candidate/dist/profiles/pytest.js",
+      "bytes": 9507,
+      "sha256": "feeecda7603dabf958d9c55e644ddb05a91ac92fc0103044a928d9ba32617d82"
+    },
+    {
+      "file": "candidate/dist/profiles/ruff.js",
+      "bytes": 4083,
+      "sha256": "882eedb96cc6c51430c1dff002f3f2dec2dd72843357cece03ab54b4355a403c"
+    },
+    {
+      "file": "candidate/dist/profiles/runner-utils.js",
+      "bytes": 948,
+      "sha256": "4831a75640f9d9a247ad6dad07e9f01de8a131ff0d4c38c8f301b6b1597ce7ab"
+    },
+    {
+      "file": "candidate/dist/profiles/runners.js",
+      "bytes": 276,
+      "sha256": "2ff88cc75e2a9272bf4cf8e3728e5dba10f4e8007877602ca134fe69d55bed5a"
+    },
+    {
+      "file": "candidate/dist/profiles/structured-accessibility-properties.js",
+      "bytes": 4175,
+      "sha256": "092ec1f81d7f012436667ce2a1952773c06525d4dc2f6c3a5ed7c8d4f39d35dd"
+    },
+    {
+      "file": "candidate/dist/profiles/structured-accessibility-scope.js",
+      "bytes": 5586,
+      "sha256": "f17591e2669266cd01b5afc52f052092eba443aa1f1d692f67e5318585bea2de"
+    },
+    {
+      "file": "candidate/dist/profiles/structured-accessibility.js",
+      "bytes": 4580,
+      "sha256": "ef4152f03dd0c0bec1e44efe2cf0647166cb01b6a7faf3a64a250bf9b292a59c"
+    },
+    {
+      "file": "candidate/dist/profiles/structured-events.js",
+      "bytes": 2257,
+      "sha256": "1218978f84c77f543b8f857a89f19f587c2b0acbde4172ca49d46451245cfc77"
+    },
+    {
+      "file": "candidate/dist/profiles/structured-files.js",
+      "bytes": 3210,
+      "sha256": "97269dae0aacf56ac986838d84f8616d82764079a2b70d3a00657d4cd90137e4"
+    },
+    {
+      "file": "candidate/dist/profiles/structured-json.js",
+      "bytes": 1378,
+      "sha256": "0949501862785b1e4f9b96fc344eed3bbe8f4f8932df8c77c8b013af9144eb41"
+    },
+    {
+      "file": "candidate/dist/profiles/structured-processes.js",
+      "bytes": 3521,
+      "sha256": "e00ca2916c433f33c2aa6179b02f4125001ba9548bba3f93753ce189cef667c4"
+    },
+    {
+      "file": "candidate/dist/profiles/structured-progress.js",
+      "bytes": 2686,
+      "sha256": "7db315a451c85292b6487137d7171bc3f4af4f5c44e43bfec0405cd67c70eb05"
+    },
+    {
+      "file": "candidate/dist/profiles/structured-table.js",
+      "bytes": 1417,
+      "sha256": "a711685b92731c6e3114f061cccc2757ee9d7efbf9bbb1566a41f386edfecb1d"
+    },
+    {
+      "file": "candidate/dist/profiles/structured-windows.js",
+      "bytes": 2321,
+      "sha256": "c1a30f9c0b6e7b292b954e5e09901f8fd3cdff1d6b10a54827b3e1d15b2e1bf9"
+    },
+    {
+      "file": "candidate/dist/profiles/tool-terminal-layout.js",
+      "bytes": 796,
+      "sha256": "49d690464e867d0083564d0a07b0fa99496ab24ef5fe67f0dd5a031fc6bcc8a9"
+    },
+    {
+      "file": "candidate/dist/profiles/tsc.js",
+      "bytes": 9559,
+      "sha256": "d18c61e51471f54225f04165f153c84f3ac9e18aac391c278a9a61f7c4e093b9"
+    },
+    {
+      "file": "candidate/dist/profiles/turbo-preamble.js",
+      "bytes": 2177,
+      "sha256": "f8172f6284010318a37a903a82d3b2e38e576626acece86b02cf4a71a6125667"
+    },
+    {
+      "file": "candidate/dist/profiles/turbo-warnings.js",
+      "bytes": 7415,
+      "sha256": "09a972c95f8a62ed662fcf9ff88621d6c2d3dc7b27071fc3285b2df126f7d5f2"
+    },
+    {
+      "file": "candidate/dist/profiles/turbo.js",
+      "bytes": 11392,
+      "sha256": "22bbcac5f2987276342a04edcc5ae6c12f28a56faddc44f48cc37295825e4021"
+    },
+    {
+      "file": "candidate/dist/profiles/vite-terminal.js",
+      "bytes": 3564,
+      "sha256": "c963587cd7c6caa55d2d80d2b57f28f4a704c5d5a1e4756b9bd8bad53afe4a4a"
+    },
+    {
+      "file": "candidate/dist/profiles/vitest-terminal.js",
+      "bytes": 4377,
+      "sha256": "b38925bdab4149d7783c5846afeffcf1ce503d76ce93b79feebbb69c84d423fa"
+    },
+    {
+      "file": "candidate/dist/raw/index.js",
+      "bytes": 24463,
+      "sha256": "50e60283fd67e87409c3ceec1a840f6e883bfd9f2b9d5148d9498d8b36841d4f"
+    },
+    {
+      "file": "candidate/dist/types.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "candidate/package.json",
+      "bytes": 2061,
+      "sha256": "674b353bafbbbc641b0b883038963c8307cf557ae053eadcf9f17d2aa8d64a79"
+    },
+    {
+      "file": "runtime-descriptor.json",
+      "bytes": 1605,
+      "sha256": "17dce4c67fcc844b4ba369630ba38cddf6b71ebe7d90e1774033dfa8a08f1502"
+    },
+    {
+      "file": "runtime-package-lock.json",
+      "bytes": 17089,
+      "sha256": "0f398540b30f38f8532fe7774880e3aa9de3984475cd11aaa25af924abc2b15e"
+    },
+    {
+      "file": "client-model.json",
+      "bytes": 1125,
+      "sha256": "56ebf4b68d45448fc1a7287ebbe9ce7a78d2e9717b7ce4ee929a2d4fd210adf8"
+    },
+    {
+      "file": "CLIENT-UTILITY-CODEMODE-METADATA-ADDENDUM.md",
+      "bytes": 9145,
+      "sha256": "c118a9d96354cf77f0a28062bc88486744759bed453855b70da194b00bbcee2b"
+    },
+    {
+      "file": "client-config.json",
+      "bytes": 1428,
+      "sha256": "2bada20a58ce2149cad15b2eecc9d6db80a4ea797e1c4afbcbf7967349746b02"
+    },
+    {
+      "file": "views/case-1-versions.txt",
+      "bytes": 15800,
+      "sha256": "aa2053f145a128540d177a186033131feac2eac90aec2c5367024853243ebba4"
+    },
+    {
+      "file": "views/case-2-partial-fanout.txt",
+      "bytes": 3332,
+      "sha256": "f4ef03efe50708274fc8da4794da934a5a5f2360566c8dc7e0f6d87997a34158"
+    },
+    {
+      "file": "views/case-3-unrelated-equal.txt",
+      "bytes": 3255,
+      "sha256": "154e8a5442bbf3c1e1dc605d7552860fb06c1501434c2f7cfcd0e38d53a774e5"
+    },
+    {
+      "file": "views/case-4-no-gain.txt",
+      "bytes": 1406,
+      "sha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725"
+    },
+    {
+      "file": "prompts/multihop-case-1-versions-native-1-final.txt",
+      "bytes": 33140,
+      "sha256": "528879ffce1e70669a9ab664c1dddb37a139760eb5f1af0b72038b9310d92492"
+    },
+    {
+      "file": "prompts/multihop-case-1-versions-lean-1-final.txt",
+      "bytes": 17842,
+      "sha256": "868850eb39bf351f4d884f5aae285163cedc965c25ae09718c202121804134ad"
+    },
+    {
+      "file": "prompts/multihop-case-1-versions-codemode-1-generation.txt",
+      "bytes": 4211,
+      "sha256": "267d1a5db226411e60685bc790ef8bebaf3b36a398fde92279e79910b57a9088"
+    },
+    {
+      "file": "prompts/multihop-case-1-versions-codemode-1-final.template.txt",
+      "bytes": 2462,
+      "sha256": "e13fc589fc8636c0ef355b466dd6e046c2ce0f62228c143b74ca996d85c88d75"
+    },
+    {
+      "file": "prompts/multihop-case-2-partial-fanout-lean-1-final.txt",
+      "bytes": 4065,
+      "sha256": "0fec2deb3e9434e0ea5baf6cf270aea4abae07c418b114737c485765310dbb0f"
+    },
+    {
+      "file": "prompts/multihop-case-2-partial-fanout-codemode-1-generation.txt",
+      "bytes": 2902,
+      "sha256": "2e56b3e62b2b4ec529934daf53d0d57d4250a7d0f3847f10d047b15d961de875"
+    },
+    {
+      "file": "prompts/multihop-case-2-partial-fanout-codemode-1-final.template.txt",
+      "bytes": 1153,
+      "sha256": "40e2608ad5e950c23afed19a45a798654f7b796185014cb25c3fc8079064c17f"
+    },
+    {
+      "file": "prompts/multihop-case-2-partial-fanout-native-1-final.txt",
+      "bytes": 6164,
+      "sha256": "4dd4a5fc55349ed26f0dc3476106452e3ee57a3ef0d0149eee67af624681f728"
+    },
+    {
+      "file": "prompts/multihop-case-3-unrelated-equal-codemode-1-generation.txt",
+      "bytes": 3062,
+      "sha256": "71cd4d8754caf50750a5c74feebd75a7228134516c7c7bd4740586ca9ed6829b"
+    },
+    {
+      "file": "prompts/multihop-case-3-unrelated-equal-codemode-1-final.template.txt",
+      "bytes": 1313,
+      "sha256": "15cdf9786fcb49dc95f25773ae49df1b14d9ccfbf65de91315bdf3e3b238522c"
+    },
+    {
+      "file": "prompts/multihop-case-3-unrelated-equal-native-1-final.txt",
+      "bytes": 6370,
+      "sha256": "ef438ff97c45cdc15716ee4341956dc2b31c354cb9794c7e3eabd5940778eb13"
+    },
+    {
+      "file": "prompts/multihop-case-3-unrelated-equal-lean-1-final.txt",
+      "bytes": 4148,
+      "sha256": "629a26e478c3c481fe579470cdac2103e8a08a7d2fbc8d8524646decc55b799e"
+    },
+    {
+      "file": "prompts/multihop-case-4-no-gain-native-1-final.txt",
+      "bytes": 1803,
+      "sha256": "f87fedf1559c9fc56bd1ccd5233fe0e228a7e870cb1e2db918339cbb4d9ab8d1"
+    },
+    {
+      "file": "prompts/multihop-case-4-no-gain-lean-1-final.txt",
+      "bytes": 1803,
+      "sha256": "f87fedf1559c9fc56bd1ccd5233fe0e228a7e870cb1e2db918339cbb4d9ab8d1"
+    },
+    {
+      "file": "prompts/multihop-case-4-no-gain-codemode-1-generation.txt",
+      "bytes": 2566,
+      "sha256": "baba49ac0f0dc7cd8682fbd45dc767b1e223ca0e0c00edca93edf70f3436495e"
+    },
+    {
+      "file": "prompts/multihop-case-4-no-gain-codemode-1-final.template.txt",
+      "bytes": 817,
+      "sha256": "b3aa523731424c54c7f9d724d9a81a4836fb625268b6dec0b78e4cdb61a20685"
+    },
+    {
+      "file": "prompts/multihop-case-1-versions-codemode-2-generation.txt",
+      "bytes": 4211,
+      "sha256": "267d1a5db226411e60685bc790ef8bebaf3b36a398fde92279e79910b57a9088"
+    },
+    {
+      "file": "prompts/multihop-case-1-versions-codemode-2-final.template.txt",
+      "bytes": 2462,
+      "sha256": "e13fc589fc8636c0ef355b466dd6e046c2ce0f62228c143b74ca996d85c88d75"
+    },
+    {
+      "file": "prompts/multihop-case-1-versions-lean-2-final.txt",
+      "bytes": 17842,
+      "sha256": "868850eb39bf351f4d884f5aae285163cedc965c25ae09718c202121804134ad"
+    },
+    {
+      "file": "prompts/multihop-case-1-versions-native-2-final.txt",
+      "bytes": 33140,
+      "sha256": "528879ffce1e70669a9ab664c1dddb37a139760eb5f1af0b72038b9310d92492"
+    },
+    {
+      "file": "prompts/multihop-case-2-partial-fanout-native-2-final.txt",
+      "bytes": 6164,
+      "sha256": "4dd4a5fc55349ed26f0dc3476106452e3ee57a3ef0d0149eee67af624681f728"
+    },
+    {
+      "file": "prompts/multihop-case-2-partial-fanout-codemode-2-generation.txt",
+      "bytes": 2902,
+      "sha256": "2e56b3e62b2b4ec529934daf53d0d57d4250a7d0f3847f10d047b15d961de875"
+    },
+    {
+      "file": "prompts/multihop-case-2-partial-fanout-codemode-2-final.template.txt",
+      "bytes": 1153,
+      "sha256": "40e2608ad5e950c23afed19a45a798654f7b796185014cb25c3fc8079064c17f"
+    },
+    {
+      "file": "prompts/multihop-case-2-partial-fanout-lean-2-final.txt",
+      "bytes": 4065,
+      "sha256": "0fec2deb3e9434e0ea5baf6cf270aea4abae07c418b114737c485765310dbb0f"
+    },
+    {
+      "file": "prompts/multihop-case-3-unrelated-equal-lean-2-final.txt",
+      "bytes": 4148,
+      "sha256": "629a26e478c3c481fe579470cdac2103e8a08a7d2fbc8d8524646decc55b799e"
+    },
+    {
+      "file": "prompts/multihop-case-3-unrelated-equal-native-2-final.txt",
+      "bytes": 6370,
+      "sha256": "ef438ff97c45cdc15716ee4341956dc2b31c354cb9794c7e3eabd5940778eb13"
+    },
+    {
+      "file": "prompts/multihop-case-3-unrelated-equal-codemode-2-generation.txt",
+      "bytes": 3062,
+      "sha256": "71cd4d8754caf50750a5c74feebd75a7228134516c7c7bd4740586ca9ed6829b"
+    },
+    {
+      "file": "prompts/multihop-case-3-unrelated-equal-codemode-2-final.template.txt",
+      "bytes": 1313,
+      "sha256": "15cdf9786fcb49dc95f25773ae49df1b14d9ccfbf65de91315bdf3e3b238522c"
+    },
+    {
+      "file": "prompts/multihop-case-4-no-gain-codemode-2-generation.txt",
+      "bytes": 2566,
+      "sha256": "baba49ac0f0dc7cd8682fbd45dc767b1e223ca0e0c00edca93edf70f3436495e"
+    },
+    {
+      "file": "prompts/multihop-case-4-no-gain-codemode-2-final.template.txt",
+      "bytes": 817,
+      "sha256": "b3aa523731424c54c7f9d724d9a81a4836fb625268b6dec0b78e4cdb61a20685"
+    },
+    {
+      "file": "prompts/multihop-case-4-no-gain-lean-2-final.txt",
+      "bytes": 1803,
+      "sha256": "f87fedf1559c9fc56bd1ccd5233fe0e228a7e870cb1e2db918339cbb4d9ab8d1"
+    },
+    {
+      "file": "prompts/multihop-case-4-no-gain-native-2-final.txt",
+      "bytes": 1803,
+      "sha256": "f87fedf1559c9fc56bd1ccd5233fe0e228a7e870cb1e2db918339cbb4d9ab8d1"
+    }
+  ]
+}

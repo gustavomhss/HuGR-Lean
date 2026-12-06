@@ -1,0 +1,1009 @@
+﻿2026-12-06T20:08:27.4358880Z Current runner version: '2.338.2'
+2026-12-06T20:08:27.4389019Z ##[group]Runner Image Provisioner
+2026-12-06T20:08:27.4389773Z Hosted Compute Agent
+2026-12-06T20:08:27.4390206Z Version: 20261111.635
+2026-12-06T20:08:27.4390669Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T20:08:27.4391270Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T20:08:27.4391785Z Worker ID: {a34ef026-c07d-49e3-aa8f-a18385a9dcdb}
+2026-12-06T20:08:27.4392305Z Region: us-east-1
+2026-12-06T20:08:27.4392727Z Cloud: AWS
+2026-12-06T20:08:27.4393106Z ##[endgroup]
+2026-12-06T20:08:27.4394080Z ##[group]Operating System
+2026-12-06T20:08:27.4394536Z Ubuntu
+2026-12-06T20:08:27.4394940Z 24.04.5
+2026-12-06T20:08:27.4395312Z LTS
+2026-12-06T20:08:27.4395704Z ##[endgroup]
+2026-12-06T20:08:27.4396424Z ##[group]Runner Image
+2026-12-06T20:08:27.4396894Z Image: ubuntu-24.04
+2026-12-06T20:08:27.4397316Z Version: 20261129.29.1
+2026-12-06T20:08:27.4398376Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-06T20:08:27.4399621Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-06T20:08:27.4400366Z ##[endgroup]
+2026-12-06T20:08:27.4401209Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T20:08:27.4402990Z Contents: read
+2026-12-06T20:08:27.4403431Z Metadata: read
+2026-12-06T20:08:27.4403847Z ##[endgroup]
+2026-12-06T20:08:27.4405472Z Secret source: Actions
+2026-12-06T20:08:27.4406375Z Cache mode: write
+2026-12-06T20:08:27.4407086Z Prepare workflow directory
+2026-12-06T20:08:27.4791442Z Prepare all required actions
+2026-12-06T20:08:27.4829940Z Getting action download info
+2026-12-06T20:08:27.6455169Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T20:08:28.7447684Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T20:08:29.0083901Z Complete job name: qualify
+2026-12-06T20:08:29.0839301Z ##[group]Run actions/checkout@v4
+2026-12-06T20:08:29.0840575Z with:
+2026-12-06T20:08:29.0841376Z   ref: 56206214777f3d8717a2cee124390b0710a74901
+2026-12-06T20:08:29.0842352Z   fetch-depth: 0
+2026-12-06T20:08:29.0843144Z   persist-credentials: false
+2026-12-06T20:08:29.0844039Z   repository: gustavomhss/HuGR-Lean
+2026-12-06T20:08:29.0851001Z   token: ***
+2026-12-06T20:08:29.0851769Z   ssh-strict: true
+2026-12-06T20:08:29.0852535Z   ssh-user: git
+2026-12-06T20:08:29.0853272Z   clean: true
+2026-12-06T20:08:29.0854053Z   sparse-checkout-cone-mode: true
+2026-12-06T20:08:29.0854957Z   fetch-tags: false
+2026-12-06T20:08:29.0855783Z   show-progress: true
+2026-12-06T20:08:29.0856730Z   lfs: false
+2026-12-06T20:08:29.0857461Z   submodules: false
+2026-12-06T20:08:29.0858242Z   set-safe-directory: true
+2026-12-06T20:08:29.0859125Z   allow-unsafe-pr-checkout: false
+2026-12-06T20:08:29.0860246Z env:
+2026-12-06T20:08:29.0861056Z   CODEMODE_RUNTIME: /tmp/codemode-runtime-47695735797
+2026-12-06T20:08:29.0862440Z   CODEMODE_EVIDENCE: /tmp/codemode-followup-evidence-47695735797
+2026-12-06T20:08:29.0863687Z   CODEMODE_NATIVE: /tmp/codemode-native-47695735797
+2026-12-06T20:08:29.0865103Z   CODEMODE_NODEDIST: /tmp/codemode-node-distribution-47695735797
+2026-12-06T20:08:29.0866768Z   L99_NATIVE_DEPENDENCIES_ROOT: /tmp/codemode-native-dependencies-47695735797
+2026-12-06T20:08:29.0868297Z   PLAYWRIGHT_BROWSERS_PATH: /tmp/codemode-browsers-47695735797
+2026-12-06T20:08:29.0869396Z ##[endgroup]
+2026-12-06T20:08:31.5548759Z Syncing repository: gustavomhss/HuGR-Lean
+2026-12-06T20:08:31.5550062Z ##[group]Getting Git version info
+2026-12-06T20:08:31.5550480Z Working directory is '/home/runner/work/HuGR-Lean/HuGR-Lean'
+2026-12-06T20:08:31.5551128Z [command]/usr/bin/git version
+2026-12-06T20:08:31.6959429Z git version 2.56.1
+2026-12-06T20:08:31.6973841Z ##[endgroup]
+2026-12-06T20:08:31.6984154Z Temporarily overriding HOME='/home/runner/work/_temp/6a2da1fa-2eba-4149-beaa-433b05970b14' before making global git config changes
+2026-12-06T20:08:31.6985176Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T20:08:31.6988998Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean
+2026-12-06T20:08:31.7421288Z Deleting the contents of '/home/runner/work/HuGR-Lean/HuGR-Lean'
+2026-12-06T20:08:31.7424278Z ##[group]Initializing the repository
+2026-12-06T20:08:31.7429105Z [command]/usr/bin/git init /home/runner/work/HuGR-Lean/HuGR-Lean
+2026-12-06T20:08:31.7878462Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T20:08:31.7879117Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T20:08:31.7879591Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T20:08:31.7880533Z hint: call:
+2026-12-06T20:08:31.7880786Z hint:
+2026-12-06T20:08:31.7881146Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T20:08:31.7881501Z hint:
+2026-12-06T20:08:31.7882153Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T20:08:31.7882744Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T20:08:31.7883179Z hint:
+2026-12-06T20:08:31.7883488Z hint: 	git branch -m <name>
+2026-12-06T20:08:31.7883786Z hint:
+2026-12-06T20:08:31.7884129Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T20:08:31.7892211Z Initialized empty Git repository in /home/runner/work/HuGR-Lean/HuGR-Lean/.git/
+2026-12-06T20:08:31.7901771Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/HuGR-Lean
+2026-12-06T20:08:31.7953899Z ##[endgroup]
+2026-12-06T20:08:31.7954821Z ##[group]Disabling automatic garbage collection
+2026-12-06T20:08:31.7957275Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T20:08:31.7980507Z ##[endgroup]
+2026-12-06T20:08:31.7981259Z ##[group]Setting up auth
+2026-12-06T20:08:31.7986388Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T20:08:31.8013535Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T20:08:31.9647806Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T20:08:31.9676604Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T20:08:31.9829812Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T20:08:31.9854492Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T20:08:32.0005716Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T20:08:32.0031888Z ##[endgroup]
+2026-12-06T20:08:32.0032576Z ##[group]Fetching the repository
+2026-12-06T20:08:32.0043767Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-06T20:08:34.1056277Z From https://github.com/gustavomhss/HuGR-Lean
+2026-12-06T20:08:34.1057100Z  * [new branch]      automatic/docs          -> origin/automatic/docs
+2026-12-06T20:08:34.1067780Z  * [new branch]      automatic/wp-a          -> origin/automatic/wp-a
+2026-12-06T20:08:34.1068732Z  * [new branch]      automatic/wp-b          -> origin/automatic/wp-b
+2026-12-06T20:08:34.1069568Z  * [new branch]      automatic/wp-c          -> origin/automatic/wp-c
+2026-12-06T20:08:34.1070157Z  * [new branch]      automatic/wp-d          -> origin/automatic/wp-d
+2026-12-06T20:08:34.1070804Z  * [new branch]      automatic/wp-e          -> origin/automatic/wp-e
+2026-12-06T20:08:34.1072327Z  * [new branch]      automatic/wp-f          -> origin/automatic/wp-f
+2026-12-06T20:08:34.1073362Z  * [new branch]      bench/ab-0.4.0          -> origin/bench/ab-0.4.0
+2026-12-06T20:08:34.1074062Z  * [new branch]      campaign/cargo-bench-actions -> origin/campaign/cargo-bench-actions
+2026-12-06T20:08:34.1075082Z  * [new branch]      campaign/cargo-doc-actions -> origin/campaign/cargo-doc-actions
+2026-12-06T20:08:34.1075722Z  * [new branch]      campaign/ci-cargo-fix   -> origin/campaign/ci-cargo-fix
+2026-12-06T20:08:34.1076676Z  * [new branch]      campaign/ci-fixture-fix -> origin/campaign/ci-fixture-fix
+2026-12-06T20:08:34.1077348Z  * [new branch]      campaign/corpus-normalization -> origin/campaign/corpus-normalization
+2026-12-06T20:08:34.1078033Z  * [new branch]      campaign/exact-corpus-seams -> origin/campaign/exact-corpus-seams
+2026-12-06T20:08:34.1078756Z  * [new branch]      campaign/jest-config-captures -> origin/campaign/jest-config-captures
+2026-12-06T20:08:34.1079516Z  * [new branch]      campaign/jest-preservation -> origin/campaign/jest-preservation
+2026-12-06T20:08:34.1080170Z  * [new branch]      campaign/native-close-docs -> origin/campaign/native-close-docs
+2026-12-06T20:08:34.1080881Z  * [new branch]      campaign/native-coverage-plan -> origin/campaign/native-coverage-plan
+2026-12-06T20:08:34.1081549Z  * [new branch]      campaign/native-delivery -> origin/campaign/native-delivery
+2026-12-06T20:08:34.1082187Z  * [new branch]      campaign/native-integration -> origin/campaign/native-integration
+2026-12-06T20:08:34.1082859Z  * [new branch]      campaign/native-v2/B01  -> origin/campaign/native-v2/B01
+2026-12-06T20:08:34.1083528Z  * [new branch]      campaign/native-v2/B02  -> origin/campaign/native-v2/B02
+2026-12-06T20:08:34.1084123Z  * [new branch]      campaign/native-v2/B03  -> origin/campaign/native-v2/B03
+2026-12-06T20:08:34.1084653Z  * [new branch]      campaign/native-v2/B04  -> origin/campaign/native-v2/B04
+2026-12-06T20:08:34.1085089Z  * [new branch]      campaign/native-v2/B05  -> origin/campaign/native-v2/B05
+2026-12-06T20:08:34.1085699Z  * [new branch]      campaign/native-v2/C01  -> origin/campaign/native-v2/C01
+2026-12-06T20:08:34.1086317Z  * [new branch]      campaign/native-v2/C02  -> origin/campaign/native-v2/C02
+2026-12-06T20:08:34.1086754Z  * [new branch]      campaign/native-v2/C03  -> origin/campaign/native-v2/C03
+2026-12-06T20:08:34.1087137Z  * [new branch]      campaign/native-v2/C04  -> origin/campaign/native-v2/C04
+2026-12-06T20:08:34.1087581Z  * [new branch]      campaign/native-v2/C05  -> origin/campaign/native-v2/C05
+2026-12-06T20:08:34.1087960Z  * [new branch]      campaign/native-v2/C06  -> origin/campaign/native-v2/C06
+2026-12-06T20:08:34.1088327Z  * [new branch]      campaign/native-v2/C07  -> origin/campaign/native-v2/C07
+2026-12-06T20:08:34.1088748Z  * [new branch]      campaign/native-v2/C08  -> origin/campaign/native-v2/C08
+2026-12-06T20:08:34.1089196Z  * [new branch]      campaign/native-v2/G01  -> origin/campaign/native-v2/G01
+2026-12-06T20:08:34.1089649Z  * [new branch]      campaign/native-v2/G02  -> origin/campaign/native-v2/G02
+2026-12-06T20:08:34.1090028Z  * [new branch]      campaign/native-v2/G03  -> origin/campaign/native-v2/G03
+2026-12-06T20:08:34.1090399Z  * [new branch]      campaign/native-v2/G04  -> origin/campaign/native-v2/G04
+2026-12-06T20:08:34.1090800Z  * [new branch]      campaign/native-v2/G05  -> origin/campaign/native-v2/G05
+2026-12-06T20:08:34.1091175Z  * [new branch]      campaign/native-v2/L01  -> origin/campaign/native-v2/L01
+2026-12-06T20:08:34.1091579Z  * [new branch]      campaign/native-v2/L02  -> origin/campaign/native-v2/L02
+2026-12-06T20:08:34.1091974Z  * [new branch]      campaign/native-v2/L03  -> origin/campaign/native-v2/L03
+2026-12-06T20:08:34.1092360Z  * [new branch]      campaign/native-v2/L04  -> origin/campaign/native-v2/L04
+2026-12-06T20:08:34.1092827Z  * [new branch]      campaign/native-v2/L05  -> origin/campaign/native-v2/L05
+2026-12-06T20:08:34.1093361Z  * [new branch]      campaign/native-v2/L06  -> origin/campaign/native-v2/L06
+2026-12-06T20:08:34.1093789Z  * [new branch]      campaign/native-v2/L07  -> origin/campaign/native-v2/L07
+2026-12-06T20:08:34.1094246Z  * [new branch]      campaign/native-v2/L08  -> origin/campaign/native-v2/L08
+2026-12-06T20:08:34.1094614Z  * [new branch]      campaign/native-v2/L09  -> origin/campaign/native-v2/L09
+2026-12-06T20:08:34.1095050Z  * [new branch]      campaign/native-v2/L10  -> origin/campaign/native-v2/L10
+2026-12-06T20:08:34.1095439Z  * [new branch]      campaign/native-v2/L11  -> origin/campaign/native-v2/L11
+2026-12-06T20:08:34.1095873Z  * [new branch]      campaign/native-v2/P01  -> origin/campaign/native-v2/P01
+2026-12-06T20:08:34.1096445Z  * [new branch]      campaign/native-v2/P02  -> origin/campaign/native-v2/P02
+2026-12-06T20:08:34.1096819Z  * [new branch]      campaign/native-v2/P03  -> origin/campaign/native-v2/P03
+2026-12-06T20:08:34.1097249Z  * [new branch]      campaign/native-v2/P04  -> origin/campaign/native-v2/P04
+2026-12-06T20:08:34.1097663Z  * [new branch]      campaign/native-v2/P05  -> origin/campaign/native-v2/P05
+2026-12-06T20:08:34.1098024Z  * [new branch]      campaign/native-v2/P06  -> origin/campaign/native-v2/P06
+2026-12-06T20:08:34.1098437Z  * [new branch]      campaign/native-v2/R01  -> origin/campaign/native-v2/R01
+2026-12-06T20:08:34.1098830Z  * [new branch]      campaign/native-v2/R02  -> origin/campaign/native-v2/R02
+2026-12-06T20:08:34.1099202Z  * [new branch]      campaign/native-v2/R03  -> origin/campaign/native-v2/R03
+2026-12-06T20:08:34.1099586Z  * [new branch]      campaign/native-v2/R04  -> origin/campaign/native-v2/R04
+2026-12-06T20:08:34.1099947Z  * [new branch]      campaign/native-v2/R05  -> origin/campaign/native-v2/R05
+2026-12-06T20:08:34.1100362Z  * [new branch]      campaign/native-v2/T01  -> origin/campaign/native-v2/T01
+2026-12-06T20:08:34.1100808Z  * [new branch]      campaign/supplement-bun -> origin/campaign/supplement-bun
+2026-12-06T20:08:34.1101235Z  * [new branch]      campaign/supplement-go-fmt -> origin/campaign/supplement-go-fmt
+2026-12-06T20:08:34.1101767Z  * [new branch]      campaign/supplement-npm -> origin/campaign/supplement-npm
+2026-12-06T20:08:34.1102223Z  * [new branch]      campaign/supplement-yarn -> origin/campaign/supplement-yarn
+2026-12-06T20:08:34.1102806Z  * [new branch]      campaign/vitest-preservation -> origin/campaign/vitest-preservation
+2026-12-06T20:08:34.1103384Z  * [new branch]      capture/windows-cargo-output -> origin/capture/windows-cargo-output
+2026-12-06T20:08:34.1104055Z  * [new branch]      ci/github-final-manual  -> origin/ci/github-final-manual
+2026-12-06T20:08:34.1104759Z  * [new branch]      ci/retire-previous-providers -> origin/ci/retire-previous-providers
+2026-12-06T20:08:34.1105329Z  * [new branch]      codex/global-activation -> origin/codex/global-activation
+2026-12-06T20:08:34.1105935Z  * [new branch]      codex/lean-bun-interactive -> origin/codex/lean-bun-interactive
+2026-12-06T20:08:34.1106722Z  * [new branch]      codex/lean-bun-run-scripts -> origin/codex/lean-bun-run-scripts
+2026-12-06T20:08:34.1107312Z  * [new branch]      codex/lean-bun-session  -> origin/codex/lean-bun-session
+2026-12-06T20:08:34.1107935Z  * [new branch]      codex/lean-bun-terminal -> origin/codex/lean-bun-terminal
+2026-12-06T20:08:34.1108336Z  * [new branch]      codex/lean-bun-tty-filter -> origin/codex/lean-bun-tty-filter
+2026-12-06T20:08:34.1108843Z  * [new branch]      codex/lean-ci-matrix-logs -> origin/codex/lean-ci-matrix-logs
+2026-12-06T20:08:34.1109353Z  * [new branch]      codex/lean-codemode-comparison-20261206 -> origin/codex/lean-codemode-comparison-20261206
+2026-12-06T20:08:34.1109932Z  * [new branch]      codex/lean-codemode-followup-20261206 -> origin/codex/lean-codemode-followup-20261206
+2026-12-06T20:08:34.1110400Z  * [new branch]      codex/lean-context-docs -> origin/codex/lean-context-docs
+2026-12-06T20:08:34.1110814Z  * [new branch]      codex/lean-distributed-plan -> origin/codex/lean-distributed-plan
+2026-12-06T20:08:34.1111257Z  * [new branch]      codex/lean-eslint-terminal -> origin/codex/lean-eslint-terminal
+2026-12-06T20:08:34.1111714Z  * [new branch]      codex/lean-house-lamport-review -> origin/codex/lean-house-lamport-review
+2026-12-06T20:08:34.1112337Z  * [new branch]      codex/lean-http-json-prototype -> origin/codex/lean-http-json-prototype
+2026-12-06T20:08:34.1112859Z  * [new branch]      codex/lean-kubectl-mcp-mailbox -> origin/codex/lean-kubectl-mcp-mailbox
+2026-12-06T20:08:34.1113295Z  * [new branch]      codex/lean-kubectl-pods -> origin/codex/lean-kubectl-pods
+2026-12-06T20:08:34.1113813Z  * [new branch]      codex/lean-local-groups-feasibility-20261206 -> origin/codex/lean-local-groups-feasibility-20261206
+2026-12-06T20:08:34.1114366Z  * [new branch]      codex/lean-npm-run-scripts -> origin/codex/lean-npm-run-scripts
+2026-12-06T20:08:34.1114795Z  * [new branch]      codex/lean-observed-output -> origin/codex/lean-observed-output
+2026-12-06T20:08:34.1115305Z  * [new branch]      codex/lean-openrouter-utility -> origin/codex/lean-openrouter-utility
+2026-12-06T20:08:34.1115796Z  * [new branch]      codex/lean-pnpm-run-scripts -> origin/codex/lean-pnpm-run-scripts
+2026-12-06T20:08:34.1116490Z  * [new branch]      codex/lean-readable-results-20261206 -> origin/codex/lean-readable-results-20261206
+2026-12-06T20:08:34.1116968Z  * [new branch]      codex/lean-release-0.7.0 -> origin/codex/lean-release-0.7.0
+2026-12-06T20:08:34.1117382Z  * [new branch]      codex/lean-rtk-coverage -> origin/codex/lean-rtk-coverage
+2026-12-06T20:08:34.1117807Z  * [new branch]      codex/lean-stack-integrated -> origin/codex/lean-stack-integrated
+2026-12-06T20:08:34.1118210Z  * [new branch]      codex/lean-turborepo    -> origin/codex/lean-turborepo
+2026-12-06T20:08:34.1118625Z  * [new branch]      codex/lean-typescript-campaign -> origin/codex/lean-typescript-campaign
+2026-12-06T20:08:34.1119138Z  * [new branch]      codex/lean-typescript-terminal -> origin/codex/lean-typescript-terminal
+2026-12-06T20:08:34.1119623Z  * [new branch]      codex/lean-utility-access-review -> origin/codex/lean-utility-access-review
+2026-12-06T20:08:34.1120172Z  * [new branch]      codex/lean-vite-vitest-react -> origin/codex/lean-vite-vitest-react
+2026-12-06T20:08:34.1120624Z  * [new branch]      codex/lean-vite-vitest-scripts -> origin/codex/lean-vite-vitest-scripts
+2026-12-06T20:08:34.1121085Z  * [new branch]      codex/lean-vite-vitest-terminal -> origin/codex/lean-vite-vitest-terminal
+2026-12-06T20:08:34.1121588Z  * [new branch]      codex/lean-yarn-run-scripts -> origin/codex/lean-yarn-run-scripts
+2026-12-06T20:08:34.1122055Z  * [new branch]      codex/npm-credential-preflight-041 -> origin/codex/npm-credential-preflight-041
+2026-12-06T20:08:34.1122569Z  * [new branch]      codex/npm-oidc-preflight-041 -> origin/codex/npm-oidc-preflight-041
+2026-12-06T20:08:34.1122981Z  * [new branch]      codex/omni-lean-pilot   -> origin/codex/omni-lean-pilot
+2026-12-06T20:08:34.1123365Z  * [new branch]      codex/parent-process    -> origin/codex/parent-process
+2026-12-06T20:08:34.1123769Z  * [new branch]      codex/process-launch    -> origin/codex/process-launch
+2026-12-06T20:08:34.1124144Z  * [new branch]      codex/release-0.4.1     -> origin/codex/release-0.4.1
+2026-12-06T20:08:34.1124549Z  * [new branch]      codex/release-0.5.0     -> origin/codex/release-0.5.0
+2026-12-06T20:08:34.1124912Z  * [new branch]      codex/release-0.6.0     -> origin/codex/release-0.6.0
+2026-12-06T20:08:34.1125293Z  * [new branch]      codex/shell-capture-mode -> origin/codex/shell-capture-mode
+2026-12-06T20:08:34.1125717Z  * [new branch]      delivery/checkpoint-01  -> origin/delivery/checkpoint-01
+2026-12-06T20:08:34.1126440Z  * [new branch]      delivery/checkpoint-02  -> origin/delivery/checkpoint-02
+2026-12-06T20:08:34.1126862Z  * [new branch]      delivery/checkpoint-03  -> origin/delivery/checkpoint-03
+2026-12-06T20:08:34.1127238Z  * [new branch]      delivery/code-reviewed  -> origin/delivery/code-reviewed
+2026-12-06T20:08:34.1127978Z  * [new branch]      delivery/github-ready   -> origin/delivery/github-ready
+2026-12-06T20:08:34.1128424Z  * [new branch]      delivery/reviewed-baseline -> origin/delivery/reviewed-baseline
+2026-12-06T20:08:34.1128895Z  * [new branch]      delivery/utility-ready  -> origin/delivery/utility-ready
+2026-12-06T20:08:34.1129291Z  * [new branch]      docs/github-delivery    -> origin/docs/github-delivery
+2026-12-06T20:08:34.1129685Z  * [new branch]      docs/gustavomhss-identity -> origin/docs/gustavomhss-identity
+2026-12-06T20:08:34.1130066Z  * [new branch]      docs/utility-coverage   -> origin/docs/utility-coverage
+2026-12-06T20:08:34.1130503Z  * [new branch]      feat/automatic-selection -> origin/feat/automatic-selection
+2026-12-06T20:08:34.1130934Z  * [new branch]      feat/host-selection-api -> origin/feat/host-selection-api
+2026-12-06T20:08:34.1131328Z  * [new branch]      feat/lean2-summarize    -> origin/feat/lean2-summarize
+2026-12-06T20:08:34.1131702Z  * [new branch]      feature/plug-and-play   -> origin/feature/plug-and-play
+2026-12-06T20:08:34.1132083Z  * [new branch]      feature/structured-tools -> origin/feature/structured-tools
+2026-12-06T20:08:34.1132538Z  * [new branch]      fix/format-c1-preservation -> origin/fix/format-c1-preservation
+2026-12-06T20:08:34.1132996Z  * [new branch]      fix/lean-audit-safety-2026-11-07 -> origin/fix/lean-audit-safety-2026-11-07
+2026-12-06T20:08:34.1133448Z  * [new branch]      fix/utility-host-readiness -> origin/fix/utility-host-readiness
+2026-12-06T20:08:34.1133911Z  * [new branch]      fix/utility-native-readiness -> origin/fix/utility-native-readiness
+2026-12-06T20:08:34.1134350Z  * [new branch]      fix/utility-raw-contention -> origin/fix/utility-raw-contention
+2026-12-06T20:08:34.1134810Z  * [new branch]      fix/windows-cargo-output -> origin/fix/windows-cargo-output
+2026-12-06T20:08:34.1135218Z  * [new branch]      fix/windows-corpus-identity -> origin/fix/windows-corpus-identity
+2026-12-06T20:08:34.1135632Z  * [new branch]      lean-profile-selection  -> origin/lean-profile-selection
+2026-12-06T20:08:34.1135998Z  * [new branch]      main                    -> origin/main
+2026-12-06T20:08:34.1136596Z  * [new branch]      perf/utility-cargo-cursor -> origin/perf/utility-cargo-cursor
+2026-12-06T20:08:34.1137020Z  * [new branch]      release/0.4.0           -> origin/release/0.4.0
+2026-12-06T20:08:34.1137380Z  * [new branch]      structured/contract     -> origin/structured/contract
+2026-12-06T20:08:34.1137742Z  * [new branch]      structured/wp01         -> origin/structured/wp01
+2026-12-06T20:08:34.1138096Z  * [new branch]      structured/wp02         -> origin/structured/wp02
+2026-12-06T20:08:34.1138465Z  * [new branch]      structured/wp03         -> origin/structured/wp03
+2026-12-06T20:08:34.1138818Z  * [new branch]      structured/wp04         -> origin/structured/wp04
+2026-12-06T20:08:34.1139162Z  * [new branch]      structured/wp05         -> origin/structured/wp05
+2026-12-06T20:08:34.1139530Z  * [new branch]      structured/wp06         -> origin/structured/wp06
+2026-12-06T20:08:34.1139878Z  * [new branch]      structured/wp07         -> origin/structured/wp07
+2026-12-06T20:08:34.1140243Z  * [new branch]      structured/wp08         -> origin/structured/wp08
+2026-12-06T20:08:34.1140592Z  * [new branch]      structured/wp09         -> origin/structured/wp09
+2026-12-06T20:08:34.1140929Z  * [new branch]      structured/wp10         -> origin/structured/wp10
+2026-12-06T20:08:34.1141261Z  * [new branch]      structured/wp11         -> origin/structured/wp11
+2026-12-06T20:08:34.1141621Z  * [new branch]      structured/wp12         -> origin/structured/wp12
+2026-12-06T20:08:34.1142077Z  * [new branch]      test/utility-log-drain-readiness -> origin/test/utility-log-drain-readiness
+2026-12-06T20:08:34.1142534Z  * [new branch]      utility/cargo-expansion -> origin/utility/cargo-expansion
+2026-12-06T20:08:34.1142923Z  * [new branch]      utility/cargo-native    -> origin/utility/cargo-native
+2026-12-06T20:08:34.1143322Z  * [new branch]      utility/evaluation-expansion -> origin/utility/evaluation-expansion
+2026-12-06T20:08:34.1143749Z  * [new branch]      utility/go-expansion    -> origin/utility/go-expansion
+2026-12-06T20:08:34.1144252Z  * [new branch]      utility/go-native       -> origin/utility/go-native
+2026-12-06T20:08:34.1144680Z  * [new branch]      utility/integration     -> origin/utility/integration
+2026-12-06T20:08:34.1145141Z  * [new branch]      utility/integration-seams -> origin/utility/integration-seams
+2026-12-06T20:08:34.1145572Z  * [new branch]      utility/integration-seams-base -> origin/utility/integration-seams-base
+2026-12-06T20:08:34.1146190Z  * [new branch]      utility/node-expansion  -> origin/utility/node-expansion
+2026-12-06T20:08:34.1146622Z  * [new branch]      utility/provenance-small -> origin/utility/provenance-small
+2026-12-06T20:08:34.1147050Z  * [new branch]      utility/provenance-small-02 -> origin/utility/provenance-small-02
+2026-12-06T20:08:34.1147492Z  * [new branch]      utility/provenance-small-03 -> origin/utility/provenance-small-03
+2026-12-06T20:08:34.1147923Z  * [new branch]      utility/provenance-small-04 -> origin/utility/provenance-small-04
+2026-12-06T20:08:34.1148405Z  * [new branch]      utility/provenance-small-05 -> origin/utility/provenance-small-05
+2026-12-06T20:08:34.1148834Z  * [new branch]      utility/provenance-small-06 -> origin/utility/provenance-small-06
+2026-12-06T20:08:34.1149261Z  * [new branch]      utility/provenance-small-07 -> origin/utility/provenance-small-07
+2026-12-06T20:08:34.1149700Z  * [new branch]      utility/provenance-small-08 -> origin/utility/provenance-small-08
+2026-12-06T20:08:34.1150124Z  * [new branch]      utility/provenance-small-09 -> origin/utility/provenance-small-09
+2026-12-06T20:08:34.1150572Z  * [new branch]      utility/provenance-small-10 -> origin/utility/provenance-small-10
+2026-12-06T20:08:34.1150990Z  * [new branch]      utility/provenance-small-11 -> origin/utility/provenance-small-11
+2026-12-06T20:08:34.1151440Z  * [new branch]      utility/provenance-small-12 -> origin/utility/provenance-small-12
+2026-12-06T20:08:34.1151878Z  * [new branch]      utility/provenance-small-13 -> origin/utility/provenance-small-13
+2026-12-06T20:08:34.1152362Z  * [new branch]      utility/provenance-small-14 -> origin/utility/provenance-small-14
+2026-12-06T20:08:34.1152831Z  * [new branch]      utility/provenance-small-15 -> origin/utility/provenance-small-15
+2026-12-06T20:08:34.1153261Z  * [new branch]      utility/provenance-small-16 -> origin/utility/provenance-small-16
+2026-12-06T20:08:34.1153682Z  * [new branch]      utility/provenance-small-17 -> origin/utility/provenance-small-17
+2026-12-06T20:08:34.1154162Z  * [new branch]      utility/provenance-small-18 -> origin/utility/provenance-small-18
+2026-12-06T20:08:34.1154599Z  * [new branch]      utility/provenance-small-19 -> origin/utility/provenance-small-19
+2026-12-06T20:08:34.1155062Z  * [new branch]      utility/provenance-small-20 -> origin/utility/provenance-small-20
+2026-12-06T20:08:34.1155498Z  * [new branch]      utility/provenance-small-21 -> origin/utility/provenance-small-21
+2026-12-06T20:08:34.1155915Z  * [new branch]      utility/provenance-small-22 -> origin/utility/provenance-small-22
+2026-12-06T20:08:34.1156567Z  * [new branch]      utility/provenance-small-23 -> origin/utility/provenance-small-23
+2026-12-06T20:08:34.1157064Z  * [new branch]      utility/provenance-small-24 -> origin/utility/provenance-small-24
+2026-12-06T20:08:34.1157584Z  * [new branch]      utility/provenance-small-25 -> origin/utility/provenance-small-25
+2026-12-06T20:08:34.1158032Z  * [new branch]      utility/provenance-small-26 -> origin/utility/provenance-small-26
+2026-12-06T20:08:34.1158465Z  * [new branch]      utility/provenance-small-27 -> origin/utility/provenance-small-27
+2026-12-06T20:08:34.1158942Z  * [new branch]      utility/provenance-small-28 -> origin/utility/provenance-small-28
+2026-12-06T20:08:34.1159396Z  * [new branch]      utility/provenance-small-29 -> origin/utility/provenance-small-29
+2026-12-06T20:08:34.1159868Z  * [new branch]      utility/provenance-small-30 -> origin/utility/provenance-small-30
+2026-12-06T20:08:34.1160341Z  * [new branch]      utility/provenance-small-31 -> origin/utility/provenance-small-31
+2026-12-06T20:08:34.1161414Z  * [new branch]      utility/provenance-small-32 -> origin/utility/provenance-small-32
+2026-12-06T20:08:34.1161923Z  * [new branch]      utility/provenance-small-33 -> origin/utility/provenance-small-33
+2026-12-06T20:08:34.1162390Z  * [new branch]      utility/provenance-small-34 -> origin/utility/provenance-small-34
+2026-12-06T20:08:34.1162842Z  * [new branch]      utility/provenance-small-35 -> origin/utility/provenance-small-35
+2026-12-06T20:08:34.1163302Z  * [new branch]      utility/provenance-small-36 -> origin/utility/provenance-small-36
+2026-12-06T20:08:34.1163755Z  * [new branch]      utility/provenance-small-37 -> origin/utility/provenance-small-37
+2026-12-06T20:08:34.1164225Z  * [new branch]      utility/provenance-small-38 -> origin/utility/provenance-small-38
+2026-12-06T20:08:34.1164729Z  * [new branch]      utility/provenance-small-39 -> origin/utility/provenance-small-39
+2026-12-06T20:08:34.1165305Z  * [new branch]      utility/provenance-small-40 -> origin/utility/provenance-small-40
+2026-12-06T20:08:34.1165785Z  * [new branch]      utility/provenance-small-41 -> origin/utility/provenance-small-41
+2026-12-06T20:08:34.1166399Z  * [new branch]      utility/provenance-small-42 -> origin/utility/provenance-small-42
+2026-12-06T20:08:34.1166870Z  * [new branch]      utility/provenance-small-43 -> origin/utility/provenance-small-43
+2026-12-06T20:08:34.1167346Z  * [new branch]      utility/provenance-small-44 -> origin/utility/provenance-small-44
+2026-12-06T20:08:34.1167855Z  * [new branch]      utility/provenance-small-45 -> origin/utility/provenance-small-45
+2026-12-06T20:08:34.1168294Z  * [new branch]      utility/provenance-small-46 -> origin/utility/provenance-small-46
+2026-12-06T20:08:34.1168728Z  * [new branch]      utility/provenance-small-47 -> origin/utility/provenance-small-47
+2026-12-06T20:08:34.1169172Z  * [new branch]      utility/provenance-small-48 -> origin/utility/provenance-small-48
+2026-12-06T20:08:34.1169679Z  * [new branch]      utility/provenance-small-49 -> origin/utility/provenance-small-49
+2026-12-06T20:08:34.1170118Z  * [new branch]      utility/provenance-small-50 -> origin/utility/provenance-small-50
+2026-12-06T20:08:34.1170576Z  * [new branch]      utility/provenance-small-51 -> origin/utility/provenance-small-51
+2026-12-06T20:08:34.1171037Z  * [new branch]      utility/provenance-small-52 -> origin/utility/provenance-small-52
+2026-12-06T20:08:34.1171491Z  * [new branch]      utility/provenance-small-53 -> origin/utility/provenance-small-53
+2026-12-06T20:08:34.1171919Z  * [new branch]      utility/provenance-small-54 -> origin/utility/provenance-small-54
+2026-12-06T20:08:34.1172340Z  * [new branch]      utility/provenance-small-55 -> origin/utility/provenance-small-55
+2026-12-06T20:08:34.1172790Z  * [new branch]      utility/provenance-small-56 -> origin/utility/provenance-small-56
+2026-12-06T20:08:34.1173229Z  * [new branch]      utility/provenance-small-57 -> origin/utility/provenance-small-57
+2026-12-06T20:08:34.1173662Z  * [new branch]      utility/provenance-small-58 -> origin/utility/provenance-small-58
+2026-12-06T20:08:34.1174154Z  * [new branch]      utility/provenance-small-59 -> origin/utility/provenance-small-59
+2026-12-06T20:08:34.1174575Z  * [new branch]      utility/provenance-small-60 -> origin/utility/provenance-small-60
+2026-12-06T20:08:34.1175033Z  * [new branch]      utility/provenance-small-61 -> origin/utility/provenance-small-61
+2026-12-06T20:08:34.1175468Z  * [new branch]      utility/provenance-small-62 -> origin/utility/provenance-small-62
+2026-12-06T20:08:34.1176002Z  * [new branch]      utility/pytest-expansion -> origin/utility/pytest-expansion
+2026-12-06T20:08:34.1176695Z  * [new branch]      utility/pytest-native   -> origin/utility/pytest-native
+2026-12-06T20:08:34.1177191Z  * [new branch]      utility/scaffold        -> origin/utility/scaffold
+2026-12-06T20:08:34.1177708Z  * [new branch]      utility/test-adapters   -> origin/utility/test-adapters
+2026-12-06T20:08:34.1178066Z  * [new tag]         v0.4.0                  -> v0.4.0
+2026-12-06T20:08:34.1178469Z  * [new tag]         v0.4.1                  -> v0.4.1
+2026-12-06T20:08:34.1178790Z  * [new tag]         v0.5.0                  -> v0.5.0
+2026-12-06T20:08:34.1179056Z  * [new tag]         v0.6.0                  -> v0.6.0
+2026-12-06T20:08:34.1179353Z  * [new tag]         v0.7.0                  -> v0.7.0
+2026-12-06T20:08:34.1180220Z [command]/usr/bin/git rev-parse --verify --quiet 56206214777f3d8717a2cee124390b0710a74901^{object}
+2026-12-06T20:08:34.1180694Z 56206214777f3d8717a2cee124390b0710a74901
+2026-12-06T20:08:34.1181424Z ##[endgroup]
+2026-12-06T20:08:34.1181821Z ##[group]Determining the checkout info
+2026-12-06T20:08:34.1182193Z ##[endgroup]
+2026-12-06T20:08:34.1182423Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T20:08:34.1183099Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T20:08:34.1186483Z ##[group]Checking out the ref
+2026-12-06T20:08:34.1190789Z [command]/usr/bin/git checkout --progress --force 56206214777f3d8717a2cee124390b0710a74901
+2026-12-06T20:08:34.3157142Z Note: switching to '56206214777f3d8717a2cee124390b0710a74901'.
+2026-12-06T20:08:34.3157468Z 
+2026-12-06T20:08:34.3157671Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T20:08:34.3158245Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T20:08:34.3158694Z state without impacting any branches by switching back to a branch.
+2026-12-06T20:08:34.3158908Z 
+2026-12-06T20:08:34.3159080Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T20:08:34.3159559Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T20:08:34.3159787Z 
+2026-12-06T20:08:34.3159898Z   git switch -c <new-branch-name>
+2026-12-06T20:08:34.3160099Z 
+2026-12-06T20:08:34.3160215Z Or undo this operation with:
+2026-12-06T20:08:34.3160394Z 
+2026-12-06T20:08:34.3160507Z   git switch -
+2026-12-06T20:08:34.3160622Z 
+2026-12-06T20:08:34.3161077Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T20:08:34.3161353Z 
+2026-12-06T20:08:34.3161647Z HEAD is now at 5620621 Use the exact verified official Node and npm archive throughout qualification
+2026-12-06T20:08:34.3174039Z ##[endgroup]
+2026-12-06T20:08:34.3213619Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T20:08:34.3234004Z 56206214777f3d8717a2cee124390b0710a74901
+2026-12-06T20:08:34.3243465Z ##[group]Removing auth
+2026-12-06T20:08:34.3246374Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T20:08:34.3269733Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T20:08:34.3429606Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T20:08:34.3451681Z http.https://github.com/.extraheader
+2026-12-06T20:08:34.3457372Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T20:08:34.3481369Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T20:08:34.3632504Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T20:08:34.3654815Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T20:08:34.3805616Z ##[endgroup]
+2026-12-06T20:08:34.3959683Z ##[group]Run mkdir "$CODEMODE_NODEDIST" "$CODEMODE_EVIDENCE"
+2026-12-06T20:08:34.3960169Z [36;1mmkdir "$CODEMODE_NODEDIST" "$CODEMODE_EVIDENCE"[0m
+2026-12-06T20:08:34.3960850Z [36;1mcurl --fail --silent --show-error --location --connect-timeout 30 --max-time 120 https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.xz --output "$CODEMODE_NODEDIST/node.tar.xz"[0m
+2026-12-06T20:08:34.3961598Z [36;1mpython3 - <<'PY_NODE_DIST'[0m
+2026-12-06T20:08:34.3961914Z [36;1mimport hashlib, json, os, pathlib, tarfile[0m
+2026-12-06T20:08:34.3962260Z [36;1mdirectory = pathlib.Path(os.environ['CODEMODE_NODEDIST'])[0m
+2026-12-06T20:08:34.3962597Z [36;1marchive = directory / 'node.tar.xz'[0m
+2026-12-06T20:08:34.3962970Z [36;1mdigest = hashlib.sha256(archive.read_bytes()).hexdigest()[0m
+2026-12-06T20:08:34.3963384Z [36;1massert digest == '4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb'[0m
+2026-12-06T20:08:34.3963901Z [36;1mwith tarfile.open(archive, 'r:xz') as package:[0m
+2026-12-06T20:08:34.3964216Z [36;1m    package.extractall(directory, filter='data')[0m
+2026-12-06T20:08:34.3964578Z [36;1mruntime = directory / 'node-v24.22.3-linux-x64'[0m
+2026-12-06T20:08:34.3964966Z [36;1mexecutable_digest = hashlib.sha256((runtime / 'bin/node').read_bytes()).hexdigest()[0m
+2026-12-06T20:08:34.3965477Z [36;1massert executable_digest == 'a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01'[0m
+2026-12-06T20:08:34.3965994Z [36;1mrecord = {'url': 'https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.xz',[0m
+2026-12-06T20:08:34.3966750Z [36;1m          'archiveSHA256': digest, 'archiveBytes': archive.stat().st_size,[0m
+2026-12-06T20:08:34.3967233Z [36;1m          'nodeExecutableSHA256': executable_digest, 'runtimeDirectory': str(runtime),[0m
+2026-12-06T20:08:34.3967790Z [36;1m          'scope': 'Official distribution bootstrap; full npm identity is checked separately before native dependency installation'}[0m
+2026-12-06T20:08:34.3968440Z [36;1m(pathlib.Path(os.environ['CODEMODE_EVIDENCE']) / 'node-distribution.json').write_text(json.dumps(record, indent=2) + '\n')[0m
+2026-12-06T20:08:34.3968925Z [36;1mwith open(os.environ['GITHUB_PATH'], 'a') as target:[0m
+2026-12-06T20:08:34.3969254Z [36;1m    target.write(str(runtime / 'bin') + '\n')[0m
+2026-12-06T20:08:34.3969588Z [36;1mPY_NODE_DIST[0m
+2026-12-06T20:08:35.0052490Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T20:08:35.0052880Z env:
+2026-12-06T20:08:35.0053217Z   CODEMODE_RUNTIME: /tmp/codemode-runtime-47695735797
+2026-12-06T20:08:35.0053580Z   CODEMODE_EVIDENCE: /tmp/codemode-followup-evidence-47695735797
+2026-12-06T20:08:35.0053920Z   CODEMODE_NATIVE: /tmp/codemode-native-47695735797
+2026-12-06T20:08:35.0054301Z   CODEMODE_NODEDIST: /tmp/codemode-node-distribution-47695735797
+2026-12-06T20:08:35.0054710Z   L99_NATIVE_DEPENDENCIES_ROOT: /tmp/codemode-native-dependencies-47695735797
+2026-12-06T20:08:35.0055177Z   PLAYWRIGHT_BROWSERS_PATH: /tmp/codemode-browsers-47695735797
+2026-12-06T20:08:35.0055493Z ##[endgroup]
+2026-12-06T20:08:37.5908375Z ##[group]Run node --input-type=module <<'NODE'
+2026-12-06T20:08:37.5908768Z [36;1mnode --input-type=module <<'NODE'[0m
+2026-12-06T20:08:37.5909064Z [36;1mimport assert from 'node:assert/strict';[0m
+2026-12-06T20:08:37.5909643Z [36;1mimport { createHash } from 'node:crypto';[0m
+2026-12-06T20:08:37.5909996Z [36;1mimport { execFileSync } from 'node:child_process';[0m
+2026-12-06T20:08:37.5910389Z [36;1mimport { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';[0m
+2026-12-06T20:08:37.5910824Z [36;1mconst git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();[0m
+2026-12-06T20:08:37.5911267Z [36;1mconst head = git('rev-parse', 'HEAD'), sourceTree = git('rev-parse', 'HEAD:src');[0m
+2026-12-06T20:08:37.5911759Z [36;1mconst nodeExecutableSHA256 = createHash('sha256').update(readFileSync(process.execPath)).digest('hex');[0m
+2026-12-06T20:08:37.5912435Z [36;1massert.equal(head, process.env.GITHUB_SHA); assert.equal(head, process.env.WORKFLOW_SHA);[0m
+2026-12-06T20:08:37.5912881Z [36;1massert.equal(sourceTree, '78ee9ba04ac329c27ca20937eb1373f949d84be1');[0m
+2026-12-06T20:08:37.5913345Z [36;1mmkdirSync(process.env.CODEMODE_EVIDENCE, { recursive: true });[0m
+2026-12-06T20:08:37.5913768Z [36;1mwriteFileSync(`${process.env.CODEMODE_EVIDENCE}/identity.json`, JSON.stringify({[0m
+2026-12-06T20:08:37.5914316Z [36;1m  head, workflowSHA: process.env.WORKFLOW_SHA, sourceTree, platform: process.platform,[0m
+2026-12-06T20:08:37.5914868Z [36;1m  node: process.version, nodeExecutableSHA256, runId: process.env.GITHUB_RUN_ID, runAttempt: process.env.GITHUB_RUN_ATTEMPT,[0m
+2026-12-06T20:08:37.5915465Z [36;1m  qualificationDriverPresent: existsSync('scripts/observed-output/codemode-followup-qualification.mjs'),[0m
+2026-12-06T20:08:37.5916274Z [36;1m  scope: 'Research runtime setup; qualification requires the separate complete replay report; no provider requests',[0m
+2026-12-06T20:08:37.5916776Z [36;1m}, null, 2) + '\n');[0m
+2026-12-06T20:08:37.5917059Z [36;1massert.equal(process.version, 'v24.22.3');[0m
+2026-12-06T20:08:37.5917506Z [36;1massert.equal(nodeExecutableSHA256, 'a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01');[0m
+2026-12-06T20:08:37.5917905Z [36;1mNODE[0m
+2026-12-06T20:08:37.5950468Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T20:08:37.5950866Z env:
+2026-12-06T20:08:37.5951134Z   CODEMODE_RUNTIME: /tmp/codemode-runtime-47695735797
+2026-12-06T20:08:37.5951544Z   CODEMODE_EVIDENCE: /tmp/codemode-followup-evidence-47695735797
+2026-12-06T20:08:37.5951896Z   CODEMODE_NATIVE: /tmp/codemode-native-47695735797
+2026-12-06T20:08:37.5952237Z   CODEMODE_NODEDIST: /tmp/codemode-node-distribution-47695735797
+2026-12-06T20:08:37.5952634Z   L99_NATIVE_DEPENDENCIES_ROOT: /tmp/codemode-native-dependencies-47695735797
+2026-12-06T20:08:37.5953038Z   PLAYWRIGHT_BROWSERS_PATH: /tmp/codemode-browsers-47695735797
+2026-12-06T20:08:37.5953371Z   WORKFLOW_SHA: 56206214777f3d8717a2cee124390b0710a74901
+2026-12-06T20:08:37.5953691Z ##[endgroup]
+2026-12-06T20:08:37.7645831Z ##[group]Run set -o pipefail
+2026-12-06T20:08:37.7646388Z [36;1mset -o pipefail[0m
+2026-12-06T20:08:37.7646638Z [36;1mmkdir "$CODEMODE_RUNTIME"[0m
+2026-12-06T20:08:37.7647156Z [36;1mcp fixtures/observed-output/codemode/runtime/package.json fixtures/observed-output/codemode/runtime/package-lock.json "$CODEMODE_RUNTIME/"[0m
+2026-12-06T20:08:37.7647894Z [36;1mnpm ci --prefix "$CODEMODE_RUNTIME" --ignore-scripts --no-audit --no-fund 2>&1 | tee "$CODEMODE_EVIDENCE/npm-install.log"[0m
+2026-12-06T20:08:37.7648601Z [36;1mnode "$CODEMODE_RUNTIME/node_modules/playwright/cli.js" install --with-deps chromium --only-shell 2>&1 | tee "$CODEMODE_EVIDENCE/browser-install.log"[0m
+2026-12-06T20:08:37.7678087Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T20:08:37.7678475Z env:
+2026-12-06T20:08:37.7678753Z   CODEMODE_RUNTIME: /tmp/codemode-runtime-47695735797
+2026-12-06T20:08:37.7679124Z   CODEMODE_EVIDENCE: /tmp/codemode-followup-evidence-47695735797
+2026-12-06T20:08:37.7679621Z   CODEMODE_NATIVE: /tmp/codemode-native-47695735797
+2026-12-06T20:08:37.7679993Z   CODEMODE_NODEDIST: /tmp/codemode-node-distribution-47695735797
+2026-12-06T20:08:37.7680407Z   L99_NATIVE_DEPENDENCIES_ROOT: /tmp/codemode-native-dependencies-47695735797
+2026-12-06T20:08:37.7680817Z   PLAYWRIGHT_BROWSERS_PATH: /tmp/codemode-browsers-47695735797
+2026-12-06T20:08:37.7681165Z ##[endgroup]
+2026-12-06T20:08:38.3260916Z 
+2026-12-06T20:08:38.3261905Z added 7 packages in 496ms
+2026-12-06T20:08:38.6858804Z Installing dependencies...
+2026-12-06T20:08:38.6924564Z Switching to root user to install dependencies...
+2026-12-06T20:08:38.8032801Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-06T20:08:38.8228492Z Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-06T20:08:38.8256576Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-06T20:08:38.8303179Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-06T20:08:38.8701187Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-06T20:08:38.8713890Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-06T20:08:38.9727556Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1540 kB]
+2026-12-06T20:08:39.0012197Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [326 kB]
+2026-12-06T20:08:39.0053103Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1730 kB]
+2026-12-06T20:08:39.0061895Z Get:15 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [825 kB]
+2026-12-06T20:08:39.0207320Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [348 kB]
+2026-12-06T20:08:39.0267031Z Get:16 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [903 kB]
+2026-12-06T20:08:39.0267756Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2069 kB]
+2026-12-06T20:08:39.0392178Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [470 kB]
+2026-12-06T20:08:39.0459345Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [59.6 kB]
+2026-12-06T20:08:39.0484021Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.1 kB]
+2026-12-06T20:08:39.0515428Z Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-06T20:08:39.0782907Z Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1264 kB]
+2026-12-06T20:08:39.0867805Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main Translation-en [250 kB]
+2026-12-06T20:08:39.0899073Z Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1258 kB]
+2026-12-06T20:08:39.0977137Z Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [257 kB]
+2026-12-06T20:08:39.1023279Z Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1916 kB]
+2026-12-06T20:08:39.1176433Z Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [435 kB]
+2026-12-06T20:08:39.1211578Z Get:24 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-06T20:08:39.1234660Z Get:25 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.2 kB]
+2026-12-06T20:08:50.5064384Z Fetched 14.1 MB in 1s (11.5 MB/s)
+2026-12-06T20:08:51.6402987Z Reading package lists...
+2026-12-06T20:08:51.6649747Z Reading package lists...
+2026-12-06T20:08:51.9096720Z Building dependency tree...
+2026-12-06T20:08:51.9102629Z Reading state information...
+2026-12-06T20:08:52.0595483Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-06T20:08:52.0596712Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-06T20:08:52.0597232Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-06T20:08:52.0597680Z libatk1.0-0t64 set to manually installed.
+2026-12-06T20:08:52.0598242Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-06T20:08:52.0598724Z libatspi2.0-0t64 set to manually installed.
+2026-12-06T20:08:52.0599132Z libcairo2 is already the newest version (1.18.0-3build1).
+2026-12-06T20:08:52.0599688Z libcairo2 set to manually installed.
+2026-12-06T20:08:52.0600113Z libcups2t64 is already the newest version (2.4.7-1.2ubuntu7.14).
+2026-12-06T20:08:52.0600679Z libcups2t64 set to manually installed.
+2026-12-06T20:08:52.0601121Z libdbus-1-3 is already the newest version (1.14.10-4ubuntu4.1).
+2026-12-06T20:08:52.0601594Z libdbus-1-3 set to manually installed.
+2026-12-06T20:08:52.0602093Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+2026-12-06T20:08:52.0602595Z libdrm2 set to manually installed.
+2026-12-06T20:08:52.0603145Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+2026-12-06T20:08:52.0603700Z libgbm1 set to manually installed.
+2026-12-06T20:08:52.0604134Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+2026-12-06T20:08:52.0604718Z libglib2.0-0t64 set to manually installed.
+2026-12-06T20:08:52.0605672Z libnspr4 is already the newest version (2:4.35-1.1build1).
+2026-12-06T20:08:52.0606494Z libnspr4 set to manually installed.
+2026-12-06T20:08:52.0606962Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+2026-12-06T20:08:52.0607416Z libnss3 set to manually installed.
+2026-12-06T20:08:52.0607939Z libpango-1.0-0 is already the newest version (1.52.1+ds-1build1).
+2026-12-06T20:08:52.0608458Z libpango-1.0-0 set to manually installed.
+2026-12-06T20:08:52.0608979Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+2026-12-06T20:08:52.0609442Z libx11-6 set to manually installed.
+2026-12-06T20:08:52.0609804Z libxcb1 is already the newest version (1.15-1ubuntu2).
+2026-12-06T20:08:52.0610217Z libxcb1 set to manually installed.
+2026-12-06T20:08:52.0610610Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+2026-12-06T20:08:52.0611002Z libxcomposite1 set to manually installed.
+2026-12-06T20:08:52.0611325Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+2026-12-06T20:08:52.0611644Z libxdamage1 set to manually installed.
+2026-12-06T20:08:52.0611985Z libxext6 is already the newest version (2:1.3.4-1build2).
+2026-12-06T20:08:52.0612301Z libxext6 set to manually installed.
+2026-12-06T20:08:52.0612605Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+2026-12-06T20:08:52.0612910Z libxfixes3 set to manually installed.
+2026-12-06T20:08:52.0613205Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+2026-12-06T20:08:52.0613532Z libxkbcommon0 set to manually installed.
+2026-12-06T20:08:52.0613852Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+2026-12-06T20:08:52.0614303Z libxrandr2 set to manually installed.
+2026-12-06T20:08:52.0614931Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+2026-12-06T20:08:52.0615332Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+2026-12-06T20:08:52.0615760Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+2026-12-06T20:08:52.0616324Z libfontconfig1 set to manually installed.
+2026-12-06T20:08:52.0616676Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+2026-12-06T20:08:52.0617016Z libfreetype6 set to manually installed.
+2026-12-06T20:08:52.0617321Z fonts-liberation is already the newest version (1:2.1.5-3).
+2026-12-06T20:08:52.0617644Z fonts-liberation set to manually installed.
+2026-12-06T20:08:52.0617971Z The following additional packages will be installed:
+2026-12-06T20:08:52.0618354Z   libasound2-data xfonts-encodings xfonts-utils
+2026-12-06T20:08:52.0618646Z Suggested packages:
+2026-12-06T20:08:52.0619000Z   alsa-utils libasound2-plugins
+2026-12-06T20:08:52.0619395Z Recommended packages:
+2026-12-06T20:08:52.0619728Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+2026-12-06T20:08:52.1471000Z The following NEW packages will be installed:
+2026-12-06T20:08:52.1471917Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-06T20:08:52.1481948Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-06T20:08:52.1482811Z   xfonts-utils
+2026-12-06T20:08:52.1486895Z The following packages will be upgraded:
+2026-12-06T20:08:52.1492999Z   libasound2-data libasound2t64
+2026-12-06T20:08:52.1651440Z 2 upgraded, 9 newly installed, 0 to remove and 58 not upgraded.
+2026-12-06T20:08:52.1651853Z Need to get 21.5 MB of archives.
+2026-12-06T20:08:52.1652246Z After this operation, 79.5 MB of additional disk space will be used.
+2026-12-06T20:08:52.1652681Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-06T20:08:52.1948962Z Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+2026-12-06T20:08:52.3396473Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+2026-12-06T20:08:52.5690490Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+2026-12-06T20:08:52.5905176Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+2026-12-06T20:08:52.6931649Z Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+2026-12-06T20:08:52.9198264Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+2026-12-06T20:08:52.9699027Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+2026-12-06T20:08:53.0052442Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+2026-12-06T20:08:53.0526847Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+2026-12-06T20:08:53.0891678Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+2026-12-06T20:08:53.1390140Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+2026-12-06T20:08:53.9391152Z Fetched 21.5 MB in 1s (21.8 MB/s)
+2026-12-06T20:08:53.9955242Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-06T20:08:54.3383471Z (Reading database ... 
+2026-12-06T20:08:54.3384011Z (Reading database ... 5%
+2026-12-06T20:08:54.3384561Z (Reading database ... 10%
+2026-12-06T20:08:54.3384811Z (Reading database ... 15%
+2026-12-06T20:08:54.3385048Z (Reading database ... 20%
+2026-12-06T20:08:54.3385316Z (Reading database ... 25%
+2026-12-06T20:08:54.3385829Z (Reading database ... 30%
+2026-12-06T20:08:54.3386336Z (Reading database ... 35%
+2026-12-06T20:08:54.3386578Z (Reading database ... 40%
+2026-12-06T20:08:54.3386824Z (Reading database ... 45%
+2026-12-06T20:08:54.3387083Z (Reading database ... 50%
+2026-12-06T20:08:54.3472471Z (Reading database ... 55%
+2026-12-06T20:08:54.6310964Z (Reading database ... 60%
+2026-12-06T20:08:54.7366441Z (Reading database ... 65%
+2026-12-06T20:08:54.8424585Z (Reading database ... 70%
+2026-12-06T20:08:54.9097407Z (Reading database ... 75%
+2026-12-06T20:08:55.5136365Z (Reading database ... 80%
+2026-12-06T20:08:56.2507000Z (Reading database ... 85%
+2026-12-06T20:08:57.7414561Z (Reading database ... 90%
+2026-12-06T20:08:58.7317171Z (Reading database ... 95%
+2026-12-06T20:08:58.7318002Z (Reading database ... 100%
+2026-12-06T20:08:58.7318365Z (Reading database ... 216822 files and directories currently installed.)
+2026-12-06T20:08:58.7364584Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+2026-12-06T20:08:58.7438959Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-06T20:08:58.9427707Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-06T20:08:58.9532458Z Preparing to unpack .../01-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+2026-12-06T20:08:58.9536885Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-06T20:08:59.0662078Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-06T20:08:59.0764464Z Preparing to unpack .../02-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+2026-12-06T20:08:59.0769352Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-06T20:08:59.0916425Z Selecting previously unselected package fonts-unifont.
+2026-12-06T20:08:59.1019524Z Preparing to unpack .../03-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+2026-12-06T20:08:59.1024031Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+2026-12-06T20:08:59.2010908Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-06T20:08:59.2114878Z Preparing to unpack .../04-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+2026-12-06T20:08:59.2193376Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-06T20:08:59.6446649Z Preparing to unpack .../05-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+2026-12-06T20:08:59.6816905Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-06T20:08:59.7515424Z Preparing to unpack .../06-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+2026-12-06T20:08:59.7528908Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-06T20:08:59.8758191Z Selecting previously unselected package xfonts-encodings.
+2026-12-06T20:08:59.8861593Z Preparing to unpack .../07-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+2026-12-06T20:08:59.8866557Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-06T20:08:59.9050796Z Selecting previously unselected package xfonts-utils.
+2026-12-06T20:08:59.9153615Z Preparing to unpack .../08-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+2026-12-06T20:08:59.9159622Z Unpacking xfonts-utils (1:7.7+6build3) ...
+2026-12-06T20:09:00.0988412Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-06T20:09:00.1092558Z Preparing to unpack .../09-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+2026-12-06T20:09:00.1096543Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-06T20:09:00.1298895Z Selecting previously unselected package xfonts-scalable.
+2026-12-06T20:09:00.1401020Z Preparing to unpack .../10-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+2026-12-06T20:09:00.1405979Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-06T20:09:00.1689832Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-06T20:09:00.1783743Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-06T20:09:00.1794439Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+2026-12-06T20:09:00.1803389Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+2026-12-06T20:09:00.1815269Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-06T20:09:00.1827175Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-06T20:09:00.1838109Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-06T20:09:00.1877963Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-06T20:09:00.1887099Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+2026-12-06T20:09:00.1899514Z Setting up xfonts-utils (1:7.7+6build3) ...
+2026-12-06T20:09:00.1925178Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-06T20:09:00.2172347Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-06T20:09:00.2379946Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-06T20:09:04.6477571Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-06T20:09:04.6501612Z Not building database; man-db/auto-update is not 'true'.
+2026-12-06T20:09:04.6511253Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+2026-12-06T20:09:05.4450053Z 
+2026-12-06T20:09:05.4451231Z Running kernel seems to be up-to-date.
+2026-12-06T20:09:05.4451534Z 
+2026-12-06T20:09:05.4451923Z No services need to be restarted.
+2026-12-06T20:09:05.4452207Z 
+2026-12-06T20:09:05.4452338Z No containers need to be restarted.
+2026-12-06T20:09:05.4452487Z 
+2026-12-06T20:09:05.4452621Z No user sessions are running outdated binaries.
+2026-12-06T20:09:05.4452824Z 
+2026-12-06T20:09:05.4453020Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-06T20:09:06.4105126Z Downloading Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip
+2026-12-06T20:09:07.3130994Z |                                                                                |   0% of 114.7 MiB
+2026-12-06T20:09:07.4289471Z |■■■■■■■■                                                                        |  10% of 114.7 MiB
+2026-12-06T20:09:07.5024376Z |■■■■■■■■■■■■■■■■                                                                |  20% of 114.7 MiB
+2026-12-06T20:09:07.5532305Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 114.7 MiB
+2026-12-06T20:09:07.5995281Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 114.7 MiB
+2026-12-06T20:09:07.6404387Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 114.7 MiB
+2026-12-06T20:09:07.6807383Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 114.7 MiB
+2026-12-06T20:09:07.7393909Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 114.7 MiB
+2026-12-06T20:09:07.8146561Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 114.7 MiB
+2026-12-06T20:09:07.8428492Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 114.7 MiB
+2026-12-06T20:09:07.9067021Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 114.7 MiB
+2026-12-06T20:09:09.9068312Z Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) downloaded to /tmp/codemode-browsers-47695735797/chromium_headless_shell-1234
+2026-12-06T20:09:09.9070124Z Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+2026-12-06T20:09:10.7825619Z |                                                                                |   0% of 2.3 MiB
+2026-12-06T20:09:10.7860707Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+2026-12-06T20:09:10.7882186Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+2026-12-06T20:09:10.7894986Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+2026-12-06T20:09:10.7905639Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+2026-12-06T20:09:10.7913666Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+2026-12-06T20:09:10.7922170Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+2026-12-06T20:09:10.7932063Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+2026-12-06T20:09:10.7942077Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+2026-12-06T20:09:10.7948878Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+2026-12-06T20:09:10.7953074Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+2026-12-06T20:09:10.8376028Z FFmpeg (playwright ffmpeg v1011) downloaded to /tmp/codemode-browsers-47695735797/ffmpeg-1011
+2026-12-06T20:09:10.8519904Z ##[group]Run python3 - <<'PY_RUNTIME'
+2026-12-06T20:09:10.8520290Z [36;1mpython3 - <<'PY_RUNTIME'[0m
+2026-12-06T20:09:10.8520608Z [36;1mimport hashlib, json, os, pathlib, subprocess[0m
+2026-12-06T20:09:10.8520979Z [36;1mruntime = pathlib.Path(os.environ['CODEMODE_RUNTIME'])[0m
+2026-12-06T20:09:10.8521360Z [36;1mevidence = pathlib.Path(os.environ['CODEMODE_EVIDENCE'])[0m
+2026-12-06T20:09:10.8521733Z [36;1mbrowsers = pathlib.Path(os.environ['PLAYWRIGHT_BROWSERS_PATH'])[0m
+2026-12-06T20:09:10.8522216Z [36;1mdigest = lambda data: hashlib.sha256(data).hexdigest()[0m
+2026-12-06T20:09:10.8522590Z [36;1mlock = (runtime / 'package-lock.json').read_bytes()[0m
+2026-12-06T20:09:10.8523016Z [36;1massert digest(lock) == '0f398540b30f38f8532fe7774880e3aa9de3984475cd11aaa25af924abc2b15e'[0m
+2026-12-06T20:09:10.8523405Z [36;1mentries = [][0m
+2026-12-06T20:09:10.8523907Z [36;1mfor name in ['@cloudflare/codemode', 'acorn', '@types/json-schema', 'esbuild', 'playwright', 'playwright-core']:[0m
+2026-12-06T20:09:10.8524437Z [36;1m    package = runtime / 'node_modules' / name / 'package.json'[0m
+2026-12-06T20:09:10.8524804Z [36;1m    data = package.read_bytes(); metadata = json.loads(data)[0m
+2026-12-06T20:09:10.8525233Z [36;1m    entries.append({'name': name, 'version': metadata['version'], 'packageSHA256': digest(data)})[0m
+2026-12-06T20:09:10.8525724Z [36;1mexecutable = browsers / 'chromium_headless_shell-1234/chrome-linux/headless_shell'[0m
+2026-12-06T20:09:10.8526274Z [36;1mif not executable.is_file():[0m
+2026-12-06T20:09:10.8526757Z [36;1m    candidates = [p for p in browsers.rglob('*') if p.is_file() and p.name in ['headless_shell', 'chrome-headless-shell']][0m
+2026-12-06T20:09:10.8527229Z [36;1m    assert len(candidates) == 1, candidates[0m
+2026-12-06T20:09:10.8527517Z [36;1m    executable = candidates[0][0m
+2026-12-06T20:09:10.8527900Z [36;1mversion = subprocess.check_output([str(executable), '--version'], text=True).strip()[0m
+2026-12-06T20:09:10.8528289Z [36;1massert '151.0.7922.34' in version, version[0m
+2026-12-06T20:09:10.8528689Z [36;1mreport = {'scope': 'Runtime preparation only; not model utility', 'packages': entries,[0m
+2026-12-06T20:09:10.8529126Z [36;1m          'packageLockSHA256': digest(lock), 'browserVersion': version,[0m
+2026-12-06T20:09:10.8529545Z [36;1m          'browserExecutableRelative': executable.relative_to(browsers).as_posix(),[0m
+2026-12-06T20:09:10.8530027Z [36;1m          'browserExecutableSHA256': digest(executable.read_bytes())}[0m
+2026-12-06T20:09:10.8530432Z [36;1m(evidence / 'runtime.json').write_text(json.dumps(report, indent=2) + '\n')[0m
+2026-12-06T20:09:10.8530816Z [36;1mprint(json.dumps(report, indent=2))[0m
+2026-12-06T20:09:10.8531088Z [36;1mPY_RUNTIME[0m
+2026-12-06T20:09:10.8561495Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T20:09:10.8561841Z env:
+2026-12-06T20:09:10.8562152Z   CODEMODE_RUNTIME: /tmp/codemode-runtime-47695735797
+2026-12-06T20:09:10.8562559Z   CODEMODE_EVIDENCE: /tmp/codemode-followup-evidence-47695735797
+2026-12-06T20:09:10.8562916Z   CODEMODE_NATIVE: /tmp/codemode-native-47695735797
+2026-12-06T20:09:10.8563288Z   CODEMODE_NODEDIST: /tmp/codemode-node-distribution-47695735797
+2026-12-06T20:09:10.8563697Z   L99_NATIVE_DEPENDENCIES_ROOT: /tmp/codemode-native-dependencies-47695735797
+2026-12-06T20:09:10.8564116Z   PLAYWRIGHT_BROWSERS_PATH: /tmp/codemode-browsers-47695735797
+2026-12-06T20:09:10.8564432Z ##[endgroup]
+2026-12-06T20:09:11.0933942Z {
+2026-12-06T20:09:11.0934382Z   "scope": "Runtime preparation only; not model utility",
+2026-12-06T20:09:11.0934720Z   "packages": [
+2026-12-06T20:09:11.0934944Z     {
+2026-12-06T20:09:11.0935164Z       "name": "@cloudflare/codemode",
+2026-12-06T20:09:11.0935461Z       "version": "0.5.7",
+2026-12-06T20:09:11.0935842Z       "packageSHA256": "bd555a868f55975f192431621789560ca92c943beabf63e39fe69ed0253b3da1"
+2026-12-06T20:09:11.0936419Z     },
+2026-12-06T20:09:11.0936629Z     {
+2026-12-06T20:09:11.0937173Z       "name": "acorn",
+2026-12-06T20:09:11.0937781Z       "version": "8.17.0",
+2026-12-06T20:09:11.0938223Z       "packageSHA256": "fa3612cc9493702b7520947eec276d7b4a73001dafd68c4a9dcb58791a4145c6"
+2026-12-06T20:09:11.0938659Z     },
+2026-12-06T20:09:11.0938922Z     {
+2026-12-06T20:09:11.0939195Z       "name": "@types/json-schema",
+2026-12-06T20:09:11.0939498Z       "version": "7.0.15",
+2026-12-06T20:09:11.0939826Z       "packageSHA256": "6bf0cb0808cafc14023ae10d55d6a88228397dc54c16106d121f42ac88d64fc8"
+2026-12-06T20:09:11.0940165Z     },
+2026-12-06T20:09:11.0940467Z     {
+2026-12-06T20:09:11.0940735Z       "name": "esbuild",
+2026-12-06T20:09:11.0941033Z       "version": "0.28.2",
+2026-12-06T20:09:11.0941436Z       "packageSHA256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490"
+2026-12-06T20:09:11.0941799Z     },
+2026-12-06T20:09:11.0941993Z     {
+2026-12-06T20:09:11.0942216Z       "name": "playwright",
+2026-12-06T20:09:11.0942500Z       "version": "1.62.1",
+2026-12-06T20:09:11.0942880Z       "packageSHA256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af"
+2026-12-06T20:09:11.0943301Z     },
+2026-12-06T20:09:11.0943513Z     {
+2026-12-06T20:09:11.0943892Z       "name": "playwright-core",
+2026-12-06T20:09:11.0944198Z       "version": "1.62.1",
+2026-12-06T20:09:11.0944596Z       "packageSHA256": "07c47543631fef9508760365dee9fbe958c562093ec8d122543949ed231f233f"
+2026-12-06T20:09:11.0945045Z     }
+2026-12-06T20:09:11.0945281Z   ],
+2026-12-06T20:09:11.0945712Z   "packageLockSHA256": "0f398540b30f38f8532fe7774880e3aa9de3984475cd11aaa25af924abc2b15e",
+2026-12-06T20:09:11.0946419Z   "browserVersion": "Google Chrome for Testing 151.0.7922.34",
+2026-12-06T20:09:11.0947037Z   "browserExecutableRelative": "chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell",
+2026-12-06T20:09:11.0947880Z   "browserExecutableSHA256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f"
+2026-12-06T20:09:11.0948417Z }
+2026-12-06T20:09:11.1010548Z ##[group]Run set -o pipefail
+2026-12-06T20:09:11.1010858Z [36;1mset -o pipefail[0m
+2026-12-06T20:09:11.1011445Z [36;1mnpm install --prefix "$CODEMODE_NATIVE" --save-exact --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.18.17 2>&1 | tee "$CODEMODE_EVIDENCE/native-install.log"[0m
+2026-12-06T20:09:11.1012177Z [36;1msha256sum "$CODEMODE_NATIVE/node_modules/opencode-linux-x64/bin/opencode" > "$CODEMODE_EVIDENCE/native-binary.sha256"[0m
+2026-12-06T20:09:11.1041576Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T20:09:11.1041922Z env:
+2026-12-06T20:09:11.1042175Z   CODEMODE_RUNTIME: /tmp/codemode-runtime-47695735797
+2026-12-06T20:09:11.1042550Z   CODEMODE_EVIDENCE: /tmp/codemode-followup-evidence-47695735797
+2026-12-06T20:09:11.1042917Z   CODEMODE_NATIVE: /tmp/codemode-native-47695735797
+2026-12-06T20:09:11.1043295Z   CODEMODE_NODEDIST: /tmp/codemode-node-distribution-47695735797
+2026-12-06T20:09:11.1043753Z   L99_NATIVE_DEPENDENCIES_ROOT: /tmp/codemode-native-dependencies-47695735797
+2026-12-06T20:09:11.1044196Z   PLAYWRIGHT_BROWSERS_PATH: /tmp/codemode-browsers-47695735797
+2026-12-06T20:09:11.1044512Z ##[endgroup]
+2026-12-06T20:09:12.8444229Z 
+2026-12-06T20:09:12.8445088Z added 1 package in 2s
+2026-12-06T20:09:12.9839819Z ##[group]Run set -o pipefail
+2026-12-06T20:09:12.9840152Z [36;1mset -o pipefail[0m
+2026-12-06T20:09:12.9840424Z [36;1mcodemode_node_executable="$(command -v node)"[0m
+2026-12-06T20:09:12.9840890Z [36;1mcodemode_npm_cli="$(dirname "$codemode_node_executable")/../lib/node_modules/npm/bin/npm-cli.js"[0m
+2026-12-06T20:09:12.9841335Z [36;1mpython3 - "$codemode_npm_cli" <<'PY_NPM_ENV'[0m
+2026-12-06T20:09:12.9841635Z [36;1mimport os, pathlib, sys[0m
+2026-12-06T20:09:12.9841941Z [36;1mwith open(os.environ['GITHUB_ENV'], 'a') as target:[0m
+2026-12-06T20:09:12.9842346Z [36;1m    target.write('L99_NATIVE_NPM_CLI=' + str(pathlib.Path(sys.argv[1]).resolve()) + '\n')[0m
+2026-12-06T20:09:12.9842723Z [36;1mPY_NPM_ENV[0m
+2026-12-06T20:09:12.9843586Z [36;1mnode scripts/observed-output/codemode-native-dependencies-install.mjs --npm-cli "$codemode_npm_cli" --out "$L99_NATIVE_DEPENDENCIES_ROOT" --evidence "$CODEMODE_EVIDENCE/native-dependency-installation" 2>&1 | tee "$CODEMODE_EVIDENCE/native-dependency-installation.log"[0m
+2026-12-06T20:09:12.9874933Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T20:09:12.9875268Z env:
+2026-12-06T20:09:12.9875632Z   CODEMODE_RUNTIME: /tmp/codemode-runtime-47695735797
+2026-12-06T20:09:12.9876190Z   CODEMODE_EVIDENCE: /tmp/codemode-followup-evidence-47695735797
+2026-12-06T20:09:12.9876715Z   CODEMODE_NATIVE: /tmp/codemode-native-47695735797
+2026-12-06T20:09:12.9877066Z   CODEMODE_NODEDIST: /tmp/codemode-node-distribution-47695735797
+2026-12-06T20:09:12.9877456Z   L99_NATIVE_DEPENDENCIES_ROOT: /tmp/codemode-native-dependencies-47695735797
+2026-12-06T20:09:12.9877892Z   PLAYWRIGHT_BROWSERS_PATH: /tmp/codemode-browsers-47695735797
+2026-12-06T20:09:12.9878214Z ##[endgroup]
+2026-12-06T20:09:15.1228478Z {
+2026-12-06T20:09:15.1228833Z   "status": "qualified",
+2026-12-06T20:09:15.1229355Z   "directory": "/tmp/codemode-native-dependencies-47695735797",
+2026-12-06T20:09:15.1229857Z   "evidence": "/tmp/codemode-followup-evidence-47695735797/native-dependency-installation",
+2026-12-06T20:09:15.1230268Z   "modelRequests": 0
+2026-12-06T20:09:15.1230523Z }
+2026-12-06T20:09:15.1230653Z 
+2026-12-06T20:09:15.1308999Z ##[group]Run set -o pipefail
+2026-12-06T20:09:15.1309324Z [36;1mset -o pipefail[0m
+2026-12-06T20:09:15.1309614Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-06T20:09:15.1310000Z [36;1mnpm run typecheck 2>&1 | tee "$CODEMODE_EVIDENCE/typecheck.log"[0m
+2026-12-06T20:09:15.1310371Z [36;1mnpm run structure 2>&1 | tee "$CODEMODE_EVIDENCE/structure.log"[0m
+2026-12-06T20:09:15.1310785Z [36;1mnpm run build 2>&1 | tee "$CODEMODE_EVIDENCE/build.log"[0m
+2026-12-06T20:09:15.1312345Z [36;1mnode --import tsx --test tests/observed-output-codemode-replay.test.ts tests/observed-output-codemode-supervisor.test.ts tests/observed-output-codemode-study.test.ts tests/observed-output-codemode-v10-study.test.ts tests/observed-output-utility-client-lifecycle.test.ts tests/observed-output-codemode-followup-qualification.test.ts tests/observed-output-utility-client-dependencies.test.ts tests/observed-output-native-dependencies-install.test.ts 2>&1 | tee "$CODEMODE_EVIDENCE/tests.log"[0m
+2026-12-06T20:09:15.1313985Z [36;1mpython3 -B tests/observed-output-codemode-v10-grading.test.py 2>&1 | tee "$CODEMODE_EVIDENCE/grading-tests.log"[0m
+2026-12-06T20:09:15.1343418Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T20:09:15.1343744Z env:
+2026-12-06T20:09:15.1344122Z   CODEMODE_RUNTIME: /tmp/codemode-runtime-47695735797
+2026-12-06T20:09:15.1344529Z   CODEMODE_EVIDENCE: /tmp/codemode-followup-evidence-47695735797
+2026-12-06T20:09:15.1344882Z   CODEMODE_NATIVE: /tmp/codemode-native-47695735797
+2026-12-06T20:09:15.1345267Z   CODEMODE_NODEDIST: /tmp/codemode-node-distribution-47695735797
+2026-12-06T20:09:15.1345680Z   L99_NATIVE_DEPENDENCIES_ROOT: /tmp/codemode-native-dependencies-47695735797
+2026-12-06T20:09:15.1346298Z   PLAYWRIGHT_BROWSERS_PATH: /tmp/codemode-browsers-47695735797
+2026-12-06T20:09:15.1346911Z   L99_NATIVE_NPM_CLI: /tmp/codemode-node-distribution-47695735797/node-v24.22.3-linux-x64/lib/node_modules/npm/bin/npm-cli.js
+2026-12-06T20:09:15.1347368Z ##[endgroup]
+2026-12-06T20:09:15.6097697Z 
+2026-12-06T20:09:15.6098328Z added 6 packages in 434ms
+2026-12-06T20:09:15.6867217Z 
+2026-12-06T20:09:15.6868042Z > hugr-lean@0.7.0 typecheck
+2026-12-06T20:09:15.6868706Z > tsc --noEmit
+2026-12-06T20:09:15.6868922Z 
+2026-12-06T20:09:19.7595383Z 
+2026-12-06T20:09:19.7596473Z > hugr-lean@0.7.0 structure
+2026-12-06T20:09:19.7597120Z > node scripts/check-structure.mjs
+2026-12-06T20:09:19.7597441Z 
+2026-12-06T20:09:21.0780137Z Warning: src/core/structured-json.ts: 478 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0781361Z Warning: tests/combined.test.ts: 440 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0782576Z Warning: tests/package-smoke.test.ts: 444 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0783957Z Warning: tests/perf-core-equivalence.test.ts: 522 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0785156Z Warning: tests/perf-reducers-equivalence.test.ts: 623 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0786798Z Warning: tests/perf-snapshot-equivalence.test.ts: 429 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0788023Z Warning: tests/perf-stream-equivalence.test.ts: 459 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0789107Z Warning: tests/perf-stream-reference.ts: 472 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0790156Z Warning: tests/raw.test.ts: 695 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0791134Z Warning: tests/real-evidence.test.ts: 456 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0792302Z Warning: tests/real-workloads.test.ts: 572 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0793381Z Warning: tests/utility-cargo.test.ts: 589 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0794416Z Warning: tests/utility-go.test.ts: 446 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0795437Z Warning: scripts/real-world/host.mjs: 422 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0796555Z Warning: scripts/utility-corpus.mjs: 578 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-06T20:09:21.0797623Z Structure OK: 334 code files, 5 modules. Documentation presence/nonempty checked; quality needs review.
+2026-12-06T20:09:21.1710765Z 
+2026-12-06T20:09:21.1711529Z > hugr-lean@0.7.0 build
+2026-12-06T20:09:21.1711955Z > node scripts/build.mjs
+2026-12-06T20:09:21.1712167Z 
+2026-12-06T20:09:23.7058319Z ✔ the failed canonical CI worker retains its actual saved request, usage and ownership without passing (51.179597ms)
+2026-12-06T20:09:23.7079332Z ✔ a missing report never erases a surviving cleanup receipt or becomes zero-cost success (6.794008ms)
+2026-12-06T20:09:23.7267885Z ✔ historical Code Mode reader returns every original complete batch exactly once (8.409129ms)
+2026-12-06T20:09:23.7289330Z ✔ historical Code Mode reader validates the entire original call, arity, types and occurrence order (26.304275ms)
+2026-12-06T20:09:23.7297605Z ✔ historical Code Mode reader keeps sticky violations after caught repeated reads (0.882838ms)
+2026-12-06T20:09:23.7298618Z ✔ historical Code Mode reader has immutable binding and rejects late or foreign-frame reads (1.08642ms)
+2026-12-06T20:09:23.7310210Z ✔ historical reader admits only plain captured JSON and advertises retrieval without answers (1.043173ms)
+2026-12-06T20:09:23.7311287Z ✔ Code Mode rejects invalid execution requests before touching the runtime installation (10.272684ms)
+2026-12-06T20:09:23.7312216Z ✔ Code Mode pin guards reject mismatches before vendor entry evaluation (36.50512ms)
+2026-12-06T20:09:23.7313155Z ✔ Code Mode receipt arguments cross the wire losslessly before the exact-match gate (3.023174ms)
+2026-12-06T20:09:23.7314155Z ✔ Code Mode delivery round-trips explicit exceptional primitives and literal __proto__ through JSON text (1.904987ms)
+2026-12-06T20:09:23.7315271Z ✔ Code Mode delivery decoder rejects forged pointer types, overlap, placeholders and array bounds (0.977517ms)
+2026-12-06T20:09:23.7316523Z ✔ Code Mode delivery explicitly rejects unsupported objects, cycles, sparse arrays and executable members (1.591079ms)
+2026-12-06T20:09:23.7317639Z ✔ Code Mode caps the entire encoded outcome at the exact UTF-8 byte boundary without partial delivery (5.129061ms)
+2026-12-06T20:09:23.7318711Z ✔ unsupported output retains no logs when the complete fallback would exceed the delivery cap (1.870842ms)
+2026-12-06T20:09:23.7331197Z ✔ Code Mode study fixes four original cases, 24 workflows and 32 fresh requests with reversed second-trial order (65.273192ms)
+2026-12-06T20:09:23.7332438Z ✔ generation parsing preserves code exactly, rejects repaired JSON, and never executes length-capped output (14.832476ms)
+2026-12-06T20:09:23.7333878Z ✔ malformed model JSON is distinct from accounting, prompt, identity and cleanup failures (1.336846ms)
+2026-12-06T20:09:23.7334919Z ✔ official program boundary rejections remain costed failures, while missing runtime identity or cleanup stops (1.411612ms)
+2026-12-06T20:09:23.7336278Z ✔ fake full study includes both Code Mode request costs, exact final evidence and ten-second start spacing (13.253234ms)
+2026-12-06T20:09:23.7337355Z ✔ invalid generation and ordinary runtime errors still reach final answers, retain costs and never trigger repairs (15.065185ms)
+2026-12-06T20:09:23.7499960Z ✔ unknown cost or forced cleanup halts the matrix, keeps later phases unattempted and totals unknown (17.063167ms)
+2026-12-06T20:09:23.7541095Z ✔ a failed native SDK attempt never becomes valid code or a successful final answer despite valid stop JSON (7.041463ms)
+2026-12-06T20:09:23.7636651Z ✔ known SDK attempts remain in diagnostic subtotal when a later native retry has unknown usage (6.407762ms)
+2026-12-06T20:09:23.7700364Z ✔ native generation and whole-workflow caps include cleanup, with no qualification after an overrun (9.422797ms)
+2026-12-06T20:09:23.7919561Z ✔ summary counts all known native attempts and rejects duplicate or unplanned workflow rows (9.38574ms)
+2026-12-06T20:09:23.7947657Z ✔ qualification binds exact head/source tree, passed CI, complete build inventory and independently retained receipt (11.668426ms)
+2026-12-06T20:09:23.7963256Z ✔ protocol 9 requires explicit catalog and addendum pins and rejects old or changed metadata (4.260429ms)
+2026-12-06T20:09:23.8033450Z ✔ protocol 9 checks both archived metadata/addendum bytes and the current reviewed source files (5.336661ms)
+2026-12-06T20:09:23.8060104Z ✔ the unchanged native catalog validator still requires every field to match the newly frozen object (3.711936ms)
+2026-12-06T20:09:23.8558413Z ✔ Code Mode delivery preserves nested undefined, nonfinite numbers and bigint explicitly (6.026856ms)
+2026-12-06T20:09:23.8587590Z ✔ Code Mode delivery refuses lossy types and keeps ordinary JSON keys literal (0.621971ms)
+2026-12-06T20:09:24.1353328Z ✔ P10 actual generation prompt binds the explicit nested example to the unchanged parser (43.832221ms)
+2026-12-06T20:09:24.1388425Z ✔ string answers, extra or missing fields and malformed JSON remain costed strict generation failures (24.926625ms)
+2026-12-06T20:09:24.1593177Z ✔ every assembled Code Mode final carries the same neutral earlier-capture context (20.032317ms)
+2026-12-06T20:09:29.4985678Z ✔ P10 sends the frozen generation bytes and clarified finals through the actual orchestration loop (5343.620796ms)
+2026-12-06T20:09:34.2954821Z ✔ bad generation format reaches the clarified final once, executes no program and retains both costs (4796.316714ms)
+2026-12-06T20:09:34.7264877Z ✔ forced native cleanup stops the next submission and retains the known attempt with unknown phase and condition totals (431.045097ms)
+2026-12-06T20:09:34.7355935Z ✔ P10 pins require the new observer and exact generation and final context contracts (9.554004ms)
+2026-12-06T20:09:34.8832930Z ✔ Node admission binds the actual executable and rejects version or byte identity drift before submission (146.469135ms)
+2026-12-06T20:09:34.8833908Z ✔ native setup exit zero cannot hide forced descendants, inherited pipes or missing ownership (0.832909ms)
+2026-12-06T20:09:35.0277571Z ✔ a dependency preflight failure blocks before entering the native submission and preserves unattempted slots (143.890073ms)
+2026-12-06T20:09:35.1762360Z ✔ local dependency admission binds the actual source directory, completed installation, chronology and exact installer sources (148.574988ms)
+2026-12-06T20:09:35.3242048Z ✔ native admission reconciles four raw control receipts, owned cleanup and a real orchestration stop ledger (147.903301ms)
+2026-12-06T20:09:35.5177038Z ✔ native declared counters cannot substitute for missing, contradictory or failed control evidence (193.413413ms)
+2026-12-06T20:09:35.5313106Z ✔ P10 retains exact-head official replay qualification and all nineteen controls (13.749148ms)
+2026-12-06T20:09:35.5463756Z ✔ installation admission binds Node, npm, command, dependency tree and source receipt (21.749345ms)
+2026-12-06T20:09:35.5464856Z ✔ worker exit zero cannot admit forced, missing or contradictory installation ownership (10.911741ms)
+2026-12-06T20:09:35.5465831Z ✔ installation environment preserves original HOME and trust roots while dropping credentials and npm settings (1.780041ms)
+2026-12-06T20:09:35.5476483Z ✔ frozen package and lock specify the real exact native plugin and registry integrities (12.077282ms)
+2026-12-06T20:09:35.5477402Z ✔ pure receipt admission rejects incomplete trees and contradictory config search paths (12.843454ms)
+2026-12-06T20:09:35.5478111Z ✔ an empty node_modules marker with the correct root lock cannot qualify (13.744008ms)
+2026-12-06T20:09:35.5479244Z ✔ unexpected project, additional, or home config paths block preparation before copying (5.081103ms)
+2026-12-06T20:09:35.5480047Z ✔ the complete installed tree is copied and revalidated without invoking npm (3317.372004ms)
+2026-12-06T20:09:35.5480889Z ✔ a changed byte, missing dependency, changed lock, or escaping link blocks the prepared tree (2984.075469ms)
+2026-12-06T20:09:35.5481743Z ✔ a changed npm library byte is rejected even when its tiny CLI loader and version are unchanged (1109.931941ms)
+2026-12-06T20:09:35.5482574Z ✔ local SSE cancellation never substitutes for a normal owned backend receipt (2.714908ms)
+2026-12-06T20:09:35.5483420Z ✔ complete frames also require a completed expected event termination and ordered cleanup (0.608151ms)
+2026-12-06T20:09:35.5484214Z ✔ close awaits the owned SSE, keeps telemetry through backend exit, then drains the receiver (12.819853ms)
+2026-12-06T20:09:35.5485066Z ✔ a delayed cancelled SSE completion cannot prevent backend and receiver cleanup (1001.041005ms)
+2026-12-06T20:09:35.5485901Z ✔ an incomplete OTLP request is destroyed within the drain bound without erasing known usage (1036.348768ms)
+2026-12-06T20:09:35.5487133Z ✔ the admitted process owner reaps a detached child that inherits stdout after its leader exits (231.850222ms)
+2026-12-06T20:09:35.5488056Z ✔ the admitted process owner preserves literal output and records forced SIGTERM cleanup (1608.567587ms)
+2026-12-06T20:09:35.5488783Z ✔ the qualified Node 24 SSE cancellation remains effective after garbage collection (1077.742836ms)
+2026-12-06T20:09:35.5489367Z ℹ tests 64
+2026-12-06T20:09:35.5489657Z ℹ suites 0
+2026-12-06T20:09:35.5489953Z ℹ pass 64
+2026-12-06T20:09:35.5490246Z ℹ fail 0
+2026-12-06T20:09:35.5490526Z ℹ cancelled 0
+2026-12-06T20:09:35.5490783Z ℹ skipped 0
+2026-12-06T20:09:35.5491086Z ℹ todo 0
+2026-12-06T20:09:35.5491385Z ℹ duration_ms 12231.472714
+2026-12-06T20:09:35.7646877Z .......
+2026-12-06T20:09:35.7647407Z ----------------------------------------------------------------------
+2026-12-06T20:09:35.7647831Z Ran 7 tests in 0.123s
+2026-12-06T20:09:35.7648030Z 
+2026-12-06T20:09:35.7648111Z OK
+2026-12-06T20:09:35.7754536Z ##[group]Run set -o pipefail
+2026-12-06T20:09:35.7754858Z [36;1mset -o pipefail[0m
+2026-12-06T20:09:35.7755653Z [36;1mtimeout --signal=TERM --kill-after=5s 300s node scripts/observed-output/codemode-qualification.mjs --dependencies-root "$CODEMODE_RUNTIME" --runtime-identity "$CODEMODE_EVIDENCE/runtime.json" --out "$CODEMODE_EVIDENCE/replay" 2>&1 | tee "$CODEMODE_EVIDENCE/qualification.log"[0m
+2026-12-06T20:09:35.7783929Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T20:09:35.7784326Z env:
+2026-12-06T20:09:35.7784582Z   CODEMODE_RUNTIME: /tmp/codemode-runtime-47695735797
+2026-12-06T20:09:35.7784983Z   CODEMODE_EVIDENCE: /tmp/codemode-followup-evidence-47695735797
+2026-12-06T20:09:35.7785336Z   CODEMODE_NATIVE: /tmp/codemode-native-47695735797
+2026-12-06T20:09:35.7785669Z   CODEMODE_NODEDIST: /tmp/codemode-node-distribution-47695735797
+2026-12-06T20:09:35.7786254Z   L99_NATIVE_DEPENDENCIES_ROOT: /tmp/codemode-native-dependencies-47695735797
+2026-12-06T20:09:35.7786782Z   PLAYWRIGHT_BROWSERS_PATH: /tmp/codemode-browsers-47695735797
+2026-12-06T20:09:35.7787424Z   L99_NATIVE_NPM_CLI: /tmp/codemode-node-distribution-47695735797/node-v24.22.3-linux-x64/lib/node_modules/npm/bin/npm-cli.js
+2026-12-06T20:09:35.7787877Z ##[endgroup]
+2026-12-06T20:09:38.9907134Z {"id":"case-1-versions","passed":true,"failure":null}
+2026-12-06T20:09:39.8578164Z {"id":"case-2-partial-fanout","passed":true,"failure":null}
+2026-12-06T20:09:40.7006437Z {"id":"case-3-unrelated-equal","passed":true,"failure":null}
+2026-12-06T20:09:41.5422028Z {"id":"case-4-no-gain","passed":true,"failure":null}
+2026-12-06T20:09:42.3841926Z {"id":"changed-argument","passed":true,"failure":null}
+2026-12-06T20:09:43.2151637Z {"id":"extra-field","passed":true,"failure":null}
+2026-12-06T20:09:44.0970170Z {"id":"extra-proto-argument","passed":true,"failure":null}
+2026-12-06T20:09:44.9413622Z {"id":"changed-tool-name","passed":true,"failure":null}
+2026-12-06T20:09:45.7780048Z {"id":"no-read","passed":true,"failure":null}
+2026-12-06T20:09:46.6194135Z {"id":"caught-second-read","passed":true,"failure":null}
+2026-12-06T20:09:47.4558521Z {"id":"unknown-tool","passed":true,"failure":null}
+2026-12-06T20:09:48.3118143Z {"id":"runtime-error","passed":true,"failure":null}
+2026-12-06T20:09:49.2463264Z {"id":"async-timeout","passed":true,"failure":null}
+2026-12-06T20:09:50.1241284Z {"id":"delivery-roundtrip","passed":true,"failure":null}
+2026-12-06T20:09:50.9764721Z {"id":"delivery-undefined","passed":true,"failure":null}
+2026-12-06T20:09:51.8218418Z {"id":"delivery-map","passed":true,"failure":null}
+2026-12-06T20:09:52.6462940Z {"id":"delivery-sparse","passed":true,"failure":null}
+2026-12-06T20:09:53.4967718Z {"id":"delivery-limit","passed":true,"failure":null}
+2026-12-06T20:09:55.6330330Z {"id":"supervisor-preemption","passed":true,"failure":null}
+2026-12-06T20:09:55.6927053Z ##[group]Run set -o pipefail
+2026-12-06T20:09:55.6927371Z [36;1mset -o pipefail[0m
+2026-12-06T20:09:55.6928736Z [36;1mtimeout --signal=TERM --kill-after=5s 360s node scripts/observed-output/codemode-followup-qualification.mjs --binary "$CODEMODE_NATIVE/node_modules/opencode-linux-x64/bin/opencode" --descriptor "$CODEMODE_EVIDENCE/replay/descriptor.json" --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" --native-dependencies-install-report "$CODEMODE_EVIDENCE/native-dependency-installation/report.json" --out "$CODEMODE_EVIDENCE/native" 2>&1 | tee "$CODEMODE_EVIDENCE/native-qualification.log"[0m
+2026-12-06T20:09:55.6930084Z [36;1mgit diff --exit-code[0m
+2026-12-06T20:09:55.6959724Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T20:09:55.6960159Z env:
+2026-12-06T20:09:55.6960419Z   CODEMODE_RUNTIME: /tmp/codemode-runtime-47695735797
+2026-12-06T20:09:55.6960773Z   CODEMODE_EVIDENCE: /tmp/codemode-followup-evidence-47695735797
+2026-12-06T20:09:55.6961252Z   CODEMODE_NATIVE: /tmp/codemode-native-47695735797
+2026-12-06T20:09:55.6961596Z   CODEMODE_NODEDIST: /tmp/codemode-node-distribution-47695735797
+2026-12-06T20:09:55.6962026Z   L99_NATIVE_DEPENDENCIES_ROOT: /tmp/codemode-native-dependencies-47695735797
+2026-12-06T20:09:55.6962443Z   PLAYWRIGHT_BROWSERS_PATH: /tmp/codemode-browsers-47695735797
+2026-12-06T20:09:55.6962973Z   L99_NATIVE_NPM_CLI: /tmp/codemode-node-distribution-47695735797/node-v24.22.3-linux-x64/lib/node_modules/npm/bin/npm-cli.js
+2026-12-06T20:09:55.6963419Z ##[endgroup]
+2026-12-06T20:10:02.4394594Z {"id":"normal-a","passed":true,"failure":null}
+2026-12-06T20:10:08.9504567Z {"id":"normal-b","passed":true,"failure":null}
+2026-12-06T20:10:15.2410021Z {"id":"malformed","passed":true,"failure":null}
+2026-12-06T20:10:27.2180303Z {"id":"forced","passed":true,"failure":null}
+2026-12-06T20:10:27.3826000Z ##[group]Run actions/upload-artifact@v4
+2026-12-06T20:10:27.3826611Z with:
+2026-12-06T20:10:27.3826987Z   name: codemode-followup-proof-56206214777f3d8717a2cee124390b0710a74901
+2026-12-06T20:10:27.3828378Z   path: /tmp/codemode-followup-evidence-47695735797
+!/tmp/codemode-followup-evidence-47695735797/native/*/cache/**
+!/tmp/codemode-followup-evidence-47695735797/native/*/config/**
+!/tmp/codemode-followup-evidence-47695735797/native/*/cwd/**
+!/tmp/codemode-followup-evidence-47695735797/native/*/data/**
+!/tmp/codemode-followup-evidence-47695735797/native/*/state/**
+!/tmp/codemode-followup-evidence-47695735797/native-dependency-installation/cache/**
+
+2026-12-06T20:10:27.3829826Z   if-no-files-found: error
+2026-12-06T20:10:27.3830095Z   retention-days: 30
+2026-12-06T20:10:27.3830339Z   compression-level: 6
+2026-12-06T20:10:27.3830593Z   overwrite: false
+2026-12-06T20:10:27.3830852Z   include-hidden-files: false
+2026-12-06T20:10:27.3831096Z env:
+2026-12-06T20:10:27.3831470Z   CODEMODE_RUNTIME: /tmp/codemode-runtime-47695735797
+2026-12-06T20:10:27.3831832Z   CODEMODE_EVIDENCE: /tmp/codemode-followup-evidence-47695735797
+2026-12-06T20:10:27.3832235Z   CODEMODE_NATIVE: /tmp/codemode-native-47695735797
+2026-12-06T20:10:27.3832596Z   CODEMODE_NODEDIST: /tmp/codemode-node-distribution-47695735797
+2026-12-06T20:10:27.3833051Z   L99_NATIVE_DEPENDENCIES_ROOT: /tmp/codemode-native-dependencies-47695735797
+2026-12-06T20:10:27.3833476Z   PLAYWRIGHT_BROWSERS_PATH: /tmp/codemode-browsers-47695735797
+2026-12-06T20:10:27.3834001Z   L99_NATIVE_NPM_CLI: /tmp/codemode-node-distribution-47695735797/node-v24.22.3-linux-x64/lib/node_modules/npm/bin/npm-cli.js
+2026-12-06T20:10:27.3834508Z ##[endgroup]
+2026-12-06T20:10:27.5116471Z (node:5052) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T20:10:27.5117152Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T20:10:28.4963129Z With the provided path, there will be 290 files uploaded
+2026-12-06T20:10:28.4963829Z Artifact name is valid!
+2026-12-06T20:10:28.4964149Z Root directory input is valid!
+2026-12-06T20:10:28.8188763Z Beginning upload of artifact content to blob storage
+2026-12-06T20:10:28.9644893Z (node:5052) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T20:10:29.0666559Z Uploaded bytes 349847
+2026-12-06T20:10:29.0875316Z Finished uploading artifact content to blob storage!
+2026-12-06T20:10:29.0876397Z SHA256 digest of uploaded artifact zip is 3ef2947ff2b21ee4b1fd34bb5095f8b39d5543ba1b72c866db887fb4e2c77769
+2026-12-06T20:10:29.0877309Z Finalizing artifact upload
+2026-12-06T20:10:29.5422767Z Artifact codemode-followup-proof-56206214777f3d8717a2cee124390b0710a74901.zip successfully finalized. Artifact ID 16006898512
+2026-12-06T20:10:29.5423697Z Artifact codemode-followup-proof-56206214777f3d8717a2cee124390b0710a74901 has been successfully uploaded! Final size is 349847 bytes. Artifact ID is 16006898512
+2026-12-06T20:10:29.5429281Z Artifact download URL: https://github.com/gustavomhss/HuGR-Lean/actions/runs/47695735797/artifacts/16006898512
+2026-12-06T20:10:29.5658645Z Post job cleanup.
+2026-12-06T20:10:29.6396234Z [command]/usr/bin/git version
+2026-12-06T20:10:29.6428128Z git version 2.56.1
+2026-12-06T20:10:29.6453188Z Temporarily overriding HOME='/home/runner/work/_temp/220c6e4c-4742-47b7-a97b-b2fec8f87c7f' before making global git config changes
+2026-12-06T20:10:29.6454162Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T20:10:29.6455154Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean
+2026-12-06T20:10:29.6483509Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T20:10:29.6507459Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T20:10:29.6669053Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T20:10:29.6693373Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T20:10:29.6864939Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T20:10:29.6888456Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T20:10:29.7153429Z Cleaning up orphan processes
+2026-12-06T20:10:29.7440373Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
