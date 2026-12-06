@@ -1,0 +1,15 @@
+✔ local groups keep A,A,B,A contiguous, ordered and explicit without address references (5.20544ms)
+✔ local groups compare the complete payload tuple and preserve nonadjacent repeats (3.517047ms)
+✔ local groups preserve wide integers, escaped field lexemes, member order and Unicode (1.203152ms)
+✔ local groups preserve actual empty strings, empty/absent headers and literal group-looking data (1.895164ms)
+✔ local groups decline no local gain and count the full explanation/schema overhead (1.153738ms)
+✔ local groups retain existing failed, unknown, null and inconsistent admission boundaries (0.982129ms)
+✔ independent local-group oracle rejects multiplicity, regrouping, overlap, nesting and schema damage (8.064175ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.001628

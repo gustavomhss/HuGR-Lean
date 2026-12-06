@@ -1,0 +1,499 @@
+{
+  "phase": "local-groups-offline-feasibility-v1",
+  "baseCommit": "262990886dfb76af0cd98271ba06fdf685835ba1",
+  "productionSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "inputInventory": {
+    "file": "fixtures/observed-output/local-groups/inputs.json",
+    "bytes": 8401,
+    "sha256": "1f6ca6c885e35b31226d11cbdfc011f0dd3cfe6d87fc28946f9e6ac89117e92e"
+  },
+  "frozenPlan": {
+    "file": "docs/plans/observed-output/LOCAL-GROUPS-FEASIBILITY-PLAN.md",
+    "bytes": 7738,
+    "sha256": "4d2634dc4e64e97f172eeebf13bb00c3d547363de4bbc05fee791333691b584b"
+  },
+  "implementationAndOracle": [
+    {
+      "file": "scripts/observed-output/kafka-local-groups.ts",
+      "bytes": 4350,
+      "sha256": "3668646775e210614c2e9b16b162bb6715ece30e032bf7d73ffc63a5f6d57b56"
+    },
+    {
+      "file": "tests/helpers/kafka-local-groups-oracle.ts",
+      "bytes": 7481,
+      "sha256": "04c8d14e5471fc647af5c2b8679c9ae66255fb2e9ab7e46b006e87c122b49c49"
+    },
+    {
+      "file": "scripts/observed-output/local-groups-feasibility.mjs",
+      "bytes": 11321,
+      "sha256": "fc6b4adc05feeea70084c04740c4b6553baa8c1d4a6d560ffb38a130c5f30b1f"
+    },
+    {
+      "file": "tests/observed-output-kafka-local-groups.test.ts",
+      "bytes": 12358,
+      "sha256": "737e3e4c88c0a888bf092efa91571ccce49ae61c051a532355f51d28b108f440"
+    },
+    {
+      "file": "tests/observed-output-local-groups-report.test.ts",
+      "bytes": 1021,
+      "sha256": "d2bff533c2877a6a69c0207ad0ff63c0f5477ef5c42560cadc261d63da410a28"
+    },
+    {
+      "file": "src/profiles/auto-kafka-search.ts",
+      "bytes": 12378,
+      "sha256": "f246604c335b962e1d952dbb814d7e222c9b4f251a460804d086a230561680a9"
+    },
+    {
+      "file": "src/core/automatic.ts",
+      "bytes": 3965,
+      "sha256": "456f965c8eb2fc4aa660a3639747856daf5fb8c468f6628ea82bb7ed35f09fdb"
+    },
+    {
+      "file": "src/core/structured-json.ts",
+      "bytes": 33257,
+      "sha256": "aa3e3e1e28126cf20921a2759f8e71afc44372978272e84fd1da473ff2eb7ca1"
+    },
+    {
+      "file": "src/core/structured-render.ts",
+      "bytes": 7265,
+      "sha256": "1daa7f7383fe686240bf32a9663ef685fb3729bfac31f0fd9de50f272bd08368"
+    },
+    {
+      "file": "tests/helpers/kafka-search-oracle.ts",
+      "bytes": 6017,
+      "sha256": "4642dfe9fe21002d534c28f95d4bf1542e2ec6153ca70a0ade2e49171fb2927a"
+    }
+  ],
+  "scope": {
+    "prototypeRegistered": false,
+    "newlyCapturedNativeExecutions": 0,
+    "newModelSessions": 0,
+    "sdkTokenCost": null,
+    "modelComprehension": null,
+    "freshHoldout": false,
+    "comparison": "Complete UTF-8 tool-result bytes; all legend/schema/container overhead included; no byte-to-token conversion.",
+    "preservation": "Independent scalar/key lexemes and member/array order; only insignificant JSON whitespace normalized; passthrough byte-exact."
+  },
+  "historicalCostPlanning": {
+    "source": {
+      "file": "fixtures/observed-output/readable-kafka/review/accounting.json",
+      "bytes": 11823,
+      "sha256": "37ddb67e3b048d7c54234f4f60c8f5f3629a8bbba473ac930bbdaf04b9aa9e8f"
+    },
+    "protocol": 8,
+    "assumption": "Original output length held fixed; this is planning arithmetic for the CLOSED prior matrix, not a new cost result.",
+    "originalInputTokens": 5896,
+    "originalOutputTokens": 3068,
+    "originalTotalTokens": 8964,
+    "maximumCandidateTotalTokens": 7171,
+    "maximumCandidateInputTokens": 4103,
+    "requiredInputSaving": 1793,
+    "controlsInputTokens": 1704,
+    "requiredAllInputReduction": 0.3041044776119403,
+    "requiredChangedCasesInputReduction": 0.42771946564885494
+  },
+  "rows": [
+    {
+      "id": "native-difference",
+      "stratum": "retained-native",
+      "unchangedControl": false,
+      "returnedRecords": 9,
+      "original": {
+        "file": "inputs/native-difference.json",
+        "bytes": 5684,
+        "sha256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03"
+      },
+      "protocol8": {
+        "file": "views/native-difference.protocol-8.json",
+        "bytes": 3392,
+        "sha256": "3eb419c89aec0f38b201de34d10ce0b793e15bb904f4ca6b34b8ce35042df34a",
+        "status": "reduced"
+      },
+      "localGroups": {
+        "file": "views/native-difference.local-groups.json",
+        "bytes": 3476,
+        "sha256": "22c6bdc984552c091f3f4dddfa4d1e48168617b4615a840003b8c1d4e29723b5",
+        "status": "reduced",
+        "reason": null,
+        "groupSizes": [
+          6
+        ],
+        "groupedRecords": 6,
+        "savedBytes": 2208,
+        "reduction": 0.38845883180858554,
+        "independentLexicalReconstruction": true,
+        "unchangedBytes": false
+      }
+    },
+    {
+      "id": "native-identities",
+      "stratum": "retained-native",
+      "unchangedControl": false,
+      "returnedRecords": 4,
+      "original": {
+        "file": "inputs/native-identities.json",
+        "bytes": 1976,
+        "sha256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6"
+      },
+      "protocol8": {
+        "file": "views/native-identities.protocol-8.json",
+        "bytes": 1584,
+        "sha256": "0fbd6c6ca2ae9665fb2ad25fdfb10c19f39386286e39c1cd30ac64a49bb50278",
+        "status": "reduced"
+      },
+      "localGroups": {
+        "file": "views/native-identities.local-groups.json",
+        "bytes": 1307,
+        "sha256": "62f88d9dcb35fa54847765dcdc76da15d091c97f06aeb8c40b78dda5c52ff080",
+        "status": "reduced",
+        "reason": null,
+        "groupSizes": [
+          4
+        ],
+        "groupedRecords": 4,
+        "savedBytes": 669,
+        "reduction": 0.33856275303643724,
+        "independentLexicalReconstruction": true,
+        "unchangedBytes": false
+      }
+    },
+    {
+      "id": "native-limited",
+      "stratum": "retained-native",
+      "unchangedControl": false,
+      "returnedRecords": 2,
+      "original": {
+        "file": "inputs/native-limited.json",
+        "bytes": 1542,
+        "sha256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67"
+      },
+      "protocol8": {
+        "file": "views/native-limited.protocol-8.json",
+        "bytes": 1326,
+        "sha256": "2b03709d9a2ebc8ee977cd676b2f9ab4ae3d7e8f2274109eefddc1d5cfabffba",
+        "status": "reduced"
+      },
+      "localGroups": {
+        "file": "views/native-limited.local-groups.json",
+        "bytes": 1374,
+        "sha256": "f3dfd927bce7e8892a0385873138a212107926ff96db98ab45fb538636867241",
+        "status": "reduced",
+        "reason": null,
+        "groupSizes": [
+          2
+        ],
+        "groupedRecords": 2,
+        "savedBytes": 168,
+        "reduction": 0.1089494163424124,
+        "independentLexicalReconstruction": true,
+        "unchangedBytes": false
+      }
+    },
+    {
+      "id": "native-no-gain",
+      "stratum": "retained-native",
+      "unchangedControl": true,
+      "returnedRecords": 0,
+      "original": {
+        "file": "inputs/native-no-gain.json",
+        "bytes": 154,
+        "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+      },
+      "protocol8": {
+        "file": "views/native-no-gain.protocol-8.json",
+        "bytes": 154,
+        "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+        "status": "passthrough"
+      },
+      "localGroups": {
+        "file": "views/native-no-gain.local-groups.json",
+        "bytes": 154,
+        "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+        "status": "passthrough",
+        "reason": "not_admitted",
+        "groupSizes": [],
+        "groupedRecords": 0,
+        "savedBytes": 0,
+        "reduction": 0,
+        "independentLexicalReconstruction": false,
+        "unchangedBytes": true
+      }
+    },
+    {
+      "id": "seen-named-addresses",
+      "stratum": "seen-protocol-8",
+      "unchangedControl": false,
+      "returnedRecords": 4,
+      "original": {
+        "file": "inputs/seen-named-addresses.json",
+        "bytes": 2627,
+        "sha256": "a0f3658d3804d066cc3e9537d9a0e08d178274bca960114d90d24afd6bea448c"
+      },
+      "protocol8": {
+        "file": "views/seen-named-addresses.protocol-8.json",
+        "bytes": 1885,
+        "sha256": "f9abbcf20ca04a13f9f3d154acad84503b67bb7fcfa306c27aa5b46822041540",
+        "status": "reduced"
+      },
+      "localGroups": {
+        "file": "views/seen-named-addresses.local-groups.json",
+        "bytes": 2463,
+        "sha256": "d69fcd909bc6113d17d2ed415074c2be4543f3e03c835735587805d3e77d9b49",
+        "status": "reduced",
+        "reason": null,
+        "groupSizes": [
+          2
+        ],
+        "groupedRecords": 2,
+        "savedBytes": 164,
+        "reduction": 0.06242862580890751,
+        "independentLexicalReconstruction": true,
+        "unchangedBytes": false
+      }
+    },
+    {
+      "id": "seen-limited-empty",
+      "stratum": "seen-protocol-8",
+      "unchangedControl": false,
+      "returnedRecords": 3,
+      "original": {
+        "file": "inputs/seen-limited-empty.json",
+        "bytes": 1521,
+        "sha256": "5175aef97d5492aeeee95427227db5e93ac926c853e2b0de83157dfd3f81e950"
+      },
+      "protocol8": {
+        "file": "views/seen-limited-empty.protocol-8.json",
+        "bytes": 1393,
+        "sha256": "b09e08bc44c1894f92f8576d9427afc73735a2858a1e5e1d72beb5f957d7d13d",
+        "status": "reduced"
+      },
+      "localGroups": {
+        "file": "views/seen-limited-empty.local-groups.json",
+        "bytes": 1441,
+        "sha256": "f36538967ddc15a0b6c04178fba597517c9f617f2891727b45a4d579f53e7e4e",
+        "status": "reduced",
+        "reason": null,
+        "groupSizes": [
+          2
+        ],
+        "groupedRecords": 2,
+        "savedBytes": 80,
+        "reduction": 0.05259697567389876,
+        "independentLexicalReconstruction": true,
+        "unchangedBytes": false
+      }
+    },
+    {
+      "id": "seen-literal-no-gain",
+      "stratum": "seen-protocol-8",
+      "unchangedControl": true,
+      "returnedRecords": 2,
+      "original": {
+        "file": "inputs/seen-literal-no-gain.json",
+        "bytes": 718,
+        "sha256": "046357ef2b6be151d2daed6d00b208e7434c45b2d78a370beb0904f60b15fbfb"
+      },
+      "protocol8": {
+        "file": "views/seen-literal-no-gain.protocol-8.json",
+        "bytes": 718,
+        "sha256": "046357ef2b6be151d2daed6d00b208e7434c45b2d78a370beb0904f60b15fbfb",
+        "status": "passthrough"
+      },
+      "localGroups": {
+        "file": "views/seen-literal-no-gain.local-groups.json",
+        "bytes": 718,
+        "sha256": "046357ef2b6be151d2daed6d00b208e7434c45b2d78a370beb0904f60b15fbfb",
+        "status": "passthrough",
+        "reason": "not_admitted",
+        "groupSizes": [],
+        "groupedRecords": 0,
+        "savedBytes": 0,
+        "reduction": 0,
+        "independentLexicalReconstruction": false,
+        "unchangedBytes": true
+      }
+    },
+    {
+      "id": "seen-empty-no-gain",
+      "stratum": "seen-protocol-8",
+      "unchangedControl": true,
+      "returnedRecords": 0,
+      "original": {
+        "file": "inputs/seen-empty-no-gain.json",
+        "bytes": 172,
+        "sha256": "38aebf478fa465af4f9e7d8640581e614075a65f94bdfd664955cc74faaddf78"
+      },
+      "protocol8": {
+        "file": "views/seen-empty-no-gain.protocol-8.json",
+        "bytes": 172,
+        "sha256": "38aebf478fa465af4f9e7d8640581e614075a65f94bdfd664955cc74faaddf78",
+        "status": "passthrough"
+      },
+      "localGroups": {
+        "file": "views/seen-empty-no-gain.local-groups.json",
+        "bytes": 172,
+        "sha256": "38aebf478fa465af4f9e7d8640581e614075a65f94bdfd664955cc74faaddf78",
+        "status": "passthrough",
+        "reason": "not_admitted",
+        "groupSizes": [],
+        "groupedRecords": 0,
+        "savedBytes": 0,
+        "reduction": 0,
+        "independentLexicalReconstruction": false,
+        "unchangedBytes": true
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "stratum": "retained-native",
+      "cases": 4,
+      "originalBytes": 9356,
+      "protocol8Bytes": 6456,
+      "localGroupsBytes": 6311,
+      "protocol8SavedBytes": 2900,
+      "localGroupsSavedBytes": 3045,
+      "protocol8Reduction": 0.30996152201795635,
+      "localGroupsReduction": 0.32545959811885417,
+      "localGroupsBytesMinusProtocol8": -145,
+      "reducedCases": 3,
+      "unchangedCases": 1
+    },
+    {
+      "stratum": "seen-protocol-8",
+      "cases": 4,
+      "originalBytes": 5038,
+      "protocol8Bytes": 4168,
+      "localGroupsBytes": 4794,
+      "protocol8SavedBytes": 870,
+      "localGroupsSavedBytes": 244,
+      "protocol8Reduction": 0.17268757443429927,
+      "localGroupsReduction": 0.0484319174275506,
+      "localGroupsBytesMinusProtocol8": 626,
+      "reducedCases": 2,
+      "unchangedCases": 2
+    }
+  ],
+  "files": [
+    {
+      "file": "inputs/native-difference.json",
+      "bytes": 5684,
+      "sha256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03"
+    },
+    {
+      "file": "views/native-difference.protocol-8.json",
+      "bytes": 3392,
+      "sha256": "3eb419c89aec0f38b201de34d10ce0b793e15bb904f4ca6b34b8ce35042df34a"
+    },
+    {
+      "file": "views/native-difference.local-groups.json",
+      "bytes": 3476,
+      "sha256": "22c6bdc984552c091f3f4dddfa4d1e48168617b4615a840003b8c1d4e29723b5"
+    },
+    {
+      "file": "inputs/native-identities.json",
+      "bytes": 1976,
+      "sha256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6"
+    },
+    {
+      "file": "views/native-identities.protocol-8.json",
+      "bytes": 1584,
+      "sha256": "0fbd6c6ca2ae9665fb2ad25fdfb10c19f39386286e39c1cd30ac64a49bb50278"
+    },
+    {
+      "file": "views/native-identities.local-groups.json",
+      "bytes": 1307,
+      "sha256": "62f88d9dcb35fa54847765dcdc76da15d091c97f06aeb8c40b78dda5c52ff080"
+    },
+    {
+      "file": "inputs/native-limited.json",
+      "bytes": 1542,
+      "sha256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67"
+    },
+    {
+      "file": "views/native-limited.protocol-8.json",
+      "bytes": 1326,
+      "sha256": "2b03709d9a2ebc8ee977cd676b2f9ab4ae3d7e8f2274109eefddc1d5cfabffba"
+    },
+    {
+      "file": "views/native-limited.local-groups.json",
+      "bytes": 1374,
+      "sha256": "f3dfd927bce7e8892a0385873138a212107926ff96db98ab45fb538636867241"
+    },
+    {
+      "file": "inputs/native-no-gain.json",
+      "bytes": 154,
+      "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+    },
+    {
+      "file": "views/native-no-gain.protocol-8.json",
+      "bytes": 154,
+      "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+    },
+    {
+      "file": "views/native-no-gain.local-groups.json",
+      "bytes": 154,
+      "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+    },
+    {
+      "file": "inputs/seen-named-addresses.json",
+      "bytes": 2627,
+      "sha256": "a0f3658d3804d066cc3e9537d9a0e08d178274bca960114d90d24afd6bea448c"
+    },
+    {
+      "file": "views/seen-named-addresses.protocol-8.json",
+      "bytes": 1885,
+      "sha256": "f9abbcf20ca04a13f9f3d154acad84503b67bb7fcfa306c27aa5b46822041540"
+    },
+    {
+      "file": "views/seen-named-addresses.local-groups.json",
+      "bytes": 2463,
+      "sha256": "d69fcd909bc6113d17d2ed415074c2be4543f3e03c835735587805d3e77d9b49"
+    },
+    {
+      "file": "inputs/seen-limited-empty.json",
+      "bytes": 1521,
+      "sha256": "5175aef97d5492aeeee95427227db5e93ac926c853e2b0de83157dfd3f81e950"
+    },
+    {
+      "file": "views/seen-limited-empty.protocol-8.json",
+      "bytes": 1393,
+      "sha256": "b09e08bc44c1894f92f8576d9427afc73735a2858a1e5e1d72beb5f957d7d13d"
+    },
+    {
+      "file": "views/seen-limited-empty.local-groups.json",
+      "bytes": 1441,
+      "sha256": "f36538967ddc15a0b6c04178fba597517c9f617f2891727b45a4d579f53e7e4e"
+    },
+    {
+      "file": "inputs/seen-literal-no-gain.json",
+      "bytes": 718,
+      "sha256": "046357ef2b6be151d2daed6d00b208e7434c45b2d78a370beb0904f60b15fbfb"
+    },
+    {
+      "file": "views/seen-literal-no-gain.protocol-8.json",
+      "bytes": 718,
+      "sha256": "046357ef2b6be151d2daed6d00b208e7434c45b2d78a370beb0904f60b15fbfb"
+    },
+    {
+      "file": "views/seen-literal-no-gain.local-groups.json",
+      "bytes": 718,
+      "sha256": "046357ef2b6be151d2daed6d00b208e7434c45b2d78a370beb0904f60b15fbfb"
+    },
+    {
+      "file": "inputs/seen-empty-no-gain.json",
+      "bytes": 172,
+      "sha256": "38aebf478fa465af4f9e7d8640581e614075a65f94bdfd664955cc74faaddf78"
+    },
+    {
+      "file": "views/seen-empty-no-gain.protocol-8.json",
+      "bytes": 172,
+      "sha256": "38aebf478fa465af4f9e7d8640581e614075a65f94bdfd664955cc74faaddf78"
+    },
+    {
+      "file": "views/seen-empty-no-gain.local-groups.json",
+      "bytes": 172,
+      "sha256": "38aebf478fa465af4f9e7d8640581e614075a65f94bdfd664955cc74faaddf78"
+    }
+  ]
+}

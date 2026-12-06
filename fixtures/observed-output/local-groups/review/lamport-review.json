@@ -1,0 +1,226 @@
+{
+  "schema": "local-groups-offline.independent-preservation-review.v1",
+  "reviewer": {
+    "name": "Leslie Lamport review agent",
+    "scope": "Independent source, admission, lexical preservation, oracle, runner and workflow review. This is agent review, not a human endorsement.",
+    "newModelCalls": 0,
+    "repositoryEdits": 0
+  },
+  "sealedAt": "2026-12-06T15:34:04.695594+00:00",
+  "decision": "APPROVE_OFFLINE_PRESERVATION",
+  "blockers": [],
+  "inspectedIdentity": {
+    "base": "262990886dfb76af0cd98271ba06fdf685835ba1",
+    "preMeasurementFreeze": "73372771ad2eac5f4e577f6f2231176b1b88b92d",
+    "authorCommit": "f5cddc8536d6d2280cd183ac87db3efda30b5786",
+    "integratedCommit": "58fd301dceb182306b3973f06cb0116c8ae5b0c4",
+    "publishedImplementationHead": "a130d3366f76d6bad4304dbf7975075adfb1d13b",
+    "productionSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+    "productionWorktreeUnchanged": true,
+    "reviewedFileHashes": [
+      {
+        "file": "scripts/observed-output/kafka-local-groups.ts",
+        "sha256": "3668646775e210614c2e9b16b162bb6715ece30e032bf7d73ffc63a5f6d57b56"
+      },
+      {
+        "file": "tests/helpers/kafka-local-groups-oracle.ts",
+        "sha256": "04c8d14e5471fc647af5c2b8679c9ae66255fb2e9ab7e46b006e87c122b49c49"
+      },
+      {
+        "file": "tests/observed-output-kafka-local-groups.test.ts",
+        "sha256": "737e3e4c88c0a888bf092efa91571ccce49ae61c051a532355f51d28b108f440"
+      },
+      {
+        "file": "scripts/observed-output/local-groups-feasibility.mjs",
+        "sha256": "fc6b4adc05feeea70084c04740c4b6553baa8c1d4a6d560ffb38a130c5f30b1f"
+      },
+      {
+        "file": "tests/observed-output-local-groups-report.test.ts",
+        "sha256": "d2bff533c2877a6a69c0207ad0ff63c0f5477ef5c42560cadc261d63da410a28"
+      },
+      {
+        "file": "docs/plans/observed-output/LOCAL-GROUPS-FEASIBILITY-PLAN.md",
+        "sha256": "4d2634dc4e64e97f172eeebf13bb00c3d547363de4bbc05fee791333691b584b"
+      },
+      {
+        "file": "fixtures/observed-output/local-groups/inputs.json",
+        "sha256": "1f6ca6c885e35b31226d11cbdfc011f0dd3cfe6d87fc28946f9e6ac89117e92e"
+      },
+      {
+        "file": ".github/workflows/local-groups-feasibility.yml",
+        "sha256": "371d213f196cc1877266908a2e6a47c638d7ed9c02b4809375f5678cfc3c57c7"
+      }
+    ]
+  },
+  "invariants": [
+    {
+      "name": "existing admission retained",
+      "verified": true,
+      "evidence": "formatKafkaLocalGroups first requires reduceAutomaticKafkaSearch(observation); its prior output is discarded. It retains even the old requirement for an eligible long exact value/header repeat."
+    },
+    {
+      "name": "exact complete tuple and contiguous maximal runs",
+      "verified": true,
+      "evidence": "All present value, headers, value_bytes, format, encoding and truncated entries compare equal in length, decoded field name, original key lexeme and original value lexeme. The forward loop extends only adjacent equal entries and advances to the end of the maximal run."
+    },
+    {
+      "name": "explicit occurrences and complete singletons",
+      "verified": true,
+      "evidence": "Only payload fields enter shared. Partition, offset, timestamp and key stay in every records entry. Nongrouped records use their original object span; no row references another and no singleton inherits state."
+    },
+    {
+      "name": "lexical and integer preservation",
+      "verified": true,
+      "evidence": "recordFields and every shared/occurrence key/value are source slices. Numbers are never reserialized from Number. The independent oracle retains original key/scalar tokens, member order and array order and validates wide identities with BigInt."
+    },
+    {
+      "name": "local and whole-result byte guards",
+      "verified": true,
+      "evidence": "Each complete group serialization must be smaller than source.slice(firstRecordStart,lastRecordEnd), including separators. The complete wrapper, descriptor, legend and unchanged root prefix/suffix must also be smaller in UTF-8 bytes."
+    },
+    {
+      "name": "independent oracle and closed one-level grammar",
+      "verified": true,
+      "evidence": "The new oracle imports only node:assert/strict. It has its own lexical tokenizer, fixed explanation and payload schema. It checks original key-token projections, disjoint shared/record fields, explicit unique identities, literal values, body byte count and headers; nested/default/override forms are rejected."
+    },
+    {
+      "name": "all frozen cases retained and source trusted before prototype import",
+      "verified": true,
+      "evidence": "Runner checks the external hard-coded inventory hash, every original source and plan digest, original argument/call identity and each selected input hash before importing the prototype. It records original, protocol8 and prototype views for all eight cases; no subset selection or byte-to-token conversion."
+    },
+    {
+      "name": "unregistered and production/history isolated",
+      "verified": true,
+      "evidence": "src retains exactly tree78ee9ba04ac329c27ca20937eb1373f949d84be1. No production registry, package export or build input imports the prototype. Workflow checks exact checkout/workflow SHA and an allowed change set against the historical base."
+    }
+  ],
+  "verification": {
+    "focusedCommand": "node --import tsx --test tests/observed-output-kafka-local-groups.test.ts tests/observed-output-local-groups-report.test.ts",
+    "focusedTests": {
+      "passed": 9,
+      "failed": 0
+    },
+    "deterministicCommand": "node --import tsx scripts/observed-output/local-groups-feasibility.mjs --verify /tmp/l99-local-groups-first-measurement",
+    "deterministicEvidenceFiles": 26,
+    "deterministicReportSHA256": "f751e29788f729191cfcb4f49669c8f3db2aa6e350e1240deccdd3dda2f6167d",
+    "independentUnitProbes": {
+      "patternAndLayoutCases": 128,
+      "additionalLexicalAndShapeCases": 3,
+      "additionalAdmissionRefusals": 10,
+      "checkedViews": 141,
+      "exactReducedViews": 126,
+      "exactPassthroughs": 15,
+      "economicCorpusAdditions": 0,
+      "details": "All 64 A/B patterns of six occurrences were exercised with forward/reversed record layouts and mixed formatting, plus header escape spelling, header member order, wide integer lexemes and narrow-admission patches."
+    },
+    "independentCorruptionProbes": {
+      "reserializationControlPassed": true,
+      "safeIntegerMutationSpecimen": true,
+      "rejected": 12,
+      "mutations": [
+        "swap grouped records",
+        "reverse items",
+        "change root count",
+        "change root range",
+        "change shared header",
+        "change timestamp",
+        "change singleton key",
+        "empty group",
+        "omit shared encoding",
+        "share occurrence identity",
+        "duplicate occurrence identity while retaining count",
+        "change recordFields key spelling without changing its decoded name"
+      ],
+      "note": "The corruption tests use a specimen whose unmodified JSON parse/serialize round trip first passes the oracle; failures are not attributed to accidental wide-integer rounding."
+    },
+    "authorMutation": {
+      "description": "Repeat the first occurrence identity for every member of a local group, preserving the number of rows.",
+      "originalSHA256": "3668646775e210614c2e9b16b162bb6715ece30e032bf7d73ffc63a5f6d57b56",
+      "mutantSHA256": "90369d5e7c625aa5ca5491355b9d09e9cc9a45c3494919d06dfa298b7249bcd4",
+      "restoredSHA256": "3668646775e210614c2e9b16b162bb6715ece30e032bf7d73ffc63a5f6d57b56",
+      "mutationExitCode": 1,
+      "restoredExitCode": 0
+    }
+  },
+  "CI": {
+    "runId": 47667049201,
+    "attempt": 1,
+    "headSHA": "a130d3366f76d6bad4304dbf7975075adfb1d13b",
+    "workflowSHA": "a130d3366f76d6bad4304dbf7975075adfb1d13b",
+    "status": "completed",
+    "conclusion": "success",
+    "sourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+    "archiveFile": "/workspace/scratch/774e6fc7127d/lean-louis99-v9/fixtures/observed-output/local-groups/qualification/ci-47667049201.zip",
+    "archiveSHA256": "87c321409b0920e025a0b335f833c7d73deb859d30f16e87f039f27fb92587fe",
+    "archiveMembers": 32,
+    "all26ObservedFilesEqualLocalFirstMeasurement": true,
+    "checks": [
+      "structure",
+      "typecheck",
+      "build",
+      "9 focused tests",
+      "complete offline replay"
+    ],
+    "receiptHashes": [
+      {
+        "file": "/workspace/scratch/774e6fc7127d/lean-louis99-v9/fixtures/observed-output/local-groups/qualification/run.json",
+        "sha256": "52e499db348ba33642c8193317bd92053b46d4a191d8831800b230818751e07b"
+      },
+      {
+        "file": "/workspace/scratch/774e6fc7127d/lean-louis99-v9/fixtures/observed-output/local-groups/qualification/jobs.json",
+        "sha256": "6100cacba0cc350ec6ddf9a840c79dde21c910068a87a6e96d47a0387f5c37f3"
+      },
+      {
+        "file": "/workspace/scratch/774e6fc7127d/lean-louis99-v9/fixtures/observed-output/local-groups/qualification/artifacts.json",
+        "sha256": "998dcce6844cdd631385a92dbccc2a971fcfbe6f1227fd3742faaec7e3ce97d2"
+      }
+    ]
+  },
+  "retainedResult": {
+    "reportSHA256": "f751e29788f729191cfcb4f49669c8f3db2aa6e350e1240deccdd3dda2f6167d",
+    "cases": 8,
+    "reconstructedTransforms": 5,
+    "byteExactPassthroughs": 3,
+    "strata": [
+      {
+        "stratum": "retained-native",
+        "cases": 4,
+        "originalBytes": 9356,
+        "protocol8Bytes": 6456,
+        "localGroupsBytes": 6311,
+        "protocol8SavedBytes": 2900,
+        "localGroupsSavedBytes": 3045,
+        "protocol8Reduction": 0.30996152201795635,
+        "localGroupsReduction": 0.32545959811885417,
+        "localGroupsBytesMinusProtocol8": -145,
+        "reducedCases": 3,
+        "unchangedCases": 1
+      },
+      {
+        "stratum": "seen-protocol-8",
+        "cases": 4,
+        "originalBytes": 5038,
+        "protocol8Bytes": 4168,
+        "localGroupsBytes": 4794,
+        "protocol8SavedBytes": 870,
+        "localGroupsSavedBytes": 244,
+        "protocol8Reduction": 0.17268757443429927,
+        "localGroupsReduction": 0.0484319174275506,
+        "localGroupsBytesMinusProtocol8": 626,
+        "reducedCases": 2,
+        "unchangedCases": 2
+      }
+    ],
+    "interpretation": "This review verifies exact reconstruction/passthrough and deterministic bytes; House reviews the economic conclusions."
+  },
+  "limits": [
+    "This is a completed offline feasibility proof, not production or native-host qualification for the new encoding.",
+    "No new model session, provider request, fresh holdout or native Kafka execution occurred. Model comprehension and SDK token saving are unmeasured.",
+    "The oracle preserves scalar/key lexemes and member/array order, normalizing only insignificant JSON whitespace. Unchanged cases are byte-for-byte identical.",
+    "The prototype deliberately keeps the old reducer admission, including repeat eligibility; it does not claim all schema-valid Kafka results are admitted.",
+    "The prototype invokes the old reducer and parses again; production resource behavior of this research path has not been qualified.",
+    "Local group scope still needs to be interpreted by a model. Removing arbitrary reference lookup is not evidence that the earlier semantic errors are solved.",
+    "This review binds the listed code and artifact hashes. Final publication should retain these bytes and obtain exact-SHA verification of the published evidence.",
+    "Historical protocols6–8, grades, costs and unknown costs remain unchanged."
+  ]
+}

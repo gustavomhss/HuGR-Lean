@@ -80,6 +80,56 @@ jobs:
           fi
           node --import tsx scripts/observed-output/local-groups-feasibility.mjs "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/local-groups-ci/replay.log"
           git diff --exit-code
+      - name: Verify retained reviews and original CI evidence
+        if: ${{ hashFiles('fixtures/observed-output/local-groups/publication-index.json') != '' }}
+        run: |
+          python3 - <<'PY_EVIDENCE'
+          import hashlib, json, pathlib, zipfile
+          base = pathlib.Path('fixtures/observed-output/local-groups')
+          digest = lambda data: hashlib.sha256(data).hexdigest()
+          raw = (base / 'publication-index.json').read_bytes()
+          assert digest(raw) == '04d87a615db98120e64ac2ecd97d62fa72ce92362d1c61630ae6b9a555ebf58f'
+          index = json.loads(raw)
+          expected = {item['file'] for item in index['files']}
+          actual = {p.relative_to(base).as_posix() for p in base.rglob('*') if p.is_file()}
+          assert len(expected) == len(index['files']) == 41
+          assert actual == expected | {'publication-index.json'}
+          for item in index['files']:
+              name = pathlib.PurePosixPath(item['file'])
+              assert not name.is_absolute() and '..' not in name.parts
+              file = base / name
+              assert file.is_file() and not file.is_symlink()
+              data = file.read_bytes()
+              assert len(data) == item['bytes'] and digest(data) == item['sha256'], str(name)
+          head = 'a130d3366f76d6bad4304dbf7975075adfb1d13b'
+          run = json.loads((base / 'qualification/run.json').read_bytes())
+          assert run['id'] == 47667049201 and run['head_sha'] == head and run['run_attempt'] == 1
+          assert run['status'] == 'completed' and run['conclusion'] == 'success'
+          jobs = json.loads((base / 'qualification/jobs.json').read_bytes())['jobs']
+          assert len(jobs) == 1 and jobs[0]['conclusion'] == 'success'
+          archive = base / 'qualification/ci-47667049201.zip'
+          archive_hash = digest(archive.read_bytes())
+          assert archive_hash == '87c321409b0920e025a0b335f833c7d73deb859d30f16e87f039f27fb92587fe'
+          with zipfile.ZipFile(archive) as retained:
+              members = retained.namelist()
+              assert len(members) == len(set(members)) == 32
+              identity = json.loads(retained.read('identity.json'))
+              assert identity['head'] == identity['workflowSHA'] == head
+              assert identity['sourceTree'] == '78ee9ba04ac329c27ca20937eb1373f949d84be1'
+              assert identity['platform'] == 'linux'
+              observed = [p for p in (base / 'observed').rglob('*') if p.is_file()]
+              assert len(observed) == 26
+              for file in observed:
+                  assert retained.read(file.relative_to(base).as_posix()) == file.read_bytes()
+          mutation = json.loads((base / 'preservation/mutation-record.json').read_bytes())
+          prototype_hash = digest(pathlib.Path('scripts/observed-output/kafka-local-groups.ts').read_bytes())
+          assert mutation['originalSHA256'] == mutation['restoredSHA256'] == prototype_hash
+          assert mutation['mutationExitCode'] == 1 and mutation['restoredExitCode'] == 0
+          assert mutation['mutantSHA256'] != prototype_hash
+          assert digest((base / 'review/house-review.json').read_bytes()) == 'b4a6dcd712acc73876ca2e333ce97359daf8f9a3f1b6c2cc1fe4448e6a4f30c1'
+          assert digest((base / 'review/lamport-review.json').read_bytes()) == 'bab988edc13492484e1fc0919ff19a003ee9610c437914b4b5144c9acd37ef07'
+          print('Verified all 41 indexed files, 32 original CI files, 26 identical replay files, original mutation logs and unchanged independent reviews.')
+          PY_EVIDENCE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
