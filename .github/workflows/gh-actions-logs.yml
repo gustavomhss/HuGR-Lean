@@ -176,7 +176,7 @@ jobs:
         run: |
           python3 scripts/gh-actions-codex-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" \
             --codex-bin "$RUNNER_TEMP/gh-codex-tools/codex-x86_64-unknown-linux-musl" \
-            --model 'nvidia/nemotron-3-ultra-550b-a55b:free'
+            --model 'nvidia/nemotron-3.5-super-vl:free'
       - name: Retain the bounded native-tool receipt
         if: always()
         uses: actions/upload-artifact@v4

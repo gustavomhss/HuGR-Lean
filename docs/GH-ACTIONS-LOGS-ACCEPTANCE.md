@@ -18,7 +18,12 @@ passthrough checks. Its exact-head CI receipts determine coverage. The
 production collector and foreground admission remain unchanged; a replacement
 session-owner experiment was rejected after a descendant-SIGHUP regression.
 
-## Complete script comparison and current named-step holdout
+The measurements below are retained snapshots bound to their named commits.
+The current PR and exact-head artifacts report the latest results. Later native
+captures may emit `UNKNOWN STEP` where an earlier capture emitted a named step;
+those later captures do not requalify named-step correspondence.
+
+## Retained e5d2a47 script and named-step snapshot
 
 Candidate `e5d2a470b34d2fadf909ecf526a189e51992ffbc` closes the measured jq
 sibling-context gap. It validates the full native Run header, compares every
@@ -48,7 +53,7 @@ specific test results in the other Linux blocks. The result qualifies the pinned
 six-job task; it is not complete test-result coverage for every observed block or
 a measured human/statistical speedup.
 
-**Current public named-step correspondence is qualified on SciPy.** Run
+**Public named-step correspondence was qualified on SciPy in this snapshot.** Run
 `47558883126`, attempt 1, emits native `Test` rows for the failing torch matrix job
 and the JAX sibling. The installed **6,638-byte** view contains the exact failure
 at **L4565** and JAX aggregate result at **L7613**. Both the pure and installed
@@ -59,7 +64,7 @@ demonstrates retained native labels on this run, without inferring a general
 service retention deadline. The JAX aggregate is not a claim that the torch
 parameterized failure passed under JAX.
 
-Current installed coverage comprises **18 real-gh cases**: ten compact calls,
+Installed coverage in this snapshot comprises **18 real-gh cases**: ten compact calls,
 four pipe/redirection controls and four unsupported/native forms. All ten printed
 receipts recall the independently observed same-invocation PTY bytes exactly;
 all **406 displayed source-row occurrences in 69 excerpts** pass the independent

@@ -1,6 +1,6 @@
 """Qualify a real Codex native interactive PTY after one normal Lean activation.
 
-Usage: NODE INSTALLED_LEAN --codex-bin PATH --model nvidia/nemotron-3-ultra-550b-a55b:free
+Usage: NODE INSTALLED_LEAN --codex-bin PATH --model nvidia/nemotron-3.5-super-vl:free
 Only bounded, independently verified evidence is published. Provider credentials,
 rollouts, syscall traces and original logs stay private. This script is a test,
 not a tool adapter, model proxy, modified harness, or alternate product launcher.

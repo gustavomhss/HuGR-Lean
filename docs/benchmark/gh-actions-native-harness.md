@@ -24,16 +24,26 @@ and sending its command are separate native tool calls; this does not qualify a
 single-call, session-leading `exec_command` invocation.
 
 The selected inference model is
-`nvidia/nemotron-3-ultra-550b-a55b:free`, through OpenRouter's standard Responses
-API and the official Codex provider configuration, as requested by the user.
+`nvidia/nemotron-3.5-super-vl:free`, through OpenRouter's standard Responses
+API and the official Codex provider configuration, within the requested Nemotron
+family. The previous Ultra attempt on `5e525f5` sent the command without its LF,
+then polled the idle terminal; the trace observed no installed shim or native
+`gh` launch. Trying a different model leaves the exact-command and later-answer
+gates unchanged. It does not establish a terminal or product defect.
+
 The proof requests `reasoning.effort=none` for this bounded evidence-reading task.
 It uses the official top-level `model_supports_reasoning_summaries=true`,
 `model_reasoning_effort="none"` and `model_reasoning_summary="none"` options.
 The pinned [Codex request builder](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/core/src/client.rs)
 otherwise supplies no effort for an unknown model's default metadata. The
 [OpenRouter catalog](https://openrouter.ai/api/v1/models), checked on 2026-12-06,
-advertises `high`, `medium` and `none` for this model, with `high` as its default.
-The receipt records the requested setting; provider wire data is not captured.
+lists Responses, tools, free prompt/completion pricing and non-mandatory reasoning
+for Super VL. Its [model page](https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free)
+says reasoning can be disabled; its catalog does not enumerate accepted effort
+levels. The [generic reasoning contract](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens)
+describes `none` as disabling reasoning. Endpoint-specific acceptance of this
+configuration remains an execution question. The receipt records the requested
+setting; provider wire data is not captured.
 The official `features.shell_snapshot=false` configuration prevents the harness
 from restoring a parent shell environment after the tool environment policy has
 filtered it. The proof checks complete private `execve` environments for the

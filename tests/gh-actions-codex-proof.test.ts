@@ -9,7 +9,7 @@ import { test } from "node:test";
 // A passing fixture establishes that the negative mutations fail for their intended reason.
 type Item = Record<string, any>;
 const command = "gh run view 46908238911 --log --attempt 1 --repo jqlang/jq";
-const model = "nvidia/nemotron-3-ultra-550b-a55b:free";
+const model = "nvidia/nemotron-3.5-super-vl:free";
 const prompt = "Use the native interactive terminal to inspect the requested GitHub log and return the evidence as JSON.";
 const receipt = "gh-actions:" + "a".repeat(32), digest = "b".repeat(64);
 const providerCanary = "synthetic-openrouter-private-canary", githubCanary = "synthetic-github-read-canary";
