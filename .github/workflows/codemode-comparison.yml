@@ -93,8 +93,8 @@ jobs:
             npm run typecheck 2>&1 | tee "$CODEMODE_EVIDENCE/typecheck.log"
             npm run structure 2>&1 | tee "$CODEMODE_EVIDENCE/structure.log"
             npm run build 2>&1 | tee "$CODEMODE_EVIDENCE/build.log"
-            node --import tsx --test tests/observed-output-codemode-replay.test.ts 2>&1 | tee "$CODEMODE_EVIDENCE/tests.log"
-            timeout --signal=TERM --kill-after=5s 300s node scripts/observed-output/codemode-qualification.mjs --dependencies-root "$CODEMODE_RUNTIME" --out "$CODEMODE_EVIDENCE/replay" 2>&1 | tee "$CODEMODE_EVIDENCE/qualification.log"
+            node --import tsx --test tests/observed-output-codemode-replay.test.ts tests/observed-output-codemode-supervisor.test.ts 2>&1 | tee "$CODEMODE_EVIDENCE/tests.log"
+            timeout --signal=TERM --kill-after=5s 300s node scripts/observed-output/codemode-qualification.mjs --dependencies-root "$CODEMODE_RUNTIME" --runtime-identity "$CODEMODE_EVIDENCE/runtime.json" --out "$CODEMODE_EVIDENCE/replay" 2>&1 | tee "$CODEMODE_EVIDENCE/qualification.log"
           else
             node -e 'require("fs").writeFileSync(process.env.CODEMODE_EVIDENCE+"/bootstrap-only.json",JSON.stringify({status:"setup only; replay implementation not yet present",qualified:false,modelRequests:0})+"\n")'
           fi
@@ -106,7 +106,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: codemode-runtime-${{ github.sha }}
-          path: ${{ env.CODEMODE_EVIDENCE }}
+          name: codemode-proof-${{ github.sha }}
+          path: |
+            ${{ env.CODEMODE_EVIDENCE }}
+            !${{ env.CODEMODE_EVIDENCE }}/browser-runtime.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: codemode-browser-${{ github.sha }}
+          path: ${{ env.CODEMODE_EVIDENCE }}/browser-runtime.tar.gz
           if-no-files-found: error
           retention-days: 30
