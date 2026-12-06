@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -93,7 +94,7 @@ jobs:
             npm run typecheck 2>&1 | tee "$CODEMODE_EVIDENCE/typecheck.log"
             npm run structure 2>&1 | tee "$CODEMODE_EVIDENCE/structure.log"
             npm run build 2>&1 | tee "$CODEMODE_EVIDENCE/build.log"
-            node --import tsx --test tests/observed-output-codemode-replay.test.ts tests/observed-output-codemode-supervisor.test.ts 2>&1 | tee "$CODEMODE_EVIDENCE/tests.log"
+            node --import tsx --test tests/observed-output-codemode-replay.test.ts tests/observed-output-codemode-supervisor.test.ts tests/observed-output-codemode-study.test.ts 2>&1 | tee "$CODEMODE_EVIDENCE/tests.log"
             timeout --signal=TERM --kill-after=5s 300s node scripts/observed-output/codemode-qualification.mjs --dependencies-root "$CODEMODE_RUNTIME" --runtime-identity "$CODEMODE_EVIDENCE/runtime.json" --out "$CODEMODE_EVIDENCE/replay" 2>&1 | tee "$CODEMODE_EVIDENCE/qualification.log"
           else
             node -e 'require("fs").writeFileSync(process.env.CODEMODE_EVIDENCE+"/bootstrap-only.json",JSON.stringify({status:"setup only; replay implementation not yet present",qualified:false,modelRequests:0})+"\n")'

@@ -7,7 +7,8 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { createCapturedCopyReader, HISTORICAL_READER } from "./codemode-replay.mjs";
+import { createCapturedCopyReader, HISTORICAL_READER, readCapturedCopyWire } from "./codemode-replay.mjs";
+import { decodeReplayValue } from "./codemode-delivery.mjs";
 
 const PINNED = Object.freeze({ "@cloudflare/codemode": "0.5.7", acorn: "8.17.0", esbuild: "0.28.2", playwright: "1.62.1" });
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -64,10 +65,12 @@ export async function runCodeModeReplay({ dependenciesRoot, call, text, code, ex
     execute: () => { throw new Error("Node descriptor cannot execute"); },
   }], executor: new deps.official.IframeSandboxExecutor() }));
   const { build } = deps.require("esbuild"), { chromium } = deps.require("playwright");
+  // Inline the exact shared module into a fixed virtual sourcefile: no checkout path enters bundle comments.
+  const deliverySource = await readFile(new URL("./codemode-delivery.mjs", import.meta.url), "utf8");
   const bundle = await build({ absWorkingDir: deps.root, stdin: {
-    contents: 'export { createBrowserCodeTool, IframeSandboxExecutor } from "@cloudflare/codemode/browser";',
+    contents: 'export { createBrowserCodeTool, IframeSandboxExecutor } from "@cloudflare/codemode/browser";\n' + deliverySource,
     resolveDir: deps.root, sourcefile: "official-codemode-entry.mjs", loader: "js",
-  }, bundle: true, platform: "browser", format: "iife", globalName: "OfficialCodeMode", write: false, logLevel: "silent" });
+  }, bundle: true, platform: "browser", format: "iife", globalName: "CodeModeReplay", write: false, logLevel: "silent" });
   assert.equal(bundle.outputFiles.length, 1);
   const script = bundle.outputFiles[0].text;
   const runtime = { versions: deps.versions, officialEntrySha256: deps.officialEntrySha256, bundleSha256: sha256(script), browserVersion: null };
@@ -75,7 +78,8 @@ export async function runCodeModeReplay({ dependenciesRoot, call, text, code, ex
     browserPid: null, launchPending: false, cleanupComplete: false, forcedKill: false, exitCode: null, signalCode: null,
     cleanupErrors: [], networkRequests: [], browserConsole: [], pageErrors: [] };
   let server, launchPromise, browserProcess, deadlineTimer, stopped = false, active = false;
-  let observation = { officialExecution: null, output: null, error: null, toolCalls: null, resultPresence: null };
+  let observation = { officialExecution: null, output: null, error: null, toolCalls: null, resultPresence: null,
+    programDeliveryError: null, retainedOfficialMetadata: null }, browserDeliveryWire = null;
   const checkActive = () => { if (stopped) throw Object.assign(new Error("Code Mode wall deadline reached"), { name: "CodeModeWallTimeout" }); };
   const adoptServer = value => {
     server = value; lifecycle.launchPending = false;
@@ -108,15 +112,15 @@ export async function runCodeModeReplay({ dependenciesRoot, call, text, code, ex
     const page = await context.newPage(); checkActive();
     page.on("console", message => lifecycle.browserConsole.push({ type: message.type(), text: message.text() }));
     page.on("pageerror", error => lifecycle.pageErrors.push(errorRecord(error)));
-    await page.exposeBinding("__readCapturedCopy", (source, ...args) => {
-      if (source.page !== page || source.frame !== page.mainFrame()) return reader.reject("foreign_frame", args);
-      if (!active) return reader.reject("outside_execution", args);
-      return reader.read(...args);
+    await page.exposeBinding("__readCapturedCopy", (source, wire) => {
+      if (source.page !== page || source.frame !== page.mainFrame()) return reader.reject("foreign_frame");
+      if (!active) return reader.reject("outside_execution");
+      return readCapturedCopyWire(reader, wire);
     });
     await page.setContent("<!doctype html><html><head><title>Historical Code Mode replay</title></head><body></body></html>");
     await page.addScriptTag({ content: script }); checkActive();
     const browserDescriptor = await page.evaluate(({ readerSpec, timeout }) => {
-      const { createBrowserCodeTool, IframeSandboxExecutor } = globalThis.OfficialCodeMode;
+      const { createBrowserCodeTool, IframeSandboxExecutor, encodeReplayOutcome, encodeReplayArguments } = globalThis.CodeModeReplay;
       const actualExecutor = new IframeSandboxExecutor({ timeout });
       const toolCalls = []; let officialExecution = null;
       // Observe only messages from the actual live official iframe; the official dispatcher is unchanged.
@@ -131,7 +135,9 @@ export async function runCodeModeReplay({ dependenciesRoot, call, text, code, ex
         officialExecution = await actualExecutor.execute(...args);
         return officialExecution;
       } };
-      const tool = createBrowserCodeTool({ tools: [{ ...readerSpec, execute: (...args) => globalThis.__readCapturedCopy(...args) }], executor });
+      const tool = createBrowserCodeTool({ tools: [{ ...readerSpec,
+        execute: (...args) => globalThis.__readCapturedCopy(encodeReplayArguments(args)),
+      }], executor });
       globalThis.__runOfficialCodeMode = async code => {
         let output = null, error = null;
         window.addEventListener("message", audit);
@@ -139,14 +145,16 @@ export async function runCodeModeReplay({ dependenciesRoot, call, text, code, ex
         catch (caught) { error = { name: caught?.name ?? "Error", message: caught?.message ?? String(caught) }; }
         finally { window.removeEventListener("message", audit); }
         const presence = value => value === null ? "unavailable" : !Object.hasOwn(value, "result") ? "absent" : value.result === undefined ? "undefined" : "present";
-        return { officialExecution, output, error, toolCalls, resultPresence: { officialExecution: presence(officialExecution), output: presence(output) } };
+        return encodeReplayOutcome({ officialExecution, output, error, toolCalls,
+          resultPresence: { officialExecution: presence(officialExecution), output: presence(output) } });
       };
       return { name: tool.name, description: tool.description, inputSchema: tool.inputSchema, outputSchema: tool.outputSchema };
     }, { readerSpec: HISTORICAL_READER, timeout: executorTimeoutMilliseconds });
     assert.deepEqual(browserDescriptor, descriptor, "Browser and Node must generate the same official descriptor"); checkActive();
     active = true;
-    const completed = await page.evaluate(code => globalThis.__runOfficialCodeMode(code), code); checkActive();
-    observation = completed;
+    const completedWire = await page.evaluate(code => globalThis.__runOfficialCodeMode(code), code); checkActive();
+    assert.equal(typeof completedWire, "string", "The browser must return an encoded wire string");
+    observation = decodeReplayValue(JSON.parse(completedWire)); browserDeliveryWire = completedWire;
     active = false;
   };
   try {
@@ -182,5 +190,5 @@ export async function runCodeModeReplay({ dependenciesRoot, call, text, code, ex
   const snapshot = reader.snapshot();
   const policyViolation = snapshot.policyViolation || snapshot.acceptedReads !== 1 || lifecycle.networkRequests.length > 0 ||
     (observation.toolCalls !== null && (observation.toolCalls.length !== 1 || observation.toolCalls.some(call => !call.expectedTool)));
-  return { runtime, descriptor, ...observation, reader: snapshot, policyViolation, lifecycle };
+  return { runtime, descriptor, ...observation, browserDeliveryWire, reader: snapshot, policyViolation, lifecycle };
 }

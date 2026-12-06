@@ -55,24 +55,58 @@ function programs(entries) {
   const cases = [
     ["changed-argument", `async () => await codemode.read_captured_copy_result(${JSON.stringify(changed)})`, "refusal"],
     ["extra-field", `async () => await codemode.read_captured_copy_result(${JSON.stringify({ ...entry.call, extra: true })})`, "refusal"],
+    ["extra-proto-argument", `async () => { const call = JSON.parse(${JSON.stringify(call)}); Object.defineProperty(call, "__proto__", { value: { extra: true }, enumerable: true }); return await codemode.read_captured_copy_result(call); }`, "refusal"],
     ["changed-tool-name", `async () => await codemode.read_captured_copy_result(${JSON.stringify({ ...entry.call, name: "search_message" })})`, "refusal"],
     ["no-read", 'async () => ({ marker: "no-read" })', "no-read"],
     ["caught-second-read", `async () => { const text = ${read}; try { ${read}; } catch {} return text; }`, "caught-repeat"],
     ["unknown-tool", `async () => { ${read}; return await codemode.not_registered({}); }`, "unknown"],
     ["runtime-error", `async () => { ${read}; throw new Error("intentional-qualification-error"); }`, "runtime-error"],
     ["async-timeout", `async () => { ${read}; return await new Promise(() => {}); }`, "timeout"],
+    ["delivery-roundtrip", `async () => { ${read}; const result = JSON.parse('{"__proto__":{"kept":true},"constructor":"literal"}'); result.values = [undefined, null, "undefined", -0, Infinity, NaN, 42n]; result.nested = { value: undefined }; return result; }`, "delivery-roundtrip"],
+    ["delivery-undefined", `async () => { ${read}; console.log("undefined-return-log"); }`, "delivery-undefined"],
+    ["delivery-map", `async () => { ${read}; console.log("map-rejection-log"); return new Map([["kept", 1]]); }`, "delivery-rejected"],
+    ["delivery-sparse", `async () => { ${read}; return new Array(2); }`, "delivery-rejected"],
+    ["delivery-limit", `async () => { ${read}; return "X".repeat(262144); }`, "delivery-rejected"],
+    ["supervisor-preemption", `async () => { ${read}; while (true) {} }`, "preemption"],
   ];
   return [...proof, ...cases.map(([id, code, expected]) => ({ id, entry, code, expected }))];
 }
 function check(item, supervised, descriptor, expectedRuntime) {
   const { execution: result, process: processReceipt, transportError } = supervised;
+  if (item.expected === "preemption") {
+    assert.equal(result, null); assert(transportError); assert.equal(processReceipt.exitCode, 124);
+    assert.equal(processReceipt.timedOut, true); assert.equal(processReceipt.forcedKill, true);
+    assert.equal(processReceipt.cleanupComplete, true); assert.equal(processReceipt.remainingProcessGroupObserved, false);
+    assert(processReceipt.elapsedMilliseconds <= processReceipt.capMilliseconds);
+    const descendants = processReceipt.descendants; assert.equal(descendants.subreaper, true);
+    assert.equal(descendants.workerReturnCode, -9); assert.deepEqual(descendants.remainingChildren, []);
+    assert(descendants.descendantsBeforeCleanup.some(p => p.name.startsWith("chrome") && p.pgid !== processReceipt.pid), "Must actually kill a detached Chromium group");
+    return;
+  }
   assert.equal(transportError, null); assert.equal(processReceipt.exitCode, 0); assert.equal(processReceipt.timedOut, false);
+  assert(processReceipt.elapsedMilliseconds <= processReceipt.capMilliseconds, "Whole process cap includes delivery and evidence parsing");
   assert.equal(processReceipt.forcedKill, false); assert.equal(processReceipt.cleanupComplete, true); assert(result);
   assert.deepEqual(result.descriptor, descriptor); assert.equal(result.runtime.browserVersion, "151.0.7922.34");
   if (expectedRuntime) assert.deepEqual(result.runtime, expectedRuntime);
   assert.equal(result.lifecycle.cleanupComplete, true); assert.equal(result.lifecycle.forcedKill, false);
   assert.equal(result.lifecycle.wallTimedOut, false); assert.equal(result.lifecycle.cleanupErrors.length, 0);
   assert.equal(result.lifecycle.networkRequests.length, 0); assert.equal(result.reader.closed, true);
+  assert.equal(processReceipt.descendants.subreaper, true); assert.equal(processReceipt.descendants.workerReturnCode, 0);
+  assert.deepEqual(processReceipt.descendants.remainingChildren, []); assert.deepEqual(processReceipt.descendants.killedPids, []);
+  if (item.expected.startsWith("delivery")) {
+    assert.equal(result.reader.acceptedReads, 1);
+    if (item.expected === "delivery-rejected") { assert(result.programDeliveryError); assert.equal(result.output, null); return; }
+    assert.equal(result.programDeliveryError, null); assert.equal(result.error, null); assert.equal(result.policyViolation, false);
+    if (item.expected === "delivery-undefined") {
+      assert.equal(result.output.result, undefined); assert.equal(result.resultPresence.output, "undefined");
+      assert.deepEqual(result.output.logs, ["undefined-return-log"]);
+    } else {
+      const value = result.output.result; assert(Object.hasOwn(value, "__proto__")); assert.deepEqual(value.__proto__, { kept: true });
+      assert.equal(value.constructor, "literal"); assert.deepEqual(value.values, [undefined, null, "undefined", -0, Infinity, NaN, 42n]);
+      assert(Object.hasOwn(value.nested, "value")); assert.equal(value.nested.value, undefined);
+    }
+    return;
+  }
   if (item.expected === "identity") {
     assert.equal(result.error, null); assert.equal(result.policyViolation, false); assert.equal(result.reader.acceptedReads, 1);
     assert.equal(result.output.result, item.entry.text); assert.equal(result.officialExecution.result, item.entry.text);
@@ -114,6 +148,7 @@ export async function qualify({ dependenciesRoot, runtimeIdentity, browserRoot, 
   assert.equal(execFileSync(executablePath, ["--version"], { encoding: "utf8", timeout: 5000 }).trim(), identity.browserVersion);
   assert.equal(git("rev-parse", "HEAD:src"), SOURCE_TREE);
   assert.equal(git("diff", "4d915bc60066dc8d6263b2a374050160d0b79b1c", "--", "src", "package.json", "package-lock.json"), "");
+  assert.equal(git("diff", "--diff-filter=MDT", "--name-only", "4d915bc60066dc8d6263b2a374050160d0b79b1c", "HEAD"), "", "Existing production/history files must remain unchanged");
   const descriptor = await describeCodeMode({ dependenciesRoot });
   await mkdir(out, { recursive: false });
   await writeFile(join(out, "descriptor.json"), json(descriptor), { flag: "wx" });
@@ -123,7 +158,8 @@ export async function qualify({ dependenciesRoot, runtimeIdentity, browserRoot, 
   for (const item of programs(entries)) {
     const supervised = await runSupervisedReplay({ dependenciesRoot, executablePath, call: item.entry.call, text: item.entry.text,
       code: item.code, executorTimeoutMilliseconds: item.expected === "timeout" ? 100 : 30000,
-      wallTimeoutMilliseconds: 35000, shutdownGraceMilliseconds: 5000, processTimeoutMilliseconds: 45000, out: join(out, item.id) });
+      wallTimeoutMilliseconds: 35000, shutdownGraceMilliseconds: 5000,
+      processTimeoutMilliseconds: item.expected === "preemption" ? 4000 : 45000, out: join(out, item.id) });
     let failure = null;
     try { check(item, supervised, descriptor, expectedRuntime); }
     catch (error) { failure = { name: error.name, message: error.message }; }
@@ -140,7 +176,9 @@ export async function qualify({ dependenciesRoot, runtimeIdentity, browserRoot, 
     node: process.version, platform: process.platform, inputManifestSHA256: INPUT_SHA, descriptorSHA256: hash(json(descriptor)),
     runtime: expectedRuntime ?? null, browser: identity, builtFiles, treeSHA256: hash(json(builtFiles)), outcomes,
     fourCompleteRoundTrips: outcomes.filter(x => x.expected === "identity" && x.passed).length,
-    negativeControlsPassed: outcomes.filter(x => x.expected !== "identity" && x.passed).length };
+    negativeControlsPassed: outcomes.filter(x => !["identity", "preemption"].includes(x.expected) && !x.expected.startsWith("delivery") && x.passed).length,
+    deliveryControlsPassed: outcomes.filter(x => x.expected.startsWith("delivery") && x.passed).length,
+    externalPreemptionPassed: outcomes.filter(x => x.expected === "preemption" && x.passed).length };
   await writeFile(join(out, "report.json"), json(report), { flag: "wx" });
   const files = await inventory(out); await writeFile(join(out, "index.json"), json({ files }), { flag: "wx" });
   assert.equal(report.status, "qualified", "Qualification failed; retained all results"); return report;

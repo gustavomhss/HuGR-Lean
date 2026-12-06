@@ -1,5 +1,6 @@
 // Research-only historical receipt boundary. No producer, filesystem or network capability.
 import assert from "node:assert/strict";
+import { decodeReplayValue } from "./codemode-delivery.mjs";
 
 const clone = value => structuredClone(value);
 const freeze = value => {
@@ -67,9 +68,28 @@ export function createCapturedCopyReader({ call, text }) {
       return text;
     },
     reject(reason, args = []) { return reject(record(args), reason); },
+    rejectUnrecordable(reason, positionalArguments) {
+      const attempt = { ordinal: attempts.length + 1, positionalArguments,
+        arguments: { unrecordable: true, reason: "non_json_argument" }, accepted: false };
+      attempts.push(attempt); return reject(attempt, reason);
+    },
     close(reason = "execution_finished") { if (!closed) { closed = true; closeReason = reason; } },
     snapshot() {
       return clone({ acceptedReads, attempts, violations, policyViolation: violations.length > 0, closed, closeReason });
     },
   });
+}
+
+/** Decode before exact matching; unsupported values must not become empty objects in Playwright. */
+export function readCapturedCopyWire(reader, wire) {
+  let request;
+  try { assert.equal(typeof wire, "string"); request = decodeReplayValue(JSON.parse(wire)); }
+  catch { return reader.reject("argument_delivery_invalid"); }
+  if (request && typeof request === "object" && !Array.isArray(request)) {
+    if (Object.keys(request).length === 1 && Object.hasOwn(request, "args") && Array.isArray(request.args)) return reader.read(...request.args);
+    if (Object.keys(request).length === 2 && Object.hasOwn(request, "argumentDeliveryError") && Object.hasOwn(request, "positionalArguments") &&
+      Number.isSafeInteger(request.positionalArguments) && request.positionalArguments >= 0)
+      return reader.rejectUnrecordable("argument_delivery_unsupported", request.positionalArguments);
+  }
+  return reader.reject("argument_delivery_invalid");
 }
