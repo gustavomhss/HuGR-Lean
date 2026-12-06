@@ -2,7 +2,7 @@ name: verify utility replay tooling
 
 on:
   push:
-    branches: [codex/lean-utility-access-review, codex/lean-openrouter-utility]
+    branches: [codex/lean-utility-access-review, codex/lean-openrouter-utility, codex/lean-readable-results-20261206]
   workflow_dispatch:
 
 permissions:
@@ -38,9 +38,9 @@ jobs:
           assert.equal(head, process.env.GITHUB_SHA);
           assert.equal(head, process.env.WORKFLOW_SHA);
           const sourceTree = git('rev-parse', 'HEAD:src');
-          assert.equal(sourceTree, 'cc96242d24a44fc9551daf9163ad0c600f330541');
+          assert.equal(sourceTree, '78ee9ba04ac329c27ca20937eb1373f949d84be1');
           writeFileSync(`${process.env.RUNNER_TEMP}/utility-identity.json`, JSON.stringify({
-            scope: 'utility replay tooling and reviewed Kafka notation revision; no real provider requests',
+            scope: 'named Kafka records and bounded backend cleanup; no real provider requests',
             head, workflowSHA: process.env.WORKFLOW_SHA, sourceTree,
             historicalImplementation: '3e9dc5ef99213efc9616e58ea1674d3b85b990d4',
             historicalSourceTree: 'e5a69c3cbfea67883664e379e33161c044b1f9fd',
@@ -62,7 +62,7 @@ jobs:
                      ('openrouter/prepared', 5, '29ecd08bd38aac8fc98a2d9acdddbbfc0142a2301c78a11c128b94f380393d02', '8adc39c5a661f2dcdb24375ff4fcc73fb7508389540283b52c245db0444c542b'),
                      ('nemotron/prepared', 6, 'dee2a3dedfee0ae64b8607478da3de07480c795e63eb6aa0c8d1856fc5440e25', '188604f8e4e827823290c0293e8d2eff5a8e919685c19f8d29fb818f7173c311')]
           for relative, protocol_number, pinned_manifest, pinned_archive in bundles:
-              active = protocol_number == 6
+              nemotron_history = protocol_number == 6
               root = base / relative
               archive = root / 'client-bundle.tar.gz'
               archive_hash = digest(archive.read_bytes())
@@ -102,13 +102,14 @@ jobs:
                   for item in manifest['files']:
                       data = read(item['file'])
                       assert len(data) == item['bytes'] and digest(data) == item['sha256'], item['file']
-                  if active:
+                  if nemotron_history:
                       assert manifest['protocol'] == 6
                       assert manifest['model']['native'] == 'openrouter/nvidia/nemotron-3-ultra-550b-a55b:free'
                       model, provider = manifest['expectedResponseModel'], manifest['expectedResponseProvider']
                       assert (model is None and provider is None) or (model in manifest['model']['allowedResponseModels'] and provider == 'Nvidia')
-                      for name in ('utility-client.mjs', 'utility-client-evidence.mjs', 'utility-client-native-events.mjs'):
-                          assert read('harness/' + name) == pathlib.Path('scripts/observed-output', name).read_bytes()
+                      # All historical executable bytes remain bound to the exact
+                      # pinned archive/manifest and per-file hashes above. The
+                      # new lifecycle method is qualified separately below.
                       protocol = 'CLIENT-UTILITY-NEMOTRON-PROTOCOL.md'
                       assert read(protocol) == pathlib.Path('docs/plans/observed-output', protocol).read_bytes()
                       assert read('client-model.json') == pathlib.Path('docs/plans/observed-output/client-model-nemotron.json').read_bytes()
@@ -149,7 +150,8 @@ jobs:
           print(f'Kafka revision: {len(members)} exact frozen files; manifest {pinned}; archive {archived}.')
           PY_REVISION
           node --input-type=module <<'NODE_REVISION'
-          import { validateBundle } from './scripts/observed-output/utility-kafka-revision.mjs';
+          import { pathToFileURL } from 'node:url';
+          const { validateBundle } = await import(pathToFileURL(`${process.env.KAFKA_REVISION_BUNDLE}/harness/utility-kafka-revision.mjs`).href);
           const { manifest } = await validateBundle(process.env.KAFKA_REVISION_BUNDLE,
             '9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d');
           console.log(`Protocol ${manifest.protocol}: ${manifest.sessions.length} physical sessions / ${manifest.cells.length} logical cells validated; zero provider calls.`);
@@ -158,6 +160,7 @@ jobs:
         run: |
           node --import tsx --test tests/observed-output-corpus.test.ts tests/observed-output-utility-client.test.ts \
             tests/observed-output-native-events.test.ts \
+            tests/observed-output-lifecycle.test.ts \
             tests/observed-output-kafka-revision.test.ts \
             | tee "$RUNNER_TEMP/utility-tests.log"
           git diff --exit-code
@@ -231,9 +234,9 @@ jobs:
           assert(['push', 'workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME));
           assert.equal(head, process.env.GITHUB_SHA);
           assert.equal(head, process.env.WORKFLOW_SHA);
-          assert.equal(sourceTree, 'cc96242d24a44fc9551daf9163ad0c600f330541');
+          assert.equal(sourceTree, '78ee9ba04ac329c27ca20937eb1373f949d84be1');
           writeFileSync(`${process.env.RUNNER_TEMP}/observed-candidate.json`, JSON.stringify({
-            scope: 'candidate identity only; revised Kafka notation, no real-model inference',
+            scope: 'candidate identity only; named Kafka records, no real-model inference',
             status: 'verified', candidateSha: head, checkoutSha: head,
             githubSha: process.env.GITHUB_SHA, workflowSha: process.env.WORKFLOW_SHA,
             sourceTree, repository: process.env.GITHUB_REPOSITORY,

@@ -4,11 +4,8 @@ import { execFileSync } from "node:child_process";
 import { chmod, cp, mkdir, mkdtemp, readFile, rm, writeFile, stat } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import test, { after, before } from "node:test";
-import { assertKafkaSearchExact, reconstructKafkaSearch } from "./helpers/kafka-search-oracle.js";
-// @ts-expect-error Developer-only replay script does not ship declarations.
-import { prepare, validateBundle, validateProvenance, kafkaSummary, shouldStop, VIEWS } from "../scripts/observed-output/utility-kafka-revision.mjs";
 // @ts-expect-error Developer-only accounting helper does not ship declarations.
 import { analyze } from "../scripts/observed-output/utility-client-evidence.mjs";
 
@@ -17,8 +14,27 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const hash = (bytes: string | Buffer) => createHash("sha256").update(bytes).digest("hex");
 const json = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
 let area: string, bundle: string, options: Data, manifest: Data, source: Data, receipts: Data, receiptBytes: Data;
+let prepare: any, validateBundle: any, validateProvenance: any, kafkaSummary: any, shouldStop: any, VIEWS: Data;
+let assertKafkaSearchExact: any, reconstructKafkaSearch: any;
 before(async () => {
   area = await mkdtemp(path.join(os.tmpdir(), "lean-kafka-revision-test-"));
+  // Protocol 7 is immutable history. Test its original executable and oracle from
+  // the pinned archive, not a mixture of that experiment and today's formatter.
+  const historical = path.join(area, "historical"), frozen = path.join(area, "frozen-v7");
+  await mkdir(frozen);
+  const v7 = path.join(ROOT, "fixtures/observed-output/utility-client/nemotron/kafka-revision-prepared/client-bundle.tar.gz");
+  assert.equal(hash(await readFile(v7)), "54bb2d89662fd825e362d5a35f5a58685dcf23539c27d151f9164a925bc31c8f");
+  execFileSync("tar", ["-xzf", v7, "-C", frozen, "--strip-components=1"]);
+  const scriptRoot = path.join(historical, "scripts/observed-output");
+  await cp(path.join(frozen, "harness"), scriptRoot, { recursive: true });
+  await mkdir(path.join(historical, "tests/helpers"), { recursive: true });
+  await cp(path.join(frozen, "harness/kafka-search-oracle.ts"), path.join(historical, "tests/helpers/kafka-search-oracle.ts"));
+  await mkdir(path.join(historical, "docs/plans/observed-output"), { recursive: true });
+  await cp(path.join(frozen, "CLIENT-UTILITY-KAFKA-REVISION-PROTOCOL.md"), path.join(historical, "docs/plans/observed-output/CLIENT-UTILITY-KAFKA-REVISION-PROTOCOL.md"));
+  await cp(path.join(frozen, "peer-review"), path.join(historical, "fixtures/observed-output/utility-client/nemotron/corpus-v6/peer-review"), { recursive: true });
+  await writeFile(path.join(historical, "package.json"), '{"type":"module"}\n');
+  ({ prepare, validateBundle, validateProvenance, kafkaSummary, shouldStop, VIEWS } = await import(pathToFileURL(path.join(scriptRoot, "utility-kafka-revision.mjs")).href));
+  ({ assertKafkaSearchExact, reconstructKafkaSearch } = await import(pathToFileURL(path.join(historical, "tests/helpers/kafka-search-oracle.ts")).href));
   const prior = path.join(area, "prior"), candidate = path.join(area, "candidate"), ci = path.join(area, "ci");
   await mkdir(prior); await mkdir(candidate); await mkdir(ci);
   const archive = path.join(ROOT, "fixtures/observed-output/utility-client/nemotron/prepared/client-bundle.tar.gz");

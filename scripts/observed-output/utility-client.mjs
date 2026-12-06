@@ -23,6 +23,7 @@ export const MODEL = { providerID: "openrouter", modelID: "nvidia/nemotron-3-ult
 export const OPENROUTER_BODY = { provider: { only: ["nvidia"], allow_fallbacks: false, require_parameters: true,
   max_price: { prompt: 0, completion: 0, request: 0 } }, reasoning: { enabled: false } };
 export const SESSION_INTERVAL = 4000;
+export const BACKEND_SHUTDOWN_GRACE = 5000;
 const DEADLINE = 300000, LIMIT = 16 * 1024 * 1024;
 const json = x => JSON.stringify(x, null, 2) + "\n";
 const hash = x => createHash("sha256").update(x).digest("hex");
@@ -60,7 +61,7 @@ export const ARGV = ["run", "--format", "json", "--thinking", "--model", MODEL.n
 export const LIFECYCLE = { serverArgv: SERVER_ARGV, server: "one owned native backend per session; URL from child readiness only",
   transcript: "native /event stream ready before fresh empty session creation; one attached CLI submission; no reconstructed CLI events",
   deadline: "one monotonic five-minute cap includes startup, attached client, export and evidence collection",
-  cleanup: "stop backend after evidence or failure; SIGTERM then SIGKILL after 1500ms; retain receiver until backend closes; reanalyze final evidence" };
+  cleanup: "stop backend after evidence or failure; owned backend SIGTERM grace 5000ms, other child grace 1500ms; record termination intent and force; retain receiver until backend closes; reanalyze final evidence" };
 export function validateResponseIdentity(model, provider, required = true) {
   if (!required && model == null && provider == null) return;
   assert(MODEL.allowedResponseModels.includes(model), "Freeze an observed response identity of the selected Nemotron model before corpus execution");
@@ -146,14 +147,18 @@ export async function receiver(onAccessBlock = () => {}) {
     }),
     close: () => { closing ??= new Promise(resolve => server.close(resolve)); changed(); return closing; } };
 }
-export async function execute(binary, argv, { cwd, env, input = "", timeout = DEADLINE, signal, onStdout }) {
+export async function execute(binary, argv, { cwd, env, input = "", timeout = DEADLINE, signal, onStdout, shutdownGrace = 1500 }) {
+  assert(Number.isSafeInteger(shutdownGrace) && shutdownGrace > 0 && shutdownGrace <= 30000, "Child shutdown grace must be 1..30000ms");
   const started = performance.now(); let timedOut = false, truncated = false, forced = false, failure, killTimer;
+  let terminationRequestedAt = null, terminationRequestedElapsedMilliseconds = null, forceRequestedAt = null;
   if (signal?.aborted) return { spawned: false, exitCode: null, signal: "ABORTED", stdout: "", stderr: "", timedOut: false, truncated: false, elapsedMilliseconds: 0 };
   const child = spawn(binary, argv, { cwd, env, stdio: ["pipe", "pipe", "pipe"], detached: process.platform !== "win32" });
   const chunks = [[], []], sizes = [0, 0];
   const kill = () => {
+    if (terminationRequestedAt !== null) return;
+    terminationRequestedAt = new Date().toISOString(); terminationRequestedElapsedMilliseconds = performance.now() - started;
     const send = s => { try { process.kill(process.platform === "win32" ? child.pid : -child.pid, s); } catch {} };
-    send("SIGTERM"); killTimer ??= setTimeout(() => { forced = true; send("SIGKILL"); }, 1500);
+    send("SIGTERM"); killTimer = setTimeout(() => { forced = true; forceRequestedAt = new Date().toISOString(); send("SIGKILL"); }, shutdownGrace);
   };
   const timer = setTimeout(() => { timedOut = true; kill(); }, timeout);
   signal?.addEventListener("abort", kill, { once: true });
@@ -168,12 +173,14 @@ export async function execute(binary, argv, { cwd, env, input = "", timeout = DE
   });
   clearTimeout(timer); clearTimeout(killTimer); signal?.removeEventListener("abort", kill);
   return { ...result, spawned: Number.isInteger(child.pid), pid: child.pid, stdout: Buffer.concat(chunks[0]).toString("utf8"), stderr: Buffer.concat(chunks[1]).toString("utf8"),
-    timedOut, truncated, forced, failure, elapsedMilliseconds: performance.now() - started };
+    timedOut, truncated, forced, failure, shutdownGraceMilliseconds: shutdownGrace,
+    terminationRequestedAt, terminationRequestedElapsedMilliseconds, forceRequestedAt, elapsedMilliseconds: performance.now() - started };
 }
 export async function startNativeServer(binary, { cwd, env, deadline, signal, argv = SERVER_ARGV }) {
   const stop = new AbortController(), ended = new AbortController(); let pending = "", url, readyAt, closing = false, resolveReady;
   const ready = new Promise(resolve => { resolveReady = resolve; });
-  const result = execute(binary, argv, { cwd, env, timeout: remaining(deadline), signal: signal ? AbortSignal.any([signal, stop.signal]) : stop.signal,
+  const result = execute(binary, argv, { cwd, env, timeout: remaining(deadline), shutdownGrace: BACKEND_SHUTDOWN_GRACE,
+    signal: signal ? AbortSignal.any([signal, stop.signal]) : stop.signal,
     onStdout: chunk => {
       pending += chunk; const lines = pending.split(/\r?\n/); pending = lines.pop();
       for (const line of lines) {

@@ -2,7 +2,8 @@ import type { Reduction, Span } from "./types.js";
 
 // Fixed representation syntax only. Every input-specific label/value remains a source span.
 const FORMATTING = new Set(["", " ", "\t", "\n", ":", ",", "[", "]", "{", "}", "-", "=", ": ", '"scope":', '"columns":', '"rows":', '"cellEncoding":"optional"', "text",
-  '"cellEncoding":"Each row is one distinct returned record. Match cells to columns in order; never swap offset and partition. [] copies the previous row\'s exact value in that column, including payloads; it is not empty or missing."',
+  '"referenceEncoding":"sameAs copies the entire same field from the earlier record identified by partition and offset."',
+  '"records":', '{"sameAs":{"partition":', ',"offset":',
   "copy_message: =N repeats the exact same field path from results[index=N] in this block.\n",
 ]);
 const record = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === "object" && !Array.isArray(value);

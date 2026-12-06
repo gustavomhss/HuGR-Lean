@@ -42,45 +42,104 @@ const embeddedArgs = () => ({ ...args(), max_value_bytes: 1048576 });
 
 test("Kafka native corpus reconstructs every lexical field, occurrence and scope fact", () => {
   const sizes: number[] = [];
-  for (const [name, bytes] of [["difference", 2280], ["identities", 1135], ["limited", 1256]] as const) {
+  for (const [name, bytes] of [["difference", 3392], ["identities", 1584], ["limited", 1326]] as const) {
     const source = native(name), replacement = changed(source, args(name));
     assertKafkaSearchExact(source, replacement);
     assert.equal(Buffer.byteLength(replacement), bytes); sizes.push(bytes);
   }
   const noGain = result(native("no-gain"), args("no-gain"));
   assert.equal(noGain.status, "passthrough"); assert.equal(noGain.outputBytes, 154);
-  assert.equal(sizes.reduce((sum, bytes) => sum + bytes, 154), 4825);
+  assert.equal(sizes.reduce((sum, bytes) => sum + bytes, 154), 6456);
 });
 
 test("Kafka sharing retains explicit identities and the differing payload between equal payload runs", () => {
-  const table = JSON.parse(changed()).matches;
-  const column = (name: string) => table.columns.indexOf(name);
-  assert.equal(table.rows.length, 9);
-  assert.deepEqual(table.rows[1][column("value")], []);
-  assert.equal(JSON.parse(table.rows[7][column("value")]).status, "rejected");
-  assert.equal(JSON.parse(table.rows[8][column("value")]).status, "accepted", "A-B-A must not repeat B as A");
-  assert.notDeepEqual(table.rows[1][column("headers")], [], "Changed provenance timestamp remains inline");
-  assert.deepEqual(table.rows[2][column("headers")], []);
-  for (const row of table.rows) for (const identity of ["partition", "offset", "timestamp"])
-    assert.ok(!Array.isArray(row[column(identity)]), `${identity} must be explicit in every occurrence`);
+  const records = JSON.parse(changed()).matches.records;
+  assert.equal(records.length, 9);
+  assert.deepEqual(records[1].value, { sameAs: { partition: 0, offset: 0 } });
+  assert.equal(JSON.parse(records[7].value).status, "rejected");
+  assert.equal(records[7].partition, 1); assert.equal(records[7].offset, 2);
+  assert.deepEqual(records[8].value, { sameAs: { partition: 0, offset: 0 } }, "A-B-A references the earlier inline A, never B");
+  assert.equal(typeof records[1].headers["kafka-mcp-produced-at"], "string", "Changed provenance remains inline");
+  assert.deepEqual(records[2].headers, { sameAs: { partition: 1, offset: 0 } });
+  for (const row of records) {
+    assert.deepEqual(Object.keys(row), Object.keys(JSON.parse(native()).matches[0]));
+    for (const identity of ["partition", "offset", "timestamp"])
+      assert.ok(row[identity] !== undefined && typeof row[identity] !== "object", `${identity} must be explicit in every occurrence`);
+  }
 });
 
-test("Kafka table explains reading before cells and rejects address swaps or absent repeats", () => {
+test("Kafka named records explain direct references and reject address swaps or absent payloads", () => {
   const source = native("limited"), replacement = changed(source, args("limited"));
-  const table = JSON.parse(replacement).matches;
-  assert.deepEqual(Object.keys(table), ["cellEncoding", "columns", "rows"]);
-  assert.equal(Buffer.byteLength(table.cellEncoding), 212);
+  const view = JSON.parse(replacement).matches;
+  assert.deepEqual(Object.keys(view), ["referenceEncoding", "records"]);
+  assert.deepEqual(view.records[1].value, { sameAs: { partition: 2, offset: 1 } });
   const reconstructed = JSON.parse(reconstructKafkaSearch(replacement)).matches;
   assert.equal(reconstructed.length, 2);
   assert.ok(reconstructed[0].value.length > 0);
-  assert.equal(reconstructed[1].value, reconstructed[0].value, "[] carries the complete prior payload");
-  const swapped = JSON.parse(replacement), columns = swapped.matches.columns;
-  const offset = columns.indexOf("offset"), partition = columns.indexOf("partition");
-  [columns[offset], columns[partition]] = [columns[partition], columns[offset]];
-  assert.throws(() => assertKafkaSearchExact(source, JSON.stringify(swapped)), /Kafka reconstruction changed/);
-  const absent = JSON.parse(replacement), value = absent.matches.columns.indexOf("value");
-  absent.matches.rows[1][value] = "";
+  assert.equal(reconstructed[1].value, reconstructed[0].value, "Direct reference carries the complete payload");
+  const swapped = JSON.parse(replacement), reference = swapped.matches.records[1].value.sameAs;
+  [reference.offset, reference.partition] = [reference.partition, reference.offset];
+  assert.throws(() => assertKafkaSearchExact(source, JSON.stringify(swapped)), /earlier same-field value/);
+  const absent = JSON.parse(replacement);
+  absent.matches.records[1].value = "";
   assert.throws(() => assertKafkaSearchExact(source, JSON.stringify(absent)), /Kafka reconstruction changed/);
+});
+
+test("Kafka reference oracle rejects chains, forward/self targets, cross-field targets and implicit repeats", () => {
+  const source = native(), replacement = changed(source);
+  const changes = [
+    (rows: any[]) => { rows[2].value = { sameAs: { partition: 1, offset: 0 } }; }, // prior value is itself a ref
+    (rows: any[]) => { rows[1].value = { sameAs: { partition: 1, offset: 0 } }; }, // self
+    (rows: any[]) => { rows[1].value = { sameAs: { partition: 1, offset: 2 } }; }, // forward
+    (rows: any[]) => { delete rows[1].headers; }, // later header references lose their source
+    (rows: any[]) => { rows[1].value.sameAs.field = "headers"; },
+    (rows: any[]) => { rows[1].value.sameAs.offset = "0"; },
+    (rows: any[]) => { rows[1].value = []; },
+    (rows: any[]) => { rows[1].partition = { sameAs: { partition: 0, offset: 0 } }; },
+  ];
+  for (const action of changes) {
+    const damaged = JSON.parse(replacement); action(damaged.matches.records);
+    assert.throws(() => assertKafkaSearchExact(source, JSON.stringify(damaged)));
+  }
+});
+
+test("Kafka references do not collide with literal sameAs payloads or string-valued headers", () => {
+  const source = edit(d => { for (const row of d.matches) {
+    row.value = '{"sameAs":{"partition":0,"offset":2},"note":"literal payload — 😀"}';
+    row.value_bytes = Buffer.byteLength(row.value); row.format = "text";
+    row.headers = { sameAs: '{"partition":0,"offset":2} is a literal header string' };
+  } });
+  const replacement = changed(source); assertKafkaSearchExact(source, replacement);
+  const rows = JSON.parse(replacement).matches.records;
+  assert.equal(typeof rows[0].value, "string"); assert.equal(typeof rows[0].headers.sameAs, "string");
+  assert.deepEqual(rows[1].headers, { sameAs: { partition: 0, offset: 0 } });
+  declines(edit(d => { d.matches[0].value = { sameAs: { partition: 0, offset: 2 } }; }));
+  declines(edit(d => { d.matches[0].headers = { sameAs: { partition: 0, offset: 2 } }; }));
+});
+
+test("Kafka references preserve distinct lexical spellings and only replace larger UTF8 values", () => {
+  const body = "a".repeat(80);
+  const source = edit(d => { for (const row of d.matches) {
+    row.value = body; row.value_bytes = body.length; row.format = "text";
+  } }).replace(`"value":"${body}"`, `"value":"\\u0061${body.slice(1)}"`);
+  const replacement = changed(source); assertKafkaSearchExact(source, replacement);
+  const records = JSON.parse(replacement).matches.records;
+  assert.equal(records[0].value, records[1].value);
+  assert.equal(typeof records[1].value, "string", "Equal decoded strings with unequal lexemes stay separately inline");
+  assert.deepEqual(records[2].value, { sameAs: { partition: 1, offset: 0 } });
+  for (const body of ["short", "x".repeat(35), "😀".repeat(9)]) {
+    const literal = edit(d => { for (const row of d.matches) {
+      row.value = body; row.value_bytes = Buffer.byteLength(body); row.format = "text";
+    } });
+    const view = changed(literal); assertKafkaSearchExact(literal, view);
+    const value = JSON.parse(view).matches.records[1].value;
+    if (Buffer.byteLength(JSON.stringify(body)) <= 37) assert.equal(value, body);
+    else assert.deepEqual(value, { sameAs: { partition: 0, offset: 0 } });
+  }
+  const short = edit(d => { for (const row of d.matches) {
+    row.headers = {}; row.value = "x"; row.value_bytes = 1; row.format = "text";
+  } });
+  assert.equal(result(short).status, "passthrough", "Unhelpful reference notation must not replace short native records");
 });
 
 test("Kafka method and complete-success identity are narrow and parameter-bound", () => {
@@ -143,7 +202,7 @@ test("Kafka validates producer scope and counts without equating limited bodies 
   assertKafkaSearchExact(capped, changed(capped, { ...args(), max_messages_scanned: 9 }));
 });
 
-test("Kafka preserves member order and exact key lexemes, refusing nonuniform columns", () => {
+test("Kafka preserves member order and exact key lexemes, retaining narrow field-order admission", () => {
   const reversed = edit(d => { for (let i = 0; i < d.matches.length; i++) d.matches[i] = Object.fromEntries(Object.entries(d.matches[i]).reverse()); });
   assertKafkaSearchExact(reversed, changed(reversed));
   const rootOrder = JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(native())).reverse()));
@@ -166,7 +225,7 @@ test("Kafka preserves int64 identities beyond JavaScript precision and UTF16 sou
   const view = changed(large); assertKafkaSearchExact(large, view);
   assert.ok(view.includes("9007199254740993"));
   const markers = edit(d => { for (const row of d.matches) {
-    row.value = "[] 😀 \\\" \\n"; row.value_bytes = Buffer.byteLength(row.value); row.format = "text";
+    row.value = "[] 😀 \\\" \\n".repeat(8); row.value_bytes = Buffer.byteLength(row.value); row.format = "text";
     row.headers = { "": "", "[]": "[]", "emoji": "😀" };
   } });
   assertKafkaSearchExact(markers, changed(markers));
@@ -259,6 +318,6 @@ test("Kafka independent oracle detects lost data even when emitted and required 
   JSON.parse(view); // Valid notation and intact declared spans are insufficient to prove preservation.
   assert.throws(() => assertKafkaSearchExact(source, view), /Kafka reconstruction changed/);
   const original = changed(), swapped = JSON.parse(original);
-  [swapped.matches.rows[0], swapped.matches.rows[1]] = [swapped.matches.rows[1], swapped.matches.rows[0]];
+  [swapped.matches.records[0], swapped.matches.records[1]] = [swapped.matches.records[1], swapped.matches.records[0]];
   assert.throws(() => assertKafkaSearchExact(source, JSON.stringify(swapped)));
 });
