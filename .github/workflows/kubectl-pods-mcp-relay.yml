@@ -28,6 +28,7 @@ jobs:
       - run: npm run structure
       - run: npm run typecheck
       - run: python3 scripts/kubectl-pods-mcp-mailbox-test.py
+      - run: python3 scripts/kubectl-pods-mcp-publish-test.py
       - run: npm run build
   mcp_client:
     name: official MCP client synthetic elicitation
@@ -90,6 +91,10 @@ jobs:
     # Ordinary pushes only run the offline checks above.
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[k3-transport]')
     needs: check
+    # Only this synthetic transport job creates new request data on the mailbox
+    # ref. The MCP client job has no write permission and never receives a token.
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults:
@@ -114,12 +119,19 @@ jobs:
           assert head == os.environ['CANDIDATE_SHA'] == os.environ['WORKFLOW_SHA']
           assert os.environ['GITHUB_REPOSITORY'] == 'gustavomhss/HuGR-Lean'
           PY
-      - name: Publish synthetic request with a 110 second deadline
+      - name: Prepare synthetic request with a 110 second deadline
         run: |
           python3 scripts/kubectl-pods-mcp-mailbox.py prepare \
             --output "$PROBE_ROOT" --run-id "$GITHUB_RUN_ID" \
             --run-attempt "$GITHUB_RUN_ATTEMPT" --candidate-sha "$CANDIDATE_SHA"
           cat "$PROBE_ROOT/request.json" "$PROBE_ROOT/envelope.json"
+      - name: Publish the synthetic request on the isolated mailbox ref
+        env:
+          MCP_MAILBOX_PUBLISH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/kubectl-pods-mcp-publish.py \
+            --prepared "$PROBE_ROOT" --repository "$GITHUB_REPOSITORY" \
+            --mailbox-ref "$MAILBOX_REF"
       - name: Preserve the request while the job is live
         uses: actions/upload-artifact@v4
         with:

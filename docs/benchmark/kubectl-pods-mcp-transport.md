@@ -20,6 +20,16 @@ The official MCP Inspector 2.18.0, source
 documents parked form elicitations in `mcpdo`, including an agent relaying the
 request to a human. `elicitation/respond` completes the same pending call. The
 Inspector's ten-minute parking timeout does not extend LeanCTX's 110 seconds.
+Source inspection found a shorter effective limit in the published Inspector
+2.18.0 bundle: `mcpdo` stores `serverSettings.requestTimeout`, but
+`createConnectionClient` does not pass it as the `InspectorClient` timeout.
+For a legacy `tools/call`, SDK 2.4.0 therefore uses its 60,000 ms default.
+An inbound elicitation does not pause that timer, and `mcpdo` disables progress
+callbacks that could reset it. A configured 130,000 ms is not an effective
+130-second request budget. This is a source finding, not a delayed runtime
+measurement. Any controller for this unmodified client must leave execution
+time inside that 60-second budget; the prepared client uses 55 seconds as a
+conservative maximum for returning a decision.
 The [MCP specification](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation)
 permits different user interfaces, while requiring clear server identity,
 reviewable answers, decline and cancel choices.
@@ -45,14 +55,23 @@ response cannot complete the probe. Repository commits prove transport only,
 not human origin.
 
 Responses live on `codex/lean-kubectl-mcp-mailbox`, separate from the product
-branch and the Actions feature branch. The CI token has only `contents: read`.
+branch and the Actions feature branch. Offline and MCP client jobs retain
+`contents: read`. Only the synthetic transport job has `contents: write`.
+Its token is exposed only to the request publisher and the GET-only mailbox
+waiter, never to the MCP client job.
+The publisher is restricted to this repository/ref and to the exact synthetic
+ack fixture. It performs one create-only PUT, never updates an existing file,
+and does not retry an uncertain write. It publishes the complete request,
+envelope and their hashes at `requests/<runId>-<runAttempt>/transport.json`.
+No GitHub token is forwarded to an MCP child.
 No cluster credential, token, environment dump or raw capture belongs in that
 mailbox. It does not expose a runner port or create a public tunnel.
 
 The `kubectl-pods-mcp-relay.yml` workflow runs offline checks on relevant pushes.
 A push whose commit message contains `[k3-transport]`, or a manual dispatch,
-starts one bounded synthetic probe. The request is printed in a completed step
-and uploaded before the wait step, allowing live retrieval to be measured.
+starts one bounded synthetic probe. The request is printed, published to the
+isolated mailbox ref and uploaded before the wait step. The same connector
+that writes a response can read the request without waiting for GitHub logs.
 The workflow preserves the outcome even after expiry. A successful probe proves
 only that this transport completed within its deadline; it is not K3 or K6.
 
@@ -70,8 +89,16 @@ On `993cea4d3f6c9021fbdfbbce11bc12d59c4465bc`, the first transport completed in
 also passed all seventeen offline controls, typecheck, structure and build.
 That leaves insufficient practical time for a human response. The live request
 was readable through the normal GitHub job UI; the log-download connector
-returned 404 until job completion. A second bounded probe uses that observed UI
-route directly. The earlier workflow-only attempt on `73a2bf1` failed GitHub's
+returned 404 until job completion. The second probe on `1c845880` could not be
+read in time because browser navigation timed out; no response was submitted.
+Its waiter stopped with `GitHub GET failed; transport errors are not retried`.
+[Run 47685664232](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47685664232)
+did independently pass the official client's three synthetic form exchanges:
+acknowledge, decline and cancel. That result proves neither a real approval nor
+a LeanCTX comparison. Direct mailbox publication is the next transport test;
+it has no successful timing measurement yet.
+
+The earlier workflow-only attempt on `73a2bf1` failed GitHub's
 validation before any job because `runner.temp` was used in job-level `env`;
 the path now comes from a runner step.
 
