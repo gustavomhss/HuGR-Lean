@@ -1,0 +1,1455 @@
+{
+  "schema": "private-contract-blinding-map-v1",
+  "protocol": 11,
+  "freeze_commit": "e30acdf156d61edcac777dff785b1699f5566bce",
+  "manifest_sha256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+  "packet_sha256": "650b92013b1cb499b25424eeed8b434b05f6016253bef365bbb89af9c54cbdec",
+  "terminal_report_sha256": "a2b7845b865fe6f6e904fdf3a57835cb38645d685ae161969731740e47c566f4",
+  "blinding_algorithm": "Sort ascending by SHA-256 of UTF-8 workflow ID; assign R01 through R32. Assignment never uses answer content or outcomes.",
+  "run_report": {
+    "protocol": 11,
+    "status": "incomplete; remaining submissions blocked",
+    "plannedWorkflows": 32,
+    "plannedFreshRequests": 32,
+    "plannedFinalAnswers": 32,
+    "attemptedRequests": 1,
+    "knownAttemptedRequests": 1,
+    "observedModelCalls": 0,
+    "nativeRetries": 0,
+    "providerRequestCount": null,
+    "primaryTotals": {
+      "native-current": null,
+      "lean-current": null,
+      "native-explicit": null,
+      "lean-explicit": null
+    },
+    "inputTotals": {
+      "native-current": null,
+      "lean-current": null,
+      "native-explicit": null,
+      "lean-explicit": null
+    },
+    "outputTotals": {
+      "native-current": null,
+      "lean-current": null,
+      "native-explicit": null,
+      "lean-explicit": null
+    },
+    "primaryTokens": null,
+    "knownPhysicalSubtotal": 0,
+    "knownInputTokenSubtotal": 0,
+    "knownOutputTokenSubtotal": 0,
+    "conflictingAttemptIdentities": [],
+    "completedWorkflows": 0,
+    "structurallySuccessfulWorkflows": 0,
+    "reductionLeanVsNative": {
+      "current": null,
+      "explicit": null
+    },
+    "contractTokenDifference": {
+      "native": null,
+      "lean": null,
+      "interaction": null
+    },
+    "allCriticalAnswersCorrect": null,
+    "taskCredit": null,
+    "promotion": "HOLD pending independent semantic grading",
+    "limitation": "Full SDK input/output costs include the system contract, final answer and every observed native attempt. Unqualified totals stay unknown; known unique attempt costs remain. Native submission counts do not establish provider HTTP counts or independent billing.",
+    "admissionCI": {
+      "id": 47709155193,
+      "head_sha": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+      "workflow_sha": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+      "platform": "linux",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "run_attempt": 1,
+      "workflow": "response-contract-study.yml"
+    }
+  },
+  "terminal_setup_error": null,
+  "items": [
+    {
+      "review_id": "R01",
+      "workflow_id": "case-1-versions-native-current-1",
+      "case_id": "case-1-versions",
+      "condition": "native-current",
+      "trial": 1,
+      "workflow_id_sha256": "3e9678314becc51c50db31ad779691d528df3036b245f4d45327c185b229bffd",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "Native attached client did not finish normally",
+      "observation_problems": [
+        "Native observation barrier incomplete",
+        "Native evidence/prompt/history problem",
+        "Accounting or model/provider policy failed",
+        "Native session identity differs",
+        "Unknown SDK attempt inventory",
+        "Unknown or unreconciled cost",
+        "Final native text/attempt mismatch",
+        "Native attached client cleanup failed",
+        "Native backend cleanup failed",
+        "Native event cleanup incomplete",
+        "Unproved owned native execution cleanup",
+        "Unproved owned native exportReceipt cleanup",
+        "native backend cleanup failed or exceeded its bound",
+        "native SSE cleanup incomplete"
+      ],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": null,
+          "reason": "unknown/incomplete SDK accounting; see attempts and problems"
+        },
+        "observedModelCalls": 0,
+        "nativeRetries": 0
+      },
+      "result_sha256": "ea59e265f9c68eeb83a62edb55252cef597fdc591163dcf2ade46ea3a4337ef8"
+    },
+    {
+      "review_id": "R02",
+      "workflow_id": "case-4-no-gain-lean-current-2",
+      "case_id": "case-4-no-gain",
+      "condition": "lean-current",
+      "trial": 2,
+      "workflow_id_sha256": "3f1318de9eb6db87b19b3bccc6c945db0d02d211358a743eefa0bf8f969d5d5d",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "3515412480a8ef6ea953071f5ebd7882a30164c4916cf020e99d7dad76c7210b"
+    },
+    {
+      "review_id": "R03",
+      "workflow_id": "case-3-unrelated-equal-native-explicit-1",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "native-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "436501ec9e7d396893f2013dacf66241384989cc07eaf861e287afe3bfe260c4",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "dd3b31e3839b4e58f11ecaa5d679460a07ddcaa22660947fed9bf476afa5bd89"
+    },
+    {
+      "review_id": "R04",
+      "workflow_id": "case-3-unrelated-equal-native-current-1",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "native-current",
+      "trial": 1,
+      "workflow_id_sha256": "44fd5ea01f18fc673163fbc94c6359b88155b9b77d15b44472d546afd22fbdd1",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "19eb5ba6c59e5b5684c12a7b8442c6ae42e6eb6c2303fc291a2103841946930a"
+    },
+    {
+      "review_id": "R05",
+      "workflow_id": "case-2-partial-fanout-lean-current-2",
+      "case_id": "case-2-partial-fanout",
+      "condition": "lean-current",
+      "trial": 2,
+      "workflow_id_sha256": "4c3228fe8036040d0af178e9948b4809f82adcf5ff2e4f660ffb533113d35a8c",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "c42de87e0dbd1b87a7143fcbb9ca8aee64269a069c54aa9aee4f2c400fba3682"
+    },
+    {
+      "review_id": "R06",
+      "workflow_id": "case-4-no-gain-native-explicit-1",
+      "case_id": "case-4-no-gain",
+      "condition": "native-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "4ef9b59956b8e8de9fd931e95d73bd7347cf1e8f1a1c5295c51fa84b41028311",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "14d502cc0b48b1dcb618cfbdf40080d6ef4c1bea4ff10b0b6f5f9f5b1851ed31"
+    },
+    {
+      "review_id": "R07",
+      "workflow_id": "case-4-no-gain-lean-explicit-2",
+      "case_id": "case-4-no-gain",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "6aa66778a88e2b8e260eea266ade0ca98f89f1efdac3dbf904bf975555e21a64",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "b2ec52d8b5770931cde00251ca33beda473c60c6ceffe16dd98f48a58d3344bd"
+    },
+    {
+      "review_id": "R08",
+      "workflow_id": "case-1-versions-lean-explicit-2",
+      "case_id": "case-1-versions",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "6dd8bc44c99a8a16951ce87d46b79b88bac41fc2bbcc43ffde980151ed0c296f",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "d5c1a24ab646b379c52555d9aefe09a83645e817e1c1560e667bf07cf9ad093f"
+    },
+    {
+      "review_id": "R09",
+      "workflow_id": "case-1-versions-lean-current-2",
+      "case_id": "case-1-versions",
+      "condition": "lean-current",
+      "trial": 2,
+      "workflow_id_sha256": "715a65b4c4d11a96070d6d0d3a7d01d0223c6e26c662d43573e1f93b74b81139",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "ffb792fdc1c93de1a3abdaa1c4c6bc7a55dc0aea69c1bed2d48b0b1c21b52791"
+    },
+    {
+      "review_id": "R10",
+      "workflow_id": "case-4-no-gain-native-explicit-2",
+      "case_id": "case-4-no-gain",
+      "condition": "native-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "7f48c4b489f92dfe82b5f4c420c839f11476c8ddce17edc95c187d891c8afd22",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "31334b4c3fa1d259ebd0b4411cf831c5aaf05fbf2ccfc58f434ba17853bd588c"
+    },
+    {
+      "review_id": "R11",
+      "workflow_id": "case-1-versions-native-explicit-1",
+      "case_id": "case-1-versions",
+      "condition": "native-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "8500dc55f39c8401a008868ad9bc300d88170453dae869d267acde4c3974e008",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "f2a13e8245fdb24488406bdeb1613fa90721341e639350fc34120695d2e6a877"
+    },
+    {
+      "review_id": "R12",
+      "workflow_id": "case-2-partial-fanout-lean-current-1",
+      "case_id": "case-2-partial-fanout",
+      "condition": "lean-current",
+      "trial": 1,
+      "workflow_id_sha256": "85309ae879dea8fdcadb67edb7e79af59ea59ad8a418365e685220f77b5b6afb",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "5733b07958025a7106b650f95b30e27ad4f9dc955a37d71f39ad49c59a6e0ff4"
+    },
+    {
+      "review_id": "R13",
+      "workflow_id": "case-3-unrelated-equal-native-explicit-2",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "native-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "8963efc88ec96cf20c2ea4c1e0de75443d3e382098efafbfef57e50fc6cc18ad",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "88a0f276d3e0c264ce4251efb5a070c993f985e5b5937dc28f5426654f2c8b8d"
+    },
+    {
+      "review_id": "R14",
+      "workflow_id": "case-1-versions-lean-current-1",
+      "case_id": "case-1-versions",
+      "condition": "lean-current",
+      "trial": 1,
+      "workflow_id_sha256": "8be49621729f0b5c04a21120a2b886a7c4bb3f4f27886b324548f0beac480b7a",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "8d535e4af3269598bcb23c792f7f504ad7c4e44e1b75eef1370ec2f116b7bd6f"
+    },
+    {
+      "review_id": "R15",
+      "workflow_id": "case-1-versions-native-current-2",
+      "case_id": "case-1-versions",
+      "condition": "native-current",
+      "trial": 2,
+      "workflow_id_sha256": "90e9157162825d1c1a8b9354b2d6709023f43e8633342e2944154f9ff8178500",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "f4f522a97adcb4df6ade1e5ab442721b0f8e41efa6599fce844b84d1bdf30b2a"
+    },
+    {
+      "review_id": "R16",
+      "workflow_id": "case-2-partial-fanout-lean-explicit-1",
+      "case_id": "case-2-partial-fanout",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "91b7d47b66279f7d316ba6d90a732d96ba70675821ff23895092243a2eda159e",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "f3a531423981dc30c82788cdd37ee22b1f03360187fbbe1301ea3e5518e8f4ca"
+    },
+    {
+      "review_id": "R17",
+      "workflow_id": "case-3-unrelated-equal-lean-explicit-1",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "94ab677fb06e24c5e95887efcf38f3aef52c961beff537db47ad6088e98cff0e",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "5ccc2de8ca3198b95def1ad41a32c18c470da5512eb2fb6a7ddc1adb52922f7a"
+    },
+    {
+      "review_id": "R18",
+      "workflow_id": "case-3-unrelated-equal-lean-current-2",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "lean-current",
+      "trial": 2,
+      "workflow_id_sha256": "95d90ba333337e43485aa5a00772b5ee9eb313a687dd572e97161a23473ead9f",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "0f49be9d6f647845136ac0d25dd93765e030dbc6b36a358a37adac8b7ebeb3b7"
+    },
+    {
+      "review_id": "R19",
+      "workflow_id": "case-4-no-gain-lean-current-1",
+      "case_id": "case-4-no-gain",
+      "condition": "lean-current",
+      "trial": 1,
+      "workflow_id_sha256": "97105e777300213c26d663b4d1fab6345a03f9bd750bb52d1c81e49bccecd8d5",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "b67cb7bd5a9af164e91099ad2874592972ec93db0e84969fdd851db8a5e4a21f"
+    },
+    {
+      "review_id": "R20",
+      "workflow_id": "case-1-versions-native-explicit-2",
+      "case_id": "case-1-versions",
+      "condition": "native-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "9f72812ba38a059071e82291824abc9b7bf8f739918afcac264e2730310680b7",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "920e67bf5ca2ab59dad76edf5cf189054209759fe40c28d8ce8cff7d6f8d0033"
+    },
+    {
+      "review_id": "R21",
+      "workflow_id": "case-2-partial-fanout-native-explicit-2",
+      "case_id": "case-2-partial-fanout",
+      "condition": "native-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "a2579bee8643ecc794a7b1df2f88a619861aed94f387c415979642949cdb896e",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "49a3c00a8b0db9771d97099873911c33d31d01bc7b252ec4f47aeeb7a5e400d3"
+    },
+    {
+      "review_id": "R22",
+      "workflow_id": "case-4-no-gain-native-current-1",
+      "case_id": "case-4-no-gain",
+      "condition": "native-current",
+      "trial": 1,
+      "workflow_id_sha256": "aa8b2034bb8a20a6c57f3ebbd683923d607184e8f430e0ebe4ef73823235d728",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "a7c1c7abfd099c4165e871d90af8a9be7397884def12c1518740f4f0ad3c9828"
+    },
+    {
+      "review_id": "R23",
+      "workflow_id": "case-2-partial-fanout-native-current-2",
+      "case_id": "case-2-partial-fanout",
+      "condition": "native-current",
+      "trial": 2,
+      "workflow_id_sha256": "abd0ca669cb9e2d4c95ad14a2112934ce71b90862be24c25dc6931ed410e9b32",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "e6a7ca8422b64be31c8369cb5ada8c989b19566bfb4ecd4b19578588da6a70d0"
+    },
+    {
+      "review_id": "R24",
+      "workflow_id": "case-3-unrelated-equal-lean-explicit-2",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "b176e41289f63f2b3be8cd9f7ba792580ef89410d7fe54e7f856d4d8eeb444a4",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "bdb99bd0d141f5d81339345cfa14f989b82a6f28dcbd107fdefbc498ba8deaa2"
+    },
+    {
+      "review_id": "R25",
+      "workflow_id": "case-4-no-gain-lean-explicit-1",
+      "case_id": "case-4-no-gain",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "b47f52663d354bf97ae000dbaa997735f29002925e9d2c7483ee33456bf7bdb5",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "44efb854256733472ca687e61962b2255b079d6a2a7e6576ac7df33e058406df"
+    },
+    {
+      "review_id": "R26",
+      "workflow_id": "case-2-partial-fanout-native-explicit-1",
+      "case_id": "case-2-partial-fanout",
+      "condition": "native-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "bee888e09524c9c4eb7a198a79e82ff39d865a373954b23e362fecf7a3fa8d60",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "ffbbaf6c6a427e14a1caf85e532acfe3eaa041dde5c74fbafcb37a50c5ec3042"
+    },
+    {
+      "review_id": "R27",
+      "workflow_id": "case-2-partial-fanout-native-current-1",
+      "case_id": "case-2-partial-fanout",
+      "condition": "native-current",
+      "trial": 1,
+      "workflow_id_sha256": "e43a1bfc6eee07555b686117e14dadd553ad28a301b5942c7d25e5508cf23999",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "d9d4c0588aa20890f2b2dcb517e08eb3c952651da979e0c1109f8de831ddd061"
+    },
+    {
+      "review_id": "R28",
+      "workflow_id": "case-1-versions-lean-explicit-1",
+      "case_id": "case-1-versions",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "e4473762b2c26645565d6f029ea4c4e7da833a0ec41490ebb76c002a3a186662",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "8cef84b03ab9a3bdbc60ad333b094d733e7113fab594d179df9a9652e7d0f203"
+    },
+    {
+      "review_id": "R29",
+      "workflow_id": "case-3-unrelated-equal-native-current-2",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "native-current",
+      "trial": 2,
+      "workflow_id_sha256": "eda4558931d3650d0d3fd0fbd3e3057bca22a378b66aab5a62803a549599e2e4",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "34d244eddff60f5b5c59ebb2fa4380e030c82f265c6c495ccd48eec0e39d143e"
+    },
+    {
+      "review_id": "R30",
+      "workflow_id": "case-2-partial-fanout-lean-explicit-2",
+      "case_id": "case-2-partial-fanout",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "edc3deee4bd994f10183dafb7e1b43ef61a5175e107d26873140213262b7f9c6",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "8d16b162990d4b4feedd8cca2220e0d045d0296b4b678195e3144bc91e0dc810"
+    },
+    {
+      "review_id": "R31",
+      "workflow_id": "case-3-unrelated-equal-lean-current-1",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "lean-current",
+      "trial": 1,
+      "workflow_id_sha256": "eface5f133a1623037d4cfcc93ff095f0cf327307e7481c5a7d2b3f2bfd976fe",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "a53d41f56b0d69bbfca0374b4c62be9810c937e423818850a3dffdf2bedec776"
+    },
+    {
+      "review_id": "R32",
+      "workflow_id": "case-4-no-gain-native-current-2",
+      "case_id": "case-4-no-gain",
+      "condition": "native-current",
+      "trial": 2,
+      "workflow_id_sha256": "ff44cf2ae3f05fede2e3cf74a6afe2d14250a1740861fe0b646b9cdb1fae5de1",
+      "workflow_observation_complete": false,
+      "strategy_success": false,
+      "workflow_cap_receipt": null,
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "observation_problems": null,
+      "accounting": {
+        "attempted": false,
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null
+      },
+      "result_sha256": "71feaf76166e797915085d94faad729d7b2cf55330c31b90f745690da4bb663c"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-lean-current-1/result.json",
+      "present": true,
+      "bytes": 322,
+      "sha256": "8d535e4af3269598bcb23c792f7f504ad7c4e44e1b75eef1370ec2f116b7bd6f"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-lean-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-lean-current-2/result.json",
+      "present": true,
+      "bytes": 324,
+      "sha256": "ffb792fdc1c93de1a3abdaa1c4c6bc7a55dc0aea69c1bed2d48b0b1c21b52791"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-lean-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-lean-explicit-1/result.json",
+      "present": true,
+      "bytes": 324,
+      "sha256": "8cef84b03ab9a3bdbc60ad333b094d733e7113fab594d179df9a9652e7d0f203"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-lean-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-lean-explicit-2/result.json",
+      "present": true,
+      "bytes": 324,
+      "sha256": "d5c1a24ab646b379c52555d9aefe09a83645e817e1c1560e667bf07cf9ad093f"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-lean-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-native-current-1/result.json",
+      "present": true,
+      "bytes": 2782,
+      "sha256": "ea59e265f9c68eeb83a62edb55252cef597fdc591163dcf2ade46ea3a4337ef8"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-native-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-native-current-2/result.json",
+      "present": true,
+      "bytes": 325,
+      "sha256": "f4f522a97adcb4df6ade1e5ab442721b0f8e41efa6599fce844b84d1bdf30b2a"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-native-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-native-explicit-1/result.json",
+      "present": true,
+      "bytes": 325,
+      "sha256": "f2a13e8245fdb24488406bdeb1613fa90721341e639350fc34120695d2e6a877"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-native-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-native-explicit-2/result.json",
+      "present": true,
+      "bytes": 326,
+      "sha256": "920e67bf5ca2ab59dad76edf5cf189054209759fe40c28d8ce8cff7d6f8d0033"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-native-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-lean-current-1/result.json",
+      "present": true,
+      "bytes": 329,
+      "sha256": "5733b07958025a7106b650f95b30e27ad4f9dc955a37d71f39ad49c59a6e0ff4"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-lean-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-lean-current-2/result.json",
+      "present": true,
+      "bytes": 330,
+      "sha256": "c42de87e0dbd1b87a7143fcbb9ca8aee64269a069c54aa9aee4f2c400fba3682"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-lean-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-lean-explicit-1/result.json",
+      "present": true,
+      "bytes": 330,
+      "sha256": "f3a531423981dc30c82788cdd37ee22b1f03360187fbbe1301ea3e5518e8f4ca"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-lean-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-lean-explicit-2/result.json",
+      "present": true,
+      "bytes": 330,
+      "sha256": "8d16b162990d4b4feedd8cca2220e0d045d0296b4b678195e3144bc91e0dc810"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-lean-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-native-current-1/result.json",
+      "present": true,
+      "bytes": 331,
+      "sha256": "d9d4c0588aa20890f2b2dcb517e08eb3c952651da979e0c1109f8de831ddd061"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-native-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-native-current-2/result.json",
+      "present": true,
+      "bytes": 331,
+      "sha256": "e6a7ca8422b64be31c8369cb5ada8c989b19566bfb4ecd4b19578588da6a70d0"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-native-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-native-explicit-1/result.json",
+      "present": true,
+      "bytes": 332,
+      "sha256": "ffbbaf6c6a427e14a1caf85e532acfe3eaa041dde5c74fbafcb37a50c5ec3042"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-native-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-native-explicit-2/result.json",
+      "present": true,
+      "bytes": 333,
+      "sha256": "49a3c00a8b0db9771d97099873911c33d31d01bc7b252ec4f47aeeb7a5e400d3"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-2-partial-fanout-native-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-lean-current-1/result.json",
+      "present": true,
+      "bytes": 329,
+      "sha256": "a53d41f56b0d69bbfca0374b4c62be9810c937e423818850a3dffdf2bedec776"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-lean-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-lean-current-2/result.json",
+      "present": true,
+      "bytes": 330,
+      "sha256": "0f49be9d6f647845136ac0d25dd93765e030dbc6b36a358a37adac8b7ebeb3b7"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-lean-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-lean-explicit-1/result.json",
+      "present": true,
+      "bytes": 331,
+      "sha256": "5ccc2de8ca3198b95def1ad41a32c18c470da5512eb2fb6a7ddc1adb52922f7a"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-lean-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-lean-explicit-2/result.json",
+      "present": true,
+      "bytes": 332,
+      "sha256": "bdb99bd0d141f5d81339345cfa14f989b82a6f28dcbd107fdefbc498ba8deaa2"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-lean-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-native-current-1/result.json",
+      "present": true,
+      "bytes": 332,
+      "sha256": "19eb5ba6c59e5b5684c12a7b8442c6ae42e6eb6c2303fc291a2103841946930a"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-native-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-native-current-2/result.json",
+      "present": true,
+      "bytes": 333,
+      "sha256": "34d244eddff60f5b5c59ebb2fa4380e030c82f265c6c495ccd48eec0e39d143e"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-native-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-native-explicit-1/result.json",
+      "present": true,
+      "bytes": 333,
+      "sha256": "dd3b31e3839b4e58f11ecaa5d679460a07ddcaa22660947fed9bf476afa5bd89"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-native-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-native-explicit-2/result.json",
+      "present": true,
+      "bytes": 334,
+      "sha256": "88a0f276d3e0c264ce4251efb5a070c993f985e5b5937dc28f5426654f2c8b8d"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-3-unrelated-equal-native-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-lean-current-1/result.json",
+      "present": true,
+      "bytes": 323,
+      "sha256": "b67cb7bd5a9af164e91099ad2874592972ec93db0e84969fdd851db8a5e4a21f"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-lean-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-lean-current-2/result.json",
+      "present": true,
+      "bytes": 323,
+      "sha256": "3515412480a8ef6ea953071f5ebd7882a30164c4916cf020e99d7dad76c7210b"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-lean-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-lean-explicit-1/result.json",
+      "present": true,
+      "bytes": 321,
+      "sha256": "44efb854256733472ca687e61962b2255b079d6a2a7e6576ac7df33e058406df"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-lean-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-lean-explicit-2/result.json",
+      "present": true,
+      "bytes": 323,
+      "sha256": "b2ec52d8b5770931cde00251ca33beda473c60c6ceffe16dd98f48a58d3344bd"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-lean-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-native-current-1/result.json",
+      "present": true,
+      "bytes": 324,
+      "sha256": "a7c1c7abfd099c4165e871d90af8a9be7397884def12c1518740f4f0ad3c9828"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-native-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-native-current-2/result.json",
+      "present": true,
+      "bytes": 324,
+      "sha256": "71feaf76166e797915085d94faad729d7b2cf55330c31b90f745690da4bb663c"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-native-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-native-explicit-1/result.json",
+      "present": true,
+      "bytes": 324,
+      "sha256": "14d502cc0b48b1dcb618cfbdf40080d6ef4c1bea4ff10b0b6f5f9f5b1851ed31"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-native-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-native-explicit-2/result.json",
+      "present": true,
+      "bytes": 325,
+      "sha256": "31334b4c3fa1d259ebd0b4411cf831c5aaf05fbf2ccfc58f434ba17853bd588c"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-4-no-gain-native-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/manifest.json",
+      "present": true,
+      "bytes": 170020,
+      "sha256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/report.json",
+      "present": true,
+      "bytes": 1841,
+      "sha256": "a2b7845b865fe6f6e904fdf3a57835cb38645d685ae161969731740e47c566f4"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/setup-error.json",
+      "present": false
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/contract/current.txt",
+      "present": true,
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/contract/explicit.txt",
+      "present": true,
+      "bytes": 937,
+      "sha256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/corpus/manifest.json",
+      "present": true,
+      "bytes": 97101,
+      "sha256": "1c5ec5b8d65ba8923032a1a47c855a94ef80bc02c2e0542c9b27770773aef2f2"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/corpus/native/case-1-versions.request.json",
+      "present": true,
+      "bytes": 1932,
+      "sha256": "b305ab175484a385d9272d8db7b891104926fbd3e77323bf6570ded5e18e69ab"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/corpus/native/case-1-versions.txt",
+      "present": true,
+      "bytes": 21519,
+      "sha256": "cd472c56aa104a09859d4e1140594e8ff660a7091bc10c9c89cba0f41949b182"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/corpus/native/case-2-partial-fanout.request.json",
+      "present": true,
+      "bytes": 921,
+      "sha256": "a544cd76b8236019239cce750684e5027033c5247ad65b96011fd24c6bef088e"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/corpus/native/case-2-partial-fanout.txt",
+      "present": true,
+      "bytes": 5799,
+      "sha256": "992d545a09184a342ee396a2bfe0ddcfe2ab79375726525c904a0f54c8efbac6"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/corpus/native/case-3-unrelated-equal.request.json",
+      "present": true,
+      "bytes": 1150,
+      "sha256": "80940c7a6f1d14a7ffc3b895d3180de067315a501d51dbc986ffc0bfa106fd9d"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/corpus/native/case-3-unrelated-equal.txt",
+      "present": true,
+      "bytes": 7319,
+      "sha256": "b5fa6658e2e92c29c13702582f38cb69290c94ce0f1728c908c3fabf729bf5c8"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/corpus/native/case-4-no-gain.request.json",
+      "present": true,
+      "bytes": 322,
+      "sha256": "3e3aa6d61e9670b52fcb521a356ba67c86b62739bbabda0ef50818c8e773eceb"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/corpus/native/case-4-no-gain.txt",
+      "present": true,
+      "bytes": 2728,
+      "sha256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/manifest.json",
+      "present": true,
+      "bytes": 170020,
+      "sha256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/manifest.sha256",
+      "present": true,
+      "bytes": 65,
+      "sha256": "f6e9168fff5b35de1a7c9cb5ae0911fa755e2fa7611ea40b918b0e65addd01a6"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-1-versions-lean-current-1.txt",
+      "present": true,
+      "bytes": 14003,
+      "sha256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-1-versions-lean-current-2.txt",
+      "present": true,
+      "bytes": 14003,
+      "sha256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-1-versions-lean-explicit-1.txt",
+      "present": true,
+      "bytes": 14003,
+      "sha256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-1-versions-lean-explicit-2.txt",
+      "present": true,
+      "bytes": 14003,
+      "sha256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-1-versions-native-current-1.txt",
+      "present": true,
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-1-versions-native-current-2.txt",
+      "present": true,
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-1-versions-native-explicit-1.txt",
+      "present": true,
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-1-versions-native-explicit-2.txt",
+      "present": true,
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-2-partial-fanout-lean-current-1.txt",
+      "present": true,
+      "bytes": 5207,
+      "sha256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-2-partial-fanout-lean-current-2.txt",
+      "present": true,
+      "bytes": 5207,
+      "sha256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-2-partial-fanout-lean-explicit-1.txt",
+      "present": true,
+      "bytes": 5207,
+      "sha256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-2-partial-fanout-lean-explicit-2.txt",
+      "present": true,
+      "bytes": 5207,
+      "sha256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-2-partial-fanout-native-current-1.txt",
+      "present": true,
+      "bytes": 7403,
+      "sha256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-2-partial-fanout-native-current-2.txt",
+      "present": true,
+      "bytes": 7403,
+      "sha256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-2-partial-fanout-native-explicit-1.txt",
+      "present": true,
+      "bytes": 7403,
+      "sha256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-2-partial-fanout-native-explicit-2.txt",
+      "present": true,
+      "bytes": 7403,
+      "sha256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-3-unrelated-equal-lean-current-1.txt",
+      "present": true,
+      "bytes": 5262,
+      "sha256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-3-unrelated-equal-lean-current-2.txt",
+      "present": true,
+      "bytes": 5262,
+      "sha256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-3-unrelated-equal-lean-explicit-1.txt",
+      "present": true,
+      "bytes": 5262,
+      "sha256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-3-unrelated-equal-lean-explicit-2.txt",
+      "present": true,
+      "bytes": 5262,
+      "sha256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-3-unrelated-equal-native-current-1.txt",
+      "present": true,
+      "bytes": 8819,
+      "sha256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-3-unrelated-equal-native-current-2.txt",
+      "present": true,
+      "bytes": 8819,
+      "sha256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-3-unrelated-equal-native-explicit-1.txt",
+      "present": true,
+      "bytes": 8819,
+      "sha256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-3-unrelated-equal-native-explicit-2.txt",
+      "present": true,
+      "bytes": 8819,
+      "sha256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-4-no-gain-lean-current-1.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-4-no-gain-lean-current-2.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-4-no-gain-lean-explicit-1.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-4-no-gain-lean-explicit-2.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-4-no-gain-native-current-1.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-4-no-gain-native-current-2.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-4-no-gain-native-explicit-1.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/prompts/case-4-no-gain-native-explicit-2.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/sources/case-1-versions.txt",
+      "present": true,
+      "bytes": 21519,
+      "sha256": "cd472c56aa104a09859d4e1140594e8ff660a7091bc10c9c89cba0f41949b182"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/sources/case-2-partial-fanout.txt",
+      "present": true,
+      "bytes": 5799,
+      "sha256": "992d545a09184a342ee396a2bfe0ddcfe2ab79375726525c904a0f54c8efbac6"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/sources/case-3-unrelated-equal.txt",
+      "present": true,
+      "bytes": 7319,
+      "sha256": "b5fa6658e2e92c29c13702582f38cb69290c94ce0f1728c908c3fabf729bf5c8"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/sources/case-4-no-gain.txt",
+      "present": true,
+      "bytes": 2728,
+      "sha256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/sources/repo/scripts/observed-output/contract-v11/task-revision.json",
+      "present": true,
+      "bytes": 3379,
+      "sha256": "156bfdd4360adc2afd8d869912a89e20587360d66469cebd72493f5a959e8173"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/views/case-1-versions.txt",
+      "present": true,
+      "bytes": 11810,
+      "sha256": "00bbbe41a0386e99d6873de0da608580074f11c78ac64262899316ec9d0dbb7d"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/views/case-2-partial-fanout.txt",
+      "present": true,
+      "bytes": 3603,
+      "sha256": "1cad4ff804c6e1b07c130d18a2ad78dc15432474781c1457b8c49d71db683427"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/views/case-3-unrelated-equal.txt",
+      "present": true,
+      "bytes": 3762,
+      "sha256": "a8a24ad43b2f0e383e8cbbed2f339d7e9a1f4ab6904ee070751008ea0d764a39"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/p12-results/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared/views/case-4-no-gain.txt",
+      "present": true,
+      "bytes": 2728,
+      "sha256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60"
+    }
+  ]
+}

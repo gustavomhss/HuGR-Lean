@@ -1,0 +1,61 @@
+{
+  "protocol": 11,
+  "status": "incomplete; remaining submissions blocked",
+  "plannedWorkflows": 32,
+  "plannedFreshRequests": 32,
+  "plannedFinalAnswers": 32,
+  "attemptedRequests": 1,
+  "knownAttemptedRequests": 1,
+  "observedModelCalls": 0,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "primaryTotals": {
+    "native-current": null,
+    "lean-current": null,
+    "native-explicit": null,
+    "lean-explicit": null
+  },
+  "inputTotals": {
+    "native-current": null,
+    "lean-current": null,
+    "native-explicit": null,
+    "lean-explicit": null
+  },
+  "outputTotals": {
+    "native-current": null,
+    "lean-current": null,
+    "native-explicit": null,
+    "lean-explicit": null
+  },
+  "primaryTokens": null,
+  "knownPhysicalSubtotal": 0,
+  "knownInputTokenSubtotal": 0,
+  "knownOutputTokenSubtotal": 0,
+  "conflictingAttemptIdentities": [],
+  "completedWorkflows": 0,
+  "structurallySuccessfulWorkflows": 0,
+  "reductionLeanVsNative": {
+    "current": null,
+    "explicit": null
+  },
+  "contractTokenDifference": {
+    "native": null,
+    "lean": null,
+    "interaction": null
+  },
+  "allCriticalAnswersCorrect": null,
+  "taskCredit": null,
+  "promotion": "HOLD pending independent semantic grading",
+  "limitation": "Full SDK input/output costs include the system contract, final answer and every observed native attempt. Unqualified totals stay unknown; known unique attempt costs remain. Native submission counts do not establish provider HTTP counts or independent billing.",
+  "admissionCI": {
+    "id": 47709155193,
+    "head_sha": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+    "workflow_sha": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+    "platform": "linux",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "run_attempt": 1,
+    "workflow": "response-contract-study.yml"
+  }
+}
