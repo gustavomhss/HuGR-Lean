@@ -71,6 +71,9 @@ jobs:
           python3 scripts/kubectl-pods-k3-four-arm-test.py
           python3 scripts/kubectl-pods-mcp-mailbox-test.py
           python3 scripts/kubectl-pods-mcp-publish-test.py
+          python3 scripts/kubectl-pods-mcp-client-test.py
+          python3 scripts/kubectl-pods-mcp-human-relay-test.py
+          python3 scripts/kubectl-pods-leanctx-capture-test.py
       - run: npm run build
       - run: npm run smoke
       - run: npm pack --dry-run

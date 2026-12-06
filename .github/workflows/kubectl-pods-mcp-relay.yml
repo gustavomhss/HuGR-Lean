@@ -29,6 +29,9 @@ jobs:
       - run: npm run typecheck
       - run: python3 scripts/kubectl-pods-mcp-mailbox-test.py
       - run: python3 scripts/kubectl-pods-mcp-publish-test.py
+      - run: python3 scripts/kubectl-pods-mcp-client-test.py
+      - run: python3 scripts/kubectl-pods-mcp-human-relay-test.py
+      - run: python3 scripts/kubectl-pods-leanctx-capture-test.py
       - run: npm run build
   mcp_client:
     name: official MCP client synthetic elicitation

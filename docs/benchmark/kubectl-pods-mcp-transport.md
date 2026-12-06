@@ -95,8 +95,17 @@ Its waiter stopped with `GitHub GET failed; transport errors are not retried`.
 [Run 47685664232](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47685664232)
 did independently pass the official client's three synthetic form exchanges:
 acknowledge, decline and cancel. That result proves neither a real approval nor
-a LeanCTX comparison. Direct mailbox publication is the next transport test;
-it has no successful timing measurement yet.
+a LeanCTX comparison. Direct mailbox publication subsequently passed on
+`2131d3a3cb0af984d1f57c454359055a9cb122fe`.
+[Run 47687857443](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47687857443)
+completed in **29,276 ms** from request preparation to response consumption.
+The publisher's sixteen offline controls, the mailbox's seventeen controls,
+the official client's three synthetic exchanges, typecheck, structure and build
+all passed on that SHA. The synthetic reply commit is
+`503711e3581d758b3bf938ac4ae0b9e7837aa103`; response SHA-256 is
+`a98ddc76889e0e27bb8fd80333621bf23b78b85aff4e15d1dc318d7c49500b11`.
+This timing includes the assistant reading and verifying the request, but no
+human response time. It proves a usable transport attempt, not authorization.
 
 The earlier workflow-only attempt on `73a2bf1` failed GitHub's
 validation before any job because `runner.temp` was used in job-level `env`;
@@ -117,3 +126,52 @@ corresponding native/candidate/Warning observations, a binding to the comparator
 actual output and material-state checks. The earlier thirty trials cannot be
 combined with ten new LeanCTX trials. A complete new four-arm plan must be frozen
 before inference. No activation or process integration is enabled by this work.
+
+## Actual-form collection preparation
+
+`kubectl-pods-mcp-client.py` preserves the official client's full JSON and
+permits exactly one explicit answer for its actual pending request. Its child
+environment excludes GitHub/OpenRouter credentials. A second elicitation is
+retained and refused without renewing the original request budget.
+
+`kubectl-pods-mcp-human-relay.py` is a separate CI companion. It publishes the
+actual form unchanged, with a run/candidate/request/nonce binding and the
+collector's original deadline, then transports an explicit `once`, `decline`
+or `cancel`. Its template has no default decision. It cannot authenticate a
+human origin: the interactive client must show the actual form and retain the
+person's new answer separately before writing that answer to the mailbox.
+Expiry, denial, cancellation or delivery error ends the attempt without retry.
+
+The comparator collection workflow gives its job `contents: write` for this
+companion. Only the companion step receives that credential; the background
+capture and the MCP child use selected environments without it. No policy,
+allowlist, trust setting, client identity or reviewer metadata is changed.
+This is benchmark transport, not the product's native-harness integration.
+
+The proposed fresh cohort uses one explicit-events `ctx_shell` call per case,
+with the literal `kubectl describe pods -n <case> -l app=<case>
+--show-events=true` command. An observational `strace` records the executable,
+argv, stdout, stderr and exit of that same native invocation. No kubectl shim,
+extra describe invocation or output rewrite supplies the comparator's source.
+The existing strict Go-process decoder must establish one matching successful
+execution with empty stderr. Unsupported traces or changed material state
+block the cohort. Full traces stay private; the artifact retains verified
+streams, process identities and trace hashes.
+
+Before any inference, the native arm is those original stdout bytes, the
+candidate arm is the prototype's view of those same bytes, and the LeanCTX arm
+is the **complete literal JSON stdout of the official `mcpdo --format json`
+interface**. Its content, structured content, annotations and recovery hints
+are all counted. No invented content-only renderer removes fields. This
+comparison measures diagnosis from fixed observations, not live process speed
+or a different client's UI. Pod truth and Warning-events observations are
+captured alongside the call, with material-state validation around it.
+
+Only a complete admitted cohort can prepare a new forty-trial schedule:
+two cases × four arms × five repetitions, seed 69819. It retains the existing
+fixed R4 question/rubric and Nemotron 3 Ultra request settings. Correct-answer
+medians use the existing 60,000 ms penalty for incorrect, failed or incomplete
+answers. Warning-only answers are judged separately for correct abstention.
+Provider/model/request identities and all failures must be retained; no
+replacement trials are added after observing results. Both token gates and
+both comparator speed/correctness gates must pass before any activation work.

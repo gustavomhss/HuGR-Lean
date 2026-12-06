@@ -1,0 +1,303 @@
+# Adapted from kubectl-pods-prototype.yml and kubectl-pods-mcp-relay.yml at
+# HuGR-Lean 2131d3a3cb0af984d1f57c454359055a9cb122fe (MIT).
+# Adds one bounded real-comparator capture with a separate human-response relay.
+name: kubectl LeanCTX command capture
+'on':
+  push:
+    branches: [codex/lean-kubectl-pods]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kubectl-leanctx-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[k3-leanctx]')
+    # Only the relay step receives the token. Neither capture nor MCP inherits it.
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+    steps:
+      - name: Prepare runner-local evidence paths
+        run: |
+          export PROOF_ROOT="$RUNNER_TEMP/kubectl-leanctx-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$PROOF_ROOT/setup"
+          printf '%s\n' "PROOF_ROOT=$PROOF_ROOT" \
+            "TOOL_ROOT=$RUNNER_TEMP/kubectl-leanctx-bin" \
+            "MCP_CLIENT_ROOT=$RUNNER_TEMP/kubectl-leanctx-inspector" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          (Path(os.environ['PROOF_ROOT']) / 'setup/bootstrap.json').write_text(json.dumps({
+              'candidateSha': os.environ['CANDIDATE_SHA'], 'workflowSha': os.environ['WORKFLOW_SHA'],
+              'runId': os.environ['GITHUB_RUN_ID'], 'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'K3': 'BLOCKED', 'activationAllowed': False, 'modelRequests': 0}, indent=2) + '\n')
+          PY
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+      - name: Verify exact source and required prepared controllers
+        run: |
+          python3 - <<'PY'
+          import ast, hashlib, json, os, re, subprocess
+          from pathlib import Path
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert re.fullmatch('[0-9a-f]{40}', head)
+          assert head == os.environ['CANDIDATE_SHA'] == os.environ['WORKFLOW_SHA']
+          assert os.environ['GITHUB_REPOSITORY'] == 'gustavomhss/HuGR-Lean'
+          assert os.environ['GITHUB_REF'] == 'refs/heads/codex/lean-kubectl-pods'
+          files = ['scripts/kubectl-pods-leanctx-capture.py', 'scripts/kubectl-pods-mcp-client.py',
+                   'scripts/kubectl-pods-mcp-client-smoke.py', 'scripts/kubectl-pods-mcp-human-relay.py']
+          hashes = {}
+          for name in files:
+              data = Path(name).read_bytes()
+              ast.parse(data, filename=name)
+              hashes[name] = hashlib.sha256(data).hexdigest()
+          workflow = Path('.github/workflows/kubectl-pods-leanctx.yml').read_bytes()
+          (Path(os.environ['PROOF_ROOT']) / 'setup/candidate-identity.json').write_text(json.dumps({
+              'candidateSha': head, 'workflowSha': os.environ['WORKFLOW_SHA'],
+              'workflowSha256': hashlib.sha256(workflow).hexdigest(), 'sourceHashes': hashes,
+              'scope': 'LeanCTX command-path collection only; no timed model trials or activation'}, indent=2) + '\n')
+          PY
+          python3 scripts/kubectl-pods-mcp-client-test.py
+          python3 scripts/kubectl-pods-mcp-human-relay-test.py
+          python3 scripts/kubectl-pods-leanctx-capture-test.py
+      - name: Install and record verified client binaries
+        id: tools
+        run: |
+          mkdir -p "$TOOL_ROOT" "$MCP_CLIENT_ROOT"
+          curl --fail --location --max-time 180 \
+            'https://dl.k8s.io/release/v1.37.0/bin/linux/amd64/kubectl' -o "$TOOL_ROOT/kubectl"
+          curl --fail --location --max-time 180 \
+            'https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64' -o "$TOOL_ROOT/kind"
+          curl --fail --location --max-time 180 \
+            'https://github.com/yvgude/lean-ctx/releases/download/v3.12.13/lean-ctx-x86_64-unknown-linux-gnu.tar.gz' \
+            -o "$TOOL_ROOT/lean-ctx.tar.gz"
+          curl --fail --location --max-time 120 \
+            'https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.18.0.tgz' \
+            -o "$MCP_CLIENT_ROOT/inspector.tgz"
+          python3 - <<'PY'
+          import base64, hashlib, json, os, tarfile
+          from pathlib import Path
+          tool, client = Path(os.environ['TOOL_ROOT']), Path(os.environ['MCP_CLIENT_ROOT'])
+          expected = {'kubectl': '6129359f4e1f3848a5572ccb0b26cf28b8ca08cef38c95a765b2f64a2c961a2f',
+                      'kind': 'aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d',
+                      'lean-ctx.tar.gz': '252352ac1515125176e0adb327dbdf998d37ad13a1ed1eadb5830dec4b84ba6e'}
+          for name, sha in expected.items():
+              assert hashlib.sha256((tool / name).read_bytes()).hexdigest() == sha, name
+          with tarfile.open(tool / 'lean-ctx.tar.gz', 'r:gz') as archive:
+              entries = [m for m in archive.getmembers() if m.isfile() and Path(m.name).name == 'lean-ctx']
+              assert len(entries) == 1
+              binary = archive.extractfile(entries[0]).read()
+          binary_sha = 'a64962c3a5b6dba64737a9965cdf2c54aa7b12181d593d30a8c7ddaf1586abac'
+          assert hashlib.sha256(binary).hexdigest() == binary_sha
+          (tool / 'lean-ctx').write_bytes(binary)
+          for name in ('kubectl', 'kind', 'lean-ctx'):
+              (tool / name).chmod(0o755)
+          data = (client / 'inspector.tgz').read_bytes()
+          inspector_sha = '5fbd86948895e66282d4ea685835ffcdbbce0ff8d4abdcc2e4c722fc66f66e6c'
+          sri = 'sha512-' + base64.b64encode(hashlib.sha512(data).digest()).decode()
+          assert len(data) == 2056812 and hashlib.sha256(data).hexdigest() == inspector_sha
+          assert sri == 'sha512-LUjXAQ+lzHUEYakbs8gYwKHbo8DiEO/gkT0yZxtC1LVDPX/3KgprBQpPvyneyZVflYDhAy+dX6/1A/UX3xDB/w=='
+          receipt = {'kubectlVersion': 'v1.37.0', 'kindVersion': 'v0.33.0', 'downloadSha256': expected,
+                     'leanctx': {'version': '3.12.13', 'sourceCommit': 'd47f9783f1c214b81bd0e2111d6db7edccdbb1ce',
+                                 'binarySha256': binary_sha, 'policyModified': False},
+                     'inspector': {'package': '@modelcontextprotocol/inspector', 'version': '2.18.0',
+                                   'sourceCommit': '20660ba5501e9a2637f46301782fdb4c595cad7e',
+                                   'bytes': len(data), 'sha256': inspector_sha, 'integrity': sri}}
+          (Path(os.environ['PROOF_ROOT']) / 'setup/binary-pins.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+          npm install --prefix "$MCP_CLIENT_ROOT/runtime" --ignore-scripts --no-audit --no-fund \
+            --save-exact "$MCP_CLIENT_ROOT/inspector.tgz"
+          cp "$MCP_CLIENT_ROOT/runtime/package-lock.json" "$PROOF_ROOT/setup/inspector-package-lock.json"
+          if ! command -v strace >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install --yes --no-install-recommends strace
+          fi
+          strace --version > "$PROOF_ROOT/setup/strace-version.txt"
+          node --version > "$PROOF_ROOT/setup/node-version.txt"
+          "$TOOL_ROOT/lean-ctx" --version > "$PROOF_ROOT/setup/leanctx-version.txt"
+          sha256sum "$TOOL_ROOT/kubectl" "$TOOL_ROOT/kind" "$TOOL_ROOT/lean-ctx" \
+            "$(command -v node)" "$(command -v strace)" > "$PROOF_ROOT/setup/installed-binary-hashes.txt"
+          "$TOOL_ROOT/kind" get clusters > "$PROOF_ROOT/setup/clusters-before.txt"
+      - name: Start capture without relay credentials
+        id: launch
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          root, tool = Path(os.environ['PROOF_ROOT']), Path(os.environ['TOOL_ROOT'])
+          launcher = root / 'setup/capture-launcher.py'
+          launcher.write_text('''import json, os, signal, subprocess, sys, time
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          child = None
+          started = time.monotonic()
+          code = 1
+          def stop(signum, frame):
+              if child is not None and child.poll() is None:
+                  try:
+                      os.killpg(child.pid, signal.SIGINT)
+                  except ProcessLookupError:
+                      pass
+          signal.signal(signal.SIGTERM, stop)
+          signal.signal(signal.SIGINT, stop)
+          try:
+              child = subprocess.Popen(sys.argv[2:], stdin=subprocess.DEVNULL, start_new_session=True)
+              stat = Path('/proc', str(child.pid), 'stat').read_text().rsplit(') ', 1)[1].split()
+              (root / 'capture-child.json').write_text(json.dumps({'pid': child.pid, 'startTicks': stat[19]}))
+              while True:
+                  try:
+                      code = child.wait(timeout=30)
+                      break
+                  except subprocess.TimeoutExpired:
+                      print('Capture remains active; elapsed %.0fs' % (time.monotonic() - started), flush=True)
+          finally:
+              cleanup_error = None
+              try:
+                  if child is not None and child.poll() is None:
+                      stop(signal.SIGINT, None)
+                      try:
+                          child.wait(timeout=30)
+                      except subprocess.TimeoutExpired:
+                          try:
+                              os.killpg(child.pid, signal.SIGKILL)
+                          except ProcessLookupError:
+                              pass
+                          child.wait(timeout=5)
+              except BaseException as error:
+                  cleanup_error, code = type(error).__name__, 1
+              receipt = {'status': 'completed', 'exitCode': int(code), 'cleanupErrorType': cleanup_error,
+                         'elapsedMs': (time.monotonic() - started) * 1000}
+              temporary = root / 'capture-status.tmp'
+              temporary.write_text(json.dumps(receipt, indent=2) + '\\n')
+              temporary.replace(root / 'capture-status.json')
+          sys.exit(code if code >= 0 else 128 - code)
+          ''')
+          allowed = {'PATH', 'HOME', 'TMPDIR', 'LANG', 'LC_ALL', 'USER', 'LOGNAME', 'GITHUB_ACTIONS',
+                     'GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_WORKSPACE',
+                     'GITHUB_REPOSITORY', 'CANDIDATE_SHA', 'WORKFLOW_SHA', 'RUNNER_TRACKING_ID'}
+          environment = {key: value for key, value in os.environ.items() if key in allowed}
+          argv = [sys.executable, str(launcher), str(root), 'bash', 'scripts/kubectl-pods-capture.sh',
+                  '--output', str(root / 'captures'), '--kubectl', str(tool / 'kubectl'), '--kind', str(tool / 'kind'),
+                  '--post-capture', sys.executable, 'scripts/kubectl-pods-leanctx-capture.py',
+                  '--mcpdo', str(Path(os.environ['MCP_CLIENT_ROOT']) / 'runtime/node_modules/.bin/mcpdo'),
+                  '--leanctx', str(tool / 'lean-ctx'), '--kubectl', str(tool / 'kubectl'),
+                  '--output', str(root / 'comparator')]
+          with (root / 'capture.stdout.txt').open('xb') as stdout, (root / 'capture.stderr.txt').open('xb') as stderr:
+              process = subprocess.Popen(argv, cwd=Path.cwd(), env=environment, stdin=subprocess.DEVNULL,
+                                         stdout=stdout, stderr=stderr, start_new_session=True, close_fds=True)
+          stat = Path('/proc', str(process.pid), 'stat').read_text().rsplit(') ', 1)[1].split()
+          (root / 'launcher-process.json').write_text(json.dumps({
+              'pid': process.pid, 'startTicks': stat[19], 'argv': argv,
+              'environmentKeys': sorted(environment), 'homeRelocated': False,
+              'launcherSha256': hashlib.sha256(launcher.read_bytes()).hexdigest()}, indent=2) + '\n')
+          print('Started credential-free capture process', process.pid, flush=True)
+          PY
+      - name: Relay actual pending forms to a human
+        env:
+          MCP_MAILBOX_PUBLISH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/kubectl-pods-mcp-human-relay.py \
+            --output "$PROOF_ROOT/comparator" --capture-status "$PROOF_ROOT/capture-status.json"
+      - name: Wait for capture completion and preserve blocked status
+        if: always() && steps.launch.outcome == 'success'
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          root = Path(os.environ['PROOF_ROOT'])
+          deadline = time.monotonic() + 180
+          while not (root / 'capture-status.json').exists() and time.monotonic() < deadline:
+              print('Waiting for capture cleanup and status', flush=True)
+              time.sleep(10)
+          if not (root / 'capture-status.json').exists():
+              (root / 'wait-failure.json').write_text(json.dumps({'status': 'blocked',
+                  'reason': 'Capture did not finish within the cleanup wait', 'K3': 'BLOCKED', 'activationAllowed': False}))
+              raise SystemExit(1)
+          status = json.loads((root / 'capture-status.json').read_text())
+          assert status['status'] == 'completed' and type(status['exitCode']) is int
+          summary_path = root / 'comparator/summary.json'
+          summary = json.loads(summary_path.read_text()) if summary_path.exists() else {'status': 'blocked'}
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as stream:
+              stream.write('### LeanCTX command collection\n\n')
+              stream.write('Capture exit: `%s`. Comparator status: `%s`.\n\n' % (status['exitCode'], summary['status']))
+              stream.write('K3 remains BLOCKED pending timed comparisons. Activation is disabled. Model requests: 0.\n')
+          assert status['exitCode'] == 0 and summary.get('status') == 'captured', 'Comparator capture is blocked; evidence retained'
+          PY
+      - name: Stop remaining owned processes and remove this capture cluster
+        if: always() && steps.launch.outcome == 'success'
+        run: |
+          python3 - <<'PY'
+          import json, os, re, signal, subprocess, tempfile, time
+          from pathlib import Path
+          root, tool = Path(os.environ['PROOF_ROOT']), Path(os.environ['TOOL_ROOT'])
+          receipt = {'signals': [], 'clusters': []}
+          def owned(path):
+              if not path.exists():
+                  return None
+              entry = json.loads(path.read_text())
+              proc = Path('/proc', str(entry['pid']), 'stat')
+              try:
+                  fields = proc.read_text().rsplit(') ', 1)[1].split()
+              except FileNotFoundError:
+                  return None
+              return entry['pid'] if fields[19] == entry['startTicks'] and fields[0] != 'Z' else None
+          def send(pid, signum, group=False):
+              try:
+                  (os.killpg if group else os.kill)(pid, signum)
+                  receipt['signals'].append({'pid': pid, 'signal': signum.name})
+              except ProcessLookupError:
+                  pass
+          launcher = root / 'launcher-process.json'
+          child = root / 'capture-child.json'
+          launcher_pid, child_pid = owned(launcher), owned(child)
+          if launcher_pid is not None or child_pid is not None:
+              if launcher_pid is not None:
+                  send(launcher_pid, signal.SIGINT)
+              elif child_pid is not None:
+                  send(child_pid, signal.SIGINT, group=True)
+              deadline = time.monotonic() + 40
+              while any(owned(path) is not None for path in (launcher, child)) and time.monotonic() < deadline:
+                  time.sleep(1)
+              for path in (child, launcher):
+                  pid = owned(path)
+                  if pid is not None:
+                      send(pid, signal.SIGKILL, group=True)
+          environment = {k: v for k, v in os.environ.items() if k in {'PATH', 'HOME', 'TMPDIR', 'LANG', 'LC_ALL'}}
+          before = set((root / 'setup/clusters-before.txt').read_text().splitlines())
+          current = subprocess.run([str(tool / 'kind'), 'get', 'clusters'], env=environment,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
+          receipt['inventoryExitCode'] = current.returncode
+          receipt['inventoryStderr'] = current.stderr.decode(errors='replace')
+          with tempfile.TemporaryDirectory(prefix='lean-kube-cleanup-') as private:
+              for name in sorted(set(current.stdout.decode().splitlines()) - before):
+                  if re.fullmatch(r'lean-pods-[0-9a-f]{10}', name):
+                      result = subprocess.run([str(tool / 'kind'), 'delete', 'cluster', '--name', name,
+                          '--kubeconfig', str(Path(private) / 'kubeconfig')], env=environment,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+                      receipt['clusters'].append({'name': name, 'exitCode': result.returncode,
+                          'stdout': result.stdout.decode(errors='replace'), 'stderr': result.stderr.decode(errors='replace')})
+          (root / 'workflow-cleanup.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          assert current.returncode == 0 and all(r['exitCode'] == 0 for r in receipt['clusters'])
+          PY
+      - name: Preserve captures, comparator evidence and blockers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubectl-leanctx-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PROOF_ROOT }}
+          retention-days: 90
+          if-no-files-found: error
