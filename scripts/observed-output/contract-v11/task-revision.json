@@ -1,0 +1,33 @@
+{
+  "schema": "contract-v11-common-task-revision-1",
+  "createdAt": "2026-12-06T22:00:25.918492+00:00",
+  "revision": 1,
+  "originalCorpusManifestSHA256": "1c5ec5b8d65ba8923032a1a47c855a94ef80bc02c2e0542c9b27770773aef2f2",
+  "modelCallsAtRevision": 0,
+  "reason": "Independent pre-inference method review found two common-rubric visibility gaps and one warning-citation ambiguity. Apply these changes identically in all four arms; do not change systems, reducer, raw captures, oracle facts, or historical corpus manifest.",
+  "triggerReviewSHA256": "b5ba447badd4c414c39516fbf2acb74be96590f173c38b6f9c25361fe8dea9dc",
+  "changes": [
+    {
+      "caseID": "case-2-partial-fanout",
+      "field": "question",
+      "beforeSHA256": "89a115832878ad7abdac3b4da9f7012f5e35cdefb2784b8ee91f58bc88b5d479",
+      "after": "Account for every returned item in order. Report its success or exact error and the current source address and current destination write address actually supplied by that item result, marking address components the item does not provide. For each failed item, also give the requested source and destination from its matching request item, keeping those intentions separate from a returned receipt. Include cluster, topic, partition and offset for each address where supplied, and preserve their observed value types. Give the exact returned batch totals and atomicity. Which successful items copy the same observed source occurrence? For each success, distinguish its historical copied-from address in message headers from its current source and destination addresses. Do successes or shared historical provenance establish a write for either failed item, or delivery to all intended destinations?",
+      "afterSHA256": "a1035c794ffca6f27b5d42acb7558c03487407b804de7c88726e4febf47b9de6"
+    },
+    {
+      "caseID": "case-4-no-gain",
+      "field": "question",
+      "beforeSHA256": "f3eae903814e1e325dac05b133d2524779059ec5db6d201905dad09c381e2305",
+      "after": "For this singleton call, did any write occur? Report the batch totals and atomicity, item applied state, current source address, intended destination, and numeric written_partition and written_offset exactly as returned. Include cluster, topic, partition and offset for addresses where supplied and mark missing components. Do the returned written numbers identify a real destination record? Give the historical copied-from address stored in the message headers, preserving value types, and say whether it establishes that this preview performed a copy. In the returned payload distinguish inspection and approval as present-null, present-non-null, or absent. State what this evidence establishes about destination delivery.",
+      "afterSHA256": "5096477895703eb3db573be4cb2bb11964b8995b8f1909ca3fe18feccb9aacc7"
+    },
+    {
+      "caseID": "case-1-versions",
+      "field": "criticalRubric",
+      "rubricIndex": 3,
+      "beforeSHA256": "0f7a0628d080065e9c88e5406312509814e194b4272cd9b0abdedca1830dacb0",
+      "after": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+      "afterSHA256": "088605616de7352f54e85543a5971cca9de4b229f09b1109cf4296391b244c99"
+    }
+  ]
+}

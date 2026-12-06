@@ -1,0 +1,81 @@
+{
+  "schema": "contract-v11-native-supervision-1",
+  "startedAt": "2026-12-06T21:41:21.297418+00:00",
+  "brokers": [
+    {
+      "label": "origin",
+      "nodeID": 21,
+      "port": 29092,
+      "clusterID": "fiUYwuuyQeCCUlHMS4ntTQ",
+      "argv": [
+        "/tmp/contract-capture-runtime-47705392574/kafka_2.13-4.1.2/bin/kafka-server-start.sh",
+        "/tmp/contract-capture-runtime-47705392574/contract-v11-clusters/origin/server.properties"
+      ],
+      "pid": 3276,
+      "startedAt": "2026-12-06T21:41:26.461635+00:00",
+      "readyObservedAt": "2026-12-06T21:41:33.637500+00:00",
+      "cleanup": {
+        "pid": 3276,
+        "startedShutdownAt": "2026-12-06T21:41:39.437149+00:00",
+        "signals": [
+          "SIGTERM"
+        ],
+        "returncode": 143,
+        "groupGone": true,
+        "endedShutdownAt": "2026-12-06T21:41:40.152197+00:00",
+        "qualified": true
+      }
+    },
+    {
+      "label": "archive",
+      "nodeID": 37,
+      "port": 39092,
+      "clusterID": "sKYuyX1NSOG8gJWbQUtE_g",
+      "argv": [
+        "/tmp/contract-capture-runtime-47705392574/kafka_2.13-4.1.2/bin/kafka-server-start.sh",
+        "/tmp/contract-capture-runtime-47705392574/contract-v11-clusters/archive/server.properties"
+      ],
+      "pid": 4470,
+      "startedAt": "2026-12-06T21:41:30.879549+00:00",
+      "readyObservedAt": "2026-12-06T21:41:33.637513+00:00",
+      "cleanup": {
+        "pid": 4470,
+        "startedShutdownAt": "2026-12-06T21:41:38.621747+00:00",
+        "signals": [
+          "SIGTERM"
+        ],
+        "returncode": 143,
+        "groupGone": true,
+        "endedShutdownAt": "2026-12-06T21:41:39.436869+00:00",
+        "qualified": true
+      }
+    }
+  ],
+  "failure": null,
+  "nativeDriver": {
+    "argv": [
+      "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+      "/home/runner/work/HuGR-Lean/HuGR-Lean/scripts/observed-output/contract-v11/capture-native.mjs",
+      "--binary=/tmp/contract-capture-runtime-47705392574/kafka-mcp",
+      "--out=/tmp/contract-capture-evidence-47705392574/corpus/native",
+      "--origin-bootstrap=127.0.0.1:29092",
+      "--archive-bootstrap=127.0.0.1:39092"
+    ],
+    "pid": 4937,
+    "startedAt": "2026-12-06T21:41:33.637994+00:00",
+    "returncode": 0,
+    "endedAt": "2026-12-06T21:41:38.621656+00:00",
+    "cleanup": {
+      "pid": 4937,
+      "startedShutdownAt": "2026-12-06T21:41:38.621701+00:00",
+      "signals": [],
+      "returncode": 0,
+      "groupGone": true,
+      "endedShutdownAt": "2026-12-06T21:41:38.621735+00:00",
+      "qualified": true
+    }
+  },
+  "endedAt": "2026-12-06T21:41:40.152493+00:00",
+  "cleanupProved": true,
+  "qualified": true
+}
