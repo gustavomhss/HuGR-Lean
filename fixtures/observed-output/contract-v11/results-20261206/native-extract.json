@@ -1,0 +1,206 @@
+{
+  "schema": "contract-v11-interruption-native-extract-1",
+  "derivation": "Read-only projection of only the session whose directory equals the frozen run neutral cwd; no global database copy is retained. Includes WAL-backed committed state. Log projection includes only run 62cf7f8b during the interrupted workflow and an explicit field/message allowlist.",
+  "sourceFiles": [
+    {
+      "path": "/home/agent/.local/share/opencode/opencode.db",
+      "bytes": 2129920,
+      "sha256": "2e078674fb26a9fa6b4e64d4911e4723d4e962b15273745203485af58067720a",
+      "mtimeNs": 1796597239128955202
+    },
+    {
+      "path": "/home/agent/.local/share/opencode/opencode.db-wal",
+      "bytes": 791072,
+      "sha256": "21940c0ac22e8a3b31e2e335d234881820604147abb4c1d1f4222a0a51e87c4a",
+      "mtimeNs": 1796597239876956733
+    },
+    {
+      "path": "/home/agent/.local/share/opencode/opencode.db-shm",
+      "bytes": 32768,
+      "sha256": "b67c57b2ba4362dad83394511cc11b9d8936a4b7b129f60acaf835914b41bf52",
+      "mtimeNs": 1796597496426834617
+    },
+    {
+      "path": "/home/agent/.local/share/opencode/log/opencode.log",
+      "bytes": 236253,
+      "sha256": "4c823947f81e43717e5069693c5b53b16005eb254fde88777d80828bce6974f6",
+      "mtimeNs": 1796597240232957264
+    }
+  ],
+  "query": {
+    "sessionDirectoryEquals": "/tmp/louis100-p11-execution-20261206/native-runtime/cwd",
+    "messageAndPartSessionIDEquals": "ses_db275b4ffffe0iq6RFbYuv48NU",
+    "ordering": "time_created,id",
+    "sqliteOpenMode": "mode=ro; PRAGMA query_only=ON; transient copy of main database plus WAL and shared-memory files",
+    "querySourceFilesByteUnchanged": true
+  },
+  "sessions": [
+    {
+      "id": "ses_db275b4ffffe0iq6RFbYuv48NU",
+      "parent_id": null,
+      "directory": "/tmp/louis100-p11-execution-20261206/native-runtime/cwd",
+      "title": "Utility replay",
+      "version": "1.18.17",
+      "cost": 0.0,
+      "tokens_input": 0,
+      "tokens_output": 0,
+      "tokens_reasoning": 0,
+      "tokens_cache_read": 0,
+      "tokens_cache_write": 0,
+      "agent": "utility-replay",
+      "model": "{\"id\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"providerID\":\"openrouter\",\"variant\":\"default\"}",
+      "time_created": 1796597238528,
+      "time_updated": 1796597239878
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg_24d8a4e52001Vcf9h32CUsOHRJ",
+      "session_id": "ses_db275b4ffffe0iq6RFbYuv48NU",
+      "time_created": 1796597239378,
+      "time_updated": 1796597239388,
+      "data": {
+        "role": "user",
+        "time": {
+          "created": 1796597239378
+        },
+        "agent": "utility-replay",
+        "model": {
+          "providerID": "openrouter",
+          "modelID": "nvidia/nemotron-3-ultra-550b-a55b:free"
+        }
+      }
+    },
+    {
+      "id": "msg_24d8a502700166w18NPB1Sd2bD",
+      "session_id": "ses_db275b4ffffe0iq6RFbYuv48NU",
+      "time_created": 1796597239847,
+      "time_updated": 1796597239847,
+      "data": {
+        "parentID": "msg_24d8a4e52001Vcf9h32CUsOHRJ",
+        "role": "assistant",
+        "mode": "utility-replay",
+        "agent": "utility-replay",
+        "path": {
+          "cwd": "/tmp/louis100-p11-execution-20261206/native-runtime/cwd",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "modelID": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "providerID": "openrouter",
+        "time": {
+          "created": 1796597239847
+        }
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "prt_24d8a4e5a001Iy4nEVd6EhHCIx",
+      "message_id": "msg_24d8a4e52001Vcf9h32CUsOHRJ",
+      "session_id": "ses_db275b4ffffe0iq6RFbYuv48NU",
+      "time_created": 1796597239834,
+      "time_updated": 1796597239835,
+      "rawDataJSONSHA256": "a7c8cb8ec353b424fc3b21bd7584cfb619507ce64e97eaa494e98e178a9afa90",
+      "dataKeys": [
+        "type",
+        "text"
+      ],
+      "type": "text",
+      "textBytes": 23712,
+      "textSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+      "matchesFrozenFirstPrompt": true
+    }
+  ],
+  "logEvents": [
+    {
+      "lineNumber": 1393,
+      "originalLineSHA256": "0c1464a5fbebd50d3eb9232dbbc2463d9360e0a443873380e4ad9e33a5e20516",
+      "fields": {
+        "timestamp": "2026-12-06T22:47:18.515Z",
+        "level": "INFO",
+        "run": "62cf7f8b",
+        "message": "event connected"
+      }
+    },
+    {
+      "lineNumber": 1394,
+      "originalLineSHA256": "15b30097821491836ac1ecee6a9473af3be174b6c4b8e35207896b3adfb0ca40",
+      "fields": {
+        "timestamp": "2026-12-06T22:47:18.528Z",
+        "level": "INFO",
+        "run": "62cf7f8b",
+        "message": "created",
+        "id": "ses_db275b4ffffe0iq6RFbYuv48NU",
+        "agent": "undefined"
+      }
+    },
+    {
+      "lineNumber": 1395,
+      "originalLineSHA256": "9e01a2aeb64d1b1b018e81a88bb29fbf67c45557e5263d31227fdb8a959a81e6",
+      "fields": {
+        "timestamp": "2026-12-06T22:47:19.370Z",
+        "level": "INFO",
+        "run": "62cf7f8b",
+        "message": "event connected"
+      }
+    },
+    {
+      "lineNumber": 1396,
+      "originalLineSHA256": "4ebf1db081f024a3e201fd5fe7f009135a57e0c2dd55f9d8e742ea3f54f3c695",
+      "fields": {
+        "timestamp": "2026-12-06T22:47:19.844Z",
+        "level": "INFO",
+        "run": "62cf7f8b",
+        "message": "loop",
+        "step": "0"
+      }
+    },
+    {
+      "lineNumber": 1402,
+      "originalLineSHA256": "68dfc220d3844061e951e5c51a6569febd8aa29684ee00394b5ea768d296823c",
+      "fields": {
+        "timestamp": "2026-12-06T22:47:19.961Z",
+        "level": "INFO",
+        "run": "62cf7f8b",
+        "message": "process",
+        "messageID": "msg_24d8a502700166w18NPB1Sd2bD"
+      }
+    },
+    {
+      "lineNumber": 1403,
+      "originalLineSHA256": "f9aa045b6a7a2bc42acb8cf1b5ecb4f9aacc83b65bfa5a5b495c160d3fb95a23",
+      "fields": {
+        "timestamp": "2026-12-06T22:47:19.963Z",
+        "level": "INFO",
+        "run": "62cf7f8b",
+        "message": "stream",
+        "providerID": "openrouter",
+        "modelID": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "small": "false",
+        "agent": "utility-replay",
+        "mode": "primary"
+      }
+    },
+    {
+      "lineNumber": 1404,
+      "originalLineSHA256": "4f9c1ec5388ff642b4115845f8d12aed81e586c89046c6be0db0fdc0e70b713b",
+      "fields": {
+        "timestamp": "2026-12-06T22:47:19.973Z",
+        "level": "INFO",
+        "run": "62cf7f8b",
+        "message": "llm runtime selected"
+      }
+    }
+  ],
+  "excluded": "No other sessions, credentials, environment values, global database bytes or unfiltered logs are retained in this projection."
+}

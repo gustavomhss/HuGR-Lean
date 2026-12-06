@@ -1,0 +1,37 @@
+{
+  "id": "case-1-versions-native-current-1",
+  "ordinal": 1,
+  "isDerivedProjection": true,
+  "isOriginalRunnerResult": false,
+  "attempted": true,
+  "attemptedMeaning": "submission to the native host is established by the exact user message and native processing log; provider HTTP delivery is not established",
+  "nativeSubmissionKnown": true,
+  "providerRequests": null,
+  "observedModelCalls": null,
+  "nativeRetries": null,
+  "observationComplete": false,
+  "qualified": false,
+  "structuralSuccess": null,
+  "finalAnswerValid": false,
+  "finalAnswerAvailable": false,
+  "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "primaryTokens": null
+  },
+  "semanticJudgment": null,
+  "nativeSessionID": "ses_db275b4ffffe0iq6RFbYuv48NU",
+  "nativeUserMessageSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+  "error": "Interrupted native host submission; no terminal observation, SDK usage or qualified cleanup persisted.",
+  "observationProblems": [
+    "Missing terminal native evidence",
+    "Missing reconciled SDK usage",
+    "Missing qualified cleanup"
+  ],
+  "provenance": {
+    "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+    "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+    "sourceSlotOrdinal": 1
+  }
+}

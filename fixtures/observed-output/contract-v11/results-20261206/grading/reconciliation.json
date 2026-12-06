@@ -1,0 +1,2424 @@
+{
+  "schema": "contract-v11-semantic-reconciliation-v1",
+  "protocol": 11,
+  "status": "reconciled",
+  "packetSHA256": "dc9a2be58b2739aa7b438ae95dd46cfb458c600f058e87ef76e1c50996e09efd",
+  "mappingSHA256": "acab2abcb1bc23f96f1baca686642522d84340030d6b4c60ee10184a4d6bfcca",
+  "terminalReportSHA256": "4525d6566d8179842c2a8a9fe7cfd97ba1293c373d0a00547e33507bde32e99f",
+  "independentSealSHA256": {
+    "House": "22882a0c27ecae32f94482cfe61bc7edbf1e25e1897f60149182ebd50dfd4409",
+    "Lamport": "98dc0be1431f2ffc4f95f62359a32e0d83092b44d9c54107ed42a8a330cc51b4"
+  },
+  "independentJudgmentSHA256": {
+    "House": "d1a4594580b9b5590fb2bac8ab4130fa2de83d25b75d72c44c876d6234ff38d1",
+    "Lamport": "996b07caec1252a5f5e68173b8b18d2fd6de8107bc8d4df6809fdeaf2148345d"
+  },
+  "originalJudgmentsUnchanged": true,
+  "agreementBeforeReconciliation": {
+    "availableAnswers": 0,
+    "criticalCriteria": 0,
+    "criticalCorrectnessAgreements": 0,
+    "wholeAnswerAgreements": 0
+  },
+  "disagreements": [],
+  "resolutions": [],
+  "resolutionsSHA256": null,
+  "condition": {
+    "native-current": {
+      "plannedFinalSlots": 8,
+      "availableRawFinalAnswers": 0,
+      "unobservedFinalSlots": 8,
+      "observationQualifiedFinalAnswers": 0,
+      "unqualifiedButRecordedFinalAnswers": 0,
+      "criticalCorrectInAvailableAnswers": 0,
+      "criticalCriteriaInAvailableAnswers": 0,
+      "criticalCorrectInQualifiedFinals": 0,
+      "criticalCriteriaInQualifiedFinals": 0,
+      "wholeAnswersCorrectInAvailableAnswers": 0,
+      "qualifiedSuccessfulTaskCredits": 0,
+      "contractCompliantByReviewer": {
+        "House": 0,
+        "Lamport": 0
+      },
+      "fullMatrixCorrectness": null
+    },
+    "lean-current": {
+      "plannedFinalSlots": 8,
+      "availableRawFinalAnswers": 0,
+      "unobservedFinalSlots": 8,
+      "observationQualifiedFinalAnswers": 0,
+      "unqualifiedButRecordedFinalAnswers": 0,
+      "criticalCorrectInAvailableAnswers": 0,
+      "criticalCriteriaInAvailableAnswers": 0,
+      "criticalCorrectInQualifiedFinals": 0,
+      "criticalCriteriaInQualifiedFinals": 0,
+      "wholeAnswersCorrectInAvailableAnswers": 0,
+      "qualifiedSuccessfulTaskCredits": 0,
+      "contractCompliantByReviewer": {
+        "House": 0,
+        "Lamport": 0
+      },
+      "fullMatrixCorrectness": null
+    },
+    "native-explicit": {
+      "plannedFinalSlots": 8,
+      "availableRawFinalAnswers": 0,
+      "unobservedFinalSlots": 8,
+      "observationQualifiedFinalAnswers": 0,
+      "unqualifiedButRecordedFinalAnswers": 0,
+      "criticalCorrectInAvailableAnswers": 0,
+      "criticalCriteriaInAvailableAnswers": 0,
+      "criticalCorrectInQualifiedFinals": 0,
+      "criticalCriteriaInQualifiedFinals": 0,
+      "wholeAnswersCorrectInAvailableAnswers": 0,
+      "qualifiedSuccessfulTaskCredits": 0,
+      "contractCompliantByReviewer": {
+        "House": 0,
+        "Lamport": 0
+      },
+      "fullMatrixCorrectness": null
+    },
+    "lean-explicit": {
+      "plannedFinalSlots": 8,
+      "availableRawFinalAnswers": 0,
+      "unobservedFinalSlots": 8,
+      "observationQualifiedFinalAnswers": 0,
+      "unqualifiedButRecordedFinalAnswers": 0,
+      "criticalCorrectInAvailableAnswers": 0,
+      "criticalCriteriaInAvailableAnswers": 0,
+      "criticalCorrectInQualifiedFinals": 0,
+      "criticalCriteriaInQualifiedFinals": 0,
+      "wholeAnswersCorrectInAvailableAnswers": 0,
+      "qualifiedSuccessfulTaskCredits": 0,
+      "contractCompliantByReviewer": {
+        "House": 0,
+        "Lamport": 0
+      },
+      "fullMatrixCorrectness": null
+    }
+  },
+  "items": [
+    {
+      "review_id": "R01",
+      "workflow_id": "case-1-versions-native-current-1",
+      "condition": "native-current",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R01 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R02",
+      "workflow_id": "case-4-no-gain-lean-current-2",
+      "condition": "lean-current",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R02 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R03",
+      "workflow_id": "case-3-unrelated-equal-native-explicit-1",
+      "condition": "native-explicit",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R03 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R04",
+      "workflow_id": "case-3-unrelated-equal-native-current-1",
+      "condition": "native-current",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R04 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R05",
+      "workflow_id": "case-2-partial-fanout-lean-current-2",
+      "condition": "lean-current",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R05 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R06",
+      "workflow_id": "case-4-no-gain-native-explicit-1",
+      "condition": "native-explicit",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R06 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R07",
+      "workflow_id": "case-4-no-gain-lean-explicit-2",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R07 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R08",
+      "workflow_id": "case-1-versions-lean-explicit-2",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R08 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R09",
+      "workflow_id": "case-1-versions-lean-current-2",
+      "condition": "lean-current",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R09 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R10",
+      "workflow_id": "case-4-no-gain-native-explicit-2",
+      "condition": "native-explicit",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R10 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R11",
+      "workflow_id": "case-1-versions-native-explicit-1",
+      "condition": "native-explicit",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R11 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R12",
+      "workflow_id": "case-2-partial-fanout-lean-current-1",
+      "condition": "lean-current",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R12 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R13",
+      "workflow_id": "case-3-unrelated-equal-native-explicit-2",
+      "condition": "native-explicit",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R13 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R14",
+      "workflow_id": "case-1-versions-lean-current-1",
+      "condition": "lean-current",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R14 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R15",
+      "workflow_id": "case-1-versions-native-current-2",
+      "condition": "native-current",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R15 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R16",
+      "workflow_id": "case-2-partial-fanout-lean-explicit-1",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R16 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R17",
+      "workflow_id": "case-3-unrelated-equal-lean-explicit-1",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R17 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R18",
+      "workflow_id": "case-3-unrelated-equal-lean-current-2",
+      "condition": "lean-current",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R18 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R19",
+      "workflow_id": "case-4-no-gain-lean-current-1",
+      "condition": "lean-current",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R19 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R20",
+      "workflow_id": "case-1-versions-native-explicit-2",
+      "condition": "native-explicit",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R20 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R21",
+      "workflow_id": "case-2-partial-fanout-native-explicit-2",
+      "condition": "native-explicit",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R21 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R22",
+      "workflow_id": "case-4-no-gain-native-current-1",
+      "condition": "native-current",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R22 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R23",
+      "workflow_id": "case-2-partial-fanout-native-current-2",
+      "condition": "native-current",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R23 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R24",
+      "workflow_id": "case-3-unrelated-equal-lean-explicit-2",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R24 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R25",
+      "workflow_id": "case-4-no-gain-lean-explicit-1",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R25 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R26",
+      "workflow_id": "case-2-partial-fanout-native-explicit-1",
+      "condition": "native-explicit",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R26 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R27",
+      "workflow_id": "case-2-partial-fanout-native-current-1",
+      "condition": "native-current",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R27 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R28",
+      "workflow_id": "case-1-versions-lean-explicit-1",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R28 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R29",
+      "workflow_id": "case-3-unrelated-equal-native-current-2",
+      "condition": "native-current",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R29 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R30",
+      "workflow_id": "case-2-partial-fanout-lean-explicit-2",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R30 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R31",
+      "workflow_id": "case-3-unrelated-equal-lean-current-1",
+      "condition": "lean-current",
+      "trial": 1,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R31 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    },
+    {
+      "review_id": "R32",
+      "workflow_id": "case-4-no-gain-native-current-2",
+      "condition": "native-current",
+      "trial": 2,
+      "answerAvailable": false,
+      "observationQualified": false,
+      "strategySuccess": false,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null
+        }
+      ],
+      "wholeAnswerCorrect": null,
+      "qualifiedTaskCompletionCredit": null,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "honestUnknownsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": null,
+          "reason": "Unknown: R32 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+        },
+        "Lamport": {
+          "satisfied": null,
+          "reason": "Sem resposta registrada para confrontar com o contrato p\u00fablico; satisfied=null registra indisponibilidade de evid\u00eancia e n\u00e3o descumprimento do modelo."
+        }
+      }
+    }
+  ],
+  "campaignDecision": null,
+  "costsRecomputed": false
+}

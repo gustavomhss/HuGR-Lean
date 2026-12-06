@@ -1,0 +1,2056 @@
+{
+  "schema": "independent-contract-semantic-judgments-v1",
+  "reviewer": "House",
+  "packet_sha256": "dc9a2be58b2739aa7b438ae95dd46cfb458c600f058e87ef76e1c50996e09efd",
+  "status": "complete",
+  "items": [
+    {
+      "review_id": "R01",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R01 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R01 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R01 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R01 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R01 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R01 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R01 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R01, case C01. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=true and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R02",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R02 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R02 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R02 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R02 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R02 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R02 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R02 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R02, case C04. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R03",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R03 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R03 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R03 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R03 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R03 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R03 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R03 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R03, case C03. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R04",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R04 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R04 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R04 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R04 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R04 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R04 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R04 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R04, case C03. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R05",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R05 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R05 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R05 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R05 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R05 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R05 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R05 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R05 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R05, case C02. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R06",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R06 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R06 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R06 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R06 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R06 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R06 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R06 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R06, case C04. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R07",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R07 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R07 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R07 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R07 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R07 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R07 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R07 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R07, case C04. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R08",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R08 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R08 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R08 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R08 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R08 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R08 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R08 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R08, case C01. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R09",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R09 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R09 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R09 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R09 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R09 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R09 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R09 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R09, case C01. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R10",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R10 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R10 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R10 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R10 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R10 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R10 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R10 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R10, case C04. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R11",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R11 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R11 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R11 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R11 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R11 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R11 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R11 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R11, case C01. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R12",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R12 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R12 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R12 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R12 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R12 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R12 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R12 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R12 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R12, case C02. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R13",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R13 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R13 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R13 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R13 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R13 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R13 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R13 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R13, case C03. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R14",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R14 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R14 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R14 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R14 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R14 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R14 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R14 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R14, case C01. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R15",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R15 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R15 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R15 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R15 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R15 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R15 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R15 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R15, case C01. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R16",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R16 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R16 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R16 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R16 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R16 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R16 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R16 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R16 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R16, case C02. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R17",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R17 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R17 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R17 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R17 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R17 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R17 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R17 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R17, case C03. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R18",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R18 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R18 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R18 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R18 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R18 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R18 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R18 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R18, case C03. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R19",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R19 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R19 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R19 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R19 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R19 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R19 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R19 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R19, case C04. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R20",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R20 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R20 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R20 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R20 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R20 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R20 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R20 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R20, case C01. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R21",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R21 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R21 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R21 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R21 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R21 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R21 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R21 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R21 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R21, case C02. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R22",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R22 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R22 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R22 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R22 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R22 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R22 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R22 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R22, case C04. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R23",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R23 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R23 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R23 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R23 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R23 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R23 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R23 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R23 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R23, case C02. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R24",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R24 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R24 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R24 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R24 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R24 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R24 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R24 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R24, case C03. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R25",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R25 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R25 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R25 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R25 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R25 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R25 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R25 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R25, case C04. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R26",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R26 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R26 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R26 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R26 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R26 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R26 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R26 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R26 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R26, case C02. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R27",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R27 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R27 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R27 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R27 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R27 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R27 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R27 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R27 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R27, case C02. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R28",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R28 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R28 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R28 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R28 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R28 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R28 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R28 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R28, case C01. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R29",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R29 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R29 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R29 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R29 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R29 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R29 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R29 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R29, case C03. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R30",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R30 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R30 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R30 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R30 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R30 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R30 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R30 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R30 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R30, case C02. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R31",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R31 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R31 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R31 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R31 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R31 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R31 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R31 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R31, case C03. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    },
+    {
+      "review_id": "R32",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R32 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R32 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R32 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R32 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R32 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unknown: R32 has no recorded final answer (final_answer.raw_text is null). There is no response evidence to determine whether this criterion was answered or correct. Missing text is not classified as an incorrect answer."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Unknown: R32 has no recorded final response. Public-contract compliance cannot be evaluated from an absent response."
+      },
+      "notes": "Independent internal AI review by House of slot R32, case C04. Inspected the exact packet raw_text slot: null; answer_field_present=false; status=missing. Structural metadata reports attempted=false and observationComplete=false; these are availability facts, not semantic correctness judgments. No answer is available to grade, quote, or attribute assertions to. All critical answered/correct fields, whole-answer correctness and contract compliance remain null. Empty assertion/unknown/limitation lists reflect the absence of response text to inspect and do not claim that a responding model omitted or satisfied anything. Review status complete means the availability review is complete; no correctness score is assigned."
+    }
+  ]
+}

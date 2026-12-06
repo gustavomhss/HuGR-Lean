@@ -1,0 +1,739 @@
+{
+  "schema": "contract-v11-interruption-audit-1",
+  "reviewer": "Lamport",
+  "reviewerKind": "Independent AI invariants/provenance reviewer",
+  "createdAt": "2026-12-06T22:55:09.958789+00:00",
+  "status": "administratively interrupted; terminal native observation absent; no resume or replacement",
+  "isOriginalRunnerReport": false,
+  "executionDirectory": "/tmp/louis100-p11-execution-20261206",
+  "freezeCommit": "b14d22136d3a8bd9761a622dbc81345a06217a6c",
+  "candidateSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+  "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+  "pinsSHA256": "7c8c0b87740d7d015d0818c1101e2aa4ae7ecf0494393476295f27d5cc117ba9",
+  "admissionSHA256": "9889384e44ba85e0f8ee0d18620665855c774be8c1d52bd822ad44f3bf999f19",
+  "taskRevisionSHA256": "156bfdd4360adc2afd8d869912a89e20587360d66469cebd72493f5a959e8173",
+  "nativeExtract": {
+    "file": "louis100-p11-interruption-native-extract.json",
+    "bytes": 6772,
+    "sha256": "1ae05a85a212e5f9be8441948d9f5b96079b5f0c4e04c5fc1e0b38e4f763706e"
+  },
+  "interruptionSource": {
+    "kind": "operator-reported platform automatic approval-review rejection",
+    "reportedReason": "OpenRouter destination, credential use and payload characterized as private Kafka captures lacked sufficient end-user authorization for destination/payload",
+    "independentlyEstablishedByLocalNativeArtifacts": false,
+    "recordHandling": "Retain the actual platform rejection separately; local artifacts establish partial progress and missing terminal observation, not the policy decision details."
+  },
+  "progress": {
+    "launcherStartedAt": "2026-12-06T22:47:02.381315+00:00",
+    "runStartedAt": "2026-12-06T22:47:04.332Z",
+    "firstBackendReadyAt": "2026-12-06T22:47:18.429Z",
+    "nativeSessionID": "ses_db275b4ffffe0iq6RFbYuv48NU",
+    "nativeSessionCreatedAtMilliseconds": 1796597238528,
+    "userMessageCreatedAtMilliseconds": 1796597239378,
+    "assistantPlaceholderCreatedAtMilliseconds": 1796597239847,
+    "nativeStreamingPathEntryAt": "2026-12-06T22:47:19.963Z",
+    "nativeRuntimeSelectedAt": "2026-12-06T22:47:19.973Z",
+    "firstPromptBytes": 23712,
+    "firstPromptSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+    "firstPromptMatchesFrozen": true,
+    "setupMetadataReads": [
+      {
+        "variant": "current",
+        "valid": true,
+        "metadataReadOnly": true,
+        "modelCalls": 0,
+        "modelMetadataSHA256": "56ebf4b68d45448fc1a7287ebbe9ce7a78d2e9717b7ce4ee929a2d4fd210adf8"
+      },
+      {
+        "variant": "explicit",
+        "valid": true,
+        "metadataReadOnly": true,
+        "modelCalls": 0,
+        "modelMetadataSHA256": "56ebf4b68d45448fc1a7287ebbe9ce7a78d2e9717b7ce4ee929a2d4fd210adf8"
+      }
+    ]
+  },
+  "accounting": {
+    "plannedSlots": 32,
+    "nativeSubmissionKnown": 1,
+    "nativeSubmissionKnownMeaning": "exact user prompt accepted by native OpenCode and processing entered; not a count of provider HTTP requests",
+    "observedSDKCalls": null,
+    "providerRequestCount": null,
+    "nativeRetries": null,
+    "primaryTokens": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "monetaryCost": null,
+    "qualifiedKnownAttemptRecords": 0,
+    "knownPhysicalSubtotalConvention": "An empty qualified-attempt ledger does not prove zero incurred tokens or zero provider requests. Do not substitute the SQLite default zeros for complete usage.",
+    "remainingSlotsNotInitiated": 31,
+    "qualifiedFinalAnswers": 0,
+    "recordedFinalAnswerTexts": 0,
+    "semanticGradesProduced": 0
+  },
+  "originalArtifactsAbsent": {
+    "firstSlot": [
+      "result.json",
+      "process.json",
+      "backend-process.json",
+      "export-process.json",
+      "session.json",
+      "native-session.json",
+      "native-events.sse",
+      "native-events.ndjson",
+      "native-events-status.json",
+      "native-evidence-barrier.json",
+      "native-lifecycle.json",
+      "sdk-spans.json",
+      "sdk-system-delivery.json",
+      "telemetry-status.json",
+      "stdout.jsonl",
+      "stderr.txt"
+    ],
+    "run": [
+      "report.json",
+      "grading-template.json",
+      "setup-error.json"
+    ],
+    "launcherTerminalReceiptAbsent": true
+  },
+  "slotLedger": [
+    {
+      "id": "case-1-versions-native-current-1",
+      "ordinal": 1,
+      "directoryExists": true,
+      "attempted": true,
+      "attemptedMeaning": "submission to the native host is established by the exact user message and native processing log; provider HTTP delivery is not established",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-1-versions-lean-current-1",
+      "ordinal": 2,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-1-versions-native-explicit-1",
+      "ordinal": 3,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-1-versions-lean-explicit-1",
+      "ordinal": 4,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-2-partial-fanout-lean-current-1",
+      "ordinal": 5,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-2-partial-fanout-native-explicit-1",
+      "ordinal": 6,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-2-partial-fanout-lean-explicit-1",
+      "ordinal": 7,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-2-partial-fanout-native-current-1",
+      "ordinal": 8,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-3-unrelated-equal-native-explicit-1",
+      "ordinal": 9,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-3-unrelated-equal-lean-explicit-1",
+      "ordinal": 10,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-3-unrelated-equal-native-current-1",
+      "ordinal": 11,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-3-unrelated-equal-lean-current-1",
+      "ordinal": 12,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-4-no-gain-lean-explicit-1",
+      "ordinal": 13,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-4-no-gain-native-current-1",
+      "ordinal": 14,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-4-no-gain-lean-current-1",
+      "ordinal": 15,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-4-no-gain-native-explicit-1",
+      "ordinal": 16,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-1-versions-lean-explicit-2",
+      "ordinal": 17,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-1-versions-native-explicit-2",
+      "ordinal": 18,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-1-versions-lean-current-2",
+      "ordinal": 19,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-1-versions-native-current-2",
+      "ordinal": 20,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-2-partial-fanout-native-current-2",
+      "ordinal": 21,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-2-partial-fanout-lean-explicit-2",
+      "ordinal": 22,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-2-partial-fanout-native-explicit-2",
+      "ordinal": 23,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-2-partial-fanout-lean-current-2",
+      "ordinal": 24,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-3-unrelated-equal-lean-current-2",
+      "ordinal": 25,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-3-unrelated-equal-native-current-2",
+      "ordinal": 26,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-3-unrelated-equal-lean-explicit-2",
+      "ordinal": 27,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-3-unrelated-equal-native-explicit-2",
+      "ordinal": 28,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-4-no-gain-native-explicit-2",
+      "ordinal": 29,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-4-no-gain-lean-current-2",
+      "ordinal": 30,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-4-no-gain-native-current-2",
+      "ordinal": 31,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    },
+    {
+      "id": "case-4-no-gain-lean-explicit-2",
+      "ordinal": 32,
+      "directoryExists": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "observationComplete": false,
+      "finalAnswerAvailable": false,
+      "semanticJudgment": null,
+      "primaryTokens": null
+    }
+  ],
+  "lifecycle": {
+    "qualifiedCleanup": false,
+    "reason": "No native-lifecycle, backend/process/export/SSE closure or terminal receipts were persisted. Current PID absence is not proof of normal bounded cleanup.",
+    "processSnapshotAt": "2026-12-06T22:55:09.958789+00:00",
+    "ownedIdentitySnapshot": [
+      {
+        "pid": 15,
+        "observedAlive": false
+      },
+      {
+        "pid": 122,
+        "observedAlive": false
+      },
+      {
+        "pid": 123,
+        "observedAlive": false
+      }
+    ],
+    "staleLauncherStatus": "running",
+    "staleLauncherStatusMeaning": "Persisted startup state only; no terminal update and no evidence of a still-running study."
+  },
+  "corpusProvenance": {
+    "classification": "controlled native corpus constructed by source code in disposable Linux CI Kafka clusters",
+    "captureCIRunID": 47705392574,
+    "captureCandidateSHA": "e98af7997b1394f6ef3ed6ecdcc2771f6d657a59",
+    "captureAttempt": 1,
+    "captureCIConclusion": "success",
+    "captureStartedAt": "2026-12-06T21:41:33.747Z",
+    "captureEndedAt": "2026-12-06T21:41:35.590Z",
+    "producerModified": false,
+    "modelCallsForConstruction": 0,
+    "producer": {
+      "commit": "0988c0c220d909d40643632ef875c4a568a0f089",
+      "tag": "v0.2.8",
+      "binarySha256": "cb7d22ccc14dbf48e5a5635b6ae9dddda75aca8fcf865ba83774e987cb697332",
+      "actualSHA256": "cb7d22ccc14dbf48e5a5635b6ae9dddda75aca8fcf865ba83774e987cb697332"
+    },
+    "runtimeNetworkScope": "Two separately formatted single-node loopback Kafka clusters; no model provider",
+    "corpusManifestSHA256": "1c5ec5b8d65ba8923032a1a47c855a94ef80bc02c2e0542c9b27770773aef2f2",
+    "constructionSourceSHA256": "10bec3bec7e447a7b867a6695f1a718b165b07cc702d59d4d341848a099a2294",
+    "evidenceFiles": [
+      {
+        "path": "/workspace/scratch/0bf89586e39f/p11-study/fixtures/observed-output/contract-v11/corpus/manifest.json",
+        "bytes": 97101,
+        "sha256": "1c5ec5b8d65ba8923032a1a47c855a94ef80bc02c2e0542c9b27770773aef2f2",
+        "mtimeNs": 1796596467821207398
+      },
+      {
+        "path": "/workspace/scratch/0bf89586e39f/p11-study/fixtures/observed-output/contract-v11/corpus/native/capture.json",
+        "bytes": 7166,
+        "sha256": "088c1d17966b669962d7a7b55da68120537b9deda0a1dbcd939be642aa793990",
+        "mtimeNs": 1796596467821207398
+      },
+      {
+        "path": "/workspace/scratch/0bf89586e39f/p11-study/fixtures/observed-output/contract-v11/corpus/runtime-identity.json",
+        "bytes": 1083,
+        "sha256": "d48bad993852f4d7d5acfd0a347a58c62655fc3935a8ca697af8cc7365446f71",
+        "mtimeNs": 1796596467824863520
+      },
+      {
+        "path": "/workspace/scratch/0bf89586e39f/p11-study/fixtures/observed-output/contract-v11/corpus/capture-supervision.json",
+        "bytes": 2648,
+        "sha256": "5b2ad61a54c9231a47f87d999ed95bac13e7dc4bb743b7cba3ea8012c029d69f",
+        "mtimeNs": 1796596467818096618
+      },
+      {
+        "path": "/workspace/scratch/0bf89586e39f/p11-study/fixtures/observed-output/contract-v11/corpus/ci/ci-run.json",
+        "bytes": 14860,
+        "sha256": "0f427b122148fa80135c74cc6262bbe0e18449dc1a967f8e3f074f51dd1fc20c",
+        "mtimeNs": 1796596467818661023
+      },
+      {
+        "path": "/workspace/scratch/0bf89586e39f/p11-study/fixtures/observed-output/contract-v11/corpus/ci/artifact.json",
+        "bytes": 802,
+        "sha256": "ed4a85be80ba6bb1988397a61c18830b4e88c61298271384f1572932c9171348",
+        "mtimeNs": 1796596467818096618
+      },
+      {
+        "path": "/workspace/scratch/0bf89586e39f/p11-study/fixtures/observed-output/contract-v11/corpus/ci/index.json",
+        "bytes": 15867,
+        "sha256": "9fbfdde90b2ce31bcfc479cf0912af6c0e4ee1a4f7395d73797e8cc0c5d3ecac",
+        "mtimeNs": 1796596467818661023
+      },
+      {
+        "path": "/workspace/scratch/0bf89586e39f/p11-study/fixtures/observed-output/contract-v11/corpus/ci/artifact.zip",
+        "bytes": 182885,
+        "sha256": "4ffc8e012e891c76b2da873884501618c77b5bec43ed0021bc4643ead1872608",
+        "mtimeNs": 1796596467818661023
+      }
+    ],
+    "finding": "The retained construction source authors the payload, seed records, topics and request sequence. The producer returned these records through real disposable Kafka services. This supports controlled CI-generated data; these artifacts do not support labeling the supplied payload as a capture of private production Kafka activity. This provenance finding does not waive or bypass the platform approval rejection."
+  },
+  "auditAccess": {
+    "noOpenCodeExecution": true,
+    "noProviderOrNetworkCalls": true,
+    "noCredentialsOrEnvironmentRead": true,
+    "noSourceOrRunArtifactEdits": true,
+    "noModifyingSQLStatements": true,
+    "sqliteBookkeepingNuance": "The initial source schema inspection used mode=ro and query_only. A hash comparison over main/WAL/shm changed; the shared-memory file mtime corresponds to that read, while main/WAL mtimes remain at the interrupted run. This is not claimed as byte-preserving access to SQLite bookkeeping. All subsequent record queries used a transient main+WAL+shm copy and the original three files were byte-stable throughout those queries. No global database copy is retained or proposed for publication."
+  },
+  "sourceEvidenceInventory": [
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/setup/current/metadata-validation.json",
+      "bytes": 160,
+      "sha256": "a570ff9f7afcf5510eff9de223c39ec349abf97f33169c89fc0d73083b59d14e",
+      "mtimeNs": 1796597229158831236
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/setup/current/models-dependencies.json",
+      "bytes": 2383,
+      "sha256": "f8ed2a5962238dfe9bbbba516b9664cf3cb2180d95884ad31a489a53485a8d79",
+      "mtimeNs": 1796597227716934109
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/setup/current/models.json",
+      "bytes": 1046,
+      "sha256": "c1d4cf506c3a637706feb0ce3c7dcd3eb5d994ae2283c7f97deeea74d8e5efd2",
+      "mtimeNs": 1796597229156937251
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/setup/current/native-dependencies.json",
+      "bytes": 2377,
+      "sha256": "3df4cfd53c8a72d9db88907e1f0d4a61f64413aaa97c0b1194c32ee8bb95b877",
+      "mtimeNs": 1796597225772929867
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/setup/current/version-dependencies.json",
+      "bytes": 2383,
+      "sha256": "ecf710db2b818eb0ff6e38b83c6c12cd82d786fb8edb241129c76490a638a40b",
+      "mtimeNs": 1796597226456931360
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/setup/current/version.json",
+      "bytes": 1045,
+      "sha256": "29a5c898660786f48a14326969e19138bfa17f4113c061a585694b21b1c0db5a",
+      "mtimeNs": 1796597226992932529
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/setup/explicit/metadata-validation.json",
+      "bytes": 160,
+      "sha256": "a570ff9f7afcf5510eff9de223c39ec349abf97f33169c89fc0d73083b59d14e",
+      "mtimeNs": 1796597233495584005
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/setup/explicit/models-dependencies.json",
+      "bytes": 2387,
+      "sha256": "0c664eab3ab9ea8270892301a0976511ea90700530f4f21877ec2ce667ee5762",
+      "mtimeNs": 1796597232188943539
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/setup/explicit/models.json",
+      "bytes": 1046,
+      "sha256": "2bbc5af6cb7609fedfa1226d48d2716f2b68abcd2e0503a23a69a532a0d3a6f2",
+      "mtimeNs": 1796597233492945462
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/setup/explicit/native-dependencies.json",
+      "bytes": 2381,
+      "sha256": "de56202bbd95c9b8aa5c34a9d3d54255a19b5443fe5075d71baf28379eeeee80",
+      "mtimeNs": 1796597230604940411
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/setup/explicit/version-dependencies.json",
+      "bytes": 2387,
+      "sha256": "3636ac5d1299838b48e69ebeca54cdf5d311bdf280bb3120e1f9e717e18c4b60",
+      "mtimeNs": 1796597231244941807
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/setup/explicit/version.json",
+      "bytes": 1046,
+      "sha256": "80ef9119c558dddd670b7c956955b3a194da7bd9ceef13d1e1f7d49458bfd7d2",
+      "mtimeNs": 1796597231672942741
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/setup/native-dependency-source.json",
+      "bytes": 1736,
+      "sha256": "4bc93dbf9a0956870c54cf6dcfc8fc8cee404ba498a05a586a50ff75a8db9809",
+      "mtimeNs": 1796597224332253713
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/backend-ready.json",
+      "bytes": 1864,
+      "sha256": "936980f31d3898c5a616a80c5fa1d66584a2b70e13116bd766d8f8361210f31a",
+      "mtimeNs": 1796597238428953683
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/configuration-validation.json",
+      "bytes": 1902,
+      "sha256": "a801bea23a287470c132453a60f505a2237c6bdf551ca360d8098e0b34da3db7",
+      "mtimeNs": 1796597237453179823
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/native-dependencies.json",
+      "bytes": 2383,
+      "sha256": "50c1275f074f5da269128bf1ebe7c88bd770a2eabc289a4f1389a8bf07a6a9ec",
+      "mtimeNs": 1796597237448951556
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/preflight/agent-dependencies.json",
+      "bytes": 2383,
+      "sha256": "8728e62865a6e39eb083099fc93ec2c64581668ccbcb34a7d6c03fd30a35528b",
+      "mtimeNs": 1796597236112949326
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/preflight/agent.json",
+      "bytes": 1051,
+      "sha256": "29ca4dafdc622637dca1655564659149207e5d40fa3e191c7b7ad54bed745a4e",
+      "mtimeNs": 1796597236820950370
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/preflight/config-dependencies.json",
+      "bytes": 2383,
+      "sha256": "8cb9e1f51b8eca89f6ed001879014079fbfed341996d355236455a1d21032818",
+      "mtimeNs": 1796597234540947008
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/preflight/config.json",
+      "bytes": 1046,
+      "sha256": "9b0fbc7aece5edccce5f5a6c002faf4d0894bd7d62d8bbd8b08c1a34ca6d97b4",
+      "mtimeNs": 1796597235548948495
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/prompt.txt",
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+      "mtimeNs": 1796597233604945627
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+      "mtimeNs": 1796597233606460944
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/run.json",
+      "bytes": 2234,
+      "sha256": "33318c3c8192d39d0d8c2712cdfbd7f606b1459f86b58312c48f7bbd154724f4",
+      "mtimeNs": 1796597224332253713
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/manifest.json",
+      "bytes": 170020,
+      "sha256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+      "mtimeNs": 1796597224280371782
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/admission.json",
+      "bytes": 2927,
+      "sha256": "9889384e44ba85e0f8ee0d18620665855c774be8c1d52bd822ad44f3bf999f19",
+      "mtimeNs": 1796597224281101936
+    },
+    {
+      "path": "/tmp/louis100-p11-execution-20261206/admission-evidence-verification.json",
+      "bytes": 3109,
+      "sha256": "f3a6b4ef1cbdb910018b63782de919d6d2461c75eb5ff20cb0a4cc7328553d21",
+      "mtimeNs": 1796597224331947052
+    },
+    {
+      "path": "/tmp/louis100-p11-launch-20261206/launcher.json",
+      "bytes": 1549,
+      "sha256": "4888badf6aaba3298b41bdb43223465dc8fff10c7bd9b56b87c45411f1d873fe",
+      "mtimeNs": 1796597222383750004
+    },
+    {
+      "path": "/tmp/louis100-p11-launch-20261206/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtimeNs": 1796597222380922451
+    },
+    {
+      "path": "/tmp/louis100-p11-launch-20261206/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtimeNs": 1796597222380922451
+    }
+  ],
+  "constraints": {
+    "stopRequired": true,
+    "resumeAuthorized": false,
+    "replacementMatrixAuthorized": false,
+    "newExecutionRequires": "explicit user authorization for destination/payload and a separate prospective protocol",
+    "semanticGradingApplicable": false,
+    "doNotCreateOriginalReport": true
+  },
+  "interpretation": "One native host submission is established; whether the provider received a request, how many SDK/provider attempts ran, what usage accrued, and how processes terminated remain unqualified or unknown. The 31 later slots were not initiated. Preserve the interrupted run and administrative outcome; do not repair it by rerunning or replacing slots."
+}

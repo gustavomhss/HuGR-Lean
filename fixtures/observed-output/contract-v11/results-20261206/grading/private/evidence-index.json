@@ -1,0 +1,33 @@
+{
+  "schema": "contract-grading-packet-index-v1",
+  "protocol": 11,
+  "builder_sha256": "2aa9eff96012bf43fa4fd19eaa1e0d581398b221a597598d1e41a12502b1ee7d",
+  "manifest_sha256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+  "terminal_report_sha256": "4525d6566d8179842c2a8a9fe7cfd97ba1293c373d0a00547e33507bde32e99f",
+  "final_slots": 32,
+  "blinding_algorithm": "Sort ascending by SHA-256 of UTF-8 workflow ID; assign R01 through R32. Assignment never uses answer content or outcomes.",
+  "files": [
+    {
+      "file": "reviewer/packet.json",
+      "bytes": 441251,
+      "sha256": "dc9a2be58b2739aa7b438ae95dd46cfb458c600f058e87ef76e1c50996e09efd"
+    },
+    {
+      "file": "reviewer/house-judgments-template.json",
+      "bytes": 73988,
+      "sha256": "ea24e72c0f2809547994af7c51c06ff915cb7e727bf27743123d58426b795d54"
+    },
+    {
+      "file": "reviewer/lamport-judgments-template.json",
+      "bytes": 73990,
+      "sha256": "0057916119d33c85f38ee33635a4792c620fbab7f4f91e618c16dfbd5643323e"
+    },
+    {
+      "file": "private/mapping.json",
+      "bytes": 68271,
+      "sha256": "acab2abcb1bc23f96f1baca686642522d84340030d6b4c60ee10184a4d6bfcca"
+    }
+  ],
+  "graded": false,
+  "inputs_modified": false
+}
