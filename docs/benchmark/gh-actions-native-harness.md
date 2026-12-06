@@ -26,6 +26,14 @@ single-call, session-leading `exec_command` invocation.
 The selected inference model is
 `nvidia/nemotron-3-ultra-550b-a55b:free`, through OpenRouter's standard Responses
 API and the official Codex provider configuration, as requested by the user.
+The proof requests `reasoning.effort=none` for this bounded evidence-reading task.
+It uses the official top-level `model_supports_reasoning_summaries=true`,
+`model_reasoning_effort="none"` and `model_reasoning_summary="none"` options.
+The pinned [Codex request builder](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/core/src/client.rs)
+otherwise supplies no effort for an unknown model's default metadata. The
+[OpenRouter catalog](https://openrouter.ai/api/v1/models), checked on 2026-12-06,
+advertises `high`, `medium` and `none` for this model, with `high` as its default.
+The receipt records the requested setting; provider wire data is not captured.
 The official `features.shell_snapshot=false` configuration prevents the harness
 from restoring a parent shell environment after the tool environment policy has
 filtered it. The proof checks complete private `execve` environments for the
@@ -40,6 +48,12 @@ A timeout remains failed and unqualified. Its bounded diagnosis reports only
 elapsed time, harness exit status, live event counts and, when a fresh rollout
 can be validated, native tool-call/result counts and compact heading/footer
 counts. It publishes no prompts, arguments, terminal text or model answers.
+Completed harness runs also retain these progress counts and a fixed proof-stage
+label before strict transcript verification, so a parser failure is attributable.
+Diagnostic inspection keeps the fresh rollout available for the actual proof;
+only the normal proof cleanup or a verified timeout cleanup removes it.
+Successful native launch counts also distinguish an absent activation or broker
+from a conversation failure; these counts explicitly do not qualify support.
 
 ## Why the session-owner experiment was rejected
 

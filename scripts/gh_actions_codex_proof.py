@@ -34,7 +34,7 @@ def check(condition, message):
 
 def json_lines(data):
     check(len(data) <= 32 * 1024 * 1024, "native transcript exceeded private proof limit")
-    rows = [json.loads(line) for line in data.decode("utf-8").splitlines() if line.strip()]
+    rows = [json.loads(line) for line in data.decode("utf-8").split("\n") if line.strip(" \t\r")]
     check(all(isinstance(row, dict) for row in rows), "unknown native transcript shape")
     return rows
 
@@ -44,8 +44,8 @@ def diagnostic_json_lines(data):
     rows, malformed = [], 0
     over_limit = len(data) > 32 * 1024 * 1024
     complete, separator, tail = data.rpartition(b"\n") if not over_limit else (b"", b"", b"")
-    for line in complete.splitlines() if separator else []:
-        if not line.strip():
+    for line in complete.split(b"\n") if separator else []:
+        if not line.strip(b" \t\r"):
             continue
         try:
             row = json.loads(line)

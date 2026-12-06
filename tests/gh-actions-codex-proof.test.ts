@@ -28,7 +28,18 @@ sys.path.insert(0, str(Path.cwd() / "scripts"))
 import gh_actions_codex_proof as proof
 request = json.load(sys.stdin)
 try:
-    if request["kind"] == "transcript":
+    if request["kind"] == "jsonl":
+        import base64
+        if "data_size" in request:
+            data = b"{}" + b" " * (request["data_size"] - 3) + b"\n"
+        else:
+            data = base64.b64decode(request["data_base64"])
+        if request.get("diagnostic"):
+            rows, framing = proof.diagnostic_json_lines(data)
+            value = {"rows": rows, "framing": framing}
+        else:
+            value = proof.json_lines(data)
+    elif request["kind"] == "transcript":
         result = proof.transcript_proof(request["rollout"], request["live"], request["model"], Path(request["cwd"]), request["expected_prompt"])
         value = {key: result[key] for key in ("receipt", "originalSHA256", "sessionId", "modelView")}
     elif request["kind"] == "answer":
@@ -54,7 +65,8 @@ try:
         spec.loader.exec_module(smoke)
         if request["kind"] == "timeout_progress":
             value = smoke.timeout_progress(request["output"].encode(), Path(request["sessions"]),
-                {Path(path) for path in request["before"]}, request["started"], request["finished"])
+                {Path(path) for path in request["before"]}, request["started"], request["finished"],
+                cleanup=request.get("cleanup", True))
         else:
             process = Mock(pid=123456, returncode=0)
             process.communicate.side_effect = [subprocess.TimeoutExpired("synthetic", 720, output=request["output"].encode()),
@@ -88,6 +100,54 @@ function probe(request: Item): Item {
   assert.equal(child.stderr, "", "private proof data must not reach stderr");
   return JSON.parse(child.stdout) as Item;
 }
+
+const jsonlProbe = (data: string | Buffer, diagnostic = false): Item => probe({
+  kind: "jsonl", data_base64: (typeof data === "string" ? Buffer.from(data) : data).toString("base64"), diagnostic,
+});
+
+test("native JSONL preserves literal Unicode separators inside strings and splits records only at LF", () => {
+  for (const separator of ["\u0085", "\u2028", "\u2029"]) {
+    const rows = [{ type: "message", text: "before" + separator + "after" }, { type: "next", text: "complete" }];
+    const data = rows.map(row => JSON.stringify(row)).join("\n") + "\n";
+    assert.deepEqual(jsonlProbe(data), { accepted: true, value: rows });
+    const diagnostic = jsonlProbe(data, true);
+    assert.deepEqual(diagnostic.value.rows, rows);
+    assert.deepEqual(diagnostic.value.framing, { completeRecords: 2, malformedRecords: 0, partialFinalRecord: false, overLimit: false });
+  }
+  assert.deepEqual(jsonlProbe('{"text":"escaped\\nline\\u2028separator"}\r\n\r\n{"end":true}').value,
+    [{ text: "escaped\nline\u2028separator" }, { end: true }]);
+});
+
+test("Unicode separators and bare CR between JSON objects cannot authorize extra JSONL records", () => {
+  for (const separator of ["\u0085", "\u2028", "\u2029", "\r"]) {
+    if (separator !== "\r") {
+      assert.equal(jsonlProbe(separator + "\n").errorType, "JSONDecodeError");
+      assert.equal(jsonlProbe(separator + "\n", true).value.framing.malformedRecords, 1);
+    }
+    const data = '{"first":true}' + separator + '{"second":true}\n';
+    const rejected = jsonlProbe(data);
+    assert.equal(rejected.accepted, false);
+    assert.equal(rejected.errorType, "JSONDecodeError");
+    const diagnostic = jsonlProbe(data, true);
+    assert.deepEqual(diagnostic.value.rows, []);
+    assert.deepEqual(diagnostic.value.framing, { completeRecords: 0, malformedRecords: 1, partialFinalRecord: false, overLimit: false });
+  }
+});
+
+test("native JSONL keeps strict UTF8, complete JSON objects and the exact 32 MiB limit", () => {
+  for (const data of ['{"broken":}\n', '{"truncated":', '{"text":"raw\nnewline"}\n']) {
+    const result = jsonlProbe(data);
+    assert.equal(result.accepted, false);
+    assert.equal(result.errorType, "JSONDecodeError");
+  }
+  assert.equal(jsonlProbe(Buffer.from([0xff, 10])).errorType, "UnicodeDecodeError");
+  assert.equal(jsonlProbe('[]\n').errorType, "ProofError");
+  assert.deepEqual(probe({ kind: "jsonl", data_size: 32 * 1024 * 1024 }), { accepted: true, value: [{}] });
+  assert.equal(probe({ kind: "jsonl", data_size: 32 * 1024 * 1024 + 1 }).errorType, "ProofError");
+  const partial = jsonlProbe('{"complete":true}\n{"truncated":', true).value;
+  assert.deepEqual(partial.rows, [{ complete: true }]);
+  assert.deepEqual(partial.framing, { completeRecords: 1, malformedRecords: 0, partialFinalRecord: true, overLimit: false });
+});
 
 const item = (payload: Item): Item => ({ type: "response_item", payload });
 const call = (name: string, id: string, args: Item): Item => item({ type: "function_call", name, call_id: id, arguments: JSON.stringify(args) });
@@ -397,6 +457,15 @@ test("timeout diagnosis preserves pre-existing or unverified session files", t =
     assert.equal(probe(request).value.rollout.status, "unavailable");
     assert.equal(existsSync(request.file), true, "unverified session data must not be removed");
   }
+});
+
+test("completed-run progress preserves its validated fresh rollout for the strict proof", t => {
+  const request = timeoutFixture(t);
+  request.cleanup = false;
+  const result = probe(request);
+  assert.equal(result.value.rollout.status, "fresh_partial");
+  assert.equal(result.value.qualification, false);
+  assert.equal(existsSync(request.file), true, "non-timeout progress must not remove the proof session");
 });
 
 test("a 720-second timeout remains failed even if the harness exits during termination grace", () => {

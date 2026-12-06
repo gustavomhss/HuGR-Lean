@@ -100,7 +100,27 @@ def safe_diagnostics(data):
             "recoveryFooterCount": data.count(b"local retention up to 7 days"), "rawDiagnosticUploaded": False}
 
 
-def timeout_progress(output, sessions, before, started, finished):
+def execution_progress(prefix, native, node, lean, global_root):
+    """Diagnostic counts only; they do not establish lineage or qualification."""
+    try:
+        launches = [executable(event) for event in events(prefix)]
+        launches = [launch for launch in launches if launch is not None]
+        native_paths = {str(native).encode(), str(native.resolve()).encode()}
+        return {"qualification": False, "status": "observed", "successfulExecs": len(launches),
+                "interactiveBash": sum(path == b"/bin/bash" and argv == [b"/bin/bash", b"-i"] for path, argv in launches),
+                "activatedShim": sum(path == str(global_root / "bin/gh").encode() for path, _ in launches),
+                "installedCli": sum(path == str(Path(node).resolve()).encode() and len(argv) > 1 and
+                                    argv[1] == str(lean.with_name("global-run.js")).encode() for path, argv in launches),
+                "documentBroker": sum(path == b"/usr/bin/ruby" and any(b"class LeanTerminalDocument" in arg and
+                                      b"PTY.open" in arg for arg in argv) for path, argv in launches),
+                "nativeGh": sum(path in native_paths for path, _ in launches),
+                "exactNativeGhArgv": sum(path in native_paths and argv[1:] == [arg.encode() for arg in ARGV]
+                                         for path, argv in launches), "rawDiagnosticUploaded": False}
+    except Exception:
+        return {"qualification": False, "status": "unavailable", "rawDiagnosticUploaded": False}
+
+
+def timeout_progress(output, sessions, before, started, finished, *, cleanup=True):
     live, framing = diagnostic_json_lines(output)
     result = {"live": {**framing, **progress_counts(live)}, "rollout": {"status": "unavailable"},
               "qualification": False, "rawDiagnosticUploaded": False}
@@ -134,7 +154,7 @@ def timeout_progress(output, sessions, before, started, finished):
     except Exception:
         result["rollout"] = {"status": "unavailable"}
     finally:
-        if identity is not None:
+        if cleanup and identity is not None:
             try:
                 current = file.lstat()
                 if stat.S_ISREG(current.st_mode) and (current.st_dev, current.st_ino) == identity:
@@ -199,6 +219,8 @@ def native_config(area):
         "model_providers.openrouter.wire_api": "responses",
         "model_providers.openrouter.requires_openai_auth": False,
         "model_providers.openrouter.supports_websockets": False,
+        "model_supports_reasoning_summaries": True,
+        "model_reasoning_effort": "none", "model_reasoning_summary": "none",
         "analytics.enabled": False, "feedback.enabled": False,
         "otel.exporter": "none", "otel.trace_exporter": "none", "otel.metrics_exporter": "none",
         "features.unified_exec": True, "features.use_linux_sandbox_bwrap": True,
@@ -254,17 +276,23 @@ def model_run(args, env, area, cache, gh_cache, sessions, receipt):
                             "stdoutBytes": len(output), "stderrBytes": len(errors),
                             "providerWireCaptured": False, "telemetryDisabled": True,
                             "shellSnapshotDisabledByOfficialConfiguration": True,
+                            "requestedReasoningEffort": "none", "requestedReasoningSummary": "none",
+                            "officialReasoningMetadataOverride": True,
                             "diagnostics": safe_diagnostics(output + errors)}
     if timed_out:
         receipt["inference"]["timeoutProgress"] = timeout_progress(output, sessions, before, started, finished)
         raise ProofError("native model run timed out; compact harness coverage remains unproved") from None
     assert_no_credentials(output + errors, [child_env["OPENROUTER_API_KEY"], env.get("GH_TOKEN")])
+    receipt["inference"]["progress"] = timeout_progress(output, sessions, before, started, finished, cleanup=False)
     check(process.returncode == 0, "native harness or provider exited unsuccessfully")
+    receipt["inference"]["proofStage"] = "live_jsonl"
     live = json_lines(output)
+    receipt["inference"]["proofStage"] = "live_thread_identity"
     starts = [row for row in live if row.get("type") == "thread.started"]
     check(len(starts) == 1 and re.fullmatch(r"[a-f0-9-]{36}", starts[0].get("thread_id", "")),
           "native live thread identity is missing")
     identifier = starts[0]["thread_id"]
+    receipt["inference"]["proofStage"] = "fresh_rollout"
     files = list(sessions.rglob("rollout-*" + identifier + ".jsonl"))
     check(len(files) == 1 and files[0] not in before, "native rollout is absent or predates this process")
     file = files[0]
@@ -273,14 +301,17 @@ def model_run(args, env, area, cache, gh_cache, sessions, receipt):
               started - 2 <= file.stat().st_ctime <= finished + 2, "native rollout file is stale")
         data = file.read_bytes()
         assert_no_credentials(data, [child_env["OPENROUTER_API_KEY"], env.get("GH_TOKEN")])
+        receipt["inference"]["proofStage"] = "rollout_jsonl"
         rollout = json_lines(data)
         receipt["inference"]["rolloutDiagnostics"] = safe_diagnostics(data)
         stamps = [datetime.fromisoformat(row["timestamp"].replace("Z", "+00:00")).timestamp() for row in rollout]
         check(stamps and all(started - 2 <= stamp <= finished + 2 for stamp in stamps), "native rollout events are stale")
+        receipt["inference"]["proofStage"] = "native_transcript"
         proof = transcript_proof(rollout, live, args.model, project, PROMPT)
         receipt["inference"].update({"liveJSONLSHA256": SHA(output), "rolloutSHA256": SHA(data),
                                     "newSessionFile": True, "eventsInsideProcessWindow": True,
                                     "promptSHA256": SHA(PROMPT.encode())})
+        receipt["inference"]["proofStage"] = "native_transcript_verified"
     finally:
         # Remove only the exact new proof session, never existing user sessions.
         file.unlink(missing_ok=True)
@@ -345,7 +376,11 @@ def prove(args, receipt, area, evidence):
     gh_cache.mkdir(mode=0o700, parents=True, exist_ok=True)
     check(not any(path.resolve().is_relative_to(evidence.resolve()) for path in (cache, gh_cache, codex_home)),
           "default private runtime state overlaps published evidence")
-    proof, prefix = model_run(args, env, area, cache, gh_cache, codex_home / "sessions", receipt)
+    try:
+        proof, prefix = model_run(args, env, area, cache, gh_cache, codex_home / "sessions", receipt)
+    finally:
+        receipt["executionProgress"] = execution_progress(area / "native-model.trace", native,
+                                                          args.node, args.lean, global_root)
     receipt["traceDiagnostics"] = trace_diagnostics(prefix)
     source, observed = trace_proof(prefix, native, args.node, args.lean, global_root,
                                    provider_credential=os.environ["OPENROUTER_API_KEY"], github_credential=env["GH_TOKEN"])
