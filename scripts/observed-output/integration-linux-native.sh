@@ -14,12 +14,21 @@ for version in 1.3.14 1.4.5; do
   python3 scripts/bun-terminal-smoke.py --require-filter "$INSTALLED_LEAN" "$bun_prefix/node_modules/@oven/bun-linux-x64/bin/bun"
   python3 scripts/bun-terminal-smoke.py --require-filter --shell zsh "$INSTALLED_LEAN" "$bun_prefix/node_modules/@oven/bun-linux-x64/bin/bun"
 done
+# Keep the official distribution npm for study/dependency proof and provisioning;
+# the retained terminal controls require these two independently installed versions.
+npm_root=$(mktemp -d "${RUNNER_TEMP}/lean-npm.XXXXXX")
+for version in 10.9.2 11.21.3; do
+  npm install --prefix "$npm_root/$version" --ignore-scripts --no-audit --no-fund --save-exact "npm@$version"
+  test "$("$npm_root/$version/node_modules/.bin/npm" --version)" = "$version"
+done
+npm_legacy="$npm_root/10.9.2/node_modules/.bin/npm"
+npm_current="$npm_root/11.21.3/node_modules/.bin/npm"
 eslint_root=$(mktemp -d "${RUNNER_TEMP}/lean-eslint.XXXXXX")
 npm install --prefix "$eslint_root/pnpm" --ignore-scripts --no-audit --no-fund --save-exact pnpm@10.34.9
 npm install --prefix "$eslint_root/yarn" --ignore-scripts --no-audit --no-fund --save-exact yarn@1.22.22 @yarnpkg/cli-dist@4.19.0
 python3 scripts/eslint-terminal-smoke.py "$INSTALLED_LEAN" \
   "bun=$RUNNER_TEMP/lean-bun-1.3.14/node_modules/@oven/bun-linux-x64/bin/bun" \
-  "npm=$(command -v npm)" "pnpm=$eslint_root/pnpm/node_modules/.bin/pnpm" \
+  "npm=$npm_legacy" "pnpm=$eslint_root/pnpm/node_modules/.bin/pnpm" \
   "yarn-classic=$eslint_root/yarn/node_modules/yarn/bin/yarn.js" \
   "yarn-modern=$eslint_root/yarn/node_modules/@yarnpkg/cli-dist/bin/yarn.js"
 compiler_root=$(mktemp -d "${RUNNER_TEMP}/lean-compilers.XXXXXX")
@@ -29,9 +38,7 @@ python3 scripts/typescript-terminal-smoke.py "$INSTALLED_LEAN" "$compiler_root/n
 for version in 1.3.14 1.4.5; do
   python3 scripts/bun-run-terminal-smoke.py "$INSTALLED_LEAN" "$RUNNER_TEMP/lean-bun-$version/node_modules/@oven/bun-linux-x64/bin/bun" "$compiler_root/native/node_modules/.bin"
 done
-npm_root=$(mktemp -d "${RUNNER_TEMP}/lean-npm.XXXXXX")
-npm install --prefix "$npm_root" --ignore-scripts --no-audit --no-fund --save-exact npm@11.21.3
-for npm_bin in "$(command -v npm)" "$npm_root/node_modules/.bin/npm"; do
+for npm_bin in "$npm_legacy" "$npm_current"; do
   python3 scripts/npm-run-terminal-smoke.py "$INSTALLED_LEAN" "$npm_bin" "$RUNNER_TEMP/lean-bun-1.3.14/node_modules/@oven/bun-linux-x64/bin/bun" "$compiler_root/native/node_modules/.bin"
 done
 for version in 10.34.9 11.29.0 12.26.0; do
@@ -61,13 +68,13 @@ corepack_yarn="$yarn_root/corepack/node_modules/corepack/dist/yarn.js"
 python3 scripts/yarn-run-terminal-smoke.py "$INSTALLED_LEAN" "$corepack_yarn" "$yarn_bun" "$native_compilers" 1.22.22 classic
 python3 scripts/yarn-run-terminal-smoke.py "$INSTALLED_LEAN" "$corepack_yarn" "$yarn_bun" "$native_compilers" 4.19.0 pnp
 python3 scripts/vite-vitest-scripts-smoke.py "$INSTALLED_LEAN" \
-  "bun=$yarn_bun" "npm=$npm_root/node_modules/.bin/npm" \
+  "bun=$yarn_bun" "npm=$npm_current" \
   "pnpm-legacy=$RUNNER_TEMP/lean-pnpm-10.34.9/node_modules/.bin/pnpm" \
   "pnpm-current=$RUNNER_TEMP/lean-pnpm-11.29.0/node_modules/.bin/pnpm" "pnpm-modern=$pnpm_bin" \
   "yarn-classic=$yarn_root/classic/node_modules/.bin/yarn" \
   "yarn-modern=$corepack_yarn" "yarn-pnp=$corepack_yarn"
 python3 scripts/vite-vitest-scripts-smoke.py --react "$INSTALLED_LEAN" \
-  "bun=$yarn_bun" "npm=$npm_root/node_modules/.bin/npm" \
+  "bun=$yarn_bun" "npm=$npm_current" \
   "pnpm-modern=$pnpm_bin" "yarn-modern=$corepack_yarn"
 tools_root=$(mktemp -d "${RUNNER_TEMP}/lean-vite-vitest.XXXXXX")
 npm install --prefix "$tools_root" --ignore-scripts --no-audit --no-fund --save-exact vite@8.4.1 vitest@5.1.2

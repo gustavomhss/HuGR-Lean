@@ -47,9 +47,20 @@ jobs:
           sudo apt-get install -y ruby strace ripgrep zsh
           docker version > "$INTEGRATION_EVIDENCE/docker-version.txt"
       - run: npm ci
-      - name: Verify the complete TypeScript package and retained grading tests
+      - name: Prepare the complete retained native dependency test inputs
         run: |
           set -o pipefail
+          node scripts/observed-output/codemode-native-dependencies-install.mjs \
+            --npm-cli "$(realpath "$(command -v npm)")" \
+            --out "$RUNNER_TEMP/integration-native-dependencies" \
+            --evidence "$INTEGRATION_EVIDENCE/native-dependency-installation" \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/native-dependency-installation.log"
+      - name: Verify the complete TypeScript package and retained grading tests
+        env:
+          L99_NATIVE_DEPENDENCIES_ROOT: ${{ runner.temp }}/integration-native-dependencies
+        run: |
+          set -o pipefail
+          export L99_NATIVE_NPM_CLI="$(realpath "$(command -v npm)")"
           npm run structure 2>&1 | tee "$INTEGRATION_EVIDENCE/structure.log"
           npm run typecheck 2>&1 | tee "$INTEGRATION_EVIDENCE/typecheck.log"
           node --max-old-space-size=384 --import tsx --test --test-concurrency=2 --test-reporter=tap tests/*.test.ts 2>&1 | tee "$INTEGRATION_EVIDENCE/tests.tap"
@@ -80,6 +91,7 @@ jobs:
           path: |
             /tmp/lean-observed-integration-${{ github.run_id }}-${{ github.run_attempt }}
             !/tmp/lean-observed-integration-${{ github.run_id }}-${{ github.run_attempt }}/**/node_modules/**
+            !/tmp/lean-observed-integration-${{ github.run_id }}-${{ github.run_attempt }}/**/cache/**
           if-no-files-found: error
 
   native_mcp:

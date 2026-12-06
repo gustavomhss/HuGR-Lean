@@ -32,6 +32,9 @@ verify("exact candidate", () => {
 verify("workflow and platform", () => {
   assert.equal(report.repository, "gustavomhss/HuGR-Lean"); assert.equal(process.platform, "linux");
   assert.equal(process.arch, "x64"); assert.equal(env.RUNNER_OS, "Linux");
+  assert.equal(report.node, "v24.22.3");
+  assert.equal(report.nodeSHA256, "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01",
+    "Use the complete official distribution selected by integration-runtime.sh");
   assert(["push", "workflow_dispatch"].includes(report.event));
   assert.equal(report.workflowRef, `gustavomhss/HuGR-Lean/.github/workflows/observed-output-integration.yml@${report.ref}`);
   if (report.event === "push") assert.match(report.ref ?? "", /^refs\/heads\/codex\/lean-observed-integration-.+/);
@@ -42,7 +45,7 @@ verify("published ancestors and retained curl delivery", () => {
     "The integration changed delivery CLI behavior or package dependencies");
 });
 verify("immutable historical study materials", () => {
-  assert.equal(git("diff", "--name-only", "--diff-filter=MDT", STUDY, "HEAD", "--",
+  assert.equal(git("diff", "--no-renames", "--name-only", "--diff-filter=MDT", STUDY, "HEAD", "--",
     "fixtures/observed-output", "docs/plans/observed-output", "scripts/observed-output", ".github/workflows"), "",
   "Previously published research sources, fixtures, protocols or workflows changed");
 });
