@@ -1,5 +1,10 @@
 # Readable Kafka results: authorized continuation
 
+Status: completed with **HOLD**. The [protocol-8 results](NEMOTRON-READABLE-KAFKA-RESULTS.md)
+record all 16 qualified observations, a 12.00357% full-token reduction against
+the 20% gate, and independently graded critical-answer failures. The original
+bounded correction below is complete; the phase permits no added campaign.
+
 Gustavo authorized continuation on 2026-12-06 after the session `louis99` was
 recovered and both prior HOLD decisions were explained. This is a new corrective
 phase. Protocols 6 and 7, their exhausted revision, original answers, grades and

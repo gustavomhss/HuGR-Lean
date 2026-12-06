@@ -1,0 +1,80 @@
+{
+  "id": "kafka-literal-no-gain-native-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 733
+  },
+  "startedAt": "2026-12-06T05:06:48.031Z",
+  "sessionID": "ses_db6409b69ffekJnkZaq9Zqohpf",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "bb7945e93ee3146d40ec835f36f01cd9",
+      "spanId": "ca918bc6d4288076",
+      "parentSpanId": "e4882622be89316a",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796533615-wrX1lV3VR6yhezM9b7V1",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": [\n    {\n      \"address\": \"partition 4, offset 19\",\n      \"literal_body\": \"[]\",\n      \"denotes_output_reference\": false,\n      \"denotes_absent_value\": false\n    },\n    {\n      \"address\": \"partition 19, offset 4\",\n      \"literal_body\": \"{\\\"sameAs\\\":{\\\"partition\\\":4,\\\"offset\\\":19}}\",\n      \"denotes_output_reference\": true,\n      \"denotes_absent_value\": false\n    }\n  ],\n  \"limitations\": \"The determination that the second body denotes an output reference is based on the structural pattern of the JSON value (a 'sameAs' object pointing to a specific partition and offset). The first body '[]' is an empty JSON array and does not match a reference pattern or a conventional absent-value representation (such as null). No schema or protocol definition was provided to confirm these interpretations definitively.\"\n}",
+      "usage": {
+        "primaryTokens": 733,
+        "inputTokens": 531,
+        "outputTokens": 202,
+        "reported": {
+          "ai.usage.inputTokens": 531,
+          "ai.usage.inputTokenDetails.noCacheTokens": 531,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 202,
+          "ai.usage.outputTokenDetails.textTokens": 202,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 733,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 531,
+          "gen_ai.usage.output_tokens": 202
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 531,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 202,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 733,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "bb7945e93ee3146d40ec835f36f01cd9",
+      "spanId": "ca918bc6d4288076",
+      "messageID": "msg_249bf6b78001iR7s09C2n7o70H",
+      "startPartID": "prt_249bf7e64001jC9b5BaT1uvCZo",
+      "finishPartID": "prt_249bf8b0d001zn3yAguun4bFjQ"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": [\n    {\n      \"address\": \"partition 4, offset 19\",\n      \"literal_body\": \"[]\",\n      \"denotes_output_reference\": false,\n      \"denotes_absent_value\": false\n    },\n    {\n      \"address\": \"partition 19, offset 4\",\n      \"literal_body\": \"{\\\"sameAs\\\":{\\\"partition\\\":4,\\\"offset\\\":19}}\",\n      \"denotes_output_reference\": true,\n      \"denotes_absent_value\": false\n    }\n  ],\n  \"limitations\": \"The determination that the second body denotes an output reference is based on the structural pattern of the JSON value (a 'sameAs' object pointing to a specific partition and offset). The first body '[]' is an empty JSON array and does not match a reference pattern or a conventional absent-value representation (such as null). No schema or protocol definition was provided to confirm these interpretations definitively.\"\n}",
+  "elapsedMilliseconds": 12438.994196999993
+}

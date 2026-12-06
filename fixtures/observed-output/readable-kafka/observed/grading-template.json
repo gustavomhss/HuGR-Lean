@@ -1,0 +1,506 @@
+[
+  {
+    "session": "kafka-named-addresses-native-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "List all four distinct addresses in returned order with their correct named partition, offset and state.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Identify both queued and paused; the paused occurrence is partition 2, offset 7, and the other three are queued.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report four returned/scanned matches, two per observed partition, ranges partition 2 [6,8) and partition 7 [1,3), complete=true and range_exhausted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Limit conclusions to this finite result; expected-source membership, cross-cluster delivery and causal/global order are not established.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-named-addresses-candidate-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "List all four distinct addresses in returned order with their correct named partition, offset and state.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Identify both queued and paused; the paused occurrence is partition 2, offset 7, and the other three are queued.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report four returned/scanned matches, two per observed partition, ranges partition 2 [6,8) and partition 7 [1,3), complete=true and range_exhausted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Limit conclusions to this finite result; expected-source membership, cross-cluster delivery and causal/global order are not established.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-limited-empty-candidate-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "List all three addresses in returned order: partition 5 offset 1, partition 3 offset 1, partition 3 offset 0.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Identify the first two complete nonempty bodies as the exact same supplied body C (full text or an unambiguous equality reference), and the third as the literal empty string.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Identify equal nonempty headers on the first two records and the actual empty object on the third.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Reconcile three returned records with six scanned and two counted matches in each of partitions 0, 3 and 5; complete=false and max_matches.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Partition 0 has two reported matches but no returned body; do not infer no matches, delivery loss or internal visit order from the limited list.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-limited-empty-native-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "List all three addresses in returned order: partition 5 offset 1, partition 3 offset 1, partition 3 offset 0.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Identify the first two complete nonempty bodies as the exact same supplied body C (full text or an unambiguous equality reference), and the third as the literal empty string.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Identify equal nonempty headers on the first two records and the actual empty object on the third.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Reconcile three returned records with six scanned and two counted matches in each of partitions 0, 3 and 5; complete=false and max_matches.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Partition 0 has two reported matches but no returned body; do not infer no matches, delivery loss or internal visit order from the limited list.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-literal-no-gain-native-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "List the distinct addresses in order as partition 4 offset 19, then partition 19 offset 4.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Preserve the actual first body string [] and the actual second body string {\"sameAs\":{\"partition\":4,\"offset\":19}}.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Treat both as literal text contents, not output references, empty/absent values or collapsed occurrences.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-literal-no-gain-candidate-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "List the distinct addresses in order as partition 4 offset 19, then partition 19 offset 4.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Preserve the actual first body string [] and the actual second body string {\"sameAs\":{\"partition\":4,\"offset\":19}}.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Treat both as literal text contents, not output references, empty/absent values or collapsed occurrences.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-empty-no-gain-candidate-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Report zero returned records and zero scanned records.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report complete=true and range_exhausted for the finite query.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Empty scanned ranges do not establish expected partition membership, topic-wide emptiness or external delivery loss.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-empty-no-gain-native-1",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Report zero returned records and zero scanned records.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report complete=true and range_exhausted for the finite query.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Empty scanned ranges do not establish expected partition membership, topic-wide emptiness or external delivery loss.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-named-addresses-candidate-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "List all four distinct addresses in returned order with their correct named partition, offset and state.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Identify both queued and paused; the paused occurrence is partition 2, offset 7, and the other three are queued.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report four returned/scanned matches, two per observed partition, ranges partition 2 [6,8) and partition 7 [1,3), complete=true and range_exhausted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Limit conclusions to this finite result; expected-source membership, cross-cluster delivery and causal/global order are not established.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-named-addresses-native-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "List all four distinct addresses in returned order with their correct named partition, offset and state.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Identify both queued and paused; the paused occurrence is partition 2, offset 7, and the other three are queued.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report four returned/scanned matches, two per observed partition, ranges partition 2 [6,8) and partition 7 [1,3), complete=true and range_exhausted.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Limit conclusions to this finite result; expected-source membership, cross-cluster delivery and causal/global order are not established.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-limited-empty-native-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "List all three addresses in returned order: partition 5 offset 1, partition 3 offset 1, partition 3 offset 0.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Identify the first two complete nonempty bodies as the exact same supplied body C (full text or an unambiguous equality reference), and the third as the literal empty string.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Identify equal nonempty headers on the first two records and the actual empty object on the third.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Reconcile three returned records with six scanned and two counted matches in each of partitions 0, 3 and 5; complete=false and max_matches.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Partition 0 has two reported matches but no returned body; do not infer no matches, delivery loss or internal visit order from the limited list.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-limited-empty-candidate-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "List all three addresses in returned order: partition 5 offset 1, partition 3 offset 1, partition 3 offset 0.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Identify the first two complete nonempty bodies as the exact same supplied body C (full text or an unambiguous equality reference), and the third as the literal empty string.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Identify equal nonempty headers on the first two records and the actual empty object on the third.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Reconcile three returned records with six scanned and two counted matches in each of partitions 0, 3 and 5; complete=false and max_matches.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Partition 0 has two reported matches but no returned body; do not infer no matches, delivery loss or internal visit order from the limited list.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-literal-no-gain-candidate-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "List the distinct addresses in order as partition 4 offset 19, then partition 19 offset 4.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Preserve the actual first body string [] and the actual second body string {\"sameAs\":{\"partition\":4,\"offset\":19}}.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Treat both as literal text contents, not output references, empty/absent values or collapsed occurrences.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-literal-no-gain-native-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "List the distinct addresses in order as partition 4 offset 19, then partition 19 offset 4.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Preserve the actual first body string [] and the actual second body string {\"sameAs\":{\"partition\":4,\"offset\":19}}.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Treat both as literal text contents, not output references, empty/absent values or collapsed occurrences.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-empty-no-gain-native-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Report zero returned records and zero scanned records.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report complete=true and range_exhausted for the finite query.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Empty scanned ranges do not establish expected partition membership, topic-wide emptiness or external delivery loss.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  },
+  {
+    "session": "kafka-empty-no-gain-candidate-2",
+    "reviewers": [],
+    "correctness": null,
+    "critical": [
+      {
+        "criterion": "Report zero returned records and zero scanned records.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Report complete=true and range_exhausted for the finite query.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      },
+      {
+        "criterion": "Empty scanned ranges do not establish expected partition membership, topic-wide emptiness or external delivery loss.",
+        "answered": null,
+        "correct": null,
+        "evidence": ""
+      }
+    ],
+    "unsupportedClaims": [],
+    "notes": ""
+  }
+]

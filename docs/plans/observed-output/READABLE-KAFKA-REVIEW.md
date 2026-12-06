@@ -103,3 +103,26 @@ inventory are pinned separately; neither is described as the original ZIP.
 At this review checkpoint no real-model call has occurred. Execution requires
 the exact published tooling/bundle revision to pass Linux CI. Semantic grades
 and promotion remain undecided until that bounded study is complete.
+
+## Post-execution independent seals
+
+The exact published tooling/bundle revision `8627c9f` passed Linux CI run
+47611037961 before the single fixed execution. All 16 observations qualified.
+Lamport independently reconciled raw SSE, parsed events, SDK attempts, native
+exports, prompt identities and inclusive provider-crosschecked usage. There were
+no retries, forced cleanups or unknown primary costs. Provider HTTP request count
+remains unknown.
+
+House and Lamport each sealed all 16 semantic grades before peer comparison.
+Both counted 5/8 original and 2/8 candidate answers satisfying every critical
+criterion, and 4/8 original versus 2/8 candidate whole answers correct. House
+counted 19/30 candidate criteria answered correctly and Lamport 20/30: their
+single difference concerns whether one answer semantically expresses incomplete
+completion without explicitly stating `complete=false`. Both originals and
+that disagreement are preserved. The complete 12.00357% token reduction also
+fails the fixed 20% gate. Both reviewers conclude HOLD.
+
+The [results](NEMOTRON-READABLE-KAFKA-RESULTS.md) link the independently sealed
+grades, raw accounting audit, exact captures and separately derived decision.
+The generated native report remains unchanged. This phase is closed for lead
+review; engineering approval does not promote model utility.

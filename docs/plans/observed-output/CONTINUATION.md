@@ -1,5 +1,20 @@
 # Utility and competitive follow-up
 
+The user authorized a separate named-record correction after the protocol-7
+HOLD. That bounded [protocol-8 study](CLIENT-UTILITY-READABLE-KAFKA-PROTOCOL.md)
+has now completed all 16 fresh sessions with qualified native observation and
+full accounting. The result remains **HOLD**: original JSON used 8,964 tokens
+and the candidate 7,888, a 12.00357% reduction below the required 20%; critical
+reference-interpretation failures also remain. See
+[the complete results](NEMOTRON-READABLE-KAFKA-RESULTS.md),
+[the independent engineering review](READABLE-KAFKA-REVIEW.md), and
+[draft PR #197](https://github.com/gustavomhss/HuGR-Lean/pull/197).
+Production candidate `0b9b75c` and execution tooling/bundle `8627c9f` each passed
+their exact-SHA Linux CI. Complete new native captures, all original costs and
+separately sealed agent grades are retained. This phase is closed; no automatic
+revision, model substitution, further trial campaign, merge or release follows.
+Multi-hop, W2 and the competitive comparison retain their prior status.
+
 The [single permitted Kafka revision is complete](NEMOTRON-KAFKA-REVISION-RESULTS.md)
 and remains **HOLD**. All 18 sessions were attempted; 17 passed structural
 observation. The last backend required forced cleanup, leaving full candidate

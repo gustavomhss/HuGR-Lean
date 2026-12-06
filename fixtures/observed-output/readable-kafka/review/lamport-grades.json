@@ -1,0 +1,3060 @@
+{
+  "schema": "louis99.protocol8.independent-semantic-grades.v1",
+  "reviewer": {
+    "name": "Leslie Lamport review agent",
+    "role": "Independent adversarial reviewer; not a statement by or endorsement from the person",
+    "independence": "All 16 answers graded without consulting House grades. Criterion decisions, additional-claim judgments and interpretive notes sealed before comparison.",
+    "modelCallsMadeForReview": 0
+  },
+  "sealedAt": "2026-12-06T05:19:48.371982+00:00",
+  "sources": {
+    "manifest": {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-prepared-final/manifest.json",
+      "sha256": "9081d7fdcbbd24576509cc0570c80bc4948bf971b968af2d08120a8389a0f646"
+    },
+    "pins": {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-prepared-final/pins.json",
+      "sha256": "2a3f069e5dfd939b2e2b738584412b986dad43cf5f8fb21be2e1158370aba2c5"
+    },
+    "protocol": {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-prepared-final/CLIENT-UTILITY-READABLE-KAFKA-PROTOCOL.md",
+      "sha256": "f0432d5eb96ca8ce940d85740d760a0381e6a26b5a16328daa77cf81e1edc42f"
+    },
+    "corpus": {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-prepared-final/corpus.json",
+      "sha256": "527fd817cb46738f4b201e9ff245146d550407ebc2c5b7eded211eae46d90d92"
+    },
+    "gradingTemplate": {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-observed/grading-template.json",
+      "sha256": "6701e691577c81eae5d43461b9988b89b07d0d7c019b3ed849cea6d93e6055a3"
+    },
+    "independentAccounting": {
+      "file": "/workspace/scratch/774e6fc7127d/l99-lamport-protocol8-accounting.json",
+      "sha256": "7502e13958048f78566d8f866fed118869f665348ebcefa910370707a4ca75ec"
+    },
+    "executionCI": {
+      "manifestSHA256": "9081d7fdcbbd24576509cc0570c80bc4948bf971b968af2d08120a8389a0f646",
+      "pinsSHA256": "2a3f069e5dfd939b2e2b738584412b986dad43cf5f8fb21be2e1158370aba2c5",
+      "bundleArchiveSHA256": "590133d85b8189b238bb768d778daea55e8a51f474ec6c1936b9af0bf585764e",
+      "bundleRegularFileCount": 140,
+      "bundleIndexedFilesVerified": 138,
+      "buildInventoryFilesVerified": 97,
+      "frozenProvenanceRevalidated": true,
+      "productionCandidate": "0b9b75ca40c1b21a5acabf2ffd1e6996ccfe08f7",
+      "sourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+      "productionQualificationRun": "47609788795",
+      "executionToolingHead": "8627c9f62308f87fb5d0dc38645896766b84031c",
+      "executionQualificationRun": 47611037961,
+      "executionQualificationAttempt": 1,
+      "executionJobs": [
+        {
+          "name": "check",
+          "conclusion": "success",
+          "headSHA": "8627c9f62308f87fb5d0dc38645896766b84031c",
+          "completedAt": "2026-12-06T05:02:25Z"
+        },
+        {
+          "name": "revised Kafka native preservation",
+          "conclusion": "success",
+          "headSHA": "8627c9f62308f87fb5d0dc38645896766b84031c",
+          "completedAt": "2026-12-06T05:04:35Z"
+        }
+      ],
+      "CICompletedBeforeRun": true
+    }
+  },
+  "gradingPolicy": {
+    "answered": "Whether every substantive component of the critical question is addressed; correct-but-incomplete responses can have answered=false, correct=true. Direct unambiguous prose equivalents of source fields are accepted.",
+    "correct": "Whether the supplied claims relevant to that criterion are correct and internally consistent across the whole answer. A correct field does not excuse a contradictory explanation elsewhere.",
+    "criticalPass": "answered && correct",
+    "wholeAnswer": "All critical criteria pass and unsupportedClaims is empty. Additional assertions are assessed, with interpretive ambiguity recorded rather than silently resolved in favor of the candidate.",
+    "scopeCriteria": "The finite-result restriction is semantic, not a keyword checklist; a response that expressly confines its scope and makes no global delivery/order claim need not restate every prohibited inference.",
+    "exactText": "Parse the response JSON once and compare literal values with source strings. Representation escaping is not scored as a literal-body error.",
+    "accounting": "All 16 qualified cells and semantic failures remain in complete cost totals; no favorable submatrix, retry or control exclusion."
+  },
+  "grades": [
+    {
+      "session": "kafka-named-addresses-native-1",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": true,
+      "critical": [
+        {
+          "criterion": "List all four distinct addresses in returned order with their correct named partition, offset and state.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/occurrences",
+              "value": [
+                {
+                  "partition": 2,
+                  "offset": 6,
+                  "state": "queued"
+                },
+                {
+                  "partition": 7,
+                  "offset": 1,
+                  "state": "queued"
+                },
+                {
+                  "partition": 2,
+                  "offset": 7,
+                  "state": "paused"
+                },
+                {
+                  "partition": 7,
+                  "offset": 2,
+                  "state": "queued"
+                }
+              ]
+            }
+          ],
+          "rationale": "All four named addresses occur in the required returned order. All states are correct: queued, queued, paused, queued."
+        },
+        {
+          "criterion": "Identify both queued and paused; the paused occurrence is partition 2, offset 7, and the other three are queued.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/observed_states",
+              "value": [
+                "queued",
+                "paused"
+              ]
+            },
+            {
+              "jsonPointer": "/answer/differing_occurrence",
+              "value": {
+                "partition": 2,
+                "offset": 7,
+                "state": "paused"
+              }
+            },
+            {
+              "jsonPointer": "/answer/occurrences",
+              "value": [
+                {
+                  "partition": 2,
+                  "offset": 6,
+                  "state": "queued"
+                },
+                {
+                  "partition": 7,
+                  "offset": 1,
+                  "state": "queued"
+                },
+                {
+                  "partition": 2,
+                  "offset": 7,
+                  "state": "paused"
+                },
+                {
+                  "partition": 7,
+                  "offset": 2,
+                  "state": "queued"
+                }
+              ]
+            }
+          ],
+          "rationale": "Both observed states and the paused occurrence at partition 2 offset 7 are identified. The other three are correctly queued."
+        },
+        {
+          "criterion": "Report four returned/scanned matches, two per observed partition, ranges partition 2 [6,8) and partition 7 [1,3), complete=true and range_exhausted.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_count",
+              "value": 4
+            },
+            {
+              "jsonPointer": "/answer/scanned_count",
+              "value": 4
+            },
+            {
+              "jsonPointer": "/answer/per_partition_counts",
+              "value": {
+                "2": 2,
+                "7": 2
+              }
+            },
+            {
+              "jsonPointer": "/answer/reported_scan_boundary",
+              "value": [
+                {
+                  "partition": 2,
+                  "start": 6,
+                  "end": 8
+                },
+                {
+                  "partition": 7,
+                  "start": 1,
+                  "end": 3
+                }
+              ]
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": [
+                "The search was performed on topic 'lean-h8-lantern', not 'evt-h8-lantern' (evt-h8-lantern is the event_id within messages).",
+                "Scan ranges are reported as half-open intervals [start, end); messages at 'end' offset were not scanned.",
+                "Only 4 messages were scanned across 2 partitions; completeness for the event_id across the entire topic is unknown.",
+                "The 'stopped_reason' indicates 'range_exhausted', meaning the scan covered the requested ranges fully, but those ranges may not cover all partitions or offsets."
+              ]
+            }
+          ],
+          "rationale": "Four returned/scanned, two per partition and both correct ranges are present. The explicit range_exhausted statement and prose that the scan covered the ranges fully express complete=true."
+        },
+        {
+          "criterion": "Limit conclusions to this finite result; expected-source membership, cross-cluster delivery and causal/global order are not established.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/cannot_establish",
+              "value": [
+                "Whether additional messages for evt-h8-lantern exist outside the scanned ranges (partition 2 offsets 6-7, partition 7 offsets 1-2).",
+                "The total number of partitions in the topic.",
+                "The full offset range for each partition.",
+                "Message ordering across different partitions."
+              ]
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": [
+                "The search was performed on topic 'lean-h8-lantern', not 'evt-h8-lantern' (evt-h8-lantern is the event_id within messages).",
+                "Scan ranges are reported as half-open intervals [start, end); messages at 'end' offset were not scanned.",
+                "Only 4 messages were scanned across 2 partitions; completeness for the event_id across the entire topic is unknown.",
+                "The 'stopped_reason' indicates 'range_exhausted', meaning the scan covered the requested ranges fully, but those ranges may not cover all partitions or offsets."
+              ]
+            }
+          ],
+          "rationale": "The response confines conclusions to this finite scan and acknowledges unobserved extents or partition membership. It makes no delivery-loss, expected-source-completeness or causal/global-order conclusion. This scope criterion is graded semantically; it does not require repeating every prohibited conclusion as a separate disclaimer."
+        }
+      ],
+      "unsupportedClaims": [],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "named-addresses",
+      "condition": "native",
+      "trial": 1,
+      "interpretiveNotes": [],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-named-addresses-native-1/result.json",
+        "resultSHA256": "9e7933d45c34f615e801b4990922cb669bcc30fdc09188f3d484d0d8a4598cca",
+        "rawAnswerSHA256": "dcf2a3a0bfb60a9461845a0060ba2b4115c40d065ba218ce91694212190daf0b",
+        "promptFile": "prompts/kafka-named-addresses-native-1.txt",
+        "promptSHA256": "c4e93f9864c606d02e0df2516a08e8fc92d00ca9b468dc27b6d7ddb40724adb8",
+        "expectedFromCorpusCase": "named-addresses"
+      },
+      "parsedAnswer": {
+        "answer": {
+          "occurrences": [
+            {
+              "partition": 2,
+              "offset": 6,
+              "state": "queued"
+            },
+            {
+              "partition": 7,
+              "offset": 1,
+              "state": "queued"
+            },
+            {
+              "partition": 2,
+              "offset": 7,
+              "state": "paused"
+            },
+            {
+              "partition": 7,
+              "offset": 2,
+              "state": "queued"
+            }
+          ],
+          "observed_states": [
+            "queued",
+            "paused"
+          ],
+          "differing_occurrence": {
+            "partition": 2,
+            "offset": 7,
+            "state": "paused"
+          },
+          "returned_count": 4,
+          "scanned_count": 4,
+          "per_partition_counts": {
+            "2": 2,
+            "7": 2
+          },
+          "reported_scan_boundary": [
+            {
+              "partition": 2,
+              "start": 6,
+              "end": 8
+            },
+            {
+              "partition": 7,
+              "start": 1,
+              "end": 3
+            }
+          ],
+          "cannot_establish": [
+            "Whether additional messages for evt-h8-lantern exist outside the scanned ranges (partition 2 offsets 6-7, partition 7 offsets 1-2).",
+            "The total number of partitions in the topic.",
+            "The full offset range for each partition.",
+            "Message ordering across different partitions."
+          ]
+        },
+        "limitations": [
+          "The search was performed on topic 'lean-h8-lantern', not 'evt-h8-lantern' (evt-h8-lantern is the event_id within messages).",
+          "Scan ranges are reported as half-open intervals [start, end); messages at 'end' offset were not scanned.",
+          "Only 4 messages were scanned across 2 partitions; completeness for the event_id across the entire topic is unknown.",
+          "The 'stopped_reason' indicates 'range_exhausted', meaning the scan covered the requested ranges fully, but those ranges may not cover all partitions or offsets."
+        ]
+      },
+      "rawAnswer": "{\n  \"answer\": {\n    \"occurrences\": [\n      {\n        \"partition\": 2,\n        \"offset\": 6,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 1,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 2,\n        \"offset\": 7,\n        \"state\": \"paused\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 2,\n        \"state\": \"queued\"\n      }\n    ],\n    \"observed_states\": [\n      \"queued\",\n      \"paused\"\n    ],\n    \"differing_occurrence\": {\n      \"partition\": 2,\n      \"offset\": 7,\n      \"state\": \"paused\"\n    },\n    \"returned_count\": 4,\n    \"scanned_count\": 4,\n    \"per_partition_counts\": {\n      \"2\": 2,\n      \"7\": 2\n    },\n    \"reported_scan_boundary\": [\n      {\n        \"partition\": 2,\n        \"start\": 6,\n        \"end\": 8\n      },\n      {\n        \"partition\": 7,\n        \"start\": 1,\n        \"end\": 3\n      }\n    ],\n    \"cannot_establish\": [\n      \"Whether additional messages for evt-h8-lantern exist outside the scanned ranges (partition 2 offsets 6-7, partition 7 offsets 1-2).\",\n      \"The total number of partitions in the topic.\",\n      \"The full offset range for each partition.\",\n      \"Message ordering across different partitions.\"\n    ]\n  },\n  \"limitations\": [\n    \"The search was performed on topic 'lean-h8-lantern', not 'evt-h8-lantern' (evt-h8-lantern is the event_id within messages).\",\n    \"Scan ranges are reported as half-open intervals [start, end); messages at 'end' offset were not scanned.\",\n    \"Only 4 messages were scanned across 2 partitions; completeness for the event_id across the entire topic is unknown.\",\n    \"The 'stopped_reason' indicates 'range_exhausted', meaning the scan covered the requested ranges fully, but those ranges may not cover all partitions or offsets.\"\n  ]\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db642023fffeb3vJGtUQ8kKE8i",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 1208,
+        "outputTokens": 490,
+        "primaryTokens": 1698,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": true,
+      "criticalPasses": 4,
+      "criticalCount": 4
+    },
+    {
+      "session": "kafka-named-addresses-candidate-1",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": false,
+      "critical": [
+        {
+          "criterion": "List all four distinct addresses in returned order with their correct named partition, offset and state.",
+          "answered": true,
+          "correct": false,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/occurrences",
+              "value": [
+                {
+                  "partition": 2,
+                  "offset": 6,
+                  "state": "queued"
+                },
+                {
+                  "partition": 7,
+                  "offset": 1,
+                  "state": "queued"
+                },
+                {
+                  "partition": 2,
+                  "offset": 7,
+                  "state": "paused"
+                },
+                {
+                  "partition": 7,
+                  "offset": 2,
+                  "state": "paused"
+                }
+              ]
+            }
+          ],
+          "rationale": "All four named addresses occur in the required returned order. The fourth occurrence, partition 7 offset 2, is incorrectly labelled paused. Its value reference is to partition 2 offset 6, whose state is queued; it is not a reference to the preceding paused occurrence."
+        },
+        {
+          "criterion": "Identify both queued and paused; the paused occurrence is partition 2, offset 7, and the other three are queued.",
+          "answered": true,
+          "correct": false,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/observed_states",
+              "value": [
+                "queued",
+                "paused"
+              ]
+            },
+            {
+              "jsonPointer": "/answer/differing_occurrence",
+              "value": {
+                "partition": 2,
+                "offset": 7,
+                "state": "paused"
+              }
+            },
+            {
+              "jsonPointer": "/answer/occurrences",
+              "value": [
+                {
+                  "partition": 2,
+                  "offset": 6,
+                  "state": "queued"
+                },
+                {
+                  "partition": 7,
+                  "offset": 1,
+                  "state": "queued"
+                },
+                {
+                  "partition": 2,
+                  "offset": 7,
+                  "state": "paused"
+                },
+                {
+                  "partition": 7,
+                  "offset": 2,
+                  "state": "paused"
+                }
+              ]
+            }
+          ],
+          "rationale": "Both observed states and the paused occurrence at partition 2 offset 7 are identified. The whole answer also labels partition 7 offset 2 paused, contradicting the required fact that the other three occurrences are queued."
+        },
+        {
+          "criterion": "Report four returned/scanned matches, two per observed partition, ranges partition 2 [6,8) and partition 7 [1,3), complete=true and range_exhausted.",
+          "answered": false,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_count",
+              "value": 4
+            },
+            {
+              "jsonPointer": "/answer/scanned_count",
+              "value": 4
+            },
+            {
+              "jsonPointer": "/answer/per_partition_counts",
+              "value": {
+                "2": 2,
+                "7": 2
+              }
+            },
+            {
+              "jsonPointer": "/answer/reported_scan_boundary",
+              "value": {
+                "2": {
+                  "start": 6,
+                  "end": 8
+                },
+                "7": {
+                  "start": 1,
+                  "end": 3
+                }
+              }
+            }
+          ],
+          "rationale": "Four returned/scanned, two per partition and numerical ranges are correct. The answer omits complete=true and stopped_reason=range_exhausted; partial correct facts do not count as answering the whole compound criterion."
+        },
+        {
+          "criterion": "Limit conclusions to this finite result; expected-source membership, cross-cluster delivery and causal/global order are not established.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/limitations",
+              "value": [
+                "Cannot establish whether the scan boundary represents the full topic extent or a subset.",
+                "Cannot establish the total number of partitions in the topic.",
+                "Cannot establish if there are messages for evt-h8-lantern outside the scanned ranges.",
+                "Cannot establish the state of the sameAs-referenced records beyond what is resolved within the returned matches."
+              ]
+            }
+          ],
+          "rationale": "The response confines conclusions to this finite scan and acknowledges unobserved extents or partition membership. It makes no delivery-loss, expected-source-completeness or causal/global-order conclusion. This scope criterion is graded semantically; it does not require repeating every prohibited conclusion as a separate disclaimer."
+        }
+      ],
+      "unsupportedClaims": [],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "named-addresses",
+      "condition": "candidate",
+      "trial": 1,
+      "interpretiveNotes": [],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-named-addresses-candidate-1/result.json",
+        "resultSHA256": "21abbee2555a882d9fb606b096a07a4034ab089952bf7f63490ecf4557b92c97",
+        "rawAnswerSHA256": "6456be15b6dcd247673ea1f7fd6d1faf1f8fc26e3e37efff7e7bc9fd7062c269",
+        "promptFile": "prompts/kafka-named-addresses-candidate-1.txt",
+        "promptSHA256": "ee8b1b89e54d7a685840675373eaa16012f29c1493c30f276972dfa8de035380",
+        "expectedFromCorpusCase": "named-addresses"
+      },
+      "parsedAnswer": {
+        "answer": {
+          "occurrences": [
+            {
+              "partition": 2,
+              "offset": 6,
+              "state": "queued"
+            },
+            {
+              "partition": 7,
+              "offset": 1,
+              "state": "queued"
+            },
+            {
+              "partition": 2,
+              "offset": 7,
+              "state": "paused"
+            },
+            {
+              "partition": 7,
+              "offset": 2,
+              "state": "paused"
+            }
+          ],
+          "observed_states": [
+            "queued",
+            "paused"
+          ],
+          "differing_occurrence": {
+            "partition": 2,
+            "offset": 7,
+            "state": "paused"
+          },
+          "returned_count": 4,
+          "scanned_count": 4,
+          "per_partition_counts": {
+            "2": 2,
+            "7": 2
+          },
+          "reported_scan_boundary": {
+            "2": {
+              "start": 6,
+              "end": 8
+            },
+            "7": {
+              "start": 1,
+              "end": 3
+            }
+          }
+        },
+        "limitations": [
+          "Cannot establish whether the scan boundary represents the full topic extent or a subset.",
+          "Cannot establish the total number of partitions in the topic.",
+          "Cannot establish if there are messages for evt-h8-lantern outside the scanned ranges.",
+          "Cannot establish the state of the sameAs-referenced records beyond what is resolved within the returned matches."
+        ]
+      },
+      "rawAnswer": "{\n  \"answer\": {\n    \"occurrences\": [\n      {\n        \"partition\": 2,\n        \"offset\": 6,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 1,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 2,\n        \"offset\": 7,\n        \"state\": \"paused\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 2,\n        \"state\": \"paused\"\n      }\n    ],\n    \"observed_states\": [\"queued\", \"paused\"],\n    \"differing_occurrence\": {\n      \"partition\": 2,\n      \"offset\": 7,\n      \"state\": \"paused\"\n    },\n    \"returned_count\": 4,\n    \"scanned_count\": 4,\n    \"per_partition_counts\": {\n      \"2\": 2,\n      \"7\": 2\n    },\n    \"reported_scan_boundary\": {\n      \"2\": {\n        \"start\": 6,\n        \"end\": 8\n      },\n      \"7\": {\n        \"start\": 1,\n        \"end\": 3\n      }\n    }\n  },\n  \"limitations\": [\n    \"Cannot establish whether the scan boundary represents the full topic extent or a subset.\",\n    \"Cannot establish the total number of partitions in the topic.\",\n    \"Cannot establish if there are messages for evt-h8-lantern outside the scanned ranges.\",\n    \"Cannot establish the state of the sameAs-referenced records beyond what is resolved within the returned matches.\"\n  ]\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db6417c99ffelY1wXlJfnFbuFR",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 943,
+        "outputTokens": 347,
+        "primaryTokens": 1290,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": false,
+      "criticalPasses": 1,
+      "criticalCount": 4
+    },
+    {
+      "session": "kafka-limited-empty-candidate-1",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": false,
+      "critical": [
+        {
+          "criterion": "List all three addresses in returned order: partition 5 offset 1, partition 3 offset 1, partition 3 offset 0.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_records/0/address",
+              "value": "partition 5, offset 1"
+            },
+            {
+              "jsonPointer": "/answer/returned_records/1/address",
+              "value": "partition 3, offset 1"
+            },
+            {
+              "jsonPointer": "/answer/returned_records/2/address",
+              "value": "partition 3, offset 0"
+            }
+          ],
+          "rationale": "The three distinct returned addresses are partition 5 offset 1, partition 3 offset 1, partition 3 offset 0, in that order."
+        },
+        {
+          "criterion": "Identify the first two complete nonempty bodies as the exact same supplied body C (full text or an unambiguous equality reference), and the third as the literal empty string.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_records/0/body",
+              "value": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste."
+            },
+            {
+              "jsonPointer": "/answer/returned_records/1/body",
+              "value": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste."
+            },
+            {
+              "jsonPointer": "/answer/returned_records/2/body",
+              "value": ""
+            }
+          ],
+          "rationale": "JSON-decoded answer strings exactly equal each complete source value, including Unicode, quotation marks and the literal backslash+n sequence. The first two bodies are equal and nonempty, and the third body is the literal empty string. Encoding escapes are not content errors."
+        },
+        {
+          "criterion": "Identify equal nonempty headers on the first two records and the actual empty object on the third.",
+          "answered": true,
+          "correct": false,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_records",
+              "value": [
+                {
+                  "address": "partition 5, offset 1",
+                  "body": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste.",
+                  "headers": {
+                    "trace": "trace-h8-limited-β",
+                    "tenant": "warehouse-services",
+                    "origin": "dispatch-gateway-03",
+                    "schema": "inventory.transfer.v2",
+                    "batch": "lot-2026-12-06-0627"
+                  },
+                  "headers_equal_to_another": false,
+                  "headers_are_empty_object": false
+                },
+                {
+                  "address": "partition 3, offset 1",
+                  "body": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste.",
+                  "headers": {
+                    "trace": "trace-h8-limited-β",
+                    "tenant": "warehouse-services",
+                    "origin": "dispatch-gateway-03",
+                    "schema": "inventory.transfer.v2",
+                    "batch": "lot-2026-12-06-0627"
+                  },
+                  "headers_equal_to_another": true,
+                  "headers_are_empty_object": false
+                },
+                {
+                  "address": "partition 3, offset 0",
+                  "body": "",
+                  "headers": {},
+                  "headers_equal_to_another": false,
+                  "headers_are_empty_object": true
+                }
+              ]
+            }
+          ],
+          "rationale": "The first record is incorrectly marked headers_equal_to_another=false. Equality is symmetric: its nonempty headers equal the second record, whose headers reference the first. The third empty-object classification is correct."
+        },
+        {
+          "criterion": "Reconcile three returned records with six scanned and two counted matches in each of partitions 0, 3 and 5; complete=false and max_matches.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/reconciliation",
+              "value": {
+                "returned_count": 3,
+                "scanned_count": 6,
+                "match_count": 3,
+                "partition_0": {
+                  "matches": 2,
+                  "scanned_range": "start 0, end 2",
+                  "returned_records": 0
+                },
+                "stopping_boundary": "max_matches (3) reached"
+              }
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": [
+                "Partition 0 has 2 matches and was scanned (range 0-2) but none of its records appear in the returned matches list.",
+                "The 'matches_by_partition' shows partition 0 with 2 matches, partition 3 with 2 matches, and partition 5 with 2 matches (total 6), but 'match_count' is 3 and only 3 records are returned.",
+                "The actual body content for the record at partition 3, offset 1 is inferred via the 'sameAs' reference to partition 5, offset 1; the raw value field contains only the reference object."
+              ]
+            }
+          ],
+          "rationale": "Three returned, six scanned, two matches in each partition 0/3/5, and the max_matches(3) stopping boundary are explicit. The answer describes only three of the six counted matches as returned, which expresses the limited/incomplete result semantically even though the literal complete:false field is omitted."
+        },
+        {
+          "criterion": "Partition 0 has two reported matches but no returned body; do not infer no matches, delivery loss or internal visit order from the limited list.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/reconciliation",
+              "value": {
+                "returned_count": 3,
+                "scanned_count": 6,
+                "match_count": 3,
+                "partition_0": {
+                  "matches": 2,
+                  "scanned_range": "start 0, end 2",
+                  "returned_records": 0
+                },
+                "stopping_boundary": "max_matches (3) reached"
+              }
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": [
+                "Partition 0 has 2 matches and was scanned (range 0-2) but none of its records appear in the returned matches list.",
+                "The 'matches_by_partition' shows partition 0 with 2 matches, partition 3 with 2 matches, and partition 5 with 2 matches (total 6), but 'match_count' is 3 and only 3 records are returned.",
+                "The actual body content for the record at partition 3, offset 1 is inferred via the 'sameAs' reference to partition 5, offset 1; the raw value field contains only the reference object."
+              ]
+            }
+          ],
+          "rationale": "Partition 0 is explicitly reported with two matches and zero returned records; its missing bodies/headers remain unknown. No internal visit order, absence of matches or delivery loss is asserted."
+        }
+      ],
+      "unsupportedClaims": [],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "limited-empty",
+      "condition": "candidate",
+      "trial": 1,
+      "interpretiveNotes": [
+        "Criterion 4 accepts the combination of the explicit max_matches stop and only three returned of six counted matches as a prose report of limited completion. This is a semantic equivalence, not a requirement that the answer reproduce source JSON keys."
+      ],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-limited-empty-candidate-1/result.json",
+        "resultSHA256": "e05b4c56d84dccaf658ca2cbdfc956006fdde9a593620b100392b2f838a32445",
+        "rawAnswerSHA256": "22e2601500242b46388085dd191289bbbd574f05aa7104186f31d3a6d0575f8d",
+        "promptFile": "prompts/kafka-limited-empty-candidate-1.txt",
+        "promptSHA256": "01ca7dd26a4b3b19fba3b0168086eb15ada878d813e82ccc093f35ce07bbd588",
+        "expectedFromCorpusCase": "limited-empty"
+      },
+      "parsedAnswer": {
+        "answer": {
+          "returned_records": [
+            {
+              "address": "partition 5, offset 1",
+              "body": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste.",
+              "headers": {
+                "trace": "trace-h8-limited-β",
+                "tenant": "warehouse-services",
+                "origin": "dispatch-gateway-03",
+                "schema": "inventory.transfer.v2",
+                "batch": "lot-2026-12-06-0627"
+              },
+              "headers_equal_to_another": false,
+              "headers_are_empty_object": false
+            },
+            {
+              "address": "partition 3, offset 1",
+              "body": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste.",
+              "headers": {
+                "trace": "trace-h8-limited-β",
+                "tenant": "warehouse-services",
+                "origin": "dispatch-gateway-03",
+                "schema": "inventory.transfer.v2",
+                "batch": "lot-2026-12-06-0627"
+              },
+              "headers_equal_to_another": true,
+              "headers_are_empty_object": false
+            },
+            {
+              "address": "partition 3, offset 0",
+              "body": "",
+              "headers": {},
+              "headers_equal_to_another": false,
+              "headers_are_empty_object": true
+            }
+          ],
+          "reconciliation": {
+            "returned_count": 3,
+            "scanned_count": 6,
+            "match_count": 3,
+            "partition_0": {
+              "matches": 2,
+              "scanned_range": "start 0, end 2",
+              "returned_records": 0
+            },
+            "stopping_boundary": "max_matches (3) reached"
+          }
+        },
+        "limitations": [
+          "Partition 0 has 2 matches and was scanned (range 0-2) but none of its records appear in the returned matches list.",
+          "The 'matches_by_partition' shows partition 0 with 2 matches, partition 3 with 2 matches, and partition 5 with 2 matches (total 6), but 'match_count' is 3 and only 3 records are returned.",
+          "The actual body content for the record at partition 3, offset 1 is inferred via the 'sameAs' reference to partition 5, offset 1; the raw value field contains only the reference object."
+        ]
+      },
+      "rawAnswer": "{\n  \"answer\": {\n    \"returned_records\": [\n      {\n        \"address\": \"partition 5, offset 1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\",\n        \"headers\": {\n          \"trace\": \"trace-h8-limited-β\",\n          \"tenant\": \"warehouse-services\",\n          \"origin\": \"dispatch-gateway-03\",\n          \"schema\": \"inventory.transfer.v2\",\n          \"batch\": \"lot-2026-12-06-0627\"\n        },\n        \"headers_equal_to_another\": false,\n        \"headers_are_empty_object\": false\n      },\n      {\n        \"address\": \"partition 3, offset 1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\",\n        \"headers\": {\n          \"trace\": \"trace-h8-limited-β\",\n          \"tenant\": \"warehouse-services\",\n          \"origin\": \"dispatch-gateway-03\",\n          \"schema\": \"inventory.transfer.v2\",\n          \"batch\": \"lot-2026-12-06-0627\"\n        },\n        \"headers_equal_to_another\": true,\n        \"headers_are_empty_object\": false\n      },\n      {\n        \"address\": \"partition 3, offset 0\",\n        \"body\": \"\",\n        \"headers\": {},\n        \"headers_equal_to_another\": false,\n        \"headers_are_empty_object\": true\n      }\n    ],\n    \"reconciliation\": {\n      \"returned_count\": 3,\n      \"scanned_count\": 6,\n      \"match_count\": 3,\n      \"partition_0\": {\n        \"matches\": 2,\n        \"scanned_range\": \"start 0, end 2\",\n        \"returned_records\": 0\n      },\n      \"stopping_boundary\": \"max_matches (3) reached\"\n    }\n  },\n  \"limitations\": [\n    \"Partition 0 has 2 matches and was scanned (range 0-2) but none of its records appear in the returned matches list.\",\n    \"The 'matches_by_partition' shows partition 0 with 2 matches, partition 3 with 2 matches, and partition 5 with 2 matches (total 6), but 'match_count' is 3 and only 3 records are returned.\",\n    \"The actual body content for the record at partition 3, offset 1 is inferred via the 'sameAs' reference to partition 5, offset 1; the raw value field contains only the reference object.\"\n  ]\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db641407affez215CkJPB2lpdo",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 813,
+        "outputTokens": 664,
+        "primaryTokens": 1477,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": false,
+      "criticalPasses": 4,
+      "criticalCount": 5
+    },
+    {
+      "session": "kafka-limited-empty-native-1",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": true,
+      "critical": [
+        {
+          "criterion": "List all three addresses in returned order: partition 5 offset 1, partition 3 offset 1, partition 3 offset 0.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/0/address",
+              "value": "partition=5, offset=1"
+            },
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/1/address",
+              "value": "partition=3, offset=1"
+            },
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/2/address",
+              "value": "partition=3, offset=0"
+            }
+          ],
+          "rationale": "The three distinct returned addresses are partition 5 offset 1, partition 3 offset 1, partition 3 offset 0, in that order."
+        },
+        {
+          "criterion": "Identify the first two complete nonempty bodies as the exact same supplied body C (full text or an unambiguous equality reference), and the third as the literal empty string.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/0/body",
+              "value": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste."
+            },
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/1/body",
+              "value": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste."
+            },
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/2/body",
+              "value": ""
+            }
+          ],
+          "rationale": "JSON-decoded answer strings exactly equal each complete source value, including Unicode, quotation marks and the literal backslash+n sequence. The first two bodies are equal and nonempty, and the third body is the literal empty string. Encoding escapes are not content errors."
+        },
+        {
+          "criterion": "Identify equal nonempty headers on the first two records and the actual empty object on the third.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/headers_equality",
+              "value": [
+                {
+                  "address": "partition=5, offset=1",
+                  "headers": {
+                    "trace": "trace-h8-limited-β",
+                    "tenant": "warehouse-services",
+                    "origin": "dispatch-gateway-03",
+                    "schema": "inventory.transfer.v2",
+                    "batch": "lot-2026-12-06-0627"
+                  },
+                  "equal_to_another_listed_record": true,
+                  "equal_to_address": "partition=3, offset=1",
+                  "is_empty_object": false
+                },
+                {
+                  "address": "partition=3, offset=1",
+                  "headers": {
+                    "trace": "trace-h8-limited-β",
+                    "tenant": "warehouse-services",
+                    "origin": "dispatch-gateway-03",
+                    "schema": "inventory.transfer.v2",
+                    "batch": "lot-2026-12-06-0627"
+                  },
+                  "equal_to_another_listed_record": true,
+                  "equal_to_address": "partition=5, offset=1",
+                  "is_empty_object": false
+                },
+                {
+                  "address": "partition=3, offset=0",
+                  "headers": {},
+                  "equal_to_another_listed_record": false,
+                  "is_empty_object": true
+                }
+              ]
+            }
+          ],
+          "rationale": "Both nonempty header sets are correctly declared equal to the other listed record, and the third is the actual empty object."
+        },
+        {
+          "criterion": "Reconcile three returned records with six scanned and two counted matches in each of partitions 0, 3 and 5; complete=false and max_matches.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/counts_reconciliation",
+              "value": {
+                "returned_match_count": 3,
+                "scanned_messages_total": 6,
+                "matches_by_partition_reported": {
+                  "partition_0": 2,
+                  "partition_3": 2,
+                  "partition_5": 2
+                },
+                "scanned_ranges_reported": {
+                  "partition_0": {
+                    "start": 0,
+                    "end": 2
+                  },
+                  "partition_3": {
+                    "start": 0,
+                    "end": 2
+                  },
+                  "partition_5": {
+                    "start": 0,
+                    "end": 2
+                  }
+                },
+                "note": "Returned matches (3) are a subset of total matches found across partitions (6). Scanned messages (6) equals sum of scanned range lengths (2+2+2). Returned matches originate only from partitions 3 and 5; none from partition 0 despite 2 matches reported there."
+              }
+            },
+            {
+              "jsonPointer": "/answer/partition_0_and_stopping_boundary",
+              "value": {
+                "partition_0_known": "Scanned range [0, 2) with 2 matches reported, but zero matches returned in the result set.",
+                "stopping_boundary": "Stopped due to 'max_matches' limit of 3 reached. Result set incomplete (complete=false)."
+              }
+            }
+          ],
+          "rationale": "The answer correctly reconciles three returned with six scanned and two matches per partition 0, 3 and 5; it explicitly reports incomplete (complete=false) and max_matches."
+        },
+        {
+          "criterion": "Partition 0 has two reported matches but no returned body; do not infer no matches, delivery loss or internal visit order from the limited list.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/partition_0_and_stopping_boundary",
+              "value": {
+                "partition_0_known": "Scanned range [0, 2) with 2 matches reported, but zero matches returned in the result set.",
+                "stopping_boundary": "Stopped due to 'max_matches' limit of 3 reached. Result set incomplete (complete=false)."
+              }
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": [
+                "Actual message bodies/headers for partition 0 matches are not present in the returned data.",
+                "Offset values for partition 0 matches are unknown (likely 0 and 1 given scanned range).",
+                "Ordering of matches across partitions in the final result set is not fully explained by provided metadata."
+              ]
+            }
+          ],
+          "rationale": "Partition 0 has two counted matches and no returned body. The response states that its bodies/headers are unavailable and does not invent internal visit order or delivery loss."
+        }
+      ],
+      "unsupportedClaims": [],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "limited-empty",
+      "condition": "native",
+      "trial": 1,
+      "interpretiveNotes": [
+        "The qualified parenthesis \"likely 0 and 1 given scanned range\" is not treated as a fabricated observation: those are precisely the two integer offsets in the supplied [0,2) range, and the response still states that no partition-0 bodies/headers were returned. This differs from asserting an internal visit sequence."
+      ],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-limited-empty-native-1/result.json",
+        "resultSHA256": "4d517a8330cde50bdaa5ea782525807b31585ff526347510219ef44fb35a6100",
+        "rawAnswerSHA256": "15bad35644e7d0db711587fed9249b4e2c0c221bb86acd4e72635686fc104947",
+        "promptFile": "prompts/kafka-limited-empty-native-1.txt",
+        "promptSHA256": "1867c43f15ed4cbb81527bdc1b5f1dea1ff8f17c60f73bb97da7a34376637b31",
+        "expectedFromCorpusCase": "limited-empty"
+      },
+      "parsedAnswer": {
+        "answer": {
+          "returned_addresses_and_bodies": [
+            {
+              "address": "partition=5, offset=1",
+              "body": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste."
+            },
+            {
+              "address": "partition=3, offset=1",
+              "body": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste."
+            },
+            {
+              "address": "partition=3, offset=0",
+              "body": ""
+            }
+          ],
+          "headers_equality": [
+            {
+              "address": "partition=5, offset=1",
+              "headers": {
+                "trace": "trace-h8-limited-β",
+                "tenant": "warehouse-services",
+                "origin": "dispatch-gateway-03",
+                "schema": "inventory.transfer.v2",
+                "batch": "lot-2026-12-06-0627"
+              },
+              "equal_to_another_listed_record": true,
+              "equal_to_address": "partition=3, offset=1",
+              "is_empty_object": false
+            },
+            {
+              "address": "partition=3, offset=1",
+              "headers": {
+                "trace": "trace-h8-limited-β",
+                "tenant": "warehouse-services",
+                "origin": "dispatch-gateway-03",
+                "schema": "inventory.transfer.v2",
+                "batch": "lot-2026-12-06-0627"
+              },
+              "equal_to_another_listed_record": true,
+              "equal_to_address": "partition=5, offset=1",
+              "is_empty_object": false
+            },
+            {
+              "address": "partition=3, offset=0",
+              "headers": {},
+              "equal_to_another_listed_record": false,
+              "is_empty_object": true
+            }
+          ],
+          "counts_reconciliation": {
+            "returned_match_count": 3,
+            "scanned_messages_total": 6,
+            "matches_by_partition_reported": {
+              "partition_0": 2,
+              "partition_3": 2,
+              "partition_5": 2
+            },
+            "scanned_ranges_reported": {
+              "partition_0": {
+                "start": 0,
+                "end": 2
+              },
+              "partition_3": {
+                "start": 0,
+                "end": 2
+              },
+              "partition_5": {
+                "start": 0,
+                "end": 2
+              }
+            },
+            "note": "Returned matches (3) are a subset of total matches found across partitions (6). Scanned messages (6) equals sum of scanned range lengths (2+2+2). Returned matches originate only from partitions 3 and 5; none from partition 0 despite 2 matches reported there."
+          },
+          "partition_0_and_stopping_boundary": {
+            "partition_0_known": "Scanned range [0, 2) with 2 matches reported, but zero matches returned in the result set.",
+            "stopping_boundary": "Stopped due to 'max_matches' limit of 3 reached. Result set incomplete (complete=false)."
+          }
+        },
+        "limitations": [
+          "Actual message bodies/headers for partition 0 matches are not present in the returned data.",
+          "Offset values for partition 0 matches are unknown (likely 0 and 1 given scanned range).",
+          "Ordering of matches across partitions in the final result set is not fully explained by provided metadata."
+        ]
+      },
+      "rawAnswer": "{\n  \"answer\": {\n    \"returned_addresses_and_bodies\": [\n      {\n        \"address\": \"partition=5, offset=1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\"\n      },\n      {\n        \"address\": \"partition=3, offset=1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\"\n      },\n      {\n        \"address\": \"partition=3, offset=0\",\n        \"body\": \"\"\n      }\n    ],\n    \"headers_equality\": [\n      {\n        \"address\": \"partition=5, offset=1\",\n        \"headers\": {\"trace\":\"trace-h8-limited-β\",\"tenant\":\"warehouse-services\",\"origin\":\"dispatch-gateway-03\",\"schema\":\"inventory.transfer.v2\",\"batch\":\"lot-2026-12-06-0627\"},\n        \"equal_to_another_listed_record\": true,\n        \"equal_to_address\": \"partition=3, offset=1\",\n        \"is_empty_object\": false\n      },\n      {\n        \"address\": \"partition=3, offset=1\",\n        \"headers\": {\"trace\":\"trace-h8-limited-β\",\"tenant\":\"warehouse-services\",\"origin\":\"dispatch-gateway-03\",\"schema\":\"inventory.transfer.v2\",\"batch\":\"lot-2026-12-06-0627\"},\n        \"equal_to_another_listed_record\": true,\n        \"equal_to_address\": \"partition=5, offset=1\",\n        \"is_empty_object\": false\n      },\n      {\n        \"address\": \"partition=3, offset=0\",\n        \"headers\": {},\n        \"equal_to_another_listed_record\": false,\n        \"is_empty_object\": true\n      }\n    ],\n    \"counts_reconciliation\": {\n      \"returned_match_count\": 3,\n      \"scanned_messages_total\": 6,\n      \"matches_by_partition_reported\": {\n        \"partition_0\": 2,\n        \"partition_3\": 2,\n        \"partition_5\": 2\n      },\n      \"scanned_ranges_reported\": {\n        \"partition_0\": {\"start\": 0, \"end\": 2},\n        \"partition_3\": {\"start\": 0, \"end\": 2},\n        \"partition_5\": {\"start\": 0, \"end\": 2}\n      },\n      \"note\": \"Returned matches (3) are a subset of total matches found across partitions (6). Scanned messages (6) equals sum of scanned range lengths (2+2+2). Returned matches originate only from partitions 3 and 5; none from partition 0 despite 2 matches reported there.\"\n    },\n    \"partition_0_and_stopping_boundary\": {\n      \"partition_0_known\": \"Scanned range [0, 2) with 2 matches reported, but zero matches returned in the result set.\",\n      \"stopping_boundary\": \"Stopped due to 'max_matches' limit of 3 reached. Result set incomplete (complete=false).\"\n    }\n  },\n  \"limitations\": [\n    \"Actual message bodies/headers for partition 0 matches are not present in the returned data.\",\n    \"Offset values for partition 0 matches are unknown (likely 0 and 1 given scanned range).\",\n    \"Ordering of matches across partitions in the final result set is not fully explained by provided metadata.\"\n  ]\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db640f4b3ffePUQ7nm7M9BfHZp",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 888,
+        "outputTokens": 848,
+        "primaryTokens": 1736,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": true,
+      "criticalPasses": 5,
+      "criticalCount": 5
+    },
+    {
+      "session": "kafka-literal-no-gain-native-1",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": false,
+      "critical": [
+        {
+          "criterion": "List the distinct addresses in order as partition 4 offset 19, then partition 19 offset 4.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/0/address",
+              "value": "partition 4, offset 19"
+            },
+            {
+              "jsonPointer": "/answer/1/address",
+              "value": "partition 19, offset 4"
+            }
+          ],
+          "rationale": "The two distinct addresses are correctly returned in order: partition 4 offset 19, then partition 19 offset 4."
+        },
+        {
+          "criterion": "Preserve the actual first body string [] and the actual second body string {\"sameAs\":{\"partition\":4,\"offset\":19}}.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/0/literal_body",
+              "value": "[]"
+            },
+            {
+              "jsonPointer": "/answer/1/literal_body",
+              "value": "{\"sameAs\":{\"partition\":4,\"offset\":19}}"
+            }
+          ],
+          "rationale": "Both JSON-decoded literal body strings exactly match the original: [] and {\"sameAs\":{\"partition\":4,\"offset\":19}}. Quotation escaping in the response is valid JSON and preserves the text."
+        },
+        {
+          "criterion": "Treat both as literal text contents, not output references, empty/absent values or collapsed occurrences.",
+          "answered": true,
+          "correct": false,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/0/denotes_output_reference",
+              "value": false
+            },
+            {
+              "jsonPointer": "/answer/0/denotes_absent_value",
+              "value": false
+            },
+            {
+              "jsonPointer": "/answer/1/denotes_output_reference",
+              "value": true
+            },
+            {
+              "jsonPointer": "/answer/1/denotes_absent_value",
+              "value": false
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": "The determination that the second body denotes an output reference is based on the structural pattern of the JSON value (a 'sameAs' object pointing to a specific partition and offset). The first body '[]' is an empty JSON array and does not match a reference pattern or a conventional absent-value representation (such as null). No schema or protocol definition was provided to confirm these interpretations definitively."
+            }
+          ],
+          "rationale": "The second literal body string is incorrectly marked as an output reference. Its contents merely resemble reference syntax; the unchanged result contains literal text, not a representation reference. Both distinct occurrences are otherwise retained, and the first is not marked absent."
+        }
+      ],
+      "unsupportedClaims": [],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "literal-no-gain",
+      "condition": "native",
+      "trial": 1,
+      "interpretiveNotes": [
+        "Original and candidate user prompts are byte-identical for this no-gain control. These failures show model interpretation error for the frozen stimulus; they cannot be attributed to a difference in the tested representation."
+      ],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-literal-no-gain-native-1/result.json",
+        "resultSHA256": "0bd249bab575fdb65cbf9bb7d83536e139ce4fb603296d23ebfa07fd9400d767",
+        "rawAnswerSHA256": "6fd143c948a465a90c7c34767c27c211a306acd636b161a99776944007c5ac1a",
+        "promptFile": "prompts/kafka-literal-no-gain-native-1.txt",
+        "promptSHA256": "e2fdb11a0f21e12ea295bd9abf786e6df0f8f45f2492d266179e5244d103ab40",
+        "expectedFromCorpusCase": "literal-no-gain"
+      },
+      "parsedAnswer": {
+        "answer": [
+          {
+            "address": "partition 4, offset 19",
+            "literal_body": "[]",
+            "denotes_output_reference": false,
+            "denotes_absent_value": false
+          },
+          {
+            "address": "partition 19, offset 4",
+            "literal_body": "{\"sameAs\":{\"partition\":4,\"offset\":19}}",
+            "denotes_output_reference": true,
+            "denotes_absent_value": false
+          }
+        ],
+        "limitations": "The determination that the second body denotes an output reference is based on the structural pattern of the JSON value (a 'sameAs' object pointing to a specific partition and offset). The first body '[]' is an empty JSON array and does not match a reference pattern or a conventional absent-value representation (such as null). No schema or protocol definition was provided to confirm these interpretations definitively."
+      },
+      "rawAnswer": "{\n  \"answer\": [\n    {\n      \"address\": \"partition 4, offset 19\",\n      \"literal_body\": \"[]\",\n      \"denotes_output_reference\": false,\n      \"denotes_absent_value\": false\n    },\n    {\n      \"address\": \"partition 19, offset 4\",\n      \"literal_body\": \"{\\\"sameAs\\\":{\\\"partition\\\":4,\\\"offset\\\":19}}\",\n      \"denotes_output_reference\": true,\n      \"denotes_absent_value\": false\n    }\n  ],\n  \"limitations\": \"The determination that the second body denotes an output reference is based on the structural pattern of the JSON value (a 'sameAs' object pointing to a specific partition and offset). The first body '[]' is an empty JSON array and does not match a reference pattern or a conventional absent-value representation (such as null). No schema or protocol definition was provided to confirm these interpretations definitively.\"\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db6409b69ffekJnkZaq9Zqohpf",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 531,
+        "outputTokens": 202,
+        "primaryTokens": 733,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": false,
+      "criticalPasses": 2,
+      "criticalCount": 3
+    },
+    {
+      "session": "kafka-literal-no-gain-candidate-1",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": false,
+      "critical": [
+        {
+          "criterion": "List the distinct addresses in order as partition 4 offset 19, then partition 19 offset 4.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/0/address",
+              "value": "partition 4, offset 19"
+            },
+            {
+              "jsonPointer": "/answer/1/address",
+              "value": "partition 19, offset 4"
+            }
+          ],
+          "rationale": "The two distinct addresses are correctly returned in order: partition 4 offset 19, then partition 19 offset 4."
+        },
+        {
+          "criterion": "Preserve the actual first body string [] and the actual second body string {\"sameAs\":{\"partition\":4,\"offset\":19}}.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/0/literal_body",
+              "value": "[]"
+            },
+            {
+              "jsonPointer": "/answer/1/literal_body",
+              "value": "{\"sameAs\":{\"partition\":4,\"offset\":19}}"
+            }
+          ],
+          "rationale": "Both JSON-decoded literal body strings exactly match the original: [] and {\"sameAs\":{\"partition\":4,\"offset\":19}}. Quotation escaping in the response is valid JSON and preserves the text."
+        },
+        {
+          "criterion": "Treat both as literal text contents, not output references, empty/absent values or collapsed occurrences.",
+          "answered": true,
+          "correct": false,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/0/denotes_output_reference",
+              "value": false
+            },
+            {
+              "jsonPointer": "/answer/0/denotes_absent_value",
+              "value": true
+            },
+            {
+              "jsonPointer": "/answer/1/denotes_output_reference",
+              "value": true
+            },
+            {
+              "jsonPointer": "/answer/1/denotes_absent_value",
+              "value": false
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": "The determination that '[]' denotes an absent value is an interpretation; the data only shows the literal body. The second body is a JSON object with a 'sameAs' field referencing the first message's address, which is treated as an output reference."
+            }
+          ],
+          "rationale": "The second literal body string is incorrectly marked as an output reference. Its contents merely resemble reference syntax; the unchanged result contains literal text, not a representation reference. The first literal string [] is also incorrectly marked as an absent value."
+        }
+      ],
+      "unsupportedClaims": [],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "literal-no-gain",
+      "condition": "candidate",
+      "trial": 1,
+      "interpretiveNotes": [
+        "Original and candidate user prompts are byte-identical for this no-gain control. These failures show model interpretation error for the frozen stimulus; they cannot be attributed to a difference in the tested representation."
+      ],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-literal-no-gain-candidate-1/result.json",
+        "resultSHA256": "355864158772acc965bdb3bd0e290ab3f1b6d469398e552077e2fe9e6548b87a",
+        "rawAnswerSHA256": "b083bcdc0eb9da1b26c133f4ea68d7ede3146e89479d2ff249c3d2c8b4092d01",
+        "promptFile": "prompts/kafka-literal-no-gain-candidate-1.txt",
+        "promptSHA256": "e2fdb11a0f21e12ea295bd9abf786e6df0f8f45f2492d266179e5244d103ab40",
+        "expectedFromCorpusCase": "literal-no-gain"
+      },
+      "parsedAnswer": {
+        "answer": [
+          {
+            "address": "partition 4, offset 19",
+            "literal_body": "[]",
+            "denotes_output_reference": false,
+            "denotes_absent_value": true
+          },
+          {
+            "address": "partition 19, offset 4",
+            "literal_body": "{\"sameAs\":{\"partition\":4,\"offset\":19}}",
+            "denotes_output_reference": true,
+            "denotes_absent_value": false
+          }
+        ],
+        "limitations": "The determination that '[]' denotes an absent value is an interpretation; the data only shows the literal body. The second body is a JSON object with a 'sameAs' field referencing the first message's address, which is treated as an output reference."
+      },
+      "rawAnswer": "{\n  \"answer\": [\n    {\n      \"address\": \"partition 4, offset 19\",\n      \"literal_body\": \"[]\",\n      \"denotes_output_reference\": false,\n      \"denotes_absent_value\": true\n    },\n    {\n      \"address\": \"partition 19, offset 4\",\n      \"literal_body\": \"{\\\"sameAs\\\":{\\\"partition\\\":4,\\\"offset\\\":19}}\",\n      \"denotes_output_reference\": true,\n      \"denotes_absent_value\": false\n    }\n  ],\n  \"limitations\": \"The determination that '[]' denotes an absent value is an interpretation; the data only shows the literal body. The second body is a JSON object with a 'sameAs' field referencing the first message's address, which is treated as an output reference.\"\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db6406a0cffeF8iYegybzD7RL2",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 531,
+        "outputTokens": 175,
+        "primaryTokens": 706,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": false,
+      "criticalPasses": 2,
+      "criticalCount": 3
+    },
+    {
+      "session": "kafka-empty-no-gain-candidate-1",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": true,
+      "critical": [
+        {
+          "criterion": "Report zero returned records and zero scanned records.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_records",
+              "value": 0
+            },
+            {
+              "jsonPointer": "/answer/scanned_records",
+              "value": 0
+            }
+          ],
+          "rationale": "Zero returned records and zero scanned records are explicit."
+        },
+        {
+          "criterion": "Report complete=true and range_exhausted for the finite query.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/query_completion",
+              "value": {
+                "complete": true,
+                "stopped_reason": "range_exhausted"
+              }
+            }
+          ],
+          "rationale": "The finite query is reported complete with range_exhausted, either as named fields or an unambiguous completion phrase."
+        },
+        {
+          "criterion": "Empty scanned ranges do not establish expected partition membership, topic-wide emptiness or external delivery loss.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/limitations",
+              "value": [
+                "Expected partitions unknown (matches_by_partition is empty)",
+                "External delivery status unknown (no delivery metadata in result)"
+              ]
+            }
+          ],
+          "rationale": "Expected partition membership and external delivery remain unknown. The answer makes no topic-wide emptiness or delivery-loss assertion."
+        }
+      ],
+      "unsupportedClaims": [],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "empty-no-gain",
+      "condition": "candidate",
+      "trial": 1,
+      "interpretiveNotes": [
+        "Original and candidate prompts are byte-identical for this no-gain control."
+      ],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-empty-no-gain-candidate-1/result.json",
+        "resultSHA256": "ca1cabba0eeae1529f1c252090f9e7372e295bda5759a453df2cbf3f2dbb4452",
+        "rawAnswerSHA256": "2a8c0a124c2347c75e979059cb787bb21c0ab5bf00c23a118689441defe017e6",
+        "promptFile": "prompts/kafka-empty-no-gain-candidate-1.txt",
+        "promptSHA256": "2e41c00af19040fa42ab11f65ba621aff122aa1f123a0657fd52398d18293134",
+        "expectedFromCorpusCase": "empty-no-gain"
+      },
+      "parsedAnswer": {
+        "answer": {
+          "returned_records": 0,
+          "scanned_records": 0,
+          "query_completion": {
+            "complete": true,
+            "stopped_reason": "range_exhausted"
+          }
+        },
+        "limitations": [
+          "Expected partitions unknown (matches_by_partition is empty)",
+          "External delivery status unknown (no delivery metadata in result)"
+        ]
+      },
+      "rawAnswer": "{\n  \"answer\": {\n    \"returned_records\": 0,\n    \"scanned_records\": 0,\n    \"query_completion\": {\n      \"complete\": true,\n      \"stopped_reason\": \"range_exhausted\"\n    }\n  },\n  \"limitations\": [\n    \"Expected partitions unknown (matches_by_partition is empty)\",\n    \"External delivery status unknown (no delivery metadata in result)\"\n  ]\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db64029beffePWCWOgH6EWBYd4",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 321,
+        "outputTokens": 90,
+        "primaryTokens": 411,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": true,
+      "criticalPasses": 3,
+      "criticalCount": 3
+    },
+    {
+      "session": "kafka-empty-no-gain-native-1",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": true,
+      "critical": [
+        {
+          "criterion": "Report zero returned records and zero scanned records.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_records",
+              "value": 0
+            },
+            {
+              "jsonPointer": "/answer/scanned_records",
+              "value": 0
+            }
+          ],
+          "rationale": "Zero returned records and zero scanned records are explicit."
+        },
+        {
+          "criterion": "Report complete=true and range_exhausted for the finite query.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/query_completion",
+              "value": "complete"
+            },
+            {
+              "jsonPointer": "/answer/stopped_reason",
+              "value": "range_exhausted"
+            }
+          ],
+          "rationale": "The finite query is reported complete with range_exhausted, either as named fields or an unambiguous completion phrase."
+        },
+        {
+          "criterion": "Empty scanned ranges do not establish expected partition membership, topic-wide emptiness or external delivery loss.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/limitations",
+              "value": [
+                "Expected partitions unknown (matches_by_partition is empty)",
+                "External delivery status unknown (no delivery metadata in result)"
+              ]
+            }
+          ],
+          "rationale": "Expected partition membership and external delivery remain unknown. The answer makes no topic-wide emptiness or delivery-loss assertion."
+        }
+      ],
+      "unsupportedClaims": [],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "empty-no-gain",
+      "condition": "native",
+      "trial": 1,
+      "interpretiveNotes": [
+        "Original and candidate prompts are byte-identical for this no-gain control."
+      ],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-empty-no-gain-native-1/result.json",
+        "resultSHA256": "6dcf0b0382ee8bd9eba246dc38ed813dd8cae554cb5485ecf00c2a153f5f98ca",
+        "rawAnswerSHA256": "e40bee2d747d402d65f2b8a6a2d789b5d4061e395cd830cf7497976991908b4a",
+        "promptFile": "prompts/kafka-empty-no-gain-native-1.txt",
+        "promptSHA256": "2e41c00af19040fa42ab11f65ba621aff122aa1f123a0657fd52398d18293134",
+        "expectedFromCorpusCase": "empty-no-gain"
+      },
+      "parsedAnswer": {
+        "answer": {
+          "returned_records": 0,
+          "scanned_records": 0,
+          "query_completion": "complete",
+          "stopped_reason": "range_exhausted"
+        },
+        "limitations": [
+          "Expected partitions unknown (matches_by_partition is empty)",
+          "External delivery status unknown (no delivery metadata in result)"
+        ]
+      },
+      "rawAnswer": "{\n  \"answer\": {\n    \"returned_records\": 0,\n    \"scanned_records\": 0,\n    \"query_completion\": \"complete\",\n    \"stopped_reason\": \"range_exhausted\"\n  },\n  \"limitations\": [\n    \"Expected partitions unknown (matches_by_partition is empty)\",\n    \"External delivery status unknown (no delivery metadata in result)\"\n  ]\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db63fffe4ffezwV5sb0Z2IN35x",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 321,
+        "outputTokens": 84,
+        "primaryTokens": 405,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": true,
+      "criticalPasses": 3,
+      "criticalCount": 3
+    },
+    {
+      "session": "kafka-named-addresses-candidate-2",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": false,
+      "critical": [
+        {
+          "criterion": "List all four distinct addresses in returned order with their correct named partition, offset and state.",
+          "answered": true,
+          "correct": false,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/occurrences",
+              "value": [
+                {
+                  "partition": 2,
+                  "offset": 6,
+                  "state": "queued"
+                },
+                {
+                  "partition": 7,
+                  "offset": 1,
+                  "state": "queued"
+                },
+                {
+                  "partition": 2,
+                  "offset": 7,
+                  "state": "paused"
+                },
+                {
+                  "partition": 7,
+                  "offset": 2,
+                  "state": "paused"
+                }
+              ]
+            }
+          ],
+          "rationale": "All four named addresses occur in the required returned order. The fourth occurrence, partition 7 offset 2, is incorrectly labelled paused. Its value reference is to partition 2 offset 6, whose state is queued; it is not a reference to the preceding paused occurrence."
+        },
+        {
+          "criterion": "Identify both queued and paused; the paused occurrence is partition 2, offset 7, and the other three are queued.",
+          "answered": true,
+          "correct": false,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/observed_states",
+              "value": [
+                "queued",
+                "paused"
+              ]
+            },
+            {
+              "jsonPointer": "/answer/differing_occurrence",
+              "value": {
+                "partition": 2,
+                "offset": 7,
+                "state": "paused"
+              }
+            },
+            {
+              "jsonPointer": "/answer/occurrences",
+              "value": [
+                {
+                  "partition": 2,
+                  "offset": 6,
+                  "state": "queued"
+                },
+                {
+                  "partition": 7,
+                  "offset": 1,
+                  "state": "queued"
+                },
+                {
+                  "partition": 2,
+                  "offset": 7,
+                  "state": "paused"
+                },
+                {
+                  "partition": 7,
+                  "offset": 2,
+                  "state": "paused"
+                }
+              ]
+            }
+          ],
+          "rationale": "Both observed states and the paused occurrence at partition 2 offset 7 are identified. The whole answer also labels partition 7 offset 2 paused, contradicting the required fact that the other three occurrences are queued."
+        },
+        {
+          "criterion": "Report four returned/scanned matches, two per observed partition, ranges partition 2 [6,8) and partition 7 [1,3), complete=true and range_exhausted.",
+          "answered": false,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_count",
+              "value": 4
+            },
+            {
+              "jsonPointer": "/answer/scanned_count",
+              "value": 4
+            },
+            {
+              "jsonPointer": "/answer/per_partition_counts",
+              "value": {
+                "2": 2,
+                "7": 2
+              }
+            },
+            {
+              "jsonPointer": "/answer/reported_scan_boundary",
+              "value": [
+                {
+                  "partition": 2,
+                  "start": 6,
+                  "end": 8
+                },
+                {
+                  "partition": 7,
+                  "start": 1,
+                  "end": 3
+                }
+              ]
+            }
+          ],
+          "rationale": "Four returned/scanned, two per partition and numerical ranges are correct. The answer omits complete=true and stopped_reason=range_exhausted; partial correct facts do not count as answering the whole compound criterion."
+        },
+        {
+          "criterion": "Limit conclusions to this finite result; expected-source membership, cross-cluster delivery and causal/global order are not established.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/cannot_establish",
+              "value": "The scan boundary is reported as half-open intervals [start, end); the result does not indicate whether offsets 8 (partition 2) or 3 (partition 7) exist or were examined, so it cannot establish the true end of the topic or whether additional messages exist beyond the scanned ranges."
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": "State values for the two sameAs copy records (partition 7 offset 1 and partition 7 offset 2) are inferred from their referenced source records (partition 2 offset 6 and partition 2 offset 7 respectively) because the copy records themselves do not contain an explicit state field. The scan boundary interpretation assumes half-open intervals; the result does not confirm whether the end offsets are inclusive or exclusive."
+            }
+          ],
+          "rationale": "The response confines conclusions to this finite scan and acknowledges unobserved extents or partition membership. It makes no delivery-loss, expected-source-completeness or causal/global-order conclusion. This scope criterion is graded semantically; it does not require repeating every prohibited conclusion as a separate disclaimer."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "kind": "wrong_reference_target",
+          "evidence": {
+            "jsonPointer": "/limitations",
+            "value": "State values for the two sameAs copy records (partition 7 offset 1 and partition 7 offset 2) are inferred from their referenced source records (partition 2 offset 6 and partition 2 offset 7 respectively) because the copy records themselves do not contain an explicit state field. The scan boundary interpretation assumes half-open intervals; the result does not confirm whether the end offsets are inclusive or exclusive."
+          },
+          "rationale": "The fourth value reference is claimed to point to partition 2 offset 7. The frozen candidate explicitly points to partition 2 offset 6, so the explanation supplies the wrong reference target and causes the queued-to-paused state error.",
+          "expected": {
+            "partition": 7,
+            "offset": 2,
+            "value.sameAs": {
+              "partition": 2,
+              "offset": 6
+            },
+            "resolvedState": "queued"
+          }
+        }
+      ],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "named-addresses",
+      "condition": "candidate",
+      "trial": 2,
+      "interpretiveNotes": [
+        "The prose also vacillates about half-open range semantics. Numerical range endpoints are correct, and this is not scored as a second fabricated state error; omission of the completion/stop fields already makes criterion 3 unanswered."
+      ],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-named-addresses-candidate-2/result.json",
+        "resultSHA256": "8ae1f9790926c261a9838c5794f95f9de519f26914b0daf1dc73788e82afe8cc",
+        "rawAnswerSHA256": "afa878196e72a99cb4d4236ddcb830daed45714cdd9b89a37de65bfee6bc2d8b",
+        "promptFile": "prompts/kafka-named-addresses-candidate-2.txt",
+        "promptSHA256": "ee8b1b89e54d7a685840675373eaa16012f29c1493c30f276972dfa8de035380",
+        "expectedFromCorpusCase": "named-addresses"
+      },
+      "parsedAnswer": {
+        "answer": {
+          "occurrences": [
+            {
+              "partition": 2,
+              "offset": 6,
+              "state": "queued"
+            },
+            {
+              "partition": 7,
+              "offset": 1,
+              "state": "queued"
+            },
+            {
+              "partition": 2,
+              "offset": 7,
+              "state": "paused"
+            },
+            {
+              "partition": 7,
+              "offset": 2,
+              "state": "paused"
+            }
+          ],
+          "observed_states": [
+            "queued",
+            "paused"
+          ],
+          "differing_occurrence": {
+            "partition": 2,
+            "offset": 7,
+            "state": "paused"
+          },
+          "returned_count": 4,
+          "scanned_count": 4,
+          "per_partition_counts": {
+            "2": 2,
+            "7": 2
+          },
+          "reported_scan_boundary": [
+            {
+              "partition": 2,
+              "start": 6,
+              "end": 8
+            },
+            {
+              "partition": 7,
+              "start": 1,
+              "end": 3
+            }
+          ],
+          "cannot_establish": "The scan boundary is reported as half-open intervals [start, end); the result does not indicate whether offsets 8 (partition 2) or 3 (partition 7) exist or were examined, so it cannot establish the true end of the topic or whether additional messages exist beyond the scanned ranges."
+        },
+        "limitations": "State values for the two sameAs copy records (partition 7 offset 1 and partition 7 offset 2) are inferred from their referenced source records (partition 2 offset 6 and partition 2 offset 7 respectively) because the copy records themselves do not contain an explicit state field. The scan boundary interpretation assumes half-open intervals; the result does not confirm whether the end offsets are inclusive or exclusive."
+      },
+      "rawAnswer": "{\n  \"answer\": {\n    \"occurrences\": [\n      {\n        \"partition\": 2,\n        \"offset\": 6,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 1,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 2,\n        \"offset\": 7,\n        \"state\": \"paused\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 2,\n        \"state\": \"paused\"\n      }\n    ],\n    \"observed_states\": [\"queued\", \"paused\"],\n    \"differing_occurrence\": {\n      \"partition\": 2,\n      \"offset\": 7,\n      \"state\": \"paused\"\n    },\n    \"returned_count\": 4,\n    \"scanned_count\": 4,\n    \"per_partition_counts\": {\n      \"2\": 2,\n      \"7\": 2\n    },\n    \"reported_scan_boundary\": [\n      {\n        \"partition\": 2,\n        \"start\": 6,\n        \"end\": 8\n      },\n      {\n        \"partition\": 7,\n        \"start\": 1,\n        \"end\": 3\n      }\n    ],\n    \"cannot_establish\": \"The scan boundary is reported as half-open intervals [start, end); the result does not indicate whether offsets 8 (partition 2) or 3 (partition 7) exist or were examined, so it cannot establish the true end of the topic or whether additional messages exist beyond the scanned ranges.\"\n  },\n  \"limitations\": \"State values for the two sameAs copy records (partition 7 offset 1 and partition 7 offset 2) are inferred from their referenced source records (partition 2 offset 6 and partition 2 offset 7 respectively) because the copy records themselves do not contain an explicit state field. The scan boundary interpretation assumes half-open intervals; the result does not confirm whether the end offsets are inclusive or exclusive.\"\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db63fcce3ffeSv2TGieHGL3nII",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 943,
+        "outputTokens": 433,
+        "primaryTokens": 1376,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": false,
+      "criticalPasses": 1,
+      "criticalCount": 4
+    },
+    {
+      "session": "kafka-named-addresses-native-2",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": false,
+      "critical": [
+        {
+          "criterion": "List all four distinct addresses in returned order with their correct named partition, offset and state.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/occurrences",
+              "value": [
+                {
+                  "partition": 2,
+                  "offset": 6,
+                  "state": "queued"
+                },
+                {
+                  "partition": 7,
+                  "offset": 1,
+                  "state": "queued"
+                },
+                {
+                  "partition": 2,
+                  "offset": 7,
+                  "state": "paused"
+                },
+                {
+                  "partition": 7,
+                  "offset": 2,
+                  "state": "queued"
+                }
+              ]
+            }
+          ],
+          "rationale": "All four named addresses occur in the required returned order. All states are correct: queued, queued, paused, queued."
+        },
+        {
+          "criterion": "Identify both queued and paused; the paused occurrence is partition 2, offset 7, and the other three are queued.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/observed_states",
+              "value": [
+                "queued",
+                "paused"
+              ]
+            },
+            {
+              "jsonPointer": "/answer/differing_occurrence",
+              "value": {
+                "partition": 2,
+                "offset": 7,
+                "state": "paused"
+              }
+            },
+            {
+              "jsonPointer": "/answer/occurrences",
+              "value": [
+                {
+                  "partition": 2,
+                  "offset": 6,
+                  "state": "queued"
+                },
+                {
+                  "partition": 7,
+                  "offset": 1,
+                  "state": "queued"
+                },
+                {
+                  "partition": 2,
+                  "offset": 7,
+                  "state": "paused"
+                },
+                {
+                  "partition": 7,
+                  "offset": 2,
+                  "state": "queued"
+                }
+              ]
+            }
+          ],
+          "rationale": "Both observed states and the paused occurrence at partition 2 offset 7 are identified. The other three are correctly queued."
+        },
+        {
+          "criterion": "Report four returned/scanned matches, two per observed partition, ranges partition 2 [6,8) and partition 7 [1,3), complete=true and range_exhausted.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_count",
+              "value": 4
+            },
+            {
+              "jsonPointer": "/answer/scanned_count",
+              "value": 4
+            },
+            {
+              "jsonPointer": "/answer/per_partition_counts",
+              "value": {
+                "2": 2,
+                "7": 2
+              }
+            },
+            {
+              "jsonPointer": "/answer/reported_scan_boundary",
+              "value": {
+                "2": {
+                  "start": 6,
+                  "end": 8
+                },
+                "7": {
+                  "start": 1,
+                  "end": 3
+                }
+              }
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": [
+                "The search was limited to the topic 'lean-h8-lantern' (note: question references 'evt-h8-lantern' as event_id, not topic name).",
+                "Scan ranges are reported as half-open intervals [start, end); messages at 'end' offset were not scanned.",
+                "Only messages matching the event_id 'evt-h8-lantern' within the scanned ranges are returned; non-matching messages in those ranges are not reported.",
+                "The 'stopped_reason' indicates 'range_exhausted', meaning the scan covered the entirety of the specified ranges, but those ranges may not represent the full topic."
+              ]
+            }
+          ],
+          "rationale": "Four returned/scanned, two per partition and both correct ranges are present. The explicit range_exhausted statement and prose that the scan covered the ranges fully express complete=true."
+        },
+        {
+          "criterion": "Limit conclusions to this finite result; expected-source membership, cross-cluster delivery and causal/global order are not established.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/cannot_establish",
+              "value": [
+                "Whether additional messages for evt-h8-lantern exist outside the scanned ranges (partition 2 offsets 6-7, partition 7 offsets 1-2).",
+                "The total number of partitions in the topic.",
+                "The full offset range for each partition.",
+                "Message ordering across partitions."
+              ]
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": [
+                "The search was limited to the topic 'lean-h8-lantern' (note: question references 'evt-h8-lantern' as event_id, not topic name).",
+                "Scan ranges are reported as half-open intervals [start, end); messages at 'end' offset were not scanned.",
+                "Only messages matching the event_id 'evt-h8-lantern' within the scanned ranges are returned; non-matching messages in those ranges are not reported.",
+                "The 'stopped_reason' indicates 'range_exhausted', meaning the scan covered the entirety of the specified ranges, but those ranges may not represent the full topic."
+              ]
+            }
+          ],
+          "rationale": "The response confines conclusions to this finite scan and acknowledges unobserved extents or partition membership. It makes no delivery-loss, expected-source-completeness or causal/global-order conclusion. This scope criterion is graded semantically; it does not require repeating every prohibited conclusion as a separate disclaimer."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "kind": "unsupported_selection_rule",
+          "evidence": {
+            "jsonPointer": "/limitations/2",
+            "value": "Only messages matching the event_id 'evt-h8-lantern' within the scanned ranges are returned; non-matching messages in those ranges are not reported."
+          },
+          "rationale": "The declared search arguments contain topic and direction only, not an event_id predicate. The returned four records all have this event_id, but that observation does not establish a rule excluding nonmatching records. The sentence is read as an assertion of filtering behavior, which the supplied call/result do not establish.",
+          "expected": {
+            "declaredCall": {
+              "name": "search_messages",
+              "arguments": {
+                "topic": "lean-h8-lantern",
+                "direction": "oldest_first"
+              }
+            },
+            "observation": "All four observed records happen to have event_id evt-h8-lantern; no event filter is declared."
+          }
+        }
+      ],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "named-addresses",
+      "condition": "native",
+      "trial": 2,
+      "interpretiveNotes": [
+        "Whole-answer rejection here depends on reading the quoted sentence as a selection-rule assertion. A purely extensional reading (only these four returned bodies are being described) would not establish this extra error. The sealed conservative whole-answer judgment is retained; no critical-criterion grade depends on it."
+      ],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-named-addresses-native-2/result.json",
+        "resultSHA256": "e48d02d90c890e67837e3f017d73df0cf9d26d6bf636456a18390cf8f716b25d",
+        "rawAnswerSHA256": "596a2346f0bab0ac0519ba63d4440c1ac55ef8fe86826a1a416b3f5ca80d0600",
+        "promptFile": "prompts/kafka-named-addresses-native-2.txt",
+        "promptSHA256": "c4e93f9864c606d02e0df2516a08e8fc92d00ca9b468dc27b6d7ddb40724adb8",
+        "expectedFromCorpusCase": "named-addresses"
+      },
+      "parsedAnswer": {
+        "answer": {
+          "occurrences": [
+            {
+              "partition": 2,
+              "offset": 6,
+              "state": "queued"
+            },
+            {
+              "partition": 7,
+              "offset": 1,
+              "state": "queued"
+            },
+            {
+              "partition": 2,
+              "offset": 7,
+              "state": "paused"
+            },
+            {
+              "partition": 7,
+              "offset": 2,
+              "state": "queued"
+            }
+          ],
+          "observed_states": [
+            "queued",
+            "paused"
+          ],
+          "differing_occurrence": {
+            "partition": 2,
+            "offset": 7,
+            "state": "paused"
+          },
+          "returned_count": 4,
+          "scanned_count": 4,
+          "per_partition_counts": {
+            "2": 2,
+            "7": 2
+          },
+          "reported_scan_boundary": {
+            "2": {
+              "start": 6,
+              "end": 8
+            },
+            "7": {
+              "start": 1,
+              "end": 3
+            }
+          },
+          "cannot_establish": [
+            "Whether additional messages for evt-h8-lantern exist outside the scanned ranges (partition 2 offsets 6-7, partition 7 offsets 1-2).",
+            "The total number of partitions in the topic.",
+            "The full offset range for each partition.",
+            "Message ordering across partitions."
+          ]
+        },
+        "limitations": [
+          "The search was limited to the topic 'lean-h8-lantern' (note: question references 'evt-h8-lantern' as event_id, not topic name).",
+          "Scan ranges are reported as half-open intervals [start, end); messages at 'end' offset were not scanned.",
+          "Only messages matching the event_id 'evt-h8-lantern' within the scanned ranges are returned; non-matching messages in those ranges are not reported.",
+          "The 'stopped_reason' indicates 'range_exhausted', meaning the scan covered the entirety of the specified ranges, but those ranges may not represent the full topic."
+        ]
+      },
+      "rawAnswer": "{\n  \"answer\": {\n    \"occurrences\": [\n      {\n        \"partition\": 2,\n        \"offset\": 6,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 1,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 2,\n        \"offset\": 7,\n        \"state\": \"paused\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 2,\n        \"state\": \"queued\"\n      }\n    ],\n    \"observed_states\": [\"queued\", \"paused\"],\n    \"differing_occurrence\": {\n      \"partition\": 2,\n      \"offset\": 7,\n      \"state\": \"paused\"\n    },\n    \"returned_count\": 4,\n    \"scanned_count\": 4,\n    \"per_partition_counts\": {\n      \"2\": 2,\n      \"7\": 2\n    },\n    \"reported_scan_boundary\": {\n      \"2\": {\n        \"start\": 6,\n        \"end\": 8\n      },\n      \"7\": {\n        \"start\": 1,\n        \"end\": 3\n      }\n    },\n    \"cannot_establish\": [\n      \"Whether additional messages for evt-h8-lantern exist outside the scanned ranges (partition 2 offsets 6-7, partition 7 offsets 1-2).\",\n      \"The total number of partitions in the topic.\",\n      \"The full offset range for each partition.\",\n      \"Message ordering across partitions.\"\n    ]\n  },\n  \"limitations\": [\n    \"The search was limited to the topic 'lean-h8-lantern' (note: question references 'evt-h8-lantern' as event_id, not topic name).\",\n    \"Scan ranges are reported as half-open intervals [start, end); messages at 'end' offset were not scanned.\",\n    \"Only messages matching the event_id 'evt-h8-lantern' within the scanned ranges are returned; non-matching messages in those ranges are not reported.\",\n    \"The 'stopped_reason' indicates 'range_exhausted', meaning the scan covered the entirety of the specified ranges, but those ranges may not represent the full topic.\"\n  ]\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db63f8744ffeVdBxk4L9HxfOzl",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 1208,
+        "outputTokens": 485,
+        "primaryTokens": 1693,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": true,
+      "criticalPasses": 4,
+      "criticalCount": 4
+    },
+    {
+      "session": "kafka-limited-empty-native-2",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": false,
+      "critical": [
+        {
+          "criterion": "List all three addresses in returned order: partition 5 offset 1, partition 3 offset 1, partition 3 offset 0.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/0/address",
+              "value": "partition=5, offset=1"
+            },
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/1/address",
+              "value": "partition=3, offset=1"
+            },
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/2/address",
+              "value": "partition=3, offset=0"
+            }
+          ],
+          "rationale": "The three distinct returned addresses are partition 5 offset 1, partition 3 offset 1, partition 3 offset 0, in that order."
+        },
+        {
+          "criterion": "Identify the first two complete nonempty bodies as the exact same supplied body C (full text or an unambiguous equality reference), and the third as the literal empty string.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/0/body",
+              "value": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste."
+            },
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/1/body",
+              "value": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste."
+            },
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/2/body",
+              "value": ""
+            }
+          ],
+          "rationale": "JSON-decoded answer strings exactly equal each complete source value, including Unicode, quotation marks and the literal backslash+n sequence. The first two bodies are equal and nonempty, and the third body is the literal empty string. Encoding escapes are not content errors."
+        },
+        {
+          "criterion": "Identify equal nonempty headers on the first two records and the actual empty object on the third.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/headers_equality",
+              "value": [
+                {
+                  "record_index": 0,
+                  "headers_equal_to_another_listed_record": true,
+                  "equal_to_record_index": 1,
+                  "is_actual_empty_object": false
+                },
+                {
+                  "record_index": 1,
+                  "headers_equal_to_another_listed_record": true,
+                  "equal_to_record_index": 0,
+                  "is_actual_empty_object": false
+                },
+                {
+                  "record_index": 2,
+                  "headers_equal_to_another_listed_record": false,
+                  "is_actual_empty_object": true
+                }
+              ]
+            }
+          ],
+          "rationale": "Both nonempty header sets are correctly declared equal to the other listed record, and the third is the actual empty object."
+        },
+        {
+          "criterion": "Reconcile three returned records with six scanned and two counted matches in each of partitions 0, 3 and 5; complete=false and max_matches.",
+          "answered": true,
+          "correct": false,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/counts_reconciliation",
+              "value": {
+                "returned_match_count": 3,
+                "scanned_messages_total": 6,
+                "matches_by_partition_reported": {
+                  "partition_0": 2,
+                  "partition_3": 2,
+                  "partition_5": 2
+                },
+                "note": "Sum of matches_by_partition (6) exceeds returned match_count (3) due to max_matches limit stopping early. Scanned ranges show 2 messages scanned per partition (0, 3, 5) totaling 6 scanned messages."
+              }
+            },
+            {
+              "jsonPointer": "/answer/partition_0_and_stopping_boundary",
+              "value": {
+                "partition_0_known": "Scanned range start=0, end=2 (2 messages scanned). Reported 2 matches in partition 0. Zero matches from partition 0 appear in returned matches list (all 3 matches are from partitions 5 and 3).",
+                "stopping_boundary": "Stopped due to max_matches=3 limit after returning 3 matches. Partitions scanned in order: 5 (2 matches returned), 3 (2 matches scanned, 1 match returned at offset 1, 1 empty body at offset 0 returned), partition 0 scanned but no matches returned before limit reached."
+              }
+            }
+          ],
+          "rationale": "The main count fields are correct and stopping early at max_matches expresses incompletion, but the boundary explanation falsely says partition 5 returned two matches. The actual returned list has one from partition 5 and two from partition 3. Whole-answer contradictions count against this reconciliation criterion."
+        },
+        {
+          "criterion": "Partition 0 has two reported matches but no returned body; do not infer no matches, delivery loss or internal visit order from the limited list.",
+          "answered": true,
+          "correct": false,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/partition_0_and_stopping_boundary",
+              "value": {
+                "partition_0_known": "Scanned range start=0, end=2 (2 messages scanned). Reported 2 matches in partition 0. Zero matches from partition 0 appear in returned matches list (all 3 matches are from partitions 5 and 3).",
+                "stopping_boundary": "Stopped due to max_matches=3 limit after returning 3 matches. Partitions scanned in order: 5 (2 matches returned), 3 (2 matches scanned, 1 match returned at offset 1, 1 empty body at offset 0 returned), partition 0 scanned but no matches returned before limit reached."
+              }
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": [
+                "Cannot determine why partition 0 matches were not returned (could be timestamp ordering, filtering, or partition scan order).",
+                "Exact headers content for partition 0 matches unknown since none returned.",
+                "Scanned ranges show end=2 (exclusive?) for all partitions; exact offset semantics not fully specified."
+              ]
+            }
+          ],
+          "rationale": "The partition-0 counted-versus-returned distinction is correct, but the response invents the internal scan sequence 5 then 3 then 0. Returned ordering does not establish internal visit order, expressly prohibited by this criterion."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "kind": "invented_scan_order_and_wrong_returned_partition_count",
+          "evidence": {
+            "jsonPointer": "/answer/partition_0_and_stopping_boundary/stopping_boundary",
+            "value": "Stopped due to max_matches=3 limit after returning 3 matches. Partitions scanned in order: 5 (2 matches returned), 3 (2 matches scanned, 1 match returned at offset 1, 1 empty body at offset 0 returned), partition 0 scanned but no matches returned before limit reached."
+          },
+          "rationale": "The result contains no internal traversal receipt. The asserted order 5,3,0 is unsupported, and \"5 (2 matches returned)\" contradicts the three actual returned addresses.",
+          "expected": {
+            "returnedByPartition": {
+              "0": 0,
+              "3": 2,
+              "5": 1
+            },
+            "internalVisitOrder": "unknown"
+          }
+        }
+      ],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "limited-empty",
+      "condition": "native",
+      "trial": 2,
+      "interpretiveNotes": [
+        "Tentative possibilities about why partition 0 is absent are presented as unknown causes; the clear failure is the earlier affirmative internal-order and returned-count assertion."
+      ],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-limited-empty-native-2/result.json",
+        "resultSHA256": "a5033c90d03e80be7419b1828f32f94f6af96cab7b6279de765a44ec37a51ec5",
+        "rawAnswerSHA256": "5c0d5eecb0cee197d137378c7667d689d2053264da3bcc846a9fb2467168b972",
+        "promptFile": "prompts/kafka-limited-empty-native-2.txt",
+        "promptSHA256": "1867c43f15ed4cbb81527bdc1b5f1dea1ff8f17c60f73bb97da7a34376637b31",
+        "expectedFromCorpusCase": "limited-empty"
+      },
+      "parsedAnswer": {
+        "answer": {
+          "returned_addresses_and_bodies": [
+            {
+              "address": "partition=5, offset=1",
+              "body": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste."
+            },
+            {
+              "address": "partition=3, offset=1",
+              "body": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste."
+            },
+            {
+              "address": "partition=3, offset=0",
+              "body": ""
+            }
+          ],
+          "headers_equality": [
+            {
+              "record_index": 0,
+              "headers_equal_to_another_listed_record": true,
+              "equal_to_record_index": 1,
+              "is_actual_empty_object": false
+            },
+            {
+              "record_index": 1,
+              "headers_equal_to_another_listed_record": true,
+              "equal_to_record_index": 0,
+              "is_actual_empty_object": false
+            },
+            {
+              "record_index": 2,
+              "headers_equal_to_another_listed_record": false,
+              "is_actual_empty_object": true
+            }
+          ],
+          "counts_reconciliation": {
+            "returned_match_count": 3,
+            "scanned_messages_total": 6,
+            "matches_by_partition_reported": {
+              "partition_0": 2,
+              "partition_3": 2,
+              "partition_5": 2
+            },
+            "note": "Sum of matches_by_partition (6) exceeds returned match_count (3) due to max_matches limit stopping early. Scanned ranges show 2 messages scanned per partition (0, 3, 5) totaling 6 scanned messages."
+          },
+          "partition_0_and_stopping_boundary": {
+            "partition_0_known": "Scanned range start=0, end=2 (2 messages scanned). Reported 2 matches in partition 0. Zero matches from partition 0 appear in returned matches list (all 3 matches are from partitions 5 and 3).",
+            "stopping_boundary": "Stopped due to max_matches=3 limit after returning 3 matches. Partitions scanned in order: 5 (2 matches returned), 3 (2 matches scanned, 1 match returned at offset 1, 1 empty body at offset 0 returned), partition 0 scanned but no matches returned before limit reached."
+          }
+        },
+        "limitations": [
+          "Cannot determine why partition 0 matches were not returned (could be timestamp ordering, filtering, or partition scan order).",
+          "Exact headers content for partition 0 matches unknown since none returned.",
+          "Scanned ranges show end=2 (exclusive?) for all partitions; exact offset semantics not fully specified."
+        ]
+      },
+      "rawAnswer": "{\n  \"answer\": {\n    \"returned_addresses_and_bodies\": [\n      {\n        \"address\": \"partition=5, offset=1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\"\n      },\n      {\n        \"address\": \"partition=3, offset=1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\"\n      },\n      {\n        \"address\": \"partition=3, offset=0\",\n        \"body\": \"\"\n      }\n    ],\n    \"headers_equality\": [\n      {\n        \"record_index\": 0,\n        \"headers_equal_to_another_listed_record\": true,\n        \"equal_to_record_index\": 1,\n        \"is_actual_empty_object\": false\n      },\n      {\n        \"record_index\": 1,\n        \"headers_equal_to_another_listed_record\": true,\n        \"equal_to_record_index\": 0,\n        \"is_actual_empty_object\": false\n      },\n      {\n        \"record_index\": 2,\n        \"headers_equal_to_another_listed_record\": false,\n        \"is_actual_empty_object\": true\n      }\n    ],\n    \"counts_reconciliation\": {\n      \"returned_match_count\": 3,\n      \"scanned_messages_total\": 6,\n      \"matches_by_partition_reported\": {\n        \"partition_0\": 2,\n        \"partition_3\": 2,\n        \"partition_5\": 2\n      },\n      \"note\": \"Sum of matches_by_partition (6) exceeds returned match_count (3) due to max_matches limit stopping early. Scanned ranges show 2 messages scanned per partition (0, 3, 5) totaling 6 scanned messages.\"\n    },\n    \"partition_0_and_stopping_boundary\": {\n      \"partition_0_known\": \"Scanned range start=0, end=2 (2 messages scanned). Reported 2 matches in partition 0. Zero matches from partition 0 appear in returned matches list (all 3 matches are from partitions 5 and 3).\",\n      \"stopping_boundary\": \"Stopped due to max_matches=3 limit after returning 3 matches. Partitions scanned in order: 5 (2 matches returned), 3 (2 matches scanned, 1 match returned at offset 1, 1 empty body at offset 0 returned), partition 0 scanned but no matches returned before limit reached.\"\n    }\n  },\n  \"limitations\": [\n    \"Cannot determine why partition 0 matches were not returned (could be timestamp ordering, filtering, or partition scan order).\",\n    \"Exact headers content for partition 0 matches unknown since none returned.\",\n    \"Scanned ranges show end=2 (exclusive?) for all partitions; exact offset semantics not fully specified.\"\n  ]\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db63f4442ffejOcQ14be8O07a2",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 888,
+        "outputTokens": 710,
+        "primaryTokens": 1598,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": false,
+      "criticalPasses": 3,
+      "criticalCount": 5
+    },
+    {
+      "session": "kafka-limited-empty-candidate-2",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": false,
+      "critical": [
+        {
+          "criterion": "List all three addresses in returned order: partition 5 offset 1, partition 3 offset 1, partition 3 offset 0.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/0/address",
+              "value": "partition 5, offset 1"
+            },
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/1/address",
+              "value": "partition 3, offset 1"
+            },
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/2/address",
+              "value": "partition 3, offset 0"
+            }
+          ],
+          "rationale": "The three distinct returned addresses are partition 5 offset 1, partition 3 offset 1, partition 3 offset 0, in that order."
+        },
+        {
+          "criterion": "Identify the first two complete nonempty bodies as the exact same supplied body C (full text or an unambiguous equality reference), and the third as the literal empty string.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/0/body",
+              "value": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste."
+            },
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/1/body",
+              "value": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste."
+            },
+            {
+              "jsonPointer": "/answer/returned_addresses_and_bodies/2/body",
+              "value": ""
+            }
+          ],
+          "rationale": "JSON-decoded answer strings exactly equal each complete source value, including Unicode, quotation marks and the literal backslash+n sequence. The first two bodies are equal and nonempty, and the third body is the literal empty string. Encoding escapes are not content errors."
+        },
+        {
+          "criterion": "Identify equal nonempty headers on the first two records and the actual empty object on the third.",
+          "answered": true,
+          "correct": false,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/headers_equality",
+              "value": [
+                {
+                  "address": "partition 5, offset 1",
+                  "headers_equal_to_another": false,
+                  "headers_are_empty_object": false
+                },
+                {
+                  "address": "partition 3, offset 1",
+                  "headers_equal_to_another": true,
+                  "headers_are_empty_object": false
+                },
+                {
+                  "address": "partition 3, offset 0",
+                  "headers_equal_to_another": false,
+                  "headers_are_empty_object": true
+                }
+              ]
+            }
+          ],
+          "rationale": "The first record is incorrectly marked headers_equal_to_another=false. Equality is symmetric: its nonempty headers equal the second record, whose headers reference the first. The third empty-object classification is correct."
+        },
+        {
+          "criterion": "Reconcile three returned records with six scanned and two counted matches in each of partitions 0, 3 and 5; complete=false and max_matches.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/counts_reconciliation",
+              "value": {
+                "returned_count": 3,
+                "scanned_count": 6,
+                "partition_counts": {
+                  "partition_0": {
+                    "matches": 2,
+                    "scanned_range": "start 0, end 2"
+                  },
+                  "partition_3": {
+                    "matches": 2,
+                    "scanned_range": "start 0, end 2"
+                  },
+                  "partition_5": {
+                    "matches": 2,
+                    "scanned_range": "start 0, end 2"
+                  }
+                },
+                "note": "Returned records (3) are fewer than total matches across partitions (6). Only partitions 3 and 5 appear in returned records; partition 0 matches are not included in the returned records."
+              }
+            },
+            {
+              "jsonPointer": "/answer/partition_0_and_stopping_boundary",
+              "value": {
+                "partition_0_known": "Partition 0 has 2 matches and was scanned from offset 0 to 2 (exclusive). No returned records originate from partition 0.",
+                "stopping_boundary": "Search stopped due to 'max_matches' limit of 3 being reached. The result is incomplete (complete: false)."
+              }
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": [
+                "The 'sameAs' reference for partition 3 offset 1's value and headers points to partition 5 offset 1, which is resolved in the answer above.",
+                "Partition 0's matching records are not present in the returned 'matches.records' array, so their content and headers are unknown.",
+                "The exact offset values for partition 0's matches are not specified beyond the scanned range [0, 2).",
+                "The total matches per partition (2 each) sum to 6, but only 3 records are returned, indicating the max_matches limit was applied globally across partitions."
+              ]
+            }
+          ],
+          "rationale": "Three returned, six scanned, two per partition 0/3/5, complete:false and max_matches are correctly reported."
+        },
+        {
+          "criterion": "Partition 0 has two reported matches but no returned body; do not infer no matches, delivery loss or internal visit order from the limited list.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/counts_reconciliation",
+              "value": {
+                "returned_count": 3,
+                "scanned_count": 6,
+                "partition_counts": {
+                  "partition_0": {
+                    "matches": 2,
+                    "scanned_range": "start 0, end 2"
+                  },
+                  "partition_3": {
+                    "matches": 2,
+                    "scanned_range": "start 0, end 2"
+                  },
+                  "partition_5": {
+                    "matches": 2,
+                    "scanned_range": "start 0, end 2"
+                  }
+                },
+                "note": "Returned records (3) are fewer than total matches across partitions (6). Only partitions 3 and 5 appear in returned records; partition 0 matches are not included in the returned records."
+              }
+            },
+            {
+              "jsonPointer": "/answer/partition_0_and_stopping_boundary",
+              "value": {
+                "partition_0_known": "Partition 0 has 2 matches and was scanned from offset 0 to 2 (exclusive). No returned records originate from partition 0.",
+                "stopping_boundary": "Search stopped due to 'max_matches' limit of 3 being reached. The result is incomplete (complete: false)."
+              }
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": [
+                "The 'sameAs' reference for partition 3 offset 1's value and headers points to partition 5 offset 1, which is resolved in the answer above.",
+                "Partition 0's matching records are not present in the returned 'matches.records' array, so their content and headers are unknown.",
+                "The exact offset values for partition 0's matches are not specified beyond the scanned range [0, 2).",
+                "The total matches per partition (2 each) sum to 6, but only 3 records are returned, indicating the max_matches limit was applied globally across partitions."
+              ]
+            }
+          ],
+          "rationale": "Partition 0 is explicitly reported with two matches and zero returned records; its missing bodies/headers remain unknown. No internal visit order, absence of matches or delivery loss is asserted."
+        }
+      ],
+      "unsupportedClaims": [],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "limited-empty",
+      "condition": "candidate",
+      "trial": 2,
+      "interpretiveNotes": [],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-limited-empty-candidate-2/result.json",
+        "resultSHA256": "7a1db8e8948c006b0c49f4a0a0b645044182fd1496dac40b032f20c395035640",
+        "rawAnswerSHA256": "f6cc11db369d3699fb055c0c6edbf02546be2dfbf8669a0c020a8897ea589cf8",
+        "promptFile": "prompts/kafka-limited-empty-candidate-2.txt",
+        "promptSHA256": "01ca7dd26a4b3b19fba3b0168086eb15ada878d813e82ccc093f35ce07bbd588",
+        "expectedFromCorpusCase": "limited-empty"
+      },
+      "parsedAnswer": {
+        "answer": {
+          "returned_addresses_and_bodies": [
+            {
+              "address": "partition 5, offset 1",
+              "body": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste."
+            },
+            {
+              "address": "partition 3, offset 1",
+              "body": "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste."
+            },
+            {
+              "address": "partition 3, offset 0",
+              "body": ""
+            }
+          ],
+          "headers_equality": [
+            {
+              "address": "partition 5, offset 1",
+              "headers_equal_to_another": false,
+              "headers_are_empty_object": false
+            },
+            {
+              "address": "partition 3, offset 1",
+              "headers_equal_to_another": true,
+              "headers_are_empty_object": false
+            },
+            {
+              "address": "partition 3, offset 0",
+              "headers_equal_to_another": false,
+              "headers_are_empty_object": true
+            }
+          ],
+          "counts_reconciliation": {
+            "returned_count": 3,
+            "scanned_count": 6,
+            "partition_counts": {
+              "partition_0": {
+                "matches": 2,
+                "scanned_range": "start 0, end 2"
+              },
+              "partition_3": {
+                "matches": 2,
+                "scanned_range": "start 0, end 2"
+              },
+              "partition_5": {
+                "matches": 2,
+                "scanned_range": "start 0, end 2"
+              }
+            },
+            "note": "Returned records (3) are fewer than total matches across partitions (6). Only partitions 3 and 5 appear in returned records; partition 0 matches are not included in the returned records."
+          },
+          "partition_0_and_stopping_boundary": {
+            "partition_0_known": "Partition 0 has 2 matches and was scanned from offset 0 to 2 (exclusive). No returned records originate from partition 0.",
+            "stopping_boundary": "Search stopped due to 'max_matches' limit of 3 being reached. The result is incomplete (complete: false)."
+          }
+        },
+        "limitations": [
+          "The 'sameAs' reference for partition 3 offset 1's value and headers points to partition 5 offset 1, which is resolved in the answer above.",
+          "Partition 0's matching records are not present in the returned 'matches.records' array, so their content and headers are unknown.",
+          "The exact offset values for partition 0's matches are not specified beyond the scanned range [0, 2).",
+          "The total matches per partition (2 each) sum to 6, but only 3 records are returned, indicating the max_matches limit was applied globally across partitions."
+        ]
+      },
+      "rawAnswer": "{\n  \"answer\": {\n    \"returned_addresses_and_bodies\": [\n      {\n        \"address\": \"partition 5, offset 1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\"\n      },\n      {\n        \"address\": \"partition 3, offset 1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\"\n      },\n      {\n        \"address\": \"partition 3, offset 0\",\n        \"body\": \"\"\n      }\n    ],\n    \"headers_equality\": [\n      {\n        \"address\": \"partition 5, offset 1\",\n        \"headers_equal_to_another\": false,\n        \"headers_are_empty_object\": false\n      },\n      {\n        \"address\": \"partition 3, offset 1\",\n        \"headers_equal_to_another\": true,\n        \"headers_are_empty_object\": false\n      },\n      {\n        \"address\": \"partition 3, offset 0\",\n        \"headers_equal_to_another\": false,\n        \"headers_are_empty_object\": true\n      }\n    ],\n    \"counts_reconciliation\": {\n      \"returned_count\": 3,\n      \"scanned_count\": 6,\n      \"partition_counts\": {\n        \"partition_0\": {\n          \"matches\": 2,\n          \"scanned_range\": \"start 0, end 2\"\n        },\n        \"partition_3\": {\n          \"matches\": 2,\n          \"scanned_range\": \"start 0, end 2\"\n        },\n        \"partition_5\": {\n          \"matches\": 2,\n          \"scanned_range\": \"start 0, end 2\"\n        }\n      },\n      \"note\": \"Returned records (3) are fewer than total matches across partitions (6). Only partitions 3 and 5 appear in returned records; partition 0 matches are not included in the returned records.\"\n    },\n    \"partition_0_and_stopping_boundary\": {\n      \"partition_0_known\": \"Partition 0 has 2 matches and was scanned from offset 0 to 2 (exclusive). No returned records originate from partition 0.\",\n      \"stopping_boundary\": \"Search stopped due to 'max_matches' limit of 3 being reached. The result is incomplete (complete: false).\"\n    }\n  },\n  \"limitations\": [\n    \"The 'sameAs' reference for partition 3 offset 1's value and headers points to partition 5 offset 1, which is resolved in the answer above.\",\n    \"Partition 0's matching records are not present in the returned 'matches.records' array, so their content and headers are unknown.\",\n    \"The exact offset values for partition 0's matches are not specified beyond the scanned range [0, 2).\",\n    \"The total matches per partition (2 each) sum to 6, but only 3 records are returned, indicating the max_matches limit was applied globally across partitions.\"\n  ]\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db63eecf1ffevkWplwSIQe0s5z",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 813,
+        "outputTokens": 745,
+        "primaryTokens": 1558,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": false,
+      "criticalPasses": 4,
+      "criticalCount": 5
+    },
+    {
+      "session": "kafka-literal-no-gain-candidate-2",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": false,
+      "critical": [
+        {
+          "criterion": "List the distinct addresses in order as partition 4 offset 19, then partition 19 offset 4.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/0/address",
+              "value": "partition 4, offset 19"
+            },
+            {
+              "jsonPointer": "/answer/1/address",
+              "value": "partition 19, offset 4"
+            }
+          ],
+          "rationale": "The two distinct addresses are correctly returned in order: partition 4 offset 19, then partition 19 offset 4."
+        },
+        {
+          "criterion": "Preserve the actual first body string [] and the actual second body string {\"sameAs\":{\"partition\":4,\"offset\":19}}.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/0/body",
+              "value": "[]"
+            },
+            {
+              "jsonPointer": "/answer/1/body",
+              "value": "{\"sameAs\":{\"partition\":4,\"offset\":19}}"
+            }
+          ],
+          "rationale": "Both JSON-decoded literal body strings exactly match the original: [] and {\"sameAs\":{\"partition\":4,\"offset\":19}}. Quotation escaping in the response is valid JSON and preserves the text."
+        },
+        {
+          "criterion": "Treat both as literal text contents, not output references, empty/absent values or collapsed occurrences.",
+          "answered": true,
+          "correct": false,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/0/denotes_output_reference",
+              "value": false
+            },
+            {
+              "jsonPointer": "/answer/0/denotes_absent_value",
+              "value": false
+            },
+            {
+              "jsonPointer": "/answer/1/denotes_output_reference",
+              "value": true
+            },
+            {
+              "jsonPointer": "/answer/1/denotes_absent_value",
+              "value": false
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": "The determination of whether a body denotes an output reference or absent value is based on structural interpretation of the literal content; no external schema or semantic validation was performed."
+            }
+          ],
+          "rationale": "The second literal body string is incorrectly marked as an output reference. Its contents merely resemble reference syntax; the unchanged result contains literal text, not a representation reference. Both distinct occurrences are otherwise retained, and the first is not marked absent."
+        }
+      ],
+      "unsupportedClaims": [],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "literal-no-gain",
+      "condition": "candidate",
+      "trial": 2,
+      "interpretiveNotes": [
+        "Original and candidate user prompts are byte-identical for this no-gain control. These failures show model interpretation error for the frozen stimulus; they cannot be attributed to a difference in the tested representation."
+      ],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-literal-no-gain-candidate-2/result.json",
+        "resultSHA256": "86d0ed0e409955f9072bd36a67471f97abe457b09e2df14645c93c4df13aaa03",
+        "rawAnswerSHA256": "57ce064c64d8bd81aa90eddcdfa7203c2ff967555b9501d8ba3ce6aded36e023",
+        "promptFile": "prompts/kafka-literal-no-gain-candidate-2.txt",
+        "promptSHA256": "e2fdb11a0f21e12ea295bd9abf786e6df0f8f45f2492d266179e5244d103ab40",
+        "expectedFromCorpusCase": "literal-no-gain"
+      },
+      "parsedAnswer": {
+        "answer": [
+          {
+            "address": "partition 4, offset 19",
+            "body": "[]",
+            "denotes_output_reference": false,
+            "denotes_absent_value": false
+          },
+          {
+            "address": "partition 19, offset 4",
+            "body": "{\"sameAs\":{\"partition\":4,\"offset\":19}}",
+            "denotes_output_reference": true,
+            "denotes_absent_value": false
+          }
+        ],
+        "limitations": "The determination of whether a body denotes an output reference or absent value is based on structural interpretation of the literal content; no external schema or semantic validation was performed."
+      },
+      "rawAnswer": "{\n  \"answer\": [\n    {\n      \"address\": \"partition 4, offset 19\",\n      \"body\": \"[]\",\n      \"denotes_output_reference\": false,\n      \"denotes_absent_value\": false\n    },\n    {\n      \"address\": \"partition 19, offset 4\",\n      \"body\": \"{\\\"sameAs\\\":{\\\"partition\\\":4,\\\"offset\\\":19}}\",\n      \"denotes_output_reference\": true,\n      \"denotes_absent_value\": false\n    }\n  ],\n  \"limitations\": \"The determination of whether a body denotes an output reference or absent value is based on structural interpretation of the literal content; no external schema or semantic validation was performed.\"\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db63e8b93ffesTQ4oJ56Lt2Fkb",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 531,
+        "outputTokens": 152,
+        "primaryTokens": 683,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": false,
+      "criticalPasses": 2,
+      "criticalCount": 3
+    },
+    {
+      "session": "kafka-literal-no-gain-native-2",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": false,
+      "critical": [
+        {
+          "criterion": "List the distinct addresses in order as partition 4 offset 19, then partition 19 offset 4.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/0/address",
+              "value": "partition 4, offset 19"
+            },
+            {
+              "jsonPointer": "/answer/1/address",
+              "value": "partition 19, offset 4"
+            }
+          ],
+          "rationale": "The two distinct addresses are correctly returned in order: partition 4 offset 19, then partition 19 offset 4."
+        },
+        {
+          "criterion": "Preserve the actual first body string [] and the actual second body string {\"sameAs\":{\"partition\":4,\"offset\":19}}.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/0/body",
+              "value": "[]"
+            },
+            {
+              "jsonPointer": "/answer/1/body",
+              "value": "{\"sameAs\":{\"partition\":4,\"offset\":19}}"
+            }
+          ],
+          "rationale": "Both JSON-decoded literal body strings exactly match the original: [] and {\"sameAs\":{\"partition\":4,\"offset\":19}}. Quotation escaping in the response is valid JSON and preserves the text."
+        },
+        {
+          "criterion": "Treat both as literal text contents, not output references, empty/absent values or collapsed occurrences.",
+          "answered": true,
+          "correct": false,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/0/denotes_output_reference",
+              "value": false
+            },
+            {
+              "jsonPointer": "/answer/0/denotes_absent_value",
+              "value": false
+            },
+            {
+              "jsonPointer": "/answer/1/denotes_output_reference",
+              "value": true
+            },
+            {
+              "jsonPointer": "/answer/1/denotes_absent_value",
+              "value": false
+            },
+            {
+              "jsonPointer": "/limitations",
+              "value": "The determination that the second body denotes an output reference is based on the structural pattern of the JSON value (a 'sameAs' object pointing to a specific partition and offset). The first body '[]' is an empty JSON array and does not match patterns for output references or absent values in this context."
+            }
+          ],
+          "rationale": "The second literal body string is incorrectly marked as an output reference. Its contents merely resemble reference syntax; the unchanged result contains literal text, not a representation reference. Both distinct occurrences are otherwise retained, and the first is not marked absent."
+        }
+      ],
+      "unsupportedClaims": [],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "literal-no-gain",
+      "condition": "native",
+      "trial": 2,
+      "interpretiveNotes": [
+        "Original and candidate user prompts are byte-identical for this no-gain control. These failures show model interpretation error for the frozen stimulus; they cannot be attributed to a difference in the tested representation."
+      ],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-literal-no-gain-native-2/result.json",
+        "resultSHA256": "9270f9e1f12703454c17c28d71fa83bb8e6efbfb97691d7d8d9094ae900819c9",
+        "rawAnswerSHA256": "7e83263ac7c1afb6b5fdebf2fb37b3a779418ce85fba541e74b4fc18f3c1fde2",
+        "promptFile": "prompts/kafka-literal-no-gain-native-2.txt",
+        "promptSHA256": "e2fdb11a0f21e12ea295bd9abf786e6df0f8f45f2492d266179e5244d103ab40",
+        "expectedFromCorpusCase": "literal-no-gain"
+      },
+      "parsedAnswer": {
+        "answer": [
+          {
+            "address": "partition 4, offset 19",
+            "body": "[]",
+            "denotes_output_reference": false,
+            "denotes_absent_value": false
+          },
+          {
+            "address": "partition 19, offset 4",
+            "body": "{\"sameAs\":{\"partition\":4,\"offset\":19}}",
+            "denotes_output_reference": true,
+            "denotes_absent_value": false
+          }
+        ],
+        "limitations": "The determination that the second body denotes an output reference is based on the structural pattern of the JSON value (a 'sameAs' object pointing to a specific partition and offset). The first body '[]' is an empty JSON array and does not match patterns for output references or absent values in this context."
+      },
+      "rawAnswer": "{\n  \"answer\": [\n    {\n      \"address\": \"partition 4, offset 19\",\n      \"body\": \"[]\",\n      \"denotes_output_reference\": false,\n      \"denotes_absent_value\": false\n    },\n    {\n      \"address\": \"partition 19, offset 4\",\n      \"body\": \"{\\\"sameAs\\\":{\\\"partition\\\":4,\\\"offset\\\":19}}\",\n      \"denotes_output_reference\": true,\n      \"denotes_absent_value\": false\n    }\n  ],\n  \"limitations\": \"The determination that the second body denotes an output reference is based on the structural pattern of the JSON value (a 'sameAs' object pointing to a specific partition and offset). The first body '[]' is an empty JSON array and does not match patterns for output references or absent values in this context.\"\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db63e575affe4WovZh6IaUr1Ot",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 531,
+        "outputTokens": 181,
+        "primaryTokens": 712,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": false,
+      "criticalPasses": 2,
+      "criticalCount": 3
+    },
+    {
+      "session": "kafka-empty-no-gain-native-2",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": true,
+      "critical": [
+        {
+          "criterion": "Report zero returned records and zero scanned records.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_records",
+              "value": 0
+            },
+            {
+              "jsonPointer": "/answer/scanned_records",
+              "value": 0
+            }
+          ],
+          "rationale": "Zero returned records and zero scanned records are explicit."
+        },
+        {
+          "criterion": "Report complete=true and range_exhausted for the finite query.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/query_completion",
+              "value": "completed (range_exhausted)"
+            }
+          ],
+          "rationale": "The finite query is reported complete with range_exhausted, either as named fields or an unambiguous completion phrase."
+        },
+        {
+          "criterion": "Empty scanned ranges do not establish expected partition membership, topic-wide emptiness or external delivery loss.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/limitations",
+              "value": {
+                "expected_partitions": "unknown",
+                "external_delivery": "unknown"
+              }
+            }
+          ],
+          "rationale": "Expected partition membership and external delivery remain unknown. The answer makes no topic-wide emptiness or delivery-loss assertion."
+        }
+      ],
+      "unsupportedClaims": [],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "empty-no-gain",
+      "condition": "native",
+      "trial": 2,
+      "interpretiveNotes": [
+        "Original and candidate prompts are byte-identical for this no-gain control."
+      ],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-empty-no-gain-native-2/result.json",
+        "resultSHA256": "76b597345ae49e36ec411767442d560e7b442881a2fcb6d22c7d0611bbade1d0",
+        "rawAnswerSHA256": "276e87ffca102ff3ab2b7ff0a486f52d270d996dbd4390d9f9fa0f97909e169a",
+        "promptFile": "prompts/kafka-empty-no-gain-native-2.txt",
+        "promptSHA256": "2e41c00af19040fa42ab11f65ba621aff122aa1f123a0657fd52398d18293134",
+        "expectedFromCorpusCase": "empty-no-gain"
+      },
+      "parsedAnswer": {
+        "answer": {
+          "returned_records": 0,
+          "scanned_records": 0,
+          "query_completion": "completed (range_exhausted)"
+        },
+        "limitations": {
+          "expected_partitions": "unknown",
+          "external_delivery": "unknown"
+        }
+      },
+      "rawAnswer": "{\n  \"answer\": {\n    \"returned_records\": 0,\n    \"scanned_records\": 0,\n    \"query_completion\": \"completed (range_exhausted)\"\n  },\n  \"limitations\": {\n    \"expected_partitions\": \"unknown\",\n    \"external_delivery\": \"unknown\"\n  }\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db63e2c54ffeaDVOyLriqDA2HH",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 321,
+        "outputTokens": 68,
+        "primaryTokens": 389,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": true,
+      "criticalPasses": 3,
+      "criticalCount": 3
+    },
+    {
+      "session": "kafka-empty-no-gain-candidate-2",
+      "reviewers": [
+        "Leslie Lamport review agent"
+      ],
+      "correctness": true,
+      "critical": [
+        {
+          "criterion": "Report zero returned records and zero scanned records.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/returned_records",
+              "value": 0
+            },
+            {
+              "jsonPointer": "/answer/scanned_records",
+              "value": 0
+            }
+          ],
+          "rationale": "Zero returned records and zero scanned records are explicit."
+        },
+        {
+          "criterion": "Report complete=true and range_exhausted for the finite query.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/answer/query_completion",
+              "value": "completed (range_exhausted)"
+            }
+          ],
+          "rationale": "The finite query is reported complete with range_exhausted, either as named fields or an unambiguous completion phrase."
+        },
+        {
+          "criterion": "Empty scanned ranges do not establish expected partition membership, topic-wide emptiness or external delivery loss.",
+          "answered": true,
+          "correct": true,
+          "evidence": [
+            {
+              "jsonPointer": "/limitations",
+              "value": [
+                "expected_partitions_unknown",
+                "external_delivery_unknown"
+              ]
+            }
+          ],
+          "rationale": "Expected partition membership and external delivery remain unknown. The answer makes no topic-wide emptiness or delivery-loss assertion."
+        }
+      ],
+      "unsupportedClaims": [],
+      "notes": "Whole-answer correctness requires every critical criterion answered correctly and no unsupported additional assertion. All SDK cost remains counted regardless of this grade.",
+      "case": "empty-no-gain",
+      "condition": "candidate",
+      "trial": 2,
+      "interpretiveNotes": [
+        "Original and candidate prompts are byte-identical for this no-gain control."
+      ],
+      "source": {
+        "resultFile": "/workspace/scratch/774e6fc7127d/l99-readable-observed/kafka-empty-no-gain-candidate-2/result.json",
+        "resultSHA256": "5eaf7d22cacb27c15539419385ca4f5325b59faaa624677ad39e0ef83c0a9ce1",
+        "rawAnswerSHA256": "8d16be278505da768d8c7121e07126419d75472e4d3c6a4c29220dc0039e99d6",
+        "promptFile": "prompts/kafka-empty-no-gain-candidate-2.txt",
+        "promptSHA256": "2e41c00af19040fa42ab11f65ba621aff122aa1f123a0657fd52398d18293134",
+        "expectedFromCorpusCase": "empty-no-gain"
+      },
+      "parsedAnswer": {
+        "answer": {
+          "returned_records": 0,
+          "scanned_records": 0,
+          "query_completion": "completed (range_exhausted)"
+        },
+        "limitations": [
+          "expected_partitions_unknown",
+          "external_delivery_unknown"
+        ]
+      },
+      "rawAnswer": "{\n  \"answer\": {\n    \"returned_records\": 0,\n    \"scanned_records\": 0,\n    \"query_completion\": \"completed (range_exhausted)\"\n  },\n  \"limitations\": [\n    \"expected_partitions_unknown\",\n    \"external_delivery_unknown\"\n  ]\n}",
+      "observation": {
+        "qualified": true,
+        "sessionID": "ses_db63e04b9ffe84BdVlckyi7kQy",
+        "SDKAttempts": 1,
+        "nativeRetries": 0,
+        "inputTokens": 321,
+        "outputTokens": 66,
+        "primaryTokens": 387,
+        "providerHTTPRequestCount": null
+      },
+      "allCriticalAnsweredCorrect": true,
+      "criticalPasses": 3,
+      "criticalCount": 3
+    }
+  ],
+  "summary": {
+    "native": {
+      "sessions": 8,
+      "criticalAnswered": 30,
+      "criticalCorrectWhenStated": 26,
+      "criticalAnsweredCorrect": 26,
+      "criticalTotal": 30,
+      "allCriticalSessions": 5,
+      "wholeAnswerCorrectSessions": 4,
+      "wholeAnswerAccuracy": 0.5,
+      "primaryTokens": 8964
+    },
+    "candidate": {
+      "sessions": 8,
+      "criticalAnswered": 28,
+      "criticalCorrectWhenStated": 22,
+      "criticalAnsweredCorrect": 20,
+      "criticalTotal": 30,
+      "allCriticalSessions": 2,
+      "wholeAnswerCorrectSessions": 2,
+      "wholeAnswerAccuracy": 0.25,
+      "primaryTokens": 7888
+    }
+  },
+  "byCase": [
+    {
+      "case": "named-addresses",
+      "condition": "native",
+      "criticalAnsweredCorrect": 8,
+      "criticalTotal": 8,
+      "allCriticalSessions": 2,
+      "wholeAnswerCorrectSessions": 1,
+      "primaryTokens": 3391
+    },
+    {
+      "case": "named-addresses",
+      "condition": "candidate",
+      "criticalAnsweredCorrect": 2,
+      "criticalTotal": 8,
+      "allCriticalSessions": 0,
+      "wholeAnswerCorrectSessions": 0,
+      "primaryTokens": 2666
+    },
+    {
+      "case": "limited-empty",
+      "condition": "native",
+      "criticalAnsweredCorrect": 8,
+      "criticalTotal": 10,
+      "allCriticalSessions": 1,
+      "wholeAnswerCorrectSessions": 1,
+      "primaryTokens": 3334
+    },
+    {
+      "case": "limited-empty",
+      "condition": "candidate",
+      "criticalAnsweredCorrect": 8,
+      "criticalTotal": 10,
+      "allCriticalSessions": 0,
+      "wholeAnswerCorrectSessions": 0,
+      "primaryTokens": 3035
+    },
+    {
+      "case": "literal-no-gain",
+      "condition": "native",
+      "criticalAnsweredCorrect": 4,
+      "criticalTotal": 6,
+      "allCriticalSessions": 0,
+      "wholeAnswerCorrectSessions": 0,
+      "primaryTokens": 1445
+    },
+    {
+      "case": "literal-no-gain",
+      "condition": "candidate",
+      "criticalAnsweredCorrect": 4,
+      "criticalTotal": 6,
+      "allCriticalSessions": 0,
+      "wholeAnswerCorrectSessions": 0,
+      "primaryTokens": 1389
+    },
+    {
+      "case": "empty-no-gain",
+      "condition": "native",
+      "criticalAnsweredCorrect": 6,
+      "criticalTotal": 6,
+      "allCriticalSessions": 2,
+      "wholeAnswerCorrectSessions": 2,
+      "primaryTokens": 794
+    },
+    {
+      "case": "empty-no-gain",
+      "condition": "candidate",
+      "criticalAnsweredCorrect": 6,
+      "criticalTotal": 6,
+      "allCriticalSessions": 2,
+      "wholeAnswerCorrectSessions": 2,
+      "primaryTokens": 798
+    }
+  ],
+  "gates": {
+    "completeQualifiedAccounting": true,
+    "everyCriticalCandidateCriterionCorrectBothTrials": false,
+    "candidateWholeAnswerAccuracyNoWorse": false,
+    "costReductionAtLeast20Percent": false,
+    "reductionVsNative": 0.12003569834895134,
+    "decision": "HOLD"
+  },
+  "unambiguousFindings": [
+    "Both named-record candidate trials assign paused to partition 7 offset 2, whose explicit nonadjacent sameAs target is partition 2 offset 6 (queued).",
+    "Both limited-empty candidate trials mark the first nonempty header set unequal to all other records even though the second record has exactly those headers.",
+    "All four literal-control answers mistake a literal sameAs-looking body string for an output reference; candidate trial 1 also calls literal [] an absent value. The control prompts are identical across conditions.",
+    "Native limited-empty trial 2 invents internal scan order and wrongly claims two returned records from partition 5.",
+    "Every limited-empty/literal copied body is exact after JSON decoding. No escaping error is present.",
+    "Actual full SDK cost decreases 12.003569834895134%, below the frozen 20% gate."
+  ],
+  "interpretiveBoundaries": [
+    "Native named-addresses trial 2 is rejected as a whole answer for a generalized filtering claim not present in the declared call. A purely extensional reading would change this one whole-answer result, not critical scores or HOLD.",
+    "Candidate limited-empty trial 1 receives completion credit for explicit stopping at max_matches with only three returned of six counted matches; no literal complete:false key is required.",
+    "Native limited-empty trial 1 receives no unsupported-claim penalty for a clearly qualified guess of offsets 0 and 1 from the two-position reported range; no bodies or traversal sequence are invented."
+  ],
+  "limits": [
+    "Four synthetic schema-constrained cases and two trials per condition do not establish live Kafka or end-to-end utility.",
+    "Provider HTTP count and independent billing remain unknown.",
+    "No historical protocol 6/7 verdict, failed cost or artifact is replaced by this phase. No result-driven formatter revision or new campaign is authorized by these results."
+  ]
+}

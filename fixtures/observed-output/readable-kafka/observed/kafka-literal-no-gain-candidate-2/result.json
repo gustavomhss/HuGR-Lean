@@ -1,0 +1,80 @@
+{
+  "id": "kafka-literal-no-gain-candidate-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 683
+  },
+  "startedAt": "2026-12-06T05:09:03.386Z",
+  "sessionID": "ses_db63e8b93ffesTQ4oJ56Lt2Fkb",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "2a5c145b807a2d7f170f71f5ddf661b8",
+      "spanId": "6737fea1eebf6480",
+      "parentSpanId": "4df5139b80503c0f",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796533751-w5Nqe5YkL1Hzr0Yq4jmL",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": [\n    {\n      \"address\": \"partition 4, offset 19\",\n      \"body\": \"[]\",\n      \"denotes_output_reference\": false,\n      \"denotes_absent_value\": false\n    },\n    {\n      \"address\": \"partition 19, offset 4\",\n      \"body\": \"{\\\"sameAs\\\":{\\\"partition\\\":4,\\\"offset\\\":19}}\",\n      \"denotes_output_reference\": true,\n      \"denotes_absent_value\": false\n    }\n  ],\n  \"limitations\": \"The determination of whether a body denotes an output reference or absent value is based on structural interpretation of the literal content; no external schema or semantic validation was performed.\"\n}",
+      "usage": {
+        "primaryTokens": 683,
+        "inputTokens": 531,
+        "outputTokens": 152,
+        "reported": {
+          "ai.usage.inputTokens": 531,
+          "ai.usage.inputTokenDetails.noCacheTokens": 531,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 152,
+          "ai.usage.outputTokenDetails.textTokens": 152,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 683,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 531,
+          "gen_ai.usage.output_tokens": 152
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 531,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 152,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 683,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "2a5c145b807a2d7f170f71f5ddf661b8",
+      "spanId": "6737fea1eebf6480",
+      "messageID": "msg_249c17b7b001shs46Q0E4EMYRv",
+      "startPartID": "prt_249c191a9001Lpol2A8cdsFxJc",
+      "finishPartID": "prt_249c19e8d001E34pZaS7lR7yc1"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": [\n    {\n      \"address\": \"partition 4, offset 19\",\n      \"body\": \"[]\",\n      \"denotes_output_reference\": false,\n      \"denotes_absent_value\": false\n    },\n    {\n      \"address\": \"partition 19, offset 4\",\n      \"body\": \"{\\\"sameAs\\\":{\\\"partition\\\":4,\\\"offset\\\":19}}\",\n      \"denotes_output_reference\": true,\n      \"denotes_absent_value\": false\n    }\n  ],\n  \"limitations\": \"The determination of whether a body denotes an output reference or absent value is based on structural interpretation of the literal content; no external schema or semantic validation was performed.\"\n}",
+  "elapsedMilliseconds": 13168.252816000022
+}

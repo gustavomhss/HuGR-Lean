@@ -209,7 +209,47 @@ jobs:
               for item in kept:
                   raw = evidence.extractfile('ci-evidence/' + item['file']).read()
                   assert len(raw) == item['bytes'] and digest(raw) == item['sha256']
-          print('Protocol 8: 140 frozen files and 881 original CI evidence files verified; 629 explicit operational exclusions.')
+          observed = root / 'observed'
+          captured = observed / 'observation-evidence.tar.gz'
+          captured_sha = 'dbf9ad42c55c296d95a11b60516246be2f94812566f681030e3b2e3c2ac5e646'
+          assert digest(captured.read_bytes()) == captured_sha
+          assert (observed / 'archive.sha256').read_text() == captured_sha + '  observation-evidence.tar.gz\n'
+          index_raw = (observed / 'inventory.json').read_bytes()
+          assert digest(index_raw) == '9982b5af3b7e0b2fd0a7a6835a3127e9f4ced0310922db8dee1474b3fe9b57f1'
+          index = json.loads(index_raw)
+          assert index['counts'] == {'originalFiles': 304, 'retainedOriginalFiles': 303, 'excludedOperationalFiles': 1, 'plannedResultRows': 16}
+          assert [item['path'] for item in index['files'] if not item['retained']] == ['observed/runtime/config/opencode/.gitignore']
+          with tarfile.open(captured, 'r:gz') as evidence:
+              kept = [item for item in index['files'] if item['retained']]
+              expected = {'observation-evidence/' + item['path'] for item in kept} | {'observation-evidence/inventory.json'}
+              members = evidence.getmembers()
+              assert len(members) == len(expected) and {member.name for member in members} == expected
+              assert all(member.isfile() for member in members)
+              assert evidence.extractfile('observation-evidence/inventory.json').read() == index_raw
+              for item in kept:
+                  raw = evidence.extractfile('observation-evidence/' + item['path']).read()
+                  assert len(raw) == item['bytes'] and digest(raw) == item['sha256']
+              for item in index['reviewCopies']:
+                  assert (observed / item['path']).read_bytes() == evidence.extractfile('observation-evidence/' + item['source']).read()
+          publication_raw = (observed / 'publication-index.json').read_bytes()
+          assert digest(publication_raw) == '84e3ccfa764dd01e5331bd211eb55ddaf11df8e0466ee001fd6639bbb4a77480'
+          publication = json.loads(publication_raw)
+          assert {p.relative_to(observed).as_posix() for p in observed.rglob('*') if p.is_file()} == {item['path'] for item in publication['files']} | {'publication-index.json'}
+          for item in publication['files']:
+              raw = (observed / item['path']).read_bytes()
+              assert len(raw) == item['bytes'] and digest(raw) == item['sha256']
+          review = root / 'review'
+          review_raw = (review / 'index.json').read_bytes()
+          assert digest(review_raw) == '64c05575bcdfcc2ceb41ea2d9b2534d02d4c7bfb131f605aa56a6473213274ba'
+          review_index = json.loads(review_raw)
+          assert {p.name for p in review.iterdir() if p.is_file()} == {item['file'] for item in review_index['files']} | {'index.json'}
+          for item in review_index['files']:
+              raw = (review / item['file']).read_bytes()
+              assert len(raw) == item['bytes'] and digest(raw) == item['sha256']
+          decision = json.loads((review / 'decision.json').read_bytes())
+          assert decision['decision'] == 'HOLD'
+          assert decision['gates'] == {'completeQualifiedAccounting': True, 'everyCandidateCriticalCriterionAnsweredCorrectlyByBothReviewers': False, 'candidateWholeAnswerAccuracyNoWorseForBothReviewers': False, 'fullCostReductionAtLeast20Percent': False}
+          print('Protocol 8: frozen inputs, raw engineering evidence and all 16 completed native observations retained with exact hashes; no provider calls.')
           PY_READABLE
           node --import tsx --input-type=module <<'NODE_READABLE'
           import assert from 'node:assert/strict';

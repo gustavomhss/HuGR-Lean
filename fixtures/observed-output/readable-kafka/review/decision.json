@@ -1,0 +1,96 @@
+{
+  "protocol": 8,
+  "decision": "HOLD",
+  "createdAtUTC": "2026-12-06T05:21:53.394304+00:00",
+  "method": "Derived after both independent artifacts were sealed. Raw report and grades are unchanged.",
+  "sourceManifestSHA256": "9081d7fdcbbd24576509cc0570c80bc4948bf971b968af2d08120a8389a0f646",
+  "sourceReportSHA256": "84b13bb8c346f749a6d1eede2c6da508044b43e2337c5179e908718b77fd25d3",
+  "sealedArtifacts": {
+    "house-grades.json": "fff9a51338e559f1fff650579d1a0ca4302b4a6cc96befa4a932b04cfb82aa67",
+    "lamport-grades.json": "696e86ac379d69aaabc5a66c3b8d538253f4e194dd50876501a2485b10e7d6a0",
+    "lamport-accounting.json": "7502e13958048f78566d8f866fed118869f665348ebcefa910370707a4ca75ec"
+  },
+  "reviewerSummaries": {
+    "House": {
+      "native": {
+        "answers": 8,
+        "criticalCriteria": 30,
+        "answered": 30,
+        "correctWhenStated": 26,
+        "answeredAndCorrect": 26,
+        "allCriticalAnswers": 5,
+        "wholeAnswerCorrect": 4
+      },
+      "candidate": {
+        "answers": 8,
+        "criticalCriteria": 30,
+        "answered": 27,
+        "correctWhenStated": 22,
+        "answeredAndCorrect": 19,
+        "allCriticalAnswers": 2,
+        "wholeAnswerCorrect": 2
+      }
+    },
+    "Lamport": {
+      "native": {
+        "answers": 8,
+        "criticalCriteria": 30,
+        "answered": 30,
+        "correctWhenStated": 26,
+        "answeredAndCorrect": 26,
+        "allCriticalAnswers": 5,
+        "wholeAnswerCorrect": 4
+      },
+      "candidate": {
+        "answers": 8,
+        "criticalCriteria": 30,
+        "answered": 28,
+        "correctWhenStated": 22,
+        "answeredAndCorrect": 20,
+        "allCriticalAnswers": 2,
+        "wholeAnswerCorrect": 2
+      }
+    }
+  },
+  "gates": {
+    "completeQualifiedAccounting": true,
+    "everyCandidateCriticalCriterionAnsweredCorrectlyByBothReviewers": false,
+    "candidateWholeAnswerAccuracyNoWorseForBothReviewers": false,
+    "fullCostReductionAtLeast20Percent": false
+  },
+  "cost": {
+    "nativeInputOutput": 8964,
+    "candidateInputOutput": 7888,
+    "allSessionsInputOutput": 16852,
+    "observedReduction": 0.12003569834895134,
+    "requiredReduction": 0.2,
+    "providerHTTPRequestCount": null
+  },
+  "criterionDisagreements": [
+    {
+      "session": "kafka-limited-empty-candidate-1",
+      "criterionIndex": 4,
+      "criterion": "Reconcile three returned records with six scanned and two counted matches in each of partitions 0, 3 and 5; complete=false and max_matches.",
+      "House": {
+        "answered": false,
+        "correct": true,
+        "rationale": "The answer gives all required counts and max_matches, but omits complete=false or an unambiguous statement that the result is incomplete. Accurate partial facts do not pass the conjunction."
+      },
+      "Lamport": {
+        "answered": true,
+        "correct": true,
+        "rationale": "Three returned, six scanned, two matches in each partition 0/3/5, and the max_matches(3) stopping boundary are explicit. The answer describes only three of the six counted matches as returned, which expresses the limited/incomplete result semantically even though the literal complete:false field is omitted."
+      },
+      "disposition": "Both original sealed judgments retained; no averaging, replacement or favorable-grader selection. Whole-answer and final HOLD unchanged."
+    }
+  ],
+  "interpretiveBoundary": {
+    "session": "kafka-named-addresses-native-2",
+    "issue": "Both sealed grades reject the additional event_id selection-policy statement as unsupported by the topic/direction-only call. Lamport also records an extensional reading of that sentence.",
+    "alternativeNativeWholeAnswerCorrect": 5,
+    "candidateWholeAnswerCorrectUnchanged": 2,
+    "effectOnDecision": "None; all candidate utility gates still fail."
+  },
+  "phase": "closed; draft for lead review; no additional campaign, merge or release",
+  "historical": "Protocols6/7 and W3/W2/competitive status preserved."
+}
