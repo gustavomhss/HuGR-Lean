@@ -39,8 +39,10 @@ The Markdown reports preserve the measurements and unsuccessful results of each
 round. Original frozen protocols and command-line spellings remain in the archive;
 current reproduction examples use the neutral `comparator` arm and
 `--comparator-blocker` option. New attempts must freeze their own source and
-protocol identity. None of this changes scores, acceptance requirements or K3's
-blocked state.
+protocol identity. The cleanup did not change scores, acceptance requirements or
+the then-blocked K3 state. The later user-approved
+[native-gate amendment](kubectl-pods-native-gate-2026-12-06.md) changes only the
+required comparison, with a separate audit of the immutable experiment.
 
 ## Public result sequence
 
@@ -60,6 +62,9 @@ blocked state.
   with a worse checkout mean; no completed external comparison.
 - [Latest native captures](kubectl-pods-mcp-results-2026-12-06.md): all twelve
   token checks passed; no new four-arm timed experiment or activation proof.
+- [Amended native gate](kubectl-pods-native-gate-2026-12-06.md): the previously
+  measured prototype meets the user-approved native comparison requirement;
+  no new model campaign and no activation acceptance.
 
 These populations are separate. Missing trials remain missing; historical
 failures are not regraded, discarded or pooled into a later favorable result.

@@ -103,35 +103,31 @@ jobs:
         run: |
           npm install --prefix "$TOKENIZER_DEPS" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
           node --import tsx scripts/kubectl-pods-benchmark.mjs "$PROOF_ROOT/captures" "$PROOF_ROOT/measurements" "$TOKENIZER_DEPS"
-      - name: Prepare four-arm K3 inputs without model or comparator calls
+      - name: Measure self-contained recovery through the standalone decoder
         run: |
-          for variant in pods-default pods-events pods-no-events; do
-            python3 scripts/kubectl-pods-k3-four-arm.py \
-              --captures "$PROOF_ROOT/captures" --views "$PROOF_ROOT/measurements" \
-              --tokenizer-deps "$TOKENIZER_DEPS" --candidate-sha "$CANDIDATE_SHA" \
-              --variant "$variant" --output "$PROOF_ROOT/four-arm-preparation/$variant"
-          done
+          node --import tsx scripts/kubectl-pods-recovery-benchmark.mjs \
+            "$PROOF_ROOT/measurements/metrics.json" "$PROOF_ROOT/recovery" "$TOKENIZER_DEPS"
           python3 - <<'PY'
           import json, os
           from pathlib import Path
-          root = Path(os.environ['PROOF_ROOT']) / 'four-arm-preparation'
-          for variant in ('pods-default', 'pods-events', 'pods-no-events'):
-              result = json.loads((root / variant / 'readiness.json').read_text())
-              assert result['schema'] == 'hugr-lean/kubectl-k3-four-arm-readiness/1'
-              assert result['K3'] == 'BLOCKED' and result['activationAllowed'] is False
-              assert result['planned'] == len(result['trials']) == 40 and result['attempted'] == 0
-              assert result['modelRequests'] == result['comparatorInvocations'] == 0
-              assert set(result['cases']) == {'billing', 'checkout'}
-              assert all(case['bindings']['comparator']['status'] == 'MISSING' for case in result['cases'].values())
+          result = json.loads((Path(os.environ['PROOF_ROOT']) / 'recovery' / 'metrics.json').read_text())
+          assert result['schema'] == 'hugr-lean/kubectl-self-contained-metrics/1'
+          assert result['candidateSha'] == os.environ['CANDIDATE_SHA']
+          assert result['workingTreeDirty'] is False and result['activation'] is False
+          assert len(result['inputs']) == 6
+          assert all(row['admitted'] and row['roundTripVerified'] and row['independentCliRecovery']
+                     and row['originalAccessByDecoder'] is False for row in result['inputs'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('### Self-contained prototype recovery\n\n')
+              summary.write('| Capture | Native tokens | Complete view tokens | Reduction | At least 40% |\n')
+              summary.write('| --- | ---: | ---: | ---: | --- |\n')
+              for row in result['inputs']:
+                  summary.write(f"| {row['id']} | {row['nativeTokens']} | {row['viewTokens']} | "
+                                f"{row['reductionTokens']:.4%} | {row['tokenGate']} |\n")
+              summary.write('\nEvery recovery used only the serialized view in a separate decoder process. '
+                            'The complete recovery instruction is included in token counts. '
+                            'This is a codec proof, not native admission, a new model trial or activation acceptance.\n')
           PY
-          cat >> "$GITHUB_STEP_SUMMARY" <<'MARKDOWN'
-          ### Four-arm K3 preparation
-
-          Native, candidate and Warning-events inputs were checked for all three event modes.
-          The external comparator remains missing. The generated schedules contain no executed trials.
-          **K3: BLOCKED. Activation: disabled. Model requests: 0. Comparator invocations: 0.**
-          A green preparation job verifies the artifacts; it does not accept K3 or K6.
-          MARKDOWN
       - name: Preserve native captures and identity even on failure
         if: always()
         uses: actions/upload-artifact@v4

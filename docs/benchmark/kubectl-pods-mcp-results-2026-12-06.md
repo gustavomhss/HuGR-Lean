@@ -1,5 +1,11 @@
 # Kubectl pods: prototype measurements, 2026-12-06
 
+> Historical report under the original K3 requirement. The user subsequently
+> approved the [native-only gate amendment and re-evaluation](kubectl-pods-native-gate-2026-12-06.md).
+> The recorded measurements and the historical statuses below are unchanged.
+> The revised prototype value gate passes; native source ownership and activation
+> remain unaccepted. New self-contained views have separate measurements.
+
 **K3 remains BLOCKED; activation remains disabled.** All twelve new native
 token measurements pass 40%. The required external command-path comparison did
 not complete, and no new four-arm timed experiment was run. The disposable
@@ -13,7 +19,7 @@ against `delivery/github-ready`. Later workflow/documentation commits do not
 inherit this SHA's CI identity. The [K1–K6 acceptance requirements](../KUBECTL-PODS-BRIEF.md) remain unchanged.
 Original collection diagnostics are retained in the [historical records](kubectl-pods-records.md).
 
-## Contract status
+## Contract status at this recorded round
 
 | Requirement | Current result | Evidence and remaining boundary |
 | --- | --- | --- |

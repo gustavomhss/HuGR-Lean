@@ -1,5 +1,11 @@
 # Four-arm K3 preparation in Linux CI
 
+> Historical protocol, retained for reproducibility. The user approved the
+> [K3 amendment](kubectl-pods-native-gate-2026-12-06.md) on 2026-12-06. The current
+> prototype workflow measures self-contained recovery instead of preparing these
+> four-arm schedules. The original scorer and its controls retain their original
+> requirements; they do not govern the amended native comparison gate.
+
 This continuation adds **preparation and offline scoring**, not a new timed
 experiment. The external comparator observation is missing, every prepared plan keeps
 `K3: BLOCKED` and `activationAllowed: false`, and no model or comparator is
@@ -11,11 +17,11 @@ runners contain only native, candidate and Warning-events arms. The new module
 represents all four arms and checks the comparison arithmetic, while leaving
 the absent comparator absent. It does not change the [K1–K6 contract](../KUBECTL-PODS-BRIEF.md).
 
-## What runs in CI
+## What ran in CI for this protocol
 
-The existing `kubectl-pods-prototype.yml` workflow still uses Linux, pinned
-kubectl 1.32.2 and 1.37.0, and the existing disposable kind recipe. After native
-capture and offline rendering, it prepares a separate plan for each mode:
+The then-current `kubectl-pods-prototype.yml` workflow used Linux, pinned
+kubectl 1.32.2 and 1.37.0, and the disposable kind recipe. After native
+capture and offline rendering, it prepared a separate plan for each mode:
 
 | Plan | Native command suffix | Interpretation |
 | --- | --- | --- |

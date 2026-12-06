@@ -4,9 +4,12 @@ Internal, pure full-stream parsers for narrow native success grammars and explic
 
 The `kubectl-pods*.ts` files are an **unregistered research prototype** for known-complete
 benchmark captures. They are not a `Profile`, public package export, automatic reducer,
-or `hugr-lean on` route. K3 has not passed; source ownership in arbitrary multiline
-native output and default self-contained recovery are not established. See the
-[third-round K1–K6 report](../../docs/benchmark/kubectl-pods-round-3-2026-12-05.md).
+or `hugr-lean on` route. The user-amended K3 native comparison passes for the
+historically measured view. The recovery wrapper and decoder now prove a pure
+self-contained roundtrip on controlled captures; that changed view has no new
+answer timings. Arbitrary native source ownership and installed/default process
+acceptance remain unproved. See the
+[current K1–K6 boundary](../../docs/benchmark/kubectl-pods-native-gate-2026-12-06.md).
 The research view indexes literal pod identities and every exact observation occurrence.
 Only complete equal fields across the entire group are called shared configuration;
 partial cohorts and whole-line fragments retain all source references. Reconstruction
