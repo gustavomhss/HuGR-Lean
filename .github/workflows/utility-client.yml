@@ -156,12 +156,82 @@ jobs:
             '9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d');
           console.log(`Protocol ${manifest.protocol}: ${manifest.sessions.length} physical sessions / ${manifest.cells.length} logical cells validated; zero provider calls.`);
           NODE_REVISION
+      - name: Verify the reviewed readable Kafka bundle and raw CI archive
+        env:
+          READABLE_KAFKA_BUNDLE: ${{ runner.temp }}/readable-kafka-v8
+        run: |
+          python3 - <<'PY_READABLE'
+          import hashlib, json, os, pathlib, re, tarfile
+          root = pathlib.Path('fixtures/observed-output/readable-kafka')
+          digest = lambda data: hashlib.sha256(data).hexdigest()
+          prepared = root / 'prepared'
+          archive = prepared / 'client-bundle.tar.gz'
+          archived = '590133d85b8189b238bb768d778daea55e8a51f474ec6c1936b9af0bf585764e'
+          manifest_sha = '9081d7fdcbbd24576509cc0570c80bc4948bf971b968af2d08120a8389a0f646'
+          assert digest(archive.read_bytes()) == archived
+          assert (prepared / 'archive.sha256').read_text() == archived + '  client-bundle.tar.gz\n'
+          target = pathlib.Path(os.environ['READABLE_KAFKA_BUNDLE'])
+          target.mkdir()
+          with tarfile.open(archive, 'r:gz') as frozen:
+              members = frozen.getmembers()
+              assert len(members) == 140 == len({m.name for m in members})
+              for member in members:
+                  p = pathlib.PurePosixPath(member.name)
+                  assert member.isfile() and not p.is_absolute() and '..' not in p.parts
+                  assert p.parts[0] == 'client-bundle' and len(p.parts) > 1
+                  dest = target.joinpath(*p.parts[1:])
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  with dest.open('xb') as output:
+                      output.write(frozen.extractfile(member).read())
+          for name in ('manifest.json', 'manifest.sha256'):
+              assert (target / name).read_bytes() == (prepared / name).read_bytes()
+          assert digest((target / 'manifest.json').read_bytes()) == manifest_sha
+          qualification = root / 'qualification'
+          retained = qualification / 'raw-ci-evidence.tar.gz'
+          retained_sha = 'd6b13ed6e065fd9fa33ba2f464e1cb42fc803e6d662eaf0d90ef378efec3c9e6'
+          assert digest(retained.read_bytes()) == retained_sha
+          assert (qualification / 'raw-ci-evidence.sha256').read_text() == retained_sha + '  raw-ci-evidence.tar.gz\n'
+          inventory_raw = (qualification / 'raw-ci-inventory.json').read_bytes()
+          assert digest(inventory_raw) == '9831a680208b880ef80380a72091134007dbc17a4f75d65aa67a532c418fb635'
+          inventory = json.loads(inventory_raw)
+          assert len(inventory['files']) == 1510 == len({item['file'] for item in inventory['files']})
+          kept = [item for item in inventory['files'] if item['retained']]
+          assert len(kept) == 881
+          for item in inventory['files']:
+              operational = re.fullmatch(r'native/observed-native/automatic-host-[^/]+/data/opencode/opencode\.db(?:-shm|-wal)?', item['file']) or re.fullmatch(r'native/observed-native/automatic-installed-[^/]+/node-compile-cache/.+', item['file'])
+              assert item['retained'] == (not bool(operational))
+          with tarfile.open(retained, 'r:gz') as evidence:
+              members = evidence.getmembers()
+              expected = {'ci-evidence/' + item['file'] for item in kept} | {'ci-evidence/raw-ci-inventory.json'}
+              assert all(member.isfile() for member in members)
+              assert len(members) == len(expected) and {member.name for member in members} == expected
+              assert evidence.extractfile('ci-evidence/raw-ci-inventory.json').read() == inventory_raw
+              for item in kept:
+                  raw = evidence.extractfile('ci-evidence/' + item['file']).read()
+                  assert len(raw) == item['bytes'] and digest(raw) == item['sha256']
+          print('Protocol 8: 140 frozen files and 881 original CI evidence files verified; 629 explicit operational exclusions.')
+          PY_READABLE
+          node --import tsx --input-type=module <<'NODE_READABLE'
+          import assert from 'node:assert/strict';
+          import { createHash } from 'node:crypto';
+          import { readFile } from 'node:fs/promises';
+          import { validateBundle } from './scripts/observed-output/utility-readable-kafka.mjs';
+          const { manifest } = await validateBundle(process.env.READABLE_KAFKA_BUNDLE,
+            '9081d7fdcbbd24576509cc0570c80bc4948bf971b968af2d08120a8389a0f646',
+            '2a3f069e5dfd939b2e2b738584412b986dad43cf5f8fb21be2e1158370aba2c5');
+          for (const file of manifest.candidate.builtFiles) {
+            const bytes = await readFile(`dist/${file.file}`);
+            assert.equal(createHash('sha256').update(bytes).digest('hex'), file.sha256);
+          }
+          console.log(`Protocol ${manifest.protocol}: ${manifest.sessions.length} fresh sessions, all 97 current compiled files match the reviewed build; zero provider calls.`);
+          NODE_READABLE
       - name: Check frozen corpus and native replay tooling without a provider
         run: |
           node --import tsx --test tests/observed-output-corpus.test.ts tests/observed-output-utility-client.test.ts \
             tests/observed-output-native-events.test.ts \
             tests/observed-output-lifecycle.test.ts \
             tests/observed-output-kafka-revision.test.ts \
+            tests/observed-output-readable-kafka.test.ts \
             | tee "$RUNNER_TEMP/utility-tests.log"
           git diff --exit-code
       - name: Install the pinned native observer client

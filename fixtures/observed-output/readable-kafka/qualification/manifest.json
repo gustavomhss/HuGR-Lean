@@ -1,0 +1,64 @@
+{
+  "sourceRun": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47609788795",
+  "candidate": "0b9b75ca40c1b21a5acabf2ffd1e6996ccfe08f7",
+  "originalNativeArchiveSHA256": "93007b6de1d36cb41016470c1bb4f8215f4dfc4ab8e4d79a2888f9d9d336f605",
+  "originalToolingArchiveSHA256": "94353e072fbf9d62b32973c991816ff0ad55638697aff51985c08e59e8a5370d",
+  "files": [
+    {
+      "file": "ci-run.json",
+      "bytes": 13017,
+      "sha256": "5948bfaf2f958fb99137f6fb17959c96d4af82657bdbc52dec10f370cd877887"
+    },
+    {
+      "file": "observed-candidate.json",
+      "bytes": 566,
+      "sha256": "0c8904cbede8e6a9e51ebb711b04644cd965858dcf945283a09070c20a0ab93c"
+    },
+    {
+      "file": "observed-native/proof/report.json",
+      "bytes": 16634,
+      "sha256": "1496a4b910c95a9bcaa5466429e0e403b3d85cf3efd82e4147da8c9dca81671d"
+    },
+    {
+      "file": "observed-resources/report.json",
+      "bytes": 38328,
+      "sha256": "e6e4f86084584c4886bfaa4f37318550dbbc36e3592684603912c28abe5e3a1e"
+    },
+    {
+      "file": "observed-utility/manifest.json",
+      "bytes": 75607,
+      "sha256": "fca41425d89cb8e1d8c89fb81fbc69d4f39a3a4afd818c9de299aa268c564e2d"
+    },
+    {
+      "file": "tooling/utility-identity.json",
+      "bytes": 498,
+      "sha256": "a9d1ebfed81b5aebd44aee25bf6264fa27360d55241b1245481091cdbebaeac7"
+    },
+    {
+      "file": "tooling/utility-native-fixture/backend-process.json",
+      "bytes": 656,
+      "sha256": "3685f3f96d580a001483453ac26f5128a430647c9a4a89721edd68b09eb3db00"
+    },
+    {
+      "file": "tooling/utility-native-fixture/report.json",
+      "bytes": 5366,
+      "sha256": "2a42cd76dbcb64b52a03acfa60e6a6614d9432ff5b7ddc8f0e0f63372ac4ce4f"
+    },
+    {
+      "file": "tooling/utility-tests.log",
+      "bytes": 11738,
+      "sha256": "e032dfc078f3d4e32f54a913ab99c7cfac32462e2dfa74ddceaeba687b2e4a32"
+    }
+  ],
+  "rawEvidence": {
+    "archive": "raw-ci-evidence.tar.gz",
+    "bytes": 2016434,
+    "sha256": "d6b13ed6e065fd9fa33ba2f464e1cb42fc803e6d662eaf0d90ef378efec3c9e6",
+    "inventory": "raw-ci-inventory.json",
+    "inventorySHA256": "9831a680208b880ef80380a72091134007dbc17a4f75d65aa67a532c418fb635",
+    "sourceFiles": 1510,
+    "retainedFiles": 881,
+    "excludedFiles": 629,
+    "scope": "Curated original native and tooling artifact bytes; excludes only 24 operational database files and 605 native compile-cache files."
+  }
+}
