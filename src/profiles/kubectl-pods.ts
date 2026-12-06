@@ -220,13 +220,15 @@ export function prototypeKubectlPods(source: string): KubectlPodsPrototype | und
       }
     }
     const rendered = blocks(members, common);
-    // Equal readiness is still current evidence. Emit it before historical
-    // events, once with every witness, instead of burying it in configuration.
+    // Equal readiness is still current evidence. Keep adjacent shared source
+    // fields together and render them before events, with Conditions first.
+    // Splitting shared State/Ready from their neighbors adds repeated ranges.
+    const sharedBlocks = rendered.filter(block => block.shared)
+      .sort((a, b) => Number(b.scope === "Conditions") - Number(a.scope === "Conditions"));
     for (const [heading, selected] of [
       [`Readiness and state — ${id}`, rendered.filter(block => currentState(block) && !block.shared)],
-      [`Exactly equal in every observed pod — ${id} / readiness and state`, rendered.filter(block => currentState(block) && block.shared)],
+      [`Exactly equal in every observed pod — ${id}`, sharedBlocks],
       [`Differences and observed events — ${id}`, rendered.filter(block => !currentState(block) && !block.shared)],
-      [`Exactly equal in every observed pod — ${id}`, rendered.filter(block => !currentState(block) && block.shared)],
     ] as const) {
       if (!selected.length) continue;
       chunks.push(`# ${heading}\n`);

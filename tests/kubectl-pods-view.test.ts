@@ -154,7 +154,7 @@ test("original shared readiness precedes events once with all pod witnesses", ()
     assert.equal(view.text.split(field.text).length - 1, 1, "Original shared evidence is printed once");
     assert.deepEqual(field.sources.map(row => row.pod), ["worker-1", "worker-2"]);
   }
-  assert.match(view.text, /# Exactly equal in every observed pod — g1 \/ readiness and state\n/u);
+  assert.match(view.text, /# Exactly equal in every observed pod — g1\n# Pod\n@ P1:/u);
 });
 
 test("differing readiness and last termination retain source evidence before events", () => {
