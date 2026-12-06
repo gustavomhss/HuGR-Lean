@@ -1,0 +1,37 @@
+{
+  "envelope": {
+    "candidateSha": "3a159cdef2a6db263502d491bfa179d0db7121d0",
+    "case": "checkout",
+    "choices": [
+      "once",
+      "decline",
+      "cancel"
+    ],
+    "command": "kubectl describe pods -n checkout -l app=checkout --show-events=true",
+    "createdAtUnixMs": 1796589162486,
+    "cwd": "/home/runner/work/HuGR-Lean/HuGR-Lean",
+    "deadlineAtUnixMs": 1796589217486,
+    "nonce": "067abd17930400b80582a7a53eeb816c3866964b7e722798811a84bcc811bc0d",
+    "requestId": "elicitation-d8d8587c-84bb-456e-87e8-e02431452a42",
+    "requestSha256": "534898f060072a5a8c1df489bd00c199793858ee13ae00db70aec696399b6a5e",
+    "runAttempt": "2",
+    "runId": "47690640264",
+    "schema": "hugr-lean/mcp-human-request/1",
+    "sessionId": "656a32e72472c1d3d529f16e1b49f7be"
+  },
+  "rawRequestBase64": "ewogICJlbGljaXRhdGlvblBlbmRpbmciOiB7CiAgICAiZWxpY2l0YXRpb25JZCI6ICJlbGljaXRhdGlvbi1kOGQ4NTg3Yy04NGJiLTQ1NmUtODdlOC1lMDI0MzE0NTJhNDIiLAogICAgImNvbm5lY3Rpb24iOiAibGVhbmN0eC1rdWJlY3RsLWNoZWNrb3V0IiwKICAgICJtZXRob2QiOiAidG9vbHMvY2FsbCIsCiAgICAidG9vbE5hbWUiOiAiY3R4X3NoZWxsIiwKICAgICJtb2RlIjogImZvcm0iLAogICAgIm1lc3NhZ2UiOiAibGVhbi1jdHg6IGFsbG93IGt1YmVjdGw/IFRoZXNlIHByb2dyYW1zIGFyZSBub3Qgb24geW91ciBzaGVsbCBhbGxvd2xpc3QuXG5cbkNvbW1hbmQ6IGt1YmVjdGwgZGVzY3JpYmUgcG9kcyAtbiBjaGVja291dCAtbCBhcHA9Y2hlY2tvdXQgLS1zaG93LWV2ZW50cz10cnVlXG5cbmxlYW4tY3R4J3MgaGFyZCBsaW1pdHMgKGV2YWwsIGlubGluZSBpbnRlcnByZXRlciBjb2RlLCBkYW5nZXJvdXMgZmxhZ3MpIHN0aWxsIGFwcGx5LiIsCiAgICAicmVxdWVzdGVkU2NoZW1hIjogewogICAgICAidHlwZSI6ICJvYmplY3QiLAogICAgICAicHJvcGVydGllcyI6IHsKICAgICAgICAiZGVjaXNpb24iOiB7CiAgICAgICAgICAidHlwZSI6ICJzdHJpbmciLAogICAgICAgICAgInRpdGxlIjogIkRlY2lzaW9uIiwKICAgICAgICAgICJvbmVPZiI6IFsKICAgICAgICAgICAgewogICAgICAgICAgICAgICJjb25zdCI6ICJvbmNlIiwKICAgICAgICAgICAgICAidGl0bGUiOiAiQWxsb3cgb25jZSIKICAgICAgICAgICAgfSwKICAgICAgICAgICAgewogICAgICAgICAgICAgICJjb25zdCI6ICJzZXNzaW9uIiwKICAgICAgICAgICAgICAidGl0bGUiOiAiQWxsb3cga3ViZWN0bCBmb3IgdGhpcyBzZXNzaW9uIgogICAgICAgICAgICB9LAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgImNvbnN0IjogImFsd2F5cyIsCiAgICAgICAgICAgICAgInRpdGxlIjogIkFsd2F5cyBhbGxvdyBrdWJlY3RsIChhZGRzIHRvIHlvdXIgYWxsb3dsaXN0KSIKICAgICAgICAgICAgfSwKICAgICAgICAgICAgewogICAgICAgICAgICAgICJjb25zdCI6ICJkZW55IiwKICAgICAgICAgICAgICAidGl0bGUiOiAiRGVueSAoYW5kIGRvbid0IGFzayBhZ2FpbiBmb3Iga3ViZWN0bCB0aGlzIHNlc3Npb24pIgogICAgICAgICAgICB9CiAgICAgICAgICBdCiAgICAgICAgfQogICAgICB9LAogICAgICAicmVxdWlyZWQiOiBbCiAgICAgICAgImRlY2lzaW9uIgogICAgICBdLAogICAgICAidGl0bGUiOiAiU2hlbGwgY29tbWFuZCBhcHByb3ZhbCIKICAgIH0sCiAgICAib3JpZ2luIjogInNlcnZlci1yZXF1ZXN0IiwKICAgICJleHBpcmVzQXQiOiAxNzk2NTg5NzYyNzQ1CiAgfQp9Cg==",
+  "requestBytes": 1336,
+  "responseTemplate": {
+    "candidateSha": "3a159cdef2a6db263502d491bfa179d0db7121d0",
+    "case": "checkout",
+    "nonce": "067abd17930400b80582a7a53eeb816c3866964b7e722798811a84bcc811bc0d",
+    "requestId": "elicitation-d8d8587c-84bb-456e-87e8-e02431452a42",
+    "requestSha256": "534898f060072a5a8c1df489bd00c199793858ee13ae00db70aec696399b6a5e",
+    "runAttempt": "2",
+    "runId": "47690640264",
+    "schema": "hugr-lean/mcp-human-response/1",
+    "sessionId": "656a32e72472c1d3d529f16e1b49f7be"
+  },
+  "schema": "hugr-lean/mcp-human-publication/1",
+  "scope": "Transport only. A Git commit does not prove a human origin or approval."
+}
