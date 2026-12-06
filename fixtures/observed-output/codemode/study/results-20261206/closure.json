@@ -1,0 +1,151 @@
+{
+  "schema": "protocol9-stopped-study-closure-v1",
+  "closedAtUTC": "2026-12-06T17:51:57.509105Z",
+  "decision": "HOLD",
+  "status": "closed incomplete; interrupted matrix must not resume",
+  "publishedAdmissionHead": "b584996be6854adf0f267e59b62878867bee20e2",
+  "qualifiedImplementationHead": "a214529b9764edf5918c8eacfe0839014e4e0317",
+  "productSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "qualifiedImplementationCIRun": 47678230113,
+  "publishedAdmissionCIRun": 47678828112,
+  "budget": {
+    "plannedWorkflows": 24,
+    "plannedFreshRequests": 32,
+    "plannedFinalAnswers": 24,
+    "attemptedRequests": 16,
+    "observedModelCalls": 16,
+    "nativeRetries": 0
+  },
+  "unattemptedSubmissions": 16,
+  "knownPhysicalSubtotal": 38307,
+  "primaryTotals": {
+    "native": null,
+    "lean": null,
+    "codemode": null
+  },
+  "primaryTokens": null,
+  "comparisons": {
+    "leanVsNative": null,
+    "codeModeVsNative": null,
+    "leanVsCodeMode": null
+  },
+  "generatorContractMateriallyUnderspecified": true,
+  "modelGeneratedProgramsAdmitted": 0,
+  "officialExecutionsWithinModelStudy": 0,
+  "independentSemanticReview": {
+    "judgmentSHA256": {
+      "house": "29ca82979a96acaaae34fdc78e41ac45ae4a74fdcb2ef8de9cfb905c22dfa1a4",
+      "lamport": "5384faa03c96525e84da94ce6fd6282353eeb44d312a4620c75b5d9d6ef9019d"
+    },
+    "agreement": {
+      "availableAnswers": 12,
+      "criticalCriteria": 48,
+      "criticalCorrectnessAgreements": 46,
+      "wholeAnswerAgreements": 12
+    },
+    "condition": {
+      "native": {
+        "plannedFinalSlots": 8,
+        "availableRawFinalAnswers": 4,
+        "unobservedFinalSlots": 4,
+        "observationQualifiedFinalAnswers": 4,
+        "unqualifiedButRecordedFinalAnswers": 0,
+        "criticalCorrectInAvailableAnswers": 12,
+        "criticalCriteriaInAvailableAnswers": 16,
+        "criticalCorrectInQualifiedFinals": 12,
+        "criticalCriteriaInQualifiedFinals": 16,
+        "wholeAnswersCorrectInAvailableAnswers": 1,
+        "qualifiedSuccessfulTaskCredits": 1,
+        "fullMatrixCorrectness": null
+      },
+      "lean": {
+        "plannedFinalSlots": 8,
+        "availableRawFinalAnswers": 4,
+        "unobservedFinalSlots": 4,
+        "observationQualifiedFinalAnswers": 4,
+        "unqualifiedButRecordedFinalAnswers": 0,
+        "criticalCorrectInAvailableAnswers": 11,
+        "criticalCriteriaInAvailableAnswers": 16,
+        "criticalCorrectInQualifiedFinals": 11,
+        "criticalCriteriaInQualifiedFinals": 16,
+        "wholeAnswersCorrectInAvailableAnswers": 1,
+        "qualifiedSuccessfulTaskCredits": 1,
+        "fullMatrixCorrectness": null
+      },
+      "codemode": {
+        "plannedFinalSlots": 8,
+        "availableRawFinalAnswers": 4,
+        "unobservedFinalSlots": 4,
+        "observationQualifiedFinalAnswers": 3,
+        "unqualifiedButRecordedFinalAnswers": 1,
+        "criticalCorrectInAvailableAnswers": 1,
+        "criticalCriteriaInAvailableAnswers": 16,
+        "criticalCorrectInQualifiedFinals": 1,
+        "criticalCriteriaInQualifiedFinals": 13,
+        "wholeAnswersCorrectInAvailableAnswers": 0,
+        "qualifiedSuccessfulTaskCredits": 0,
+        "fullMatrixCorrectness": null
+      }
+    },
+    "resolutions": 2,
+    "missingFinalSlotsRetainNull": true,
+    "observedLeanCriticalGatePassed": false
+  },
+  "stop": {
+    "phase": "multihop-case-4-no-gain-codemode-1-final",
+    "kind": "forced owned native OpenCode backend cleanup",
+    "graceMilliseconds": 5000,
+    "backendSignal": "SIGKILL",
+    "internalShutdownCause": "unknown",
+    "remainingSlotsNotAttempted": true,
+    "resumed": false
+  },
+  "cleanup": {
+    "temporaryKeyFileRemoved": true,
+    "credentialPatternMatches": 0,
+    "ownedReceiptPIDsChecked": 32,
+    "ownedReceiptPIDsStillPresent": 0
+  },
+  "artifacts": [
+    {
+      "file": "report.json",
+      "bytes": 840,
+      "sha256": "d2707de9c74a8ffbdea1f9e8547a3d5a3d6d4951ef241648eca620675dcf9d66"
+    },
+    {
+      "file": "accounting-audit.json",
+      "bytes": 10068,
+      "sha256": "e047c7b772616b2414b0302be9d5fb072bd99b952dc38fd8dd7901f6f34a2eca"
+    },
+    {
+      "file": "observations.json",
+      "bytes": 67707,
+      "sha256": "c377fdeeb96872f2412d50aa8bc888736534b81c159699050a384116e203136e"
+    },
+    {
+      "file": "observations.zip",
+      "bytes": 462410,
+      "sha256": "09451c4f4515a09f17d27431f1743f4157f674f8f0c158937c8b7512a574ad44"
+    },
+    {
+      "file": "grading/reconciled.json",
+      "bytes": 52535,
+      "sha256": "c8aa6e1581e92aec0a46a78b57648e55d70a25d07e16c63ea7d8f0ba19b809a1"
+    },
+    {
+      "file": "reviews/accounting-retention.json",
+      "bytes": 7403,
+      "sha256": "8a59a98beba068f4d2dad7f80d52e0783be02062e9ba5cc4122b79b9eedb5e0d"
+    },
+    {
+      "file": "docs/plans/observed-output/CLIENT-UTILITY-CODEMODE-RESULTS.md",
+      "bytes": 15680,
+      "sha256": "5323d395a35602f32d555fc07c1f07297f66ac0b534dcc771d2b77efd8827d4b"
+    },
+    {
+      "file": "docs/plans/observed-output/CODEMODE-FOLLOWUP-REQUIREMENTS.md",
+      "bytes": 4675,
+      "sha256": "38419036bb71f04d29bc9d9b891da1e6aea7f60a6f7c876e408ba3c67c590959"
+    }
+  ]
+}

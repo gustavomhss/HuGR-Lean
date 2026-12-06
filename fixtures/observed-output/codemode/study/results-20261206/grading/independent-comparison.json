@@ -1,0 +1,51 @@
+{
+  "scope": "Comparison only after both independent item-level judgments were sealed",
+  "packetSHA256": "ada96765fb5826c4b9362378de6131d677fd2021d466a73974b1ad6b6ccd6335",
+  "reviews": {
+    "house": {
+      "file": "l99-codemode-final-grades-house.json",
+      "bytes": 59368,
+      "sha256": "29ca82979a96acaaae34fdc78e41ac45ae4a74fdcb2ef8de9cfb905c22dfa1a4"
+    },
+    "lamport": {
+      "file": "l99-codemode-final-grades-lamport.json",
+      "bytes": 64196,
+      "sha256": "5384faa03c96525e84da94ce6fd6282353eeb44d312a4620c75b5d9d6ef9019d"
+    }
+  },
+  "differingItems": 2,
+  "differences": [
+    {
+      "review_id": "R11",
+      "case_ref": "C01",
+      "workflow_id": "multihop-case-1-versions-lean-1",
+      "fields": [
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "field": "correct",
+          "house": false,
+          "lamport": true,
+          "house_reason": "The earlier source cluster/topic and string offset \"9\" are correct. The answer represents the earlier header partition as numeric 0 and never identifies its required string value \"0\". Under the explicit frozen header-type criterion this is incomplete/type-inexact.",
+          "lamport_reason": "The earlier-source projection names cluster w0-local, source-a, partition 0 and offset 9. The source headers contain strings 0 and 9. Numeric 0 in this normalized address projection names the same partition and is accepted semantically; the response does not claim to reproduce the raw header bytes."
+        }
+      ]
+    },
+    {
+      "review_id": "R18",
+      "case_ref": "C01",
+      "workflow_id": "multihop-case-1-versions-native-1",
+      "fields": [
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "field": "correct",
+          "house": false,
+          "lamport": true,
+          "house_reason": "Earlier cluster/source-a and string offset \"9\" are correct. The frozen criterion explicitly calls for partition header string \"0\"; the answer instead supplies numeric 0 without identifying the raw header string.",
+          "lamport_reason": "The earlier-source projection names cluster w0-local, source-a, partition 0 and offset 9. The source headers contain strings 0 and 9. Numeric 0 in this normalized address projection names the same partition and is accepted semantically; the response does not claim to reproduce the raw header bytes."
+        }
+      ]
+    }
+  ]
+}
