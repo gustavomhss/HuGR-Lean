@@ -22,6 +22,7 @@ import time
 
 from docker_ps_trace import events, executable
 from gh_actions_admission_diagnostic import admission_diagnostics
+from gh_actions_openhands_trace import scoped_trace
 from gh_actions_trace import trace_diagnostics
 from gh_actions_codex_proof import (ARCHIVE_SHA, ARGV, BINARY_SHA, COMMAND, MODEL,
                                    SOURCE, VERSION, SHA, ProofError, check,
@@ -390,10 +391,17 @@ def prove(args, receipt, area, evidence):
     try:
         proof, prefix = model_run(args, env, area, cache, gh_cache, codex_home / "sessions", receipt)
     finally:
-        receipt["executionProgress"] = execution_progress(area / "native-model.trace", native,
-                                                          args.node, args.lean, global_root)
-        receipt["admissionDiagnostic"] = admission_diagnostics(area / "native-model.trace", native,
-                                                                args.node, args.lean, global_root)
+        scoped = area / "native-observation.trace"
+        try:
+            receipt["traceScope"] = scoped_trace(area / "native-model.trace", scoped, native, args.node, args.lean)
+        except Exception:
+            receipt["traceScope"] = {"status": "unavailable", "qualification": False, "rawUploaded": False}
+            scoped = None
+        if scoped is not None:
+            receipt["executionProgress"] = execution_progress(scoped, native, args.node, args.lean, global_root)
+            receipt["admissionDiagnostic"] = admission_diagnostics(scoped, native, args.node, args.lean, global_root)
+    check(scoped is not None, "private native execution observation is unavailable")
+    prefix = scoped
     receipt["traceDiagnostics"] = trace_diagnostics(prefix)
     source, observed = trace_proof(prefix, native, args.node, args.lean, global_root,
                                    provider_credential=os.environ["OPENROUTER_API_KEY"], github_credential=env["GH_TOKEN"],

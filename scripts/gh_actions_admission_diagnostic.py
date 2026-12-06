@@ -10,6 +10,7 @@ import re
 
 from docker_ps_trace import HEX, decode, events, executable, output_write
 from gh_actions_codex_proof import ARGV, clone_pid_mapping
+from gh_actions_openhands_trace import installed_shim_dispatch
 
 MAX_TRACE_BYTES = 512 * 1024 * 1024
 MAX_TRACE_FILES = 4096
@@ -55,9 +56,13 @@ def _chain(launches, native, node, lean, global_root):
             args[2:4] == [str(global_root / "enabled").encode(), b"gh"] and
             path(args[4]) == native.resolve() and args[5:] == expected):
         return "invalid", None
-    between = [event for event, _ in launches if event["pid"] == collector["pid"] and
+    between = [(event, launch) for event, launch in launches if event["pid"] == collector["pid"] and
                shim["time"] < event["time"] < collector["time"]]
-    return ("invalid", None) if between else ("observed", {**collector, "activationTime": shim["time"]})
+    try:
+        valid = len(between) == 1 and between[0][1] == installed_shim_dispatch(global_root / "bin/gh")
+    except Exception:
+        valid = False
+    return ("observed", {**collector, "activationTime": shim["time"]}) if valid else ("invalid", None)
 
 
 def _ps_target(argv):

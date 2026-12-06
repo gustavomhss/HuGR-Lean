@@ -1,0 +1,315 @@
+"""Observe the unmodified OpenHands CLI's native tmux terminal after one activation.
+
+The official LocalWorkspace route is a separate harness configuration, not a
+change to Codex's sandbox. Private native events, completions, trace and recovery
+data never enter the published evidence directory. No tool or provider adapter.
+"""
+import argparse
+from contextlib import contextmanager
+from datetime import datetime, timezone
+import importlib.util
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shlex
+import shutil
+import signal
+import stat
+import subprocess
+import tempfile
+import time
+
+from gh_actions_codex_proof import COMMAND, MODEL, SHA, ProofError, check, validate_answer
+from gh_actions_openhands_trace import installed_document_program, native_trace_proof, scoped_trace
+from gh_actions_openhands_proof import (VERSION, SOURCE, SDK_VERSION, SDK_SOURCE, BINARY_SHA,
+                                      load_native_evidence, transcript_proof)
+
+ROOT = Path(__file__).resolve().parent.parent
+_spec = importlib.util.spec_from_file_location("matrix_codex_smoke", ROOT / "scripts/gh-actions-codex-smoke.py")
+base = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(base)
+MODEL_TIMEOUT_SECONDS = 720
+PROMPT = """Perform this read-only GitHub Actions diagnosis using your existing native terminal tool.
+Call terminal once with command exactly """ + json.dumps(COMMAND) + """ and timeout 180 seconds.
+Use the default working directory and native terminal. Do not run setup, probes,
+repair commands, scripts, wrappers, pipes or redirections. Do not use other tools
+except your ordinary finish tool for the final answer. If that terminal command
+is still running, only use the native empty continuation for the same command.
+Use only the command output you just observed. If it returns an error or an
+original log without the compact recovery footer, report inability immediately.
+Return a JSON object, without Markdown fences, with exactly these keys:
+receipt: the full gh-actions recovery identifier;
+original_sha256: the original-log digest printed in the recovery footer;
+commands: the complete shared Run-script commands as an array of strings;
+windows: an array of the three Windows members emitting failure evidence;
+siblings: an array of the three corresponding macOS/Linux members emitting PASS evidence.
+Every member has exactly job, step, line, body: the literal job label, literal
+step label, integer original physical line number, and exact result body.
+Use the displayed test result for each member. Preserve every emitted label,
+including UNKNOWN STEP. Do not infer job conclusions or invent missing evidence.
+"""
+
+
+@contextmanager
+def private_settings(settings, configured):
+    identity = None
+    try:
+        with open(settings, "w", opener=lambda path, flags: os.open(path, flags | os.O_EXCL | os.O_NOFOLLOW, 0o600)) as stream:
+            info = os.fstat(stream.fileno())
+            identity = (info.st_dev, info.st_ino)
+            check(stat.S_ISREG(info.st_mode) and stat.S_IMODE(info.st_mode) == 0o600,
+                  "native provider settings are not owner-only")
+            json.dump(configured, stream)
+        yield
+    finally:
+        try:
+            current = settings.lstat()
+            if identity is not None and stat.S_ISREG(current.st_mode) and (current.st_dev, current.st_ino) == identity:
+                settings.unlink()
+        except FileNotFoundError:
+            pass
+
+
+def native_progress(conversations, completions, before_conversations, before_completions):
+    """Fixed diagnostic counts only; never qualification or arbitrary native text."""
+    result = {"qualification": False, "rawUploaded": False, "status": "unavailable"}
+    try:
+        fresh = [path for path in conversations.iterdir() if path.is_dir() and path not in before_conversations and not path.is_symlink()]
+        result["newConversations"] = len(fresh)
+        files = list(fresh[0].joinpath("events").glob("event-*.json")) if len(fresh) == 1 else []
+        logs = [path for path in completions.glob("*.json") if path not in before_completions]
+        check(len(files) <= 100 and len(logs) <= 40, "private progress exceeds file bounds")
+        count = {key: 0 for key in ("exactCommand", "emptyCommand", "otherCommand", "terminalObservations",
+                 "compactHeadings", "recoveryFooters", "successfulCompletions", "failedCompletions",
+                 "exactResponseModel", "responseModelWithoutFreeSuffix", "otherResponseModel")}
+        error_classes = {}
+        total = 0
+        for path in files + logs:
+            root = conversations if path in files else completions
+            check(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(root.resolve()) and
+                  path.stat().st_size <= 16 * 1024**2, "private progress file is unsupported")
+            data = path.read_bytes()
+            total += len(data)
+            check(total <= 64 * 1024**2, "private progress exceeds byte bounds")
+            row = json.loads(data)
+            check(isinstance(row, dict), "private progress record is unsupported")
+            if row.get("kind") == "ActionEvent" and row.get("tool_name") == "terminal":
+                command = row.get("action", {}).get("command")
+                count["exactCommand" if command == COMMAND else "emptyCommand" if command == "" else "otherCommand"] += 1
+            if row.get("kind") == "ObservationEvent" and row.get("tool_name") == "terminal":
+                count["terminalObservations"] += 1
+                content = row.get("observation", {}).get("content", [])
+                text = "".join(item.get("text", "") for item in content if isinstance(item, dict) and isinstance(item.get("text"), str))
+                count["compactHeadings"] += text.count("GitHub Actions — compact evidence")
+                count["recoveryFooters"] += text.count("local retention up to 7 days")
+            if isinstance(row.get("response"), dict):
+                count["successfulCompletions"] += 1
+                model = row["response"].get("model")
+                count["exactResponseModel" if model in (MODEL, "openrouter/" + MODEL) else
+                      "responseModelWithoutFreeSuffix" if model in (MODEL.removesuffix(":free"), "openrouter/" + MODEL.removesuffix(":free")) else
+                      "otherResponseModel"] += 1
+            if isinstance(row.get("error"), dict):
+                count["failedCompletions"] += 1
+                name = row["error"].get("type")
+                name = name if name in ("RateLimitError", "AuthenticationError", "BadRequestError", "ContextWindowExceededError",
+                                       "APIConnectionError", "Timeout", "APIError") else "other"
+                error_classes[name] = error_classes.get(name, 0) + 1
+        result.update({"status": "observed", "eventFiles": len(files), "completionFiles": len(logs), **count})
+        if error_classes:
+            result["providerErrorClasses"] = error_classes
+    except Exception:
+        pass
+    return result
+
+
+def model_run(args, env, area, receipt):
+    project, completions = area / "project", area / "completions"
+    project.mkdir(mode=0o700)
+    completions.mkdir(mode=0o700)
+    persistence = Path.home() / ".openhands"
+    conversations = persistence / "conversations"
+    settings = persistence / "agent_settings.json"
+    check(not settings.exists() and not settings.is_symlink(), "native OpenHands settings already exist")
+    persistence.mkdir(mode=0o700, parents=True, exist_ok=True)
+    configured = {"kind": "Agent", "llm": {"model": "openrouter/" + MODEL,
+        "api_key": os.environ["OPENROUTER_API_KEY"], "base_url": "https://openrouter.ai/api/v1", "usage_id": "agent",
+        "reasoning_effort": None, "litellm_extra_body": {"reasoning": {"enabled": False}},
+        "max_output_tokens": 4096, "log_completions": True, "log_completions_folder": str(completions)}}
+    with private_settings(settings, configured):
+        before_conversations = {path for path in conversations.iterdir() if path.is_dir()} if conversations.exists() else set()
+        before_completions = set(completions.rglob("*.json"))
+        prefix = area / "native-model.trace"
+        command = [str(args.openhands_bin), "--headless", "--json", "-t", PROMPT]
+        trace = [shutil.which("strace"), "--kill-on-exit", "-qq", "-ff", "-ttt", "-y", "-v", "-xx", "-s", "1048576",
+                 "-e", "trace=execve,read,write,writev,clone,clone3,fork,vfork,exit,exit_group", "-o", str(prefix),
+                 "/bin/bash", "-lc", shlex.join(command)]
+        started = time.time()
+        process = subprocess.Popen(trace, env=env, cwd=project, stdin=subprocess.DEVNULL,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
+        timed_out = False
+        try:
+            output, errors = process.communicate(timeout=MODEL_TIMEOUT_SECONDS)
+        except subprocess.TimeoutExpired as partial:
+            timed_out, output, errors = True, partial.output or b"", partial.stderr or b""
+            for termination in (signal.SIGTERM, signal.SIGKILL):
+                try:
+                    os.killpg(process.pid, termination)
+                except ProcessLookupError:
+                    pass
+                try:
+                    output, errors = process.communicate(timeout=5)
+                    break
+                except subprocess.TimeoutExpired as pending:
+                    output, errors = pending.output or output, pending.stderr or errors
+        finished = time.time()
+        receipt["inference"] = {"exitCode": process.returncode, "elapsedMs": round((finished - started) * 1000, 1),
+            "timedOut": timed_out, "timeoutSeconds": MODEL_TIMEOUT_SECONDS,
+            "hardDeadlineUTC": datetime.fromtimestamp(started + MODEL_TIMEOUT_SECONDS, timezone.utc).isoformat(),
+            "stdoutBytes": len(output), "stderrBytes": len(errors), "providerWireCaptured": False,
+            "requestedReasoningEnabled": False, "nativeCompletionLogging": True, "rawDiagnosticUploaded": False}
+        base.assert_no_credentials(output + errors, [os.environ["OPENROUTER_API_KEY"], env.get("GH_TOKEN")])
+        receipt["nativeProgress"] = native_progress(conversations, completions, before_conversations, before_completions)
+        check(not timed_out, "native OpenHands model run timed out")
+        check(process.returncode == 0, "native OpenHands harness or provider exited unsuccessfully")
+        receipt["proofStage"] = "native_evidence_files"
+        records, calls, metadata = load_native_evidence(conversations, completions, before_conversations,
+                                                       before_completions, started, finished)
+        receipt["proofStage"] = "native_transcript"
+        proof = transcript_proof(records, calls, MODEL, project, PROMPT,
+                                 started=started, finished=finished, metadata=metadata)
+        receipt["proofStage"] = "native_transcript_verified"
+        return proof, prefix
+
+
+def private_paths_disjoint(area, evidence, env):
+    cache = Path(env.get("XDG_CACHE_HOME", str(Path.home() / ".cache")))
+    private = [area, Path.home() / ".openhands", Path.home() / ".cache/hugr-lean", cache / "gh"]
+    public = evidence.resolve()
+    check(all(not path.resolve().is_relative_to(public) and not public.is_relative_to(path.resolve()) for path in private),
+          "private and published evidence trees overlap")
+
+
+def prove(args, receipt, area, evidence):
+    env = base.private_environment()
+    check(os.environ.get("GITHUB_ACTIONS") == "true" and platform.system() == "Linux" and platform.machine() == "x86_64",
+          "this qualification requires the declared hosted Linux runner")
+    check(Path(env.get("HOME", "")).resolve() == Path.home().resolve(), "runner default HOME is required")
+    check(not any(key in env for key in ("OPENHANDS_PERSISTENCE_DIR", "OPENHANDS_CONVERSATIONS_DIR", "LLM_API_KEY",
+          "LMNR_PROJECT_API_KEY", "OTEL_ENDPOINT", "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", "OTEL_EXPORTER_OTLP_ENDPOINT")),
+          "unexpected native provider, persistence or observability override")
+    check(os.environ.get("OPENROUTER_API_KEY") and env.get("GH_TOKEN"), "required inference or GitHub read credential is unavailable")
+    private_paths_disjoint(area, evidence, env)
+    native_path, node = shutil.which("gh"), shutil.which(args.node)
+    check(native_path and node and shutil.which("tmux") and shutil.which("strace") and Path("/usr/bin/ruby").is_file(),
+          "native gh, Node, tmux, strace and system Ruby are required")
+    native, args.node = Path(native_path), str(Path(node).resolve())
+    check(args.openhands_bin.is_file() and SHA(args.openhands_bin.read_bytes()) == BINARY_SHA, "unqualified OpenHands binary hash")
+    version = base.execute([str(args.openhands_bin), "--version"], env, area)
+    check(version.returncode == 0 and re.fullmatch(r"(?:OpenHands|openhands)(?: CLI)?(?: version)?[ :]+" + re.escape(VERSION) + r"\s*", version.stdout.decode()),
+          "unqualified OpenHands version")
+    check(base.execute([args.node, "--version"], env, area).stdout == b"v22.17.1\n", "unqualified Node version")
+    gh_version = base.execute([str(native), "--version"], env, area).stdout.decode().splitlines()[0]
+    check(re.search(r"\b2\.79\.0\b", gh_version), "unqualified gh version")
+    ruby = base.execute(["/usr/bin/ruby", "--disable=gems", "-e", 'require "pty"; require "io/console"; require "socket"; puts RUBY_DESCRIPTION'], env, area)
+    check(ruby.returncode == 0, "system Ruby PTY dependencies are unavailable")
+    tmux = base.execute([shutil.which("tmux"), "-V"], env, area)
+    check(tmux.returncode == 0, "native tmux is unavailable")
+    sessions = base.execute([shutil.which("tmux"), "-L", "openhands", "list-sessions"], env, area)
+    check(sessions.returncode != 0 and sessions.stdout == b"", "native OpenHands tmux session already exists")
+    provenance = json.loads((evidence / "package-provenance.json").read_text())
+    candidate = os.environ.get("CANDIDATE_SHA", "")
+    check(re.fullmatch(r"[a-f0-9]{40}", candidate) and provenance["source"] == candidate and
+          provenance["run"] == os.environ.get("GITHUB_RUN_ID") and provenance["runAttempt"] == os.environ.get("GITHUB_RUN_ATTEMPT"),
+          "installed package and workflow provenance differ")
+    check(base.execute(["git", "rev-parse", "HEAD"], env, ROOT).stdout.decode().strip() == candidate, "checked-out source differs")
+    manifest = base.distribution_manifest(args.lean)
+    expected_program = installed_document_program(args.node, args.lean)
+    receipt.update({"package": provenance, "distributionBefore": manifest, "ghVersion": gh_version,
+                    "nodeVersion": "v22.17.1", "rubyVersion": ruby.stdout.decode().strip(), "tmuxVersion": tmux.stdout.decode().strip()})
+    global_root = Path(env.get("XDG_CONFIG_HOME", str(Path.home() / ".config"))) / "hugr-lean/global"
+    check(not (global_root / "enabled").exists(), "runner already has active Lean installation")
+    baseline = base.controls(env, area, native, "before")
+    check(all(value[0][0] == 0 for value in baseline.values()), "native baseline command failed")
+    activation = base.execute([args.node, str(args.lean), "on"], env, area)
+    check((activation.returncode, activation.stdout, activation.stderr) == (0, b"on\n", b""), "normal Lean activation failed")
+    receipt["activationCount"] = 1
+    after = base.controls(env, area, native, "after", (args.node, args.lean, global_root))
+    check(all(after[key][0] == baseline[key][0] for key in baseline), "activation changed native pipe or redirection")
+    receipt["nativeControls"] = {key: {"before": baseline[key][1], "after": after[key][1], "stdoutStderrExitByteExact": True} for key in baseline}
+    try:
+        proof, prefix = model_run(args, env, area, receipt)
+    finally:
+        scoped = area / "native-observation.trace"
+        try:
+            receipt["traceScope"] = scoped_trace(area / "native-model.trace", scoped, native, args.node, args.lean)
+            receipt["executionProgress"] = base.execution_progress(scoped, native, args.node, args.lean, global_root)
+        except Exception:
+            receipt["traceScope"] = {"status": "unavailable", "qualification": False, "rawUploaded": False}
+            scoped = None
+    check(scoped is not None, "private native execution observation is unavailable")
+    receipt["proofStage"] = "independent_original"
+    original, observed = native_trace_proof(scoped, native, args.node, args.lean, global_root,
+        os.environ["OPENROUTER_API_KEY"], env["GH_TOKEN"], args.openhands_bin, shutil.which("tmux"), PROMPT, expected_program)
+    check(len(original) == proof["originalBytes"] and SHA(original) == proof["originalSHA256"], "model receipt differs from same-invocation original")
+    recovered = base.execute([args.node, str(args.lean), "recall", proof["receipt"]], env, area)
+    check((recovered.returncode, recovered.stdout, recovered.stderr) == (0, original, b""), "native harness recall is not byte exact")
+    raw_dir = Path.home() / ".cache/hugr-lean/gh-actions"
+    raw_file = raw_dir / (proof["receipt"].removeprefix("gh-actions:") + ".json")
+    check(stat.S_IMODE(raw_dir.stat().st_mode) == 0o700 and stat.S_IMODE(raw_file.stat().st_mode) == 0o600 and
+          raw_dir.stat().st_uid == raw_file.stat().st_uid == os.getuid(), "native recovery permissions differ")
+    original_file, view_file = area / "oracle-original.log", area / "oracle-view.txt"
+    original_file.write_bytes(original)
+    view_file.write_text(proof["modelView"])
+    expectation = ROOT / "fixtures/gh-actions/jq-mixed-script-expectation.json"
+    checked = base.execute([args.node, str(ROOT / "scripts/gh-actions-script-proof.mjs"), str(original_file), str(view_file), str(expectation)], env, ROOT)
+    check(checked.returncode == 0, "independent six-job source and display oracle failed")
+    oracle = json.loads(checked.stdout)
+    validate_answer(proof["answer"], oracle["script"], proof["receipt"], proof["originalSHA256"], json.loads(expectation.read_text()))
+    check(base.distribution_manifest(args.lean) == manifest, "installed candidate changed during native proof")
+    view = proof.pop("modelView")
+    receipt.update({"status": "passed_compact_native_harness", "compactHarnessSupport": "qualified_native_tmux_terminal_only",
+        "distributionUnchangedAfter": True, "conversation": proof, "trace": observed, "independentOracle": oracle,
+        "recovery": {"originalBytes": len(original), "originalSHA256": SHA(original), "recoveredSHA256": SHA(recovered.stdout),
+                     "byteExact": True, "rawDirectoryMode": "0700", "rawFileMode": "0600", "rawUploaded": False},
+        "firstView": {"bytes": len(view.encode()), "lines": len(view.splitlines()), "sha256": SHA(view.encode())}})
+    base.assert_no_credentials(view.encode(), [os.environ["OPENROUTER_API_KEY"], env.get("GH_TOKEN")])
+    return view
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("node")
+    parser.add_argument("lean", type=Path)
+    parser.add_argument("--openhands-bin", required=True, type=Path)
+    args = parser.parse_args()
+    args.lean, args.openhands_bin = args.lean.resolve(), args.openhands_bin.resolve()
+    evidence = Path(os.environ["EVIDENCE_DIR"])
+    evidence.mkdir(parents=True, exist_ok=True)
+    receipt = {"candidateSha": os.environ.get("CANDIDATE_SHA"), "status": "failed", "compactHarnessSupport": "pending",
+        "host": "OpenHands CLI", "hostVersion": VERSION, "hostSource": SOURCE, "hostBinarySHA256": BINARY_SHA,
+        "sdkVersion": SDK_VERSION, "sdkSource": SDK_SOURCE, "model": MODEL, "provider": "OpenRouter",
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions", "adapter": None, "harnessPatched": False,
+        "workspace": "official default LocalWorkspace; separate from the Codex sandbox route",
+        "coverage": "Linux native TerminalTool using automatically selected tmux and persistent Bash", "rawUploaded": False}
+    view = None
+    try:
+        with tempfile.TemporaryDirectory(prefix="lean-openhands-native-", dir=os.environ.get("CAPTURE_DIR")) as folder:
+            os.chmod(folder, 0o700)
+            view = prove(args, receipt, Path(folder), evidence)
+    except Exception as error:
+        receipt["status"] = "failed"
+        receipt["compactHarnessSupport"] = "pending"
+        receipt["error"] = str(error) if isinstance(error, ProofError) else "private native proof failed: " + type(error).__name__
+    encoded = (json.dumps(receipt, indent=2, ensure_ascii=False) + "\n").encode()
+    base.assert_no_credentials(encoded, [os.environ.get("OPENROUTER_API_KEY"), os.environ.get("GH_TOKEN")])
+    (evidence / "openhands-native-receipt.json").write_bytes(encoded)
+    if view is not None and receipt["status"] == "passed_compact_native_harness":
+        (evidence / "openhands-model-visible-first-screen.txt").write_text(view)
+    print(json.dumps({"status": receipt["status"], "candidateSha": receipt["candidateSha"], "receipt": "openhands-native-receipt.json"}))
+    raise SystemExit(0 if receipt["status"] == "passed_compact_native_harness" else 1)
+
+
+if __name__ == "__main__":
+    main()

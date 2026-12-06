@@ -184,3 +184,57 @@ jobs:
           name: gh-actions-codex-${{ github.sha }}
           path: ${{ runner.temp }}/gh-codex-evidence
           if-no-files-found: error
+  openhands-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      GH_TOKEN: ${{ github.token }}
+      GH_PROMPT_DISABLED: '1'
+      GH_PAGER: cat
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Provision the official OpenHands CLI and its native terminal
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          CAPTURE_DIR="$RUNNER_TEMP/gh-openhands-private-captures"
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-openhands-evidence"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$RUNNER_TEMP/gh-openhands-tools"
+          chmod 700 "$CAPTURE_DIR"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby tmux strace
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-openhands-tools/gh.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-openhands-tools/gh.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-openhands-tools/gh.tar.gz" -C "$RUNNER_TEMP/gh-openhands-tools"
+          sudo ln -sfn "$RUNNER_TEMP/gh-openhands-tools/gh_2.79.0_linux_amd64/bin/gh" /usr/local/bin/gh
+          curl -fsSL --retry 2 --max-time 180 https://github.com/OpenHands/OpenHands-CLI/releases/download/1.16.0/openhands-linux-x86_64 -o "$RUNNER_TEMP/gh-openhands-tools/openhands"
+          echo 'cb04ee2da91c698733d5201c55cbc08d81dccc9d64b666275abf68a4e0c590e3  '"$RUNNER_TEMP/gh-openhands-tools/openhands" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/gh-openhands-tools/openhands"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Pack and install the exact candidate
+        id: package
+        run: node scripts/gh-actions-package.mjs
+      - name: Prove model consumption through the native OpenHands terminal
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          python3 scripts/gh-actions-openhands-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" \
+            --openhands-bin "$RUNNER_TEMP/gh-openhands-tools/openhands"
+      - name: Retain the bounded OpenHands native-tool receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-actions-openhands-${{ github.sha }}
+          path: ${{ runner.temp }}/gh-openhands-evidence
+          if-no-files-found: error

@@ -8,6 +8,7 @@ import { test } from "node:test";
 const python = process.platform === "win32" ? "python" : "python3";
 const canary = "private-output-environment-and-path-canary";
 const argv = ["run", "view", "46908238911", "--log", "--attempt", "1", "--repo", "jqlang/jq"];
+const dispatch = 'synthetic installed dispatcher "$@"';
 const quoted = (value: string) => '"' + [...Buffer.from(value)].map(byte => "\\x" + byte.toString(16).padStart(2, "0")).join("") + '"';
 const exec = (file: string, args: string[]) => `execve(${quoted(file)}, [${args.map(quoted).join(", ")}], [${quoted("PRIVATE=" + canary)}]) = 0`;
 const bridge = String.raw`
@@ -53,13 +54,16 @@ function fixture(t: { after(fn: () => void): void }): Fixture {
   const native = join(root, canary, "gh"), node = join(root, "node"), lean = join(root, "dist", "cli", "index.js");
   const global_root = join(root, "global"), shim = join(global_root, "bin", "gh"), entry = join(root, "dist", "cli", "global-run.js");
   for (const file of [native, node, lean, shim, entry]) { mkdirSync(join(file, ".."), { recursive: true }); writeFileSync(file, "fixture"); }
+  writeFileSync(shim, `#!/bin/dash\nexec /bin/dash -c '${dispatch}' gh "$@"\n`);
   const prefix = join(root, "trace"), row = "      7      -1 Sl\n";
   const values = Array.from({ length: 49 }, () => 0);
   [values[0], values[1], values[2], values[3], values[4], values[16]] = [2, 7, 1, 0, -1, 6];
   const proc = `7 (${canary}) S ${values.join(" ")}\n`;
   const traces: [number, string[]][] = [
     [4000, ["1.000001 " + exec("/bin/bash", ["/bin/bash", "-i"]), "1.000002 clone(child_stack=NULL, flags=SIGCHLD) = 7 /* 4001 in strace's PID NS */", "2.000010 exit_group(0) = ?"]],
-    [4001, ["1.000003 " + exec(shim, ["gh", ...argv]), "1.000004 " + exec(node, [node, entry, join(global_root, "enabled"), "gh", native, ...argv]),
+    [4001, ["1.000003 " + exec(shim, ["gh", ...argv]),
+      "1.0000035 " + exec("/bin/dash", ["/bin/dash", "-c", dispatch, "gh", ...argv]),
+      "1.000004 " + exec(node, [node, entry, join(global_root, "enabled"), "gh", native, ...argv]),
       "1.000005 clone(child_stack=NULL, flags=SIGCHLD) = 12 /* 4002 in strace's PID NS */",
       `1.000010 read(7<socket:[8801]>, ${quoted(row)}, 65536) = ${Buffer.byteLength(row)}`,
       "1.000012 " + exec(native, ["gh", ...argv]), "2.000009 exit_group(0) = ?"]],
@@ -103,6 +107,23 @@ test("matching argv and bare or accidentally colliding PID numbers never bind ps
   const request = fixture(t);
   replace(request, 4001, "= 12 /* 4002 in strace's PID NS */", "= 4002");
   assert.equal(probe(request).psBinding, "unverified", "inner numeric collision cannot identify a host PID");
+});
+
+test("admission requires the exact installed dash handoff before Node", t => {
+  for (const change of [
+    (r: Fixture) => replace(r, 4001, /1\.0000035 [^\n]+\n/u, ""),
+    (r: Fixture) => replace(r, 4001, quoted(dispatch), quoted("another dispatcher")),
+    (r: Fixture) => replace(r, 4001, quoted("/bin/dash"), quoted("/bin/sh")),
+    (r: Fixture) => writeFileSync(join(r.global_root, "bin", "gh"), "changed installed shim"),
+    (r: Fixture) => replace(r, 4001, "1.000004 ",
+      "1.0000037 " + exec("/bin/dash", ["/bin/dash", "-c", dispatch, "gh", ...argv]) + "\n1.000004 "),
+  ]) {
+    const request = fixture(t); change(request);
+    const result = probe(request);
+    assert.equal(result.installedChain, "invalid");
+    assert.equal(result.installedAdmission, "unknown");
+    assert.equal(result.psObservation.status, "observed");
+  }
 });
 
 test("unrelated, conflicting, changed-target and late ps observations stay unbound", t => {

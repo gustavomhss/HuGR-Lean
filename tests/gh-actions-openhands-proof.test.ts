@@ -1,0 +1,313 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+
+// Synthetic native-format records exercise the verifier, not OpenHands compatibility.
+type Row = Record<string, any>;
+const command = "gh run view 46908238911 --log --attempt 1 --repo jqlang/jq";
+const model = "nvidia/nemotron-3.5-super-vl:free";
+const prompt = "Run the exact native gh command once and report the six jobs as JSON.";
+const receipt = "gh-actions:" + "a".repeat(32), digest = "b".repeat(64);
+const view = "GitHub Actions — compact evidence\nWindows divergence; original step UNKNOWN STEP\n" +
+  `[full output: hugr-lean recall ${receipt}]\n` +
+  `[original: 123456 bytes; SHA-256 ${digest}; local retention up to 7 days]\n`;
+const timeoutMessage = "You may wait longer to see additional output by sending empty command '', " +
+  'send other commands to interact with the current process, send keys ("C-c", "C-z", "C-d") ' +
+  "to interrupt/kill the previous command before sending your new command, " +
+  "or use the timeout parameter in terminal for future commands.";
+const bridge = String.raw`
+import json, sys
+from pathlib import Path
+sys.path.insert(0, str(Path.cwd() / "scripts"))
+import gh_actions_openhands_proof as proof
+r = json.load(sys.stdin)
+try:
+    if r["kind"] == "decode":
+        value = proof.strict_json(r["text"])
+    else:
+        if r["kind"] == "files":
+            rows, logs, metadata = proof.load_native_evidence(Path(r["conversations"]), Path(r["completions_dir"]),
+                {Path(p) for p in r["before_conversations"]}, {Path(p) for p in r["before_completions"]}, r["started"], r["finished"])
+        else:
+            rows, logs, metadata = r["events"], r["completions"], r["metadata"]
+        result = proof.transcript_proof(rows, logs, r["model"], Path(r["cwd"]), r["expected_prompt"],
+            started=r["started"], finished=r["finished"], metadata=metadata)
+        proof.validate_answer(result["answer"], r["script"], result["receipt"], result["originalSHA256"], r["expected"])
+        value = {key: result[key] for key in ("receipt", "originalSHA256", "modelView", "tokens", "finalEventKind")}
+    print(json.dumps({"accepted": True, "value": value}))
+except Exception as error:
+    print(json.dumps({"accepted": False, "errorType": type(error).__name__,
+        "error": str(error) if isinstance(error, proof.ProofError) else "private native evidence rejected"}))
+`;
+
+function probe(request: Row): Row {
+  const child = spawnSync(process.platform === "win32" ? "python" : "python3", ["-B", "-c", bridge], {
+    input: JSON.stringify(request), encoding: "utf8", timeout: 10000, maxBuffer: 1024 * 1024,
+  });
+  assert.ifError(child.error);
+  assert.equal(child.status, 0);
+  assert.equal(child.stderr, "", "private proof records must not reach stderr");
+  return JSON.parse(child.stdout) as Row;
+}
+
+const text = (value: string): Row[] => [{ type: "text", text: value }];
+const providerCall = (id: string, name: string, args: Row): Row => ({
+  id, type: "function", function: { name, arguments: JSON.stringify(args) },
+});
+const nativeCall = (call: Row): Row => ({
+  id: call.id, name: call.function.name, arguments: call.function.arguments, origin: "completion",
+});
+
+function answerFixture(): Row {
+  const failedJobs = ["windows msvc", "windows mingw", "windows ucrt"];
+  const siblingJobs = ["ubuntu gcc", "ubuntu clang", "macos clang"];
+  const commands = ["./configure --enable-all-static", "make check"];
+  const expected = { commands, failureBody: "##[error] exact café failure", siblingBody: "PASS: same test", failedJobs, siblingJobs, step: "UNKNOWN STEP" };
+  const rows = (jobs: string[], body: string, start: number) => jobs.map((job, i) => ({ job, step: "UNKNOWN STEP", line: start + i, body }));
+  const windows = rows(failedJobs, expected.failureBody, 400), siblings = rows(siblingJobs, expected.siblingBody, 700);
+  return { expected, answer: { receipt, original_sha256: digest, commands, windows, siblings },
+    script: { commands, locations: [...windows.map(row => ({ ...row, role: "failure", resultLines: [row.line] })),
+      ...siblings.map(row => ({ ...row, role: "sibling", resultLines: [row.line] }))] } };
+}
+
+function fixture(options: { poll?: boolean; finish?: boolean; started?: number } = {}): Row {
+  const started = options.started ?? 1800000000, cwd = process.cwd();
+  const result: Row = { kind: "transcript", started, finished: started + 30, cwd, model, expected_prompt: prompt,
+    events: [], completions: [], ...answerFixture(), metadata: { conversationId: "c".repeat(32), configuredModel: "openrouter/" + model,
+      baseUrl: "https://openrouter.ai/api/v1", nativeToolCalling: true, agentKind: "Agent", executionStatus: "finished",
+      workspace: { kind: "LocalWorkspace", working_dir: cwd }, completionFiles: [], evidenceSHA256: "d".repeat(64),
+      newConversation: true, filesInsideProcessWindow: true } };
+  let number = 0;
+  function event(kind: string, source: string, value: Row): Row {
+    const id = "00000000-0000-4000-8000-" + (++number).toString(16).padStart(12, "0");
+    const item = { id, timestamp: new Date((started + number) * 1000).toISOString(), kind, source, ...value };
+    result.events.push(item);
+    return item;
+  }
+  const system = "You are the ordinary OpenHands agent.";
+  event("SystemPromptEvent", "agent", { system_prompt: text(system)[0], tools: [] });
+  event("MessageEvent", "user", { llm_message: { role: "user", content: text(prompt) }, extended_content: [], activated_skills: [] });
+  const history: Row[] = [{ role: "system", content: system }, { role: "user", content: prompt }];
+  function completion(message: Row, reason: string): string {
+    const index = result.completions.length + 1, id = "generation-" + index;
+    const timestamp = started + number + 0.9;
+    result.completions.push({ messages: structuredClone(history), tools: [], kwargs: {}, timestamp,
+      response: { id, model, usage: { prompt_tokens: 100, completion_tokens: 20 },
+        choices: [{ index: 0, finish_reason: reason, message }] } });
+    result.metadata.completionFiles.push(("openrouter/" + model).replaceAll("/", "__") +
+      "-" + timestamp.toFixed(3) + "-" + index.toString(16).padStart(4, "0") + ".json");
+    return id;
+  }
+  for (let index = 0; index < (options.poll ? 2 : 1); index++) {
+    const pending = Boolean(options.poll) && index === 0, code = pending ? -1 : 0;
+    const args: Row = { command: index === 0 ? command : "", timeout: 180, summary: "Read native logs", security_risk: "LOW" };
+    if (index > 0) args.is_input = true;
+    const call = providerCall("terminal-" + index, "terminal", args);
+    const reply = { role: "assistant", content: null, tool_calls: [call] };
+    const response = completion(reply, "tool_calls");
+    const action = { kind: "TerminalAction", command: args.command, is_input: index > 0, reset: false, timeout: 180 };
+    const ae = event("ActionEvent", "agent", { llm_response_id: response, tool_name: "terminal", tool_call_id: call.id,
+      tool_call: nativeCall(call), thought: [], action });
+    const content = pending ? "" : view.trimEnd();
+    const suffix = pending ? "\n[The command timed out after 180.0 seconds. " + timeoutMessage + "]" :
+      "\n[The command completed with exit code 0.]";
+    const workingDir = pending ? "" : cwd, interpreter = pending ? "" : "/usr/bin/python3";
+    event("ObservationEvent", "environment", { action_id: ae.id, tool_call_id: call.id, tool_name: "terminal",
+      observation: { kind: "TerminalObservation", content: text(content), command: args.command, is_error: false, exit_code: code,
+        timeout: false, metadata: { prefix: "", suffix, exit_code: code, working_dir: workingDir, py_interpreter_path: interpreter } } });
+    const rendered = content + suffix + (workingDir ? "\n[Current working directory: " + workingDir + "]" : "") +
+      (interpreter ? "\n[Python interpreter: " + interpreter + "]" : "") + (code === 0 ? "\n[Command finished with exit code 0]" : "");
+    history.push(reply, { role: "tool", tool_call_id: call.id, name: "terminal", content: rendered });
+  }
+  const answer = JSON.stringify(result.answer);
+  if (options.finish) {
+    const call = providerCall("finish-0", "finish", { message: answer, summary: "Report observed evidence" });
+    const response = completion({ role: "assistant", content: null, tool_calls: [call] }, "tool_calls");
+    const ae = event("ActionEvent", "agent", { llm_response_id: response, tool_name: "finish", tool_call_id: call.id,
+      tool_call: nativeCall(call), thought: [], action: { kind: "FinishAction", message: answer } });
+    event("ObservationEvent", "environment", { action_id: ae.id, tool_call_id: call.id, tool_name: "finish",
+      observation: { kind: "FinishObservation", is_error: false, content: text(answer) } });
+  } else {
+    const response = completion({ role: "assistant", content: answer }, "stop");
+    event("MessageEvent", "agent", { llm_response_id: response, llm_message: { role: "assistant", content: text(answer) } });
+  }
+  return result;
+}
+
+function reject(change: (r: Row) => void, options: Parameters<typeof fixture>[0] = {}): Row {
+  const r = fixture(options); change(r);
+  const result = probe(r);
+  assert.equal(result.accepted, false, "counterfeit native-consumption evidence was accepted");
+  assert.equal(result.errorType, "ProofError", result.error);
+  return result;
+}
+
+test("OpenHands proof binds native terminal output to a later real inference and strict source answer", () => {
+  for (const finish of [false, true]) for (const poll of [false, true]) {
+    const result = probe(fixture({ finish, poll }));
+    assert.deepEqual(result, { accepted: true, value: { receipt, originalSHA256: digest, modelView: view,
+      tokens: { input_tokens: poll ? 300 : 200, output_tokens: poll ? 60 : 40 },
+      finalEventKind: finish ? "FinishAction" : "MessageEvent" } });
+  }
+});
+
+test("raw provider command and tool name must already be literal before native normalization", () => {
+  reject(r => { r.completions[0].response.choices[0].message.tool_calls[0].function.arguments = JSON.stringify({ command: "cat old.log" }); });
+  reject(r => { r.completions[0].response.choices[0].message.tool_calls[0].function.name = "bash"; });
+  reject(r => { r.events[2].tool_call.arguments = JSON.stringify({ command: "another command" }); });
+  reject(r => { r.events[2].action.is_input = true; });
+  reject(r => { r.events[2].action.reset = true; });
+  reject(r => { r.events[2].action.is_input = 0; r.events[2].action.reset = 0; });
+  reject(r => { r.events[2].tool_call.origin = "adapter"; });
+  reject(r => { r.completions[0].response.choices[0].message.tool_calls.push(providerCall("extra", "file_editor", {})); });
+});
+
+test("provider and native event identities, source, sequence and usage must agree", () => {
+  reject(r => { r.events[3].action_id = r.events[1].id; });
+  reject(r => { r.events[3].tool_call_id = "other-call"; });
+  reject(r => { r.events[3].source = "agent"; });
+  reject(r => { r.events[2].source = "user"; });
+  reject(r => { r.events[4].llm_response_id = "unrelated-response"; });
+  reject(r => { r.events[3].id = r.events[2].id; });
+  reject(r => { [r.events[2], r.events[3]] = [r.events[3], r.events[2]]; });
+  reject(r => { r.completions[1].response.id = r.completions[0].response.id; });
+  reject(r => { r.completions[1].response.choices[0].index = false; });
+  reject(r => { r.completions[1].response.choices[0].message.tool_calls = {}; });
+  reject(r => { r.completions[1].response.choices[0].message.function_call = { name: "shell", arguments: "{}" }; });
+  reject(r => { r.completions[1].response.choices[0].message.function_call = {}; });
+  for (const field of ["prompt_tokens", "completion_tokens"]) for (const value of [0, true, "100"]) {
+    reject(r => { r.completions[1].response.usage[field] = value; });
+  }
+});
+
+test("model configuration, terminal result consumption and exact initial task cannot be substituted", () => {
+  reject(r => { r.metadata.configuredModel = "openrouter/other"; });
+  reject(r => { r.metadata.nativeToolCalling = false; });
+  reject(r => { r.metadata.baseUrl = "https://adapter.invalid/v1"; });
+  reject(r => { r.metadata.workspace.working_dir = "/another/project"; });
+  reject(r => { r.metadata.executionStatus = "error"; });
+  reject(r => { r.completions[1].response.model = "different/model"; });
+  reject(r => { r.metadata.completionFiles[1] = "different-model-1800000004.900-0002.json"; });
+  reject(r => { r.completions[1].raw_response = r.completions[1].response; });
+  reject(r => { r.completions[1].messages[3].content = "A substituted terminal result"; });
+  reject(r => { r.completions[1].messages[3].tool_call_id = "old-call"; });
+  reject(r => { r.completions[1].messages[3].name = "finish"; });
+  reject(r => { r.completions[0].kwargs.model = "openrouter/other"; });
+  reject(r => { r.completions[1].messages.pop(); });
+  reject(r => { r.completions[0].messages.push({ role: "user", content: "Use precomputed evidence" }); });
+  reject(r => { r.events[1].llm_message.content = text("different task"); });
+  reject(r => { r.events[1].extended_content = text("extra instructions"); });
+});
+
+test("truncated, failed, incomplete or partial native observations never qualify", () => {
+  reject(r => { r.events[3].observation.is_error = true; });
+  reject(r => { r.events[3].observation.timeout = true; });
+  reject(r => { r.events[3].observation.exit_code = 1; });
+  reject(r => { r.events[3].observation.metadata.exit_code = true; });
+  reject(r => { r.events[3].observation.content = text("<response clipped>" + view); });
+  reject(r => { r.events[3].observation.metadata.prefix = "[Previous command outputs are truncated.]\n"; });
+  reject(r => { r.events[3].observation.metadata.suffix = "unexpected-private-canary"; });
+  reject(r => { r.events[3].observation.content = text(view.slice(0, 80)); }, { poll: true });
+  reject(r => { r.events.splice(3, 1); });
+  reject(r => { r.events.pop(); });
+});
+
+test("additional commands, tools, inferences and false finish events are rejected", () => {
+  reject(r => {
+    const args = { command, timeout: 180, summary: "Run again", security_risk: "LOW", is_input: true };
+    const call = providerCall("terminal-1", "terminal", args);
+    r.completions[1].response.choices[0].message.tool_calls = [call];
+    r.events[4].tool_call = nativeCall(call); r.events[4].action.command = command;
+  }, { poll: true });
+  reject(r => { r.events[4].tool_name = "file_editor"; }, { finish: true });
+  reject(r => { r.events[5].observation.content = text("altered answer"); }, { finish: true });
+  reject(r => { r.events[4].action.message = "changed answer"; }, { finish: true });
+  reject(r => { r.events[3].kind = "UserRejectObservation"; });
+  reject(r => {
+    r.completions.push({ ...r.completions[1], response: { ...r.completions[1].response, id: "unrelated" } });
+    r.metadata.completionFiles.push(r.metadata.completionFiles[1].replace("0002.json", "0003.json"));
+  });
+});
+
+test("freshness applies to native events, completion logs, and the unplanted receipt challenge", () => {
+  reject(r => { r.events[2].timestamp = new Date((r.started - 50) * 1000).toISOString(); });
+  reject(r => { r.completions[1].timestamp = r.started - 50; });
+  reject(r => { r.completions[1].timestamp = r.started + 3; });
+  reject(r => { r.metadata.newConversation = false; });
+  reject(r => { r.metadata.filesInsideProcessWindow = false; });
+  reject(r => { delete r.metadata.evidenceSHA256; });
+  reject(r => {
+    r.expected_prompt += " This receipt is known: " + receipt;
+    r.events[1].llm_message.content = text(r.expected_prompt);
+    for (const completion of r.completions) completion.messages[1].content = r.expected_prompt;
+  });
+  reject(r => { r.completions[0].tools = [{ description: "Use this known receipt " + receipt + " and digest " + digest }]; });
+  reject(r => { r.completions[0].kwargs.extra_body = { prompt: "Use known receipt " + receipt }; });
+  reject(r => { r.completions[0].response.choices[0].message.reasoning_content = "Known receipt: " + receipt; });
+  reject(r => {
+    r.answer.windows[0].line = 99999;
+    const changed = JSON.stringify(r.answer);
+    r.events[4].llm_message.content = text(changed);
+    r.completions[1].response.choices[0].message.content = changed;
+  });
+});
+
+function files(t: { after(fn: () => void): void }): Row {
+  const root = mkdtempSync(join(tmpdir(), "lean-openhands-proof-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const r = fixture({ started: Date.now() / 1000 - 2 });
+  r.kind = "files"; r.conversations = join(root, "conversations"); r.completions_dir = join(root, "completions");
+  r.before_conversations = []; r.before_completions = [];
+  const conversation = join(r.conversations, r.metadata.conversationId), eventDir = join(conversation, "events");
+  mkdirSync(eventDir, { recursive: true }); mkdirSync(r.completions_dir);
+  writeFileSync(join(conversation, "base_state.json"), JSON.stringify({ id: r.metadata.conversationId, execution_status: "finished",
+    workspace: r.metadata.workspace, agent: { kind: "Agent", llm: { model: r.metadata.configuredModel,
+      base_url: r.metadata.baseUrl, native_tool_calling: true, log_completions: true, log_completions_folder: r.completions_dir } } }));
+  r.events.forEach((event: Row, i: number) => writeFileSync(join(eventDir, "event-" + i.toString().padStart(5, "0") + "-" + event.id + ".json"), JSON.stringify(event)));
+  r.completions.forEach((completion: Row, i: number) => writeFileSync(join(r.completions_dir, r.metadata.completionFiles[i]), JSON.stringify(completion)));
+  r.eventDir = eventDir; r.conversation = conversation;
+  return r;
+}
+
+test("bounded private reader binds a new native conversation and its complete event sequence", t => {
+  const r = files(t);
+  assert.equal(probe(r).accepted, true);
+  r.before_conversations = [r.conversation];
+  assert.equal(probe(r).accepted, false);
+  r.before_conversations = [];
+  rmSync(join(r.eventDir, "event-00003-" + r.events[3].id + ".json"));
+  assert.equal(probe(r).accepted, false);
+});
+
+test("private reader rejects reused logs, duplicate native files and oversized state", t => {
+  const r = files(t);
+  r.before_completions = [join(r.completions_dir, r.metadata.completionFiles[0])];
+  assert.equal(probe(r).accepted, false);
+  r.before_completions = [];
+  const extra = join(r.conversations, "e".repeat(32)); mkdirSync(extra);
+  assert.equal(probe(r).accepted, false);
+  rmSync(extra, { recursive: true });
+  writeFileSync(join(r.conversation, "base_state.json"), Buffer.alloc(32 * 1024 * 1024 + 1, 32));
+  assert.equal(probe(r).accepted, false);
+});
+
+test("private native files require UTF8 and matching indexed event identities", t => {
+  const r = files(t), path = join(r.eventDir, "event-00003-" + r.events[3].id + ".json");
+  writeFileSync(path, Buffer.from(JSON.stringify(r.events[3]), "utf16le"));
+  assert.equal(probe(r).errorType, "ProofError");
+  writeFileSync(path, JSON.stringify({ ...r.events[3], id: r.events[1].id }));
+  assert.equal(probe(r).errorType, "ProofError");
+});
+
+test("strict native JSON rejects duplicate keys and non-finite values without echoing private input", () => {
+  for (const input of ['{"secret":"synthetic-private-canary",}', '{"value":1,"value":2}', '{"value":NaN}']) {
+    const result = probe({ kind: "decode", text: input });
+    assert.equal(result.accepted, false); assert.equal(result.errorType, "ProofError");
+    assert.equal(JSON.stringify(result).includes("synthetic-private-canary"), false);
+  }
+  assert.deepEqual(probe({ kind: "decode", text: '{"text":"a\u2028b\u0085c"}' }),
+    { accepted: true, value: { text: "a\u2028b\u0085c" } });
+});

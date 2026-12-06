@@ -16,6 +16,7 @@ compatibility claim.
 | Ordinary pipe, redirection or captured stdout/stderr | Native bytes and process result. |
 | Codex native interactive PTY | Open an ordinary interactive Bash using `exec_command` with `tty: true`, then send the unchanged `gh run view` command through native `write_stdin`. Require actual tool output and a later model answer before qualifying. |
 | OpenCode native non-PTY `bash` tool | Existing native command/model-consumption proof. It remains a passthrough route. |
+| OpenHands CLI native `terminal` tool | Separate proof using its normal LocalWorkspace and automatically selected tmux terminal. Require the literal provider command, native observation, subsequent inference, installed process chain and exact recall. |
 
 The interactive route uses the harness's existing tools and a normal persistent
 shell. No shell-tool adapter, provider shim, command rewriting, harness identity
@@ -76,6 +77,15 @@ one installed shim, one installed CLI and one exact native `gh` execution. It
 observed no document broker or compact receipt. Those execution counts alone
 do not identify which terminal admission condition declined the command.
 
+The subsequent [7a60442 run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47710533202)
+passed all 2,287 acceptance tests. Its separate Codex attempt sent one
+LF-terminated command and 63 empty polls, then exceeded the 720-second model
+deadline. The full private trace exceeded the admission decoder's 512 MiB
+limit, so that attempt still establishes no installed admission conclusion.
+The observer now scopes unrelated harness IO out after capture while preserving
+all lifecycle records and complete installed CLI, probe, broker and producer
+process files. Incomplete selected IO remains unqualified.
+
 The pinned [Codex Linux sandbox](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/linux-sandbox/src/bwrap.rs)
 requests a new session and a PID namespace. In its
 [vendored bubblewrap implementation](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/vendor/bubblewrap/bubblewrap.c),
@@ -100,6 +110,64 @@ before identifying the installed foreground check; otherwise that attribution
 remains unknown. The diagnostic is separate from compatibility qualification.
 It never publishes raw process output, environments or arbitrary paths, and
 does not change the model command, harness, sandbox or product admission checks.
+
+## Separate ordinary OpenHands terminal proof
+
+The additional native test uses the unmodified
+[OpenHands CLI 1.16.0 release](https://github.com/OpenHands/OpenHands-CLI/releases/tag/1.16.0),
+source `2963442dacc7cea44e39b7c4e73724295c853465`, with SDK/tools 1.21.0 at
+`4110929b788604d50d83ec693bc445ef8e0a3d38`. The official Linux x86-64 binary's
+SHA-256 is `cb04ee2da91c698733d5201c55cbc08d81dccc9d64b666275abf68a4e0c590e3`.
+Both projects use the MIT license. The verifier references their pinned protocol
+sources; it does not modify or replace their tools.
+
+After the same one-time Lean activation, the ordinary headless CLI receives a
+task asking its native `terminal` tool to run the literal jq command once, with
+the supported 180-second timeout. When tmux is installed, the
+[native terminal executor](https://github.com/OpenHands/software-agent-sdk/blob/4110929b788604d50d83ec693bc445ef8e0a3d38/openhands-tools/openhands/tools/terminal/impl.py)
+selects its persistent tmux pool. This is the harness's normal LocalWorkspace
+configuration. It is a separate route from Codex's sandbox, whose configuration
+and admission requirements remain unchanged.
+
+The same Nemotron model uses OpenRouter's standard Chat Completions endpoint
+through normal native agent settings. The provider credential is loaded from
+owner-only settings on the ephemeral runner and is absent from the launched
+tool environment. The owned settings file is removed on normal completion and
+on failed startup. The observation checks the actual native process environments;
+configuration alone does not establish containment. Private settings, native
+conversation state, completion logs, syscall traces and recovery entries are
+disjoint from published artifacts.
+
+Native completion logging provides the provider-generated tool arguments and
+the next inference's input messages. The proof joins them to the
+[native action and observation events](https://github.com/OpenHands/software-agent-sdk/tree/4110929b788604d50d83ec693bc445ef8e0a3d38/openhands-sdk/openhands/sdk/event/llm_convertible)
+using response, tool-call and action IDs. The literal command must already be
+correct before native argument normalization. A later real inference must
+consume the exact native tool result and answer the six-job evidence question.
+Additional commands, clipped output, replayed receipts, missing records and
+unrelated responses fail the proof. The final display newline removed by the
+native terminal is restored only for display parsing; raw recovery comparisons
+use the independent broker byte stream.
+
+The official binary is a PyInstaller onefile application. After the harness
+exits, the private observer omits unrelated startup reads and writes before
+decoding the trace. It preserves execution and process-creation events and the
+complete IO of the installed CLI, admission probe, document broker and native
+`gh`. No model-visible output is transformed. The proof requires the actual
+official CLI, native tmux session, persistent Bash, activated shim, installed
+CLI, broker and native producer to belong to the same observed invocation.
+
+Reproduce the hosted test with the exact installed candidate and pinned binary:
+
+```sh
+python3 scripts/gh-actions-openhands-smoke.py "$(command -v node)" \
+  "$INSTALLED_PACKAGE/dist/cli/index.js" --openhands-bin "$OPENHANDS_BIN"
+```
+
+The workflow supplies the authorized credential through its existing secret.
+Only the bounded, checked view and allowlisted receipt are uploaded. A prepared
+workflow and passing synthetic protocol tests do not qualify this route;
+the exact-head hosted receipt must pass the native and recovery checks.
 
 ## Why the session-owner experiment was rejected
 
