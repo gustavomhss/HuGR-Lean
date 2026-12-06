@@ -26,9 +26,20 @@ single-call, session-leading `exec_command` invocation.
 The selected inference model is
 `nvidia/nemotron-3-ultra-550b-a55b:free`, through OpenRouter's standard Responses
 API and the official Codex provider configuration, as requested by the user.
-The inference credential belongs only to the harness process and is excluded
-from tool environments and published evidence. Raw logs, traces and raw-store
-entries remain outside the artifact directory.
+The official `features.shell_snapshot=false` configuration prevents the harness
+from restoring a parent shell environment after the tool environment policy has
+filtered it. The proof checks complete private `execve` environments for the
+model-opened Bash, installed shim and CLI, document broker, and native `gh`:
+the provider variable and credential bytes must be absent, while the GitHub read
+credential must remain exact. Only the checked roles, PIDs and Boolean results
+are published. Raw logs, traces (including harness environment values) and
+raw-store entries remain outside the artifact directory.
+
+The model has a hard execution deadline of 720 seconds, recorded in the receipt.
+A timeout remains failed and unqualified. Its bounded diagnosis reports only
+elapsed time, harness exit status, live event counts and, when a fresh rollout
+can be validated, native tool-call/result counts and compact heading/footer
+counts. It publishes no prompts, arguments, terminal text or model answers.
 
 ## Why the session-owner experiment was rejected
 

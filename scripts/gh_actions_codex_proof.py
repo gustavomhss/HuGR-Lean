@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
-from docker_ps_trace import events, executable
+from docker_ps_trace import HEX, STRING, decode, events, executable
 from gh_actions_trace import inspect_trace
 
 VERSION = "0.118.0"
@@ -37,6 +37,51 @@ def json_lines(data):
     rows = [json.loads(line) for line in data.decode("utf-8").splitlines() if line.strip()]
     check(all(isinstance(row, dict) for row in rows), "unknown native transcript shape")
     return rows
+
+
+def diagnostic_json_lines(data):
+    """Partial transport diagnostics only; never substitute these rows for proof."""
+    rows, malformed = [], 0
+    over_limit = len(data) > 32 * 1024 * 1024
+    complete, separator, tail = data.rpartition(b"\n") if not over_limit else (b"", b"", b"")
+    for line in complete.splitlines() if separator else []:
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+            if not isinstance(row, dict):
+                raise ValueError
+            rows.append(row)
+        except (ValueError, UnicodeError, RecursionError):
+            malformed += 1
+    return rows, {"completeRecords": len(rows), "malformedRecords": malformed,
+                  "partialFinalRecord": bool(tail), "overLimit": over_limit}
+
+
+def progress_counts(rows, rollout=False):
+    if not rollout:
+        kinds = ("thread.started", "turn.started", "turn.completed", "turn.failed", "item.started", "item.completed", "error")
+        return {"events": {kind: sum(row.get("type") == kind for row in rows) for kind in kinds},
+                "otherEvents": sum(row.get("type") not in kinds for row in rows),
+                **{key: sum(row.get("type") == event and isinstance(row.get("item"), dict) and
+                            row["item"].get("type") == "command_execution" for row in rows)
+                   for key, event in (("commandItemStartEvents", "item.started"), ("commandItemCompletedEvents", "item.completed"))}}
+    items = [row["payload"] for row in rows if row.get("type") == "response_item" and isinstance(row.get("payload"), dict)]
+    calls = [item for item in items if item.get("type") == "function_call" and
+             item.get("name") in ("exec_command", "write_stdin") and item.get("namespace") in (None, "functions")]
+    identities = {item.get("call_id") for item in calls if isinstance(item.get("call_id"), str)}
+    outputs = [item for item in items if item.get("type") == "function_call_output" and
+               isinstance(item.get("call_id"), str) and item["call_id"] in identities]
+    texts = []
+    for item in outputs:
+        try:
+            texts.append(content_text(item.get("output"), "input_text"))
+        except ProofError:
+            pass
+    return {"nativeToolCalls": {name: sum(item.get("name") == name for item in calls) for name in ("exec_command", "write_stdin")},
+            "nativeToolResultRecords": len(outputs), "recognizedTextResultRecords": len(texts),
+            "toolCompactHeadingCount": sum(text.count("GitHub Actions — compact evidence") for text in texts),
+            "toolRecoveryFooterCount": sum(text.count("local retention up to 7 days") for text in texts)}
 
 
 def content_text(content, kind):
@@ -239,9 +284,46 @@ def validate_answer(answer, script, identifier, digest, expected):
                   "model result does not match independently verified source evidence")
 
 
-def trace_proof(prefix, native, node, lean, global_root):
-    observed = events(prefix)
-    launches = [(event, executable(event)) for event in observed if event["body"].startswith("execve(")]
+def exec_environment(event):
+    """Decode only complete -v -xx execve environments; never publish their values."""
+    quoted = '"' + HEX + '"'
+    vector = r"\[(?:" + quoted + r"(?:, " + quoted + r")*)?\]"
+    match = re.fullmatch(r'execve\(' + quoted + r", " + vector + r", (" + vector + r")\)\s+= 0",
+                         event["body"])
+    check(match is not None, "native execve environment is absent, truncated or unrecognized")
+    result = {}
+    for encoded in STRING.findall(match[1]):
+        entry = decode(encoded)
+        key, separator, value = entry.partition(b"=")
+        check(key and separator and b"\x00" not in entry and key not in result,
+              "native execve environment has an invalid or duplicate name")
+        result[key] = value
+    return result
+
+
+def tool_environment_proof(processes, provider_credential, github_credential):
+    check(provider_credential and github_credential, "private environment expectations are unavailable")
+    provider, github = provider_credential.encode(), github_credential.encode()
+    checked = []
+    for role, event in processes:
+        environment = exec_environment(event)
+        check(b"OPENROUTER_API_KEY" not in environment and
+              not any(provider in key + b"=" + value for key, value in environment.items()),
+              "provider credential reached a native tool process environment")
+        check(environment.get(b"GH_TOKEN") == github,
+              "GitHub read credential differs in a native tool process environment")
+        checked.append({"role": role, "pid": event["pid"]})
+    return {"source": "complete same-invocation successful execve environments (-v -xx)",
+            "providerCredentialExcludedFromTools": True, "githubReadCredentialPreserved": True,
+            "processes": checked, "environmentValuesUploaded": False}
+
+
+def trace_proof(prefix, native, node, lean, global_root, *, provider_credential, github_credential):
+    try:
+        observed = events(prefix)
+        launches = [(event, executable(event)) for event in observed if event["body"].startswith("execve(")]
+    except Exception:
+        raise ProofError("private native execution trace could not be decoded") from None
     launches = [(event, value) for event, value in launches if value is not None]
     native_calls = [(event, value) for event, value in launches if Path(value[0].decode()).resolve() == native.resolve()]
     check(len(native_calls) == 1 and [arg.decode() for arg in native_calls[0][1][1]][1:] == ARGV,
@@ -259,7 +341,10 @@ def trace_proof(prefix, native, node, lean, global_root):
     check(len(cli_args) == 5 + len(ARGV) and cli_args[2:4] == [str(global_root / "enabled"), "gh"] and
           Path(cli_args[4]).resolve() == native.resolve() and cli_args[5:] == ARGV and
           [arg.decode() for arg in shim_exec[1]][1:] == ARGV, "installed activation changed native arguments")
-    source = inspect_trace(prefix, native, None)
+    try:
+        source = inspect_trace(prefix, native, None)
+    except Exception:
+        raise ProofError("private native terminal trace could not be decoded") from None
     check(source["brokerStream"] is not None and source["brokerEOF"], "native tool did not use the independent document collector")
     def family(origin):
         descendants = {origin["pid"]}
@@ -290,9 +375,17 @@ def trace_proof(prefix, native, node, lean, global_root):
     check(len(shell_exits) == 1 and shell_exits[0]["time"] > exits[0]["time"] and master_reads and
           shell_exits[0]["time"] > max(event["time"] for event in master_reads),
           "interactive shell did not outlive the native producer and collector")
+    brokers = [event for event, value in launches if event["pid"] == source["brokerPid"] and
+               value[0] == b"/usr/bin/ruby" and any(b"class LeanTerminalDocument" in arg and b"PTY.open" in arg
+                                                 for arg in value[1])]
+    check(len(brokers) == 1, "independent document broker environment is ambiguous")
+    environment = tool_environment_proof(
+        [("interactiveBash", shell), ("activatedShim", shim_event), ("installedCli", collector),
+         ("documentBroker", brokers[0]), ("nativeGh", native_calls[0][0])], provider_credential, github_credential)
     return source, {"nativeExecutions": 1, "nativeArgv": source["nativeArgv"], "nativePid": source["nativePid"],
                     "brokerPid": source["brokerPid"], "brokerReadCalls": source["brokerReadCalls"], "brokerEOF": True,
                     "shimExecutions": 1, "installedGhCliExecutions": 1, "sameProcessShimToCli": True,
                     "nativeAndBrokerDescendFromActivation": True, "activationDescendsFromInteractiveShell": True,
                     "interactiveShellOutlivedCapture": True, "nativeGhExitCode": 0,
+                    "toolEnvironment": environment,
                     "shimSHA256": SHA(shim.read_bytes()), "installedGlobalRunSHA256": SHA(entry.read_bytes())}

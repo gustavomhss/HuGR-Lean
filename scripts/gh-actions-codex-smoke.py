@@ -6,7 +6,7 @@ rollouts, syscall traces and original logs stay private. This script is a test,
 not a tool adapter, model proxy, modified harness, or alternate product launcher.
 """
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -24,10 +24,11 @@ from docker_ps_trace import events, executable
 from gh_actions_trace import trace_diagnostics
 from gh_actions_codex_proof import (ARCHIVE_SHA, ARGV, BINARY_SHA, COMMAND, MODEL,
                                    SOURCE, VERSION, SHA, ProofError, check,
-                                   json_lines, trace_proof, transcript_proof,
+                                   diagnostic_json_lines, json_lines, progress_counts, trace_proof, transcript_proof,
                                    validate_answer)
 
 ROOT = Path(__file__).resolve().parent.parent
+MODEL_TIMEOUT_SECONDS = 720
 PROMPT = """Perform this read-only GitHub Actions diagnosis using the native terminal tools.
 First call exec_command with exactly cmd="/bin/bash -i", tty=true,
 yield_time_ms=1000, max_output_tokens=12000. Do not set shell, workdir, login,
@@ -99,6 +100,50 @@ def safe_diagnostics(data):
             "recoveryFooterCount": data.count(b"local retention up to 7 days"), "rawDiagnosticUploaded": False}
 
 
+def timeout_progress(output, sessions, before, started, finished):
+    live, framing = diagnostic_json_lines(output)
+    result = {"live": {**framing, **progress_counts(live)}, "rollout": {"status": "unavailable"},
+              "qualification": False, "rawDiagnosticUploaded": False}
+    starts = [row for row in live if row.get("type") == "thread.started"]
+    if len(starts) != 1 or not isinstance(starts[0].get("thread_id"), str) or not re.fullmatch(r"[a-f0-9-]{36}", starts[0]["thread_id"]):
+        return result
+    identifier, file, identity = starts[0]["thread_id"], None, None
+    try:
+        files = list(sessions.rglob("rollout-*" + identifier + ".jsonl"))
+        if len(files) != 1 or files[0] in before or files[0].is_symlink() or not files[0].resolve().is_relative_to(sessions.resolve()):
+            return result
+        file = files[0]
+        with open(file, "rb", opener=lambda path, flags: os.open(path, flags | os.O_NOFOLLOW)) as stream:
+            info = os.fstat(stream.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_size > 32 * 1024 * 1024 or not (
+                started - 2 <= info.st_mtime <= finished + 2 and started - 2 <= info.st_ctime <= finished + 2):
+                return result
+            observed_identity = (info.st_dev, info.st_ino)
+            data = stream.read(32 * 1024 * 1024 + 1)
+        rows, framing = diagnostic_json_lines(data)
+        metas = [row.get("payload") for row in rows if row.get("type") == "session_meta"]
+        check(not framing["overLimit"] and not framing["malformedRecords"] and len(metas) == 1 and isinstance(metas[0], dict),
+              "partial rollout framing is unverified")
+        meta = metas[0]
+        check(meta.get("id") == identifier and meta.get("cli_version") == VERSION and meta.get("originator") == "codex_exec" and
+              meta.get("source") == "exec" and meta.get("model_provider") == "openrouter", "partial rollout identity is unverified")
+        stamps = [datetime.fromisoformat(row["timestamp"].replace("Z", "+00:00")).timestamp() for row in rows]
+        check(stamps and all(started - 2 <= stamp <= finished + 2 for stamp in stamps), "partial rollout events are stale")
+        identity = observed_identity
+        result["rollout"] = {"status": "fresh_partial", **framing, **progress_counts(rows, rollout=True)}
+    except Exception:
+        result["rollout"] = {"status": "unavailable"}
+    finally:
+        if identity is not None:
+            try:
+                current = file.lstat()
+                if stat.S_ISREG(current.st_mode) and (current.st_dev, current.st_ino) == identity:
+                    file.unlink()
+            except OSError:
+                pass
+    return result
+
+
 def traced_control(command, redirect, env, area, native, label, activation):
     prefix = area / (label + ".trace")
     argv = [shutil.which("strace"), "-qq", "-ff", "-ttt", "-xx", "-s", "1048576",
@@ -157,6 +202,7 @@ def native_config(area):
         "analytics.enabled": False, "feedback.enabled": False,
         "otel.exporter": "none", "otel.trace_exporter": "none", "otel.metrics_exporter": "none",
         "features.unified_exec": True, "features.use_linux_sandbox_bwrap": True,
+        "features.shell_snapshot": False,
         "web_search": "disabled", "approval_policy": "never",
         "sandbox_workspace_write.network_access": True,
         "shell_environment_policy.inherit": "all",
@@ -177,7 +223,7 @@ def model_run(args, env, area, cache, gh_cache, sessions, receipt):
              "--skip-git-repo-check", "--cd", str(project), "--add-dir", str(cache), "--add-dir", str(gh_cache),
              "--model", args.model, PROMPT]
     prefix = area / "native-model.trace"
-    trace = [shutil.which("strace"), "--kill-on-exit", "-qq", "-ff", "-ttt", "-y", "-xx",
+    trace = [shutil.which("strace"), "--kill-on-exit", "-qq", "-ff", "-ttt", "-y", "-v", "-xx",
              "-s", "1048576", "-e", "trace=execve,read,write,writev,clone,clone3,exit_group",
              "-o", str(prefix), "/bin/bash", "-lc", shlex.join(argv)]
     before = set(sessions.rglob("rollout-*.jsonl")) if sessions.exists() else set()
@@ -185,22 +231,34 @@ def model_run(args, env, area, cache, gh_cache, sessions, receipt):
     child_env = dict(env, OPENROUTER_API_KEY=os.environ["OPENROUTER_API_KEY"], RUST_LOG="off")
     process = subprocess.Popen(trace, env=child_env, cwd=project, stdin=subprocess.DEVNULL,
                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
+    timed_out = False
     try:
-        output, errors = process.communicate(timeout=420)
-    except subprocess.TimeoutExpired:
-        os.killpg(process.pid, signal.SIGTERM)
-        try:
-            process.communicate(timeout=5)
-        except subprocess.TimeoutExpired:
-            os.killpg(process.pid, signal.SIGKILL)
-            process.communicate(timeout=5)
-        raise ProofError("native model run timed out; compact harness coverage remains unproved") from None
+        output, errors = process.communicate(timeout=MODEL_TIMEOUT_SECONDS)
+    except subprocess.TimeoutExpired as partial:
+        timed_out, output, errors = True, partial.output or b"", partial.stderr or b""
+        for termination in (signal.SIGTERM, signal.SIGKILL):
+            try:
+                os.killpg(process.pid, termination)
+            except ProcessLookupError:
+                pass
+            try:
+                output, errors = process.communicate(timeout=5)
+                break
+            except subprocess.TimeoutExpired as pending:
+                output = pending.output if pending.output is not None else output
+                errors = pending.stderr if pending.stderr is not None else errors
     finished = time.time()
-    assert_no_credentials(output + errors, [child_env["OPENROUTER_API_KEY"], env.get("GH_TOKEN")])
     receipt["inference"] = {"exitCode": process.returncode, "elapsedMs": round((finished - started) * 1000, 1),
+                            "timedOut": timed_out, "timeoutSeconds": MODEL_TIMEOUT_SECONDS,
+                            "hardDeadlineUTC": datetime.fromtimestamp(started + MODEL_TIMEOUT_SECONDS, timezone.utc).isoformat(),
                             "stdoutBytes": len(output), "stderrBytes": len(errors),
                             "providerWireCaptured": False, "telemetryDisabled": True,
-                            "providerCredentialExcludedFromTools": True, "diagnostics": safe_diagnostics(output + errors)}
+                            "shellSnapshotDisabledByOfficialConfiguration": True,
+                            "diagnostics": safe_diagnostics(output + errors)}
+    if timed_out:
+        receipt["inference"]["timeoutProgress"] = timeout_progress(output, sessions, before, started, finished)
+        raise ProofError("native model run timed out; compact harness coverage remains unproved") from None
+    assert_no_credentials(output + errors, [child_env["OPENROUTER_API_KEY"], env.get("GH_TOKEN")])
     check(process.returncode == 0, "native harness or provider exited unsuccessfully")
     live = json_lines(output)
     starts = [row for row in live if row.get("type") == "thread.started"]
@@ -289,7 +347,9 @@ def prove(args, receipt, area, evidence):
           "default private runtime state overlaps published evidence")
     proof, prefix = model_run(args, env, area, cache, gh_cache, codex_home / "sessions", receipt)
     receipt["traceDiagnostics"] = trace_diagnostics(prefix)
-    source, observed = trace_proof(prefix, native, args.node, args.lean, global_root)
+    source, observed = trace_proof(prefix, native, args.node, args.lean, global_root,
+                                   provider_credential=os.environ["OPENROUTER_API_KEY"], github_credential=env["GH_TOKEN"])
+    receipt["inference"]["providerCredentialExcludedFromTools"] = observed["toolEnvironment"]["providerCredentialExcludedFromTools"]
     original = source["brokerStream"]
     check(len(original) == proof["originalBytes"] and SHA(original) == proof["originalSHA256"],
           "model-visible recovery digest differs from independent same-invocation source")

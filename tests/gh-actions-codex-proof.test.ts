@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
@@ -12,6 +12,10 @@ const command = "gh run view 46908238911 --log --attempt 1 --repo jqlang/jq";
 const model = "nvidia/nemotron-3-ultra-550b-a55b:free";
 const prompt = "Use the native interactive terminal to inspect the requested GitHub log and return the evidence as JSON.";
 const receipt = "gh-actions:" + "a".repeat(32), digest = "b".repeat(64);
+const providerCanary = "synthetic-openrouter-private-canary", githubCanary = "synthetic-github-read-canary";
+const quoted = (value: string) => '"' + [...Buffer.from(value)].map(byte => "\\x" + byte.toString(16).padStart(2, "0")).join("") + '"';
+const environment = (entries: string[]) => "[" + entries.map(quoted).join(", ") + "]";
+const nativeEnvironment = ["PATH=/usr/bin:/bin", "GH_TOKEN=" + githubCanary];
 const view = "GitHub Actions — compact evidence\n" +
   "Windows divergence; original step UNKNOWN STEP\n" +
   `[full output: hugr-lean recall ${receipt}]\n` +
@@ -31,14 +35,48 @@ try:
         proof.validate_answer(request["answer"], request["script"], request["receipt"], request["digest"], request["expected"])
         value = None
     elif request["kind"] == "trace":
-        source, value = proof.trace_proof(*(Path(request[key]) for key in ("prefix", "native", "node", "lean", "global")))
-        value = {"nativeExecutions": value["nativeExecutions"], "brokerEOF": value["brokerEOF"]}
+        source, result = proof.trace_proof(*(Path(request[key]) for key in ("prefix", "native", "node", "lean", "global")),
+            provider_credential=request["provider_credential"], github_credential=request["github_credential"])
+        value = {key: result[key] for key in ("nativeExecutions", "brokerEOF", "toolEnvironment")}
+    elif request["kind"] == "environment":
+        launches = [(event, proof.executable(event)) for event in proof.events(Path(request["prefix"]))]
+        launches = [(event, launch) for event, launch in launches if launch is not None]
+        assert len(launches) == 1
+        event, launch = launches[0]
+        value = proof.tool_environment_proof([("syntheticProcess", event)], request["provider_credential"], request["github_credential"])
+        value["argv"] = [arg.decode() for arg in launch[1]]
+    elif request["kind"] in ("timeout_progress", "timeout_run"):
+        import importlib.util, subprocess, tempfile
+        from types import SimpleNamespace
+        from unittest.mock import Mock, patch
+        spec = importlib.util.spec_from_file_location("smoke", Path.cwd() / "scripts/gh-actions-codex-smoke.py")
+        smoke = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(smoke)
+        if request["kind"] == "timeout_progress":
+            value = smoke.timeout_progress(request["output"].encode(), Path(request["sessions"]),
+                {Path(path) for path in request["before"]}, request["started"], request["finished"])
+        else:
+            process = Mock(pid=123456, returncode=0)
+            process.communicate.side_effect = [subprocess.TimeoutExpired("synthetic", 720, output=request["output"].encode()),
+                                              (request["output"].encode(), b"")]
+            value = {"status": "failed", "compactHarnessSupport": "pending"}
+            with tempfile.TemporaryDirectory(prefix="lean-synthetic-timeout-") as directory:
+                area = Path(directory)
+                with patch.object(smoke.subprocess, "Popen", return_value=process), patch.object(smoke.os, "killpg"), \
+                     patch.dict(smoke.os.environ, {"OPENROUTER_API_KEY": request["provider_credential"]}):
+                    try:
+                        smoke.model_run(SimpleNamespace(codex_bin=Path("/synthetic/codex"), model=proof.MODEL),
+                            {"GH_TOKEN": request["github_credential"]}, area, area / "cache", area / "gh", area / "sessions", value)
+                    except proof.ProofError as error:
+                        value["error"] = str(error)
+            value["communicateTimeouts"] = [call.kwargs["timeout"] for call in process.communicate.call_args_list]
     else:
         raise ValueError("unknown synthetic fixture action")
     print(json.dumps({"accepted": True, "value": value}))
 except Exception as error:
     # Test diagnostics must never echo raw transcripts or syscall payloads.
-    print(json.dumps({"accepted": False, "errorType": type(error).__name__}))
+    print(json.dumps({"accepted": False, "errorType": type(error).__name__,
+                      "error": str(error) if isinstance(error, proof.ProofError) else "private decoder rejected evidence"}))
 `;
 
 function probe(request: Item): Item {
@@ -204,8 +242,7 @@ function traceFixture(t: { after(fn: () => void): void }, mode: "valid" | "unrel
   const native = join(root, "native", "gh"), node = join(root, "node"), lean = join(root, "dist", "cli", "index.js");
   const global = join(root, "global"), shim = join(global, "bin", "gh"), entry = join(root, "dist", "cli", "global-run.js");
   for (const file of [native, node, lean, shim, entry]) { mkdirSync(resolve(file, ".."), { recursive: true }); writeFileSync(file, "fixture"); }
-  const quoted = (value: string) => '"' + [...Buffer.from(value)].map(byte => "\\x" + byte.toString(16).padStart(2, "0")).join("") + '"';
-  const exec = (path: string, args: string[]) => `execve(${quoted(path)}, [${args.map(quoted).join(", ")}], 0x0 /* 3 vars */) = 0`;
+  const exec = (path: string, args: string[]) => `execve(${quoted(path)}, [${args.map(quoted).join(", ")}], ${environment(nativeEnvironment)}) = 0`;
   const argv = command.split(" ").slice(1), prefix = join(root, "trace");
   const traces: [number, string[]][] = [
     [10, ["1.000001 " + exec("/bin/bash", ["/bin/bash", "-i"]), `1.000002 clone(child_stack=NULL, flags=SIGCHLD) = ${mode === "unrelated" ? 99 : 20}`, "2.000004 exit_group(0) = ?"]],
@@ -220,11 +257,158 @@ function traceFixture(t: { after(fn: () => void): void }, mode: "valid" | "unrel
     traces.shift();
   }
   for (const [pid, lines] of traces) writeFileSync(prefix + "." + pid, lines.join("\n") + "\n");
-  return { kind: "trace", prefix, native, node, lean, global };
+  return { kind: "trace", prefix, native, node, lean, global, provider_credential: providerCanary, github_credential: githubCanary };
 }
 
 test("independent trace binds native gh and collector to the model-opened interactive shell", t => {
-  assert.equal(probe(traceFixture(t)).accepted, true);
+  const result = probe(traceFixture(t));
+  assert.equal(result.accepted, true);
+  assert.equal(result.value.toolEnvironment.providerCredentialExcludedFromTools, true);
+  assert.deepEqual(result.value.toolEnvironment.processes, [
+    { role: "interactiveBash", pid: 10 }, { role: "activatedShim", pid: 20 }, { role: "installedCli", pid: 20 },
+    { role: "documentBroker", pid: 21 }, { role: "nativeGh", pid: 22 },
+  ]);
   assert.equal(probe(traceFixture(t, "unrelated")).accepted, false, "an unrelated interactive shell cannot authorize attribution");
   assert.equal(probe(traceFixture(t, "replaced")).accepted, false, "a PID that replaced Bash cannot prove Bash retained the terminal");
+});
+
+test("every native process must exclude provider credentials and retain the exact GitHub read credential", t => {
+  for (const [pid, lineIndex] of [[10, 0], [20, 0], [20, 1], [21, 0], [22, 0]] as const) {
+    for (const entries of [
+      [...nativeEnvironment, "OPENROUTER_API_KEY=" + providerCanary],
+      [...nativeEnvironment, "UNRELATED=" + providerCanary],
+      [...nativeEnvironment, "OPENROUTER_API_KEY="],
+      ["PATH=/usr/bin:/bin"], ["GH_TOKEN=wrong"], [...nativeEnvironment, "GH_TOKEN=" + githubCanary],
+    ]) {
+      const request = traceFixture(t), file = request.prefix + "." + pid;
+      const lines = readFileSync(file, "utf8").split("\n");
+      lines[lineIndex] = lines[lineIndex]!.replace(environment(nativeEnvironment), environment(entries));
+      writeFileSync(file, lines.join("\n"));
+      const result = probe(request);
+      assert.equal(result.accepted, false, "unverified native environment was accepted");
+      assert.equal(result.errorType, "ProofError");
+      assert.ok(!JSON.stringify(result).includes(providerCanary) && !JSON.stringify(result).includes(githubCanary));
+    }
+  }
+});
+
+test("missing, truncated or malformed execve environments fail with fixed private diagnostics", t => {
+  for (const replacement of ["0x0 /* 2 vars */", "[" + quoted("GH_TOKEN=" + githubCanary) + ", ...]",
+    environment(["MALFORMED"]), '["not hex ' + providerCanary + '"]']) {
+    const request = traceFixture(t), file = request.prefix + ".22";
+    writeFileSync(file, readFileSync(file, "utf8").replace(environment(nativeEnvironment), replacement));
+    const result = probe(request);
+    assert.equal(result.accepted, false);
+    assert.equal(result.errorType, "ProofError");
+    assert.ok(!JSON.stringify(result).includes(providerCanary) && !JSON.stringify(result).includes(githubCanary));
+    assert.ok(!JSON.stringify(result).includes("\\x"), "hex-encoded private values must not enter public diagnostics");
+  }
+  const request = traceFixture(t), file = request.prefix + ".22";
+  writeFileSync(file, readFileSync(file, "utf8").replace("execve(", "execve(unrecognized " + quoted(providerCanary) + ", "));
+  const result = probe(request);
+  assert.equal(result.error, "private native execution trace could not be decoded");
+  const truncated = traceFixture(t), truncatedFile = truncated.prefix + ".22";
+  writeFileSync(truncatedFile, readFileSync(truncatedFile, "utf8").replace("[" + quoted("gh") + ", ",
+    "[" + quoted("gh") + ", " + quoted(providerCanary) + "..., "));
+  const truncatedResult = probe(truncated);
+  assert.equal(truncatedResult.error, "private native execution trace could not be decoded");
+  assert.ok(!JSON.stringify(truncatedResult).includes(providerCanary) && !JSON.stringify(truncatedResult).includes("\\x"));
+});
+
+test("real strace -v -xx preserves argv parsing and rejects a synthetic provider credential", { skip: process.platform !== "linux" }, t => {
+  const available = spawnSync("strace", ["--version"], { encoding: "utf8" });
+  if ((available.error as NodeJS.ErrnoException | undefined)?.code === "ENOENT" && process.env.GITHUB_ACTIONS !== "true") {
+    return t.skip("local strace is unavailable; the hosted native gate still requires it");
+  }
+  assert.ifError(available.error);
+  assert.equal(available.status, 0);
+  const root = mkdtempSync(join(tmpdir(), "lean-codex-environment-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const leaked of [false, true]) {
+    const prefix = join(root, leaked ? "leaked" : "clean");
+    const args = ["/bin/bash", "--noprofile", "--norc", "-c", "exit 0", 'literal , [ ] " = value'];
+    const child = spawnSync("strace", ["-qq", "-ff", "-ttt", "-v", "-xx", "-s", "1048576",
+      "-e", "trace=execve", "-o", prefix, ...args], {
+      env: { PATH: "/usr/bin:/bin", GH_TOKEN: githubCanary, FIXTURE: 'literal , [ ] " = value',
+        ...(leaked ? { OPENROUTER_API_KEY: providerCanary } : {}) },
+      encoding: "utf8", timeout: 10000,
+    });
+    assert.ifError(child.error);
+    if (child.status !== 0 && process.env.GITHUB_ACTIONS !== "true" &&
+      /PTRACE_TRACEME: Operation not permitted/u.test(child.stderr)) {
+      return t.skip("local ptrace is unavailable; the hosted native gate still requires the real trace");
+    }
+    assert.equal(child.status, 0, "the private synthetic strace must complete");
+    assert.equal(child.stdout, "");
+    assert.equal(child.stderr, "");
+    const result = probe({ kind: "environment", prefix, provider_credential: providerCanary, github_credential: githubCanary });
+    assert.equal(result.accepted, !leaked);
+    if (!leaked) assert.deepEqual(result.value.argv, args);
+    else assert.equal(result.error, "provider credential reached a native tool process environment");
+    assert.ok(!JSON.stringify(result).includes(providerCanary) && !JSON.stringify(result).includes(githubCanary));
+  }
+});
+
+function timeoutFixture(t: { after(fn: () => void): void }): Item {
+  const sessions = mkdtempSync(join(tmpdir(), "lean-codex-progress-"));
+  t.after(() => rmSync(sessions, { recursive: true, force: true }));
+  const id = "12345678-1234-1234-1234-123456789abc", timestamp = new Date().toISOString();
+  const file = join(sessions, "rollout-" + id + ".jsonl");
+  const rows = [
+    { type: "session_meta", payload: { id, cli_version: "0.118.0", originator: "codex_exec", source: "exec", model_provider: "openrouter" } },
+    call("exec_command", "open", { cmd: providerCanary }), output("open", githubCanary),
+    call("write_stdin", "log", { chars: providerCanary }), output("log", view + providerCanary),
+    call("write_stdin", "poll", { chars: "" }), output("poll", ""),
+    call(providerCanary, "unknown", { private: githubCanary }), output("unknown", view),
+  ].map(row => ({ ...row, timestamp }));
+  writeFileSync(file, rows.map(row => JSON.stringify(row)).join("\n") + '\n{"private":"' + providerCanary);
+  const outputText = [
+    { type: "thread.started", thread_id: id }, { type: "turn.started" },
+    { type: "item.started", item: { type: "command_execution", command: providerCanary, aggregated_output: githubCanary } },
+    { type: providerCanary, payload: githubCanary },
+  ].map(row => JSON.stringify(row)).join("\n") + "\ninvalid-private-" + providerCanary + "\n{";
+  const now = Date.now() / 1000;
+  return { kind: "timeout_progress", sessions, file, output: outputText, before: [], started: now - 5, finished: now + 5 };
+}
+
+test("timeout progress counts only fresh native results and publishes no private text", t => {
+  const request = timeoutFixture(t), result = probe(request);
+  assert.equal(result.accepted, true);
+  assert.equal(result.value.qualification, false);
+  assert.equal(result.value.live.events["thread.started"], 1);
+  assert.equal(result.value.live.commandItemStartEvents, 1);
+  assert.equal(result.value.live.malformedRecords, 1);
+  assert.equal(result.value.live.partialFinalRecord, true);
+  assert.equal(result.value.rollout.status, "fresh_partial");
+  assert.deepEqual(result.value.rollout.nativeToolCalls, { exec_command: 1, write_stdin: 2 });
+  assert.equal(result.value.rollout.nativeToolResultRecords, 3);
+  assert.equal(result.value.rollout.toolCompactHeadingCount, 1);
+  assert.equal(result.value.rollout.toolRecoveryFooterCount, 1);
+  assert.ok(!JSON.stringify(result).includes(providerCanary) && !JSON.stringify(result).includes(githubCanary));
+  assert.equal(existsSync(request.file), false, "only the validated fresh rollout is removed");
+});
+
+test("timeout diagnosis preserves pre-existing or unverified session files", t => {
+  for (const mode of ["previous", "identity", "timestamp"]) {
+    const request = timeoutFixture(t);
+    if (mode === "previous") request.before = [request.file];
+    if (mode === "identity") writeFileSync(request.file, readFileSync(request.file, "utf8").replace('"source":"exec"', '"source":"other"'));
+    if (mode === "timestamp") request.started = request.finished + 30;
+    assert.equal(probe(request).value.rollout.status, "unavailable");
+    assert.equal(existsSync(request.file), true, "unverified session data must not be removed");
+  }
+});
+
+test("a 720-second timeout remains failed even if the harness exits during termination grace", () => {
+  const outputText = JSON.stringify({ type: "thread.started", thread_id: "12345678-1234-1234-1234-123456789abc" }) + "\n";
+  const result = probe({ kind: "timeout_run", output: outputText, provider_credential: providerCanary, github_credential: githubCanary }).value;
+  assert.equal(result.status, "failed");
+  assert.equal(result.compactHarnessSupport, "pending");
+  assert.match(result.error, /native model run timed out/u);
+  assert.equal(result.inference.timedOut, true);
+  assert.equal(result.inference.timeoutSeconds, 720);
+  assert.ok(Number.isFinite(Date.parse(result.inference.hardDeadlineUTC)));
+  assert.deepEqual(result.communicateTimeouts, [720, 5]);
+  assert.equal(result.inference.timeoutProgress.live.events["thread.started"], 1, "communicate output must not be double counted");
+  assert.equal(result.inference.timeoutProgress.qualification, false);
 });
