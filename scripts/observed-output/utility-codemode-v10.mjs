@@ -10,7 +10,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { setTimeout as delay } from "node:timers/promises";
 import { CLIENT, MODEL, clientEnvironment, validateConfiguration, validateModel } from "./utility-client.mjs";
-import { CONTROLS, json, hash, put, verified, prepare, validateBundle, validateRuntime, validateSetupReceipt } from "./utility-codemode-v10-plan.mjs";
+import { CONTROLS, json, hash, put, verified, prepare, validateBundle, validateRuntime, validateSetupReceipt, validateCurrentNode } from "./utility-codemode-v10-plan.mjs";
 import { finalPrompt, validateGenerationPrompt } from "./utility-codemode-generation-contract.mjs";
 import { observationStatus, parseGeneration, finalAnswerValid, runtimeStatus, publicExecution, studySummary as legacySummary } from "./utility-codemode.mjs";
 
@@ -24,6 +24,7 @@ export function studySummary(manifest, rows) {
 export async function executeStudy({ manifest, pins, descriptor, loadPrompt, observe, replay, encode, decode, save, signal,
   now = () => performance.now(), sleep = (ms, signal) => delay(ms, undefined, { signal }) }) {
   assert.equal(manifest.protocol, 10); assert.deepEqual(manifest.cap, CONTROLS.cap, "Changed phase/workflow limits");
+  assert.deepEqual(manifest.nodeRuntime, CONTROLS.nodeRuntime, "Changed admitted Node runtime");
   const rows = [], usedSessions = new Set(); let blocked = false, lastSubmissionStart;
   try {
   for (const planned of manifest.workflows) {
@@ -35,6 +36,7 @@ export async function executeStudy({ manifest, pins, descriptor, loadPrompt, obs
       let phaseRow = { id: phaseId, attempted: false, observationComplete: false, usage: { primaryTokens: null } };
       if (blocked || signal?.aborted) phaseRow.error = "not attempted after access, accounting, identity, evidence, cleanup or interruption block";
       else try {
+        await validateCurrentNode(manifest.nodeRuntime);
         if (lastSubmissionStart !== undefined) { const wait = CONTROLS.cap.minimumSubmissionIntervalMilliseconds - (now() - lastSubmissionStart); if (wait > 0) { assert(wait < deadline - now(), "Workflow cap exhausted before scheduled submission"); await sleep(Math.ceil(wait), signal); } }
         assert(!signal?.aborted, "Study interrupted");
         const user = phase.dynamic ? finalPrompt(entry, generation, execution) : await loadPrompt(phase);
@@ -90,6 +92,7 @@ export async function executeStudy({ manifest, pins, descriptor, loadPrompt, obs
   return rows;
 }
 export async function run({ bundle, out, opencode, dependenciesRoot, executablePath, manifestSHA256, pinsSHA256 }) {
+  const nodeRuntime = await validateCurrentNode();
   assert.equal(process.platform, "linux"); bundle = path.resolve(bundle); out = path.resolve(out); opencode = path.resolve(opencode);
   const checked = await validateBundle(bundle, manifestSHA256, pinsSHA256), { manifest, pins, config, descriptor } = checked;
   assert.equal(hash(await readFile(opencode)), CLIENT.binarySHA256); assert(executablePath, "Pinned browser executable required");
@@ -105,13 +108,14 @@ export async function run({ bundle, out, opencode, dependenciesRoot, executableP
   await mkdir(cwd, { recursive: true }); await mkdir(path.join(runtime, "config/opencode"), { recursive: true });
   const env = clientEnvironment(runtime, config), stop = new AbortController(), save = (name, bytes) => put(out, name, bytes);
   const setup = async (name, argv, timeout) => {
+    await validateCurrentNode(manifest.nodeRuntime);
     const receipt = await execute(opencode, argv, { cwd, env, timeout, signal: stop.signal, shutdownGrace: 1500 });
     await save(`setup/${name}.json`, json({ ...receipt, stdout: undefined, stderr: undefined,
       stdoutSHA256: hash(receipt.stdout), stderrSHA256: hash(receipt.stderr) }));
     return validateSetupReceipt(receipt);
   };
   const interrupt = () => stop.abort(); process.once("SIGINT", interrupt); process.once("SIGTERM", interrupt); let rows;
-  await save("manifest.json", checked.raw); await save("run.json", json({ startedAt: new Date().toISOString(), manifestSHA256, pinsSHA256, client: CLIENT, scope: CONTROLS.scope, availabilityRequests: 0 }));
+  await save("manifest.json", checked.raw); await save("run.json", json({ startedAt: new Date().toISOString(), manifestSHA256, pinsSHA256, nodeRuntime, client: CLIENT, scope: CONTROLS.scope, availabilityRequests: 0 }));
   try {
     const version = await setup("version", ["--version"], 30000); assert.equal(version.stdout.trim(), CLIENT.version);
     const metadata = await setup("models", ["models", MODEL.providerID, "--verbose"], 60000); validateModel(metadata.stdout, JSON.parse(checked.modelBytes));
@@ -122,6 +126,7 @@ export async function run({ bundle, out, opencode, dependenciesRoot, executableP
       loadPrompt: async phase => (await verified(bundle, phase.prompt)).toString("utf8"),
       observe: args => observeNativeSession({ ...args, opencode, cwd, env, expectedResponseModel: pins.expectedResponseModel, expectedResponseProvider: pins.expectedResponseProvider }),
       replay: async ({ entry, code, workflow }) => {
+        await validateCurrentNode(manifest.nodeRuntime);
         await validateRuntime({ dependenciesRoot, executablePath, pins, descriptor });
         return runSupervisedReplay({ dependenciesRoot, expectedRuntime: pins.runtime, call: entry.call, text: (await verified(bundle, entry.original)).toString("utf8"), code, executablePath,
           out: path.join(out, workflow, "official-runtime"), executorTimeoutMilliseconds: CONTROLS.cap.executorMilliseconds,

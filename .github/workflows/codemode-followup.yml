@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 22.17.1
+          node-version: 24.22.3
           cache: npm
           cache-dependency-path: fixtures/observed-output/codemode/runtime/package-lock.json
       - name: Record exact bootstrap identity
@@ -37,19 +37,23 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
+          import { createHash } from 'node:crypto';
           import { execFileSync } from 'node:child_process';
-          import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+          import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
           const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
           const head = git('rev-parse', 'HEAD'), sourceTree = git('rev-parse', 'HEAD:src');
+          const nodeExecutableSHA256 = createHash('sha256').update(readFileSync(process.execPath)).digest('hex');
           assert.equal(head, process.env.GITHUB_SHA); assert.equal(head, process.env.WORKFLOW_SHA);
           assert.equal(sourceTree, '78ee9ba04ac329c27ca20937eb1373f949d84be1');
           mkdirSync(process.env.CODEMODE_EVIDENCE);
           writeFileSync(`${process.env.CODEMODE_EVIDENCE}/identity.json`, JSON.stringify({
             head, workflowSHA: process.env.WORKFLOW_SHA, sourceTree, platform: process.platform,
-            node: process.version, runId: process.env.GITHUB_RUN_ID, runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+            node: process.version, nodeExecutableSHA256, runId: process.env.GITHUB_RUN_ID, runAttempt: process.env.GITHUB_RUN_ATTEMPT,
             qualificationDriverPresent: existsSync('scripts/observed-output/codemode-followup-qualification.mjs'),
             scope: 'Research runtime setup; qualification requires the separate complete replay report; no provider requests',
           }, null, 2) + '\n');
+          assert.equal(process.version, 'v24.22.3');
+          assert.equal(nodeExecutableSHA256, 'acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa');
           NODE
       - name: Install the locked temporary research runtime
         run: |
@@ -99,7 +103,7 @@ jobs:
           npm run typecheck 2>&1 | tee "$CODEMODE_EVIDENCE/typecheck.log"
           npm run structure 2>&1 | tee "$CODEMODE_EVIDENCE/structure.log"
           npm run build 2>&1 | tee "$CODEMODE_EVIDENCE/build.log"
-          node --import tsx --test tests/observed-output-codemode-replay.test.ts tests/observed-output-codemode-supervisor.test.ts tests/observed-output-codemode-study.test.ts tests/observed-output-codemode-v10-study.test.ts tests/observed-output-utility-client-lifecycle.test.ts 2>&1 | tee "$CODEMODE_EVIDENCE/tests.log"
+          node --import tsx --test tests/observed-output-codemode-replay.test.ts tests/observed-output-codemode-supervisor.test.ts tests/observed-output-codemode-study.test.ts tests/observed-output-codemode-v10-study.test.ts tests/observed-output-utility-client-lifecycle.test.ts tests/observed-output-codemode-followup-qualification.test.ts 2>&1 | tee "$CODEMODE_EVIDENCE/tests.log"
       - name: Qualify all official replay controls
         run: |
           set -o pipefail

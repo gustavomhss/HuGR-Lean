@@ -85,3 +85,38 @@ reviews remain required before the new manifest is activated.
 
 All publication is through an isolated draft PR stacked on the closed result
 branch. No merge, release or product promotion is part of this work.
+
+## Runtime binding after the first integrated CI block
+
+The first source candidate, `11c0ea1b0ae95c85c70470f83211d543a7d99164`,
+passed 48 tests and all 19 official replay proofs but failed the first normal
+native control under Node 22.17.1. Its artifact and independent failure addendum
+are preserved under `fixtures/observed-output/codemode/v10/qualification-blocks/source-11c0ea1`.
+The raw evidence proves one synthetic request and 49 known tokens. The first
+aggregate incorrectly reported zero because it checked worker success before
+loading the saved report; the new aggregator preserves failed-worker evidence
+and does not convert an unreadable attempted case into a zero count.
+
+Controlled loopback probes separate the runtime issue from OpenCode and show
+abort failing after explicit GC on Node 22.17.1 and succeeding on Node 24.22.3.
+Primary sources are [Undici issue 4627](https://github.com/nodejs/undici/issues/4627)
+and [fix 4750](https://github.com/nodejs/undici/pull/4750), merged as
+`a4eaed1124ec084665d215af6395c70439a7dd5a`.
+The Node 24.22.3 fetch source at
+`deps/undici/src/lib/web/fetch/index.js`, Git blob
+`2a63b5bd8aa2718952f49faf45252505aa96dc08`, contains the retention fix;
+the corresponding Node 22.17.1 blob is
+`b74ccf9deb837e54ff7c954c0ee6eab8783e2f1d`.
+No new SSE transport is introduced.
+
+The prospective qualification and inference path now require Node 24.22.3,
+executable SHA-256
+`acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa`.
+CI records the actual identity before rejecting a mismatch; pins, manifest and
+run guards bind it. The comparison keeps the same model/client, prompts,
+reader/executor, caps and cost rules. Historical source records remain intact.
+This controlled reproduction does not establish that GC happened during the
+failed CI, explain its backend's internal shutdown state, or establish the
+cause of Protocol 9's historical failure. Background dependency installation
+and signal handling were investigated separately; an unsuccessful attempt to
+observe that window is recorded as inconclusive, without relaxing the gates.

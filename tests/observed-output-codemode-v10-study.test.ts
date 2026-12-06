@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 // @ts-expect-error Research-only JavaScript helpers do not ship declarations.
-import { CONTROLS, SOURCE_FILES, REQUIRED_HARNESS, NATIVE_QUALIFICATION_SOURCES, CLEANUP_BOUNDS, SYSTEM, json, hash, buildCorpus, studyPlan, checkedPins, validateQualification, validateNativeQualification, validateNativePrompt } from "../scripts/observed-output/utility-codemode-v10-plan.mjs";
+import { CONTROLS, SOURCE_FILES, REQUIRED_HARNESS, NATIVE_QUALIFICATION_SOURCES, CLEANUP_BOUNDS, NODE_RUNTIME, SYSTEM, json, hash, buildCorpus, studyPlan, checkedPins, validateQualification, validateNativeQualification, validateNativePrompt, validateNodeIdentity, validateCurrentNode } from "../scripts/observed-output/utility-codemode-v10-plan.mjs";
 // @ts-expect-error Research-only JavaScript helpers do not ship declarations.
 import { studyPlan as oldPlan, CONTROLS as OLD_CONTROLS } from "../scripts/observed-output/utility-codemode-plan.mjs";
 // @ts-expect-error Research-only JavaScript helpers do not ship declarations.
@@ -76,7 +76,7 @@ async function fakeRun(mutate?: (result: Data, phase: Data) => void) {
 }
 async function pinFixture(): Promise<Data> {
   const old = JSON.parse(await readFile(path.join(ROOT, "fixtures/observed-output/codemode/study/metadata-qualified/pins.json"), "utf8"));
-  return { ...old, protocol: 10, nativeLifecycleQualificationSHA256: "e".repeat(64),
+  return { ...old, protocol: 10, nodeRuntime: NODE_RUNTIME, nativeLifecycleQualificationSHA256: "e".repeat(64),
     generationContractSHA256: hash(GENERATION_INSTRUCTION), finalContextSHA256: hash(FINAL_CONTEXT),
     harnessSHA256: Object.fromEntries(REQUIRED_HARNESS.map((file: string) => [file, "d".repeat(64)])) };
 }
@@ -187,7 +187,21 @@ test("P10 pins require the new observer and exact generation and final context c
   const missingObserver = structuredClone(fixture); delete missingObserver.harnessSHA256["utility-client-lifecycle.mjs"];
   assert.throws(() => check(missingObserver));
   for (const key of ["generationContractSHA256", "finalContextSHA256"]) assert.throws(() => check({ ...fixture, [key]: "f".repeat(64) }));
+  const missingNode = structuredClone(fixture); delete missingNode.nodeRuntime; assert.throws(() => check(missingNode));
+  assert.throws(() => check({ ...fixture, nodeRuntime: { ...NODE_RUNTIME, version: "v22.17.1" } }));
   assert.throws(() => check({ ...fixture, protocol: 9 }));
+});
+
+test("Node admission binds the actual executable and rejects version or byte identity drift before submission", async () => {
+  assert.equal(NODE_RUNTIME.version, "v24.22.3"); assert.deepEqual(CONTROLS.nodeRuntime, NODE_RUNTIME);
+  assert.deepEqual(await validateCurrentNode(), NODE_RUNTIME);
+  assert.throws(() => validateNodeIdentity({ ...NODE_RUNTIME, version: "v22.17.1" }));
+  assert.throws(() => validateNodeIdentity({ ...NODE_RUNTIME, executableSHA256: "0".repeat(64) }));
+  assert.throws(() => validateNodeIdentity(NODE_RUNTIME, { ...NODE_RUNTIME, executableSHA256: "0".repeat(64) }));
+  const fixture = await plan(); let calls = 0;
+  await assert.rejects(() => executeStudy({ manifest: { ...fixture.manifest, nodeRuntime: { ...NODE_RUNTIME, version: "v22.17.1" } },
+    observe: async () => { calls++; throw new Error("No submission is allowed"); } }), /Changed admitted Node runtime/);
+  assert.equal(calls, 0);
 });
 
 test("native setup exit zero cannot hide forced descendants, inherited pipes or missing ownership", () => {
@@ -218,7 +232,7 @@ async function nativeQualificationFixture() {
     if (mode === "forced") {
       result.backendReceipt.forced = true; result.backendReceipt.signal = "SIGKILL"; result.analysis.usage.primaryTokens = null;
       result.analysis.structuralSuccess = false; result.analysis.problems = result.analysis.accountingProblems = ["native backend cleanup failed or exceeded its bound"];
-      const manifest = { protocol: 10, cap: CONTROLS.cap, system: SYSTEM, cases: [{ id: "synthetic", question: "synthetic", call: {} }],
+      const manifest = { protocol: 10, cap: CONTROLS.cap, nodeRuntime: CONTROLS.nodeRuntime, system: SYSTEM, cases: [{ id: "synthetic", question: "synthetic", call: {} }],
         workflows: [0, 1].map(n => ({ id: `control-${n}`, case: "synthetic", condition: "native", phases: [`control-${n}-final`] })),
         phases: [0, 1].map(n => ({ id: `control-${n}-final`, kind: "final", dynamic: false })) };
       let invocations = 0;
@@ -240,7 +254,8 @@ async function nativeQualificationFixture() {
   }
   const qualification = { candidateSHA: pins.candidateSHA, artifactSHA256: "a".repeat(64) };
   const report = { protocol: 10, phase: "codemode-followup-native-qualification-v1", status: "qualified", candidateSHA: pins.candidateSHA, sourceTree: pins.sourceTree,
-    artifactSHA256: qualification.artifactSHA256, evidenceIndexSHA256: "b".repeat(64), platform: "linux", modelRequests: 0, kafkaProducerCalls: 0, syntheticRequests: 4,
+    artifactSHA256: qualification.artifactSHA256, evidenceIndexSHA256: "b".repeat(64), platform: "linux", node: NODE_RUNTIME.version, nodeRuntime: NODE_RUNTIME,
+    modelRequests: 0, kafkaProducerCalls: 0, syntheticRequests: 4,
     binarySHA256: CLIENT.binarySHA256, inputSHA256: "f".repeat(64), promptSHA256: phase.prompt.sha256,
     generationContractSHA256: pins.generationContractSHA256, finalContextSHA256: pins.finalContextSHA256, lifecycle,
     contract: { example: NESTED, parserAccepted: true }, cases };
@@ -264,7 +279,9 @@ test("native declared counters cannot substitute for missing, contradictory or f
   const fixture = await nativeQualificationFixture();
   const mutations = [
     (q: Data) => { q.protocol = 9; }, (q: Data) => { q.candidateSHA = "0".repeat(40); }, (q: Data) => { q.artifactSHA256 = "0".repeat(64); },
-    (q: Data) => { q.modelRequests = 1; }, (q: Data) => { q.lifecycle.bounds.reserveMilliseconds = 6500; },
+    (q: Data) => { q.modelRequests = 1; }, (q: Data) => { q.node = "v22.17.1"; }, (q: Data) => { q.lifecycle.bounds.reserveMilliseconds = 6500; },
+    (q: Data) => { delete q.nodeRuntime; }, (q: Data) => { q.nodeRuntime.version = "v22.17.1"; },
+    (q: Data) => { q.nodeRuntime.executableSHA256 = "0".repeat(64); },
     (q: Data) => { q.cases.pop(); }, (q: Data) => { q.cases[1].id = "normal-a"; }, (q: Data) => { q.cases[0].passed = false; },
     (q: Data) => { q.cases[0].ownership.remainingChildren = [123]; }, (q: Data) => { q.cases[0].ownership.killedPids = [123]; },
     (q: Data) => { q.cases[0].report.deliveredPromptMatches = false; }, (q: Data) => { q.cases[0].report.promptSHA256 = "0".repeat(64); },
@@ -291,11 +308,16 @@ test("native declared counters cannot substitute for missing, contradictory or f
 test("P10 retains exact-head official replay qualification and all nineteen controls", async () => {
   const pins = await pinFixture();
   const previous = JSON.parse(await readFile(path.join(ROOT, "fixtures/observed-output/codemode/study/metadata-qualified/qualification.json"), "utf8"));
-  const qualification = { ...previous, protocol: 10 };
+  const qualification = { ...previous, protocol: 10, replayReport: { ...previous.replayReport, node: NODE_RUNTIME.version },
+    identity: { head: previous.candidateSHA, workflowSHA: previous.candidateSHA, sourceTree: previous.sourceTree, platform: "linux",
+      node: NODE_RUNTIME.version, nodeExecutableSHA256: NODE_RUNTIME.executableSHA256, runId: String(previous.ciRun.id), runAttempt: String(previous.ci.run_attempt) } };
   const check = (value: Data) => { const bytes = Buffer.from(json(value)); return validateQualification({ ...pins, qualificationSHA256: hash(bytes) }, bytes); };
   assert.deepEqual(check(qualification), qualification);
   assert.throws(() => check({ ...qualification, protocol: 9 }));
   const badHead = structuredClone(qualification); badHead.ci.workflow_sha = "0".repeat(40); assert.throws(() => check(badHead));
+  const wrongNode = structuredClone(qualification); wrongNode.identity.nodeExecutableSHA256 = "0".repeat(64); assert.throws(() => check(wrongNode));
+  const wrongVersion = structuredClone(qualification); wrongVersion.identity.node = "v22.17.1"; assert.throws(() => check(wrongVersion));
+  const wrongReplay = structuredClone(qualification); wrongReplay.replayReport.node = "v22.17.1"; assert.throws(() => check(wrongReplay));
   const missing = structuredClone(qualification); missing.replayReport.outcomes = missing.replayReport.outcomes.filter((item: Data) => item.id !== "supervisor-preemption");
   assert.throws(() => check(missing));
 });

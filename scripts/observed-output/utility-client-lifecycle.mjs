@@ -42,7 +42,7 @@ export function lifecycleProblems({ backendReceipt, backendURL, eventsStatus, li
 // in its own external process controller after the ordinary persisted barrier.
 export async function closeNativeObservation({ stream, backend, observer }) {
   const started = performance.now(), lifecycle = { version: LIFECYCLE.version, errors: [] };
-  let backendReceipt, timer;
+  let backendReceipt, timer, eventsClosed = false;
   lifecycle.eventsCloseRequestedAt = new Date().toISOString();
   try {
     // close() aborts its owned fetch synchronously before returning its promise.
@@ -51,9 +51,11 @@ export async function closeNativeObservation({ stream, backend, observer }) {
     await Promise.race([closing, new Promise((_resolve, reject) => {
       timer = setTimeout(() => reject(new Error("owned SSE cancellation did not settle within its bound")), CLEANUP_BOUNDS.eventsCloseMilliseconds);
     })]);
+    eventsClosed = stream?.status?.().ended === true;
   } catch (error) { lifecycle.errors.push("SSE close: " + error.message); }
   finally { clearTimeout(timer); }
-  lifecycle.eventsClosedAt = new Date().toISOString();
+  lifecycle.eventsWaitFinishedAt = new Date().toISOString();
+  lifecycle.eventsClosedAt = eventsClosed ? lifecycle.eventsWaitFinishedAt : null;
   lifecycle.backendCloseRequestedAt = new Date().toISOString();
   try { if (backend) backendReceipt = await backend.close(); } catch (error) { lifecycle.errors.push("backend close: " + error.message); }
   lifecycle.backendClosedAt = new Date().toISOString();

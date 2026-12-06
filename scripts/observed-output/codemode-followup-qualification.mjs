@@ -10,6 +10,7 @@ import { CLIENT } from "./utility-client.mjs";
 import { SYSTEM, SOURCE_FILES, SOURCE_TREE, buildCorpus, hash, json } from "./utility-codemode-plan.mjs";
 import { GENERATION_INSTRUCTION, FINAL_CONTEXT, generationPrompt, validateGenerationPrompt } from "./utility-codemode-generation-contract.mjs";
 import { LIFECYCLE } from "./utility-client-lifecycle.mjs";
+import { validateCurrentNode } from "./utility-codemode-v10-plan.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const PARENT = "18649abdc95f48699a93992ac6063afa7f4ac5b2";
@@ -63,8 +64,28 @@ function checkCase(item, report, inputSHA256, promptSHA256) {
   }
 }
 
+export async function retainCaseEvidence(caseDirectory, supervisionDirectory, workerFailure) {
+  const names = [join(caseDirectory, "report.json"), join(supervisionDirectory, "descendants.json")];
+  const loaded = await Promise.allSettled(names.map(async file => JSON.parse(await readFile(file))));
+  const evidenceErrors = loaded.flatMap((result, index) => result.status === "rejected" ?
+    [{ artifact: index === 0 ? "report.json" : "descendants.json", message: result.reason.message }] : []);
+  return { report: loaded[0].status === "fulfilled" ? loaded[0].value : null,
+    ownership: loaded[1].status === "fulfilled" ? loaded[1].value : null,
+    failure: workerFailure ?? (evidenceErrors.length ? { name: "EvidenceReadError", message: json(evidenceErrors) } : null), evidenceErrors };
+}
+
+export function qualificationAccounting(cases) {
+  const attempted = cases.filter(item => item.attempted === true);
+  const known = attempted.filter(item => Number.isSafeInteger(item.report?.requests) && item.report.requests >= 0);
+  const knownSyntheticRequestSubtotal = known.reduce((n, item) => n + item.report.requests, 0);
+  return { syntheticRequests: known.length === attempted.length ? knownSyntheticRequestSubtotal : null,
+    knownSyntheticRequestSubtotal,
+    knownSyntheticTokenSubtotal: attempted.reduce((n, item) => n + (Number.isSafeInteger(item.report?.knownPhysicalSubtotal) ? item.report.knownPhysicalSubtotal : 0), 0) };
+}
+
 export async function qualifyFollowup({ binary, descriptorFile, out }) {
   assert.equal(process.platform, "linux"); binary = resolve(binary); out = resolve(out);
+  const nodeRuntime = await validateCurrentNode();
   assert.equal(hash(await readFile(binary)), CLIENT.binarySHA256, "Changed native binary");
   assert.equal(git("rev-parse", "HEAD:src"), SOURCE_TREE);
   assert.equal(git("diff", "--diff-filter=MDT", "--name-only", PARENT, "HEAD"), "", "Closed historical files changed");
@@ -94,11 +115,12 @@ export async function qualifyFollowup({ binary, descriptorFile, out }) {
     catch (error) { result = error; failure = { name: error.name, message: error.message, code: error.code, signal: error.signal }; }
     await writeFile(join(supervision, "stdout.log"), result.stdout ?? "", { flag: "wx" });
     await writeFile(join(supervision, "stderr.log"), result.stderr ?? "", { flag: "wx" });
-    let report = null, ownership = null;
+    // A failed worker can already have saved complete known-usage evidence.
+    // Load both receipts before judging its exit, retaining the failure itself.
+    const retained = await retainCaseEvidence(join(out, item.id), supervision, failure);
+    const { report, ownership, evidenceErrors } = retained; failure = retained.failure;
     try {
       assert.equal(failure, null, "Synthetic native worker failed");
-      report = JSON.parse(await readFile(join(out, item.id, "report.json")));
-      ownership = JSON.parse(await readFile(join(supervision, "descendants.json")));
       checkOwnership(ownership); checkCase(item, report, hash(input), hash(user));
       for (const [name, expected] of Object.entries(report.sourceSHA256)) {
         const file = name === "studyModule" ? "utility-codemode-v10.mjs" : name;
@@ -106,14 +128,16 @@ export async function qualifyFollowup({ binary, descriptorFile, out }) {
         assert.equal(hash(await readFile(join(ROOT, "scripts/observed-output", file))), expected, `Changed qualification source: ${file}`);
       }
     } catch (error) { failure ??= { name: error.name, message: error.message }; }
-    cases.push({ ...item, passed: failure === null, failure, report, ownership });
+    cases.push({ ...item, attempted: true, passed: failure === null, failure, report, ownership, evidenceErrors });
     console.log(JSON.stringify({ id: item.id, passed: failure === null, failure }));
     if (failure) break; // Retain the failure; do not retry or overlap owned native backends.
   }
+  for (const item of CASES.slice(cases.length)) cases.push({ ...item, attempted: false, passed: false,
+    failure: { name: "NotAttempted", message: "Not attempted after synthetic qualification block" }, report: null, ownership: null, evidenceErrors: [] });
   const report = { protocol: 10, phase: "codemode-followup-native-qualification-v1", status: cases.length === CASES.length && cases.every(x => x.passed) ? "qualified" : "failed",
     scope: "Infrastructure controls with local synthetic provider; no real model utility", modelRequests: 0, realProviderRequests: 0,
-    syntheticRequests: cases.reduce((n, c) => n + (c.report?.requests ?? 0), 0),
-    kafkaProducerCalls: 0, candidateSHA: git("rev-parse", "HEAD"), sourceTree: SOURCE_TREE, platform: process.platform, node: process.version,
+    ...qualificationAccounting(cases),
+    kafkaProducerCalls: 0, candidateSHA: git("rev-parse", "HEAD"), sourceTree: SOURCE_TREE, platform: process.platform, node: process.version, nodeRuntime,
     lifecycle: LIFECYCLE, binarySHA256: CLIENT.binarySHA256, inputSHA256: hash(input), promptSHA256: hash(user),
     generationContractSHA256: hash(GENERATION_INSTRUCTION), finalContextSHA256: hash(FINAL_CONTEXT), contract, cases };
   await writeFile(join(out, "report.json"), json(report), { flag: "wx" });

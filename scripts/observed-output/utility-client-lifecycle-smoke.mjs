@@ -165,7 +165,7 @@ export async function runLifecycleSmoke({ binary, out, input, mode, studyModule 
   let matrixControl = null;
   if (mode === "forced" && observed) {
     let invocations = 0;
-    const manifest = { protocol: 10, cap: structuredClone(CONTROLS.cap), system, cases: [{ id: "synthetic-lifecycle", question: "synthetic", call: {} }],
+    const manifest = { protocol: 10, nodeRuntime: CONTROLS.nodeRuntime, cap: structuredClone(CONTROLS.cap), system, cases: [{ id: "synthetic-lifecycle", question: "synthetic", call: {} }],
       workflows: [0, 1].map(index => ({ id: `synthetic-${index}`, condition: "native", case: "synthetic-lifecycle", phases: [`synthetic-${index}-final`] })),
       phases: [0, 1].map(index => ({ id: `synthetic-${index}-final`, kind: "final", dynamic: false })) };
     const rows = await executeStudy({ manifest, pins: {}, descriptor: {}, loadPrompt: async () => user,

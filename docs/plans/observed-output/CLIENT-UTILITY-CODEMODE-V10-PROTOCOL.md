@@ -34,7 +34,9 @@ There are exactly three methodological changes in this comparison:
    retains the telemetry receiver through bounded backend close, proves cleanup
    order and owned process termination, and independently requires a normal
    backend receipt. Every native child uses Linux subreaper supervision, and
-   the receiver has a bounded drain. The shutdown reserve rises from 6500 to
+   the receiver has a bounded drain. The observer runtime is explicitly pinned
+   to Node 24.22.3 and its exact executable, identically in CI and inference.
+   The shutdown reserve rises from 6500 to
    10000 ms inside the unchanged phase/workflow caps; hard-stop rules remain active. This is qualified lifecycle hardening;
    the internal cause of Protocol 9's forced shutdown remains unknown.
 3. Every Code Mode final prompt includes the same neutral clarification that
@@ -120,6 +122,14 @@ with the unchanged metadata addendum SHA-256
 The native model guard still requires full deep equality; metadata mismatches
 remain pre-inference access/setup blocks. No different model, paid route,
 identity rotation or credential substitution is a recovery mechanism.
+
+The research observer and orchestrator run on **Node 24.22.3**, executable
+SHA-256 `acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa`.
+This identity is distinct from the pinned OpenCode binary and the Chromium
+binary. Pins and manifest bind it; qualification records the actual executable
+hash and version. The preparation, native setup and planned-submission path
+reject a different runtime before proceeding. The product's supported engine
+range is unchanged.
 
 The existing `SYSTEM` message is common to every native request. Native and
 Lean prompts contain the identical original question/call and their respective
@@ -234,6 +244,26 @@ termination. It does not reproduce the historical failure and does not prove
 that SSE caused it. Source inspection and the new controls justify making
 connection ownership and shutdown order explicit, while retaining the old
 observer and failure record unchanged.
+
+The first integrated qualification, source `11c0ea1b0ae95c85c70470f83211d543a7d99164`,
+failed under Node 22.17.1 at the first normal synthetic session. Its complete
+artifact is preserved. The SSE cancellation did not settle; the backend needed
+SIGKILL, while the single synthetic request's 49 known tokens remained in the
+raw evidence. This did not admit real inference. The initial qualification
+summary omitted that saved report on worker exit 1; the prospective aggregator
+retains saved evidence before judging worker success and leaves unknown counts
+unknown when evidence is unavailable.
+
+A separate controlled loopback test reproduced loss of SSE abort after explicit
+garbage collection on Node 22.17.1. Node 24.22.3 contains the corresponding
+[upstream Undici fix](https://github.com/nodejs/undici/pull/4750), and the same
+controlled test passes there. The qualified runtime therefore reuses that
+implementation with an explicit binary pin; it does not introduce another SSE
+transport. The reproduction establishes the controlled runtime difference,
+not that garbage collection caused the CI incident or the historical backend
+hang. Full canonical native qualification must pass on the pinned Node 24
+runtime. Background dependency installation and its signal handling remain a
+separate investigated risk, with hard-stop and known-cost retention unchanged.
 
 After the native idle/SDK evidence barrier, the new observer requests and awaits
 its own SSE closure, then requests backend termination with the existing

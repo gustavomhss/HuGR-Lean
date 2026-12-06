@@ -64,12 +64,13 @@ test("complete frames also require a completed expected event termination and or
 test("close awaits the owned SSE, keeps telemetry through backend exit, then drains the receiver", async () => {
   const order: string[] = [], spans = ["known SDK attempt"];
   const closed = await closeNativeObservation({
-    stream: { close: async () => { order.push("SSE cancel"); await delay(1); order.push("SSE ended"); } },
+    stream: { close: async () => { order.push("SSE cancel"); await delay(1); order.push("SSE ended"); }, status: () => ({ ended: true }) },
     backend: { close: async () => { order.push("backend SIGTERM"); await delay(1); spans.push("late SDK span"); order.push("backend closed"); return backendReceipt(); } },
     observer: { close: async () => { order.push("receiver closed"); assert.deepEqual(spans, ["known SDK attempt", "late SDK span"]); return { forced: false }; } },
   });
   assert.deepEqual(order, ["SSE cancel", "SSE ended", "backend SIGTERM", "backend closed", "receiver closed"]);
   assert.deepEqual(closed.lifecycle.errors, []); assert.equal(closed.backendReceipt.forced, false);
+  assert.equal(typeof closed.lifecycle.eventsClosedAt, "string");
 });
 
 test("a delayed cancelled SSE completion cannot prevent backend and receiver cleanup", async () => {
@@ -81,6 +82,8 @@ test("a delayed cancelled SSE completion cannot prevent backend and receiver cle
   });
   assert.deepEqual(order, ["owned fetch already aborted", "backend closed", "receiver closed"]);
   assert.match(closed.lifecycle.errors.join(";"), /SSE cancellation did not settle/);
+  assert.equal(closed.lifecycle.eventsClosedAt, null, "A timed-out await is not proof of event stream closure");
+  assert.equal(typeof closed.lifecycle.eventsWaitFinishedAt, "string");
   assert(performance.now() - started >= CLEANUP_BOUNDS.eventsCloseMilliseconds - 20);
   assert(performance.now() - started < CLEANUP_BOUNDS.eventsCloseMilliseconds + 1500);
 });
@@ -133,4 +136,33 @@ test("the admitted process owner preserves literal output and records forced SIG
   assert.equal(receipt.cleanupComplete, true); assert.deepEqual(receipt.remainingChildren, []);
   assert.equal(receipt.remainingProcessGroupObserved, false);
   assert(Date.parse(receipt.forceRequestedAt) - Date.parse(receipt.terminationRequestedAt) >= 1480);
+});
+
+test("the qualified Node 24 SSE cancellation remains effective after garbage collection", { skip: process.platform !== "linux" || !process.version.startsWith("v24.") }, async () => {
+  const module = new URL("../scripts/observed-output/utility-client-native-events.mjs", import.meta.url).href;
+  const source = `
+    import { createServer } from 'node:http';
+    import { setTimeout as delay } from 'node:timers/promises';
+    import { subscribeNativeEvents } from ${JSON.stringify(module)};
+    const server = createServer((_req,res) => {
+      res.writeHead(200, {'content-type':'text/event-stream'});
+      res.write('data: {"id":"evt_ready","type":"server.connected","properties":{}}\\n\\n');
+    });
+    await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
+    const study = new AbortController(), backend = new AbortController();
+    const stream = await subscribeNativeEvents('http://127.0.0.1:'+server.address().port,
+      {cwd:process.cwd(),deadline:performance.now()+5000,signal:AbortSignal.any([study.signal,backend.signal])});
+    for(let index=0;index<8;index++){global.gc();await delay(5);}
+    let ended = false; const closing = stream.close();
+    await Promise.race([closing.then(()=>{ended=true}),delay(800)]);
+    const beforeServerClosed=ended, statusBeforeServerClosed=stream.status();
+    server.closeAllConnections();await new Promise(resolve=>server.close(resolve));await closing;
+    console.log(JSON.stringify({node:process.version,beforeServerClosed,statusBeforeServerClosed}));
+    if(!beforeServerClosed)process.exitCode=1;
+  `;
+  const receipt = await execute(process.execPath, ["--expose-gc", "--input-type=module", "-e", source], { cwd: process.cwd(), env: process.env, timeout: 6000 });
+  assert.equal(receipt.exitCode, 0, receipt.stdout); assert.equal(receipt.forced, false);
+  const result = JSON.parse(receipt.stdout); assert.equal(result.beforeServerClosed, true);
+  assert.equal(result.statusBeforeServerClosed.ended, true); assert.equal(result.statusBeforeServerClosed.termination.expected, true);
+  assert.deepEqual(result.statusBeforeServerClosed.errors, []);
 });

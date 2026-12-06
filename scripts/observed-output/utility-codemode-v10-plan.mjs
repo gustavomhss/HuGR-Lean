@@ -24,13 +24,24 @@ export const NATIVE_QUALIFICATION_SOURCES = ["utility-client-lifecycle.mjs", "ut
   "utility-codemode-plan.mjs", "utility-codemode-v10-plan.mjs", "utility-codemode-generation-contract.mjs", "utility-codemode-v10.mjs"];
 export const CLEANUP_BOUNDS = { eventsCloseMilliseconds: 1000, backendShutdownMilliseconds: 5000,
   otherChildShutdownMilliseconds: 1500, receiverDrainMilliseconds: 1000, reserveMilliseconds: 10000 };
+export const NODE_RUNTIME = Object.freeze({ version: "v24.22.3",
+  executableSHA256: "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa" });
 const { lifecycle: legacyLifecycle, ...baseControls } = LEGACY_CONTROLS;
-export const CONTROLS = { ...baseControls, protocol: 10,
+export const CONTROLS = { ...baseControls, protocol: 10, nodeRuntime: NODE_RUNTIME,
   cap: { ...baseControls.cap, observerCleanupReserveMilliseconds: 10000 },
   interpretation: "Seen-data workflow diagnostic; changes from Protocol 9 are not causally isolated and establish no general superiority",
   changesFromProtocol9: ["Explicit nested generator JSON envelope; unchanged strict parser", "Separately qualified native observer lifecycle", "Uniform neutral earlier-capture context in Code Mode final prompts"],
   generationContractSHA256: hash(GENERATION_INSTRUCTION), finalContextSHA256: hash(FINAL_CONTEXT) };
 const digest = value => typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
+export function validateNodeIdentity(actual, expected = NODE_RUNTIME) {
+  assert.deepEqual(expected, NODE_RUNTIME, "Node runtime differs from the admitted version/executable");
+  assert.deepEqual(actual, expected, "Current Node version/executable differs from qualification"); return actual;
+}
+export async function validateCurrentNode(expected = NODE_RUNTIME) {
+  assert.deepEqual(expected, NODE_RUNTIME, "Reviewed Node runtime pin is required");
+  assert.equal(process.version, expected.version, "Current Node version differs from qualification");
+  return validateNodeIdentity({ version: process.version, executableSHA256: hash(await readFile(process.execPath)) }, expected);
+}
 function validateNativeProcessReceipt(receipt, mode, grace) {
   assert(receipt?.spawned === true && receipt.timedOut === false && receipt.truncated === false &&
     receipt.forced === (mode === "forced") && !receipt.failure, "Native child did not finish as qualified");
@@ -55,6 +66,7 @@ export function checkedPins(raw, expected) {
   assert(digest(expected), "Reviewed pins SHA-256 is required"); assert.equal(hash(raw), expected, "Changed reviewed pins");
   const pins = JSON.parse(raw); assert.equal(pins.protocol, 10); assert.equal(pins.repository, "gustavomhss/HuGR-Lean");
   assert(/^[0-9a-f]{40}$/.test(pins.candidateSHA)); assert.equal(pins.sourceTree, SOURCE_TREE);
+  assert.deepEqual(pins.nodeRuntime, NODE_RUNTIME, "Missing or changed reviewed Node runtime");
   for (const key of ["qualificationSHA256", "protocolSHA256", "oracleSHA256", "rubricSHA256", "reconstructionOracleSHA256", "packageSHA256", "runtimeDescriptorSHA256", "modelMetadataSHA256", "metadataAddendumSHA256", "nativeLifecycleQualificationSHA256", "generationContractSHA256", "finalContextSHA256"]) assert(digest(pins[key]), `Missing ${key}`);
   assert.deepEqual(Object.keys(pins.sourcesSHA256).sort(), [...SOURCE_FILES].sort());
   for (const [file, value] of Object.entries(pins.harnessSHA256)) { assert(/^[a-z0-9-]+\.(?:mjs|py)$/.test(file)); assert(digest(value)); }
@@ -73,12 +85,18 @@ export function validateQualification(pins, bytes) {
   assert.equal(ci.status, "completed"); assert.equal(ci.conclusion, "success"); assert.equal(ci.event, "push"); assert.equal(ci.run_attempt, 1);
   assert(digest(q.artifactSHA256)); assert(q.replayReport && typeof q.replayReport === "object"); assert(q.ciRun && typeof q.ciRun === "object");
   for (const key of ["head_sha", "status", "conclusion", "event", "run_attempt"]) assert.deepEqual(q.ciRun[key], ci[key], `CI run mismatch: ${key}`);
+  assert.deepEqual(pins.nodeRuntime, NODE_RUNTIME);
+  const identity = q.identity; assert.equal(identity.head, pins.candidateSHA); assert.equal(identity.workflowSHA, pins.candidateSHA);
+  assert.equal(identity.sourceTree, pins.sourceTree); assert.equal(identity.platform, "linux");
+  assert(Number.isSafeInteger(q.ciRun.id) && q.ciRun.id > 0); assert.equal(identity.runId, String(q.ciRun.id)); assert.equal(identity.runAttempt, String(ci.run_attempt));
+  validateNodeIdentity({ version: identity.node, executableSHA256: identity.nodeExecutableSHA256 }, pins.nodeRuntime);
   assert(Array.isArray(q.builtFiles) && q.builtFiles.length > 0); assert.equal(new Set(q.builtFiles.map(item => safe(item.file))).size, q.builtFiles.length);
   for (const item of q.builtFiles) assert(item.file.endsWith(".js") && digest(item.sha256));
   for (const file of ["core/automatic.js", "profiles/auto-kafka-copy.js"]) assert(q.builtFiles.some(item => item.file === file));
   assert.equal(q.treeSHA256, hash(json(q.builtFiles)));
   const report = q.replayReport; assert.equal(report.phase, "official-codemode-completed-receipt-qualification-v1"); assert.equal(report.status, "qualified");
   assert.equal(report.head, pins.candidateSHA); assert.equal(report.sourceTree, pins.sourceTree); assert.equal(report.platform, "linux");
+  assert.equal(report.node, pins.nodeRuntime.version, "Official replay used a different Node version");
   assert.equal(report.modelRequests, 0); assert.equal(report.kafkaProducerCalls, 0); assert.equal(report.manualProgramsOnly, true);
   assert.equal(report.inputManifestSHA256, INPUT_MANIFEST_SHA256); assert.equal(report.descriptorSHA256, pins.runtimeDescriptorSHA256);
   assert.deepEqual(report.builtFiles, q.builtFiles); assert.equal(report.treeSHA256, q.treeSHA256);
@@ -101,6 +119,8 @@ export function validateNativeQualification(pins, bytes, qualification) {
   assert.equal(qualification.candidateSHA, pins.candidateSHA); assert.equal(q.artifactSHA256, qualification.artifactSHA256);
   assert(digest(q.artifactSHA256) && digest(q.evidenceIndexSHA256), "Retained native CI artifact/index required");
   assert.equal(q.platform, "linux"); assert.equal(q.modelRequests, 0); assert.equal(q.kafkaProducerCalls, 0); assert.equal(q.syntheticRequests, 4);
+  assert.deepEqual(pins.nodeRuntime, NODE_RUNTIME); assert.equal(q.node, pins.nodeRuntime.version, "Native qualification used a different Node version");
+  assert.deepEqual(q.nodeRuntime, pins.nodeRuntime, "Native qualification Node executable differs from admission");
   assert.equal(q.binarySHA256, CLIENT.binarySHA256); assert(digest(q.inputSHA256) && digest(q.promptSHA256));
   assert.equal(q.generationContractSHA256, pins.generationContractSHA256); assert.equal(q.finalContextSHA256, pins.finalContextSHA256);
   assert.deepEqual(q.lifecycle.bounds, CLEANUP_BOUNDS); assert.equal(CLEANUP_BOUNDS.reserveMilliseconds, CONTROLS.cap.observerCleanupReserveMilliseconds);
@@ -187,6 +207,7 @@ async function candidateViews(directory, corpus) {
   return views;
 }
 export async function prepare({ candidateRoot, qualification, nativeQualification, pins, pinsSHA256, dependenciesRoot, out }) {
+  await validateCurrentNode();
   const pinBytes = await readFile(pins), trusted = checkedPins(pinBytes, pinsSHA256), qBytes = await readFile(qualification), q = validateQualification(trusted, qBytes);
   const nativeBytes = await readFile(nativeQualification), native = validateNativeQualification(trusted, nativeBytes, q);
   const lifecycle = await readPinnedLifecycle(trusted); assert.deepEqual(lifecycle, native.lifecycle, "Qualified native lifecycle differs");
@@ -223,6 +244,7 @@ export async function prepare({ candidateRoot, qualification, nativeQualificatio
   await put(out, "report.json", json({ protocol: 10, status: "prepared; no model request or code execution", workflows: 24, plannedFreshRequests: 32, finalAnswers: 24, primaryTokens: null })); return manifest;
 }
 export async function validateBundle(bundle, manifestSHA256, pinsSHA256) {
+  await validateCurrentNode();
   assert(digest(manifestSHA256), "Reviewed manifest SHA-256 is required"); const raw = await readFile(path.join(bundle, "manifest.json"));
   assert.equal(hash(raw), manifestSHA256); assert.equal((await readFile(path.join(bundle, "manifest.sha256"), "utf8")).trim(), manifestSHA256);
   const manifest = JSON.parse(raw); for (const [key, value] of Object.entries(CONTROLS)) assert.deepEqual(manifest[key], value, `Changed study control: ${key}`);
