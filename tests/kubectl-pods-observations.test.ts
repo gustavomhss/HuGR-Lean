@@ -29,6 +29,13 @@ function fixture(mixed = true, bareNames = false, grouped = false) {
   return { text, pods, groups, evidence, shared };
 }
 
+function hybridFixture(expanded: 1 | 2, mixed = true) {
+  const view = fixture(mixed, true, true), bare = expanded === 1 ? 2 : 1;
+  const status = /^P1 P2: (.*\n)/mu.exec(view.text)![1]!;
+  return { ...view, text: view.text.replace(`P${expanded} worker-${expanded}\n`, `P${expanded} worker-${expanded}: ${status}`)
+    .replace(`P1 P2: ${status}`, `P${bare}: ${status}`) };
+}
+
 test("visible verifier accepts old and explicit multi-container references with identical ownership", () => {
   for (const mixed of [false, true]) for (const bareNames of [false, true]) {
     const result = verifyVisibleObservations(source, fixture(mixed, bareNames));
@@ -46,6 +53,57 @@ test("grouped generated statuses preserve every identity, container and event st
     assert.equal(result.identityEntries, 2);
     assert.equal(result.observationLines, 6);
     assert.equal(result.sharedObservationLines, 6);
+  }
+});
+
+test("hybrid indices preserve expanded identities before or after bare identities", () => {
+  for (const expanded of [1, 2] as const) for (const mixed of [false, true]) {
+    const result = verifyVisibleObservations(source, hybridFixture(expanded, mixed));
+    assert.equal(result.identityEntries, 2);
+    assert.equal(result.observationLines, 6);
+    assert.equal(result.sharedObservationLines, 6);
+  }
+});
+
+test("hybrid indices require exactly one complete status for each identity before closing", () => {
+  for (const expanded of [1, 2] as const) {
+    const view = hybridFixture(expanded), bare = expanded === 1 ? 2 : 1;
+    const heading = "Generated status index (not source quotes):\n";
+    const expandedRow = new RegExp(`^P${expanded} worker-${expanded}: .*\\n`, "mu").exec(view.text)![0];
+    const bareRow = `P${bare} worker-${bare}\n`;
+    const cohort = new RegExp(`^P${bare}: .*\\n`, "mu").exec(view.text)![0];
+    for (const text of [
+      view.text.replace(expandedRow, ""),
+      view.text.replace(bareRow, ""),
+      view.text.replace(expandedRow, expandedRow.repeat(2)),
+      view.text.replace(bareRow, bareRow.repeat(2)),
+      view.text.replace(cohort, ""),
+      view.text.replace(cohort, cohort.repeat(2)),
+      view.text.replace(cohort, cohort.replace(`P${bare}:`, `P${expanded} P${bare}:`)),
+      view.text.replace(cohort, cohort.replace(`P${bare}:`, "P3:")),
+      view.text.replace(heading, ""),
+      view.text.replace(heading, heading.repeat(2)),
+      view.text.replace(heading + cohort, cohort + heading),
+      view.text.replace(expandedRow, "").replace(heading, heading + expandedRow),
+      view.text.replace(bareRow, "").replace(heading, heading + bareRow),
+      view.text.replace(heading + cohort, heading) + cohort,
+      view.text.replace(expandedRow, "") + expandedRow,
+      view.text.replace(bareRow, `P${bare} unobserved\n`),
+    ]) assert.throws(() => verifyVisibleObservations(source, { ...view, text }));
+  }
+});
+
+test("hybrid indices reject changed facts on either expanded or grouped statuses", () => {
+  const view = hybridFixture(1);
+  for (const prefix of ["P1 worker-1: ", "P2: "]) {
+    const row = view.text.split("\n").find(line => line.startsWith(prefix))!;
+    for (const changed of [
+      row.replace("Ready=True;", "Ready=False;"),
+      row.replace("app.Ready=True", "app.Ready=Unknown"),
+      row.replace("app.Ready=True, ", ""),
+      row.replace("init seed.Ready=False", "seed.Ready=False"),
+      row.replace("events=unavailable", "events=none"),
+    ]) assert.throws(() => verifyVisibleObservations(source, { ...view, text: view.text.replace(row, changed) }));
   }
 });
 

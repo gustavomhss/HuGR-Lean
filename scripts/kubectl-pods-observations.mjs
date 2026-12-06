@@ -36,14 +36,14 @@ export function verifyVisibleObservations(source, view) {
   const sharedLines = new Set(view.shared.flatMap(field => field.sources).flatMap(field =>
     rows(field.text).map((literal, offset) => observation(field, offset, literal))));
   let container = null, scope = "Pod", multipleContainers = false, declaredShared = false, namespace, group;
-  let indexMode, statusHeader = false, indexClosed = false, unavailableSeen = false;
+  let hasBareIdentities = false, statusHeader = false, indexClosed = false, unavailableSeen = false;
   let blocks = 0, witnessOccurrences = 0, identityEntries = 0, sharedObservationLines = 0;
   const closeIndex = () => {
     assert.ok(group, "Missing visible group");
     assert.deepEqual([...podNames.values()].sort(), group.pods.map(name => `${namespace}/${name}`).sort(),
       "Visible group membership is incomplete or repeated");
     assert.deepEqual([...statuses].sort(), [...podNames.keys()].sort(), "Visible status index is incomplete or repeated");
-    assert.ok(indexMode !== "grouped" || statusHeader, "Missing generated status index header");
+    assert.ok(!hasBareIdentities || statusHeader, "Missing generated status index header");
     indexClosed = true;
   };
   const closeGroup = () => {
@@ -76,7 +76,7 @@ export function verifyVisibleObservations(source, view) {
     if (row.startsWith("# Group ")) {
       closeGroup();
       podNames.clear(); container = null; scope = "Pod"; multipleContainers = false; declaredShared = false;
-      statuses.clear(); indexMode = undefined; statusHeader = false; indexClosed = false; unavailableSeen = false;
+      statuses.clear(); hasBareIdentities = false; statusHeader = false; indexClosed = false; unavailableSeen = false;
       const header = /^# Group (g\d+): namespace ([^;]+); ([^;]+); (\d+) observed pod\(s\)\n$/u.exec(row);
       assert.ok(header, "Invalid visible group header"); group = groups.get(header[1]);
       assert.ok(group && !seenGroups.has(group.id), "Unknown or repeated visible group");
@@ -88,25 +88,26 @@ export function verifyVisibleObservations(source, view) {
     }
     const identity = /^(P\d+) ([^:]+): Ready=(True|False|Unknown); (.*); events=(present|none|unavailable)\n$/u.exec(row);
     if (identity && !statusHeader) {
-      assert.ok(indexMode !== "grouped", "Mixed visible identity formats"); indexMode = "expanded";
+      // Hybrid indices keep exceptional pods expanded and give only the bare
+      // identities a later status cohort. Each pod still has exactly one status.
       addIdentity(identity[1], identity[2], true);
       addStatus(identity[1], identity[3], identity[4], identity[5]);
       continue;
     }
     const bare = /^(P\d+) ([^:\s]+)\n$/u.exec(row);
     if (bare) {
-      assert.ok(indexMode !== "expanded" && !statusHeader, "Mixed or misplaced visible identity formats"); indexMode = "grouped";
+      assert.ok(!statusHeader, "Misplaced visible identity format"); hasBareIdentities = true;
       addIdentity(bare[1], bare[2], false);
       continue;
     }
     if (row === "Generated status index (not source quotes):\n") {
-      assert.ok(indexMode === "grouped" && !statusHeader && !indexClosed, "Misplaced or repeated generated status header");
+      assert.ok(hasBareIdentities && !statusHeader && !indexClosed, "Misplaced or repeated generated status header");
       assert.equal(podNames.size, group.pods.length, "Generated status header precedes complete identities");
       statusHeader = true; continue;
     }
     const cohort = /^(P\d+(?: P\d+)*): Ready=(True|False|Unknown); (.*); events=(present|none|unavailable)\n$/u.exec(row);
     if (cohort) {
-      assert.ok(indexMode === "grouped" && statusHeader, "Ungrouped or unlabeled visible status cohort");
+      assert.ok(hasBareIdentities && statusHeader, "Ungrouped or unlabeled visible status cohort");
       for (const id of cohort[1].split(" ")) addStatus(id, cohort[2], cohort[3], cohort[4]);
       continue;
     }

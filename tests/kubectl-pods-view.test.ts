@@ -152,11 +152,46 @@ test("groups repeated navigation states without altering literal evidence or eve
   const view = prototypeKubectlPods(source)!;
   checkObservationMultiset(source, view);
   assert.match(view.text, /Generated status index \(not source quotes\):\n/u);
-  assert.match(view.text, /^P3 P4: Ready=Unknown; app.Ready=True, observer.Ready=True; events=present$/mu);
+  for (const index of [3, 4]) assert.match(view.text,
+    new RegExp(`^P${index} worker-${index}: Ready=Unknown; app.Ready=True, observer.Ready=True; events=present$`, "mu"));
   assert.match(view.text, /^P5 P6: Ready=True; app.Ready=True, observer.Ready=True; events=unavailable$/mu);
   assert.match(view.text, /^P7 P8: Ready=True; app.Ready=True, observer.Ready=True; events=none$/mu);
   assert.match(view.text, /^Events: unavailable for P5 P6 \(section not rendered\)\.$/mu);
   assert.equal(view.outputBytes, Buffer.byteLength(view.text));
+});
+
+test("every equally unready replica retains its full identity beside current readiness", () => {
+  const source = join(...Array.from({ length: 12 }, (_, index) => {
+    const value = pod(index + 1);
+    return index === 1 ? value.replace("    Ready:          True", "    Ready:          False")
+      .replace("  Ready              True", "  Ready              False")
+      .replace("  ContainersReady    True", "  ContainersReady    False") : value;
+  }));
+  const view = prototypeKubectlPods(source)!;
+  checkObservationMultiset(source, view);
+  for (const index of [1, 2]) assert.match(view.text,
+    new RegExp(`^P${index} worker-${index}: Ready=False; app.Ready=False, observer.Ready=True; events=present$`, "mu"));
+  assert.doesNotMatch(view.text, /^P1 P2: /mu);
+  assert.match(view.text, /^P3 P4 P5 P6 P7 P8 P9 P10 P11 P12: Ready=True;/mu);
+  const ready = view.evidence.find(field => field.pod === "worker-1" && field.field === "Containers/Ready" && field.container === "app")!;
+  assert.equal(view.text.split(ready.text).length - 1, 1, "The equal original readiness field still appears once");
+});
+
+test("container-only false or unknown readiness retains a complete individual pod row", () => {
+  const init = "Init Containers:\n  setup:\n    Image:         image:stable\n    Ready:          False\n";
+  const source = join(...Array.from({ length: 12 }, (_, index) => {
+    let value = pod(index + 1);
+    if (index === 1) value = value.replace("    Ready:          True\n", "");
+    if (index === 2) value = value.replace("    Ready:          True", "    Ready:          False");
+    // Keep the same container identities so this remains one comparison group.
+    return value.replace("Containers:\n", (index === 3 ? init : init.replace("False", "True")) + "Containers:\n");
+  }));
+  const view = prototypeKubectlPods(source)!;
+  checkObservationMultiset(source, view);
+  assert.match(view.text, /^P2 worker-2: Ready=True; init setup.Ready=True, app.Ready=Unknown, observer.Ready=True;/mu);
+  assert.match(view.text, /^P3 worker-3: Ready=True; init setup.Ready=True, app.Ready=False, observer.Ready=True;/mu);
+  assert.match(view.text, /^P4 worker-4: Ready=True; init setup.Ready=False, app.Ready=True, observer.Ready=True;/mu);
+  assert.match(view.text, /^P5 P6 P7 P8 P9 P10 P11 P12: Ready=True;/mu);
 });
 
 test("retains the expanded index when distinct statuses make grouping larger", () => {

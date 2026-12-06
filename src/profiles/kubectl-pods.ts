@@ -181,14 +181,22 @@ function podIndex(members: ParsedPod[], names: Map<string, string>): { expanded:
     const name = names.get(pod.name)!;
     const status = `Ready=${pod.ready}; ${pod.containers.map(container =>
       `${container.kind === "Init Containers" ? "init " : ""}${container.name}.Ready=${container.ready}`).join(", ")}; events=${pod.events}`;
-    expanded.push(`${name} ${pod.name}: ${status}\n`);
+    const row = `${name} ${pod.name}: ${status}\n`;
+    expanded.push(row);
+    // Keep each unresolved identity beside its own current readiness. Equal
+    // failures are separate affected replicas, even when their source fields
+    // can share one literal block below. Unknown readiness is unresolved too.
+    if (pod.ready !== "True" || pod.containers.some(container => container.ready !== "True")) {
+      identities.push(row);
+      continue;
+    }
     identities.push(`${name} ${pod.name}\n`);
     const entries = cohorts.get(status) ?? [];
     entries.push(name); cohorts.set(status, entries);
   }
-  return { expanded: expanded.join(""), grouped: identities.join("") +
+  return { expanded: expanded.join(""), grouped: identities.join("") + (cohorts.size ?
     "Generated status index (not source quotes):\n" +
-    [...cohorts].map(([status, pods]) => `${pods.join(" ")}: ${status}\n`).join("") };
+    [...cohorts].map(([status, pods]) => `${pods.join(" ")}: ${status}\n`).join("") : "") };
 }
 
 /**
@@ -258,7 +266,8 @@ export function prototypeKubectlPods(source: string): KubectlPodsPrototype | und
     const proposed = chunks.join("");
     // The generated index is navigation, never source evidence. Keep all literal
     // blocks and warnings unchanged, and accept grouping only when the complete
-    // view becomes smaller. Unique statuses retain the existing expanded form.
+    // view becomes smaller. Only fully ready identities can share an index row;
+    // unresolved identities retain the existing expanded form in either view.
     if (Buffer.byteLength(proposed) < Buffer.byteLength(text)) text = proposed;
     else chunks[position] = expanded;
   }
