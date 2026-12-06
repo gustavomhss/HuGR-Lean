@@ -37,10 +37,23 @@ SETTINGS = {
 require = baseline._evidence.require
 digest = baseline.digest
 save = baseline.save
+ROUND4_INPUTS = {
+    "billing": {"input": "32d9113f0ed5611473cc6c561bd14ce15a60bfd287bf4caea53cf58cecfcb90f",
+                "truth": "34fdb12847663493a8267e264c4085e6f219f87f6c31c848cdee3e83e4e2486f",
+                "warnings": "add1608a59ffbe4564f08b991c186d5f3b41212d8e8f4afd8686d4e43cdb1869"},
+    "checkout": {"input": "7c7773a9f1b1c10cb5a02622214a69d321cea2947f0ccd1a046f94a86c6253e4",
+                 "truth": "ece719e8865250a1a4064aa8cb426861fd88131aa444d7de153822133a2a8a4d",
+                 "warnings": "251e85a6b230a218438b9af93b97be73c825e636380459d1f75a96d24bd6b2a3"},
+}
 
 
-def request_body(observation):
-    prompt = baseline.QUESTION + "\n\nBEGIN OBSERVATION\n" + observation + "\nEND OBSERVATION"
+def question(protocol):
+    require(protocol in ("round3", "round4"), "Unknown comparison protocol")
+    return baseline.QUESTION_ROUND4 if protocol == "round4" else baseline.QUESTION
+
+
+def request_body(observation, protocol="round3"):
+    prompt = question(protocol) + "\n\nBEGIN OBSERVATION\n" + observation + "\nEND OBSERVATION"
     return {"model": MODEL, "stream": False, "temperature": SETTINGS["temperature"],
             "max_tokens": SETTINGS["max_tokens"], "reasoning": SETTINGS["reasoning"],
             "provider": SETTINGS["provider"], "messages": [
@@ -89,9 +102,9 @@ def deadline(*args):
     raise TimeoutError("60-second total request deadline")
 
 
-def trial(area, observation, oracle, warning_only, secret):
+def trial(area, observation, oracle, warning_only, secret, protocol="round3"):
     area.mkdir(parents=True)
-    body = request_body(observation)
+    body = request_body(observation, protocol)
     payload = json.dumps(body, ensure_ascii=False, separators=(",", ":")).encode()
     require(secret.encode() not in payload, "Credential appears in observation; refusing request")
     (area / "request.json").write_bytes(payload)
@@ -133,7 +146,12 @@ def trial(area, observation, oracle, warning_only, secret):
         evidence = verify_response(data)
         answer = evidence.pop("answer")
         (area / "answer.txt").write_text(answer)
-        correct, reason = baseline.judge(answer, oracle, warning_only)
+        if protocol == "round4":
+            grading = baseline.judge_round4(answer, oracle, warning_only)
+            correct, reason = grading["correct"], grading["reason"]
+            result.update({"dimensions": grading["dimensions"], "gradingIssues": grading["issues"]})
+        else:
+            correct, reason = baseline.judge(answer, oracle, warning_only)
         result.update(evidence)
         result.update({"correct": correct, "reason": reason, "status": "correct" if correct else "wrong",
                        "timeToCorrectMs": elapsed_ms if correct else 60000, "answerSha256": digest(answer.encode())})
@@ -151,8 +169,14 @@ def prepare_case(args, raw_path):
     buffers = {"input": raw_path.read_bytes(), "view": (args.views / relative.with_suffix(".lean.txt")).read_bytes(),
                "truth": raw_path.with_name("truth.json").read_bytes(), "warnings": raw_path.with_name("warnings.txt").read_bytes()}
     consumed = baseline._evidence.verify_consumed_inputs(verification, buffers)
+    if args.protocol == "round4":
+        require(args.variant == "pods-events", "Round4 fixes the explicit-events variant")
+        pinned = ROUND4_INPUTS.get(str(relative.parent))
+        require(pinned is not None and all(digest(buffers[key]) == expected for key, expected in pinned.items()),
+                "Round4 input/truth/warnings differ from the predeclared fixed corpus")
     raw, view, warnings = (buffers[key].decode("utf-8") for key in ("input", "view", "warnings"))
-    oracle = baseline.source_oracle(raw, json.loads(buffers["truth"]))
+    oracle_builder = baseline._evidence.source_oracle_round4 if args.protocol == "round4" else baseline.source_oracle
+    oracle = oracle_builder(raw, json.loads(buffers["truth"]))
     texts = {"native": raw, "candidate": view, "warnings": warnings}
     tokens = dict(zip(texts, baseline.count_tokens(args.tokenizer_deps, list(texts.values()))))
     return {"texts": texts, "oracle": oracle, "tokens": tokens, "inputVerification": verification,
@@ -168,6 +192,11 @@ def summarize(cases, results):
             rows = [r for r in results if r["case"] == key and r["renderer"] == renderer]
             medians[key][renderer] = {"attempted": len(rows), "planned": 5, "correct": sum(r["correct"] for r in rows),
                 "medianTimeToCorrectMs": statistics.median(r["timeToCorrectMs"] for r in rows) if rows else None}
+            if any("dimensions" in row for row in rows):
+                medians[key][renderer]["dimensions"] = {dimension: {
+                    "graded": sum(dimension in row.get("dimensions", {}) for row in rows),
+                    "passed": sum(row.get("dimensions", {}).get(dimension) is True for row in rows)}
+                    for dimension in ("format", "diagnosis", "evidence")}
         native, candidate = (medians[key][name] for name in ("native", "candidate"))
         medians[key]["candidateVersusNativePassed"] = bool(cases[key]["tokenGate"]
             and native["attempted"] == candidate["attempted"] == 5
@@ -182,6 +211,7 @@ def main():
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--candidate-sha", required=True)
     parser.add_argument("--variant", choices=["pods-default", "pods-events"], default="pods-events")
+    parser.add_argument("--protocol", choices=["round3", "round4"], default="round3")
     parser.add_argument("--prepare-only", action="store_true")
     args = parser.parse_args()
     args.output = args.output.resolve()
@@ -207,9 +237,12 @@ def main():
     runtime_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root).decode().strip()
     sources = [Path(__file__), Path(__file__).with_name("kubectl-pods-k3-run.py"),
                Path(__file__).with_name("kubectl-pods-k3-evidence.py"), Path(__file__).with_name("kubectl-pods-k3-input.mjs")]
+    if args.protocol == "round4":
+        sources.append(root / "docs/benchmark/kubectl-pods-round-4-protocol.md")
+    fixed_question = question(args.protocol)
     plan = {"schema": "hugr-lean/kubectl-k3-openrouter-plan/1", "candidateSha": args.candidate_sha,
             "runtimeCommit": runtime_commit, "sourceHashes": {str(path.relative_to(root)): digest(path.read_bytes()) for path in sources},
-            "question": baseline.QUESTION, "questionSha256": digest(baseline.QUESTION.encode()),
+            "protocol": args.protocol, "question": fixed_question, "questionSha256": digest(fixed_question.encode()),
             "model": MODEL, "settings": SETTINGS, "seed": 69819, "variant": args.variant,
             "catalogSha256": digest(catalog_bytes), "tokenizer": baseline.TOKENIZER,
             "cases": {key: {name: value for name, value in case.items() if name != "texts"} for key, case in cases.items()},
@@ -218,6 +251,8 @@ def main():
     save(args.output / "plan.json", plan)
     if args.prepare_only:
         return
+    if args.protocol == "round4":
+        require(all(case["tokenGate"] for case in cases.values()), "Round4 requires both fixed first views to pass 40% before inference")
     secret = os.environ.get("OPENROUTER_API_KEY", "").strip()
     require(bool(secret), "OPENROUTER_API_KEY is required for inference")
     results, identities, last_start = [], set(), 0
@@ -226,7 +261,7 @@ def main():
         area = args.output / "trials" / f"{index + 1:03d}-{scheduled['renderer']}"
         case, renderer = cases[scheduled["case"]], scheduled["renderer"]
         last_start = time.monotonic()
-        result = trial(area, case["texts"][renderer], case["oracle"], renderer == "warnings", secret)
+        result = trial(area, case["texts"][renderer], case["oracle"], renderer == "warnings", secret, args.protocol)
         identifier = result.get("generationId")
         if identifier in identities:
             result.update({"status": "invalid_provider_evidence", "correct": False, "timeToCorrectMs": 60000,
@@ -239,7 +274,7 @@ def main():
         save(area / "result.json", result)
         results.append(result)
         save(args.output / "results.json", {"K3": "BLOCKED", "activationAllowed": False, "candidateSha": args.candidate_sha,
-            "runtimeCommit": runtime_commit, "model": MODEL, "settings": SETTINGS, "variant": args.variant,
+            "runtimeCommit": runtime_commit, "model": MODEL, "settings": SETTINGS, "variant": args.variant, "protocol": args.protocol,
             "reason": "Required LeanCTX arm missing; these are fixed-observation API baselines only.",
             "planned": len(schedule), "attempted": len(results), "medians": summarize(cases, results), "trials": results})
         print(json.dumps({**scheduled, "status": result["status"], "timeToCorrectMs": result["timeToCorrectMs"]}), flush=True)

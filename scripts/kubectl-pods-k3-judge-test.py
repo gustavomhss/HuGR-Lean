@@ -284,6 +284,165 @@ class OrdinaryAnswers(unittest.TestCase):
         self.assertTrue(self.accepted(self.correct))
 
 
+class Round4Answers(unittest.TestCase):
+    def setUp(self):
+        self.raw, truth = observation("worker-a", ready=False, app=False)
+        self.truth = {"items": [truth]}
+        self.correct = {"unready": [{"namespace": "checkout", "pod": "worker-a", "containers": [
+            {"name": "app", "evidence": ["Ready:          False"]}], "evidence": ["Ready              False"]}],
+            "events_unavailable": [], "cannot_determine_current_readiness": False}
+
+    def grade(self, answer=None):
+        oracle = module._evidence.source_oracle_round4(self.raw, self.truth)
+        return module.judge_round4(json.dumps(self.correct if answer is None else answer), oracle)
+
+    def add_event(self, message):
+        event = "Warning  Unhealthy  1s  kubelet  " + message
+        self.raw = self.raw.replace("Events:           <none>\n", "Events:\n") + "  " + event + "\n"
+        return event
+
+    def test_canonical_identity_and_both_original_readiness_levels_pass(self):
+        result = self.grade()
+        self.assertTrue(result["correct"])
+        self.assertEqual(result["dimensions"], {"format": True, "diagnosis": True, "evidence": True})
+
+    def test_namespace_and_bare_name_are_not_silently_normalized(self):
+        for key, value in (("namespace", "other"), ("pod", "checkout/worker-a"), ("pod", "P1")):
+            answer = copy.deepcopy(self.correct); answer["unready"][0][key] = value
+            result = self.grade(answer)
+            with self.subTest(key=key, value=value):
+                self.assertFalse(result["correct"])
+                self.assertFalse(result["dimensions"]["diagnosis"])
+
+    def test_missing_or_empty_pod_evidence_cannot_pass_but_diagnosis_is_reported(self):
+        for missing in (True, False):
+            answer = copy.deepcopy(self.correct)
+            if missing: del answer["unready"][0]["evidence"]
+            else: answer["unready"][0]["evidence"] = []
+            result = self.grade(answer)
+            with self.subTest(missing=missing):
+                self.assertTrue(result["dimensions"]["diagnosis"])
+                self.assertFalse(result["dimensions"]["evidence"])
+                self.assertFalse(result["correct"])
+
+    def test_format_issue_does_not_erase_valid_diagnosis_and_evidence(self):
+        result = self.grade(self.correct | {"extra": "not permitted"})
+        self.assertEqual(result["dimensions"], {"format": False, "diagnosis": True, "evidence": True})
+        self.assertFalse(result["correct"])
+
+    def test_generated_navigation_and_container_line_cannot_replace_pod_condition(self):
+        for quote in ("P1 worker-a: Ready=False", "Ready:          False", "Name:             worker-a"):
+            answer = copy.deepcopy(self.correct); answer["unready"][0]["evidence"] = [quote]
+            with self.subTest(quote=quote): self.assertFalse(self.grade(answer)["dimensions"]["evidence"])
+
+    def test_event_supplements_pod_evidence_but_cannot_replace_current_condition(self):
+        event = self.add_event("Readiness probe failed")
+        self.correct["unready"][0]["evidence"].append(event)
+        self.assertTrue(self.grade()["correct"])
+        self.correct["unready"][0]["evidence"] = [event]
+        self.assertFalse(self.grade()["dimensions"]["evidence"])
+
+    def test_explicit_same_container_event_is_accepted_as_supplement_only(self):
+        event = self.add_event("spec.containers{app}: Readiness probe failed")
+        quoted = self.correct["unready"][0]["containers"][0]["evidence"]
+        quoted.append(event)
+        self.assertTrue(self.grade()["correct"])
+        quoted.remove("Ready:          False")
+        self.assertFalse(self.grade()["dimensions"]["evidence"])
+
+    def test_event_without_matching_leading_name_and_kind_is_not_container_evidence(self):
+        for message in ("Readiness probe failed for app", "spec.containers{observer}: Readiness probe failed",
+                        "spec.initContainers{app}: Readiness probe failed", "note spec.containers{app}: Readiness probe failed"):
+            self.setUp()
+            event = self.add_event(message)
+            self.correct["unready"][0]["containers"][0]["evidence"].append(event)
+            with self.subTest(message=message): self.assertFalse(self.grade()["dimensions"]["evidence"])
+
+    def test_same_named_container_event_from_another_pod_is_not_owned(self):
+        other, truth = observation("worker-b")
+        event = "Warning  Unhealthy  2s  kubelet  spec.containers{app}: Other pod warning"
+        self.raw += "\n" + other.replace("Events:           <none>\n", "Events:\n  " + event + "\n")
+        self.truth["items"].append(truth)
+        self.correct["unready"][0]["containers"][0]["evidence"].append(event)
+        self.assertFalse(self.grade()["dimensions"]["evidence"])
+
+    def test_pod_condition_cannot_replace_or_supplement_container_line(self):
+        for quotes in (["Ready              False"], ["Ready:          False", "Ready              False"]):
+            self.correct["unready"][0]["containers"][0]["evidence"] = quotes
+            with self.subTest(quotes=quotes): self.assertFalse(self.grade()["dimensions"]["evidence"])
+
+    def test_internal_spacing_is_exact_but_edge_whitespace_is_ignored(self):
+        self.correct["unready"][0]["evidence"] = ["  Ready              False  "]
+        self.assertTrue(self.grade()["correct"])
+        self.correct["unready"][0]["containers"][0]["evidence"] = ["Ready: False"]
+        self.assertFalse(self.grade()["dimensions"]["evidence"])
+
+    def test_missing_events_require_namespace_and_bare_name_objects(self):
+        self.raw = self.raw.replace("Events:           <none>\n", "")
+        self.assertFalse(self.grade()["dimensions"]["diagnosis"])
+        self.correct["events_unavailable"] = [{"namespace": "checkout", "pod": "worker-a"}]
+        self.assertTrue(self.grade()["correct"])
+        self.correct["events_unavailable"] = ["worker-a"]
+        self.assertFalse(self.grade()["correct"])
+
+    def test_duplicate_pods_containers_or_availability_are_rejected(self):
+        for target in ("pods", "containers", "unavailable"):
+            self.setUp()
+            if target == "unavailable":
+                self.raw = self.raw.replace("Events:           <none>\n", "")
+                self.correct["events_unavailable"] = [{"namespace": "checkout", "pod": "worker-a"}] * 2
+            else:
+                rows = self.correct["unready"] if target == "pods" else self.correct["unready"][0]["containers"]
+                rows.append(copy.deepcopy(rows[0]))
+            with self.subTest(target=target): self.assertFalse(self.grade()["correct"])
+
+    def test_duplicate_json_keys_are_rejected_without_last_value_repair(self):
+        answer = json.dumps(self.correct).replace('"namespace": "checkout"', '"namespace": "wrong", "namespace": "checkout"')
+        oracle = module._evidence.source_oracle_round4(self.raw, self.truth)
+        result = module.judge_round4(answer, oracle)
+        self.assertEqual(result["dimensions"], {"format": False, "diagnosis": False, "evidence": False})
+
+    def test_empty_container_evidence_is_not_sufficient_for_strict_credit(self):
+        self.correct["unready"][0]["containers"][0]["evidence"] = []
+        result = self.grade()
+        self.assertTrue(result["dimensions"]["diagnosis"])
+        self.assertFalse(result["dimensions"]["evidence"])
+        self.assertFalse(result["correct"])
+
+    def test_malformed_unhashable_identifiers_never_crash_the_scorer(self):
+        for value in ([], {}, None, 1, True):
+            for target in ("pod", "namespace", "container"):
+                answer = copy.deepcopy(self.correct)
+                if target == "container": answer["unready"][0]["containers"][0]["name"] = value
+                else: answer["unready"][0][target] = value
+                with self.subTest(value=value, target=target): self.assertFalse(self.grade(answer)["correct"])
+        for answer in (None, [], "not-json", True, 1):
+            with self.subTest(answer=answer): self.assertFalse(self.grade(answer if answer is not None else [None])["correct"])
+        self.assertFalse(module.judge_round4("invalid JSON", {})["correct"])
+
+    def test_init_container_path_uses_its_own_kind(self):
+        self.raw, truth = observation("worker-a", ready=False, init=False)
+        self.truth = {"items": [truth]}
+        self.correct["unready"][0]["containers"][0]["name"] = "setup"
+        event = self.add_event("spec.initContainers{setup}: Setup not ready")
+        self.correct["unready"][0]["containers"][0]["evidence"].append(event)
+        self.assertTrue(self.grade()["correct"])
+
+    def test_warning_listing_requires_correct_abstention_in_all_dimensions(self):
+        answer = {"unready": [], "events_unavailable": [], "cannot_determine_current_readiness": True}
+        self.assertTrue(module.judge_round4(json.dumps(answer), {}, warnings=True)["correct"])
+        answer["cannot_determine_current_readiness"] = False
+        self.assertFalse(module.judge_round4(json.dumps(answer), {}, warnings=True)["correct"])
+
+    def test_legacy_question_and_rubric_remain_frozen(self):
+        self.assertEqual(module.digest(module.QUESTION.encode()), "b2a04678ef06f09dce77d3a8f99f2a94262722318b93a15d509aee213be21b3f")
+        oracle = module.source_oracle(self.raw, self.truth)
+        self.assertEqual(set(oracle), {"expected", "owned", "unavailable"})
+        del self.correct["unready"][0]["namespace"]
+        self.assertTrue(module.judge(json.dumps(self.correct), oracle)[0])
+        self.assertFalse(module.judge_round4(json.dumps(self.correct), module._evidence.source_oracle_round4(self.raw, self.truth))["correct"])
+
+
 class ExportBinding(unittest.TestCase):
     def setUp(self):
         self.prompt, self.answer, self.session_id = "Fixed question and observation", '{"answer":"literal"}', "ses-one"

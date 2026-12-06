@@ -33,6 +33,17 @@ class DirectApiEvidence(unittest.TestCase):
         self.assertNotIn("previous_response_id", body)
         self.assertFalse(body["stream"])
 
+    def test_round4_is_explicit_and_preserves_every_model_transport_setting(self):
+        legacy = module.request_body("literal observation")
+        current = module.request_body("literal observation", "round4")
+        self.assertEqual({key: value for key, value in legacy.items() if key != "messages"},
+                         {key: value for key, value in current.items() if key != "messages"})
+        self.assertEqual(current["messages"][1]["content"], module.baseline.QUESTION_ROUND4
+                         + "\n\nBEGIN OBSERVATION\nliteral observation\nEND OBSERVATION")
+        self.assertEqual(current["messages"][0], legacy["messages"][0])
+        self.assertNotEqual(current["messages"][1], legacy["messages"][1])
+        with self.assertRaises(ValueError): module.request_body("literal observation", "unknown")
+
     def test_complete_zero_cost_response_keeps_original_provider_counters(self):
         data = response()
         evidence = module.verify_response(data)
@@ -85,6 +96,18 @@ class DirectApiEvidence(unittest.TestCase):
         summary = module.summarize(cases, full)["checkout"]
         self.assertFalse(summary["candidateVersusNativePassed"])
         self.assertEqual(summary["candidate"]["medianTimeToCorrectMs"], 60000)
+
+    def test_diagnostic_dimensions_do_not_replace_strict_success_or_invent_missing_grades(self):
+        cases = {"checkout": {"tokenGate": True}}
+        rows = [{"case": "checkout", "renderer": name, "correct": False, "timeToCorrectMs": 60000,
+                 "dimensions": {"format": False, "diagnosis": True, "evidence": True}}
+                for name in ("native", "candidate") for _ in range(5)]
+        rows.append({"case": "checkout", "renderer": "warnings", "correct": False, "timeToCorrectMs": 60000})
+        summary = module.summarize(cases, rows)["checkout"]
+        self.assertFalse(summary["candidateVersusNativePassed"])
+        self.assertEqual(summary["candidate"]["correct"], 0)
+        self.assertEqual(summary["candidate"]["dimensions"]["diagnosis"], {"graded": 5, "passed": 5})
+        self.assertNotIn("dimensions", summary["warnings"])
 
 
 if __name__ == "__main__":

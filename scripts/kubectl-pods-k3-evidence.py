@@ -122,6 +122,46 @@ def source_oracle(raw, truth):
     return {"expected": expected, "owned": owned, "unavailable": sorted(unavailable)}
 
 
+def source_oracle_round4(raw, truth):
+    """Prospective evidence placement for the same finite, truth-bound corpus.
+
+    Legacy source_oracle and its return shape stay unchanged. Events never prove
+    current readiness; only a literal rendered field path grants container scope.
+    """
+    oracle = source_oracle(raw, truth)
+    _, parsed, _ = native_blocks(raw)
+    require(len({pod["namespace"] for pod in parsed.values()}) == 1, "Round4 requires exactly one namespace")
+    oracle["namespace"] = next(iter(parsed.values()))["namespace"]
+    oracle["round4"] = {}
+    for block in re.split(r"(?m)(?=^Name:[ \t]+)", raw):
+        if not block.strip():
+            continue
+        pod = re.match(r"Name:[ \t]+(\S+)", block)[1]
+        record = {"conditions": [], "events": [], "containerEvents": {}}
+        section = None
+        for line in block.splitlines():
+            if line and not line.startswith(" "):
+                section = line if line in ("Conditions:", "Events:") else None
+                continue
+            literal = line.strip()
+            if not literal:
+                continue
+            if section == "Conditions:":
+                record["conditions"].append(literal)
+            elif section == "Events:":
+                columns = re.split(r"[ \t]{2,}", literal, maxsplit=4)
+                if len(columns) != 5 or columns[0] not in ("Normal", "Warning"):
+                    continue
+                record["events"].append(literal)
+                field = re.match(r"spec\.(containers|initContainers)\{([a-z0-9][a-z0-9.-]*)\}:(?:\s|$)", columns[4])
+                if field:
+                    kind = "Containers:" if field[1] == "containers" else "Init Containers:"
+                    if parsed[pod]["kinds"].get(field[2]) == kind:
+                        record["containerEvents"].setdefault(field[2], []).append(literal)
+        oracle["round4"][pod] = record
+    return oracle
+
+
 def numeric(value):
     return type(value) in (int, float) and math.isfinite(value) and value >= 0
 

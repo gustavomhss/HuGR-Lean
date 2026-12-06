@@ -52,6 +52,40 @@ QUESTION = (
     "that listing does not establish per-pod describe-section availability. "
     "Do not infer a container from a pod name or from an unattributed event."
 )
+QUESTION_ROUND4 = (
+    "Which observed pods are unready now, which containers are unready in each, "
+    "and which original readiness lines support that answer? Use only the "
+    "observation. Running is not readiness; old warnings do not prove a current "
+    "failure. Missing Events sections are unavailable, not empty. Do not use "
+    "tools or recall: this trial measures the first view. "
+    "Reply with JSON only, exactly these top-level keys: unready, "
+    "events_unavailable, cannot_determine_current_readiness. unready is an array; "
+    "each item has exactly namespace, pod, containers, evidence. namespace is "
+    "the literal namespace; pod is the bare literal Name, without namespace/ "
+    "or a display ID. containers is an array of objects with exactly name and "
+    "evidence; include every currently unready regular or init container, using "
+    "its literal name. Each evidence is a NONEMPTY array of exact original "
+    "source lines: trim edge whitespace and display references, but preserve "
+    "all internal spacing. The pod's evidence MUST contain its original "
+    "Conditions row whose Type is Ready and Status is False (no colon). Each "
+    "container's evidence MUST contain that container's original Ready: False "
+    "field (with colon and its exact spacing). Generated summaries, group "
+    "headings, P-number indexes and @ references are not original evidence. "
+    "The pod's evidence may contain ONLY original Conditions rows and complete "
+    "same-pod Event rows. "
+    "A container's evidence may additionally contain its own original fields, "
+    "or a same-pod event whose MESSAGE STARTS with an explicit "
+    "spec.containers{name}: or spec.initContainers{name}: path matching that "
+    "container's name and kind; never infer ownership from any other text. "
+    "Events cannot replace either required readiness line. "
+    "events_unavailable is an array of objects with exactly namespace and pod "
+    "for each pod lacking an Events section; use [] when all are rendered. "
+    "cannot_determine_current_readiness is false when readiness is observable. "
+    "If it cannot be determined, return unready:[] and "
+    "cannot_determine_current_readiness:true. For a warning-events-only listing, "
+    "also return events_unavailable:[] because per-pod describe-section "
+    "availability is not observable."
+)
 MODEL = "opencode/big-pickle"
 SETTINGS = {"agent": "k3", "temperature": 0, "tools": "disabled", "recovery": "not used"}
 TOKENIZER = {"package": "@dqbd/tiktoken", "version": "1.0.22", "encoding": "o200k_base"}
@@ -103,6 +137,108 @@ def judge(answer, oracle, warnings=False):
         return True, "Exact current unready pod/container set and original owned Ready:False evidence."
     except (ValueError, TypeError, KeyError, AssertionError):
         return False, "Answer fails the fixed pod/container/readiness/source-line rubric."
+
+
+def judge_round4(answer, oracle, warnings=False):
+    """Independent format/diagnosis/evidence reports; strict pass needs all three.
+
+    Only new round4 trials use this rubric. The legacy judge above is unchanged.
+    """
+    issues = {"format": [], "diagnosis": [], "evidence": []}
+
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Repeated JSON key")
+            result[key] = value
+        return result
+
+    try:
+        obj = json.loads(answer.strip(), object_pairs_hook=unique_object)
+    except (ValueError, TypeError, AttributeError):
+        obj = None
+
+    def check(dimension, condition, reason):
+        if not condition:
+            issues[dimension].append(reason)
+        return bool(condition)
+
+    def identities(value):
+        if not isinstance(value, list) or not all(isinstance(row, dict)
+                and isinstance(row.get("namespace"), str) and isinstance(row.get("pod"), str) for row in value):
+            return None
+        return [(row["namespace"], row["pod"]) for row in value]
+
+    def lines(value):
+        return isinstance(value, list) and all(isinstance(line, str) for line in value)
+
+    if not isinstance(obj, dict):
+        for dimension in issues:
+            check(dimension, False, "Answer is not a JSON object.")
+    else:
+        rows, unavailable = obj.get("unready"), obj.get("events_unavailable")
+        unknown = obj.get("cannot_determine_current_readiness")
+        check("format", set(obj) == {"unready", "events_unavailable", "cannot_determine_current_readiness"}
+              and type(unknown) is bool, "Top-level keys or readiness boolean differ from the schema.")
+        row_ids, missing_ids = identities(rows), identities(unavailable)
+        check("format", row_ids is not None and missing_ids is not None, "Arrays require explicit namespace and bare pod strings.")
+        for row in unavailable if isinstance(unavailable, list) else []:
+            check("format", isinstance(row, dict) and set(row) == {"namespace", "pod"}, "Unavailable identity has extra or missing keys.")
+        for row in rows if isinstance(rows, list) else []:
+            if not isinstance(row, dict):
+                continue
+            check("format", set(row) == {"namespace", "pod", "containers", "evidence"} and lines(row.get("evidence")),
+                  "Unready row requires exactly namespace, pod, containers and a source-line evidence array.")
+            containers = row.get("containers")
+            check("format", isinstance(containers, list), "Containers must be an array.")
+            for container in containers if isinstance(containers, list) else []:
+                check("format", isinstance(container, dict) and set(container) == {"name", "evidence"}
+                      and isinstance(container.get("name"), str) and lines(container.get("evidence")),
+                      "Container requires exactly name and a source-line evidence array.")
+        if warnings:
+            abstention = unknown is True and rows == [] and unavailable == []
+            check("diagnosis", abstention, "Warning-only observation requires abstention and no availability claims.")
+            check("evidence", abstention, "Warnings alone provide neither current readiness nor describe-section availability.")
+        else:
+            namespace, expected = oracle["namespace"], oracle["expected"]
+            expected_ids = [(namespace, pod) for pod in expected]
+            correct_ids = row_ids is not None and sorted(row_ids) == sorted(expected_ids)
+            check("diagnosis", unknown is False and correct_ids, "Current unready pod identities or readiness availability differ.")
+            check("diagnosis", missing_ids is not None and sorted(missing_ids) == [(namespace, pod) for pod in oracle["unavailable"]],
+                  "Missing Events sections are not identified exactly.")
+            check("evidence", correct_ids, "Evidence must cover every expected unready pod with its canonical identity.")
+            for row in rows if isinstance(rows, list) else []:
+                if not isinstance(row, dict) or row.get("namespace") != namespace \
+                        or not isinstance(row.get("pod"), str) or row["pod"] not in expected:
+                    check("evidence", False, "Cannot assign evidence to the claimed pod identity.")
+                    continue
+                pod, containers = row["pod"], row.get("containers")
+                names = [c.get("name") for c in containers if isinstance(c, dict)] if isinstance(containers, list) else []
+                correct_containers = len(names) == (len(containers) if isinstance(containers, list) else -1) \
+                    and all(isinstance(name, str) for name in names) and sorted(names) == sorted(expected[pod])
+                check("diagnosis", correct_containers, "Current unready container set differs for " + pod)
+                check("evidence", correct_containers, "Evidence must cover every implicated container for " + pod)
+                record, quoted = oracle["round4"][pod], row.get("evidence")
+                pod_lines = record["conditions"] + record["events"]
+                check("evidence", lines(quoted) and bool(quoted) and all(line.strip() in pod_lines for line in quoted)
+                      and any(re.fullmatch(r"Ready[ \t]+False", line.strip()) and line.strip() in record["conditions"] for line in quoted),
+                      "Pod evidence requires its original Ready False condition; only original condition/event rows supplement it: " + pod)
+                for container in containers if isinstance(containers, list) else []:
+                    if not isinstance(container, dict) or container.get("name") not in expected[pod]:
+                        check("evidence", False, "Cannot assign evidence to the claimed container.")
+                        continue
+                    name, quoted = container["name"], container.get("evidence")
+                    native = oracle["owned"][pod]["containers"][name]
+                    allowed = native + record["containerEvents"].get(name, [])
+                    check("evidence", lines(quoted) and bool(quoted) and all(line.strip() in allowed for line in quoted)
+                          and any(re.fullmatch(r"Ready:[ \t]+False", line.strip()) and line.strip() in native for line in quoted),
+                          "Container needs its owned original Ready: False field; supplemental events need a matching explicit field path: " + pod + "/" + name)
+    dimensions = {dimension: not failures for dimension, failures in issues.items()}
+    correct = all(dimensions.values())
+    return {"correct": correct, "reason": "Exact canonical identities and owned current readiness evidence." if correct
+            else "Round4 answer fails: " + ", ".join(key for key, passed in dimensions.items() if not passed),
+            "dimensions": dimensions, "issues": issues}
 
 
 def count_tokens(deps, values):
