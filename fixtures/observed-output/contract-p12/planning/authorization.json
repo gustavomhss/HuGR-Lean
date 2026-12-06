@@ -1,0 +1,32 @@
+{
+  "schema": "contract-p12-user-authorization-1",
+  "campaignID": "P12-20261206-contract-replication-1",
+  "receiptCreatedAt": "2026-12-06T23:20:23.663472+00:00",
+  "userMessageTimestamp": null,
+  "userClientDate": "2026-12-06",
+  "source": "Exact asynchronous question and end-user answer supplied to this preparer by the root agent from the current resumed conversation. No timestamp for the end-user message was supplied.",
+  "questionItemId": "[\"request_user_input_async\",\"call_609a1536f2dd4231964b9097deda1c43\",0]",
+  "question": "A revisão automática da plataforma rejeitou o envio ao OpenRouter porque exigiu autorização explícita para o conteúdo e o destino. Você autoriza uma nova rodada separada de 32 testes, enviando as perguntas, os contratos e as saídas dos quatro benchmarks Kafka controlados da PR #201 ao OpenRouter/NVIDIA, usando Nemotron 3 Ultra na rota gratuita, sem fallback, com a credencial temporária que você já forneceu? Esses dados serão processados por esses serviços externos. A rodada interrompida será preservada, com seu uso desconhecido registrado. A integração autorizada continua enquanto aguardo.",
+  "answer": "Autorizar a nova rodada de 32 testes",
+  "scope": {
+    "newCampaignOnly": true,
+    "plannedNativeWorkflows": 32,
+    "payload": "Frozen questions, contracts, native call arguments and outputs of the four controlled Kafka benchmarks from PR #201",
+    "destinationServices": [
+      "OpenRouter",
+      "NVIDIA"
+    ],
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "route": "NVIDIA only, zero price, no fallback",
+    "existingTemporaryCredentialAuthorized": true,
+    "credentialIncludedInReceipt": false,
+    "preserveInterruptedP11": true,
+    "priorUnknownUsageRemainsUnknown": true
+  },
+  "doesNotAuthorize": [
+    "Resuming or replacing the P11 slots",
+    "Adaptive retries or additional model campaigns",
+    "Different model/provider or paid/fallback routing",
+    "Bypassing any new platform rejection"
+  ]
+}

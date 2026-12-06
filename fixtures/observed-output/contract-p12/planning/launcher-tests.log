@@ -1,0 +1,12 @@
+test_check_path_has_no_credential_or_native_spawn (__main__.LauncherGuards.test_check_path_has_no_credential_or_native_spawn) ... ok
+test_forced_exception_stop_remains_unqualified (__main__.LauncherGuards.test_forced_exception_stop_remains_unqualified) ... ok
+test_guard_failure_has_no_credential_or_native_spawn (__main__.LauncherGuards.test_guard_failure_has_no_credential_or_native_spawn) ... ok
+test_post_spawn_print_error_stops_child_once (__main__.LauncherGuards.test_post_spawn_print_error_stops_child_once) ... ok
+test_published_file_rejects_untracked_or_changed_bytes (__main__.LauncherGuards.test_published_file_rejects_untracked_or_changed_bytes) ... fatal: path 'untracked.json' exists on disk, but not in '25b59f5a0aa91c3881a460c753ee713a4cf50205'
+ok
+test_signal_handler_has_bounded_stop_and_no_retry (__main__.LauncherGuards.test_signal_handler_has_bounded_stop_and_no_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.288s
+
+OK

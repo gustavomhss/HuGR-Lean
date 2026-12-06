@@ -1,0 +1,30 @@
+{
+  "schema": "contract-p12-offline-admission-validation-1",
+  "checkedAt": "2026-12-06T23:34:26.575104+00:00",
+  "purpose": "Pure frozen-engine bundle/admission/CI/raw-control/review/runtime/dependency validation; not a published-head launcher check or a campaign execution",
+  "scope": "New P12 preparation only; prior P11 provider requests, usage and cost remain unknown",
+  "executionPlanSHA256": "18e23316f78c2f1d7060b3df40a351b972d5ea3dd55f30b3957e4e923a17705b",
+  "admissionSHA256": "da61e0865d7cc50e9be7c591887d1db9d9eceeb5e53ebd441db80e03fabd7dc3",
+  "launcherSHA256": "ae5451a8dc47413872cd2c05bc55468c1d0101558fa22cb35efed701c3221b45",
+  "result": {
+    "qualified": true,
+    "campaignID": "P12-20261206-contract-replication-1",
+    "methodSourceSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+    "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+    "admissionSHA256": "da61e0865d7cc50e9be7c591887d1db9d9eceeb5e53ebd441db80e03fabd7dc3",
+    "archiveMembers": 386,
+    "reviewers": [
+      "House",
+      "Lamport"
+    ],
+    "modelCalls": 0,
+    "credentialRead": false
+  },
+  "stdoutSHA256": "313946fb6e6db5602177a1b59f29f8559acae61887cfb29237ebc706423122d6",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exitCode": 0,
+  "runDirectoryAbsent": true,
+  "launcherDirectoryAbsent": true,
+  "publishedHeadCheck": "Still required after actual publication with launch.py --check",
+  "providerOrOpenCodeProcessStarted": false
+}

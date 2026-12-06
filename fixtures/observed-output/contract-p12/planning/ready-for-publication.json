@@ -1,0 +1,25 @@
+{
+  "schema": "contract-p12-publication-handoff-1",
+  "campaignID": "P12-20261206-contract-replication-1",
+  "preparedAt": "2026-12-06T23:35:04.690699+00:00",
+  "parentCommit": "dd9e4b3891406dee57e11566292169558dab2783",
+  "status": "Two actual independent approvals retained; pure engine admission validation passed; ready for commit and publication, then published-head launcher --check",
+  "campaignPlanSHA256": "65ac27d0d829a4ef36dc52c79a5ef6e8556455cfa2e712fd4a0809f6639d1353",
+  "authorizationSHA256": "fba6f2c00280318fa612e0b7eb322c5b60b23a0e3ac17da3c24c5416b1296a30",
+  "protocolDocumentSHA256": "b308c724d71b9a98393bf94f3cc8d3c7655de24278f013eb9cb8ed4c167c69b2",
+  "launcherSHA256": "ae5451a8dc47413872cd2c05bc55468c1d0101558fa22cb35efed701c3221b45",
+  "newAdmissionSHA256": "da61e0865d7cc50e9be7c591887d1db9d9eceeb5e53ebd441db80e03fabd7dc3",
+  "executionPlanSHA256": "18e23316f78c2f1d7060b3df40a351b972d5ea3dd55f30b3957e4e923a17705b",
+  "offlineAdmissionValidationSHA256": "311cfa88ca266b4c0f1cbaabed2e80761061c488eebb6c53646d9a0ed4eee4e3",
+  "actualReviewReceipts": {
+    "House": "a454d21d21efdfaa1a69f34d25fc7905517b35cb146605dbb130a566814ffd72",
+    "Lamport": "ec0dc050be5c5a9d297ab009e8a8b59fcd554ff8c8299b9ca5e52dc3d2a3f0f6"
+  },
+  "priorP11Modified": false,
+  "runDirectoryAbsent": true,
+  "launcherDirectoryAbsent": true,
+  "providerOrOpenCodeProcessStartedByPreparation": false,
+  "credentialAccessedByPreparation": false,
+  "publicationPerformedByPreparation": false,
+  "remainingGate": "The integrator must publish this exact commit, then run launch.py --check against the actual published full SHA and resolved-plan SHA. A single explicitly authorized launch is a separate action."
+}
