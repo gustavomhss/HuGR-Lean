@@ -202,3 +202,28 @@ still required force at the existing bound, retained its known 49-token
 synthetic attempt, kept primary cost unknown and blocked the next submission.
 All four subreaper receipts completed without remaining descendants. These
 four synthetic requests are qualification evidence, not model utility results.
+
+## Matching the complete official distribution in CI
+
+The fourth exact-head run, `47695175166` at
+`3e4c959bc4c5ffc4d189e13ba31769d74c04a6a3`, stopped before any dependency
+installation attempt or native control. The Node executable matched the official
+pin, but the complete npm tree supplied by the CI setup differed:
+`01a910a40eeee61b86379d9afe029c473803cf71940bcb4b1696fdf5a4072f77`
+versus the frozen official tree `de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596`.
+The retained receipt has `installationAttempts: 0` and `npm: null`; no acceptance
+is inferred from the matching Node executable or npm version.
+
+The prospective workflow obtains the same official Node/npm archive used
+locally, verifies archive SHA-256
+`4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb`
+before extraction, records its identity and selects its `bin` directory for all
+subsequent steps. The exact Node and complete npm pins remain unchanged. This
+selects a reproducible distribution without accepting the mismatched npm tree
+or asserting which cached files caused that difference. Full exact-head
+qualification remains required.
+
+The identical safe-extraction recipe was checked offline against the retained
+official archive. It reproduced both the exact Node executable and the complete
+1926-file npm implementation tree. The read-only validator passed; no npm,
+native client, network or model request was executed in that check.

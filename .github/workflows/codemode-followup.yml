@@ -19,6 +19,7 @@ jobs:
       CODEMODE_RUNTIME: /tmp/codemode-runtime-${{ github.run_id }}
       CODEMODE_EVIDENCE: /tmp/codemode-followup-evidence-${{ github.run_id }}
       CODEMODE_NATIVE: /tmp/codemode-native-${{ github.run_id }}
+      CODEMODE_NODEDIST: /tmp/codemode-node-distribution-${{ github.run_id }}
       L99_NATIVE_DEPENDENCIES_ROOT: /tmp/codemode-native-dependencies-${{ github.run_id }}
       PLAYWRIGHT_BROWSERS_PATH: /tmp/codemode-browsers-${{ github.run_id }}
     steps:
@@ -27,11 +28,29 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24.22.3
-          cache: npm
-          cache-dependency-path: fixtures/observed-output/codemode/runtime/package-lock.json
+      - name: Obtain the checksum-pinned official Node and npm distribution
+        run: |
+          mkdir "$CODEMODE_NODEDIST" "$CODEMODE_EVIDENCE"
+          curl --fail --silent --show-error --location --connect-timeout 30 --max-time 120 https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.xz --output "$CODEMODE_NODEDIST/node.tar.xz"
+          python3 - <<'PY_NODE_DIST'
+          import hashlib, json, os, pathlib, tarfile
+          directory = pathlib.Path(os.environ['CODEMODE_NODEDIST'])
+          archive = directory / 'node.tar.xz'
+          digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+          assert digest == '4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb'
+          with tarfile.open(archive, 'r:xz') as package:
+              package.extractall(directory, filter='data')
+          runtime = directory / 'node-v24.22.3-linux-x64'
+          executable_digest = hashlib.sha256((runtime / 'bin/node').read_bytes()).hexdigest()
+          assert executable_digest == 'a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01'
+          record = {'url': 'https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.xz',
+                    'archiveSHA256': digest, 'archiveBytes': archive.stat().st_size,
+                    'nodeExecutableSHA256': executable_digest, 'runtimeDirectory': str(runtime),
+                    'scope': 'Official distribution bootstrap; full npm identity is checked separately before native dependency installation'}
+          (pathlib.Path(os.environ['CODEMODE_EVIDENCE']) / 'node-distribution.json').write_text(json.dumps(record, indent=2) + '\n')
+          with open(os.environ['GITHUB_PATH'], 'a') as target:
+              target.write(str(runtime / 'bin') + '\n')
+          PY_NODE_DIST
       - name: Record exact bootstrap identity
         env:
           WORKFLOW_SHA: ${{ github.workflow_sha }}
@@ -46,7 +65,7 @@ jobs:
           const nodeExecutableSHA256 = createHash('sha256').update(readFileSync(process.execPath)).digest('hex');
           assert.equal(head, process.env.GITHUB_SHA); assert.equal(head, process.env.WORKFLOW_SHA);
           assert.equal(sourceTree, '78ee9ba04ac329c27ca20937eb1373f949d84be1');
-          mkdirSync(process.env.CODEMODE_EVIDENCE);
+          mkdirSync(process.env.CODEMODE_EVIDENCE, { recursive: true });
           writeFileSync(`${process.env.CODEMODE_EVIDENCE}/identity.json`, JSON.stringify({
             head, workflowSHA: process.env.WORKFLOW_SHA, sourceTree, platform: process.platform,
             node: process.version, nodeExecutableSHA256, runId: process.env.GITHUB_RUN_ID, runAttempt: process.env.GITHUB_RUN_ATTEMPT,
