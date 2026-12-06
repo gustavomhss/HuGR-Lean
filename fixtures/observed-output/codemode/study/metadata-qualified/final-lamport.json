@@ -1,0 +1,163 @@
+{
+  "schema": "louis99.protocol9.metadata-final-binding.lamport.v1",
+  "reviewer": "Lamport independent adversarial review agent",
+  "date": "2026-12-06",
+  "decision": "GO_AFTER_EXACT_BUNDLE_PUBLICATION",
+  "technicalApproval": true,
+  "blockers": [],
+  "remainingConditions": [
+    "Publish the exact reviewed prepared archive, final pins, qualification, manifest binding and admission record before the first model submission."
+  ],
+  "scope": "Final read-only binding review for the metadata-only Protocol 9 pre-inference amendment. No method retuning, model fallback, operator retry, result grading, merge or product promotion is approved by this record.",
+  "priorReview": {
+    "file": "fixtures/observed-output/codemode/study/metadata-qualified/lamport-review.md",
+    "sha256": "1f5993d9fbe4df59b6072ab22cfc7e90396a01158ce66128e1b632aff0b83321",
+    "copiedBytesUnchanged": true
+  },
+  "ci": {
+    "independentlyQueriedGitHub": true,
+    "query": {
+      "repository": "gustavomhss/HuGR-Lean",
+      "commitSHA": "a214529b9764edf5918c8eacfe0839014e4e0317",
+      "event": "push"
+    },
+    "runId": 47678230113,
+    "runAttempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47678230113",
+    "platform": "linux",
+    "node": "v22.17.1",
+    "headEqualsWorkflowSHA": true,
+    "rawRunAndArtifactObjectsEqualQualification": true,
+    "proofZipSHA256": "cf1e7e69848f8ab1a1b5952c5d55958e21d001fbc198a970a06e62c686c0bbc2",
+    "zipEntriesByteEqualExtraction": 146,
+    "indexedReplayFilesVerified": 135,
+    "builtFilesVerifiedAgainstBundleAndLocalBuild": 97,
+    "probesAlreadyExecutedByCI": {
+      "total": 19,
+      "completeReceiptRoundTrips": 4,
+      "negativeControls": 9,
+      "deliveryControls": 5,
+      "externalPreemption": 1
+    },
+    "allProcessReceiptsMatchReport": true,
+    "allElapsedWithinCaps": true,
+    "allOwnedDescendantCleanupComplete": true,
+    "preemptionExpectedExit124AndWorkerSIGKILL": true
+  },
+  "bindingChecks": {
+    "status": "all_independent_binding_checks_passed",
+    "implementationHead": "a214529b9764edf5918c8eacfe0839014e4e0317",
+    "ciRun": 47678230113,
+    "attempt": 1,
+    "artifactFiles": 146,
+    "indexedReplayFiles": 135,
+    "builtFiles": 97,
+    "passedProbes": 19,
+    "probeGroups": [
+      4,
+      9,
+      5,
+      1
+    ],
+    "bundleIndexedFiles": 168,
+    "bundlePhysicalFiles": 171,
+    "workflows": 24,
+    "plannedSubmissions": 32,
+    "unchangedMethodFiles": 52,
+    "unchangedManifestKeys": 15,
+    "changedIndexedFiles": [
+      "client-model.json",
+      "harness/utility-codemode-plan.mjs",
+      "pins.json",
+      "qualification.json"
+    ],
+    "addedIndexedFiles": [
+      "CLIENT-UTILITY-CODEMODE-METADATA-ADDENDUM.md"
+    ],
+    "retainedPublishedFiles": 7,
+    "setupArchiveMembersVerified": 21,
+    "mutationArchiveMembersVerified": 7,
+    "proofSHA256": "cf1e7e69848f8ab1a1b5952c5d55958e21d001fbc198a970a06e62c686c0bbc2",
+    "preparedZipSHA256": "c5e27f381c7de29d4bf7d2e25610c441b612cedb50b7067ef9d86e955d951430",
+    "preparedZipBytes": 371328,
+    "setupArchiveSHA256": "036558034248c39e4f8b4e65c3119a90fe935591a2f65654c617bb093b0bdbc5",
+    "modelMetadataSHA256": "56ebf4b68d45448fc1a7287ebbe9ce7a78d2e9717b7ce4ee929a2d4fd210adf8",
+    "addendumSHA256": "c118a9d96354cf77f0a28062bc88486744759bed453855b70da194b00bbcee2b",
+    "qualificationSHA256": "d2c1083bc670bac6cd1aaa68c996965a522fe4b6a6613de100def67f73a038cf",
+    "pinsSHA256": "cd5d77087b00930c72bf264d974b3f4599e8636bc223e747469ff6e4a9efc85f",
+    "manifestSHA256": "3f34fe7cecbe843d3550879c931b2ef6807d84401f07719b0f9c5c718c68f497",
+    "sourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+    "buildTreeSHA256": "57484d16279e186304b9a598f865681ffd4f827805f7df40e471cf3dd1c999a5",
+    "runtimePinsIdentical": true,
+    "nativeObserverUnchanged": true,
+    "onlyRemainingCondition": "Publish this exact final bundle and admission before the first model submission.",
+    "unchangedIndexedFiles": 163
+  },
+  "preservation": {
+    "baselineManifestSHA256": "2072ecbce0f012ab957517d9634954e6c487688e69a7fa25d06845a083b07b8b",
+    "changedIndexedFiles": [
+      "client-model.json",
+      "harness/utility-codemode-plan.mjs",
+      "pins.json",
+      "qualification.json"
+    ],
+    "addedIndexedFiles": [
+      "CLIENT-UTILITY-CODEMODE-METADATA-ADDENDUM.md"
+    ],
+    "removedIndexedFiles": [],
+    "unchangedMethodFiles": 52,
+    "unchangedIndexedFiles": 163,
+    "unchangedManifestControlKeys": 15,
+    "runtimePinsByteEquivalent": true,
+    "nativeObserverAndExecutionHarnessUnchanged": true,
+    "publishedSetupRetentionFiles": 7,
+    "setupArchiveMembersEqualIndexAndOriginalSources": 21,
+    "metadataGuardArchiveMembersVerified": 7,
+    "originalSetup": {
+      "attemptedSubmissions": 0,
+      "observedSDKCalls": 0,
+      "completedWorkflows": 0,
+      "allPrimaryTotalsNull": true,
+      "unattemptedPlannedSubmissions": 32,
+      "credentialRemovalReceiptVerified": true
+    },
+    "accountingInterpretation": "The blocked setup remains closed. An empty known subtotal is not a successful or zero-cost observation of the planned matrix."
+  },
+  "preparedBundle": {
+    "directory": "/tmp/l99-codemode-study-prepared-3",
+    "repositoryArchive": "fixtures/observed-output/codemode/study/metadata-qualified/prepared.zip",
+    "archiveSHA256": "c5e27f381c7de29d4bf7d2e25610c441b612cedb50b7067ef9d86e955d951430",
+    "archiveBytes": 371328,
+    "manifestSHA256": "3f34fe7cecbe843d3550879c931b2ef6807d84401f07719b0f9c5c718c68f497",
+    "pinsSHA256": "cd5d77087b00930c72bf264d974b3f4599e8636bc223e747469ff6e4a9efc85f",
+    "qualificationSHA256": "d2c1083bc670bac6cd1aaa68c996965a522fe4b6a6613de100def67f73a038cf",
+    "allArchiveMembersByteEqualPreparedFiles": true,
+    "indexedFiles": 168,
+    "physicalFiles": 171,
+    "workflows": 24,
+    "plannedFreshRequests": 32,
+    "finalAnswers": 24
+  },
+  "reviewMethod": {
+    "actions": [
+      "Read exact repository and scratch artifacts.",
+      "Query GitHub runs for the exact implementation head and push event.",
+      "Hash and compare every proof ZIP member, replay-index file, prepared bundle member and frozen harness.",
+      "Compare published retention with Git objects and allowlisted original source bytes.",
+      "Compare the new method files and manifest controls against the interrupted preparation."
+    ],
+    "newModelCalls": 0,
+    "newRuntimeProbes": 0,
+    "newTestRuns": 0,
+    "credentialFileAccess": false,
+    "repositoryEdits": false,
+    "soleWrittenArtifact": "/tmp/l99-codemode-metadata-final-lamport.json"
+  },
+  "limitations": [
+    "CI qualification is offline runtime and custody evidence, not model utility or provider availability.",
+    "The family/variant equivalence remains limited to the frozen main-request path with explicit nondefault titles and no selected variant.",
+    "Any subsequent full-object catalog mismatch still stops setup.",
+    "Activation requires publication of these exact final bytes; a changed executable, planner, method, runtime or bundle is outside this approval."
+  ]
+}
