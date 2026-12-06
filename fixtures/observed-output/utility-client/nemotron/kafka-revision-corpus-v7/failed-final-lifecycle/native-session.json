@@ -1,0 +1,65 @@
+{
+  "sessionID": "ses_db7d64e23ffexZ1Ha4UlFdvKKe",
+  "created": {
+    "id": "ses_db7d64e23ffexZ1Ha4UlFdvKKe",
+    "slug": "brave-falcon",
+    "projectID": "global",
+    "directory": "/workspace/scratch/4a5060ca59f0/kafka-revision-corpus-v7/runtime/cwd",
+    "path": "workspace/scratch/4a5060ca59f0/kafka-revision-corpus-v7/runtime/cwd",
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "title": "Utility replay",
+    "version": "1.18.17",
+    "time": {
+      "created": 1796507021789,
+      "updated": 1796507021789
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ]
+  },
+  "initialMessages": [],
+  "subscriptionReady": true,
+  "argv": [
+    "run",
+    "--format",
+    "json",
+    "--thinking",
+    "--model",
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "--agent",
+    "utility-replay",
+    "--title",
+    "Utility replay",
+    "--dir",
+    "/workspace/scratch/4a5060ca59f0/kafka-revision-corpus-v7/runtime/cwd",
+    "--attach",
+    "http://127.0.0.1:4096",
+    "--session",
+    "ses_db7d64e23ffexZ1Ha4UlFdvKKe"
+  ],
+  "submitted": true,
+  "observation": "official native SSE stream; CLI stdout retained separately"
+}

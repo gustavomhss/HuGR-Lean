@@ -1,0 +1,62 @@
+{
+  "producer": "denizgursoy/kafka-mcp",
+  "commit": "0988c0c220d909d40643632ef875c4a568a0f089",
+  "binarySha256": "cb7d22ccc14dbf48e5a5635b6ae9dddda75aca8fcf865ba83774e987cb697332",
+  "client": {
+    "name": "hugr-lean-w0-kafka",
+    "version": "1"
+  },
+  "transport": "stdio MCP newline JSON-RPC",
+  "sourceUnit": "partition",
+  "cases": [
+    {
+      "name": "difference",
+      "textBytes": 5684,
+      "textSha256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03",
+      "baseline": "native=current Lean lossless; byte-identical text",
+      "matchCount": 9,
+      "scannedMessages": 9,
+      "complete": true,
+      "stoppedReason": "range_exhausted"
+    },
+    {
+      "name": "identities",
+      "textBytes": 1976,
+      "textSha256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6",
+      "baseline": "native=current Lean lossless; byte-identical text",
+      "matchCount": 4,
+      "scannedMessages": 4,
+      "complete": true,
+      "stoppedReason": "range_exhausted"
+    },
+    {
+      "name": "limited",
+      "textBytes": 1542,
+      "textSha256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67",
+      "baseline": "native=current Lean lossless; byte-identical text",
+      "matchCount": 2,
+      "scannedMessages": 6,
+      "complete": false,
+      "stoppedReason": "max_matches"
+    },
+    {
+      "name": "no-gain",
+      "textBytes": 154,
+      "textSha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "baseline": "native=current Lean lossless; byte-identical text",
+      "matchCount": 0,
+      "scannedMessages": 0,
+      "complete": true,
+      "stoppedReason": "range_exhausted"
+    }
+  ],
+  "serverInfo": {
+    "name": "kafka-mcp-w0",
+    "version": "0.2.8"
+  },
+  "process": {
+    "code": 0,
+    "signal": null
+  },
+  "requestCount": 27
+}

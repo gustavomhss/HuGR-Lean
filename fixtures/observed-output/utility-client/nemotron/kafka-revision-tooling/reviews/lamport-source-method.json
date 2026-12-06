@@ -1,0 +1,36 @@
+{
+  "reviewer": "Leslie Lamport review lens, independent agent",
+  "reviewedAtUTC": "2026-12-05T21:01:44.690608+00:00",
+  "verdict": "APPROVE the four-file production patch and protocol method; executable entry, frozen bundle and exact-SHA CI remain separate pre-execution gates",
+  "commit": "8b8f10f0ca7f57ba502ba0431a3f03c1058c9db7",
+  "sourceTree": "cc96242d24a44fc9551daf9163ad0c600f330541",
+  "originalSourceTree": "e5a69c3cbfea67883664e379e33161c044b1f9fd",
+  "protocolFile": "docs/plans/observed-output/CLIENT-UTILITY-KAFKA-REVISION-PROTOCOL.md",
+  "protocolSHA256": "c277d815426fe1c3558d5d2c6bb4dd1d24b53fe0cb21a6c27ed42608d7f789d9",
+  "files": {
+    "src/profiles/auto-kafka-search.ts": "02360b8724e4d69ff6d5f986f5131956b5f3bb6ebb298e5d37f9919feb913471",
+    "src/core/structured-render.ts": "4c43a1ff2d4d8eb93ea96628888fdeb7a28b2a420b959aa785428b2b812b720f",
+    "tests/helpers/kafka-search-oracle.ts": "d3ae38604203dc7a80c45c6d657f7de1fd846c7fb2ef8163f4e58e501314ca4a",
+    "tests/auto-kafka-search.test.ts": "f83aaa14f0b2eea7709c306c044752d18f6237618260ba095205024088c5c63e"
+  },
+  "peerAdjudicationSHA256": "c915af37fd209b69061cb78652de4566903555277a40fb50e49b54b0e29b6dcb",
+  "checks": [
+    "Only the two named production files changed relative to the published protocol-6 source; observer/accounting/runner scripts unchanged.",
+    "Fixed generic explanation contains no corpus answer or case identity; each returned row is distinct under existing unique partition/offset admission.",
+    "Three saved revised views differ byte-for-byte from the frozen prior views only in the legend and its position; no-gain is byte-identical.",
+    "Legend is 212 UTF-8 bytes; revised views are 2280,1135,1256,154 bytes; hashes match the protocol and author measurement receipt.",
+    "Admission, row order, lexical field spans, column order, repetition algorithm and explicit identity cells remain unchanged.",
+    "Mutation receipt/log hashes match; swapped source-backed column labels fail independent lexical reconstruction; before/restored code hashes agree. No tests were executed by this reviewer.",
+    "Frozen prior Kafka selection contains exactly18 physical sessions and24 logical cells in the declared prior relative order.",
+    "Protocol explicitly pins peer adjudication at preparation and execution, retains original questions/rubric/system/model, all critical and full-cost gates, existing runtime stops, and a final stop after one complete affected-family revision."
+  ],
+  "outstandingBeforeExecution": [
+    "Review actual new preparation/run entry and its bindings to successful raw native CI provenance before candidate import.",
+    "Verify final executable bundle identity, all frozen bytes and exact-SHA published CI."
+  ],
+  "limitations": [
+    "No semantic qualification follows from this review. Round1 Kafka and multihop remain HOLD.",
+    "No model, OpenCode/native client, provider, tests or CI executed by this reviewer; no source edits or credentials accessed."
+  ],
+  "newFindings": []
+}

@@ -1,0 +1,2369 @@
+{
+  "protocol": 10,
+  "phase": "codemode-followup-native-qualification-v1",
+  "status": "qualified",
+  "scope": "Infrastructure controls with local synthetic provider; no real model utility",
+  "modelRequests": 0,
+  "realProviderRequests": 0,
+  "syntheticRequests": 4,
+  "knownSyntheticRequestSubtotal": 4,
+  "knownSyntheticTokenSubtotal": 196,
+  "kafkaProducerCalls": 0,
+  "candidateSHA": "56206214777f3d8717a2cee124390b0710a74901",
+  "sourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "platform": "linux",
+  "node": "v24.22.3",
+  "nodeRuntime": {
+    "version": "v24.22.3",
+    "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+  },
+  "nativeDependencies": {
+    "schema": "opencode-config-dependencies-1",
+    "package": {
+      "name": "@opencode-ai/plugin",
+      "version": "1.18.17"
+    },
+    "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+    "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+    "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+    "treeFiles": 3649,
+    "treeDirectories": 270,
+    "treeLinks": 7,
+    "treeBytes": 55634166,
+    "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+    "nodeRuntime": {
+      "version": "v24.22.3",
+      "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+    },
+    "npmVersion": "11.19.1",
+    "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+    "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+    "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+    "npmTreeFiles": 1926,
+    "npmTreeDirectories": 454,
+    "npmTreeLinks": 0,
+    "npmTreeBytes": 12205960
+  },
+  "nativeDependencyInstallation": {
+    "schema": "native-dependency-installation-1",
+    "status": "qualified",
+    "startedAt": "2026-12-06T20:09:13.043Z",
+    "finishedAt": "2026-12-06T20:09:15.121Z",
+    "spec": {
+      "schema": "opencode-config-dependencies-1",
+      "package": {
+        "name": "@opencode-ai/plugin",
+        "version": "1.18.17"
+      },
+      "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+      "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+      "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+      "treeFiles": 3649,
+      "treeDirectories": 270,
+      "treeLinks": 7,
+      "treeBytes": 55634166,
+      "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+      "nodeRuntime": {
+        "version": "v24.22.3",
+        "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+      },
+      "npmVersion": "11.19.1",
+      "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+      "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+      "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+      "npmTreeFiles": 1926,
+      "npmTreeDirectories": 454,
+      "npmTreeLinks": 0,
+      "npmTreeBytes": 12205960
+    },
+    "directory": "/tmp/codemode-native-dependencies-47695735797",
+    "evidenceDirectory": "/tmp/codemode-followup-evidence-47695735797/native-dependency-installation",
+    "nodeExecutable": "/tmp/codemode-node-distribution-47695735797/node-v24.22.3-linux-x64/bin/node",
+    "nodeRuntime": {
+      "version": "v24.22.3",
+      "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+    },
+    "npm": {
+      "schema": "native-npm-runtime-validation-1",
+      "validatedAt": "2026-12-06T20:09:13.447Z",
+      "npmCLI": "/tmp/codemode-node-distribution-47695735797/node-v24.22.3-linux-x64/lib/node_modules/npm/bin/npm-cli.js",
+      "packageRoot": "/tmp/codemode-node-distribution-47695735797/node-v24.22.3-linux-x64/lib/node_modules/npm",
+      "version": "11.19.1",
+      "cliSHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+      "packageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+      "treeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+      "treeFiles": 1926,
+      "treeDirectories": 454,
+      "treeLinks": 0,
+      "treeBytes": 12205960,
+      "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1"
+    },
+    "command": {
+      "executable": "/tmp/codemode-node-distribution-47695735797/node-v24.22.3-linux-x64/bin/node",
+      "arguments": [
+        "/tmp/codemode-node-distribution-47695735797/node-v24.22.3-linux-x64/lib/node_modules/npm/bin/npm-cli.js",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--registry=https://registry.npmjs.org",
+        "--userconfig=/tmp/codemode-followup-evidence-47695735797/native-dependency-installation/npm-userconfig",
+        "--globalconfig=/tmp/codemode-followup-evidence-47695735797/native-dependency-installation/npm-globalconfig",
+        "--cache=/tmp/codemode-followup-evidence-47695735797/native-dependency-installation/cache"
+      ],
+      "cwd": "/tmp/codemode-native-dependencies-47695735797"
+    },
+    "configuration": {
+      "userConfig": {
+        "file": "/tmp/codemode-followup-evidence-47695735797/native-dependency-installation/npm-userconfig",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "globalConfig": {
+        "file": "/tmp/codemode-followup-evidence-47695735797/native-dependency-installation/npm-globalconfig",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cacheDirectory": "/tmp/codemode-followup-evidence-47695735797/native-dependency-installation/cache"
+    },
+    "environment": {
+      "HOME": "/home/runner",
+      "PATH": "/tmp/codemode-node-distribution-47695735797/node-v24.22.3-linux-x64/bin:/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "proxyEnvironment": {
+      "HTTP_PROXY": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      },
+      "HTTPS_PROXY": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      },
+      "ALL_PROXY": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      },
+      "NO_PROXY": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      },
+      "http_proxy": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      },
+      "https_proxy": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      },
+      "all_proxy": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      },
+      "no_proxy": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      }
+    },
+    "sourceSHA256": {
+      "installer": "d8f7519465abcd2c069a79f4f7dd13ac7c94cae95116890cae7a7d8f484f7eb5",
+      "supervisor": "ad0aed4f1d6bccf109cb74a3d53c774466134c5dc52a63d3d875be38e1aa87a8",
+      "dependencyHelper": "ebf08ebbdd3e05c5b2ad7b6451e5da81e3b3fd0217e6cc0638e629ce14ef300b"
+    },
+    "process": {
+      "startedAt": "2026-12-06T20:09:13.450Z",
+      "finishedAt": "2026-12-06T20:09:14.603Z",
+      "elapsedMilliseconds": 1152.373228,
+      "externalTimeoutMilliseconds": 130000,
+      "pid": 3015,
+      "exitCode": 0,
+      "signalCode": null,
+      "timedOut": false,
+      "forcedKill": false,
+      "spawnError": null,
+      "requestedSignal": null,
+      "closeObserved": true,
+      "remainingProcessGroupObserved": false,
+      "cleanupComplete": true
+    },
+    "ownership": {
+      "mechanism": "linux-prctl-child-subreaper",
+      "subreaper": true,
+      "pid": 3015,
+      "workerPid": 3016,
+      "workerReturnCode": 0,
+      "timedOut": false,
+      "requestedSignal": null,
+      "capMilliseconds": 120000,
+      "executionReserveMilliseconds": 5000,
+      "elapsedMilliseconds": 1122.47818000003,
+      "descendantsBeforeCleanup": [],
+      "killedPids": [],
+      "reapedPids": [],
+      "remainingChildren": [],
+      "cleanupComplete": true
+    },
+    "validation": {
+      "schema": "native-dependency-validation-1",
+      "stage": "source",
+      "validatedAt": "2026-12-06T20:09:15.120Z",
+      "directory": "/tmp/codemode-native-dependencies-47695735797",
+      "spec": {
+        "schema": "opencode-config-dependencies-1",
+        "package": {
+          "name": "@opencode-ai/plugin",
+          "version": "1.18.17"
+        },
+        "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+        "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+        "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+        "treeFiles": 3649,
+        "treeDirectories": 270,
+        "treeLinks": 7,
+        "treeBytes": 55634166,
+        "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+        "nodeRuntime": {
+          "version": "v24.22.3",
+          "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+        },
+        "npmVersion": "11.19.1",
+        "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+        "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+        "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+        "npmTreeFiles": 1926,
+        "npmTreeDirectories": 454,
+        "npmTreeLinks": 0,
+        "npmTreeBytes": 12205960
+      },
+      "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+      "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+      "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+      "treeFiles": 3649,
+      "treeDirectories": 270,
+      "treeLinks": 7,
+      "treeBytes": 55634166,
+      "isolation": null
+    },
+    "artifacts": [
+      {
+        "file": "stdout.log",
+        "bytes": 25,
+        "sha256": "004fe3e96d22125f74e06c37012dd1151492c34d8e5bb3a783b914f399cc6b67"
+      },
+      {
+        "file": "stderr.log",
+        "bytes": 209,
+        "sha256": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c"
+      },
+      {
+        "file": "descendants.json",
+        "bytes": 421,
+        "sha256": "a0853ffc7763c029ff6a56cc6899760a6e454fca91c6fceda07a52e043bbdd94"
+      }
+    ],
+    "installationAttempts": 1,
+    "modelRequests": 0,
+    "failure": null
+  },
+  "nativeDependenciesValidation": {
+    "schema": "native-dependency-validation-1",
+    "stage": "source",
+    "validatedAt": "2026-12-06T20:09:56.231Z",
+    "directory": "/tmp/codemode-native-dependencies-47695735797",
+    "spec": {
+      "schema": "opencode-config-dependencies-1",
+      "package": {
+        "name": "@opencode-ai/plugin",
+        "version": "1.18.17"
+      },
+      "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+      "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+      "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+      "treeFiles": 3649,
+      "treeDirectories": 270,
+      "treeLinks": 7,
+      "treeBytes": 55634166,
+      "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+      "nodeRuntime": {
+        "version": "v24.22.3",
+        "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+      },
+      "npmVersion": "11.19.1",
+      "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+      "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+      "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+      "npmTreeFiles": 1926,
+      "npmTreeDirectories": 454,
+      "npmTreeLinks": 0,
+      "npmTreeBytes": 12205960
+    },
+    "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+    "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+    "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+    "treeFiles": 3649,
+    "treeDirectories": 270,
+    "treeLinks": 7,
+    "treeBytes": 55634166,
+    "isolation": null
+  },
+  "lifecycle": {
+    "serverArgv": [
+      "serve",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--no-mdns"
+    ],
+    "server": "one owned native backend per session; URL from child readiness only",
+    "transcript": "native /event stream ready before fresh empty session creation; one attached CLI submission; no reconstructed CLI events",
+    "deadline": "one monotonic five-minute cap includes startup, attached client, export and evidence collection",
+    "cleanup": "after evidence barrier or failure, cancel owned SSE locally and await up to 1000ms; then backend SIGTERM grace 5000ms; other child grace 1500ms; descendant and inherited-pipe drains each at most 500ms; retain OTLP until backend closes, drain up to 1000ms then destroy owned active sockets and fail; reserve 10000ms within phase/workflow caps; reject every forced/abnormal cleanup; reanalyze final evidence",
+    "version": "owned-native-events-first-v1",
+    "bounds": {
+      "eventsCloseMilliseconds": 1000,
+      "backendShutdownMilliseconds": 5000,
+      "otherChildShutdownMilliseconds": 1500,
+      "receiverDrainMilliseconds": 1000,
+      "reserveMilliseconds": 10000
+    },
+    "processOwnership": "each actual native child runs under its own Linux child subreaper; retain actual worker/supervisor identities, reap detached descendants, bound inherited-pipe closure and reject every forced/unproven cleanup"
+  },
+  "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+  "inputSHA256": "9222053d923686ef8f519172711d5ba38bab08ab27f5956b41983433ac8f8f33",
+  "promptSHA256": "267d1a5db226411e60685bc790ef8bebaf3b36a398fde92279e79910b57a9088",
+  "generationContractSHA256": "9b60efab4d41e0de7c91f90ed5271b3c68b896dce022b9b80268784ea4750edf",
+  "finalContextSHA256": "3acb6a37bba233ae06424453f99c467df300fc5c0224fd6493e0267fc022b68e",
+  "contract": {
+    "example": "{\"answer\":{\"code\":\"<nonempty JavaScript program>\"},\"limitations\":[]}",
+    "parserAccepted": true
+  },
+  "cases": [
+    {
+      "id": "normal-a",
+      "mode": "normal",
+      "attempted": true,
+      "passed": true,
+      "failure": null,
+      "report": {
+        "schema": "native-lifecycle-qualification-1",
+        "scope": "local synthetic provider only; not model utility or historical root-cause proof",
+        "mode": "normal",
+        "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+        "sourceSHA256": {
+          "utility-client-lifecycle.mjs": "c36f817d1c04c23910529f79743aed1ac98ef41da004f0cc918f75d6e42b2087",
+          "utility-client-lifecycle-smoke.mjs": "d2c0464341ceadd1ec899c31e47d441d610b6533b57052b93d5e1f8f4da8d447",
+          "utility-client-lifecycle-receiver.mjs": "19a0cb19611f1ff333b9181687e9ba6edad4625976621a0bdc861a04d68e5969",
+          "utility-client-lifecycle-process.mjs": "0e36cdcbb8679feff921037309edcb5b7dcfdb57cb5abd3c43b69db03370a61b",
+          "utility-client-lifecycle-process.py": "f836f35d7881bcbee1039501f99aef082550c362651cadf19fbd56f04bdc2e48",
+          "utility-client-dependencies.mjs": "ebf08ebbdd3e05c5b2ad7b6451e5da81e3b3fd0217e6cc0638e629ce14ef300b",
+          "utility-client.mjs": "d63e307a0b6b93e330e35337f34bf7a18bf6f7a9d247cff0534cefdb10fdf68f",
+          "utility-client-native-events.mjs": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1",
+          "utility-client-evidence.mjs": "bebe72862faf62e181289bc2d3b8bf465fa6ee0a22b043f2c3b5ed8d452f79cf",
+          "utility-codemode-plan.mjs": "17958383a79d0c8387007c85bc08c1205e8a389f03c80357285a3d65c4d75ace",
+          "studyModule": "47aa7512738def3fd0fa0936612408497efdd91ff7d1c93b53f7a23b37ca85fe",
+          "utility-codemode-v10-plan.mjs": "c693488c833040bd387216957688513e3668b1c49be697dec41386814f4ab0d4",
+          "utility-codemode-generation-contract.mjs": "90957f079919dada30eaa888119e000e5b144c7c9d56e45dee20442733a782e5"
+        },
+        "lifecycle": {
+          "serverArgv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port",
+            "0",
+            "--no-mdns"
+          ],
+          "server": "one owned native backend per session; URL from child readiness only",
+          "transcript": "native /event stream ready before fresh empty session creation; one attached CLI submission; no reconstructed CLI events",
+          "deadline": "one monotonic five-minute cap includes startup, attached client, export and evidence collection",
+          "cleanup": "after evidence barrier or failure, cancel owned SSE locally and await up to 1000ms; then backend SIGTERM grace 5000ms; other child grace 1500ms; descendant and inherited-pipe drains each at most 500ms; retain OTLP until backend closes, drain up to 1000ms then destroy owned active sockets and fail; reserve 10000ms within phase/workflow caps; reject every forced/abnormal cleanup; reanalyze final evidence",
+          "version": "owned-native-events-first-v1",
+          "bounds": {
+            "eventsCloseMilliseconds": 1000,
+            "backendShutdownMilliseconds": 5000,
+            "otherChildShutdownMilliseconds": 1500,
+            "receiverDrainMilliseconds": 1000,
+            "reserveMilliseconds": 10000
+          },
+          "processOwnership": "each actual native child runs under its own Linux child subreaper; retain actual worker/supervisor identities, reap detached descendants, bound inherited-pipe closure and reject every forced/unproven cleanup"
+        },
+        "nativeDependencies": {
+          "preparation": {
+            "schema": "native-dependency-validation-1",
+            "stage": "prepared",
+            "validatedAt": "2026-12-06T20:09:58.013Z",
+            "directory": "/tmp/codemode-followup-evidence-47695735797/native/normal-a/config/opencode",
+            "spec": {
+              "schema": "opencode-config-dependencies-1",
+              "package": {
+                "name": "@opencode-ai/plugin",
+                "version": "1.18.17"
+              },
+              "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+              "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+              "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+              "treeFiles": 3649,
+              "treeDirectories": 270,
+              "treeLinks": 7,
+              "treeBytes": 55634166,
+              "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+              "nodeRuntime": {
+                "version": "v24.22.3",
+                "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+              },
+              "npmVersion": "11.19.1",
+              "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+              "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+              "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+              "npmTreeFiles": 1926,
+              "npmTreeDirectories": 454,
+              "npmTreeLinks": 0,
+              "npmTreeBytes": 12205960
+            },
+            "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+            "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+            "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+            "treeFiles": 3649,
+            "treeDirectories": 270,
+            "treeLinks": 7,
+            "treeBytes": 55634166,
+            "isolation": {
+              "projectConfigDisabled": true,
+              "globalConfigDirectory": "/tmp/codemode-followup-evidence-47695735797/native/normal-a/config/opencode",
+              "configuredDirectory": "/tmp/codemode-followup-evidence-47695735797/native/normal-a/config/opencode",
+              "homeConfigDirectory": "/home/runner/.opencode",
+              "homeConfigAbsent": true,
+              "configDirectories": [
+                "/tmp/codemode-followup-evidence-47695735797/native/normal-a/config/opencode"
+              ]
+            },
+            "sourceDirectory": "/tmp/codemode-native-dependencies-47695735797",
+            "sourceTreeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db"
+          },
+          "beforeBackend": {
+            "schema": "native-dependency-validation-1",
+            "stage": "before-backend",
+            "validatedAt": "2026-12-06T20:09:58.324Z",
+            "directory": "/tmp/codemode-followup-evidence-47695735797/native/normal-a/config/opencode",
+            "spec": {
+              "schema": "opencode-config-dependencies-1",
+              "package": {
+                "name": "@opencode-ai/plugin",
+                "version": "1.18.17"
+              },
+              "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+              "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+              "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+              "treeFiles": 3649,
+              "treeDirectories": 270,
+              "treeLinks": 7,
+              "treeBytes": 55634166,
+              "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+              "nodeRuntime": {
+                "version": "v24.22.3",
+                "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+              },
+              "npmVersion": "11.19.1",
+              "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+              "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+              "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+              "npmTreeFiles": 1926,
+              "npmTreeDirectories": 454,
+              "npmTreeLinks": 0,
+              "npmTreeBytes": 12205960
+            },
+            "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+            "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+            "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+            "treeFiles": 3649,
+            "treeDirectories": 270,
+            "treeLinks": 7,
+            "treeBytes": 55634166,
+            "isolation": {
+              "projectConfigDisabled": true,
+              "globalConfigDirectory": "/tmp/codemode-followup-evidence-47695735797/native/normal-a/config/opencode",
+              "configuredDirectory": "/tmp/codemode-followup-evidence-47695735797/native/normal-a/config/opencode",
+              "homeConfigDirectory": "/home/runner/.opencode",
+              "homeConfigAbsent": true,
+              "configDirectories": [
+                "/tmp/codemode-followup-evidence-47695735797/native/normal-a/config/opencode"
+              ]
+            },
+            "sourceDirectory": "/tmp/codemode-native-dependencies-47695735797",
+            "sourceTreeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db"
+          }
+        },
+        "inputSHA256": "9222053d923686ef8f519172711d5ba38bab08ab27f5956b41983433ac8f8f33",
+        "promptSHA256": "267d1a5db226411e60685bc790ef8bebaf3b36a398fde92279e79910b57a9088",
+        "requests": 1,
+        "failures": [],
+        "syntheticUsage": {
+          "input": 42,
+          "output": 7,
+          "total": 49
+        },
+        "deliveredPromptMatches": true,
+        "deliveredExampleParserAccepted": true,
+        "observation": {
+          "complete": true,
+          "problems": []
+        },
+        "generation": {
+          "valid": true,
+          "code": "return { evidence: \"local synthetic fixture\" };"
+        },
+        "nextSubmissionBlocked": null,
+        "knownPhysicalSubtotal": 49,
+        "remainingProcessGroupObserved": false,
+        "remainingOwnedIdentities": [],
+        "matrixControl": null,
+        "observed": {
+          "attempted": true,
+          "execution": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "supervisorPID": 4820,
+            "worker": {
+              "pid": 4821,
+              "state": "R",
+              "ppid": 4820,
+              "pgid": 4821,
+              "starttime": "33361"
+            },
+            "spawned": true,
+            "pid": 4821,
+            "exitCode": 0,
+            "signal": null,
+            "timedOut": false,
+            "forced": false,
+            "shutdownGraceMilliseconds": 1500,
+            "terminationRequestedAt": null,
+            "terminationRequestedElapsedMilliseconds": null,
+            "forceRequestedAt": null,
+            "requestedSignal": null,
+            "elapsedMilliseconds": 1715.2305929999998,
+            "descendantsBeforeCleanup": [],
+            "killedPids": [],
+            "reapedPids": [],
+            "remainingChildren": [],
+            "remainingProcessGroupObserved": false,
+            "cleanupComplete": true,
+            "descendantDrainMilliseconds": 500,
+            "stdout": "",
+            "stderr": "",
+            "truncated": false,
+            "supervisor": {
+              "exitCode": 0,
+              "signal": null,
+              "pid": 4820,
+              "inheritedPipesForced": false
+            }
+          },
+          "backendReceipt": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "supervisorPID": 4807,
+            "worker": {
+              "pid": 4808,
+              "state": "R",
+              "ppid": 4807,
+              "pgid": 4808,
+              "starttime": "33222"
+            },
+            "spawned": true,
+            "pid": 4808,
+            "exitCode": null,
+            "signal": "SIGTERM",
+            "timedOut": false,
+            "forced": false,
+            "shutdownGraceMilliseconds": 5000,
+            "terminationRequestedAt": "2026-12-06T20:10:02.340Z",
+            "terminationRequestedElapsedMilliseconds": 3987.419314999954,
+            "forceRequestedAt": null,
+            "requestedSignal": 15,
+            "elapsedMilliseconds": 4056.757617,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 4808,
+                "state": "S",
+                "ppid": 4807,
+                "pgid": 4808,
+                "starttime": "33222"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [],
+            "remainingChildren": [],
+            "remainingProcessGroupObserved": false,
+            "cleanupComplete": true,
+            "descendantDrainMilliseconds": 500,
+            "stdout": "Warning: OPENCODE_SERVER_PASSWORD is not set; server is unsecured.\nopencode server listening on http://127.0.0.1:4096\n",
+            "stderr": "",
+            "truncated": false,
+            "supervisor": {
+              "exitCode": 0,
+              "signal": null,
+              "pid": 4807,
+              "inheritedPipesForced": false
+            },
+            "argv": [
+              "serve",
+              "--hostname",
+              "127.0.0.1",
+              "--port",
+              "0",
+              "--no-mdns"
+            ],
+            "url": "http://127.0.0.1:4096",
+            "readyAt": "2026-12-06T20:09:59.478Z",
+            "closedAt": "2026-12-06T20:10:02.383Z",
+            "cleanupRequested": true
+          },
+          "nativeSessionID": "ses_db305bb91ffeBPcndHuuFo31eL",
+          "exportReceipt": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "supervisorPID": 4840,
+            "worker": {
+              "pid": 4841,
+              "state": "R",
+              "ppid": 4840,
+              "pgid": 4841,
+              "starttime": "33531"
+            },
+            "spawned": true,
+            "pid": 4841,
+            "exitCode": 0,
+            "signal": null,
+            "timedOut": false,
+            "forced": false,
+            "shutdownGraceMilliseconds": 1500,
+            "terminationRequestedAt": null,
+            "terminationRequestedElapsedMilliseconds": null,
+            "forceRequestedAt": null,
+            "requestedSignal": null,
+            "elapsedMilliseconds": 893.9451319999998,
+            "descendantsBeforeCleanup": [],
+            "killedPids": [],
+            "reapedPids": [],
+            "remainingChildren": [],
+            "remainingProcessGroupObserved": false,
+            "cleanupComplete": true,
+            "descendantDrainMilliseconds": 500,
+            "truncated": false,
+            "supervisor": {
+              "exitCode": 0,
+              "signal": null,
+              "pid": 4840,
+              "inheritedPipesForced": false
+            }
+          },
+          "nativeEventsStatus": {
+            "ready": true,
+            "intentionalClose": true,
+            "intentionalCloseAt": 1796587802328,
+            "ended": true,
+            "bytes": 19659,
+            "records": 72,
+            "errors": [],
+            "reconnects": 0,
+            "termination": {
+              "kind": "error",
+              "receivedAt": 1796587802330,
+              "afterIntentionalClose": true,
+              "name": "AbortError",
+              "message": "This operation was aborted",
+              "frameComplete": true,
+              "expected": true
+            }
+          },
+          "lifecycle": {
+            "version": "owned-native-events-first-v1",
+            "errors": [],
+            "eventsCloseRequestedAt": "2026-12-06T20:10:02.328Z",
+            "eventsWaitFinishedAt": "2026-12-06T20:10:02.331Z",
+            "eventsClosedAt": "2026-12-06T20:10:02.331Z",
+            "backendCloseRequestedAt": "2026-12-06T20:10:02.331Z",
+            "backendClosedAt": "2026-12-06T20:10:02.383Z",
+            "receiverCloseRequestedAt": "2026-12-06T20:10:02.383Z",
+            "receiver": {
+              "drainMilliseconds": 1000,
+              "closeRequestedAt": "2026-12-06T20:10:02.383Z",
+              "forced": false,
+              "destroyedConnections": 0,
+              "closedAt": "2026-12-06T20:10:02.383Z"
+            },
+            "receiverClosedAt": "2026-12-06T20:10:02.383Z",
+            "elapsedMilliseconds": 55.23944500000016
+          },
+          "analysis": {
+            "sessionID": "ses_db305bb91ffeBPcndHuuFo31eL",
+            "structuralSuccess": true,
+            "policyViolation": false,
+            "problems": [],
+            "accountingProblems": [],
+            "attempts": [
+              {
+                "traceId": "51b5834655b1e1a5ee4dd277f40caae2",
+                "spanId": "a759d5282e24a552",
+                "parentSpanId": "af09eac6309dcd6e",
+                "responseModel": "offline-fixture-response",
+                "responseProvider": "Offline fixture provider",
+                "reportedCost": 0,
+                "responseID": "offline-lifecycle-fixture",
+                "finishReason": "stop",
+                "text": "{\"answer\":{\"code\":\"return { evidence: \\\"local synthetic fixture\\\" };\"},\"limitations\":[]}",
+                "usage": {
+                  "primaryTokens": 49,
+                  "inputTokens": 42,
+                  "outputTokens": 7,
+                  "reported": {
+                    "ai.usage.inputTokens": 42,
+                    "ai.usage.inputTokenDetails.noCacheTokens": 30,
+                    "ai.usage.inputTokenDetails.cacheReadTokens": 12,
+                    "ai.usage.outputTokens": 7,
+                    "ai.usage.outputTokenDetails.textTokens": 5,
+                    "ai.usage.outputTokenDetails.reasoningTokens": 2,
+                    "ai.usage.totalTokens": 49,
+                    "ai.usage.reasoningTokens": 2,
+                    "ai.usage.cachedInputTokens": 12,
+                    "gen_ai.usage.input_tokens": 42,
+                    "gen_ai.usage.output_tokens": 7
+                  },
+                  "providerMetadata": {
+                    "usage": {
+                      "promptTokens": 42,
+                      "promptTokensDetails": {
+                        "cachedTokens": 12
+                      },
+                      "completionTokens": 7,
+                      "completionTokensDetails": {
+                        "reasoningTokens": 2
+                      },
+                      "cost": 0,
+                      "totalTokens": 49
+                    },
+                    "provider": "Offline fixture provider",
+                    "reasoning_details": []
+                  },
+                  "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+                },
+                "failed": false
+              }
+            ],
+            "transcriptMatches": [
+              {
+                "traceId": "51b5834655b1e1a5ee4dd277f40caae2",
+                "spanId": "a759d5282e24a552",
+                "messageID": "msg_24cfa49bf0011JoRg9Zuh75kXq",
+                "startPartID": "prt_24cfa4af1001TGh7Y0viGZ6B9S",
+                "finishPartID": "prt_24cfa4aff00177JOzsLUYp16sQ"
+              }
+            ],
+            "observedModelCalls": 1,
+            "nativeRetries": 0,
+            "providerRequestCount": null,
+            "usage": {
+              "primaryTokens": 49
+            },
+            "answer": "{\"answer\":{\"code\":\"return { evidence: \\\"local synthetic fixture\\\" };\"},\"limitations\":[]}"
+          },
+          "evidenceReadyAt": "2026-12-06T20:10:02.310Z",
+          "elapsedMilliseconds": 4063.2331959999997
+        }
+      },
+      "ownership": {
+        "mechanism": "linux-prctl-child-subreaper",
+        "subreaper": true,
+        "pid": 4794,
+        "workerPid": 4795,
+        "workerReturnCode": 0,
+        "timedOut": false,
+        "requestedSignal": null,
+        "capMilliseconds": 75000,
+        "executionReserveMilliseconds": 5000,
+        "elapsedMilliseconds": 5825.225466000006,
+        "descendantsBeforeCleanup": [],
+        "killedPids": [],
+        "reapedPids": [],
+        "remainingChildren": [],
+        "cleanupComplete": true
+      },
+      "evidenceErrors": []
+    },
+    {
+      "id": "normal-b",
+      "mode": "normal",
+      "attempted": true,
+      "passed": true,
+      "failure": null,
+      "report": {
+        "schema": "native-lifecycle-qualification-1",
+        "scope": "local synthetic provider only; not model utility or historical root-cause proof",
+        "mode": "normal",
+        "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+        "sourceSHA256": {
+          "utility-client-lifecycle.mjs": "c36f817d1c04c23910529f79743aed1ac98ef41da004f0cc918f75d6e42b2087",
+          "utility-client-lifecycle-smoke.mjs": "d2c0464341ceadd1ec899c31e47d441d610b6533b57052b93d5e1f8f4da8d447",
+          "utility-client-lifecycle-receiver.mjs": "19a0cb19611f1ff333b9181687e9ba6edad4625976621a0bdc861a04d68e5969",
+          "utility-client-lifecycle-process.mjs": "0e36cdcbb8679feff921037309edcb5b7dcfdb57cb5abd3c43b69db03370a61b",
+          "utility-client-lifecycle-process.py": "f836f35d7881bcbee1039501f99aef082550c362651cadf19fbd56f04bdc2e48",
+          "utility-client-dependencies.mjs": "ebf08ebbdd3e05c5b2ad7b6451e5da81e3b3fd0217e6cc0638e629ce14ef300b",
+          "utility-client.mjs": "d63e307a0b6b93e330e35337f34bf7a18bf6f7a9d247cff0534cefdb10fdf68f",
+          "utility-client-native-events.mjs": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1",
+          "utility-client-evidence.mjs": "bebe72862faf62e181289bc2d3b8bf465fa6ee0a22b043f2c3b5ed8d452f79cf",
+          "utility-codemode-plan.mjs": "17958383a79d0c8387007c85bc08c1205e8a389f03c80357285a3d65c4d75ace",
+          "studyModule": "47aa7512738def3fd0fa0936612408497efdd91ff7d1c93b53f7a23b37ca85fe",
+          "utility-codemode-v10-plan.mjs": "c693488c833040bd387216957688513e3668b1c49be697dec41386814f4ab0d4",
+          "utility-codemode-generation-contract.mjs": "90957f079919dada30eaa888119e000e5b144c7c9d56e45dee20442733a782e5"
+        },
+        "lifecycle": {
+          "serverArgv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port",
+            "0",
+            "--no-mdns"
+          ],
+          "server": "one owned native backend per session; URL from child readiness only",
+          "transcript": "native /event stream ready before fresh empty session creation; one attached CLI submission; no reconstructed CLI events",
+          "deadline": "one monotonic five-minute cap includes startup, attached client, export and evidence collection",
+          "cleanup": "after evidence barrier or failure, cancel owned SSE locally and await up to 1000ms; then backend SIGTERM grace 5000ms; other child grace 1500ms; descendant and inherited-pipe drains each at most 500ms; retain OTLP until backend closes, drain up to 1000ms then destroy owned active sockets and fail; reserve 10000ms within phase/workflow caps; reject every forced/abnormal cleanup; reanalyze final evidence",
+          "version": "owned-native-events-first-v1",
+          "bounds": {
+            "eventsCloseMilliseconds": 1000,
+            "backendShutdownMilliseconds": 5000,
+            "otherChildShutdownMilliseconds": 1500,
+            "receiverDrainMilliseconds": 1000,
+            "reserveMilliseconds": 10000
+          },
+          "processOwnership": "each actual native child runs under its own Linux child subreaper; retain actual worker/supervisor identities, reap detached descendants, bound inherited-pipe closure and reject every forced/unproven cleanup"
+        },
+        "nativeDependencies": {
+          "preparation": {
+            "schema": "native-dependency-validation-1",
+            "stage": "prepared",
+            "validatedAt": "2026-12-06T20:10:04.487Z",
+            "directory": "/tmp/codemode-followup-evidence-47695735797/native/normal-b/config/opencode",
+            "spec": {
+              "schema": "opencode-config-dependencies-1",
+              "package": {
+                "name": "@opencode-ai/plugin",
+                "version": "1.18.17"
+              },
+              "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+              "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+              "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+              "treeFiles": 3649,
+              "treeDirectories": 270,
+              "treeLinks": 7,
+              "treeBytes": 55634166,
+              "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+              "nodeRuntime": {
+                "version": "v24.22.3",
+                "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+              },
+              "npmVersion": "11.19.1",
+              "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+              "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+              "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+              "npmTreeFiles": 1926,
+              "npmTreeDirectories": 454,
+              "npmTreeLinks": 0,
+              "npmTreeBytes": 12205960
+            },
+            "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+            "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+            "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+            "treeFiles": 3649,
+            "treeDirectories": 270,
+            "treeLinks": 7,
+            "treeBytes": 55634166,
+            "isolation": {
+              "projectConfigDisabled": true,
+              "globalConfigDirectory": "/tmp/codemode-followup-evidence-47695735797/native/normal-b/config/opencode",
+              "configuredDirectory": "/tmp/codemode-followup-evidence-47695735797/native/normal-b/config/opencode",
+              "homeConfigDirectory": "/home/runner/.opencode",
+              "homeConfigAbsent": true,
+              "configDirectories": [
+                "/tmp/codemode-followup-evidence-47695735797/native/normal-b/config/opencode"
+              ]
+            },
+            "sourceDirectory": "/tmp/codemode-native-dependencies-47695735797",
+            "sourceTreeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db"
+          },
+          "beforeBackend": {
+            "schema": "native-dependency-validation-1",
+            "stage": "before-backend",
+            "validatedAt": "2026-12-06T20:10:05.011Z",
+            "directory": "/tmp/codemode-followup-evidence-47695735797/native/normal-b/config/opencode",
+            "spec": {
+              "schema": "opencode-config-dependencies-1",
+              "package": {
+                "name": "@opencode-ai/plugin",
+                "version": "1.18.17"
+              },
+              "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+              "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+              "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+              "treeFiles": 3649,
+              "treeDirectories": 270,
+              "treeLinks": 7,
+              "treeBytes": 55634166,
+              "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+              "nodeRuntime": {
+                "version": "v24.22.3",
+                "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+              },
+              "npmVersion": "11.19.1",
+              "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+              "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+              "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+              "npmTreeFiles": 1926,
+              "npmTreeDirectories": 454,
+              "npmTreeLinks": 0,
+              "npmTreeBytes": 12205960
+            },
+            "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+            "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+            "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+            "treeFiles": 3649,
+            "treeDirectories": 270,
+            "treeLinks": 7,
+            "treeBytes": 55634166,
+            "isolation": {
+              "projectConfigDisabled": true,
+              "globalConfigDirectory": "/tmp/codemode-followup-evidence-47695735797/native/normal-b/config/opencode",
+              "configuredDirectory": "/tmp/codemode-followup-evidence-47695735797/native/normal-b/config/opencode",
+              "homeConfigDirectory": "/home/runner/.opencode",
+              "homeConfigAbsent": true,
+              "configDirectories": [
+                "/tmp/codemode-followup-evidence-47695735797/native/normal-b/config/opencode"
+              ]
+            },
+            "sourceDirectory": "/tmp/codemode-native-dependencies-47695735797",
+            "sourceTreeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db"
+          }
+        },
+        "inputSHA256": "9222053d923686ef8f519172711d5ba38bab08ab27f5956b41983433ac8f8f33",
+        "promptSHA256": "267d1a5db226411e60685bc790ef8bebaf3b36a398fde92279e79910b57a9088",
+        "requests": 1,
+        "failures": [],
+        "syntheticUsage": {
+          "input": 42,
+          "output": 7,
+          "total": 49
+        },
+        "deliveredPromptMatches": true,
+        "deliveredExampleParserAccepted": true,
+        "observation": {
+          "complete": true,
+          "problems": []
+        },
+        "generation": {
+          "valid": true,
+          "code": "return { evidence: \"local synthetic fixture\" };"
+        },
+        "nextSubmissionBlocked": null,
+        "knownPhysicalSubtotal": 49,
+        "remainingProcessGroupObserved": false,
+        "remainingOwnedIdentities": [],
+        "matrixControl": null,
+        "observed": {
+          "attempted": true,
+          "execution": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "supervisorPID": 4883,
+            "worker": {
+              "pid": 4884,
+              "state": "R",
+              "ppid": 4883,
+              "pgid": 4884,
+              "starttime": "34016"
+            },
+            "spawned": true,
+            "pid": 4884,
+            "exitCode": 0,
+            "signal": null,
+            "timedOut": false,
+            "forced": false,
+            "shutdownGraceMilliseconds": 1500,
+            "terminationRequestedAt": null,
+            "terminationRequestedElapsedMilliseconds": null,
+            "forceRequestedAt": null,
+            "requestedSignal": null,
+            "elapsedMilliseconds": 1641.3339380000002,
+            "descendantsBeforeCleanup": [],
+            "killedPids": [],
+            "reapedPids": [],
+            "remainingChildren": [],
+            "remainingProcessGroupObserved": false,
+            "cleanupComplete": true,
+            "descendantDrainMilliseconds": 500,
+            "stdout": "",
+            "stderr": "",
+            "truncated": false,
+            "supervisor": {
+              "exitCode": 0,
+              "signal": null,
+              "pid": 4883,
+              "inheritedPipesForced": false
+            }
+          },
+          "backendReceipt": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "supervisorPID": 4869,
+            "worker": {
+              "pid": 4870,
+              "state": "R",
+              "ppid": 4869,
+              "pgid": 4870,
+              "starttime": "33891"
+            },
+            "spawned": true,
+            "pid": 4870,
+            "exitCode": null,
+            "signal": "SIGTERM",
+            "timedOut": false,
+            "forced": false,
+            "shutdownGraceMilliseconds": 5000,
+            "terminationRequestedAt": "2026-12-06T20:10:08.841Z",
+            "terminationRequestedElapsedMilliseconds": 3802.323768000008,
+            "forceRequestedAt": null,
+            "requestedSignal": 15,
+            "elapsedMilliseconds": 3875.0345480000005,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 4870,
+                "state": "S",
+                "ppid": 4869,
+                "pgid": 4870,
+                "starttime": "33891"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [],
+            "remainingChildren": [],
+            "remainingProcessGroupObserved": false,
+            "cleanupComplete": true,
+            "descendantDrainMilliseconds": 500,
+            "stdout": "Warning: OPENCODE_SERVER_PASSWORD is not set; server is unsecured.\nopencode server listening on http://127.0.0.1:4096\n",
+            "stderr": "",
+            "truncated": false,
+            "supervisor": {
+              "exitCode": 0,
+              "signal": null,
+              "pid": 4869,
+              "inheritedPipesForced": false
+            },
+            "argv": [
+              "serve",
+              "--hostname",
+              "127.0.0.1",
+              "--port",
+              "0",
+              "--no-mdns"
+            ],
+            "url": "http://127.0.0.1:4096",
+            "readyAt": "2026-12-06T20:10:06.083Z",
+            "closedAt": "2026-12-06T20:10:08.889Z",
+            "cleanupRequested": true
+          },
+          "nativeSessionID": "ses_db305a1eaffetTysz13Aaq5fOE",
+          "exportReceipt": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "supervisorPID": 4905,
+            "worker": {
+              "pid": 4906,
+              "state": "R",
+              "ppid": 4905,
+              "pgid": 4906,
+              "starttime": "34180"
+            },
+            "spawned": true,
+            "pid": 4906,
+            "exitCode": 0,
+            "signal": null,
+            "timedOut": false,
+            "forced": false,
+            "shutdownGraceMilliseconds": 1500,
+            "terminationRequestedAt": null,
+            "terminationRequestedElapsedMilliseconds": null,
+            "forceRequestedAt": null,
+            "requestedSignal": null,
+            "elapsedMilliseconds": 905.0089469999994,
+            "descendantsBeforeCleanup": [],
+            "killedPids": [],
+            "reapedPids": [],
+            "remainingChildren": [],
+            "remainingProcessGroupObserved": false,
+            "cleanupComplete": true,
+            "descendantDrainMilliseconds": 500,
+            "truncated": false,
+            "supervisor": {
+              "exitCode": 0,
+              "signal": null,
+              "pid": 4905,
+              "inheritedPipesForced": false
+            }
+          },
+          "nativeEventsStatus": {
+            "ready": true,
+            "intentionalClose": true,
+            "intentionalCloseAt": 1796587808822,
+            "ended": true,
+            "bytes": 19649,
+            "records": 72,
+            "errors": [],
+            "reconnects": 0,
+            "termination": {
+              "kind": "error",
+              "receivedAt": 1796587808825,
+              "afterIntentionalClose": true,
+              "name": "AbortError",
+              "message": "This operation was aborted",
+              "frameComplete": true,
+              "expected": true
+            }
+          },
+          "lifecycle": {
+            "version": "owned-native-events-first-v1",
+            "errors": [],
+            "eventsCloseRequestedAt": "2026-12-06T20:10:08.822Z",
+            "eventsWaitFinishedAt": "2026-12-06T20:10:08.825Z",
+            "eventsClosedAt": "2026-12-06T20:10:08.825Z",
+            "backendCloseRequestedAt": "2026-12-06T20:10:08.825Z",
+            "backendClosedAt": "2026-12-06T20:10:08.889Z",
+            "receiverCloseRequestedAt": "2026-12-06T20:10:08.889Z",
+            "receiver": {
+              "drainMilliseconds": 1000,
+              "closeRequestedAt": "2026-12-06T20:10:08.889Z",
+              "forced": false,
+              "destroyedConnections": 0,
+              "closedAt": "2026-12-06T20:10:08.889Z"
+            },
+            "receiverClosedAt": "2026-12-06T20:10:08.889Z",
+            "elapsedMilliseconds": 66.62198199999966
+          },
+          "analysis": {
+            "sessionID": "ses_db305a1eaffetTysz13Aaq5fOE",
+            "structuralSuccess": true,
+            "policyViolation": false,
+            "problems": [],
+            "accountingProblems": [],
+            "attempts": [
+              {
+                "traceId": "0fae10fd750e509364c123e2eb3d4221",
+                "spanId": "c6b33126166d1f67",
+                "parentSpanId": "5f7fc65fb887c414",
+                "responseModel": "offline-fixture-response",
+                "responseProvider": "Offline fixture provider",
+                "reportedCost": 0,
+                "responseID": "offline-lifecycle-fixture",
+                "finishReason": "stop",
+                "text": "{\"answer\":{\"code\":\"return { evidence: \\\"local synthetic fixture\\\" };\"},\"limitations\":[]}",
+                "usage": {
+                  "primaryTokens": 49,
+                  "inputTokens": 42,
+                  "outputTokens": 7,
+                  "reported": {
+                    "ai.usage.inputTokens": 42,
+                    "ai.usage.inputTokenDetails.noCacheTokens": 30,
+                    "ai.usage.inputTokenDetails.cacheReadTokens": 12,
+                    "ai.usage.outputTokens": 7,
+                    "ai.usage.outputTokenDetails.textTokens": 5,
+                    "ai.usage.outputTokenDetails.reasoningTokens": 2,
+                    "ai.usage.totalTokens": 49,
+                    "ai.usage.reasoningTokens": 2,
+                    "ai.usage.cachedInputTokens": 12,
+                    "gen_ai.usage.input_tokens": 42,
+                    "gen_ai.usage.output_tokens": 7
+                  },
+                  "providerMetadata": {
+                    "usage": {
+                      "promptTokens": 42,
+                      "promptTokensDetails": {
+                        "cachedTokens": 12
+                      },
+                      "completionTokens": 7,
+                      "completionTokensDetails": {
+                        "reasoningTokens": 2
+                      },
+                      "cost": 0,
+                      "totalTokens": 49
+                    },
+                    "provider": "Offline fixture provider",
+                    "reasoning_details": []
+                  },
+                  "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+                },
+                "failed": false
+              }
+            ],
+            "transcriptMatches": [
+              {
+                "traceId": "0fae10fd750e509364c123e2eb3d4221",
+                "spanId": "c6b33126166d1f67",
+                "messageID": "msg_24cfa6313001P2De4QvV40sQcZ",
+                "startPartID": "prt_24cfa644c001D8WK3IyV7qMU23",
+                "finishPartID": "prt_24cfa6459001WoIKOzV8UA4XW6"
+              }
+            ],
+            "observedModelCalls": 1,
+            "nativeRetries": 0,
+            "providerRequestCount": null,
+            "usage": {
+              "primaryTokens": 49
+            },
+            "answer": "{\"answer\":{\"code\":\"return { evidence: \\\"local synthetic fixture\\\" };\"},\"limitations\":[]}"
+          },
+          "evidenceReadyAt": "2026-12-06T20:10:08.807Z",
+          "elapsedMilliseconds": 3880.8411110000006
+        }
+      },
+      "ownership": {
+        "mechanism": "linux-prctl-child-subreaper",
+        "subreaper": true,
+        "pid": 4852,
+        "workerPid": 4853,
+        "workerReturnCode": 0,
+        "timedOut": false,
+        "requestedSignal": null,
+        "capMilliseconds": 75000,
+        "executionReserveMilliseconds": 5000,
+        "elapsedMilliseconds": 6472.271073999991,
+        "descendantsBeforeCleanup": [],
+        "killedPids": [],
+        "reapedPids": [],
+        "remainingChildren": [],
+        "cleanupComplete": true
+      },
+      "evidenceErrors": []
+    },
+    {
+      "id": "malformed",
+      "mode": "malformed",
+      "attempted": true,
+      "passed": true,
+      "failure": null,
+      "report": {
+        "schema": "native-lifecycle-qualification-1",
+        "scope": "local synthetic provider only; not model utility or historical root-cause proof",
+        "mode": "malformed",
+        "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+        "sourceSHA256": {
+          "utility-client-lifecycle.mjs": "c36f817d1c04c23910529f79743aed1ac98ef41da004f0cc918f75d6e42b2087",
+          "utility-client-lifecycle-smoke.mjs": "d2c0464341ceadd1ec899c31e47d441d610b6533b57052b93d5e1f8f4da8d447",
+          "utility-client-lifecycle-receiver.mjs": "19a0cb19611f1ff333b9181687e9ba6edad4625976621a0bdc861a04d68e5969",
+          "utility-client-lifecycle-process.mjs": "0e36cdcbb8679feff921037309edcb5b7dcfdb57cb5abd3c43b69db03370a61b",
+          "utility-client-lifecycle-process.py": "f836f35d7881bcbee1039501f99aef082550c362651cadf19fbd56f04bdc2e48",
+          "utility-client-dependencies.mjs": "ebf08ebbdd3e05c5b2ad7b6451e5da81e3b3fd0217e6cc0638e629ce14ef300b",
+          "utility-client.mjs": "d63e307a0b6b93e330e35337f34bf7a18bf6f7a9d247cff0534cefdb10fdf68f",
+          "utility-client-native-events.mjs": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1",
+          "utility-client-evidence.mjs": "bebe72862faf62e181289bc2d3b8bf465fa6ee0a22b043f2c3b5ed8d452f79cf",
+          "utility-codemode-plan.mjs": "17958383a79d0c8387007c85bc08c1205e8a389f03c80357285a3d65c4d75ace",
+          "studyModule": "47aa7512738def3fd0fa0936612408497efdd91ff7d1c93b53f7a23b37ca85fe",
+          "utility-codemode-v10-plan.mjs": "c693488c833040bd387216957688513e3668b1c49be697dec41386814f4ab0d4",
+          "utility-codemode-generation-contract.mjs": "90957f079919dada30eaa888119e000e5b144c7c9d56e45dee20442733a782e5"
+        },
+        "lifecycle": {
+          "serverArgv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port",
+            "0",
+            "--no-mdns"
+          ],
+          "server": "one owned native backend per session; URL from child readiness only",
+          "transcript": "native /event stream ready before fresh empty session creation; one attached CLI submission; no reconstructed CLI events",
+          "deadline": "one monotonic five-minute cap includes startup, attached client, export and evidence collection",
+          "cleanup": "after evidence barrier or failure, cancel owned SSE locally and await up to 1000ms; then backend SIGTERM grace 5000ms; other child grace 1500ms; descendant and inherited-pipe drains each at most 500ms; retain OTLP until backend closes, drain up to 1000ms then destroy owned active sockets and fail; reserve 10000ms within phase/workflow caps; reject every forced/abnormal cleanup; reanalyze final evidence",
+          "version": "owned-native-events-first-v1",
+          "bounds": {
+            "eventsCloseMilliseconds": 1000,
+            "backendShutdownMilliseconds": 5000,
+            "otherChildShutdownMilliseconds": 1500,
+            "receiverDrainMilliseconds": 1000,
+            "reserveMilliseconds": 10000
+          },
+          "processOwnership": "each actual native child runs under its own Linux child subreaper; retain actual worker/supervisor identities, reap detached descendants, bound inherited-pipe closure and reject every forced/unproven cleanup"
+        },
+        "nativeDependencies": {
+          "preparation": {
+            "schema": "native-dependency-validation-1",
+            "stage": "prepared",
+            "validatedAt": "2026-12-06T20:10:10.878Z",
+            "directory": "/tmp/codemode-followup-evidence-47695735797/native/malformed/config/opencode",
+            "spec": {
+              "schema": "opencode-config-dependencies-1",
+              "package": {
+                "name": "@opencode-ai/plugin",
+                "version": "1.18.17"
+              },
+              "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+              "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+              "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+              "treeFiles": 3649,
+              "treeDirectories": 270,
+              "treeLinks": 7,
+              "treeBytes": 55634166,
+              "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+              "nodeRuntime": {
+                "version": "v24.22.3",
+                "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+              },
+              "npmVersion": "11.19.1",
+              "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+              "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+              "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+              "npmTreeFiles": 1926,
+              "npmTreeDirectories": 454,
+              "npmTreeLinks": 0,
+              "npmTreeBytes": 12205960
+            },
+            "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+            "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+            "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+            "treeFiles": 3649,
+            "treeDirectories": 270,
+            "treeLinks": 7,
+            "treeBytes": 55634166,
+            "isolation": {
+              "projectConfigDisabled": true,
+              "globalConfigDirectory": "/tmp/codemode-followup-evidence-47695735797/native/malformed/config/opencode",
+              "configuredDirectory": "/tmp/codemode-followup-evidence-47695735797/native/malformed/config/opencode",
+              "homeConfigDirectory": "/home/runner/.opencode",
+              "homeConfigAbsent": true,
+              "configDirectories": [
+                "/tmp/codemode-followup-evidence-47695735797/native/malformed/config/opencode"
+              ]
+            },
+            "sourceDirectory": "/tmp/codemode-native-dependencies-47695735797",
+            "sourceTreeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db"
+          },
+          "beforeBackend": {
+            "schema": "native-dependency-validation-1",
+            "stage": "before-backend",
+            "validatedAt": "2026-12-06T20:10:11.282Z",
+            "directory": "/tmp/codemode-followup-evidence-47695735797/native/malformed/config/opencode",
+            "spec": {
+              "schema": "opencode-config-dependencies-1",
+              "package": {
+                "name": "@opencode-ai/plugin",
+                "version": "1.18.17"
+              },
+              "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+              "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+              "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+              "treeFiles": 3649,
+              "treeDirectories": 270,
+              "treeLinks": 7,
+              "treeBytes": 55634166,
+              "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+              "nodeRuntime": {
+                "version": "v24.22.3",
+                "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+              },
+              "npmVersion": "11.19.1",
+              "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+              "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+              "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+              "npmTreeFiles": 1926,
+              "npmTreeDirectories": 454,
+              "npmTreeLinks": 0,
+              "npmTreeBytes": 12205960
+            },
+            "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+            "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+            "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+            "treeFiles": 3649,
+            "treeDirectories": 270,
+            "treeLinks": 7,
+            "treeBytes": 55634166,
+            "isolation": {
+              "projectConfigDisabled": true,
+              "globalConfigDirectory": "/tmp/codemode-followup-evidence-47695735797/native/malformed/config/opencode",
+              "configuredDirectory": "/tmp/codemode-followup-evidence-47695735797/native/malformed/config/opencode",
+              "homeConfigDirectory": "/home/runner/.opencode",
+              "homeConfigAbsent": true,
+              "configDirectories": [
+                "/tmp/codemode-followup-evidence-47695735797/native/malformed/config/opencode"
+              ]
+            },
+            "sourceDirectory": "/tmp/codemode-native-dependencies-47695735797",
+            "sourceTreeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db"
+          }
+        },
+        "inputSHA256": "9222053d923686ef8f519172711d5ba38bab08ab27f5956b41983433ac8f8f33",
+        "promptSHA256": "267d1a5db226411e60685bc790ef8bebaf3b36a398fde92279e79910b57a9088",
+        "requests": 1,
+        "failures": [],
+        "syntheticUsage": {
+          "input": 42,
+          "output": 7,
+          "total": 49
+        },
+        "deliveredPromptMatches": true,
+        "deliveredExampleParserAccepted": true,
+        "observation": {
+          "complete": true,
+          "problems": []
+        },
+        "generation": {
+          "valid": false,
+          "error": {
+            "code": "invalid_generation",
+            "detail": "Expected exactly JSON {answer:{code:nonempty string},limitations:[]}; no stripping, repair or retry."
+          },
+          "rawAnswer": "{\"answer\":"
+        },
+        "nextSubmissionBlocked": null,
+        "knownPhysicalSubtotal": 49,
+        "remainingProcessGroupObserved": false,
+        "remainingOwnedIdentities": [],
+        "matrixControl": null,
+        "observed": {
+          "attempted": true,
+          "execution": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "supervisorPID": 4945,
+            "worker": {
+              "pid": 4946,
+              "state": "R",
+              "ppid": 4945,
+              "pgid": 4946,
+              "starttime": "34647"
+            },
+            "spawned": true,
+            "pid": 4946,
+            "exitCode": 0,
+            "signal": null,
+            "timedOut": false,
+            "forced": false,
+            "shutdownGraceMilliseconds": 1500,
+            "terminationRequestedAt": null,
+            "terminationRequestedElapsedMilliseconds": null,
+            "forceRequestedAt": null,
+            "requestedSignal": null,
+            "elapsedMilliseconds": 1627.3115570000004,
+            "descendantsBeforeCleanup": [],
+            "killedPids": [],
+            "reapedPids": [],
+            "remainingChildren": [],
+            "remainingProcessGroupObserved": false,
+            "cleanupComplete": true,
+            "descendantDrainMilliseconds": 500,
+            "stdout": "",
+            "stderr": "",
+            "truncated": false,
+            "supervisor": {
+              "exitCode": 0,
+              "signal": null,
+              "pid": 4945,
+              "inheritedPipesForced": false
+            }
+          },
+          "backendReceipt": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "supervisorPID": 4930,
+            "worker": {
+              "pid": 4931,
+              "state": "R",
+              "ppid": 4930,
+              "pgid": 4931,
+              "starttime": "34518"
+            },
+            "spawned": true,
+            "pid": 4931,
+            "exitCode": null,
+            "signal": "SIGTERM",
+            "timedOut": false,
+            "forced": false,
+            "shutdownGraceMilliseconds": 5000,
+            "terminationRequestedAt": "2026-12-06T20:10:15.134Z",
+            "terminationRequestedElapsedMilliseconds": 3824.3513840000105,
+            "forceRequestedAt": null,
+            "requestedSignal": 15,
+            "elapsedMilliseconds": 3895.76629,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 4931,
+                "state": "S",
+                "ppid": 4930,
+                "pgid": 4931,
+                "starttime": "34518"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [],
+            "remainingChildren": [],
+            "remainingProcessGroupObserved": false,
+            "cleanupComplete": true,
+            "descendantDrainMilliseconds": 500,
+            "stdout": "Warning: OPENCODE_SERVER_PASSWORD is not set; server is unsecured.\nopencode server listening on http://127.0.0.1:4096\n",
+            "stderr": "",
+            "truncated": false,
+            "supervisor": {
+              "exitCode": 0,
+              "signal": null,
+              "pid": 4930,
+              "inheritedPipesForced": false
+            },
+            "argv": [
+              "serve",
+              "--hostname",
+              "127.0.0.1",
+              "--port",
+              "0",
+              "--no-mdns"
+            ],
+            "url": "http://127.0.0.1:4096",
+            "readyAt": "2026-12-06T20:10:12.367Z",
+            "closedAt": "2026-12-06T20:10:15.180Z",
+            "cleanupRequested": true
+          },
+          "nativeSessionID": "ses_db3058951ffeELL6pOp5PrlV1m",
+          "exportReceipt": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "supervisorPID": 4966,
+            "worker": {
+              "pid": 4967,
+              "state": "R",
+              "ppid": 4966,
+              "pgid": 4967,
+              "starttime": "34809"
+            },
+            "spawned": true,
+            "pid": 4967,
+            "exitCode": 0,
+            "signal": null,
+            "timedOut": false,
+            "forced": false,
+            "shutdownGraceMilliseconds": 1500,
+            "terminationRequestedAt": null,
+            "terminationRequestedElapsedMilliseconds": null,
+            "forceRequestedAt": null,
+            "requestedSignal": null,
+            "elapsedMilliseconds": 909.0471260000004,
+            "descendantsBeforeCleanup": [],
+            "killedPids": [],
+            "reapedPids": [],
+            "remainingChildren": [],
+            "remainingProcessGroupObserved": false,
+            "cleanupComplete": true,
+            "descendantDrainMilliseconds": 500,
+            "truncated": false,
+            "supervisor": {
+              "exitCode": 0,
+              "signal": null,
+              "pid": 4966,
+              "inheritedPipesForced": false
+            }
+          },
+          "nativeEventsStatus": {
+            "ready": true,
+            "intentionalClose": true,
+            "intentionalCloseAt": 1796587815120,
+            "ended": true,
+            "bytes": 19501,
+            "records": 72,
+            "errors": [],
+            "reconnects": 0,
+            "termination": {
+              "kind": "error",
+              "receivedAt": 1796587815125,
+              "afterIntentionalClose": true,
+              "name": "AbortError",
+              "message": "This operation was aborted",
+              "frameComplete": true,
+              "expected": true
+            }
+          },
+          "lifecycle": {
+            "version": "owned-native-events-first-v1",
+            "errors": [],
+            "eventsCloseRequestedAt": "2026-12-06T20:10:15.120Z",
+            "eventsWaitFinishedAt": "2026-12-06T20:10:15.126Z",
+            "eventsClosedAt": "2026-12-06T20:10:15.126Z",
+            "backendCloseRequestedAt": "2026-12-06T20:10:15.126Z",
+            "backendClosedAt": "2026-12-06T20:10:15.180Z",
+            "receiverCloseRequestedAt": "2026-12-06T20:10:15.180Z",
+            "receiver": {
+              "drainMilliseconds": 1000,
+              "closeRequestedAt": "2026-12-06T20:10:15.180Z",
+              "forced": false,
+              "destroyedConnections": 0,
+              "closedAt": "2026-12-06T20:10:15.180Z"
+            },
+            "receiverClosedAt": "2026-12-06T20:10:15.180Z",
+            "elapsedMilliseconds": 60.45760100000007
+          },
+          "analysis": {
+            "sessionID": "ses_db3058951ffeELL6pOp5PrlV1m",
+            "structuralSuccess": false,
+            "policyViolation": false,
+            "problems": [
+              "final model answer incomplete or differs from session export"
+            ],
+            "accountingProblems": [],
+            "attempts": [
+              {
+                "traceId": "110a3531ab2916145fc9beefc0b259e5",
+                "spanId": "cf7a74bc2e0efd3c",
+                "parentSpanId": "8f79241f50dcc0e5",
+                "responseModel": "offline-fixture-response",
+                "responseProvider": "Offline fixture provider",
+                "reportedCost": 0,
+                "responseID": "offline-lifecycle-fixture",
+                "finishReason": "stop",
+                "text": "{\"answer\":",
+                "usage": {
+                  "primaryTokens": 49,
+                  "inputTokens": 42,
+                  "outputTokens": 7,
+                  "reported": {
+                    "ai.usage.inputTokens": 42,
+                    "ai.usage.inputTokenDetails.noCacheTokens": 30,
+                    "ai.usage.inputTokenDetails.cacheReadTokens": 12,
+                    "ai.usage.outputTokens": 7,
+                    "ai.usage.outputTokenDetails.textTokens": 5,
+                    "ai.usage.outputTokenDetails.reasoningTokens": 2,
+                    "ai.usage.totalTokens": 49,
+                    "ai.usage.reasoningTokens": 2,
+                    "ai.usage.cachedInputTokens": 12,
+                    "gen_ai.usage.input_tokens": 42,
+                    "gen_ai.usage.output_tokens": 7
+                  },
+                  "providerMetadata": {
+                    "usage": {
+                      "promptTokens": 42,
+                      "promptTokensDetails": {
+                        "cachedTokens": 12
+                      },
+                      "completionTokens": 7,
+                      "completionTokensDetails": {
+                        "reasoningTokens": 2
+                      },
+                      "cost": 0,
+                      "totalTokens": 49
+                    },
+                    "provider": "Offline fixture provider",
+                    "reasoning_details": []
+                  },
+                  "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+                },
+                "failed": false
+              }
+            ],
+            "transcriptMatches": [
+              {
+                "traceId": "110a3531ab2916145fc9beefc0b259e5",
+                "spanId": "cf7a74bc2e0efd3c",
+                "messageID": "msg_24cfa7bae001Fd3T9M2Vh4dnaD",
+                "startPartID": "prt_24cfa7ce0001w9TZ62TY89uFpw",
+                "finishPartID": "prt_24cfa7cec001UHFBAPkFlkI5mE"
+              }
+            ],
+            "observedModelCalls": 1,
+            "nativeRetries": 0,
+            "providerRequestCount": null,
+            "usage": {
+              "primaryTokens": 49
+            },
+            "answer": "{\"answer\":"
+          },
+          "evidenceReadyAt": "2026-12-06T20:10:15.106Z",
+          "elapsedMilliseconds": 3900.431625
+        }
+      },
+      "ownership": {
+        "mechanism": "linux-prctl-child-subreaper",
+        "subreaper": true,
+        "pid": 4917,
+        "workerPid": 4918,
+        "workerReturnCode": 0,
+        "timedOut": false,
+        "requestedSignal": null,
+        "capMilliseconds": 75000,
+        "executionReserveMilliseconds": 5000,
+        "elapsedMilliseconds": 6251.836920000016,
+        "descendantsBeforeCleanup": [],
+        "killedPids": [],
+        "reapedPids": [],
+        "remainingChildren": [],
+        "cleanupComplete": true
+      },
+      "evidenceErrors": []
+    },
+    {
+      "id": "forced",
+      "mode": "forced",
+      "attempted": true,
+      "passed": true,
+      "failure": null,
+      "report": {
+        "schema": "native-lifecycle-qualification-1",
+        "scope": "local synthetic provider only; not model utility or historical root-cause proof",
+        "mode": "forced",
+        "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+        "sourceSHA256": {
+          "utility-client-lifecycle.mjs": "c36f817d1c04c23910529f79743aed1ac98ef41da004f0cc918f75d6e42b2087",
+          "utility-client-lifecycle-smoke.mjs": "d2c0464341ceadd1ec899c31e47d441d610b6533b57052b93d5e1f8f4da8d447",
+          "utility-client-lifecycle-receiver.mjs": "19a0cb19611f1ff333b9181687e9ba6edad4625976621a0bdc861a04d68e5969",
+          "utility-client-lifecycle-process.mjs": "0e36cdcbb8679feff921037309edcb5b7dcfdb57cb5abd3c43b69db03370a61b",
+          "utility-client-lifecycle-process.py": "f836f35d7881bcbee1039501f99aef082550c362651cadf19fbd56f04bdc2e48",
+          "utility-client-dependencies.mjs": "ebf08ebbdd3e05c5b2ad7b6451e5da81e3b3fd0217e6cc0638e629ce14ef300b",
+          "utility-client.mjs": "d63e307a0b6b93e330e35337f34bf7a18bf6f7a9d247cff0534cefdb10fdf68f",
+          "utility-client-native-events.mjs": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1",
+          "utility-client-evidence.mjs": "bebe72862faf62e181289bc2d3b8bf465fa6ee0a22b043f2c3b5ed8d452f79cf",
+          "utility-codemode-plan.mjs": "17958383a79d0c8387007c85bc08c1205e8a389f03c80357285a3d65c4d75ace",
+          "studyModule": "47aa7512738def3fd0fa0936612408497efdd91ff7d1c93b53f7a23b37ca85fe",
+          "utility-codemode-v10-plan.mjs": "c693488c833040bd387216957688513e3668b1c49be697dec41386814f4ab0d4",
+          "utility-codemode-generation-contract.mjs": "90957f079919dada30eaa888119e000e5b144c7c9d56e45dee20442733a782e5"
+        },
+        "lifecycle": {
+          "serverArgv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port",
+            "0",
+            "--no-mdns"
+          ],
+          "server": "one owned native backend per session; URL from child readiness only",
+          "transcript": "native /event stream ready before fresh empty session creation; one attached CLI submission; no reconstructed CLI events",
+          "deadline": "one monotonic five-minute cap includes startup, attached client, export and evidence collection",
+          "cleanup": "after evidence barrier or failure, cancel owned SSE locally and await up to 1000ms; then backend SIGTERM grace 5000ms; other child grace 1500ms; descendant and inherited-pipe drains each at most 500ms; retain OTLP until backend closes, drain up to 1000ms then destroy owned active sockets and fail; reserve 10000ms within phase/workflow caps; reject every forced/abnormal cleanup; reanalyze final evidence",
+          "version": "owned-native-events-first-v1",
+          "bounds": {
+            "eventsCloseMilliseconds": 1000,
+            "backendShutdownMilliseconds": 5000,
+            "otherChildShutdownMilliseconds": 1500,
+            "receiverDrainMilliseconds": 1000,
+            "reserveMilliseconds": 10000
+          },
+          "processOwnership": "each actual native child runs under its own Linux child subreaper; retain actual worker/supervisor identities, reap detached descendants, bound inherited-pipe closure and reject every forced/unproven cleanup"
+        },
+        "nativeDependencies": {
+          "preparation": {
+            "schema": "native-dependency-validation-1",
+            "stage": "prepared",
+            "validatedAt": "2026-12-06T20:10:17.080Z",
+            "directory": "/tmp/codemode-followup-evidence-47695735797/native/forced/config/opencode",
+            "spec": {
+              "schema": "opencode-config-dependencies-1",
+              "package": {
+                "name": "@opencode-ai/plugin",
+                "version": "1.18.17"
+              },
+              "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+              "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+              "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+              "treeFiles": 3649,
+              "treeDirectories": 270,
+              "treeLinks": 7,
+              "treeBytes": 55634166,
+              "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+              "nodeRuntime": {
+                "version": "v24.22.3",
+                "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+              },
+              "npmVersion": "11.19.1",
+              "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+              "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+              "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+              "npmTreeFiles": 1926,
+              "npmTreeDirectories": 454,
+              "npmTreeLinks": 0,
+              "npmTreeBytes": 12205960
+            },
+            "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+            "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+            "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+            "treeFiles": 3649,
+            "treeDirectories": 270,
+            "treeLinks": 7,
+            "treeBytes": 55634166,
+            "isolation": {
+              "projectConfigDisabled": true,
+              "globalConfigDirectory": "/tmp/codemode-followup-evidence-47695735797/native/forced/config/opencode",
+              "configuredDirectory": "/tmp/codemode-followup-evidence-47695735797/native/forced/config/opencode",
+              "homeConfigDirectory": "/home/runner/.opencode",
+              "homeConfigAbsent": true,
+              "configDirectories": [
+                "/tmp/codemode-followup-evidence-47695735797/native/forced/config/opencode"
+              ]
+            },
+            "sourceDirectory": "/tmp/codemode-native-dependencies-47695735797",
+            "sourceTreeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db"
+          },
+          "beforeBackend": {
+            "schema": "native-dependency-validation-1",
+            "stage": "before-backend",
+            "validatedAt": "2026-12-06T20:10:17.571Z",
+            "directory": "/tmp/codemode-followup-evidence-47695735797/native/forced/config/opencode",
+            "spec": {
+              "schema": "opencode-config-dependencies-1",
+              "package": {
+                "name": "@opencode-ai/plugin",
+                "version": "1.18.17"
+              },
+              "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+              "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+              "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+              "treeFiles": 3649,
+              "treeDirectories": 270,
+              "treeLinks": 7,
+              "treeBytes": 55634166,
+              "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+              "nodeRuntime": {
+                "version": "v24.22.3",
+                "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+              },
+              "npmVersion": "11.19.1",
+              "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+              "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+              "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+              "npmTreeFiles": 1926,
+              "npmTreeDirectories": 454,
+              "npmTreeLinks": 0,
+              "npmTreeBytes": 12205960
+            },
+            "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+            "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+            "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+            "treeFiles": 3649,
+            "treeDirectories": 270,
+            "treeLinks": 7,
+            "treeBytes": 55634166,
+            "isolation": {
+              "projectConfigDisabled": true,
+              "globalConfigDirectory": "/tmp/codemode-followup-evidence-47695735797/native/forced/config/opencode",
+              "configuredDirectory": "/tmp/codemode-followup-evidence-47695735797/native/forced/config/opencode",
+              "homeConfigDirectory": "/home/runner/.opencode",
+              "homeConfigAbsent": true,
+              "configDirectories": [
+                "/tmp/codemode-followup-evidence-47695735797/native/forced/config/opencode"
+              ]
+            },
+            "sourceDirectory": "/tmp/codemode-native-dependencies-47695735797",
+            "sourceTreeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db"
+          }
+        },
+        "inputSHA256": "9222053d923686ef8f519172711d5ba38bab08ab27f5956b41983433ac8f8f33",
+        "promptSHA256": "267d1a5db226411e60685bc790ef8bebaf3b36a398fde92279e79910b57a9088",
+        "requests": 1,
+        "failures": [],
+        "syntheticUsage": {
+          "input": 42,
+          "output": 7,
+          "total": 49
+        },
+        "deliveredPromptMatches": true,
+        "deliveredExampleParserAccepted": true,
+        "observation": {
+          "complete": false,
+          "problems": [
+            "Native evidence/prompt/history problem",
+            "Accounting or model/provider policy failed",
+            "Unknown or unreconciled cost",
+            "Native backend cleanup failed"
+          ]
+        },
+        "generation": {
+          "valid": true,
+          "code": "return { evidence: \"local synthetic fixture\" };"
+        },
+        "nextSubmissionBlocked": true,
+        "knownPhysicalSubtotal": 49,
+        "remainingProcessGroupObserved": false,
+        "remainingOwnedIdentities": [],
+        "forcedControl": {
+          "mechanism": "synthetic-only SIGSTOP after complete evidence barrier",
+          "signal": "SIGSTOP",
+          "before": {
+            "pid": 4995,
+            "state": "S",
+            "ppid": 4994,
+            "pgid": 4995,
+            "session": 4995,
+            "starttime": "35147",
+            "signals": {
+              "SigPnd": "0000000000000000",
+              "ShdPnd": "0000000000000000",
+              "SigBlk": "0000000000000000",
+              "SigIgn": "0000000001001000",
+              "SigCgt": "00000001200004c8"
+            }
+          },
+          "stopped": {
+            "pid": 4995,
+            "state": "T",
+            "ppid": 4994,
+            "pgid": 4995,
+            "session": 4995,
+            "starttime": "35147",
+            "signals": {
+              "SigPnd": "0000000000000000",
+              "ShdPnd": "0000000000000000",
+              "SigBlk": "0000000000000000",
+              "SigIgn": "0000000001001000",
+              "SigCgt": "00000001200004c8"
+            }
+          },
+          "injectedAt": "2026-12-06T20:10:21.479Z",
+          "ownershipRechecked": true,
+          "productionObserverFaultHook": false
+        },
+        "matrixControl": {
+          "invocations": 1,
+          "nativeDependencyGuards": 1,
+          "nextSubmissionBlocked": true,
+          "knownPhysicalSubtotal": 49,
+          "primaryTokens": null,
+          "rows": [
+            {
+              "id": "synthetic-0",
+              "phases": [
+                {
+                  "id": "synthetic-0-final",
+                  "attempted": true,
+                  "observationComplete": false,
+                  "usage": {
+                    "primaryTokens": null,
+                    "reason": "unknown/incomplete SDK accounting; see attempts and problems"
+                  },
+                  "sessionID": "ses_db30570daffeTbAIb4ejrLMP4B",
+                  "structuralSuccess": false,
+                  "policyViolation": false,
+                  "problems": [
+                    "native backend cleanup failed or exceeded its bound"
+                  ],
+                  "accountingProblems": [
+                    "native backend cleanup failed or exceeded its bound"
+                  ],
+                  "attempts": [
+                    {
+                      "traceId": "9ff624bf734bbec112134ceeb0105efa",
+                      "spanId": "787a7815e2ca4f08",
+                      "parentSpanId": "7984b3086c17647d",
+                      "responseModel": "offline-fixture-response",
+                      "responseProvider": "Offline fixture provider",
+                      "reportedCost": 0,
+                      "responseID": "offline-lifecycle-fixture",
+                      "finishReason": "stop",
+                      "text": "{\"answer\":{\"code\":\"return { evidence: \\\"local synthetic fixture\\\" };\"},\"limitations\":[]}",
+                      "usage": {
+                        "primaryTokens": 49,
+                        "inputTokens": 42,
+                        "outputTokens": 7,
+                        "reported": {
+                          "ai.usage.inputTokens": 42,
+                          "ai.usage.inputTokenDetails.noCacheTokens": 30,
+                          "ai.usage.inputTokenDetails.cacheReadTokens": 12,
+                          "ai.usage.outputTokens": 7,
+                          "ai.usage.outputTokenDetails.textTokens": 5,
+                          "ai.usage.outputTokenDetails.reasoningTokens": 2,
+                          "ai.usage.totalTokens": 49,
+                          "ai.usage.reasoningTokens": 2,
+                          "ai.usage.cachedInputTokens": 12,
+                          "gen_ai.usage.input_tokens": 42,
+                          "gen_ai.usage.output_tokens": 7
+                        },
+                        "providerMetadata": {
+                          "usage": {
+                            "promptTokens": 42,
+                            "promptTokensDetails": {
+                              "cachedTokens": 12
+                            },
+                            "completionTokens": 7,
+                            "completionTokensDetails": {
+                              "reasoningTokens": 2
+                            },
+                            "cost": 0,
+                            "totalTokens": 49
+                          },
+                          "provider": "Offline fixture provider",
+                          "reasoning_details": []
+                        },
+                        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+                      },
+                      "failed": false
+                    }
+                  ],
+                  "transcriptMatches": [
+                    {
+                      "traceId": "9ff624bf734bbec112134ceeb0105efa",
+                      "spanId": "787a7815e2ca4f08",
+                      "messageID": "msg_24cfa942d001RyMtJUDtBWkBqI",
+                      "startPartID": "prt_24cfa94f0001nTj20AKxR2v78c",
+                      "finishPartID": "prt_24cfa94fc001p6iirrxtxqYU3D"
+                    }
+                  ],
+                  "observedModelCalls": 1,
+                  "nativeRetries": 0,
+                  "providerRequestCount": null,
+                  "answer": "{\"answer\":{\"code\":\"return { evidence: \\\"local synthetic fixture\\\" };\"},\"limitations\":[]}",
+                  "nativeSessionID": "ses_db30570daffeTbAIb4ejrLMP4B",
+                  "observationProblems": [
+                    "Native evidence/prompt/history problem",
+                    "Accounting or model/provider policy failed",
+                    "Unknown or unreconciled cost",
+                    "Native backend cleanup failed"
+                  ],
+                  "elapsedMilliseconds": 0.2603710000003048
+                }
+              ],
+              "observationComplete": false,
+              "strategySuccess": false,
+              "elapsedMilliseconds": 579.0416069999992
+            },
+            {
+              "id": "synthetic-1",
+              "phases": [
+                {
+                  "id": "synthetic-1-final",
+                  "attempted": false,
+                  "observationComplete": false,
+                  "usage": {
+                    "primaryTokens": null
+                  },
+                  "error": "not attempted after access, accounting, identity, evidence, cleanup or interruption block"
+                }
+              ],
+              "observationComplete": false,
+              "strategySuccess": false,
+              "elapsedMilliseconds": 0.16980899999907706
+            }
+          ],
+          "summary": {
+            "protocol": 10,
+            "status": "incomplete; missing or unqualified workflow observations",
+            "plannedWorkflows": 2,
+            "plannedFreshRequests": 2,
+            "plannedFinalAnswers": 2,
+            "attemptedRequests": 1,
+            "knownAttemptedRequests": 1,
+            "observedModelCalls": 1,
+            "nativeRetries": 0,
+            "providerRequestCount": null,
+            "primaryTotals": {
+              "native": null,
+              "lean": null,
+              "codemode": null
+            },
+            "primaryTokens": null,
+            "knownPhysicalSubtotal": 49,
+            "completedWorkflows": 0,
+            "structurallySuccessfulWorkflows": 0,
+            "reductionLeanVsNative": null,
+            "reductionLeanVsCodeMode": null,
+            "allCriticalAnswersCorrect": null,
+            "limitation": "Whole-workflow SDK usage includes generation, final answers and all native retries; incomplete workflow totals stay unknown. No provider HTTP request count or semantic pass is inferred."
+          }
+        },
+        "observed": {
+          "attempted": true,
+          "execution": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "supervisorPID": 5008,
+            "worker": {
+              "pid": 5009,
+              "state": "R",
+              "ppid": 5008,
+              "pgid": 5009,
+              "starttime": "35273"
+            },
+            "spawned": true,
+            "pid": 5009,
+            "exitCode": 0,
+            "signal": null,
+            "timedOut": false,
+            "forced": false,
+            "shutdownGraceMilliseconds": 1500,
+            "terminationRequestedAt": null,
+            "terminationRequestedElapsedMilliseconds": null,
+            "forceRequestedAt": null,
+            "requestedSignal": null,
+            "elapsedMilliseconds": 1539.011247,
+            "descendantsBeforeCleanup": [],
+            "killedPids": [],
+            "reapedPids": [],
+            "remainingChildren": [],
+            "remainingProcessGroupObserved": false,
+            "cleanupComplete": true,
+            "descendantDrainMilliseconds": 500,
+            "stdout": "",
+            "stderr": "",
+            "truncated": false,
+            "supervisor": {
+              "exitCode": 0,
+              "signal": null,
+              "pid": 5008,
+              "inheritedPipesForced": false
+            }
+          },
+          "backendReceipt": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "supervisorPID": 4994,
+            "worker": {
+              "pid": 4995,
+              "state": "R",
+              "ppid": 4994,
+              "pgid": 4995,
+              "starttime": "35147"
+            },
+            "spawned": true,
+            "pid": 4995,
+            "exitCode": null,
+            "signal": "SIGKILL",
+            "timedOut": false,
+            "forced": true,
+            "shutdownGraceMilliseconds": 5000,
+            "terminationRequestedAt": "2026-12-06T20:10:21.508Z",
+            "terminationRequestedElapsedMilliseconds": 3909.060640000007,
+            "forceRequestedAt": "2026-12-06T20:10:26.510Z",
+            "requestedSignal": 15,
+            "elapsedMilliseconds": 8993.713117000001,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 4995,
+                "state": "T",
+                "ppid": 4994,
+                "pgid": 4995,
+                "starttime": "35147"
+              }
+            ],
+            "killedPids": [
+              4995
+            ],
+            "reapedPids": [
+              4995
+            ],
+            "remainingChildren": [],
+            "remainingProcessGroupObserved": false,
+            "cleanupComplete": true,
+            "descendantDrainMilliseconds": 500,
+            "stdout": "Warning: OPENCODE_SERVER_PASSWORD is not set; server is unsecured.\nopencode server listening on http://127.0.0.1:4096\n",
+            "stderr": "",
+            "truncated": false,
+            "supervisor": {
+              "exitCode": 0,
+              "signal": null,
+              "pid": 4994,
+              "inheritedPipesForced": false
+            },
+            "argv": [
+              "serve",
+              "--hostname",
+              "127.0.0.1",
+              "--port",
+              "0",
+              "--no-mdns"
+            ],
+            "url": "http://127.0.0.1:4096",
+            "readyAt": "2026-12-06T20:10:18.639Z",
+            "closedAt": "2026-12-06T20:10:26.567Z",
+            "cleanupRequested": true
+          },
+          "nativeSessionID": "ses_db30570daffeTbAIb4ejrLMP4B",
+          "exportReceipt": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "supervisorPID": 5028,
+            "worker": {
+              "pid": 5029,
+              "state": "R",
+              "ppid": 5028,
+              "pgid": 5029,
+              "starttime": "35435"
+            },
+            "spawned": true,
+            "pid": 5029,
+            "exitCode": 0,
+            "signal": null,
+            "timedOut": false,
+            "forced": false,
+            "shutdownGraceMilliseconds": 1500,
+            "terminationRequestedAt": null,
+            "terminationRequestedElapsedMilliseconds": null,
+            "forceRequestedAt": null,
+            "requestedSignal": null,
+            "elapsedMilliseconds": 1035.5197930000004,
+            "descendantsBeforeCleanup": [],
+            "killedPids": [],
+            "reapedPids": [],
+            "remainingChildren": [],
+            "remainingProcessGroupObserved": false,
+            "cleanupComplete": true,
+            "descendantDrainMilliseconds": 500,
+            "truncated": false,
+            "supervisor": {
+              "exitCode": 0,
+              "signal": null,
+              "pid": 5028,
+              "inheritedPipesForced": false
+            }
+          },
+          "nativeEventsStatus": {
+            "ready": true,
+            "intentionalClose": true,
+            "intentionalCloseAt": 1796587821492,
+            "ended": true,
+            "bytes": 19633,
+            "records": 72,
+            "errors": [],
+            "reconnects": 0,
+            "termination": {
+              "kind": "error",
+              "receivedAt": 1796587821495,
+              "afterIntentionalClose": true,
+              "name": "AbortError",
+              "message": "This operation was aborted",
+              "frameComplete": true,
+              "expected": true
+            }
+          },
+          "lifecycle": {
+            "version": "owned-native-events-first-v1",
+            "errors": [],
+            "eventsCloseRequestedAt": "2026-12-06T20:10:21.492Z",
+            "eventsWaitFinishedAt": "2026-12-06T20:10:21.495Z",
+            "eventsClosedAt": "2026-12-06T20:10:21.495Z",
+            "backendCloseRequestedAt": "2026-12-06T20:10:21.495Z",
+            "backendClosedAt": "2026-12-06T20:10:26.568Z",
+            "receiverCloseRequestedAt": "2026-12-06T20:10:26.568Z",
+            "receiver": {
+              "drainMilliseconds": 1000,
+              "closeRequestedAt": "2026-12-06T20:10:26.568Z",
+              "forced": false,
+              "destroyedConnections": 0,
+              "closedAt": "2026-12-06T20:10:26.568Z"
+            },
+            "receiverClosedAt": "2026-12-06T20:10:26.568Z",
+            "elapsedMilliseconds": 5075.563906
+          },
+          "analysis": {
+            "sessionID": "ses_db30570daffeTbAIb4ejrLMP4B",
+            "structuralSuccess": false,
+            "policyViolation": false,
+            "problems": [
+              "native backend cleanup failed or exceeded its bound"
+            ],
+            "accountingProblems": [
+              "native backend cleanup failed or exceeded its bound"
+            ],
+            "attempts": [
+              {
+                "traceId": "9ff624bf734bbec112134ceeb0105efa",
+                "spanId": "787a7815e2ca4f08",
+                "parentSpanId": "7984b3086c17647d",
+                "responseModel": "offline-fixture-response",
+                "responseProvider": "Offline fixture provider",
+                "reportedCost": 0,
+                "responseID": "offline-lifecycle-fixture",
+                "finishReason": "stop",
+                "text": "{\"answer\":{\"code\":\"return { evidence: \\\"local synthetic fixture\\\" };\"},\"limitations\":[]}",
+                "usage": {
+                  "primaryTokens": 49,
+                  "inputTokens": 42,
+                  "outputTokens": 7,
+                  "reported": {
+                    "ai.usage.inputTokens": 42,
+                    "ai.usage.inputTokenDetails.noCacheTokens": 30,
+                    "ai.usage.inputTokenDetails.cacheReadTokens": 12,
+                    "ai.usage.outputTokens": 7,
+                    "ai.usage.outputTokenDetails.textTokens": 5,
+                    "ai.usage.outputTokenDetails.reasoningTokens": 2,
+                    "ai.usage.totalTokens": 49,
+                    "ai.usage.reasoningTokens": 2,
+                    "ai.usage.cachedInputTokens": 12,
+                    "gen_ai.usage.input_tokens": 42,
+                    "gen_ai.usage.output_tokens": 7
+                  },
+                  "providerMetadata": {
+                    "usage": {
+                      "promptTokens": 42,
+                      "promptTokensDetails": {
+                        "cachedTokens": 12
+                      },
+                      "completionTokens": 7,
+                      "completionTokensDetails": {
+                        "reasoningTokens": 2
+                      },
+                      "cost": 0,
+                      "totalTokens": 49
+                    },
+                    "provider": "Offline fixture provider",
+                    "reasoning_details": []
+                  },
+                  "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+                },
+                "failed": false
+              }
+            ],
+            "transcriptMatches": [
+              {
+                "traceId": "9ff624bf734bbec112134ceeb0105efa",
+                "spanId": "787a7815e2ca4f08",
+                "messageID": "msg_24cfa942d001RyMtJUDtBWkBqI",
+                "startPartID": "prt_24cfa94f0001nTj20AKxR2v78c",
+                "finishPartID": "prt_24cfa94fc001p6iirrxtxqYU3D"
+              }
+            ],
+            "observedModelCalls": 1,
+            "nativeRetries": 0,
+            "providerRequestCount": null,
+            "usage": {
+              "primaryTokens": null,
+              "reason": "unknown/incomplete SDK accounting; see attempts and problems"
+            },
+            "answer": "{\"answer\":{\"code\":\"return { evidence: \\\"local synthetic fixture\\\" };\"},\"limitations\":[]}"
+          },
+          "evidenceReadyAt": "2026-12-06T20:10:21.466Z",
+          "elapsedMilliseconds": 9000.773103
+        }
+      },
+      "ownership": {
+        "mechanism": "linux-prctl-child-subreaper",
+        "subreaper": true,
+        "pid": 4981,
+        "workerPid": 4982,
+        "workerReturnCode": 0,
+        "timedOut": false,
+        "requestedSignal": null,
+        "capMilliseconds": 75000,
+        "executionReserveMilliseconds": 5000,
+        "elapsedMilliseconds": 11939.815651999994,
+        "descendantsBeforeCleanup": [],
+        "killedPids": [],
+        "reapedPids": [],
+        "remainingChildren": [],
+        "cleanupComplete": true
+      },
+      "evidenceErrors": []
+    }
+  ],
+  "artifactSHA256": "3ef2947ff2b21ee4b1fd34bb5095f8b39d5543ba1b72c866db887fb4e2c77769",
+  "evidenceIndexSHA256": "7bc2f82611072a8d91c592a64896d813dede2fa04cf10aff49f96a21767c359e"
+}

@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: observed-output namespace retains every frozen native capture and oracle
+ok 1 - observed-output namespace retains every frozen native capture and oracle
+  ---
+  duration_ms: 5.358068
+  type: 'test'
+  ...
+# Subtest: default automatic registry reaches both qualified native MCP candidates
+ok 2 - default automatic registry reaches both qualified native MCP candidates
+  ---
+  duration_ms: 15.578393
+  type: 'test'
+  ...
+# Subtest: client usage retains inclusive counters without doubling aggregate/cache/reasoning
+ok 3 - client usage retains inclusive counters without doubling aggregate/cache/reasoning
+  ---
+  duration_ms: 4.02092
+  type: 'test'
+  ...
+# Subtest: client usage rejects adapter-masked zeros, missing counters and unsupported conventions
+ok 4 - client usage rejects adapter-masked zeros, missing counters and unsupported conventions
+  ---
+  duration_ms: 0.537389
+  type: 'test'
+  ...
+# Subtest: SDK artifact selection excludes request headers and unrelated telemetry
+ok 5 - SDK artifact selection excludes request headers and unrelated telemetry
+  ---
+  duration_ms: 10.638587
+  type: 'test'
+  ...
+# Subtest: duplicate exporter retries are counted once; conflicting identities fail
+ok 6 - duplicate exporter retries are counted once; conflicting identities fail
+  ---
+  duration_ms: 3.534679
+  type: 'test'
+  ...
+# Subtest: incomplete telemetry and session inventory cannot become a known token cost
+ok 7 - incomplete telemetry and session inventory cannot become a known token cost
+  ---
+  duration_ms: 3.263148
+  type: 'test'
+  ...
+# Subtest: question, directory, tool and model guards preserve the frozen study
+ok 8 - question, directory, tool and model guards preserve the frozen study
+  ---
+  duration_ms: 1.071796
+  type: 'test'
+  ...
+# Subtest: unsuccessful answer retains known actual attempt cost
+ok 9 - unsuccessful answer retains known actual attempt cost
+  ---
+  duration_ms: 0.219772
+  type: 'test'
+  ...
+# Subtest: a fully observed output-length cap is unsuccessful but its usage still counts
+ok 10 - a fully observed output-length cap is unsuccessful but its usage still counts
+  ---
+  duration_ms: 0.171885
+  type: 'test'
+  ...
+# Subtest: native retry attempts count separately without summing outer spans again
+ok 11 - native retry attempts count separately without summing outer spans again
+  ---
+  duration_ms: 0.516634
+  type: 'test'
+  ...
+# Subtest: divergent CLI answer fails the trial while complete SDK usage remains known
+ok 12 - divergent CLI answer fails the trial while complete SDK usage remains known
+  ---
+  duration_ms: 0.413303
+  type: 'test'
+  ...
+# Subtest: extra exported attempt without CLI or SDK evidence leaves accounting unknown
+ok 13 - extra exported attempt without CLI or SDK evidence leaves accounting unknown
+  ---
+  duration_ms: 0.589866
+  type: 'test'
+  ...
+# Subtest: missing, duplicate, foreign or reordered transcript identities cannot close the inventory
+ok 14 - missing, duplicate, foreign or reordered transcript identities cannot close the inventory
+  ---
+  duration_ms: 5.541584
+  type: 'test'
+  ...
+# Subtest: fully observed extra assistant remains unsuccessful but every attempt cost counts
+ok 15 - fully observed extra assistant remains unsuccessful but every attempt cost counts
+  ---
+  duration_ms: 0.367552
+  type: 'test'
+  ...
+# Subtest: native configuration validation rejects fallback agents and provider rewrites
+ok 16 - native configuration validation rejects fallback agents and provider rewrites
+  ---
+  duration_ms: 0.965964
+  type: 'test'
+  ...
+# Subtest: native catalog validation freezes the actual adapter and temperature capability
+ok 17 - native catalog validation freezes the actual adapter and temperature capability
+  ---
+  duration_ms: 0.9336
+  type: 'test'
+  ...
+# Subtest: local OTLP receiver catches quota logs even when CLI stdout is empty
+ok 18 - local OTLP receiver catches quota logs even when CLI stdout is empty
+  ---
+  duration_ms: 60.795278
+  type: 'test'
+  ...
+# Subtest: offline prepare rejects an unreviewed bundle before a client can be started
+ok 19 - offline prepare rejects an unreviewed bundle before a client can be started
+  ---
+  duration_ms: 7.653726
+  type: 'test'
+  ...
+# Subtest: native process helper preserves stdin and reports time cap without inference
+ok 20 - native process helper preserves stdin and reports time cap without inference
+  ---
+  duration_ms: 151.405176
+  type: 'test'
+  ...
+# Subtest: matrix totals reuse declared logical cells and keep missing sessions unknown
+ok 21 - matrix totals reuse declared logical cells and keep missing sessions unknown
+  ---
+  duration_ms: 0.683265
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 532.290284

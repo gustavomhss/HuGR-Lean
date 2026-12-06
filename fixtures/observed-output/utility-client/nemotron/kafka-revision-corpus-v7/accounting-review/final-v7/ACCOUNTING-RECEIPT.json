@@ -1,0 +1,308 @@
+{
+  "scope": "Read-only audit of completed protocol 7 accounting and retention; no semantic evaluation, client, model, provider, CI, credential access, or root edits.",
+  "originalReportSHA256": "7c89380f9add1174882bf4e22ed6724e3a4fd05e1cfca0b1da55734eb254a675",
+  "frozenManifestSHA256": "9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d",
+  "auditDiscrepancies": [],
+  "reportAndAll18ResultAnalysesReproducedExactly": true,
+  "physical": {
+    "planned": 18,
+    "attempted": 18,
+    "structuralSuccesses": 17,
+    "distinctNativeSessions": 18,
+    "sdkAttempts": 18,
+    "outerSpans": 18,
+    "nativeRetries": 0,
+    "providerRequestCount": null,
+    "inputTokensObserved": 15892,
+    "outputTokensObserved": 4956,
+    "primaryTokensObservedAcrossAllLeaves": 20848,
+    "primaryTokensAcceptedForCompleteCampaign": null,
+    "knownPrimaryTokensSubtotal": 20341,
+    "observedTokensInUnknownTrials": [
+      {
+        "session": "kafka-no-gain-candidate-2",
+        "primaryTokensObserved": 507
+      }
+    ],
+    "reportedMonetaryCostObserved": 0,
+    "minimumStartIntervalMilliseconds": 11595
+  },
+  "logical": {
+    "cells": 24,
+    "physicalSessions": 18,
+    "reusedCells": 6,
+    "reuse": [
+      {
+        "family": "kafka",
+        "case": "identities",
+        "trial": 1,
+        "condition": "task",
+        "session": "kafka-identities-native-1",
+        "reused": true
+      },
+      {
+        "family": "kafka",
+        "case": "limited",
+        "trial": 1,
+        "condition": "task",
+        "session": "kafka-limited-native-1",
+        "reused": true
+      },
+      {
+        "family": "kafka",
+        "case": "no-gain",
+        "trial": 1,
+        "condition": "task",
+        "session": "kafka-no-gain-native-1",
+        "reused": true
+      },
+      {
+        "family": "kafka",
+        "case": "identities",
+        "trial": 2,
+        "condition": "task",
+        "session": "kafka-identities-native-2",
+        "reused": true
+      },
+      {
+        "family": "kafka",
+        "case": "limited",
+        "trial": 2,
+        "condition": "task",
+        "session": "kafka-limited-native-2",
+        "reused": true
+      },
+      {
+        "family": "kafka",
+        "case": "no-gain",
+        "trial": 2,
+        "condition": "task",
+        "session": "kafka-no-gain-native-2",
+        "reused": true
+      }
+    ],
+    "totals": {
+      "native": {
+        "cells": 8,
+        "primaryTokens": 10975,
+        "knownPrimaryTokensSubtotal": 10975,
+        "unknownCells": []
+      },
+      "candidate": {
+        "cells": 8,
+        "primaryTokens": null,
+        "knownPrimaryTokensSubtotal": 7974,
+        "unknownCells": [
+          "kafka-no-gain-candidate-2"
+        ]
+      },
+      "task": {
+        "cells": 8,
+        "primaryTokens": 7519,
+        "knownPrimaryTokensSubtotal": 7519,
+        "unknownCells": []
+      }
+    }
+  },
+  "retention": {
+    "files": 312,
+    "bytes": 2105602,
+    "runtimeDirectoryNotRead": true,
+    "note": "Only the six final campaign files and the 17 emitted files per planned session are read. No credential/runtime stores are traversed."
+  },
+  "nativeEvidence": {
+    "rawSSEBytes": 657642,
+    "nativeEvents": 2544,
+    "allWireFramesComplete": true,
+    "allRawSSEEventsEqualNDJSONInArrivalOrder": true,
+    "allNativeExportLedgersComplete": true,
+    "cliBytes": 4500,
+    "cliEventsPerSession": [
+      {
+        "session": "kafka-difference-native-1",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-difference-candidate-1",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-difference-task-1",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-identities-candidate-1",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-identities-native-1",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-limited-native-1",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-limited-candidate-1",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-no-gain-candidate-1",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-no-gain-native-1",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-difference-task-2",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-difference-candidate-2",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-difference-native-2",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-identities-native-2",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-identities-candidate-2",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-limited-candidate-2",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-limited-native-2",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-no-gain-native-2",
+        "types": [
+          "step_start"
+        ]
+      },
+      {
+        "session": "kafka-no-gain-candidate-2",
+        "types": [
+          "step_start"
+        ]
+      }
+    ],
+    "cliLimitation": "All 18 official attached CLI streams contain only one actual step_start. They are not complete answer transcripts. The native SSE/export/SDK reconciliation supplies the complete observation; no CLI events were synthesized."
+  },
+  "lastSession": {
+    "session": "kafka-no-gain-candidate-2",
+    "cliExitCode": 0,
+    "evidenceReadyAt": "2026-12-05T21:43:52.813Z",
+    "intentionalCloseAt": 1796507032813,
+    "backendClosedAt": "2026-12-05T21:43:54.351Z",
+    "cleanupElapsedMilliseconds": 1538,
+    "configuredSIGKILLGraceMilliseconds": 1500,
+    "backendForced": true,
+    "backendSignal": "SIGKILL",
+    "timedOut": false,
+    "truncated": false,
+    "frameComplete": true,
+    "terminationExpected": false,
+    "terminationCause": "TypeError terminated / UND_ERR_SOCKET",
+    "inputTokensObserved": 363,
+    "outputTokensObserved": 144,
+    "primaryTokensObserved": 507,
+    "primaryTokensAccepted": null,
+    "reportedMonetaryCost": 0,
+    "sdkFinishReason": "stop",
+    "nativeRetries": 0,
+    "telemetryErrors": [],
+    "accessBlocks": [],
+    "analysisProblems": [
+      "Native SSE disconnect lacks complete frame and normal owned backend cleanup receipt",
+      "native session interrupted",
+      "native backend cleanup failed or exceeded its bound"
+    ],
+    "diagnosis": "The evidence barrier preceded intentional cleanup. The backend close receipt was forced/SIGKILL after the 1500 ms grace, so it failed normal-owner classification despite an intact final SSE frame. That classification invokes onFailure -> stop.abort(), which explains native session interrupted. The late finally-path fault did not populate result.error, but structuralSuccess is false and primary remains null.",
+    "unknownCause": "The captures do not establish why the native backend did not exit during the SIGTERM grace. There is no evidence of provider quota, a five-minute deadline, or missing usage counters."
+  },
+  "independentCSVChecks": {
+    "physicalRows": 18,
+    "logicalRows": 24,
+    "attemptRows": 18,
+    "missingPrimaryPreservedAsBlank": true,
+    "inclusiveSumNoDoubleCounting": true
+  },
+  "outputs": [
+    {
+      "file": "audit.json",
+      "bytes": 112356,
+      "sha256": "aae79d68220294e35d05fd9a3b02963bd189f6963cd3e66d0b013643e1e63faf"
+    },
+    {
+      "file": "retention-manifest.json",
+      "bytes": 54699,
+      "sha256": "ad5bdc74ac46089028c213af9f9924610f0feffc704bea49824348e2e0cf5ff0"
+    },
+    {
+      "file": "physical.csv",
+      "bytes": 1502,
+      "sha256": "729daa7e8b4513a09e6a23de91d2ccc2cde9ca26b0ac1cdda7fe3c0d7b694cfc"
+    },
+    {
+      "file": "logical.csv",
+      "bytes": 1920,
+      "sha256": "16706b5d42a25d9135ca7f7d0acfc389a4c4593bc735c2f082502db7a9eeb278"
+    },
+    {
+      "file": "attempts.csv",
+      "bytes": 3130,
+      "sha256": "b07daec36b76154c991437b04feb0ea04e7413f545b344d997f90b4dd08aee25"
+    }
+  ],
+  "scripts": [
+    {
+      "file": "audit-campaign.mjs",
+      "sha256": "4383c7e13c7ff27babf86e5bf37d22e4c9293936d5356d74f45916e01d8ad0f7"
+    },
+    {
+      "file": "audit-native-ci.py",
+      "sha256": "6a0db2e30e378b0df81c1ad8d7bb3534f49c3331aae33e21014de04cef47e887"
+    }
+  ]
+}

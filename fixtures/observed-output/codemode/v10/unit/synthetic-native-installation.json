@@ -1,0 +1,234 @@
+{
+  "scope": "Synthetic unit-test receipt only; not an executed installation or admission proof",
+  "syntheticOnly": true,
+  "installation": {
+    "schema": "native-dependency-installation-1",
+    "status": "qualified",
+    "startedAt": "2026-12-06T00:00:00.000Z",
+    "finishedAt": "2026-12-06T00:00:00.000Z",
+    "spec": {
+      "schema": "opencode-config-dependencies-1",
+      "package": {
+        "name": "@opencode-ai/plugin",
+        "version": "1.18.17"
+      },
+      "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+      "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+      "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+      "treeFiles": 3649,
+      "treeDirectories": 270,
+      "treeLinks": 7,
+      "treeBytes": 55634166,
+      "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+      "nodeRuntime": {
+        "version": "v24.22.3",
+        "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+      },
+      "npmVersion": "11.19.1",
+      "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+      "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+      "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+      "npmTreeFiles": 1926,
+      "npmTreeDirectories": 454,
+      "npmTreeLinks": 0,
+      "npmTreeBytes": 12205960
+    },
+    "directory": "/tmp/synthetic-native-dependencies",
+    "evidenceDirectory": "/tmp/synthetic-installation-evidence",
+    "nodeExecutable": "/synthetic/node/bin/node",
+    "nodeRuntime": {
+      "version": "v24.22.3",
+      "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+    },
+    "npm": {
+      "schema": "native-npm-runtime-validation-1",
+      "validatedAt": "2026-12-06T00:00:00.000Z",
+      "version": "11.19.1",
+      "npmCLI": "/synthetic/node/lib/node_modules/npm/bin/npm-cli.js",
+      "packageRoot": "/synthetic/node/lib/node_modules/npm",
+      "cliSHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+      "packageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+      "treeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+      "treeFiles": 1926,
+      "treeDirectories": 454,
+      "treeLinks": 0,
+      "treeBytes": 12205960,
+      "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1"
+    },
+    "command": {
+      "executable": "/synthetic/node/bin/node",
+      "arguments": [
+        "/synthetic/node/lib/node_modules/npm/bin/npm-cli.js",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--registry=https://registry.npmjs.org",
+        "--userconfig=/tmp/synthetic-installation-evidence/npm-userconfig",
+        "--globalconfig=/tmp/synthetic-installation-evidence/npm-globalconfig",
+        "--cache=/tmp/synthetic-installation-evidence/cache"
+      ],
+      "cwd": "/tmp/synthetic-native-dependencies"
+    },
+    "configuration": {
+      "userConfig": {
+        "file": "/tmp/synthetic-installation-evidence/npm-userconfig",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "globalConfig": {
+        "file": "/tmp/synthetic-installation-evidence/npm-globalconfig",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cacheDirectory": "/tmp/synthetic-installation-evidence/cache"
+    },
+    "environment": {
+      "HOME": "/synthetic/original-home",
+      "PATH": "/synthetic/node/bin:/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "proxyEnvironment": {
+      "HTTP_PROXY": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      },
+      "HTTPS_PROXY": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      },
+      "ALL_PROXY": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      },
+      "NO_PROXY": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      },
+      "http_proxy": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      },
+      "https_proxy": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      },
+      "all_proxy": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      },
+      "no_proxy": {
+        "present": false,
+        "bytes": null,
+        "sha256": null
+      }
+    },
+    "sourceSHA256": {
+      "installer": "15244366c52c4aa0cdcfac9520b508b233a185a616b4bb289ef0b43e54663453",
+      "supervisor": "ab63a48ebbd361e87226aebb03f9d93331540ed72cd1a6ee4a56dfbd4c4c7cc1",
+      "dependencyHelper": "8db07fbcae6a3cd2ca81d09f4107d1e85d8f555b9d94508152db4c8725cb008b"
+    },
+    "process": {
+      "startedAt": "2026-12-06T00:00:00.000Z",
+      "finishedAt": "2026-12-06T00:00:00.000Z",
+      "elapsedMilliseconds": 100,
+      "externalTimeoutMilliseconds": 130000,
+      "pid": 101,
+      "exitCode": 0,
+      "signalCode": null,
+      "spawnError": null,
+      "requestedSignal": null,
+      "timedOut": false,
+      "forcedKill": false,
+      "closeObserved": true,
+      "remainingProcessGroupObserved": false,
+      "cleanupComplete": true
+    },
+    "ownership": {
+      "mechanism": "linux-prctl-child-subreaper",
+      "subreaper": true,
+      "pid": 101,
+      "workerPid": 102,
+      "workerReturnCode": 0,
+      "timedOut": false,
+      "requestedSignal": null,
+      "capMilliseconds": 120000,
+      "executionReserveMilliseconds": 5000,
+      "elapsedMilliseconds": 90,
+      "descendantsBeforeCleanup": [],
+      "killedPids": [],
+      "reapedPids": [],
+      "remainingChildren": [],
+      "cleanupComplete": true
+    },
+    "validation": {
+      "schema": "native-dependency-validation-1",
+      "stage": "source",
+      "validatedAt": "2026-12-06T00:00:00.000Z",
+      "directory": "/tmp/synthetic-native-dependencies",
+      "spec": {
+        "schema": "opencode-config-dependencies-1",
+        "package": {
+          "name": "@opencode-ai/plugin",
+          "version": "1.18.17"
+        },
+        "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+        "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+        "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+        "treeFiles": 3649,
+        "treeDirectories": 270,
+        "treeLinks": 7,
+        "treeBytes": 55634166,
+        "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+        "nodeRuntime": {
+          "version": "v24.22.3",
+          "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+        },
+        "npmVersion": "11.19.1",
+        "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+        "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+        "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+        "npmTreeFiles": 1926,
+        "npmTreeDirectories": 454,
+        "npmTreeLinks": 0,
+        "npmTreeBytes": 12205960
+      },
+      "isolation": null,
+      "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+      "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+      "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+      "treeFiles": 3649,
+      "treeDirectories": 270,
+      "treeLinks": 7,
+      "treeBytes": 55634166
+    },
+    "artifacts": [
+      {
+        "file": "stdout.log",
+        "bytes": 42,
+        "sha256": "0013f4ea2fc3bd713ebd55b02f559de2e70cbeb146b4b9c569cb73be8af1b0e3"
+      },
+      {
+        "file": "stderr.log",
+        "bytes": 42,
+        "sha256": "969b9777c897d3c64fd6f5cd9e1d737b3099148e5167abad880f465907b1b195"
+      },
+      {
+        "file": "descendants.json",
+        "bytes": 42,
+        "sha256": "f39288251027ee2cbe59118a526b3e9ce02045f9e200a487ff3b11599340609d"
+      }
+    ],
+    "installationAttempts": 1,
+    "modelRequests": 0,
+    "failure": null
+  }
+}

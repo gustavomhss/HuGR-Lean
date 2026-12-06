@@ -1,0 +1,152 @@
+{
+  "reviewer": "Dr. House independent agent",
+  "verdict": "APPROVE frozen protocol7 entrypoint and final prepared bundle files; exact published commit tooling CI remains required before model execution",
+  "scope": "Read-only source review and focused offline tests/capture analysis. Reviewer did not execute OpenCode, a model/provider, native producer or CI; no worktree/source edits.",
+  "entry": {
+    "commit": "5ae4bed771ab9a61afc5bf5ae542b9a3e7edf384",
+    "file": "scripts/observed-output/utility-kafka-revision.mjs",
+    "sha256": "c31e05847994a95a87e7449afd0e20c33e7e9f4a911d76aa4d0246f225e48644",
+    "testFile": "tests/observed-output-kafka-revision.test.ts",
+    "testSHA256": "12d85a95256fa2fddc9f9d1c3d5e59fc55700636a63d4fcc1cc68c0310410fa3",
+    "protocolSHA256": "9bb4ef909a159ab96b9821ff58e67c8d447ec8e4f35a23e0b422359fe7a65f2f",
+    "checks": [
+      "The four qualified CI raw receipts are hashed against fixed external anchors before JSON parsing and candidate import.",
+      "Every candidate JavaScript file is checked against the qualified CI build inventory before importing the reducer.",
+      "All 18 original Kafka physical sessions and 24 logical cells, including both trials, task reuse and no-gain controls, are derived from the immutable protocol6 bundle.",
+      "Only the candidate completed-result segment changes to the four reviewed view hashes; questions, calls, baselines, rubric, relative order and common controls remain unchanged.",
+      "Fresh output directory, exact native binary, four ordinary read-only setup checks and one shared native observer invocation per attempted session remain required.",
+      "Any structural failure, policy violation, access/instrumentation block, unknown primary cost or error stops remaining sessions; known cost is retained and remaining sessions are recorded unattempted/unknown.",
+      "The three observer/accounting modules remain byte-exact protocol6 modules; there is no new observation boundary, client or provider proxy.",
+      "Summaries preserve known failed costs, unknown totals and logical reuse without double-counting physical attempts."
+    ],
+    "findingClosure": [
+      {
+        "finding": "Coherently replaced build and manifest could self-certify before import",
+        "status": "closed",
+        "evidence": "Fixed raw SHA-256 anchors for actual identity, native report, utility manifest and GitHub run; retained-artifact mutation is rejected before marker-producing import."
+      },
+      {
+        "finding": "Known-cost structural prompt drift could allow the next session",
+        "status": "closed",
+        "evidence": "shouldStop requires structuralSuccess === true. Independent focused test changes SDK user text while keeping known cost49 and confirms stopping; loop applies that predicate without resetting known usage."
+      }
+    ],
+    "focusedVerification": {
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/workspace/scratch/4a5060ca59f0/nemotron-house-grading/entry7-check/focused-tests.log",
+      "logSHA256": "6d6b6ce553209efd5ccf8e1acd98aef75c8d272663146c4622984c4d1f7e5bf8",
+      "includesAnyClientModelCall": false
+    },
+    "authorMutationEvidence": {
+      "receipt": "/workspace/scratch/4a5060ca59f0/kafka-revision-tooling-final-evidence/mutation-receipt.json",
+      "sha256": "28b47513d2bb5b9f340afbdfb69491ae669e659c1e3c9383a7527ee40f123221",
+      "mutationsDetected": 2,
+      "restoredTestsPassed": 6,
+      "logsIndependentlyHashed": true,
+      "failuresWereBehavioralNotSyntaxErrors": true
+    }
+  },
+  "bundle": {
+    "manifestSHA256": "9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d",
+    "indexedFilesVerified": 256,
+    "totalFilesVerified": 259,
+    "priorFilesByteExact": 122,
+    "historicalSourceFilesIncluded": 77,
+    "physicalSessions": 18,
+    "logicalCells": 24,
+    "taskReuseCells": 6,
+    "identicalPrompts": 12,
+    "changedPrompts": [
+      {
+        "session": "kafka-difference-candidate-1",
+        "deltaBytes": 177
+      },
+      {
+        "session": "kafka-identities-candidate-1",
+        "deltaBytes": 177
+      },
+      {
+        "session": "kafka-limited-candidate-1",
+        "deltaBytes": 177
+      },
+      {
+        "session": "kafka-difference-candidate-2",
+        "deltaBytes": 177
+      },
+      {
+        "session": "kafka-identities-candidate-2",
+        "deltaBytes": 177
+      },
+      {
+        "session": "kafka-limited-candidate-2",
+        "deltaBytes": 177
+      }
+    ],
+    "changesConfinedToCompletedResult": true,
+    "questionCallRubricOrderUnchanged": true,
+    "commonControlsByteEquivalent": true,
+    "activeObserverModulesByteExactFromV6": 3,
+    "candidateBuiltJSFilesByteExactFromQualifiedCI": 97,
+    "peerAdjudicationPinned": true,
+    "entrySHA256": "c31e05847994a95a87e7449afd0e20c33e7e9f4a911d76aa4d0246f225e48644",
+    "protocolSHA256": "9bb4ef909a159ab96b9821ff58e67c8d447ec8e4f35a23e0b422359fe7a65f2f",
+    "reportStatus": "prepared; promotion blocked",
+    "reviewScope": "Offline file/provenance/matrix audit only; no native client, model, producer or CI invocation."
+  },
+  "bundleValidation": {
+    "manifestSHA256": "9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d",
+    "validateFrozenEntrypointPass": true,
+    "independentInverse": [
+      {
+        "case": "difference",
+        "beforeBytes": 5684,
+        "afterBytes": 2280,
+        "originalSHA256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03",
+        "viewSHA256": "56b6e9a0076b5857492995e912bd35066b102d81e5cbf30007ee2d628226a6c4",
+        "exactIndependentInverse": true,
+        "identicalControl": false,
+        "pass": true
+      },
+      {
+        "case": "identities",
+        "beforeBytes": 1976,
+        "afterBytes": 1135,
+        "originalSHA256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6",
+        "viewSHA256": "0ae3ab335de5b26382161dac08536388aeb94ad8491f4c2141cdc6bcccf790f9",
+        "exactIndependentInverse": true,
+        "identicalControl": false,
+        "pass": true
+      },
+      {
+        "case": "limited",
+        "beforeBytes": 1542,
+        "afterBytes": 1256,
+        "originalSHA256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67",
+        "viewSHA256": "0bd7159bfb4297f66a2afcccdefebc763f2d0aaea9fe0ced73715ac3de6f4eff",
+        "exactIndependentInverse": true,
+        "identicalControl": false,
+        "pass": true
+      },
+      {
+        "case": "no-gain",
+        "beforeBytes": 154,
+        "afterBytes": 154,
+        "originalSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+        "viewSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+        "exactIndependentInverse": false,
+        "identicalControl": true,
+        "pass": true
+      }
+    ]
+  },
+  "priorCandidateCIAudit": {
+    "file": "/workspace/scratch/4a5060ca59f0/nemotron-house-grading/ci-fdc8252-house-audit.json",
+    "sha256": "ff1c875192b575d700b806c3b6efcfd2fa47cbe57eab4bc9bd7df6cf2cc8a328"
+  },
+  "newFindings": [],
+  "remainingGate": "Commit/publish the exact reviewed entrypoint, protocol and final bundle, then verify integrity/tooling CI at that exact SHA before the first revised model session. No archive hash or future CI result is claimed here.",
+  "semanticStatus": "No protocol7 answers observed or graded; this approval does not change round1 HOLD, multi-hop HOLD or W2 HOLD. The single revised family matrix still needs complete evidence and independent grading."
+}

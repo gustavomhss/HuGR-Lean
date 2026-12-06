@@ -1,0 +1,80 @@
+{
+  "id": "kafka-empty-no-gain-native-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 389
+  },
+  "startedAt": "2026-12-06T05:09:27.425Z",
+  "sessionID": "ses_db63e2c54ffeaDVOyLriqDA2HH",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "7062fb496d1b70838942c3dcad570a6c",
+      "spanId": "8d8cf2fe1b06a5ef",
+      "parentSpanId": "b0dd0ab2e604cad5",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796533775-pZrjKO3acm22u7aGqeZv",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"returned_records\": 0,\n    \"scanned_records\": 0,\n    \"query_completion\": \"completed (range_exhausted)\"\n  },\n  \"limitations\": {\n    \"expected_partitions\": \"unknown\",\n    \"external_delivery\": \"unknown\"\n  }\n}",
+      "usage": {
+        "primaryTokens": 389,
+        "inputTokens": 321,
+        "outputTokens": 68,
+        "reported": {
+          "ai.usage.inputTokens": 321,
+          "ai.usage.inputTokenDetails.noCacheTokens": 321,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 68,
+          "ai.usage.outputTokenDetails.textTokens": 68,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 389,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 321,
+          "gen_ai.usage.output_tokens": 68
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 321,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 68,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 389,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "7062fb496d1b70838942c3dcad570a6c",
+      "spanId": "8d8cf2fe1b06a5ef",
+      "messageID": "msg_249c1d9b4001EKPYoqoOE27TOt",
+      "startPartID": "prt_249c1ed5d001CoYRUVTaR6vtRA",
+      "finishPartID": "prt_249c1f091001LdRmTXiiz0zLSr"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"returned_records\": 0,\n    \"scanned_records\": 0,\n    \"query_completion\": \"completed (range_exhausted)\"\n  },\n  \"limitations\": {\n    \"expected_partitions\": \"unknown\",\n    \"external_delivery\": \"unknown\"\n  }\n}",
+  "elapsedMilliseconds": 10184.001694999984
+}

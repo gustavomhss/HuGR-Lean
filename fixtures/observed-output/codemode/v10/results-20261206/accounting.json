@@ -1,0 +1,352 @@
+{
+  "scope": "Full inclusive SDK accounting; no semantic grading inferred",
+  "sourceCommit": "56206214777f3d8717a2cee124390b0710a74901",
+  "freezeCommit": "3d8a39c68d2aafe58e06bab3c46942849370679e",
+  "reportSHA256": "439cc6843a41577bbf5cf830b84a2e084afd57b23ad06005c4ae5ec9444bebc4",
+  "conditions": {
+    "native": {
+      "workflows": 8,
+      "sdkAttempts": 8,
+      "inputTokens": 29768,
+      "outputTokens": 2704,
+      "primaryTokens": 32472
+    },
+    "lean": {
+      "workflows": 8,
+      "sdkAttempts": 8,
+      "inputTokens": 20320,
+      "outputTokens": 2700,
+      "primaryTokens": 23020
+    },
+    "codemode": {
+      "workflows": 8,
+      "sdkAttempts": 16,
+      "inputTokens": 45506,
+      "outputTokens": 5787,
+      "primaryTokens": 51293
+    }
+  },
+  "byConditionAndKind": {
+    "native/final": {
+      "sdkAttempts": 8,
+      "inputTokens": 29768,
+      "outputTokens": 2704,
+      "primaryTokens": 32472
+    },
+    "lean/final": {
+      "sdkAttempts": 8,
+      "inputTokens": 20320,
+      "outputTokens": 2700,
+      "primaryTokens": 23020
+    },
+    "codemode/generation": {
+      "sdkAttempts": 8,
+      "inputTokens": 8506,
+      "outputTokens": 3148,
+      "primaryTokens": 11654
+    },
+    "codemode/final": {
+      "sdkAttempts": 8,
+      "inputTokens": 37000,
+      "outputTokens": 2639,
+      "primaryTokens": 39639
+    }
+  },
+  "comparisons": {
+    "leanVsOriginalReduction": 0.29108154717910817,
+    "codeModeVsOriginalReduction": -0.5796070460704608,
+    "leanVsCodeModeReduction": 0.5512058175579514
+  },
+  "uniqueSDKAttempts": 32,
+  "providerHTTPRequestCount": null,
+  "workflows": [
+    {
+      "workflow": "multihop-case-1-versions-native-1",
+      "case": "case-1-versions",
+      "condition": "native",
+      "sdkAttempts": 1,
+      "inputTokens": 9857,
+      "outputTokens": 419,
+      "primaryTokens": 10276,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 20947.962085
+    },
+    {
+      "workflow": "multihop-case-1-versions-lean-1",
+      "case": "case-1-versions",
+      "condition": "lean",
+      "sdkAttempts": 1,
+      "inputTokens": 6369,
+      "outputTokens": 384,
+      "primaryTokens": 6753,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 16937.622990000003
+    },
+    {
+      "workflow": "multihop-case-1-versions-codemode-1",
+      "case": "case-1-versions",
+      "condition": "codemode",
+      "sdkAttempts": 2,
+      "inputTokens": 13148,
+      "outputTokens": 1237,
+      "primaryTokens": 14385,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 65771.603254
+    },
+    {
+      "workflow": "multihop-case-2-partial-fanout-lean-1",
+      "case": "case-2-partial-fanout",
+      "condition": "lean",
+      "sdkAttempts": 1,
+      "inputTokens": 1418,
+      "outputTokens": 494,
+      "primaryTokens": 1912,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 20665.870613000006
+    },
+    {
+      "workflow": "multihop-case-2-partial-fanout-codemode-1",
+      "case": "case-2-partial-fanout",
+      "condition": "codemode",
+      "sdkAttempts": 2,
+      "inputTokens": 3582,
+      "outputTokens": 694,
+      "primaryTokens": 4276,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 34933.518048
+    },
+    {
+      "workflow": "multihop-case-2-partial-fanout-native-1",
+      "case": "case-2-partial-fanout",
+      "condition": "native",
+      "sdkAttempts": 1,
+      "inputTokens": 2005,
+      "outputTokens": 371,
+      "primaryTokens": 2376,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 19184.687474000006
+    },
+    {
+      "workflow": "multihop-case-3-unrelated-equal-codemode-1",
+      "case": "case-3-unrelated-equal",
+      "condition": "codemode",
+      "sdkAttempts": 2,
+      "inputTokens": 4058,
+      "outputTokens": 773,
+      "primaryTokens": 4831,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 36122.58345899999
+    },
+    {
+      "workflow": "multihop-case-3-unrelated-equal-native-1",
+      "case": "case-3-unrelated-equal",
+      "condition": "native",
+      "sdkAttempts": 1,
+      "inputTokens": 2258,
+      "outputTokens": 448,
+      "primaryTokens": 2706,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 18882.865359999996
+    },
+    {
+      "workflow": "multihop-case-3-unrelated-equal-lean-1",
+      "case": "case-3-unrelated-equal",
+      "condition": "lean",
+      "sdkAttempts": 1,
+      "inputTokens": 1609,
+      "outputTokens": 396,
+      "primaryTokens": 2005,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 17005.711779000005
+    },
+    {
+      "workflow": "multihop-case-4-no-gain-native-1",
+      "case": "case-4-no-gain",
+      "condition": "native",
+      "sdkAttempts": 1,
+      "inputTokens": 764,
+      "outputTokens": 117,
+      "primaryTokens": 881,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 13515.697226999997
+    },
+    {
+      "workflow": "multihop-case-4-no-gain-lean-1",
+      "case": "case-4-no-gain",
+      "condition": "lean",
+      "sdkAttempts": 1,
+      "inputTokens": 764,
+      "outputTokens": 122,
+      "primaryTokens": 886,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 14363.465550999972
+    },
+    {
+      "workflow": "multihop-case-4-no-gain-codemode-1",
+      "case": "case-4-no-gain",
+      "condition": "codemode",
+      "sdkAttempts": 2,
+      "inputTokens": 1950,
+      "outputTokens": 223,
+      "primaryTokens": 2173,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 23247.39445999998
+    },
+    {
+      "workflow": "multihop-case-1-versions-codemode-2",
+      "case": "case-1-versions",
+      "condition": "codemode",
+      "sdkAttempts": 2,
+      "inputTokens": 13205,
+      "outputTokens": 1136,
+      "primaryTokens": 14341,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 38060.03380099998
+    },
+    {
+      "workflow": "multihop-case-1-versions-lean-2",
+      "case": "case-1-versions",
+      "condition": "lean",
+      "sdkAttempts": 1,
+      "inputTokens": 6369,
+      "outputTokens": 275,
+      "primaryTokens": 6644,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 14401.959548000013
+    },
+    {
+      "workflow": "multihop-case-1-versions-native-2",
+      "case": "case-1-versions",
+      "condition": "native",
+      "sdkAttempts": 1,
+      "inputTokens": 9857,
+      "outputTokens": 355,
+      "primaryTokens": 10212,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 18284.633881999995
+    },
+    {
+      "workflow": "multihop-case-2-partial-fanout-native-2",
+      "case": "case-2-partial-fanout",
+      "condition": "native",
+      "sdkAttempts": 1,
+      "inputTokens": 2005,
+      "outputTokens": 463,
+      "primaryTokens": 2468,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 17275.47237199999
+    },
+    {
+      "workflow": "multihop-case-2-partial-fanout-codemode-2",
+      "case": "case-2-partial-fanout",
+      "condition": "codemode",
+      "sdkAttempts": 2,
+      "inputTokens": 3519,
+      "outputTokens": 623,
+      "primaryTokens": 4142,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 34100.06621600001
+    },
+    {
+      "workflow": "multihop-case-2-partial-fanout-lean-2",
+      "case": "case-2-partial-fanout",
+      "condition": "lean",
+      "sdkAttempts": 1,
+      "inputTokens": 1418,
+      "outputTokens": 501,
+      "primaryTokens": 1919,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 30950.287362000032
+    },
+    {
+      "workflow": "multihop-case-3-unrelated-equal-lean-2",
+      "case": "case-3-unrelated-equal",
+      "condition": "lean",
+      "sdkAttempts": 1,
+      "inputTokens": 1609,
+      "outputTokens": 414,
+      "primaryTokens": 2023,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 19005.100234000012
+    },
+    {
+      "workflow": "multihop-case-3-unrelated-equal-native-2",
+      "case": "case-3-unrelated-equal",
+      "condition": "native",
+      "sdkAttempts": 1,
+      "inputTokens": 2258,
+      "outputTokens": 423,
+      "primaryTokens": 2681,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 21978.484045999998
+    },
+    {
+      "workflow": "multihop-case-3-unrelated-equal-codemode-2",
+      "case": "case-3-unrelated-equal",
+      "condition": "codemode",
+      "sdkAttempts": 2,
+      "inputTokens": 4058,
+      "outputTokens": 826,
+      "primaryTokens": 4884,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 44237.89358999999
+    },
+    {
+      "workflow": "multihop-case-4-no-gain-codemode-2",
+      "case": "case-4-no-gain",
+      "condition": "codemode",
+      "sdkAttempts": 2,
+      "inputTokens": 1986,
+      "outputTokens": 275,
+      "primaryTokens": 2261,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 42420.01864699996
+    },
+    {
+      "workflow": "multihop-case-4-no-gain-lean-2",
+      "case": "case-4-no-gain",
+      "condition": "lean",
+      "sdkAttempts": 1,
+      "inputTokens": 764,
+      "outputTokens": 114,
+      "primaryTokens": 878,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 14088.995385000017
+    },
+    {
+      "workflow": "multihop-case-4-no-gain-native-2",
+      "case": "case-4-no-gain",
+      "condition": "native",
+      "sdkAttempts": 1,
+      "inputTokens": 764,
+      "outputTokens": 108,
+      "primaryTokens": 872,
+      "observationComplete": true,
+      "structuralStrategySuccess": true,
+      "elapsedMilliseconds": 12600.139844999998
+    }
+  ]
+}

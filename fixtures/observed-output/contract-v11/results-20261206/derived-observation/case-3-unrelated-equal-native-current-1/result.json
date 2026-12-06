@@ -1,0 +1,33 @@
+{
+  "id": "case-3-unrelated-equal-native-current-1",
+  "ordinal": 11,
+  "isDerivedProjection": true,
+  "isOriginalRunnerResult": false,
+  "attempted": false,
+  "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+  "nativeSubmissionKnown": false,
+  "providerRequests": null,
+  "observedModelCalls": null,
+  "nativeRetries": null,
+  "observationComplete": false,
+  "qualified": false,
+  "structuralSuccess": null,
+  "finalAnswerValid": false,
+  "finalAnswerAvailable": false,
+  "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "primaryTokens": null
+  },
+  "semanticJudgment": null,
+  "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+  "observationProblems": [
+    "Workflow not initiated"
+  ],
+  "provenance": {
+    "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+    "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+    "sourceSlotOrdinal": 11
+  }
+}

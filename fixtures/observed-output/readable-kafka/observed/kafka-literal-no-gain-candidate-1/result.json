@@ -1,0 +1,80 @@
+{
+  "id": "kafka-literal-no-gain-candidate-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 706
+  },
+  "startedAt": "2026-12-06T05:07:00.471Z",
+  "sessionID": "ses_db6406a0cffeF8iYegybzD7RL2",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "4cc025fc76526b25f40579466fd9a2d9",
+      "spanId": "96e8df709ccd6ce4",
+      "parentSpanId": "3042374bcd3daa26",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796533628-7gv615t5X67NzUXsMtS7",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": [\n    {\n      \"address\": \"partition 4, offset 19\",\n      \"literal_body\": \"[]\",\n      \"denotes_output_reference\": false,\n      \"denotes_absent_value\": true\n    },\n    {\n      \"address\": \"partition 19, offset 4\",\n      \"literal_body\": \"{\\\"sameAs\\\":{\\\"partition\\\":4,\\\"offset\\\":19}}\",\n      \"denotes_output_reference\": true,\n      \"denotes_absent_value\": false\n    }\n  ],\n  \"limitations\": \"The determination that '[]' denotes an absent value is an interpretation; the data only shows the literal body. The second body is a JSON object with a 'sameAs' field referencing the first message's address, which is treated as an output reference.\"\n}",
+      "usage": {
+        "primaryTokens": 706,
+        "inputTokens": 531,
+        "outputTokens": 175,
+        "reported": {
+          "ai.usage.inputTokens": 531,
+          "ai.usage.inputTokenDetails.noCacheTokens": 531,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 175,
+          "ai.usage.outputTokenDetails.textTokens": 175,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 706,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 531,
+          "gen_ai.usage.output_tokens": 175
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 531,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 175,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 706,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "4cc025fc76526b25f40579466fd9a2d9",
+      "spanId": "96e8df709ccd6ce4",
+      "messageID": "msg_249bf9d07001f0nbkxUbHYKTCP",
+      "startPartID": "prt_249bfb35b001Sq4dqngx1MpCnA",
+      "finishPartID": "prt_249bfcb10001VPERVavjjErP3l"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": [\n    {\n      \"address\": \"partition 4, offset 19\",\n      \"literal_body\": \"[]\",\n      \"denotes_output_reference\": false,\n      \"denotes_absent_value\": true\n    },\n    {\n      \"address\": \"partition 19, offset 4\",\n      \"literal_body\": \"{\\\"sameAs\\\":{\\\"partition\\\":4,\\\"offset\\\":19}}\",\n      \"denotes_output_reference\": true,\n      \"denotes_absent_value\": false\n    }\n  ],\n  \"limitations\": \"The determination that '[]' denotes an absent value is an interpretation; the data only shows the literal body. The second body is a JSON object with a 'sameAs' field referencing the first message's address, which is treated as an output reference.\"\n}",
+  "elapsedMilliseconds": 16550.304934
+}

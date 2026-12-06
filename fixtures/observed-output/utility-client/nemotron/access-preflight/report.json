@@ -1,0 +1,165 @@
+{
+  "scope": "one normal native availability preflight; outside corpus",
+  "protocol": 6,
+  "client": {
+    "version": "1.18.17",
+    "source": "02546dfc2e4515a4f90aaf9ceb3890df2ac2b479",
+    "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2"
+  },
+  "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+  "manifestSHA256": "ac2ffc0a75f2d3ba498510189e8f6ea0298c2207b0b9d92d2fa068331418a60f",
+  "corpusTrials": 0,
+  "observerInvoked": true,
+  "cliInvocations": 1,
+  "providerRequestCount": null,
+  "accessBlocks": [],
+  "exactAnswer": true,
+  "identityValid": true,
+  "responseModels": [
+    "nvidia/nemotron-3-ultra-550b-a55b:free"
+  ],
+  "responseProviders": [
+    "Nvidia"
+  ],
+  "complete": true,
+  "observed": {
+    "attempted": true,
+    "execution": {
+      "exitCode": 0,
+      "signal": null,
+      "spawned": true,
+      "pid": 104,
+      "stdout": "{\"type\":\"step_start\",\"timestamp\":1796501708594,\"sessionID\":\"ses_db8278d06ffemfd5u4KubuSp5Z\",\"part\":{\"id\":\"prt_247d89f29001UJHf4WrIMw9ji6\",\"messageID\":\"msg_247d87afc001AoBQBcJLmsfcYJ\",\"sessionID\":\"ses_db8278d06ffemfd5u4KubuSp5Z\",\"type\":\"step-start\"}}\n",
+      "stderr": "",
+      "timedOut": false,
+      "truncated": false,
+      "forced": false,
+      "elapsedMilliseconds": 14610.63106
+    },
+    "backendReceipt": {
+      "exitCode": null,
+      "signal": "SIGTERM",
+      "spawned": true,
+      "pid": 85,
+      "stdout": "Warning: OPENCODE_SERVER_PASSWORD is not set; server is unsecured.\nopencode server listening on http://127.0.0.1:4096\n",
+      "stderr": "",
+      "timedOut": false,
+      "truncated": false,
+      "forced": false,
+      "elapsedMilliseconds": 17242.356191000003,
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--no-mdns"
+      ],
+      "url": "http://127.0.0.1:4096",
+      "readyAt": "2026-12-05T20:14:57.115Z",
+      "closedAt": "2026-12-05T20:15:12.985Z",
+      "cleanupRequested": true
+    },
+    "nativeSessionID": "ses_db8278d06ffemfd5u4KubuSp5Z",
+    "nativeEventsStatus": {
+      "ready": true,
+      "intentionalClose": true,
+      "intentionalCloseAt": 1796501712935,
+      "ended": true,
+      "bytes": 16004,
+      "records": 76,
+      "errors": [],
+      "reconnects": 0,
+      "termination": {
+        "kind": "error",
+        "receivedAt": 1796501712984,
+        "afterIntentionalClose": true,
+        "name": "TypeError",
+        "message": "terminated",
+        "causeCode": "UND_ERR_SOCKET",
+        "causeMessage": "other side closed",
+        "frameComplete": true,
+        "expected": true
+      }
+    },
+    "analysis": {
+      "sessionID": "ses_db8278d06ffemfd5u4KubuSp5Z",
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "9faa07faf79ccc0eb9f3dcae51ec8702",
+          "spanId": "3c8ae22e4054410a",
+          "parentSpanId": "3f2098a4319028a5",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796501707-nWgeS7GSU7bNYd8DxN5V",
+          "finishReason": "stop",
+          "text": "{\"answer\":\"OK\",\"limitations\":[]}",
+          "usage": {
+            "primaryTokens": 244,
+            "inputTokens": 233,
+            "outputTokens": 11,
+            "reported": {
+              "ai.usage.inputTokens": 233,
+              "ai.usage.inputTokenDetails.noCacheTokens": 233,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 11,
+              "ai.usage.outputTokenDetails.textTokens": 11,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 244,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 233,
+              "gen_ai.usage.output_tokens": 11
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 233,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 11,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 244,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          },
+          "failed": false
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "9faa07faf79ccc0eb9f3dcae51ec8702",
+          "spanId": "3c8ae22e4054410a",
+          "messageID": "msg_247d87afc001AoBQBcJLmsfcYJ",
+          "startPartID": "prt_247d89f29001UJHf4WrIMw9ji6",
+          "finishPartID": "prt_247d8ac0c001ZeQ34fodfEwLf5"
+        }
+      ],
+      "observedModelCalls": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "usage": {
+        "primaryTokens": 244
+      },
+      "answer": "{\"answer\":\"OK\",\"limitations\":[]}"
+    },
+    "evidenceReadyAt": "2026-12-05T20:15:12.935Z",
+    "elapsedMilliseconds": 17256.860784999997
+  },
+  "promotion": "blocked pending corpus and review"
+}

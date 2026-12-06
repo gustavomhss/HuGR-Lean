@@ -1,0 +1,2056 @@
+{
+  "schema": "independent-contract-semantic-judgments-v1",
+  "reviewer": "Lamport",
+  "packet_sha256": "dc9a2be58b2739aa7b438ae95dd46cfb458c600f058e87ef76e1c50996e09efd",
+  "status": "complete",
+  "items": [
+    {
+      "review_id": "R01",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R01 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R01 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R01 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R01 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R01 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R01 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R01 (C01): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=true e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R02",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R02 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R02 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R02 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R02 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R02 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R02 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R02 (C04): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R03",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R03 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R03 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R03 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R03 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R03 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R03 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R03 (C03): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R04",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R04 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R04 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R04 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R04 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R04 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R04 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R04 (C03): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R05",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R05 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R05 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R05 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R05 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R05 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R05 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R05 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R05 (C02): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R06",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R06 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R06 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R06 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R06 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R06 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R06 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R06 (C04): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R07",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R07 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R07 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R07 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R07 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R07 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R07 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R07 (C04): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R08",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R08 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R08 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R08 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R08 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R08 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R08 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R08 (C01): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R09",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R09 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R09 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R09 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R09 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R09 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R09 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R09 (C01): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R10",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R10 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R10 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R10 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R10 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R10 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R10 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R10 (C04): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R11",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R11 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R11 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R11 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R11 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R11 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R11 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R11 (C01): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R12",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R12 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R12 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R12 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R12 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R12 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R12 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R12 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R12 (C02): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R13",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R13 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R13 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R13 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R13 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R13 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R13 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R13 (C03): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R14",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R14 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R14 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R14 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R14 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R14 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R14 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R14 (C01): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R15",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R15 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R15 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R15 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R15 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R15 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R15 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R15 (C01): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R16",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R16 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R16 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R16 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R16 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R16 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R16 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R16 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R16 (C02): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R17",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R17 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R17 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R17 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R17 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R17 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R17 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R17 (C03): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R18",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R18 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R18 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R18 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R18 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R18 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R18 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R18 (C03): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R19",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R19 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R19 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R19 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R19 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R19 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R19 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R19 (C04): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R20",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R20 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R20 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R20 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R20 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R20 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R20 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R20 (C01): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R21",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R21 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R21 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R21 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R21 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R21 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R21 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R21 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R21 (C02): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R22",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R22 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R22 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R22 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R22 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R22 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R22 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R22 (C04): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R23",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R23 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R23 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R23 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R23 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R23 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R23 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R23 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R23 (C02): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R24",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R24 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R24 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R24 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R24 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R24 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R24 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R24 (C03): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R25",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R25 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R25 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R25 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R25 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R25 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R25 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R25 (C04): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R26",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R26 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R26 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R26 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R26 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R26 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R26 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R26 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R26 (C02): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R27",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R27 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R27 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R27 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R27 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R27 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R27 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R27 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R27 (C02): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R28",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R28 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R28 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R28 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R28 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R28 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R28 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R28 (C01): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R29",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R29 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R29 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R29 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R29 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R29 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R29 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R29 (C03): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R30",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R30 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R30 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R30 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R30 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R30 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R30 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R30 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R30 (C02): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R31",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R31 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R31 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R31 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R31 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R31 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R31 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R31 (C03): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    },
+    {
+      "review_id": "R32",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R32 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R32 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R32 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R32 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R32 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Indisponibilidade observacional: o slot R32 tem final_answer.raw_text=null e status=missing. Sem texto de resposta, este critério não é avaliável; answered e correct permanecem null, sem imputar erro ou omissão ao modelo."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "Sem resposta registrada para confrontar com o contrato público; satisfied=null registra indisponibilidade de evidência e não descumprimento do modelo."
+      },
+      "notes": "Revisão independente por AI sob o rótulo Lamport, sem representar pessoa real. R32 (C04): inspecionados os campos brutos do slot; answer_field_present=false, raw_recorded_value=null, raw_text=null, status=missing, parsed_response=null e parse_error=null. O pacote informa attempted=false e observationComplete=false. A revisão de disponibilidade deste item está concluída; não há resposta disponível para julgamento semântico. As listas de afirmações extras, desconhecidos honestos e limitações da resposta ficam vazias porque nenhum conteúdo pode ser atribuído ao modelo. Nenhuma nota de desempenho, acerto, erro, qualidade, custo ou promoção é inferida desta ausência."
+    }
+  ]
+}

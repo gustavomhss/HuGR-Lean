@@ -1,0 +1,115 @@
+{
+  "kind": "mcp-observed-output",
+  "status": "proved",
+  "root": "/home/runner/work/_temp/observed-native/automatic-host-sOT7Bh",
+  "tool": {
+    "type": "tool",
+    "tool": "kafka_search_messages",
+    "callID": "automatic_call",
+    "state": {
+      "status": "completed",
+      "input": {
+        "topic": "lean-w0-kafka-no-gain",
+        "direction": "oldest_first",
+        "max_matches": 100,
+        "max_messages_scanned": 100,
+        "max_value_bytes": 4096,
+        "timeout_seconds": 10
+      },
+      "output": "{\"complete\":true,\"match_count\":0,\"matches\":[],\"scanned_messages\":0,\"scanned_ranges\":[],\"stopped_reason\":\"range_exhausted\",\"topic\":\"lean-w0-kafka-no-gain\"}",
+      "metadata": {
+        "truncated": false
+      },
+      "title": "",
+      "time": {
+        "start": 1796504602104,
+        "end": 1796504602231
+      }
+    },
+    "id": "prt_24804c5f1001wVTgxBquvHmFQl",
+    "sessionID": "ses_db7fb3e15ffeVPFjE507VCbr9n",
+    "messageID": "msg_24804c3b500178twWwFYtseND7"
+  },
+  "hooks": [
+    {
+      "at": 1796504602212,
+      "phase": "before",
+      "input": {
+        "tool": "kafka_search_messages",
+        "sessionID": "ses_db7fb3e15ffeVPFjE507VCbr9n",
+        "callID": "automatic_call",
+        "args": {
+          "topic": "lean-w0-kafka-no-gain",
+          "direction": "oldest_first",
+          "max_matches": 100,
+          "max_messages_scanned": 100,
+          "max_value_bytes": 4096,
+          "timeout_seconds": 10
+        }
+      },
+      "output": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"complete\":true,\"match_count\":0,\"matches\":[],\"scanned_messages\":0,\"scanned_ranges\":[],\"stopped_reason\":\"range_exhausted\",\"topic\":\"lean-w0-kafka-no-gain\"}"
+          }
+        ],
+        "structuredContent": {
+          "complete": true,
+          "match_count": 0,
+          "matches": [],
+          "scanned_messages": 0,
+          "scanned_ranges": [],
+          "stopped_reason": "range_exhausted",
+          "topic": "lean-w0-kafka-no-gain"
+        }
+      },
+      "metadataSame": true,
+      "inputSame": true,
+      "untouchedBlocksSame": true
+    },
+    {
+      "at": 1796504602218,
+      "phase": "after",
+      "input": {
+        "tool": "kafka_search_messages",
+        "sessionID": "ses_db7fb3e15ffeVPFjE507VCbr9n",
+        "callID": "automatic_call",
+        "args": {
+          "topic": "lean-w0-kafka-no-gain",
+          "direction": "oldest_first",
+          "max_matches": 100,
+          "max_messages_scanned": 100,
+          "max_value_bytes": 4096,
+          "timeout_seconds": 10
+        }
+      },
+      "output": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"complete\":true,\"match_count\":0,\"matches\":[],\"scanned_messages\":0,\"scanned_ranges\":[],\"stopped_reason\":\"range_exhausted\",\"topic\":\"lean-w0-kafka-no-gain\"}"
+          }
+        ],
+        "structuredContent": {
+          "complete": true,
+          "match_count": 0,
+          "matches": [],
+          "scanned_messages": 0,
+          "scanned_ranges": [],
+          "stopped_reason": "range_exhausted",
+          "topic": "lean-w0-kafka-no-gain"
+        }
+      },
+      "metadataSame": true,
+      "inputSame": true,
+      "untouchedBlocksSame": true
+    }
+  ],
+  "result": {
+    "role": "tool",
+    "tool_call_id": "automatic_call",
+    "content": "{\"complete\":true,\"match_count\":0,\"matches\":[],\"scanned_messages\":0,\"scanned_ranges\":[],\"stopped_reason\":\"range_exhausted\",\"topic\":\"lean-w0-kafka-no-gain\"}"
+  },
+  "requests": 2
+}

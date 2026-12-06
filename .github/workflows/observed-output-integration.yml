@@ -1,0 +1,153 @@
+name: verify gated observed-output integration on Linux
+
+on:
+  push:
+    branches: [codex/lean-observed-integration-*]
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact commit selected by this workflow ref; must match the workflow and checkout
+        required: true
+        type: string
+
+permissions:
+  contents: read
+concurrency:
+  group: observed-output-integration-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
+
+env:
+  CANDIDATE_SHA: ${{ inputs.candidate_sha || github.sha }}
+  GITHUB_WORKFLOW_SHA: ${{ github.workflow_sha }}
+
+jobs:
+  linux:
+    name: Linux package, preservation and installed delivery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      INTEGRATION_EVIDENCE: /tmp/lean-observed-integration-${{ github.run_id }}-${{ github.run_attempt }}
+      INTEGRATION_IDENTITY_PATH: /tmp/lean-observed-integration-${{ github.run_id }}-${{ github.run_attempt }}/candidate-identity.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select the exact official Node and npm distribution
+        run: bash scripts/observed-output/integration-runtime.sh
+      - name: Verify exact candidate, delivery ancestry and historical preservation
+        run: node scripts/observed-output/integration-identity.mjs
+      - name: Install Linux native prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby strace ripgrep zsh
+          docker version > "$INTEGRATION_EVIDENCE/docker-version.txt"
+      - run: npm ci
+      - name: Prepare the complete retained native dependency test inputs
+        run: |
+          set -o pipefail
+          node scripts/observed-output/codemode-native-dependencies-install.mjs \
+            --npm-cli "$(realpath "$(command -v npm)")" \
+            --out "$RUNNER_TEMP/integration-native-dependencies" \
+            --evidence "$INTEGRATION_EVIDENCE/native-dependency-installation" \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/native-dependency-installation.log"
+      - name: Verify the complete TypeScript package and retained grading tests
+        env:
+          L99_NATIVE_DEPENDENCIES_ROOT: ${{ runner.temp }}/integration-native-dependencies
+        run: |
+          set -o pipefail
+          export L99_NATIVE_NPM_CLI="$(realpath "$(command -v npm)")"
+          npm run structure 2>&1 | tee "$INTEGRATION_EVIDENCE/structure.log"
+          npm run typecheck 2>&1 | tee "$INTEGRATION_EVIDENCE/typecheck.log"
+          node --max-old-space-size=384 --import tsx --test --test-concurrency=2 --test-reporter=tap tests/*.test.ts 2>&1 | tee "$INTEGRATION_EVIDENCE/tests.tap"
+          for integration_grading_test in tests/*.test.py; do
+            python3 "$integration_grading_test" -v
+          done 2>&1 | tee "$INTEGRATION_EVIDENCE/grading-tests.log"
+          npm run build 2>&1 | tee "$INTEGRATION_EVIDENCE/build.log"
+          npm run smoke 2>&1 | tee "$INTEGRATION_EVIDENCE/package-smoke.log"
+      - name: Require default isolation and existing preservation tests to catch mutations
+        run: |
+          node scripts/observed-output/integration-isolation-probe.mjs "$INTEGRATION_EVIDENCE/default-isolation-mutations"
+          node scripts/observed-output/integration-snapshot-probe.mjs "$INTEGRATION_EVIDENCE/snapshot-preservation"
+          node scripts/docker-ps-mutation-probe.mjs "$INTEGRATION_EVIDENCE/docker-preservation"
+          git diff --exit-code
+      - name: Pack and inspect the installed public package
+        run: node scripts/observed-output/integration-package.mjs "$INTEGRATION_EVIDENCE/package" "$INTEGRATION_IDENTITY_PATH"
+      - name: Preserve installed Linux terminal and delivery boundaries
+        env:
+          INSTALLED_LEAN: /tmp/lean-observed-integration-${{ github.run_id }}-${{ github.run_attempt }}/package/consumer/node_modules/.bin/hugr-lean
+        run: |
+          set -o pipefail
+          bash scripts/observed-output/integration-linux-native.sh 2>&1 | tee "$INTEGRATION_EVIDENCE/native-delivery.log"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: observed-integration-linux-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            /tmp/lean-observed-integration-${{ github.run_id }}-${{ github.run_attempt }}
+            !/tmp/lean-observed-integration-${{ github.run_id }}-${{ github.run_attempt }}/**/node_modules/**
+            !/tmp/lean-observed-integration-${{ github.run_id }}-${{ github.run_attempt }}/**/cache/**
+          if-no-files-found: error
+
+  native_mcp:
+    name: Linux installed native MCP default isolation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      INTEGRATION_EVIDENCE: /tmp/lean-observed-integration-native-${{ github.run_id }}-${{ github.run_attempt }}
+      INTEGRATION_IDENTITY_PATH: /tmp/lean-observed-integration-native-${{ github.run_id }}-${{ github.run_attempt }}/candidate-identity.json
+      INTEGRATION_PACKAGE_DIR: /tmp/lean-observed-integration-native-${{ github.run_id }}-${{ github.run_attempt }}/package
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select the exact official Node and npm distribution
+        run: bash scripts/observed-output/integration-runtime.sh
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify exact candidate and preserve historical identity
+        run: node scripts/observed-output/integration-identity.mjs
+      - run: npm ci
+      - run: npm run build
+      - name: Pack this candidate and prove public default isolation
+        run: node scripts/observed-output/integration-package.mjs "$INTEGRATION_PACKAGE_DIR" "$INTEGRATION_IDENTITY_PATH"
+      - name: Install pinned native producers and host
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y strace ripgrep
+          npm install --prefix "$RUNNER_TEMP/observed-deps" --save-exact --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.18.17 @opencode-ai/plugin@1.18.17
+          python3 scripts/observed-output/setup-native.py "$RUNNER_TEMP/observed-producers"
+          cp "$RUNNER_TEMP/observed-producers/runtime.json" "$INTEGRATION_EVIDENCE/producer-runtime.json"
+      - name: Prove native Kafka bytes stay exact and generic MCP views still work
+        env:
+          KAFKA_DIST: ${{ runner.temp }}/observed-producers/kafka_2.13-4.1.2
+          KAFKA_MCP_BIN: ${{ runner.temp }}/observed-producers/kafka-mcp
+          HUGR_OPENCODE_BINARY: ${{ runner.temp }}/observed-deps/node_modules/opencode-linux-x64/bin/opencode
+          HUGR_SMOKE_DEPS: ${{ runner.temp }}/observed-deps
+          OBSERVED_NATIVE_ROOT: /tmp/lean-observed-integration-native-${{ github.run_id }}-${{ github.run_attempt }}/native
+        run: |
+          set -o pipefail
+          bash scripts/observed-output/integration-native-run.sh 2>&1 | tee "$INTEGRATION_EVIDENCE/native.log"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: observed-integration-native-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            /tmp/lean-observed-integration-native-${{ github.run_id }}-${{ github.run_attempt }}
+            !/tmp/lean-observed-integration-native-${{ github.run_id }}-${{ github.run_attempt }}/**/broker/data/**
+            !/tmp/lean-observed-integration-native-${{ github.run_id }}-${{ github.run_attempt }}/**/node_modules/**
+            !/tmp/lean-observed-integration-native-${{ github.run_id }}-${{ github.run_attempt }}/**/cache/**
+          if-no-files-found: error

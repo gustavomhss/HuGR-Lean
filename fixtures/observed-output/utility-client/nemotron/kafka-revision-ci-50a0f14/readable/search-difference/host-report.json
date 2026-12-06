@@ -1,0 +1,483 @@
+{
+  "kind": "mcp-observed-output",
+  "status": "proved",
+  "root": "/home/runner/work/_temp/observed-native/automatic-host-9vSVyI",
+  "tool": {
+    "type": "tool",
+    "tool": "kafka_search_messages",
+    "callID": "automatic_call",
+    "state": {
+      "status": "completed",
+      "input": {
+        "topic": "lean-w0-kafka-difference",
+        "direction": "oldest_first",
+        "max_matches": 100,
+        "max_messages_scanned": 100,
+        "max_value_bytes": 4096,
+        "timeout_seconds": 10
+      },
+      "output": "{\"complete\":true,\"match_count\":9,\"matches\":{\"cellEncoding\":\"Each row is one distinct returned record. Match cells to columns in order; never swap offset and partition. [] copies the previous row's exact value in that column, including payloads; it is not empty or missing.\",\"columns\":[\"encoding\",\"format\",\"headers\",\"key\",\"offset\",\"partition\",\"timestamp\",\"truncated\",\"value\",\"value_bytes\"],\"rows\":[[\"utf8\",\"json\",{\"kafka-mcp-produced-at\":\"2026-12-05T21:36:57Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-kafka\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\"},\"evt-w0\",0,0,\"2026-12-05T21:36:57.386Z\",false,\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",195],[[],[],[],[],0,1,\"2026-12-05T21:36:57.727Z\",[],[],[]],[[],[],[],[],0,2,\"2026-12-05T21:36:57.73Z\",[],[],[]],[[],[],[],[],1,0,\"2026-12-05T21:36:57.732Z\",[],[],[]],[[],[],[],[],1,1,\"2026-12-05T21:36:57.739Z\",[],[],[]],[[],[],[],[],1,2,\"2026-12-05T21:36:57.743Z\",[],[],[]],[[],[],[],[],2,0,\"2026-12-05T21:36:57.747Z\",[],[],[]],[[],[],[],[],2,1,\"2026-12-05T21:36:57.749Z\",[],\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"rejected\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",[]],[[],[],[],[],2,2,\"2026-12-05T21:36:57.751Z\",[],\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",[]]]},\"matches_by_partition\":[{\"matches\":3,\"partition\":0},{\"matches\":3,\"partition\":1},{\"matches\":3,\"partition\":2}],\"scanned_messages\":9,\"scanned_ranges\":[{\"end\":3,\"partition\":0,\"start\":0},{\"end\":3,\"partition\":1,\"start\":0},{\"end\":3,\"partition\":2,\"start\":0}],\"stopped_reason\":\"range_exhausted\",\"topic\":\"lean-w0-kafka-difference\"}",
+      "metadata": {
+        "truncated": false
+      },
+      "title": "",
+      "time": {
+        "start": 1796506623172,
+        "end": 1796506623290
+      }
+    },
+    "id": "prt_248239cbd001YAqrDK8BuDtjHP",
+    "sessionID": "ses_db7dc66c9ffe0lWrlzUmY10MDq",
+    "messageID": "msg_248239ac7001I665JlYKNTnYp8"
+  },
+  "hooks": [
+    {
+      "at": 1796506623266,
+      "phase": "before",
+      "input": {
+        "tool": "kafka_search_messages",
+        "sessionID": "ses_db7dc66c9ffe0lWrlzUmY10MDq",
+        "callID": "automatic_call",
+        "args": {
+          "topic": "lean-w0-kafka-difference",
+          "direction": "oldest_first",
+          "max_matches": 100,
+          "max_messages_scanned": 100,
+          "max_value_bytes": 4096,
+          "timeout_seconds": 10
+        }
+      },
+      "output": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"complete\":true,\"match_count\":9,\"matches\":[{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-produced-at\":\"2026-12-05T21:36:57Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-kafka\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\"},\"key\":\"evt-w0\",\"offset\":0,\"partition\":0,\"timestamp\":\"2026-12-05T21:36:57.386Z\",\"truncated\":false,\"value\":\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",\"value_bytes\":195},{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-produced-at\":\"2026-12-05T21:36:57Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-kafka\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\"},\"key\":\"evt-w0\",\"offset\":0,\"partition\":1,\"timestamp\":\"2026-12-05T21:36:57.727Z\",\"truncated\":false,\"value\":\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",\"value_bytes\":195},{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-produced-at\":\"2026-12-05T21:36:57Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-kafka\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\"},\"key\":\"evt-w0\",\"offset\":0,\"partition\":2,\"timestamp\":\"2026-12-05T21:36:57.73Z\",\"truncated\":false,\"value\":\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",\"value_bytes\":195},{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-produced-at\":\"2026-12-05T21:36:57Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-kafka\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\"},\"key\":\"evt-w0\",\"offset\":1,\"partition\":0,\"timestamp\":\"2026-12-05T21:36:57.732Z\",\"truncated\":false,\"value\":\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",\"value_bytes\":195},{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-produced-at\":\"2026-12-05T21:36:57Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-kafka\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\"},\"key\":\"evt-w0\",\"offset\":1,\"partition\":1,\"timestamp\":\"2026-12-05T21:36:57.739Z\",\"truncated\":false,\"value\":\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",\"value_bytes\":195},{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-produced-at\":\"2026-12-05T21:36:57Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-kafka\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\"},\"key\":\"evt-w0\",\"offset\":1,\"partition\":2,\"timestamp\":\"2026-12-05T21:36:57.743Z\",\"truncated\":false,\"value\":\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",\"value_bytes\":195},{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-produced-at\":\"2026-12-05T21:36:57Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-kafka\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\"},\"key\":\"evt-w0\",\"offset\":2,\"partition\":0,\"timestamp\":\"2026-12-05T21:36:57.747Z\",\"truncated\":false,\"value\":\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",\"value_bytes\":195},{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-produced-at\":\"2026-12-05T21:36:57Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-kafka\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\"},\"key\":\"evt-w0\",\"offset\":2,\"partition\":1,\"timestamp\":\"2026-12-05T21:36:57.749Z\",\"truncated\":false,\"value\":\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"rejected\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",\"value_bytes\":195},{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-produced-at\":\"2026-12-05T21:36:57Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-kafka\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\"},\"key\":\"evt-w0\",\"offset\":2,\"partition\":2,\"timestamp\":\"2026-12-05T21:36:57.751Z\",\"truncated\":false,\"value\":\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",\"value_bytes\":195}],\"matches_by_partition\":[{\"matches\":3,\"partition\":0},{\"matches\":3,\"partition\":1},{\"matches\":3,\"partition\":2}],\"scanned_messages\":9,\"scanned_ranges\":[{\"end\":3,\"partition\":0,\"start\":0},{\"end\":3,\"partition\":1,\"start\":0},{\"end\":3,\"partition\":2,\"start\":0}],\"stopped_reason\":\"range_exhausted\",\"topic\":\"lean-w0-kafka-difference\"}"
+          }
+        ],
+        "structuredContent": {
+          "complete": true,
+          "match_count": 9,
+          "matches": [
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 0,
+              "partition": 0,
+              "timestamp": "2026-12-05T21:36:57.386Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 0,
+              "partition": 1,
+              "timestamp": "2026-12-05T21:36:57.727Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 0,
+              "partition": 2,
+              "timestamp": "2026-12-05T21:36:57.73Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 1,
+              "partition": 0,
+              "timestamp": "2026-12-05T21:36:57.732Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 1,
+              "partition": 1,
+              "timestamp": "2026-12-05T21:36:57.739Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 1,
+              "partition": 2,
+              "timestamp": "2026-12-05T21:36:57.743Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 2,
+              "partition": 0,
+              "timestamp": "2026-12-05T21:36:57.747Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 2,
+              "partition": 1,
+              "timestamp": "2026-12-05T21:36:57.749Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"rejected\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 2,
+              "partition": 2,
+              "timestamp": "2026-12-05T21:36:57.751Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            }
+          ],
+          "matches_by_partition": [
+            {
+              "matches": 3,
+              "partition": 0
+            },
+            {
+              "matches": 3,
+              "partition": 1
+            },
+            {
+              "matches": 3,
+              "partition": 2
+            }
+          ],
+          "scanned_messages": 9,
+          "scanned_ranges": [
+            {
+              "end": 3,
+              "partition": 0,
+              "start": 0
+            },
+            {
+              "end": 3,
+              "partition": 1,
+              "start": 0
+            },
+            {
+              "end": 3,
+              "partition": 2,
+              "start": 0
+            }
+          ],
+          "stopped_reason": "range_exhausted",
+          "topic": "lean-w0-kafka-difference"
+        }
+      },
+      "metadataSame": true,
+      "inputSame": true,
+      "untouchedBlocksSame": true
+    },
+    {
+      "at": 1796506623282,
+      "phase": "after",
+      "input": {
+        "tool": "kafka_search_messages",
+        "sessionID": "ses_db7dc66c9ffe0lWrlzUmY10MDq",
+        "callID": "automatic_call",
+        "args": {
+          "topic": "lean-w0-kafka-difference",
+          "direction": "oldest_first",
+          "max_matches": 100,
+          "max_messages_scanned": 100,
+          "max_value_bytes": 4096,
+          "timeout_seconds": 10
+        }
+      },
+      "output": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"complete\":true,\"match_count\":9,\"matches\":{\"cellEncoding\":\"Each row is one distinct returned record. Match cells to columns in order; never swap offset and partition. [] copies the previous row's exact value in that column, including payloads; it is not empty or missing.\",\"columns\":[\"encoding\",\"format\",\"headers\",\"key\",\"offset\",\"partition\",\"timestamp\",\"truncated\",\"value\",\"value_bytes\"],\"rows\":[[\"utf8\",\"json\",{\"kafka-mcp-produced-at\":\"2026-12-05T21:36:57Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-kafka\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\"},\"evt-w0\",0,0,\"2026-12-05T21:36:57.386Z\",false,\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",195],[[],[],[],[],0,1,\"2026-12-05T21:36:57.727Z\",[],[],[]],[[],[],[],[],0,2,\"2026-12-05T21:36:57.73Z\",[],[],[]],[[],[],[],[],1,0,\"2026-12-05T21:36:57.732Z\",[],[],[]],[[],[],[],[],1,1,\"2026-12-05T21:36:57.739Z\",[],[],[]],[[],[],[],[],1,2,\"2026-12-05T21:36:57.743Z\",[],[],[]],[[],[],[],[],2,0,\"2026-12-05T21:36:57.747Z\",[],[],[]],[[],[],[],[],2,1,\"2026-12-05T21:36:57.749Z\",[],\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"rejected\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",[]],[[],[],[],[],2,2,\"2026-12-05T21:36:57.751Z\",[],\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",[]]]},\"matches_by_partition\":[{\"matches\":3,\"partition\":0},{\"matches\":3,\"partition\":1},{\"matches\":3,\"partition\":2}],\"scanned_messages\":9,\"scanned_ranges\":[{\"end\":3,\"partition\":0,\"start\":0},{\"end\":3,\"partition\":1,\"start\":0},{\"end\":3,\"partition\":2,\"start\":0}],\"stopped_reason\":\"range_exhausted\",\"topic\":\"lean-w0-kafka-difference\"}"
+          }
+        ],
+        "structuredContent": {
+          "complete": true,
+          "match_count": 9,
+          "matches": [
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 0,
+              "partition": 0,
+              "timestamp": "2026-12-05T21:36:57.386Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 0,
+              "partition": 1,
+              "timestamp": "2026-12-05T21:36:57.727Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 0,
+              "partition": 2,
+              "timestamp": "2026-12-05T21:36:57.73Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 1,
+              "partition": 0,
+              "timestamp": "2026-12-05T21:36:57.732Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 1,
+              "partition": 1,
+              "timestamp": "2026-12-05T21:36:57.739Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 1,
+              "partition": 2,
+              "timestamp": "2026-12-05T21:36:57.743Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 2,
+              "partition": 0,
+              "timestamp": "2026-12-05T21:36:57.747Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 2,
+              "partition": 1,
+              "timestamp": "2026-12-05T21:36:57.749Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"rejected\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            },
+            {
+              "encoding": "utf8",
+              "format": "json",
+              "headers": {
+                "kafka-mcp-produced-at": "2026-12-05T21:36:57Z",
+                "kafka-mcp-produced-by-client": "hugr-lean-w0-kafka",
+                "kafka-mcp-produced-by-principal": "anonymous",
+                "kafka-mcp-produced-by-tool": "produce_message"
+              },
+              "key": "evt-w0",
+              "offset": 2,
+              "partition": 2,
+              "timestamp": "2026-12-05T21:36:57.751Z",
+              "truncated": false,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}",
+              "value_bytes": 195
+            }
+          ],
+          "matches_by_partition": [
+            {
+              "matches": 3,
+              "partition": 0
+            },
+            {
+              "matches": 3,
+              "partition": 1
+            },
+            {
+              "matches": 3,
+              "partition": 2
+            }
+          ],
+          "scanned_messages": 9,
+          "scanned_ranges": [
+            {
+              "end": 3,
+              "partition": 0,
+              "start": 0
+            },
+            {
+              "end": 3,
+              "partition": 1,
+              "start": 0
+            },
+            {
+              "end": 3,
+              "partition": 2,
+              "start": 0
+            }
+          ],
+          "stopped_reason": "range_exhausted",
+          "topic": "lean-w0-kafka-difference"
+        }
+      },
+      "metadataSame": true,
+      "inputSame": true,
+      "untouchedBlocksSame": true
+    }
+  ],
+  "result": {
+    "role": "tool",
+    "tool_call_id": "automatic_call",
+    "content": "{\"complete\":true,\"match_count\":9,\"matches\":{\"cellEncoding\":\"Each row is one distinct returned record. Match cells to columns in order; never swap offset and partition. [] copies the previous row's exact value in that column, including payloads; it is not empty or missing.\",\"columns\":[\"encoding\",\"format\",\"headers\",\"key\",\"offset\",\"partition\",\"timestamp\",\"truncated\",\"value\",\"value_bytes\"],\"rows\":[[\"utf8\",\"json\",{\"kafka-mcp-produced-at\":\"2026-12-05T21:36:57Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-kafka\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\"},\"evt-w0\",0,0,\"2026-12-05T21:36:57.386Z\",false,\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",195],[[],[],[],[],0,1,\"2026-12-05T21:36:57.727Z\",[],[],[]],[[],[],[],[],0,2,\"2026-12-05T21:36:57.73Z\",[],[],[]],[[],[],[],[],1,0,\"2026-12-05T21:36:57.732Z\",[],[],[]],[[],[],[],[],1,1,\"2026-12-05T21:36:57.739Z\",[],[],[]],[[],[],[],[],1,2,\"2026-12-05T21:36:57.743Z\",[],[],[]],[[],[],[],[],2,0,\"2026-12-05T21:36:57.747Z\",[],[],[]],[[],[],[],[],2,1,\"2026-12-05T21:36:57.749Z\",[],\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"rejected\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",[]],[[],[],[],[],2,2,\"2026-12-05T21:36:57.751Z\",[],\"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\",[]]]},\"matches_by_partition\":[{\"matches\":3,\"partition\":0},{\"matches\":3,\"partition\":1},{\"matches\":3,\"partition\":2}],\"scanned_messages\":9,\"scanned_ranges\":[{\"end\":3,\"partition\":0,\"start\":0},{\"end\":3,\"partition\":1,\"start\":0},{\"end\":3,\"partition\":2,\"start\":0}],\"stopped_reason\":\"range_exhausted\",\"topic\":\"lean-w0-kafka-difference\"}"
+  },
+  "requests": 2
+}

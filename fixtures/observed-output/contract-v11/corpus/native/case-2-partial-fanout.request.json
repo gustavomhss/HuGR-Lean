@@ -1,0 +1,34 @@
+{
+  "name": "copy_message",
+  "arguments": {
+    "confirm": true,
+    "items": [
+      {
+        "source_topic": "l99-p11-native-stage",
+        "source_partition": 2,
+        "source_offset": 1,
+        "destination_topic": "l99-p11-native-missing-north",
+        "destination_cluster": "north-origin"
+      },
+      {
+        "source_topic": "l99-p11-native-stage",
+        "source_partition": 2,
+        "source_offset": 1,
+        "destination_topic": "l99-p11-native-fanout-remote"
+      },
+      {
+        "source_topic": "l99-p11-native-stage",
+        "source_partition": 2,
+        "source_offset": 1,
+        "destination_topic": "l99-p11-native-fanout-local",
+        "destination_cluster": "north-origin"
+      },
+      {
+        "source_topic": "l99-p11-native-stage",
+        "source_partition": 2,
+        "source_offset": 1,
+        "destination_topic": "l99-p11-native-missing-south"
+      }
+    ]
+  }
+}

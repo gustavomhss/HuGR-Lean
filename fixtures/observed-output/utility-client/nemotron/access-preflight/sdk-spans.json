@@ -1,0 +1,128 @@
+[
+  {
+    "name": "ai.streamText.doStream",
+    "traceId": "9faa07faf79ccc0eb9f3dcae51ec8702",
+    "spanId": "3c8ae22e4054410a",
+    "parentSpanId": "3f2098a4319028a5",
+    "startTimeUnixNano": "1796501699576000000",
+    "endTimeUnixNano": "1796501711891363937",
+    "status": {
+      "code": 0
+    },
+    "attributes": {
+      "ai.model.provider": "openrouter",
+      "ai.model.id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "ai.settings.maxOutputTokens": 4096,
+      "ai.settings.temperature": 0,
+      "ai.settings.maxRetries": 0,
+      "ai.prompt.messages": "[{\"role\":\"system\",\"content\":\"Answer the question using only the supplied native call and completed result. Distinguish requested arguments from facts reported by the result. Preserve occurrence identities and returned order. Treat unsupported conclusions as unknown. Return a concise JSON object with `answer` and `limitations`.\\nYou are powered by the model named nvidia/nemotron-3-ultra-550b-a55b:free. The exact model ID is openrouter/nvidia/nemotron-3-ultra-550b-a55b:free\\nHere is some useful information about the environment you are running in:\\n<env>\\n  Working directory: /workspace/scratch/4a5060ca59f0/nemotron-native-preflight-v6/runtime/cwd\\n  Workspace root folder: /\\n  Is directory a git repo: no\\n  Platform: linux\\n  Today's date: Sat Dec 05 2026\\n</env>\"},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Return exactly {\\\"answer\\\":\\\"OK\\\",\\\"limitations\\\":[]} as a JSON object.\\n\"}]}]",
+      "gen_ai.system": "openrouter",
+      "gen_ai.request.model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "gen_ai.request.max_tokens": 4096,
+      "gen_ai.request.temperature": 0,
+      "session.id": "ses_db8278d06ffemfd5u4KubuSp5Z",
+      "ai.response.msToFirstChunk": 9006.01285,
+      "ai.response.msToFinish": 12298.401488,
+      "ai.response.avgOutputTokensPerSecond": 0.8944251828770676,
+      "ai.response.finishReason": "stop",
+      "ai.response.id": "gen-1796501707-nWgeS7GSU7bNYd8DxN5V",
+      "ai.response.model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "ai.response.timestamp": "2026-12-05T20:15:08.302Z",
+      "ai.usage.inputTokens": 233,
+      "ai.usage.inputTokenDetails.noCacheTokens": 233,
+      "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+      "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+      "ai.usage.outputTokens": 11,
+      "ai.usage.outputTokenDetails.textTokens": 11,
+      "ai.usage.outputTokenDetails.reasoningTokens": 0,
+      "ai.usage.totalTokens": 244,
+      "ai.usage.reasoningTokens": 0,
+      "ai.usage.cachedInputTokens": 0,
+      "gen_ai.response.finish_reasons": [
+        "stop"
+      ],
+      "gen_ai.response.id": "gen-1796501707-nWgeS7GSU7bNYd8DxN5V",
+      "gen_ai.response.model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "gen_ai.usage.input_tokens": 233,
+      "gen_ai.usage.output_tokens": 11,
+      "ai.response.text": "{\"answer\":\"OK\",\"limitations\":[]}",
+      "ai.response.providerMetadata": "{\"openrouter\":{\"usage\":{\"promptTokens\":233,\"promptTokensDetails\":{\"cachedTokens\":0},\"completionTokens\":11,\"completionTokensDetails\":{\"reasoningTokens\":0},\"cost\":0,\"totalTokens\":244,\"costDetails\":{\"upstreamInferenceCost\":0}},\"provider\":\"Nvidia\",\"reasoning_details\":[]}}"
+    },
+    "droppedAttributesCount": 0,
+    "droppedEventsCount": 0,
+    "droppedLinksCount": 0,
+    "events": [
+      {
+        "name": "ai.stream.firstChunk",
+        "timeUnixNano": "1796501708582264903",
+        "accessBlock": null,
+        "droppedAttributesCount": 0
+      },
+      {
+        "name": "ai.stream.finish",
+        "timeUnixNano": "1796501711874625611",
+        "accessBlock": null,
+        "droppedAttributesCount": 0
+      }
+    ],
+    "omittedAttributes": [
+      "ai.operationId",
+      "ai.request.headers.User-Agent",
+      "ai.request.headers.X-Session-Id",
+      "ai.request.headers.x-session-affinity",
+      "ai.telemetry.functionId",
+      "ai.telemetry.metadata.sessionId",
+      "ai.telemetry.metadata.userId",
+      "operation.name",
+      "resource.name"
+    ]
+  },
+  {
+    "name": "ai.streamText",
+    "traceId": "9faa07faf79ccc0eb9f3dcae51ec8702",
+    "spanId": "3f2098a4319028a5",
+    "parentSpanId": "49f2dd3246f195d8",
+    "startTimeUnixNano": "1796501699571000000",
+    "endTimeUnixNano": "1796501711893202105",
+    "status": {
+      "code": 0
+    },
+    "attributes": {
+      "ai.model.provider": "openrouter",
+      "ai.model.id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "ai.settings.maxOutputTokens": 4096,
+      "ai.settings.temperature": 0,
+      "ai.settings.maxRetries": 0,
+      "ai.prompt": "{\"messages\":[{\"role\":\"system\",\"content\":\"Answer the question using only the supplied native call and completed result. Distinguish requested arguments from facts reported by the result. Preserve occurrence identities and returned order. Treat unsupported conclusions as unknown. Return a concise JSON object with `answer` and `limitations`.\\nYou are powered by the model named nvidia/nemotron-3-ultra-550b-a55b:free. The exact model ID is openrouter/nvidia/nemotron-3-ultra-550b-a55b:free\\nHere is some useful information about the environment you are running in:\\n<env>\\n  Working directory: /workspace/scratch/4a5060ca59f0/nemotron-native-preflight-v6/runtime/cwd\\n  Workspace root folder: /\\n  Is directory a git repo: no\\n  Platform: linux\\n  Today's date: Sat Dec 05 2026\\n</env>\"},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Return exactly {\\\"answer\\\":\\\"OK\\\",\\\"limitations\\\":[]} as a JSON object.\\n\"}]}]}",
+      "session.id": "ses_db8278d06ffemfd5u4KubuSp5Z",
+      "ai.response.finishReason": "stop",
+      "ai.response.text": "{\"answer\":\"OK\",\"limitations\":[]}",
+      "ai.response.providerMetadata": "{\"openrouter\":{\"usage\":{\"promptTokens\":233,\"promptTokensDetails\":{\"cachedTokens\":0},\"completionTokens\":11,\"completionTokensDetails\":{\"reasoningTokens\":0},\"cost\":0,\"totalTokens\":244,\"costDetails\":{\"upstreamInferenceCost\":0}},\"provider\":\"Nvidia\",\"reasoning_details\":[]}}",
+      "ai.usage.inputTokens": 233,
+      "ai.usage.inputTokenDetails.noCacheTokens": 233,
+      "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+      "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+      "ai.usage.outputTokens": 11,
+      "ai.usage.outputTokenDetails.textTokens": 11,
+      "ai.usage.outputTokenDetails.reasoningTokens": 0,
+      "ai.usage.totalTokens": 244,
+      "ai.usage.reasoningTokens": 0,
+      "ai.usage.cachedInputTokens": 0
+    },
+    "droppedAttributesCount": 0,
+    "droppedEventsCount": 0,
+    "droppedLinksCount": 0,
+    "events": [],
+    "omittedAttributes": [
+      "ai.operationId",
+      "ai.request.headers.User-Agent",
+      "ai.request.headers.X-Session-Id",
+      "ai.request.headers.x-session-affinity",
+      "ai.telemetry.functionId",
+      "ai.telemetry.metadata.sessionId",
+      "ai.telemetry.metadata.userId",
+      "operation.name",
+      "resource.name"
+    ]
+  }
+]

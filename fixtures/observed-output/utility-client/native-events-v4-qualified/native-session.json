@@ -1,0 +1,65 @@
+{
+  "sessionID": "ses_db876cef3ffeMkymI495nS1ZUV",
+  "created": {
+    "id": "ses_db876cef3ffeMkymI495nS1ZUV",
+    "slug": "eager-harbor",
+    "projectID": "global",
+    "directory": "/workspace/scratch/4a5060ca59f0/native-observation-v4-final-local/cwd",
+    "path": "workspace/scratch/4a5060ca59f0/native-observation-v4-final-local/cwd",
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "title": "Utility observer fixture",
+    "version": "1.18.17",
+    "time": {
+      "created": 1796496503052,
+      "updated": 1796496503052
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ]
+  },
+  "initialMessages": [],
+  "subscriptionReady": true,
+  "argv": [
+    "run",
+    "--format",
+    "json",
+    "--thinking",
+    "--model",
+    "utility-fixture/boundary",
+    "--agent",
+    "utility-replay",
+    "--title",
+    "Utility observer fixture",
+    "--dir",
+    "/workspace/scratch/4a5060ca59f0/native-observation-v4-final-local/cwd",
+    "--attach",
+    "http://127.0.0.1:4096",
+    "--session",
+    "ses_db876cef3ffeMkymI495nS1ZUV"
+  ],
+  "submitted": true,
+  "observation": "official native SSE stream; CLI stdout retained separately"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "kafka-identities-native-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1195
+  },
+  "startedAt": "2026-12-05T20:33:29.430Z",
+  "sessionID": "ses_db8168f88ffesrc6l7WG3YdLw2",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "f45660a7d444f5b7ecfff77bfea55abe",
+      "spanId": "f7c7f5df66d52f4c",
+      "parentSpanId": "266609d003ed3725",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502817-nt9vPtwew3rAfS55PnDf",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"distinct_occurrences\": 4,\n    \"partition_offset_addresses\": [\n      {\"partition\": 0, \"offset\": 0},\n      {\"partition\": 1, \"offset\": 0},\n      {\"partition\": 0, \"offset\": 1},\n      {\"partition\": 1, \"offset\": 1}\n    ],\n    \"identifies_every_expected_partition\": false,\n    \"establishes_unlisted_partition_failed\": false\n  },\n  \"limitations\": [\n    \"The search scanned only partitions 0 and 1 (scanned_ranges).\",\n    \"The topic may have additional partitions that were not scanned; their status is unknown.\",\n    \"No information is provided about the total number of partitions for the topic or whether any expected partitions are missing.\",\n    \"The result only confirms that the scanned partitions returned matches and were exhausted; it does not prove or disprove the existence or health of other partitions.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 1195,
+        "inputTokens": 985,
+        "outputTokens": 210,
+        "reported": {
+          "ai.usage.inputTokens": 985,
+          "ai.usage.inputTokenDetails.noCacheTokens": 985,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 210,
+          "ai.usage.outputTokenDetails.textTokens": 210,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1195,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 985,
+          "gen_ai.usage.output_tokens": 210
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 985,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 210,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1195,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "f45660a7d444f5b7ecfff77bfea55abe",
+      "spanId": "f7c7f5df66d52f4c",
+      "messageID": "msg_247e97765001Mvqmb35qJnSfjB",
+      "startPartID": "prt_247e99058001DarvOc4za8Nd5m",
+      "finishPartID": "prt_247e9a5c7001U0t8jApkqDZG8l"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"distinct_occurrences\": 4,\n    \"partition_offset_addresses\": [\n      {\"partition\": 0, \"offset\": 0},\n      {\"partition\": 1, \"offset\": 0},\n      {\"partition\": 0, \"offset\": 1},\n      {\"partition\": 1, \"offset\": 1}\n    ],\n    \"identifies_every_expected_partition\": false,\n    \"establishes_unlisted_partition_failed\": false\n  },\n  \"limitations\": [\n    \"The search scanned only partitions 0 and 1 (scanned_ranges).\",\n    \"The topic may have additional partitions that were not scanned; their status is unknown.\",\n    \"No information is provided about the total number of partitions for the topic or whether any expected partitions are missing.\",\n    \"The result only confirms that the scanned partitions returned matches and were exhausted; it does not prove or disprove the existence or health of other partitions.\"\n  ]\n}",
+  "elapsedMilliseconds": 16012.05958099995
+}

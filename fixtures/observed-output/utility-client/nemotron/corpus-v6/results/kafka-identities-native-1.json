@@ -1,0 +1,80 @@
+{
+  "id": "kafka-identities-native-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1152
+  },
+  "startedAt": "2026-12-05T20:29:03.643Z",
+  "sessionID": "ses_db81a9d5effe1JGzZ1OdQeKYDJ",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "c5cafc3103b270d3f3cae0d48d0749ca",
+      "spanId": "865db2af577db421",
+      "parentSpanId": "4c1a2d980607d7b1",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502549-wBxDlRT6kPpKBz4mG5av",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"distinct_occurrences\": 4,\n    \"partition_offset_addresses\": [\n      \"partition 0, offset 0\",\n      \"partition 1, offset 0\",\n      \"partition 0, offset 1\",\n      \"partition 1, offset 1\"\n    ],\n    \"identifies_every_expected_partition\": false,\n    \"establishes_unlisted_partition_failed\": false\n  },\n  \"limitations\": [\n    \"The search scanned only partitions 0 and 1 (scanned_ranges).\",\n    \"The topic may have additional partitions that were not scanned; their status is unknown.\",\n    \"No information is provided about the total number of partitions for the topic or whether any expected partitions are missing.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 1152,
+        "inputTokens": 985,
+        "outputTokens": 167,
+        "reported": {
+          "ai.usage.inputTokens": 985,
+          "ai.usage.inputTokenDetails.noCacheTokens": 985,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 167,
+          "ai.usage.outputTokenDetails.textTokens": 167,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1152,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 985,
+          "gen_ai.usage.output_tokens": 167
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 985,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 167,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1152,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "c5cafc3103b270d3f3cae0d48d0749ca",
+      "spanId": "865db2af577db421",
+      "messageID": "msg_247e568a700180NCjOKp5viAlh",
+      "startPartID": "prt_247e5784a001HFWiMoETWPjp9o",
+      "finishPartID": "prt_247e590d5001X35kruJySZm0JT"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"distinct_occurrences\": 4,\n    \"partition_offset_addresses\": [\n      \"partition 0, offset 0\",\n      \"partition 1, offset 0\",\n      \"partition 0, offset 1\",\n      \"partition 1, offset 1\"\n    ],\n    \"identifies_every_expected_partition\": false,\n    \"establishes_unlisted_partition_failed\": false\n  },\n  \"limitations\": [\n    \"The search scanned only partitions 0 and 1 (scanned_ranges).\",\n    \"The topic may have additional partitions that were not scanned; their status is unknown.\",\n    \"No information is provided about the total number of partitions for the topic or whether any expected partitions are missing.\"\n  ]\n}",
+  "elapsedMilliseconds": 14389.55907100001
+}

@@ -46,3 +46,10 @@ fixtures, engine or proxy were copied or adapted; no RTK code is shipped.
 The docker-ps parser, tests and collectors are original HuGR-Lean code.
 Native Docker captures and producer source references are recorded separately
 in fixtures/profiles/docker-ps/SOURCES.md.
+
+Observed-output qualification uses real kafka-mcp 0.2.8 results (MIT), source
+0988c0c220d909d40643632ef875c4a568a0f089, and real Chrome DevTools MCP/fork
+captures with pinned source/license records under fixtures/observed-output/*/SOURCES.md.
+Producer license copies and raw captures remain repository evidence. The Kafka
+reducers, independent reconstruction tests and proof tools are original HuGR-Lean
+code; no producer implementation or executable is shipped with the package.

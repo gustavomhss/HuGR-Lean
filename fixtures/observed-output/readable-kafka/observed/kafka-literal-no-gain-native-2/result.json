@@ -1,0 +1,80 @@
+{
+  "id": "kafka-literal-no-gain-native-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 712
+  },
+  "startedAt": "2026-12-06T05:09:16.555Z",
+  "sessionID": "ses_db63e575affe4WovZh6IaUr1Ot",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "2f380133cf087ebd716d9ec97b65634f",
+      "spanId": "67b233180a553fdf",
+      "parentSpanId": "17364deb68991a05",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796533764-w9yX6PPg2zChDI61ERcq",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": [\n    {\n      \"address\": \"partition 4, offset 19\",\n      \"body\": \"[]\",\n      \"denotes_output_reference\": false,\n      \"denotes_absent_value\": false\n    },\n    {\n      \"address\": \"partition 19, offset 4\",\n      \"body\": \"{\\\"sameAs\\\":{\\\"partition\\\":4,\\\"offset\\\":19}}\",\n      \"denotes_output_reference\": true,\n      \"denotes_absent_value\": false\n    }\n  ],\n  \"limitations\": \"The determination that the second body denotes an output reference is based on the structural pattern of the JSON value (a 'sameAs' object pointing to a specific partition and offset). The first body '[]' is an empty JSON array and does not match patterns for output references or absent values in this context.\"\n}",
+      "usage": {
+        "primaryTokens": 712,
+        "inputTokens": 531,
+        "outputTokens": 181,
+        "reported": {
+          "ai.usage.inputTokens": 531,
+          "ai.usage.inputTokenDetails.noCacheTokens": 531,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 181,
+          "ai.usage.outputTokenDetails.textTokens": 181,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 712,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 531,
+          "gen_ai.usage.output_tokens": 181
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 531,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 181,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 712,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "2f380133cf087ebd716d9ec97b65634f",
+      "spanId": "67b233180a553fdf",
+      "messageID": "msg_249c1ae930017sOagJCLzGDBlU",
+      "startPartID": "prt_249c1c34e001O27NZB26T5L7Uy",
+      "finishPartID": "prt_249c1c9100011Htl5tALrypcd3"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": [\n    {\n      \"address\": \"partition 4, offset 19\",\n      \"body\": \"[]\",\n      \"denotes_output_reference\": false,\n      \"denotes_absent_value\": false\n    },\n    {\n      \"address\": \"partition 19, offset 4\",\n      \"body\": \"{\\\"sameAs\\\":{\\\"partition\\\":4,\\\"offset\\\":19}}\",\n      \"denotes_output_reference\": true,\n      \"denotes_absent_value\": false\n    }\n  ],\n  \"limitations\": \"The determination that the second body denotes an output reference is based on the structural pattern of the JSON value (a 'sameAs' object pointing to a specific partition and offset). The first body '[]' is an empty JSON array and does not match patterns for output references or absent values in this context.\"\n}",
+  "elapsedMilliseconds": 10868.438399000006
+}

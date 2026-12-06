@@ -139,7 +139,10 @@ if [ "$LEAN_FIXTURE_FAIL" = silent ]; then exit 2; fi
   assert.equal((await cli("off")).stdout, "off\n");
   assert.equal((await login(`rg "$(printf '\\377')" | od -An -tx1`)).stdout.trim(), "ff");
   await writeFile(fixture, "#!/nonexistent/hugr-lean-fixture-interpreter\n");
-  const badNative = await login(`PATH=${quote(fixtures + ":/usr/bin:/bin")}; rg probe`).catch((error: { code: number; stderr: string }) => error);
+  // The shim's native Bash fallback uses one command line. Keep the control in
+  // that same diagnostic context; the descriptor-cleanup prelude adds lines.
+  const badNative = await exec("/bin/bash", ["-lc", `PATH=${quote(fixtures + ":/usr/bin:/bin")}; rg probe`],
+    { cwd: home, env, timeout: 15_000 }).catch((error: { code: number; stderr: string }) => error);
   const badShim = await login("rg probe").catch((error: { code: number; stderr: string }) => error);
   assert.ok("code" in badNative && "code" in badShim);
   assert.ok(badNative.code === 126 || badNative.code === 127);

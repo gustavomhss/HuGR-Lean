@@ -1,0 +1,57 @@
+{
+  "model": "openrouter/google/gemma-4-31b-it:free",
+  "enabled_providers": [
+    "openrouter"
+  ],
+  "default_agent": "utility-replay",
+  "provider": {
+    "openrouter": {
+      "options": {
+        "extraBody": {
+          "provider": {
+            "only": [
+              "google-ai-studio"
+            ],
+            "allow_fallbacks": false,
+            "require_parameters": true,
+            "max_price": {
+              "prompt": 0,
+              "completion": 0,
+              "request": 0
+            }
+          },
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    }
+  },
+  "agent": {
+    "utility-replay": {
+      "mode": "primary",
+      "model": "openrouter/google/gemma-4-31b-it:free",
+      "prompt": "Answer the question using only the supplied native call and completed result. Distinguish requested arguments from facts reported by the result. Preserve occurrence identities and returned order. Treat unsupported conclusions as unknown. Return a concise JSON object with `answer` and `limitations`.",
+      "temperature": 0,
+      "permission": {
+        "*": "deny"
+      }
+    }
+  },
+  "permission": {
+    "*": "deny"
+  },
+  "mcp": {},
+  "plugin": [],
+  "instructions": [],
+  "share": "disabled",
+  "autoupdate": false,
+  "snapshot": false,
+  "compaction": {
+    "auto": false,
+    "prune": false
+  },
+  "experimental": {
+    "openTelemetry": true
+  }
+}

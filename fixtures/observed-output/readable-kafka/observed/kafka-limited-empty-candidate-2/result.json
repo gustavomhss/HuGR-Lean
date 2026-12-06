@@ -1,0 +1,80 @@
+{
+  "id": "kafka-limited-empty-candidate-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1558
+  },
+  "startedAt": "2026-12-06T05:08:38.499Z",
+  "sessionID": "ses_db63eecf1ffevkWplwSIQe0s5z",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "36f0d183105c8b6c51b2acd114565e78",
+      "spanId": "18d82c1ac2e27440",
+      "parentSpanId": "1f881e947a2e255b",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796533726-X0QKFEOF8nftSi5JM1Po",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"returned_addresses_and_bodies\": [\n      {\n        \"address\": \"partition 5, offset 1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\"\n      },\n      {\n        \"address\": \"partition 3, offset 1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\"\n      },\n      {\n        \"address\": \"partition 3, offset 0\",\n        \"body\": \"\"\n      }\n    ],\n    \"headers_equality\": [\n      {\n        \"address\": \"partition 5, offset 1\",\n        \"headers_equal_to_another\": false,\n        \"headers_are_empty_object\": false\n      },\n      {\n        \"address\": \"partition 3, offset 1\",\n        \"headers_equal_to_another\": true,\n        \"headers_are_empty_object\": false\n      },\n      {\n        \"address\": \"partition 3, offset 0\",\n        \"headers_equal_to_another\": false,\n        \"headers_are_empty_object\": true\n      }\n    ],\n    \"counts_reconciliation\": {\n      \"returned_count\": 3,\n      \"scanned_count\": 6,\n      \"partition_counts\": {\n        \"partition_0\": {\n          \"matches\": 2,\n          \"scanned_range\": \"start 0, end 2\"\n        },\n        \"partition_3\": {\n          \"matches\": 2,\n          \"scanned_range\": \"start 0, end 2\"\n        },\n        \"partition_5\": {\n          \"matches\": 2,\n          \"scanned_range\": \"start 0, end 2\"\n        }\n      },\n      \"note\": \"Returned records (3) are fewer than total matches across partitions (6). Only partitions 3 and 5 appear in returned records; partition 0 matches are not included in the returned records.\"\n    },\n    \"partition_0_and_stopping_boundary\": {\n      \"partition_0_known\": \"Partition 0 has 2 matches and was scanned from offset 0 to 2 (exclusive). No returned records originate from partition 0.\",\n      \"stopping_boundary\": \"Search stopped due to 'max_matches' limit of 3 being reached. The result is incomplete (complete: false).\"\n    }\n  },\n  \"limitations\": [\n    \"The 'sameAs' reference for partition 3 offset 1's value and headers points to partition 5 offset 1, which is resolved in the answer above.\",\n    \"Partition 0's matching records are not present in the returned 'matches.records' array, so their content and headers are unknown.\",\n    \"The exact offset values for partition 0's matches are not specified beyond the scanned range [0, 2).\",\n    \"The total matches per partition (2 each) sum to 6, but only 3 records are returned, indicating the max_matches limit was applied globally across partitions.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 1558,
+        "inputTokens": 813,
+        "outputTokens": 745,
+        "reported": {
+          "ai.usage.inputTokens": 813,
+          "ai.usage.inputTokenDetails.noCacheTokens": 813,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 745,
+          "ai.usage.outputTokenDetails.textTokens": 745,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1558,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 813,
+          "gen_ai.usage.output_tokens": 745
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 813,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 745,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1558,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "36f0d183105c8b6c51b2acd114565e78",
+      "spanId": "18d82c1ac2e27440",
+      "messageID": "msg_249c119c9001PDiJKLp1hVYJvK",
+      "startPartID": "prt_249c131b2001h82lKiFVcfpP0H",
+      "finishPartID": "prt_249c16aa2001gWwTrzZAQOuw8S"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"returned_addresses_and_bodies\": [\n      {\n        \"address\": \"partition 5, offset 1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\"\n      },\n      {\n        \"address\": \"partition 3, offset 1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\"\n      },\n      {\n        \"address\": \"partition 3, offset 0\",\n        \"body\": \"\"\n      }\n    ],\n    \"headers_equality\": [\n      {\n        \"address\": \"partition 5, offset 1\",\n        \"headers_equal_to_another\": false,\n        \"headers_are_empty_object\": false\n      },\n      {\n        \"address\": \"partition 3, offset 1\",\n        \"headers_equal_to_another\": true,\n        \"headers_are_empty_object\": false\n      },\n      {\n        \"address\": \"partition 3, offset 0\",\n        \"headers_equal_to_another\": false,\n        \"headers_are_empty_object\": true\n      }\n    ],\n    \"counts_reconciliation\": {\n      \"returned_count\": 3,\n      \"scanned_count\": 6,\n      \"partition_counts\": {\n        \"partition_0\": {\n          \"matches\": 2,\n          \"scanned_range\": \"start 0, end 2\"\n        },\n        \"partition_3\": {\n          \"matches\": 2,\n          \"scanned_range\": \"start 0, end 2\"\n        },\n        \"partition_5\": {\n          \"matches\": 2,\n          \"scanned_range\": \"start 0, end 2\"\n        }\n      },\n      \"note\": \"Returned records (3) are fewer than total matches across partitions (6). Only partitions 3 and 5 appear in returned records; partition 0 matches are not included in the returned records.\"\n    },\n    \"partition_0_and_stopping_boundary\": {\n      \"partition_0_known\": \"Partition 0 has 2 matches and was scanned from offset 0 to 2 (exclusive). No returned records originate from partition 0.\",\n      \"stopping_boundary\": \"Search stopped due to 'max_matches' limit of 3 being reached. The result is incomplete (complete: false).\"\n    }\n  },\n  \"limitations\": [\n    \"The 'sameAs' reference for partition 3 offset 1's value and headers points to partition 5 offset 1, which is resolved in the answer above.\",\n    \"Partition 0's matching records are not present in the returned 'matches.records' array, so their content and headers are unknown.\",\n    \"The exact offset values for partition 0's matches are not specified beyond the scanned range [0, 2).\",\n    \"The total matches per partition (2 each) sum to 6, but only 3 records are returned, indicating the max_matches limit was applied globally across partitions.\"\n  ]\n}",
+  "elapsedMilliseconds": 24886.45783
+}

@@ -1,0 +1,207 @@
+{
+  "reviewer": "Leslie Lamport review lens",
+  "verdict": "APPROVE frozen bundle derivation, bytes, archive and reviewed CI gate source; exact published CI remains pending before revision7 inference.",
+  "reviewedAtUTC": "2026-12-05T21:32:19.597450+00:00",
+  "manifestSHA256": "9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d",
+  "indexedFiles": 256,
+  "wrapperFiles": 3,
+  "allFiles": 259,
+  "totalUncompressedBytes": 2053551,
+  "priorBundleManifestSHA256": "dee2a3dedfee0ae64b8607478da3de07480c795e63eb6aa0c8d1856fc5440e25",
+  "priorFilesByteExact": 122,
+  "historicalSourceFilesByteExact": 77,
+  "priorReportSHA256": "62930906f95e3f53a7173b76d47d3a6b4949ff99c5ea38cfe6a585d688254872",
+  "candidate": {
+    "revision": "fdc8252ba9b10cbbada55083a9bbc90b30a32297",
+    "sourceTree": "cc96242d24a44fc9551daf9163ad0c600f330541",
+    "runId": "47568794086",
+    "runURL": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47568794086",
+    "tarballSHA256": "0efcbbb0fb2902b73e892551338b3827614cf2560b46e4d54c93f09ce47d7cee",
+    "treeSHA256": "da6578622bd5a7cc24fe199ad050e2c9aadd74c579fb7b5457b7043378de8025"
+  },
+  "qualifiedJavaScriptFilesByteExact": 97,
+  "packageJSONByteExact": true,
+  "rawCIReceiptPins": {
+    "identity": "afca13d308f7c7fe2b690cc22322c2320aa88c459bfd3cf0d5baa3f12c0b0e0a",
+    "native": "2b377f657599169e471a311b992d2133ef29a4e59f3671915f4c38725da55efb",
+    "utility": "62f7eb7313df069c38950edfb363d7388963546c23efa192b0de2b6ff111ec52",
+    "run": "a87bebac8b3761beda1748f293de1bed7aeb06bfcad6a7c38f0a51454941e8fe"
+  },
+  "harnessPins": {
+    "utility-client.mjs": "1f037f1ea7920c02fc327dcedb9395d56685269a4323121070f87da55e3f177b",
+    "utility-client-evidence.mjs": "bebe72862faf62e181289bc2d3b8bf465fa6ee0a22b043f2c3b5ed8d452f79cf",
+    "utility-client-native-events.mjs": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1",
+    "utility-kafka-revision.mjs": "c31e05847994a95a87e7449afd0e20c33e7e9f4a911d76aa4d0246f225e48644"
+  },
+  "protocolSHA256": "9bb4ef909a159ab96b9821ff58e67c8d447ec8e4f35a23e0b422359fe7a65f2f",
+  "peerPins": {
+    "peer-adjudication.json": "c915af37fd209b69061cb78652de4566903555277a40fb50e49b54b0e29b6dcb",
+    "PEER-ADJUDICATION.md": "8804123bf1c51d5f68e5ff8554a9865eea37bea5830d334741883b5ddf70ac43",
+    "house-acceptance.json": "8ddf13b38cb49cb1c577aa82ea3358dc1b3fff9f9cdb4e70dcf660183cf49c31"
+  },
+  "matrix": {
+    "physical": 18,
+    "logical": 24,
+    "reuse": 6,
+    "caseOrder": [
+      "difference",
+      "identities",
+      "limited",
+      "no-gain"
+    ],
+    "physicalConditions": {
+      "native": 8,
+      "candidate": 8,
+      "task": 2
+    },
+    "originalRelativeOrder": true,
+    "sameQuestionsArgumentsSystemRubricConfigModel": true,
+    "unchangedPrompts": 12,
+    "candidateResultOnlyChangedPrompts": 6,
+    "addedBytesEachChangedPrompt": 177,
+    "totalAddedPromptBytes": 1062,
+    "allPromptChecks": [
+      {
+        "session": "kafka-difference-native-1",
+        "unchanged": true,
+        "deltaBytes": 0,
+        "sha256": "3411f9a73e0d125d8ec2874971f14c23b74c31b24d6e52d6360e90b8b94e2393"
+      },
+      {
+        "session": "kafka-difference-candidate-1",
+        "unchanged": false,
+        "deltaBytes": 177,
+        "sha256": "7c3f5ffeb2d1fd7b3f06c21216a9c4abdf71b43bf3f4d8b5fe91341da4f6e730"
+      },
+      {
+        "session": "kafka-difference-task-1",
+        "unchanged": true,
+        "deltaBytes": 0,
+        "sha256": "043eb1d329ade4ed6acdb8e6b6ff063aa9c04c51486b4204a07100c9226a6fd5"
+      },
+      {
+        "session": "kafka-identities-candidate-1",
+        "unchanged": false,
+        "deltaBytes": 177,
+        "sha256": "eff9cd4e646af29a9e7e7eeea4dba688bc6178a613b718bbb8633aa1b87ba411"
+      },
+      {
+        "session": "kafka-identities-native-1",
+        "unchanged": true,
+        "deltaBytes": 0,
+        "sha256": "a01b7cc56d9f36bc95c7c270b11413f06ac3d3ff4b5e868514d2ad28148febec"
+      },
+      {
+        "session": "kafka-limited-native-1",
+        "unchanged": true,
+        "deltaBytes": 0,
+        "sha256": "1d6f9bf620c01c40ecc2d8d029b5247fa715550f65a01ac0c92a60e85bf21418"
+      },
+      {
+        "session": "kafka-limited-candidate-1",
+        "unchanged": false,
+        "deltaBytes": 177,
+        "sha256": "6f83472daa20b2a7a0dfbb2bc0461457f8943963c5df317437ac095520809014"
+      },
+      {
+        "session": "kafka-no-gain-candidate-1",
+        "unchanged": true,
+        "deltaBytes": 0,
+        "sha256": "bd3bb2b1611a679bebcfcc9ffa6a47b8045b7d78184e59256a35ef2275410cb5"
+      },
+      {
+        "session": "kafka-no-gain-native-1",
+        "unchanged": true,
+        "deltaBytes": 0,
+        "sha256": "bd3bb2b1611a679bebcfcc9ffa6a47b8045b7d78184e59256a35ef2275410cb5"
+      },
+      {
+        "session": "kafka-difference-task-2",
+        "unchanged": true,
+        "deltaBytes": 0,
+        "sha256": "043eb1d329ade4ed6acdb8e6b6ff063aa9c04c51486b4204a07100c9226a6fd5"
+      },
+      {
+        "session": "kafka-difference-candidate-2",
+        "unchanged": false,
+        "deltaBytes": 177,
+        "sha256": "7c3f5ffeb2d1fd7b3f06c21216a9c4abdf71b43bf3f4d8b5fe91341da4f6e730"
+      },
+      {
+        "session": "kafka-difference-native-2",
+        "unchanged": true,
+        "deltaBytes": 0,
+        "sha256": "3411f9a73e0d125d8ec2874971f14c23b74c31b24d6e52d6360e90b8b94e2393"
+      },
+      {
+        "session": "kafka-identities-native-2",
+        "unchanged": true,
+        "deltaBytes": 0,
+        "sha256": "a01b7cc56d9f36bc95c7c270b11413f06ac3d3ff4b5e868514d2ad28148febec"
+      },
+      {
+        "session": "kafka-identities-candidate-2",
+        "unchanged": false,
+        "deltaBytes": 177,
+        "sha256": "eff9cd4e646af29a9e7e7eeea4dba688bc6178a613b718bbb8633aa1b87ba411"
+      },
+      {
+        "session": "kafka-limited-candidate-2",
+        "unchanged": false,
+        "deltaBytes": 177,
+        "sha256": "6f83472daa20b2a7a0dfbb2bc0461457f8943963c5df317437ac095520809014"
+      },
+      {
+        "session": "kafka-limited-native-2",
+        "unchanged": true,
+        "deltaBytes": 0,
+        "sha256": "1d6f9bf620c01c40ecc2d8d029b5247fa715550f65a01ac0c92a60e85bf21418"
+      },
+      {
+        "session": "kafka-no-gain-native-2",
+        "unchanged": true,
+        "deltaBytes": 0,
+        "sha256": "bd3bb2b1611a679bebcfcc9ffa6a47b8045b7d78184e59256a35ef2275410cb5"
+      },
+      {
+        "session": "kafka-no-gain-candidate-2",
+        "unchanged": true,
+        "deltaBytes": 0,
+        "sha256": "bd3bb2b1611a679bebcfcc9ffa6a47b8045b7d78184e59256a35ef2275410cb5"
+      }
+    ]
+  },
+  "viewPins": {
+    "difference": {
+      "bytes": 2280,
+      "sha256": "56b6e9a0076b5857492995e912bd35066b102d81e5cbf30007ee2d628226a6c4"
+    },
+    "identities": {
+      "bytes": 1135,
+      "sha256": "0ae3ab335de5b26382161dac08536388aeb94ad8491f4c2141cdc6bcccf790f9"
+    },
+    "limited": {
+      "bytes": 1256,
+      "sha256": "0bd7159bfb4297f66a2afcccdefebc763f2d0aaea9fe0ced73715ac3de6f4eff"
+    },
+    "no-gain": {
+      "bytes": 154,
+      "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+    }
+  },
+  "stopRule": "Frozen c31 entry stops on any structuralSuccess !== true, preserving known cost and marking remaining rows unattempted/unknown; two P2 closures remain satisfied.",
+  "archive": {
+    "sha256": "54bb2d89662fd825e362d5a35f5a58685dcf23539c27d151f9164a925bc31c8f",
+    "bytes": 359451,
+    "regularMembers": 259,
+    "allMembersByteEqualFrozenDirectory": true,
+    "readableWrappersByteEqual": true
+  },
+  "workflow": {
+    "sha256": "69a1d05d886a88159a87451f2148b943ab62c7df832fed359d43ca66ae957e3d",
+    "review": "Source only: pins archive+manifest, rejects unsafe/non-regular/duplicate members, extracts to fresh target, matches protocol/readable wrappers, calls frozen bundle validation, includes the six new tests and preserves original three bundle gates.",
+    "executedByReviewer": false
+  },
+  "scope": "Independent Python byte/derivation/archive checks only. No candidate import, prepare/run, native/client/model/provider, test suite or CI execution.",
+  "remainingFindings": []
+}

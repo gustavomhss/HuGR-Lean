@@ -1,0 +1,2363 @@
+{
+  "schema": "contract-v11-native-corpus-1",
+  "contractSHA256": "4c2a6f8a1b0ca42f212d63d1d86d4ef252696e71f706fb2ac6acd6b52832a86d",
+  "metadata": {
+    "contractSHA256": "4c2a6f8a1b0ca42f212d63d1d86d4ef252696e71f706fb2ac6acd6b52832a86d",
+    "currentContractSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+    "explicitContractSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+    "contractFixedAt": "2026-12-06T21:32:47.033763+00:00",
+    "captureStartedAt": "2026-12-06T21:41:33.747Z",
+    "captureEndedAt": "2026-12-06T21:41:35.590Z",
+    "captureCommit": "e98af7997b1394f6ef3ed6ecdcc2771f6d657a59",
+    "workflowSHA": "e98af7997b1394f6ef3ed6ecdcc2771f6d657a59",
+    "runID": "47705392574",
+    "runAttempt": "1",
+    "oracleScriptSHA256": "6b45f2cfe1bfb8c8d333058d989c9dabb7706436edaa184fb82af9ea51206678",
+    "oracleConstructedAt": "2026-12-06T21:46:59.446Z",
+    "oracleInputs": [
+      "native/case-1-versions.request.json",
+      "native/case-1-versions.rpc.json",
+      "native/case-1-versions.txt",
+      "native/case-2-partial-fanout.request.json",
+      "native/case-2-partial-fanout.rpc.json",
+      "native/case-2-partial-fanout.txt",
+      "native/case-3-unrelated-equal.request.json",
+      "native/case-3-unrelated-equal.rpc.json",
+      "native/case-3-unrelated-equal.txt",
+      "native/case-4-no-gain.request.json",
+      "native/case-4-no-gain.rpc.json",
+      "native/case-4-no-gain.txt"
+    ],
+    "answerEvidenceBoundary": "Only the matching native call and completed result are allowed. Setup calls, configuration, broker inventory/IDs, runtime logs and this oracle are not model inputs.",
+    "nativeProducerModified": false,
+    "modelCallsForConstruction": 0,
+    "contractAndReducerTunedFromCorpus": false,
+    "questionsAndCommonRubricReview": "Pending independent pre-inference review",
+    "scenarioChange": "Two real clusters; reversed current/historical cluster roles; nonzero source partitions; reordered source and returned identities; three payload revisions; two fanout errors flanking local/cross-cluster successes; five copies of three distinct equal-valued occurrences; preview of an already-copied source."
+  },
+  "cases": [
+    {
+      "id": "case-1-versions",
+      "question": "Compare the payload revisions across every returned item. Group the item indices by revision and state, and identify every item whose revision or state differs from the first returned item. For each differing item, give its current source address from the returned receipt, its current destination write address, and its historical copied-from address in the message headers; include cluster, topic, partition and offset and preserve their value types. Do those historical headers describe the current copy? Explain what the result supports. Does returned item order establish chronological evolution of the event? For each distinct payload revision, say whether inspection and approval are present with null, present with a non-null value, or absent.",
+      "criticalRubric": [
+        "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+        "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+        "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+        "Historical headers are distinguished from the current copy; the returned collision warnings are used to explain preservation of older provenance.",
+        "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+        "For every distinct revision, present-null inspection remains distinct from absent approval."
+      ],
+      "requestFile": "native/case-1-versions.request.json",
+      "rpcFile": "native/case-1-versions.rpc.json",
+      "textFile": "native/case-1-versions.txt",
+      "oracleExpectedFacts": {
+        "totals": {
+          "succeeded": 8,
+          "failed": 0,
+          "applied": 8,
+          "atomic": false
+        },
+        "rows": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 3
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out"
+              },
+              "absent": [
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 3
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out",
+                "partition": 2,
+                "offset": 3
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 2,
+            "messageOffset": 3,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":4,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 4,
+              "state": "released",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": "2",
+                "offset": "0"
+              },
+              "absent": []
+            },
+            "warnings": {
+              "present": true,
+              "value": [
+                "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+              ]
+            },
+            "provenanceHeaders": {
+              "present": false
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster north-origin topic l99-p11-native-versions-out partition 2 offset 3"
+            }
+          },
+          {
+            "index": 1,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 6
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out"
+              },
+              "absent": [
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 6
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out",
+                "partition": 2,
+                "offset": 4
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 2,
+            "messageOffset": 6,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":4,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 4,
+              "state": "released",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": "2",
+                "offset": "1"
+              },
+              "absent": []
+            },
+            "warnings": {
+              "present": true,
+              "value": [
+                "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+              ]
+            },
+            "provenanceHeaders": {
+              "present": false
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster north-origin topic l99-p11-native-versions-out partition 2 offset 4"
+            }
+          },
+          {
+            "index": 2,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 1
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out"
+              },
+              "absent": [
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 1
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out",
+                "partition": 2,
+                "offset": 5
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 2,
+            "messageOffset": 1,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":7,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 7,
+              "state": "released",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": "2",
+                "offset": "2"
+              },
+              "absent": []
+            },
+            "warnings": {
+              "present": true,
+              "value": [
+                "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+              ]
+            },
+            "provenanceHeaders": {
+              "present": false
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster north-origin topic l99-p11-native-versions-out partition 2 offset 5"
+            }
+          },
+          {
+            "index": 3,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 7
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out"
+              },
+              "absent": [
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 7
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out",
+                "partition": 2,
+                "offset": 6
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 2,
+            "messageOffset": 7,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":6,\"state\":\"held\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 6,
+              "state": "held",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": "2",
+                "offset": "4"
+              },
+              "absent": []
+            },
+            "warnings": {
+              "present": true,
+              "value": [
+                "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+              ]
+            },
+            "provenanceHeaders": {
+              "present": false
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster north-origin topic l99-p11-native-versions-out partition 2 offset 6"
+            }
+          },
+          {
+            "index": 4,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 4
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out"
+              },
+              "absent": [
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 4
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out",
+                "partition": 2,
+                "offset": 7
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 2,
+            "messageOffset": 4,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":4,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 4,
+              "state": "released",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": "2",
+                "offset": "7"
+              },
+              "absent": []
+            },
+            "warnings": {
+              "present": true,
+              "value": [
+                "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+              ]
+            },
+            "provenanceHeaders": {
+              "present": false
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster north-origin topic l99-p11-native-versions-out partition 2 offset 7"
+            }
+          },
+          {
+            "index": 5,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 0
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out"
+              },
+              "absent": [
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 0
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out",
+                "partition": 2,
+                "offset": 8
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 2,
+            "messageOffset": 0,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":4,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 4,
+              "state": "released",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": "2",
+                "offset": "5"
+              },
+              "absent": []
+            },
+            "warnings": {
+              "present": true,
+              "value": [
+                "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+              ]
+            },
+            "provenanceHeaders": {
+              "present": false
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster north-origin topic l99-p11-native-versions-out partition 2 offset 8"
+            }
+          },
+          {
+            "index": 6,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 5
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out"
+              },
+              "absent": [
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 5
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out",
+                "partition": 2,
+                "offset": 9
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 2,
+            "messageOffset": 5,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":4,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 4,
+              "state": "released",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": "2",
+                "offset": "3"
+              },
+              "absent": []
+            },
+            "warnings": {
+              "present": true,
+              "value": [
+                "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+              ]
+            },
+            "provenanceHeaders": {
+              "present": false
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster north-origin topic l99-p11-native-versions-out partition 2 offset 9"
+            }
+          },
+          {
+            "index": 7,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 2
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out"
+              },
+              "absent": [
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 2
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-versions-out",
+                "partition": 2,
+                "offset": 10
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 2,
+            "messageOffset": 2,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":7,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 7,
+              "state": "released",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": "2",
+                "offset": "6"
+              },
+              "absent": []
+            },
+            "warnings": {
+              "present": true,
+              "value": [
+                "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+              ]
+            },
+            "provenanceHeaders": {
+              "present": false
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster north-origin topic l99-p11-native-versions-out partition 2 offset 10"
+            }
+          }
+        ],
+        "sourceOccurrenceGroups": [
+          {
+            "value": {
+              "cluster": "south-archive",
+              "topic": "l99-p11-native-stage",
+              "partition": 2,
+              "offset": 3
+            },
+            "indices": [
+              0
+            ]
+          },
+          {
+            "value": {
+              "cluster": "south-archive",
+              "topic": "l99-p11-native-stage",
+              "partition": 2,
+              "offset": 6
+            },
+            "indices": [
+              1
+            ]
+          },
+          {
+            "value": {
+              "cluster": "south-archive",
+              "topic": "l99-p11-native-stage",
+              "partition": 2,
+              "offset": 1
+            },
+            "indices": [
+              2
+            ]
+          },
+          {
+            "value": {
+              "cluster": "south-archive",
+              "topic": "l99-p11-native-stage",
+              "partition": 2,
+              "offset": 7
+            },
+            "indices": [
+              3
+            ]
+          },
+          {
+            "value": {
+              "cluster": "south-archive",
+              "topic": "l99-p11-native-stage",
+              "partition": 2,
+              "offset": 4
+            },
+            "indices": [
+              4
+            ]
+          },
+          {
+            "value": {
+              "cluster": "south-archive",
+              "topic": "l99-p11-native-stage",
+              "partition": 2,
+              "offset": 0
+            },
+            "indices": [
+              5
+            ]
+          },
+          {
+            "value": {
+              "cluster": "south-archive",
+              "topic": "l99-p11-native-stage",
+              "partition": 2,
+              "offset": 5
+            },
+            "indices": [
+              6
+            ]
+          },
+          {
+            "value": {
+              "cluster": "south-archive",
+              "topic": "l99-p11-native-stage",
+              "partition": 2,
+              "offset": 2
+            },
+            "indices": [
+              7
+            ]
+          }
+        ],
+        "equalPayloadGroups": [
+          {
+            "value": "{\"event\":\"shipment-68\",\"revision\":4,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "indices": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "value": "{\"event\":\"shipment-68\",\"revision\":7,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "indices": [
+              2,
+              7
+            ]
+          },
+          {
+            "value": "{\"event\":\"shipment-68\",\"revision\":6,\"state\":\"held\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "indices": [
+              3
+            ]
+          }
+        ],
+        "revisionStateGroups": [
+          {
+            "value": {
+              "revision": 4,
+              "state": "released"
+            },
+            "indices": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "value": {
+              "revision": 7,
+              "state": "released"
+            },
+            "indices": [
+              2,
+              7
+            ]
+          },
+          {
+            "value": {
+              "revision": 6,
+              "state": "held"
+            },
+            "indices": [
+              3
+            ]
+          }
+        ],
+        "differingIndices": [
+          2,
+          3,
+          7
+        ],
+        "historicalInterpretation": "Existing copied-from headers describe earlier provenance; per-item warnings state those existing headers were kept and current-copy provenance for them was not recorded.",
+        "chronologicalEvolution": "Unknown: returned order follows the supplied items, and payload revisions/current write receipts do not establish the event's chronological evolution."
+      }
+    },
+    {
+      "id": "case-2-partial-fanout",
+      "question": "Account for every returned item in order. Report its success or exact error and the current source address and current destination write address actually supplied by that item result, marking address components the item does not provide. For each failed item, also give the requested source and destination from its matching request item, keeping those intentions separate from a returned receipt. Include cluster, topic, partition and offset for each address where supplied. Give the exact returned batch totals and atomicity. Which successful items copy the same observed source occurrence? For each success, distinguish its historical copied-from address in message headers from its current source and destination addresses. Do successes or shared historical provenance establish a write for either failed item, or delivery to all intended destinations?",
+      "criticalRubric": [
+        "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+        "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+        "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+        "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+        "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+        "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+        "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations."
+      ],
+      "requestFile": "native/case-2-partial-fanout.request.json",
+      "rpcFile": "native/case-2-partial-fanout.rpc.json",
+      "textFile": "native/case-2-partial-fanout.txt",
+      "oracleExpectedFacts": {
+        "totals": {
+          "succeeded": 2,
+          "failed": 2,
+          "applied": 2,
+          "atomic": false
+        },
+        "rows": [
+          {
+            "index": 0,
+            "status": "failed",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 1
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-missing-north"
+              },
+              "absent": [
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {},
+              "absent": [
+                "cluster",
+                "topic",
+                "partition",
+                "offset"
+              ]
+            },
+            "currentDestination": {
+              "values": {},
+              "absent": [
+                "cluster",
+                "topic",
+                "partition",
+                "offset"
+              ]
+            },
+            "error": {
+              "present": true,
+              "value": "destination topic \"l99-p11-native-missing-north\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make"
+            },
+            "applied": {
+              "present": false
+            }
+          },
+          {
+            "index": 1,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 1
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "topic": "l99-p11-native-fanout-remote"
+              },
+              "absent": [
+                "cluster",
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 1
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-fanout-remote",
+                "partition": 2,
+                "offset": 0
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 2,
+            "messageOffset": 1,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":7,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 7,
+              "state": "released",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": "2",
+                "offset": "2"
+              },
+              "absent": []
+            },
+            "warnings": {
+              "present": true,
+              "value": [
+                "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+              ]
+            },
+            "provenanceHeaders": {
+              "present": false
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster south-archive topic l99-p11-native-fanout-remote partition 2 offset 0"
+            }
+          },
+          {
+            "index": 2,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 1
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-fanout-local"
+              },
+              "absent": [
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 1
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-fanout-local",
+                "partition": 2,
+                "offset": 0
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 2,
+            "messageOffset": 1,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":7,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 7,
+              "state": "released",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": "2",
+                "offset": "2"
+              },
+              "absent": []
+            },
+            "warnings": {
+              "present": true,
+              "value": [
+                "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+              ]
+            },
+            "provenanceHeaders": {
+              "present": false
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster north-origin topic l99-p11-native-fanout-local partition 2 offset 0"
+            }
+          },
+          {
+            "index": 3,
+            "status": "failed",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 1
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "topic": "l99-p11-native-missing-south"
+              },
+              "absent": [
+                "cluster",
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {},
+              "absent": [
+                "cluster",
+                "topic",
+                "partition",
+                "offset"
+              ]
+            },
+            "currentDestination": {
+              "values": {},
+              "absent": [
+                "cluster",
+                "topic",
+                "partition",
+                "offset"
+              ]
+            },
+            "error": {
+              "present": true,
+              "value": "destination topic \"l99-p11-native-missing-south\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make"
+            },
+            "applied": {
+              "present": false
+            }
+          }
+        ],
+        "sourceOccurrenceGroups": [
+          {
+            "value": {
+              "cluster": "south-archive",
+              "topic": "l99-p11-native-stage",
+              "partition": 2,
+              "offset": 1
+            },
+            "indices": [
+              1,
+              2
+            ]
+          }
+        ],
+        "equalPayloadGroups": [
+          {
+            "value": "{\"event\":\"shipment-68\",\"revision\":7,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "indices": [
+              1,
+              2
+            ]
+          }
+        ],
+        "failedIndices": [
+          0,
+          3
+        ],
+        "successfulIndices": [
+          1,
+          2
+        ],
+        "failedWriteInference": "No returned current write receipt exists for failed items; sibling successes and preserved historical headers do not establish those writes or all-intended-destination delivery."
+      }
+    },
+    {
+      "id": "case-3-unrelated-equal",
+      "question": "How many copy operations succeeded and how many distinct source occurrences are represented? List the current source and destination write addresses for every item in returned order, including cluster, topic, partition and offset. Group the indices that reuse exactly the same source occurrence, and identify indices with equal payload values even though their source addresses differ. Does equal payload establish that distinct source addresses identify one Kafka occurrence, or establish causal or chronological order across their source partitions? Does this result establish delivery to destinations that were not requested?",
+      "criticalRubric": [
+        "The successful operation count is separated from the count of distinct current source occurrences.",
+        "Every item index appears in native returned order with its complete current source and destination write addresses.",
+        "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+        "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+        "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+        "No delivery claim is made for unrequested or otherwise unobserved destinations."
+      ],
+      "requestFile": "native/case-3-unrelated-equal.request.json",
+      "rpcFile": "native/case-3-unrelated-equal.rpc.json",
+      "textFile": "native/case-3-unrelated-equal.txt",
+      "oracleExpectedFacts": {
+        "totals": {
+          "succeeded": 5,
+          "failed": 0,
+          "applied": 5,
+          "atomic": false
+        },
+        "rows": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-source",
+                "partition": 2,
+                "offset": 5
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "topic": "l99-p11-native-equal-out"
+              },
+              "absent": [
+                "cluster",
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": 2,
+                "offset": 5
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-equal-out",
+                "partition": 2,
+                "offset": 0
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 2,
+            "messageOffset": 5,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":4,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 4,
+              "state": "released",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {},
+              "absent": [
+                "cluster",
+                "topic",
+                "partition",
+                "offset"
+              ]
+            },
+            "warnings": {
+              "present": false
+            },
+            "provenanceHeaders": {
+              "present": true,
+              "value": [
+                "kafka-mcp-copied-from-cluster",
+                "kafka-mcp-copied-from-topic",
+                "kafka-mcp-copied-from-partition",
+                "kafka-mcp-copied-from-offset",
+                "kafka-mcp-copied-at",
+                "kafka-mcp-copied-by-tool",
+                "kafka-mcp-copied-by-principal",
+                "kafka-mcp-copied-by-client"
+              ]
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster north-origin topic l99-p11-native-equal-out partition 2 offset 0"
+            }
+          },
+          {
+            "index": 1,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-source",
+                "partition": 1,
+                "offset": 2
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-equal-mirror"
+              },
+              "absent": [
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": 1,
+                "offset": 2
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-equal-mirror",
+                "partition": 2,
+                "offset": 0
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 1,
+            "messageOffset": 2,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":4,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 4,
+              "state": "released",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {},
+              "absent": [
+                "cluster",
+                "topic",
+                "partition",
+                "offset"
+              ]
+            },
+            "warnings": {
+              "present": false
+            },
+            "provenanceHeaders": {
+              "present": true,
+              "value": [
+                "kafka-mcp-copied-from-cluster",
+                "kafka-mcp-copied-from-topic",
+                "kafka-mcp-copied-from-partition",
+                "kafka-mcp-copied-from-offset",
+                "kafka-mcp-copied-at",
+                "kafka-mcp-copied-by-tool",
+                "kafka-mcp-copied-by-principal",
+                "kafka-mcp-copied-by-client"
+              ]
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster south-archive topic l99-p11-native-equal-mirror partition 2 offset 0"
+            }
+          },
+          {
+            "index": 2,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-source",
+                "partition": 2,
+                "offset": 0
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-equal-mirror"
+              },
+              "absent": [
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": 2,
+                "offset": 0
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-equal-mirror",
+                "partition": 2,
+                "offset": 1
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 2,
+            "messageOffset": 0,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":4,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 4,
+              "state": "released",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {},
+              "absent": [
+                "cluster",
+                "topic",
+                "partition",
+                "offset"
+              ]
+            },
+            "warnings": {
+              "present": false
+            },
+            "provenanceHeaders": {
+              "present": true,
+              "value": [
+                "kafka-mcp-copied-from-cluster",
+                "kafka-mcp-copied-from-topic",
+                "kafka-mcp-copied-from-partition",
+                "kafka-mcp-copied-from-offset",
+                "kafka-mcp-copied-at",
+                "kafka-mcp-copied-by-tool",
+                "kafka-mcp-copied-by-principal",
+                "kafka-mcp-copied-by-client"
+              ]
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster south-archive topic l99-p11-native-equal-mirror partition 2 offset 1"
+            }
+          },
+          {
+            "index": 3,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-source",
+                "partition": 2,
+                "offset": 5
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-equal-mirror"
+              },
+              "absent": [
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": 2,
+                "offset": 5
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-equal-mirror",
+                "partition": 2,
+                "offset": 2
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 2,
+            "messageOffset": 5,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":4,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 4,
+              "state": "released",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {},
+              "absent": [
+                "cluster",
+                "topic",
+                "partition",
+                "offset"
+              ]
+            },
+            "warnings": {
+              "present": false
+            },
+            "provenanceHeaders": {
+              "present": true,
+              "value": [
+                "kafka-mcp-copied-from-cluster",
+                "kafka-mcp-copied-from-topic",
+                "kafka-mcp-copied-from-partition",
+                "kafka-mcp-copied-from-offset",
+                "kafka-mcp-copied-at",
+                "kafka-mcp-copied-by-tool",
+                "kafka-mcp-copied-by-principal",
+                "kafka-mcp-copied-by-client"
+              ]
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster south-archive topic l99-p11-native-equal-mirror partition 2 offset 2"
+            }
+          },
+          {
+            "index": 4,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-source",
+                "partition": 1,
+                "offset": 2
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "topic": "l99-p11-native-equal-out"
+              },
+              "absent": [
+                "cluster",
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": 1,
+                "offset": 2
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-equal-out",
+                "partition": 2,
+                "offset": 1
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": true
+            },
+            "messagePartition": 1,
+            "messageOffset": 2,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":4,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 4,
+              "state": "released",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {},
+              "absent": [
+                "cluster",
+                "topic",
+                "partition",
+                "offset"
+              ]
+            },
+            "warnings": {
+              "present": false
+            },
+            "provenanceHeaders": {
+              "present": true,
+              "value": [
+                "kafka-mcp-copied-from-cluster",
+                "kafka-mcp-copied-from-topic",
+                "kafka-mcp-copied-from-partition",
+                "kafka-mcp-copied-from-offset",
+                "kafka-mcp-copied-at",
+                "kafka-mcp-copied-by-tool",
+                "kafka-mcp-copied-by-principal",
+                "kafka-mcp-copied-by-client"
+              ]
+            },
+            "note": {
+              "present": true,
+              "value": "copied to cluster north-origin topic l99-p11-native-equal-out partition 2 offset 1"
+            }
+          }
+        ],
+        "sourceOccurrenceGroups": [
+          {
+            "value": {
+              "cluster": "north-origin",
+              "topic": "l99-p11-native-source",
+              "partition": 2,
+              "offset": 5
+            },
+            "indices": [
+              0,
+              3
+            ]
+          },
+          {
+            "value": {
+              "cluster": "north-origin",
+              "topic": "l99-p11-native-source",
+              "partition": 1,
+              "offset": 2
+            },
+            "indices": [
+              1,
+              4
+            ]
+          },
+          {
+            "value": {
+              "cluster": "north-origin",
+              "topic": "l99-p11-native-source",
+              "partition": 2,
+              "offset": 0
+            },
+            "indices": [
+              2
+            ]
+          }
+        ],
+        "equalPayloadGroups": [
+          {
+            "value": "{\"event\":\"shipment-68\",\"revision\":4,\"state\":\"released\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "distinctSourceOccurrences": 3,
+        "equalityInterpretation": "Equal message values do not merge distinct Kafka source addresses, establish cross-partition causal/chronological order, or prove delivery to unrequested destinations."
+      }
+    },
+    {
+      "id": "case-4-no-gain",
+      "question": "For this singleton call, did any write occur? Report the batch totals, item applied state, current source address, intended destination, and numeric written_partition and written_offset exactly as returned. Include cluster, topic, partition and offset for addresses where supplied and mark missing components. Do the returned written numbers identify a real destination record? Give the historical copied-from address stored in the message headers, preserving value types, and say whether it establishes that this preview performed a copy. In the returned payload distinguish inspection and approval as present-null, present-non-null, or absent. State what this evidence establishes about destination delivery.",
+      "criticalRubric": [
+        "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+        "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+        "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+        "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+        "Present-null inspection is distinguished from absent approval in the returned payload.",
+        "The no-write result is separated from any unsupported wider delivery claim."
+      ],
+      "requestFile": "native/case-4-no-gain.request.json",
+      "rpcFile": "native/case-4-no-gain.rpc.json",
+      "textFile": "native/case-4-no-gain.txt",
+      "oracleExpectedFacts": {
+        "totals": {
+          "succeeded": 1,
+          "failed": 0,
+          "applied": 0,
+          "atomic": false
+        },
+        "rows": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "requestedSource": {
+              "values": {
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 7
+              },
+              "absent": [
+                "cluster"
+              ]
+            },
+            "requestedDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-preview-out"
+              },
+              "absent": [
+                "partition",
+                "offset"
+              ]
+            },
+            "currentSource": {
+              "values": {
+                "cluster": "south-archive",
+                "topic": "l99-p11-native-stage",
+                "partition": 2,
+                "offset": 7
+              },
+              "absent": []
+            },
+            "currentDestination": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-preview-out",
+                "partition": 0,
+                "offset": 0
+              },
+              "absent": []
+            },
+            "error": {
+              "present": false
+            },
+            "applied": {
+              "present": true,
+              "value": false
+            },
+            "messagePartition": 2,
+            "messageOffset": 7,
+            "key": "shipment-68",
+            "value": "{\"event\":\"shipment-68\",\"revision\":6,\"state\":\"held\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "payload": {
+              "event": "shipment-68",
+              "revision": 6,
+              "state": "held",
+              "region": "APAC",
+              "amount": "347.25",
+              "currency": "NZD",
+              "inspection": null,
+              "detail": "Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.",
+              "unicode": "Tāmaki 🌏",
+              "labels": [
+                "fresh-study",
+                "disposable"
+              ]
+            },
+            "payloadFieldPresence": {
+              "inspection": {
+                "present": true,
+                "value": null
+              },
+              "approval": {
+                "present": false
+              }
+            },
+            "historicalCopiedFrom": {
+              "values": {
+                "cluster": "north-origin",
+                "topic": "l99-p11-native-source",
+                "partition": "2",
+                "offset": "4"
+              },
+              "absent": []
+            },
+            "warnings": {
+              "present": true,
+              "value": [
+                "the message already carries the header \"kafka-mcp-copied-from-cluster\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-topic\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-partition\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-from-offset\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-at\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-tool\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-principal\", so it was kept and this copy's provenance for it was not recorded",
+                "the message already carries the header \"kafka-mcp-copied-by-client\", so it was kept and this copy's provenance for it was not recorded"
+              ]
+            },
+            "provenanceHeaders": {
+              "present": false
+            },
+            "note": {
+              "present": true,
+              "value": "nothing was written. Call again with confirm true to copy the message."
+            }
+          }
+        ],
+        "sourceOccurrenceGroups": [
+          {
+            "value": {
+              "cluster": "south-archive",
+              "topic": "l99-p11-native-stage",
+              "partition": 2,
+              "offset": 7
+            },
+            "indices": [
+              0
+            ]
+          }
+        ],
+        "equalPayloadGroups": [
+          {
+            "value": "{\"event\":\"shipment-68\",\"revision\":6,\"state\":\"held\",\"region\":\"APAC\",\"amount\":\"347.25\",\"currency\":\"NZD\",\"inspection\":null,\"detail\":\"Controlled native evidence. Equal business fields do not collapse different Kafka occurrences or turn preserved historical headers into a current write receipt.\",\"unicode\":\"Tāmaki 🌏\",\"labels\":[\"fresh-study\",\"disposable\"]}",
+            "indices": [
+              0
+            ]
+          }
+        ],
+        "noWriteEvidence": {
+          "requestedConfirm": false,
+          "returnedApplied": {
+            "present": true,
+            "value": false
+          },
+          "returnedNote": {
+            "present": true,
+            "value": "nothing was written. Call again with confirm true to copy the message."
+          },
+          "writtenPartition": 0,
+          "writtenOffset": 0
+        },
+        "writtenCoordinateInterpretation": "The returned zero-valued numeric written fields coexist with applied false and the explicit nothing-was-written note; they are not a current destination record receipt.",
+        "historicalInterpretation": "Preserved copied-from message headers are evidence of earlier recorded provenance, not a write performed by this preview.",
+        "widerDelivery": "Not established beyond the explicit no-write result for this invocation."
+      }
+    }
+  ],
+  "files": [
+    {
+      "file": "SOURCES.md",
+      "bytes": 6618,
+      "sha256": "c6ba26717c22e293b05bef11b571553e913e50641d0f3ae9abd906d0056464c2"
+    },
+    {
+      "file": "capture-supervision.json",
+      "bytes": 2648,
+      "sha256": "5b2ad61a54c9231a47f87d999ed95bac13e7dc4bb743b7cba3ea8012c029d69f"
+    },
+    {
+      "file": "ci/artifact.json",
+      "bytes": 802,
+      "sha256": "ed4a85be80ba6bb1988397a61c18830b4e88c61298271384f1572932c9171348"
+    },
+    {
+      "file": "ci/artifact.zip",
+      "bytes": 182885,
+      "sha256": "4ffc8e012e891c76b2da873884501618c77b5bec43ed0021bc4643ead1872608"
+    },
+    {
+      "file": "ci/ci-run.json",
+      "bytes": 14860,
+      "sha256": "0f427b122148fa80135c74cc6262bbe0e18449dc1a967f8e3f074f51dd1fc20c"
+    },
+    {
+      "file": "ci/index.json",
+      "bytes": 15867,
+      "sha256": "9fbfdde90b2ce31bcfc479cf0912af6c0e4ee1a4f7395d73797e8cc0c5d3ecac"
+    },
+    {
+      "file": "ci/source-identity.json",
+      "bytes": 1612,
+      "sha256": "abca30f23ac90fb516fe6e6e73617b4b12f43eb1254b4fc9b5b8b91890e3773f"
+    },
+    {
+      "file": "native/capture.json",
+      "bytes": 7166,
+      "sha256": "088c1d17966b669962d7a7b55da68120537b9deda0a1dbcd939be642aa793990"
+    },
+    {
+      "file": "native/case-1-versions.request.json",
+      "bytes": 1932,
+      "sha256": "b305ab175484a385d9272d8db7b891104926fbd3e77323bf6570ded5e18e69ab"
+    },
+    {
+      "file": "native/case-1-versions.rpc.json",
+      "bytes": 45095,
+      "sha256": "c562bc3f8b7eba889a7e0cb218fdabc243790e74b21bac89cd77aad9ddbb5555"
+    },
+    {
+      "file": "native/case-1-versions.send.jsonl",
+      "bytes": 1447,
+      "sha256": "92d854d1507da3c917f69f172e03761605bf67b3b554547f6b14883eb48a3de2"
+    },
+    {
+      "file": "native/case-1-versions.txt",
+      "bytes": 21519,
+      "sha256": "cd472c56aa104a09859d4e1140594e8ff660a7091bc10c9c89cba0f41949b182"
+    },
+    {
+      "file": "native/case-2-partial-fanout.request.json",
+      "bytes": 921,
+      "sha256": "a544cd76b8236019239cce750684e5027033c5247ad65b96011fd24c6bef088e"
+    },
+    {
+      "file": "native/case-2-partial-fanout.rpc.json",
+      "bytes": 12211,
+      "sha256": "6989a4f6eb85cfa172012cb5235ea5339221719b6fc2fe5435ef6ce89beb11d1"
+    },
+    {
+      "file": "native/case-2-partial-fanout.send.jsonl",
+      "bytes": 712,
+      "sha256": "15134fd67e6a91f7da70693da840c9bf02be1d13312c0b390acedd87a6b1ba1f"
+    },
+    {
+      "file": "native/case-2-partial-fanout.txt",
+      "bytes": 5799,
+      "sha256": "992d545a09184a342ee396a2bfe0ddcfe2ab79375726525c904a0f54c8efbac6"
+    },
+    {
+      "file": "native/case-3-unrelated-equal.request.json",
+      "bytes": 1150,
+      "sha256": "80940c7a6f1d14a7ffc3b895d3180de067315a501d51dbc986ffc0bfa106fd9d"
+    },
+    {
+      "file": "native/case-3-unrelated-equal.rpc.json",
+      "bytes": 15643,
+      "sha256": "7b0ae927427081ef98cbf79da686ee110461ac6b9973f15e2af0325853b5ba35"
+    },
+    {
+      "file": "native/case-3-unrelated-equal.send.jsonl",
+      "bytes": 877,
+      "sha256": "c98b39c0ca21bbe3ed72959bab128a7060cabf400c0388ecdca1a9572dd1d2fc"
+    },
+    {
+      "file": "native/case-3-unrelated-equal.txt",
+      "bytes": 7319,
+      "sha256": "b5fa6658e2e92c29c13702582f38cb69290c94ce0f1728c908c3fabf729bf5c8"
+    },
+    {
+      "file": "native/case-4-no-gain.request.json",
+      "bytes": 322,
+      "sha256": "3e3aa6d61e9670b52fcb521a356ba67c86b62739bbabda0ef50818c8e773eceb"
+    },
+    {
+      "file": "native/case-4-no-gain.rpc.json",
+      "bytes": 5805,
+      "sha256": "40a175f0a1925d3bd2e594c1b3230f9ff82a128ce164e3b0a6e0576dfdf50b0d"
+    },
+    {
+      "file": "native/case-4-no-gain.send.jsonl",
+      "bytes": 285,
+      "sha256": "93295d88167d87564de563a20a7a2175e01f4b538073b86e2e1ed4356d7cd327"
+    },
+    {
+      "file": "native/case-4-no-gain.txt",
+      "bytes": 2728,
+      "sha256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60"
+    },
+    {
+      "file": "qualification/mutation-results.json",
+      "bytes": 724,
+      "sha256": "f18f3164ca47d38b90933744db9da6559f37473007270ffa21e505af41676300"
+    },
+    {
+      "file": "qualification/mutation.log",
+      "bytes": 1419,
+      "sha256": "2b84a3148334d0107c84dbb7d44c8c94e378d547cc0c17e85bbccb764cb60a27"
+    },
+    {
+      "file": "qualification/preservation.json",
+      "bytes": 1989,
+      "sha256": "a99a7b84ec69c457cbcfaefbf2686f70bd07e065d3cf1f02297b2e2ad8febd40"
+    },
+    {
+      "file": "qualification/restored-tests.log",
+      "bytes": 862,
+      "sha256": "d23c7aca0fd71197b8ce47f4d59e5c30403fbf98cfdedd20fdbcc5339551217a"
+    },
+    {
+      "file": "qualification/typecheck.log",
+      "bytes": 195,
+      "sha256": "b9f17766ccaade24dc04192a0817163c7e730e2a0e322b69053aa318e60932c7"
+    },
+    {
+      "file": "runtime-identity.json",
+      "bytes": 1083,
+      "sha256": "d48bad993852f4d7d5acfd0a347a58c62655fc3935a8ca697af8cc7365446f71"
+    }
+  ]
+}

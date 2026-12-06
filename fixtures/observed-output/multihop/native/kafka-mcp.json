@@ -1,0 +1,16 @@
+{
+  "clusters": {
+    "w0-local": {
+      "brokers": [
+        "127.0.0.1:19092"
+      ]
+    }
+  },
+  "endpoints": {
+    "w0-multihop": {
+      "cluster": "w0-local",
+      "read_only": false,
+      "description": "Disposable W0 qualification only"
+    }
+  }
+}

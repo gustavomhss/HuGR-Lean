@@ -1,0 +1,80 @@
+{
+  "id": "kafka-difference-task-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 696
+  },
+  "startedAt": "2026-12-05T21:41:33.023Z",
+  "sessionID": "ses_db7d83ef7ffeP37EuGqHj2O0WK",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "7850a6b7080bda1620dc00d9b7356e88",
+      "spanId": "b7baee1ac0d91ab0",
+      "parentSpanId": "283f6da18e2bcf2e",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796506904-J5l8w4CCyd4cgS3kC3FF",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"status_difference\": \"evt-w0-1042 has status 'rejected' while the other 8 events have status 'accepted'\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference, partition 1, offset 2\",\n    \"occurrences_per_partition\": {\n      \"partition_0\": 3,\n      \"partition_1\": 3,\n      \"partition_2\": 3\n    },\n    \"producer_scan_scope\": \"3 messages per partition (offsets 0-2), 9 messages total across 3 partitions\"\n  },\n  \"limitations\": \"The search results show aggregated counts and example offsets per status group, but do not contain the actual message content to definitively identify which specific event is evt-w0-1042. The identification is inferred from the rejected status having exactly 1 occurrence at partition 1, offset 2.\"\n}",
+      "usage": {
+        "primaryTokens": 696,
+        "inputTokens": 495,
+        "outputTokens": 201,
+        "reported": {
+          "ai.usage.inputTokens": 495,
+          "ai.usage.inputTokenDetails.noCacheTokens": 495,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 201,
+          "ai.usage.outputTokenDetails.textTokens": 201,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 696,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 495,
+          "gen_ai.usage.output_tokens": 201
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 495,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 201,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 696,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "7850a6b7080bda1620dc00d9b7356e88",
+      "spanId": "b7baee1ac0d91ab0",
+      "messageID": "msg_24827c758001b6RVrG7owaOjlm",
+      "startPartID": "prt_24827e970001W8M8pUGXxRCMye",
+      "finishPartID": "prt_24827f4ff0016FaXLHVSRaCdjg"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"status_difference\": \"evt-w0-1042 has status 'rejected' while the other 8 events have status 'accepted'\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference, partition 1, offset 2\",\n    \"occurrences_per_partition\": {\n      \"partition_0\": 3,\n      \"partition_1\": 3,\n      \"partition_2\": 3\n    },\n    \"producer_scan_scope\": \"3 messages per partition (offsets 0-2), 9 messages total across 3 partitions\"\n  },\n  \"limitations\": \"The search results show aggregated counts and example offsets per status group, but do not contain the actual message content to definitively identify which specific event is evt-w0-1042. The identification is inferred from the rejected status having exactly 1 occurrence at partition 1, offset 2.\"\n}",
+  "elapsedMilliseconds": 15822.373059000005
+}

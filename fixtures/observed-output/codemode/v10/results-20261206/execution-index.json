@@ -1,0 +1,4171 @@
+{
+  "scope": "Unabridged Protocol 10 execution observations and launch metadata; excluded only the reproducible copied dependency implementation",
+  "archive": "execution-evidence.zip",
+  "bytes": 1175454,
+  "sha256": "60810c0776212f721da31459a5146599cd0df0fb557bb83ad22c5bbd0d3b6ef1",
+  "runDirectory": "/tmp/l99-codemode-v10-run-20261206-source5",
+  "freezeCommit": "3d8a39c68d2aafe58e06bab3c46942849370679e",
+  "manifestSHA256": "c0fb5f037d0d0e405e73b96dd118017715baf9be17ca2444ddf849396592c210",
+  "reportSHA256": "439cc6843a41577bbf5cf830b84a2e084afd57b23ad06005c4ae5ec9444bebc4",
+  "credentialScan": "passed; no credential-pattern or known environment-secret value in included files",
+  "exclusions": [
+    {
+      "path": "run/native-runtime/config/opencode/node_modules",
+      "reason": "Reproducible copied npm dependency implementation; exact full tree independently verified by frozen spec and 37 preparation/recheck receipts",
+      "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+      "bytes": 55634166
+    }
+  ],
+  "files": [
+    {
+      "file": "launch/launcher.json",
+      "bytes": 1552,
+      "sha256": "4e96d5d750f134c2302b336611be6595c5f1aa505836d1ae9c2845e48e0df963"
+    },
+    {
+      "file": "launch/launcher.py",
+      "bytes": 2677,
+      "sha256": "a667ee635d8cd165510b43618b1b333bb7bdde2c589bd5bb98a17bcce0ca4bff"
+    },
+    {
+      "file": "launch/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "launch/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/configuration-validation.json",
+      "bytes": 1603,
+      "sha256": "8f2809cd459227954de6b65cbcd75f192f0bbcde92800198fbd7dd8a46ac67f4"
+    },
+    {
+      "file": "run/grading-template.json",
+      "bytes": 30345,
+      "sha256": "a8fef0c4316ac6843224b51ffeb722d02326c56a38a6cc6acb9a3623baac251a"
+    },
+    {
+      "file": "run/manifest.json",
+      "bytes": 76049,
+      "sha256": "c0fb5f037d0d0e405e73b96dd118017715baf9be17ca2444ddf849396592c210"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/backend-process.json",
+      "bytes": 1333,
+      "sha256": "b110012e6ea9c7caaa962f8a30bd0c69ada469e2ed58f53f45cc83ef337b24b9"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/backend-ready.json",
+      "bytes": 1864,
+      "sha256": "862df21712a122070ab51183bdf0878d56acebfe36b6179a9c67186b152003be"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/export-process.json",
+      "bytes": 879,
+      "sha256": "aafa2796a34fc06bbeb8a498afb843967509ded9be04644dce0755f1e6c4a350"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/export.stderr",
+      "bytes": 50,
+      "sha256": "f5431146301a755d204aac969f2abd8cc2c828c35bc4acaa9e733767bcb06a0e"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "e0f0fc20cecaa9deac540342b37d1420bcc782d239835e34423d73e3e4582517"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "077aa4ca9de8cd9a60363d7f51fc8f59ca07a4adb907b00bc9abe71afb9e0461"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/native-events.ndjson",
+      "bytes": 93223,
+      "sha256": "db0f6e5d86aadb06ba85e3e3ae250cbd9dcde270e9ac15d0485f8604ff1cf68b"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/native-events.sse",
+      "bytes": 85773,
+      "sha256": "4405a774b90bf85329a9f8c95d13abdae343ad445e1c93b232a1a8b78e10b6cb"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "6d339ecfa0b6478be20533c76fad25d3defad363aed1ff26aa04e71ae8cdfae8"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "ce295c187b9614d4bfa7cf7ed72a7108c0899680423edb01ee691027af224c8b"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/native-session.json",
+      "bytes": 1512,
+      "sha256": "6228ceb8def9e7dc9ec5543b76ffd903e8cdcb4c388e4939f74a16cb7eacbb52"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/process.json",
+      "bytes": 879,
+      "sha256": "632cf1a370450934435fa67eec060c1d2880f145e4e5190f7578484465e86e51"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/prompt.txt",
+      "bytes": 38668,
+      "sha256": "4304505dc948b179ec6fb4df73ccafe2284de8dd2c154a915ff4c8c0e7ceb121"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/result.json",
+      "bytes": 5799,
+      "sha256": "2da0854720955646957b62ff98105987607b0b850e68ae336e1b94a47930bfd9"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/sdk-spans.json",
+      "bytes": 123274,
+      "sha256": "def2c94056ccd960a8e2157410959771e5abad8073e035d2c8192463d3429034"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/session.json",
+      "bytes": 50028,
+      "sha256": "66448d790fb8e08a17653d05c56f1bfb4af2400e1e554095c3425c1298405f81"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/stdout.jsonl",
+      "bytes": 2480,
+      "sha256": "4f86ca6644b244f8fadb9ab6a6e9a715c9f761cf919e2409c41307b0edccb288"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "168ff84b475fc76796fbdc4c1376383fe7a91d9dfeef01dc4ce20f91f8e1c3ea"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/backend-process.json",
+      "bytes": 1334,
+      "sha256": "2dbf0740bd3e9368a3e424c2331b2f01c9656c6d0babfd42334cfeaa8d355f4e"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/backend-ready.json",
+      "bytes": 1864,
+      "sha256": "83ca58212e2ca9ea23e79a912daaa0183b743669b28def035f32705f57c01058"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/export-process.json",
+      "bytes": 879,
+      "sha256": "de6c0d7149aeb82b4419dca74c1209c07a086f2e3de13902188fc13f3ec8de50"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/export.stderr",
+      "bytes": 50,
+      "sha256": "d6cb0421e28942dd6f0a913a6992f3d7bcc2c92d29209b49fa263d5c1e301c46"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "268a890dd35b300d0659daff29cc72a815a680373e51e918d8a40650e4e61653"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/native-events-status.json",
+      "bytes": 407,
+      "sha256": "3c4958276261ce06c6b89551f70f1b282a22d8492e2734e6473a2b3037674242"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/native-events.ndjson",
+      "bytes": 64205,
+      "sha256": "51d4e094c01005487a1a6dc07d72128bff5c87572a5d9d9a23fda9c211388ba5"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/native-events.sse",
+      "bytes": 55270,
+      "sha256": "be60da1627cb11ae75279460051a42c3bf362852b66faa0611762652511a86e2"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "eb087af6129e0a09c858e8be9a2e81138061f760cadfa291cd498fbf6e8b917f"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "c3236909868648b502130118510d5ca198545c94358dc23ebb66d15cfcc875a1"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/native-session.json",
+      "bytes": 1510,
+      "sha256": "c834a6b30d52166d8b2671872009626519e69b5e2a761650b833e645711a7dc4"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/process.json",
+      "bytes": 874,
+      "sha256": "f03c976787adf79a94008a8b968a581a8a9af2bcf9c75be8b62dfd8f8063edf3"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/prompt.txt",
+      "bytes": 4211,
+      "sha256": "267d1a5db226411e60685bc790ef8bebaf3b36a398fde92279e79910b57a9088"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/result.json",
+      "bytes": 6807,
+      "sha256": "8a24969f8ea5fb88f393e6bd7cd98386b2dc2d124356709bf641523190066d11"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/sdk-spans.json",
+      "bytes": 21094,
+      "sha256": "90ac7fef3ba47b59d34cffd1da4dccd2a10446203e20af3f3a477844ea196d00"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/session.json",
+      "bytes": 10365,
+      "sha256": "8d968a8809ba70e8ee4df9df49787a9c040a99e7a151b8ee2def56818c373a2c"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "e3097a25d5c824e2434c1944f626bbc74f2a0bea0dbf5e1e3f8377df45b783b9"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1-generation/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "2f8fc23d0c0a24faa6d3067e352433b5255720da1e9507e1c20dcfd6578bcb97"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1/execution-validation.json",
+      "bytes": 67,
+      "sha256": "3484e895e0f688b202be496c012b6b984c81c3d73a7d8ac4313dcb3d67cff3b5"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1/generation.json",
+      "bytes": 1932,
+      "sha256": "dd7e5e0fbf8172bf0962a0745a5b766dfa202ff34f96e5402179ca691f6410e8"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1/official-runtime/descendants.json",
+      "bytes": 687,
+      "sha256": "d3551705d8caab287144835fa6796b05589c02e116ff615462ec4aae78aefc0b"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1/official-runtime/input.json",
+      "bytes": 39356,
+      "sha256": "93c0ab23dc90141ea9fd017b40a1ec746e0d0ed294932bf1659310d43f46d93e"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1/official-runtime/process.json",
+      "bytes": 1125,
+      "sha256": "16460d7a186d65e047c783e2b8206b008b9919ecb639d4c37c87522b5ea00bea"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1/official-runtime/result.v8",
+      "bytes": 265777,
+      "sha256": "0ee1aac0d095cefc9c3953fd3fbc301e77ffaeb2469392461758d54532b02dc0"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1/official-runtime/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1/official-runtime/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1/official-runtime/transport.json",
+      "bytes": 155163,
+      "sha256": "43420bcfe701ff5ba196ae7ffb633a3bb020be48650db02bbdfe5ccfce06f302"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1/program.js",
+      "bytes": 1848,
+      "sha256": "a389ebc398cca4b2a76f81be63d2fed8a21f8b20d0ea0cf4f3d4c640ed85e586"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-1/workflow.json",
+      "bytes": 13437,
+      "sha256": "59d629030d8f8ccafe90c8269edeb067083f553df870c01fb261228b46f9c78a"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/backend-process.json",
+      "bytes": 1349,
+      "sha256": "91136f44d26b65f0ba9bb03a2aa166a7324df24c3aa118148e39cd922574f7ef"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "b755606e3012a7577689dc83d94524b4b786c47b903ab83f676431a58df115fe"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/export-process.json",
+      "bytes": 884,
+      "sha256": "ae57994f82b13fa276f51ab5fd1b13fe4768511e9bcc31833023a5f8e806dc17"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/export.stderr",
+      "bytes": 50,
+      "sha256": "bb9d94d699e9711d5363c353b4550e00e7f2ad19e5427fcff851a4af244a7731"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "1525957f3caa288df1eecc84b0da30cd7b54174e610181c8a05e014442aee3be"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "95f21d54126e3bdee5a1d251e206001237e6cd6dfd9cffd764f4d96c8ea45e9c"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/native-events.ndjson",
+      "bytes": 83925,
+      "sha256": "79485bf2a4cb273b82c45a646aec7ca4d0f29b8842c23c0cdc1e3d585f68b869"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/native-events.sse",
+      "bytes": 77870,
+      "sha256": "cd9dab15d6ebac52c45dd71c44eb4e8895ef0382fd09fb8234da0bb99bcdeabc"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "5586685f725ee2f144d7952274d6d2b627a7a8cd277b99075367fe75b7f78958"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "e4282f7c5b5a2260e1fd625552d516a6c642b66ac49c8f28c8c8d6405c032b3b"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/native-session.json",
+      "bytes": 1514,
+      "sha256": "f80805274345b75ec84c2c943ab62b31d2da69b5354b92d8ef741fd51c9c0557"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/process.json",
+      "bytes": 886,
+      "sha256": "ad11923a034b99c8131b47584fd32d36a70ead4b9197b1212a4583f9b7af9c9e"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/prompt.txt",
+      "bytes": 38822,
+      "sha256": "83c0a1ee6aa545d8adc2e432f34ff379eea02172c00761496f95d8ddf675cdca"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/result.json",
+      "bytes": 4922,
+      "sha256": "3d4c01a7b645c387302fac13ebcc3c887d72a363f64228da93d4c33a9825548f"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/sdk-spans.json",
+      "bytes": 122830,
+      "sha256": "bca9e851cdfcab57bf9706fa6b557a0d8ddb0dc75b7c057a617d39c1517927c3"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/session.json",
+      "bytes": 49767,
+      "sha256": "1fd296372adfdf301e2a5f83faedfdb52624146eb5244b2f74da2b2f931be1b9"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "15ea13dc4b43fa120d54a35f488495e8ef394f3725061c137c26c588982fb0b4"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "c60b3f76f7cc26977ebc002d8789e14dcba871b5128a7e4b7f197d4a09a0f875"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/backend-process.json",
+      "bytes": 1348,
+      "sha256": "cbadd0a21e42336ec1d61ec9119bea9b2537c44c4c8807e9bc28dc0ff1ea4c10"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "92f00c261222336bd21c9a017ee0a0f0460e0d24de81764f9a2f046870868fb3"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/export-process.json",
+      "bytes": 885,
+      "sha256": "2d04c05441b00c9028f21c863c454d2e08ad4b4a24decc26777776add8589849"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/export.stderr",
+      "bytes": 50,
+      "sha256": "c180e0c8ad42423961ed4d6b992a47b0390c20c5216d34060d26f2cb42cad62d"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "d47ab6231cfa12bd7386564c613d8fc795833433c882aa5b1d4643a51f633064"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/native-events-status.json",
+      "bytes": 407,
+      "sha256": "ecc7bb4d50bd6f16ac852f198e4fe970f5505fb63f711f1a2ede797c88092fdc"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/native-events.ndjson",
+      "bytes": 67343,
+      "sha256": "9719e68b8bfb273b99ce93ab729d2c835e871754c03e8df8c8af30bb7ef201fe"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/native-events.sse",
+      "bytes": 57958,
+      "sha256": "eb045499367332854eb64c528f3d8c7ff22efd70d92263d8d7ff3cf9f7eaf0eb"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "62606e0b9c84fe2801890ba398e84cef4a71bc674c9c88eefac34ec1ef417b7a"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/native-lifecycle.json",
+      "bytes": 729,
+      "sha256": "2690270b7bb5f852589e36983ed6b770d8d449c086e827dd4adb8657a53d0665"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/native-session.json",
+      "bytes": 1513,
+      "sha256": "bdf774a6b962fb6a6ead788973bb8b51f50fd9a31af4159de34d206b68635b2f"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/process.json",
+      "bytes": 886,
+      "sha256": "ad57baf66ad9f45e3858bd7a0bc9c2d95a939a3c315ddcd14f066ab965cb191f"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/prompt.txt",
+      "bytes": 4211,
+      "sha256": "267d1a5db226411e60685bc790ef8bebaf3b36a398fde92279e79910b57a9088"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/result.json",
+      "bytes": 7159,
+      "sha256": "bc9613984c967087977c926b7d71d00c24af116d8ffbbcca688df2d37a772823"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/sdk-spans.json",
+      "bytes": 21439,
+      "sha256": "4284b01e6e8a296671573fe722a6af50beedc329c06cce86d804ccb39d667eb0"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/session.json",
+      "bytes": 10544,
+      "sha256": "2c79c3ea579fa64c6efa0d395ea869c6e8e262365d18ad987df6c1d307af7c30"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "2b82ad231c7754e270003f1cb90f90567b30bcafac9f285fc870a8c4cb1b7e07"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2-generation/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "48b61d3606c98c818f0455f7715a389638877ff90b36e8b4949d9ec9cc99c150"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2/execution-validation.json",
+      "bytes": 67,
+      "sha256": "3484e895e0f688b202be496c012b6b984c81c3d73a7d8ac4313dcb3d67cff3b5"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2/generation.json",
+      "bytes": 2086,
+      "sha256": "85096435f913c9d857d3f7a5f70b28f11851982600778717bbdcc68b2510ecc2"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2/official-runtime/descendants.json",
+      "bytes": 699,
+      "sha256": "97de2f15a18f9af636eefc6d2e10a1be991fec727cbc977213190c148d5b53bc"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2/official-runtime/input.json",
+      "bytes": 39510,
+      "sha256": "ee05381f4155e12d31a89159ccde0201939a2ab7891ff9069c61060c80f3401b"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2/official-runtime/process.json",
+      "bytes": 1138,
+      "sha256": "34c63a81d872684cb05cad248937f4ac05c73a2ecea571d203d024bc1b551c42"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2/official-runtime/result.v8",
+      "bytes": 265777,
+      "sha256": "8f2050badb08f5cfdc40a3a9c0eaf2f9f757eedb5b154717733fbbd99674fb19"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2/official-runtime/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2/official-runtime/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2/official-runtime/transport.json",
+      "bytes": 155164,
+      "sha256": "d960e9692bb54f37b0a40c72a75028e6da389bace0d67cd64b7d35a65378d2cd"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2/program.js",
+      "bytes": 1980,
+      "sha256": "560101bf3cc67eaa18e3ab16d4a2b79a86533e9975429141b69a923b930975e1"
+    },
+    {
+      "file": "run/multihop-case-1-versions-codemode-2/workflow.json",
+      "bytes": 12917,
+      "sha256": "8318fb9c5c6d82ffe414766c073965a0719646e2e88c888d290b35fc87edfec5"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/backend-process.json",
+      "bytes": 1333,
+      "sha256": "52ef3191d0003b201ec5a58e3965a8139feade962ecce043126715a33bdbabdd"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/backend-ready.json",
+      "bytes": 1864,
+      "sha256": "0b07312887515b8ff474643579c77bb720051dd234d784e6b6d02008aa56167a"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/export-process.json",
+      "bytes": 879,
+      "sha256": "177fa7253de0437d72e9dfe5fd9b945df0c49145b166b3268b4dbec3cdb87c77"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/export.stderr",
+      "bytes": 50,
+      "sha256": "03a4782bc169096843dbb74265c529d71ee4cfc0fd07cff63066966430ea5bdc"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "e63fcf7c805b2e67430ffee5d15033cac30100d7816c185c020e2299f3b1ae65"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "58a3fb846ab09e40675ed361ce791224f304637f795c6d99e971808c0bae3324"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/native-events.ndjson",
+      "bytes": 66416,
+      "sha256": "14e35f1f752fd6ab7889508f87ed8d8f813f46712c1f43e278b52e9e63561dfc"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/native-events.sse",
+      "bytes": 59236,
+      "sha256": "0f72afe16a408b211cd08d291f8ba7e56e996047d424a112895bf9efd37bc539"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "d7290dbfdbe710f524f93ae133024652fd8750374d387fe36b9149be2f182ccc"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/native-lifecycle.json",
+      "bytes": 729,
+      "sha256": "3ccf7beabd4ac28dd529afb0e38955052607061e74eaf6ee6275378743ce7e1d"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/native-session.json",
+      "bytes": 1514,
+      "sha256": "4e55617f5ef849a6e196f1c9bfbf6ffb71841f8e473eb29da92e2410abbe24f1"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/process.json",
+      "bytes": 880,
+      "sha256": "6281b955c59d37cc4bb7be75094c724548f5af83a30f922e790e42deaa7d38df"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/prompt.txt",
+      "bytes": 17842,
+      "sha256": "868850eb39bf351f4d884f5aae285163cedc965c25ae09718c202121804134ad"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/result.json",
+      "bytes": 5315,
+      "sha256": "f2f5f8f238fd2844c61f9e2d2f2401a3037561ac884b444ceeddef280a1a58cc"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/sdk-spans.json",
+      "bytes": 55767,
+      "sha256": "ca70540f193364b020d5e1bfe5c68c542a541960ebff4f8562516a70596fe9e8"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/session.json",
+      "bytes": 24729,
+      "sha256": "dadc02e35c1346ad76f1439c3da716a5593c3d013b848ac3265b366da86735a7"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "c6ba55b6aba5b0db85685c6863aa5f0724ddb8a378768eb3b6c8d76af87f0043"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "a19de625f9060309b4a4bef528329fc414ddc06b25d600cefa7e8dc2714599a2"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-1/workflow.json",
+      "bytes": 5815,
+      "sha256": "64c08552fc2a6d8a67740d64df52bc5c8ab6c3320c90354ff5832a0237469b07"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/backend-process.json",
+      "bytes": 1347,
+      "sha256": "11bdc9648ca9a751067d4dcd6ca2a985cc8ee63e28f6bc780411fd568e72e57f"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "f2655c741e4f7471fb163d4be5b328a401f9be9abe456e385243484745abaf33"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/export-process.json",
+      "bytes": 884,
+      "sha256": "248f3b3c2cdf3e7c09642c3bdd069cf0a76c86a6a20ac88b0845680746c64d43"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/export.stderr",
+      "bytes": 50,
+      "sha256": "62f66126f8e999e9fed44889683044168f50e0a31f222fa2b3fb48a2176f5c76"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "e438c849e77034a9d7cf940b2ad02fc71a586d3a6451f06b9552eadedf852311"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "ca3aac85a3354dd45fc92291b17db1fd9259237743491bb3ee283e137d99c7c4"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/native-events.ndjson",
+      "bytes": 56065,
+      "sha256": "d9c9c812a159e895fcac0a045248f7e249f8b1fce77fdf18478ab3977792f19a"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/native-events.sse",
+      "bytes": 50370,
+      "sha256": "b1f3a52818f180e003f84728eb7e0778f8625b1846435e8073a6ffc54cbd9f06"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "8686cc63c23d82410ca11980a2399eb386607c0931f51e58f91a7d333395ec12"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "1beb4cc38387c39420edeab792eafd54b53cacdcd25d6f3ba4ee303b21465fb7"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/native-session.json",
+      "bytes": 1512,
+      "sha256": "6f73b3019db00259a943498e2e90a629924708f8a34408d6d687ce29141d08ad"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/process.json",
+      "bytes": 886,
+      "sha256": "bfee073498b97c10f35aa10d3a89d2abbec1bb8e118ded6757d4377f467e6b8d"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/prompt.txt",
+      "bytes": 17842,
+      "sha256": "868850eb39bf351f4d884f5aae285163cedc965c25ae09718c202121804134ad"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/result.json",
+      "bytes": 4649,
+      "sha256": "d39d18370cfa6683b0e6f2730a486720b005cc20afb0ece645e0e7b05ee05cc8"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/sdk-spans.json",
+      "bytes": 55088,
+      "sha256": "c1e825441270d81e3e2e0fec45a99e4b4a264b8c98e973afb06cacdc36be328f"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/session.json",
+      "bytes": 24391,
+      "sha256": "47014e8cdc573f85c0e484124fbf763516d9f7c04090d5c8af2430926c069c78"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "69786d3caacd4ca37f7f76dde044e9908872624b21a100c13965b450e2332e45"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "81af67d72d018632cf4e7a2366ef7469ba2b51b57098f6f0b7658ddc739565ff"
+    },
+    {
+      "file": "run/multihop-case-1-versions-lean-2/workflow.json",
+      "bytes": 5149,
+      "sha256": "a935b7e8d22f5a7a7895a10d96cc96c8ae44a675bc68d04aadb24154deb7dca7"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/backend-process.json",
+      "bytes": 1324,
+      "sha256": "629841261f3914bd21dadc4f79562e7d246fc56c48a63ba79386c5e6675518f5"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/backend-ready.json",
+      "bytes": 1859,
+      "sha256": "c8a8275d4fbbdd3b58caf0728d21ba45f0c9310b66fbe125e83f15a9ab16db5e"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/export-process.json",
+      "bytes": 880,
+      "sha256": "dc2ae1ef2d965e713e2fc9520bc16ca0082aa7b118e5c08cf10a4b714939221f"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/export.stderr",
+      "bytes": 50,
+      "sha256": "2f46d8c1034b512499c885bedf373553e1081d355e29bf51cd669e2b15151891"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "3271faa08dfcfd894486be17ccfeb75d70ca19b1fca32931122f93b154b50f73"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "99fbbf66a8a6c60f46f07566166a1e9df2593681fe610b2ce32b49573f0ffd53"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/native-events.ndjson",
+      "bytes": 80063,
+      "sha256": "3f7ef55d0f4cda1ea8125b6a3b57c055efd0d8e36de79f8959a477a575efe1a6"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/native-events.sse",
+      "bytes": 73378,
+      "sha256": "205e18fd1739118bef97a575203c394ec5eddcb0f9a404982e19e66de0a29f59"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "becc735aedb2c8c7d9a3405bc101170d4300d62f1d1eeae4a32eb4c5933c178d"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/native-lifecycle.json",
+      "bytes": 727,
+      "sha256": "6383aedb6b7727ae65f995b989cf1afdc627f802cec2151a44681980e999dbf4"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/native-session.json",
+      "bytes": 1512,
+      "sha256": "bc534519a695a380a263f9b276e1d2fa7ac3aecd65218de9a6527d04ecf8dd13"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/process.json",
+      "bytes": 868,
+      "sha256": "2b3f6b021720908ddda1f41ec90bd443ad04d723b9d1bd053bca63c98301f42a"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/prompt.txt",
+      "bytes": 33140,
+      "sha256": "528879ffce1e70669a9ab664c1dddb37a139760eb5f1af0b72038b9310d92492"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/result.json",
+      "bytes": 5679,
+      "sha256": "98de68bcf6e7b01c8ec043112d2ca0c2412730fca85aa0ef5697383d0f811227"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/sdk-spans.json",
+      "bytes": 94083,
+      "sha256": "f7cd857e821f5e415503d9bb1ab11ed110679bf15075e0d05adc1c195f8ac44c"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/session.json",
+      "bytes": 41430,
+      "sha256": "a0bd4c79e349ceca5f3e9a8ebb40d11d237228df036a9c41a0b78f87506468c2"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "c709473671dd6d08ea0f554ba16bb0ac8e6d12cf7964ac2f6346e0aba469d7fa"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "d231f7f84006f69a731fff0498a0ba68296aaeda50b8f2b46a3ad72b04ed8e84"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-1/workflow.json",
+      "bytes": 6175,
+      "sha256": "19e734688fff4e6f6bd26c828aedb322741babdcab06351af4f45a8ee7ef8d8e"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/backend-process.json",
+      "bytes": 1343,
+      "sha256": "df8a2697b8892140cf002d01ea7184731bc40493fc8a06dc5465a10459f44cf3"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "15a944a2fac305fbcde94b190a3fd22e963264cbb8cea457eb04285e629971a0"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/export-process.json",
+      "bytes": 885,
+      "sha256": "d25c9943f66d33651fb68396131f64782f48ef9d3d31f53b9941eafb7980e501"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/export.stderr",
+      "bytes": 50,
+      "sha256": "1bab9b1fc4964661899a5ed69018627f2d784280ed826740175c099b75fd703c"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "eb681b9bc592e4b2331d8539ae7234b3a79c060852042da994093db73e4de432"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "b287f41148d2d9ad5b7d18eff331685aea46898c6083a027fbff8cbf9c5dc871"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/native-events.ndjson",
+      "bytes": 80393,
+      "sha256": "756509b5e1abca949dc8271589514acfdb306d102708ae3a5bb456b159d8d63c"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/native-events.sse",
+      "bytes": 73618,
+      "sha256": "68063b0ac5ab69922ffa715d999a1d104bcf073070ba8e47454959c41fae1114"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "75c2a544ddf99687d6ee5d96dec477d21732c2998a9e08a7842532eeabcc3ebb"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "9efac21baf2f5de373a5bce80fd1219366e68324f9a3c6e80dda0a088640bb79"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/native-session.json",
+      "bytes": 1514,
+      "sha256": "73afea82aff7f6ee0a9e14c658049f71d362d2ffae879ffa039bab3050a1377f"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/process.json",
+      "bytes": 886,
+      "sha256": "2c651836e6720c23830adfaf9727499e2408714c83bf396d37fc43d7f3a3575a"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/prompt.txt",
+      "bytes": 33140,
+      "sha256": "528879ffce1e70669a9ab664c1dddb37a139760eb5f1af0b72038b9310d92492"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/result.json",
+      "bytes": 5404,
+      "sha256": "7762ca020a8abe12f29b22a5061114c28e76c01fd4c3f9543947808504e25ef7"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/sdk-spans.json",
+      "bytes": 93823,
+      "sha256": "742f3fafb02f12065de1d2416af027f00f07492bc354a5b8d0e314a3558ea0f4"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/session.json",
+      "bytes": 41302,
+      "sha256": "ca967fed56a18c1a298fed6f53cf3eba5ac652179485f999145b3d4fcd0c3d28"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "26cd9335998eda5cb48e0576c6f1e3e739929d1b55946b7a1ea3b7540eccef94"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "b95368589f48ba23000a3cbc0d18ed1f9c5fd33a38aa506a83ae8efdf1c3cd05"
+    },
+    {
+      "file": "run/multihop-case-1-versions-native-2/workflow.json",
+      "bytes": 5906,
+      "sha256": "93e349b3d6982013ee5d82aab50212d4f815a12773b2db890ed4f9d6c5ac3f27"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/backend-process.json",
+      "bytes": 1339,
+      "sha256": "dd8977ca41ba451f193a74007661007bea4ba2757d17915063c30512389f1bcc"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/backend-ready.json",
+      "bytes": 1864,
+      "sha256": "c24a2043af68af2f4c127dee8c2d507b545ad2acffd35cbb9142c3daa9b2681f"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/export-process.json",
+      "bytes": 879,
+      "sha256": "0b7d145a8da789a0a8a76a839bc6a3d3e697b12a5113971b117c042bbd72ee99"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/export.stderr",
+      "bytes": 50,
+      "sha256": "ac608eee8bc986c1e302e109d1998d8ec721610e82b3cca9c7d7a8289e842eef"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "d884014df662acabd95b5c7559b0d099a65271186bb1653d448f9f696afade3f"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "aa2cf80fa88a26fff161109023976be0aef7ea3f230f99e0f961e24f93d90e73"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/native-events.ndjson",
+      "bytes": 53664,
+      "sha256": "149241dfabd3c912f0f87ad659205e7323699f20af998afce7f359bb49e15ad7"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/native-events.sse",
+      "bytes": 46934,
+      "sha256": "5796695acf01d22b7fb34902bfe3de9a825fb5fbe6627a877c8cd8d2e90b5022"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "9c7f545cb750582ea64907399629b2f13b167bb4a2e2bcf31096c094cbeb5ed9"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/native-lifecycle.json",
+      "bytes": 729,
+      "sha256": "21a7fb13bd6e81b445e3fe619293217e154886c493e66de3fe8957f8e6ff19b5"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/native-session.json",
+      "bytes": 1513,
+      "sha256": "b33c8861ae9de16a3744bb88bd0a71b5e89e9d4a59d1622dfe87e804606594c6"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/process.json",
+      "bytes": 880,
+      "sha256": "bac2d5b8305245b823a958259da786e7c55ff0a8d8cd064b49be3b049e15f10c"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/prompt.txt",
+      "bytes": 8278,
+      "sha256": "166a78fdcf01d24467f15e1eaf4fc3f920e691c2e3170a9344ab57fe29159067"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/result.json",
+      "bytes": 5692,
+      "sha256": "0dd7b315925dfffaa5ebcfe501e70205137d62978a3dc116c8a41ef6ec4511ee"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/sdk-spans.json",
+      "bytes": 33268,
+      "sha256": "320f46270d35a0bc59f4fb1541d745583c4a9fc66975df34eb249759bcc052ac"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/session.json",
+      "bytes": 14730,
+      "sha256": "7a466817c335285a35f1905915044d325626304f7b87e488a89f8d6af48864a6"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "933511ba898111f3f2ac0ce8d00cee6719680cc6fdf24dac9161165dec309642"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "09e3199b0a658691621cffff975d09ce9d94e0518311fd590d5121a8d3725833"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/backend-process.json",
+      "bytes": 1340,
+      "sha256": "0a0b90e0c0fed99faefb5c37d723827b97ceff00e927767b187c39b504b00698"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/backend-ready.json",
+      "bytes": 1864,
+      "sha256": "979a9a58c3497f82111ae25e0ce4796ea8df58f13717c03ddbd28f463033658b"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/export-process.json",
+      "bytes": 879,
+      "sha256": "43188db94e1ddef65389c3262fe1fe7740aca4b82c0cc01bfcac3667dc12fe05"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/export.stderr",
+      "bytes": 50,
+      "sha256": "6860ee9e2683303c3d6010f6505d95791914732d90e2da81400c38b98aea725a"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "edbe027cfacbc8f93749b45afe3d9acfcbdfa20dc150fa6825f57648c35eafa1"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/native-events-status.json",
+      "bytes": 407,
+      "sha256": "a38e923330a6e06b1e897a0ba1f35e543aaf54461ae807abcb3b1d435d979808"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/native-events.ndjson",
+      "bytes": 38618,
+      "sha256": "cfc73a9f88e80d6f6ffcbbacbd6e8010451e73445bf0591a086e85c36a02cc62"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/native-events.sse",
+      "bytes": 33058,
+      "sha256": "52ef13c950523e3fc182a71793884e57c28e2bf4279d474aba033784532f6e9f"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "d58febabb3fed2087e66edb6985292438260948c7b28614896c5bad3eeeb2d35"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "7891f3c69c2852785c25c9dc675c3277ae4863ab2159cf98dcd8c7a183399ca5"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/native-session.json",
+      "bytes": 1515,
+      "sha256": "ad2b2a9673cbe3278e38f36dd5bb17e61757045037ae97f7640838d30f2deb6c"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/process.json",
+      "bytes": 874,
+      "sha256": "4463fc838800d87a1310b12ad9596fe29cfa75d711cd3857e418baf898a6a52b"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/prompt.txt",
+      "bytes": 2902,
+      "sha256": "2e56b3e62b2b4ec529934daf53d0d57d4250a7d0f3847f10d047b15d961de875"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/result.json",
+      "bytes": 4598,
+      "sha256": "156f7a0424bc1a00ebd1114e31a034e645e9227b4fa1b10fe8992e8440a7e83f"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/sdk-spans.json",
+      "bytes": 15593,
+      "sha256": "337da3f769050b1f082f3db6626821ba8045d84571fb57dcab8a4efda3bbd762"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/session.json",
+      "bytes": 7842,
+      "sha256": "a98624c0ed44c83283311c67685b38af7598dea2d332a481128f1d54b4aabb34"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "a167d56147c1d8ac6f14519e6e6a2e39682f886912c7374b3365cb000d4b1f4d"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1-generation/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "85068565d83590ed5ec24a314965f04195d1c6c636782acadd85d35f09a30b8d"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1/execution-validation.json",
+      "bytes": 67,
+      "sha256": "3484e895e0f688b202be496c012b6b984c81c3d73a7d8ac4313dcb3d67cff3b5"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1/generation.json",
+      "bytes": 868,
+      "sha256": "bd62fe26adf307fe9ff8da5ac1568f3528b12659b40ad7c143727a1053251f4a"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1/official-runtime/descendants.json",
+      "bytes": 688,
+      "sha256": "e6f44a41357713217cad8041ff58022a6ae169ce3c3f6ebdee6913d1f3d132b6"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1/official-runtime/input.json",
+      "bytes": 8439,
+      "sha256": "f7caa10acc16f4dbd8de0c158c9b818c446e34f96486068f57f0526df3f75841"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1/official-runtime/process.json",
+      "bytes": 1126,
+      "sha256": "6714eb799691ced38d8a5d1ef382755b8f7fa46c6690bb47f3a087160f5f88ea"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1/official-runtime/result.v8",
+      "bytes": 50066,
+      "sha256": "cccda3fdb79a504bae4ad34f88d49a482149bcd65ae41c3a31f13ded70cc341b"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1/official-runtime/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1/official-runtime/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1/official-runtime/transport.json",
+      "bytes": 31103,
+      "sha256": "06c230c28f0e41df9cbdf2d1b5071f5e5983df5740fcf32f5c5a4ffc7ed9be20"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1/program.js",
+      "bytes": 792,
+      "sha256": "e3021dccd47d5a4e3e727adb9b86e9cc9c75bd8ed830f566bf5ad5b82902dbb8"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-1/workflow.json",
+      "bytes": 11127,
+      "sha256": "47ae4ae78d1127cb8a3e565690d8a6b3b18e7ca27b89f1caf5ccdbc3b6bbeb64"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/backend-process.json",
+      "bytes": 1348,
+      "sha256": "4994aa01ea8a67bfa78186617af950c3d60ba61af90873fbd88b49b2a43cd918"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "d7418a7d23f1679405c8deb8d69096b12dd1f4610ad41fb7779a467cf1d6c7b0"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/export-process.json",
+      "bytes": 886,
+      "sha256": "a1394184cc194843bc827e81aaae56eb2d12e35278a3a6fc014a3a9da103deaf"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/export.stderr",
+      "bytes": 50,
+      "sha256": "813048842a64ac6a98dced1b333ad97f4a49522595f1fd89e2af6c4cd72bf885"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "e6adfd172c28096103787ce75777a1b83b75c09580975ce0bbf9fe62f0c7cd63"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "4fadceaa2e6cf63cb70475c5c00ae85b56b8bed629697c3e5f73958ae320bd4f"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/native-events.ndjson",
+      "bytes": 52120,
+      "sha256": "025a805ba25ad188e6f825056fefd430f48ae5dc2736ac6155e1fbfcc16838c8"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/native-events.sse",
+      "bytes": 45570,
+      "sha256": "a1c2184acbab3c4f5c0e5147f5d6e54bbb997783f78b929ba8e2623fed61b8ff"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "53f8bd4e134c162ccd0a3e39cec6488b20dbff41246059f7eda4d4fa8d8be0ce"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "2b864fb0f0fedd79fe71a1d5628b2247a00d954e6a8e608eb060f57f1bbebd0f"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/native-session.json",
+      "bytes": 1513,
+      "sha256": "93c1fe185e39eb7ce1f5a4bb6d9aabdb63ce3a8bc47082b7a9a2178fe62249c9"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/process.json",
+      "bytes": 886,
+      "sha256": "d01c6f9e4838983e88f744b087fe9b804811f6a6f3d7c839a8f103db15c736f0"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/prompt.txt",
+      "bytes": 8046,
+      "sha256": "18367a25c1c4a40e80ea54306dd5c694174c20cb9a9deb657c5690f72dd176a6"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/result.json",
+      "bytes": 5581,
+      "sha256": "98f58de0233c8880b89e8e72d88f3a5b28e698c69375d4b530df9682eef2b8ce"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/sdk-spans.json",
+      "bytes": 32524,
+      "sha256": "3911e0af6ac0ba93b72bc975e573b09867bbe6403f55c027540d170b731f4c77"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/session.json",
+      "bytes": 14414,
+      "sha256": "400531306d40846c0308c5496d70ee2cfec083b65e21fa4a1e56556b97b4b861"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "6b3d8dafb3340342efc63e6ae93f7636097ea6cc6211a8cbd0a39c09d6bc0516"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "920bbfe1959f91a364875a0c4a4075753a8618488df3fbd4bab32c49af18b5fd"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/backend-process.json",
+      "bytes": 1349,
+      "sha256": "0e82e8823177499f9d13d3721295328450c56de6d7b991fb42efdbeaa0794aba"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "215d4396df578bd17a8857d331b3a23f02fceb502cf9f8162c3c83a9cc4b6874"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/export-process.json",
+      "bytes": 885,
+      "sha256": "0fa7936c166a5a7aee2069ebf1e810076c075dce27e4001395a695222c844bb6"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/export.stderr",
+      "bytes": 50,
+      "sha256": "b7dfdac793268a7b3112cd1aca57e1edee0fdb3b5574150f5264424bc36b5570"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "507b68b446097be6cbbb02c558ed5d5022af9597517023eafb91b7da1228fba5"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/native-events-status.json",
+      "bytes": 407,
+      "sha256": "ceb397ed361003edbe07dfb7262b703f733dba85bf769e011ee6a5c9a689cba3"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/native-events.ndjson",
+      "bytes": 34274,
+      "sha256": "da3b9c19beb106baeedab485188e115f9127e3e16e00eea1fca1e26f1229f9a0"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/native-events.sse",
+      "bytes": 29299,
+      "sha256": "c8ba477b962f34817730e3b43ecc40402020a3c877707d648470c6700fc783fb"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "a66ac252c3694acca905ee71951069726dd361a12f58a316dbb91a269230e018"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "10ff8b0069b4bc68300bca896388ef05bf03e0254641ddcd96d74575d2dddff6"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/native-session.json",
+      "bytes": 1512,
+      "sha256": "6980b8eb6421acb379a70a22d1e0822a9d8426b0a15fc72246bc11af8ae5aef3"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/process.json",
+      "bytes": 886,
+      "sha256": "1c637083821ffa0aab264e1206739f96b7b6d9e1d47869f66d688eee35c79ca8"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/prompt.txt",
+      "bytes": 2902,
+      "sha256": "2e56b3e62b2b4ec529934daf53d0d57d4250a7d0f3847f10d047b15d961de875"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/result.json",
+      "bytes": 4077,
+      "sha256": "72de6f8c190ffe4544c47154c0fa7a58ede344d0c925de05bc45c6744d4ed4a9"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/sdk-spans.json",
+      "bytes": 15074,
+      "sha256": "0fe3097416152fbb56b99d63ed043063b225fd006c227de8400fc09d2da7037f"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/session.json",
+      "bytes": 7579,
+      "sha256": "18ad47409c417281b8ec7c61b746b066d5433e870ab94925d1f7cec05d20d2e7"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "4c94db7496897ace64966bb8f480d7e5ff102126c2192b1f92b9da7a16185691"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2-generation/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "e9fb5169a48c889042e61832e8affaa6435c9543750e2a7321deb3bb429ca4a1"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2/execution-validation.json",
+      "bytes": 67,
+      "sha256": "3484e895e0f688b202be496c012b6b984c81c3d73a7d8ac4313dcb3d67cff3b5"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2/generation.json",
+      "bytes": 636,
+      "sha256": "ec0696ff5f9bc570bb6e2ab711bad945f277da456cf856b271ac3fde8c314754"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2/official-runtime/descendants.json",
+      "bytes": 699,
+      "sha256": "7e57af22765fa45b1093925047481a456e927cc519c1a29dae9418511ca0312d"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2/official-runtime/input.json",
+      "bytes": 8207,
+      "sha256": "2d754fe5562e928ee9642b6e072ae6c337884d98b8f29b8b45010312beabc281"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2/official-runtime/process.json",
+      "bytes": 1138,
+      "sha256": "616b9a767d8598a356049b218336a049e186494d864fa96341048ee87e7a9d3a"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2/official-runtime/result.v8",
+      "bytes": 50066,
+      "sha256": "96d5f4a8ff64a888b6630e5e4276dd9162b001d64f3d5a69cf210e627d21b12e"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2/official-runtime/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2/official-runtime/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2/official-runtime/transport.json",
+      "bytes": 31104,
+      "sha256": "9d815b25dd8707014ea8f52a251d121944220cabf5812dbb83e865cef694de79"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2/program.js",
+      "bytes": 588,
+      "sha256": "2d74860610430cff688fa6352bd646c97cba81c6c91f6f8f5b667f5359cee0c5"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-codemode-2/workflow.json",
+      "bytes": 10500,
+      "sha256": "6e8c57d7d4cc8a2c862c932f32e1c429d39a870d87001a9a195774d7ecf5bf0b"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/backend-process.json",
+      "bytes": 1339,
+      "sha256": "00a3eb92c96ff8299746ebb198bdd3e99343868f8527b533070db904447e8268"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/backend-ready.json",
+      "bytes": 1864,
+      "sha256": "1354821cd2bfc8f6caa4f048345324e0515c4369cc05626ddadb18f994c15d2e"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/export-process.json",
+      "bytes": 879,
+      "sha256": "67d6c65851352dc9dc538797616c2c7aa404bcb0bfe3c2b1ce2a96e481e40e55"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/export.stderr",
+      "bytes": 50,
+      "sha256": "01ab94cc449391e2558715af385342ab3ee8689d48f658248aec5474dc72ca98"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "d3e66995b0de08067e4f17c9cf0b7ca662823e4e8a9e5e2bf0576554b95dd088"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "f5bb8f6cdbadc6fcc2d78a9861429bac2b2fe34e6f38c85b9136715b2229d8c1"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/native-events.ndjson",
+      "bytes": 55959,
+      "sha256": "44dfa5b481736b03592dd98fadbd8706157bff1c2af1254cdec1f46775a70dc7"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/native-events.sse",
+      "bytes": 48194,
+      "sha256": "e780b57208c7670e01c64f4406d0d34d179efdc301482df59cc4788cbf73e3b7"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "b678cdc263686c08e75e7a0340d3c9858adde3353d9c8dd6b68547bb20b47938"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "726f602ac233b167ba9011b31d4f2fd8d3dcff2b4d246bed44f6616946ed6c03"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/native-session.json",
+      "bytes": 1515,
+      "sha256": "fe6a1bda343c068af4e26cc184d8db7f9675d098c4243af2e4e358f75acd765f"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/process.json",
+      "bytes": 879,
+      "sha256": "a7cb1563445da4c5404a2e7cec5657a46caa13be951da6a2541a601b93095fac"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/prompt.txt",
+      "bytes": 4065,
+      "sha256": "0fec2deb3e9434e0ea5baf6cf270aea4abae07c418b114737c485765310dbb0f"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/result.json",
+      "bytes": 6261,
+      "sha256": "95000db3fbb7fef083d53312ee774854feddd989c2975978f9866f5a1f8e57d9"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/sdk-spans.json",
+      "bytes": 20571,
+      "sha256": "d8ba1e0e5f251e8f8e1dbbd78714a1c02e8c50c8abdbb5672240a51d77554a85"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/session.json",
+      "bytes": 9992,
+      "sha256": "25b4a59ccaab3527bb4b078150fb0d2cc79da9f4126142fbb458d76e42edd063"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "12cd59c6e76ea1d0cdf22f7e7dbdd6a037255a394ef2157c654739d4b3294f92"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "292b6cd8718482021aae792290e3e4ffe207f226a3ad48483c61bc9f1fac5e5a"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-1/workflow.json",
+      "bytes": 6767,
+      "sha256": "5f49e6567798ff120e0be9022d1327f5b557ee1e31d2d59dbea642cb15bf3271"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/backend-process.json",
+      "bytes": 1349,
+      "sha256": "e95d640a8ed06f094437540e2e05b6e84c173462c1f91d1ed9347779c71c3e24"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "f180b1b43c2ab908e5fff6d37510ec1471023fc4f5f324b8c3416ef07e98737d"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/export-process.json",
+      "bytes": 885,
+      "sha256": "99b3e0d0ffb92ebfe53577071561dec9657fae1d8d6026ec854cbc901fec0299"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/export.stderr",
+      "bytes": 50,
+      "sha256": "b16ecc8521e1ab3f0985f5e6760656ddc8ce72112e99e8a43f6aeaea20744d7e"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "e5365332957c6b70f769c70d4b655a7bb89677b5bf0af2248e1768ce0e4291b6"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "254c709a73409f804e979442bcaf5c42b5de305947787fb3676d4ba0273f43f3"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/native-events.ndjson",
+      "bytes": 57118,
+      "sha256": "5107643df4c8a490f40e8865f290f5ab4c2f3311bf38c9afe0f644b7ea6f3bb8"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/native-events.sse",
+      "bytes": 49173,
+      "sha256": "7fc34729702109b2666d1fa825d079deb95a48cce0b9b931e0b56c54eab55f2a"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "a4152d7242d6ba199d309a8196e3723ed669517106d82e4c302254aa1b4b097c"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "79dc65e8d7f99c26733a8dfef07e594f5d92196b3963083312c28a7b4582da28"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/native-session.json",
+      "bytes": 1515,
+      "sha256": "d4becfcbbe80fc2eb26ed8f4862d3ce5caa6cb37c39de3936aee9fc6ef37203b"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/process.json",
+      "bytes": 885,
+      "sha256": "c578ce7185bba78a805fa7804bce1b2fd22a1fbdb9b6fdea0df6663e7d5788c7"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/prompt.txt",
+      "bytes": 4065,
+      "sha256": "0fec2deb3e9434e0ea5baf6cf270aea4abae07c418b114737c485765310dbb0f"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/result.json",
+      "bytes": 6407,
+      "sha256": "800cdbf7f43e0f5e84d153c7043352cc583d8e38ae8240876603911a309ccd48"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/sdk-spans.json",
+      "bytes": 20719,
+      "sha256": "2382c57019d9e5b8dd9f874be86e736f9bda84ad638784da47974792be65854a"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/session.json",
+      "bytes": 10065,
+      "sha256": "58e95611c14f4956e17425e60a6cd6fb41ae677d93588ea80e13a1944201f25b"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "a44674a2f96582e6cac7befe9fdcfcf51c9377d549c35c7a18e52b7d4c67fe26"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "591f0447a75139cb02e31135610b54bdcbca02aca5ee6b1d66b5cbb905d946aa"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-lean-2/workflow.json",
+      "bytes": 6913,
+      "sha256": "00c6f938df2b3c7638cc7eca2c437e3c5a12f00529d0c8ba94d0d059e69f6e1b"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/backend-process.json",
+      "bytes": 1339,
+      "sha256": "ef087cceafb771b1829f2f0324b522eeef217f3121c3df13e41fddef038650a5"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/backend-ready.json",
+      "bytes": 1864,
+      "sha256": "be166fc3e4467ad2a3944ef724e3dc2f02d1133c13b17398acc1fe2701f22e4a"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/export-process.json",
+      "bytes": 879,
+      "sha256": "d205ea6f01e156a26bc3cb324bf48ca0716fb54d89e33f5f8db2b41a91274229"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/export.stderr",
+      "bytes": 50,
+      "sha256": "3792cf13be2b11fddc80cb0380c554484a167235178b0fb8b27d011fad07be3d"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "488e2d06b2be5a2a0b19444dbfed34f4c8e6c65f87989d8dffd732aa34238cf9"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "771890a78f66774eefc6650a6f3b3374db6a3752a5c7d74b379c7aa975ac1a7f"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/native-events.ndjson",
+      "bytes": 48087,
+      "sha256": "60c09cbe28dd465500592cf7a0b1a9dbc668431dc56002a2d26575b360cb4435"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/native-events.sse",
+      "bytes": 41762,
+      "sha256": "e2e716716a29004ce82c3580de27c0971dd10a5149f10eb9001807f106018fa8"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "9dd735fae1c41817e1db159e79b53f32f9ba2fcdf2567ce208f2589c82af8b65"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/native-lifecycle.json",
+      "bytes": 727,
+      "sha256": "682e7980f5b2dfef566ca8b01ce98cfe30aeaf949b8c5eee2dea626dac3144ed"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/native-session.json",
+      "bytes": 1513,
+      "sha256": "3d476d2a182ddd7be990fa15cc2c35b5c96de2e3e3a0b5ecbbfd8b1e60c66e35"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/process.json",
+      "bytes": 880,
+      "sha256": "a3b8d8cf44447945da34f53d49c00def332a09614d2d47bbd5843927ab209fdb"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/prompt.txt",
+      "bytes": 6164,
+      "sha256": "4dd4a5fc55349ed26f0dc3476106452e3ee57a3ef0d0149eee67af624681f728"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/result.json",
+      "bytes": 5481,
+      "sha256": "d481cd90085679c4b0b8f9889431ac2c2743c5042a7f4a6b7465ec2170cc9f19"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/sdk-spans.json",
+      "bytes": 25179,
+      "sha256": "d50e30f471aaf28b815f21f28eaf67bda11e98d09a1314d9e3c1244e9dc6724c"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/session.json",
+      "bytes": 11895,
+      "sha256": "9b21f78fe9591e1f845f0803248c4ac694d38a786ef5c8aac8e5f4c855d626dc"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "b17a2f0eaaa9c8da4dd9e324b84226cc4891b5807cbaa041832a74e4f9294c47"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "a57124565629aea013fccfcfde5474461ed489096cfd23c050cb8c6c0e71cc02"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-1/workflow.json",
+      "bytes": 5989,
+      "sha256": "bb88c93ae59b130135764e34abcec288a47d284a65ffd6a8fe04e4abe66d678e"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/backend-process.json",
+      "bytes": 1349,
+      "sha256": "0b2e3d068eabc700bf3e48c7ea3c1ff79cbc176a7e09240eed0ed09080ee95e0"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "ff479e215ca25bf960ac3658501b45e03cda2a01b66e232663d658fe20d26140"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/export-process.json",
+      "bytes": 885,
+      "sha256": "e7f35ea76412116fcb3c3c62f25ff1b88ed2be98156eb9430718c70a1ed70676"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/export.stderr",
+      "bytes": 50,
+      "sha256": "040799a5d5da240e49de570b0ba28f8f72a221ed68abdc80e8f0e62bcfd406c1"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "281c16d9f096c2ef3d515bf015f224fc5ea0d1b857d3c4cb8252782207e5cc46"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "9b0810b193fa8ddc85924dd9ab9b6746f61aca7e21c90cf9a0df28b6fc69dcf4"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/native-events.ndjson",
+      "bytes": 54271,
+      "sha256": "a0d0320962d2ac60d3fa892879bb3a7b70f9fa3c5851502597ed9f0cc2918b00"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/native-events.sse",
+      "bytes": 47091,
+      "sha256": "c81401129e6ef1afa0aa257e4cceb43b024f4c8b6672e7bc2d2484a4cae93e55"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "d7a4bed47095fbebad80811be2b45b9a92578dca949cfe4facec7612bc1407ef"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/native-lifecycle.json",
+      "bytes": 727,
+      "sha256": "4370cd7c5e1742bf7f6a526c1e952e4ae8d922a87aceec50c62ec1b219f112c3"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/native-session.json",
+      "bytes": 1512,
+      "sha256": "3771d73700d8e35f563df1c6e3e7ba921bc610e188b13050a82913b16145ec37"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/process.json",
+      "bytes": 886,
+      "sha256": "1a2a6c44f8a998dacdb32999250e14725c7ee0fc3d4c9bd050fdf6629a2151b1"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/prompt.txt",
+      "bytes": 6164,
+      "sha256": "4dd4a5fc55349ed26f0dc3476106452e3ee57a3ef0d0149eee67af624681f728"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/result.json",
+      "bytes": 6097,
+      "sha256": "c194080df69d3034360fb32fc995b047d573185bc0adc756d156d658a0bfd7f4"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/sdk-spans.json",
+      "bytes": 25801,
+      "sha256": "fc265760fbc72f4efad2954c0b6b54d113b58b41d405e0659fcef0c9969d9825"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/session.json",
+      "bytes": 12205,
+      "sha256": "e0c9c4e97a7f3a16d6e4cb9e7b0c14b062c0a36b97d903fd900168bc0d7c9d6a"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "1e7016d6f086057b1e69a1f7b4f8c804750761958aae13f76c3889c3201477f8"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "c977dcd5d1cad14f5fed66df2a8203764667904d96ffd17604fc4a0d14319777"
+    },
+    {
+      "file": "run/multihop-case-2-partial-fanout-native-2/workflow.json",
+      "bytes": 6604,
+      "sha256": "23b20b102ef9693130b0c897bb80cf42cf941792a99cfb4c330c9ee75292ab04"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/backend-process.json",
+      "bytes": 1333,
+      "sha256": "724c5457c036b39709eb2958f99f1a738b978ed6d0d4cb47f283a098d13b5225"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/backend-ready.json",
+      "bytes": 1864,
+      "sha256": "e7c3365f56a2e456c2bd12c5111c0bc529e02c8b2188ba90a198375c0233fbe8"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/export-process.json",
+      "bytes": 879,
+      "sha256": "888439dc77aadf3f6c1f74060be0f8b2f06598848ea79bb0d0c9d067c1553608"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/export.stderr",
+      "bytes": 50,
+      "sha256": "49d285eed94a512601a73eededff39ff080bcf34445691a4bff13d2a28b58929"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "2a47fb9f0e17fc7025f61bdda157ed73d1aef00b785abcff6826c44a293fa9e6"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "e0dbc67a79512eec5fba188a766f958d4ea69c371306968f42745021db2f78d6"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/native-events.ndjson",
+      "bytes": 57051,
+      "sha256": "5d8558a736577e4553d6384127603cf16732901b0c28900a7361626b96241bcf"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/native-events.sse",
+      "bytes": 49916,
+      "sha256": "0402f13bc617d4dbf2532906ea2fbbb2c24ac39371569e0cda71d959c4a239e3"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "ef0849b0be503d4010fb132963b35145e72fe41f955a55fb201afaab82090d42"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "27451b2d45cd39453f6984299b8d0ac9bca92d1bccda8c86f64a942191037619"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/native-session.json",
+      "bytes": 1515,
+      "sha256": "e89826ed57f34214ef661ca86b55a89e6d4d6b2804902b236360797ac5292bc3"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/process.json",
+      "bytes": 880,
+      "sha256": "97e3663c1aac74996e73b1d72b4a4a8e148cf93d43fde47cdffee409ba01df5c"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/prompt.txt",
+      "bytes": 8894,
+      "sha256": "596a042e2866188d540515205cb0c64edcd422fe7a02491e489cba28dad159ef"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/result.json",
+      "bytes": 5379,
+      "sha256": "3dde059ebb187052bfe08442f17c6b5d9bfb662c20a6035bf2924b24998ac67a"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/sdk-spans.json",
+      "bytes": 36811,
+      "sha256": "ca6288796a2996a741cb7bf0db0ed5c9f4f98edcfc3a6e3e119c33d0011bbfcd"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/session.json",
+      "bytes": 15629,
+      "sha256": "5761abe74c81411b998a15822f728dc816fcc0b2f0c5c30ae646fe24cc561528"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "bf9c1231a78629ccf2d7b8c1bacaecb8a3c1b3a3db4d7bccd7d0f13337fa7818"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "00a4bbda30726e3c4d1002ee7099d0e79fe95ddc475c5949ddfb751e718ae5ea"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/backend-process.json",
+      "bytes": 1334,
+      "sha256": "a62049f91fd9baaf4f78ba027c96348d67ad47cfa7a271c1977ffe8c2b149ce5"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/backend-ready.json",
+      "bytes": 1864,
+      "sha256": "27f241d79a04360b2d5a694e2e89dba2f8e35ad83add1ff1249e9b3c1d297d04"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/export-process.json",
+      "bytes": 879,
+      "sha256": "a121006b947eba9805176b74b2c80ad469571086f0009af3fbf389dc7634785b"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/export.stderr",
+      "bytes": 50,
+      "sha256": "3717cd51379bcdf5d926599c29e28de4ecef9fda642543ad02436e267a7fcb52"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "0c0aa9dd5db4c2013618a8a73983165c04725495b84a8c6e2139fe9c6a79ebf7"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/native-events-status.json",
+      "bytes": 407,
+      "sha256": "22e48c9884b46bcbec21556ee3321406a6327cbf22df456c8daa5b76494f67e5"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/native-events.ndjson",
+      "bytes": 42438,
+      "sha256": "421e64cf46416848bf6face7462fe14eb213b692e06978de7f977ab01470b1eb"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/native-events.sse",
+      "bytes": 36383,
+      "sha256": "61a9686fcefbf8d18188279382d3bf66d2e254dd1a5731c5759e306c38d5bff5"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "8f85a36d1a220e12fd5650308f077d17b5399ab3ddfab43e5dd2e982d6358700"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "91674d955eb32c05cbdb0e178bb396ae8ecdd32089d3251323e9d69270ec2b62"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/native-session.json",
+      "bytes": 1512,
+      "sha256": "6d4c1d43e6507c0ab1a880497f06adfe09b5e03a1b90efe73d319389094f6f59"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/process.json",
+      "bytes": 880,
+      "sha256": "8ac66c73967ed3780f417938ee50b382db1536ca38b58cd6af005a990466dced"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/prompt.txt",
+      "bytes": 3062,
+      "sha256": "71cd4d8754caf50750a5c74feebd75a7228134516c7c7bd4740586ca9ed6829b"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/result.json",
+      "bytes": 5040,
+      "sha256": "9cf48fe5457b53af4f03f9edeb5843a900f0ed82b6ae27d8eb848c8b9347f268"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/sdk-spans.json",
+      "bytes": 16441,
+      "sha256": "49a28003571bbc8a7cbd89cf3fd4c923a8509ef9b519c1dbf9f934050b52a9f9"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/session.json",
+      "bytes": 8232,
+      "sha256": "091e5358ea1405b3d89ade7a47e8d1384fdb8de6162fb0eea60439e35fb4972a"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "d196a4f142dab73530bc51d42078f6c0cfad798307d634325e395518757e8ebf"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1-generation/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "6712476b1fdf9b6091b2dd0813e2f8e7146d3bd4adb81c29ad268e0287f3ae66"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1/execution-validation.json",
+      "bytes": 67,
+      "sha256": "3484e895e0f688b202be496c012b6b984c81c3d73a7d8ac4313dcb3d67cff3b5"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1/generation.json",
+      "bytes": 1072,
+      "sha256": "fcb3af64cea11ce399bf1e7ab0f54a1199c25d16af55654c3162b13d570e75dc"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1/official-runtime/descendants.json",
+      "bytes": 688,
+      "sha256": "b8eb37db82a733459c8d88d242978362819c0193473b6eaf4976a1e98c9af59a"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1/official-runtime/input.json",
+      "bytes": 9097,
+      "sha256": "5bbedc6a62ca3e28321c126bb1f6e84fe295c1f807e549d4050cf4bc86889ae9"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1/official-runtime/process.json",
+      "bytes": 1126,
+      "sha256": "b6d75c2bf122a28188166ce6f0115bb71376d1d1173f7d7a86935ae83fb459bf"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1/official-runtime/result.v8",
+      "bytes": 51343,
+      "sha256": "c7ccbd84a602bc7a8ef433182f4f709327a4ad06670905b17a4ca874e3d9c4c7"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1/official-runtime/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1/official-runtime/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1/official-runtime/transport.json",
+      "bytes": 33221,
+      "sha256": "42c0a592f12c9171ae7b6f16bd5c373cea5fd44ecafdf8be73afcf729480a566"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1/program.js",
+      "bytes": 986,
+      "sha256": "6f254d189f422e22516bca8b171435f990247c1f7adcaa688dbab04644cbbd9e"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-1/workflow.json",
+      "bytes": 11262,
+      "sha256": "d93575abd49a1800a0743510c1dc61419c65c0ae8d570076d7d5a5dc5f611c90"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/backend-process.json",
+      "bytes": 1348,
+      "sha256": "996262312f8e52ed1ad78b072159e7127cea20392767ee15f4d92e1cdd88f1d6"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "ae4308f599649325016124c7d2e8f005844c112005cfb37c0db284d3f461a240"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/export-process.json",
+      "bytes": 885,
+      "sha256": "8353cfc59c7e009690abc08393957f7161cfb001ed54303ef17aca20c5982908"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/export.stderr",
+      "bytes": 50,
+      "sha256": "dcb47f76ec415e13292bdc80ca267b418d9726682f1699efa680c402a77c1388"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "d3a344b40b1df244ac5d89bc155557c143e20ea50dc093fd33a666d15188b3e6"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "2facd7ad1046998619831964eb213f0aca828815a5dd839c408214db8e49813a"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/native-events.ndjson",
+      "bytes": 60118,
+      "sha256": "db3972a561d132b1071277a53ffd6aee2e379746f7425eeabac7caf1485eb91a"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/native-events.sse",
+      "bytes": 52578,
+      "sha256": "6d54a5895e2303c01450d6578df7629df11079f19dbfcbc334a0dee2e7f4e0cd"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "65e707a4e5aab406bea15916b51a6a43921e6970ec40e4b442be3fe411ca0a9f"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/native-lifecycle.json",
+      "bytes": 729,
+      "sha256": "05b8748f3fb78c2b35d4f20767ebb0fecb2147bb290360961f13b784554ffba1"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/native-session.json",
+      "bytes": 1512,
+      "sha256": "e52c53d6dc28839d92bd5336be46de19594b3bb8dc14bb6c547f7cf9b0da4475"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/process.json",
+      "bytes": 886,
+      "sha256": "3b2c19c332d73bed1b94c6dfc94d40c2befb7045cf1224e96b9c8327f2057d2e"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/prompt.txt",
+      "bytes": 8894,
+      "sha256": "596a042e2866188d540515205cb0c64edcd422fe7a02491e489cba28dad159ef"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/result.json",
+      "bytes": 5984,
+      "sha256": "de36bd04a41d7a3a20154516aa3c5e2238e0f36f90a11ee92d4c70dc92d60838"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/sdk-spans.json",
+      "bytes": 37411,
+      "sha256": "116122cfdcad155418263019af4c27c34cf791344f51155342eba0a6f7ce8132"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/session.json",
+      "bytes": 15928,
+      "sha256": "08412b8f077227b323f9689b6cb7c03e1684ec262df9a165a387179668e9c6fd"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/stdout.jsonl",
+      "bytes": 2571,
+      "sha256": "293855568a7c1381abcd75a24edb1fd09def08367c2b3828e4721645850a8ef6"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "52f952ecc98c26b2edf2239dd5050c5e198a550bcd27a04b636ba6f178ab8c1a"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/backend-process.json",
+      "bytes": 1348,
+      "sha256": "a99ed5d8aaaf972ac59dbd4afb12e03e4448edfa24b63ce2c14f7b5085908948"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "05aaf638d5058396e6d2a02f8698161a07d59f45b5932d6795210ef0020f6ae4"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/export-process.json",
+      "bytes": 884,
+      "sha256": "a6af17f1c7e1cd01572f566db078777dcb1901c3a499ae578921034ac42b84b6"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/export.stderr",
+      "bytes": 50,
+      "sha256": "b51584d6cad20cff425bac481827f05a4ba8527144b0589e3438d6db10427864"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "e791247a7ea7a8ab84f013827af0c5d57c6238d9efdb16d5d86f2b036f9bfb9e"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/native-events-status.json",
+      "bytes": 407,
+      "sha256": "889974aeb242c6181a8522e0f05d7c3133f022e72ab443c3337e91e100ae1866"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/native-events.ndjson",
+      "bytes": 42448,
+      "sha256": "123cba8108c848c4e2795853535aa1d7816970af1a7ff836291e29773c11f3df"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/native-events.sse",
+      "bytes": 36393,
+      "sha256": "bf24b91dd08aa56a1a52a57f6b1c24ea82019a34b470abb36d3f7b19fd19a632"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "66f4c4128d9f1e649b669d5778ee6d81ded9a9644844ddb6aa628f84777d96f2"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "162e13034ba4a4704f0745a5951688e9485cf9f2547b093aa6171e66deb2ab32"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/native-session.json",
+      "bytes": 1514,
+      "sha256": "80d90a13dcc38cc1ebfd028beae23e252c26aac0d8e74950d78eb3f0d7259144"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/process.json",
+      "bytes": 886,
+      "sha256": "b0f7c546b9213b7b235bb37c6fd91f34ec0cd4ee666f0e8e0869a70501fd968f"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/prompt.txt",
+      "bytes": 3062,
+      "sha256": "71cd4d8754caf50750a5c74feebd75a7228134516c7c7bd4740586ca9ed6829b"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/result.json",
+      "bytes": 5040,
+      "sha256": "5218f3437bc313b753c9547e749b991a88b35571a88c9fe732522da6598209ab"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/sdk-spans.json",
+      "bytes": 16433,
+      "sha256": "1535fdb1c3e73c3e25dc3c83eecad54702bccc2a7429e23ded7d8c8e0cab74c2"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/session.json",
+      "bytes": 8234,
+      "sha256": "dd359f24b408f9937b48dc435ff2ee21ae055e1945c7192c448b818ccc596617"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "f0e436207aeedaf180084f52281377c482513469edfb7254b344a4e391939ae2"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2-generation/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "80dbe3f4a909799ab5fb778241ff92f28ef89a85a5e3f4701e68c6415432bc8c"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2/execution-validation.json",
+      "bytes": 67,
+      "sha256": "3484e895e0f688b202be496c012b6b984c81c3d73a7d8ac4313dcb3d67cff3b5"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2/generation.json",
+      "bytes": 1072,
+      "sha256": "fcb3af64cea11ce399bf1e7ab0f54a1199c25d16af55654c3162b13d570e75dc"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2/official-runtime/descendants.json",
+      "bytes": 699,
+      "sha256": "3fffdab26d13298207433756a95c74e585652d24723feeddadc94661870bdcb8"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2/official-runtime/input.json",
+      "bytes": 9097,
+      "sha256": "5bbedc6a62ca3e28321c126bb1f6e84fe295c1f807e549d4050cf4bc86889ae9"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2/official-runtime/process.json",
+      "bytes": 1138,
+      "sha256": "7fcf437cc302f7bf3d027aa12b72fcd92a879670fb40d81a10882127dc72c45f"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2/official-runtime/result.v8",
+      "bytes": 51343,
+      "sha256": "84fafced910cbc75690dafde20a905151b544888e2f14e09b6b685690ef0f51a"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2/official-runtime/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2/official-runtime/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2/official-runtime/transport.json",
+      "bytes": 33222,
+      "sha256": "bfe440fcec751ebba3aa0b222c20c41f171ce8f6b6e92629368c5a199f69ef4d"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2/program.js",
+      "bytes": 986,
+      "sha256": "6f254d189f422e22516bca8b171435f990247c1f7adcaa688dbab04644cbbd9e"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-codemode-2/workflow.json",
+      "bytes": 11867,
+      "sha256": "86517ede06a02b21c5eaabd78bfbc9ea7331498183e86bc4d0ec6f430a409026"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/backend-process.json",
+      "bytes": 1348,
+      "sha256": "1741032d1ffa74f4e2cecc9e2b23316958c89d0ef7bf8c12b6e2deec429a8e34"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "03240c4850ee363a9115eb0d91d84b6c9312d21dd2e509f0625a5044ed88fe17"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/export-process.json",
+      "bytes": 885,
+      "sha256": "0b849e849bc19b8180591598fa5b6a5c9d6de89dd50778a5f20000739bbfa781"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/export.stderr",
+      "bytes": 50,
+      "sha256": "45f908c7a5e1c3a94d8d2aedf6fd0f08dcdf18c0502817800243e699c03d3ba5"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "caf22b621f1a91599cf642eab8bcfedf967ea981bc954d9269be60cf5067c479"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "55d13a1ed40b23b7ffd2b1a4b7a6423e8ccb5d7f12ea62eed9d90db4cd60e7f0"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/native-events.ndjson",
+      "bytes": 49361,
+      "sha256": "59f077280f7d4a0149560ae71d56316db9821cc076be060d7cc5fe3d5177b661"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/native-events.sse",
+      "bytes": 42496,
+      "sha256": "eec21d7fdbc8727eaf7633348b5ba95acc8c4005dcace8943ed31d7838f0e0fa"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "ef6d956e31fbd64c36f0f441c57ae0c887d0af6395718370ed6b3ee416135c3d"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "406465bed1e330b8c19002870205ad295e21fa3e71642677b0f394f5cf7eafbe"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/native-session.json",
+      "bytes": 1512,
+      "sha256": "d61b6c8738ef678b89b229e787b6eddad56fbb8a04489b47365e88c113a3350e"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/process.json",
+      "bytes": 886,
+      "sha256": "6b19f3b884f7197a278e7d4fc6df5b8ae98d989cb008006caf8159b1e33e28b2"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/prompt.txt",
+      "bytes": 4148,
+      "sha256": "629a26e478c3c481fe579470cdac2103e8a08a7d2fbc8d8524646decc55b799e"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/result.json",
+      "bytes": 5358,
+      "sha256": "b6a1de46d3badecaa11036bd2c6a000ea0c0f9fca994e6ecabe1a0b3227bcb44"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/sdk-spans.json",
+      "bytes": 20435,
+      "sha256": "245971ecb40f0c4ad8ad7cf50265f6a1424f8ac2c89c1259ea18d91f34275abc"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/session.json",
+      "bytes": 9718,
+      "sha256": "b8a2a29846c331819e99f786ff194a670a665882480d99ee14d5210063b3010e"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "78115e0fb52d810d7221575b299b941ef3709e7244134d1fcbb70fe31ecb576b"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "e8cc0412f93de1110d423ec312425c95d9a138ec0143ef961ca8caf1c0268a01"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-1/workflow.json",
+      "bytes": 5865,
+      "sha256": "93612e23276b6f02edbf82e9200366a89968402c6b7e5e206f84f52c3fe9637f"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/backend-process.json",
+      "bytes": 1349,
+      "sha256": "f04675c2ceca8bd7789ff987cfcdad492bc9500482060a805e7d67de6b94d2b3"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "7d6219f773c6a6976781fef5beda79e39bda889525e235267cc1e044495289cc"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/export-process.json",
+      "bytes": 886,
+      "sha256": "c89fe6810fb46f669630443e690afc7406a5763c04654c6bc7e7ea8bf94280b4"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/export.stderr",
+      "bytes": 50,
+      "sha256": "820e9a92a259497cd588c6aff0b71bb071b719d6283d17c41080c723f7bc58b0"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "757d05c7178bcd6952f9a4265cea872efa355d68dc0b700f46303d6eb5167218"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "7f0d36711034ba06c68bcb2156b6d7335ae61e765c5d0c32752126e046d09eff"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/native-events.ndjson",
+      "bytes": 52129,
+      "sha256": "b972a66e2c2b491ff69c5b90a977e92c0a2946e578e57045de2c9e6269988ef6"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/native-events.sse",
+      "bytes": 44859,
+      "sha256": "470e439fc21ae2dc17610e88a7a02794dbb8ea8761a6a3fd8d5af909a1e7ded6"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "ecda4cb957ba3f7b79785e7909f2dc04affdd3aed471655cf4cc3c34c85c6520"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "c5a0ae822cbd6f61114794a81b6041c51a8996f51ab0fd30acbfeee9c1c72a8e"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/native-session.json",
+      "bytes": 1513,
+      "sha256": "57ebeb811c9aea931bfbac6ecd41359fe7c317d0132346d9abdbb9bbbaf700d5"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/process.json",
+      "bytes": 886,
+      "sha256": "b81f237200e69b9de2ee16a313eba2fbaadc83056dc8142b13ce058d24aef1ec"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/prompt.txt",
+      "bytes": 4148,
+      "sha256": "629a26e478c3c481fe579470cdac2103e8a08a7d2fbc8d8524646decc55b799e"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/result.json",
+      "bytes": 5483,
+      "sha256": "4c1e0788926361b5956cdee5cc5ef33f364b43fc0720d822ac8dcbbc0e428cba"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/sdk-spans.json",
+      "bytes": 20556,
+      "sha256": "b1eafbfe9e81ccc0b9ceedaa772660dcfd8fb5dce0e3923c296587fa55c7e35a"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/session.json",
+      "bytes": 9782,
+      "sha256": "93455394e529d42053b41340c6b4fe5e56da3bf88e680c88d3d74b83d7710453"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "ca6934c9ccc29cbdd528eb4ce3a41b5f6045056b3a0781380cb0eca7ed6f52e3"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "734a463ffbdf14867fcf22d6e9e0b35cd4019d76966b9a686a8f9965c03b4a7a"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-lean-2/workflow.json",
+      "bytes": 5990,
+      "sha256": "9bfa6d1655b22f49c710333591eb1568e9e1fad89b9ff325327806344a473bf0"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/backend-process.json",
+      "bytes": 1339,
+      "sha256": "f2359adf4aa898ad060aaba971b45b5ebdba2f482dc13c5414320e0865c4c639"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/backend-ready.json",
+      "bytes": 1864,
+      "sha256": "cc06cca5c5d7312f45606f68bfd895406901e30e64c7ba37a6759138cdc61391"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/export-process.json",
+      "bytes": 879,
+      "sha256": "aa1b6c157d01f3f5f3a4e4b867948a4d2a2fd747850e8a5aa9d676856eeac4e0"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/export.stderr",
+      "bytes": 50,
+      "sha256": "aa601e528a50f6ed1b35fcf39786f7df236872f080b0454faa38963807135f6f"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "f7b40f7934e74468921fe4c5c79fc41ad1395977aa30e1a2a157dba3c540e329"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "7b4823a119f37a8ff9ec46154ee89426cac0b2ec5e1e551d69d8c17ad9f26f29"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/native-events.ndjson",
+      "bytes": 57783,
+      "sha256": "93f47d5d9b0b6c16042c63a6e5600c451248d61e26bfb9ae383098de2bf914de"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/native-events.sse",
+      "bytes": 50108,
+      "sha256": "4fedc761d87c8630192a65d212e513644a5f497a541afea462178bba9c4abc24"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "d5eee5cdd567b2c07113384228f19eaba7bb5295191ee3f717fd1ae656ac675b"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/native-lifecycle.json",
+      "bytes": 727,
+      "sha256": "29f6554c7337a1256751428aa20d2a0963681c96765930fc5a039d9afdca3fcb"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/native-session.json",
+      "bytes": 1513,
+      "sha256": "2acb3ff51acfaf42a1e47e6b024d1f790ecb2481affa234d20d10004145f2fc5"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/process.json",
+      "bytes": 880,
+      "sha256": "1937e46726bb2c1e72fe2005eedb49bff05edfb8e30294e3fdbcf3b002108b3e"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/prompt.txt",
+      "bytes": 6370,
+      "sha256": "ef438ff97c45cdc15716ee4341956dc2b31c354cb9794c7e3eabd5940778eb13"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/result.json",
+      "bytes": 5964,
+      "sha256": "9f2304246547d3a8a6ee846b009b6322ded409d3e64f61c8922d04899e252b48"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/sdk-spans.json",
+      "bytes": 27380,
+      "sha256": "546035593a5c57e432640d4171a68e741d0b8a734a36998534b5c8f55671bff8"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/session.json",
+      "bytes": 12560,
+      "sha256": "7e501945a210f809f3a0061c3607ac834934dedd0a0e75a91d7ecdc97fe14a74"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "7cfa7a11e6198de5b69b8cc19198499b3112751064862948128ceecb9357f633"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "f05542be19dd119fcac4a03a3b07e85cac4c7c3d897c5d32351dc612f5772a98"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-1/workflow.json",
+      "bytes": 6473,
+      "sha256": "cf9eac21ce10c2f5f56af9c24b3ba32ea7d0c5607560c7aeeb526a53b3564e7f"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/backend-process.json",
+      "bytes": 1348,
+      "sha256": "d08b778c193e4c8f1a715b797b61cd9e251ccaf4569cb76e8555f34aeb911044"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "192c9965018edb22391ca412304c8c69707bb443c919f1d3b29ca131b3fa2a7c"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/export-process.json",
+      "bytes": 885,
+      "sha256": "a1e878c5a7efa24a954cb429391211aed3a48023ed5313cd965449191e9d2087"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/export.stderr",
+      "bytes": 50,
+      "sha256": "efa265a0f3a715f5ab7764bdd315965e81e9c550c50c1ce2f7f9e5d6b99e3aac"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "e58e29e9ab00f57ea32ffd993c3756b3a41e6de61fe098dd7efb53930bc96e33"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "088df144022bb89bfd260ba5b126b74c7c379fa788c630099950809b8507e048"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/native-events.ndjson",
+      "bytes": 54502,
+      "sha256": "5f2ac859e6c1755a581eeb29dfac4fc8359fdfa496854562ab32f215c9d3731a"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/native-events.sse",
+      "bytes": 47277,
+      "sha256": "ebe6bca5bdb4c30043b1a11c04af49c3ebe1e0bca9dfcf87a419f3793e05c42c"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "37042ced0f7db59fdf51632e2b6c00a6d7b095a6df0300abfb088c101b88e74b"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "59664faefb4be6d578ef2a280a31398b2e713c4d0686b85bf340d5dba70d1a5a"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/native-session.json",
+      "bytes": 1512,
+      "sha256": "a130611394f6306e000d985224551a39d470bd6df538417054394ceed4ed58ec"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/process.json",
+      "bytes": 885,
+      "sha256": "541f8451ba03f3a600fd856a36b5127f70bf965a919a52cc40dd299cd6fef545"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/prompt.txt",
+      "bytes": 6370,
+      "sha256": "ef438ff97c45cdc15716ee4341956dc2b31c354cb9794c7e3eabd5940778eb13"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/result.json",
+      "bytes": 5618,
+      "sha256": "75c72a7483a9be7de4f837b9c84c1d158d62a634e868a82a92408b6292326338"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/sdk-spans.json",
+      "bytes": 27042,
+      "sha256": "b659fa858d380f6b32da4dde0f6c8f0f1284c8ec56e099b55ab1b79e4aaa8838"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/session.json",
+      "bytes": 12386,
+      "sha256": "cf2f2f139e4d1f18fdfff34315bde07f4c3a7a7cde19f65ad09fd912518942da"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "f8a681fffb3d8b0b839fba117747d2f30f445b470115f4455f058f0fd7cf2df0"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "061a7733b8d63be6399f1155d9bb795f874b24902ca4ade52d4932f7b7dc8cd6"
+    },
+    {
+      "file": "run/multihop-case-3-unrelated-equal-native-2/workflow.json",
+      "bytes": 6127,
+      "sha256": "401783999476585fb70591f7b23f7eb2bab219656a0f2954af7f8c32d4413a45"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/backend-process.json",
+      "bytes": 1349,
+      "sha256": "3fadeec6e4e35efe3cbdf4f917c535b44154dae05f2f364a2e90b347352f6c19"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "528718c7533488fef50909d5a22e3e7606b90c6e2ed86ae035a13a8e24b421a0"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/export-process.json",
+      "bytes": 885,
+      "sha256": "dac3a9d8a1ed5f8d3839c2d54a8e8515525b84a23273e373c5cb5d1af533a1b4"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/export.stderr",
+      "bytes": 50,
+      "sha256": "6af557c0fb3f894d49d0e754cf2fbbe4eda9877bf72e8522ab5f53a3f1672540"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "fe58a65e425798b0fa39164ab6ac4ad22b6d648b031998be627c65919ee08b9f"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/native-events-status.json",
+      "bytes": 406,
+      "sha256": "a18ecc519be9fc470d5020b2e89fcdfe1b93030aca086046a24c97c228f9d7b6"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/native-events.ndjson",
+      "bytes": 29746,
+      "sha256": "5fb52932963d4e14a096993157d770986d385bb0c105d0246b047aa6774c1c69"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/native-events.sse",
+      "bytes": 25488,
+      "sha256": "b216990882bdba684495c9e1fcc2ed14eea6678edf372b961e4aa9e63ee88c05"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/native-evidence-barrier.json",
+      "bytes": 280,
+      "sha256": "8be4169f7c902f8d12f8a0aa9e386d5e729d128fe89245ad777da3ff52aa8a40"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "021238db3e9495cb53dac259d4857ad8df7c6a488cf57595c6a12b6ce8a36398"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/native-session.json",
+      "bytes": 1513,
+      "sha256": "7162607e3d2a65d08ece70e9c7ec3be63dcdde6ba34f266311af68a0c5fca49f"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/process.json",
+      "bytes": 884,
+      "sha256": "9c13f3b58d551b3c88cadc61dbbca6f33c71597ff61c603fa2274bb7154fea56"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/prompt.txt",
+      "bytes": 3075,
+      "sha256": "589eadeadf3c942a0cdeda82924e944e3f7194f13330b6d3bb8f663270e41b1c"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/result.json",
+      "bytes": 3611,
+      "sha256": "5e2e9f7e8be1713aed8ac2bceed99cd7b66cd02843eee44e4d3d17d3e7d326e7"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/sdk-spans.json",
+      "bytes": 16653,
+      "sha256": "66a0913824de290e68e7ccef95893e0e8041321e5f2a251fa843c09c67bf218b"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/session.json",
+      "bytes": 7802,
+      "sha256": "c45bd1b1a3a12c32871f756364baa090315d4eca4f366a90090c158a2209c25d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "a3d5182ee7fee75f8eeaabfb904ea03eed1f937ec92100fdab3fb44b6e008a7b"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "f9180afcce3fbdec138c00a8bd7e1f6608b63459f1b4ed80caeb46c9811c757c"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/backend-process.json",
+      "bytes": 1349,
+      "sha256": "38d061bbf74c12ce446e6e58abcec94c32542d4449ccbbeafb31def2ce78e7f5"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "8ed9ef22dcd4e1ccfbfb0c95706006bf64fe6f07c952a4c7fb4a1ad484b09ad1"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/export-process.json",
+      "bytes": 885,
+      "sha256": "492f0e348e73e714040eb31e2f1e96a25f98d1bad7955c3d54bc541d2ce01564"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/export.stderr",
+      "bytes": 50,
+      "sha256": "a397f4ad68af54c0de5b23977504e6902f3c4c07700d835a5d125c0f4570b849"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "58f6b979a4c69b18f7f34d30e849e6abe9e7a93e2b4d7fc507f832b909a79ff2"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/native-events-status.json",
+      "bytes": 406,
+      "sha256": "e2d8ac28e627b7a1c2148898f358268fccc5165e5631bd9c735ca506fab44a80"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/native-events.ndjson",
+      "bytes": 27308,
+      "sha256": "c8b9a328f99228d0d8b28a86a5a875fd5235948ca3ac7d2b36604d855682112d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/native-events.sse",
+      "bytes": 23270,
+      "sha256": "28b65f5857f7d03e70c582e0e316f7ac1cd531187a28e802b8f273f66d264b0b"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/native-evidence-barrier.json",
+      "bytes": 280,
+      "sha256": "db63c99cdd3e79b9a011dda42956850341e3f987eb594367c82aee7a90497dad"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "887aeb41ff88436e03185405edb4e3fc35e388b63d498ff3745f2b2d22f0e5df"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/native-session.json",
+      "bytes": 1515,
+      "sha256": "a89f8238aae16e5c590bf6f696bea0c2676dabfa9277b21f34b95307402a1ab8"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/process.json",
+      "bytes": 885,
+      "sha256": "ec679601c2ef26c1d27f2ee23592629024768f8e2891cb4b807b0801bd024cdd"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/prompt.txt",
+      "bytes": 2566,
+      "sha256": "baba49ac0f0dc7cd8682fbd45dc767b1e223ca0e0c00edca93edf70f3436495e"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/result.json",
+      "bytes": 3434,
+      "sha256": "1bc11b51ef0b9fccb0633d8f2ef76a038e6315f2f30e715e38d0fca20adf0805"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/sdk-spans.json",
+      "bytes": 13628,
+      "sha256": "b8f3762656a9c403a62e3a22c8bf522b6a0cc46bb9fcb82d9be13d5941218625"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/session.json",
+      "bytes": 6904,
+      "sha256": "425be6a98b4b5961529e277e370efbddf345560c54d6c28430aede927820be39"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "a263657d7916dc2b2bed6543d07db78bc0fee57b4cfc9c2e138f00ee2a7b523b"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1-generation/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "855200032e4523861f6b5bab5a59eba54d99e447ef430e3d368acb8ca54cb95b"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1/execution-validation.json",
+      "bytes": 67,
+      "sha256": "3484e895e0f688b202be496c012b6b984c81c3d73a7d8ac4313dcb3d67cff3b5"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1/generation.json",
+      "bytes": 336,
+      "sha256": "f5e370970fc9fc128d1455397e907d30f1f0b737ef847eb38689a6cacfbdb9cf"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1/official-runtime/descendants.json",
+      "bytes": 699,
+      "sha256": "fdbf432bde218d9ae909296ca89f5285c4e005992fa505c8253cb62384feb1f4"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1/official-runtime/input.json",
+      "bytes": 3154,
+      "sha256": "3eb0495c42a578657f2e7e1edc5e04b3daf74e3461a3a932f9250dcb3cb9b1f7"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1/official-runtime/process.json",
+      "bytes": 1138,
+      "sha256": "d9deed20bbf10f768641392c1485e4dff98f5d06282e5025b6edbb5809920712"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1/official-runtime/result.v8",
+      "bytes": 16367,
+      "sha256": "994396b48b1cdf82a4eb0effcf31b026ca177d429db8b374215fe8e4c5782156"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1/official-runtime/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1/official-runtime/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1/official-runtime/transport.json",
+      "bytes": 11938,
+      "sha256": "62eccc8fbfa3d3bd4040f7d150fde8216e0cf54badf0b2cfbec32f20a11b32a5"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1/program.js",
+      "bytes": 296,
+      "sha256": "ccafe6e2b82fd196b6b6eeef5d843fcffd34a1edd9fe89f92ea79da8017fc475"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-1/workflow.json",
+      "bytes": 7880,
+      "sha256": "d0411841c257b696cadb1778db5611424e59b46d379d07d0d3be9844af61b526"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/backend-process.json",
+      "bytes": 1348,
+      "sha256": "08d823266dcbeff35030f8db91ee460af6e8b2bf4dfdc216abbe16ea9d60a9d0"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "bffcb236e559acf196cd9e37c223cda0b44dfcedede5eddfbbfbba3ace5ba4c0"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/export-process.json",
+      "bytes": 885,
+      "sha256": "ab150680ff0fdc7de5ecc76b58d448e9378a9090cc2596ba8d33ddc9908c528e"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/export.stderr",
+      "bytes": 50,
+      "sha256": "0b2fa87e30d1d93af40823150c1fc3af69ca77b4e52f44bab82b2c1c7ad3bce7"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "a787d1881865666878cdce68eceb2ac811b1762e2cb889b0f287a17efd5f3018"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "dee113dc31e83fdbe5561692ce4c111e492bbcb9403bf0838cd52491e323d2f6"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/native-events.ndjson",
+      "bytes": 31210,
+      "sha256": "b3b67ee37127904a6b0092bac1c042f8de477215ebfd7054fa35926434152cd8"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/native-events.sse",
+      "bytes": 26730,
+      "sha256": "52ec3741085f71f8c4d7f735cabbd6dbdafc27c403509012f4d3a9f351c7f3e2"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "ddaab080954f630922fbb1d9083a59353de2e7c73fda21d196c80845e5ec3523"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "bd25968697ac450ee26210ea8bf41d55cdb977bc0c2f2d842371bd8fcefb80aa"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/native-session.json",
+      "bytes": 1513,
+      "sha256": "44888c372fbb094bf2462937647ad434dc5841c1d19fcd632a7dbc448e68b0a2"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/process.json",
+      "bytes": 880,
+      "sha256": "79705731682a76ab8f6dffb0f7e26b28dab3b07b61b74938d2c17565ddfffecd"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/prompt.txt",
+      "bytes": 3185,
+      "sha256": "331ab3cf9a8654b75289eb74711530fa5978e814e3c61e26228e4020bed7176c"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/result.json",
+      "bytes": 3805,
+      "sha256": "0ae377617caae46924b3c5daef736a28f0a934e51308bd41ab1e6c7ffaf249f4"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/sdk-spans.json",
+      "bytes": 17156,
+      "sha256": "8c8184dc98002837432589b552f312e19bd0f5a0879f62e06acf15c99792bde9"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/session.json",
+      "bytes": 8025,
+      "sha256": "e7ffce206986866016b970386efdbf971ff40bf2a4077e490a40e255335176ff"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "bd30ecf9f504352c2cae46e354521879a87b3403380cab5ab022e0d9eb5b8fe1"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "d7bbd4f742fa66146e373f9549cb2b24d2cb7a951ca76e09a51ff2d7370574b0"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/backend-process.json",
+      "bytes": 1348,
+      "sha256": "bf8c61fde2dd08a7fc8bcfb956a6c267571427f31817719f3902fc91761b722e"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "eaed3d97446d245b3ef052ba07555aa576eb9bfdda2961e0a91fe70df75f3355"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/export-process.json",
+      "bytes": 885,
+      "sha256": "f9b2190c388ba159c1f024716d8573ee95a5c7f61180bf9de7b0545907ca82ff"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/export.stderr",
+      "bytes": 50,
+      "sha256": "7ab43374ff4b8007e2eb36561a9033956eedec370e9e9241898eeb528d3f17fd"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "b01a10bfc43a2730382dc82fd80b42e7308e52952d1b7d2488165643a02714e2"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/native-events-status.json",
+      "bytes": 406,
+      "sha256": "35f51c405d38df5aa83bb31df38a7c7a62c2f8c316d12572d26c9839fcc21449"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/native-events.ndjson",
+      "bytes": 29092,
+      "sha256": "42ece170f4a48fa4aeea24ca407d9e5c14338770123222435b6403762a18ac2f"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/native-events.sse",
+      "bytes": 24790,
+      "sha256": "2c9d4f54b02a6040c3f89004704d4921485ec52cea556d6abcffa36a04a741ff"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/native-evidence-barrier.json",
+      "bytes": 280,
+      "sha256": "33638f6314eb58b2d2f7a090bc610c2d4c21fe9969a3d4c4b8c20e47c8b711bc"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/native-lifecycle.json",
+      "bytes": 727,
+      "sha256": "f9799f8e8416f7f379efc0cd285a5a48d6c7ce390289d4f943a0a873554fecd3"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/native-session.json",
+      "bytes": 1512,
+      "sha256": "0eda400204ef75266def2b4243e250b18999dbf66292ad5b21a080fa7e883be9"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/process.json",
+      "bytes": 885,
+      "sha256": "2af4976bce9da0cddeee15e30cc343dbb9b9f8ac1f225b4940ab8cd4a44dd0c2"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/prompt.txt",
+      "bytes": 2566,
+      "sha256": "baba49ac0f0dc7cd8682fbd45dc767b1e223ca0e0c00edca93edf70f3436495e"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/result.json",
+      "bytes": 3641,
+      "sha256": "f0d6cb7e76af603629047922c0b38d449c7f19ef17a901f7f9657b0b4d80435a"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/sdk-spans.json",
+      "bytes": 13834,
+      "sha256": "f65bad6023788f606a75a274bada0d744140258b8b488e89651402c71ee4117a"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/session.json",
+      "bytes": 7004,
+      "sha256": "57bd632637376b4e58e0ebb7abb06d5c7a41aac415a47d500020c47ea1279fac"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "49a639a0ee4769bf7f347288f2582a11ae809217d11aee7061841773d796722f"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2-generation/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "bd36f45f890946f5318619a193043e9e34482e79a5d452eff4a44ccc8d4e88e2"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2/execution-validation.json",
+      "bytes": 67,
+      "sha256": "3484e895e0f688b202be496c012b6b984c81c3d73a7d8ac4313dcb3d67cff3b5"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2/generation.json",
+      "bytes": 446,
+      "sha256": "8254288c03a94941c0b383e1e4b00783c69fc8247617620ca2e2a41a640eef27"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2/official-runtime/descendants.json",
+      "bytes": 699,
+      "sha256": "5257780ca7076501d1a63728456bc45cbea27f5ed845cb73566aae1856868b4f"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2/official-runtime/input.json",
+      "bytes": 3264,
+      "sha256": "7f5f7141a22addd2453957edd7afc8b50ea4e80ed38b662cecefc9bc52806c07"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2/official-runtime/process.json",
+      "bytes": 1138,
+      "sha256": "b90ff9fce55c90fb9c55b73b8777deccc9c4f513c63e000829b06d84c9939ce9"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2/official-runtime/result.v8",
+      "bytes": 16367,
+      "sha256": "f4e99498f484cdf3affbc9954d675084abca73ac648b2641fcec55876a47752d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2/official-runtime/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2/official-runtime/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2/official-runtime/transport.json",
+      "bytes": 11938,
+      "sha256": "5275eccdc596fdc10174bec27759c3a6ceb4b18965a1c11ebb233810fac2a43d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2/program.js",
+      "bytes": 390,
+      "sha256": "8f625a071bcbf60405b194c5aaf7507d404ea8ede87c3977681132698c4669db"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-codemode-2/workflow.json",
+      "bytes": 8281,
+      "sha256": "bca6279bb80e67f8789b41b8d798d0a73a8aa6cdc4636aa26571b158e7becabe"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/backend-process.json",
+      "bytes": 1349,
+      "sha256": "0b6390deb9349740bc86b22f469165205984fe9156094abf2cc22ded799f82ee"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "60dd4c542cd0fc2baa200ef8d0211f4769ab35ca237a0b62b2c68f88d866b4c9"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/export-process.json",
+      "bytes": 885,
+      "sha256": "078f6063a72cb34eb75d4a61e389fb0af2c1303676725fb65033d980f8bd903c"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/export.stderr",
+      "bytes": 50,
+      "sha256": "0ea349c2a8d964135ee1f28adc7873af2c7e6e37d44ec3039cf6230feea25a27"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "85375e410cf1e93c7c6a2551ea5eb8431e7ffe56feaa44cc8eb5148622cf79ee"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "c95ba24be606153fa612ac69c5b721ccd9cfd65436efc9addf0c0140e52ba2a4"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/native-events.ndjson",
+      "bytes": 29000,
+      "sha256": "dafe3233bbdfac6e7bfc9e3e475600e23a793b736485efd7c4ebc5799f283497"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/native-events.sse",
+      "bytes": 24610,
+      "sha256": "6d28a10eaa5758cc2492b0e9f1730b95d93546f1690b23ae3990ffe2c99d7d1b"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "53174dfe1525a4071ad4e2787992e7f26641911508dc18a8011d4d1c03b5f524"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "bc5bf3fa68e1650002baa6f4835ee9f4b5c67d9ea687fde662b3e902369f3d96"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/native-session.json",
+      "bytes": 1513,
+      "sha256": "fd51583c21639ad5c1c0e0baad74652562469daa912d7e0e6d70779dd8f04e59"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/process.json",
+      "bytes": 886,
+      "sha256": "e47f12bd5a68b4229282632ca0ca3121625cf41356e2380099622e3e4340320f"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/prompt.txt",
+      "bytes": 1803,
+      "sha256": "f87fedf1559c9fc56bd1ccd5233fe0e228a7e870cb1e2db918339cbb4d9ab8d1"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/result.json",
+      "bytes": 3677,
+      "sha256": "12995c28bd4b5377c8a41afa791afde07bc778a736f1d5e5da61c4e63132642d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/sdk-spans.json",
+      "bytes": 12656,
+      "sha256": "78b38aac8c2acfb2395a61f4d2446071d79d4aa5d44deadaae2f192d4e56a696"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/session.json",
+      "bytes": 6302,
+      "sha256": "544f10d62b1308c7adbbba95940c22164b9458d978b4ef0cd675ab51b1a2aa6f"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "a0167ef2ce7178614155d5b80a86813882e4daf34297cc28a26f53e7ae0bb671"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "cbf75c1741efb0f6d1aac3a56c063491d90f06ff0d056c9386dc560075445624"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-1/workflow.json",
+      "bytes": 4176,
+      "sha256": "97f0e0068aa0aa5e1c88f1d371051fd7c628da2422b21de6425ac7025e2611c3"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/backend-process.json",
+      "bytes": 1349,
+      "sha256": "8d23ae71ec717a184e95d73b5d7523a1f64949d854ffba9ab19eb9dac0a5adcc"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "2331b8501f4c18109ec52a0ece59e2c5a130722ec240165a860d22c1d76a9412"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/export-process.json",
+      "bytes": 885,
+      "sha256": "cb05df5634a74d8e34ca71e82286e58736f9fd031c645a08afb7dd90454687f0"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/export.stderr",
+      "bytes": 50,
+      "sha256": "df9a397c1451f310aa1c5834f4f96f5d27ca3f923f7432c1da24d16b5ce04480"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "7e5f0fd79840a995b0bcf89ac950ae2a74a20f87d1b9ce4077042b5e1c3ff47f"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "06df0422aca8b9245f74f7e50d4419013a1ed90353b1f6b8e51d2b363a2687b5"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/native-events.ndjson",
+      "bytes": 30161,
+      "sha256": "764f99c443c98fe0fb15442bf753fe55ac5d0c7dc8f3ca7748542516666325d5"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/native-events.sse",
+      "bytes": 25591,
+      "sha256": "d18d26560de0fb478530abe71d74223d438715a45ce5b35d39131cc8aaedc973"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "f7cd0c02465fd6ff2e63c1e9a1bb3689093945543bfb057df69021cc8bd93469"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "1c0fd14e78797106ce0186b162e0b5aad7fc82983021c23081a490aba5b9e141"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/native-session.json",
+      "bytes": 1514,
+      "sha256": "0b4cd7a9d9367e378338f5368f5925759260f344711b12abf61c86569deae8d1"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/process.json",
+      "bytes": 886,
+      "sha256": "647b49968ebc11640c0888ac5e92a80edc7a12fba0e6f0fed96c11fbcbc8a7ed"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/prompt.txt",
+      "bytes": 1803,
+      "sha256": "f87fedf1559c9fc56bd1ccd5233fe0e228a7e870cb1e2db918339cbb4d9ab8d1"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/result.json",
+      "bytes": 3661,
+      "sha256": "7eed5a3e52be93311d7a6bcda6b9f7f928c884b0dae70bf3ba60a5423e0ccdf9"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/sdk-spans.json",
+      "bytes": 12647,
+      "sha256": "a97fdd0361a9b92006b025da23ab52412523a64bb5f4464f280ea910c82a7c4d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/session.json",
+      "bytes": 6295,
+      "sha256": "76bfca46955df946a21e795bb88eb811d7d83da513af6eb6eb4601f35f733b1b"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "47147c136bd4ed2218953de32fd5fd14a4574d82d059452edc8114d1543d63d9"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "9e1e0b0febe08daeec5687bcaa74fe3adacec43a02d73e0dd56ed07b0a92d2a7"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-lean-2/workflow.json",
+      "bytes": 4160,
+      "sha256": "ae7045c118a6ebf432206b9d7c7ed1b5fe01a9bea14582825099ed051b2afe55"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/backend-process.json",
+      "bytes": 1349,
+      "sha256": "c7733058b0a2cfc88f9c312d91c21221f946094c4cf65eccc85a5ff7f95b5180"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "e59babd4c7478772123421cea54cd2429f473eb93dc5d26c373dd00aac281b8a"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/export-process.json",
+      "bytes": 885,
+      "sha256": "ac2e7cd207f227a95dd70a82ee6559c41dc81df3aeba1eab7fba82de41c9f44f"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/export.stderr",
+      "bytes": 50,
+      "sha256": "96b44b29e991b18ccc05db01764a3eb86294b2821f5e08c5f98da2cdbd48d03a"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "246a45008fbc7b09aa72d103890b4f69d6289c927b947b2d32573408f84f328a"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "e887483ed54cafdc8e401f27e0f3496eef3ec49c24ad8f09548f324a9f9c7300"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/native-events.ndjson",
+      "bytes": 30512,
+      "sha256": "1d1c75a69024e165bc745cfac83adcdd570f0e27464870190fe2094619f45fa2"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/native-events.sse",
+      "bytes": 25897,
+      "sha256": "fd8cf9748bb402e3506f68ac1d301070d3e585d283cc862897ea20d8ee5d0149"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "01cfa684558d74cb1bb4ddb31a25931e273a1b63b66dc1edfddb97735eeee16a"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/native-lifecycle.json",
+      "bytes": 729,
+      "sha256": "996af3e1d7b3b409307f9e1eb5432416544c75009049e078a48893a4562edf3e"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/native-session.json",
+      "bytes": 1514,
+      "sha256": "5316d2fadb46fb98e60f530bd2ccb5799af28f5691557c5ad8435bca14a5eea8"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/process.json",
+      "bytes": 886,
+      "sha256": "40a43b1ffce32cfa13215f72b81127d54833a33a0bc28a68838c9b526170c1e2"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/prompt.txt",
+      "bytes": 1803,
+      "sha256": "f87fedf1559c9fc56bd1ccd5233fe0e228a7e870cb1e2db918339cbb4d9ab8d1"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/result.json",
+      "bytes": 3721,
+      "sha256": "cdf24c1692ebb2906ad134aacafc825c7c811d1b6195a3545c0348964001e2c1"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/sdk-spans.json",
+      "bytes": 12697,
+      "sha256": "ca5fa6400bd952abb2c40c67ef7406da92afca71735c8569efc53b16140f7a98"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/session.json",
+      "bytes": 6324,
+      "sha256": "c1ab385a8de65c8f31e9e524b3870b9e3b24056c338d16d8bc173b5814d2a686"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "e5387956d66d669da9312225fa2ba1fd94d8d68e9a6979790a3a1f968923724a"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "fc918d0d0bb71608673b812599a0710b5c9b74e9eaff79fb9e23e02bf38e1cf6"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-1/workflow.json",
+      "bytes": 4222,
+      "sha256": "dd2118f67cba919ff0b9e1c1d73103704a86fecdae2576b1a26290d2513aeb99"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/backend-process.json",
+      "bytes": 1348,
+      "sha256": "44f57a65744446036591abd75b13ada427e8f72c358c571d6faf8f04e8b8fc31"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/backend-ready.json",
+      "bytes": 1869,
+      "sha256": "42950cededaa5de511a6791f562e17ab888e3fad1bde1b2a1900ac6030247933"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/export-process.json",
+      "bytes": 885,
+      "sha256": "5527c33a5ea9eafb87c3ae9b2b11f3db13005c02a4532a7f911554db3b4e058b"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/export.stderr",
+      "bytes": 50,
+      "sha256": "2e1f7d42a5f0dad284b90b5eb22045dc9a59eb58c8649d19626601d9745447db"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/native-dependencies.json",
+      "bytes": 2375,
+      "sha256": "8a0d45fea1c81a41322a652b318a46b8276b28b2b3d7530ca1741d4a366107f4"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/native-events-status.json",
+      "bytes": 407,
+      "sha256": "1d5cc810c7b10ae5d180b84e12cc258ae76ef9d446600cc92b3070673e4127b0"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/native-events.ndjson",
+      "bytes": 29541,
+      "sha256": "3a85348efe1e3162065fca97d8dc164a15a403d3fe862f57a1c78b59df6a824d"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/native-events.sse",
+      "bytes": 25061,
+      "sha256": "00d88ea06e3d299bf55bce14b9b33567dfa099954e3b095be81a87c1af29e5b4"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/native-evidence-barrier.json",
+      "bytes": 281,
+      "sha256": "28ad0b36cda0f214fd99708fe1a1ebca074aae9da676b66b0fb8aae7119560fc"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "f29162fd87118c01a39c43c0a8213ca7033ca93da5f493f9d10ff2594fd3ea6e"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/native-session.json",
+      "bytes": 1514,
+      "sha256": "da8372540b4ec5471817d13d4ca7dceb778eae72f6d475b905eecb1072d0ba00"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/process.json",
+      "bytes": 885,
+      "sha256": "8dbbb1229c449608cd35471d682f72e3fac9117d1237397c99a82c8facf625ed"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/prompt.txt",
+      "bytes": 1803,
+      "sha256": "f87fedf1559c9fc56bd1ccd5233fe0e228a7e870cb1e2db918339cbb4d9ab8d1"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/result.json",
+      "bytes": 3629,
+      "sha256": "af1ff4b32bcdd84cad786822e36d6ee3f5fcb702637dee8646d2993494f48dee"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/sdk-spans.json",
+      "bytes": 12605,
+      "sha256": "8ade0c6e6fda2e7989a7142b2261d089f0ce973fcbe70a0bf30a3c59ddcb0735"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/session.json",
+      "bytes": 6278,
+      "sha256": "f24b9cdcfc44db1e04db3af12c626997207b4a8370b9bd799db081625b3eca26"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "1a337808873ef046bf0b99cee0e32a1c9bd74912f58a980224de97c0f2b63b59"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2-final/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "a23a429a27667f4bd09c769da09de34b51f85a0f44ec95a26b76125b2ea571c3"
+    },
+    {
+      "file": "run/multihop-case-4-no-gain-native-2/workflow.json",
+      "bytes": 4130,
+      "sha256": "87b8e1da38ba937e39c69bc943ce08cdd382aa1b2769f9815dc4b28835940d5c"
+    },
+    {
+      "file": "run/native-runtime/config/opencode/.gitignore",
+      "bytes": 63,
+      "sha256": "663a068e76d264d0bc6740f5450b6c4193c7b41ecf5e0dc222485b8a17404d95"
+    },
+    {
+      "file": "run/native-runtime/config/opencode/package-lock.json",
+      "bytes": 14751,
+      "sha256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24"
+    },
+    {
+      "file": "run/native-runtime/config/opencode/package.json",
+      "bytes": 150,
+      "sha256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9"
+    },
+    {
+      "file": "run/report.json",
+      "bytes": 881,
+      "sha256": "439cc6843a41577bbf5cf830b84a2e084afd57b23ad06005c4ae5ec9444bebc4"
+    },
+    {
+      "file": "run/run.json",
+      "bytes": 1911,
+      "sha256": "36895386ca5d14549f7c190f9cb8e975c9c637060f6b5da224cb92d3f9a0e8f8"
+    },
+    {
+      "file": "run/setup/agent-dependencies.json",
+      "bytes": 2375,
+      "sha256": "4af3c7754a03206cdaf854dff3ac28515c8ca84a813ad33aa1b7264edf86a361"
+    },
+    {
+      "file": "run/setup/agent.json",
+      "bytes": 1044,
+      "sha256": "a1aa943484b3430a78dd6c825a68b7dfd996617d94a68a398972e594ff576fd3"
+    },
+    {
+      "file": "run/setup/config-dependencies.json",
+      "bytes": 2375,
+      "sha256": "cab19fa9ee3b3d18c2981e64c6b7aca6d46f0c3c0b14e38f2c8bdb46e8f4bae0"
+    },
+    {
+      "file": "run/setup/config.json",
+      "bytes": 1045,
+      "sha256": "1fd9080c331c89c37103675721753aba93e336de491357fb97d6441c9b3ddd14"
+    },
+    {
+      "file": "run/setup/models-dependencies.json",
+      "bytes": 2375,
+      "sha256": "1ab427c9d4d7ac504d97097c49b213062bb1c0b0387aaef42e47449578a43056"
+    },
+    {
+      "file": "run/setup/models.json",
+      "bytes": 1046,
+      "sha256": "685e90499a2dfd143cbc7abfec51f966f76ada0662c7e42d33a804bc242403d7"
+    },
+    {
+      "file": "run/setup/native-dependencies.json",
+      "bytes": 2369,
+      "sha256": "aafdbfe539cec4ba13afdad4f3c39f4af05db734db03c6892d203a54aad06484"
+    },
+    {
+      "file": "run/setup/native-dependency-source.json",
+      "bytes": 1928,
+      "sha256": "93f1ebec32b069ff90bff3858823d40339f8958f4ace156f8b12de1615fa3d44"
+    },
+    {
+      "file": "run/setup/version-dependencies.json",
+      "bytes": 2375,
+      "sha256": "46087a0d32c91c606129fcbd084bf38af58e7a675dd2de4f0991089deea81473"
+    },
+    {
+      "file": "run/setup/version.json",
+      "bytes": 1046,
+      "sha256": "1e304450dd2e82a13a77ddf29effd732f21725968a81d7f26180b517aa5001f5"
+    }
+  ]
+}

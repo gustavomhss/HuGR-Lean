@@ -1,0 +1,60 @@
+{
+  "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "providerID": "openrouter",
+  "name": "Nemotron 3 Ultra (free)",
+  "family": "nemotron",
+  "api": {
+    "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "url": "https://openrouter.ai/api/v1",
+    "npm": "@openrouter/ai-sdk-provider"
+  },
+  "status": "active",
+  "headers": {},
+  "options": {},
+  "cost": {
+    "input": 0,
+    "output": 0,
+    "cache": {
+      "read": 0,
+      "write": 0
+    }
+  },
+  "limit": {
+    "context": 1000000,
+    "output": 65536
+  },
+  "capabilities": {
+    "temperature": true,
+    "reasoning": true,
+    "attachment": false,
+    "toolcall": true,
+    "input": {
+      "text": true,
+      "audio": false,
+      "image": false,
+      "video": false,
+      "pdf": false
+    },
+    "output": {
+      "text": true,
+      "audio": false,
+      "image": false,
+      "video": false,
+      "pdf": false
+    },
+    "interleaved": false
+  },
+  "release_date": "2026-06-04",
+  "variants": {
+    "medium": {
+      "reasoning": {
+        "effort": "medium"
+      }
+    },
+    "high": {
+      "reasoning": {
+        "effort": "high"
+      }
+    }
+  }
+}

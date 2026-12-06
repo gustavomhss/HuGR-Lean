@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import plugin, { createAfterHook } from "../src/opencode/index.js";
 import { parseOptions } from "../src/opencode/config.js";
+import { filterAutomatic } from "../src/core/automatic.js";
+import { assertCopyEquivalent } from "./helpers/kafka-copy-oracle.js";
+import { reduceAutomaticKafkaCopy } from "../src/profiles/auto-kafka-copy.js";
 
 const input = { tool: "server_actual_inventory", args: {} };
 const packet = (text = ' { "ref": "e42", "value": false, "empty": "" } \n') => ({ content: [
@@ -129,6 +133,106 @@ test("MCP commit after raw save revalidates failure, truncation and binary facts
   const flipping = { ...packet(text), get isError() { reads++; return reads === 2 ? true : reads === 1 ? undefined : false; } };
   await createAfterHook({ raw: {} }, { raw: { put: async () => "id" } })(input, flipping);
   assert.equal(flipping.content[0]!.text, text); assert.equal(reads, 2);
+});
+test("MCP commit after raw save rejects changed nested Kafka arguments", async t => {
+  const directory = new URL("../fixtures/observed-output/multihop/native/", import.meta.url);
+  const text = readFileSync(new URL("case-1-versions.txt", directory), "utf8");
+  type CopyArgs = { confirm: boolean; items: { destination_topic: string; source_offset: number; translate_schema?: boolean }[] };
+  const original = JSON.parse(readFileSync(new URL("case-1-versions.request.json", directory), "utf8")).arguments as CopyArgs;
+  const researchFilter: typeof filterAutomatic = (observation, options) => filterAutomatic(observation,
+    { ...options, reducers: [{ id: "auto-kafka-copy", reduce: reduceAutomaticKafkaCopy }] });
+  const mutations: [string, (args: CopyArgs) => void][] = [
+    ["destination", args => { args.items[0]!.destination_topic = "changed-destination"; }],
+    ["source offset", args => { args.items[0]!.source_offset += 1000; }],
+    ["unsupported option", args => { args.items[0]!.translate_schema = true; }],
+    ["array order", args => { args.items.reverse(); }],
+  ];
+  for (const [name, mutate] of mutations) await t.test(name, async () => {
+    const actual = { tool: "kafka_copy_message", args: structuredClone(original) };
+    const output = { content: [{ type: "text", text }] }, content = output.content;
+    let saves = 0;
+    await createAfterHook({ mode: "lossless", automatic: true, raw: {} }, {
+      automaticFilter: researchFilter,
+      raw: { put: async saved => { assert.equal(saved, text); saves++; mutate(actual.args); return "id"; } },
+    })(actual, output);
+    assert.equal(saves, 1, "The native candidate must reach the awaited raw-save boundary");
+    assert.ok(output.content === content, "Changed nested arguments invalidate the pending reduction");
+    assert.equal(output.content[0]!.text, text);
+  });
+  await t.test("unchanged native values", async () => {
+    const actual = { tool: "kafka_copy_message", args: structuredClone(original) };
+    const output = { content: [{ type: "text", text }] };
+    let saves = 0;
+    await createAfterHook({ mode: "lossless", automatic: true, raw: {} }, {
+      automaticFilter: researchFilter,
+      raw: { put: async () => {
+        saves++;
+        assert(!Object.isFrozen(actual.args) && !Object.isFrozen(actual.args.items) && !Object.isFrozen(actual.args.items[0]));
+        actual.args.items = actual.args.items.map(item => ({ ...item }));
+        return "id";
+      } },
+    })(actual, output);
+    assert.equal(saves, 1); assert.deepEqual(actual.args, original);
+    assert(output.content[0]!.text.startsWith("copy_message: =N repeats"));
+    assert.equal(Buffer.byteLength(output.content[0]!.text), 15800);
+    assertCopyEquivalent(text, output.content[0]!.text);
+  });
+});
+test("MCP argument snapshots read getters once and freeze only owned copies", async () => {
+  let itemReads = 0, valueReads = 0, calls = 0, saves = 0;
+  const item = { get value() { valueReads++; return "stable"; } }, items = [item];
+  const args = Object.defineProperties({}, {
+    items: { enumerable: true, get() { itemReads++; return items; } },
+    ["__proto__"]: { enumerable: true, value: "ordinary own key" },
+  });
+  const text = " ".repeat(2048) + '{"ref":"e42"}', output = packet(text);
+  await createAfterHook({ mode: "lossless", raw: {} }, {
+    automaticFilter: observation => {
+      calls++;
+      const copied = observation.args.items as readonly Record<string, unknown>[];
+      assert.notEqual(observation.args, args); assert.notEqual(copied, items); assert.notEqual(copied[0], item);
+      assert(Object.isFrozen(observation.args) && Object.isFrozen(copied) && Object.isFrozen(copied[0]));
+      assert(Object.hasOwn(observation.args, "__proto__")); assert.equal(observation.args.__proto__, "ordinary own key");
+      assert.equal(copied[0]!.value, "stable");
+      return filterAutomatic(observation);
+    },
+    raw: { put: async () => { saves++; assert.equal(itemReads, 1); assert.equal(valueReads, 1); return "id"; } },
+  })({ tool: "server_actual_inventory", args }, output);
+  assert.equal(calls, 1); assert.equal(saves, 1); assert.equal(itemReads, 2); assert.equal(valueReads, 2);
+  assert.equal(output.content[0]!.text, '{"ref":"e42"}');
+  assert(!Object.isFrozen(args) && !Object.isFrozen(items) && !Object.isFrozen(item));
+  Object.defineProperty(item, "hostAddition", { value: true }); items.push({ value: "host may still edit" });
+});
+test("MCP argument snapshots enforce bounded JSON admission before processing or persistence", async () => {
+  const text = " ".repeat(2048) + '{"ref":"e42"}', limit = 1024 * 1024;
+  const nested = (levels: number): unknown => { let value: unknown = null; while (levels--) value = [value]; return value; };
+  const cycle: Record<string, unknown> = {}; cycle.self = cycle;
+  const atBytes = "é".repeat(Math.floor((limit - 5) / 2)) + "x";
+  const positives = [
+    { value: nested(63) }, { value: Array(24997).fill(null) }, { value: atBytes },
+    { items: Array.from({ length: 500 }, (_, index) => ({ source_topic: "source", source_partition: 0,
+      source_offset: index, destination_topic: "destination", max_value_bytes: 4096, translate_schema: false })) },
+  ];
+  for (const args of positives) {
+    const output = packet(text);
+    await createAfterHook({ mode: "lossless", raw: false, maxInputBytes: limit })({ tool: input.tool, args }, output);
+    assert.equal(output.content[0]!.text, '{"ref":"e42"}', "At-limit JSON argument controls must reduce");
+  }
+  const shared = { value: true };
+  const invalid = [undefined, NaN, Infinity, 1n, Symbol("unsupported"), () => true, new Date(), cycle,
+    { first: shared, second: shared }, { [Symbol("hidden")]: true }, Object.defineProperty({}, "hidden", { value: true }),
+    Array(1), Object.assign([], { extra: true }), nested(64), Array(24998).fill(null), atBytes + "x"];
+  let calls = 0, saves = 0;
+  const hook = createAfterHook({ mode: "lossless", raw: {}, maxInputBytes: limit }, {
+    automaticFilter: observation => { calls++; return filterAutomatic(observation); },
+    raw: { put: async () => { saves++; return "id"; } },
+  });
+  for (const value of invalid) {
+    const output = packet(text), content = output.content;
+    await hook({ tool: input.tool, args: { value } }, output);
+    assert.ok(output.content === content, "Unsupported arguments must leave the packet untouched");
+  }
+  assert.equal(calls, 0); assert.equal(saves, 0);
 });
 test("native tools without an automatic reducer are never routed, even with complete JSON output", async () => {
   let calls = 0;

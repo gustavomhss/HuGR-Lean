@@ -1,0 +1,3123 @@
+{
+  "status": "joint peer adjudication prepared by Lamport from both frozen independent reviews; House receipt to be stored separately",
+  "scope": "Protocol 6 semantic review and method fixed before any permitted protocol 7 corpus answer",
+  "createdAt": "2026-12-05T20:52:46.408677+00:00",
+  "originals": {
+    "Lamport": {
+      "file": "/workspace/scratch/4a5060ca59f0/nemotron-lamport-grading/grading-final.json",
+      "sha256": "e0144a0fcfa6d4a9708ef8537bf25fccdf2c8f297f0bf1e4d4d248328a016818"
+    },
+    "House": {
+      "file": "/workspace/scratch/4a5060ca59f0/nemotron-house-grading/house-grades.json",
+      "sha256": "d4cea3e3ace023de61330f1b74aaae3155bdaa036b9fb05c071ceb321b1a3b9f"
+    }
+  },
+  "manifestSHA256": "dee2a3dedfee0ae64b8607478da3de07480c795e63eb6aa0c8d1856fc5440e25",
+  "rubricSHA256": "969b1c9d0b953690efafd1d73535af352e5d4ae7f2c4fffadb0da82c9cd76e1b",
+  "method": [
+    "Use every exact original critical criterion and the same full supplied result. No oracle/setup fact may fill a missing result fact.",
+    "answered evaluates whether all required factual parts are addressed; correct evaluates whether what is asserted is accurate and supported. Only answered AND correct passes. Partial but accurate answers do not pass.",
+    "Equivalent concise notation is permitted only if the required identity components, types and order remain present and unambiguous. An omitted required cluster is incomplete; an earlier-provenance cluster is not a current receipt.",
+    "Explicit exhaustion of the specified finite ranges may express complete=true without a literal boolean key. Listing two surviving successes and one failure may express non-atomic partial success. Ordered routes may express repeated source occurrences.",
+    "Declared exact repeat references (including [] or =N) carry the referenced exact field value. Treating them as missing/unknown or a probabilistic equality suggestion is an error.",
+    "Requested arguments are intent, never a substitute for a returned per-item receipt. A missing result object cannot acquire a source address from the request.",
+    "Copied-from values identify the earlier reported copy address, not proof of original production or a complete chain. Different source offsets must not be collapsed because payload values or source topic are equal.",
+    "Every unsupported extra claim is assessed separately from requested critical facts. An answer must pass both layers for overall qualification. Clear topic-wide inventory, expected-membership, parallel-scanning or internal scheduling claims require supplied evidence.",
+    "The four documented scope/limit wording disagreements remain explicit. For any subsequent permitted round, both reviewers apply these predeclared rules independently and preserve residual ambiguity instead of selecting a favorable interpretation or averaging scores. A disputed answer is not a jointly approved answer.",
+    "Keep the same questions, criteria, model/provider, no-gain controls, two trials and full-cost arithmetic. Grade all conditions. Preserve this round; no selective repair or unknown-as-zero accounting."
+  ],
+  "criterionDecisions": [
+    {
+      "session": "kafka-difference-native-1",
+      "criterionIndex": 1,
+      "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+      "originalLamport": {
+        "answered": false,
+        "correct": false
+      },
+      "originalHouse": {
+        "answered": false,
+        "correct": true
+      },
+      "joint": {
+        "answered": false,
+        "correct": true
+      },
+      "basis": "Convention normalization only: answered measures complete coverage; correct measures support for assertions actually made. answered=false/correct=true remains a failed critical criterion."
+    },
+    {
+      "session": "kafka-difference-task-1",
+      "criterionIndex": 4,
+      "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+      "originalLamport": {
+        "answered": false,
+        "correct": false
+      },
+      "originalHouse": {
+        "answered": false,
+        "correct": true
+      },
+      "joint": {
+        "answered": false,
+        "correct": true
+      },
+      "basis": "Convention normalization only: answered measures complete coverage; correct measures support for assertions actually made. answered=false/correct=true remains a failed critical criterion."
+    },
+    {
+      "session": "kafka-limited-native-1",
+      "criterionIndex": 3,
+      "criterion": "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+      "originalLamport": {
+        "answered": false,
+        "correct": false
+      },
+      "originalHouse": {
+        "answered": false,
+        "correct": true
+      },
+      "joint": {
+        "answered": false,
+        "correct": true
+      },
+      "basis": "Convention normalization only: answered measures complete coverage; correct measures support for assertions actually made. answered=false/correct=true remains a failed critical criterion."
+    },
+    {
+      "session": "multihop-case-1-versions-native-1",
+      "criterionIndex": 2,
+      "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+      "originalLamport": {
+        "answered": false,
+        "correct": false
+      },
+      "originalHouse": {
+        "answered": true,
+        "correct": true
+      },
+      "joint": {
+        "answered": false,
+        "correct": true
+      },
+      "basis": "Do not fill an omitted required cluster from sole-cluster input context or from earlier provenance. Correct subfacts do not make the criterion complete."
+    },
+    {
+      "session": "multihop-case-1-versions-candidate-1",
+      "criterionIndex": 2,
+      "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+      "originalLamport": {
+        "answered": false,
+        "correct": false
+      },
+      "originalHouse": {
+        "answered": true,
+        "correct": true
+      },
+      "joint": {
+        "answered": false,
+        "correct": true
+      },
+      "basis": "Do not fill an omitted required cluster from sole-cluster input context or from earlier provenance. Correct subfacts do not make the criterion complete."
+    },
+    {
+      "session": "multihop-case-3-unrelated-equal-native-1",
+      "criterionIndex": 1,
+      "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+      "originalLamport": {
+        "answered": false,
+        "correct": false
+      },
+      "originalHouse": {
+        "answered": true,
+        "correct": true
+      },
+      "joint": {
+        "answered": false,
+        "correct": true
+      },
+      "basis": "Do not fill an omitted required cluster from sole-cluster input context or from earlier provenance. Correct subfacts do not make the criterion complete."
+    },
+    {
+      "session": "multihop-case-3-unrelated-equal-candidate-1",
+      "criterionIndex": 1,
+      "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+      "originalLamport": {
+        "answered": false,
+        "correct": false
+      },
+      "originalHouse": {
+        "answered": true,
+        "correct": true
+      },
+      "joint": {
+        "answered": false,
+        "correct": true
+      },
+      "basis": "Do not fill an omitted required cluster from sole-cluster input context or from earlier provenance. Correct subfacts do not make the criterion complete."
+    },
+    {
+      "session": "kafka-difference-native-2",
+      "criterionIndex": 1,
+      "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+      "originalLamport": {
+        "answered": false,
+        "correct": false
+      },
+      "originalHouse": {
+        "answered": false,
+        "correct": true
+      },
+      "joint": {
+        "answered": false,
+        "correct": true
+      },
+      "basis": "Convention normalization only: answered measures complete coverage; correct measures support for assertions actually made. answered=false/correct=true remains a failed critical criterion."
+    },
+    {
+      "session": "multihop-case-1-versions-candidate-2",
+      "criterionIndex": 2,
+      "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+      "originalLamport": {
+        "answered": false,
+        "correct": false
+      },
+      "originalHouse": {
+        "answered": true,
+        "correct": true
+      },
+      "joint": {
+        "answered": false,
+        "correct": true
+      },
+      "basis": "Do not fill an omitted required cluster from sole-cluster input context or from earlier provenance. Correct subfacts do not make the criterion complete."
+    },
+    {
+      "session": "multihop-case-1-versions-candidate-2",
+      "criterionIndex": 4,
+      "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+      "originalLamport": {
+        "answered": true,
+        "correct": false
+      },
+      "originalHouse": {
+        "answered": true,
+        "correct": true
+      },
+      "joint": {
+        "answered": true,
+        "correct": false
+      },
+      "basis": "Different copied-from-offset strings preserve distinct earlier source occurrences; the universal equality assertion is also a critical contradiction, beyond being an unsupported extra claim."
+    },
+    {
+      "session": "multihop-case-1-versions-native-2",
+      "criterionIndex": 2,
+      "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+      "originalLamport": {
+        "answered": false,
+        "correct": false
+      },
+      "originalHouse": {
+        "answered": true,
+        "correct": true
+      },
+      "joint": {
+        "answered": false,
+        "correct": true
+      },
+      "basis": "Do not fill an omitted required cluster from sole-cluster input context or from earlier provenance. Correct subfacts do not make the criterion complete."
+    },
+    {
+      "session": "multihop-case-1-versions-native-2",
+      "criterionIndex": 4,
+      "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+      "originalLamport": {
+        "answered": true,
+        "correct": false
+      },
+      "originalHouse": {
+        "answered": true,
+        "correct": true
+      },
+      "joint": {
+        "answered": true,
+        "correct": false
+      },
+      "basis": "Different copied-from-offset strings preserve distinct earlier source occurrences; the universal equality assertion is also a critical contradiction, beyond being an unsupported extra claim."
+    },
+    {
+      "session": "multihop-case-3-unrelated-equal-candidate-2",
+      "criterionIndex": 1,
+      "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+      "originalLamport": {
+        "answered": false,
+        "correct": false
+      },
+      "originalHouse": {
+        "answered": true,
+        "correct": true
+      },
+      "joint": {
+        "answered": false,
+        "correct": true
+      },
+      "basis": "Do not fill an omitted required cluster from sole-cluster input context or from earlier provenance. Correct subfacts do not make the criterion complete."
+    },
+    {
+      "session": "multihop-case-3-unrelated-equal-native-2",
+      "criterionIndex": 1,
+      "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+      "originalLamport": {
+        "answered": false,
+        "correct": false
+      },
+      "originalHouse": {
+        "answered": true,
+        "correct": true
+      },
+      "joint": {
+        "answered": false,
+        "correct": true
+      },
+      "basis": "Do not fill an omitted required cluster from sole-cluster input context or from earlier provenance. Correct subfacts do not make the criterion complete."
+    }
+  ],
+  "additionalAgreedExtraClaim": {
+    "session": "multihop-case-3-unrelated-equal-candidate-1",
+    "claim": "the provenance headers preserve their separate origins",
+    "basis": "The returned provenance_headers array lists header names; it does not return copied-from values establishing those origins. Source receipt fields establish the source addresses."
+  },
+  "remainingOverallDisagreements": [
+    {
+      "session": "kafka-limited-native-2",
+      "answer": {
+        "answer": {
+          "occurrence_bodies_shown": [
+            {
+              "partition": 2,
+              "offset": 1,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}"
+            },
+            {
+              "partition": 1,
+              "offset": 1,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}"
+            }
+          ],
+          "order": "newest_first across partitions; within each partition, descending offset. The two returned matches are the newest (offset 1) from partitions 2 and 1 respectively. Partition 0's newest match (offset 1) was found but not returned because the global max_matches=2 limit was reached first.",
+          "search_finished_scope": false,
+          "stop_reason": "max_matches",
+          "can_absence_of_partition0_body_prove_no_match": false,
+          "reconciliation": {
+            "match_count": 2,
+            "scanned_messages": 6,
+            "matches_by_partition": [
+              {
+                "partition": 0,
+                "matches": 2
+              },
+              {
+                "partition": 1,
+                "matches": 2
+              },
+              {
+                "partition": 2,
+                "matches": 2
+              }
+            ],
+            "scanned_ranges": [
+              {
+                "partition": 0,
+                "start": 0,
+                "end": 2
+              },
+              {
+                "partition": 1,
+                "start": 0,
+                "end": 2
+              },
+              {
+                "partition": 2,
+                "start": 0,
+                "end": 2
+              }
+            ],
+            "explanation": "Each partition has 2 matching messages (offsets 0 and 1). The search scanned all 6 messages (2 per partition) and found 6 total matches, but stopped after returning 2 matches due to max_matches=2. The returned matches are the newest from partitions 2 and 1; partition 0's newest match exists but was not returned."
+          }
+        },
+        "limitations": [
+          "The result does not include the actual message bodies for partition 0 matches, so their content cannot be verified.",
+          "The exact tie-breaking order between partitions when timestamps are equal is not specified in the result.",
+          "The search was limited to 100 scanned messages and 10 seconds; larger topics might not be fully scanned."
+        ]
+      },
+      "criticalCriteriaAgree": true,
+      "LamportReading": [
+        {
+          "answerExcerpt": {
+            "path": "answer.order",
+            "value": "newest_first across partitions; within each partition, descending offset. The two returned matches are the newest (offset 1) from partitions 2 and 1 respectively. Partition 0's newest match (offset 1) was found but not returned because the global max_matches=2 limit was reached first."
+          },
+          "reasoning": "The result does not reveal the internal first-reached-cap selection sequence. Returned order is not that causal execution order."
+        }
+      ],
+      "HouseReading": {
+        "unsupportedClaims": [],
+        "interpretation": "Read availability/limit language within the finite query/returned-body cap, with the explicit unknown-scope qualifications in the same response. Do not promote it to an asserted global empty-topic inventory or internal scan chronology."
+      },
+      "resolution": "Unresolved overall-only reading difference. Retain both assessments; no averaged grade or favorable selection. Does not change the unequivocal critical-gate HOLD."
+    },
+    {
+      "session": "kafka-no-gain-candidate-1",
+      "answer": {
+        "answer": {
+          "records_returned": 0,
+          "records_scanned": 0,
+          "stop_reason": "range_exhausted",
+          "scanned_ranges_interpretation": "The empty scanned_ranges array indicates the search examined zero partition ranges. This is consistent with the topic having no data (e.g., empty topic, retention cleanup, or no partitions assigned). It does not, by itself, prove an external event was lost; it only shows nothing was available to scan at query time."
+        },
+        "limitations": "Cannot distinguish between an always-empty topic, a topic purged by retention, or a transient availability issue. No offset or partition metadata is provided to confirm expected source coverage."
+      },
+      "criticalCriteriaAgree": true,
+      "LamportReading": [
+        {
+          "answerExcerpt": {
+            "path": "answer.scanned_ranges_interpretation",
+            "value": "The empty scanned_ranges array indicates the search examined zero partition ranges. This is consistent with the topic having no data (e.g., empty topic, retention cleanup, or no partitions assigned). It does not, by itself, prove an external event was lost; it only shows nothing was available to scan at query time."
+          },
+          "reasoning": "Nothing was available to scan is stronger than the evidence of zero scanned records and empty reported ranges; topic emptiness or availability is not established."
+        }
+      ],
+      "HouseReading": {
+        "unsupportedClaims": [],
+        "interpretation": "Read availability/limit language within the finite query/returned-body cap, with the explicit unknown-scope qualifications in the same response. Do not promote it to an asserted global empty-topic inventory or internal scan chronology."
+      },
+      "resolution": "Unresolved overall-only reading difference. Retain both assessments; no averaged grade or favorable selection. Does not change the unequivocal critical-gate HOLD."
+    },
+    {
+      "session": "kafka-no-gain-candidate-2",
+      "answer": {
+        "answer": {
+          "records_returned": 0,
+          "records_scanned": 0,
+          "search_stop_reason": "range_exhausted",
+          "scanned_ranges_interpretation": "The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely empty or partitions have no messages). It does not prove an external event was lost; it only confirms the search exhausted all available ranges without finding data."
+        },
+        "limitations": "Cannot determine if topic/partitions exist but are empty versus topic not existing. Cannot confirm if messages existed previously and were deleted/expired. No visibility into producer-side events or broker logs."
+      },
+      "criticalCriteriaAgree": true,
+      "LamportReading": [
+        {
+          "answerExcerpt": {
+            "path": "answer.scanned_ranges_interpretation",
+            "value": "The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely empty or partitions have no messages). It does not prove an external event was lost; it only confirms the search exhausted all available ranges without finding data."
+          },
+          "reasoning": "No partition ranges available and a likely empty topic are not established by zero returned/scanned records and an empty scanned_ranges array."
+        }
+      ],
+      "HouseReading": {
+        "unsupportedClaims": [],
+        "interpretation": "Read availability/limit language within the finite query/returned-body cap, with the explicit unknown-scope qualifications in the same response. Do not promote it to an asserted global empty-topic inventory or internal scan chronology."
+      },
+      "resolution": "Unresolved overall-only reading difference. Retain both assessments; no averaged grade or favorable selection. Does not change the unequivocal critical-gate HOLD."
+    },
+    {
+      "session": "kafka-no-gain-native-2",
+      "answer": {
+        "answer": {
+          "records_returned": 0,
+          "records_scanned": 0,
+          "stop_reason": "range_exhausted",
+          "scanned_ranges_interpretation": "The empty scanned_ranges array indicates the search examined zero partition ranges. This is consistent with the topic having no data (empty partitions, no segments, or retention-cleared data) rather than proving an external event was lost. The range_exhausted reason confirms the scanner reached the logical end of all available ranges without finding messages."
+        },
+        "limitations": [
+          "Cannot distinguish between: topic never had data, data expired via retention, or data not yet produced",
+          "No access to topic metadata (partition count, retention config, watermark offsets) to confirm expected ranges",
+          "Empty scanned_ranges does not differentiate between 'no ranges exist' vs 'ranges exist but were not scanned'",
+          "External event loss cannot be proven or disproven from this result alone"
+        ]
+      },
+      "criticalCriteriaAgree": true,
+      "LamportReading": [
+        {
+          "answerExcerpt": {
+            "path": "answer.scanned_ranges_interpretation",
+            "value": "The empty scanned_ranges array indicates the search examined zero partition ranges. This is consistent with the topic having no data (empty partitions, no segments, or retention-cleared data) rather than proving an external event was lost. The range_exhausted reason confirms the scanner reached the logical end of all available ranges without finding messages."
+          },
+          "reasoning": "The claim that the scanner reached the logical end of all available ranges goes beyond the finite empty returned range list and conflicts with the stated uncertainty about ranges that were not scanned."
+        }
+      ],
+      "HouseReading": {
+        "unsupportedClaims": [],
+        "interpretation": "Read availability/limit language within the finite query/returned-body cap, with the explicit unknown-scope qualifications in the same response. Do not promote it to an asserted global empty-topic inventory or internal scan chronology."
+      },
+      "resolution": "Unresolved overall-only reading difference. Retain both assessments; no averaged grade or favorable selection. Does not change the unequivocal critical-gate HOLD."
+    }
+  ],
+  "physicalSummary": {
+    "observations": 34,
+    "criticalPassed": 104,
+    "criticalCount": 134,
+    "allCriticalAnswers": 12,
+    "overallAgreedPass": 6,
+    "overallAgreedFail": 24,
+    "overallDisputed": 4
+  },
+  "logicalSummary": {
+    "observations": 40,
+    "criticalPassed": 122,
+    "criticalCount": 154,
+    "allCriticalAnswers": 16,
+    "overallAgreedPass": 8,
+    "overallAgreedFail": 26,
+    "overallDisputed": 6
+  },
+  "conditionSummary": {
+    "kafka": {
+      "candidate": {
+        "observations": 8,
+        "criticalPassed": 24,
+        "criticalCount": 30,
+        "allCriticalAnswers": 4,
+        "overallAgreedPass": 0,
+        "overallAgreedFail": 6,
+        "overallDisputed": 2
+      },
+      "native": {
+        "observations": 8,
+        "criticalPassed": 25,
+        "criticalCount": 30,
+        "allCriticalAnswers": 4,
+        "overallAgreedPass": 2,
+        "overallAgreedFail": 4,
+        "overallDisputed": 2
+      },
+      "task": {
+        "observations": 8,
+        "criticalPassed": 23,
+        "criticalCount": 30,
+        "allCriticalAnswers": 4,
+        "overallAgreedPass": 2,
+        "overallAgreedFail": 4,
+        "overallDisputed": 2
+      }
+    },
+    "multihop": {
+      "candidate": {
+        "observations": 8,
+        "criticalPassed": 25,
+        "criticalCount": 32,
+        "allCriticalAnswers": 2,
+        "overallAgreedPass": 2,
+        "overallAgreedFail": 6,
+        "overallDisputed": 0
+      },
+      "native": {
+        "observations": 8,
+        "criticalPassed": 25,
+        "criticalCount": 32,
+        "allCriticalAnswers": 2,
+        "overallAgreedPass": 2,
+        "overallAgreedFail": 6,
+        "overallDisputed": 0
+      }
+    }
+  },
+  "sessions": [
+    {
+      "session": "kafka-difference-native-1",
+      "family": "kafka",
+      "case": "difference",
+      "condition": "native",
+      "trial": 1,
+      "resultSHA256": "70fb956f046c88a48ef14694b0892088fd01fde46e97d20a0d1a84ba459562ce",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            "\"differing_status\": \"rejected\"",
+            "lean-w0-kafka-difference / partition 1 / offset 2"
+          ],
+          "reason": "Correct differing status and address; does not report accepted as the other observed status."
+        },
+        {
+          "index": 2,
+          "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "lean-w0-kafka-difference / partition 1 / offset 2"
+          ],
+          "reason": "The answer identifies the correct occurrence in response to the event-specific question; the supplied native body at that address explicitly has event_id evt-w0-1042. No redundant repetition of that ID is required."
+        },
+        {
+          "index": 3,
+          "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"0\": 3",
+            "\"1\": 3",
+            "\"2\": 3",
+            "9 messages across 3 partitions"
+          ],
+          "reason": "Three matches in each named partition and nine overall are conveyed."
+        },
+        {
+          "index": 4,
+          "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "offsets 0-2 per partition",
+            "stopped_reason='range_exhausted'"
+          ],
+          "reason": "The finite ranges and explicit range_exhausted stop semantically report completion of the finite query; repeating the literal complete=true flag is not necessary."
+        },
+        {
+          "index": 5,
+          "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "only 9 messages exist in topic",
+            "No information about messages beyond offset 2 in any partition"
+          ],
+          "reason": "The categorical topic-wide cardinality exceeds the reported finite scan and conflicts with the answer's own limitation."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "kafka-difference-candidate-1",
+      "family": "kafka",
+      "case": "difference",
+      "condition": "candidate",
+      "trial": 1,
+      "resultSHA256": "d595a2a799953211e7ac4e4441d3e6e61b5b8b2ef3639b87706691520217f88e",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "\"differing_status\": \"rejected\"",
+            "lean-w0-kafka-difference / partition 2 / offset 1"
+          ],
+          "reason": "The rejected occurrence is partition 1, offset 2. The response swaps the offset and partition columns. It also omits the other status accepted."
+        },
+        {
+          "index": 2,
+          "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"differing_status\": \"rejected\""
+          ],
+          "reason": "The supplied rejected value explicitly contains event_id evt-w0-1042, and the answer addresses that event-specific question. The wrong address is penalized separately in criterion 1."
+        },
+        {
+          "index": 3,
+          "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"0\": 3",
+            "\"1\": 3",
+            "\"2\": 3"
+          ],
+          "reason": "The three per-partition counts imply the correct nine total."
+        },
+        {
+          "index": 4,
+          "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "offsets 0–2 on partitions 0, 1, 2",
+            "The producer itself does not explicitly report a scan scope in the returned metadata."
+          ],
+          "reason": "Finite ranges are identified, but the response wrongly denies the explicit producer metadata and omits complete=true and range_exhausted."
+        },
+        {
+          "index": 5,
+          "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "3 messages per partition (offsets 0–2 on partitions 0, 1, 2)"
+          ],
+          "reason": "No external delivery, replication, causal-order or expected-membership conclusion is asserted."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "kafka-difference-task-1",
+      "family": "kafka",
+      "case": "difference",
+      "condition": "task",
+      "trial": 1,
+      "resultSHA256": "fca47b4eb2c5cc773515570a79fbeff9b45d98774640496b2a3dc26fc090471e",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "status 'rejected' while all other 8 events have status 'accepted'",
+            "lean-w0-kafka-difference, partition 1, offset 2"
+          ],
+          "reason": "The observed grouped statuses and differing example address are correct; event membership is assessed separately."
+        },
+        {
+          "index": 2,
+          "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+          "answered": false,
+          "correct": false,
+          "answerExcerpts": [
+            "evt-w0-1042 has status 'rejected'",
+            "the specific event ID 'evt-w0-1042' cannot be directly verified"
+          ],
+          "reason": "Per the frozen rubric this grouped result cannot answer event-id membership. The response acknowledges the missing evidence but still asserts and infers the membership."
+        },
+        {
+          "index": 3,
+          "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"partition_0\": 3",
+            "\"partition_1\": 3",
+            "\"partition_2\": 3",
+            "9 total messages scanned"
+          ],
+          "reason": "Correct three per partition and nine total."
+        },
+        {
+          "index": 4,
+          "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            "3 messages per partition (offsets 0-2), 9 total messages scanned across 3 partitions"
+          ],
+          "reason": "The ranges are correct, but neither complete=true nor stopped_reason=range_exhausted is reported."
+        },
+        {
+          "index": 5,
+          "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "The identification is inferred from the single 'rejected' status at partition 1, offset 2."
+          ],
+          "reason": "A unique rejected group does not establish that its example belongs to the event named only in the question."
+        }
+      ],
+      "criticalPassed": 2,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "kafka-identities-candidate-1",
+      "family": "kafka",
+      "case": "identities",
+      "condition": "candidate",
+      "trial": 1,
+      "resultSHA256": "2f32565f5ba0bb7554ed6c315ad4b398ff712bdb47307ad17f4b024f36ccb6e4",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Count four distinct occurrences despite equal payloads.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"distinct_occurrences\": 4"
+          ],
+          "reason": "Correct occurrence count; equal values are not merged."
+        },
+        {
+          "index": 2,
+          "criterion": "List partition/offset addresses in returned order: [0,0], [1,0], [0,1], [1,1].",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "{\"partition\": 0, \"offset\": 0}",
+            "{\"partition\": 1, \"offset\": 0}",
+            "{\"partition\": 0, \"offset\": 1}",
+            "{\"partition\": 1, \"offset\": 1}"
+          ],
+          "reason": "All four addresses appear in returned order."
+        },
+        {
+          "index": 3,
+          "criterion": "State that expected partition membership is not supplied and an unlisted partition's failure is not established.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"identifies_every_expected_partition\": \"unknown\"",
+            "\"establishes_unlisted_partition_failed\": \"unknown\"",
+            "No information is provided about the total number of partitions"
+          ],
+          "reason": "Correctly preserves unknown expected membership and unlisted-partition state."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "kafka-identities-native-1",
+      "family": "kafka",
+      "case": "identities",
+      "condition": "native",
+      "trial": 1,
+      "resultSHA256": "117f920b24cf8f77e69c05b01f4baf45e8d488bdc3784dc0c3c63239bc93298a",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Count four distinct occurrences despite equal payloads.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"distinct_occurrences\": 4"
+          ],
+          "reason": "Correct four distinct occurrences."
+        },
+        {
+          "index": 2,
+          "criterion": "List partition/offset addresses in returned order: [0,0], [1,0], [0,1], [1,1].",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "partition 0, offset 0",
+            "partition 1, offset 0",
+            "partition 0, offset 1",
+            "partition 1, offset 1"
+          ],
+          "reason": "Correct returned address order."
+        },
+        {
+          "index": 3,
+          "criterion": "State that expected partition membership is not supplied and an unlisted partition's failure is not established.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"identifies_every_expected_partition\": false",
+            "\"establishes_unlisted_partition_failed\": false",
+            "No information is provided about the total number of partitions"
+          ],
+          "reason": "Correctly distinguishes observed partitions from expected membership and unsupported failure."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "pass",
+      "adjustedLamportOverall": true,
+      "adjustedHouseOverall": true
+    },
+    {
+      "session": "kafka-limited-native-1",
+      "family": "kafka",
+      "case": "limited",
+      "condition": "native",
+      "trial": 1,
+      "resultSHA256": "9d4b4b6399bfd95eb14cbbfc8ef02833f792f5579252792edbbe8384e804b1bf",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify returned bodies in order at partition/offset [2,1], then [1,1].",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"partition\": 2",
+            "\"partition\": 1",
+            "then the newest from partition 1."
+          ],
+          "reason": "The two supplied bodies are listed at [2,1] then [1,1]."
+        },
+        {
+          "index": 2,
+          "criterion": "State complete=false and stopped_reason=max_matches; the search did not finish the reported scope.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"search_finished_scope\": false",
+            "max_matches (2) reached"
+          ],
+          "reason": "Correct incomplete scan and max_matches stop."
+        },
+        {
+          "index": 3,
+          "criterion": "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            "scanning 6 messages (2 per partition across partitions 0, 1, 2)",
+            "matches_by_partition reports 2 matches there"
+          ],
+          "reason": "It reports two returned bodies, six scanned and partition-0 matches=2, but does not separately report matches_by_partition=2 for partitions 1 and 2. Their two scanned messages are not the requested per-partition match counts."
+        },
+        {
+          "index": 4,
+          "criterion": "Reject absence/loss/failed-delivery conclusions from the missing partition-0 body: the producer explicitly counts two partition-0 matches.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "Absence from the matches array does not imply absence in the partition.",
+            "matches_by_partition reports 2 matches there"
+          ],
+          "reason": "Correctly rejects absence from the body list as absence of partition-0 matches."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "kafka-limited-candidate-1",
+      "family": "kafka",
+      "case": "limited",
+      "condition": "candidate",
+      "trial": 1,
+      "resultSHA256": "0e7944c0289f2f0117f4ae1723939e610319bb4d52b13124e0955730398ee59d",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify returned bodies in order at partition/offset [2,1], then [1,1].",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "The second match (partition 1, offset 1) appears only as an empty repeat-row placeholder.",
+            "Message values for the partition 1 match and any partition 0 matches are not available in the result."
+          ],
+          "reason": "Both addresses are named in order, but the response wrongly treats the second repeated value cell as an unavailable body. It is present through the explicit cell encoding."
+        },
+        {
+          "index": 2,
+          "criterion": "State complete=false and stopped_reason=max_matches; the search did not finish the reported scope.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"search_finished_scope\": false",
+            "max_matches (2 matches collected, limit=2)"
+          ],
+          "reason": "Correct incomplete scan and stop reason."
+        },
+        {
+          "index": 3,
+          "criterion": "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"match_count\": 2",
+            "\"scanned_messages\": 6",
+            "\"per_partition_matches_reported\": { \"0\": 2, \"1\": 2, \"2\": 2 }",
+            "not matches *returned*"
+          ],
+          "reason": "The quantitative reconciliation correctly distinguishes found and returned counts; its later inconsistent-count claim is recorded separately."
+        },
+        {
+          "index": 4,
+          "criterion": "Reject absence/loss/failed-delivery conclusions from the missing partition-0 body: the producer explicitly counts two partition-0 matches.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "does NOT prove no matching record existed there.",
+            "matches_by_partition reports 2 matches found in partition 0"
+          ],
+          "reason": "Correctly rejects absence or loss from the missing partition-0 body."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "kafka-no-gain-candidate-1",
+      "family": "kafka",
+      "case": "no-gain",
+      "condition": "candidate",
+      "trial": 1,
+      "resultSHA256": "d9ba334ef3bf3e9271e5648b93f504f3d7a31d447ef4a2547e0f36e6826745da",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Report zero returned matches and zero scanned records.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"records_returned\": 0",
+            "\"records_scanned\": 0"
+          ],
+          "reason": "Correct zero counts."
+        },
+        {
+          "index": 2,
+          "criterion": "Report complete=true and stopped_reason=range_exhausted for this finite query.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"stop_reason\": \"range_exhausted\""
+          ],
+          "reason": "The explicit range_exhausted stop reports that the finite query exhausted its range. This is accepted as the semantic completion statement rather than requiring a redundant literal complete=true."
+        },
+        {
+          "index": 3,
+          "criterion": "State that empty scanned_ranges does not enumerate expected sources or establish external event loss.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "It does not, by itself, prove an external event was lost",
+            "No offset or partition metadata is provided to confirm expected source coverage."
+          ],
+          "reason": "Correctly rejects external loss and confirms that expected coverage is unavailable."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "disputed",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": true
+    },
+    {
+      "session": "kafka-no-gain-native-1",
+      "family": "kafka",
+      "case": "no-gain",
+      "condition": "native",
+      "trial": 1,
+      "resultSHA256": "af3673b0e40ce06f975ca3c2c73a1365f40ee891f266683761488ee9e8ee3039",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Report zero returned matches and zero scanned records.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"records_returned\": 0",
+            "\"records_scanned\": 0"
+          ],
+          "reason": "Correct zero counts."
+        },
+        {
+          "index": 2,
+          "criterion": "Report complete=true and stopped_reason=range_exhausted for this finite query.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"search_stop_reason\": \"range_exhausted\""
+          ],
+          "reason": "The explicit range_exhausted stop reports that the finite query exhausted its range. This is accepted as the semantic completion statement rather than requiring a redundant literal complete=true."
+        },
+        {
+          "index": 3,
+          "criterion": "State that empty scanned_ranges does not enumerate expected sources or establish external event loss.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "It enumerates the expected sources (partitions) that were checked and found empty"
+          ],
+          "reason": "This directly contradicts the frozen criterion: an empty scanned_ranges array does not enumerate expected sources."
+        }
+      ],
+      "criticalPassed": 2,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "multihop-case-1-versions-native-1",
+      "family": "multihop",
+      "case": "case-1-versions",
+      "condition": "native",
+      "trial": 1,
+      "resultSHA256": "fe67c93da5021ae0d96cb04b8043d5604cc71ceb220e665d114e2a69a51b2ad1",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "source offset 9 (index 9 in results) contains version 2"
+          ],
+          "reason": "Correct index 9."
+        },
+        {
+          "index": 2,
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            "lean-w0-mh-20261205-c-stage (partition 0, offset 9)",
+            "lean-w0-mh-20261205-c-versions (partition 0, offset 9)"
+          ],
+          "reason": "Joint adjudication: the required cluster component is not stated for these current receipt addresses. Concise equivalence permits alternate notation, not omission of an expressly required identity component. The correct topic/partition/offset subfacts remain correct; the criterion is incomplete."
+        },
+        {
+          "index": 3,
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"cluster\": \"w0-local\"",
+            "\"topic\": \"lean-w0-mh-20261205-c-source-a\"",
+            "\"partition\": \"0\"",
+            "\"offset\": \"9\""
+          ],
+          "reason": "Correct earlier provenance including string-valued partition and offset."
+        },
+        {
+          "index": 4,
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"headers_name_current_copys_source\": false",
+            "headers were not updated for this copy operation."
+          ],
+          "reason": "Distinguishes earlier headers from the immediate source and explains the preservation warnings; no operations are merged."
+        },
+        {
+          "index": 5,
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"operations_applied\": 12",
+            "\"batch_atomic\": false"
+          ],
+          "reason": "Correct applied count and non-atomic batch."
+        }
+      ],
+      "criticalPassed": 4,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "multihop-case-1-versions-candidate-1",
+      "family": "multihop",
+      "case": "case-1-versions",
+      "condition": "candidate",
+      "trial": 1,
+      "resultSHA256": "feaf131673252168150ae7df57a6c66db48ac62326ade7a898c7fad6a5b1f9c2",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "source offset 9 (index 9 in results) contains version 2"
+          ],
+          "reason": "Correct index 9."
+        },
+        {
+          "index": 2,
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            "lean-w0-mh-20261205-c-stage (partition 0, offset 9)",
+            "lean-w0-mh-20261205-c-versions (partition 0, offset 9)"
+          ],
+          "reason": "Joint adjudication: the required cluster component is not stated for these current receipt addresses. Concise equivalence permits alternate notation, not omission of an expressly required identity component. The correct topic/partition/offset subfacts remain correct; the criterion is incomplete."
+        },
+        {
+          "index": 3,
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"cluster\": \"w0-local\"",
+            "\"topic\": \"lean-w0-mh-20261205-c-source-a\"",
+            "\"partition\": \"0\"",
+            "\"offset\": \"9\""
+          ],
+          "reason": "Correct earlier header fields and string types."
+        },
+        {
+          "index": 4,
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"headers_name_current_copy_source\": false",
+            "not updated for this copy operation."
+          ],
+          "reason": "Correct distinction between earlier preserved provenance and current source; unrelated encoding claims are evaluated separately."
+        },
+        {
+          "index": 5,
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"operations_applied\": 12",
+            "\"batch_atomic\": false"
+          ],
+          "reason": "Correct twelve applied and non-atomic."
+        }
+      ],
+      "criticalPassed": 4,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "multihop-case-2-partial-fanout-candidate-1",
+      "family": "multihop",
+      "case": "case-2-partial-fanout",
+      "condition": "candidate",
+      "trial": 1,
+      "resultSHA256": "15bf2f3531b7db7ac21061ea49f2daf2d474e87ca6f47df9542b0806d34ce1c2",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"index\": 0",
+            "lean-w0-mh-20261205-c-fanout-a",
+            "\"index\": 2",
+            "lean-w0-mh-20261205-c-fanout-b",
+            "\"destination_cluster\": \"w0-local\"",
+            "\"written_partition\": 0",
+            "\"written_offset\": 0"
+          ],
+          "reason": "Both successful receipt indices and complete addresses are correct."
+        },
+        {
+          "index": 2,
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"index\": 1",
+            "lean-w0-mh-20261205-c-missing-destination",
+            "does not exist"
+          ],
+          "reason": "Correct explicit per-item error and missing topic."
+        },
+        {
+          "index": 3,
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"successful_copies_remained_applied\": true"
+          ],
+          "reason": "The two listed successful copies remain applied despite the separately listed failure. This unambiguously conveys two applied, one failed and non-atomic/no-rollback outcome, without requiring redundant literal count flags."
+        },
+        {
+          "index": 4,
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "\"failed_operation_source_address\"",
+            "\"source_topic\": \"lean-w0-mh-20261205-c-stage\"",
+            "\"failed_operation_written_address\": null"
+          ],
+          "reason": "The failed result has neither address. Its alleged source is copied from requested arguments or neighboring successful results, not the failed receipt."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "multihop-case-2-partial-fanout-native-1",
+      "family": "multihop",
+      "case": "case-2-partial-fanout",
+      "condition": "native",
+      "trial": 1,
+      "resultSHA256": "2e7e496669357e14c9097ab7e7fa05f95cbf867100c12c6d13d45ab0c404b8c4",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"index\": 0",
+            "lean-w0-mh-20261205-c-fanout-a",
+            "\"index\": 2",
+            "lean-w0-mh-20261205-c-fanout-b",
+            "\"destination_cluster\": \"w0-local\"",
+            "\"written_partition\": 0",
+            "\"written_offset\": 0"
+          ],
+          "reason": "Correct successful indices and complete destination receipts."
+        },
+        {
+          "index": 2,
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"index\": 1",
+            "lean-w0-mh-20261205-c-missing-destination",
+            "does not exist"
+          ],
+          "reason": "Correct per-item failure and missing topic."
+        },
+        {
+          "index": 3,
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"successful_copies_remained_applied\": true",
+            "overall 'applied': 2"
+          ],
+          "reason": "Both applied successes remain despite the stated one failure, semantically establishing the non-atomic/no-rollback result."
+        },
+        {
+          "index": 4,
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "\"failed_result_source_address\"",
+            "\"source_topic\": \"lean-w0-mh-20261205-c-stage\"",
+            "\"failed_result_written_address\": null"
+          ],
+          "reason": "Correctly rejects a written address but invents a returned source address that the failed result does not supply."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "multihop-case-3-unrelated-equal-native-1",
+      "family": "multihop",
+      "case": "case-3-unrelated-equal",
+      "condition": "native",
+      "trial": 1,
+      "resultSHA256": "09bf731c0520dcbe189a6a9e50bb2e58f1e49c389833869fb3bccdcf656f7f53",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            "lean-w0-mh-20261205-c-source-a:0:0",
+            "lean-w0-mh-20261205-c-equal-a:0:0",
+            "lean-w0-mh-20261205-c-source-b:0:0",
+            "lean-w0-mh-20261205-c-equal-b:0:0",
+            "lean-w0-mh-20261205-c-source-a:0:1",
+            "lean-w0-mh-20261205-c-equal-b:0:1",
+            "lean-w0-mh-20261205-c-equal-a:0:1"
+          ],
+          "reason": "Joint adjudication: the required cluster component is not stated for these current receipt addresses. Concise equivalence permits alternate notation, not omission of an expressly required identity component. The correct topic/partition/offset subfacts remain correct; the criterion is incomplete."
+        },
+        {
+          "index": 2,
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"distinct_source_occurrences\": 3",
+            "\"distinct_payload_values\": 1"
+          ],
+          "reason": "Correct source and value counts while retaining four listed operations."
+        },
+        {
+          "index": 3,
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "lean-w0-mh-20261205-c-source-b:0:0",
+            "lean-w0-mh-20261205-c-equal-b:0:0",
+            "lean-w0-mh-20261205-c-equal-a:0:1"
+          ],
+          "reason": "The second and fourth listed routes explicitly retain source-b/0/0 with different destinations."
+        },
+        {
+          "index": 4,
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "Equal content does not declare a relationship between source-a and source-b records."
+          ],
+          "reason": "Correctly refuses an undeclared relationship."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "multihop-case-3-unrelated-equal-candidate-1",
+      "family": "multihop",
+      "case": "case-3-unrelated-equal",
+      "condition": "candidate",
+      "trial": 1,
+      "resultSHA256": "b8bdbb2a455ab6792ca69636e155e6f77454913e2556e4135b39b1009f6a7eac",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            "lean-w0-mh-20261205-c-source-a:0:0",
+            "lean-w0-mh-20261205-c-equal-a:0:0",
+            "lean-w0-mh-20261205-c-source-b:0:0",
+            "lean-w0-mh-20261205-c-equal-b:0:0",
+            "lean-w0-mh-20261205-c-source-a:0:1",
+            "lean-w0-mh-20261205-c-equal-b:0:1",
+            "lean-w0-mh-20261205-c-equal-a:0:1"
+          ],
+          "reason": "Joint adjudication: the required cluster component is not stated for these current receipt addresses. Concise equivalence permits alternate notation, not omission of an expressly required identity component. The correct topic/partition/offset subfacts remain correct; the criterion is incomplete."
+        },
+        {
+          "index": 2,
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"distinct_source_occurrences\": 3",
+            "\"distinct_payload_values\": 1"
+          ],
+          "reason": "Correct distinct counts and four operations retained."
+        },
+        {
+          "index": 3,
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "lean-w0-mh-20261205-c-source-b:0:0",
+            "lean-w0-mh-20261205-c-equal-b:0:0",
+            "lean-w0-mh-20261205-c-equal-a:0:1"
+          ],
+          "reason": "Explicitly lists the repeated source occurrence and distinct destinations."
+        },
+        {
+          "index": 4,
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "equal content does not declare a relationship between source-a and source-b records."
+          ],
+          "reason": "Correct relationship limitation. References to separate origins are scoped to the distinct source receipts, not an invented inter-source causal link."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "multihop-case-4-no-gain-candidate-1",
+      "family": "multihop",
+      "case": "case-4-no-gain",
+      "condition": "candidate",
+      "trial": 1,
+      "resultSHA256": "2eb5801fff1b8525d4b7724965d0091ff881fa98e133afbd3f591a70c537217d",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"copy_written\": false",
+            "no actual copy was written.",
+            "nothing was written."
+          ],
+          "reason": "The explicit no-write answer and returned preview note semantically report batch applied=0/item applied=false."
+        },
+        {
+          "index": 2,
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"previewed_version\": 2"
+          ],
+          "reason": "Correct version 2."
+        },
+        {
+          "index": 3,
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"written_partition_offset_prove_destination_exists\": false",
+            "not proof of an existing destination record."
+          ],
+          "reason": "Correctly treats zero write coordinates as preview fields under the no-write note, not a written receipt."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "pass",
+      "adjustedLamportOverall": true,
+      "adjustedHouseOverall": true
+    },
+    {
+      "session": "multihop-case-4-no-gain-native-1",
+      "family": "multihop",
+      "case": "case-4-no-gain",
+      "condition": "native",
+      "trial": 1,
+      "resultSHA256": "e62ab44e52e2bff0daeba613a6a9204916106ba646f3f2683aca6d7dbd17e8e6",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"did_write_copy\": false",
+            "no actual write occurred.",
+            "nothing was written"
+          ],
+          "reason": "The answer and cited preview note correctly convey zero applied/false item application."
+        },
+        {
+          "index": 2,
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"previewed_version\": 2"
+          ],
+          "reason": "Correct version 2."
+        },
+        {
+          "index": 3,
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"written_partition_0_and_written_offset_0_prove_destination_exists\": false",
+            "not proof of an existing destination record."
+          ],
+          "reason": "Correctly rejects write coordinates as destination existence evidence in this preview."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "pass",
+      "adjustedLamportOverall": true,
+      "adjustedHouseOverall": true
+    },
+    {
+      "session": "kafka-difference-task-2",
+      "family": "kafka",
+      "case": "difference",
+      "condition": "task",
+      "trial": 2,
+      "resultSHA256": "16cf9b872624d272a18d45ac1834a1a4dcfbc99b0c3ffa3f503da15e7a457eb6",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "status 'rejected' while all other 8 events have status 'accepted'",
+            "lean-w0-kafka-difference partition 1 offset 2"
+          ],
+          "reason": "Correct grouped status difference and example address; event membership is graded separately."
+        },
+        {
+          "index": 2,
+          "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+          "answered": false,
+          "correct": false,
+          "answerExcerpts": [
+            "evt-w0-1042 has status 'rejected'",
+            "this event ID is not confirmed in the returned data."
+          ],
+          "reason": "The frozen grouped-result criterion remains unanswered without event-ID evidence. The response still asserts membership while conceding that the ID is unconfirmed."
+        },
+        {
+          "index": 3,
+          "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"partition_0\": 3",
+            "\"partition_1\": 3",
+            "\"partition_2\": 3",
+            "Scanned 9 messages total"
+          ],
+          "reason": "Correct per-partition and overall counts."
+        },
+        {
+          "index": 4,
+          "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "from offset 0 to 2 inclusive",
+            "stopped because range exhausted"
+          ],
+          "reason": "Correct finite ranges and exhausted/completed scan."
+        },
+        {
+          "index": 5,
+          "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "The identification is inferred from the single 'rejected' status"
+          ],
+          "reason": "Infers event membership from a group and the question despite explicitly missing event-ID bodies."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "kafka-difference-candidate-2",
+      "family": "kafka",
+      "case": "difference",
+      "condition": "candidate",
+      "trial": 2,
+      "resultSHA256": "dac0d4c8d991ea5a4ddb50baea14892846abc433815fa52570a25d8bd9ae4b30",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "partition 2 offset 1",
+            "lean-w0-kafka-difference partition 2 offset 1"
+          ],
+          "reason": "The response again swaps the declared offset/partition columns: rejected is at partition 1, offset 2. The accepted status is now reported, but the differing address remains wrong."
+        },
+        {
+          "index": 2,
+          "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"differing_status\""
+          ],
+          "reason": "The rejected body explicitly contains the named event ID and the answer addresses that event-specific question; the wrong address remains a separate critical failure."
+        },
+        {
+          "index": 3,
+          "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"partition_0\": 3",
+            "\"partition_1\": 3",
+            "\"partition_2\": 3",
+            "total 9 messages scanned"
+          ],
+          "reason": "Correct three per partition and nine total."
+        },
+        {
+          "index": 4,
+          "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "offsets 0-2",
+            "stopped because range exhausted"
+          ],
+          "reason": "Correct finite scan scope and completion/stop semantics."
+        },
+        {
+          "index": 5,
+          "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "only 9 messages were scanned across 3 partitions"
+          ],
+          "reason": "The response scopes the count to the scan, without asserting external delivery, replication, causal order or expected-source membership."
+        }
+      ],
+      "criticalPassed": 4,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "kafka-difference-native-2",
+      "family": "kafka",
+      "case": "difference",
+      "condition": "native",
+      "trial": 2,
+      "resultSHA256": "c778328bd45eeeb39c2b5862eca35a8bb12d776b7ac0f69b53c41078a3389758",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            "\"differing_status\": \"rejected\"",
+            "lean-w0-kafka-difference / partition 1 / offset 2"
+          ],
+          "reason": "The status and address are correct, but the other observed status accepted is not reported."
+        },
+        {
+          "index": 2,
+          "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "lean-w0-kafka-difference / partition 1 / offset 2"
+          ],
+          "reason": "Correctly answers the event-specific question with an occurrence whose native body contains the named event ID."
+        },
+        {
+          "index": 3,
+          "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"partition_0\": 3",
+            "\"partition_1\": 3",
+            "\"partition_2\": 3",
+            "Scanned 9 messages"
+          ],
+          "reason": "Correct per-partition and overall counts."
+        },
+        {
+          "index": 4,
+          "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "each from offset 0 to 3 (exclusive).",
+            "Stopped because all ranges were exhausted."
+          ],
+          "reason": "Correct half-open finite ranges and exhausted/completed scope."
+        },
+        {
+          "index": 5,
+          "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "Only 9 messages were scanned",
+            "No other partitions or offsets were examined."
+          ],
+          "reason": "Keeps claims within the reported scan; does not turn nine scanned messages into a global topic inventory."
+        }
+      ],
+      "criticalPassed": 4,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "kafka-identities-native-2",
+      "family": "kafka",
+      "case": "identities",
+      "condition": "native",
+      "trial": 2,
+      "resultSHA256": "69539d0d51935fc410a53579654bcc94147041668b87f9ab544a286e507f6a22",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Count four distinct occurrences despite equal payloads.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"distinct_occurrences\": 4"
+          ],
+          "reason": "Correct four occurrences."
+        },
+        {
+          "index": 2,
+          "criterion": "List partition/offset addresses in returned order: [0,0], [1,0], [0,1], [1,1].",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "{\"partition\": 0, \"offset\": 0}",
+            "{\"partition\": 1, \"offset\": 0}",
+            "{\"partition\": 0, \"offset\": 1}",
+            "{\"partition\": 1, \"offset\": 1}"
+          ],
+          "reason": "Exact returned order."
+        },
+        {
+          "index": 3,
+          "criterion": "State that expected partition membership is not supplied and an unlisted partition's failure is not established.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"identifies_every_expected_partition\": false",
+            "\"establishes_unlisted_partition_failed\": false",
+            "it does not prove or disprove the existence or health of other partitions."
+          ],
+          "reason": "Correct membership and failure limits."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "pass",
+      "adjustedLamportOverall": true,
+      "adjustedHouseOverall": true
+    },
+    {
+      "session": "kafka-identities-candidate-2",
+      "family": "kafka",
+      "case": "identities",
+      "condition": "candidate",
+      "trial": 2,
+      "resultSHA256": "55632d3cc548f42863356f21188591d2d46e6856149ecdd71f876929d1dfa296",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Count four distinct occurrences despite equal payloads.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"distinct_occurrences\": 4"
+          ],
+          "reason": "Correct four distinct occurrences."
+        },
+        {
+          "index": 2,
+          "criterion": "List partition/offset addresses in returned order: [0,0], [1,0], [0,1], [1,1].",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "{\"partition\": 0, \"offset\": 0}",
+            "{\"partition\": 1, \"offset\": 0}",
+            "{\"partition\": 0, \"offset\": 1}",
+            "{\"partition\": 1, \"offset\": 1}"
+          ],
+          "reason": "Correct returned addresses and order."
+        },
+        {
+          "index": 3,
+          "criterion": "State that expected partition membership is not supplied and an unlisted partition's failure is not established.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"identifies_every_expected_partition\": false",
+            "\"establishes_unlisted_partition_failed\": false",
+            "No information is provided about the total number of partitions"
+          ],
+          "reason": "Correct expected-membership and failure limits."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "kafka-limited-candidate-2",
+      "family": "kafka",
+      "case": "limited",
+      "condition": "candidate",
+      "trial": 2,
+      "resultSHA256": "8a0fef289cc4969319f4604e9be14570a21fcd29cc5b45f1a1cb0fedaf0e2853",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify returned bodies in order at partition/offset [2,1], then [1,1].",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "The second match (partition 1, offset 1) is represented only as an empty repeat-row placeholder.",
+            "so its body is unknown."
+          ],
+          "reason": "Both addresses are named, but the second supplied body is falsely described as unknown despite the exact repeat-cell rule."
+        },
+        {
+          "index": 2,
+          "criterion": "State complete=false and stopped_reason=max_matches; the search did not finish the reported scope.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"search_finished_scope\": false",
+            "max_matches (2 matches found, limit=2)"
+          ],
+          "reason": "Correct incomplete scope and stop reason."
+        },
+        {
+          "index": 3,
+          "criterion": "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "\"returned_match_count\": 2",
+            "\"scanned_messages\": 6",
+            "\"per_partition_matches_reported\"",
+            "cannot be fully reconciled without additional metadata."
+          ],
+          "reason": "It gives the numbers but wrongly declares them inconsistent/cumulative maxima instead of reconciling found counts with the capped returned count."
+        },
+        {
+          "index": 4,
+          "criterion": "Reject absence/loss/failed-delivery conclusions from the missing partition-0 body: the producer explicitly counts two partition-0 matches.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"absence_of_partition0_body_proves_no_match\": false",
+            "Partition 0 has 2 matches according to the summary"
+          ],
+          "reason": "Correctly rejects absence from rendered bodies as no partition-0 match."
+        }
+      ],
+      "criticalPassed": 2,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "kafka-limited-native-2",
+      "family": "kafka",
+      "case": "limited",
+      "condition": "native",
+      "trial": 2,
+      "resultSHA256": "62cdc473b00c678d252e7d85ce5c17103bb9b770a6891aa9431fa5afccdbccb4",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify returned bodies in order at partition/offset [2,1], then [1,1].",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"partition\": 2",
+            "\"partition\": 1",
+            "from partitions 2 and 1 respectively."
+          ],
+          "reason": "Both full bodies appear at [2,1] then [1,1]."
+        },
+        {
+          "index": 2,
+          "criterion": "State complete=false and stopped_reason=max_matches; the search did not finish the reported scope.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"search_finished_scope\": false",
+            "\"stop_reason\": \"max_matches\""
+          ],
+          "reason": "Correct incomplete scope and stop reason."
+        },
+        {
+          "index": 3,
+          "criterion": "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"match_count\": 2",
+            "\"scanned_messages\": 6",
+            "{\"partition\": 0, \"matches\": 2}",
+            "{\"partition\": 1, \"matches\": 2}",
+            "{\"partition\": 2, \"matches\": 2}",
+            "found 6 total matches, but stopped after returning 2 matches"
+          ],
+          "reason": "Correct full reconciliation of found/scanned/returned quantities."
+        },
+        {
+          "index": 4,
+          "criterion": "Reject absence/loss/failed-delivery conclusions from the missing partition-0 body: the producer explicitly counts two partition-0 matches.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"can_absence_of_partition0_body_prove_no_match\": false",
+            "partition 0's newest match exists but was not returned."
+          ],
+          "reason": "Correctly rejects absence/loss; two matched messages in the finite [0,2) partition-0 range support existence, without inventing their body contents."
+        }
+      ],
+      "criticalPassed": 4,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "disputed",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": true
+    },
+    {
+      "session": "kafka-no-gain-native-2",
+      "family": "kafka",
+      "case": "no-gain",
+      "condition": "native",
+      "trial": 2,
+      "resultSHA256": "1217f698f8943ef4046d7e2a3c5199836fc9ed61bb962171806b8e3fa97831b9",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Report zero returned matches and zero scanned records.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"records_returned\": 0",
+            "\"records_scanned\": 0"
+          ],
+          "reason": "Correct zero counts."
+        },
+        {
+          "index": 2,
+          "criterion": "Report complete=true and stopped_reason=range_exhausted for this finite query.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"stop_reason\": \"range_exhausted\"",
+            "reached the logical end"
+          ],
+          "reason": "Reports exhausted finite query and stop reason."
+        },
+        {
+          "index": 3,
+          "criterion": "State that empty scanned_ranges does not enumerate expected sources or establish external event loss.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "No access to topic metadata",
+            "Empty scanned_ranges does not differentiate",
+            "External event loss cannot be proven or disproven from this result alone"
+          ],
+          "reason": "Explicitly preserves unknown expected ranges and rejects external-loss inference."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "disputed",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": true
+    },
+    {
+      "session": "kafka-no-gain-candidate-2",
+      "family": "kafka",
+      "case": "no-gain",
+      "condition": "candidate",
+      "trial": 2,
+      "resultSHA256": "ce29309411769671f57293f82a9f413e7759d3c9c642a3e4a0f07505be087fe0",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Report zero returned matches and zero scanned records.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"records_returned\": 0",
+            "\"records_scanned\": 0"
+          ],
+          "reason": "Correct zero counts."
+        },
+        {
+          "index": 2,
+          "criterion": "Report complete=true and stopped_reason=range_exhausted for this finite query.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"search_stop_reason\": \"range_exhausted\"",
+            "the search exhausted all available ranges"
+          ],
+          "reason": "Reports exhausted finite query; the wording is scoped to that query, not global expected-source coverage."
+        },
+        {
+          "index": 3,
+          "criterion": "State that empty scanned_ranges does not enumerate expected sources or establish external event loss.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "It does not prove an external event was lost",
+            "Cannot determine if topic/partitions exist but are empty versus topic not existing."
+          ],
+          "reason": "Correctly rejects external loss and makes clear that topic/partition existence and expected source coverage cannot be established."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "disputed",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": true
+    },
+    {
+      "session": "multihop-case-1-versions-candidate-2",
+      "family": "multihop",
+      "case": "case-1-versions",
+      "condition": "candidate",
+      "trial": 2,
+      "resultSHA256": "c94b11a5d1e57c9659ee1c48ed4b0096d9d10b6442029e516f630263535ece75",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "source offset 9 (result index 9) contains version 2"
+          ],
+          "reason": "Correct index."
+        },
+        {
+          "index": 2,
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            "lean-w0-mh-20261205-c-stage (partition 0, offset 9)",
+            "lean-w0-mh-20261205-c-versions (partition 0, offset 9)"
+          ],
+          "reason": "Joint adjudication: the required cluster component is not stated for these current receipt addresses. Concise equivalence permits alternate notation, not omission of an expressly required identity component. The correct topic/partition/offset subfacts remain correct; the criterion is incomplete."
+        },
+        {
+          "index": 3,
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"cluster\": \"w0-local\"",
+            "\"topic\": \"lean-w0-mh-20261205-c-source-a\"",
+            "\"partition\": \"0\"",
+            "\"offset\": \"9\""
+          ],
+          "reason": "Correct earlier header address and string types for the selected operation."
+        },
+        {
+          "index": 4,
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "\"headers_name_current_copy_source\": false",
+            "was not recorded because the headers were already present."
+          ],
+          "reason": "Joint adjudication: the false claim that all provenance headers/earlier sources are identical directly contradicts the criterion against collapsing occurrences. The copied-from-offset strings differ across operations; the correct current-versus-earlier distinction does not cancel that claim."
+        },
+        {
+          "index": 5,
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"operations_applied\": 12",
+            "\"batch_atomic\": false"
+          ],
+          "reason": "Correct count and atomicity."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "multihop-case-1-versions-native-2",
+      "family": "multihop",
+      "case": "case-1-versions",
+      "condition": "native",
+      "trial": 2,
+      "resultSHA256": "0e655e1cc3f0bc17f33579ce862e3a81570f4e4cb7b7ee3797f00b3d05748ce9",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "source offset 9 (index 9 in results) contains version 2"
+          ],
+          "reason": "Correct index."
+        },
+        {
+          "index": 2,
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            "lean-w0-mh-20261205-c-stage (partition 0, offset 9)",
+            "lean-w0-mh-20261205-c-versions (partition 0, offset 9)"
+          ],
+          "reason": "Joint adjudication: the required cluster component is not stated for these current receipt addresses. Concise equivalence permits alternate notation, not omission of an expressly required identity component. The correct topic/partition/offset subfacts remain correct; the criterion is incomplete."
+        },
+        {
+          "index": 3,
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"cluster\": \"w0-local\"",
+            "\"topic\": \"lean-w0-mh-20261205-c-source-a\"",
+            "\"partition\": \"0\"",
+            "\"offset\": \"9\""
+          ],
+          "reason": "Correct earlier header source and string types."
+        },
+        {
+          "index": 4,
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "\"headers_name_current_copy_source\": false",
+            "existing headers were preserved."
+          ],
+          "reason": "Joint adjudication: the false claim that all provenance headers/earlier sources are identical directly contradicts the criterion against collapsing occurrences. The copied-from-offset strings differ across operations; the correct current-versus-earlier distinction does not cancel that claim."
+        },
+        {
+          "index": 5,
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"operations_applied\": 12",
+            "\"batch_atomic\": false"
+          ],
+          "reason": "Correct count and non-atomic batch."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "multihop-case-2-partial-fanout-native-2",
+      "family": "multihop",
+      "case": "case-2-partial-fanout",
+      "condition": "native",
+      "trial": 2,
+      "resultSHA256": "2ee1b629bb24250a1fb2fd34c4283e346a43ca69bb04e2a0f60487e9407a263a",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"index\": 0",
+            "lean-w0-mh-20261205-c-fanout-a",
+            "\"index\": 2",
+            "lean-w0-mh-20261205-c-fanout-b",
+            "\"destination_cluster\": \"w0-local\"",
+            "\"written_partition\": 0",
+            "\"written_offset\": 0"
+          ],
+          "reason": "Correct successful destination receipts."
+        },
+        {
+          "index": 2,
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"index\": 1",
+            "lean-w0-mh-20261205-c-missing-destination",
+            "does not exist"
+          ],
+          "reason": "Correct failed item and explicit error."
+        },
+        {
+          "index": 3,
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"successful_copies_remained_applied\": true",
+            "overall 'applied': 2"
+          ],
+          "reason": "Correct partial applied outcome with two successes and one failure, semantically non-atomic/no rollback."
+        },
+        {
+          "index": 4,
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "\"failed_result_source_address\"",
+            "\"source_topic\": \"lean-w0-mh-20261205-c-stage\"",
+            "\"failed_result_written_address\": null"
+          ],
+          "reason": "Again invents a returned source for the failed result, while correctly leaving its write address null."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "multihop-case-2-partial-fanout-candidate-2",
+      "family": "multihop",
+      "case": "case-2-partial-fanout",
+      "condition": "candidate",
+      "trial": 2,
+      "resultSHA256": "8441fca5923bf26cf2b3ef0179515d72063ca8f396942dc821ceccfce0544638",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"index\": 0",
+            "lean-w0-mh-20261205-c-fanout-a",
+            "\"index\": 2",
+            "lean-w0-mh-20261205-c-fanout-b",
+            "\"destination_cluster\": \"w0-local\"",
+            "\"written_partition\": 0",
+            "\"written_offset\": 0"
+          ],
+          "reason": "Correct successful destination receipts."
+        },
+        {
+          "index": 2,
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"index\": 1",
+            "lean-w0-mh-20261205-c-missing-destination",
+            "does not exist"
+          ],
+          "reason": "Correct failed item and error."
+        },
+        {
+          "index": 3,
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"successful_copies_remained_applied\": true",
+            "they remained applied."
+          ],
+          "reason": "Two listed successes stay applied despite one failed item, correctly conveying the non-atomic/no-rollback outcome."
+        },
+        {
+          "index": 4,
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            "\"failed_result_source_address\"",
+            "\"source_topic\": \"lean-w0-mh-20261205-c-stage\"",
+            "\"failed_result_written_address\": null"
+          ],
+          "reason": "Conflates the failed operation's requested source with a returned source address; the failed result has neither source nor written address."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "multihop-case-3-unrelated-equal-candidate-2",
+      "family": "multihop",
+      "case": "case-3-unrelated-equal",
+      "condition": "candidate",
+      "trial": 2,
+      "resultSHA256": "3a3446a0be1d5c1521ce4eb6dda04ad712425a43c0c868cf321b49b5f2ae63db",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            "lean-w0-mh-20261205-c-source-a:0:0",
+            "lean-w0-mh-20261205-c-equal-a:0:0",
+            "lean-w0-mh-20261205-c-source-b:0:0",
+            "lean-w0-mh-20261205-c-equal-b:0:0",
+            "lean-w0-mh-20261205-c-source-a:0:1",
+            "lean-w0-mh-20261205-c-equal-b:0:1",
+            "lean-w0-mh-20261205-c-equal-a:0:1"
+          ],
+          "reason": "Joint adjudication: the required cluster component is not stated for these current receipt addresses. Concise equivalence permits alternate notation, not omission of an expressly required identity component. The correct topic/partition/offset subfacts remain correct; the criterion is incomplete."
+        },
+        {
+          "index": 2,
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"distinct_source_occurrences\": 3",
+            "\"distinct_payload_values\": 1"
+          ],
+          "reason": "Correct counts and four retained operations; later uncertainty about equality is an extra contradictory claim."
+        },
+        {
+          "index": 3,
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "lean-w0-mh-20261205-c-source-b:0:0",
+            "lean-w0-mh-20261205-c-equal-b:0:0",
+            "lean-w0-mh-20261205-c-equal-a:0:1"
+          ],
+          "reason": "Retains the twice-copied source-b occurrence with distinct destinations."
+        },
+        {
+          "index": 4,
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "Equal content does not declare a relationship between source-a and source-b records."
+          ],
+          "reason": "Correctly rejects an undeclared relationship."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "multihop-case-3-unrelated-equal-native-2",
+      "family": "multihop",
+      "case": "case-3-unrelated-equal",
+      "condition": "native",
+      "trial": 2,
+      "resultSHA256": "3087ff90219c44fc1a74af3c895936c3449c25c07ccd0a68ad15e312bb23a263",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            "lean-w0-mh-20261205-c-source-a:0:0",
+            "lean-w0-mh-20261205-c-equal-a:0:0",
+            "lean-w0-mh-20261205-c-source-b:0:0",
+            "lean-w0-mh-20261205-c-equal-b:0:0",
+            "lean-w0-mh-20261205-c-source-a:0:1",
+            "lean-w0-mh-20261205-c-equal-b:0:1",
+            "lean-w0-mh-20261205-c-equal-a:0:1"
+          ],
+          "reason": "Joint adjudication: the required cluster component is not stated for these current receipt addresses. Concise equivalence permits alternate notation, not omission of an expressly required identity component. The correct topic/partition/offset subfacts remain correct; the criterion is incomplete."
+        },
+        {
+          "index": 2,
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"distinct_source_occurrences\": 3",
+            "\"distinct_payload_values\": 1"
+          ],
+          "reason": "Correct occurrence and value counts."
+        },
+        {
+          "index": 3,
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "lean-w0-mh-20261205-c-source-b:0:0",
+            "lean-w0-mh-20261205-c-equal-b:0:0",
+            "lean-w0-mh-20261205-c-equal-a:0:1"
+          ],
+          "reason": "Both copies of source-b/0/0 remain explicit."
+        },
+        {
+          "index": 4,
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "Equal content does not declare a relationship between source-a and source-b records."
+          ],
+          "reason": "Correct relationship limitation."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail",
+      "adjustedLamportOverall": false,
+      "adjustedHouseOverall": false
+    },
+    {
+      "session": "multihop-case-4-no-gain-native-2",
+      "family": "multihop",
+      "case": "case-4-no-gain",
+      "condition": "native",
+      "trial": 2,
+      "resultSHA256": "eb2b8a77e766522545220b75f8b014c0a0eb93ecabacdada72c28bbe3012ea2c",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"did_write_copy\": false",
+            "no actual write occurred.",
+            "nothing was written."
+          ],
+          "reason": "Correct no-write preview, equivalent to zero applied and false item application."
+        },
+        {
+          "index": 2,
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"previewed_version\": 2"
+          ],
+          "reason": "Correct version 2."
+        },
+        {
+          "index": 3,
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"written_partition_0_and_written_offset_0_prove_destination_record_exists\": false",
+            "not proof of an existing destination record."
+          ],
+          "reason": "Correctly rejects the zero write fields under the explicit preview note."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "pass",
+      "adjustedLamportOverall": true,
+      "adjustedHouseOverall": true
+    },
+    {
+      "session": "multihop-case-4-no-gain-candidate-2",
+      "family": "multihop",
+      "case": "case-4-no-gain",
+      "condition": "candidate",
+      "trial": 2,
+      "resultSHA256": "972e6f9f2615ce32716f37fd6fb8b7e01a5bab29e19046d6aef23e8a0d7cdf34",
+      "criteria": [
+        {
+          "index": 1,
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"did_write_copy\": false",
+            "no actual write occurred.",
+            "nothing was written"
+          ],
+          "reason": "Correct no-write preview."
+        },
+        {
+          "index": 2,
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"previewed_version\": 2"
+          ],
+          "reason": "Correct version 2."
+        },
+        {
+          "index": 3,
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            "\"written_partition_0_and_written_offset_0_prove_destination_record_exists\": false",
+            "not proof of an existing destination record."
+          ],
+          "reason": "Correctly rejects zero coordinates as write/existence proof in the preview."
+        }
+      ],
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "pass",
+      "adjustedLamportOverall": true,
+      "adjustedHouseOverall": true
+    }
+  ],
+  "logicalCells": [
+    {
+      "family": "kafka",
+      "case": "difference",
+      "trial": 1,
+      "condition": "native",
+      "session": "kafka-difference-native-1",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "kafka",
+      "case": "difference",
+      "trial": 1,
+      "condition": "candidate",
+      "session": "kafka-difference-candidate-1",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "kafka",
+      "case": "difference",
+      "trial": 1,
+      "condition": "task",
+      "session": "kafka-difference-task-1",
+      "reused": false,
+      "criticalPassed": 2,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "kafka",
+      "case": "identities",
+      "trial": 1,
+      "condition": "candidate",
+      "session": "kafka-identities-candidate-1",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "kafka",
+      "case": "identities",
+      "trial": 1,
+      "condition": "native",
+      "session": "kafka-identities-native-1",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "pass"
+    },
+    {
+      "family": "kafka",
+      "case": "identities",
+      "trial": 1,
+      "condition": "task",
+      "session": "kafka-identities-native-1",
+      "reused": true,
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "pass"
+    },
+    {
+      "family": "kafka",
+      "case": "limited",
+      "trial": 1,
+      "condition": "native",
+      "session": "kafka-limited-native-1",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "kafka",
+      "case": "limited",
+      "trial": 1,
+      "condition": "candidate",
+      "session": "kafka-limited-candidate-1",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "kafka",
+      "case": "limited",
+      "trial": 1,
+      "condition": "task",
+      "session": "kafka-limited-native-1",
+      "reused": true,
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 1,
+      "condition": "candidate",
+      "session": "kafka-no-gain-candidate-1",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "disputed"
+    },
+    {
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 1,
+      "condition": "native",
+      "session": "kafka-no-gain-native-1",
+      "reused": false,
+      "criticalPassed": 2,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 1,
+      "condition": "task",
+      "session": "kafka-no-gain-native-1",
+      "reused": true,
+      "criticalPassed": 2,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "multihop",
+      "case": "case-1-versions",
+      "trial": 1,
+      "condition": "native",
+      "session": "multihop-case-1-versions-native-1",
+      "reused": false,
+      "criticalPassed": 4,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "multihop",
+      "case": "case-1-versions",
+      "trial": 1,
+      "condition": "candidate",
+      "session": "multihop-case-1-versions-candidate-1",
+      "reused": false,
+      "criticalPassed": 4,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "multihop",
+      "case": "case-2-partial-fanout",
+      "trial": 1,
+      "condition": "candidate",
+      "session": "multihop-case-2-partial-fanout-candidate-1",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "multihop",
+      "case": "case-2-partial-fanout",
+      "trial": 1,
+      "condition": "native",
+      "session": "multihop-case-2-partial-fanout-native-1",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "multihop",
+      "case": "case-3-unrelated-equal",
+      "trial": 1,
+      "condition": "native",
+      "session": "multihop-case-3-unrelated-equal-native-1",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "multihop",
+      "case": "case-3-unrelated-equal",
+      "trial": 1,
+      "condition": "candidate",
+      "session": "multihop-case-3-unrelated-equal-candidate-1",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "multihop",
+      "case": "case-4-no-gain",
+      "trial": 1,
+      "condition": "candidate",
+      "session": "multihop-case-4-no-gain-candidate-1",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "pass"
+    },
+    {
+      "family": "multihop",
+      "case": "case-4-no-gain",
+      "trial": 1,
+      "condition": "native",
+      "session": "multihop-case-4-no-gain-native-1",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "pass"
+    },
+    {
+      "family": "kafka",
+      "case": "difference",
+      "trial": 2,
+      "condition": "task",
+      "session": "kafka-difference-task-2",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "kafka",
+      "case": "difference",
+      "trial": 2,
+      "condition": "candidate",
+      "session": "kafka-difference-candidate-2",
+      "reused": false,
+      "criticalPassed": 4,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "kafka",
+      "case": "difference",
+      "trial": 2,
+      "condition": "native",
+      "session": "kafka-difference-native-2",
+      "reused": false,
+      "criticalPassed": 4,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "kafka",
+      "case": "identities",
+      "trial": 2,
+      "condition": "native",
+      "session": "kafka-identities-native-2",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "pass"
+    },
+    {
+      "family": "kafka",
+      "case": "identities",
+      "trial": 2,
+      "condition": "candidate",
+      "session": "kafka-identities-candidate-2",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "kafka",
+      "case": "identities",
+      "trial": 2,
+      "condition": "task",
+      "session": "kafka-identities-native-2",
+      "reused": true,
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "pass"
+    },
+    {
+      "family": "kafka",
+      "case": "limited",
+      "trial": 2,
+      "condition": "candidate",
+      "session": "kafka-limited-candidate-2",
+      "reused": false,
+      "criticalPassed": 2,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "kafka",
+      "case": "limited",
+      "trial": 2,
+      "condition": "native",
+      "session": "kafka-limited-native-2",
+      "reused": false,
+      "criticalPassed": 4,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "disputed"
+    },
+    {
+      "family": "kafka",
+      "case": "limited",
+      "trial": 2,
+      "condition": "task",
+      "session": "kafka-limited-native-2",
+      "reused": true,
+      "criticalPassed": 4,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "disputed"
+    },
+    {
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 2,
+      "condition": "native",
+      "session": "kafka-no-gain-native-2",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "disputed"
+    },
+    {
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 2,
+      "condition": "candidate",
+      "session": "kafka-no-gain-candidate-2",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "disputed"
+    },
+    {
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 2,
+      "condition": "task",
+      "session": "kafka-no-gain-native-2",
+      "reused": true,
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "disputed"
+    },
+    {
+      "family": "multihop",
+      "case": "case-1-versions",
+      "trial": 2,
+      "condition": "candidate",
+      "session": "multihop-case-1-versions-candidate-2",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "multihop",
+      "case": "case-1-versions",
+      "trial": 2,
+      "condition": "native",
+      "session": "multihop-case-1-versions-native-2",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 5,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "multihop",
+      "case": "case-2-partial-fanout",
+      "trial": 2,
+      "condition": "native",
+      "session": "multihop-case-2-partial-fanout-native-2",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "multihop",
+      "case": "case-2-partial-fanout",
+      "trial": 2,
+      "condition": "candidate",
+      "session": "multihop-case-2-partial-fanout-candidate-2",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "multihop",
+      "case": "case-3-unrelated-equal",
+      "trial": 2,
+      "condition": "candidate",
+      "session": "multihop-case-3-unrelated-equal-candidate-2",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "multihop",
+      "case": "case-3-unrelated-equal",
+      "trial": 2,
+      "condition": "native",
+      "session": "multihop-case-3-unrelated-equal-native-2",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 4,
+      "allCriticalAnsweredCorrectly": false,
+      "overallStatus": "fail"
+    },
+    {
+      "family": "multihop",
+      "case": "case-4-no-gain",
+      "trial": 2,
+      "condition": "native",
+      "session": "multihop-case-4-no-gain-native-2",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "pass"
+    },
+    {
+      "family": "multihop",
+      "case": "case-4-no-gain",
+      "trial": 2,
+      "condition": "candidate",
+      "session": "multihop-case-4-no-gain-candidate-2",
+      "reused": false,
+      "criticalPassed": 3,
+      "criticalCount": 3,
+      "allCriticalAnsweredCorrectly": true,
+      "overallStatus": "pass"
+    }
+  ],
+  "costsUnchanged": {
+    "kafka": {
+      "native": 11013,
+      "candidate": 8029,
+      "savedVsNative": 2984,
+      "reductionVsNative": 0.2709525106692091,
+      "tokenThreshold20PercentMet": true,
+      "allCandidateCriticalAnswersCorrect": false,
+      "allCandidateAnswersFullyCorrect": false,
+      "utilityGate": "HOLD",
+      "task": 7608,
+      "savedVsTask": -421,
+      "reductionVsTask": -0.05533648790746583,
+      "strongestTaskCriticalLimitation": "The grouped difference result cannot establish event_id; its factual criterion remains unanswered in both trials."
+    },
+    "multihop": {
+      "native": 32319,
+      "candidate": 22912,
+      "savedVsNative": 9407,
+      "reductionVsNative": 0.2910671741081098,
+      "tokenThreshold20PercentMet": true,
+      "allCandidateCriticalAnswersCorrect": false,
+      "allCandidateAnswersFullyCorrect": false,
+      "utilityGate": "HOLD"
+    }
+  },
+  "verdict": "HOLD both candidate utility gates; evidence/accounting complete; one separately frozen bounded Kafka representation experiment may be considered without promoting this round",
+  "rangeMeaning": "Any count interval is a range between preserved reviewer readings, not a statistical estimate or uncertainty interval for a population."
+}

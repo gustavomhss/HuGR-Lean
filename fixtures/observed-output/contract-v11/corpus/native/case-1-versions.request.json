@@ -1,0 +1,64 @@
+{
+  "name": "copy_message",
+  "arguments": {
+    "confirm": true,
+    "items": [
+      {
+        "source_topic": "l99-p11-native-stage",
+        "source_partition": 2,
+        "source_offset": 3,
+        "destination_topic": "l99-p11-native-versions-out",
+        "destination_cluster": "north-origin"
+      },
+      {
+        "source_topic": "l99-p11-native-stage",
+        "source_partition": 2,
+        "source_offset": 6,
+        "destination_topic": "l99-p11-native-versions-out",
+        "destination_cluster": "north-origin"
+      },
+      {
+        "source_topic": "l99-p11-native-stage",
+        "source_partition": 2,
+        "source_offset": 1,
+        "destination_topic": "l99-p11-native-versions-out",
+        "destination_cluster": "north-origin"
+      },
+      {
+        "source_topic": "l99-p11-native-stage",
+        "source_partition": 2,
+        "source_offset": 7,
+        "destination_topic": "l99-p11-native-versions-out",
+        "destination_cluster": "north-origin"
+      },
+      {
+        "source_topic": "l99-p11-native-stage",
+        "source_partition": 2,
+        "source_offset": 4,
+        "destination_topic": "l99-p11-native-versions-out",
+        "destination_cluster": "north-origin"
+      },
+      {
+        "source_topic": "l99-p11-native-stage",
+        "source_partition": 2,
+        "source_offset": 0,
+        "destination_topic": "l99-p11-native-versions-out",
+        "destination_cluster": "north-origin"
+      },
+      {
+        "source_topic": "l99-p11-native-stage",
+        "source_partition": 2,
+        "source_offset": 5,
+        "destination_topic": "l99-p11-native-versions-out",
+        "destination_cluster": "north-origin"
+      },
+      {
+        "source_topic": "l99-p11-native-stage",
+        "source_partition": 2,
+        "source_offset": 2,
+        "destination_topic": "l99-p11-native-versions-out",
+        "destination_cluster": "north-origin"
+      }
+    ]
+  }
+}

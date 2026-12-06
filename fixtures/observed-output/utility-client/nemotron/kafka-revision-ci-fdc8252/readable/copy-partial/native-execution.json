@@ -1,0 +1,96 @@
+{
+  "argv": [
+    "/home/runner/work/_temp/observed-producers/kafka-mcp",
+    "--endpoint",
+    "w0-multihop"
+  ],
+  "producerPID": 4449,
+  "threads": [
+    4449,
+    4454,
+    4455,
+    4456,
+    4457,
+    4458,
+    4459,
+    4460,
+    4461,
+    4462,
+    4472
+  ],
+  "terminalBoundaries": {
+    "4459": {
+      "code": 0,
+      "signal": null
+    },
+    "4461": {
+      "code": 0,
+      "signal": null
+    },
+    "4472": {
+      "code": 0,
+      "signal": null
+    },
+    "4462": {
+      "code": 0,
+      "signal": null
+    },
+    "4458": {
+      "code": 0,
+      "signal": null
+    },
+    "4457": {
+      "code": 0,
+      "signal": null
+    },
+    "4456": {
+      "code": 0,
+      "signal": null
+    },
+    "4460": {
+      "code": 0,
+      "signal": null
+    },
+    "4454": {
+      "code": 0,
+      "signal": null
+    },
+    "4455": {
+      "code": 0,
+      "signal": null
+    },
+    "4449": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "completeObservedLifetime": true,
+  "producerExecs": 1,
+  "nativeToolCalls": 1,
+  "method": "copy_message",
+  "transportMetadata": {
+    "progressToken": 2
+  },
+  "argumentsUnchanged": true,
+  "producerPacketEqualsBeforeHook": true,
+  "nativeTextBytes": 5449,
+  "nativeTextSHA256": "736cbc82221bba06635eb6f73f8bf606d008f02f5a7b7dd538b3d9a8c1a82c3a",
+  "audit": {
+    "time": "2026-12-05T21:03:37.844050997Z",
+    "level": "INFO",
+    "msg": "tool call",
+    "tool": "copy_message",
+    "outcome": "ok",
+    "duration_ms": 61,
+    "endpoint": "w0-multihop",
+    "cluster": "w0-local",
+    "read_only": false,
+    "principal": "anonymous",
+    "client": "opencode",
+    "client_version": "1.18.17",
+    "confirm": true,
+    "item_count": 3,
+    "targets": "lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-fanout-a p0, lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-missing-destination p0, lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-fanout-b p0"
+  },
+  "scope": "One original MCP call. Producer-internal Kafka reads/writes remain its native behavior; no claim that one MCP call is one broker operation."
+}

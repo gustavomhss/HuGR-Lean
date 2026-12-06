@@ -1,0 +1,21 @@
+[
+  {
+    "model": "boundary",
+    "max_tokens": 4096,
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Return the fixture answer.\nYou are powered by the model named boundary. The exact model ID is utility-fixture/boundary\nHere is some useful information about the environment you are running in:\n<env>\n  Working directory: /home/runner/work/_temp/utility-native-fixture/cwd\n  Workspace root folder: /\n  Is directory a git repo: no\n  Platform: linux\n  Today's date: Sat Dec 05 2026\n</env>"
+      },
+      {
+        "role": "user",
+        "content": "Return the fixture answer.\n"
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  }
+]

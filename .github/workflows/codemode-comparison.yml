@@ -1,0 +1,122 @@
+name: verify official Code Mode receipt replay
+
+on:
+  push:
+    branches: [codex/lean-codemode-comparison-20261206]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      CODEMODE_RUNTIME: /tmp/codemode-runtime-${{ github.run_id }}
+      CODEMODE_EVIDENCE: /tmp/codemode-evidence-${{ github.run_id }}
+      PLAYWRIGHT_BROWSERS_PATH: /tmp/codemode-browsers-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+          cache-dependency-path: fixtures/observed-output/codemode/runtime/package-lock.json
+      - name: Record exact bootstrap identity
+        env:
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+          const head = git('rev-parse', 'HEAD'), sourceTree = git('rev-parse', 'HEAD:src');
+          assert.equal(head, process.env.GITHUB_SHA); assert.equal(head, process.env.WORKFLOW_SHA);
+          assert.equal(sourceTree, '78ee9ba04ac329c27ca20937eb1373f949d84be1');
+          mkdirSync(process.env.CODEMODE_EVIDENCE);
+          writeFileSync(`${process.env.CODEMODE_EVIDENCE}/identity.json`, JSON.stringify({
+            head, workflowSHA: process.env.WORKFLOW_SHA, sourceTree, platform: process.platform,
+            node: process.version, runId: process.env.GITHUB_RUN_ID, runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+            qualificationDriverPresent: existsSync('scripts/observed-output/codemode-qualification.mjs'),
+            scope: 'Research runtime setup; qualification requires the separate complete replay report; no provider requests',
+          }, null, 2) + '\n');
+          NODE
+      - name: Install the locked temporary research runtime
+        run: |
+          set -o pipefail
+          mkdir "$CODEMODE_RUNTIME"
+          cp fixtures/observed-output/codemode/runtime/package.json fixtures/observed-output/codemode/runtime/package-lock.json "$CODEMODE_RUNTIME/"
+          npm ci --prefix "$CODEMODE_RUNTIME" --ignore-scripts --no-audit --no-fund 2>&1 | tee "$CODEMODE_EVIDENCE/npm-install.log"
+          node "$CODEMODE_RUNTIME/node_modules/playwright/cli.js" install --with-deps chromium --only-shell 2>&1 | tee "$CODEMODE_EVIDENCE/browser-install.log"
+      - name: Record actual runtime and browser files
+        run: |
+          python3 - <<'PY_RUNTIME'
+          import hashlib, json, os, pathlib, subprocess
+          runtime = pathlib.Path(os.environ['CODEMODE_RUNTIME'])
+          evidence = pathlib.Path(os.environ['CODEMODE_EVIDENCE'])
+          browsers = pathlib.Path(os.environ['PLAYWRIGHT_BROWSERS_PATH'])
+          digest = lambda data: hashlib.sha256(data).hexdigest()
+          lock = (runtime / 'package-lock.json').read_bytes()
+          assert digest(lock) == '0f398540b30f38f8532fe7774880e3aa9de3984475cd11aaa25af924abc2b15e'
+          entries = []
+          for name in ['@cloudflare/codemode', 'acorn', '@types/json-schema', 'esbuild', 'playwright', 'playwright-core']:
+              package = runtime / 'node_modules' / name / 'package.json'
+              data = package.read_bytes(); metadata = json.loads(data)
+              entries.append({'name': name, 'version': metadata['version'], 'packageSHA256': digest(data)})
+          executable = browsers / 'chromium_headless_shell-1234/chrome-linux/headless_shell'
+          if not executable.is_file():
+              candidates = [p for p in browsers.rglob('*') if p.is_file() and p.name in ['headless_shell', 'chrome-headless-shell']]
+              assert len(candidates) == 1, candidates
+              executable = candidates[0]
+          version = subprocess.check_output([str(executable), '--version'], text=True).strip()
+          assert '151.0.7922.34' in version, version
+          report = {'scope': 'Runtime preparation only; not model utility', 'packages': entries,
+                    'packageLockSHA256': digest(lock), 'browserVersion': version,
+                    'browserExecutableRelative': executable.relative_to(browsers).as_posix(),
+                    'browserExecutableSHA256': digest(executable.read_bytes())}
+          (evidence / 'runtime.json').write_text(json.dumps(report, indent=2) + '\n')
+          print(json.dumps(report, indent=2))
+          PY_RUNTIME
+      - name: Qualify the replay when the implementation is present
+        run: |
+          set -o pipefail
+          if [[ -f scripts/observed-output/codemode-qualification.mjs ]]; then
+            npm ci --ignore-scripts --no-audit --no-fund
+            npm run typecheck 2>&1 | tee "$CODEMODE_EVIDENCE/typecheck.log"
+            npm run structure 2>&1 | tee "$CODEMODE_EVIDENCE/structure.log"
+            npm run build 2>&1 | tee "$CODEMODE_EVIDENCE/build.log"
+            node --import tsx --test tests/observed-output-codemode-replay.test.ts tests/observed-output-codemode-supervisor.test.ts tests/observed-output-codemode-study.test.ts 2>&1 | tee "$CODEMODE_EVIDENCE/tests.log"
+            timeout --signal=TERM --kill-after=5s 300s node scripts/observed-output/codemode-qualification.mjs --dependencies-root "$CODEMODE_RUNTIME" --runtime-identity "$CODEMODE_EVIDENCE/runtime.json" --out "$CODEMODE_EVIDENCE/replay" 2>&1 | tee "$CODEMODE_EVIDENCE/qualification.log"
+          else
+            node -e 'require("fs").writeFileSync(process.env.CODEMODE_EVIDENCE+"/bootstrap-only.json",JSON.stringify({status:"setup only; replay implementation not yet present",qualified:false,modelRequests:0})+"\n")'
+          fi
+          git diff --exit-code
+      - name: Retain the pinned browser for the isolated local comparison
+        run: |
+          tar -czf "$CODEMODE_EVIDENCE/browser-runtime.tar.gz" -C "$PLAYWRIGHT_BROWSERS_PATH" chromium_headless_shell-1234
+          sha256sum "$CODEMODE_EVIDENCE/browser-runtime.tar.gz" > "$CODEMODE_EVIDENCE/browser-runtime.sha256"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: codemode-proof-${{ github.sha }}
+          path: |
+            ${{ env.CODEMODE_EVIDENCE }}
+            !${{ env.CODEMODE_EVIDENCE }}/browser-runtime.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: codemode-browser-${{ github.sha }}
+          path: ${{ env.CODEMODE_EVIDENCE }}/browser-runtime.tar.gz
+          if-no-files-found: error
+          retention-days: 30

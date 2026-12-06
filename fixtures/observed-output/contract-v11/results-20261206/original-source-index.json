@@ -1,0 +1,3029 @@
+{
+  "schema": "contract-v11-interrupted-source-retention-1",
+  "createdAt": "2026-12-06T22:53:11.229178+00:00",
+  "originalsModified": false,
+  "sourceRoots": [
+    {
+      "label": "execution",
+      "directory": "/tmp/louis100-p11-execution-20261206"
+    },
+    {
+      "label": "launcher",
+      "directory": "/tmp/louis100-p11-launch-20261206"
+    }
+  ],
+  "exclusions": [
+    {
+      "root": "execution",
+      "path": "native-runtime/explicit/config/opencode/node_modules",
+      "reason": "Reproducible copied native dependency node_modules only; original remains unchanged. Complete native dependency validation receipts retained in execution/setup and per-slot evidence.",
+      "regularFiles": 3649,
+      "bytes": 55634166,
+      "links": 7
+    },
+    {
+      "root": "execution",
+      "path": "native-runtime/current/config/opencode/node_modules",
+      "reason": "Reproducible copied native dependency node_modules only; original remains unchanged. Complete native dependency validation receipts retained in execution/setup and per-slot evidence.",
+      "regularFiles": 3649,
+      "bytes": 55634166,
+      "links": 7
+    }
+  ],
+  "files": [
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence-verification.json",
+      "file": "execution/admission-evidence-verification.json",
+      "bytes": 3109,
+      "sha256": "f3a6b4ef1cbdb910018b63782de919d6d2461c75eb5ff20cb0a4cc7328553d21",
+      "sourceMtimeNS": 1796597224331947052
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/artifact.json",
+      "file": "execution/admission-evidence/artifact.json",
+      "bytes": 807,
+      "sha256": "de96d501898f6ead05ecfb35263ca29ea770159df0d5a22ae0371e98ee4c0b98",
+      "sourceMtimeNS": 1796597224281101936
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-index.json",
+      "file": "execution/admission-evidence/ci-index.json",
+      "bytes": 68131,
+      "sha256": "059c9f53dc893af2d0eba2a10cc2087920013f54a5736e2ae27c44b0872fc8b6",
+      "sourceMtimeNS": 1796597224283650608
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-proof.zip",
+      "file": "execution/admission-evidence/ci-proof.zip",
+      "bytes": 664790,
+      "sha256": "35ce1672392fb76dbac0248ec8dfff2e06433aa99c18280e191f6c83982e9300",
+      "sourceMtimeNS": 1796597224281856820
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-run.json",
+      "file": "execution/admission-evidence/ci-run.json",
+      "bytes": 13562,
+      "sha256": "728c3128a050708c834023a67985ea13ff5bf1e3a74c3bf3c87869d927f38a28",
+      "sourceMtimeNS": 1796597224281367725
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/build.log",
+      "file": "execution/admission-evidence/ci-unpacked/build.log",
+      "bytes": 51,
+      "sha256": "a100bc7e8dda258eaf5b9120e8679ac68171a84a0ab29c63e0f239cf7d885037",
+      "sourceMtimeNS": 1796597224283650608
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/bun-run.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/bun-run.d.ts",
+      "bytes": 134,
+      "sha256": "bc9f793e9919bc77466a4a4432f35469323bedcb844e6774e31a6b2cb6381954",
+      "sourceMtimeNS": 1796597224283650608
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/bun-run.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/bun-run.js",
+      "bytes": 469,
+      "sha256": "0c4fe2d3657801a220ae3f029dfd4cbd7568288f9385849c39879d29872a6ad9",
+      "sourceMtimeNS": 1796597224284172758
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/docker-context.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/docker-context.d.ts",
+      "bytes": 438,
+      "sha256": "5a136e49eb142ba5654a97274afc9b1811c4e7032d0254daf0bcb69fd4affcdd",
+      "sourceMtimeNS": 1796597224284293815
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/docker-context.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/docker-context.js",
+      "bytes": 5460,
+      "sha256": "03d7c6c7eb9f0fa50cae5de5dcf32c5ff609559f7f8db594ec7bfc8f668c6034",
+      "sourceMtimeNS": 1796597224284395718
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/docker-ps.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/docker-ps.d.ts",
+      "bytes": 260,
+      "sha256": "7c9290bc54d25bf3c67ac6da00c342e14e8f2e8b6c1744aa8852906e7d0b7035",
+      "sourceMtimeNS": 1796597224284496189
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/docker-ps.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/docker-ps.js",
+      "bytes": 1049,
+      "sha256": "7636ef51b7313bb79d55391b5627f4615266400ac77775f0feb018ebf8f314a7",
+      "sourceMtimeNS": 1796597224284585939
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/eslint-terminal.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/eslint-terminal.d.ts",
+      "bytes": 442,
+      "sha256": "c87e9505d591951810ca6dc92f263a17e7ebe1faa4041ea16c01b190827f3ad4",
+      "sourceMtimeNS": 1796597224284677252
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/eslint-terminal.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/eslint-terminal.js",
+      "bytes": 5248,
+      "sha256": "5f89b5bfd7d77237074ab26833004cf2ef8f3e98cff88e4273f67460da08c0be",
+      "sourceMtimeNS": 1796597224284764673
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/foreground-terminal-child.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/foreground-terminal-child.d.ts",
+      "bytes": 52,
+      "sha256": "6bb4bf2127091facd58e197e249d23c96ce47b3b07acf5e13b08bef8739f0cfa",
+      "sourceMtimeNS": 1796597224284860948
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/foreground-terminal-child.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/foreground-terminal-child.js",
+      "bytes": 4096,
+      "sha256": "d456da1f8d44c6fdec110cb4aad8dcc48fb77e4cb19a68add735cf763349d1c6",
+      "sourceMtimeNS": 1796597224284949045
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/foreground-terminal.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/foreground-terminal.d.ts",
+      "bytes": 546,
+      "sha256": "8d42385d74eb8de4e9eb66f3bf5d379e9d43ff618b0632b7f9973b7c9affb132",
+      "sourceMtimeNS": 1796597224285045706
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/foreground-terminal.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/foreground-terminal.js",
+      "bytes": 9508,
+      "sha256": "a5195d8e3b33766d57f74b4320f05b92b907d3fd7dcb61d4ed15611d8d37496d",
+      "sourceMtimeNS": 1796597224285136011
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/global-run.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/global-run.d.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "sourceMtimeNS": 1796597224285238475
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/global-run.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/global-run.js",
+      "bytes": 6839,
+      "sha256": "f69617082f381aa1a19648f2a53e558bec0199fb2188155d8b527d60ec7ef166",
+      "sourceMtimeNS": 1796597224285325942
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/global.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/global.d.ts",
+      "bytes": 623,
+      "sha256": "83e87fa22756c45d2843e550615c77ca3064db027b3d29467c5c79c4e74205c2",
+      "sourceMtimeNS": 1796597224285425096
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/global.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/global.js",
+      "bytes": 13418,
+      "sha256": "6214fd5a61addbab997bce7db04ef5207865b879e3d1fc725b6266a316eb58a5",
+      "sourceMtimeNS": 1796597224285521070
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/index.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/index.d.ts",
+      "bytes": 31,
+      "sha256": "43e818adf60173644896298637f47b01d5819b17eda46eaa32d0c7d64724d012",
+      "sourceMtimeNS": 1796597224285633599
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/index.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/index.js",
+      "bytes": 9669,
+      "sha256": "16f1dc8595f0443f51d52a253e2b55eee002f701d36a7901858a1df2e021afc8",
+      "sourceMtimeNS": 1796597224285748427
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/launch-shells/bash/bash",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/launch-shells/bash/bash",
+      "bytes": 1700,
+      "sha256": "08fee2e0f278a0dddc7a7f90f76a7175226e8b9b5d6f8ecf42538a241b66919a",
+      "sourceMtimeNS": 1796597224285748427
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/launch-shells/dash/bash/bash",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/launch-shells/dash/bash/bash",
+      "bytes": 2252,
+      "sha256": "ff597f6b9887b46f8f9e1d5d26faca1dc547754f232b5e8d5387f9d3bbfed037",
+      "sourceMtimeNS": 1796597224285748427
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/launch-shells/dash/sh/sh",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/launch-shells/dash/sh/sh",
+      "bytes": 2240,
+      "sha256": "48d5325a4ace845e96acfa9fa56b8e36bd42e5361564e6a0c727e564e17f6e69",
+      "sourceMtimeNS": 1796597224285748427
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/launch-shells/dash/shell/shell",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/launch-shells/dash/shell/shell",
+      "bytes": 660,
+      "sha256": "74d138c75a5194966b29bd78024464db0d5d110c9491f4671e3781effeb35f91",
+      "sourceMtimeNS": 1796597224285748427
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/launch-shells/sh/sh",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/launch-shells/sh/sh",
+      "bytes": 1690,
+      "sha256": "a7795fbe2ed63b6d6a45fbb471797fc0806774c4ec66d2abff5de2d55c832440",
+      "sourceMtimeNS": 1796597224285748427
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/launch-shells/shell/shell",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/launch-shells/shell/shell",
+      "bytes": 601,
+      "sha256": "885570661a54e4022c28bbab18586ae75e4d03a23a6dfd39ec729f325d4a16d0",
+      "sourceMtimeNS": 1796597224285748427
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/launch.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/launch.d.ts",
+      "bytes": 678,
+      "sha256": "8d9aea89061b24eb9faa847a38fb1dc46ba1cf4eb9277de8b471699dd15e0e75",
+      "sourceMtimeNS": 1796597224286385000
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/launch.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/launch.js",
+      "bytes": 7221,
+      "sha256": "b5ce108a304abb461de4d3946495a7350a26fd146de4cde14cda5ebaafe1ce6e",
+      "sourceMtimeNS": 1796597224286475435
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/npm-run.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/npm-run.d.ts",
+      "bytes": 183,
+      "sha256": "332014925a53d3318d7252e9db42a2332c99a648a9f86cd3d7ffe9af8fea8f60",
+      "sourceMtimeNS": 1796597224286570308
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/npm-run.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/npm-run.js",
+      "bytes": 5242,
+      "sha256": "66e2ffa7031938ab96a724399fd00967a3dbe1ede87fa72916fa0b592e330c17",
+      "sourceMtimeNS": 1796597224286657744
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/package-script-config.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/package-script-config.d.ts",
+      "bytes": 330,
+      "sha256": "defd3afa590b95e5034f36d99a8d1d985a45ef334604a4d52f097472f2602e8d",
+      "sourceMtimeNS": 1796597224286755767
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/package-script-config.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/package-script-config.js",
+      "bytes": 2002,
+      "sha256": "8e9298970aaa6103491270e222419612e4de66999e4cec6a3e8ac9a9715ff388",
+      "sourceMtimeNS": 1796597224286841486
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/package-script.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/package-script.d.ts",
+      "bytes": 622,
+      "sha256": "662bc0859db2a2a0575080a70c9dfe9bb1ef38cb57070f54786003aae20b815a",
+      "sourceMtimeNS": 1796597224286926333
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/package-script.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/package-script.js",
+      "bytes": 4970,
+      "sha256": "6e04327bb566d1089952d391d02ba5b727815b2b727bde17e86153f7c0429b9f",
+      "sourceMtimeNS": 1796597224287024205
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/pnpm-run.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/pnpm-run.d.ts",
+      "bytes": 184,
+      "sha256": "b2425819d62df3efedd2c3f484bf1d2e74b7e0fb77ed21a88a2e8670f1f09460",
+      "sourceMtimeNS": 1796597224287123140
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/pnpm-run.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/pnpm-run.js",
+      "bytes": 4897,
+      "sha256": "6b0cf47e0436b6258e09e524fc3fc0c352c3765bcc374b1df9a1fe6362d2a096",
+      "sourceMtimeNS": 1796597224287208728
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/pnpm-script-launcher.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/pnpm-script-launcher.d.ts",
+      "bytes": 76,
+      "sha256": "17a6bb5e4f4535d7c730b1f987529dc26f4094d62187532b834d6cdb4b986eb5",
+      "sourceMtimeNS": 1796597224287306275
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/pnpm-script-launcher.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/pnpm-script-launcher.js",
+      "bytes": 2651,
+      "sha256": "ec65b0112db599c8645088ed5a4d70b8c7b9365cd80067b7f0d325135a5021a6",
+      "sourceMtimeNS": 1796597224287392309
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/runner.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/runner.d.ts",
+      "bytes": 485,
+      "sha256": "ecd85118836102c1fe7ff3953d48f9b44bc9584c319ef7b234700fa165b57ff4",
+      "sourceMtimeNS": 1796597224287477673
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/runner.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/runner.js",
+      "bytes": 6491,
+      "sha256": "0490d9201eb102d513f6fa7ca26ca30ab5c408572a0d24aec8a10bc5046e8638",
+      "sourceMtimeNS": 1796597224287566135
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/session-hooks.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/session-hooks.d.ts",
+      "bytes": 199,
+      "sha256": "3f100989cf965fdf97b637bb8aea69f93ad8dc18b937ca16dc6d5dadbdcd2835",
+      "sourceMtimeNS": 1796597224287660507
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/session-hooks.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/session-hooks.js",
+      "bytes": 4540,
+      "sha256": "849cd9883a708c67c44041ed4a0cfb59acaa7f8af53bd66e56eaa295f57d678e",
+      "sourceMtimeNS": 1796597224287747113
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/session-output.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/session-output.d.ts",
+      "bytes": 526,
+      "sha256": "a7af392ef60e8e66e8a443c67f0c8cb753a79d74bdd30fea9a24299c095c872f",
+      "sourceMtimeNS": 1796597224287845566
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/session-output.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/session-output.js",
+      "bytes": 6214,
+      "sha256": "c879bb7f014c0a6dd3449ee29c3594a302b583d7a782e7d9e2d7ce7d08220619",
+      "sourceMtimeNS": 1796597224287931735
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/session-pty.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/session-pty.d.ts",
+      "bytes": 48,
+      "sha256": "c1e4396e48ff36ba0b29fae0b3850c0109e30c740993858c7d148ab2e617ba6f",
+      "sourceMtimeNS": 1796597224288036322
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/session-pty.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/session-pty.js",
+      "bytes": 3317,
+      "sha256": "06d73d4fe739006cabed1b49bcba2e9dff67158c3540e0d6c273d7b3cec2c9bf",
+      "sourceMtimeNS": 1796597224288131981
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/session.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/session.d.ts",
+      "bytes": 96,
+      "sha256": "3087664efa767341698e3156cf1451288453d7284f45f2bf8c399158a915df12",
+      "sourceMtimeNS": 1796597224288218507
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/session.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/session.js",
+      "bytes": 3563,
+      "sha256": "1ad1c8df82c1943b46622cca23cc4c946c966929cb2bcdadeeb1f7627cf00d67",
+      "sourceMtimeNS": 1796597224288305407
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/shell-relay.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/shell-relay.d.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "sourceMtimeNS": 1796597224288389564
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/shell-relay.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/shell-relay.js",
+      "bytes": 8655,
+      "sha256": "d239c056c3e867868efa137c1bf9b433ece7f7ed1ca100f40bbc35382254e344",
+      "sourceMtimeNS": 1796597224288477331
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/shell.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/shell.d.ts",
+      "bytes": 31,
+      "sha256": "43e818adf60173644896298637f47b01d5819b17eda46eaa32d0c7d64724d012",
+      "sourceMtimeNS": 1796597224288580351
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/shell.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/shell.js",
+      "bytes": 1315,
+      "sha256": "8a2502733bcb51426e55acd131f596ab1406b3e3a4cc6461149c7b6acabe93b1",
+      "sourceMtimeNS": 1796597224288668613
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/vite-react-config.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/vite-react-config.d.ts",
+      "bytes": 162,
+      "sha256": "7140a8c880888524f7b8193d3919db43b182db2f51c2a351578502afbb6fa516",
+      "sourceMtimeNS": 1796597224288753491
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/vite-react-config.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/vite-react-config.js",
+      "bytes": 2256,
+      "sha256": "ebbd7bbad12587dc813b735802e544d4c2e3ddc3c64680c43f4ca6a684abaaa8",
+      "sourceMtimeNS": 1796597224288838564
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/vite-vitest.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/vite-vitest.d.ts",
+      "bytes": 468,
+      "sha256": "493f1c76334ff6b4f9cc423807c489bba16e55cdb6271040b8bfa03be5042ac5",
+      "sourceMtimeNS": 1796597224288923737
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/vite-vitest.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/vite-vitest.js",
+      "bytes": 9862,
+      "sha256": "03e53e880b81802179fe0b69ad01c293a1c1da7fce93d996a05f3d3baede4446",
+      "sourceMtimeNS": 1796597224289025981
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/yarn-run.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/yarn-run.d.ts",
+      "bytes": 202,
+      "sha256": "a33ef5b4447ba137d49beef30b1ae6cf2be718127af99fd788ee9de98e6ba3e1",
+      "sourceMtimeNS": 1796597224289158400
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/cli/yarn-run.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/cli/yarn-run.js",
+      "bytes": 7622,
+      "sha256": "2a72e484eefcdd10d25b7f29e74aff292c5da39e52737e2d5846dbc47e54b6dc",
+      "sourceMtimeNS": 1796597224289322762
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/automatic-command.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/automatic-command.d.ts",
+      "bytes": 192,
+      "sha256": "b2184508a05bdbb86b266db1ccbdf194bfaa10c427d83979bdd2241d49237467",
+      "sourceMtimeNS": 1796597224289322762
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/automatic-command.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/automatic-command.js",
+      "bytes": 1850,
+      "sha256": "9c339ba5391a4d7db902839079a2fa27770460f46b2852a4b143b82b288efd79",
+      "sourceMtimeNS": 1796597224289498251
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/automatic-registry.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/automatic-registry.d.ts",
+      "bytes": 216,
+      "sha256": "4e9afe1682474fe64f745b421bab46734923226ae9e6450d6ff11694a1bbf4fe",
+      "sourceMtimeNS": 1796597224289595637
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/automatic-registry.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/automatic-registry.js",
+      "bytes": 1055,
+      "sha256": "c5c59dfe43b9f30da144c11c094fe687ee50d1f088d2cbeb2f8d73c9876fd73c",
+      "sourceMtimeNS": 1796597224289716669
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/automatic-types.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/automatic-types.d.ts",
+      "bytes": 960,
+      "sha256": "5407ed9b9a60e9f4dcb3d1c70e26b717803dbb69a7e74dc97d742713e70a517e",
+      "sourceMtimeNS": 1796597224289802824
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/automatic-types.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/automatic-types.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "sourceMtimeNS": 1796597224289889489
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/automatic.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/automatic.d.ts",
+      "bytes": 352,
+      "sha256": "ef9fc812737c0a326732cc9c89ea26fd4d24aafe595b68608f4cbca900370874",
+      "sourceMtimeNS": 1796597224289989249
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/automatic.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/automatic.js",
+      "bytes": 3961,
+      "sha256": "958ecda3b4b7d744a354f8a27014b5b899dc9dbecaadd2cb7ff96ba6d51b2386",
+      "sourceMtimeNS": 1796597224290084272
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/command.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/command.d.ts",
+      "bytes": 173,
+      "sha256": "beaf992ee0e916b08b4bd8fc560669f447d05e32070188d8e59cdd8a3b4d62f7",
+      "sourceMtimeNS": 1796597224290173812
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/command.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/command.js",
+      "bytes": 1756,
+      "sha256": "e29d480c5b04cb9adc117c781581ed0da4f0c82d2e25ceaf26a3c0413113f1d6",
+      "sourceMtimeNS": 1796597224290257833
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/engine.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/engine.d.ts",
+      "bytes": 253,
+      "sha256": "5fed5f34e350a0cfb44741c827ffc50c17f35f6acd656e9252bb2d90703a2fa2",
+      "sourceMtimeNS": 1796597224290341889
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/engine.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/engine.js",
+      "bytes": 7486,
+      "sha256": "64114db38aae1da9da6d37b0dd2c7e201bfc682e9535ddb4a1be5e85bc264894",
+      "sourceMtimeNS": 1796597224290430523
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/index.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/index.d.ts",
+      "bytes": 760,
+      "sha256": "260ed89c597879714ddf8aa579176b14d2d695dbf6f2dfd93ca8fd913a588862",
+      "sourceMtimeNS": 1796597224290525350
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/index.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/index.js",
+      "bytes": 384,
+      "sha256": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da",
+      "sourceMtimeNS": 1796597224290609672
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/lines.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/lines.d.ts",
+      "bytes": 177,
+      "sha256": "14335d82eef077c687f3214e4699d9af5749044a3134405066e834c008e37b65",
+      "sourceMtimeNS": 1796597224290694670
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/lines.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/lines.js",
+      "bytes": 508,
+      "sha256": "6530753a4da7053fd277c596153728bbc61feefe5332da2dbffcca64ac15d580",
+      "sourceMtimeNS": 1796597224290779838
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/normalize.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/normalize.d.ts",
+      "bytes": 242,
+      "sha256": "80445036b9ec0a0a5d3ff8778524721b5fd9bc3a4fb5895ac435951c4cfe27e5",
+      "sourceMtimeNS": 1796597224290863819
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/normalize.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/normalize.js",
+      "bytes": 1553,
+      "sha256": "5255b027b3366594069dc7e1465e00940dab4a1a8ce40e48523ec89def0b541f",
+      "sourceMtimeNS": 1796597224290950034
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/profile-selection.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/profile-selection.d.ts",
+      "bytes": 195,
+      "sha256": "9367cf28a0c5c91251c2cbadc51a9d698b8d39b0e6a6e18532831f82ca872d68",
+      "sourceMtimeNS": 1796597224291043474
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/profile-selection.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/profile-selection.js",
+      "bytes": 281,
+      "sha256": "f3b840646a972b347bf7d51079e1edc2ee9028a173a423da1c255df0e7d1dda3",
+      "sourceMtimeNS": 1796597224291136254
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/structured-json.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/structured-json.d.ts",
+      "bytes": 3988,
+      "sha256": "ad0f781d79e2ddae3d5146e013b7c833f7401dd4a3e49e185f2d92b7b5663170",
+      "sourceMtimeNS": 1796597224291225243
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/structured-json.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/structured-json.js",
+      "bytes": 38038,
+      "sha256": "a673b2254ffd4e352a307e6aa1e0bea150449c6c3b36ca94fb68f6c0d9405b8b",
+      "sourceMtimeNS": 1796597224291344477
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/structured-registry.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/structured-registry.d.ts",
+      "bytes": 255,
+      "sha256": "912f6c41c71e1a36609acef78556934242fc6e0627a929f312b218869c5a9ea4",
+      "sourceMtimeNS": 1796597224291545699
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/structured-registry.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/structured-registry.js",
+      "bytes": 1178,
+      "sha256": "452936e98984decb15b8adb66422a98ca61cc2345c2ade2c22d233a45e35290e",
+      "sourceMtimeNS": 1796597224291632490
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/structured-render.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/structured-render.d.ts",
+      "bytes": 864,
+      "sha256": "5cd253e4fb37407f5f4f187415df35928094649305f541fd3f4f19089906f1b3",
+      "sourceMtimeNS": 1796597224291748019
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/structured-render.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/structured-render.js",
+      "bytes": 7665,
+      "sha256": "95ba0ba247b3751cba9a06f756389e127c06d5c69b79fd555dec2506f4d8e2ba",
+      "sourceMtimeNS": 1796597224291838330
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/structured-types.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/structured-types.d.ts",
+      "bytes": 923,
+      "sha256": "705c710fcc5f87ec7263ce0a10d38bd0c978314f48985efa14b4c685a6abc37e",
+      "sourceMtimeNS": 1796597224291932281
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/structured-types.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/structured-types.js",
+      "bytes": 190,
+      "sha256": "028c457c1b17510b0edf847821e854bae352a6775af965c9c0bd08a817b92466",
+      "sourceMtimeNS": 1796597224292035266
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/structured.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/structured.d.ts",
+      "bytes": 367,
+      "sha256": "87ac6117ccc6b8973617adea3d48f562a0c9133a33b87208cf38b1393248f5f5",
+      "sourceMtimeNS": 1796597224292120699
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/structured.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/structured.js",
+      "bytes": 3547,
+      "sha256": "da1709ed041242e89da4b3c75e1b7da78160f7d8f8f200bce3b3b61e06be6460",
+      "sourceMtimeNS": 1796597224292208747
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/summarize.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/summarize.d.ts",
+      "bytes": 2123,
+      "sha256": "b026ded0614012d3ce12209645cd2d67bb9b557b4e943011b8447f4cea8160a0",
+      "sourceMtimeNS": 1796597224292293484
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/summarize.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/summarize.js",
+      "bytes": 12400,
+      "sha256": "c78be508439369c5c6221af066b13b0b99d5043822aa42c98d76f057821d10e3",
+      "sourceMtimeNS": 1796597224292383439
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/types.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/types.d.ts",
+      "bytes": 1486,
+      "sha256": "119888f97a2f7efd5235a817b1b09b96fe1c8b4d054cd9924eee68a99b9b0705",
+      "sourceMtimeNS": 1796597224292506509
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/core/types.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/core/types.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "sourceMtimeNS": 1796597224292591022
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/index.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/index.d.ts",
+      "bytes": 47,
+      "sha256": "f01dc08c5f73d3212f89b31d640d9ecda8d371574a0b200cf6eafd870024f35f",
+      "sourceMtimeNS": 1796597224292591022
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/index.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/index.js",
+      "bytes": 47,
+      "sha256": "f01dc08c5f73d3212f89b31d640d9ecda8d371574a0b200cf6eafd870024f35f",
+      "sourceMtimeNS": 1796597224292763441
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/opencode/automatic-mcp.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/opencode/automatic-mcp.d.ts",
+      "bytes": 548,
+      "sha256": "2f5294f928a64374e1ebc16f9a6ebc8f1dcdea6dda3163872a75c84b1516bcb2",
+      "sourceMtimeNS": 1796597224292763441
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/opencode/automatic-mcp.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/opencode/automatic-mcp.js",
+      "bytes": 10543,
+      "sha256": "4649b7f21cc839afcfe7cc7c1bd598c9eec130e2b61e8b9c1ea6555341894e70",
+      "sourceMtimeNS": 1796597224292932890
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/opencode/config.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/opencode/config.d.ts",
+      "bytes": 914,
+      "sha256": "eec36bf903802abc605bc0f1d9e7c2b0e612b7d01544611ae5b482e28c42bbb6",
+      "sourceMtimeNS": 1796597224293044644
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/opencode/config.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/opencode/config.js",
+      "bytes": 3867,
+      "sha256": "2c1da385d16acd9dd20f845bc2b4a240e8baf70834983d8453165393b22ca163",
+      "sourceMtimeNS": 1796597224293131674
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/opencode/index.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/opencode/index.d.ts",
+      "bytes": 1384,
+      "sha256": "6faa49bf4009465d8d212404d1052abe449eab83e6bbbacabb6bbe58a927114a",
+      "sourceMtimeNS": 1796597224293217153
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/opencode/index.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/opencode/index.js",
+      "bytes": 9457,
+      "sha256": "71685a6c614917b2477eca0140fd8c408970309ec329b72d963e9796c426a774",
+      "sourceMtimeNS": 1796597224293305801
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-cdp.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-cdp.d.ts",
+      "bytes": 532,
+      "sha256": "d5d8459557c89a8e847156e936ccbfb86f13b2c1670579ba6059b35a502d059e",
+      "sourceMtimeNS": 1796597224293305801
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-cdp.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-cdp.js",
+      "bytes": 9839,
+      "sha256": "8712e6805ab97911d87f63566d34e5b67e7bf4ebd18459117101015ded8f00f9",
+      "sourceMtimeNS": 1796597224293487259
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-cli.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-cli.d.ts",
+      "bytes": 220,
+      "sha256": "ee557ec8cb195eb3c6af386ff12e71f373e99d1df6ad17c9cd69212da8234bc8",
+      "sourceMtimeNS": 1796597224293589342
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-cli.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-cli.js",
+      "bytes": 11655,
+      "sha256": "a00d8b79cb66f2319e934e9546705b08627d4438801a5dbba1b4dd393df003aa",
+      "sourceMtimeNS": 1796597224293693529
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-files.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-files.d.ts",
+      "bytes": 212,
+      "sha256": "1b34a4221fa54ca9135b19bc17db8e6127c025a7f738bb076d08a25674938e21",
+      "sourceMtimeNS": 1796597224293810971
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-files.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-files.js",
+      "bytes": 7293,
+      "sha256": "d0011f699a35b573b6d22f2eba8f55a01190ea749139ebbac1915032cd340b37",
+      "sourceMtimeNS": 1796597224293900180
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-json.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-json.d.ts",
+      "bytes": 3259,
+      "sha256": "8683a77f3002ac332ad464549e792f93839c964a2cab81056ae9ef2ab75ad3da",
+      "sourceMtimeNS": 1796597224294035223
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-json.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-json.js",
+      "bytes": 13639,
+      "sha256": "ed527803048dab556d5e3bec8443c35f887e8ff386196d0ba48a90fdca492d2b",
+      "sourceMtimeNS": 1796597224294133751
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-kafka-copy.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-kafka-copy.d.ts",
+      "bytes": 240,
+      "sha256": "518f31394eb424a3a0ad6dd6f52de2bc60b9c68ea2ea77869589176a4487208a",
+      "sourceMtimeNS": 1796597224294256320
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-kafka-copy.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-kafka-copy.js",
+      "bytes": 11449,
+      "sha256": "e77e8abd7bd50ce8a13667693417882688c198354d4a796892dd9c02563d9bca",
+      "sourceMtimeNS": 1796597224294349165
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-kafka-search.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-kafka-search.d.ts",
+      "bytes": 479,
+      "sha256": "ffd354567deaf1740c70da51603d7806663525414627fca62c3ebc914e90983b",
+      "sourceMtimeNS": 1796597224294485710
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-kafka-search.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-kafka-search.js",
+      "bytes": 12344,
+      "sha256": "7006b26bacc5c67fa639676a33c8229eaaade06d45ede3fafe14bb5d8e41d800",
+      "sourceMtimeNS": 1796597224294581605
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-snapshot.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-snapshot.d.ts",
+      "bytes": 228,
+      "sha256": "726750d89387298dae7bb964719c8563e876fe00d3103b56afaad69d99649be5",
+      "sourceMtimeNS": 1796597224294697434
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-snapshot.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/auto-snapshot.js",
+      "bytes": 16372,
+      "sha256": "cd84be081cd44183ba3ae4d4224cc565fdc1b0dde2c208f86c56d5948696bd44",
+      "sourceMtimeNS": 1796597224294791641
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/biome.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/biome.d.ts",
+      "bytes": 106,
+      "sha256": "947c0fa1246d55148b13eb7d9e6ef0cf8c4a467430de67874b54b27d3fdcd84f",
+      "sourceMtimeNS": 1796597224294911941
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/biome.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/biome.js",
+      "bytes": 5868,
+      "sha256": "d051c440afb964498fadf75864c4932b8f5b074c453b175111f9ba1e573f6ef5",
+      "sourceMtimeNS": 1796597224295039844
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/bun-session.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/bun-session.d.ts",
+      "bytes": 604,
+      "sha256": "69ecb020a367abf82b8cca2dabf403e7b8c61ec27b541e25b7f9dde9fc9a9042",
+      "sourceMtimeNS": 1796597224295133840
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/bun-session.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/bun-session.js",
+      "bytes": 8397,
+      "sha256": "33c2cf022e9052e6aeb341bd43977701762fa5a084a75513318e8e3003fd0344",
+      "sourceMtimeNS": 1796597224295227196
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/bun-terminal.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/bun-terminal.d.ts",
+      "bytes": 474,
+      "sha256": "b43291a04ef5e0094181a3077515e717a5a2c08c6329959e8e1a88758b6fc2c2",
+      "sourceMtimeNS": 1796597224295329970
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/bun-terminal.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/bun-terminal.js",
+      "bytes": 5708,
+      "sha256": "31d0804dd69a61621071e8d606fce242747cfbd4a4478ac97a0823b6b5169542",
+      "sourceMtimeNS": 1796597224295417832
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo-build.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo-build.d.ts",
+      "bytes": 106,
+      "sha256": "947c0fa1246d55148b13eb7d9e6ef0cf8c4a467430de67874b54b27d3fdcd84f",
+      "sourceMtimeNS": 1796597224295536696
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo-build.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo-build.js",
+      "bytes": 9152,
+      "sha256": "31e566915de471eb39c31c6bb287369cb4044694079325b928e6065e62f24cde",
+      "sourceMtimeNS": 1796597224295663512
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo-clippy.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo-clippy.d.ts",
+      "bytes": 101,
+      "sha256": "bdd6c63def1788a342151a7f3fab823494314d5ff3a72acf601d64fd1ec517f3",
+      "sourceMtimeNS": 1796597224295765525
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo-clippy.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo-clippy.js",
+      "bytes": 8719,
+      "sha256": "655a696c037e3dcf9cea94ffeb400dd91c8deae1313bb453ba7435598ec83aa1",
+      "sourceMtimeNS": 1796597224295854228
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo-test.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo-test.d.ts",
+      "bytes": 106,
+      "sha256": "947c0fa1246d55148b13eb7d9e6ef0cf8c4a467430de67874b54b27d3fdcd84f",
+      "sourceMtimeNS": 1796597224295966772
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo-test.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo-test.js",
+      "bytes": 14390,
+      "sha256": "7f8302ba7eb6ecec676469d32c44920fe65b7a0aeff159b894fc8d98989c632b",
+      "sourceMtimeNS": 1796597224296073939
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo.d.ts",
+      "bytes": 894,
+      "sha256": "0b6517ededdb64cda22157c975949829c4220de5fb182ccf46d26b2d7a0dbfd2",
+      "sourceMtimeNS": 1796597224296186368
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/cargo.js",
+      "bytes": 9421,
+      "sha256": "778559bac5a6afa80c153e721d2be545600280ac3f528bafee1e7a7a6a21b816",
+      "sourceMtimeNS": 1796597224296276423
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/docker-ps.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/docker-ps.d.ts",
+      "bytes": 96,
+      "sha256": "930b3e83dd5b8ffb5f1e41ddfd3426f67adb194c0450ab5a5e0936ff1b449b5e",
+      "sourceMtimeNS": 1796597224296381506
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/docker-ps.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/docker-ps.js",
+      "bytes": 5339,
+      "sha256": "74fc2fecaf4607f47940e27eca105104ea35a07576f7fb7189d680ee70d04ccd",
+      "sourceMtimeNS": 1796597224296469013
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/eslint.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/eslint.d.ts",
+      "bytes": 368,
+      "sha256": "115caf68c00276f34eff4f0c37b00557a18462258af223c043d36aa70c26484d",
+      "sourceMtimeNS": 1796597224296562393
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/eslint.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/eslint.js",
+      "bytes": 7066,
+      "sha256": "2026fab39a7fb2e6094fb595d9febcd21ebe2a769d15a74d53e83753354a62fe",
+      "sourceMtimeNS": 1796597224296651016
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/formats.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/formats.d.ts",
+      "bytes": 106,
+      "sha256": "e69d1fce40eb695d415e9c58dd2ec3294752fe6a2175e2f2079a68ad8ee80227",
+      "sourceMtimeNS": 1796597224296746074
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/formats.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/formats.js",
+      "bytes": 15951,
+      "sha256": "edb41926f1c8dee3ddcd4cd018e857029db4ea950c83084fd6a2e95dc70c5cfc",
+      "sourceMtimeNS": 1796597224296838088
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/go-mod.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/go-mod.d.ts",
+      "bytes": 106,
+      "sha256": "947c0fa1246d55148b13eb7d9e6ef0cf8c4a467430de67874b54b27d3fdcd84f",
+      "sourceMtimeNS": 1796597224296953241
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/go-mod.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/go-mod.js",
+      "bytes": 5642,
+      "sha256": "9a4470ffd6764eb45406d8d81d368d1a488f8a1e79a113048fee78ff65d644a1",
+      "sourceMtimeNS": 1796597224297051929
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/go-mode.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/go-mode.d.ts",
+      "bytes": 199,
+      "sha256": "0896027fbaaa59897d02532350343c1228f970ad3e1ef1ccc026788e9a0c04e7",
+      "sourceMtimeNS": 1796597224297145084
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/go-mode.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/go-mode.js",
+      "bytes": 1428,
+      "sha256": "ebbbbf30be7db07ad349f9d0d42acd1993bd39cb4b8f48d66a87993abca74c9e",
+      "sourceMtimeNS": 1796597224297242807
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/go-test-json.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/go-test-json.d.ts",
+      "bytes": 106,
+      "sha256": "947c0fa1246d55148b13eb7d9e6ef0cf8c4a467430de67874b54b27d3fdcd84f",
+      "sourceMtimeNS": 1796597224297329076
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/go-test-json.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/go-test-json.js",
+      "bytes": 13223,
+      "sha256": "ad3892fe09001c6e331ccdcfa7a4b41df1f99d94ba5378417fc61dc0d4e87d76",
+      "sourceMtimeNS": 1796597224297417469
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/go-test-text.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/go-test-text.d.ts",
+      "bytes": 106,
+      "sha256": "947c0fa1246d55148b13eb7d9e6ef0cf8c4a467430de67874b54b27d3fdcd84f",
+      "sourceMtimeNS": 1796597224297531065
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/go-test-text.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/go-test-text.js",
+      "bytes": 10915,
+      "sha256": "4a1665074d07bf90a2fb80381434e4c45c12aadcd75eb91044864e893257d627",
+      "sourceMtimeNS": 1796597224297619353
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/go.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/go.d.ts",
+      "bytes": 68,
+      "sha256": "dc212c2a8f02e68e6e3993c99cb9d2c6add4dac32d3393936889adb27eaea5a6",
+      "sourceMtimeNS": 1796597224297751151
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/go.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/go.js",
+      "bytes": 3016,
+      "sha256": "17ce53abab728f89de6437e3aecf150e13feb720f05005cd97aeebf5fb2e11e8",
+      "sourceMtimeNS": 1796597224297835768
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/index.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/index.d.ts",
+      "bytes": 100,
+      "sha256": "5d027a8062abf98c91f877a41d91ae40be72bf4fbe252677267495592b8ed2a6",
+      "sourceMtimeNS": 1796597224297927841
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/index.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/index.js",
+      "bytes": 1350,
+      "sha256": "bfb9969a24dea3be760f28db79acf14d745e5169e8c7df29ba919bff599e1fbd",
+      "sourceMtimeNS": 1796597224298022469
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/json-layout.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/json-layout.d.ts",
+      "bytes": 247,
+      "sha256": "096c200f49c9e16e9c1d27a8e948d0ac15694d5e4dc2ecd411b37fd3007e06ea",
+      "sourceMtimeNS": 1796597224298107246
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/json-layout.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/json-layout.js",
+      "bytes": 1512,
+      "sha256": "39ce95c9047c85ce700cfdccbd21b6ae87675cd99882764eec543ebd97dbb09f",
+      "sourceMtimeNS": 1796597224298190671
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/node-test.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/node-test.d.ts",
+      "bytes": 96,
+      "sha256": "74f1c2bd94934473fdbf0d71836c5321e2af57f74d3769ba6e7bed3ca2e56b00",
+      "sourceMtimeNS": 1796597224298274783
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/node-test.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/node-test.js",
+      "bytes": 6319,
+      "sha256": "db56f1e88cbec3721491a34ea9449ed63bd65db9be12be6557b01695cefe3d0c",
+      "sourceMtimeNS": 1796597224298360537
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/pnpm-install.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/pnpm-install.d.ts",
+      "bytes": 106,
+      "sha256": "947c0fa1246d55148b13eb7d9e6ef0cf8c4a467430de67874b54b27d3fdcd84f",
+      "sourceMtimeNS": 1796597224298453046
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/pnpm-install.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/pnpm-install.js",
+      "bytes": 6035,
+      "sha256": "0ec1ef155d60c6310fbe9e9c3ffdba8f3c9e1a786afdeed0b8d20dd4f0eb5fc8",
+      "sourceMtimeNS": 1796597224298540147
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/pylint.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/pylint.d.ts",
+      "bytes": 167,
+      "sha256": "588abe7181e9db9d2cc9ca60aad61a4d9057f9b29e5aa5f5e334d3e39a4abc7d",
+      "sourceMtimeNS": 1796597224298634404
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/pylint.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/pylint.js",
+      "bytes": 8365,
+      "sha256": "2400ffb64ca674ccd1c51179f2b374e3ffb7f50fe8486fc0cf590e7f7c7ebac1",
+      "sourceMtimeNS": 1796597224298721690
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/pyright.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/pyright.d.ts",
+      "bytes": 173,
+      "sha256": "23418d43082782217351a227eff7cffbc765026c301a36c7fadfdeedf72c1972",
+      "sourceMtimeNS": 1796597224298823914
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/pyright.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/pyright.js",
+      "bytes": 4651,
+      "sha256": "b08cf9bb4efa1f50970d40729ad010262c61d3a03620a435d7e3e703981e7f14",
+      "sourceMtimeNS": 1796597224298909342
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/pytest.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/pytest.d.ts",
+      "bytes": 72,
+      "sha256": "7ee1e1121cecebef7c2533034b065a22d3c4193b52d6457b29f4cb2b0dcdfb4d",
+      "sourceMtimeNS": 1796597224299016408
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/pytest.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/pytest.js",
+      "bytes": 9507,
+      "sha256": "feeecda7603dabf958d9c55e644ddb05a91ac92fc0103044a928d9ba32617d82",
+      "sourceMtimeNS": 1796597224299105728
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/ruff.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/ruff.d.ts",
+      "bytes": 182,
+      "sha256": "ee7af64556782bf52855947a46b603d80dc8d1143a05d4acc4de5f2520e52123",
+      "sourceMtimeNS": 1796597224299206058
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/ruff.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/ruff.js",
+      "bytes": 4083,
+      "sha256": "882eedb96cc6c51430c1dff002f3f2dec2dd72843357cece03ab54b4355a403c",
+      "sourceMtimeNS": 1796597224299291917
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/runner-utils.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/runner-utils.d.ts",
+      "bytes": 496,
+      "sha256": "464a9b3f933b7330ef4d7ae506f241679368217e590b12cff7d5c9cfe7e9edcc",
+      "sourceMtimeNS": 1796597224299375748
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/runner-utils.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/runner-utils.js",
+      "bytes": 948,
+      "sha256": "4831a75640f9d9a247ad6dad07e9f01de8a131ff0d4c38c8f301b6b1597ce7ab",
+      "sourceMtimeNS": 1796597224299459970
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/runners.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/runners.d.ts",
+      "bytes": 106,
+      "sha256": "7094f67be0c454f449be400322fd345008ae3bd5c3d75f9f48940ad1b93f4e4a",
+      "sourceMtimeNS": 1796597224299543105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/runners.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/runners.js",
+      "bytes": 276,
+      "sha256": "2ff88cc75e2a9272bf4cf8e3728e5dba10f4e8007877602ca134fe69d55bed5a",
+      "sourceMtimeNS": 1796597224299627482
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-accessibility-properties.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-accessibility-properties.d.ts",
+      "bytes": 240,
+      "sha256": "bdadf83c0ab3536c7f6edde8629decac904cda35084eb5907e0bdec7248d2493",
+      "sourceMtimeNS": 1796597224299713616
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-accessibility-properties.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-accessibility-properties.js",
+      "bytes": 4175,
+      "sha256": "092ec1f81d7f012436667ce2a1952773c06525d4dc2f6c3a5ed7c8d4f39d35dd",
+      "sourceMtimeNS": 1796597224299800603
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-accessibility-scope.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-accessibility-scope.d.ts",
+      "bytes": 230,
+      "sha256": "2d3b0cf6c13497899b7ef1f763a406ba6cea8999b49d94fb63178c67af224deb",
+      "sourceMtimeNS": 1796597224299894724
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-accessibility-scope.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-accessibility-scope.js",
+      "bytes": 5586,
+      "sha256": "f17591e2669266cd01b5afc52f052092eba443aa1f1d692f67e5318585bea2de",
+      "sourceMtimeNS": 1796597224299996757
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-accessibility.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-accessibility.d.ts",
+      "bytes": 222,
+      "sha256": "25a3497d8031232d3bf98707b2d5ffad8d5bf47c239da5614d5f3cb69e34696b",
+      "sourceMtimeNS": 1796597224300092576
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-accessibility.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-accessibility.js",
+      "bytes": 4580,
+      "sha256": "ef4152f03dd0c0bec1e44efe2cf0647166cb01b6a7faf3a64a250bf9b292a59c",
+      "sourceMtimeNS": 1796597224300178291
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-events.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-events.d.ts",
+      "bytes": 203,
+      "sha256": "efb6b0752150332e3d43e4db532e57e73b571edcb04caf5f8ebc71e022772088",
+      "sourceMtimeNS": 1796597224300272432
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-events.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-events.js",
+      "bytes": 2257,
+      "sha256": "1218978f84c77f543b8f857a89f19f587c2b0acbde4172ca49d46451245cfc77",
+      "sourceMtimeNS": 1796597224300399733
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-files.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-files.d.ts",
+      "bytes": 207,
+      "sha256": "037f3c1aae3a0ca0420e039e917f8579b379e329c30be880212bdd440168cfbb",
+      "sourceMtimeNS": 1796597224300483634
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-files.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-files.js",
+      "bytes": 3210,
+      "sha256": "97269dae0aacf56ac986838d84f8616d82764079a2b70d3a00657d4cd90137e4",
+      "sourceMtimeNS": 1796597224300573375
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-json.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-json.d.ts",
+      "bytes": 208,
+      "sha256": "a9f75eab15ec10378f4b9107940c45b91fe5063261171f07cce94f65f67b02f7",
+      "sourceMtimeNS": 1796597224300657671
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-json.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-json.js",
+      "bytes": 1378,
+      "sha256": "0949501862785b1e4f9b96fc344eed3bbe8f4f8932df8c77c8b013af9144eb41",
+      "sourceMtimeNS": 1796597224300753415
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-processes.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-processes.d.ts",
+      "bytes": 127,
+      "sha256": "aec7721e7d650d283740ec389839ed7457777a5e30c6b7de3ae74bedc89d69fc",
+      "sourceMtimeNS": 1796597224300838518
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-processes.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-processes.js",
+      "bytes": 3521,
+      "sha256": "e00ca2916c433f33c2aa6179b02f4125001ba9548bba3f93753ce189cef667c4",
+      "sourceMtimeNS": 1796597224300923311
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-progress.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-progress.d.ts",
+      "bytes": 205,
+      "sha256": "8db2edc7422809779eaf9cf46f36538256a04067ae594508ad28926c85672122",
+      "sourceMtimeNS": 1796597224301018033
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-progress.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-progress.js",
+      "bytes": 2686,
+      "sha256": "7db315a451c85292b6487137d7171bc3f4af4f5c44e43bfec0405cd67c70eb05",
+      "sourceMtimeNS": 1796597224301119195
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-table.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-table.d.ts",
+      "bytes": 207,
+      "sha256": "590f5db221b4de6ce33dce726a0290da768c928e17946b4e5a8a43d2d3b82e12",
+      "sourceMtimeNS": 1796597224301204078
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-table.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-table.js",
+      "bytes": 1417,
+      "sha256": "a711685b92731c6e3114f061cccc2757ee9d7efbf9bbb1566a41f386edfecb1d",
+      "sourceMtimeNS": 1796597224301289572
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-windows.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-windows.d.ts",
+      "bytes": 200,
+      "sha256": "3e1b0ac13c989e1f4af0548ea09f60f29a685b0cf5a2729355fb72944b76ef12",
+      "sourceMtimeNS": 1796597224301377854
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-windows.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/structured-windows.js",
+      "bytes": 2321,
+      "sha256": "c1a30f9c0b6e7b292b954e5e09901f8fd3cdff1d6b10a54827b3e1d15b2e1bf9",
+      "sourceMtimeNS": 1796597224301462942
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/tool-terminal-layout.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/tool-terminal-layout.d.ts",
+      "bytes": 258,
+      "sha256": "b888e0ad3c1c6ca773a20a1ef410f78357bc876e55245acf016fc5c1a9672cc3",
+      "sourceMtimeNS": 1796597224301547274
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/tool-terminal-layout.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/tool-terminal-layout.js",
+      "bytes": 796,
+      "sha256": "49d690464e867d0083564d0a07b0fa99496ab24ef5fe67f0dd5a031fc6bcc8a9",
+      "sourceMtimeNS": 1796597224301630104
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/tsc.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/tsc.d.ts",
+      "bytes": 313,
+      "sha256": "68c180374f066638ae7a34a859f14d915cd35b77795a8fb860cc23559b169e50",
+      "sourceMtimeNS": 1796597224301726618
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/tsc.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/tsc.js",
+      "bytes": 9559,
+      "sha256": "d18c61e51471f54225f04165f153c84f3ac9e18aac391c278a9a61f7c4e093b9",
+      "sourceMtimeNS": 1796597224301816083
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/turbo-preamble.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/turbo-preamble.d.ts",
+      "bytes": 306,
+      "sha256": "08da565c8a2e5b427cac177a70a51641c32d927f8f3a63eb834d076be9f63c75",
+      "sourceMtimeNS": 1796597224301918742
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/turbo-preamble.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/turbo-preamble.js",
+      "bytes": 2177,
+      "sha256": "f8172f6284010318a37a903a82d3b2e38e576626acece86b02cf4a71a6125667",
+      "sourceMtimeNS": 1796597224302020551
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/turbo-warnings.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/turbo-warnings.d.ts",
+      "bytes": 818,
+      "sha256": "5584fa0aaa2974404717092ddb8c2244903aecbd9e27d432d7ca10a797b39da7",
+      "sourceMtimeNS": 1796597224302104266
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/turbo-warnings.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/turbo-warnings.js",
+      "bytes": 7415,
+      "sha256": "09a972c95f8a62ed662fcf9ff88621d6c2d3dc7b27071fc3285b2df126f7d5f2",
+      "sourceMtimeNS": 1796597224302206130
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/turbo.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/turbo.d.ts",
+      "bytes": 450,
+      "sha256": "765969d51499d0a7145129ed8fd598cc873758a02b7e516033e614803cfcb9d1",
+      "sourceMtimeNS": 1796597224302311864
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/turbo.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/turbo.js",
+      "bytes": 11392,
+      "sha256": "22bbcac5f2987276342a04edcc5ae6c12f28a56faddc44f48cc37295825e4021",
+      "sourceMtimeNS": 1796597224302404108
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/vite-terminal.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/vite-terminal.d.ts",
+      "bytes": 269,
+      "sha256": "de7808c7d8a198d931c81b2e0edeb09e22b2427471ae87458898bf6b4fe5d310",
+      "sourceMtimeNS": 1796597224302506962
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/vite-terminal.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/vite-terminal.js",
+      "bytes": 3564,
+      "sha256": "c963587cd7c6caa55d2d80d2b57f28f4a704c5d5a1e4756b9bd8bad53afe4a4a",
+      "sourceMtimeNS": 1796597224302592861
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/vitest-terminal.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/vitest-terminal.d.ts",
+      "bytes": 326,
+      "sha256": "00ae36acbe6a1d518e4ccb66e9a86b4e55f3425ce749e668091e221a6563ea2b",
+      "sourceMtimeNS": 1796597224302678585
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/profiles/vitest-terminal.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/profiles/vitest-terminal.js",
+      "bytes": 4377,
+      "sha256": "b38925bdab4149d7783c5846afeffcf1ce503d76ce93b79feebbb69c84d423fa",
+      "sourceMtimeNS": 1796597224302764540
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/raw/index.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/raw/index.d.ts",
+      "bytes": 2191,
+      "sha256": "86cc41a995bdc7be5c806819035b5d36b33f6dc02d916d40a9e4f322c83ae295",
+      "sourceMtimeNS": 1796597224302764540
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/raw/index.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/raw/index.js",
+      "bytes": 24463,
+      "sha256": "50e60283fd67e87409c3ceec1a840f6e883bfd9f2b9d5148d9498d8b36841d4f",
+      "sourceMtimeNS": 1796597224302942287
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/types.d.ts",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/types.d.ts",
+      "bytes": 38,
+      "sha256": "9a1c06245251648fe567e6733a88f327cf88ad5af8429fe578c533dde709dfa5",
+      "sourceMtimeNS": 1796597224302942287
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/candidate-dist/types.js",
+      "file": "execution/admission-evidence/ci-unpacked/candidate-dist/types.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "sourceMtimeNS": 1796597224303186058
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/grading-tests.log",
+      "file": "execution/admission-evidence/ci-unpacked/grading-tests.log",
+      "bytes": 913,
+      "sha256": "45447fe814464ce300babf86b49f3cc70d92a29a67abaefcbbbd20f685b43848",
+      "sourceMtimeNS": 1796597224303186058
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/mutation.log",
+      "file": "execution/admission-evidence/ci-unpacked/mutation.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224303186058
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/mutation/mutation-red.stderr",
+      "file": "execution/admission-evidence/ci-unpacked/mutation/mutation-red.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224303353866
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/mutation/mutation-red.stdout",
+      "file": "execution/admission-evidence/ci-unpacked/mutation/mutation-red.stdout",
+      "bytes": 862,
+      "sha256": "5699b1c311f028637999111d40ba8f9354a721a9b3158ba0800824215bf919db",
+      "sourceMtimeNS": 1796597224303495950
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/mutation/report.json",
+      "file": "execution/admission-evidence/ci-unpacked/mutation/report.json",
+      "bytes": 750,
+      "sha256": "b3f84c724629461dd0408df48185e823d25a45342b28e1b8313ccca0fbfe8ab9",
+      "sourceMtimeNS": 1796597224303580857
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/mutation/restoration-green.stderr",
+      "file": "execution/admission-evidence/ci-unpacked/mutation/restoration-green.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224303580857
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/mutation/restoration-green.stdout",
+      "file": "execution/admission-evidence/ci-unpacked/mutation/restoration-green.stdout",
+      "bytes": 207,
+      "sha256": "6a7eb9a47d63c8822afcb0ce0d623b2243c32f1ffcd737514d04b79356754c18",
+      "sourceMtimeNS": 1796597224303724523
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native-dependency-installation.log",
+      "file": "execution/admission-evidence/ci-unpacked/native-dependency-installation.log",
+      "bytes": 206,
+      "sha256": "1716fe2e2dcae7ae58f46775748981cf9e0b118472fe9fd2c23e18e0c43e74a3",
+      "sourceMtimeNS": 1796597224303724523
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native-dependency-installation/command.json",
+      "file": "execution/admission-evidence/ci-unpacked/native-dependency-installation/command.json",
+      "bytes": 2288,
+      "sha256": "b507bfc29567b33a5169e769da51fecc5638feb3fd9618e522599442144503c7",
+      "sourceMtimeNS": 1796597224303724523
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native-dependency-installation/descendants.json",
+      "file": "execution/admission-evidence/ci-unpacked/native-dependency-installation/descendants.json",
+      "bytes": 423,
+      "sha256": "030035deb9111dccc276e43caac02981ae903602a1cc51caaa90064936537eb9",
+      "sourceMtimeNS": 1796597224303986487
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native-dependency-installation/npm-globalconfig",
+      "file": "execution/admission-evidence/ci-unpacked/native-dependency-installation/npm-globalconfig",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224303986487
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native-dependency-installation/npm-userconfig",
+      "file": "execution/admission-evidence/ci-unpacked/native-dependency-installation/npm-userconfig",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224304149262
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native-dependency-installation/report.json",
+      "file": "execution/admission-evidence/ci-unpacked/native-dependency-installation/report.json",
+      "bytes": 8378,
+      "sha256": "d36765d1723700d60ff344e360986727a4556b66c92568d2364d0ef3326bcc8a",
+      "sourceMtimeNS": 1796597224304310745
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native-dependency-installation/stderr.log",
+      "file": "execution/admission-evidence/ci-unpacked/native-dependency-installation/stderr.log",
+      "bytes": 209,
+      "sha256": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c",
+      "sourceMtimeNS": 1796597224304415602
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native-dependency-installation/stdout.log",
+      "file": "execution/admission-evidence/ci-unpacked/native-dependency-installation/stdout.log",
+      "bytes": 25,
+      "sha256": "004fe3e96d22125f74e06c37012dd1151492c34d8e5bb3a783b914f399cc6b67",
+      "sourceMtimeNS": 1796597224304500715
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native-install.log",
+      "file": "execution/admission-evidence/ci-unpacked/native-install.log",
+      "bytes": 23,
+      "sha256": "da13ab9d025b19c91553bc7d4c450975d3e4e36dd7c5fef6f223f8008ba39547",
+      "sourceMtimeNS": 1796597224304500715
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native-qualification.log",
+      "file": "execution/admission-evidence/ci-unpacked/native-qualification.log",
+      "bytes": 269,
+      "sha256": "3638e782416964b224c86b424ba0d409c668fba7039f7ed3a07dee424b601f44",
+      "sourceMtimeNS": 1796597224304668943
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current-input.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current-input.json",
+      "bytes": 158719,
+      "sha256": "44551405919494bb6be555cb85532bc6d8389bcc4ff5e1372236cbfa774101d4",
+      "sourceMtimeNS": 1796597224304668943
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current-supervision/descendants.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current-supervision/descendants.json",
+      "bytes": 422,
+      "sha256": "7af4d868e1e93a0a1fb2ed03e397b24a2a6440e0f24088a26249b972d03bbc7a",
+      "sourceMtimeNS": 1796597224304668943
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current-supervision/stderr.log",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current-supervision/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224304668943
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current-supervision/stdout.log",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current-supervision/stdout.log",
+      "bytes": 187,
+      "sha256": "5722ea6cdb14a867f94125fb3bc98c09f48ca25fa6ae263e7c70662d393de96b",
+      "sourceMtimeNS": 1796597224305498220
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/backend-ownership.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/backend-ownership.json",
+      "bytes": 526,
+      "sha256": "2640d397b477e2f2bcb49664db4e4c0499261071d5056d92f1229a3c41caacbe",
+      "sourceMtimeNS": 1796597224305498220
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/backend-process.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/backend-process.json",
+      "bytes": 1384,
+      "sha256": "fc8079e62102ed5e3b68b1a93f8bdd285faffa3b017453f9e239fa4b2702da06",
+      "sourceMtimeNS": 1796597224305681411
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/backend-ready.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/backend-ready.json",
+      "bytes": 1868,
+      "sha256": "c7e7934351fba07248485e9f330236aedd621b462762582a7e36d45ac8b08d65",
+      "sourceMtimeNS": 1796597224305809609
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/backend.stderr",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224305809609
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/backend.stdout",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d",
+      "sourceMtimeNS": 1796597224305957271
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/config.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/config.json",
+      "bytes": 1624,
+      "sha256": "41be7c742f529234fdc14d1e94012582096bc8661630b28148e7a4b83c836f5b",
+      "sourceMtimeNS": 1796597224306065413
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/export-process.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/export-process.json",
+      "bytes": 884,
+      "sha256": "e814b713f0c3425c24c75cff8f85078b1fcac4cc507e13d75da7758d1403b5b3",
+      "sourceMtimeNS": 1796597224306152189
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/export.stderr",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/export.stderr",
+      "bytes": 50,
+      "sha256": "cce298e5f728d8b978c11ef8d9991f669665c938e6959648182ba5375c57fb99",
+      "sourceMtimeNS": 1796597224306246496
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/forced-control.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/forced-control.json",
+      "bytes": 894,
+      "sha256": "6f6ed9dc87cb82008fbddf1ca412fb8152cfe95dd970dfeea56962e185f21605",
+      "sourceMtimeNS": 1796597224306330963
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/input.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/input.json",
+      "bytes": 158719,
+      "sha256": "44551405919494bb6be555cb85532bc6d8389bcc4ff5e1372236cbfa774101d4",
+      "sourceMtimeNS": 1796597224306496512
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control.json",
+      "bytes": 147988,
+      "sha256": "c51b5a62a0de48d55391bbe6df4bf95c4cc0c60eb6a7ebd3d965671ac507aca1",
+      "sourceMtimeNS": 1796597224307136128
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-lean-current-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-lean-current-1/result.json",
+      "bytes": 322,
+      "sha256": "976e2c602b238876c3d3711cfd5b0f3825b83ba574ec644463baccec2075a439",
+      "sourceMtimeNS": 1796597224307136128
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-lean-current-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-lean-current-2/result.json",
+      "bytes": 323,
+      "sha256": "f4ca43bd378f69d912b4d182a0c64000c4cdb70234fb791591e529bc38001fee",
+      "sourceMtimeNS": 1796597224307136128
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-lean-explicit-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-lean-explicit-1/result.json",
+      "bytes": 324,
+      "sha256": "c57a56f7fb68c5fbc5c7dd7d18de4b860bac3a07d82789e340c060583169c112",
+      "sourceMtimeNS": 1796597224307136128
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-lean-explicit-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-lean-explicit-2/result.json",
+      "bytes": 323,
+      "sha256": "48f7d74f6d2d5eaa9bc436d953ae8fa49d610139e0dd6f592a47209a7fe0d2ab",
+      "sourceMtimeNS": 1796597224307136128
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-native-current-1/prompt.txt",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-native-current-1/prompt.txt",
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+      "sourceMtimeNS": 1796597224307136128
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-native-current-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-native-current-1/result.json",
+      "bytes": 3130,
+      "sha256": "032444ff45a6707d0b6e3dfbe7cb6f9ca0ef45cd63f17ff8d0cc5d244541c146",
+      "sourceMtimeNS": 1796597224308124740
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-native-current-1/system.txt",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-native-current-1/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-native-current-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-native-current-2/result.json",
+      "bytes": 326,
+      "sha256": "766fbcce0120725e7176cc01d9c3f529f51c16226561a0f257ad86c988bec53c",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-native-explicit-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-native-explicit-1/result.json",
+      "bytes": 326,
+      "sha256": "8a64b528b75ca36d12ba24d084a586f79df49bafab9b7bed76b1e91691d99366",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-native-explicit-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-1-versions-native-explicit-2/result.json",
+      "bytes": 326,
+      "sha256": "0d85c599a5b96bcdc600d290c87a71c702059a3427f7714236bb4a23c46150b1",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-lean-current-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-lean-current-1/result.json",
+      "bytes": 329,
+      "sha256": "640ce2122fa20c83761ca76c6bbcf30098ab1eac1c57850602298a15996e4f6b",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-lean-current-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-lean-current-2/result.json",
+      "bytes": 329,
+      "sha256": "96258f1a0fe326cc3b11360462d7a93b8a8f25caa19acbab3ba6bdf425520df1",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-lean-explicit-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-lean-explicit-1/result.json",
+      "bytes": 330,
+      "sha256": "5706c6852bb1c150ba6a5cf35a153d8cdb276fbf7fe4231700a87bd0191bd098",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-lean-explicit-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-lean-explicit-2/result.json",
+      "bytes": 331,
+      "sha256": "f5233ff223bfe65263f74646f960225f91e0ff409354d066a11bc3030c732e78",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-native-current-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-native-current-1/result.json",
+      "bytes": 331,
+      "sha256": "5167c775f2a99cbccda6b601d654c374de9a636587426b14d2207e3fc381f1d9",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-native-current-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-native-current-2/result.json",
+      "bytes": 331,
+      "sha256": "652eca7bfa81ad1a1f1100ef1c78bea1e6a240f73b1320c00658f2ff84efc194",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-native-explicit-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-native-explicit-1/result.json",
+      "bytes": 332,
+      "sha256": "8759789f4f2e7578ec20979b66f129ad23797963ed4b009f8949426462916061",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-native-explicit-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-2-partial-fanout-native-explicit-2/result.json",
+      "bytes": 332,
+      "sha256": "6feb655f775b5337af7a7f273833d12172fa3273b82c55f5ee25fcdcda73b888",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-lean-current-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-lean-current-1/result.json",
+      "bytes": 329,
+      "sha256": "441ba7d076777aca0f37bb32d18741b84cdc653cf8c178c1c8507daa3c0cb142",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-lean-current-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-lean-current-2/result.json",
+      "bytes": 330,
+      "sha256": "9b6494b141690e682433e5387610ee458605f72d2fd69036db037fab547b63d8",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-lean-explicit-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-lean-explicit-1/result.json",
+      "bytes": 330,
+      "sha256": "c4b5e02327a2afb8e1a3641d11bd26c3486c082a6926ca61903631d56550d53d",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-lean-explicit-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-lean-explicit-2/result.json",
+      "bytes": 330,
+      "sha256": "1b3dc498dc245abff82c29d0f16350ff4f0c06b412fec0de2fe6fc4a4d2ddb47",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-native-current-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-native-current-1/result.json",
+      "bytes": 332,
+      "sha256": "2a175a40bfeeb6e11cc41b2736f40b013402b952c4629b77036e611dd77385a3",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-native-current-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-native-current-2/result.json",
+      "bytes": 332,
+      "sha256": "744b2b7048563ffb641713c70195657144bcb51517972dbfc9aac05b2c07f8ec",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-native-explicit-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-native-explicit-1/result.json",
+      "bytes": 333,
+      "sha256": "532a6a4e37f71bab3f24e5940d07ef9fd242d6f64f3d37a8d73c411e555eeb7e",
+      "sourceMtimeNS": 1796597224308211105
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-native-explicit-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-3-unrelated-equal-native-explicit-2/result.json",
+      "bytes": 334,
+      "sha256": "faad8974aafca26b1e8dce9570f7e5fbdcf0e52772f68c51f37a18d172c2fa0f",
+      "sourceMtimeNS": 1796597224308926673
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-lean-current-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-lean-current-1/result.json",
+      "bytes": 322,
+      "sha256": "cb7f7ed5fb9baebb8a72c5bbd05d1942cbfca191be5c77f782261fbd6f837399",
+      "sourceMtimeNS": 1796597224308926673
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-lean-current-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-lean-current-2/result.json",
+      "bytes": 323,
+      "sha256": "ecbd26984d9bc847df50270fe132718dceecd529657657457f1982b036fab881",
+      "sourceMtimeNS": 1796597224308926673
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-lean-explicit-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-lean-explicit-1/result.json",
+      "bytes": 322,
+      "sha256": "aac8e3d57bba6622625c97a917d025dd8930904407636b6d0d43b342b01a9e62",
+      "sourceMtimeNS": 1796597224308926673
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-lean-explicit-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-lean-explicit-2/result.json",
+      "bytes": 324,
+      "sha256": "7af755d0992730b78fe0afb71cfee751c87adaae3ecf96e96d64b7446763995a",
+      "sourceMtimeNS": 1796597224308926673
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-native-current-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-native-current-1/result.json",
+      "bytes": 324,
+      "sha256": "928947228d314a288879310d2718d9546bf10c8ff38bc3bc458229dded60e795",
+      "sourceMtimeNS": 1796597224308926673
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-native-current-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-native-current-2/result.json",
+      "bytes": 325,
+      "sha256": "6e1c54b542a7cf49673745dc4c1db8459208356a05116f40c6aaaf82586367f0",
+      "sourceMtimeNS": 1796597224308926673
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-native-explicit-1/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-native-explicit-1/result.json",
+      "bytes": 326,
+      "sha256": "e8983f14a5d63072ff967a0d91dd09b7963d10cc91c73a5cdceb768da297d20c",
+      "sourceMtimeNS": 1796597224308926673
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-native-explicit-2/result.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/matrix-control/case-4-no-gain-native-explicit-2/result.json",
+      "bytes": 325,
+      "sha256": "d01d5ac5592a3dfe9497c923aa25eec76411265bcde8d4cdbe5f85f6e42bb201",
+      "sourceMtimeNS": 1796597224308926673
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/native-dependencies.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/native-dependencies.json",
+      "bytes": 5003,
+      "sha256": "46c5f9baad72b6fe5221f62359186cafd79a896971ab6b420498032035350f53",
+      "sourceMtimeNS": 1796597224308926673
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/native-events-status.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/native-events-status.json",
+      "bytes": 406,
+      "sha256": "851bcd3b7eecbd7a3b2057d75e3ccaa1a222b4de620f5d5ab2da1a4aadbfdb0d",
+      "sourceMtimeNS": 1796597224310599481
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/native-events.ndjson",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/native-events.ndjson",
+      "bytes": 44086,
+      "sha256": "2c5a37740fbc4beb8e2c03c4e78af41628e73fccaf366399bea136a85974cb10",
+      "sourceMtimeNS": 1796597224310725901
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/native-events.sse",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/native-events.sse",
+      "bytes": 40928,
+      "sha256": "747c44591892f6b6c6b91b7c5e76b55701475a61c08e44e8a00eb23b713072a5",
+      "sourceMtimeNS": 1796597224310945827
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/native-evidence-barrier.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/native-evidence-barrier.json",
+      "bytes": 280,
+      "sha256": "5800f79a87dacd2ce0eb09b04399c53a4f597563ad01e010bdf37b5c974949dd",
+      "sourceMtimeNS": 1796597224311129478
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/native-lifecycle.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/native-lifecycle.json",
+      "bytes": 722,
+      "sha256": "8ae18ef619ba5e0fe2b5cdf98517b8a2b1b78c1b94f65d875495614fa584a64c",
+      "sourceMtimeNS": 1796597224311214556
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/native-session.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/native-session.json",
+      "bytes": 1577,
+      "sha256": "2ee36141d9fbdc2074e03bfa8a42802aa1e24347e3e8a2d4b66813cfc9612df0",
+      "sourceMtimeNS": 1796597224311298943
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/owned-process-snapshots.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/owned-process-snapshots.json",
+      "bytes": 112058,
+      "sha256": "1230b50bbe879ec2e5d791e1ca6296158c1c563d4d8648309c4ea44905f267c0",
+      "sourceMtimeNS": 1796597224311471577
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/process.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/process.json",
+      "bytes": 885,
+      "sha256": "4c13542b08da7ee7f5255b7c0c276426bd7ecf52cd2a0f449bea955a2f1bad35",
+      "sourceMtimeNS": 1796597224311844303
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/prompt.txt",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/prompt.txt",
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+      "sourceMtimeNS": 1796597224311942320
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/report.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/report.json",
+      "bytes": 235774,
+      "sha256": "005ea9d5775a1ed4b8f1016d478d780971297c73e64a2134a571b857f981e758",
+      "sourceMtimeNS": 1796597224312209582
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/requests.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/requests.json",
+      "bytes": 27244,
+      "sha256": "ea99b360585c219e1ab14732b1a9ae9cb7316402550af428304efb605bd312b4",
+      "sourceMtimeNS": 1796597224312874126
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/sdk-spans.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/sdk-spans.json",
+      "bytes": 66757,
+      "sha256": "cd3ce0309960d7b1ebd9bd534d58f187b3919ddc7480c19793a98a84a16c0505",
+      "sourceMtimeNS": 1796597224313077578
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/session.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/session.json",
+      "bytes": 29701,
+      "sha256": "a12a1805935be586abf1b69733cbd375489386666c3f31b7ec8eb670d8e1a4c3",
+      "sourceMtimeNS": 1796597224313351329
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/stderr.txt",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224313351329
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/stdout.jsonl",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/stdout.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224313516057
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/system.txt",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+      "sourceMtimeNS": 1796597224313637830
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/forced-current/telemetry-status.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/forced-current/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "d63fdee9af25817ce01a39fe8812fcef8eb98e68b33228b623beafba9a00f350",
+      "sourceMtimeNS": 1796597224313744125
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/index.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/index.json",
+      "bytes": 29400,
+      "sha256": "363a848f36f19eef57dad3d98e62722a5a299819635cd548213ac5f28339ec25",
+      "sourceMtimeNS": 1796597224313744125
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit-input.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit-input.json",
+      "bytes": 159361,
+      "sha256": "3b66c16c49affc0b615060fab5e2ad95275514e6a6028afc29cbfd578ddb3b19",
+      "sourceMtimeNS": 1796597224314095128
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit-supervision/descendants.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit-supervision/descendants.json",
+      "bytes": 420,
+      "sha256": "cbe4003fc81d4e7f860723d05ee0b099c55f1eb65d8c5e298c5f6a93774b5f9f",
+      "sourceMtimeNS": 1796597224314095128
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit-supervision/stderr.log",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit-supervision/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224314095128
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit-supervision/stdout.log",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit-supervision/stdout.log",
+      "bytes": 190,
+      "sha256": "fb658267611a3a513df87b8b43185f01426699c9380352ce5a34e8edb434c9f2",
+      "sourceMtimeNS": 1796597224314700287
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/backend-ownership.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/backend-ownership.json",
+      "bytes": 526,
+      "sha256": "33c07c32d3a6b735a82a42e92e22e93523889ba2f176235f78c59418cd9ffc8a",
+      "sourceMtimeNS": 1796597224314700287
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/backend-process.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/backend-process.json",
+      "bytes": 1347,
+      "sha256": "4abfe6c464ba50607fcb438925c5b3bf7343d3908a06ad3b9b5eafa9647035fd",
+      "sourceMtimeNS": 1796597224314867073
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/backend-ready.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/backend-ready.json",
+      "bytes": 1868,
+      "sha256": "b5201213e21088ee62e4b324996a8bb2595f037da8765827a613967e20d77b66",
+      "sourceMtimeNS": 1796597224314952888
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/backend.stderr",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224314952888
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/backend.stdout",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d",
+      "sourceMtimeNS": 1796597224315151085
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/config.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/config.json",
+      "bytes": 2265,
+      "sha256": "ee95aac658ef062cbf734aeced661dc805e3dd2180907c8a3b518b39f3be1497",
+      "sourceMtimeNS": 1796597224315235653
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/export-process.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/export-process.json",
+      "bytes": 884,
+      "sha256": "1b8f38385cbb580db7c1daf25745600f37b8721eeacd5dbe176eac2f818a176f",
+      "sourceMtimeNS": 1796597224315319744
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/export.stderr",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/export.stderr",
+      "bytes": 50,
+      "sha256": "84493d9057f678eda5e948db1dcd58c1ea5d6d7fb9f37090fcc381264c32dc5a",
+      "sourceMtimeNS": 1796597224315402624
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/input.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/input.json",
+      "bytes": 159361,
+      "sha256": "3b66c16c49affc0b615060fab5e2ad95275514e6a6028afc29cbfd578ddb3b19",
+      "sourceMtimeNS": 1796597224316417750
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/native-dependencies.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/native-dependencies.json",
+      "bytes": 5035,
+      "sha256": "111ecaa0666460f231901a963a34312acec13c9a23a60aaef871aac8ec7408f4",
+      "sourceMtimeNS": 1796597224316918313
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/native-events-status.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/native-events-status.json",
+      "bytes": 406,
+      "sha256": "7917d9ee047c229dbe2167582be5163b7a93d652dd942be8eedbb7a0a5f44815",
+      "sourceMtimeNS": 1796597224317040692
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/native-events.ndjson",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/native-events.ndjson",
+      "bytes": 44004,
+      "sha256": "b880551ece640dc696dcff1ac7b8794a9550461774580f9eda2b65d7c91e0068",
+      "sourceMtimeNS": 1796597224317160778
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/native-events.sse",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/native-events.sse",
+      "bytes": 40846,
+      "sha256": "ec16e052a5675bb6d12aa3c6b1a0a22467ac6d5c1976f86609f1412c92138ff5",
+      "sourceMtimeNS": 1796597224317389611
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/native-evidence-barrier.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/native-evidence-barrier.json",
+      "bytes": 280,
+      "sha256": "858ab8fda3b3b89475f8ee1c13021685f1f21a9d717564f168e83e7e570f44c4",
+      "sourceMtimeNS": 1796597224317572717
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/native-lifecycle.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "5ad2fc36833d9f4d5f583075c20ff221f475f0f873fefbb461dd38b8c1a3ce49",
+      "sourceMtimeNS": 1796597224317666573
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/native-session.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/native-session.json",
+      "bytes": 1587,
+      "sha256": "8a56586d85c1d7710ca9aaa347fb89a5c7856203fea492e601435de74e205baf",
+      "sourceMtimeNS": 1796597224317809103
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/owned-process-snapshots.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/owned-process-snapshots.json",
+      "bytes": 43622,
+      "sha256": "66d29068b9bba6dc4101f47ec5213c267385b19b82e0f7f99f8cdcf03beb531b",
+      "sourceMtimeNS": 1796597224317914140
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/process.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/process.json",
+      "bytes": 878,
+      "sha256": "e4e4de006ff05e66a9e37c4e38edb49e48c5b40703bc2d1939ef1fc68670edad",
+      "sourceMtimeNS": 1796597224318113901
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/prompt.txt",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/prompt.txt",
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+      "sourceMtimeNS": 1796597224318208418
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/report.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/report.json",
+      "bytes": 80324,
+      "sha256": "914b178c2369d2be2cd1a3b677afa06ee1a3d5d2ccc6f350672cb16ce6f72f01",
+      "sourceMtimeNS": 1796597224318379480
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/requests.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/requests.json",
+      "bytes": 27889,
+      "sha256": "3c949b826ff9ec1b16fa693b7e4f3c3766387f46b10088ba2486d94b9496a1a8",
+      "sourceMtimeNS": 1796597224318687473
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/sdk-spans.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/sdk-spans.json",
+      "bytes": 67929,
+      "sha256": "c26069b6e6ad56565f8085dcf670fc525860dfdf33b5f446c8503b6d2f4f34d0",
+      "sourceMtimeNS": 1796597224318868986
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/session.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/session.json",
+      "bytes": 29649,
+      "sha256": "ca76f296b7f9046b155a7304e2aa8795aaa30bf993c6877b691a87f3392f1034",
+      "sourceMtimeNS": 1796597224319168341
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/stderr.txt",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224319168341
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/stdout.jsonl",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/stdout.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224319327546
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/system.txt",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/system.txt",
+      "bytes": 937,
+      "sha256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+      "sourceMtimeNS": 1796597224319447466
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/malformed-explicit/telemetry-status.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/malformed-explicit/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "b4ae9403262e451274d18516baff2f69fa85c47fce97c3bd47480ad156d8e683",
+      "sourceMtimeNS": 1796597224319532744
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/manifest.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/manifest.json",
+      "bytes": 124896,
+      "sha256": "52d3655e91288a6375a9c3866edae50557beb2850e7eca63b956f98ba3237411",
+      "sourceMtimeNS": 1796597224319532744
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current-input.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current-input.json",
+      "bytes": 158719,
+      "sha256": "44551405919494bb6be555cb85532bc6d8389bcc4ff5e1372236cbfa774101d4",
+      "sourceMtimeNS": 1796597224320159411
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current-supervision/descendants.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current-supervision/descendants.json",
+      "bytes": 420,
+      "sha256": "f14a8f79581433bf740c2afee503720c8569a81e90d2c9b3d49fb944871d275e",
+      "sourceMtimeNS": 1796597224320159411
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current-supervision/stderr.log",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current-supervision/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224320159411
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current-supervision/stdout.log",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current-supervision/stdout.log",
+      "bytes": 186,
+      "sha256": "d1608a2927099cd2333abae2bb9f393a853ae76345e9457e279a256b807adc83",
+      "sourceMtimeNS": 1796597224320777536
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/backend-ownership.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/backend-ownership.json",
+      "bytes": 526,
+      "sha256": "c4032fdb5be0e0250fb15071210d7973915c386cda8e909b6d53f96bab0241aa",
+      "sourceMtimeNS": 1796597224320777536
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/backend-process.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/backend-process.json",
+      "bytes": 1339,
+      "sha256": "f832dfb3a9d85f4c320b7928ff395e2e141d8539f78521d6c2794872156806a9",
+      "sourceMtimeNS": 1796597224320936865
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/backend-ready.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/backend-ready.json",
+      "bytes": 1868,
+      "sha256": "8150b1fa576b1f87dbbc20e72be5eb25eecfaf9fa61f43853fae915d79b2b41e",
+      "sourceMtimeNS": 1796597224321035333
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/backend.stderr",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224321035333
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/backend.stdout",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d",
+      "sourceMtimeNS": 1796597224321181899
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/config.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/config.json",
+      "bytes": 1624,
+      "sha256": "92d6bc5516a4374eb140c5b6edc0539bf3686fe40eef5e918dfdfda165878477",
+      "sourceMtimeNS": 1796597224321267223
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/export-process.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/export-process.json",
+      "bytes": 884,
+      "sha256": "154efe860af38d5a1fa427ffb3267c8480d78af566fad5b1dfd4219257e3bb0e",
+      "sourceMtimeNS": 1796597224321350347
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/export.stderr",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/export.stderr",
+      "bytes": 50,
+      "sha256": "be3ea82ab0f0a974d77e8a5f47ba5e1577928286ba895b2bb2f77d47fc3ad71f",
+      "sourceMtimeNS": 1796597224321521755
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/input.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/input.json",
+      "bytes": 158719,
+      "sha256": "44551405919494bb6be555cb85532bc6d8389bcc4ff5e1372236cbfa774101d4",
+      "sourceMtimeNS": 1796597224321712156
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/native-dependencies.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/native-dependencies.json",
+      "bytes": 5003,
+      "sha256": "217676dc4e299090ba377f8894b27802cb842d9394953e1b5d173b3931eceedf",
+      "sourceMtimeNS": 1796597224322211422
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/native-events-status.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/native-events-status.json",
+      "bytes": 406,
+      "sha256": "74e13c99322be1c1be207079645a76a49a79417be1681ccfdebebc35638eac90",
+      "sourceMtimeNS": 1796597224322309119
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/native-events.ndjson",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/native-events.ndjson",
+      "bytes": 44081,
+      "sha256": "4646b69ad8e81f619a8bc46879daee5071466c541cc8aab9a80ad7ca7e971454",
+      "sourceMtimeNS": 1796597224322494668
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/native-events.sse",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/native-events.sse",
+      "bytes": 40923,
+      "sha256": "e484a0a2051908c9ae28482d1b4b1eab1a17f09e7b8d13d225eec1cfebd728ad",
+      "sourceMtimeNS": 1796597224322723176
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/native-evidence-barrier.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/native-evidence-barrier.json",
+      "bytes": 280,
+      "sha256": "0f8dc969721da9c347dc7d2b91f1251b27108340b8f21d4d35593886100ca160",
+      "sourceMtimeNS": 1796597224322904234
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/native-lifecycle.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "fa971a9bd7968ed4ff7063b6a9e53c2c5aa3d54a592c13cfe5f6150a25b428ed",
+      "sourceMtimeNS": 1796597224323006197
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/native-session.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/native-session.json",
+      "bytes": 1576,
+      "sha256": "3c6d03200de47d55f490b169476543c5f34a29608712ca51c88562981a0b10af",
+      "sourceMtimeNS": 1796597224323180459
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/owned-process-snapshots.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/owned-process-snapshots.json",
+      "bytes": 36900,
+      "sha256": "118906eaa707fa082bd4291b2b7e96ff4775a6e379cd182025bc7620f535bbd9",
+      "sourceMtimeNS": 1796597224323282678
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/process.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/process.json",
+      "bytes": 885,
+      "sha256": "812b6aba11c8cc31b6b2e826aed2f840e8d8a3bf86e78e9663fae0e06e66bb6b",
+      "sourceMtimeNS": 1796597224323452228
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/prompt.txt",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/prompt.txt",
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+      "sourceMtimeNS": 1796597224323548783
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/report.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/report.json",
+      "bytes": 79051,
+      "sha256": "d1dc75f11248047a18fcd238ef144ad212f5723d5a1ef60c7c00a4a012d0e195",
+      "sourceMtimeNS": 1796597224323713491
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/requests.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/requests.json",
+      "bytes": 27244,
+      "sha256": "06a815b58d9d1773b6fa8bef9d699afc24b2513c1f8045dcaa8ae2bb8ccd9d14",
+      "sourceMtimeNS": 1796597224324029481
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/sdk-spans.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/sdk-spans.json",
+      "bytes": 66757,
+      "sha256": "1fb622db6717c595b8ab096340160ac47b58143a465de90cb4779ca7c36c2a7a",
+      "sourceMtimeNS": 1796597224324210258
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/session.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/session.json",
+      "bytes": 29700,
+      "sha256": "417c52033e4ccd9dec63de38479bf127eb0e7b963aa35a37812f442891597ee4",
+      "sourceMtimeNS": 1796597224324472211
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/stderr.txt",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224324472211
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/stdout.jsonl",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/stdout.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224324667315
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/system.txt",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+      "sourceMtimeNS": 1796597224324788046
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-current/telemetry-status.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-current/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "7e2f2023fb165a05b3f75606368dba89dc3d51ce73e30d88455caa1c1bf8a027",
+      "sourceMtimeNS": 1796597224324872779
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit-input.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit-input.json",
+      "bytes": 159361,
+      "sha256": "3b66c16c49affc0b615060fab5e2ad95275514e6a6028afc29cbfd578ddb3b19",
+      "sourceMtimeNS": 1796597224324872779
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit-supervision/descendants.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit-supervision/descendants.json",
+      "bytes": 421,
+      "sha256": "4d9d58561c10fcacc5edced0a72f7a77d0ffb23f828c6c2e3bbb185b56c82fba",
+      "sourceMtimeNS": 1796597224324872779
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit-supervision/stderr.log",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit-supervision/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224324872779
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit-supervision/stdout.log",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit-supervision/stdout.log",
+      "bytes": 186,
+      "sha256": "d1608a2927099cd2333abae2bb9f393a853ae76345e9457e279a256b807adc83",
+      "sourceMtimeNS": 1796597224325639076
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/backend-ownership.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/backend-ownership.json",
+      "bytes": 526,
+      "sha256": "c8e77d395071d78b157de2adc26076e2466e9f85ca77a054bc9c9a64224c493c",
+      "sourceMtimeNS": 1796597224325639076
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/backend-process.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/backend-process.json",
+      "bytes": 1346,
+      "sha256": "edfa3322e9322b784c1f743b4ade7b60a75fc922c43de393df792aed4bb93797",
+      "sourceMtimeNS": 1796597224325838095
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/backend-ready.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/backend-ready.json",
+      "bytes": 1868,
+      "sha256": "0d25668eaf16f118c12d3a8e0495198f78397abbf10c92455971cd2480c8dcd5",
+      "sourceMtimeNS": 1796597224325925982
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/backend.stderr",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224325925982
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/backend.stdout",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d",
+      "sourceMtimeNS": 1796597224326081562
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/config.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/config.json",
+      "bytes": 2265,
+      "sha256": "869866b2a7b4db20352aafd5c0de10197ae82d34efe11c7846d2d1a2004faea7",
+      "sourceMtimeNS": 1796597224326169163
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/export-process.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/export-process.json",
+      "bytes": 884,
+      "sha256": "bf6f8ed9b9e00aa8fe3f32b1e7bc2f3869798f4699e5db6c6a0d81707163ffc6",
+      "sourceMtimeNS": 1796597224326252529
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/export.stderr",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/export.stderr",
+      "bytes": 50,
+      "sha256": "61a5f1dac1dea48c8edd273511cc76092de7334ca4ae329435bc032b380e3394",
+      "sourceMtimeNS": 1796597224326334998
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/input.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/input.json",
+      "bytes": 159361,
+      "sha256": "3b66c16c49affc0b615060fab5e2ad95275514e6a6028afc29cbfd578ddb3b19",
+      "sourceMtimeNS": 1796597224326550497
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/native-dependencies.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/native-dependencies.json",
+      "bytes": 5011,
+      "sha256": "c7aea247d61c6dc4ffe3034c07d6efd0a7378df8cb24e742e8d16b4c14d5813f",
+      "sourceMtimeNS": 1796597224327033303
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/native-events-status.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/native-events-status.json",
+      "bytes": 406,
+      "sha256": "18d3110436256894f8f2ffc079dce5bfd0873a44daac00f50fb11fcf0f6289b3",
+      "sourceMtimeNS": 1796597224327173694
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/native-events.ndjson",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/native-events.ndjson",
+      "bytes": 44084,
+      "sha256": "aa6653b9bff92fcfb5e26d8c9daef85c78e110c2eab5021386c3ab540e4c6032",
+      "sourceMtimeNS": 1796597224327279538
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/native-events.sse",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/native-events.sse",
+      "bytes": 40926,
+      "sha256": "15a7769da9aa451c284286e4e768a4f4b82f4c9aa455b12a71bedddb3c3e4c1a",
+      "sourceMtimeNS": 1796597224327489078
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/native-evidence-barrier.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/native-evidence-barrier.json",
+      "bytes": 280,
+      "sha256": "75da1075c2d22628afefc657985a5291cda5daa7c4e5fe9e24ce6bda6ecdabeb",
+      "sourceMtimeNS": 1796597224327655889
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/native-lifecycle.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/native-lifecycle.json",
+      "bytes": 729,
+      "sha256": "2522f5c45476307084080d24187754fbaac1ddf81320ce2e673b7792997eff8d",
+      "sourceMtimeNS": 1796597224327740145
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/native-session.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/native-session.json",
+      "bytes": 1577,
+      "sha256": "a6ebef95c901b624e11f85ce40117b6547c1c2f5fcbca0e955fa8a9eb3655498",
+      "sourceMtimeNS": 1796597224327823886
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/owned-process-snapshots.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/owned-process-snapshots.json",
+      "bytes": 36083,
+      "sha256": "edde5143299e8e4821a17678bdc617905f66815479d55fe96f9bd44a2a2a465e",
+      "sourceMtimeNS": 1796597224327923512
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/process.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/process.json",
+      "bytes": 885,
+      "sha256": "49d2330b36cd57e0f480fa6f587a30292e0a185d3432ecb94d96999e1d97e2ff",
+      "sourceMtimeNS": 1796597224328122581
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/prompt.txt",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/prompt.txt",
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+      "sourceMtimeNS": 1796597224328216532
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/report.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/report.json",
+      "bytes": 80352,
+      "sha256": "e4a32abe9247cb267a12f0b22f35b127732adb971fc04a31ccd9c38db969ec6e",
+      "sourceMtimeNS": 1796597224328384640
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/requests.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/requests.json",
+      "bytes": 27886,
+      "sha256": "1a5950c2c88d9d875514b43533f89e1688a729332f5f78c7d77293e183e39248",
+      "sourceMtimeNS": 1796597224328672107
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/sdk-spans.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/sdk-spans.json",
+      "bytes": 68047,
+      "sha256": "42ae9c952d8ad833db1eb0a36bd7bec9bb576f1284bf1ed661f17308d3b569e9",
+      "sourceMtimeNS": 1796597224328848252
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/session.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/session.json",
+      "bytes": 29701,
+      "sha256": "251dcd17d6a99194d02cbd43ea706dce01b933fdf068e124453a721063845dae",
+      "sourceMtimeNS": 1796597224329121092
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/stderr.txt",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224329121092
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/stdout.jsonl",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/stdout.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597224329287267
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/system.txt",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/system.txt",
+      "bytes": 937,
+      "sha256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+      "sourceMtimeNS": 1796597224329419396
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/normal-explicit/telemetry-status.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/normal-explicit/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "3edf02bcc19f6a3901d494f94aa22e4299392c2d94f1afa77e38b48600d7840f",
+      "sourceMtimeNS": 1796597224329545470
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/preservation.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/preservation.json",
+      "bytes": 1246,
+      "sha256": "8928eb5da1300ab43472b2e45842bd7ed914a09674ec97189a84c6f4278083b2",
+      "sourceMtimeNS": 1796597224329545470
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/native/report.json",
+      "file": "execution/admission-evidence/ci-unpacked/native/report.json",
+      "bytes": 552588,
+      "sha256": "343826f43f4b11fe08b83baa3cada2862cb66b30658840df1e8c5f1905ee6d5e",
+      "sourceMtimeNS": 1796597224330025222
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/node-distribution.json",
+      "file": "execution/admission-evidence/ci-unpacked/node-distribution.json",
+      "bytes": 344,
+      "sha256": "0cb031b61423834be68534d846669d03212add8d7a86b24d9b067753b527b2bf",
+      "sourceMtimeNS": 1796597224330025222
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/structure.log",
+      "file": "execution/admission-evidence/ci-unpacked/structure.log",
+      "bytes": 1970,
+      "sha256": "6b220bf82aefa4978b443905df1cbedbf5b2b0b16772dca27db4988323cff200",
+      "sourceMtimeNS": 1796597224331580681
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/tests.log",
+      "file": "execution/admission-evidence/ci-unpacked/tests.log",
+      "bytes": 6041,
+      "sha256": "015ca1dd9179bb28da3fca66bb7d9ae3d6b76688f21b350325ef04f878f0ff2f",
+      "sourceMtimeNS": 1796597224331669665
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/ci-unpacked/typecheck.log",
+      "file": "execution/admission-evidence/ci-unpacked/typecheck.log",
+      "bytes": 45,
+      "sha256": "b7203e4957545193aa833b1852519fb3f6da517145e9678628180300e042ddd3",
+      "sourceMtimeNS": 1796597224331772705
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/reviews/house.json",
+      "file": "execution/admission-evidence/reviews/house.json",
+      "bytes": 4145,
+      "sha256": "add0587f01f15b83f41b53fa313916226fab1bde84d026f342eec47c445fe0fa",
+      "sourceMtimeNS": 1796597224331772705
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission-evidence/reviews/lamport.json",
+      "file": "execution/admission-evidence/reviews/lamport.json",
+      "bytes": 2798,
+      "sha256": "37512c9d75f42fe8b5c1dc38dd636d449024f04e2b61b31ef9b5bee145bb9833",
+      "sourceMtimeNS": 1796597224331947052
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/admission.json",
+      "file": "execution/admission.json",
+      "bytes": 2927,
+      "sha256": "9889384e44ba85e0f8ee0d18620665855c774be8c1d52bd822ad44f3bf999f19",
+      "sourceMtimeNS": 1796597224281101936
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/backend-ready.json",
+      "file": "execution/case-1-versions-native-current-1/backend-ready.json",
+      "bytes": 1864,
+      "sha256": "936980f31d3898c5a616a80c5fa1d66584a2b70e13116bd766d8f8361210f31a",
+      "sourceMtimeNS": 1796597238428953683
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/configuration-validation.json",
+      "file": "execution/case-1-versions-native-current-1/configuration-validation.json",
+      "bytes": 1902,
+      "sha256": "a801bea23a287470c132453a60f505a2237c6bdf551ca360d8098e0b34da3db7",
+      "sourceMtimeNS": 1796597237453179823
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/native-dependencies.json",
+      "file": "execution/case-1-versions-native-current-1/native-dependencies.json",
+      "bytes": 2383,
+      "sha256": "50c1275f074f5da269128bf1ebe7c88bd770a2eabc289a4f1389a8bf07a6a9ec",
+      "sourceMtimeNS": 1796597237448951556
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/preflight/agent-dependencies.json",
+      "file": "execution/case-1-versions-native-current-1/preflight/agent-dependencies.json",
+      "bytes": 2383,
+      "sha256": "8728e62865a6e39eb083099fc93ec2c64581668ccbcb34a7d6c03fd30a35528b",
+      "sourceMtimeNS": 1796597236112949326
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/preflight/agent.json",
+      "file": "execution/case-1-versions-native-current-1/preflight/agent.json",
+      "bytes": 1051,
+      "sha256": "29ca4dafdc622637dca1655564659149207e5d40fa3e191c7b7ad54bed745a4e",
+      "sourceMtimeNS": 1796597236820950370
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/preflight/config-dependencies.json",
+      "file": "execution/case-1-versions-native-current-1/preflight/config-dependencies.json",
+      "bytes": 2383,
+      "sha256": "8cb9e1f51b8eca89f6ed001879014079fbfed341996d355236455a1d21032818",
+      "sourceMtimeNS": 1796597234540947008
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/preflight/config.json",
+      "file": "execution/case-1-versions-native-current-1/preflight/config.json",
+      "bytes": 1046,
+      "sha256": "9b0fbc7aece5edccce5f5a6c002faf4d0894bd7d62d8bbd8b08c1a34ca6d97b4",
+      "sourceMtimeNS": 1796597235548948495
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/prompt.txt",
+      "file": "execution/case-1-versions-native-current-1/prompt.txt",
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+      "sourceMtimeNS": 1796597233604945627
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/case-1-versions-native-current-1/system.txt",
+      "file": "execution/case-1-versions-native-current-1/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+      "sourceMtimeNS": 1796597233606460944
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/manifest.json",
+      "file": "execution/manifest.json",
+      "bytes": 170020,
+      "sha256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+      "sourceMtimeNS": 1796597224280371782
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/native-runtime/current/config/opencode/.gitignore",
+      "file": "execution/native-runtime/current/config/opencode/.gitignore",
+      "bytes": 63,
+      "sha256": "663a068e76d264d0bc6740f5450b6c4193c7b41ecf5e0dc222485b8a17404d95",
+      "sourceMtimeNS": 1796597228480935776
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/native-runtime/current/config/opencode/package-lock.json",
+      "file": "execution/native-runtime/current/config/opencode/package-lock.json",
+      "bytes": 14751,
+      "sha256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+      "sourceMtimeNS": 1796597224851569482
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/native-runtime/current/config/opencode/package.json",
+      "file": "execution/native-runtime/current/config/opencode/package.json",
+      "bytes": 150,
+      "sha256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+      "sourceMtimeNS": 1796597224851133406
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/native-runtime/explicit/config/opencode/.gitignore",
+      "file": "execution/native-runtime/explicit/config/opencode/.gitignore",
+      "bytes": 63,
+      "sha256": "663a068e76d264d0bc6740f5450b6c4193c7b41ecf5e0dc222485b8a17404d95",
+      "sourceMtimeNS": 1796597232796944436
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/native-runtime/explicit/config/opencode/package-lock.json",
+      "file": "execution/native-runtime/explicit/config/opencode/package-lock.json",
+      "bytes": 14751,
+      "sha256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+      "sourceMtimeNS": 1796597229682429414
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/native-runtime/explicit/config/opencode/package.json",
+      "file": "execution/native-runtime/explicit/config/opencode/package.json",
+      "bytes": 150,
+      "sha256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+      "sourceMtimeNS": 1796597229682178196
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/run.json",
+      "file": "execution/run.json",
+      "bytes": 2234,
+      "sha256": "33318c3c8192d39d0d8c2712cdfbd7f606b1459f86b58312c48f7bbd154724f4",
+      "sourceMtimeNS": 1796597224332253713
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/setup/current/metadata-validation.json",
+      "file": "execution/setup/current/metadata-validation.json",
+      "bytes": 160,
+      "sha256": "a570ff9f7afcf5510eff9de223c39ec349abf97f33169c89fc0d73083b59d14e",
+      "sourceMtimeNS": 1796597229158831236
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/setup/current/models-dependencies.json",
+      "file": "execution/setup/current/models-dependencies.json",
+      "bytes": 2383,
+      "sha256": "f8ed2a5962238dfe9bbbba516b9664cf3cb2180d95884ad31a489a53485a8d79",
+      "sourceMtimeNS": 1796597227716934109
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/setup/current/models.json",
+      "file": "execution/setup/current/models.json",
+      "bytes": 1046,
+      "sha256": "c1d4cf506c3a637706feb0ce3c7dcd3eb5d994ae2283c7f97deeea74d8e5efd2",
+      "sourceMtimeNS": 1796597229156937251
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/setup/current/native-dependencies.json",
+      "file": "execution/setup/current/native-dependencies.json",
+      "bytes": 2377,
+      "sha256": "3df4cfd53c8a72d9db88907e1f0d4a61f64413aaa97c0b1194c32ee8bb95b877",
+      "sourceMtimeNS": 1796597225772929867
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/setup/current/version-dependencies.json",
+      "file": "execution/setup/current/version-dependencies.json",
+      "bytes": 2383,
+      "sha256": "ecf710db2b818eb0ff6e38b83c6c12cd82d786fb8edb241129c76490a638a40b",
+      "sourceMtimeNS": 1796597226456931360
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/setup/current/version.json",
+      "file": "execution/setup/current/version.json",
+      "bytes": 1045,
+      "sha256": "29a5c898660786f48a14326969e19138bfa17f4113c061a585694b21b1c0db5a",
+      "sourceMtimeNS": 1796597226992932529
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/setup/explicit/metadata-validation.json",
+      "file": "execution/setup/explicit/metadata-validation.json",
+      "bytes": 160,
+      "sha256": "a570ff9f7afcf5510eff9de223c39ec349abf97f33169c89fc0d73083b59d14e",
+      "sourceMtimeNS": 1796597233495584005
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/setup/explicit/models-dependencies.json",
+      "file": "execution/setup/explicit/models-dependencies.json",
+      "bytes": 2387,
+      "sha256": "0c664eab3ab9ea8270892301a0976511ea90700530f4f21877ec2ce667ee5762",
+      "sourceMtimeNS": 1796597232188943539
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/setup/explicit/models.json",
+      "file": "execution/setup/explicit/models.json",
+      "bytes": 1046,
+      "sha256": "2bbc5af6cb7609fedfa1226d48d2716f2b68abcd2e0503a23a69a532a0d3a6f2",
+      "sourceMtimeNS": 1796597233492945462
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/setup/explicit/native-dependencies.json",
+      "file": "execution/setup/explicit/native-dependencies.json",
+      "bytes": 2381,
+      "sha256": "de56202bbd95c9b8aa5c34a9d3d54255a19b5443fe5075d71baf28379eeeee80",
+      "sourceMtimeNS": 1796597230604940411
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/setup/explicit/version-dependencies.json",
+      "file": "execution/setup/explicit/version-dependencies.json",
+      "bytes": 2387,
+      "sha256": "3636ac5d1299838b48e69ebeca54cdf5d311bdf280bb3120e1f9e717e18c4b60",
+      "sourceMtimeNS": 1796597231244941807
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/setup/explicit/version.json",
+      "file": "execution/setup/explicit/version.json",
+      "bytes": 1046,
+      "sha256": "80ef9119c558dddd670b7c956955b3a194da7bd9ceef13d1e1f7d49458bfd7d2",
+      "sourceMtimeNS": 1796597231672942741
+    },
+    {
+      "source": "/tmp/louis100-p11-execution-20261206/setup/native-dependency-source.json",
+      "file": "execution/setup/native-dependency-source.json",
+      "bytes": 1736,
+      "sha256": "4bc93dbf9a0956870c54cf6dcfc8fc8cee404ba498a05a586a50ff75a8db9809",
+      "sourceMtimeNS": 1796597224332253713
+    },
+    {
+      "source": "/tmp/louis100-p11-launch-20261206/launcher.json",
+      "file": "launcher/launcher.json",
+      "bytes": 1549,
+      "sha256": "4888badf6aaba3298b41bdb43223465dc8fff10c7bd9b56b87c45411f1d873fe",
+      "sourceMtimeNS": 1796597222383750004
+    },
+    {
+      "source": "/tmp/louis100-p11-launch-20261206/stderr.log",
+      "file": "launcher/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597222380922451
+    },
+    {
+      "source": "/tmp/louis100-p11-launch-20261206/stdout.log",
+      "file": "launcher/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceMtimeNS": 1796597222380922451
+    }
+  ],
+  "secretPatternFindingCount": 0,
+  "secretPatternScanScope": "Known credential-prefix/private-key patterns only; no secret content output",
+  "status": "Retained originals verified unchanged after independent audit; derived closure is separate.",
+  "verifiedAt": "2026-12-06T22:57:00.961026+00:00",
+  "originalsModifiedScope": "Only the two sourceRoots indexed here; the independent audit separately discloses SQLite shared-memory bookkeeping effects outside these roots."
+}

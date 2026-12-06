@@ -1,0 +1,80 @@
+{
+  "id": "kafka-no-gain-native-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 502
+  },
+  "startedAt": "2026-12-05T21:43:27.225Z",
+  "sessionID": "ses_db7d681d6ffe8656uUIl1GY6DV",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "7a0953dce08aa9acb333e45bf0b1ec8f",
+      "spanId": "5574da3fefe57fbc",
+      "parentSpanId": "c405d0fd999d2a57",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796507015-vihA0fXkzdySqM5bScLN",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely empty or partitions have no messages). It does not prove an external event was lost; it only reflects the state of the topic at query time.\"\n  },\n  \"limitations\": \"Cannot determine if messages existed previously and were deleted/expired, or if producers failed to publish. The result only confirms zero messages were present in the topic during this search.\"\n}",
+      "usage": {
+        "primaryTokens": 502,
+        "inputTokens": 363,
+        "outputTokens": 139,
+        "reported": {
+          "ai.usage.inputTokens": 363,
+          "ai.usage.inputTokenDetails.noCacheTokens": 363,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 139,
+          "ai.usage.outputTokenDetails.textTokens": 139,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 502,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 363,
+          "gen_ai.usage.output_tokens": 139
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 363,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 139,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 502,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "7a0953dce08aa9acb333e45bf0b1ec8f",
+      "spanId": "5574da3fefe57fbc",
+      "messageID": "msg_2482984470016hI2vDVOr8bMV3",
+      "startPartID": "prt_248299adf001XNTBPYpuAQM6Br",
+      "finishPartID": "prt_24829a7330011YpRV9QXC7uByO"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely empty or partitions have no messages). It does not prove an external event was lost; it only reflects the state of the topic at query time.\"\n  },\n  \"limitations\": \"Cannot determine if messages existed previously and were deleted/expired, or if producers failed to publish. The result only confirms zero messages were present in the topic during this search.\"\n}",
+  "elapsedMilliseconds": 13041.875104000035
+}

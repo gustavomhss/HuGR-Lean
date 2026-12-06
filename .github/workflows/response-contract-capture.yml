@@ -1,0 +1,81 @@
+name: capture fresh response-contract corpus
+
+on:
+  push:
+    branches: [codex/lean-response-contract-20261206]
+    paths:
+      - scripts/observed-output/contract-v11/capture-*.mjs
+      - scripts/observed-output/contract-v11/capture-*.py
+      - .github/workflows/response-contract-capture.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      CONTRACT_CAPTURE_RUNTIME: /tmp/contract-capture-runtime-${{ github.run_id }}
+      CONTRACT_CAPTURE_EVIDENCE: /tmp/contract-capture-evidence-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Record the exact capture source before construction
+        env:
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          mkdir "$CONTRACT_CAPTURE_EVIDENCE"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          root = pathlib.Path.cwd()
+          git = lambda *args: subprocess.check_output(['git', *args], text=True).strip()
+          head = git('rev-parse', 'HEAD')
+          assert head == os.environ['GITHUB_SHA'] == os.environ['WORKFLOW_SHA']
+          assert git('rev-parse', 'HEAD:src') == '78ee9ba04ac329c27ca20937eb1373f949d84be1'
+          files = sorted(root.glob('scripts/observed-output/contract-v11/capture-*'))
+          files += [root / 'scripts/observed-output/contract-v11/contract.json',
+                    root / 'scripts/observed-output/contract-v11/current.txt',
+                    root / 'scripts/observed-output/contract-v11/explicit.txt',
+                    root / '.github/workflows/response-contract-capture.yml']
+          receipt = {'head': head, 'workflowSHA': os.environ['WORKFLOW_SHA'],
+                     'sourceTree': git('rev-parse', 'HEAD:src'),
+                     'runID': os.environ['GITHUB_RUN_ID'], 'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                     'modelCalls': 0, 'scope': 'New native corpus construction only',
+                     'files': [{'file': str(file.relative_to(root)), 'bytes': file.stat().st_size,
+                                'sha256': hashlib.sha256(file.read_bytes()).hexdigest()} for file in files]}
+          (pathlib.Path(os.environ['CONTRACT_CAPTURE_EVIDENCE']) / 'source-identity.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+      - name: Verify syntax and pinned public distributions
+        run: |
+          set -o pipefail
+          node --check scripts/observed-output/contract-v11/capture-native.mjs
+          node --check scripts/observed-output/contract-v11/capture-transport.mjs
+          python3 -m py_compile scripts/observed-output/contract-v11/capture-run.py
+          python3 scripts/observed-output/setup-native.py "$CONTRACT_CAPTURE_RUNTIME" 2>&1 | tee "$CONTRACT_CAPTURE_EVIDENCE/setup-native.log"
+      - name: Capture four fresh cases with owned native services
+        run: |
+          set -o pipefail
+          python3 scripts/observed-output/contract-v11/capture-run.py --runtime "$CONTRACT_CAPTURE_RUNTIME" --out "$CONTRACT_CAPTURE_EVIDENCE/corpus" 2>&1 | tee "$CONTRACT_CAPTURE_EVIDENCE/capture.log"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: response-contract-corpus-${{ github.sha }}
+          path: ${{ env.CONTRACT_CAPTURE_EVIDENCE }}
+          if-no-files-found: error
+          retention-days: 30

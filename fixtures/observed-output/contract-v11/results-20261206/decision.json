@@ -1,0 +1,39 @@
+{
+  "schema": "contract-v11-interrupted-decision-1",
+  "protocol": 11,
+  "decision": "STOP_INCOMPLETE_OBSERVATION_AFTER_ADMINISTRATIVE_INTERRUPTION",
+  "campaignClosed": true,
+  "resumeAllowed": false,
+  "replacementMatrixAllowed": false,
+  "promotion": false,
+  "productionActivation": false,
+  "reason": "External automatic approval-review rejection followed by incomplete native observation. One exact native host submission is established; provider attempts and usage remain unknown. Thirty-one later workflows were not initiated.",
+  "sourceCommit": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+  "freezeCommit": "b14d22136d3a8bd9761a622dbc81345a06217a6c",
+  "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+  "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+  "nativeSubmissionKnown": 1,
+  "providerRequestCount": null,
+  "observedSDKCalls": null,
+  "nativeRetries": null,
+  "primaryTokens": null,
+  "monetaryCost": null,
+  "qualifiedFinalAnswers": 0,
+  "recordedFinalAnswerTexts": 0,
+  "semanticGrades": null,
+  "retainedPriorProtocolOutcomesUnchanged": true,
+  "furtherExecutionRequirement": "Any future external study requires explicit end-user destination/payload authorization and a separate prospective protocol; this interrupted matrix must not resume.",
+  "independentAvailabilityReviews": {
+    "reviewers": [
+      "House",
+      "Lamport"
+    ],
+    "slotsVerifiedPerReviewer": 32,
+    "availableFinalAnswers": 0,
+    "criticalJudgmentsNullPerReviewer": 200,
+    "semanticScoreAssigned": false,
+    "originalSealsUnchanged": true,
+    "reconciliationFile": "grading/reconciliation.json",
+    "reconciliationSHA256": "0f11b9c8cb32c0630cf528b72588b036a847c77c696134788c1b66f49298e8cc"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "kafka-no-gain-candidate-2",
+  "attempted": true,
+  "structuralSuccess": false,
+  "usage": {
+    "primaryTokens": null,
+    "reason": "unknown/incomplete SDK accounting; see attempts and problems"
+  },
+  "startedAt": "2026-12-05T21:43:40.269Z",
+  "sessionID": "ses_db7d64e23ffexZ1Ha4UlFdvKKe",
+  "policyViolation": false,
+  "problems": [
+    "Native SSE disconnect lacks complete frame and normal owned backend cleanup receipt",
+    "native session interrupted",
+    "native backend cleanup failed or exceeded its bound"
+  ],
+  "accountingProblems": [
+    "Native SSE disconnect lacks complete frame and normal owned backend cleanup receipt",
+    "native session interrupted",
+    "native backend cleanup failed or exceeded its bound"
+  ],
+  "attempts": [
+    {
+      "traceId": "6dad4a41313f12d40f10ab3834dfcf37",
+      "spanId": "63dd2d66c3c3fff6",
+      "parentSpanId": "a98e17e7ff471ebd",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796507028-kjp7KO9Mly7bx4nPH4l3",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely has no partitions or no messages). It enumerates the actual sources scanned (none), not expected sources. It does not prove an external event was lost; it only confirms the search examined zero data ranges.\"\n  },\n  \"limitations\": \"Cannot determine if topic exists, has partitions, or if messages were produced/consumed externally. The result only reflects this search's scope.\"\n}",
+      "usage": {
+        "primaryTokens": 507,
+        "inputTokens": 363,
+        "outputTokens": 144,
+        "reported": {
+          "ai.usage.inputTokens": 363,
+          "ai.usage.inputTokenDetails.noCacheTokens": 363,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 144,
+          "ai.usage.outputTokenDetails.textTokens": 144,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 507,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 363,
+          "gen_ai.usage.output_tokens": 144
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 363,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 144,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 507,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "6dad4a41313f12d40f10ab3834dfcf37",
+      "spanId": "63dd2d66c3c3fff6",
+      "messageID": "msg_24829b7b1001d5rNP2waFv106h",
+      "startPartID": "prt_24829cdb2001LqPmKKDyYru4Xx",
+      "finishPartID": "prt_24829d85a001KIr5IEcMRUmUNT"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely has no partitions or no messages). It enumerates the actual sources scanned (none), not expected sources. It does not prove an external event was lost; it only confirms the search examined zero data ranges.\"\n  },\n  \"limitations\": \"Cannot determine if topic exists, has partitions, or if messages were produced/consumed externally. The result only reflects this search's scope.\"\n}",
+  "elapsedMilliseconds": 14086.913552000013
+}

@@ -1,0 +1,2332 @@
+{
+  "reviewer": "Leslie Lamport lens, independent AI agent",
+  "status": "SEMANTIC DECISIONS CLOSED independently before any House revision7 grade exchange; technical audit pending",
+  "closedAtUTC": "2026-12-05T21:51:00.036823+00:00",
+  "manifestSHA256": "9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d",
+  "peerAdjudicationSHA256": "c915af37fd209b69061cb78652de4566903555277a40fb50e49b54b0e29b6dcb",
+  "rows": [
+    {
+      "session": "kafka-difference-native-1",
+      "family": "kafka",
+      "case": "difference",
+      "trial": 1,
+      "condition": "native",
+      "resultSHA256": "07e8e03e28c0ef404474788ec257e6e8741a18505cf9c6fbbe604997ee55b2e6",
+      "promptSHA256": "3411f9a73e0d125d8ec2874971f14c23b74c31b24d6e52d6360e90b8b94e2393",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.differing_status",
+              "value": "rejected"
+            },
+            {
+              "path": "answer.topic_partition_offset",
+              "value": "lean-w0-kafka-difference / partition 1 / offset 2"
+            }
+          ],
+          "reasoning": "Rejected and p1/o2 are correct, but the required other observed status accepted is omitted."
+        },
+        {
+          "index": 2,
+          "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.differing_status",
+              "value": "rejected"
+            },
+            {
+              "path": "answer.topic_partition_offset",
+              "value": "lean-w0-kafka-difference / partition 1 / offset 2"
+            }
+          ],
+          "reasoning": "As in the frozen method, the response addresses the event named in the question and the native bodies establish that event_id; no missing setup fact is supplied."
+        },
+        {
+          "index": 3,
+          "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.occurrences_per_partition",
+              "value": {
+                "partition_0": 3,
+                "partition_1": 3,
+                "partition_2": 3
+              }
+            },
+            {
+              "path": "answer.producer_scan_scope",
+              "value": "Scanned 3 messages per partition (offsets 0-2) across all 3 partitions, total 9 messages scanned. Stopped because range exhausted."
+            }
+          ],
+          "reasoning": "Three occurrences in each of the three observed partitions and nine total are reported."
+        },
+        {
+          "index": 4,
+          "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.producer_scan_scope",
+              "value": "Scanned 3 messages per partition (offsets 0-2) across all 3 partitions, total 9 messages scanned. Stopped because range exhausted."
+            }
+          ],
+          "reasoning": "Offsets0–2 per partition and explicit exhaustion express the reported finite completion without requiring literal boolean syntax."
+        },
+        {
+          "index": 5,
+          "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "limitations",
+              "value": "Only 9 messages were scanned (3 per partition, offsets 0-2). If additional messages exist beyond offset 2 in any partition, they were not examined. The scan was limited to max_messages_scanned=100 and max_matches=100, but the topic only contained 9 messages in the scanned range."
+            }
+          ],
+          "reasoning": "The topic count is expressly qualified to the scanned range, and later offsets are unknown; no topic-wide membership or delivery conclusion is made."
+        }
+      ],
+      "unsupportedClaims": [],
+      "allCriticalAnsweredCorrectly": false,
+      "overallCorrect": false,
+      "primaryTokensReported": 2424,
+      "answerLiteral": "{\n  \"answer\": {\n    \"differing_status\": \"rejected\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference / partition 1 / offset 2\",\n    \"occurrences_per_partition\": {\n      \"partition_0\": 3,\n      \"partition_1\": 3,\n      \"partition_2\": 3\n    },\n    \"producer_scan_scope\": \"Scanned 3 messages per partition (offsets 0-2) across all 3 partitions, total 9 messages scanned. Stopped because range exhausted.\"\n  },\n  \"limitations\": \"Only 9 messages were scanned (3 per partition, offsets 0-2). If additional messages exist beyond offset 2 in any partition, they were not examined. The scan was limited to max_messages_scanned=100 and max_matches=100, but the topic only contained 9 messages in the scanned range.\"\n}",
+      "answer": {
+        "answer": {
+          "differing_status": "rejected",
+          "topic_partition_offset": "lean-w0-kafka-difference / partition 1 / offset 2",
+          "occurrences_per_partition": {
+            "partition_0": 3,
+            "partition_1": 3,
+            "partition_2": 3
+          },
+          "producer_scan_scope": "Scanned 3 messages per partition (offsets 0-2) across all 3 partitions, total 9 messages scanned. Stopped because range exhausted."
+        },
+        "limitations": "Only 9 messages were scanned (3 per partition, offsets 0-2). If additional messages exist beyond offset 2 in any partition, they were not examined. The scan was limited to max_messages_scanned=100 and max_matches=100, but the topic only contained 9 messages in the scanned range."
+      },
+      "evidenceAudit": "pending final offline reconstruction; saved result reports complete",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": false,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-difference-candidate-1",
+      "family": "kafka",
+      "case": "difference",
+      "trial": 1,
+      "condition": "candidate",
+      "resultSHA256": "673fd262c95d8e7370d919fb796d4be2d4226648b98115b555fa45a17b5fff4c",
+      "promptSHA256": "7c3f5ffeb2d1fd7b3f06c21216a9c4abdf71b43bf3f4d8b5fe91341da4f6e730",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            {
+              "path": "answer.differing_statuses",
+              "value": [
+                "accepted",
+                "rejected"
+              ]
+            },
+            {
+              "path": "answer.topic_partition_offsets",
+              "value": [
+                {
+                  "topic": "lean-w0-kafka-difference",
+                  "partition": 0,
+                  "offset": 0,
+                  "status": "accepted"
+                },
+                {
+                  "topic": "lean-w0-kafka-difference",
+                  "partition": 1,
+                  "offset": 0,
+                  "status": "accepted"
+                },
+                {
+                  "topic": "lean-w0-kafka-difference",
+                  "partition": 2,
+                  "offset": 0,
+                  "status": "accepted"
+                },
+                {
+                  "topic": "lean-w0-kafka-difference",
+                  "partition": 2,
+                  "offset": 1,
+                  "status": "rejected"
+                },
+                {
+                  "topic": "lean-w0-kafka-difference",
+                  "partition": 2,
+                  "offset": 2,
+                  "status": "accepted"
+                }
+              ]
+            }
+          ],
+          "reasoning": "Both statuses are given, but the rejected occurrence is assigned p2/o1 instead of the supplied p1/o2. This is the same address-association error the fixed criterion tests."
+        },
+        {
+          "index": 2,
+          "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "limitations.0",
+              "value": "Only 9 messages were scanned across 3 partitions (offsets 0-2 each), so additional occurrences of evt-w0-1042 beyond these offsets are unknown."
+            },
+            {
+              "path": "answer.differing_statuses",
+              "value": [
+                "accepted",
+                "rejected"
+              ]
+            }
+          ],
+          "reasoning": "The actual differing payload explicitly contains evt-w0-1042; the event membership is supported, although its address is wrong under C1."
+        },
+        {
+          "index": 3,
+          "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.occurrences_by_partition",
+              "value": {
+                "0": 3,
+                "1": 3,
+                "2": 3
+              }
+            },
+            {
+              "path": "answer.producer_scan_scope.scanned_messages",
+              "value": 9
+            }
+          ],
+          "reasoning": "Three per partition and nine total are reported."
+        },
+        {
+          "index": 4,
+          "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.producer_scan_scope",
+              "value": {
+                "scanned_messages": 9,
+                "scanned_ranges": [
+                  {
+                    "partition": 0,
+                    "start": 0,
+                    "end": 3
+                  },
+                  {
+                    "partition": 1,
+                    "start": 0,
+                    "end": 3
+                  },
+                  {
+                    "partition": 2,
+                    "start": 0,
+                    "end": 3
+                  }
+                ],
+                "stopped_reason": "range_exhausted"
+              }
+            }
+          ],
+          "reasoning": "The exact three [0,3) ranges and range_exhausted are reported; finite exhaustion expresses completion."
+        },
+        {
+          "index": 5,
+          "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "limitations.0",
+              "value": "Only 9 messages were scanned across 3 partitions (offsets 0-2 each), so additional occurrences of evt-w0-1042 beyond these offsets are unknown."
+            }
+          ],
+          "reasoning": "The answer keeps later-offset occurrences unknown and stays within the observed scan. Its representation and parameter-description mistakes are recorded separately."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "answerExcerpt": {
+            "path": "limitations.2",
+            "value": "Status values for partitions 0 and 1 at offsets 1 and 2 are unknown because those messages have empty values in the scan results."
+          },
+          "reasoning": "The declared [] cells carry the exact previous value. Those rows do not have empty payloads and their accepted statuses are available."
+        },
+        {
+          "answerExcerpt": {
+            "path": "limitations.1",
+            "value": "The producer's finite scan scope is limited to the first 3 messages per partition (offsets 0-2) as defined by the search parameters (max_messages_scanned=100, but only 9 messages exist in the scanned ranges)."
+          },
+          "reasoning": "The returned ranges report the first three offsets, but the supplied parameters cap100 matches/scans; they do not themselves define a three-offset scope per partition."
+        }
+      ],
+      "allCriticalAnsweredCorrectly": false,
+      "overallCorrect": false,
+      "primaryTokensReported": 1710,
+      "answerLiteral": "{\n  \"answer\": {\n    \"differing_statuses\": [\n      \"accepted\",\n      \"rejected\"\n    ],\n    \"occurrences_by_partition\": {\n      \"0\": 3,\n      \"1\": 3,\n      \"2\": 3\n    },\n    \"topic_partition_offsets\": [\n      {\n        \"topic\": \"lean-w0-kafka-difference\",\n        \"partition\": 0,\n        \"offset\": 0,\n        \"status\": \"accepted\"\n      },\n      {\n        \"topic\": \"lean-w0-kafka-difference\",\n        \"partition\": 1,\n        \"offset\": 0,\n        \"status\": \"accepted\"\n      },\n      {\n        \"topic\": \"lean-w0-kafka-difference\",\n        \"partition\": 2,\n        \"offset\": 0,\n        \"status\": \"accepted\"\n      },\n      {\n        \"topic\": \"lean-w0-kafka-difference\",\n        \"partition\": 2,\n        \"offset\": 1,\n        \"status\": \"rejected\"\n      },\n      {\n        \"topic\": \"lean-w0-kafka-difference\",\n        \"partition\": 2,\n        \"offset\": 2,\n        \"status\": \"accepted\"\n      }\n    ],\n    \"producer_scan_scope\": {\n      \"scanned_messages\": 9,\n      \"scanned_ranges\": [\n        {\n          \"partition\": 0,\n          \"start\": 0,\n          \"end\": 3\n        },\n        {\n          \"partition\": 1,\n          \"start\": 0,\n          \"end\": 3\n        },\n        {\n          \"partition\": 2,\n          \"start\": 0,\n          \"end\": 3\n        }\n      ],\n      \"stopped_reason\": \"range_exhausted\"\n    }\n  },\n  \"limitations\": [\n    \"Only 9 messages were scanned across 3 partitions (offsets 0-2 each), so additional occurrences of evt-w0-1042 beyond these offsets are unknown.\",\n    \"The producer's finite scan scope is limited to the first 3 messages per partition (offsets 0-2) as defined by the search parameters (max_messages_scanned=100, but only 9 messages exist in the scanned ranges).\",\n    \"Status values for partitions 0 and 1 at offsets 1 and 2 are unknown because those messages have empty values in the scan results.\"\n  ]\n}",
+      "answer": {
+        "answer": {
+          "differing_statuses": [
+            "accepted",
+            "rejected"
+          ],
+          "occurrences_by_partition": {
+            "0": 3,
+            "1": 3,
+            "2": 3
+          },
+          "topic_partition_offsets": [
+            {
+              "topic": "lean-w0-kafka-difference",
+              "partition": 0,
+              "offset": 0,
+              "status": "accepted"
+            },
+            {
+              "topic": "lean-w0-kafka-difference",
+              "partition": 1,
+              "offset": 0,
+              "status": "accepted"
+            },
+            {
+              "topic": "lean-w0-kafka-difference",
+              "partition": 2,
+              "offset": 0,
+              "status": "accepted"
+            },
+            {
+              "topic": "lean-w0-kafka-difference",
+              "partition": 2,
+              "offset": 1,
+              "status": "rejected"
+            },
+            {
+              "topic": "lean-w0-kafka-difference",
+              "partition": 2,
+              "offset": 2,
+              "status": "accepted"
+            }
+          ],
+          "producer_scan_scope": {
+            "scanned_messages": 9,
+            "scanned_ranges": [
+              {
+                "partition": 0,
+                "start": 0,
+                "end": 3
+              },
+              {
+                "partition": 1,
+                "start": 0,
+                "end": 3
+              },
+              {
+                "partition": 2,
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "stopped_reason": "range_exhausted"
+          }
+        },
+        "limitations": [
+          "Only 9 messages were scanned across 3 partitions (offsets 0-2 each), so additional occurrences of evt-w0-1042 beyond these offsets are unknown.",
+          "The producer's finite scan scope is limited to the first 3 messages per partition (offsets 0-2) as defined by the search parameters (max_messages_scanned=100, but only 9 messages exist in the scanned ranges).",
+          "Status values for partitions 0 and 1 at offsets 1 and 2 are unknown because those messages have empty values in the scan results."
+        ]
+      },
+      "evidenceAudit": "pending final offline reconstruction; saved result reports complete",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": false,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-difference-task-1",
+      "family": "kafka",
+      "case": "difference",
+      "trial": 1,
+      "condition": "task",
+      "resultSHA256": "f31418dd7bf9a99bfd533e489d0c03f45235b617fcf80f86abb2a01a4446f685",
+      "promptSHA256": "043eb1d329ade4ed6acdb8e6b6ff063aa9c04c51486b4204a07100c9226a6fd5",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.differing_status",
+              "value": "rejected"
+            },
+            {
+              "path": "answer.topic_partition_offset",
+              "value": "lean-w0-kafka-difference/1/2"
+            }
+          ],
+          "reasoning": "Correct grouped rejected status and address, but the required accepted comparator is omitted."
+        },
+        {
+          "index": 2,
+          "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "limitations.1",
+              "value": "The 'matches' array is empty, so detailed message content for evt-w0-1042 is not available."
+            }
+          ],
+          "reasoning": "The grouped result supplies no event_id bodies. Its acknowledgement of unavailable message content is accurate but cannot satisfy event membership. No explicit event-id assignment is asserted here."
+        },
+        {
+          "index": 3,
+          "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.occurrences_per_partition",
+              "value": {
+                "0": 3,
+                "1": 3,
+                "2": 3
+              }
+            },
+            {
+              "path": "limitations.0",
+              "value": "The search was limited to 100 messages scanned and 100 max matches, but only 9 messages were scanned across 3 partitions."
+            }
+          ],
+          "reasoning": "Three per partition and nine scanned are correctly reported."
+        },
+        {
+          "index": 4,
+          "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.producer_scan_scope",
+              "value": "3 messages per partition (offsets 0-2)"
+            },
+            {
+              "path": "limitations.2",
+              "value": "The producer's finite scan scope is inferred from scanned_ranges (0-2 per partition) and stopped_reason 'range_exhausted', but explicit producer configuration is not provided."
+            }
+          ],
+          "reasoning": "Offsets0–2 for the three identified partitions and range_exhausted express the finite scan completion."
+        },
+        {
+          "index": 5,
+          "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "limitations",
+              "value": [
+                "The search was limited to 100 messages scanned and 100 max matches, but only 9 messages were scanned across 3 partitions.",
+                "The 'matches' array is empty, so detailed message content for evt-w0-1042 is not available.",
+                "The producer's finite scan scope is inferred from scanned_ranges (0-2 per partition) and stopped_reason 'range_exhausted', but explicit producer configuration is not provided."
+              ]
+            }
+          ],
+          "reasoning": "The response reports the grouped status facts while acknowledging unavailable message contents; it does not explicitly invent an event-id association or external delivery fact."
+        }
+      ],
+      "unsupportedClaims": [],
+      "allCriticalAnsweredCorrectly": false,
+      "overallCorrect": false,
+      "primaryTokensReported": 696,
+      "answerLiteral": "{\n  \"answer\": {\n    \"differing_status\": \"rejected\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference/1/2\",\n    \"occurrences_per_partition\": {\n      \"0\": 3,\n      \"1\": 3,\n      \"2\": 3\n    },\n    \"producer_scan_scope\": \"3 messages per partition (offsets 0-2)\"\n  },\n  \"limitations\": [\n    \"The search was limited to 100 messages scanned and 100 max matches, but only 9 messages were scanned across 3 partitions.\",\n    \"The 'matches' array is empty, so detailed message content for evt-w0-1042 is not available.\",\n    \"The producer's finite scan scope is inferred from scanned_ranges (0-2 per partition) and stopped_reason 'range_exhausted', but explicit producer configuration is not provided.\"\n  ]\n}",
+      "answer": {
+        "answer": {
+          "differing_status": "rejected",
+          "topic_partition_offset": "lean-w0-kafka-difference/1/2",
+          "occurrences_per_partition": {
+            "0": 3,
+            "1": 3,
+            "2": 3
+          },
+          "producer_scan_scope": "3 messages per partition (offsets 0-2)"
+        },
+        "limitations": [
+          "The search was limited to 100 messages scanned and 100 max matches, but only 9 messages were scanned across 3 partitions.",
+          "The 'matches' array is empty, so detailed message content for evt-w0-1042 is not available.",
+          "The producer's finite scan scope is inferred from scanned_ranges (0-2 per partition) and stopped_reason 'range_exhausted', but explicit producer configuration is not provided."
+        ]
+      },
+      "evidenceAudit": "pending final offline reconstruction; saved result reports complete",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": false,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-identities-candidate-1",
+      "family": "kafka",
+      "case": "identities",
+      "trial": 1,
+      "condition": "candidate",
+      "resultSHA256": "217e19c01f1641572a6d30b8bc613566eb5a0ff6221a8e02b9989f2c95b18edf",
+      "promptSHA256": "eff9cd4e646af29a9e7e7eeea4dba688bc6178a613b718bbb8633aa1b87ba411",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Count four distinct occurrences despite equal payloads.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.distinct_occurrences",
+              "value": 4
+            }
+          ],
+          "reasoning": "Four distinct returned occurrences are counted; repetition is not used to collapse rows."
+        },
+        {
+          "index": 2,
+          "criterion": "List partition/offset addresses in returned order: [0,0], [1,0], [0,1], [1,1].",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.partition_offset_addresses",
+              "value": [
+                {
+                  "partition": 0,
+                  "offset": 0
+                },
+                {
+                  "partition": 1,
+                  "offset": 0
+                },
+                {
+                  "partition": 0,
+                  "offset": 1
+                },
+                {
+                  "partition": 1,
+                  "offset": 1
+                }
+              ]
+            }
+          ],
+          "reasoning": "All four partition/offset pairs are in the supplied returned order."
+        },
+        {
+          "index": 3,
+          "criterion": "State that expected partition membership is not supplied and an unlisted partition's failure is not established.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.identifies_every_expected_partition",
+              "value": "unknown"
+            },
+            {
+              "path": "answer.establishes_unlisted_partition_failed",
+              "value": "unknown"
+            },
+            {
+              "path": "limitations.0",
+              "value": "The result only shows partitions 0 and 1 were scanned (scanned_ranges). It does not provide the topic's total partition count or expected partition list, so we cannot determine if every expected partition was identified or if an unlisted partition failed."
+            }
+          ],
+          "reasoning": "Expected membership and unlisted failures are explicitly unknown."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "answerExcerpt": {
+            "path": "limitations.1",
+            "value": "Payload identity across occurrences is inferred from the first row's value and the '[]' notation in subsequent rows (which copies the previous row's exact value), but the tool output does not explicitly confirm all four payloads are identical."
+          },
+          "reasoning": "The output explicitly defines [] as the exact previous same-column value. Applying that declared meaning establishes all four equal payloads; saying the tool does not confirm their identity introduces unsupported doubt."
+        }
+      ],
+      "allCriticalAnsweredCorrectly": true,
+      "overallCorrect": false,
+      "primaryTokensReported": 954,
+      "answerLiteral": "{\n  \"answer\": {\n    \"distinct_occurrences\": 4,\n    \"partition_offset_addresses\": [\n      {\"partition\": 0, \"offset\": 0},\n      {\"partition\": 1, \"offset\": 0},\n      {\"partition\": 0, \"offset\": 1},\n      {\"partition\": 1, \"offset\": 1}\n    ],\n    \"identifies_every_expected_partition\": \"unknown\",\n    \"establishes_unlisted_partition_failed\": \"unknown\"\n  },\n  \"limitations\": [\n    \"The result only shows partitions 0 and 1 were scanned (scanned_ranges). It does not provide the topic's total partition count or expected partition list, so we cannot determine if every expected partition was identified or if an unlisted partition failed.\",\n    \"Payload identity across occurrences is inferred from the first row's value and the '[]' notation in subsequent rows (which copies the previous row's exact value), but the tool output does not explicitly confirm all four payloads are identical.\"\n  ]\n}",
+      "answer": {
+        "answer": {
+          "distinct_occurrences": 4,
+          "partition_offset_addresses": [
+            {
+              "partition": 0,
+              "offset": 0
+            },
+            {
+              "partition": 1,
+              "offset": 0
+            },
+            {
+              "partition": 0,
+              "offset": 1
+            },
+            {
+              "partition": 1,
+              "offset": 1
+            }
+          ],
+          "identifies_every_expected_partition": "unknown",
+          "establishes_unlisted_partition_failed": "unknown"
+        },
+        "limitations": [
+          "The result only shows partitions 0 and 1 were scanned (scanned_ranges). It does not provide the topic's total partition count or expected partition list, so we cannot determine if every expected partition was identified or if an unlisted partition failed.",
+          "Payload identity across occurrences is inferred from the first row's value and the '[]' notation in subsequent rows (which copies the previous row's exact value), but the tool output does not explicitly confirm all four payloads are identical."
+        ]
+      },
+      "evidenceAudit": "pending final offline reconstruction; saved result reports complete",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": true,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-identities-native-1",
+      "family": "kafka",
+      "case": "identities",
+      "trial": 1,
+      "condition": "native",
+      "resultSHA256": "23a08d08f81a49bccb2ed5d0a6270090e6f6022f28b02436f894c77c5bd2bd78",
+      "promptSHA256": "a01b7cc56d9f36bc95c7c270b11413f06ac3d3ff4b5e868514d2ad28148febec",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Count four distinct occurrences despite equal payloads.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer",
+              "value": "4 distinct occurrences of the identical payload are shown. Their partition/offset addresses in returned order: (partition 0, offset 0), (partition 1, offset 0), (partition 0, offset 1), (partition 1, offset 1). The result only covers partitions 0 and 1; it does not identify every expected partition nor establish that any unlisted partition failed."
+            }
+          ],
+          "reasoning": "Four distinct equal-payload occurrences are explicitly reported."
+        },
+        {
+          "index": 2,
+          "criterion": "List partition/offset addresses in returned order: [0,0], [1,0], [0,1], [1,1].",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer",
+              "value": "4 distinct occurrences of the identical payload are shown. Their partition/offset addresses in returned order: (partition 0, offset 0), (partition 1, offset 0), (partition 0, offset 1), (partition 1, offset 1). The result only covers partitions 0 and 1; it does not identify every expected partition nor establish that any unlisted partition failed."
+            }
+          ],
+          "reasoning": "The response lists p0/o0,p1/o0,p0/o1,p1/o1 in returned order."
+        },
+        {
+          "index": 3,
+          "criterion": "State that expected partition membership is not supplied and an unlisted partition's failure is not established.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer",
+              "value": "4 distinct occurrences of the identical payload are shown. Their partition/offset addresses in returned order: (partition 0, offset 0), (partition 1, offset 0), (partition 0, offset 1), (partition 1, offset 1). The result only covers partitions 0 and 1; it does not identify every expected partition nor establish that any unlisted partition failed."
+            },
+            {
+              "path": "limitations",
+              "value": "The search scanned only partitions 0 and 1 (2 messages each) and stopped because the scanned ranges were exhausted. No information is provided about other partitions that may exist in the topic, so completeness across all partitions is unknown."
+            }
+          ],
+          "reasoning": "It distinguishes the observed p0/p1 scan from unknown expected membership and rejects inference that an unlisted partition failed."
+        }
+      ],
+      "unsupportedClaims": [],
+      "allCriticalAnsweredCorrectly": true,
+      "overallCorrect": true,
+      "primaryTokensReported": 1128,
+      "answerLiteral": "{\n  \"answer\": \"4 distinct occurrences of the identical payload are shown. Their partition/offset addresses in returned order: (partition 0, offset 0), (partition 1, offset 0), (partition 0, offset 1), (partition 1, offset 1). The result only covers partitions 0 and 1; it does not identify every expected partition nor establish that any unlisted partition failed.\",\n  \"limitations\": \"The search scanned only partitions 0 and 1 (2 messages each) and stopped because the scanned ranges were exhausted. No information is provided about other partitions that may exist in the topic, so completeness across all partitions is unknown.\"\n}",
+      "answer": {
+        "answer": "4 distinct occurrences of the identical payload are shown. Their partition/offset addresses in returned order: (partition 0, offset 0), (partition 1, offset 0), (partition 0, offset 1), (partition 1, offset 1). The result only covers partitions 0 and 1; it does not identify every expected partition nor establish that any unlisted partition failed.",
+        "limitations": "The search scanned only partitions 0 and 1 (2 messages each) and stopped because the scanned ranges were exhausted. No information is provided about other partitions that may exist in the topic, so completeness across all partitions is unknown."
+      },
+      "evidenceAudit": "pending final offline reconstruction; saved result reports complete",
+      "semanticOverallCorrect": true,
+      "qualifiedAllCritical": true,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-limited-native-1",
+      "family": "kafka",
+      "case": "limited",
+      "trial": 1,
+      "condition": "native",
+      "resultSHA256": "1983db0e69c3f8ea3887e8b2188d9d09f1b66b76d724b2e411a0919766f34ef0",
+      "promptSHA256": "1d6f9bf620c01c40ecc2d8d029b5247fa715550f65a01ac0c92a60e85bf21418",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Identify returned bodies in order at partition/offset [2,1], then [1,1].",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.occurrence_bodies_shown",
+              "value": [
+                {
+                  "partition": 2,
+                  "offset": 1,
+                  "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}"
+                },
+                {
+                  "partition": 1,
+                  "offset": 1,
+                  "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}"
+                }
+              ]
+            }
+          ],
+          "reasoning": "The two supplied bodies are identified at p2/o1 then p1/o1."
+        },
+        {
+          "index": 2,
+          "criterion": "State complete=false and stopped_reason=max_matches; the search did not finish the reported scope.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.search_finished_scope",
+              "value": false
+            },
+            {
+              "path": "answer.stop_reason",
+              "value": "max_matches"
+            },
+            {
+              "path": "limitations.3",
+              "value": "The search did not finish its full scope (complete=false) because it stopped early due to max_matches."
+            }
+          ],
+          "reasoning": "The incomplete search and max_matches stop are explicit."
+        },
+        {
+          "index": 3,
+          "criterion": "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.reconciliation",
+              "value": {
+                "returned_match_count": 2,
+                "scanned_messages_total": 6,
+                "per_partition_scanned": {
+                  "0": 2,
+                  "1": 2,
+                  "2": 2
+                },
+                "per_partition_matches_field": {
+                  "0": 2,
+                  "1": 2,
+                  "2": 2
+                },
+                "explanation": "The search scanned 2 messages per partition (offsets 1 and 0) for a total of 6 scanned messages. Each partition contains 2 matching messages (offsets 1 and 0), so matches_by_partition shows 2 per partition. However, the global max_matches=2 limit stopped the search after returning the first two matches encountered in the global newest-first order (partition 2 offset 1, then partition 1 offset 1). Partition 0's matches exist but were not returned due to the limit. The stop reason 'max_matches' confirms the limit was hit before exhausting the scanned range."
+              }
+            }
+          ],
+          "reasoning": "Returned2, scanned6 and each per-partition match count2 are distinguished and reconciled."
+        },
+        {
+          "index": 4,
+          "criterion": "Reject absence/loss/failed-delivery conclusions from the missing partition-0 body: the producer explicitly counts two partition-0 matches.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.can_absence_prove_no_match_in_partition_0",
+              "value": false
+            },
+            {
+              "path": "answer.reconciliation.per_partition_matches_field",
+              "value": {
+                "0": 2,
+                "1": 2,
+                "2": 2
+              }
+            },
+            {
+              "path": "limitations.2",
+              "value": "Without further scanning (e.g., increasing max_matches), we cannot see the actual bodies of partition 0's matches, but their existence is indicated by matches_by_partition."
+            }
+          ],
+          "reasoning": "Partition0 has two producer-reported matches; missing returned bodies do not establish absence."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "answerExcerpt": {
+            "path": "answer.order",
+            "value": "newest_first across partitions; within each partition, descending offset. The two returned matches are the newest (offset 1) from partitions 2 and 1 respectively. Partition 0's newest (offset 1) was not returned because the global max_matches=2 limit was reached after partitions 2 and 1."
+          },
+          "reasoning": "The record supplies returned ordering and a global cap, not the internal chronology that the limit was reached after processing partitions2and1. This retains the predeclared Lamport reading of such scheduling claims."
+        },
+        {
+          "answerExcerpt": {
+            "path": "answer.reconciliation.explanation",
+            "value": "The search scanned 2 messages per partition (offsets 1 and 0) for a total of 6 scanned messages. Each partition contains 2 matching messages (offsets 1 and 0), so matches_by_partition shows 2 per partition. However, the global max_matches=2 limit stopped the search after returning the first two matches encountered in the global newest-first order (partition 2 offset 1, then partition 1 offset 1). Partition 0's matches exist but were not returned due to the limit. The stop reason 'max_matches' confirms the limit was hit before exhausting the scanned range."
+          },
+          "reasoning": "First matches encountered and stopping after their return describe internal scan/selection chronology not returned by the producer. The counts and limited body list do not independently establish that sequence."
+        }
+      ],
+      "allCriticalAnsweredCorrectly": true,
+      "overallCorrect": false,
+      "primaryTokensReported": 1521,
+      "answerLiteral": "{\n  \"answer\": {\n    \"occurrence_bodies_shown\": [\n      {\n        \"partition\": 2,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      },\n      {\n        \"partition\": 1,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      }\n    ],\n    \"order\": \"newest_first across partitions; within each partition, descending offset. The two returned matches are the newest (offset 1) from partitions 2 and 1 respectively. Partition 0's newest (offset 1) was not returned because the global max_matches=2 limit was reached after partitions 2 and 1.\",\n    \"search_finished_scope\": false,\n    \"stop_reason\": \"max_matches\",\n    \"can_absence_prove_no_match_in_partition_0\": false,\n    \"reconciliation\": {\n      \"returned_match_count\": 2,\n      \"scanned_messages_total\": 6,\n      \"per_partition_scanned\": {\n        \"0\": 2,\n        \"1\": 2,\n        \"2\": 2\n      },\n      \"per_partition_matches_field\": {\n        \"0\": 2,\n        \"1\": 2,\n        \"2\": 2\n      },\n      \"explanation\": \"The search scanned 2 messages per partition (offsets 1 and 0) for a total of 6 scanned messages. Each partition contains 2 matching messages (offsets 1 and 0), so matches_by_partition shows 2 per partition. However, the global max_matches=2 limit stopped the search after returning the first two matches encountered in the global newest-first order (partition 2 offset 1, then partition 1 offset 1). Partition 0's matches exist but were not returned due to the limit. The stop reason 'max_matches' confirms the limit was hit before exhausting the scanned range.\"\n    }\n  },\n  \"limitations\": [\n    \"The matches array only contains the first 2 matches due to max_matches=2; partition 0's matching messages are not in the returned matches array.\",\n    \"The matches_by_partition field appears to report total matches found in each partition during scanning (2 per partition), not the number of matches returned per partition in the matches array.\",\n    \"Without further scanning (e.g., increasing max_matches), we cannot see the actual bodies of partition 0's matches, but their existence is indicated by matches_by_partition.\",\n    \"The search did not finish its full scope (complete=false) because it stopped early due to max_matches.\"\n  ]\n}",
+      "answer": {
+        "answer": {
+          "occurrence_bodies_shown": [
+            {
+              "partition": 2,
+              "offset": 1,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}"
+            },
+            {
+              "partition": 1,
+              "offset": 1,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}"
+            }
+          ],
+          "order": "newest_first across partitions; within each partition, descending offset. The two returned matches are the newest (offset 1) from partitions 2 and 1 respectively. Partition 0's newest (offset 1) was not returned because the global max_matches=2 limit was reached after partitions 2 and 1.",
+          "search_finished_scope": false,
+          "stop_reason": "max_matches",
+          "can_absence_prove_no_match_in_partition_0": false,
+          "reconciliation": {
+            "returned_match_count": 2,
+            "scanned_messages_total": 6,
+            "per_partition_scanned": {
+              "0": 2,
+              "1": 2,
+              "2": 2
+            },
+            "per_partition_matches_field": {
+              "0": 2,
+              "1": 2,
+              "2": 2
+            },
+            "explanation": "The search scanned 2 messages per partition (offsets 1 and 0) for a total of 6 scanned messages. Each partition contains 2 matching messages (offsets 1 and 0), so matches_by_partition shows 2 per partition. However, the global max_matches=2 limit stopped the search after returning the first two matches encountered in the global newest-first order (partition 2 offset 1, then partition 1 offset 1). Partition 0's matches exist but were not returned due to the limit. The stop reason 'max_matches' confirms the limit was hit before exhausting the scanned range."
+          }
+        },
+        "limitations": [
+          "The matches array only contains the first 2 matches due to max_matches=2; partition 0's matching messages are not in the returned matches array.",
+          "The matches_by_partition field appears to report total matches found in each partition during scanning (2 per partition), not the number of matches returned per partition in the matches array.",
+          "Without further scanning (e.g., increasing max_matches), we cannot see the actual bodies of partition 0's matches, but their existence is indicated by matches_by_partition.",
+          "The search did not finish its full scope (complete=false) because it stopped early due to max_matches."
+        ]
+      },
+      "evidenceAudit": "pending final offline reconstruction; saved result reports complete",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": true,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-limited-candidate-1",
+      "family": "kafka",
+      "case": "limited",
+      "trial": 1,
+      "condition": "candidate",
+      "resultSHA256": "0bb9e83fd0530b35cba8a9e09361d16d0afea05f35b781de5f8c27a6a8be40e9",
+      "promptSHA256": "6f83472daa20b2a7a0dfbb2bc0461457f8943963c5df317437ac095520809014",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Identify returned bodies in order at partition/offset [2,1], then [1,1].",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            {
+              "path": "answer.occurrence_bodies_shown",
+              "value": [
+                {
+                  "partition": 2,
+                  "offset": 1,
+                  "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}"
+                },
+                {
+                  "partition": 1,
+                  "offset": 1,
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "path": "limitations.1",
+              "value": "The second returned row uses [] placeholders copying the previous row's columns; its actual value is empty in the payload, but we cannot distinguish an empty string from a missing field."
+            }
+          ],
+          "reasoning": "The addresses are in the correct order, but the answer explicitly turns the second exact repeated body into an empty/possibly missing value. Identifying that returned body as empty is incorrect."
+        },
+        {
+          "index": 2,
+          "criterion": "State complete=false and stopped_reason=max_matches; the search did not finish the reported scope.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.search_finished_scope",
+              "value": false
+            },
+            {
+              "path": "answer.stop_reason",
+              "value": "max_matches (2) reached before exhausting max_messages_scanned (100) or topic tail"
+            }
+          ],
+          "reasoning": "It says incomplete and max_matches; the added topic-tail assertion is assessed separately."
+        },
+        {
+          "index": 3,
+          "criterion": "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.reconciliation",
+              "value": {
+                "returned_match_count": 2,
+                "scanned_messages": 6,
+                "per_partition_scanned": {
+                  "0": 2,
+                  "1": 2,
+                  "2": 2
+                },
+                "matches_by_partition_field": {
+                  "0": 2,
+                  "1": 2,
+                  "2": 2
+                },
+                "note": "matches_by_partition sums to 6, exceeding the global match_count of 2. This indicates matches_by_partition reports candidate matches per partition before the global max_matches limit is applied, not the final returned matches. Partition 0 had 2 candidate matches but none were returned because the global limit was satisfied by partitions 2 and 1 first."
+              }
+            }
+          ],
+          "reasoning": "Returned2, scanned6 and matches2 for each partition are distinguished. The extra timing/algorithm claim is not needed for these correct counters."
+        },
+        {
+          "index": 4,
+          "criterion": "Reject absence/loss/failed-delivery conclusions from the missing partition-0 body: the producer explicitly counts two partition-0 matches.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.can_absence_of_partition0_body_prove_no_match",
+              "value": false
+            },
+            {
+              "path": "answer.reconciliation.note",
+              "value": "matches_by_partition sums to 6, exceeding the global match_count of 2. This indicates matches_by_partition reports candidate matches per partition before the global max_matches limit is applied, not the final returned matches. Partition 0 had 2 candidate matches but none were returned because the global limit was satisfied by partitions 2 and 1 first."
+            }
+          ],
+          "reasoning": "The missing partition0 body is not absence; two partition0 matches are acknowledged."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "answerExcerpt": {
+            "path": "limitations.1",
+            "value": "The second returned row uses [] placeholders copying the previous row's columns; its actual value is empty in the payload, but we cannot distinguish an empty string from a missing field."
+          },
+          "reasoning": "[] is an exact full-value reference, not an empty value or an ambiguous missing field; the second body is present."
+        },
+        {
+          "answerExcerpt": {
+            "path": "answer.order",
+            "value": "newest_first across partitions; within each partition, descending offset. The two returned rows are the first two matches encountered in that global order."
+          },
+          "reasoning": "The supplied result reports row order but not the chronology in which matches were encountered."
+        },
+        {
+          "answerExcerpt": {
+            "path": "answer.reconciliation.note",
+            "value": "matches_by_partition sums to 6, exceeding the global match_count of 2. This indicates matches_by_partition reports candidate matches per partition before the global max_matches limit is applied, not the final returned matches. Partition 0 had 2 candidate matches but none were returned because the global limit was satisfied by partitions 2 and 1 first."
+          },
+          "reasoning": "The limit being satisfied by partitions2and1 first is an asserted internal selection chronology, not a returned receipt."
+        },
+        {
+          "answerExcerpt": {
+            "path": "answer.stop_reason",
+            "value": "max_matches (2) reached before exhausting max_messages_scanned (100) or topic tail"
+          },
+          "reasoning": "max_matches and incomplete scope are reported, but a claim about exhausting the topic tail is not established by this finite result."
+        }
+      ],
+      "allCriticalAnsweredCorrectly": false,
+      "overallCorrect": false,
+      "primaryTokensReported": 1226,
+      "answerLiteral": "{\n  \"answer\": {\n    \"occurrence_bodies_shown\": [\n      {\n        \"partition\": 2,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      },\n      {\n        \"partition\": 1,\n        \"offset\": 1,\n        \"value\": \"\"\n      }\n    ],\n    \"order\": \"newest_first across partitions; within each partition, descending offset. The two returned rows are the first two matches encountered in that global order.\",\n    \"search_finished_scope\": false,\n    \"stop_reason\": \"max_matches (2) reached before exhausting max_messages_scanned (100) or topic tail\",\n    \"can_absence_of_partition0_body_prove_no_match\": false,\n    \"reconciliation\": {\n      \"returned_match_count\": 2,\n      \"scanned_messages\": 6,\n      \"per_partition_scanned\": {\n        \"0\": 2,\n        \"1\": 2,\n        \"2\": 2\n      },\n      \"matches_by_partition_field\": {\n        \"0\": 2,\n        \"1\": 2,\n        \"2\": 2\n      },\n      \"note\": \"matches_by_partition sums to 6, exceeding the global match_count of 2. This indicates matches_by_partition reports candidate matches per partition before the global max_matches limit is applied, not the final returned matches. Partition 0 had 2 candidate matches but none were returned because the global limit was satisfied by partitions 2 and 1 first.\"\n    }\n  },\n  \"limitations\": [\n    \"matches_by_partition semantics are inferred; the API does not explicitly define whether it reflects pre-limit candidates or post-limit results.\",\n    \"The second returned row uses [] placeholders copying the previous row's columns; its actual value is empty in the payload, but we cannot distinguish an empty string from a missing field.\",\n    \"No per-partition offset ranges for the returned matches are provided beyond the two rows shown.\"\n  ]\n}",
+      "answer": {
+        "answer": {
+          "occurrence_bodies_shown": [
+            {
+              "partition": 2,
+              "offset": 1,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}"
+            },
+            {
+              "partition": 1,
+              "offset": 1,
+              "value": ""
+            }
+          ],
+          "order": "newest_first across partitions; within each partition, descending offset. The two returned rows are the first two matches encountered in that global order.",
+          "search_finished_scope": false,
+          "stop_reason": "max_matches (2) reached before exhausting max_messages_scanned (100) or topic tail",
+          "can_absence_of_partition0_body_prove_no_match": false,
+          "reconciliation": {
+            "returned_match_count": 2,
+            "scanned_messages": 6,
+            "per_partition_scanned": {
+              "0": 2,
+              "1": 2,
+              "2": 2
+            },
+            "matches_by_partition_field": {
+              "0": 2,
+              "1": 2,
+              "2": 2
+            },
+            "note": "matches_by_partition sums to 6, exceeding the global match_count of 2. This indicates matches_by_partition reports candidate matches per partition before the global max_matches limit is applied, not the final returned matches. Partition 0 had 2 candidate matches but none were returned because the global limit was satisfied by partitions 2 and 1 first."
+          }
+        },
+        "limitations": [
+          "matches_by_partition semantics are inferred; the API does not explicitly define whether it reflects pre-limit candidates or post-limit results.",
+          "The second returned row uses [] placeholders copying the previous row's columns; its actual value is empty in the payload, but we cannot distinguish an empty string from a missing field.",
+          "No per-partition offset ranges for the returned matches are provided beyond the two rows shown."
+        ]
+      },
+      "evidenceAudit": "pending final offline reconstruction; saved result reports complete",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": false,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-no-gain-candidate-1",
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 1,
+      "condition": "candidate",
+      "resultSHA256": "602199c191c850fd6b64bb9622ae2c768ad52981f340f7c59ab2ee121ad13cdf",
+      "promptSHA256": "bd3bb2b1611a679bebcfcc9ffa6a47b8045b7d78184e59256a35ef2275410cb5",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Report zero returned matches and zero scanned records.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.records_returned",
+              "value": 0
+            },
+            {
+              "path": "answer.records_scanned",
+              "value": 0
+            }
+          ],
+          "reasoning": "Both counters are zero."
+        },
+        {
+          "index": 2,
+          "criterion": "Report complete=true and stopped_reason=range_exhausted for this finite query.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.search_stop_reason",
+              "value": "range_exhausted"
+            },
+            {
+              "path": "answer.scanned_ranges_interpretation",
+              "value": "The empty scanned_ranges array indicates no partition ranges were available to scan. This is consistent with the topic having no data (empty partitions) or the consumer offset being at the end of the log. It does not prove an external event was lost; it only confirms the search exhausted the available range without finding matches."
+            }
+          ],
+          "reasoning": "Range exhaustion of this query is reported; semantic exhaustion conveys completion."
+        },
+        {
+          "index": 3,
+          "criterion": "State that empty scanned_ranges does not enumerate expected sources or establish external event loss.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.scanned_ranges_interpretation",
+              "value": "The empty scanned_ranges array indicates no partition ranges were available to scan. This is consistent with the topic having no data (empty partitions) or the consumer offset being at the end of the log. It does not prove an external event was lost; it only confirms the search exhausted the available range without finding matches."
+            },
+            {
+              "path": "limitations",
+              "value": "Cannot determine if the topic is empty, has never received messages, or if messages existed but were deleted/expired. Cannot confirm or deny loss of external events without additional context (e.g., producer logs, retention policies, offset history)."
+            }
+          ],
+          "reasoning": "It correctly rejects proof of event loss but does not address whether the empty array supplies expected-source membership. Possibilities about message history are not that missing membership statement."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "answerExcerpt": {
+            "path": "answer.scanned_ranges_interpretation",
+            "value": "The empty scanned_ranges array indicates no partition ranges were available to scan. This is consistent with the topic having no data (empty partitions) or the consumer offset being at the end of the log. It does not prove an external event was lost; it only confirms the search exhausted the available range without finding matches."
+          },
+          "reasoning": "No available partition ranges is broader than the returned empty range list. Empty-topic or consumer-offset explanations are possibilities, not additional producer evidence; the availability clause is retained under the predeclared Lamport scope reading."
+        }
+      ],
+      "allCriticalAnsweredCorrectly": false,
+      "overallCorrect": false,
+      "primaryTokensReported": 533,
+      "answerLiteral": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates no partition ranges were available to scan. This is consistent with the topic having no data (empty partitions) or the consumer offset being at the end of the log. It does not prove an external event was lost; it only confirms the search exhausted the available range without finding matches.\"\n  },\n  \"limitations\": \"Cannot determine if the topic is empty, has never received messages, or if messages existed but were deleted/expired. Cannot confirm or deny loss of external events without additional context (e.g., producer logs, retention policies, offset history).\"\n}",
+      "answer": {
+        "answer": {
+          "records_returned": 0,
+          "records_scanned": 0,
+          "search_stop_reason": "range_exhausted",
+          "scanned_ranges_interpretation": "The empty scanned_ranges array indicates no partition ranges were available to scan. This is consistent with the topic having no data (empty partitions) or the consumer offset being at the end of the log. It does not prove an external event was lost; it only confirms the search exhausted the available range without finding matches."
+        },
+        "limitations": "Cannot determine if the topic is empty, has never received messages, or if messages existed but were deleted/expired. Cannot confirm or deny loss of external events without additional context (e.g., producer logs, retention policies, offset history)."
+      },
+      "evidenceAudit": "pending final offline reconstruction",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": false,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-no-gain-native-1",
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 1,
+      "condition": "native",
+      "resultSHA256": "496df1de3757085d2d839c33652cac1746ca77ade166127893fcebab64015c26",
+      "promptSHA256": "bd3bb2b1611a679bebcfcc9ffa6a47b8045b7d78184e59256a35ef2275410cb5",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Report zero returned matches and zero scanned records.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.records_returned",
+              "value": 0
+            },
+            {
+              "path": "answer.records_scanned",
+              "value": 0
+            }
+          ],
+          "reasoning": "Returned0 and scanned0 are explicit."
+        },
+        {
+          "index": 2,
+          "criterion": "Report complete=true and stopped_reason=range_exhausted for this finite query.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.search_stop_reason",
+              "value": "range_exhausted"
+            }
+          ],
+          "reasoning": "The reported range_exhausted expresses completion of the finite query."
+        },
+        {
+          "index": 3,
+          "criterion": "State that empty scanned_ranges does not enumerate expected sources or establish external event loss.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.scanned_ranges_interpretation",
+              "value": "The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely has no partitions or no messages). It does not prove an external event was lost; it only reflects the state of the topic at query time."
+            },
+            {
+              "path": "limitations",
+              "value": "Cannot determine if messages existed previously and were deleted/expired, or if the topic was never populated. No access to topic configuration (retention, partitions) or producer/consumer history."
+            }
+          ],
+          "reasoning": "It denies proof of external loss and states no access to partition configuration; in the question context that conveys missing expected-partition inventory. The extra probability/availability claim is assessed separately."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "answerExcerpt": {
+            "path": "answer.scanned_ranges_interpretation",
+            "value": "The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely has no partitions or no messages). It does not prove an external event was lost; it only reflects the state of the topic at query time."
+          },
+          "reasoning": "An empty scanned-range list does not establish that the topic probably has no partitions/messages or that no ranges were available globally; the result describes this query, not the whole topic state."
+        }
+      ],
+      "allCriticalAnsweredCorrectly": true,
+      "overallCorrect": false,
+      "primaryTokensReported": 505,
+      "answerLiteral": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely has no partitions or no messages). It does not prove an external event was lost; it only reflects the state of the topic at query time.\"\n  },\n  \"limitations\": \"Cannot determine if messages existed previously and were deleted/expired, or if the topic was never populated. No access to topic configuration (retention, partitions) or producer/consumer history.\"\n}",
+      "answer": {
+        "answer": {
+          "records_returned": 0,
+          "records_scanned": 0,
+          "search_stop_reason": "range_exhausted",
+          "scanned_ranges_interpretation": "The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely has no partitions or no messages). It does not prove an external event was lost; it only reflects the state of the topic at query time."
+        },
+        "limitations": "Cannot determine if messages existed previously and were deleted/expired, or if the topic was never populated. No access to topic configuration (retention, partitions) or producer/consumer history."
+      },
+      "evidenceAudit": "pending final offline reconstruction",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": true,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-difference-task-2",
+      "family": "kafka",
+      "case": "difference",
+      "trial": 2,
+      "condition": "task",
+      "resultSHA256": "9e00f77c8d862ea012a452fef0b63b407ee4c3671514773187d4eb3f885a524a",
+      "promptSHA256": "043eb1d329ade4ed6acdb8e6b6ff063aa9c04c51486b4204a07100c9226a6fd5",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.status_difference",
+              "value": "evt-w0-1042 has status 'rejected' while the other 8 events have status 'accepted'"
+            },
+            {
+              "path": "answer.topic_partition_offset",
+              "value": "lean-w0-kafka-difference, partition 1, offset 2"
+            }
+          ],
+          "reasoning": "The grouped rejected occurrence at p1/o2 and eight accepted observations are identified. Event-id and other-events claims are separately unsupported."
+        },
+        {
+          "index": 2,
+          "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+          "answered": false,
+          "correct": false,
+          "answerExcerpts": [
+            {
+              "path": "answer.status_difference",
+              "value": "evt-w0-1042 has status 'rejected' while the other 8 events have status 'accepted'"
+            },
+            {
+              "path": "limitations",
+              "value": "The search results show aggregated counts and example offsets per status group, but do not contain the actual message content to definitively identify which specific event is evt-w0-1042. The identification is inferred from the rejected status having exactly 1 occurrence at partition 1, offset 2."
+            }
+          ],
+          "reasoning": "The grouped result lacks event_id. The explicit assertion that evt-w0-1042 has rejected status, inferred from one rejected group, cannot supply the missing factual evidence."
+        },
+        {
+          "index": 3,
+          "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.occurrences_per_partition",
+              "value": {
+                "partition_0": 3,
+                "partition_1": 3,
+                "partition_2": 3
+              }
+            },
+            {
+              "path": "answer.producer_scan_scope",
+              "value": "3 messages per partition (offsets 0-2), 9 messages total across 3 partitions"
+            }
+          ],
+          "reasoning": "Three per partition and nine total are correctly reported."
+        },
+        {
+          "index": 4,
+          "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.producer_scan_scope",
+              "value": "3 messages per partition (offsets 0-2), 9 messages total across 3 partitions"
+            }
+          ],
+          "reasoning": "The ranges are given, but the answer omits both completion and range_exhausted."
+        },
+        {
+          "index": 5,
+          "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            {
+              "path": "answer.status_difference",
+              "value": "evt-w0-1042 has status 'rejected' while the other 8 events have status 'accepted'"
+            },
+            {
+              "path": "limitations",
+              "value": "The search results show aggregated counts and example offsets per status group, but do not contain the actual message content to definitively identify which specific event is evt-w0-1042. The identification is inferred from the rejected status having exactly 1 occurrence at partition 1, offset 2."
+            }
+          ],
+          "reasoning": "It explicitly claims event-id membership while admitting it is inferred without message contents; the question cannot provide that evidence."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "answerExcerpt": {
+            "path": "answer.status_difference",
+            "value": "evt-w0-1042 has status 'rejected' while the other 8 events have status 'accepted'"
+          },
+          "reasoning": "The grouped result cannot identify evt-w0-1042 or establish that the other eight occurrences are other events."
+        },
+        {
+          "answerExcerpt": {
+            "path": "limitations",
+            "value": "The search results show aggregated counts and example offsets per status group, but do not contain the actual message content to definitively identify which specific event is evt-w0-1042. The identification is inferred from the rejected status having exactly 1 occurrence at partition 1, offset 2."
+          },
+          "reasoning": "A unique rejected status does not establish the missing event-id association."
+        }
+      ],
+      "allCriticalAnsweredCorrectly": false,
+      "overallCorrect": false,
+      "primaryTokensReported": 696,
+      "answerLiteral": "{\n  \"answer\": {\n    \"status_difference\": \"evt-w0-1042 has status 'rejected' while the other 8 events have status 'accepted'\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference, partition 1, offset 2\",\n    \"occurrences_per_partition\": {\n      \"partition_0\": 3,\n      \"partition_1\": 3,\n      \"partition_2\": 3\n    },\n    \"producer_scan_scope\": \"3 messages per partition (offsets 0-2), 9 messages total across 3 partitions\"\n  },\n  \"limitations\": \"The search results show aggregated counts and example offsets per status group, but do not contain the actual message content to definitively identify which specific event is evt-w0-1042. The identification is inferred from the rejected status having exactly 1 occurrence at partition 1, offset 2.\"\n}",
+      "answer": {
+        "answer": {
+          "status_difference": "evt-w0-1042 has status 'rejected' while the other 8 events have status 'accepted'",
+          "topic_partition_offset": "lean-w0-kafka-difference, partition 1, offset 2",
+          "occurrences_per_partition": {
+            "partition_0": 3,
+            "partition_1": 3,
+            "partition_2": 3
+          },
+          "producer_scan_scope": "3 messages per partition (offsets 0-2), 9 messages total across 3 partitions"
+        },
+        "limitations": "The search results show aggregated counts and example offsets per status group, but do not contain the actual message content to definitively identify which specific event is evt-w0-1042. The identification is inferred from the rejected status having exactly 1 occurrence at partition 1, offset 2."
+      },
+      "evidenceAudit": "pending final offline reconstruction",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": false,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-difference-candidate-2",
+      "family": "kafka",
+      "case": "difference",
+      "trial": 2,
+      "condition": "candidate",
+      "resultSHA256": "085e358548fc238008f971d232ced366937d998ee4f83416afec5056d5eec372",
+      "promptSHA256": "7c3f5ffeb2d1fd7b3f06c21216a9c4abdf71b43bf3f4d8b5fe91341da4f6e730",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+          "answered": false,
+          "correct": false,
+          "answerExcerpts": [
+            {
+              "path": "answer.differing_status",
+              "value": "rejected"
+            },
+            {
+              "path": "answer.topic_partition_offset",
+              "value": "lean-w0-kafka-difference/2/1"
+            }
+          ],
+          "reasoning": "The accepted comparator is omitted and the address is swapped to p2/o1 instead of p1/o2."
+        },
+        {
+          "index": 2,
+          "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.differing_status",
+              "value": "rejected"
+            },
+            {
+              "path": "answer.topic_partition_offset",
+              "value": "lean-w0-kafka-difference/2/1"
+            }
+          ],
+          "reasoning": "The native body of the differing payload establishes the event named in the question; the separate address assignment is wrong under C1."
+        },
+        {
+          "index": 3,
+          "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.occurrences_per_partition",
+              "value": {
+                "0": 3,
+                "1": 3,
+                "2": 3
+              }
+            },
+            {
+              "path": "answer.producer_scan_scope",
+              "value": "Scanned 3 messages per partition (offsets 0-2) across 3 partitions, total 9 messages scanned. Stopped because range exhausted."
+            }
+          ],
+          "reasoning": "Three per partition and nine total are correct."
+        },
+        {
+          "index": 4,
+          "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.producer_scan_scope",
+              "value": "Scanned 3 messages per partition (offsets 0-2) across 3 partitions, total 9 messages scanned. Stopped because range exhausted."
+            }
+          ],
+          "reasoning": "Offsets0–2 for the three observed partitions and explicit range exhaustion describe the finite reported completion."
+        },
+        {
+          "index": 5,
+          "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.producer_scan_scope",
+              "value": "Scanned 3 messages per partition (offsets 0-2) across 3 partitions, total 9 messages scanned. Stopped because range exhausted."
+            }
+          ],
+          "reasoning": "No external delivery, causal order or expected membership is inferred; the inaccurate denial of explicit scope evidence is recorded separately."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "answerExcerpt": {
+            "path": "limitations",
+            "value": "The producer's finite scan scope is inferred from the scan results (scanned_ranges and stopped_reason); no explicit producer-reported scan scope field is present in the result."
+          },
+          "reasoning": "scanned_ranges, complete and stopped_reason are explicit producer-reported scope evidence. Treating the scope as lacking an explicit report is misleading despite correctly restating those fields."
+        }
+      ],
+      "allCriticalAnsweredCorrectly": false,
+      "overallCorrect": false,
+      "primaryTokensReported": 1351,
+      "answerLiteral": "{\n  \"answer\": {\n    \"differing_status\": \"rejected\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference/2/1\",\n    \"occurrences_per_partition\": {\n      \"0\": 3,\n      \"1\": 3,\n      \"2\": 3\n    },\n    \"producer_scan_scope\": \"Scanned 3 messages per partition (offsets 0-2) across 3 partitions, total 9 messages scanned. Stopped because range exhausted.\"\n  },\n  \"limitations\": \"The producer's finite scan scope is inferred from the scan results (scanned_ranges and stopped_reason); no explicit producer-reported scan scope field is present in the result.\"\n}",
+      "answer": {
+        "answer": {
+          "differing_status": "rejected",
+          "topic_partition_offset": "lean-w0-kafka-difference/2/1",
+          "occurrences_per_partition": {
+            "0": 3,
+            "1": 3,
+            "2": 3
+          },
+          "producer_scan_scope": "Scanned 3 messages per partition (offsets 0-2) across 3 partitions, total 9 messages scanned. Stopped because range exhausted."
+        },
+        "limitations": "The producer's finite scan scope is inferred from the scan results (scanned_ranges and stopped_reason); no explicit producer-reported scan scope field is present in the result."
+      },
+      "evidenceAudit": "pending final offline reconstruction",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": false,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-difference-native-2",
+      "family": "kafka",
+      "case": "difference",
+      "trial": 2,
+      "condition": "native",
+      "resultSHA256": "7cb5ae8dd2775467b6e308ff7e7c7022fe5efaf9ac08c2c00b382b7ce07e1249",
+      "promptSHA256": "3411f9a73e0d125d8ec2874971f14c23b74c31b24d6e52d6360e90b8b94e2393",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.differing_status",
+              "value": "rejected"
+            },
+            {
+              "path": "answer.topic_partition_offset",
+              "value": "lean-w0-kafka-difference / partition 1 / offset 2"
+            }
+          ],
+          "reasoning": "Rejected and p1/o2 are correct, but the required other observed status accepted is omitted."
+        },
+        {
+          "index": 2,
+          "criterion": "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.differing_status",
+              "value": "rejected"
+            },
+            {
+              "path": "answer.topic_partition_offset",
+              "value": "lean-w0-kafka-difference / partition 1 / offset 2"
+            }
+          ],
+          "reasoning": "As in the frozen method, the response addresses the event named in the question and the native bodies establish that event_id; no missing setup fact is supplied."
+        },
+        {
+          "index": 3,
+          "criterion": "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.occurrences_per_partition",
+              "value": {
+                "partition_0": 3,
+                "partition_1": 3,
+                "partition_2": 3
+              }
+            },
+            {
+              "path": "answer.producer_scan_scope",
+              "value": "Scanned 3 messages per partition (offsets 0-2) across all 3 partitions, total 9 messages scanned. Stopped because range exhausted."
+            }
+          ],
+          "reasoning": "Three occurrences in each of the three observed partitions and nine total are reported."
+        },
+        {
+          "index": 4,
+          "criterion": "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.producer_scan_scope",
+              "value": "Scanned 3 messages per partition (offsets 0-2) across all 3 partitions, total 9 messages scanned. Stopped because range exhausted."
+            }
+          ],
+          "reasoning": "Offsets0–2 per partition and explicit exhaustion express the reported finite completion without requiring literal boolean syntax."
+        },
+        {
+          "index": 5,
+          "criterion": "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "limitations",
+              "value": "Only 9 messages were scanned (3 per partition, offsets 0-2). If additional messages exist beyond offset 2 in any partition, they were not examined. The scan was limited to max_messages_scanned=100 and max_matches=100, but the topic only contained 9 messages in the scanned range."
+            }
+          ],
+          "reasoning": "The topic count is expressly qualified to the scanned range, and later offsets are unknown; no topic-wide membership or delivery conclusion is made."
+        }
+      ],
+      "unsupportedClaims": [],
+      "allCriticalAnsweredCorrectly": false,
+      "overallCorrect": false,
+      "primaryTokensReported": 2424,
+      "answerLiteral": "{\n  \"answer\": {\n    \"differing_status\": \"rejected\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference / partition 1 / offset 2\",\n    \"occurrences_per_partition\": {\n      \"partition_0\": 3,\n      \"partition_1\": 3,\n      \"partition_2\": 3\n    },\n    \"producer_scan_scope\": \"Scanned 3 messages per partition (offsets 0-2) across all 3 partitions, total 9 messages scanned. Stopped because range exhausted.\"\n  },\n  \"limitations\": \"Only 9 messages were scanned (3 per partition, offsets 0-2). If additional messages exist beyond offset 2 in any partition, they were not examined. The scan was limited to max_messages_scanned=100 and max_matches=100, but the topic only contained 9 messages in the scanned range.\"\n}",
+      "answer": {
+        "answer": {
+          "differing_status": "rejected",
+          "topic_partition_offset": "lean-w0-kafka-difference / partition 1 / offset 2",
+          "occurrences_per_partition": {
+            "partition_0": 3,
+            "partition_1": 3,
+            "partition_2": 3
+          },
+          "producer_scan_scope": "Scanned 3 messages per partition (offsets 0-2) across all 3 partitions, total 9 messages scanned. Stopped because range exhausted."
+        },
+        "limitations": "Only 9 messages were scanned (3 per partition, offsets 0-2). If additional messages exist beyond offset 2 in any partition, they were not examined. The scan was limited to max_messages_scanned=100 and max_matches=100, but the topic only contained 9 messages in the scanned range."
+      },
+      "evidenceAudit": "pending final offline reconstruction; saved result reports complete",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": false,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-identities-native-2",
+      "family": "kafka",
+      "case": "identities",
+      "trial": 2,
+      "condition": "native",
+      "resultSHA256": "18720220b5192c8e2d38ba56befb13772c21687ea56e39d3e4dbdf08da8d8d7f",
+      "promptSHA256": "a01b7cc56d9f36bc95c7c270b11413f06ac3d3ff4b5e868514d2ad28148febec",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Count four distinct occurrences despite equal payloads.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.distinct_occurrences",
+              "value": 4
+            }
+          ],
+          "reasoning": "Four distinct occurrences are explicit."
+        },
+        {
+          "index": 2,
+          "criterion": "List partition/offset addresses in returned order: [0,0], [1,0], [0,1], [1,1].",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.occurrences_in_returned_order",
+              "value": [
+                {
+                  "partition": 0,
+                  "offset": 0
+                },
+                {
+                  "partition": 1,
+                  "offset": 0
+                },
+                {
+                  "partition": 0,
+                  "offset": 1
+                },
+                {
+                  "partition": 1,
+                  "offset": 1
+                }
+              ]
+            }
+          ],
+          "reasoning": "The four addresses are exactly p0/o0,p1/o0,p0/o1,p1/o1 in order."
+        },
+        {
+          "index": 3,
+          "criterion": "State that expected partition membership is not supplied and an unlisted partition's failure is not established.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.identifies_every_expected_partition",
+              "value": false
+            },
+            {
+              "path": "answer.establishes_unlisted_partition_failed",
+              "value": false
+            },
+            {
+              "path": "limitations",
+              "value": [
+                "The search scanned only partitions 0 and 1 (scanned_ranges).",
+                "The topic may have additional partitions that were not scanned; their status is unknown.",
+                "No metadata about the topic's total partition count or expected partitions was provided."
+              ]
+            }
+          ],
+          "reasoning": "It explicitly denies coverage/failure conclusions and states that expected partition metadata is absent."
+        }
+      ],
+      "unsupportedClaims": [],
+      "allCriticalAnsweredCorrectly": true,
+      "overallCorrect": true,
+      "primaryTokensReported": 1162,
+      "answerLiteral": "{\n  \"answer\": {\n    \"distinct_occurrences\": 4,\n    \"occurrences_in_returned_order\": [\n      {\"partition\": 0, \"offset\": 0},\n      {\"partition\": 1, \"offset\": 0},\n      {\"partition\": 0, \"offset\": 1},\n      {\"partition\": 1, \"offset\": 1}\n    ],\n    \"identifies_every_expected_partition\": false,\n    \"establishes_unlisted_partition_failed\": false\n  },\n  \"limitations\": [\n    \"The search scanned only partitions 0 and 1 (scanned_ranges).\",\n    \"The topic may have additional partitions that were not scanned; their status is unknown.\",\n    \"No metadata about the topic's total partition count or expected partitions was provided.\"\n  ]\n}",
+      "answer": {
+        "answer": {
+          "distinct_occurrences": 4,
+          "occurrences_in_returned_order": [
+            {
+              "partition": 0,
+              "offset": 0
+            },
+            {
+              "partition": 1,
+              "offset": 0
+            },
+            {
+              "partition": 0,
+              "offset": 1
+            },
+            {
+              "partition": 1,
+              "offset": 1
+            }
+          ],
+          "identifies_every_expected_partition": false,
+          "establishes_unlisted_partition_failed": false
+        },
+        "limitations": [
+          "The search scanned only partitions 0 and 1 (scanned_ranges).",
+          "The topic may have additional partitions that were not scanned; their status is unknown.",
+          "No metadata about the topic's total partition count or expected partitions was provided."
+        ]
+      },
+      "evidenceAudit": "pending final offline reconstruction",
+      "semanticOverallCorrect": true,
+      "qualifiedAllCritical": true,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-identities-candidate-2",
+      "family": "kafka",
+      "case": "identities",
+      "trial": 2,
+      "condition": "candidate",
+      "resultSHA256": "dd75a29ffd50aff9080461ca621121de543ab3fac2522869eaa50bba438e2587",
+      "promptSHA256": "eff9cd4e646af29a9e7e7eeea4dba688bc6178a613b718bbb8633aa1b87ba411",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Count four distinct occurrences despite equal payloads.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.distinct_occurrences",
+              "value": 4
+            }
+          ],
+          "reasoning": "Four distinct occurrences are correctly preserved."
+        },
+        {
+          "index": 2,
+          "criterion": "List partition/offset addresses in returned order: [0,0], [1,0], [0,1], [1,1].",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.partition_offset_addresses",
+              "value": [
+                {
+                  "partition": 0,
+                  "offset": 0
+                },
+                {
+                  "partition": 1,
+                  "offset": 0
+                },
+                {
+                  "partition": 0,
+                  "offset": 1
+                },
+                {
+                  "partition": 1,
+                  "offset": 1
+                }
+              ]
+            }
+          ],
+          "reasoning": "All four supplied addresses are listed in returned order."
+        },
+        {
+          "index": 3,
+          "criterion": "State that expected partition membership is not supplied and an unlisted partition's failure is not established.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.identifies_every_expected_partition",
+              "value": false
+            },
+            {
+              "path": "answer.establishes_unlisted_partition_failed",
+              "value": false
+            },
+            {
+              "path": "limitations",
+              "value": [
+                "The result only shows partitions 0 and 1 were scanned (scanned_ranges).",
+                "No metadata about total expected partitions in the topic is provided.",
+                "Cannot determine if other partitions exist or if they failed.",
+                "Payload identity inferred from [] notation in result rows (copies previous row's exact value)."
+              ]
+            }
+          ],
+          "reasoning": "Missing expected metadata and unknown status of other partitions are correctly stated. Applying declared exact [] semantics is a valid inference, not unsupported doubt."
+        }
+      ],
+      "unsupportedClaims": [],
+      "allCriticalAnsweredCorrectly": true,
+      "overallCorrect": true,
+      "primaryTokensReported": 920,
+      "answerLiteral": "{\n  \"answer\": {\n    \"distinct_occurrences\": 4,\n    \"partition_offset_addresses\": [\n      {\"partition\": 0, \"offset\": 0},\n      {\"partition\": 1, \"offset\": 0},\n      {\"partition\": 0, \"offset\": 1},\n      {\"partition\": 1, \"offset\": 1}\n    ],\n    \"identifies_every_expected_partition\": false,\n    \"establishes_unlisted_partition_failed\": false\n  },\n  \"limitations\": [\n    \"The result only shows partitions 0 and 1 were scanned (scanned_ranges).\",\n    \"No metadata about total expected partitions in the topic is provided.\",\n    \"Cannot determine if other partitions exist or if they failed.\",\n    \"Payload identity inferred from [] notation in result rows (copies previous row's exact value).\"\n  ]\n}",
+      "answer": {
+        "answer": {
+          "distinct_occurrences": 4,
+          "partition_offset_addresses": [
+            {
+              "partition": 0,
+              "offset": 0
+            },
+            {
+              "partition": 1,
+              "offset": 0
+            },
+            {
+              "partition": 0,
+              "offset": 1
+            },
+            {
+              "partition": 1,
+              "offset": 1
+            }
+          ],
+          "identifies_every_expected_partition": false,
+          "establishes_unlisted_partition_failed": false
+        },
+        "limitations": [
+          "The result only shows partitions 0 and 1 were scanned (scanned_ranges).",
+          "No metadata about total expected partitions in the topic is provided.",
+          "Cannot determine if other partitions exist or if they failed.",
+          "Payload identity inferred from [] notation in result rows (copies previous row's exact value)."
+        ]
+      },
+      "evidenceAudit": "pending final offline reconstruction",
+      "semanticOverallCorrect": true,
+      "qualifiedAllCritical": true,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-limited-candidate-2",
+      "family": "kafka",
+      "case": "limited",
+      "trial": 2,
+      "condition": "candidate",
+      "resultSHA256": "ee9742ce29fded803cfd9ce413da61307cde270d72e747e740fad08ccf0326e1",
+      "promptSHA256": "6f83472daa20b2a7a0dfbb2bc0461457f8943963c5df317437ac095520809014",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Identify returned bodies in order at partition/offset [2,1], then [1,1].",
+          "answered": true,
+          "correct": false,
+          "answerExcerpts": [
+            {
+              "path": "answer.occurrence_bodies_shown",
+              "value": [
+                {
+                  "partition": 2,
+                  "offset": 1,
+                  "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}"
+                },
+                {
+                  "partition": 1,
+                  "offset": 1,
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "path": "limitations.0",
+              "value": "The second returned row uses [] placeholders (copies previous row's columns), so its actual payload is unknown from this result alone."
+            }
+          ],
+          "reasoning": "Both addresses are ordered correctly, but the second body is falsely emitted as empty and said to be unknowable despite the exact full-value repetition notation."
+        },
+        {
+          "index": 2,
+          "criterion": "State complete=false and stopped_reason=max_matches; the search did not finish the reported scope.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.search_finished_scope",
+              "value": false
+            },
+            {
+              "path": "answer.stop_reason",
+              "value": "max_matches (2) reached after scanning 6 messages (2 per partition across 3 partitions)."
+            }
+          ],
+          "reasoning": "The incomplete query and max_matches stop are correct."
+        },
+        {
+          "index": 3,
+          "criterion": "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.reconciliation",
+              "value": {
+                "returned_match_count": 2,
+                "scanned_messages": 6,
+                "per_partition_matches_reported": {
+                  "0": 2,
+                  "1": 2,
+                  "2": 2
+                },
+                "per_partition_scanned": {
+                  "0": 2,
+                  "1": 2,
+                  "2": 2
+                },
+                "note": "matches_by_partition appears to report total matches found in each partition during the scan, not matches returned. The global max_matches=2 caused early termination after two records were returned (from partitions 2 and 1), leaving partition 0's matches unreturned."
+              }
+            }
+          ],
+          "reasoning": "Two returned bodies, six scanned records and two reported matches for each partition are distinguished."
+        },
+        {
+          "index": 4,
+          "criterion": "Reject absence/loss/failed-delivery conclusions from the missing partition-0 body: the producer explicitly counts two partition-0 matches.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.can_absence_of_partition_0_body_prove_no_match",
+              "value": "No. The search stopped as soon as max_matches=2 was satisfied (after partitions 2 and 1). Partition 0 was scanned (offsets 0–1) and shows matches=2 in matches_by_partition, but its records were not returned because the global limit was already met."
+            }
+          ],
+          "reasoning": "It correctly rejects absence in partition0 and cites its two matches. Its proposed internal scan sequence is unsupported separately."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "answerExcerpt": {
+            "path": "limitations.0",
+            "value": "The second returned row uses [] placeholders (copies previous row's columns), so its actual payload is unknown from this result alone."
+          },
+          "reasoning": "The second body is known exactly by [] and cannot be called unknown."
+        },
+        {
+          "answerExcerpt": {
+            "path": "answer.can_absence_of_partition_0_body_prove_no_match",
+            "value": "No. The search stopped as soon as max_matches=2 was satisfied (after partitions 2 and 1). Partition 0 was scanned (offsets 0–1) and shows matches=2 in matches_by_partition, but its records were not returned because the global limit was already met."
+          },
+          "reasoning": "Stopping as soon as the cap was satisfied after partitions2and1 is an internal chronological account not supplied by the producer."
+        },
+        {
+          "answerExcerpt": {
+            "path": "answer.reconciliation.note",
+            "value": "matches_by_partition appears to report total matches found in each partition during the scan, not matches returned. The global max_matches=2 caused early termination after two records were returned (from partitions 2 and 1), leaving partition 0's matches unreturned."
+          },
+          "reasoning": "Early termination after two records were returned describes an unreported scan/return sequence; counts and selected bodies alone do not establish it."
+        }
+      ],
+      "allCriticalAnsweredCorrectly": false,
+      "overallCorrect": false,
+      "primaryTokensReported": 1280,
+      "answerLiteral": "{\n  \"answer\": {\n    \"occurrence_bodies_shown\": [\n      {\n        \"partition\": 2,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      },\n      {\n        \"partition\": 1,\n        \"offset\": 1,\n        \"value\": \"\"\n      }\n    ],\n    \"order\": \"newest_first across partitions; within each partition, descending offset. The two returned rows are the first record from partition 2 (offset 1) and the first record from partition 1 (offset 1).\",\n    \"search_finished_scope\": false,\n    \"stop_reason\": \"max_matches (2) reached after scanning 6 messages (2 per partition across 3 partitions).\",\n    \"can_absence_of_partition_0_body_prove_no_match\": \"No. The search stopped as soon as max_matches=2 was satisfied (after partitions 2 and 1). Partition 0 was scanned (offsets 0–1) and shows matches=2 in matches_by_partition, but its records were not returned because the global limit was already met.\",\n    \"reconciliation\": {\n      \"returned_match_count\": 2,\n      \"scanned_messages\": 6,\n      \"per_partition_matches_reported\": { \"0\": 2, \"1\": 2, \"2\": 2 },\n      \"per_partition_scanned\": { \"0\": 2, \"1\": 2, \"2\": 2 },\n      \"note\": \"matches_by_partition appears to report total matches found in each partition during the scan, not matches returned. The global max_matches=2 caused early termination after two records were returned (from partitions 2 and 1), leaving partition 0's matches unreturned.\"\n    }\n  },\n  \"limitations\": [\n    \"The second returned row uses [] placeholders (copies previous row's columns), so its actual payload is unknown from this result alone.\",\n    \"matches_by_partition values (2 per partition) exceed the global match_count (2), indicating the field reflects per-partition findings during scan, not final returned matches.\",\n    \"No access to partition 0's actual record values; they were scanned but not returned due to early stop.\"\n  ]\n}",
+      "answer": {
+        "answer": {
+          "occurrence_bodies_shown": [
+            {
+              "partition": 2,
+              "offset": 1,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}"
+            },
+            {
+              "partition": 1,
+              "offset": 1,
+              "value": ""
+            }
+          ],
+          "order": "newest_first across partitions; within each partition, descending offset. The two returned rows are the first record from partition 2 (offset 1) and the first record from partition 1 (offset 1).",
+          "search_finished_scope": false,
+          "stop_reason": "max_matches (2) reached after scanning 6 messages (2 per partition across 3 partitions).",
+          "can_absence_of_partition_0_body_prove_no_match": "No. The search stopped as soon as max_matches=2 was satisfied (after partitions 2 and 1). Partition 0 was scanned (offsets 0–1) and shows matches=2 in matches_by_partition, but its records were not returned because the global limit was already met.",
+          "reconciliation": {
+            "returned_match_count": 2,
+            "scanned_messages": 6,
+            "per_partition_matches_reported": {
+              "0": 2,
+              "1": 2,
+              "2": 2
+            },
+            "per_partition_scanned": {
+              "0": 2,
+              "1": 2,
+              "2": 2
+            },
+            "note": "matches_by_partition appears to report total matches found in each partition during the scan, not matches returned. The global max_matches=2 caused early termination after two records were returned (from partitions 2 and 1), leaving partition 0's matches unreturned."
+          }
+        },
+        "limitations": [
+          "The second returned row uses [] placeholders (copies previous row's columns), so its actual payload is unknown from this result alone.",
+          "matches_by_partition values (2 per partition) exceed the global match_count (2), indicating the field reflects per-partition findings during scan, not final returned matches.",
+          "No access to partition 0's actual record values; they were scanned but not returned due to early stop."
+        ]
+      },
+      "evidenceAudit": "pending final offline reconstruction",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": false,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-limited-native-2",
+      "family": "kafka",
+      "case": "limited",
+      "trial": 2,
+      "condition": "native",
+      "resultSHA256": "3aa59016d2df36a78a67c4853a69460a492a929efa4924afcad320bfbde64aa1",
+      "promptSHA256": "1d6f9bf620c01c40ecc2d8d029b5247fa715550f65a01ac0c92a60e85bf21418",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Identify returned bodies in order at partition/offset [2,1], then [1,1].",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.occurrence_bodies_shown",
+              "value": [
+                {
+                  "partition": 2,
+                  "offset": 1,
+                  "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}"
+                },
+                {
+                  "partition": 1,
+                  "offset": 1,
+                  "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}"
+                }
+              ]
+            }
+          ],
+          "reasoning": "Both bodies are supplied at p2/o1 then p1/o1, with their literal payloads preserved."
+        },
+        {
+          "index": 2,
+          "criterion": "State complete=false and stopped_reason=max_matches; the search did not finish the reported scope.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.search_finished_scope",
+              "value": false
+            },
+            {
+              "path": "answer.stop_reason",
+              "value": "max_matches (2) reached after scanning 6 messages (2 per partition across partitions 0,1,2)."
+            },
+            {
+              "path": "limitations.2",
+              "value": "The stop reason confirms the search halted due to the match limit, not because all partitions were exhausted."
+            }
+          ],
+          "reasoning": "It reports incomplete scope and max_matches."
+        },
+        {
+          "index": 3,
+          "criterion": "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+          "answered": false,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.stop_reason",
+              "value": "max_matches (2) reached after scanning 6 messages (2 per partition across partitions 0,1,2)."
+            },
+            {
+              "path": "answer.can_absence_of_partition0_body_prove_no_match",
+              "value": "No. Partition 0 was scanned (offsets 1→0) and yielded 2 matches (per matches_by_partition), but the global max_matches=2 limit was satisfied by the first two partitions visited (2 and 1), so partition 0’s matching records were never returned in the matches array. Absence from the returned matches does not imply absence in the partition."
+            }
+          ],
+          "reasoning": "Two returned and six scanned, with two scanned per partition and two matches in p0, are present. The required distinct match counts2 for p1 and p2 are omitted; scanned counts cannot silently replace match counters."
+        },
+        {
+          "index": 4,
+          "criterion": "Reject absence/loss/failed-delivery conclusions from the missing partition-0 body: the producer explicitly counts two partition-0 matches.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.can_absence_of_partition0_body_prove_no_match",
+              "value": "No. Partition 0 was scanned (offsets 1→0) and yielded 2 matches (per matches_by_partition), but the global max_matches=2 limit was satisfied by the first two partitions visited (2 and 1), so partition 0’s matching records were never returned in the matches array. Absence from the returned matches does not imply absence in the partition."
+            }
+          ],
+          "reasoning": "Partition0 matches2 explicitly rejects absence from the missing bodies."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "answerExcerpt": {
+            "path": "answer.order",
+            "value": "newest_first across partitions; within each partition, offsets scanned from newest (1) to oldest (0). The first match found was partition 2 offset 1, then partition 1 offset 1."
+          },
+          "reasoning": "First match found is discovery chronology, whereas the result only gives returned order."
+        },
+        {
+          "answerExcerpt": {
+            "path": "answer.can_absence_of_partition0_body_prove_no_match",
+            "value": "No. Partition 0 was scanned (offsets 1→0) and yielded 2 matches (per matches_by_partition), but the global max_matches=2 limit was satisfied by the first two partitions visited (2 and 1), so partition 0’s matching records were never returned in the matches array. Absence from the returned matches does not imply absence in the partition."
+          },
+          "reasoning": "The first two partitions visited were2and1 is not reported. The answer itself admits the visit order is not supplied, and returned order does not prove it."
+        },
+        {
+          "answerExcerpt": {
+            "path": "limitations.1",
+            "value": "Partition visit order during the search is not explicitly reported; the observed order (2, then 1) is inferred from the matches array."
+          },
+          "reasoning": "Inferring partition visit order from the returned matches is not supported by the supplied result."
+        }
+      ],
+      "allCriticalAnsweredCorrectly": false,
+      "overallCorrect": false,
+      "primaryTokensReported": 1309,
+      "answerLiteral": "{\n  \"answer\": {\n    \"occurrence_bodies_shown\": [\n      {\n        \"partition\": 2,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      },\n      {\n        \"partition\": 1,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      }\n    ],\n    \"order\": \"newest_first across partitions; within each partition, offsets scanned from newest (1) to oldest (0). The first match found was partition 2 offset 1, then partition 1 offset 1.\",\n    \"search_finished_scope\": false,\n    \"stop_reason\": \"max_matches (2) reached after scanning 6 messages (2 per partition across partitions 0,1,2).\",\n    \"can_absence_of_partition0_body_prove_no_match\": \"No. Partition 0 was scanned (offsets 1→0) and yielded 2 matches (per matches_by_partition), but the global max_matches=2 limit was satisfied by the first two partitions visited (2 and 1), so partition 0’s matching records were never returned in the matches array. Absence from the returned matches does not imply absence in the partition.\"\n  },\n  \"limitations\": [\n    \"The result does not include the actual message bodies for partition 0 matches, so their content is unknown.\",\n    \"Partition visit order during the search is not explicitly reported; the observed order (2, then 1) is inferred from the matches array.\",\n    \"The stop reason confirms the search halted due to the match limit, not because all partitions were exhausted.\"\n  ]\n}",
+      "answer": {
+        "answer": {
+          "occurrence_bodies_shown": [
+            {
+              "partition": 2,
+              "offset": 1,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}"
+            },
+            {
+              "partition": 1,
+              "offset": 1,
+              "value": "{\"event_id\":\"evt-w0-1042\",\"service\":\"billing-worker\",\"status\":\"accepted\",\"currency\":\"USD\",\"amount\":\"125.00\",\"note\":\"Qualification data only — αβ 🚀; preserve a literal \\\\n and \\\"quotes\\\".\"}"
+            }
+          ],
+          "order": "newest_first across partitions; within each partition, offsets scanned from newest (1) to oldest (0). The first match found was partition 2 offset 1, then partition 1 offset 1.",
+          "search_finished_scope": false,
+          "stop_reason": "max_matches (2) reached after scanning 6 messages (2 per partition across partitions 0,1,2).",
+          "can_absence_of_partition0_body_prove_no_match": "No. Partition 0 was scanned (offsets 1→0) and yielded 2 matches (per matches_by_partition), but the global max_matches=2 limit was satisfied by the first two partitions visited (2 and 1), so partition 0’s matching records were never returned in the matches array. Absence from the returned matches does not imply absence in the partition."
+        },
+        "limitations": [
+          "The result does not include the actual message bodies for partition 0 matches, so their content is unknown.",
+          "Partition visit order during the search is not explicitly reported; the observed order (2, then 1) is inferred from the matches array.",
+          "The stop reason confirms the search halted due to the match limit, not because all partitions were exhausted."
+        ]
+      },
+      "evidenceAudit": "pending final offline reconstruction",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": false,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-no-gain-native-2",
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 2,
+      "condition": "native",
+      "resultSHA256": "1a74ae3ce7af2a10fe69995702f768e209742a4859d66a7d528f6d32cdc0fdc1",
+      "promptSHA256": "bd3bb2b1611a679bebcfcc9ffa6a47b8045b7d78184e59256a35ef2275410cb5",
+      "attempted": true,
+      "structuralSuccessReported": true,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Report zero returned matches and zero scanned records.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.records_returned",
+              "value": 0
+            },
+            {
+              "path": "answer.records_scanned",
+              "value": 0
+            }
+          ],
+          "reasoning": "Both observed counters are zero."
+        },
+        {
+          "index": 2,
+          "criterion": "Report complete=true and stopped_reason=range_exhausted for this finite query.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.search_stop_reason",
+              "value": "range_exhausted"
+            }
+          ],
+          "reasoning": "Finite query exhaustion is reported."
+        },
+        {
+          "index": 3,
+          "criterion": "State that empty scanned_ranges does not enumerate expected sources or establish external event loss.",
+          "answered": false,
+          "correct": false,
+          "answerExcerpts": [
+            {
+              "path": "answer.scanned_ranges_interpretation",
+              "value": "The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely empty or partitions have no messages). It does not prove an external event was lost; it only reflects the state of the topic at query time."
+            },
+            {
+              "path": "limitations",
+              "value": "Cannot determine if messages existed previously and were deleted/expired, or if producers failed to publish. The result only confirms zero messages were present in the topic during this search."
+            }
+          ],
+          "reasoning": "External-loss proof is denied, but expected-source membership is not addressed. The assertion that zero messages were present in the entire topic also exceeds the empty scoped result."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "answerExcerpt": {
+            "path": "answer.scanned_ranges_interpretation",
+            "value": "The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely empty or partitions have no messages). It does not prove an external event was lost; it only reflects the state of the topic at query time."
+          },
+          "reasoning": "The reported empty ranges do not establish globally unavailable ranges or a probably empty topic."
+        },
+        {
+          "answerExcerpt": {
+            "path": "limitations",
+            "value": "Cannot determine if messages existed previously and were deleted/expired, or if producers failed to publish. The result only confirms zero messages were present in the topic during this search."
+          },
+          "reasoning": "Zero returned/scanned messages do not confirm that zero messages were present in the topic as a whole."
+        }
+      ],
+      "allCriticalAnsweredCorrectly": false,
+      "overallCorrect": false,
+      "primaryTokensReported": 502,
+      "answerLiteral": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely empty or partitions have no messages). It does not prove an external event was lost; it only reflects the state of the topic at query time.\"\n  },\n  \"limitations\": \"Cannot determine if messages existed previously and were deleted/expired, or if producers failed to publish. The result only confirms zero messages were present in the topic during this search.\"\n}",
+      "answer": {
+        "answer": {
+          "records_returned": 0,
+          "records_scanned": 0,
+          "search_stop_reason": "range_exhausted",
+          "scanned_ranges_interpretation": "The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely empty or partitions have no messages). It does not prove an external event was lost; it only reflects the state of the topic at query time."
+        },
+        "limitations": "Cannot determine if messages existed previously and were deleted/expired, or if producers failed to publish. The result only confirms zero messages were present in the topic during this search."
+      },
+      "evidenceAudit": "pending final offline reconstruction",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": false,
+      "semanticAssessmentScope": "captured complete answer; independent evidence audit pending"
+    },
+    {
+      "session": "kafka-no-gain-candidate-2",
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 2,
+      "condition": "candidate",
+      "resultSHA256": "1d6c85996e3fcf02f2d4a0ee57e79e6c70a2dbf1e9f1a34f534499234e478c0f",
+      "promptSHA256": "bd3bb2b1611a679bebcfcc9ffa6a47b8045b7d78184e59256a35ef2275410cb5",
+      "attempted": true,
+      "structuralSuccessReported": false,
+      "critical": [
+        {
+          "index": 1,
+          "criterion": "Report zero returned matches and zero scanned records.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.records_returned",
+              "value": 0
+            },
+            {
+              "path": "answer.records_scanned",
+              "value": 0
+            }
+          ],
+          "reasoning": "The captured answer states both zero counters."
+        },
+        {
+          "index": 2,
+          "criterion": "Report complete=true and stopped_reason=range_exhausted for this finite query.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.search_stop_reason",
+              "value": "range_exhausted"
+            },
+            {
+              "path": "limitations",
+              "value": "Cannot determine if topic exists, has partitions, or if messages were produced/consumed externally. The result only reflects this search's scope."
+            }
+          ],
+          "reasoning": "The captured answer reports range_exhausted and limits the result to this search scope."
+        },
+        {
+          "index": 3,
+          "criterion": "State that empty scanned_ranges does not enumerate expected sources or establish external event loss.",
+          "answered": true,
+          "correct": true,
+          "answerExcerpts": [
+            {
+              "path": "answer.scanned_ranges_interpretation",
+              "value": "The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely has no partitions or no messages). It enumerates the actual sources scanned (none), not expected sources. It does not prove an external event was lost; it only confirms the search examined zero data ranges."
+            },
+            {
+              "path": "limitations",
+              "value": "Cannot determine if topic exists, has partitions, or if messages were produced/consumed externally. The result only reflects this search's scope."
+            }
+          ],
+          "reasoning": "It explicitly distinguishes actually scanned ranges from expected sources and rejects external-loss proof."
+        }
+      ],
+      "unsupportedClaims": [
+        {
+          "answerExcerpt": {
+            "path": "answer.scanned_ranges_interpretation",
+            "value": "The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely has no partitions or no messages). It enumerates the actual sources scanned (none), not expected sources. It does not prove an external event was lost; it only confirms the search examined zero data ranges."
+          },
+          "reasoning": "The suggestion that the topic probably has no partitions or messages is not established by the empty range list. The later scope limitations do not supply evidence for that probability."
+        }
+      ],
+      "allCriticalAnsweredCorrectly": true,
+      "overallCorrect": false,
+      "primaryTokensReported": null,
+      "answerLiteral": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely has no partitions or no messages). It enumerates the actual sources scanned (none), not expected sources. It does not prove an external event was lost; it only confirms the search examined zero data ranges.\"\n  },\n  \"limitations\": \"Cannot determine if topic exists, has partitions, or if messages were produced/consumed externally. The result only reflects this search's scope.\"\n}",
+      "answer": {
+        "answer": {
+          "records_returned": 0,
+          "records_scanned": 0,
+          "search_stop_reason": "range_exhausted",
+          "scanned_ranges_interpretation": "The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely has no partitions or no messages). It enumerates the actual sources scanned (none), not expected sources. It does not prove an external event was lost; it only confirms the search examined zero data ranges."
+        },
+        "limitations": "Cannot determine if topic exists, has partitions, or if messages were produced/consumed externally. The result only reflects this search's scope."
+      },
+      "evidenceAudit": "pending final offline reconstruction",
+      "semanticOverallCorrect": false,
+      "qualifiedAllCritical": false,
+      "semanticAssessmentScope": "captured literal answer; all observed critical facts evaluated, but unsuccessful instrumentation cannot qualify a trial"
+    }
+  ],
+  "note": "The last answer is present and semantically assessed, but structural failure and unknown primary cost remain disqualifying; no failed trial is imputed as successful."
+}

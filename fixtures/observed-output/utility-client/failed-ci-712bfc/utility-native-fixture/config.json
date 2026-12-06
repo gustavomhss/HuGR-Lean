@@ -1,0 +1,55 @@
+{
+  "model": "utility-fixture/boundary",
+  "small_model": "utility-fixture/boundary",
+  "enabled_providers": [
+    "utility-fixture"
+  ],
+  "default_agent": "utility-replay",
+  "agent": {
+    "utility-replay": {
+      "mode": "primary",
+      "prompt": "Return the fixture answer.",
+      "temperature": 0,
+      "permission": {
+        "*": "deny"
+      }
+    }
+  },
+  "permission": {
+    "*": "deny"
+  },
+  "mcp": {},
+  "plugin": [],
+  "instructions": [],
+  "share": "disabled",
+  "autoupdate": false,
+  "snapshot": false,
+  "compaction": {
+    "auto": false,
+    "prune": false
+  },
+  "lsp": false,
+  "formatter": false,
+  "experimental": {
+    "openTelemetry": true
+  },
+  "provider": {
+    "utility-fixture": {
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://127.0.0.1:38803/v1",
+        "apiKey": "local-fixture-only"
+      },
+      "models": {
+        "boundary": {
+          "name": "Offline transport fixture",
+          "temperature": true,
+          "limit": {
+            "context": 128000,
+            "output": 4096
+          }
+        }
+      }
+    }
+  }
+}

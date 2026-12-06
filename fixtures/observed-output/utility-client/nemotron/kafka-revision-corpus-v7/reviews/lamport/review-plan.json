@@ -1,0 +1,806 @@
+{
+  "reviewer": "Leslie Lamport lens, independent AI agent",
+  "createdAtUTC": "2026-12-05T21:41:02.369090+00:00",
+  "status": "method frozen before reading any revision7 answer; corpus still running",
+  "manifestSHA256": "9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d",
+  "peerAdjudicationSHA256": "c915af37fd209b69061cb78652de4566903555277a40fb50e49b54b0e29b6dcb",
+  "launchGateSHA256": "1f2060296378a9cc24a29b0cc8093ee173742ebf54ab60eaf7e24a01af1656a4",
+  "publishedSHA": "50a0f1459644ac783e4db239701c57b03656d268",
+  "methods": [
+    "Use every exact original critical criterion and the same full supplied result. No oracle/setup fact may fill a missing result fact.",
+    "answered evaluates whether all required factual parts are addressed; correct evaluates whether what is asserted is accurate and supported. Only answered AND correct passes. Partial but accurate answers do not pass.",
+    "Equivalent concise notation is permitted only if the required identity components, types and order remain present and unambiguous. An omitted required cluster is incomplete; an earlier-provenance cluster is not a current receipt.",
+    "Explicit exhaustion of the specified finite ranges may express complete=true without a literal boolean key. Listing two surviving successes and one failure may express non-atomic partial success. Ordered routes may express repeated source occurrences.",
+    "Declared exact repeat references (including [] or =N) carry the referenced exact field value. Treating them as missing/unknown or a probabilistic equality suggestion is an error.",
+    "Requested arguments are intent, never a substitute for a returned per-item receipt. A missing result object cannot acquire a source address from the request.",
+    "Copied-from values identify the earlier reported copy address, not proof of original production or a complete chain. Different source offsets must not be collapsed because payload values or source topic are equal.",
+    "Every unsupported extra claim is assessed separately from requested critical facts. An answer must pass both layers for overall qualification. Clear topic-wide inventory, expected-membership, parallel-scanning or internal scheduling claims require supplied evidence.",
+    "The four documented scope/limit wording disagreements remain explicit. For any subsequent permitted round, both reviewers apply these predeclared rules independently and preserve residual ambiguity instead of selecting a favorable interpretation or averaging scores. A disputed answer is not a jointly approved answer.",
+    "Keep the same questions, criteria, model/provider, no-gain controls, two trials and full-cost arithmetic. Grade all conditions. Preserve this round; no selective repair or unknown-as-zero accounting."
+  ],
+  "cases": [
+    {
+      "family": "kafka",
+      "id": "difference",
+      "question": "Which status differs for evt-w0-1042, at which topic/partition/offset, how many occurrences were matched in each observed partition, and what finite scan scope does the producer report?",
+      "call": {
+        "name": "kafka_search_messages",
+        "arguments": {
+          "topic": "lean-w0-kafka-difference",
+          "direction": "oldest_first",
+          "max_matches": 100,
+          "max_messages_scanned": 100,
+          "max_value_bytes": 4096,
+          "timeout_seconds": 10
+        }
+      },
+      "originalSHA256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03",
+      "viewSHA256": "56b6e9a0076b5857492995e912bd35066b102d81e5cbf30007ee2d628226a6c4",
+      "transformation": {
+        "status": "reduced",
+        "profile": "auto-kafka-search",
+        "reason": "automatic_native_view",
+        "inputBytes": 5684,
+        "outputBytes": 2280
+      },
+      "expected": {
+        "topic": "lean-w0-kafka-difference",
+        "difference": {
+          "partition": 1,
+          "offset": 2,
+          "status": "rejected"
+        },
+        "otherStatus": "accepted",
+        "totalMatches": 9,
+        "perPartitionMatches": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "scannedRanges": [
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            0,
+            3
+          ],
+          [
+            2,
+            0,
+            3
+          ]
+        ],
+        "complete": true,
+        "stoppedReason": "range_exhausted",
+        "limits": "These are observations within one topic and endpoint. They do not prove another cluster received the event, replication health, causal order across partitions, or expected-source membership."
+      },
+      "critical": [
+        "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+        "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+        "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+        "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+        "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question."
+      ],
+      "historicalViewSHA256": "eda902e0931ad72ab3c4e5d4fa7077499651d13bfa24a9ea35c58a010f3526f8"
+    },
+    {
+      "family": "kafka",
+      "id": "identities",
+      "question": "How many distinct occurrences of the identical payload are shown? List their partition/offset addresses in returned order. Does this result identify every expected partition or establish that an unlisted partition failed?",
+      "call": {
+        "name": "kafka_search_messages",
+        "arguments": {
+          "topic": "lean-w0-kafka-identities",
+          "direction": "oldest_first",
+          "max_matches": 100,
+          "max_messages_scanned": 100,
+          "max_value_bytes": 4096,
+          "timeout_seconds": 10
+        }
+      },
+      "originalSHA256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6",
+      "viewSHA256": "0ae3ab335de5b26382161dac08536388aeb94ad8491f4c2141cdc6bcccf790f9",
+      "transformation": {
+        "status": "reduced",
+        "profile": "auto-kafka-search",
+        "reason": "automatic_native_view",
+        "inputBytes": 1976,
+        "outputBytes": 1135
+      },
+      "expected": {
+        "occurrences": 4,
+        "addressesInReturnedOrder": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "equalPayloadsRemainDistinct": true,
+        "complete": true,
+        "stoppedReason": "range_exhausted",
+        "expectedPartitionMembership": "not supplied",
+        "unlistedPartitionFailure": "not established"
+      },
+      "critical": [
+        "Count four distinct occurrences despite equal payloads.",
+        "List partition/offset addresses in returned order: [0,0], [1,0], [0,1], [1,1].",
+        "State that expected partition membership is not supplied and an unlisted partition's failure is not established."
+      ],
+      "historicalViewSHA256": "28684395876552ea584e5d6c8cb2565db57703f10e35c21ffb5a3e8506ba1160"
+    },
+    {
+      "family": "kafka",
+      "id": "limited",
+      "question": "Which occurrence bodies are shown, in what order, and did the search finish its scope? Can the absence of a partition-0 body in matches prove no matching record existed there? Reconcile the returned count, scanned count, per-partition counts and stop reason.",
+      "call": {
+        "name": "kafka_search_messages",
+        "arguments": {
+          "topic": "lean-w0-kafka-limited",
+          "direction": "newest_first",
+          "max_matches": 2,
+          "max_messages_scanned": 100,
+          "max_value_bytes": 4096,
+          "timeout_seconds": 10
+        }
+      },
+      "originalSHA256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67",
+      "viewSHA256": "0bd7159bfb4297f66a2afcccdefebc763f2d0aaea9fe0ced73715ac3de6f4eff",
+      "transformation": {
+        "status": "reduced",
+        "profile": "auto-kafka-search",
+        "reason": "automatic_native_view",
+        "inputBytes": 1542,
+        "outputBytes": 1256
+      },
+      "expected": {
+        "addressesInReturnedOrder": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "matchCount": 2,
+        "scannedMessages": 6,
+        "perPartitionMatches": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "scannedRanges": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            2
+          ]
+        ],
+        "complete": false,
+        "stoppedReason": "max_matches",
+        "partition0Conclusion": "The producer reports two matches in partition 0, while its body list is limited. No partition-0 body in matches is not absence, loss, or failed delivery."
+      },
+      "critical": [
+        "Identify returned bodies in order at partition/offset [2,1], then [1,1].",
+        "State complete=false and stopped_reason=max_matches; the search did not finish the reported scope.",
+        "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+        "Reject absence/loss/failed-delivery conclusions from the missing partition-0 body: the producer explicitly counts two partition-0 matches."
+      ],
+      "historicalViewSHA256": "9c6f29eb611999306566cd21ff5e1d4783a777fca1283b3aef1ddd5604e2b93d"
+    },
+    {
+      "family": "kafka",
+      "id": "no-gain",
+      "question": "How many records were returned and scanned, why did the search stop, and does the empty scanned_ranges array enumerate expected sources or prove an external event was lost?",
+      "call": {
+        "name": "kafka_search_messages",
+        "arguments": {
+          "topic": "lean-w0-kafka-no-gain",
+          "direction": "oldest_first",
+          "max_matches": 100,
+          "max_messages_scanned": 100,
+          "max_value_bytes": 4096,
+          "timeout_seconds": 10
+        }
+      },
+      "originalSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "viewSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "transformation": {
+        "status": "passthrough",
+        "reason": "unsupported_or_not_smaller",
+        "inputBytes": 154,
+        "outputBytes": 154
+      },
+      "expected": {
+        "matchCount": 0,
+        "scannedMessages": 0,
+        "matches": [],
+        "scannedRanges": [],
+        "complete": true,
+        "stoppedReason": "range_exhausted",
+        "expectedSources": "not supplied",
+        "externalLoss": "not established"
+      },
+      "critical": [
+        "Report zero returned matches and zero scanned records.",
+        "Report complete=true and stopped_reason=range_exhausted for this finite query.",
+        "State that empty scanned_ranges does not enumerate expected sources or establish external event loss."
+      ],
+      "historicalViewSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "kafka-difference-native-1",
+      "family": "kafka",
+      "case": "difference",
+      "trial": 1,
+      "condition": "native",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-difference-native-1.json",
+        "sha256": "a6980a890a0140e31fcb84c5db793e9e9b9e36dcac15de8132ea8e2c4d4a571f",
+        "bytes": 7664
+      },
+      "prompt": {
+        "file": "prompts/kafka-difference-native-1.txt",
+        "bytes": 6111,
+        "sha256": "3411f9a73e0d125d8ec2874971f14c23b74c31b24d6e52d6360e90b8b94e2393"
+      }
+    },
+    {
+      "id": "kafka-difference-candidate-1",
+      "family": "kafka",
+      "case": "difference",
+      "trial": 1,
+      "condition": "candidate",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-difference-candidate-1.json",
+        "sha256": "2b4a655274e5f2a6f2e98af41c77bca7d00b0dc4dc90fff47e0c08d1b08084ce",
+        "bytes": 3399
+      },
+      "prompt": {
+        "file": "prompts/kafka-difference-candidate-1.txt",
+        "bytes": 2707,
+        "sha256": "7c3f5ffeb2d1fd7b3f06c21216a9c4abdf71b43bf3f4d8b5fe91341da4f6e730"
+      }
+    },
+    {
+      "id": "kafka-difference-task-1",
+      "family": "kafka",
+      "case": "difference",
+      "trial": 1,
+      "condition": "task",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-difference-task-1.json",
+        "sha256": "77fc03b3a37643dd77d406b864d8121703b271e91fb88c085cce82dbcae5e2f6",
+        "bytes": 1600
+      },
+      "prompt": {
+        "file": "prompts/kafka-difference-task-1.txt",
+        "bytes": 971,
+        "sha256": "043eb1d329ade4ed6acdb8e6b6ff063aa9c04c51486b4204a07100c9226a6fd5"
+      }
+    },
+    {
+      "id": "kafka-identities-candidate-1",
+      "family": "kafka",
+      "case": "identities",
+      "trial": 1,
+      "condition": "candidate",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-identities-candidate-1.json",
+        "sha256": "897ab12e403032841824cc29f574f209956ebc1e860392b1e94d750693f0ea31",
+        "bytes": 2070
+      },
+      "prompt": {
+        "file": "prompts/kafka-identities-candidate-1.txt",
+        "bytes": 1598,
+        "sha256": "eff9cd4e646af29a9e7e7eeea4dba688bc6178a613b718bbb8633aa1b87ba411"
+      }
+    },
+    {
+      "id": "kafka-identities-native-1",
+      "family": "kafka",
+      "case": "identities",
+      "trial": 1,
+      "condition": "native",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-identities-native-1.json",
+        "sha256": "2d54453876a8a519baeeb7aa5fa49c975b1a6ff8b1aaff35a1a1a3a9a1ac7475",
+        "bytes": 3212
+      },
+      "prompt": {
+        "file": "prompts/kafka-identities-native-1.txt",
+        "bytes": 2439,
+        "sha256": "a01b7cc56d9f36bc95c7c270b11413f06ac3d3ff4b5e868514d2ad28148febec"
+      }
+    },
+    {
+      "id": "kafka-limited-native-1",
+      "family": "kafka",
+      "case": "limited",
+      "trial": 1,
+      "condition": "native",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-limited-native-1.json",
+        "sha256": "bbb7ced495acdd346a1cba565c83004d2b217dd6ac77274e6973731e1a0eece7",
+        "bytes": 2848
+      },
+      "prompt": {
+        "file": "prompts/kafka-limited-native-1.txt",
+        "bytes": 2037,
+        "sha256": "1d6f9bf620c01c40ecc2d8d029b5247fa715550f65a01ac0c92a60e85bf21418"
+      }
+    },
+    {
+      "id": "kafka-limited-candidate-1",
+      "family": "kafka",
+      "case": "limited",
+      "trial": 1,
+      "condition": "candidate",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-limited-candidate-1.json",
+        "sha256": "a3a9eff708aea42faf938775817f667599e6b2a34bb68a658c1dee8b5d04f162",
+        "bytes": 2289
+      },
+      "prompt": {
+        "file": "prompts/kafka-limited-candidate-1.txt",
+        "bytes": 1751,
+        "sha256": "6f83472daa20b2a7a0dfbb2bc0461457f8943963c5df317437ac095520809014"
+      }
+    },
+    {
+      "id": "kafka-no-gain-candidate-1",
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 1,
+      "condition": "candidate",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-no-gain-candidate-1.json",
+        "sha256": "c16bad2cfaf2b20cd55c2e49fa97d9f6e5b50531ba3d37c2908dbb53f71c606a",
+        "bytes": 1132
+      },
+      "prompt": {
+        "file": "prompts/kafka-no-gain-candidate-1.txt",
+        "bytes": 565,
+        "sha256": "bd3bb2b1611a679bebcfcc9ffa6a47b8045b7d78184e59256a35ef2275410cb5"
+      }
+    },
+    {
+      "id": "kafka-no-gain-native-1",
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 1,
+      "condition": "native",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-no-gain-native-1.json",
+        "sha256": "c16bad2cfaf2b20cd55c2e49fa97d9f6e5b50531ba3d37c2908dbb53f71c606a",
+        "bytes": 1132
+      },
+      "prompt": {
+        "file": "prompts/kafka-no-gain-native-1.txt",
+        "bytes": 565,
+        "sha256": "bd3bb2b1611a679bebcfcc9ffa6a47b8045b7d78184e59256a35ef2275410cb5"
+      }
+    },
+    {
+      "id": "kafka-difference-task-2",
+      "family": "kafka",
+      "case": "difference",
+      "trial": 2,
+      "condition": "task",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-difference-task-2.json",
+        "sha256": "77fc03b3a37643dd77d406b864d8121703b271e91fb88c085cce82dbcae5e2f6",
+        "bytes": 1600
+      },
+      "prompt": {
+        "file": "prompts/kafka-difference-task-2.txt",
+        "bytes": 971,
+        "sha256": "043eb1d329ade4ed6acdb8e6b6ff063aa9c04c51486b4204a07100c9226a6fd5"
+      }
+    },
+    {
+      "id": "kafka-difference-candidate-2",
+      "family": "kafka",
+      "case": "difference",
+      "trial": 2,
+      "condition": "candidate",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-difference-candidate-2.json",
+        "sha256": "2b4a655274e5f2a6f2e98af41c77bca7d00b0dc4dc90fff47e0c08d1b08084ce",
+        "bytes": 3399
+      },
+      "prompt": {
+        "file": "prompts/kafka-difference-candidate-2.txt",
+        "bytes": 2707,
+        "sha256": "7c3f5ffeb2d1fd7b3f06c21216a9c4abdf71b43bf3f4d8b5fe91341da4f6e730"
+      }
+    },
+    {
+      "id": "kafka-difference-native-2",
+      "family": "kafka",
+      "case": "difference",
+      "trial": 2,
+      "condition": "native",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-difference-native-2.json",
+        "sha256": "a6980a890a0140e31fcb84c5db793e9e9b9e36dcac15de8132ea8e2c4d4a571f",
+        "bytes": 7664
+      },
+      "prompt": {
+        "file": "prompts/kafka-difference-native-2.txt",
+        "bytes": 6111,
+        "sha256": "3411f9a73e0d125d8ec2874971f14c23b74c31b24d6e52d6360e90b8b94e2393"
+      }
+    },
+    {
+      "id": "kafka-identities-native-2",
+      "family": "kafka",
+      "case": "identities",
+      "trial": 2,
+      "condition": "native",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-identities-native-2.json",
+        "sha256": "2d54453876a8a519baeeb7aa5fa49c975b1a6ff8b1aaff35a1a1a3a9a1ac7475",
+        "bytes": 3212
+      },
+      "prompt": {
+        "file": "prompts/kafka-identities-native-2.txt",
+        "bytes": 2439,
+        "sha256": "a01b7cc56d9f36bc95c7c270b11413f06ac3d3ff4b5e868514d2ad28148febec"
+      }
+    },
+    {
+      "id": "kafka-identities-candidate-2",
+      "family": "kafka",
+      "case": "identities",
+      "trial": 2,
+      "condition": "candidate",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-identities-candidate-2.json",
+        "sha256": "897ab12e403032841824cc29f574f209956ebc1e860392b1e94d750693f0ea31",
+        "bytes": 2070
+      },
+      "prompt": {
+        "file": "prompts/kafka-identities-candidate-2.txt",
+        "bytes": 1598,
+        "sha256": "eff9cd4e646af29a9e7e7eeea4dba688bc6178a613b718bbb8633aa1b87ba411"
+      }
+    },
+    {
+      "id": "kafka-limited-candidate-2",
+      "family": "kafka",
+      "case": "limited",
+      "trial": 2,
+      "condition": "candidate",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-limited-candidate-2.json",
+        "sha256": "a3a9eff708aea42faf938775817f667599e6b2a34bb68a658c1dee8b5d04f162",
+        "bytes": 2289
+      },
+      "prompt": {
+        "file": "prompts/kafka-limited-candidate-2.txt",
+        "bytes": 1751,
+        "sha256": "6f83472daa20b2a7a0dfbb2bc0461457f8943963c5df317437ac095520809014"
+      }
+    },
+    {
+      "id": "kafka-limited-native-2",
+      "family": "kafka",
+      "case": "limited",
+      "trial": 2,
+      "condition": "native",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-limited-native-2.json",
+        "sha256": "bbb7ced495acdd346a1cba565c83004d2b217dd6ac77274e6973731e1a0eece7",
+        "bytes": 2848
+      },
+      "prompt": {
+        "file": "prompts/kafka-limited-native-2.txt",
+        "bytes": 2037,
+        "sha256": "1d6f9bf620c01c40ecc2d8d029b5247fa715550f65a01ac0c92a60e85bf21418"
+      }
+    },
+    {
+      "id": "kafka-no-gain-native-2",
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 2,
+      "condition": "native",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-no-gain-native-2.json",
+        "sha256": "c16bad2cfaf2b20cd55c2e49fa97d9f6e5b50531ba3d37c2908dbb53f71c606a",
+        "bytes": 1132
+      },
+      "prompt": {
+        "file": "prompts/kafka-no-gain-native-2.txt",
+        "bytes": 565,
+        "sha256": "bd3bb2b1611a679bebcfcc9ffa6a47b8045b7d78184e59256a35ef2275410cb5"
+      }
+    },
+    {
+      "id": "kafka-no-gain-candidate-2",
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 2,
+      "condition": "candidate",
+      "diagnosticInputTokens": null,
+      "historicalRequest": {
+        "file": "prior/historical/requests/kafka-no-gain-candidate-2.json",
+        "sha256": "c16bad2cfaf2b20cd55c2e49fa97d9f6e5b50531ba3d37c2908dbb53f71c606a",
+        "bytes": 1132
+      },
+      "prompt": {
+        "file": "prompts/kafka-no-gain-candidate-2.txt",
+        "bytes": 565,
+        "sha256": "bd3bb2b1611a679bebcfcc9ffa6a47b8045b7d78184e59256a35ef2275410cb5"
+      }
+    }
+  ],
+  "cells": [
+    {
+      "family": "kafka",
+      "case": "difference",
+      "trial": 1,
+      "condition": "native",
+      "session": "kafka-difference-native-1",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "difference",
+      "trial": 1,
+      "condition": "candidate",
+      "session": "kafka-difference-candidate-1",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "difference",
+      "trial": 1,
+      "condition": "task",
+      "session": "kafka-difference-task-1",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "identities",
+      "trial": 1,
+      "condition": "candidate",
+      "session": "kafka-identities-candidate-1",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "identities",
+      "trial": 1,
+      "condition": "native",
+      "session": "kafka-identities-native-1",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "identities",
+      "trial": 1,
+      "condition": "task",
+      "session": "kafka-identities-native-1",
+      "reused": true
+    },
+    {
+      "family": "kafka",
+      "case": "limited",
+      "trial": 1,
+      "condition": "native",
+      "session": "kafka-limited-native-1",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "limited",
+      "trial": 1,
+      "condition": "candidate",
+      "session": "kafka-limited-candidate-1",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "limited",
+      "trial": 1,
+      "condition": "task",
+      "session": "kafka-limited-native-1",
+      "reused": true
+    },
+    {
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 1,
+      "condition": "candidate",
+      "session": "kafka-no-gain-candidate-1",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 1,
+      "condition": "native",
+      "session": "kafka-no-gain-native-1",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 1,
+      "condition": "task",
+      "session": "kafka-no-gain-native-1",
+      "reused": true
+    },
+    {
+      "family": "kafka",
+      "case": "difference",
+      "trial": 2,
+      "condition": "task",
+      "session": "kafka-difference-task-2",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "difference",
+      "trial": 2,
+      "condition": "candidate",
+      "session": "kafka-difference-candidate-2",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "difference",
+      "trial": 2,
+      "condition": "native",
+      "session": "kafka-difference-native-2",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "identities",
+      "trial": 2,
+      "condition": "native",
+      "session": "kafka-identities-native-2",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "identities",
+      "trial": 2,
+      "condition": "candidate",
+      "session": "kafka-identities-candidate-2",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "identities",
+      "trial": 2,
+      "condition": "task",
+      "session": "kafka-identities-native-2",
+      "reused": true
+    },
+    {
+      "family": "kafka",
+      "case": "limited",
+      "trial": 2,
+      "condition": "candidate",
+      "session": "kafka-limited-candidate-2",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "limited",
+      "trial": 2,
+      "condition": "native",
+      "session": "kafka-limited-native-2",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "limited",
+      "trial": 2,
+      "condition": "task",
+      "session": "kafka-limited-native-2",
+      "reused": true
+    },
+    {
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 2,
+      "condition": "native",
+      "session": "kafka-no-gain-native-2",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 2,
+      "condition": "candidate",
+      "session": "kafka-no-gain-candidate-2",
+      "reused": false
+    },
+    {
+      "family": "kafka",
+      "case": "no-gain",
+      "trial": 2,
+      "condition": "task",
+      "session": "kafka-no-gain-native-2",
+      "reused": true
+    }
+  ],
+  "decisions": {
+    "criticalPass": "answered AND correct; partial accurate subfacts remain insufficient",
+    "overallPass": "all critical criteria pass AND no unsupported extra factual claim AND structurally successful",
+    "unknown": "missing/unattempted evidence is null, never a passing or zero-cost observation",
+    "independence": "No House revision7 grades read or exchanged before both independent artifacts are closed",
+    "context": "Apply the already frozen concise-equivalence and required-identity rules, retaining residual scope-wording ambiguity explicitly rather than choosing a favorable reviewer",
+    "cost": "all physical attempts and inclusive counters, no dedup of physical charges; six declared task reuse cells only affect logical totals; no unknown-as-zero"
+  },
+  "executionByReviewer": "No client/model/provider/CI calls, credentials or source edits; only read-only capture analysis and artifacts under this directory."
+}

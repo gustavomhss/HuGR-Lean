@@ -1,0 +1,62 @@
+{
+  "scope": "Offline retained-artifact tests in an isolated scratch copy; no OpenCode, native client, provider or model execution",
+  "file": "scripts/observed-output/utility-kafka-revision.mjs",
+  "beforeSHA256": "c31e05847994a95a87e7449afd0e20c33e7e9f4a911d76aa4d0246f225e48644",
+  "restoredSHA256": "c31e05847994a95a87e7449afd0e20c33e7e9f4a911d76aa4d0246f225e48644",
+  "authorSHA256": "c31e05847994a95a87e7449afd0e20c33e7e9f4a911d76aa4d0246f225e48644",
+  "baseline": {
+    "argv": [
+      "--import",
+      "/workspace/scratch/4a5060ca59f0/hugr-lean-observed-output/node_modules/tsx/dist/loader.mjs",
+      "--test",
+      "tests/observed-output-kafka-revision.test.ts"
+    ],
+    "status": 0,
+    "signal": null,
+    "logPath": "/workspace/scratch/4a5060ca59f0/kafka-revision-tooling-final-evidence/baseline.log",
+    "logSHA256": "b81a119727872e67380638aa9bdc557c3bcc13f7bd6664f0f226689f67b0a892"
+  },
+  "mutations": [
+    {
+      "mutation": "missing-qualified-manifest-pin",
+      "argv": [
+        "--import",
+        "/workspace/scratch/4a5060ca59f0/hugr-lean-observed-output/node_modules/tsx/dist/loader.mjs",
+        "--test",
+        "--test-name-pattern=Kafka revision rejects a coherently rehashed unqualified build before importing its module",
+        "tests/observed-output-kafka-revision.test.ts"
+      ],
+      "status": 1,
+      "signal": null,
+      "logPath": "/workspace/scratch/4a5060ca59f0/kafka-revision-tooling-final-evidence/missing-qualified-manifest-pin.log",
+      "logSHA256": "a16feee9865b649ac004a86558aa8d91a511810ddf77b4c78de8eb01fbd49b76"
+    },
+    {
+      "mutation": "missing-structural-stop",
+      "argv": [
+        "--import",
+        "/workspace/scratch/4a5060ca59f0/hugr-lean-observed-output/node_modules/tsx/dist/loader.mjs",
+        "--test",
+        "--test-name-pattern=Kafka revision stops structural observation drift while retaining its fully observed token cost",
+        "tests/observed-output-kafka-revision.test.ts"
+      ],
+      "status": 1,
+      "signal": null,
+      "logPath": "/workspace/scratch/4a5060ca59f0/kafka-revision-tooling-final-evidence/missing-structural-stop.log",
+      "logSHA256": "4c1d222c5508d54d477595f922d07258e1f9b2e22726b9f24b4c658552be75b1"
+    }
+  ],
+  "restored": {
+    "argv": [
+      "--import",
+      "/workspace/scratch/4a5060ca59f0/hugr-lean-observed-output/node_modules/tsx/dist/loader.mjs",
+      "--test",
+      "tests/observed-output-kafka-revision.test.ts"
+    ],
+    "status": 0,
+    "signal": null,
+    "logPath": "/workspace/scratch/4a5060ca59f0/kafka-revision-tooling-final-evidence/restored-tooling.log",
+    "logSHA256": "7670555c3f12dd7880c888b4c15e6adc126f24018a316732714a8272db69d9fe"
+  },
+  "authorFilesNeverMutated": true
+}

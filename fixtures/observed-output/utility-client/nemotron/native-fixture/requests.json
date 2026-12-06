@@ -1,0 +1,41 @@
+[
+  {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "max_tokens": 4096,
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "text",
+            "text": "Return the fixture answer.\nYou are powered by the model named nvidia/nemotron-3-ultra-550b-a55b:free. The exact model ID is openrouter/nvidia/nemotron-3-ultra-550b-a55b:free\nHere is some useful information about the environment you are running in:\n<env>\n  Working directory: /workspace/scratch/4a5060ca59f0/nemotron-native-fixture-v6/cwd\n  Workspace root folder: /\n  Is directory a git repo: no\n  Platform: linux\n  Today's date: Sat Dec 05 2026\n</env>"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "Return the fixture answer.\n"
+      }
+    ],
+    "reasoning": {
+      "enabled": false
+    },
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "only": [
+        "nvidia"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": true,
+      "max_price": {
+        "prompt": 0,
+        "completion": 0,
+        "request": 0
+      }
+    },
+    "stream": true
+  }
+]

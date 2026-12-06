@@ -1,0 +1,136 @@
+{
+  "scope": "Protocol 4 first native local fixture attempt; failed, preserved without reclassification",
+  "baseCommit": "c8f7313603b7f17f815c8f18666a09303be8ed62",
+  "localAuthorCommit": "591f6706d72cd06a27f7b72098fc24c6a8a552fe",
+  "realModelCalls": 0,
+  "corpusTrials": 0,
+  "fixtureRequests": 1,
+  "outcome": "CLI exit 0 with empty literal streams; 68 native events and two SDK spans; rejected 45 plugin.added plus catalog.updated/reference.updated; export and evidence barrier not reached; intentional backend close also recorded transport terminated",
+  "archive": {
+    "file": "attempt.tar.gz",
+    "bytes": 46148,
+    "sha256": "e70855ab2ec8e2eab467fe0f332dea3e13550c1b8f00a97dc13409b9f3aebe21"
+  },
+  "files": [
+    {
+      "file": "native/backend-process.json",
+      "bytes": 426,
+      "sha256": "a0c8bc36ea97f419ae8f2f0a98cbffe6912b00f3f5d9345597f00dd34ecfdb02"
+    },
+    {
+      "file": "native/backend-ready.json",
+      "bytes": 827,
+      "sha256": "056acdc048ca9818fe5f0174011d65e799890a0b35a3cb37623a1a6ca1a23ded"
+    },
+    {
+      "file": "native/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "native/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "native/config.json",
+      "bytes": 1112,
+      "sha256": "40bfb350b644aa949de07d3ef25ad22e0088c067912380ae2b7ec0fbd72565a3"
+    },
+    {
+      "file": "native/native-events-status.json",
+      "bytes": 155,
+      "sha256": "6a8ecee3c536c7914223bad423746a8e3a9467be45be1cf88818bcc130b66c33"
+    },
+    {
+      "file": "native/native-events.ndjson",
+      "bytes": 16510,
+      "sha256": "05f1eb7a43392e7513101e546476cb25b53cf8d4bb0d94594a66e16c8f707f5b"
+    },
+    {
+      "file": "native/native-events.sse",
+      "bytes": 13528,
+      "sha256": "afa7f0d46ed5e90f553361cfa2042934e9b9665e263f3bd22f193138e95d07f8"
+    },
+    {
+      "file": "native/native-session.json",
+      "bytes": 1513,
+      "sha256": "ca17300c56b30c6e5181469d9b162a590df377a39fc0d8eb6e7ae558470800d7"
+    },
+    {
+      "file": "native/process.json",
+      "bytes": 177,
+      "sha256": "071df2ef9d673788053af11c298104044dd2e4487fbeda7b8a8339ba7090269d"
+    },
+    {
+      "file": "native/report.json",
+      "bytes": 20337,
+      "sha256": "21876370adf150e1b84b3e576e04d274e2ea3e663871d1b68268b676147ba378"
+    },
+    {
+      "file": "native/requests.json",
+      "bytes": 747,
+      "sha256": "aff2728952a2243ba03ec2f4814cf154926c5f3eb36974f99a9772967e316e0f"
+    },
+    {
+      "file": "native/sdk-spans.json",
+      "bytes": 5429,
+      "sha256": "8d22b6823d9270618251c5056f9ad8ffaad03944a1aafe34a5950f5e0f09e24b"
+    },
+    {
+      "file": "native/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "native/stdout.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "native/telemetry-status.json",
+      "bytes": 41,
+      "sha256": "377ade9ec5ca9fc07b7b0f46468a4e01eadd0ec9d755c1015b01cc331f6bd80e"
+    },
+    {
+      "file": "source/docs/plans/observed-output/CLIENT-UTILITY-PROTOCOL.md",
+      "bytes": 16416,
+      "sha256": "65bceb31307aae4a7035b97a5be27b04dc1d20cef33796221dde35c6afea0acf"
+    },
+    {
+      "file": "source/scripts/observed-output/utility-client-evidence.mjs",
+      "bytes": 22791,
+      "sha256": "73d73bf932462aa5df71b96ff7c4fa3badc9690a1bbf205c1e71b2e58533dc82"
+    },
+    {
+      "file": "source/scripts/observed-output/utility-client-native-events.mjs",
+      "bytes": 14478,
+      "sha256": "ec04b5a256d5494c5ac7aa272c2cae86b8628343935471da3e3171421e7ee18d"
+    },
+    {
+      "file": "source/scripts/observed-output/utility-client-smoke.mjs",
+      "bytes": 5959,
+      "sha256": "a2fc65f22bececd8fbe77dce733639a68093ea8451ab650cbbcbf5c819cc5ff3"
+    },
+    {
+      "file": "source/scripts/observed-output/utility-client.mjs",
+      "bytes": 32133,
+      "sha256": "30931eec8c599cf076752ab69843af5d48dc1a2df7ce8925e17eff442f0636e5"
+    },
+    {
+      "file": "source/tests/observed-output-native-events.test.ts",
+      "bytes": 16138,
+      "sha256": "0611b8f410d9f99474635299421f8440fb41916184e397d4111c7122d0405755"
+    },
+    {
+      "file": "source/tests/observed-output-utility-client.test.ts",
+      "bytes": 19310,
+      "sha256": "06ab9e5405ee6cef0bac22aaa6091e4147b94061d85a6e7c0ec5015ee78ed208"
+    },
+    {
+      "file": "validation/mutation.json",
+      "bytes": 18238,
+      "sha256": "89be5441199023d390e176fa3bc22c397e1d46bad121bd383bc85f770da2404b"
+    }
+  ]
+}

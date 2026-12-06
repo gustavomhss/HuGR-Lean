@@ -1,0 +1,148 @@
+{
+  "info": {
+    "id": "ses_db8278d06ffemfd5u4KubuSp5Z",
+    "slug": "quick-pixel",
+    "projectID": "global",
+    "directory": "/workspace/scratch/4a5060ca59f0/nemotron-native-preflight-v6/runtime/cwd",
+    "path": "workspace/scratch/4a5060ca59f0/nemotron-native-preflight-v6/runtime/cwd",
+    "title": "Utility Nemotron access preflight",
+    "agent": "utility-replay",
+    "model": {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "providerID": "openrouter",
+      "variant": "default"
+    },
+    "version": "1.18.17",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 233,
+      "output": 11,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1796501697273,
+      "updated": 1796501711903
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1796501698335
+        },
+        "agent": "utility-replay",
+        "model": {
+          "providerID": "openrouter",
+          "modelID": "nvidia/nemotron-3-ultra-550b-a55b:free"
+        },
+        "id": "msg_247d8771f001b3cZRd3W4ZgC5z",
+        "sessionID": "ses_db8278d06ffemfd5u4KubuSp5Z"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Return exactly {\"answer\":\"OK\",\"limitations\":[]} as a JSON object.\n",
+          "id": "prt_247d87728001X92X0xoY6uSi2Z",
+          "sessionID": "ses_db8278d06ffemfd5u4KubuSp5Z",
+          "messageID": "msg_247d8771f001b3cZRd3W4ZgC5z"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_247d8771f001b3cZRd3W4ZgC5z",
+        "role": "assistant",
+        "mode": "utility-replay",
+        "agent": "utility-replay",
+        "path": {
+          "cwd": "/workspace/scratch/4a5060ca59f0/nemotron-native-preflight-v6/runtime/cwd",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 244,
+          "input": 233,
+          "output": 11,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "providerID": "openrouter",
+        "time": {
+          "created": 1796501699324,
+          "completed": 1796501711894
+        },
+        "finish": "stop",
+        "id": "msg_247d87afc001AoBQBcJLmsfcYJ",
+        "sessionID": "ses_db8278d06ffemfd5u4KubuSp5Z"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_247d89f29001UJHf4WrIMw9ji6",
+          "sessionID": "ses_db8278d06ffemfd5u4KubuSp5Z",
+          "messageID": "msg_247d87afc001AoBQBcJLmsfcYJ"
+        },
+        {
+          "type": "text",
+          "text": "{\"answer\":\"OK\",\"limitations\":[]}",
+          "time": {
+            "start": 1796501708589,
+            "end": 1796501711876
+          },
+          "id": "prt_247d89f2d001MbEJL7akqCkY7O",
+          "sessionID": "ses_db8278d06ffemfd5u4KubuSp5Z",
+          "messageID": "msg_247d87afc001AoBQBcJLmsfcYJ"
+        },
+        {
+          "reason": "stop",
+          "type": "step-finish",
+          "tokens": {
+            "total": 244,
+            "input": 233,
+            "output": 11,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_247d8ac0c001ZeQ34fodfEwLf5",
+          "sessionID": "ses_db8278d06ffemfd5u4KubuSp5Z",
+          "messageID": "msg_247d87afc001AoBQBcJLmsfcYJ"
+        }
+      ]
+    }
+  ]
+}

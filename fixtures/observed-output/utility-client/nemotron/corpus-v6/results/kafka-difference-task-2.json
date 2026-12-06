@@ -1,0 +1,80 @@
+{
+  "id": "kafka-difference-task-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 708
+  },
+  "startedAt": "2026-12-05T20:32:42.689Z",
+  "sessionID": "ses_db8174583ffeWJc0ewhq3aSxs0",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "da331d9fcf0b25684d7ca70116e84321",
+      "spanId": "f17afffabf3e5b62",
+      "parentSpanId": "fc5fae30171d29a8",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502770-Uo2YE6VwbfxpfdYcqEeg",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"status_difference\": \"evt-w0-1042 has status 'rejected' while all other 8 events have status 'accepted'\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference partition 1 offset 2\",\n    \"occurrences_per_partition\": {\n      \"partition_0\": 3,\n      \"partition_1\": 3,\n      \"partition_2\": 3\n    },\n    \"finite_scan_scope\": \"Scanned 9 messages total (3 per partition across partitions 0, 1, 2 from offset 0 to 2 inclusive), stopped because range exhausted\"\n  },\n  \"limitations\": \"The search results do not contain the actual message keys or values to definitively identify which specific message corresponds to evt-w0-1042. The identification is inferred from the single 'rejected' status occurring at partition 1 offset 2, but this event ID is not confirmed in the returned data.\"\n}",
+      "usage": {
+        "primaryTokens": 708,
+        "inputTokens": 494,
+        "outputTokens": 214,
+        "reported": {
+          "ai.usage.inputTokens": 494,
+          "ai.usage.inputTokenDetails.noCacheTokens": 494,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 214,
+          "ai.usage.outputTokenDetails.textTokens": 214,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 708,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 494,
+          "gen_ai.usage.output_tokens": 214
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 494,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 214,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 708,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "da331d9fcf0b25684d7ca70116e84321",
+      "spanId": "f17afffabf3e5b62",
+      "messageID": "msg_247e8c0bd001XbaIxzCj6r7iVK",
+      "startPartID": "prt_247e8d8c6001XNQaRAJDtN74sr",
+      "finishPartID": "prt_247e8ee84001z7b2J12kyFQ1Mk"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"status_difference\": \"evt-w0-1042 has status 'rejected' while all other 8 events have status 'accepted'\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference partition 1 offset 2\",\n    \"occurrences_per_partition\": {\n      \"partition_0\": 3,\n      \"partition_1\": 3,\n      \"partition_2\": 3\n    },\n    \"finite_scan_scope\": \"Scanned 9 messages total (3 per partition across partitions 0, 1, 2 from offset 0 to 2 inclusive), stopped because range exhausted\"\n  },\n  \"limitations\": \"The search results do not contain the actual message keys or values to definitively identify which specific message corresponds to evt-w0-1042. The identification is inferred from the single 'rejected' status occurring at partition 1 offset 2, but this event ID is not confirmed in the returned data.\"\n}",
+  "elapsedMilliseconds": 15867.721198999963
+}

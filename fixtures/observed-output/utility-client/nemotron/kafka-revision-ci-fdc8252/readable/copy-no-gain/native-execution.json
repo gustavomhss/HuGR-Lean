@@ -1,0 +1,91 @@
+{
+  "argv": [
+    "/home/runner/work/_temp/observed-producers/kafka-mcp",
+    "--endpoint",
+    "w0-multihop"
+  ],
+  "producerPID": 4500,
+  "threads": [
+    4500,
+    4505,
+    4506,
+    4507,
+    4508,
+    4509,
+    4510,
+    4511,
+    4512,
+    4513
+  ],
+  "terminalBoundaries": {
+    "4505": {
+      "code": 0,
+      "signal": null
+    },
+    "4510": {
+      "code": 0,
+      "signal": null
+    },
+    "4509": {
+      "code": 0,
+      "signal": null
+    },
+    "4507": {
+      "code": 0,
+      "signal": null
+    },
+    "4508": {
+      "code": 0,
+      "signal": null
+    },
+    "4506": {
+      "code": 0,
+      "signal": null
+    },
+    "4511": {
+      "code": 0,
+      "signal": null
+    },
+    "4512": {
+      "code": 0,
+      "signal": null
+    },
+    "4513": {
+      "code": 0,
+      "signal": null
+    },
+    "4500": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "completeObservedLifetime": true,
+  "producerExecs": 1,
+  "nativeToolCalls": 1,
+  "method": "copy_message",
+  "transportMetadata": {
+    "progressToken": 2
+  },
+  "argumentsUnchanged": true,
+  "producerPacketEqualsBeforeHook": true,
+  "nativeTextBytes": 1409,
+  "nativeTextSHA256": "3cceb8cbb173231ceacdb6741cfda7e254dd26a6fc14e69285af9e9c44c318fc",
+  "audit": {
+    "time": "2026-12-05T21:03:42.886746147Z",
+    "level": "INFO",
+    "msg": "tool call",
+    "tool": "copy_message",
+    "outcome": "ok",
+    "duration_ms": 13,
+    "endpoint": "w0-multihop",
+    "cluster": "w0-local",
+    "read_only": false,
+    "principal": "anonymous",
+    "client": "opencode",
+    "client_version": "1.18.17",
+    "confirm": false,
+    "item_count": 1,
+    "targets": "lean-w0-mh-native-proof-source-a ->lean-w0-mh-native-proof-preview p0"
+  },
+  "scope": "One original MCP call. Producer-internal Kafka reads/writes remain its native behavior; no claim that one MCP call is one broker operation."
+}

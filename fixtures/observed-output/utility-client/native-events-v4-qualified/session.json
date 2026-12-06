@@ -1,0 +1,148 @@
+{
+  "info": {
+    "id": "ses_db876cef3ffeMkymI495nS1ZUV",
+    "slug": "eager-harbor",
+    "projectID": "global",
+    "directory": "/workspace/scratch/4a5060ca59f0/native-observation-v4-final-local/cwd",
+    "path": "workspace/scratch/4a5060ca59f0/native-observation-v4-final-local/cwd",
+    "title": "Utility observer fixture",
+    "agent": "utility-replay",
+    "model": {
+      "id": "boundary",
+      "providerID": "utility-fixture",
+      "variant": "default"
+    },
+    "version": "1.18.17",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 42,
+      "output": 7,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1796496503052,
+      "updated": 1796496505960
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1796496504365
+        },
+        "agent": "utility-replay",
+        "model": {
+          "providerID": "utility-fixture",
+          "modelID": "boundary"
+        },
+        "id": "msg_24789362d001q8nk8d5zL9F7JT",
+        "sessionID": "ses_db876cef3ffeMkymI495nS1ZUV"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Return the fixture answer.\n",
+          "id": "prt_247893637001WehZ10BdcRlWpR",
+          "sessionID": "ses_db876cef3ffeMkymI495nS1ZUV",
+          "messageID": "msg_24789362d001q8nk8d5zL9F7JT"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_24789362d001q8nk8d5zL9F7JT",
+        "role": "assistant",
+        "mode": "utility-replay",
+        "agent": "utility-replay",
+        "path": {
+          "cwd": "/workspace/scratch/4a5060ca59f0/native-observation-v4-final-local/cwd",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 49,
+          "input": 42,
+          "output": 7,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "boundary",
+        "providerID": "utility-fixture",
+        "time": {
+          "created": 1796496505406,
+          "completed": 1796496505699
+        },
+        "finish": "stop",
+        "id": "msg_247893a3e001NJoLJquhhn6nvQ",
+        "sessionID": "ses_db876cef3ffeMkymI495nS1ZUV"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_247893b4d001QZY7Q7HOF1WkMj",
+          "sessionID": "ses_db876cef3ffeMkymI495nS1ZUV",
+          "messageID": "msg_247893a3e001NJoLJquhhn6nvQ"
+        },
+        {
+          "type": "text",
+          "text": "{\"answer\":\"OK\",\"limitations\":[]}",
+          "time": {
+            "start": 1796496505681,
+            "end": 1796496505685
+          },
+          "id": "prt_247893b51001Ck6foUEWWMwa9O",
+          "sessionID": "ses_db876cef3ffeMkymI495nS1ZUV",
+          "messageID": "msg_247893a3e001NJoLJquhhn6nvQ"
+        },
+        {
+          "reason": "stop",
+          "type": "step-finish",
+          "tokens": {
+            "total": 49,
+            "input": 42,
+            "output": 7,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_247893b5b0019lCNujQIjBv48X",
+          "sessionID": "ses_db876cef3ffeMkymI495nS1ZUV",
+          "messageID": "msg_247893a3e001NJoLJquhhn6nvQ"
+        }
+      ]
+    }
+  ]
+}

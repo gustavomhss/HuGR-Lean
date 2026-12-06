@@ -1,0 +1,80 @@
+{
+  "id": "multihop-case-2-partial-fanout-candidate-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1905
+  },
+  "startedAt": "2026-12-05T20:36:04.929Z",
+  "sessionID": "ses_db8142f31ffef8j1xOSvMJVikh",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "f3f46b81e14881330b38cf75e596c53f",
+      "spanId": "a78429f9b90f0252",
+      "parentSpanId": "f9947bee87c34eee",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502973-ZwWwpJMu8shfNR4e8vll",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"successful_operations\": [\n      {\n        \"index\": 0,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-a\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-a partition 0 offset 0\"\n        }\n      },\n      {\n        \"index\": 2,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-b\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-b partition 0 offset 0\"\n        }\n      }\n    ],\n    \"failed_operation\": {\n      \"index\": 1,\n      \"destination_topic\": \"lean-w0-mh-20261205-c-missing-destination\",\n      \"error\": \"destination topic \\\"lean-w0-mh-20261205-c-missing-destination\\\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make\"\n    },\n    \"successful_copies_remained_applied\": true,\n    \"failed_result_source_address\": {\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 0\n    },\n    \"failed_result_written_address\": null\n  },\n  \"limitations\": \"The failed operation result (index 1) does not contain a written address because the destination topic does not exist. The successful operations at index 0 and 2 show applied=true with destination receipts confirming they remained applied. The message content for index 2 references index 0 (=0) but the receipt details are explicitly provided for each.\"\n}",
+      "usage": {
+        "primaryTokens": 1905,
+        "inputTokens": 1417,
+        "outputTokens": 488,
+        "reported": {
+          "ai.usage.inputTokens": 1417,
+          "ai.usage.inputTokenDetails.noCacheTokens": 1417,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 488,
+          "ai.usage.outputTokenDetails.textTokens": 488,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1905,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 1417,
+          "gen_ai.usage.output_tokens": 488
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 1417,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 488,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1905,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "f3f46b81e14881330b38cf75e596c53f",
+      "spanId": "a78429f9b90f0252",
+      "messageID": "msg_247ebd731001di8gOG7ipMI0wI",
+      "startPartID": "prt_247ebf20d001wRu7xYGvBjkK20",
+      "finishPartID": "prt_247ec15690019gSo53bNMnWPAy"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"successful_operations\": [\n      {\n        \"index\": 0,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-a\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-a partition 0 offset 0\"\n        }\n      },\n      {\n        \"index\": 2,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-b\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-b partition 0 offset 0\"\n        }\n      }\n    ],\n    \"failed_operation\": {\n      \"index\": 1,\n      \"destination_topic\": \"lean-w0-mh-20261205-c-missing-destination\",\n      \"error\": \"destination topic \\\"lean-w0-mh-20261205-c-missing-destination\\\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make\"\n    },\n    \"successful_copies_remained_applied\": true,\n    \"failed_result_source_address\": {\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 0\n    },\n    \"failed_result_written_address\": null\n  },\n  \"limitations\": \"The failed operation result (index 1) does not contain a written address because the destination topic does not exist. The successful operations at index 0 and 2 show applied=true with destination receipts confirming they remained applied. The message content for index 2 references index 0 (=0) but the receipt details are explicitly provided for each.\"\n}",
+  "elapsedMilliseconds": 20366.88245699997
+}

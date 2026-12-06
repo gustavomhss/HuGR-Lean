@@ -1,0 +1,80 @@
+{
+  "id": "multihop-case-2-partial-fanout-native-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 2445
+  },
+  "startedAt": "2026-12-05T20:35:48.323Z",
+  "sessionID": "ses_db8146fd5ffedF1bpqNW4Bew82",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "cc247e9e467b5aa5d80464d0e471ee59",
+      "spanId": "6fd2be1c45d4ae73",
+      "parentSpanId": "95c51f7f461e1c46",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502957-IJFdgZttJIsqQy5vQu8s",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"successful_operations\": [\n      {\n        \"index\": 0,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-a\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-a partition 0 offset 0\"\n        }\n      },\n      {\n        \"index\": 2,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-b\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-b partition 0 offset 0\"\n        }\n      }\n    ],\n    \"failed_operation\": {\n      \"index\": 1,\n      \"error\": \"destination topic \\\"lean-w0-mh-20261205-c-missing-destination\\\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make\"\n    },\n    \"successful_copies_remained_applied\": true,\n    \"failed_result_source_address\": {\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 0\n    },\n    \"failed_result_written_address\": null\n  },\n  \"limitations\": \"The failed operation result does not contain a written address because the destination topic does not exist. The successful copies remained applied as indicated by the 'applied': true status and the overall 'applied': 2 count in the result summary.\"\n}",
+      "usage": {
+        "primaryTokens": 2445,
+        "inputTokens": 2004,
+        "outputTokens": 441,
+        "reported": {
+          "ai.usage.inputTokens": 2004,
+          "ai.usage.inputTokenDetails.noCacheTokens": 2004,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 441,
+          "ai.usage.outputTokenDetails.textTokens": 441,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 2445,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 2004,
+          "gen_ai.usage.output_tokens": 441
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 2004,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 441,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 2445,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "cc247e9e467b5aa5d80464d0e471ee59",
+      "spanId": "6fd2be1c45d4ae73",
+      "messageID": "msg_247eb97c9001w5ngAXaAGpEBV6",
+      "startPartID": "prt_247ebb240001n0NpC4WByCHoHg",
+      "finishPartID": "prt_247ebc699001oie3h16fWmdO6L"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"successful_operations\": [\n      {\n        \"index\": 0,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-a\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-a partition 0 offset 0\"\n        }\n      },\n      {\n        \"index\": 2,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-b\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-b partition 0 offset 0\"\n        }\n      }\n    ],\n    \"failed_operation\": {\n      \"index\": 1,\n      \"error\": \"destination topic \\\"lean-w0-mh-20261205-c-missing-destination\\\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make\"\n    },\n    \"successful_copies_remained_applied\": true,\n    \"failed_result_source_address\": {\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 0\n    },\n    \"failed_result_written_address\": null\n  },\n  \"limitations\": \"The failed operation result does not contain a written address because the destination topic does not exist. The successful copies remained applied as indicated by the 'applied': true status and the overall 'applied': 2 count in the result summary.\"\n}",
+  "elapsedMilliseconds": 16605.32082699996
+}

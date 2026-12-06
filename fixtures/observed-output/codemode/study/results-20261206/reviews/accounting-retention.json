@@ -1,0 +1,183 @@
+{
+  "schema": "codemode-accounting-retention-independent-review-v1",
+  "reviewer": "louis99_context_check",
+  "scope": "Accounting and byte retention only; no semantic grading, test run or model call. GO applies only to faithful preservation of this incomplete run.",
+  "decision": "GO",
+  "blockers": [],
+  "verified": {
+    "plannedSubmissions": 32,
+    "attemptedSubmissions": 16,
+    "unattemptedSubmissions": 16,
+    "workflowReceipts": 24,
+    "rawSDKAttemptSpans": 16,
+    "uniqueSDKAttemptIDs": 16,
+    "distinctNativeSessions": 16,
+    "nativeRetries": 0,
+    "knownPhysicalSubtotal": 38307,
+    "condition": {
+      "native": {
+        "workflowReceipts": 8,
+        "completeObservations": 4,
+        "structurallySuccessfulWorkflows": 4,
+        "attemptedSubmissions": 4,
+        "unattemptedSubmissions": 4,
+        "knownSDKCalls": 4,
+        "nativeRetries": 0,
+        "knownInputTokens": 14880,
+        "knownOutputTokens": 1265,
+        "knownPhysicalSubtotal": 16145,
+        "qualifiedFinalAnswers": 4,
+        "rawFinalAnswers": 4,
+        "completeConditionTotal": null
+      },
+      "lean": {
+        "workflowReceipts": 8,
+        "completeObservations": 4,
+        "structurallySuccessfulWorkflows": 4,
+        "attemptedSubmissions": 4,
+        "unattemptedSubmissions": 4,
+        "knownSDKCalls": 4,
+        "nativeRetries": 0,
+        "knownInputTokens": 10156,
+        "knownOutputTokens": 1338,
+        "knownPhysicalSubtotal": 11494,
+        "qualifiedFinalAnswers": 4,
+        "rawFinalAnswers": 4,
+        "completeConditionTotal": null
+      },
+      "codemode": {
+        "workflowReceipts": 8,
+        "completeObservations": 3,
+        "structurallySuccessfulWorkflows": 0,
+        "attemptedSubmissions": 8,
+        "unattemptedSubmissions": 8,
+        "knownSDKCalls": 8,
+        "nativeRetries": 0,
+        "knownInputTokens": 8569,
+        "knownOutputTokens": 2099,
+        "knownPhysicalSubtotal": 10668,
+        "qualifiedFinalAnswers": 3,
+        "rawFinalAnswers": 4,
+        "completeConditionTotal": null
+      }
+    },
+    "allObservedIdentitiesMatchFrozenNvidiaFree": true,
+    "reportedMonetaryCostSum": 0,
+    "providerHTTPRequestCount": null,
+    "completeConditionTotals": {
+      "native": null,
+      "lean": null,
+      "codemode": null
+    },
+    "completeMatrixTokens": null,
+    "lastUnqualifiedCall": {
+      "phase": "multihop-case-4-no-gain-codemode-1-final",
+      "knownDiagnosticTokens": 724,
+      "phaseTotal": null,
+      "observationQualified": false,
+      "structuralSuccess": false,
+      "cleanupProblemRecorded": true
+    },
+    "invalidGenerations": 4,
+    "generatedProgramsAdmitted": 0,
+    "officialExecutions": 0
+  },
+  "retention": {
+    "archiveMembers": 341,
+    "exactOriginalMatches": 341,
+    "indexedHashAndSizeMatches": 341,
+    "retainedRunFiles": 337,
+    "allowlistedControlFiles": 4,
+    "originalRunFilesMetadataCount": 407,
+    "excludedDisposableRuntimeFilesMetadataCount": 70,
+    "excludedRuntimeContentsRead": false,
+    "inventorySHA256": "2f7c23380fc8ab4070e44a2e8aece9d1de12f997bef3f0fe1bed59434f908960",
+    "SDKCallLedgerSHA256": "b0bd15c6ee52dcf538524c579b016fb40dab6f4e47effce4cc20d420fc259390",
+    "workflowReceiptIndexSHA256": "9a0e71937da53a87207eb029afd0feb698422e952f70ee4ab985ae550cb06cc4",
+    "sourceBytesUnchangedOnRecheck": true
+  },
+  "limits": [
+    "Reported monetary costs are observed SDK/provider metadata, not an independently verified bill.",
+    "Provider HTTP request count remains unknown.",
+    "No full-condition or full-matrix cost comparison is qualified; unattempted usage is unknown, not zero.",
+    "The 724 tokens from the final unqualified observation remain a diagnostic physical subtotal; cleanup failure is not waived.",
+    "No semantic judgment or reviewer output was read. Disposable runtime files were counted by filesystem metadata only; provider.key was not opened."
+  ],
+  "sources": [
+    {
+      "path": "/workspace/scratch/774e6fc7127d/lean-louis99-codemode/fixtures/observed-output/codemode/study/results-20261206/accounting-audit.json",
+      "bytes": 10068,
+      "sha256": "e047c7b772616b2414b0302be9d5fb072bd99b952dc38fd8dd7901f6f34a2eca"
+    },
+    {
+      "path": "/workspace/scratch/774e6fc7127d/lean-louis99-codemode/fixtures/observed-output/codemode/study/results-20261206/observations.json",
+      "bytes": 67707,
+      "sha256": "c377fdeeb96872f2412d50aa8bc888736534b81c159699050a384116e203136e"
+    },
+    {
+      "path": "/workspace/scratch/774e6fc7127d/lean-louis99-codemode/fixtures/observed-output/codemode/study/results-20261206/observations.zip",
+      "bytes": 462410,
+      "sha256": "09451c4f4515a09f17d27431f1743f4157f674f8f0c158937c8b7512a574ad44"
+    },
+    {
+      "path": "/workspace/scratch/774e6fc7127d/lean-louis99-codemode/fixtures/observed-output/codemode/study/results-20261206/report.json",
+      "bytes": 840,
+      "sha256": "d2707de9c74a8ffbdea1f9e8547a3d5a3d6d4951ef241648eca620675dcf9d66"
+    },
+    {
+      "path": "/tmp/l99-codemode-study-run-metadata-20261206/manifest.json",
+      "bytes": 70312,
+      "sha256": "3f34fe7cecbe843d3550879c931b2ef6807d84401f07719b0f9c5c718c68f497"
+    },
+    {
+      "path": "/tmp/l99-codemode-study-control-metadata-20261206/cleanup-check.json",
+      "bytes": 4977,
+      "sha256": "ce569825d64c12a0824e79673a5cb332eb674052acd79de324d9926e221a113b"
+    },
+    {
+      "path": "/tmp/l99-codemode-study-control-metadata-20261206/launcher.json",
+      "bytes": 408,
+      "sha256": "257cf39c39cda806c126950c4d7b3e1027740fffaa17a530ce3f36cd1fa7d941"
+    },
+    {
+      "path": "/tmp/l99-codemode-study-control-metadata-20261206/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/l99-codemode-study-control-metadata-20261206/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/l99-codemode-study-run-metadata-20261206/multihop-case-4-no-gain-codemode-1-final/result.json",
+      "bytes": 4144,
+      "sha256": "753d880f7365931eafc574fd1ffc9538a97399dd77ace26eea9c7d095383e0f6"
+    },
+    {
+      "path": "/tmp/l99-codemode-study-run-metadata-20261206/multihop-case-4-no-gain-codemode-1-final/sdk-spans.json",
+      "bytes": 11294,
+      "sha256": "4298af15a4e2e839bdb858238e5f6a34d159800d81db5712c9b0863b80b53ebc"
+    },
+    {
+      "path": "/tmp/l99-codemode-study-run-metadata-20261206/multihop-case-4-no-gain-codemode-1-final/backend-process.json",
+      "bytes": 691,
+      "sha256": "c04b85e6bd532396ffb1b77eeec9109341ae453d394b7b52f6cb2e0cd94b8419"
+    },
+    {
+      "path": "/tmp/l99-codemode-study-run-metadata-20261206/multihop-case-4-no-gain-codemode-1-final/native-events-status.json",
+      "bytes": 560,
+      "sha256": "d61e24d8c0ce2caa14860e72ae2d403034de8fbf7666607c6d15da2cb6abffe2"
+    },
+    {
+      "path": "/tmp/l99-codemode-study-run-metadata-20261206/multihop-case-4-no-gain-codemode-1-final/native-session.json",
+      "bytes": 1522,
+      "sha256": "2e7db982180ea0b4827dfeeb7be10494c4451c22f640f21b0f6ddfc6cde8564d"
+    },
+    {
+      "path": "/tmp/l99-codemode-study-run-metadata-20261206/multihop-case-4-no-gain-codemode-1-final/session.json",
+      "bytes": 5794,
+      "sha256": "7401c332258fb8ea61005cbd0325f7fdc6fc4d05494e15cb8feb6c94ec9c54bd"
+    }
+  ]
+}

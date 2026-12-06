@@ -1,0 +1,143 @@
+{
+  "status": "W0 native boundary GO",
+  "configuration": "Observers only; no Lean reducer plugin. Candidate proof must install the packed plugin with lossless/automatic/raw=false.",
+  "reports": [
+    {
+      "family": "kafka",
+      "tool": "kafka_search_messages",
+      "args": {
+        "topic": "lean-w0-kafka-difference",
+        "direction": "oldest_first",
+        "max_matches": 100,
+        "max_messages_scanned": 100,
+        "max_value_bytes": 4096,
+        "timeout_seconds": 10
+      },
+      "status": "native boundary observed; no candidate reducer installed",
+      "hostVersion": "1.18.17",
+      "hostSource": "02546dfc2e4515a4f90aaf9ceb3890df2ac2b479",
+      "hostBinarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+      "producer": "kafka-mcp v0.2.8 / 0988c0c220d909d40643632ef875c4a568a0f089",
+      "nativeToolCalls": 1,
+      "modelTransportRequests": 2,
+      "fixtureModelController": true,
+      "realModelUtility": false,
+      "beforeBytes": 5684,
+      "afterBytes": 5684,
+      "modelBytes": 5684,
+      "beforeSHA256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03",
+      "afterSHA256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03",
+      "modelSHA256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03",
+      "textFile": "kafka-preflight.text.json",
+      "parametersUnchanged": true,
+      "metadataUnchanged": true,
+      "structuredContentUnchanged": true,
+      "sourceReportSHA256": "675f96aa285e5c3ae0a24b2e6d13ad09c4992e44aae1ccd13e306c9bf6e96433",
+      "sourceReportArtifact": "kafka-host-preflight.json",
+      "scope": "Existing native OpenCode MCP hook; controller requests the tool, real producer executes it. This proves the actual next-model HTTP boundary, not diagnostic model quality."
+    },
+    {
+      "family": "multihop",
+      "tool": "kafka_copy_message",
+      "args": {
+        "confirm": true,
+        "items": [
+          {
+            "source_topic": "lean-w0-mh-20261205-c-stage",
+            "source_partition": 0,
+            "source_offset": 0,
+            "destination_topic": "lean-w0-mh-20261205-c-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-20261205-c-stage",
+            "source_partition": 0,
+            "source_offset": 1,
+            "destination_topic": "lean-w0-mh-20261205-c-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-20261205-c-stage",
+            "source_partition": 0,
+            "source_offset": 2,
+            "destination_topic": "lean-w0-mh-20261205-c-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-20261205-c-stage",
+            "source_partition": 0,
+            "source_offset": 3,
+            "destination_topic": "lean-w0-mh-20261205-c-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-20261205-c-stage",
+            "source_partition": 0,
+            "source_offset": 4,
+            "destination_topic": "lean-w0-mh-20261205-c-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-20261205-c-stage",
+            "source_partition": 0,
+            "source_offset": 5,
+            "destination_topic": "lean-w0-mh-20261205-c-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-20261205-c-stage",
+            "source_partition": 0,
+            "source_offset": 6,
+            "destination_topic": "lean-w0-mh-20261205-c-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-20261205-c-stage",
+            "source_partition": 0,
+            "source_offset": 7,
+            "destination_topic": "lean-w0-mh-20261205-c-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-20261205-c-stage",
+            "source_partition": 0,
+            "source_offset": 8,
+            "destination_topic": "lean-w0-mh-20261205-c-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-20261205-c-stage",
+            "source_partition": 0,
+            "source_offset": 9,
+            "destination_topic": "lean-w0-mh-20261205-c-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-20261205-c-stage",
+            "source_partition": 0,
+            "source_offset": 10,
+            "destination_topic": "lean-w0-mh-20261205-c-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-20261205-c-stage",
+            "source_partition": 0,
+            "source_offset": 11,
+            "destination_topic": "lean-w0-mh-20261205-c-versions"
+          }
+        ]
+      },
+      "status": "native boundary observed; no candidate reducer installed",
+      "hostVersion": "1.18.17",
+      "hostSource": "02546dfc2e4515a4f90aaf9ceb3890df2ac2b479",
+      "hostBinarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+      "producer": "kafka-mcp v0.2.8 / 0988c0c220d909d40643632ef875c4a568a0f089",
+      "nativeToolCalls": 1,
+      "modelTransportRequests": 2,
+      "fixtureModelController": true,
+      "realModelUtility": false,
+      "beforeBytes": 31118,
+      "afterBytes": 31118,
+      "modelBytes": 31118,
+      "beforeSHA256": "c6627e9607888286f337edf8dd796ba5de1de4df160e252d7f7d2299b0eaf976",
+      "afterSHA256": "c6627e9607888286f337edf8dd796ba5de1de4df160e252d7f7d2299b0eaf976",
+      "modelSHA256": "c6627e9607888286f337edf8dd796ba5de1de4df160e252d7f7d2299b0eaf976",
+      "textFile": "multihop-preflight.text.json",
+      "parametersUnchanged": true,
+      "metadataUnchanged": true,
+      "structuredContentUnchanged": true,
+      "sourceReportSHA256": "2e153c86891dc491a8031d4a724b3ea6f6fa4dea5cab0b6c07e948926fa056cf",
+      "sourceReportArtifact": "multihop-host-preflight.json",
+      "scope": "Existing native OpenCode MCP hook; controller requests the tool, real producer executes it. This proves the actual next-model HTTP boundary, not diagnostic model quality."
+    }
+  ]
+}

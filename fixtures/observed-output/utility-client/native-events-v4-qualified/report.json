@@ -1,0 +1,128 @@
+{
+  "scope": "local deterministic fixture only; no real provider or utility result",
+  "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+  "requests": 1,
+  "failures": [],
+  "observed": {
+    "attempted": true,
+    "execution": {
+      "exitCode": 0,
+      "signal": null,
+      "spawned": true,
+      "pid": 35,
+      "stdout": "",
+      "stderr": "",
+      "timedOut": false,
+      "truncated": false,
+      "forced": false,
+      "elapsedMilliseconds": 2625.553281
+    },
+    "backendReceipt": {
+      "exitCode": null,
+      "signal": "SIGTERM",
+      "spawned": true,
+      "pid": 16,
+      "stdout": "Warning: OPENCODE_SERVER_PASSWORD is not set; server is unsecured.\nopencode server listening on http://127.0.0.1:4096\n",
+      "stderr": "",
+      "timedOut": false,
+      "truncated": false,
+      "forced": false,
+      "elapsedMilliseconds": 6247.299574,
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--no-mdns"
+      ],
+      "url": "http://127.0.0.1:4096",
+      "readyAt": "2026-12-05T18:48:22.707Z",
+      "closedAt": "2026-12-05T18:48:27.117Z",
+      "cleanupRequested": true
+    },
+    "nativeSessionID": "ses_db876cef3ffeMkymI495nS1ZUV",
+    "nativeEventsStatus": {
+      "ready": true,
+      "intentionalClose": true,
+      "intentionalCloseAt": 1796496507080,
+      "ended": true,
+      "bytes": 14836,
+      "records": 72,
+      "errors": [],
+      "reconnects": 0,
+      "termination": {
+        "kind": "error",
+        "receivedAt": 1796496507116,
+        "afterIntentionalClose": true,
+        "name": "TypeError",
+        "message": "terminated",
+        "causeCode": "UND_ERR_SOCKET",
+        "causeMessage": "other side closed",
+        "frameComplete": true,
+        "expected": true
+      }
+    },
+    "analysis": {
+      "sessionID": "ses_db876cef3ffeMkymI495nS1ZUV",
+      "structuralSuccess": true,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "f871348584fbecdb90ba5df5aad78e50",
+          "spanId": "be2b235662ddd284",
+          "parentSpanId": "a2e78b8aa551966a",
+          "responseModel": "boundary",
+          "responseID": "offline-fixture",
+          "finishReason": "stop",
+          "text": "{\"answer\":\"OK\",\"limitations\":[]}",
+          "usage": {
+            "primaryTokens": 49,
+            "inputTokens": 42,
+            "outputTokens": 7,
+            "reported": {
+              "ai.usage.inputTokens": 42,
+              "ai.usage.inputTokenDetails.noCacheTokens": 42,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.outputTokens": 7,
+              "ai.usage.outputTokenDetails.textTokens": 7,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 49,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 42,
+              "gen_ai.usage.output_tokens": 7
+            },
+            "convention": "positive SDK input/output inclusive totals after compatible adapter; details not added twice"
+          },
+          "failed": false
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "f871348584fbecdb90ba5df5aad78e50",
+          "spanId": "be2b235662ddd284",
+          "messageID": "msg_247893a3e001NJoLJquhhn6nvQ",
+          "startPartID": "prt_247893b4d001QZY7Q7HOF1WkMj",
+          "finishPartID": "prt_247893b5b0019lCNujQIjBv48X"
+        }
+      ],
+      "observedModelCalls": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "usage": {
+        "primaryTokens": 49
+      },
+      "answer": "{\"answer\":\"OK\",\"limitations\":[]}"
+    },
+    "evidenceReadyAt": "2026-12-05T18:48:27.080Z",
+    "elapsedMilliseconds": 6255.2147110000005
+  },
+  "syntheticUsage": {
+    "input": 42,
+    "output": 7,
+    "total": 49
+  },
+  "observation": "official native server events and independent SDK spans; CLI output is literal, never reconstructed"
+}

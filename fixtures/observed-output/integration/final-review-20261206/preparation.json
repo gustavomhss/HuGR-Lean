@@ -1,0 +1,27 @@
+{
+  "schema": "observed-output-final-integration-preparation-1",
+  "status": "source and closure prepared; new exact-candidate Linux CI required before merge",
+  "deliveryBase": "0639699d0db929d31ba139e3785dfdab2b0237bf",
+  "previousQualifiedIntegration": "91c2128f22e212081171eee88cad6e1180645b0b",
+  "previousLinuxRun": 47711056899,
+  "previousTests": {
+    "typescriptPassed": 2300,
+    "typescriptSkipped": 0,
+    "pythonPassed": 7
+  },
+  "p11Source": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+  "p11Freeze": "b14d22136d3a8bd9761a622dbc81345a06217a6c",
+  "p11Closure": "d54a720b9a4001c93c381aff10462b29ee1e8a4f",
+  "sourceTree": "af7d9732e7d5cc8890c848cff57591f463bd7b37",
+  "p10Outcome": "HOLD; unchanged",
+  "p11Outcome": "STOP; incomplete observation; no qualified utility comparison",
+  "defaultKafkaReducersActive": false,
+  "newExternalCampaignAdmitted": false,
+  "npmOrTagReleaseIncluded": false,
+  "requiredFinalGates": [
+    "independent source and closure review",
+    "green Linux qualification on exact final candidate",
+    "expected-head merge lease",
+    "verify delivery commit and tree after merge"
+  ]
+}

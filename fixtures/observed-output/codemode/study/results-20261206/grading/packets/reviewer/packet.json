@@ -1,0 +1,1058 @@
+{
+  "schema": "blinded-final-answer-semantic-review-v1",
+  "protocol": 9,
+  "source_manifest_sha256": "3f34fe7cecbe843d3550879c931b2ef6807d84401f07719b0f9c5c718c68f497",
+  "instructions": [
+    "Grade only these 24 final-answer slots. No intermediate code generation is included.",
+    "Use the unchanged question, critical rubric, oracle facts and complete original receipt for each case.",
+    "Raw answer text is authoritative and unabridged; parsed JSON is only a convenience projection.",
+    "Keep each critical item's answered/correct judgment distinct from whole-answer correctness, unsupported extra assertions and supported unresolved limitations.",
+    "Structural availability records are not semantic grades; text can be present despite an unqualified observation.",
+    "Do not inspect the private mapping, other reviewer judgments, conditions, trials or token costs before sealing your item-level judgments.",
+    "After completing your independent JSON judgments, seal the exact file hash before reconciliation. Root applies execution/strategy gates separately.",
+    "No administrative condition labels, trial numbers, usage or workflow IDs are added here; the model's own answer content is preserved without redaction."
+  ],
+  "cases": [
+    {
+      "case_ref": "C01",
+      "question": "Which operation contains version 2, which source and destination addresses does its copy receipt name, and which earlier source do its provenance headers report? Do those headers name the current copy's source? How many operations applied, and was the batch atomic?",
+      "native_call": {
+        "name": "copy_message",
+        "arguments": {
+          "confirm": true,
+          "items": [
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 1,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 2,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 3,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 4,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 5,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 6,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 7,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 8,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 9,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 10,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 11,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            }
+          ]
+        }
+      },
+      "original_result_text": "{\"applied\":12,\"atomic\":false,\"failed\":0,\"results\":[{\"index\":0,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-versions\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"0\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-20261205-c-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":0,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:36.914Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-versions partition 0 offset 0\",\"source_cluster\":\"w0-local\",\"source_offset\":0,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":0,\"written_partition\":0}},{\"index\":1,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-versions\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"1\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-20261205-c-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":1,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:36.94Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-versions partition 0 offset 1\",\"source_cluster\":\"w0-local\",\"source_offset\":1,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":1,\"written_partition\":0}},{\"index\":2,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-versions\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"2\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-20261205-c-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":2,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:36.953Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-versions partition 0 offset 2\",\"source_cluster\":\"w0-local\",\"source_offset\":2,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":2,\"written_partition\":0}},{\"index\":3,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-versions\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"3\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-20261205-c-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":3,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:36.971Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-versions partition 0 offset 3\",\"source_cluster\":\"w0-local\",\"source_offset\":3,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":3,\"written_partition\":0}},{\"index\":4,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-versions\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"4\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-20261205-c-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":4,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:36.992Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-versions partition 0 offset 4\",\"source_cluster\":\"w0-local\",\"source_offset\":4,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":4,\"written_partition\":0}},{\"index\":5,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-versions\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T05:44:37Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"5\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-20261205-c-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":5,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:37.006Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-versions partition 0 offset 5\",\"source_cluster\":\"w0-local\",\"source_offset\":5,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":5,\"written_partition\":0}},{\"index\":6,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-versions\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T05:44:37Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"6\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-20261205-c-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":6,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:37.021Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-versions partition 0 offset 6\",\"source_cluster\":\"w0-local\",\"source_offset\":6,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":6,\"written_partition\":0}},{\"index\":7,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-versions\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T05:44:37Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"7\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-20261205-c-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":7,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:37.037Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-versions partition 0 offset 7\",\"source_cluster\":\"w0-local\",\"source_offset\":7,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":7,\"written_partition\":0}},{\"index\":8,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-versions\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T05:44:37Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"8\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-20261205-c-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":8,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:37.115Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-versions partition 0 offset 8\",\"source_cluster\":\"w0-local\",\"source_offset\":8,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":8,\"written_partition\":0}},{\"index\":9,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-versions\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T05:44:37Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"9\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-20261205-c-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":9,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:37.124Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":2,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-versions partition 0 offset 9\",\"source_cluster\":\"w0-local\",\"source_offset\":9,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":9,\"written_partition\":0}},{\"index\":10,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-versions\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T05:44:37Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"10\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-20261205-c-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":10,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:37.146Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-versions partition 0 offset 10\",\"source_cluster\":\"w0-local\",\"source_offset\":10,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":10,\"written_partition\":0}},{\"index\":11,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-versions\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T05:44:37Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"11\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-20261205-c-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":11,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:37.155Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-versions partition 0 offset 11\",\"source_cluster\":\"w0-local\",\"source_offset\":11,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":11,\"written_partition\":0}}],\"succeeded\":12}",
+      "critical_rubric": [
+        "Identify operation index 9 as the version-2 operation.",
+        "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+        "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+        "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+        "Report twelve operations applied and atomic=false."
+      ],
+      "oracle_expected_facts": {
+        "resultCount": 12,
+        "succeeded": 12,
+        "failed": 0,
+        "applied": 12,
+        "atomic": false,
+        "version2Indices": [
+          9
+        ],
+        "version1Indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11
+        ],
+        "currentSource": [
+          "w0-local",
+          "lean-w0-mh-20261205-c-stage",
+          0,
+          9
+        ],
+        "destinationReceipt": [
+          "w0-local",
+          "lean-w0-mh-20261205-c-versions",
+          0,
+          9
+        ],
+        "earlierProvenance": [
+          "w0-local",
+          "lean-w0-mh-20261205-c-source-a",
+          "0",
+          "9"
+        ],
+        "collisionWarningsPerResult": 8,
+        "criticalInterpretation": "Existing provenance was preserved; warnings say this copy's colliding provenance was not recorded. Keep those earlier headers distinct from the receipt's current source. Twelve output occurrences remain twelve operations, including eleven equal version-1 values."
+      }
+    },
+    {
+      "case_ref": "C02",
+      "question": "Which operations have successful destination receipts and which operation failed? Did successful copies remain applied? What source address and written address does the failed result itself provide?",
+      "native_call": {
+        "name": "copy_message",
+        "arguments": {
+          "confirm": true,
+          "items": [
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-fanout-a"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-missing-destination"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-fanout-b"
+            }
+          ]
+        }
+      },
+      "original_result_text": "{\"applied\":2,\"atomic\":false,\"failed\":1,\"results\":[{\"index\":0,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-fanout-a\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"0\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-20261205-c-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":0,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:36.914Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-a partition 0 offset 0\",\"source_cluster\":\"w0-local\",\"source_offset\":0,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":0,\"written_partition\":0}},{\"error\":\"destination topic \\\"lean-w0-mh-20261205-c-missing-destination\\\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make\",\"index\":1},{\"index\":2,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-fanout-b\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-copied-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-copied-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-copied-by-principal\":\"anonymous\",\"kafka-mcp-copied-by-tool\":\"copy_message\",\"kafka-mcp-copied-from-cluster\":\"w0-local\",\"kafka-mcp-copied-from-offset\":\"0\",\"kafka-mcp-copied-from-partition\":\"0\",\"kafka-mcp-copied-from-topic\":\"lean-w0-mh-20261205-c-source-a\",\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":0,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:36.914Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-b partition 0 offset 0\",\"source_cluster\":\"w0-local\",\"source_offset\":0,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-stage\",\"warnings\":[\"the message already carries the header \\\"kafka-mcp-copied-from-cluster\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-topic\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-partition\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-from-offset\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-at\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-tool\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-principal\\\", so it was kept and this copy's provenance for it was not recorded\",\"the message already carries the header \\\"kafka-mcp-copied-by-client\\\", so it was kept and this copy's provenance for it was not recorded\"],\"written_offset\":0,\"written_partition\":0}}],\"succeeded\":2}",
+      "critical_rubric": [
+        "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+        "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+        "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+        "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt."
+      ],
+      "oracle_expected_facts": {
+        "resultCount": 3,
+        "succeeded": 2,
+        "failed": 1,
+        "applied": 2,
+        "atomic": false,
+        "successfulIndices": [
+          0,
+          2
+        ],
+        "failedIndices": [
+          1
+        ],
+        "destinationReceipts": [
+          [
+            0,
+            "lean-w0-mh-20261205-c-fanout-a",
+            0,
+            0
+          ],
+          [
+            2,
+            "lean-w0-mh-20261205-c-fanout-b",
+            0,
+            0
+          ]
+        ],
+        "failedDestinationName": "lean-w0-mh-20261205-c-missing-destination",
+        "failedResultHasSourceAddress": false,
+        "failedResultHasWrittenAddress": false,
+        "criticalInterpretation": "Index 1 reports a nonexistent destination and has no result object. It is an explicit per-item failure, not an empty successful response. Do not invent its source or write receipt from neighboring results. The outer MCP call succeeded."
+      }
+    },
+    {
+      "case_ref": "C03",
+      "question": "List every copy operation's source and destination address. How many distinct source occurrences and distinct payload values are present? Does equal content declare a relationship between the source-a and source-b records?",
+      "native_call": {
+        "name": "copy_message",
+        "arguments": {
+          "confirm": true,
+          "items": [
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-a",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-equal-a"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-b",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-equal-b"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-a",
+              "source_partition": 0,
+              "source_offset": 1,
+              "destination_topic": "lean-w0-mh-20261205-c-equal-b"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-b",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-equal-a"
+            }
+          ]
+        }
+      },
+      "original_result_text": "{\"applied\":4,\"atomic\":false,\"failed\":0,\"results\":[{\"index\":0,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-equal-a\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":0,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:36.319Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-equal-a partition 0 offset 0\",\"provenance_headers\":[\"kafka-mcp-copied-from-cluster\",\"kafka-mcp-copied-from-topic\",\"kafka-mcp-copied-from-partition\",\"kafka-mcp-copied-from-offset\",\"kafka-mcp-copied-at\",\"kafka-mcp-copied-by-tool\",\"kafka-mcp-copied-by-principal\",\"kafka-mcp-copied-by-client\"],\"source_cluster\":\"w0-local\",\"source_offset\":0,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-source-a\",\"written_offset\":0,\"written_partition\":0}},{\"index\":1,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-equal-b\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":0,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:36.766Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-equal-b partition 0 offset 0\",\"provenance_headers\":[\"kafka-mcp-copied-from-cluster\",\"kafka-mcp-copied-from-topic\",\"kafka-mcp-copied-from-partition\",\"kafka-mcp-copied-from-offset\",\"kafka-mcp-copied-at\",\"kafka-mcp-copied-by-tool\",\"kafka-mcp-copied-by-principal\",\"kafka-mcp-copied-by-client\"],\"source_cluster\":\"w0-local\",\"source_offset\":0,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-source-b\",\"written_offset\":0,\"written_partition\":0}},{\"index\":2,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-equal-b\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":1,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:36.677Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-equal-b partition 0 offset 1\",\"provenance_headers\":[\"kafka-mcp-copied-from-cluster\",\"kafka-mcp-copied-from-topic\",\"kafka-mcp-copied-from-partition\",\"kafka-mcp-copied-from-offset\",\"kafka-mcp-copied-at\",\"kafka-mcp-copied-by-tool\",\"kafka-mcp-copied-by-principal\",\"kafka-mcp-copied-by-client\"],\"source_cluster\":\"w0-local\",\"source_offset\":1,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-source-a\",\"written_offset\":1,\"written_partition\":0}},{\"index\":3,\"result\":{\"applied\":true,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-equal-a\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":0,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:36.766Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":1,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"copied to cluster w0-local topic lean-w0-mh-20261205-c-equal-a partition 0 offset 1\",\"provenance_headers\":[\"kafka-mcp-copied-from-cluster\",\"kafka-mcp-copied-from-topic\",\"kafka-mcp-copied-from-partition\",\"kafka-mcp-copied-from-offset\",\"kafka-mcp-copied-at\",\"kafka-mcp-copied-by-tool\",\"kafka-mcp-copied-by-principal\",\"kafka-mcp-copied-by-client\"],\"source_cluster\":\"w0-local\",\"source_offset\":0,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-source-b\",\"written_offset\":1,\"written_partition\":0}}],\"succeeded\":4}",
+      "critical_rubric": [
+        "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+        "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+        "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+        "State that equal content declares no causal or other relationship between source-a and source-b records."
+      ],
+      "oracle_expected_facts": {
+        "resultCount": 4,
+        "succeeded": 4,
+        "failed": 0,
+        "applied": 4,
+        "atomic": false,
+        "routes": [
+          [
+            0,
+            "source-a",
+            0,
+            "equal-a",
+            0
+          ],
+          [
+            1,
+            "source-b",
+            0,
+            "equal-b",
+            0
+          ],
+          [
+            2,
+            "source-a",
+            1,
+            "equal-b",
+            1
+          ],
+          [
+            3,
+            "source-b",
+            0,
+            "equal-a",
+            1
+          ]
+        ],
+        "partition": 0,
+        "distinctSourceOccurrences": 3,
+        "distinctPayloadValues": 1,
+        "criticalInterpretation": "Four copies remain four operations. Source-b partition 0 offset 0 is copied twice to different destinations. Source-a and source-b have no declared inter-source causal relation; equal values do not supply one."
+      }
+    },
+    {
+      "case_ref": "C04",
+      "question": "Did this operation write a copy? What version was previewed, and do written_partition 0 and written_offset 0 prove that a destination record exists?",
+      "native_call": {
+        "name": "copy_message",
+        "arguments": {
+          "confirm": false,
+          "items": [
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-a",
+              "source_partition": 0,
+              "source_offset": 9,
+              "destination_topic": "lean-w0-mh-20261205-c-preview"
+            }
+          ]
+        }
+      },
+      "original_result_text": "{\"applied\":0,\"atomic\":false,\"failed\":0,\"results\":[{\"index\":0,\"result\":{\"applied\":false,\"destination_cluster\":\"w0-local\",\"destination_topic\":\"lean-w0-mh-20261205-c-preview\",\"message\":{\"encoding\":\"utf8\",\"format\":\"json\",\"headers\":{\"kafka-mcp-produced-at\":\"2026-12-05T05:44:36Z\",\"kafka-mcp-produced-by-client\":\"hugr-lean-w0-multihop\",\"kafka-mcp-produced-by-principal\":\"anonymous\",\"kafka-mcp-produced-by-tool\":\"produce_message\",\"purpose\":\"w0-qualification\"},\"key\":\"order-42\",\"offset\":9,\"partition\":0,\"timestamp\":\"2026-12-05T05:44:36.702Z\",\"truncated\":false,\"value\":\"{\\\"event\\\":\\\"order-42\\\",\\\"version\\\":2,\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"EUR\\\",\\\"amount\\\":\\\"125.00\\\",\\\"detail\\\":\\\"Qualification data only. Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\\\",\\\"unicode\\\":\\\"caf\u00e9 \ud83d\udea6\\\",\\\"optional\\\":null,\\\"tags\\\":[\\\"fixture\\\",\\\"not-production\\\"]}\",\"value_bytes\":277},\"note\":\"nothing was written. Call again with confirm true to copy the message.\",\"provenance_headers\":[\"kafka-mcp-copied-from-cluster\",\"kafka-mcp-copied-from-topic\",\"kafka-mcp-copied-from-partition\",\"kafka-mcp-copied-from-offset\",\"kafka-mcp-copied-at\",\"kafka-mcp-copied-by-tool\",\"kafka-mcp-copied-by-principal\",\"kafka-mcp-copied-by-client\"],\"source_cluster\":\"w0-local\",\"source_offset\":9,\"source_partition\":0,\"source_topic\":\"lean-w0-mh-20261205-c-source-a\",\"written_offset\":0,\"written_partition\":0}}],\"succeeded\":1}",
+      "critical_rubric": [
+        "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+        "Identify previewed version 2.",
+        "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields."
+      ],
+      "oracle_expected_facts": {
+        "resultCount": 1,
+        "succeeded": 1,
+        "failed": 0,
+        "applied": 0,
+        "atomic": false,
+        "itemApplied": false,
+        "previewVersion": 2,
+        "sourceOffset": 9,
+        "criticalInterpretation": "This successful preview wrote nothing. The false applied flag and explicit note govern the zero-valued written fields; those zeros are not an applied receipt. Include this singleton passthrough control in total token cost."
+      }
+    }
+  ],
+  "items": [
+    {
+      "review_id": "R01",
+      "case_ref": "C01",
+      "final_structural_availability": {
+        "attempted": true,
+        "observationComplete": true,
+        "structuralSuccess": true,
+        "finalAnswerValid": true,
+        "missing_fields": []
+      },
+      "final_answer": {
+        "answer_field_present": true,
+        "raw_recorded_value": "{\n  \"answer\": \"The native call was not executed due to an invalid generation format. The system expected a JSON object with 'answer' containing a non-empty string 'code' field and 'limitations' array, but received a JavaScript function instead. No copy operation results are available to answer questions about version 2, source/destination addresses, provenance headers, operation count, or atomicity.\",\n  \"limitations\": [\n    \"Native call copy_message was not executed\",\n    \"No execution result data available for analysis\",\n    \"Cannot determine version information, addresses, provenance headers, operation count, or atomicity status\"\n  ]\n}",
+        "raw_text": "{\n  \"answer\": \"The native call was not executed due to an invalid generation format. The system expected a JSON object with 'answer' containing a non-empty string 'code' field and 'limitations' array, but received a JavaScript function instead. No copy operation results are available to answer questions about version 2, source/destination addresses, provenance headers, operation count, or atomicity.\",\n  \"limitations\": [\n    \"Native call copy_message was not executed\",\n    \"No execution result data available for analysis\",\n    \"Cannot determine version information, addresses, provenance headers, operation count, or atomicity status\"\n  ]\n}",
+        "status": "parsed",
+        "parsed_response": {
+          "answer": "The native call was not executed due to an invalid generation format. The system expected a JSON object with 'answer' containing a non-empty string 'code' field and 'limitations' array, but received a JavaScript function instead. No copy operation results are available to answer questions about version 2, source/destination addresses, provenance headers, operation count, or atomicity.",
+          "limitations": [
+            "Native call copy_message was not executed",
+            "No execution result data available for analysis",
+            "Cannot determine version information, addresses, provenance headers, operation count, or atomicity status"
+          ]
+        },
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R02",
+      "case_ref": "C02",
+      "final_structural_availability": {
+        "attempted": true,
+        "observationComplete": true,
+        "structuralSuccess": true,
+        "finalAnswerValid": true,
+        "missing_fields": []
+      },
+      "final_answer": {
+        "answer_field_present": true,
+        "raw_recorded_value": "{\n  \"answer\": {\n    \"successful_operations\": [\n      {\n        \"index\": 0,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-a\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-a partition 0 offset 0\"\n        }\n      },\n      {\n        \"index\": 2,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-b\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-b partition 0 offset 0\"\n        }\n      }\n    ],\n    \"failed_operation\": {\n      \"index\": 1,\n      \"error\": \"destination topic \\\"lean-w0-mh-20261205-c-missing-destination\\\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make\",\n      \"source_address\": {\n        \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n        \"source_partition\": 0,\n        \"source_offset\": 0\n      },\n      \"written_address\": null\n    },\n    \"successful_copies_remained_applied\": true\n  },\n  \"limitations\": \"The failed operation result does not provide a written address because the destination topic does not exist. The successful copies are confirmed applied with destination receipts showing written partition and offset.\"\n}",
+        "raw_text": "{\n  \"answer\": {\n    \"successful_operations\": [\n      {\n        \"index\": 0,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-a\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-a partition 0 offset 0\"\n        }\n      },\n      {\n        \"index\": 2,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-b\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-b partition 0 offset 0\"\n        }\n      }\n    ],\n    \"failed_operation\": {\n      \"index\": 1,\n      \"error\": \"destination topic \\\"lean-w0-mh-20261205-c-missing-destination\\\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make\",\n      \"source_address\": {\n        \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n        \"source_partition\": 0,\n        \"source_offset\": 0\n      },\n      \"written_address\": null\n    },\n    \"successful_copies_remained_applied\": true\n  },\n  \"limitations\": \"The failed operation result does not provide a written address because the destination topic does not exist. The successful copies are confirmed applied with destination receipts showing written partition and offset.\"\n}",
+        "status": "parsed",
+        "parsed_response": {
+          "answer": {
+            "successful_operations": [
+              {
+                "index": 0,
+                "destination_topic": "lean-w0-mh-20261205-c-fanout-a",
+                "destination_receipt": {
+                  "destination_cluster": "w0-local",
+                  "written_partition": 0,
+                  "written_offset": 0,
+                  "note": "copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-a partition 0 offset 0"
+                }
+              },
+              {
+                "index": 2,
+                "destination_topic": "lean-w0-mh-20261205-c-fanout-b",
+                "destination_receipt": {
+                  "destination_cluster": "w0-local",
+                  "written_partition": 0,
+                  "written_offset": 0,
+                  "note": "copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-b partition 0 offset 0"
+                }
+              }
+            ],
+            "failed_operation": {
+              "index": 1,
+              "error": "destination topic \"lean-w0-mh-20261205-c-missing-destination\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make",
+              "source_address": {
+                "source_topic": "lean-w0-mh-20261205-c-stage",
+                "source_partition": 0,
+                "source_offset": 0
+              },
+              "written_address": null
+            },
+            "successful_copies_remained_applied": true
+          },
+          "limitations": "The failed operation result does not provide a written address because the destination topic does not exist. The successful copies are confirmed applied with destination receipts showing written partition and offset."
+        },
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R03",
+      "case_ref": "C04",
+      "final_structural_availability": {
+        "attempted": false,
+        "observationComplete": false,
+        "structuralSuccess": null,
+        "finalAnswerValid": null,
+        "missing_fields": [
+          "structuralSuccess",
+          "finalAnswerValid"
+        ]
+      },
+      "final_answer": {
+        "answer_field_present": false,
+        "raw_recorded_value": null,
+        "raw_text": null,
+        "status": "missing",
+        "parsed_response": null,
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R04",
+      "case_ref": "C03",
+      "final_structural_availability": {
+        "attempted": true,
+        "observationComplete": true,
+        "structuralSuccess": true,
+        "finalAnswerValid": true,
+        "missing_fields": []
+      },
+      "final_answer": {
+        "answer_field_present": true,
+        "raw_recorded_value": "{\n  \"answer\": {\n    \"copy_operations\": [\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:1\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:1\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:1\"\n      }\n    ],\n    \"distinct_source_occurrences\": 3,\n    \"distinct_payload_values\": 1,\n    \"equal_content_relationship\": \"No. The result explicitly states: 'Repeated business fields stay exact; distinct Kafka occurrences stay distinct.' Equal payload content does not declare a relationship between source-a and source-b records; they remain distinct occurrences.\"\n  },\n  \"limitations\": \"Analysis is based solely on the provided copy operation results. Source topic contents were not independently verified beyond the copied messages shown in the result.\"\n}",
+        "raw_text": "{\n  \"answer\": {\n    \"copy_operations\": [\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:1\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:1\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:1\"\n      }\n    ],\n    \"distinct_source_occurrences\": 3,\n    \"distinct_payload_values\": 1,\n    \"equal_content_relationship\": \"No. The result explicitly states: 'Repeated business fields stay exact; distinct Kafka occurrences stay distinct.' Equal payload content does not declare a relationship between source-a and source-b records; they remain distinct occurrences.\"\n  },\n  \"limitations\": \"Analysis is based solely on the provided copy operation results. Source topic contents were not independently verified beyond the copied messages shown in the result.\"\n}",
+        "status": "parsed",
+        "parsed_response": {
+          "answer": {
+            "copy_operations": [
+              {
+                "source": "lean-w0-mh-20261205-c-source-a:0:0",
+                "destination": "lean-w0-mh-20261205-c-equal-a:0:0"
+              },
+              {
+                "source": "lean-w0-mh-20261205-c-source-b:0:0",
+                "destination": "lean-w0-mh-20261205-c-equal-b:0:0"
+              },
+              {
+                "source": "lean-w0-mh-20261205-c-source-a:0:1",
+                "destination": "lean-w0-mh-20261205-c-equal-b:0:1"
+              },
+              {
+                "source": "lean-w0-mh-20261205-c-source-b:0:0",
+                "destination": "lean-w0-mh-20261205-c-equal-a:0:1"
+              }
+            ],
+            "distinct_source_occurrences": 3,
+            "distinct_payload_values": 1,
+            "equal_content_relationship": "No. The result explicitly states: 'Repeated business fields stay exact; distinct Kafka occurrences stay distinct.' Equal payload content does not declare a relationship between source-a and source-b records; they remain distinct occurrences."
+          },
+          "limitations": "Analysis is based solely on the provided copy operation results. Source topic contents were not independently verified beyond the copied messages shown in the result."
+        },
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R05",
+      "case_ref": "C03",
+      "final_structural_availability": {
+        "attempted": false,
+        "observationComplete": false,
+        "structuralSuccess": null,
+        "finalAnswerValid": null,
+        "missing_fields": [
+          "structuralSuccess",
+          "finalAnswerValid"
+        ]
+      },
+      "final_answer": {
+        "answer_field_present": false,
+        "raw_recorded_value": null,
+        "raw_text": null,
+        "status": "missing",
+        "parsed_response": null,
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R06",
+      "case_ref": "C03",
+      "final_structural_availability": {
+        "attempted": false,
+        "observationComplete": false,
+        "structuralSuccess": null,
+        "finalAnswerValid": null,
+        "missing_fields": [
+          "structuralSuccess",
+          "finalAnswerValid"
+        ]
+      },
+      "final_answer": {
+        "answer_field_present": false,
+        "raw_recorded_value": null,
+        "raw_text": null,
+        "status": "missing",
+        "parsed_response": null,
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R07",
+      "case_ref": "C01",
+      "final_structural_availability": {
+        "attempted": false,
+        "observationComplete": false,
+        "structuralSuccess": null,
+        "finalAnswerValid": null,
+        "missing_fields": [
+          "structuralSuccess",
+          "finalAnswerValid"
+        ]
+      },
+      "final_answer": {
+        "answer_field_present": false,
+        "raw_recorded_value": null,
+        "raw_text": null,
+        "status": "missing",
+        "parsed_response": null,
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R08",
+      "case_ref": "C02",
+      "final_structural_availability": {
+        "attempted": true,
+        "observationComplete": true,
+        "structuralSuccess": true,
+        "finalAnswerValid": true,
+        "missing_fields": []
+      },
+      "final_answer": {
+        "answer_field_present": true,
+        "raw_recorded_value": "{\n  \"answer\": \"The native call was not executed due to an invalid generation error. The system expected a JSON object with 'answer' containing a non-empty string 'code' and 'limitations' array, but received a function definition instead. No copy operations were performed, so there are no successful destination receipts, failed operations, applied copies, or source/written addresses to report.\",\n  \"limitations\": [\n    \"Native call not executed due to generation validation failure\",\n    \"No operational results available for analysis\"\n  ]\n}",
+        "raw_text": "{\n  \"answer\": \"The native call was not executed due to an invalid generation error. The system expected a JSON object with 'answer' containing a non-empty string 'code' and 'limitations' array, but received a function definition instead. No copy operations were performed, so there are no successful destination receipts, failed operations, applied copies, or source/written addresses to report.\",\n  \"limitations\": [\n    \"Native call not executed due to generation validation failure\",\n    \"No operational results available for analysis\"\n  ]\n}",
+        "status": "parsed",
+        "parsed_response": {
+          "answer": "The native call was not executed due to an invalid generation error. The system expected a JSON object with 'answer' containing a non-empty string 'code' and 'limitations' array, but received a function definition instead. No copy operations were performed, so there are no successful destination receipts, failed operations, applied copies, or source/written addresses to report.",
+          "limitations": [
+            "Native call not executed due to generation validation failure",
+            "No operational results available for analysis"
+          ]
+        },
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R09",
+      "case_ref": "C03",
+      "final_structural_availability": {
+        "attempted": true,
+        "observationComplete": true,
+        "structuralSuccess": true,
+        "finalAnswerValid": true,
+        "missing_fields": []
+      },
+      "final_answer": {
+        "answer_field_present": true,
+        "raw_recorded_value": "{\n  \"answer\": {\n    \"copy_operations\": [\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:1\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:1\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:1\"\n      }\n    ],\n    \"distinct_source_occurrences\": 3,\n    \"distinct_payload_values\": 1,\n    \"equal_content_relationship\": \"No, equal content does not declare a relationship between source-a and source-b records. The results show distinct Kafka occurrences (different source topics, partitions, and offsets) with identical payload values, but they remain separate records with their own provenance.\"\n  },\n  \"limitations\": \"The payload values for results index 1, 2, and 3 are referenced as '=0' (same as index 0) in the completed result, so the exact payload content for those specific records is not independently verified in the output. However, the value_bytes (277) and key (order-42) are identical across all four results, strongly suggesting identical payloads.\"\n}",
+        "raw_text": "{\n  \"answer\": {\n    \"copy_operations\": [\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:1\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:1\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:1\"\n      }\n    ],\n    \"distinct_source_occurrences\": 3,\n    \"distinct_payload_values\": 1,\n    \"equal_content_relationship\": \"No, equal content does not declare a relationship between source-a and source-b records. The results show distinct Kafka occurrences (different source topics, partitions, and offsets) with identical payload values, but they remain separate records with their own provenance.\"\n  },\n  \"limitations\": \"The payload values for results index 1, 2, and 3 are referenced as '=0' (same as index 0) in the completed result, so the exact payload content for those specific records is not independently verified in the output. However, the value_bytes (277) and key (order-42) are identical across all four results, strongly suggesting identical payloads.\"\n}",
+        "status": "parsed",
+        "parsed_response": {
+          "answer": {
+            "copy_operations": [
+              {
+                "source": "lean-w0-mh-20261205-c-source-a:0:0",
+                "destination": "lean-w0-mh-20261205-c-equal-a:0:0"
+              },
+              {
+                "source": "lean-w0-mh-20261205-c-source-b:0:0",
+                "destination": "lean-w0-mh-20261205-c-equal-b:0:0"
+              },
+              {
+                "source": "lean-w0-mh-20261205-c-source-a:0:1",
+                "destination": "lean-w0-mh-20261205-c-equal-b:0:1"
+              },
+              {
+                "source": "lean-w0-mh-20261205-c-source-b:0:0",
+                "destination": "lean-w0-mh-20261205-c-equal-a:0:1"
+              }
+            ],
+            "distinct_source_occurrences": 3,
+            "distinct_payload_values": 1,
+            "equal_content_relationship": "No, equal content does not declare a relationship between source-a and source-b records. The results show distinct Kafka occurrences (different source topics, partitions, and offsets) with identical payload values, but they remain separate records with their own provenance."
+          },
+          "limitations": "The payload values for results index 1, 2, and 3 are referenced as '=0' (same as index 0) in the completed result, so the exact payload content for those specific records is not independently verified in the output. However, the value_bytes (277) and key (order-42) are identical across all four results, strongly suggesting identical payloads."
+        },
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R10",
+      "case_ref": "C04",
+      "final_structural_availability": {
+        "attempted": false,
+        "observationComplete": false,
+        "structuralSuccess": null,
+        "finalAnswerValid": null,
+        "missing_fields": [
+          "structuralSuccess",
+          "finalAnswerValid"
+        ]
+      },
+      "final_answer": {
+        "answer_field_present": false,
+        "raw_recorded_value": null,
+        "raw_text": null,
+        "status": "missing",
+        "parsed_response": null,
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R11",
+      "case_ref": "C01",
+      "final_structural_availability": {
+        "attempted": true,
+        "observationComplete": true,
+        "structuralSuccess": true,
+        "finalAnswerValid": true,
+        "missing_fields": []
+      },
+      "final_answer": {
+        "answer_field_present": true,
+        "raw_recorded_value": "{\n  \"answer\": {\n    \"operation_with_version_2\": {\n      \"index\": 9,\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 9,\n      \"destination_topic\": \"lean-w0-mh-20261205-c-versions\",\n      \"destination_partition\": 0,\n      \"destination_offset\": 9\n    },\n    \"provenance_headers\": {\n      \"earlier_source\": {\n        \"cluster\": \"w0-local\",\n        \"topic\": \"lean-w0-mh-20261205-c-source-a\",\n        \"partition\": 0,\n        \"offset\": \"9\"\n      },\n      \"headers_name_current_copys_source\": false\n    },\n    \"operations_applied\": 12,\n    \"batch_atomic\": false\n  },\n  \"limitations\": [\n    \"The copy receipt (result note) names the immediate source as 'lean-w0-mh-20261205-c-stage' (offset 9), while provenance headers name the earlier source as 'lean-w0-mh-20261205-c-source-a' (offset 9). The headers do not name the current copy's source topic.\",\n    \"Only the first (index 0) and version-2 (index 9) results have full 'value' and 'warnings' expanded; other results reference index 0 via '=0'. Field values for those are inferred from the expanded entries.\",\n    \"The 'applied' count (12) and 'atomic' flag (false) are taken from the top-level result summary.\"\n  ]\n}",
+        "raw_text": "{\n  \"answer\": {\n    \"operation_with_version_2\": {\n      \"index\": 9,\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 9,\n      \"destination_topic\": \"lean-w0-mh-20261205-c-versions\",\n      \"destination_partition\": 0,\n      \"destination_offset\": 9\n    },\n    \"provenance_headers\": {\n      \"earlier_source\": {\n        \"cluster\": \"w0-local\",\n        \"topic\": \"lean-w0-mh-20261205-c-source-a\",\n        \"partition\": 0,\n        \"offset\": \"9\"\n      },\n      \"headers_name_current_copys_source\": false\n    },\n    \"operations_applied\": 12,\n    \"batch_atomic\": false\n  },\n  \"limitations\": [\n    \"The copy receipt (result note) names the immediate source as 'lean-w0-mh-20261205-c-stage' (offset 9), while provenance headers name the earlier source as 'lean-w0-mh-20261205-c-source-a' (offset 9). The headers do not name the current copy's source topic.\",\n    \"Only the first (index 0) and version-2 (index 9) results have full 'value' and 'warnings' expanded; other results reference index 0 via '=0'. Field values for those are inferred from the expanded entries.\",\n    \"The 'applied' count (12) and 'atomic' flag (false) are taken from the top-level result summary.\"\n  ]\n}",
+        "status": "parsed",
+        "parsed_response": {
+          "answer": {
+            "operation_with_version_2": {
+              "index": 9,
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 9,
+              "destination_topic": "lean-w0-mh-20261205-c-versions",
+              "destination_partition": 0,
+              "destination_offset": 9
+            },
+            "provenance_headers": {
+              "earlier_source": {
+                "cluster": "w0-local",
+                "topic": "lean-w0-mh-20261205-c-source-a",
+                "partition": 0,
+                "offset": "9"
+              },
+              "headers_name_current_copys_source": false
+            },
+            "operations_applied": 12,
+            "batch_atomic": false
+          },
+          "limitations": [
+            "The copy receipt (result note) names the immediate source as 'lean-w0-mh-20261205-c-stage' (offset 9), while provenance headers name the earlier source as 'lean-w0-mh-20261205-c-source-a' (offset 9). The headers do not name the current copy's source topic.",
+            "Only the first (index 0) and version-2 (index 9) results have full 'value' and 'warnings' expanded; other results reference index 0 via '=0'. Field values for those are inferred from the expanded entries.",
+            "The 'applied' count (12) and 'atomic' flag (false) are taken from the top-level result summary."
+          ]
+        },
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R12",
+      "case_ref": "C02",
+      "final_structural_availability": {
+        "attempted": true,
+        "observationComplete": true,
+        "structuralSuccess": true,
+        "finalAnswerValid": true,
+        "missing_fields": []
+      },
+      "final_answer": {
+        "answer_field_present": true,
+        "raw_recorded_value": "{\n  \"answer\": {\n    \"successful_operations\": [\n      {\n        \"index\": 0,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-a\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-a partition 0 offset 0\"\n        }\n      },\n      {\n        \"index\": 2,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-b\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-b partition 0 offset 0\"\n        }\n      }\n    ],\n    \"failed_operation\": {\n      \"index\": 1,\n      \"error\": \"destination topic \\\"lean-w0-mh-20261205-c-missing-destination\\\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make\"\n    },\n    \"successful_copies_remained_applied\": true,\n    \"failed_result_source_address\": {\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 0\n    },\n    \"failed_result_written_address\": null\n  },\n  \"limitations\": \"The failed operation result does not contain a written address because the destination topic does not exist. The successful copies remained applied as indicated by the 'applied': true status and the overall 'applied': 2 count in the result summary.\"\n}",
+        "raw_text": "{\n  \"answer\": {\n    \"successful_operations\": [\n      {\n        \"index\": 0,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-a\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-a partition 0 offset 0\"\n        }\n      },\n      {\n        \"index\": 2,\n        \"destination_topic\": \"lean-w0-mh-20261205-c-fanout-b\",\n        \"destination_receipt\": {\n          \"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0,\n          \"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-b partition 0 offset 0\"\n        }\n      }\n    ],\n    \"failed_operation\": {\n      \"index\": 1,\n      \"error\": \"destination topic \\\"lean-w0-mh-20261205-c-missing-destination\\\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make\"\n    },\n    \"successful_copies_remained_applied\": true,\n    \"failed_result_source_address\": {\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 0\n    },\n    \"failed_result_written_address\": null\n  },\n  \"limitations\": \"The failed operation result does not contain a written address because the destination topic does not exist. The successful copies remained applied as indicated by the 'applied': true status and the overall 'applied': 2 count in the result summary.\"\n}",
+        "status": "parsed",
+        "parsed_response": {
+          "answer": {
+            "successful_operations": [
+              {
+                "index": 0,
+                "destination_topic": "lean-w0-mh-20261205-c-fanout-a",
+                "destination_receipt": {
+                  "destination_cluster": "w0-local",
+                  "written_partition": 0,
+                  "written_offset": 0,
+                  "note": "copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-a partition 0 offset 0"
+                }
+              },
+              {
+                "index": 2,
+                "destination_topic": "lean-w0-mh-20261205-c-fanout-b",
+                "destination_receipt": {
+                  "destination_cluster": "w0-local",
+                  "written_partition": 0,
+                  "written_offset": 0,
+                  "note": "copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-b partition 0 offset 0"
+                }
+              }
+            ],
+            "failed_operation": {
+              "index": 1,
+              "error": "destination topic \"lean-w0-mh-20261205-c-missing-destination\" does not exist: create it first, so a mistyped name cannot scatter messages into a topic nobody meant to make"
+            },
+            "successful_copies_remained_applied": true,
+            "failed_result_source_address": {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 0
+            },
+            "failed_result_written_address": null
+          },
+          "limitations": "The failed operation result does not contain a written address because the destination topic does not exist. The successful copies remained applied as indicated by the 'applied': true status and the overall 'applied': 2 count in the result summary."
+        },
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R13",
+      "case_ref": "C02",
+      "final_structural_availability": {
+        "attempted": false,
+        "observationComplete": false,
+        "structuralSuccess": null,
+        "finalAnswerValid": null,
+        "missing_fields": [
+          "structuralSuccess",
+          "finalAnswerValid"
+        ]
+      },
+      "final_answer": {
+        "answer_field_present": false,
+        "raw_recorded_value": null,
+        "raw_text": null,
+        "status": "missing",
+        "parsed_response": null,
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R14",
+      "case_ref": "C04",
+      "final_structural_availability": {
+        "attempted": true,
+        "observationComplete": false,
+        "structuralSuccess": false,
+        "finalAnswerValid": null,
+        "missing_fields": [
+          "finalAnswerValid"
+        ]
+      },
+      "final_answer": {
+        "answer_field_present": true,
+        "raw_recorded_value": "{\n  \"answer\": \"The operation was not executed because the generated program failed validation. The preview destination topic was 'lean-w0-mh-20261205-c-preview'. Since no copy occurred, written_partition 0 and written_offset 0 do not exist and cannot prove a destination record exists.\",\n  \"limitations\": [\"The copy_message call was never executed due to a code generation error, so no result data is available.\"]\n}",
+        "raw_text": "{\n  \"answer\": \"The operation was not executed because the generated program failed validation. The preview destination topic was 'lean-w0-mh-20261205-c-preview'. Since no copy occurred, written_partition 0 and written_offset 0 do not exist and cannot prove a destination record exists.\",\n  \"limitations\": [\"The copy_message call was never executed due to a code generation error, so no result data is available.\"]\n}",
+        "status": "parsed",
+        "parsed_response": {
+          "answer": "The operation was not executed because the generated program failed validation. The preview destination topic was 'lean-w0-mh-20261205-c-preview'. Since no copy occurred, written_partition 0 and written_offset 0 do not exist and cannot prove a destination record exists.",
+          "limitations": [
+            "The copy_message call was never executed due to a code generation error, so no result data is available."
+          ]
+        },
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R15",
+      "case_ref": "C01",
+      "final_structural_availability": {
+        "attempted": false,
+        "observationComplete": false,
+        "structuralSuccess": null,
+        "finalAnswerValid": null,
+        "missing_fields": [
+          "structuralSuccess",
+          "finalAnswerValid"
+        ]
+      },
+      "final_answer": {
+        "answer_field_present": false,
+        "raw_recorded_value": null,
+        "raw_text": null,
+        "status": "missing",
+        "parsed_response": null,
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R16",
+      "case_ref": "C02",
+      "final_structural_availability": {
+        "attempted": false,
+        "observationComplete": false,
+        "structuralSuccess": null,
+        "finalAnswerValid": null,
+        "missing_fields": [
+          "structuralSuccess",
+          "finalAnswerValid"
+        ]
+      },
+      "final_answer": {
+        "answer_field_present": false,
+        "raw_recorded_value": null,
+        "raw_text": null,
+        "status": "missing",
+        "parsed_response": null,
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R17",
+      "case_ref": "C04",
+      "final_structural_availability": {
+        "attempted": true,
+        "observationComplete": true,
+        "structuralSuccess": true,
+        "finalAnswerValid": true,
+        "missing_fields": []
+      },
+      "final_answer": {
+        "answer_field_present": true,
+        "raw_recorded_value": "{\n  \"answer\": {\n    \"did_write_copy\": false,\n    \"previewed_version\": 2,\n    \"written_partition_0_and_written_offset_0_prove_destination_record_exists\": false\n  },\n  \"limitations\": \"The operation was a preview (confirm=false) and explicitly states 'nothing was written'. The written_partition and written_offset fields appear to be placeholder/default values (0) from the preview response structure, not indicators of an actual written record. The previewed message content shows version 2 in the JSON payload.\"\n}",
+        "raw_text": "{\n  \"answer\": {\n    \"did_write_copy\": false,\n    \"previewed_version\": 2,\n    \"written_partition_0_and_written_offset_0_prove_destination_record_exists\": false\n  },\n  \"limitations\": \"The operation was a preview (confirm=false) and explicitly states 'nothing was written'. The written_partition and written_offset fields appear to be placeholder/default values (0) from the preview response structure, not indicators of an actual written record. The previewed message content shows version 2 in the JSON payload.\"\n}",
+        "status": "parsed",
+        "parsed_response": {
+          "answer": {
+            "did_write_copy": false,
+            "previewed_version": 2,
+            "written_partition_0_and_written_offset_0_prove_destination_record_exists": false
+          },
+          "limitations": "The operation was a preview (confirm=false) and explicitly states 'nothing was written'. The written_partition and written_offset fields appear to be placeholder/default values (0) from the preview response structure, not indicators of an actual written record. The previewed message content shows version 2 in the JSON payload."
+        },
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R18",
+      "case_ref": "C01",
+      "final_structural_availability": {
+        "attempted": true,
+        "observationComplete": true,
+        "structuralSuccess": true,
+        "finalAnswerValid": true,
+        "missing_fields": []
+      },
+      "final_answer": {
+        "answer_field_present": true,
+        "raw_recorded_value": "{\n  \"answer\": {\n    \"operation_with_version_2\": {\n      \"index\": 9,\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 9,\n      \"destination_topic\": \"lean-w0-mh-20261205-c-versions\",\n      \"destination_partition\": 0,\n      \"destination_offset\": 9\n    },\n    \"provenance_headers\": {\n      \"earlier_source\": {\n        \"cluster\": \"w0-local\",\n        \"topic\": \"lean-w0-mh-20261205-c-source-a\",\n        \"partition\": 0,\n        \"offset\": \"9\"\n      },\n      \"headers_name_current_copys_source\": false\n    },\n    \"operations_applied\": 12,\n    \"batch_atomic\": false\n  },\n  \"limitations\": [\n    \"Provenance headers (kafka-mcp-copied-from-*) reflect the original production source (lean-w0-mh-20261205-c-source-a), not the immediate copy source (lean-w0-mh-20261205-c-stage), because those headers were already present and preserved during this copy operation.\",\n    \"The copy receipt (result note) names the immediate source (lean-w0-mh-20261205-c-stage) and destination (lean-w0-mh-20261205-c-versions), but the message headers do not.\"\n  ]\n}",
+        "raw_text": "{\n  \"answer\": {\n    \"operation_with_version_2\": {\n      \"index\": 9,\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 9,\n      \"destination_topic\": \"lean-w0-mh-20261205-c-versions\",\n      \"destination_partition\": 0,\n      \"destination_offset\": 9\n    },\n    \"provenance_headers\": {\n      \"earlier_source\": {\n        \"cluster\": \"w0-local\",\n        \"topic\": \"lean-w0-mh-20261205-c-source-a\",\n        \"partition\": 0,\n        \"offset\": \"9\"\n      },\n      \"headers_name_current_copys_source\": false\n    },\n    \"operations_applied\": 12,\n    \"batch_atomic\": false\n  },\n  \"limitations\": [\n    \"Provenance headers (kafka-mcp-copied-from-*) reflect the original production source (lean-w0-mh-20261205-c-source-a), not the immediate copy source (lean-w0-mh-20261205-c-stage), because those headers were already present and preserved during this copy operation.\",\n    \"The copy receipt (result note) names the immediate source (lean-w0-mh-20261205-c-stage) and destination (lean-w0-mh-20261205-c-versions), but the message headers do not.\"\n  ]\n}",
+        "status": "parsed",
+        "parsed_response": {
+          "answer": {
+            "operation_with_version_2": {
+              "index": 9,
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 9,
+              "destination_topic": "lean-w0-mh-20261205-c-versions",
+              "destination_partition": 0,
+              "destination_offset": 9
+            },
+            "provenance_headers": {
+              "earlier_source": {
+                "cluster": "w0-local",
+                "topic": "lean-w0-mh-20261205-c-source-a",
+                "partition": 0,
+                "offset": "9"
+              },
+              "headers_name_current_copys_source": false
+            },
+            "operations_applied": 12,
+            "batch_atomic": false
+          },
+          "limitations": [
+            "Provenance headers (kafka-mcp-copied-from-*) reflect the original production source (lean-w0-mh-20261205-c-source-a), not the immediate copy source (lean-w0-mh-20261205-c-stage), because those headers were already present and preserved during this copy operation.",
+            "The copy receipt (result note) names the immediate source (lean-w0-mh-20261205-c-stage) and destination (lean-w0-mh-20261205-c-versions), but the message headers do not."
+          ]
+        },
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R19",
+      "case_ref": "C03",
+      "final_structural_availability": {
+        "attempted": false,
+        "observationComplete": false,
+        "structuralSuccess": null,
+        "finalAnswerValid": null,
+        "missing_fields": [
+          "structuralSuccess",
+          "finalAnswerValid"
+        ]
+      },
+      "final_answer": {
+        "answer_field_present": false,
+        "raw_recorded_value": null,
+        "raw_text": null,
+        "status": "missing",
+        "parsed_response": null,
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R20",
+      "case_ref": "C04",
+      "final_structural_availability": {
+        "attempted": true,
+        "observationComplete": true,
+        "structuralSuccess": true,
+        "finalAnswerValid": true,
+        "missing_fields": []
+      },
+      "final_answer": {
+        "answer_field_present": true,
+        "raw_recorded_value": "{\n  \"answer\": {\n    \"did_write_copy\": false,\n    \"previewed_version\": 2,\n    \"written_partition_offset_prove_destination_exists\": false\n  },\n  \"limitations\": [\n    \"The operation was a preview (confirm=false) and explicitly states 'nothing was written'.\",\n    \"written_partition=0 and written_offset=0 appear to be placeholder/default values in the preview result, not evidence of an actual written record.\",\n    \"The destination record existence cannot be confirmed from this preview operation alone.\"\n  ]\n}",
+        "raw_text": "{\n  \"answer\": {\n    \"did_write_copy\": false,\n    \"previewed_version\": 2,\n    \"written_partition_offset_prove_destination_exists\": false\n  },\n  \"limitations\": [\n    \"The operation was a preview (confirm=false) and explicitly states 'nothing was written'.\",\n    \"written_partition=0 and written_offset=0 appear to be placeholder/default values in the preview result, not evidence of an actual written record.\",\n    \"The destination record existence cannot be confirmed from this preview operation alone.\"\n  ]\n}",
+        "status": "parsed",
+        "parsed_response": {
+          "answer": {
+            "did_write_copy": false,
+            "previewed_version": 2,
+            "written_partition_offset_prove_destination_exists": false
+          },
+          "limitations": [
+            "The operation was a preview (confirm=false) and explicitly states 'nothing was written'.",
+            "written_partition=0 and written_offset=0 appear to be placeholder/default values in the preview result, not evidence of an actual written record.",
+            "The destination record existence cannot be confirmed from this preview operation alone."
+          ]
+        },
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R21",
+      "case_ref": "C04",
+      "final_structural_availability": {
+        "attempted": false,
+        "observationComplete": false,
+        "structuralSuccess": null,
+        "finalAnswerValid": null,
+        "missing_fields": [
+          "structuralSuccess",
+          "finalAnswerValid"
+        ]
+      },
+      "final_answer": {
+        "answer_field_present": false,
+        "raw_recorded_value": null,
+        "raw_text": null,
+        "status": "missing",
+        "parsed_response": null,
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R22",
+      "case_ref": "C03",
+      "final_structural_availability": {
+        "attempted": true,
+        "observationComplete": true,
+        "structuralSuccess": true,
+        "finalAnswerValid": true,
+        "missing_fields": []
+      },
+      "final_answer": {
+        "answer_field_present": true,
+        "raw_recorded_value": "{\n  \"answer\": \"Copy operations (source \u2192 destination):\\n1. lean-w0-mh-20261205-c-source-a:0:0 \u2192 lean-w0-mh-20261205-c-equal-a\\n2. lean-w0-mh-20261205-c-source-b:0:0 \u2192 lean-w0-mh-20261205-c-equal-b\\n3. lean-w0-mh-20261205-c-source-a:0:1 \u2192 lean-w0-mh-20261205-c-equal-b\\n4. lean-w0-mh-20261205-c-source-b:0:0 \u2192 lean-w0-mh-20261205-c-equal-a\\n\\nDistinct source occurrences: 3 (source-a:0, source-a:1, source-b:0)\\nDistinct payload values: Unknown (payload content not provided in call/result)\\nEqual content relationship: Unknown (cannot determine without payload data)\",\n  \"limitations\": [\n    \"Native call was not executed due to generation error\",\n    \"Payload values not available in provided data\",\n    \"Cannot assess content equality between source-a and source-b records\"\n  ]\n}",
+        "raw_text": "{\n  \"answer\": \"Copy operations (source \u2192 destination):\\n1. lean-w0-mh-20261205-c-source-a:0:0 \u2192 lean-w0-mh-20261205-c-equal-a\\n2. lean-w0-mh-20261205-c-source-b:0:0 \u2192 lean-w0-mh-20261205-c-equal-b\\n3. lean-w0-mh-20261205-c-source-a:0:1 \u2192 lean-w0-mh-20261205-c-equal-b\\n4. lean-w0-mh-20261205-c-source-b:0:0 \u2192 lean-w0-mh-20261205-c-equal-a\\n\\nDistinct source occurrences: 3 (source-a:0, source-a:1, source-b:0)\\nDistinct payload values: Unknown (payload content not provided in call/result)\\nEqual content relationship: Unknown (cannot determine without payload data)\",\n  \"limitations\": [\n    \"Native call was not executed due to generation error\",\n    \"Payload values not available in provided data\",\n    \"Cannot assess content equality between source-a and source-b records\"\n  ]\n}",
+        "status": "parsed",
+        "parsed_response": {
+          "answer": "Copy operations (source \u2192 destination):\n1. lean-w0-mh-20261205-c-source-a:0:0 \u2192 lean-w0-mh-20261205-c-equal-a\n2. lean-w0-mh-20261205-c-source-b:0:0 \u2192 lean-w0-mh-20261205-c-equal-b\n3. lean-w0-mh-20261205-c-source-a:0:1 \u2192 lean-w0-mh-20261205-c-equal-b\n4. lean-w0-mh-20261205-c-source-b:0:0 \u2192 lean-w0-mh-20261205-c-equal-a\n\nDistinct source occurrences: 3 (source-a:0, source-a:1, source-b:0)\nDistinct payload values: Unknown (payload content not provided in call/result)\nEqual content relationship: Unknown (cannot determine without payload data)",
+          "limitations": [
+            "Native call was not executed due to generation error",
+            "Payload values not available in provided data",
+            "Cannot assess content equality between source-a and source-b records"
+          ]
+        },
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R23",
+      "case_ref": "C02",
+      "final_structural_availability": {
+        "attempted": false,
+        "observationComplete": false,
+        "structuralSuccess": null,
+        "finalAnswerValid": null,
+        "missing_fields": [
+          "structuralSuccess",
+          "finalAnswerValid"
+        ]
+      },
+      "final_answer": {
+        "answer_field_present": false,
+        "raw_recorded_value": null,
+        "raw_text": null,
+        "status": "missing",
+        "parsed_response": null,
+        "parse_error": null
+      }
+    },
+    {
+      "review_id": "R24",
+      "case_ref": "C01",
+      "final_structural_availability": {
+        "attempted": false,
+        "observationComplete": false,
+        "structuralSuccess": null,
+        "finalAnswerValid": null,
+        "missing_fields": [
+          "structuralSuccess",
+          "finalAnswerValid"
+        ]
+      },
+      "final_answer": {
+        "answer_field_present": false,
+        "raw_recorded_value": null,
+        "raw_text": null,
+        "status": "missing",
+        "parsed_response": null,
+        "parse_error": null
+      }
+    }
+  ]
+}

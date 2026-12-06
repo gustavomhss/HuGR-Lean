@@ -1,0 +1,128 @@
+{
+  "scope": "Offline Node identity and failed-worker evidence retention regressions; no native/provider requests in this archive",
+  "realProviderRequests": 0,
+  "archive": {
+    "file": "node-binding-retention.zip",
+    "bytes": 36266,
+    "sha256": "cebbe813a556ec011983a9bbb7978f5b75a3b5095e392e08ec6f2c7bb6f793b1"
+  },
+  "integration": {
+    "node": "v24.22.3",
+    "testsPassed": 52,
+    "testsFailed": 0,
+    "typecheckExitCode": 0,
+    "structureExitCode": 0
+  },
+  "files": [
+    {
+      "file": "node-binding/evidence-index.json",
+      "bytes": 3658,
+      "sha256": "d39d5e28561af310d3f5adf32ef57084a7f3457a6a94d5c025a2cd1184757400"
+    },
+    {
+      "file": "node-binding/focused-after.log",
+      "bytes": 1477,
+      "sha256": "4fd8ebb662e9b7145d94c638c771e585a25c37ab1ab39251c5ccae25a42e92df"
+    },
+    {
+      "file": "node-binding/focused-before.log",
+      "bytes": 1482,
+      "sha256": "b5be926421b882cedc0cb6a8617f085dafe4b5998f4e9a11d88228d59310090c"
+    },
+    {
+      "file": "node-binding/node-guard-mutation.json",
+      "bytes": 661,
+      "sha256": "b8f1a67a3487782f5acc04c92d601dda35b99c5923ff49296d69af7c25efc361"
+    },
+    {
+      "file": "node-binding/node-guard-red.log",
+      "bytes": 967,
+      "sha256": "57adf38790bd22f30f30241d791578e6abadeddeb3eeb95010d1453401d8c14d"
+    },
+    {
+      "file": "node-binding/node-guard.before.mjs",
+      "bytes": 30872,
+      "sha256": "be4b7b0c0fc7213614a76b15149a47223b887e5a75f97ecc84db9c9b0d5d7aeb"
+    },
+    {
+      "file": "node-binding/node-guard.mutant.mjs",
+      "bytes": 30774,
+      "sha256": "42c5238f7fa21066920a6a6fcbd5e534a1361afd9eece0968d0b871bc7033eb1"
+    },
+    {
+      "file": "node-binding/node22-negative.log",
+      "bytes": 406,
+      "sha256": "767156e106fef5e9fc393303a33263321a76c5620a43128bc7a97fc25e2d23a2"
+    },
+    {
+      "file": "node-binding/structure.log",
+      "bytes": 2120,
+      "sha256": "24af11c27c2f63f32e071ecc1e617f318d973b7e62a83305e41f72aa5f03364c"
+    },
+    {
+      "file": "node-binding/typecheck.log",
+      "bytes": 195,
+      "sha256": "049d9b860cc3989bb315fe7d38dbe357c86b6ee4c81703809b10ce0d235f69aa"
+    },
+    {
+      "file": "retention/drop-failed-worker-evidence-red.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "retention/drop-failed-worker-evidence-red.stdout",
+      "bytes": 937,
+      "sha256": "f819a3f2b993725a081168bfc948d12d67d5e83555829b9c01cc19aa6ffeb478"
+    },
+    {
+      "file": "retention/green.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "retention/green.stdout",
+      "bytes": 338,
+      "sha256": "f7058fe3cd16ab509f5d648a2d99ec7b6e5d02586052faa60c8616d239f33508"
+    },
+    {
+      "file": "retention/qualification-mutant.mjs",
+      "bytes": 11627,
+      "sha256": "c280357211fe44a9be582fc299a0f9a85cc70596cc6939621ff07c0b1ded0288"
+    },
+    {
+      "file": "retention/qualification-original.mjs",
+      "bytes": 11520,
+      "sha256": "465cfab46655370c2d243d7bc697d82cc5073c33be00553caf67f94d902c9e36"
+    },
+    {
+      "file": "retention/restored-green.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "retention/restored-green.stdout",
+      "bytes": 338,
+      "sha256": "b863083b463eae19f16677e47970f7cbd0bea1a897b7ba8646a350852e0e1d39"
+    },
+    {
+      "file": "retention/validation.json",
+      "bytes": 1536,
+      "sha256": "ad42d36f70f1c67e43efc3aac365968662acdd7c6dd5663f89d00170d0d008f7"
+    },
+    {
+      "file": "integration-node24/structure.log",
+      "bytes": 2120,
+      "sha256": "8efbcc5734dd2f3b5d2a8e45e41d0a4259f5a63e844c3ab782b4c9c9598c6f59"
+    },
+    {
+      "file": "integration-node24/tests.log",
+      "bytes": 5905,
+      "sha256": "bc6742a28d0facc6972e1d55823592ac8090ecaba9cc016d2ea7c262d89d25fe"
+    },
+    {
+      "file": "integration-node24/typecheck.log",
+      "bytes": 195,
+      "sha256": "049d9b860cc3989bb315fe7d38dbe357c86b6ee4c81703809b10ce0d235f69aa"
+    }
+  ]
+}

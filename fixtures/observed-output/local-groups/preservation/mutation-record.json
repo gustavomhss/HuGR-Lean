@@ -1,0 +1,29 @@
+{
+  "mutation": "Repeat the first occurrence identity for every member of a local group, preserving the number of rows.",
+  "mutationCommand": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "--test-name-pattern=keep A,A,B,A contiguous",
+    "tests/observed-output-kafka-local-groups.test.ts"
+  ],
+  "restoredCommand": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "tests/observed-output-kafka-local-groups.test.ts"
+  ],
+  "originalSHA256": "3668646775e210614c2e9b16b162bb6715ece30e032bf7d73ffc63a5f6d57b56",
+  "mutantSHA256": "90369d5e7c625aa5ca5491355b9d09e9cc9a45c3494919d06dfa298b7249bcd4",
+  "restoredSHA256": "3668646775e210614c2e9b16b162bb6715ece30e032bf7d73ffc63a5f6d57b56",
+  "mutationExitCode": 1,
+  "restoredExitCode": 0,
+  "logsDirectory": "/tmp/l99-local-groups-preservation-gt2aojut",
+  "restoredFiles": {
+    "scripts/observed-output/kafka-local-groups.ts": "3668646775e210614c2e9b16b162bb6715ece30e032bf7d73ffc63a5f6d57b56",
+    "tests/helpers/kafka-local-groups-oracle.ts": "04c8d14e5471fc647af5c2b8679c9ae66255fb2e9ab7e46b006e87c122b49c49",
+    "tests/observed-output-kafka-local-groups.test.ts": "737e3e4c88c0a888bf092efa91571ccce49ae61c051a532355f51d28b108f440"
+  }
+}
