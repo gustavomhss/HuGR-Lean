@@ -148,7 +148,7 @@ python3 scripts/kubectl-pods-k3-openrouter.py \
   --output "$RESULT_ROOT" --tokenizer-deps "$BENCH_DEPS" \
   --candidate-sha "$CANDIDATE_SHA" \
   --model-endpoints "$NEMOTRON_ENDPOINTS_JSON" \
-  --leanctx-blocker "$LEANCTX_BLOCKER_JSON"
+  --comparator-blocker "$COMPARATOR_BLOCKER_JSON"
 ```
 
 `--prepare-only` writes the complete prospective plan with no credential or model
@@ -158,7 +158,7 @@ historical experiment.
 
 ## Unresolved admission and comparator requirements
 
-LeanCTX's genuine command path remains blocked by its own authorization policy;
+The external comparator's genuine command path remains blocked by its own authorization policy;
 no approval, trust entry or allowlist change is synthesized. Its frozen blocker
 receipt remains part of this experiment. Full **K3 stays BLOCKED** even if the
 candidate wins both native comparisons. Generic native-boundary ownership,
@@ -171,3 +171,11 @@ References: [K1–K6 contract](../KUBECTL-PODS-BRIEF.md),
 [round-3 measured results](kubectl-pods-round-3-2026-12-05.md),
 [OpenRouter provider routing](https://openrouter.ai/docs/guides/routing/provider-selection),
 [official chat API](https://openrouter.ai/docs/api/reference/chat-completion).
+
+## Historical source records
+
+Original reports, protocols and diagnostic JSON records are preserved unchanged
+in the [historical records archive](kubectl-pods-records.md). Public documentation
+uses neutral comparison labels and the current CLI argument names. Recorded
+trial counts, scores, failures and hashes still identify their original runs;
+these editorial changes do not create a new experiment or revise an old score.

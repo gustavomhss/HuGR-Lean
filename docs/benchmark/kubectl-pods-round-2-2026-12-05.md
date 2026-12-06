@@ -6,7 +6,7 @@
 improves the fixed-input experiment: 11 of 12 captured variants meet the 40% token
 threshold, including both default-command workloads on both clients. Checkout on
 kubectl 1.37.0 with explicit events still fails at 37.74%. Timed correctness versus
-native and LeanCTX remains unmeasured. Native text ownership is not established;
+native and the external comparator remains unmeasured. Native text ownership is not established;
 there is no K2 or full K3 approval and no activation work.
 
 Fresh captures on the same implementation reach 40% in all 12 variants. Those are
@@ -77,7 +77,7 @@ The remaining case needs at least 348 fewer tokens to reach the integer limit of
 aggregate average from replacing the fixed experiment. Literal event rows and
 readable occurrence references were retained.
 
-The [machine-readable second-round evidence](kubectl-pods-round-2-evidence-2026-12-05.json)
+The [archived machine-readable second-round evidence](kubectl-pods-records.md#historical-json-records)
 records original/view hashes, exact counts, source hashes, median execution samples,
 verification receipts and fresh-capture results separately. Parser/renderer timing
 does not include process interception, storage, harness or model inference.
@@ -176,8 +176,8 @@ propose a contract change for review; this round makes no such change.
 
 ## Comparators and scoring
 
-LeanCTX's recorded command-path refusal remains blocked. Its documented `Allow once`
-path requires a genuine human MCP approval; no grant was requested or manufactured.
+The external command-path comparison remains blocked; no valid observation or
+authorization was obtained.
 The provider's earlier quota refusal also remains recorded. No comparator/model call
 was repeated and no model was silently substituted. There are still **zero valid
 timed trials**, so speed-to-correct-answer, accuracy and model-workflow tokens are

@@ -6,7 +6,7 @@ records the later layout, fixed-input replay and continuing acceptance blockers.
 ## Decision
 
 **Do not activate this prototype.** The first native two-workload experiment misses
-K3's 40% token-reduction bar in both default-command cases. The required LeanCTX
+K3's 40% token-reduction bar in both default-command cases. The required external comparator
 command-path comparison is policy-blocked, and the fixed real model provider
 refused the independent inference probe because its free usage limit was reached.
 There are no valid model-answer timings or correctness scores to report.
@@ -51,7 +51,7 @@ It does not modify the command, kubeconfig, context, permissions or API traffic.
 | --- | --- | --- |
 | K1 · Identity/admission | No kubectl feature; native execution | **NOT IMPLEMENTED.** No runtime route, Bash/Zsh admission or alias/function/custom-executable claim. Native capture commands are recorded unchanged; installed identity remains held back. |
 | K2 · Replica evidence | No comparison view | **PARTIAL / adversarial boundary FAIL.** Controlled two-workload evidence, exact equality, readiness and event handling are checked. Full-record multiline spoof remains unsafe; it blocks activation independently of K3. |
-| K3 · Measured value | No candidate measurements | **FAIL + BLOCKED.** Default 1.32.2 reduction was 24.49% / 29.18% in the first run. LeanCTX exit 126; real model quota refusal. No faster-correct-answer claim. Final per-client measurements are below. |
+| K3 · Measured value | No candidate measurements | **FAIL + BLOCKED.** Default 1.32.2 reduction was 24.49% / 29.18% in the first run. External comparator exit 126; real model quota refusal. No faster-correct-answer claim. Final per-client measurements are below. |
 | K4 · Recoverability | Existing RawStore mechanisms | **PROTOTYPE COPY VERIFIED ONLY.** Exact saved bytes are read back and SHA-256 checked before rendering; every source span/equality witness is validated. The view is not self-contained. Default/opt-in receipts, invalid UTF-8/capacity/expiry/read/save faults for a kubectl route are unproved. |
 | K5 · Process safety | Existing global/raw process invariants | **NOT IMPLEMENTED for kubectl.** Baseline focused suite passed 68/68. No new collector, pipe/redirect behavior or signal routing. Kubectl-specific SIGKILL, response exchange, exactly-once PTY and stderr/exit proofs were not run because K3 blocks integration. |
 | K6 · Installed proof | No installed kubectl comparison | **PROTOTYPE VALIDATION ONLY.** Typecheck, build, structure, focused tests, mutation/restoration and hosted exact-SHA checks are recorded. One activation in terminal plus a real harness shell tool remains unproved and held back. |
@@ -82,7 +82,7 @@ names the same pinned 1.37.0 image; the client and server image were not downgra
 
 ## Measurements
 
-See [machine-readable evidence](kubectl-pods-evidence-2026-12-05.json) for all hashes,
+See [archived machine-readable evidence](kubectl-pods-records.md#historical-json-records) for all hashes,
 per-input counts, pure-renderer latency samples, source/readback checks and run IDs.
 The final table is generated from original capture artifacts and counts the actual
 recall hint in the first view. Tokenizer: `@dqbd/tiktoken@1.0.22`, `o200k_base`.
@@ -177,12 +177,12 @@ The `ledger` Command field is shown once for its 12-pod group. All 12 original s
 
 ## Comparator and model blockers
 
-[The K3 protocol](kubectl-pods-k3-protocol.md) records exact pins, commands, failure
-hashes, fresh-session scheduling and scoring. LeanCTX 3.12.13 ran successfully for
-`--version`, then its real `-c` path refused kubectl before executing the replay
-command (exit 126, zero stdout). The policy was not changed and the command was
-not retried. Its supported stdin preview was a separate diagnostic and is not
-counted as the required command-path comparison.
+[The K3 protocol](kubectl-pods-k3-protocol.md) records fresh-session scheduling,
+scoring and the unresolved comparison. The external command-path attempt exited
+126 with empty stdout before executing its controlled replay. Its policy was not
+changed and the command was not retried. A separate stdin-only preview does not
+count as the required command-path comparison. The [historical records](kubectl-pods-records.md)
+preserve the exact original diagnostics and hashes.
 
 Official OpenCode 1.18.17 reached `opencode/big-pickle`, but the provider returned
 `Free usage limit reached`. No assistant answer or provider token usage was

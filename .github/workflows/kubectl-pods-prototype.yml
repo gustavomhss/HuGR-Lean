@@ -7,7 +7,6 @@ on:
       - 'src/profiles/kubectl-pods*.ts'
       - 'tests/kubectl-pods*.test.ts'
       - 'scripts/kubectl-pods-*'
-      - '!scripts/kubectl-pods-mcp-*'
       - 'package-lock.json'
   workflow_dispatch:
 permissions:
@@ -123,14 +122,14 @@ jobs:
               assert result['planned'] == len(result['trials']) == 40 and result['attempted'] == 0
               assert result['modelRequests'] == result['comparatorInvocations'] == 0
               assert set(result['cases']) == {'billing', 'checkout'}
-              assert all(case['bindings']['leanctx']['status'] == 'MISSING' for case in result['cases'].values())
+              assert all(case['bindings']['comparator']['status'] == 'MISSING' for case in result['cases'].values())
           PY
           cat >> "$GITHUB_STEP_SUMMARY" <<'MARKDOWN'
           ### Four-arm K3 preparation
 
           Native, candidate and Warning-events inputs were checked for all three event modes.
-          LeanCTX remains missing. The generated schedules contain no executed trials.
-          **K3: BLOCKED. Activation: disabled. Model requests: 0. LeanCTX invocations: 0.**
+          The external comparator remains missing. The generated schedules contain no executed trials.
+          **K3: BLOCKED. Activation: disabled. Model requests: 0. Comparator invocations: 0.**
           A green preparation job verifies the artifacts; it does not accept K3 or K6.
           MARKDOWN
       - name: Preserve native captures and identity even on failure

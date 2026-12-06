@@ -175,7 +175,7 @@ counter silently replaces the other. R5 has no new provider usage measurement.
 This evidence justifies a small offline cleanup, not another inference batch
 merely to obtain a favorable median. A future timed trial still needs a
 concrete hypothesis, a frozen full schedule/budget, all results retained and
-the required real authorized LeanCTX comparison. None of K3's requirements
+the required real authorized external comparator comparison. None of K3's requirements
 has been waived or changed.
 
 ## Verification and preservation
@@ -205,23 +205,23 @@ this offline report does not claim a hosted result before it is observed.
 | --- | --- |
 | K1 | Not implemented for native activation/admission; controlled captures only. |
 | K2 | Generated-index refinement preserves all literal replica evidence in the 36 reused variants; arbitrary native source ownership remains unproved. |
-| K3 | Not accepted. All 36 offline token checks pass; R5 timing is NOT_RUN; the valid R4 speed result fails both cases and real LeanCTX remains blocked. |
+| K3 | Not accepted. All 36 offline token checks pass; R5 timing is NOT_RUN; the valid R4 speed result fails both cases and the external comparator remains blocked. |
 | K4 | 36 byte-identical external research readbacks; no self-contained/default native recovery or RawStore fault acceptance. |
 | K5 | No kubectl process integration or pipe, redirect, signal, exit-code or collector-SIGKILL acceptance. |
 | K6 | No packed one-activation terminal plus normal harness-shell proof without adapter. Generic package CI cannot stand in for this. |
 
-No LeanCTX denial was retried, no approval was self-granted and no previously
+No external comparator denial was retried, no approval was self-granted and no previously
 refused native-boundary investigation was resumed. No merge, tag or release
 is authorized by these results. The draft remains for lead review.
 
 ## Evidence and reproduction
 
-The companion public JSON contains the complete offline plan/results and
+The archived companion JSON contains the complete offline plan/results and
 independent review receipts. Raw native captures and per-trial request bodies
 remain outside Git. The external review bundle contains the replay outputs,
 original copies, helper scripts, local test/mutation logs and audit records.
 
-Public evidence JSON SHA-256: `416d02a008de31e4f309cfc639df0e67863461fcd6ffe9d62f0effa5011a7ef0`.
+Archived evidence JSON SHA-256: `416d02a008de31e4f309cfc639df0e67863461fcd6ffe9d62f0effa5011a7ef0`.
 
 | Receipt | SHA-256 |
 | --- | --- |

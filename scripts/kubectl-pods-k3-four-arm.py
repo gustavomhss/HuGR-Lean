@@ -22,7 +22,7 @@ legacy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(legacy)
 baseline, evidence = legacy.baseline, legacy.baseline._evidence
 require, digest = evidence.require, baseline.digest
-ARMS = ("native", "candidate", "leanctx", "warnings")
+ARMS = ("native", "candidate", "comparator", "warnings")
 CASES = ("billing", "checkout")
 VARIANTS = ("pods-default", "pods-events", "pods-no-events")
 REPETITIONS, SEED, FAILURE_MS = 5, 69819, 60000
@@ -111,7 +111,7 @@ def _aggregate_numeric(cases, trials, scope="Synthetic numeric unit-test fixture
                 "medianTimeToCorrectMs": statistics.median(row["penaltyMs"] for row in rows) if rows else None}
         candidate = summary["arms"]["candidate"]
         summary["comparisons"] = {}
-        for arm in ("native", "leanctx"):
+        for arm in ("native", "comparator"):
             comparator = summary["arms"][arm]
             summary["comparisons"][arm] = bool(candidate["attempted"] == comparator["attempted"] == REPETITIONS
                 and summary["tokenGate"]
@@ -181,12 +181,12 @@ def _prepare_case(args, case, runtime):
     counts = baseline.count_tokens(args.tokenizer_deps, list(texts.values()))
     require(isinstance(counts, list) and len(counts) == len(texts)
             and all(type(count) is int and count >= 0 for count in counts) and counts[0] > 0, "Invalid tokenizer counts")
-    tokens = dict(zip(texts, counts)) | {"leanctx": None}
+    tokens = dict(zip(texts, counts)) | {"comparator": None}
     bindings = {arm: {"status": "AVAILABLE", "input": consumed["inputs"][key], "text": texts[arm],
         "plannedRequestSha256": digest(json.dumps(legacy.request_body(texts[arm], "round4"),
             ensure_ascii=False, separators=(",", ":")).encode())}
         for arm, key in (("native", "input"), ("candidate", "view"), ("warnings", "warnings"))}
-    bindings["leanctx"] = {"status": "MISSING", "reason": "Required comparator text unavailable; no comparator was invoked"}
+    bindings["comparator"] = {"status": "MISSING", "reason": "Required comparator text unavailable; no comparator was invoked"}
     return {"bindings": bindings, "oracle": oracle, "tokens": tokens,
             "tokenGate": tokens["candidate"] * 5 <= tokens["native"] * 3,
             "inputVerification": verification, "consumedInputVerification": consumed, "describeVerification": describe}
@@ -225,7 +225,7 @@ def prepare(args):
         "question": question, "questionSha256": digest(question.encode()), "rubric": "round4",
         "tokenizer": copy.deepcopy(baseline.TOKENIZER), "tokenizerDeps": str(args.tokenizer_deps),
         "warningsScope": "Correct abstention only; warnings alone do not diagnose current readiness",
-        "blockers": ["Required LeanCTX arm is MISSING", "No trials attempted; full K3 and activation remain blocked"]
+        "blockers": ["Required external comparison arm is MISSING", "No trials attempted; full K3 and activation remain blocked"]
             + [case + ": candidate fails the 40% token reduction gate" for case in CASES if not cases[case]["tokenGate"]]}
     args.output.mkdir(parents=True, mode=0o700, exist_ok=False)
     path = args.output / "readiness.json"

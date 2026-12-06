@@ -113,7 +113,7 @@ class ConsumedInputBinding(unittest.TestCase):
                 blocker = root / "blocker.json"
                 blocker.write_text(json.dumps({"status": "blocked", "commandExecuted": False, "policyChanged": False}))
                 argv = ["k3-run.py", "--captures", str(captures), "--views", str(views), "--output", str(root / "output"),
-                        "--tokenizer-deps", str(root / "tokens"), "--leanctx-blocker", str(blocker),
+                        "--tokenizer-deps", str(root / "tokens"), "--comparator-blocker", str(blocker),
                         "--opencode-bin", str(root / "never-executed"), "--candidate-sha", "5" * 40, "--prepare-only"]
 
                 def preflight(command, **_):

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Fixed-observation Nemotron baselines via one official HTTP request per trial.
 
-No harness, command execution, provider retries or activation. LeanCTX remains a
-required missing arm, so this runner can never report full K3 PASS.
+No harness, command execution, provider retries or activation. The external
+comparator remains a required missing arm, so this runner cannot report K3 PASS.
 """
 import argparse
 import importlib.util
@@ -207,7 +207,7 @@ def summarize(cases, results):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("captures", "views", "output", "tokenizer-deps", "leanctx-blocker", "model-endpoints"):
+    for name in ("captures", "views", "output", "tokenizer-deps", "comparator-blocker", "model-endpoints"):
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--candidate-sha", required=True)
     parser.add_argument("--variant", choices=["pods-default", "pods-events"], default="pods-events")
@@ -223,10 +223,10 @@ def main():
     endpoints = [value for value in catalog["endpoints"] if value.get("tag") == "nvidia"]
     require(len(endpoints) == 1 and endpoints[0]["pricing"]["prompt"] == endpoints[0]["pricing"]["completion"] == "0",
             "Expected a cataloged free Nvidia endpoint")
-    blocker = json.loads(args.leanctx_blocker.read_text())
+    blocker = json.loads(args.comparator_blocker.read_text())
     require(blocker["status"] == "blocked" and blocker["commandExecuted"] is False and blocker["policyChanged"] is False,
-            "Missing unchanged LeanCTX blocker")
-    save(args.output / "leanctx-blocker.json", blocker)
+            "Missing unchanged external comparator blocker")
+    save(args.output / "comparator-blocker.json", blocker)
     cases = {str(path.relative_to(args.captures).parent): prepare_case(args, path)
              for path in sorted(args.captures.rglob(args.variant + ".txt"))}
     require(sorted(cases) == ["billing", "checkout"], "Expected exactly the two controlled rollout cases")
@@ -275,7 +275,7 @@ def main():
         results.append(result)
         save(args.output / "results.json", {"K3": "BLOCKED", "activationAllowed": False, "candidateSha": args.candidate_sha,
             "runtimeCommit": runtime_commit, "model": MODEL, "settings": SETTINGS, "variant": args.variant, "protocol": args.protocol,
-            "reason": "Required LeanCTX arm missing; these are fixed-observation API baselines only.",
+            "reason": "Required external comparator arm missing; these are fixed-observation API baselines only.",
             "planned": len(schedule), "attempted": len(results), "medians": summarize(cases, results), "trials": results})
         print(json.dumps({**scheduled, "status": result["status"], "timeToCorrectMs": result["timeToCorrectMs"]}), flush=True)
         if result["status"] not in ("correct", "wrong"):

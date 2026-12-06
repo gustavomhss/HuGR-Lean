@@ -6,45 +6,26 @@ No kubectl activation may be added until **every** required K3 comparison passes
 The [third-round receipt](kubectl-pods-round-3-2026-12-05.md) supersedes the earlier
 token measurements: all 12 fixed and all 12 fresh variants now meet the token
 threshold. The completed Nemotron baseline does not establish faster correct
-answers, and LeanCTX remains unavailable; token success alone is not K3 PASS.
+answers, and the external comparator remains unavailable; token success alone is not K3 PASS.
 
 ## Observed comparator blocker
 
-On 2026-12-05 the official LeanCTX 3.12.13 Linux executable ran successfully for
-`--version`. Its actual command path was then invoked once against a controlled
-replay executable with the command `kubectl describe pods -n kserve -l app=kserve`.
-The replay executable would emit the authentic, unchanged historical KServe
-capture; it would not access a cluster. LeanCTX rejected the command before that
-executable ran, with exit status **126** and empty stdout. Its own shell allowlist
-reported that `kubectl` is excluded from the default infrastructure command set.
-This was a product policy refusal, **not** ChatGPT automatic approval review.
-The policy was not changed and the rejected command was not retried.
+The external command-path comparison remains unavailable. The recorded attempt
+exited **126** with empty stdout before executing its controlled replay command.
+No qualifying comparator observation or timed answer was obtained. The refusal
+was retained, and its policy was not changed or retried through another route.
 
-The complete diagnostic stderr has SHA-256
+The original diagnostic stderr SHA-256 is
 `9963b0f7ad0271187d2a7df0aec0f590f0146e209c1e3fa76d249543420c14ed`.
-The evidence package retains `leanctx-blocker.json`, exact stdout/stderr, and the
-absence of the replay argv receipt. The measured approximately 40 ms rejection
-is an environment diagnostic; it is not a time-to-answer result.
+The approximately 40 ms rejection is an environment diagnostic, not a
+response-time measurement. A separate stdin-only preview reported 18,938 original
+bytes and 3,475 compressed bytes. That preview did not execute the native command,
+used its own token estimates and cannot supply a required command-path trial.
 
-| Component | Pin / provenance |
-| --- | --- |
-| LeanCTX release | [v3.12.13](https://github.com/yvgude/lean-ctx/releases/tag/v3.12.13) |
-| Source commit | `d47f9783f1c214b81bd0e2111d6db7edccdbb1ce` |
-| Archive | `lean-ctx-x86_64-unknown-linux-gnu.tar.gz` |
-| Archive SHA-256 | `252352ac1515125176e0adb327dbdf998d37ad13a1ed1eadb5830dec4b84ba6e` |
-| Executable SHA-256 | `a64962c3a5b6dba64737a9965cdf2c54aa7b12181d593d30a8c7ddaf1586abac` |
-| Licensing | [Public host path-level license statement](https://github.com/yvgude/lean-ctx/blob/d47f9783f1c214b81bd0e2111d6db7edccdbb1ce/LICENSE.md); binary used for comparison, no donor code copied |
-
-The supported stdin-only `compress diff - --shell <command> --json` preview also
-ran on the historical KServe input. It reported 18,938 original bytes and 3,475
-compressed bytes. Its output is retained as a **preview diagnostic only**. It
-does not execute the native command and cannot establish the required LeanCTX
-command-path comparison. Its internal token estimates are not the benchmark's
-pinned tokenizer counts. No result from this preview can change K3 to PASS.
-
-Because the required comparator is blocked, the present delivery must stop at
-the prototype and native baselines, as K3 explicitly requires. A later authorized
-comparison must preserve the product's policy rather than silently disabling it.
+The [historical records](kubectl-pods-records.md) preserve the original commands,
+stdout, stderr, executable provenance and their hashes outside the tracked tree.
+Those records were archived intact; their fields and bytes were not rewritten.
+K3 still requires a genuine, authorized external comparison and remains blocked.
 
 An independent infrastructure probe with the official OpenCode 1.18.17 binary
 also reached the real `opencode/big-pickle` provider, which returned an
@@ -130,7 +111,7 @@ No timed result from one client or event mode substitutes for another.
 The same source/byte/receipt preflight runs before this experiment. Response
 tokens are retained exactly as reported by the API, separately from `o200k_base`
 first-view counts. Missing counters are rejected rather than filled in. The
-runner always reports full K3 as **BLOCKED** because the genuine LeanCTX command
+runner always reports full K3 as **BLOCKED** because the genuine external comparator command
 arm is unavailable, even if the native comparison succeeds. The Warning-only
 arm measures correct abstention, not identification of currently failing pods.
 
@@ -140,7 +121,7 @@ python3 scripts/kubectl-pods-k3-openrouter.py \
   --output "$RESULT_ROOT" --tokenizer-deps "$BENCH_DEPS" \
   --candidate-sha "$CANDIDATE_SHA" --variant pods-events \
   --model-endpoints "$NEMOTRON_ENDPOINTS_JSON" \
-  --leanctx-blocker "$LEANCTX_BLOCKER_JSON"
+  --comparator-blocker "$COMPARATOR_BLOCKER_JSON"
 ```
 
 The credential is provided only in the child process environment as
@@ -162,45 +143,11 @@ no implicit cache support. These timings must not be described as cold-cache
 measurements. No model, question, scorer or settings were changed after responses
 were observed, and no failed trial was discarded.
 
-### LeanCTX authorization prepared for human review
+### External comparison availability
 
-The pinned LeanCTX release supports exact multiword allowlist entries, but its
-[self-configuration policy](https://github.com/yvgude/lean-ctx/blob/d47f9783f1c214b81bd0e2111d6db7edccdbb1ce/rust/crates/lean-ctx-shell-policy/src/self_config.rs)
-reserves policy-loosening operations such as `trust` and allowlist additions for
-the user's own terminal. Its one-call approval exists through genuine MCP
-elicitation; no LeanCTX MCP tool or human approval dialog is available here.
-No approval response was synthesized and no trust or allow command was run.
-
-For a future user-approved benchmark workspace, the concrete configuration to
-review is the following `.lean-ctx.toml`. It is a proposal, not an applied grant:
-
-```toml
-shell_allowlist = [
-  "kubectl describe pods -n checkout -l app=checkout",
-  "kubectl describe pods -n checkout -l app=checkout --show-events=true",
-  "kubectl describe pods -n checkout -l app=checkout --show-events=false",
-  "kubectl describe pods -n billing -l app=billing",
-  "kubectl describe pods -n billing -l app=billing --show-events=true",
-  "kubectl describe pods -n billing -l app=billing --show-events=false",
-]
-shell_allowlist_subcommand_scoping = true
-```
-
-The owner must inspect the effective policy, including any broader global extras,
-then use the official `lean-ctx trust <benchmark-workspace>` in their own terminal
-if they approve that workspace and configuration. Trust binds the canonical path
-and configuration hash. Exact entries compare command tokens; they do not bind an
-executable hash, kubeconfig, capture or cluster. The command and executable used
-for a comparator must therefore still be recorded independently.
-
-Release shell policy reads the real OS account's home and trusted workspace.
-`LEAN_CTX_CONFIG_DIR`, `LEAN_CTX_DATA_DIR`, XDG and `HOME` relocation do not move
-this authority. They cannot provide a scratch-only authorization workaround.
-The CLI `allow` is global and additive; it is not a workspace-scoped alternative.
-All other shell-policy checks continue to apply. Source:
-[release policy resolution](https://github.com/yvgude/lean-ctx/blob/d47f9783f1c214b81bd0e2111d6db7edccdbb1ce/rust/src/core/config/shell_policy.rs),
-[workspace trust](https://github.com/yvgude/lean-ctx/blob/d47f9783f1c214b81bd0e2111d6db7edccdbb1ce/rust/src/core/workspace_trust.rs),
-and [CLI allow](https://github.com/yvgude/lean-ctx/blob/d47f9783f1c214b81bd0e2111d6db7edccdbb1ce/rust/crates/lean-ctx/src/cli/allow_cmd.rs).
+The required command-path observation has not been obtained. No authorization
+response was synthesized and no trust or allowlist change was made. An incomplete
+comparison remains incomplete even when all native token checks succeed.
 
 ## Inputs and boundaries
 
@@ -278,11 +225,8 @@ input integrity and export checks. The question remains unchanged. Preservation
 mutations fail their relevant offline controls, followed by exact restoration.
 No historical model scores are revised: there were zero valid timed trials.
 
-The pinned LeanCTX [approval documentation](https://github.com/yvgude/lean-ctx/blob/d47f9783f1c214b81bd0e2111d6db7edccdbb1ce/docs/reference/13-security-and-governance.md#22-approving-a-command-outside-the-allowlist-shell_approval)
-describes a genuine human `Allow once` flow through MCP `ctx_shell`. No such grant
-was synthesized or obtained. Comparator policy and quotas remain unchanged. The
-separately authorized OpenRouter access probe is recorded above; it did not
-unblock the original LeanCTX command path.
+No qualifying external-comparator command-path observation was obtained. The
+separate model-access probes above do not supply that missing observation.
 
 This is mechanically checked task correctness. Subjective readability is a
 separate judgment and must not be reported as mechanically proved. The scorer
@@ -304,9 +248,9 @@ kubectl parser and does not expand the supported input grammar.
 | Answer deadline | 60 seconds from harness launch |
 | Tokenizer | `@dqbd/tiktoken@1.0.22`, `o200k_base` |
 
-The full required experiment has native describe, candidate, LeanCTX and warning
+The full required experiment has native describe, candidate, the external comparator and warning
 events: 40 trials for two cases. The blocked-comparator baseline runner plans
-30 trials, excludes LeanCTX entirely, and always writes `K3: BLOCKED`. It does
+30 trials, excludes the external comparator entirely, and always writes `K3: BLOCKED`. It does
 not invent ten missing results. It can evaluate either default or explicit-true
 captures in a separately recorded run; never pool modes or client versions to
 hide a weak case.
@@ -373,19 +317,19 @@ python3 scripts/kubectl-pods-k3-run.py \
   --output "$RESULT_ROOT" --tokenizer-deps "$BENCH_DEPS" \
   --candidate-sha "$CANDIDATE_SHA" \
   --opencode-bin "$OPENCODE_BIN" \
-  --leanctx-blocker "$LEANCTX_BLOCKER_JSON"
+  --comparator-blocker "$COMPARATOR_BLOCKER_JSON"
 ```
 
 `--prepare-only` writes the plan without inference. `--limit 1` is an explicitly
 incomplete infrastructure smoke and cannot pass K3. Neither option manufactures
-measurements. The runner does not install, configure or retry LeanCTX and cannot
+measurements. The runner does not install, configure or retry the external comparator and cannot
 modify its allowlist. Re-running a baseline must use a fresh output directory.
 
 ## Gate record and remaining acceptance
 
 A complete future gate must require **each case** to have candidate first-view
 tokens at most 60% of native, five genuine sessions per required renderer,
-candidate correctness at least native and LeanCTX correctness, and candidate
+candidate correctness at least native and external-comparator correctness, and candidate
 median time strictly below both comparators with 60-second failure penalties.
 Native warning-events results must also be reported, including their inability
 to establish current readiness. A missing renderer, changed question, model,
@@ -398,7 +342,7 @@ implementation remains gated:
 | --- | --- | --- |
 | K1 | A pure grammar can preserve unrecognized inputs | Installed Bash/Zsh/executable/descriptor identity |
 | K2 | Source-owned differences and exact shared fields on tested captures | Untested native versions, malformed boundaries or arbitrary workloads |
-| K3 | Actual token counts and retained native/candidate baseline answers | Success against the policy-blocked LeanCTX command path |
+| K3 | Actual token counts and retained native/candidate baseline answers | Success against the policy-blocked external comparator command path |
 | K4 | Source-range validation and separate artifact readback | Default self-contained recovery, RawStore faults, expiry/capacity |
 | K5 | Existing invariants remain unmodified | kubectl-specific SIGKILL/exactly-once terminal proof |
 | K6 | A compiling package, focused checks and exact-SHA CI | One activation in terminal and a harness without an adapter |
@@ -408,3 +352,11 @@ unattributed event to a container, or turn missing events into an absence claim.
 Multiline user values can resemble headings; parser admission must establish
 boundaries before any reduction. A failed or ambiguous parse preserves native
 output. These are acceptance obligations, not reasons to alter K3's stop rule.
+
+## Historical source records
+
+Original reports, protocols and diagnostic JSON records are preserved unchanged
+in the [historical records archive](kubectl-pods-records.md). Public documentation
+uses neutral comparison labels and the current CLI argument names. Recorded
+trial counts, scores, failures and hashes still identify their original runs;
+these editorial changes do not create a new experiment or revise an old score.

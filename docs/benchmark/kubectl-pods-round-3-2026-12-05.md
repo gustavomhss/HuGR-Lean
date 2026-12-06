@@ -16,7 +16,7 @@ returned a validated API response. In each workload, native and candidate scored
 0/5 against the fixed answer contract; warning-only events scored 2/5. Every arm's
 median time-to-correct is the 60,000 ms failure penalty, not its observed response
 duration. The experiment did not demonstrate a strict-score timing advantage.
-The required LeanCTX command comparison still awaits genuine human authorization.
+The required external comparator command comparison still awaits genuine human authorization.
 The native and candidate responses did identify the expected objects and containers;
 their strict failures concern identity format and required evidence. See
 [comparator status](#comparator-status-and-model-identity).
@@ -30,7 +30,7 @@ series use that exact clean candidate. The parser, model and renderer at the
 documentation base, `d35ff1f37628344dfd925aac4b2e1951d8c9b943`, have the same source
 hashes as the measured candidate. No Actions-feature commits were imported.
 
-The [machine-readable evidence](kubectl-pods-round-3-evidence-2026-12-05.json)
+The [archived machine-readable evidence](kubectl-pods-records.md#historical-json-records)
 contains all 24 original/view hashes and counts, native command receipts, complete
 parser/renderer timing samples, external recovery checks, audit receipts, source
 pins and selected exact source examples. Raw captures and credentials are not
@@ -300,7 +300,7 @@ lookup.
 
 ## Why K2 still blocks production admission
 
-The [second-round boundary record](kubectl-pods-round-2-evidence-2026-12-05.json)
+The [archived second-round boundary record](kubectl-pods-records.md#historical-json-records)
 already demonstrated identical native stdout from different authored API object
 sets: two pods versus one pod with a multiline image value. The official 1.32.2 and
 1.37.0 clients rendered the same 1,204 bytes for the same argv, SHA-256
@@ -324,29 +324,13 @@ Controlled capture only; native text does not authenticate pod boundaries.
 
 ## Comparator status and model identity
 
-### LeanCTX: a human policy decision is still required
+### External comparison remains unavailable
 
-The pinned comparator is official LeanCTX 3.12.13 at
-`d47f9783f1c214b81bd0e2111d6db7edccdbb1ce`. The recorded command-path attempt exited
-126 before executing its offline replay command. This was LeanCTX's own shell
-allowlist, distinct from the automatic review stop on boundary work. No agent has
-run `allow` or `trust`, disabled policy, manufactured a grant or retried the denied
-command. An earlier stdin-only compression preview remains ineligible as a native
-command-path comparator.
-
-Read-only inspection of the pinned official
-[allow implementation](https://github.com/yvgude/lean-ctx/blob/d47f9783f1c214b81bd0e2111d6db7edccdbb1ce/rust/crates/lean-ctx/src/cli/allow_cmd.rs)
-supports a literal multi-token allow entry without a wildcard. That is additive
-global policy, and existing broader entries can still apply. A workspace config
-can narrow its commands, but the
-[trust store](https://github.com/yvgude/lean-ctx/blob/d47f9783f1c214b81bd0e2111d6db7edccdbb1ce/rust/src/core/workspace_trust.rs)
-and [shell policy](https://github.com/yvgude/lean-ctx/blob/d47f9783f1c214b81bd0e2111d6db7edccdbb1ce/rust/src/core/config/shell_policy.rs)
-are anchored to the real OS home. Redirecting general configuration/data directories
-does not isolate authorization. The
-[self-configuration boundary](https://github.com/yvgude/lean-ctx/blob/d47f9783f1c214b81bd0e2111d6db7edccdbb1ce/rust/crates/lean-ctx-shell-policy/src/self_config.rs)
-explicitly reserves the grant for the user's own terminal. The genuine MCP
-`Allow once` flow concerns `ctx_shell`; no transferable CLI `-c` grant has been
-obtained. The human step remains outstanding.
+The recorded external command-path attempt exited 126 before executing the
+controlled replay command. It supplied no qualifying native-command observation.
+No policy was changed, approval manufactured or refused command retried. A
+separate stdin-only preview is ineligible as a command-path comparator. Original
+diagnostics and provenance remain in the [historical records](kubectl-pods-records.md).
 
 ### Model probes are not diagnostic trials
 
@@ -434,7 +418,7 @@ and why a stricter measured outcome cannot be summarized as every diagnosis bein
 materially wrong. Neither the renderer, prompt nor scorer was changed to improve
 these completed scores.
 
-The public JSON includes the parsed answers, parsed API responses and each original
+The archived JSON includes the parsed answers, parsed API responses and each original
 result receipt. Full request bodies, which contain the raw captures, remain external;
 only their paths and SHA-256 values are included. Headers and credentials are excluded.
 
@@ -470,7 +454,7 @@ It completed 1,160 checks without a mismatch, verifying the saved schedule, all
 request/response hashes, consumed input bindings, returned identity/usage, fixed
 scores and medians. The separately
 rejected preparation directory issued zero requests and is excluded from the 30.
-These 30 completed requests cannot satisfy full K3 because the genuine LeanCTX arm
+These 30 completed requests cannot satisfy full K3 because the genuine external comparator arm
 is missing, and they did not demonstrate a strict-score timing advantage
 over native. They cover one client/event mode only; they do not substitute for
 timed default-command results, other clients, or K6 installed-tool consumption.
@@ -526,7 +510,7 @@ into self-contained default recovery under K4.
 | --- | --- | --- |
 | **K1 · Identity/admission** | Pure parser/renderer evaluated on two pinned native clients and controlled captures. | **NOT IMPLEMENTED.** No installed Bash/Zsh argv, executable identity, descriptor routing or global activation proof. Parsing success in a measurement is not production admission. |
 | **K2 · Replica evidence** | All 24 views preserve the independently decoded observations, identities, exact shared claims and event distinctions; 17,450 source spans checked. | **CONTROLLED CAPTURES VERIFIED; ARBITRARY OWNERSHIP BLOCKED.** The prior rendered-boundary ambiguity remains; no production safety claim. |
-| **K3 · Measured value** | Fixed 12/12 and fresh 12/12 reach ≥40%, with every hint counted. All 30 fixed 1.37.0 explicit-events API trials completed. | **VALUE GATE NOT MET; LEANCTX BLOCKED.** Native and candidate both score 0/5 per workload under the fixed answer contract; penalized medians are equal at 60,000 ms. No faster correct answer is demonstrated, and the required LeanCTX arm remains missing. |
+| **K3 · Measured value** | Fixed 12/12 and fresh 12/12 reach ≥40%, with every hint counted. All 30 fixed 1.37.0 explicit-events API trials completed. | **VALUE GATE NOT MET; COMPARATOR BLOCKED.** Native and candidate both score 0/5 per workload under the fixed answer contract; penalized medians are equal at 60,000 ms. No faster correct answer is demonstrated, and the required external comparator arm remains missing. |
 | **K4 · Recoverability** | 24 external original-file readbacks match original SHA-256 and bytes; exact spans verified. | **EXTERNAL ARTIFACT ONLY.** The view is not lossless self-contained default output; no production receipt, RawStore fault/expiry/capacity or hostile-byte proof. |
 | **K5 · Process safety** | No kubectl process integration was introduced. | **NOT RUN.** No feature-specific pipes, redirects, stderr/exit, signals, collector SIGKILL or exactly-once live terminal proof. |
 | **K6 · Installed proof** | Exact-SHA native capture CI succeeds on the measured implementation; preservation mutation fails and restores correctly. | **NOT RUN.** No packed one-activation terminal/native-harness experiment without an adapter. Native capture CI is not that proof. |

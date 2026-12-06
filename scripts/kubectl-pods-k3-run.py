@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Timed, fresh-session prototype/native baselines. Never enables kubectl activation.
 
-The required LeanCTX command-path comparison is blocked by its own policy. This
-runner retains that receipt and cannot report K3 PASS. Preview output is not a
+The required external comparator observation is unavailable. This runner retains
+that blocker receipt and cannot report K3 PASS. Preview output is not a
 substitute. Real OpenCode/model calls are recorded; no model response is mocked.
 """
 import argparse
@@ -352,7 +352,7 @@ def session(args, area, rendered, oracle, warnings):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("captures", "views", "output", "tokenizer-deps", "leanctx-blocker"):
+    for name in ("captures", "views", "output", "tokenizer-deps", "comparator-blocker"):
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--opencode-bin", required=True, type=Path)
     parser.add_argument("--candidate-sha", required=True, help="Exact candidate SHA bound by the view metrics.")
@@ -367,10 +367,10 @@ def main():
     args.output = args.output.resolve()
     assert not args.output.exists() or not any(args.output.iterdir()), "Use a fresh output directory."
     args.output.mkdir(parents=True, exist_ok=True)
-    blocker = json.loads(args.leanctx_blocker.read_text())
+    blocker = json.loads(args.comparator_blocker.read_text())
     assert blocker["status"] == "blocked" and blocker["commandExecuted"] is False
     assert blocker["policyChanged"] is False
-    save(args.output / "leanctx-blocker.json", blocker)
+    save(args.output / "comparator-blocker.json", blocker)
     cases, schedule = {}, []
     for raw_path in sorted(args.captures.rglob(args.variant + ".txt")):
         relative = raw_path.relative_to(args.captures)
@@ -403,7 +403,7 @@ def main():
          "candidateSha": args.candidate_sha,
          "seed": args.seed, "model": args.model, "settings": SETTINGS, "tokenizer": TOKENIZER,
          "trials": schedule, "cases": {k: {n: v for n, v in case.items() if n != "texts"} for k, case in cases.items()},
-         "status": "BLOCKED", "reason": "Required LeanCTX command path is policy-blocked; no substitute accepted."})
+         "status": "BLOCKED", "reason": "Required external comparator command path is unavailable; no substitute accepted."})
     if args.prepare_only:
         return
     version = subprocess.check_output([str(args.opencode_bin), "--version"], timeout=30).decode().strip()
@@ -434,7 +434,7 @@ def main():
                 "medianTimeToCorrectMs": statistics.median(r["timeToCorrectMs"] for r in rows) if rows else None}
     save(args.output / "results.json", {"K3": "BLOCKED", "activationAllowed": False,
          "candidateSha": args.candidate_sha,
-         "reason": "LeanCTX command-path comparison unavailable; prototype/native baselines only.",
+         "reason": "External comparator command-path comparison unavailable; prototype/native baselines only.",
          "hostVersion": version, "hostSha256": digest(args.opencode_bin.read_bytes()), "model": args.model,
          "settings": SETTINGS, "tokenizer": TOKENIZER, "variant": args.variant,
          "planned": len(schedule), "attempted": len(results), "medians": medians, "trials": results})

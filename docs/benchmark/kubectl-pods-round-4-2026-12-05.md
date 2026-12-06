@@ -6,7 +6,7 @@ The fourth round keeps kubectl support at the research prototype. The first view
 passes the 40% token threshold in all 24 replays of the two existing capture
 populations and all 12 newly captured variants. **The K3 value gate still does not pass:** native and candidate each produced
 10/10 strictly correct diagnoses, but candidate median correct-answer time was
-**5.9913% slower in billing and 8.9247% slower in checkout**. The genuine LeanCTX
+**5.9913% slower in billing and 8.9247% slower in checkout**. The genuine external comparator
 command-path comparison is also still blocked. No kubectl activation is added.
 
 The runtime and prospective protocol were published at
@@ -19,7 +19,7 @@ previously held-out workload**, not an unseen fourth-round test.
 The [frozen protocol](https://github.com/gustavomhss/HuGR-Lean/blob/799b1ffef72598fd21f17d6583b5f11ea2841d40/docs/benchmark/kubectl-pods-round-4-protocol.md)
 defines the prompt, canonical namespace/name identity, evidence placement,
 strict scoring, diagnostic dimensions, randomized schedule and model settings.
-The accompanying [machine-readable evidence](kubectl-pods-round-4-evidence-2026-12-05.json)
+The accompanying [archived machine-readable evidence](kubectl-pods-records.md#historical-json-records)
 contains the complete results, parsed API responses, answers, audit receipts,
 capture provenance and hashes. Full native captures and request payloads remain
 in the external evidence bundle.
@@ -327,7 +327,7 @@ operational comparison, not a broad statistical performance claim.
 The Warning-only first observations contain 284 tokens for billing and 312 for
 checkout. Their shorter correct responses are explicit abstentions about current
 readiness and per-pod describe-event availability. They cannot replace the full
-diagnosis task or serve as a missing LeanCTX command-path arm.
+diagnosis task or serve as the missing external comparator command-path arm.
 
 An independent completed-trial audit verified **1,447 assertions**, all 120 trial
 files, exact submitted observations, API identities/usage, strict answers,
@@ -400,18 +400,16 @@ inferred from the public response.
 | --- | --- | --- |
 | **K1 · Identity/admission** | Literal default/true/false commands captured with pinned native clients; original argv receipts retained. | **NOT IMPLEMENTED.** No installed Bash/Zsh alias/flag/executable/descriptor routing or one-activation admission proof. |
 | **K2 · Replica evidence** | All 36 controlled views preserve exact observations, pod/container identities, full-group equality and version-specific event availability. | **CONTROLLED CAPTURES VERIFIED; ARBITRARY OWNERSHIP UNRESOLVED.** No general native-boundary admission claim. |
-| **K3 · Measured value** | Fixed 12/12, prior-fresh 12/12 and new-capture 12/12 pass ≥40%. All 20 full-observation model answers pass strict diagnosis/evidence; 10 warning answers correctly abstain. | **VALUE GATE NOT MET; LEANCTX BLOCKED.** Candidate correct-answer medians are slower than native in both workloads; the required LeanCTX command arm is unavailable. |
+| **K3 · Measured value** | Fixed 12/12, prior-fresh 12/12 and new-capture 12/12 pass ≥40%. All 20 full-observation model answers pass strict diagnosis/evidence; 10 warning answers correctly abstain. | **VALUE GATE NOT MET; COMPARATOR BLOCKED.** Candidate correct-answer medians are slower than native in both workloads; the required external comparator command arm is unavailable. |
 | **K4 · Recoverability** | 36 exact external original-file readbacks and UTF-16 source checks. | **EXTERNAL ARTIFACT ONLY.** No lossless self-contained default view, production receipt or RawStore fault/capacity/expiry acceptance. |
 | **K5 · Process safety** | No kubectl process integration was added. | **NOT RUN.** Feature-specific pipe/redirect/stderr/exit/signal/SIGKILL and exactly-once terminal preservation remain unproved. |
 | **K6 · Installed proof** | Frozen-runtime native capture CI succeeds; focused tests and preservation mutations pass. | **NOT RUN.** No packed one-activation terminal/native-harness proof without an adapter. |
 
-LeanCTX 3.12.13 remains pinned to source
-`d47f9783f1c214b81bd0e2111d6db7edccdbb1ce`. Its prior native command-path attempt
-exited 126 before executing the controlled replay command. Its policy grant
-requires the genuine human authorization route; no allowlist, trust entry,
-manufactured approval or retry of the denied command was used. The stdin-only
-preview is not a qualifying comparator. Its preserved diagnostic stderr hashes to
+The external command-path attempt remained unavailable in this round: exit 126
+before the controlled replay executed. No policy change, manufactured approval
+or retry supplied the missing arm. Its original diagnostic stderr SHA-256 is
 `9963b0f7ad0271187d2a7df0aec0f590f0146e209c1e3fa76d249543420c14ed`.
+The [historical records](kubectl-pods-records.md) retain complete provenance.
 
 The previous controlled boundary observation remains a limitation; it did not
 prove that a real Kubernetes API server admits the authored ambiguous object.

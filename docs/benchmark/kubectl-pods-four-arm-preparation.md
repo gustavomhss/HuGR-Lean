@@ -1,7 +1,7 @@
 # Four-arm K3 preparation in Linux CI
 
 This continuation adds **preparation and offline scoring**, not a new timed
-experiment. The LeanCTX observation is missing, every prepared plan keeps
+experiment. The external comparator observation is missing, every prepared plan keeps
 `K3: BLOCKED` and `activationAllowed: false`, and no model or comparator is
 invoked. The renderer and the historical R3/R4 runners remain unchanged.
 
@@ -25,7 +25,7 @@ capture and offline rendering, it prepares a separate plan for each mode:
 
 Each plan covers checkout and billing, with five schedule slots per arm and
 workload: **40 planned slots, zero attempted trials**. The four arms are native,
-candidate, LeanCTX and Warning events. Three modes on two clients yield six
+candidate, the external comparator and Warning events. Three modes on two clients yield six
 separate readiness artifacts, not six completed experiments or 240 model calls.
 
 The workflow uploads the plans beside its original captures and measurements.
@@ -58,7 +58,7 @@ counts. The actual executable path is retained rather than replaced.
 The plan records source hashes, runtime/candidate identities, input evidence,
 full first-view counts, the fixed R4 question, requested Nemotron model/settings
 and the complete deterministic schedule. Model/settings fields are declarations,
-not returned provider identity or evidence that inference occurred. LeanCTX is
+not returned provider identity or evidence that inference occurred. The external comparator is
 explicitly unavailable; no native text or stdin compression preview fills its
 slot.
 
@@ -82,7 +82,7 @@ caller-supplied penalty values cannot replace that calculation.
 A numerical comparison needs all five trials in each compared arm, candidate
 correctness at least as high as the comparator, a strictly smaller median
 time-to-correct and the 40% candidate first-view token reduction. Native and
-LeanCTX comparisons are evaluated separately for both workloads. Equal medians,
+external-comparator comparisons are evaluated separately for both workloads. Equal medians,
 four of five trials, lower correctness or one failed workload cannot complete
 the numerical requirement.
 
@@ -108,18 +108,14 @@ python3 scripts/kubectl-pods-k3-four-arm.py \
 ```
 
 Use distinct nonexistent output directories for explicit true and false. This
-command performs preparation only. It does not accept a LeanCTX observation,
+command performs preparation only. It does not accept an external comparator observation,
 ask for a model credential or execute the generated schedule.
 
 ## Remaining work and unchanged results
 
-A qualifying LeanCTX command-path observation still needs an environment with
-the supported human authorization route. Moving the previously refused command
-to an unattended CI job does not create that grant. This continuation does not
-retry it, change trust/allowlists or synthesize a human decision. The pinned
-[LeanCTX approval implementation](https://github.com/yvgude/lean-ctx/blob/d47f9783f1c214b81bd0e2111d6db7edccdbb1ce/rust/crates/lean-ctx-server/src/server/shell_approval.rs)
-and [documented flow](https://github.com/yvgude/lean-ctx/blob/d47f9783f1c214b81bd0e2111d6db7edccdbb1ce/docs/reference/13-security-and-governance.md#22-approving-a-command-outside-the-allowlist-shell_approval)
-remain the reference.
+A qualifying external command-path observation remains unavailable. Moving a
+refused command to unattended CI does not authorize it. This preparation does
+not execute that command, change its policy or synthesize a human decision.
 
 Once genuine comparator evidence is available, a separately reviewed change
 must bind that actual observation, freeze the full experiment and implement its

@@ -66,8 +66,8 @@ Unchanged question SHA-256:
 ## Acceptance remains separate
 
 No process admission, global activation, command rewriting or harness adapter
-is added. LeanCTX's genuine command-path comparison remains unavailable under
+is added. The external comparator's genuine command-path comparison remains unavailable under
 the recorded authorization blocker; this experiment does not retry or bypass
 it. Even a win against native in both cases cannot satisfy all of K3 without
-LeanCTX. K1/K4/K5/K6 integration waits for the complete value gate. Keep the PR
+the external comparator. K1/K4/K5/K6 integration waits for the complete value gate. Keep the PR
 draft for review, with no merge, tag or release.

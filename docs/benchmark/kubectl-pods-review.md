@@ -4,7 +4,7 @@
 preservation and grouping behavior, but it cannot yet establish every pod record
 boundary in arbitrary native text. K3 already prevents integration: the current
 1.32.2 default captures reduce tokens by approximately 24.5% and 29.2%, below the
-40% minimum, and the real LeanCTX/model comparisons are blocked. The numeric
+40% minimum, and the real external comparator/model comparisons are blocked. The numeric
 measurement receipts in the delivery report are authoritative; this review does
 not replace them or manufacture timed results.
 

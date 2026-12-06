@@ -130,5 +130,5 @@ try {
     tokenizer: { package: "@dqbd/tiktoken", version: "1.0.22", encoding: "o200k_base" },
     activation: false, prototypeOnly: true, measuredAt: new Date().toISOString(),
     timingScope: "Pure parser and renderer, one warmup excluded; not process or model latency",
-    k3: "Controlled-capture token threshold only, requiring matching independent truth. Boundary safety and timed native/LeanCTX comparisons are separate and required.", inputs });
+    k3: "Controlled-capture token threshold only, requiring matching independent truth. Boundary safety and timed comparisons against native output and an external comparator are separate and required.", inputs });
 } finally { encoding.free(); }

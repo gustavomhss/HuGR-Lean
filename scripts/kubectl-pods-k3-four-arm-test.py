@@ -22,7 +22,7 @@ def numeric_cases():
 
 
 def numeric_trials():
-    times = {"native": 3000, "candidate": 1000, "leanctx": 2000, "warnings": 100}
+    times = {"native": 3000, "candidate": 1000, "comparator": 2000, "warnings": 100}
     return [row | {"correct": True, "elapsedMs": times[row["arm"]], "status": "complete"} for row in module.schedule()]
 
 
@@ -85,8 +85,8 @@ class NumericControls(unittest.TestCase):
         self.assertEqual(warnings["scoreKind"], "warning_abstention")
         self.assertNotIn("correct", warnings)
 
-    def test_missing_leanctx_and_any_repetition_gap_cannot_pass(self):
-        for missing in (lambda row: row["arm"] == "leanctx",
+    def test_missing_comparator_and_any_repetition_gap_cannot_pass(self):
+        for missing in (lambda row: row["arm"] == "comparator",
                         lambda row: row["case"] == "billing" and row["arm"] == "warnings" and row["repetition"] == 3):
             self.rows = [row for row in numeric_trials() if not missing(row)]
             result = self.result()
@@ -100,12 +100,12 @@ class NumericControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             self.result()
 
-    def test_complete_native_pair_retains_its_result_when_leanctx_is_missing(self):
-        self.rows = [row for row in self.rows if row["arm"] != "leanctx"]
+    def test_complete_native_pair_retains_its_result_when_comparator_is_missing(self):
+        self.rows = [row for row in self.rows if row["arm"] != "comparator"]
         result = self.result()
         for case in result["cases"].values():
             self.assertTrue(case["comparisons"]["native"])
-            self.assertFalse(case["comparisons"]["leanctx"])
+            self.assertFalse(case["comparisons"]["comparator"])
         self.assertEqual(result["metricVerdict"], "INCOMPLETE")
         self.assertEqual(result["K3"], "BLOCKED")
         self.assertFalse(result["activationAllowed"])
@@ -138,7 +138,7 @@ class NumericControls(unittest.TestCase):
             self.assertEqual(result["metricVerdict"], "FAIL")
 
     def test_each_comparator_requires_strictly_lower_median(self):
-        for arm in ("native", "leanctx"):
+        for arm in ("native", "comparator"):
             self.rows = numeric_trials()
             for row in self.rows:
                 if row["arm"] == arm: row["elapsedMs"] = 1000
@@ -147,14 +147,14 @@ class NumericControls(unittest.TestCase):
             self.assertEqual(result["metricVerdict"], "FAIL")
 
     def test_correctness_must_match_each_comparator_separately(self):
-        for better in ("native", "leanctx"):
+        for better in ("native", "comparator"):
             self.rows = numeric_trials()
             for row in self.rows:
-                if row["arm"] in {"candidate", ({"native", "leanctx"} - {better}).pop()} and row["repetition"] == 5:
+                if row["arm"] in {"candidate", ({"native", "comparator"} - {better}).pop()} and row["repetition"] == 5:
                     row["correct"] = False
             result = self.result()
             self.assertFalse(result["cases"]["billing"]["comparisons"][better])
-            self.assertTrue(result["cases"]["billing"]["comparisons"][({"native", "leanctx"} - {better}).pop()])
+            self.assertTrue(result["cases"]["billing"]["comparisons"][({"native", "comparator"} - {better}).pop()])
             self.assertEqual(result["metricVerdict"], "FAIL")
 
     def test_both_cases_must_pass_and_token_gate_uses_counts_not_claims(self):
@@ -256,8 +256,8 @@ class PreparationControls(unittest.TestCase):
         self.assertEqual(report["question"], module.legacy.question("round4"))
         self.assertEqual(report["settings"], module.legacy.SETTINGS)
         for case in report["cases"].values():
-            self.assertEqual(case["bindings"]["leanctx"]["status"], "MISSING")
-            self.assertNotIn("text", case["bindings"]["leanctx"])
+            self.assertEqual(case["bindings"]["comparator"]["status"], "MISSING")
+            self.assertNotIn("text", case["bindings"]["comparator"])
             for arm in ("native", "candidate", "warnings"):
                 self.assertEqual(case["bindings"][arm]["input"]["sha256"], module.digest(case["bindings"][arm]["text"].encode()))
         self.assertEqual((self.args.output / "readiness.json").stat().st_mode & 0o777, 0o600)

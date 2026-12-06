@@ -1,18 +1,17 @@
-# Kubectl pods: MCP collection result, 2026-12-06
+# Kubectl pods: prototype measurements, 2026-12-06
 
 **K3 remains BLOCKED; activation remains disabled.** All twelve new native
-token measurements pass 40%, and the real LeanCTX server produced its actual
-approval form. The interactive input returned no choice (`answers: []`), so
-no response was written or submitted. The original 55-second controller window
-expired. No kubectl child executed through LeanCTX, billing was not attempted,
-and the disposable cluster was removed successfully. There is no automatic retry.
+token measurements pass 40%. The required external command-path comparison did
+not complete, and no new four-arm timed experiment was run. The disposable
+collection resources were removed successfully. The retired collection and
+transport implementation is not part of the product feature.
 
 The capture and control implementation SHA is
 [`3a159cdef2a6db263502d491bfa179d0db7121d0`](https://github.com/gustavomhss/HuGR-Lean/commit/3a159cdef2a6db263502d491bfa179d0db7121d0).
 This report belongs to [draft PR #195](https://github.com/gustavomhss/HuGR-Lean/pull/195),
 against `delivery/github-ready`. Later workflow/documentation commits do not
-inherit this SHA's CI identity. The [K1–K6 contract](../KUBECTL-PODS-BRIEF.md)
-and [transport protocol](kubectl-pods-mcp-transport.md) remain unchanged.
+inherit this SHA's CI identity. The [K1–K6 acceptance requirements](../KUBECTL-PODS-BRIEF.md) remain unchanged.
+Original collection diagnostics are retained in the [historical records](kubectl-pods-records.md).
 
 ## Contract status
 
@@ -20,10 +19,10 @@ and [transport protocol](kubectl-pods-mcp-transport.md) remain unchanged.
 | --- | --- | --- |
 | K1: native admission | Not accepted | Controlled native commands are captured; kubectl process admission and an installed activation are not implemented or proved. |
 | K2: evidence and grouping | Partial, controlled prototype | Both workloads preserve literal pod/container evidence and equality witnesses within observed ReplicaSets. Both client jobs pass 57 focused tests. This does not establish arbitrary native ownership or every unsupported-output boundary. |
-| K3: measured value | **BLOCKED** | New token gates pass 12/12. The separate `774ea01` experiment wins both native medians at equal correctness. Genuine LeanCTX observations and the new four-arm timing experiment are absent. |
+| K3: measured value | **BLOCKED** | New token gates pass 12/12. The separate `774ea01` experiment wins both native medians at equal correctness. Genuine external comparator observations and the new four-arm timing experiment are absent. |
 | K4: recovery | Not accepted | External original copies match the captured bytes in all twelve measurements. Their receipts explicitly say `selfContained: false` and `productionReceipt: false`; this is not default self-contained recovery. |
 | K5: process safety | Not run for this feature | No kubectl activation proof for pipes, redirects, signals, partial failures, closed descriptors or collector SIGKILL. Successful kind cleanup is not that proof. |
-| K6: installed terminal/harness | Not run for this feature | No single `hugr-lean on` activation demonstrated with the same command in a terminal and a harness's native tool. Synthetic MCP interoperability is not a product integration proof. |
+| K6: installed terminal/harness | Not run for this feature | No single `hugr-lean on` activation demonstrated with the same command in a terminal and a harness's native tool. Generic test infrastructure is not a product integration proof. |
 
 ## New native token measurements
 
@@ -71,7 +70,7 @@ SHA-256 values are:
 ### Current literal evidence examples
 
 These examples come from the new **1.37.0 explicit-events native captures**,
-not from the missing LeanCTX observation. Line numbers are one-based in each
+not from the missing external comparator observation. Line numbers are one-based in each
 artifact's `captures/<case>/pods-events.txt`.
 
 | Namespace/pod | Container | Original container Ready line | Original pod Conditions line |
@@ -101,71 +100,21 @@ field once per group. The `measurements/<case>/pods-events.evidence.json`
 files retain every witness's pod, field, source line and span; equal text does
 not merge the two billing ReplicaSets.
 
-## Genuine LeanCTX attempt: blocked without a command execution
+## Incomplete comparison
 
-[Collection CI 47690640264](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47690640264)
-failed at the explicit collection gate. LeanCTX 3.12.13 and official MCP
-Inspector 2.18.0 connected successfully and returned a real `ctx_shell` form
-for:
+The external collection did not produce a qualifying command-path observation:
+no kubectl child executed through the comparator and no model request was made.
+The first collection window expired without a submitted response. A later
+attempt also expired; its relay recorded a transport GET failure at that limit.
+Both failed observations remain recorded. No response was invented or reused.
 
-```text
-kubectl describe pods -n checkout -l app=checkout --show-events=true
-```
+These are collection diagnostics, not time-to-correct-answer samples. They do
+not satisfy K3 or permit activation. Original requests, process receipts,
+transport diagnostics, binary provenance and unmodified collection artifacts
+remain in the [historical records](kubectl-pods-records.md). The retired transport
+checks are not included as product acceptance evidence.
 
-The actual form and its full schema were shown in the interactive session.
-`request_user_input` returned `answers: []`. This session fact is separate
-from the GitHub artifact: an empty answer establishes neither consent nor
-refusal. No answer was invented, no GitHub response was written, and no
-`elicitation/respond` command was issued. Billing was never started.
-
-Artifact evidence records:
-
-- `comparator/summary.json`: `status: blocked`, `K3: BLOCKED`, zero model
-  requests and no completed cases.
-- `comparator/checkout/native-processes.json`: exactly `[]`; zero native
-  kubectl executions **through LeanCTX**. The separate setup/native capture
-  commands did execute.
-- No `response.json`, `delivery.json`, `DELIVERED` or `consumed.json` exists in
-  the actual request's relay directory. Client commands end with disconnect
-  and daemon stop, not respond.
-- The envelope interval is exactly 55,000 ms. Both the collector and relay
-  report expiry without retry. Inspector's configured 130,000 ms is not an
-  effective extension of its source-audited 60-second legacy request limit;
-  LeanCTX's own elicitation limit is 110 seconds.
-- `capture-status.json` reports exit 1 with `cleanupErrorType: null`.
-  `captures/kind-delete.txt.receipt.json` reports exit 0.
-
-The pending request is 1,336 bytes, SHA-256
-`b2e3bd6769a7133b2789278c828b4241b5526fcfba638cdcf9b3d0ba41705f21`.
-Its published request is pinned at
-[`a9d55e19f17947fa22a1c38b95b47195d2394467`](https://github.com/gustavomhss/HuGR-Lean/blob/a9d55e19f17947fa22a1c38b95b47195d2394467/requests/47690640264-1/checkout.json),
-publication SHA-256 `ec38308d9da621eeee3ae286733bd859be30b14e15cc152f9a79a609ab69a52e`.
-The empty native-process receipt SHA-256 is
-`37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570`.
-LeanCTX's installed binary SHA-256 is
-`a64962c3a5b6dba64737a9965cdf2c54aa7b12181d593d30a8c7ddaf1586abac`.
-
-This demonstrates delivery of a genuine form, not a completed comparator
-observation. No new four-arm timed experiment was run and no partial trial
-set can satisfy K3. No allowlist, trust setting, client identity or reviewer
-metadata was changed. The attempt is retained and will not be retried in this
-handoff.
-
-## Separate transport and earlier inference results
-
-[Control CI 47690640322](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47690640322)
-passed on `3a159cd`: **56 offline controls** (17 mailbox, 16 publisher, 7 client,
-10 collector, 6 human-relay) and the official client's **three synthetic
-exchanges**: acknowledge, decline and cancel. These are fixture checks, not
-human authorization or a LeanCTX kubectl execution.
-
-The earlier synthetic transport took **108.491 seconds** on `993cea4d`
-([run 47684940577](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47684940577)).
-Direct request publication took **29.276 seconds** on `2131d3a`
-([run 47687857443](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47687857443)).
-These are individual synthetic `ack` observations, include assistant transport
-time, and contain no human decision time. They are not answer-speed or K3
-measurements.
+## Earlier inference results, kept separate
 
 The [explicit-identity experiment](kubectl-pods-explicit-identities-2026-12-06.md)
 reported in [PR #195](https://github.com/gustavomhss/HuGR-Lean/pull/195) remains a
@@ -192,24 +141,29 @@ That experiment's frozen plan SHA-256 is
 raw results SHA-256 is
 `3e75f60993899d161803e536cabc0711b46ef9a5f16de32a3dcd7a3fa75498da`.
 
-## Artifact identities and review boundary
+## Native artifact identities and review boundary
 
-These ZIPs were downloaded and independently rehashed for this report:
+The native ZIPs were downloaded and independently rehashed:
 
 | Artifact | Bytes | ZIP SHA-256 |
 | --- | ---: | --- |
-| [Real attempt, 3a159cd](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47690640264/artifacts/16005235909) | 149,196 | `2a125d2068a3ef9b226eebd880b681cf32e62ee193231e0e0f39075a5a2ee5cb` |
 | [Native 1.37.0, 3a159cd](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47690640251/artifacts/16004497636) | 458,107 | `a30bda3d6fd492756023e91b21252f2dff7c1d41c6bbf34f5d27f6858f1a5ead` |
 | [Native 1.32.2, 3a159cd](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47690640251/artifacts/16005346008) | 477,509 | `bf7a28142ef916d21347d65659be19bf9dcb98584aae098f8c097541bbed272a` |
-| [Direct synthetic transport, 2131d3a](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47687857443/artifacts/16003901626) | 6,363 | `6167239626b9d4bb04ad0067680d60d5f68641c2fb4616b7a758a0ce33ceaf94` |
 
-The [synthetic MCP artifact on 3a159cd](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47690640322/artifacts/16005550170)
-is 33,240 bytes; GitHub reports digest
-`13629701e466e2ba04dff48d243988d20817de5eccda6e90c073e9999ca4f4dd`.
-That ZIP was not independently downloaded/rehashed for this report.
+[Linux CI 47692607110](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47692607110)
+subsequently passed on `365a20b98fe5f394f4e025e73649f79ab3734789`:
+2,180 main tests passed, zero failed and two were skipped; the historical eight
+Python suites passed 145 offline tests. That run includes the now-retired
+collection test infrastructure and belongs only to its stated commit. The
+separate Docker harness job was skipped and supplies no kubectl K6 proof.
 
-The manual `ci.yml` verification for the subsequent delivery head is **PENDING
-at this report's preparation**. No successful result is assigned to a future
-SHA. Capture evidence above belongs to `3a159cd`, synthetic transport evidence
-to its stated earlier SHA, and inference evidence to `774ea01`. The PR remains
+The installed `hugr-lean-0.7.0.tgz` from that run is 283,565 bytes, SHA-256
+`842d41ac517493f1c63d5c4d6f6dc28068a4da94fc2a3f825200f00dae97d837`.
+The identity receipt verifies candidate, workflow, event and checkout at the
+same commit. Documentation or tooling cleanup does not inherit this CI identity;
+validation of a later commit must be recorded with its exact SHA in the PR.
+
+The [historical records index](kubectl-pods-records.md) identifies the intact
+original reports and diagnostics, including their hashes. Capture evidence
+belongs to `3a159cd`; inference evidence belongs to `774ea01`. The PR remains
 draft for review, with no merge, tag, release or kubectl activation.

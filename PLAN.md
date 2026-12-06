@@ -31,8 +31,9 @@ No command execution, filesystem or network in profiles/core. No arbitrary log d
 
 ## Reuse
 TRS (MIT): native fixtures/parser knowledge. RTK (Apache-2.0): formats and edge cases.
-CX (MIT): critical-evidence and installed-smoke methodology. LeanCTX/context-compress: selective
-recovery/progress/hook lessons. Copied material records repository, commit, path, license and changes.
+CX (MIT): critical-evidence and installed-smoke methodology. Selective recovery, progress
+and hook behavior follow explicit product contracts. Copied material records repository,
+commit, path, license and changes.
 
 ## Done
 Published package installs and filters supported real host calls; required evidence survives;
