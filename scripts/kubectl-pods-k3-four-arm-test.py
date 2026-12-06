@@ -100,6 +100,16 @@ class NumericControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             self.result()
 
+    def test_complete_native_pair_retains_its_result_when_leanctx_is_missing(self):
+        self.rows = [row for row in self.rows if row["arm"] != "leanctx"]
+        result = self.result()
+        for case in result["cases"].values():
+            self.assertTrue(case["comparisons"]["native"])
+            self.assertFalse(case["comparisons"]["leanctx"])
+        self.assertEqual(result["metricVerdict"], "INCOMPLETE")
+        self.assertEqual(result["K3"], "BLOCKED")
+        self.assertFalse(result["activationAllowed"])
+
     def test_unknown_case_arm_and_invalid_repetitions_fail_closed(self):
         for key, value in (("case", "other"), ("arm", "preview"), ("repetition", 0),
                            ("repetition", 6), ("repetition", True), ("repetition", 1.0)):

@@ -113,7 +113,8 @@ def _aggregate_numeric(cases, trials, scope="Synthetic numeric unit-test fixture
         summary["comparisons"] = {}
         for arm in ("native", "leanctx"):
             comparator = summary["arms"][arm]
-            summary["comparisons"][arm] = bool(complete and summary["tokenGate"]
+            summary["comparisons"][arm] = bool(candidate["attempted"] == comparator["attempted"] == REPETITIONS
+                and summary["tokenGate"]
                 and candidate["correct"] >= comparator["correct"]
                 and candidate["medianTimeToCorrectMs"] < comparator["medianTimeToCorrectMs"])
         summary["metricPassed"] = all(summary["comparisons"].values())
