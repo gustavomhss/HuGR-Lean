@@ -249,7 +249,10 @@ def wait_mailbox(output, repository, ref, token=None, *, api_get=None, clock=tim
                 write_new(output / "response.json", raw)
                 response = validate_response(raw, envelope, int(clock() * 1000))
                 remaining()
-                receipt.update(status="consumed", choice=response["choice"], consumedAtUnixMs=int(clock() * 1000))
+                consumed_at = int(clock() * 1000)
+                validate_response(raw, envelope, consumed_at)
+                receipt.update(status="consumed", choice=response["choice"], consumedAtUnixMs=consumed_at,
+                               totalTransportMs=consumed_at - envelope["createdAtUnixMs"])
                 write_new(output / "consumed.json", encoded(receipt))
                 return receipt
             sleep(min(poll_seconds, remaining()))

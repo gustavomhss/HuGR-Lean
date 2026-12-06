@@ -42,9 +42,10 @@ jobs:
     env:
       CANDIDATE_SHA: ${{ github.sha }}
       WORKFLOW_SHA: ${{ github.workflow_sha }}
-      PROBE_ROOT: ${{ runner.temp }}/kubectl-mcp-transport
       MAILBOX_REF: refs/heads/codex/lean-kubectl-mcp-mailbox
     steps:
+      - name: Prepare the runner-local probe path
+        run: printf '%s\n' "PROBE_ROOT=$RUNNER_TEMP/kubectl-mcp-transport" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}

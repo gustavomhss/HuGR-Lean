@@ -167,6 +167,30 @@ class Controls(unittest.TestCase):
             self.wait(late)
         self.assertFalse((self.output / "consumed.json").exists())
 
+    def test_final_timestamp_at_deadline_cannot_be_consumed(self):
+        original = mailbox.validate_response
+        calls = 0
+        def cross_deadline(*args, **kwargs):
+            nonlocal calls
+            calls += 1
+            result = original(*args, **kwargs)
+            if calls == 1:
+                self.clock.sleep(109.999)
+            return result
+        ticks = 0
+        def final_tick():
+            nonlocal ticks
+            if self.clock.mono >= 109.999:
+                ticks += 1
+                if ticks == 2:
+                    self.clock.sleep(0.001)
+            return self.clock.time()
+        with patch.object(mailbox, "validate_response", side_effect=cross_deadline), self.assertRaises(mailbox.Expired):
+            mailbox.wait_mailbox(self.output, REPOSITORY, REF, api_get=self.api, clock=final_tick,
+                                 monotonic=self.clock.monotonic, sleep=self.clock.sleep)
+        self.assertFalse((self.output / "consumed.json").exists())
+        self.assertEqual(json.loads((self.output / "wait-receipt.json").read_text())["status"], "expired")
+
     def test_clock_rollback_cannot_extend_monotonic_budget(self):
         def rollback(_path, _timeout):
             self.clock.value -= 1
