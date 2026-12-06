@@ -35,7 +35,11 @@ if (mode === "input" || mode === "partial") {
 if (mode === "failed") process.exitCode = 19;
 if (mode === "signal") process.kill(process.pid, "SIGTERM");
 if (mode === "invalid") writeSync(2, Buffer.from([0xff, 0xe2]));
-if (mode === "oversize") writeSync(2, Buffer.alloc(4 * 1024 * 1024, 113));
+// A nonblocking pipe may accept only part of one writeSync call. The stream
+// retains the full oversize payload and completes it as the reader drains.
+if (mode === "oversize") process.stderr.write(Buffer.alloc(4 * 1024 * 1024, 113), error => {
+  if (error) throw error;
+});
 if (mode === "incomplete") {
   spawn(process.execPath, ["-e", "setTimeout(() => process.stderr.write('late diagnostic'), 425)"],
     { stdio: ["ignore", "ignore", "inherit"] }).unref();

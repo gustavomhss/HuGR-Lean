@@ -28,8 +28,26 @@ async function scripts(directory: string, base = ""): Promise<Array<{ file: stri
 before(async () => {
   area = await mkdtemp(path.join(os.tmpdir(), "lean-readable-kafka-test-"));
   const candidate = path.join(area, "candidate"), ci = path.join(area, "ci"); await mkdir(candidate); await mkdir(ci);
-  execFileSync(process.execPath, ["scripts/build.mjs"], { cwd: ROOT, stdio: "pipe" });
-  await cp(path.join(ROOT, "dist"), path.join(candidate, "dist"), { recursive: true }); await cp(path.join(ROOT, "package.json"), path.join(candidate, "package.json"));
+  // Exercise the frozen 97-file experimental build, independently of current delivery
+  // additions and default isolation. The protocol's historical inventory stays exact.
+  const archive = path.join(ROOT, "fixtures/observed-output/readable-kafka/prepared/client-bundle.tar.gz");
+  assert.equal(hash(await readFile(archive)), "590133d85b8189b238bb768d778daea55e8a51f474ec6c1936b9af0bf585764e");
+  execFileSync("python3", ["-c", `
+import pathlib, sys, tarfile
+target = pathlib.Path(sys.argv[2])
+prefix = "client-bundle/candidate/"
+with tarfile.open(sys.argv[1], "r:gz") as source:
+    selected = [entry for entry in source.getmembers() if entry.name.startswith(prefix)]
+    assert selected
+    for entry in selected:
+        relative = pathlib.PurePosixPath(entry.name[len(prefix):])
+        assert entry.isfile() and relative.parts and not relative.is_absolute() and ".." not in relative.parts
+        assert relative.as_posix() == "package.json" or relative.parts[0] == "dist"
+        destination = target.joinpath(*relative.parts)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with destination.open("xb") as output:
+            output.write(source.extractfile(entry).read())
+`, archive, candidate], { cwd: ROOT, stdio: "pipe" });
   // These are explicitly synthetic validator fixtures, not qualification or model evidence.
   // Reuse the shape of retained receipts, replace their test identity/build, and trust
   // only the locally fixed hashes below. Actual execution needs the separately reviewed real CI pins.

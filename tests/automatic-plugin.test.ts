@@ -5,6 +5,7 @@ import plugin, { createAfterHook } from "../src/opencode/index.js";
 import { parseOptions } from "../src/opencode/config.js";
 import { filterAutomatic } from "../src/core/automatic.js";
 import { assertCopyEquivalent } from "./helpers/kafka-copy-oracle.js";
+import { reduceAutomaticKafkaCopy } from "../src/profiles/auto-kafka-copy.js";
 
 const input = { tool: "server_actual_inventory", args: {} };
 const packet = (text = ' { "ref": "e42", "value": false, "empty": "" } \n') => ({ content: [
@@ -138,6 +139,8 @@ test("MCP commit after raw save rejects changed nested Kafka arguments", async t
   const text = readFileSync(new URL("case-1-versions.txt", directory), "utf8");
   type CopyArgs = { confirm: boolean; items: { destination_topic: string; source_offset: number; translate_schema?: boolean }[] };
   const original = JSON.parse(readFileSync(new URL("case-1-versions.request.json", directory), "utf8")).arguments as CopyArgs;
+  const researchFilter: typeof filterAutomatic = (observation, options) => filterAutomatic(observation,
+    { ...options, reducers: [{ id: "auto-kafka-copy", reduce: reduceAutomaticKafkaCopy }] });
   const mutations: [string, (args: CopyArgs) => void][] = [
     ["destination", args => { args.items[0]!.destination_topic = "changed-destination"; }],
     ["source offset", args => { args.items[0]!.source_offset += 1000; }],
@@ -149,6 +152,7 @@ test("MCP commit after raw save rejects changed nested Kafka arguments", async t
     const output = { content: [{ type: "text", text }] }, content = output.content;
     let saves = 0;
     await createAfterHook({ mode: "lossless", automatic: true, raw: {} }, {
+      automaticFilter: researchFilter,
       raw: { put: async saved => { assert.equal(saved, text); saves++; mutate(actual.args); return "id"; } },
     })(actual, output);
     assert.equal(saves, 1, "The native candidate must reach the awaited raw-save boundary");
@@ -160,6 +164,7 @@ test("MCP commit after raw save rejects changed nested Kafka arguments", async t
     const output = { content: [{ type: "text", text }] };
     let saves = 0;
     await createAfterHook({ mode: "lossless", automatic: true, raw: {} }, {
+      automaticFilter: researchFilter,
       raw: { put: async () => {
         saves++;
         assert(!Object.isFrozen(actual.args) && !Object.isFrozen(actual.args.items) && !Object.isFrozen(actual.args.items[0]));
