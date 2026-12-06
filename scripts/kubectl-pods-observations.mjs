@@ -19,19 +19,25 @@ export function verifyVisibleObservations(source, view) {
   const summaries = new Map(view.pods.map(pod => [`${pod.namespace}/${pod.name}`, pod]));
   const sharedLines = new Set(view.shared.flatMap(field => field.sources).flatMap(field =>
     rows(field.text).map((literal, offset) => observation(field, offset, literal))));
-  let container = null, scope = "Pod", multipleContainers = false, declaredShared = false;
+  let container = null, scope = "Pod", multipleContainers = false, declaredShared = false, namespace;
   let blocks = 0, witnessOccurrences = 0, identityEntries = 0, sharedObservationLines = 0;
   for (let index = 0; index < displayed.length; index++) {
     const row = displayed[index];
     if (row.startsWith("# Group ")) {
       podNames.clear(); container = null; scope = "Pod"; multipleContainers = false; declaredShared = false;
+      const group = /^# Group g\d+: namespace ([^;]+); /u.exec(row);
+      assert.ok(group, "Invalid visible group namespace"); namespace = group[1];
     }
-    if (row.startsWith("# Differences and observed events — ")) declaredShared = false;
+    if (row.startsWith("# Differences and observed events — ") || row.startsWith("# Readiness and state — ")) declaredShared = false;
     else if (row.startsWith("# Exactly equal in every observed pod — ")) declaredShared = true;
     const identity = /^(P\d+) ([^:]+): Ready=(True|False|Unknown); (.*); events=(present|none|unavailable)\n$/u.exec(row);
     if (identity) {
-      const pod = summaries.get(identity[2]);
+      // R3 used namespace/name in the index. R4 names its namespace once in
+      // the group, then uses the original bare Name. Both remain auditable.
+      const name = identity[2].includes("/") ? identity[2] : `${namespace}/${identity[2]}`;
+      const pod = summaries.get(name);
       assert.ok(pod, "The visible index invents a pod identity");
+      assert.equal(pod.namespace, namespace, "The visible index crosses its group namespace");
       assert.equal(identity[3], pod.ready, "The visible index changes pod readiness");
       assert.equal(identity[5], pod.events, "The visible index changes event availability");
       const containers = identity[4].split(", ").map(value => {
@@ -42,7 +48,7 @@ export function verifyVisibleObservations(source, view) {
       assert.deepEqual(containers.sort(), pod.containers.map(c => [c.kind, c.name, c.ready]).sort(),
         "The visible index changes container identity or readiness");
       assert.ok(!podNames.has(identity[1]), "Repeated index within a group");
-      podNames.set(identity[1], identity[2]); identityEntries++;
+      podNames.set(identity[1], name); identityEntries++;
       continue;
     }
     const subject = /^# (Init container|Container) ([^ /\n]+)/u.exec(row);

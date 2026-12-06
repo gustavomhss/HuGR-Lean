@@ -65,12 +65,15 @@ const add = (map: Map<string, number>, key: string) => map.set(key, (map.get(key
 function observations(source: string, view: KubectlPodsPrototype): Map<string, number> {
   const original = lines(source), displayed = view.text.match(/[^\n]*\n/gu)!;
   const result = new Map<string, number>(), podNames = new Map<string, string>();
-  let container: string | null = null, mixedContainers = false;
+  let container: string | null = null, mixedContainers = false, namespace: string | undefined;
   for (let index = 0; index < displayed.length; index++) {
     const row = displayed[index]!;
-    if (row.startsWith("# Group ")) podNames.clear();
+    if (row.startsWith("# Group ")) {
+      podNames.clear(); namespace = /^# Group g\d+: namespace ([^;]+);/u.exec(row)?.[1];
+      assert.ok(namespace);
+    }
     const name = /^(P\d+) ([^:]+): Ready=/u.exec(row);
-    if (name) { podNames.set(name[1]!, name[2]!); continue; }
+    if (name) { podNames.set(name[1]!, `${namespace}/${name[2]!}`); continue; }
     const subject = /^# (?:Init container|Container) ([^ /\n]+)/u.exec(row);
     const event = /^# Events; container ([^\n]+)/u.exec(row);
     if (row.startsWith("# ")) mixedContainers = /^# Containers(?: \/ [^\n]+)?\n$/u.test(row);
@@ -130,7 +133,39 @@ test("layout reconstruction preserves every field and event occurrence with orig
   assert.match(view.text, /Controlled capture only; native text does not authenticate pod boundaries\./u);
   assert.match(view.text, /# Pod \/ Volumes/u);
   assert.equal(view.evidence.filter(evidence => evidence.pod === "worker-1" && evidence.field === "Events/row").length, 4);
-  assert.ok(view.text.indexOf("P12 checkout/worker-12:") < view.text.indexOf("# Differences"), "Full pod index precedes differences");
+  assert.ok(view.text.indexOf("P12 worker-12:") < view.text.indexOf("# Readiness"), "Full pod index precedes original readiness evidence");
+  assert.match(view.text, /Index is generated; quote only original blocks below @ references\./u);
+  assert.doesNotMatch(view.text, /^P\d+ checkout\//mu);
+});
+
+test("original shared readiness precedes events once with all pod witnesses", () => {
+  const second = pod(2).replace("    Ready:          True", "    Ready:          False")
+    .replace("  Ready              True", "  Ready              False")
+    .replace("  ContainersReady    True", "  ContainersReady    False");
+  const source = join(pod(1), second), view = prototypeKubectlPods(source)!;
+  checkObservationMultiset(source, view);
+  const firstEvent = view.text.indexOf("# Events; container");
+  const condition = view.shared.find(field => field.field === "Conditions")!;
+  const readiness = view.shared.find(field => field.field === "Containers/Ready" && field.container === "app")!;
+  assert.ok(condition && readiness && firstEvent > 0);
+  for (const field of [condition, readiness]) {
+    const position = view.text.indexOf(field.text);
+    assert.ok(position >= 0 && position < firstEvent, "Shared current evidence must precede historical events");
+    assert.equal(view.text.split(field.text).length - 1, 1, "Original shared evidence is printed once");
+    assert.deepEqual(field.sources.map(row => row.pod), ["worker-1", "worker-2"]);
+  }
+  assert.match(view.text, /# Exactly equal in every observed pod — g1 \/ readiness and state\n/u);
+});
+
+test("differing readiness and last termination retain source evidence before events", () => {
+  const terminated = pod(1).replace("    Ready:          False", "    Last State:     Terminated\n      Reason:       Error\n      Exit Code:    1\n    Ready:          False");
+  const source = join(terminated, pod(2)), view = prototypeKubectlPods(source)!;
+  checkObservationMultiset(source, view);
+  const firstEvent = view.text.indexOf("# Events; container");
+  for (const field of view.evidence.filter(field => field.field === "Containers/Last State" || field.field === "Containers/Ready")) {
+    assert.ok(view.text.indexOf(field.text) < firstEvent);
+  }
+  assert.match(view.text, /Last State:     Terminated\n      Reason:       Error\n      Exit Code:    1/u);
 });
 
 test("never relabels a partial cohort as shared or mixes same names across ReplicaSets", () => {

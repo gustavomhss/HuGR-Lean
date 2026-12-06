@@ -6,6 +6,8 @@ export { parseKubectlPods } from "./kubectl-pods-parser.js";
 
 const identityFields = new Set(["Name", "Namespace", "Controlled By"]);
 const fieldKey = (field: PodEvidence): string => `${field.container ?? ""}\0${field.field}`;
+const currentFields = new Set(["Conditions", "State", "Last State", "Ready", "Restart Count"]);
+const currentState = (block: ViewBlock): boolean => currentFields.has(block.scope.slice(block.scope.lastIndexOf("/") + 1));
 
 interface Witness { pod: string; container: string | null; line: number; last: number; start: number; end: number }
 interface ViewBlock { subject: string; scope: string; fragment: boolean; text: string; witnesses: Witness[]; shared: boolean }
@@ -190,6 +192,7 @@ export function prototypeKubectlPods(source: string): KubectlPodsPrototype | und
     "Observed pod comparison — prototype\n",
     "Controlled capture only; native text does not authenticate pod boundaries.\n",
     "Ready uses rendered conditions; events are historical. Missing evidence is unknown.\n",
+    "Index is generated; quote only original blocks below @ references.\n",
     "@ Pn:first-last identifies original lines for every occurrence of the exact block below. Only listed pods supply that block.\n",
     "@ name[...] binds each enclosed source occurrence to that container.\n",
   ];
@@ -199,7 +202,7 @@ export function prototypeKubectlPods(source: string): KubectlPodsPrototype | und
     chunks.push(`# Group ${id}: namespace ${first.namespace}; ${first.controller ?? "controller unavailable"}; ${members.length} observed pod(s)\n`);
     const names = new Map(members.map((pod, index) => [pod.name, `P${index + 1}`]));
     for (const pod of members) {
-      chunks.push(`${names.get(pod.name)} ${pod.namespace}/${pod.name}: Ready=${pod.ready}; ${pod.containers.map(container =>
+      chunks.push(`${names.get(pod.name)} ${pod.name}: Ready=${pod.ready}; ${pod.containers.map(container =>
         `${container.kind === "Init Containers" ? "init " : ""}${container.name}.Ready=${container.ready}`).join(", ")}; events=${pod.events}\n`);
     }
     const unavailable = members.filter(pod => pod.events === "unavailable");
@@ -217,11 +220,17 @@ export function prototypeKubectlPods(source: string): KubectlPodsPrototype | und
       }
     }
     const rendered = blocks(members, common);
-    chunks.push(`# Differences and observed events — ${id}\n`);
-    renderBlocks(chunks, factorContainers(rendered.filter(block => !block.shared), names), names);
-    if (common.size) {
-      chunks.push(`# Exactly equal in every observed pod — ${id}\n`);
-      renderBlocks(chunks, factorContainers(rendered.filter(block => block.shared), names), names);
+    // Equal readiness is still current evidence. Emit it before historical
+    // events, once with every witness, instead of burying it in configuration.
+    for (const [heading, selected] of [
+      [`Readiness and state — ${id}`, rendered.filter(block => currentState(block) && !block.shared)],
+      [`Exactly equal in every observed pod — ${id} / readiness and state`, rendered.filter(block => currentState(block) && block.shared)],
+      [`Differences and observed events — ${id}`, rendered.filter(block => !currentState(block) && !block.shared)],
+      [`Exactly equal in every observed pod — ${id}`, rendered.filter(block => !currentState(block) && block.shared)],
+    ] as const) {
+      if (!selected.length) continue;
+      chunks.push(`# ${heading}\n`);
+      renderBlocks(chunks, factorContainers(selected, names), names);
     }
   }
   const text = chunks.join("");

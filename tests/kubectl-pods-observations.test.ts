@@ -5,7 +5,7 @@ import { verifyVisibleObservations } from "../scripts/kubectl-pods-observations.
 // Authored excerpts for the visible-view verifier, not native parser fixtures.
 const literal = "    Image:         image:stable\n";
 const source = literal.repeat(6);
-function fixture(mixed = true) {
+function fixture(mixed = true, bareNames = false) {
   const pods = ["worker-1", "worker-2"].map(name => ({ name, namespace: "checkout", ready: "True", events: "unavailable",
     containers: [{ kind: "Containers", name: "app", ready: "True" },
       { kind: "Containers", name: "sidecar", ready: "True" }, { kind: "Init Containers", name: "seed", ready: "False" }] }));
@@ -16,7 +16,7 @@ function fixture(mixed = true) {
     }));
   const shared = ["app", "sidecar", "seed"].map(container => ({ sources: evidence.filter(field => field.container === container) }));
   const text = "# Group g1: namespace checkout; ReplicaSet/worker; 2 observed pod(s)\n" +
-    pods.map((pod, index) => `P${index + 1} checkout/${pod.name}: Ready=True; app.Ready=True, sidecar.Ready=True, init seed.Ready=False; events=unavailable\n`).join("") +
+    pods.map((pod, index) => `P${index + 1} ${bareNames ? "" : "checkout/"}${pod.name}: Ready=True; app.Ready=True, sidecar.Ready=True, init seed.Ready=False; events=unavailable\n`).join("") +
     "# Exactly equal in every observed pod — g1\n" + (mixed ?
       "# Containers\n@ app[P1:1 P2:3] sidecar[P1:2 P2:4]\n" + literal :
       "# Container app\n@ P1:1 P2:3\n" + literal + "# Container sidecar\n@ P1:2 P2:4\n" + literal) +
@@ -25,14 +25,31 @@ function fixture(mixed = true) {
 }
 
 test("visible verifier accepts old and explicit multi-container references with identical ownership", () => {
-  for (const mixed of [false, true]) {
-    const result = verifyVisibleObservations(source, fixture(mixed));
+  for (const mixed of [false, true]) for (const bareNames of [false, true]) {
+    const result = verifyVisibleObservations(source, fixture(mixed, bareNames));
     assert.equal(result.observationLines, 6);
     assert.equal(result.witnessOccurrences, 6);
     assert.equal(result.sharedObservationLines, 6);
     assert.equal(result.completeNativeReconstruction, false);
     assert.equal(result.arbitraryNativeOwnershipVerified, false);
   }
+});
+
+test("bare pod names resolve only inside the explicitly rendered namespace", () => {
+  const view = fixture(true, true);
+  for (const text of [view.text.replace("namespace checkout", "namespace another"),
+    view.text.replace("P1 worker-1:", "P1 another/worker-1:"),
+    view.text.replace("P1 worker-1:", "P1 worker-2:")]) {
+    assert.throws(() => verifyVisibleObservations(source, { ...view, text }));
+  }
+});
+
+test("readiness shared section keeps the full-group equality requirement", () => {
+  const view = fixture(true, true);
+  const text = view.text.replace("every observed pod — g1", "every observed pod — g1 / readiness and state");
+  assert.equal(verifyVisibleObservations(source, { ...view, text }).sharedObservationLines, 6);
+  assert.throws(() => verifyVisibleObservations(source, { ...view,
+    text: text.replace("sidecar[P1:2 P2:4]", "sidecar[P1:2]") }), /every observed pod/);
 });
 
 test("identical literal bytes cannot conceal a changed container or init-container kind", () => {
