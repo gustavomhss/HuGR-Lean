@@ -213,6 +213,9 @@ test("native proof rejects a substituted tool, modified gh command, or second in
   rejected(r => { r.rollout[3].payload.arguments = JSON.stringify({ cmd: "/bin/bash -i", tty: false }); });
   rejected(r => { r.rollout[5].payload.arguments = JSON.stringify({ session_id: 71, chars: "cat previous-output.txt\n" }); });
   rejected(r => { r.rollout.splice(7, 0, call("write_stdin", "again", { session_id: 71, chars: command + "\n" }), output("again", view)); });
+  const literal = transcript();
+  literal.rollout[5].payload.arguments = JSON.stringify({ session_id: 71, chars: command + "\\n" });
+  assert.match(probe(literal).error, /command_literal_backslash_n$/u);
 });
 
 test("assistant-only compact text and an answer before the final tool output prove no consumption", () => {
@@ -441,6 +444,7 @@ test("timeout progress counts only fresh native results and publishes no private
   assert.equal(result.value.live.partialFinalRecord, true);
   assert.equal(result.value.rollout.status, "fresh_partial");
   assert.deepEqual(result.value.rollout.nativeToolCalls, { exec_command: 1, write_stdin: 2 });
+  assert.deepEqual(result.value.rollout.stdinInputKinds, { other_text: 1, empty_poll: 1 });
   assert.equal(result.value.rollout.nativeToolResultRecords, 3);
   assert.equal(result.value.rollout.toolCompactHeadingCount, 1);
   assert.equal(result.value.rollout.toolRecoveryFooterCount, 1);

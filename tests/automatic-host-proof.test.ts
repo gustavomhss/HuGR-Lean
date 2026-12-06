@@ -10,6 +10,23 @@ const producer = await import(new URL("../scripts/automatic-proof-server.mjs", i
 const boundary = await import(new URL("../scripts/opencode-boundary.mjs", import.meta.url).href);
 const temporary = tmpdir();
 
+async function assertProcessGone(pid: number, timeout = 2000): Promise<void> {
+  const deadline = performance.now() + timeout;
+  while (true) {
+    try { process.kill(pid, 0); }
+    catch (error) { if ((error as NodeJS.ErrnoException).code === "ESRCH") return; throw error; }
+    const remaining = deadline - performance.now();
+    if (remaining <= 0) break;
+    await delay(Math.min(10, remaining));
+  }
+  assert.throws(() => process.kill(pid, 0), { code: "ESRCH" }, "Owned process or group still exists after the teardown deadline");
+}
+
+test("bounded process-exit observation rejects a live PID without terminating it", async () => {
+  await assert.rejects(assertProcessGone(process.pid, 20), { code: "ERR_ASSERTION" });
+  process.kill(process.pid, 0);
+});
+
 test("whole-case deadline bounds setup and refuses late process launch", async () => {
   const root = await mkdtemp(path.join(temporary, "automatic-deadline-test-")); let success = false;
   try {
@@ -36,6 +53,11 @@ test("SIGTERM records failure streams and kills only owned live host group",
   const childCode = 'console.log("OWNED_STDOUT"); console.error("OWNED_STDERR"); setInterval(()=>{},1000);';
   const script = `import {caseDeadline,hostProcess} from ${JSON.stringify(moduleURL)}; try { await caseDeadline(${JSON.stringify(root)}, 30000, signal => hostProcess(process.execPath, ["-e", ${JSON.stringify(childCode)}], {cwd:${JSON.stringify(root)},timeout:30000,signal}, ${JSON.stringify(root)})); } catch(e) { console.error(e.message); }`;
   const runner = spawn(process.execPath, ["--input-type=module", "-e", script], { detached: true, env: boundary.isolatedEnvironment(root), stdio: ["ignore", "pipe", "pipe"] });
+  const unrelated = spawn(process.execPath, ["-e", 'process.on("message", () => process.send("UNRELATED_ALIVE"));'], { detached: true, env: boundary.isolatedEnvironment(root), stdio: ["ignore", "ignore", "ignore", "ipc"] });
+  let unrelatedError: Error | undefined;
+  const unrelatedExited = new Promise<void>((resolve) => {
+    unrelated.once("close", () => resolve()); unrelated.on("error", (error) => { unrelatedError ??= error; });
+  });
   let stderr = ""; runner.stderr.on("data", (chunk: Buffer) => { stderr += chunk; }); runner.stdout.resume();
   const exited = new Promise<number | null>((resolve, reject) => { runner.once("close", resolve); runner.once("error", reject); });
   const watchdog = setTimeout(() => runner.kill("SIGKILL"), 20000);
@@ -47,12 +69,35 @@ test("SIGTERM records failure streams and kills only owned live host group",
     assert.deepEqual(record.args, ["-e", childCode]); assert.equal(record.binary, process.execPath); process.kill(pid, 0);
     runner.kill("SIGTERM"); assert.equal(await exited, 143, stderr);
     assert.match(stderr, /Harness received SIGTERM/);
-    assert.throws(() => process.kill(pid, 0), { code: "ESRCH" });
+    // hostProcess unrefs after signaling the group; runner close does not wait for host reaping.
+    await Promise.all([assertProcessGone(pid), assertProcessGone(-pid)]);
+    await new Promise<void>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("Unrelated process did not answer after owned-group teardown")), 2000);
+      unrelated.once("message", (message) => {
+        clearTimeout(timer);
+        try { assert.equal(message, "UNRELATED_ALIVE"); resolve(); } catch (error) { reject(error); }
+      });
+      unrelated.send("check", (error) => { if (error) { clearTimeout(timer); reject(error); } });
+    });
     assert.equal(await readFile(path.join(root, "process-stdout"), "utf8"), "OWNED_STDOUT\n");
     assert.equal(await readFile(path.join(root, "process-stderr"), "utf8"), "OWNED_STDERR\n"); success = true;
   } finally {
-    clearTimeout(watchdog); if (pid) { try { process.kill(-pid, "SIGKILL"); } catch (e) { if ((e as NodeJS.ErrnoException).code !== "ESRCH") throw e; } }
-    if (runner.pid) { try { process.kill(-runner.pid, "SIGKILL"); } catch (e) { if ((e as NodeJS.ErrnoException).code !== "ESRCH") throw e; } }
+    clearTimeout(watchdog);
+    try {
+      if (pid) { try { process.kill(-pid, "SIGKILL"); } catch (e) { if ((e as NodeJS.ErrnoException).code !== "ESRCH") throw e; } }
+      if (runner.pid) { try { process.kill(-runner.pid, "SIGKILL"); } catch (e) { if ((e as NodeJS.ErrnoException).code !== "ESRCH") throw e; } }
+    } finally {
+      let closeTimer: NodeJS.Timeout | undefined;
+      try {
+        unrelated.kill("SIGKILL");
+        await Promise.race([unrelatedExited, new Promise<never>((_, reject) => {
+          closeTimer = setTimeout(() => reject(new Error("Unrelated process cleanup exceeded 2000 ms")), 2000);
+        })]);
+        if (unrelatedError) throw unrelatedError;
+      } finally {
+        clearTimeout(closeTimer); unrelated.unref(); if (unrelated.connected) unrelated.disconnect();
+      }
+    }
     if (success) await rm(root, { recursive: true, force: true }); else console.error(`Signal test artifacts: ${root}`);
   }
 });

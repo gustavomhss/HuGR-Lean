@@ -58,6 +58,14 @@ def diagnostic_json_lines(data):
                   "partialFinalRecord": bool(tail), "overLimit": over_limit}
 
 
+def stdin_kind(chars):
+    known = {COMMAND + "\n": "command_lf", COMMAND + "\r": "command_cr",
+             COMMAND + "\r\n": "command_crlf", COMMAND: "command_without_newline",
+             COMMAND + "\\n": "command_literal_backslash_n", "exit\n": "exit_lf",
+             "exit\\n": "exit_literal_backslash_n", "": "empty_poll"}
+    return known.get(chars, "other_text") if isinstance(chars, str) else "non_text"
+
+
 def progress_counts(rows, rollout=False):
     if not rollout:
         kinds = ("thread.started", "turn.started", "turn.completed", "turn.failed", "item.started", "item.completed", "error")
@@ -78,7 +86,18 @@ def progress_counts(rows, rollout=False):
             texts.append(content_text(item.get("output"), "input_text"))
         except ProofError:
             pass
+    stdin = {}
+    for item in calls:
+        if item.get("name") != "write_stdin":
+            continue
+        try:
+            arguments = json.loads(item.get("arguments", ""))
+            kind = stdin_kind(arguments.get("chars", "")) if isinstance(arguments, dict) else "invalid_arguments"
+        except (TypeError, ValueError):
+            kind = "invalid_arguments"
+        stdin[kind] = stdin.get(kind, 0) + 1
     return {"nativeToolCalls": {name: sum(item.get("name") == name for item in calls) for name in ("exec_command", "write_stdin")},
+            "stdinInputKinds": stdin,
             "nativeToolResultRecords": len(outputs), "recognizedTextResultRecords": len(texts),
             "toolCompactHeadingCount": sum(text.count("GitHub Actions — compact evidence") for text in texts),
             "toolRecoveryFooterCount": sum(text.count("local retention up to 7 days") for text in texts)}
@@ -232,7 +251,7 @@ def transcript_proof(rollout, live, model, cwd, expected_prompt):
                 compact_view(observed)  # Complete view must precede the next model decision.
                 closed = True
             else:
-                check(chars == "", "model changed the literal command or sent additional input")
+                check(chars == "", "model changed the literal command or sent additional input: " + stdin_kind(chars))
             check(result["sessionId"] in (None, session), "native output belongs to another terminal")
             if result["exitCode"] is not None:
                 check(closed and result["exitCode"] == 0, "native interactive terminal failed")

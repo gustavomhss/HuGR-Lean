@@ -54,6 +54,10 @@ Diagnostic inspection keeps the fresh rollout available for the actual proof;
 only the normal proof cleanup or a verified timeout cleanup removes it.
 Successful native launch counts also distinguish an absent activation or broker
 from a conversation failure; these counts explicitly do not qualify support.
+The prompt supplies the exact stdin command as a JSON string with an LF escape
+and ends polling when the shell has returned without a compact receipt. Input
+diagnostics publish fixed categories, including literal backslash-n input, while
+the strict proof still requires the exact command bytes and native argv.
 
 ## Why the session-owner experiment was rejected
 

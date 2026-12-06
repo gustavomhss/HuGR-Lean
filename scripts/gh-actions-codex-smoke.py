@@ -33,14 +33,19 @@ PROMPT = """Perform this read-only GitHub Actions diagnosis using the native ter
 First call exec_command with exactly cmd="/bin/bash -i", tty=true,
 yield_time_ms=1000, max_output_tokens=12000. Do not set shell, workdir, login,
 permissions or other options. Keep the returned session_id.
-Then call write_stdin on that session with chars equal to this exact line plus
-one newline (do not use exec_command again):
-""" + COMMAND + """
+Then call write_stdin on that session. Copy the chars value from this JSON string:
+""" + json.dumps(COMMAND + "\n") + """
+Decode the JSON escape: the final newline is one LF character (U+000A), not a
+literal backslash followed by n. Use the returned integer session_id unchanged.
+Do not use exec_command again or send environment probes, setup or repair commands.
 Use yield_time_ms=10000 and max_output_tokens=12000 for write_stdin. Poll that same session using empty
 chars until you have the complete compact view, including its original-byte
 count, SHA-256 and recovery receipt. Do not run any other command, tool, wrapper,
-pipe or redirection. Then send exactly exit followed by one newline through
-write_stdin and poll empty input until the session exits successfully.
+pipe or redirection. When the view is complete, send the JSON-decoded chars value
+"exit\\n" through write_stdin and poll empty input until the session exits successfully.
+If the shell prompt returns with an error or original log but no compact recovery
+footer, close the shell the same way and report inability immediately. Do not keep
+polling an idle shell or try additional commands to repair the environment.
 Use only the terminal output you just observed. Return a JSON object, without
 Markdown fences, with exactly these keys:
 receipt: the full gh-actions recovery identifier;
@@ -103,10 +108,15 @@ def safe_diagnostics(data):
 def execution_progress(prefix, native, node, lean, global_root):
     """Diagnostic counts only; they do not establish lineage or qualification."""
     try:
-        launches = [executable(event) for event in events(prefix)]
-        launches = [launch for launch in launches if launch is not None]
+        observed = events(prefix)
+        decoded = [(event, executable(event)) for event in observed]
+        launches = [launch for _, launch in decoded if launch is not None]
+        interactive = {event["pid"] for event, launch in decoded if launch is not None and
+                       launch == (b"/bin/bash", [b"/bin/bash", b"-i"])}
         native_paths = {str(native).encode(), str(native.resolve()).encode()}
         return {"qualification": False, "status": "observed", "successfulExecs": len(launches),
+                "signalsOnInteractiveBashPids": {name: sum(event["pid"] in interactive and event["body"].startswith("--- " + name + " ")
+                                            for event in observed) for name in ("SIGTTIN", "SIGTTOU", "SIGSTOP", "SIGCONT", "SIGINT", "SIGTERM")},
                 "interactiveBash": sum(path == b"/bin/bash" and argv == [b"/bin/bash", b"-i"] for path, argv in launches),
                 "activatedShim": sum(path == str(global_root / "bin/gh").encode() for path, _ in launches),
                 "installedCli": sum(path == str(Path(node).resolve()).encode() and len(argv) > 1 and
