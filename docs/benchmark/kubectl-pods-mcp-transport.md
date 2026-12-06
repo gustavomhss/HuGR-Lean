@@ -56,6 +56,25 @@ and uploaded before the wait step, allowing live retrieval to be measured.
 The workflow preserves the outcome even after expiry. A successful probe proves
 only that this transport completed within its deadline; it is not K3 or K6.
 
+The separate client smoke uses the official Inspector package with a pinned
+tarball digest and Node 24.22.3. Its authored stdio fixture asks only for a
+synthetic `ack`; the client must park that request and complete the same call
+after the test response. It does not initialize LeanCTX or execute a shell tool.
+The local executor refused the client's Unix daemon socket (`EPERM`) before MCP
+initialization, so the supported-client smoke runs in the already authorized
+Linux CI environment. The local refusal is retained, not reported as a passing
+client test. Client tokens stay outside artifacts and are not GitHub credentials.
+
+On `993cea4d3f6c9021fbdfbbce11bc12d59c4465bc`, the first transport completed in
+108,491 ms of the 110,000 ms deadline. [CI run 47684940577](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47684940577)
+also passed all seventeen offline controls, typecheck, structure and build.
+That leaves insufficient practical time for a human response. The live request
+was readable through the normal GitHub job UI; the log-download connector
+returned 404 until job completion. A second bounded probe uses that observed UI
+route directly. The earlier workflow-only attempt on `73a2bf1` failed GitHub's
+validation before any job because `runner.temp` was used in job-level `env`;
+the path now comes from a runner step.
+
 ## Requirements before a real comparator call
 
 The real MCP request must reach the user in full, including its server, command,

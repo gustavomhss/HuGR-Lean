@@ -7,6 +7,7 @@ on:
       - 'src/profiles/kubectl-pods*.ts'
       - 'tests/kubectl-pods*.test.ts'
       - 'scripts/kubectl-pods-*'
+      - '!scripts/kubectl-pods-mcp-*'
       - 'package-lock.json'
   workflow_dispatch:
 permissions:

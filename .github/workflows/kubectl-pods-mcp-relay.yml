@@ -29,6 +29,62 @@ jobs:
       - run: npm run typecheck
       - run: python3 scripts/kubectl-pods-mcp-mailbox-test.py
       - run: npm run build
+  mcp_client:
+    name: official MCP client synthetic elicitation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+      - name: Prepare isolated client and evidence paths
+        run: |
+          printf '%s\n' \
+            "MCP_CLIENT_ROOT=$RUNNER_TEMP/kubectl-mcp-client" \
+            "MCP_CLIENT_EVIDENCE=$RUNNER_TEMP/kubectl-mcp-client-evidence" >> "$GITHUB_ENV"
+      - name: Install the verified official MCP Inspector package
+        run: |
+          mkdir -p "$MCP_CLIENT_ROOT" "$MCP_CLIENT_EVIDENCE"
+          curl --fail --location --max-time 120 \
+            'https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.18.0.tgz' \
+            -o "$MCP_CLIENT_ROOT/inspector.tgz"
+          python3 - <<'PY'
+          import base64, hashlib, json, os
+          from pathlib import Path
+          data = (Path(os.environ['MCP_CLIENT_ROOT']) / 'inspector.tgz').read_bytes()
+          expected = '5fbd86948895e66282d4ea685835ffcdbbce0ff8d4abdcc2e4c722fc66f66e6c'
+          sri = 'sha512-' + base64.b64encode(hashlib.sha512(data).digest()).decode()
+          assert len(data) == 2056812 and hashlib.sha256(data).hexdigest() == expected
+          assert sri == 'sha512-LUjXAQ+lzHUEYakbs8gYwKHbo8DiEO/gkT0yZxtC1LVDPX/3KgprBQpPvyneyZVflYDhAy+dX6/1A/UX3xDB/w=='
+          receipt = {'package': '@modelcontextprotocol/inspector', 'version': '2.18.0',
+                     'sourceCommit': '20660ba5501e9a2637f46301782fdb4c595cad7e',
+                     'bytes': len(data), 'sha256': expected, 'integrity': sri,
+                     'candidateSha': os.environ['GITHUB_SHA'], 'scope': 'synthetic MCP client test only'}
+          (Path(os.environ['MCP_CLIENT_EVIDENCE']) / 'package.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+          npm install --prefix "$MCP_CLIENT_ROOT/runtime" --ignore-scripts --no-audit --no-fund \
+            --save-exact "$MCP_CLIENT_ROOT/inspector.tgz"
+          cp "$MCP_CLIENT_ROOT/runtime/package-lock.json" "$MCP_CLIENT_EVIDENCE/package-lock.json"
+      - name: Exercise parked elicitation with synthetic ack only
+        run: |
+          python3 scripts/kubectl-pods-mcp-client-smoke.py \
+            --mcpdo "$MCP_CLIENT_ROOT/runtime/node_modules/.bin/mcpdo" \
+            --output "$MCP_CLIENT_EVIDENCE/smoke"
+      - name: Preserve the client smoke outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubectl-mcp-client-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.MCP_CLIENT_EVIDENCE }}
+          retention-days: 90
+          if-no-files-found: error
   transport:
     # An explicit test marker starts one communication probe, never a comparator.
     # Ordinary pushes only run the offline checks above.
