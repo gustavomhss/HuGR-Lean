@@ -1,0 +1,80 @@
+{
+  "id": "kafka-named-addresses-candidate-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1376
+  },
+  "startedAt": "2026-12-06T05:07:40.814Z",
+  "sessionID": "ses_db63fcce3ffeSv2TGieHGL3nII",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "aa584ef7eb9fccc3c66a23c2e7f4df7c",
+      "spanId": "97dd28ce5d1ba860",
+      "parentSpanId": "73aab21907caaa1e",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796533668-97CEXoy8aVhuAtkYVyBT",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"occurrences\": [\n      {\n        \"partition\": 2,\n        \"offset\": 6,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 1,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 2,\n        \"offset\": 7,\n        \"state\": \"paused\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 2,\n        \"state\": \"paused\"\n      }\n    ],\n    \"observed_states\": [\"queued\", \"paused\"],\n    \"differing_occurrence\": {\n      \"partition\": 2,\n      \"offset\": 7,\n      \"state\": \"paused\"\n    },\n    \"returned_count\": 4,\n    \"scanned_count\": 4,\n    \"per_partition_counts\": {\n      \"2\": 2,\n      \"7\": 2\n    },\n    \"reported_scan_boundary\": [\n      {\n        \"partition\": 2,\n        \"start\": 6,\n        \"end\": 8\n      },\n      {\n        \"partition\": 7,\n        \"start\": 1,\n        \"end\": 3\n      }\n    ],\n    \"cannot_establish\": \"The scan boundary is reported as half-open intervals [start, end); the result does not indicate whether offsets 8 (partition 2) or 3 (partition 7) exist or were examined, so it cannot establish the true end of the topic or whether additional messages exist beyond the scanned ranges.\"\n  },\n  \"limitations\": \"State values for the two sameAs copy records (partition 7 offset 1 and partition 7 offset 2) are inferred from their referenced source records (partition 2 offset 6 and partition 2 offset 7 respectively) because the copy records themselves do not contain an explicit state field. The scan boundary interpretation assumes half-open intervals; the result does not confirm whether the end offsets are inclusive or exclusive.\"\n}",
+      "usage": {
+        "primaryTokens": 1376,
+        "inputTokens": 943,
+        "outputTokens": 433,
+        "reported": {
+          "ai.usage.inputTokens": 943,
+          "ai.usage.inputTokenDetails.noCacheTokens": 943,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 433,
+          "ai.usage.outputTokenDetails.textTokens": 433,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1376,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 943,
+          "gen_ai.usage.output_tokens": 433
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 943,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 433,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1376,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "aa584ef7eb9fccc3c66a23c2e7f4df7c",
+      "spanId": "97dd28ce5d1ba860",
+      "messageID": "msg_249c039c6001NFAJ1iokVxCrBW",
+      "startPartID": "prt_249c051520017kXVqCOwKXrPRq",
+      "finishPartID": "prt_249c06f0c00131MCtqgSEqogif"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"occurrences\": [\n      {\n        \"partition\": 2,\n        \"offset\": 6,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 1,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 2,\n        \"offset\": 7,\n        \"state\": \"paused\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 2,\n        \"state\": \"paused\"\n      }\n    ],\n    \"observed_states\": [\"queued\", \"paused\"],\n    \"differing_occurrence\": {\n      \"partition\": 2,\n      \"offset\": 7,\n      \"state\": \"paused\"\n    },\n    \"returned_count\": 4,\n    \"scanned_count\": 4,\n    \"per_partition_counts\": {\n      \"2\": 2,\n      \"7\": 2\n    },\n    \"reported_scan_boundary\": [\n      {\n        \"partition\": 2,\n        \"start\": 6,\n        \"end\": 8\n      },\n      {\n        \"partition\": 7,\n        \"start\": 1,\n        \"end\": 3\n      }\n    ],\n    \"cannot_establish\": \"The scan boundary is reported as half-open intervals [start, end); the result does not indicate whether offsets 8 (partition 2) or 3 (partition 7) exist or were examined, so it cannot establish the true end of the topic or whether additional messages exist beyond the scanned ranges.\"\n  },\n  \"limitations\": \"State values for the two sameAs copy records (partition 7 offset 1 and partition 7 offset 2) are inferred from their referenced source records (partition 2 offset 6 and partition 2 offset 7 respectively) because the copy records themselves do not contain an explicit state field. The scan boundary interpretation assumes half-open intervals; the result does not confirm whether the end offsets are inclusive or exclusive.\"\n}",
+  "elapsedMilliseconds": 18200.336698
+}

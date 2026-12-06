@@ -1,0 +1,80 @@
+{
+  "id": "kafka-limited-empty-candidate-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1477
+  },
+  "startedAt": "2026-12-06T05:06:05.828Z",
+  "sessionID": "ses_db641407affez215CkJPB2lpdo",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "00660fdf574fc6427fea1e696ab2dda8",
+      "spanId": "110d15044116ebe1",
+      "parentSpanId": "ce6292b5442682d7",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796533574-0uXhj7fO5te3jXgzRbwW",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"returned_records\": [\n      {\n        \"address\": \"partition 5, offset 1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\",\n        \"headers\": {\n          \"trace\": \"trace-h8-limited-β\",\n          \"tenant\": \"warehouse-services\",\n          \"origin\": \"dispatch-gateway-03\",\n          \"schema\": \"inventory.transfer.v2\",\n          \"batch\": \"lot-2026-12-06-0627\"\n        },\n        \"headers_equal_to_another\": false,\n        \"headers_are_empty_object\": false\n      },\n      {\n        \"address\": \"partition 3, offset 1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\",\n        \"headers\": {\n          \"trace\": \"trace-h8-limited-β\",\n          \"tenant\": \"warehouse-services\",\n          \"origin\": \"dispatch-gateway-03\",\n          \"schema\": \"inventory.transfer.v2\",\n          \"batch\": \"lot-2026-12-06-0627\"\n        },\n        \"headers_equal_to_another\": true,\n        \"headers_are_empty_object\": false\n      },\n      {\n        \"address\": \"partition 3, offset 0\",\n        \"body\": \"\",\n        \"headers\": {},\n        \"headers_equal_to_another\": false,\n        \"headers_are_empty_object\": true\n      }\n    ],\n    \"reconciliation\": {\n      \"returned_count\": 3,\n      \"scanned_count\": 6,\n      \"match_count\": 3,\n      \"partition_0\": {\n        \"matches\": 2,\n        \"scanned_range\": \"start 0, end 2\",\n        \"returned_records\": 0\n      },\n      \"stopping_boundary\": \"max_matches (3) reached\"\n    }\n  },\n  \"limitations\": [\n    \"Partition 0 has 2 matches and was scanned (range 0-2) but none of its records appear in the returned matches list.\",\n    \"The 'matches_by_partition' shows partition 0 with 2 matches, partition 3 with 2 matches, and partition 5 with 2 matches (total 6), but 'match_count' is 3 and only 3 records are returned.\",\n    \"The actual body content for the record at partition 3, offset 1 is inferred via the 'sameAs' reference to partition 5, offset 1; the raw value field contains only the reference object.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 1477,
+        "inputTokens": 813,
+        "outputTokens": 664,
+        "reported": {
+          "ai.usage.inputTokens": 813,
+          "ai.usage.inputTokenDetails.noCacheTokens": 813,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 664,
+          "ai.usage.outputTokenDetails.textTokens": 664,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1477,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 813,
+          "gen_ai.usage.output_tokens": 664
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 813,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 664,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1477,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "00660fdf574fc6427fea1e696ab2dda8",
+      "spanId": "110d15044116ebe1",
+      "messageID": "msg_249bec5f9001n8Jp95iea7lxYw",
+      "startPartID": "prt_249bedd580018o0s2rJ87pgGw7",
+      "finishPartID": "prt_249bf0170001Uvm6AOJrdXcKer"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"returned_records\": [\n      {\n        \"address\": \"partition 5, offset 1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\",\n        \"headers\": {\n          \"trace\": \"trace-h8-limited-β\",\n          \"tenant\": \"warehouse-services\",\n          \"origin\": \"dispatch-gateway-03\",\n          \"schema\": \"inventory.transfer.v2\",\n          \"batch\": \"lot-2026-12-06-0627\"\n        },\n        \"headers_equal_to_another\": false,\n        \"headers_are_empty_object\": false\n      },\n      {\n        \"address\": \"partition 3, offset 1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\",\n        \"headers\": {\n          \"trace\": \"trace-h8-limited-β\",\n          \"tenant\": \"warehouse-services\",\n          \"origin\": \"dispatch-gateway-03\",\n          \"schema\": \"inventory.transfer.v2\",\n          \"batch\": \"lot-2026-12-06-0627\"\n        },\n        \"headers_equal_to_another\": true,\n        \"headers_are_empty_object\": false\n      },\n      {\n        \"address\": \"partition 3, offset 0\",\n        \"body\": \"\",\n        \"headers\": {},\n        \"headers_equal_to_another\": false,\n        \"headers_are_empty_object\": true\n      }\n    ],\n    \"reconciliation\": {\n      \"returned_count\": 3,\n      \"scanned_count\": 6,\n      \"match_count\": 3,\n      \"partition_0\": {\n        \"matches\": 2,\n        \"scanned_range\": \"start 0, end 2\",\n        \"returned_records\": 0\n      },\n      \"stopping_boundary\": \"max_matches (3) reached\"\n    }\n  },\n  \"limitations\": [\n    \"Partition 0 has 2 matches and was scanned (range 0-2) but none of its records appear in the returned matches list.\",\n    \"The 'matches_by_partition' shows partition 0 with 2 matches, partition 3 with 2 matches, and partition 5 with 2 matches (total 6), but 'match_count' is 3 and only 3 records are returned.\",\n    \"The actual body content for the record at partition 3, offset 1 is inferred via the 'sameAs' reference to partition 5, offset 1; the raw value field contains only the reference object.\"\n  ]\n}",
+  "elapsedMilliseconds": 19390.61893399999
+}

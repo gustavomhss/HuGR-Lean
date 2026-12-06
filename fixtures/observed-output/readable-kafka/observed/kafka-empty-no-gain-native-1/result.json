@@ -1,0 +1,80 @@
+{
+  "id": "kafka-empty-no-gain-native-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 405
+  },
+  "startedAt": "2026-12-06T05:07:27.847Z",
+  "sessionID": "ses_db63fffe4ffezwV5sb0Z2IN35x",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "3f13c4be04d5e1705511640a38e43842",
+      "spanId": "b1be53ba71b6b0dd",
+      "parentSpanId": "93f61008421ebc07",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796533656-esOvnI9i6MJGpgABNc7h",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"returned_records\": 0,\n    \"scanned_records\": 0,\n    \"query_completion\": \"complete\",\n    \"stopped_reason\": \"range_exhausted\"\n  },\n  \"limitations\": [\n    \"Expected partitions unknown (matches_by_partition is empty)\",\n    \"External delivery status unknown (no delivery metadata in result)\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 405,
+        "inputTokens": 321,
+        "outputTokens": 84,
+        "reported": {
+          "ai.usage.inputTokens": 321,
+          "ai.usage.inputTokenDetails.noCacheTokens": 321,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 84,
+          "ai.usage.outputTokenDetails.textTokens": 84,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 405,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 321,
+          "gen_ai.usage.output_tokens": 84
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 321,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 84,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 405,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "3f13c4be04d5e1705511640a38e43842",
+      "spanId": "b1be53ba71b6b0dd",
+      "messageID": "msg_249c005c7001tLWT0TrYUtU93c",
+      "startPartID": "prt_249c01d37001Mj9OK0hx2z9eTa",
+      "finishPartID": "prt_249c0288c0018mJnL51DIPFw8j"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"returned_records\": 0,\n    \"scanned_records\": 0,\n    \"query_completion\": \"complete\",\n    \"stopped_reason\": \"range_exhausted\"\n  },\n  \"limitations\": [\n    \"Expected partitions unknown (matches_by_partition is empty)\",\n    \"External delivery status unknown (no delivery metadata in result)\"\n  ]\n}",
+  "elapsedMilliseconds": 12964.990609999979
+}

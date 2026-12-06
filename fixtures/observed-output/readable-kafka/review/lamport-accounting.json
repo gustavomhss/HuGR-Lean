@@ -1,0 +1,2266 @@
+{
+  "schema": "louis99.protocol8.independent-accounting.v1",
+  "reviewer": "Leslie Lamport review agent (independent adversarial review; not a statement by the person)",
+  "sealedAt": "2026-12-06T05:17:16.464279+00:00",
+  "mode": "read-only raw artifact audit; no model calls; no capture or repository edits",
+  "sources": [
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-prepared-final/manifest.json",
+      "bytes": 59652,
+      "sha256": "9081d7fdcbbd24576509cc0570c80bc4948bf971b968af2d08120a8389a0f646"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-prepared-final/pins.json",
+      "bytes": 921,
+      "sha256": "2a3f069e5dfd939b2e2b738584412b986dad43cf5f8fb21be2e1158370aba2c5"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-prepared-final/corpus.json",
+      "bytes": 14306,
+      "sha256": "527fd817cb46738f4b201e9ff245146d550407ebc2c5b7eded211eae46d90d92"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-prepared-final/CLIENT-UTILITY-READABLE-KAFKA-PROTOCOL.md",
+      "bytes": 5581,
+      "sha256": "f0432d5eb96ca8ce940d85740d760a0381e6a26b5a16328daa77cf81e1edc42f"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-prepared-final/harness/kafka-search-oracle.ts",
+      "bytes": 6017,
+      "sha256": "4642dfe9fe21002d534c28f95d4bf1542e2ec6153ca70a0ade2e49171fb2927a"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-prepared-final/harness/utility-readable-kafka.mjs",
+      "bytes": 29378,
+      "sha256": "d984a5fd35091b4a1282a579f39a3ef40ce9b1b17dd1839b7d2aa00839627dda"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-prepared-final/harness/utility-client.mjs",
+      "bytes": 36469,
+      "sha256": "d63e307a0b6b93e330e35337f34bf7a18bf6f7a9d247cff0534cefdb10fdf68f"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-prepared-final/harness/utility-client-evidence.mjs",
+      "bytes": 26036,
+      "sha256": "bebe72862faf62e181289bc2d3b8bf465fa6ee0a22b043f2c3b5ed8d452f79cf"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-prepared-final/harness/utility-client-native-events.mjs",
+      "bytes": 17751,
+      "sha256": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/lean-louis99/fixtures/observed-output/readable-kafka/prepared/client-bundle.tar.gz",
+      "bytes": 242005,
+      "sha256": "590133d85b8189b238bb768d778daea55e8a51f474ec6c1936b9af0bf585764e"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-observed/run.json",
+      "bytes": 584,
+      "sha256": "b54f35e56733e914bd71bfb7594412d06eae6dddb8afc20d1c8286a240dafe22"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-observed/manifest.json",
+      "bytes": 59652,
+      "sha256": "9081d7fdcbbd24576509cc0570c80bc4948bf971b968af2d08120a8389a0f646"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-observed/report.json",
+      "bytes": 639,
+      "sha256": "84b13bb8c346f749a6d1eede2c6da508044b43e2337c5179e908718b77fd25d3"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-observed/grading-template.json",
+      "bytes": 16583,
+      "sha256": "6701e691577c81eae5d43461b9988b89b07d0d7c019b3ed849cea6d93e6055a3"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-observed/configuration-validation.json",
+      "bytes": 1603,
+      "sha256": "8f2809cd459227954de6b65cbcd75f192f0bbcde92800198fbd7dd8a46ac67f4"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-readable-observed/client-model.json",
+      "bytes": 1211,
+      "sha256": "d06218b492ad6f775d0919fc9c0944490f3161a485eaab3580d3b4b7626e4431"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-execution-ci/ci-run.json",
+      "bytes": 13018,
+      "sha256": "dd8d269f7b312cb2c7d476a93ffe51a8c3aab447b20033aaa698ac139256e648"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-execution-ci/ci-jobs.json",
+      "bytes": 7981,
+      "sha256": "6649397887749b8de13aeeb07b26ac24a3eabceb29e882052094ae9dc6853d04"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-execution-ci/ci-artifacts.json",
+      "bytes": 1791,
+      "sha256": "5bb30a3ef5cdfbe4d93623f824ec83ac206a0a53f7e2edf65bc5d2638f875986"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-execution-ci/tooling/utility-identity.json",
+      "bytes": 498,
+      "sha256": "e2c453e5376fc040a68b4e9cbbaa258117787d13b6db3bd60ac3794c4db110cc"
+    },
+    {
+      "file": "/workspace/scratch/774e6fc7127d/l99-execution-ci/tooling.zip",
+      "bytes": 19464,
+      "sha256": "ab66a3bcf824469c6c6a664a2c495d6f036da8fe63d5dcb88d9065e6f95161b6"
+    }
+  ],
+  "identity": {
+    "manifestSHA256": "9081d7fdcbbd24576509cc0570c80bc4948bf971b968af2d08120a8389a0f646",
+    "pinsSHA256": "2a3f069e5dfd939b2e2b738584412b986dad43cf5f8fb21be2e1158370aba2c5",
+    "bundleArchiveSHA256": "590133d85b8189b238bb768d778daea55e8a51f474ec6c1936b9af0bf585764e",
+    "bundleRegularFileCount": 140,
+    "bundleIndexedFilesVerified": 138,
+    "buildInventoryFilesVerified": 97,
+    "frozenProvenanceRevalidated": true,
+    "productionCandidate": "0b9b75ca40c1b21a5acabf2ffd1e6996ccfe08f7",
+    "sourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+    "productionQualificationRun": "47609788795",
+    "executionToolingHead": "8627c9f62308f87fb5d0dc38645896766b84031c",
+    "executionQualificationRun": 47611037961,
+    "executionQualificationAttempt": 1,
+    "executionJobs": [
+      {
+        "name": "check",
+        "conclusion": "success",
+        "headSHA": "8627c9f62308f87fb5d0dc38645896766b84031c",
+        "completedAt": "2026-12-06T05:02:25Z"
+      },
+      {
+        "name": "revised Kafka native preservation",
+        "conclusion": "success",
+        "headSHA": "8627c9f62308f87fb5d0dc38645896766b84031c",
+        "completedAt": "2026-12-06T05:04:35Z"
+      }
+    ],
+    "CICompletedBeforeRun": true
+  },
+  "rows": [
+    {
+      "session": "kafka-named-addresses-native-1",
+      "case": "named-addresses",
+      "condition": "native",
+      "trial": 1,
+      "sessionID": "ses_db642023fffeb3vJGtUQ8kKE8i",
+      "startedAt": "2026-12-06T05:05:16.101Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 1208,
+      "outputTokens": 490,
+      "primaryTokens": 1698,
+      "reportedProviderCost": 0,
+      "promptSHA256": "c4e93f9864c606d02e0df2516a08e8fc92d00ca9b468dc27b6d7ddb40724adb8",
+      "answerSHA256": "dcf2a3a0bfb60a9461845a0060ba2b4115c40d065ba218ce91694212190daf0b",
+      "rawSSEBytes": 50822,
+      "rawSSEFrames": 189,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 47.0,
+      "elapsedMilliseconds": 34324.924944,
+      "recomputedAnalyzer": {
+        "session": "kafka-named-addresses-native-1",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 1698,
+        "transcriptMatches": [
+          {
+            "traceId": "0b1a09cf5e687b2c436f1a66495f148a",
+            "spanId": "1697825acb827ec0",
+            "messageID": "msg_249be071d0012iOp1LMqNwpLf1",
+            "startPartID": "prt_249be3662001raIdEL3LO442I2",
+            "finishPartID": "prt_249be77e6001aAiAiypT4azga5"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-named-addresses-candidate-1",
+      "case": "named-addresses",
+      "condition": "candidate",
+      "trial": 1,
+      "sessionID": "ses_db6417c99ffelY1wXlJfnFbuFR",
+      "startedAt": "2026-12-06T05:05:50.458Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 943,
+      "outputTokens": 347,
+      "primaryTokens": 1290,
+      "reportedProviderCost": 0,
+      "promptSHA256": "ee8b1b89e54d7a685840675373eaa16012f29c1493c30f276972dfa8de035380",
+      "answerSHA256": "6456be15b6dcd247673ea1f7fd6d1faf1f8fc26e3e37efff7e7bc9fd7062c269",
+      "rawSSEBytes": 37910,
+      "rawSSEFrames": 144,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 28.0,
+      "elapsedMilliseconds": 15368.869351000001,
+      "recomputedAnalyzer": {
+        "session": "kafka-named-addresses-candidate-1",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 1290,
+        "transcriptMatches": [
+          {
+            "traceId": "a8c13f1b4d758dda260ef04ea1d3abbc",
+            "spanId": "bfdfe506ca8fd5bf",
+            "messageID": "msg_249be89c8001UK3OpNZaxfqLjo",
+            "startPartID": "prt_249be9e70001rkXvyIkjfRVyWW",
+            "finishPartID": "prt_249beb5d4001w95fUAathw4CXK"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-limited-empty-candidate-1",
+      "case": "limited-empty",
+      "condition": "candidate",
+      "trial": 1,
+      "sessionID": "ses_db641407affez215CkJPB2lpdo",
+      "startedAt": "2026-12-06T05:06:05.828Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 813,
+      "outputTokens": 664,
+      "primaryTokens": 1477,
+      "reportedProviderCost": 0,
+      "promptSHA256": "01ca7dd26a4b3b19fba3b0168086eb15ada878d813e82ccc093f35ce07bbd588",
+      "answerSHA256": "22e2601500242b46388085dd191289bbbd574f05aa7104186f31d3a6d0575f8d",
+      "rawSSEBytes": 54970,
+      "rawSSEFrames": 206,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 36.0,
+      "elapsedMilliseconds": 19390.61893399999,
+      "recomputedAnalyzer": {
+        "session": "kafka-limited-empty-candidate-1",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 1477,
+        "transcriptMatches": [
+          {
+            "traceId": "00660fdf574fc6427fea1e696ab2dda8",
+            "spanId": "110d15044116ebe1",
+            "messageID": "msg_249bec5f9001n8Jp95iea7lxYw",
+            "startPartID": "prt_249bedd580018o0s2rJ87pgGw7",
+            "finishPartID": "prt_249bf0170001Uvm6AOJrdXcKer"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-limited-empty-native-1",
+      "case": "limited-empty",
+      "condition": "native",
+      "trial": 1,
+      "sessionID": "ses_db640f4b3ffePUQ7nm7M9BfHZp",
+      "startedAt": "2026-12-06T05:06:25.219Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 888,
+      "outputTokens": 848,
+      "primaryTokens": 1736,
+      "reportedProviderCost": 0,
+      "promptSHA256": "1867c43f15ed4cbb81527bdc1b5f1dea1ff8f17c60f73bb97da7a34376637b31",
+      "answerSHA256": "15bad35644e7d0db711587fed9249b4e2c0c221bb86acd4e72635686fc104947",
+      "rawSSEBytes": 67592,
+      "rawSSEFrames": 251,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 49.0,
+      "elapsedMilliseconds": 22810.080081000007,
+      "recomputedAnalyzer": {
+        "session": "kafka-limited-empty-native-1",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 1736,
+        "transcriptMatches": [
+          {
+            "traceId": "120904f9db39800530973cb0567d277c",
+            "spanId": "b6518175b94fd38c",
+            "messageID": "msg_249bf1208001Rnp73ZIPB3K9Cw",
+            "startPartID": "prt_249bf2b8c0012GMwmAAL3j6Nxz",
+            "finishPartID": "prt_249bf59d6001QukFrs3zhNHnkr"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-literal-no-gain-native-1",
+      "case": "literal-no-gain",
+      "condition": "native",
+      "trial": 1,
+      "sessionID": "ses_db6409b69ffekJnkZaq9Zqohpf",
+      "startedAt": "2026-12-06T05:06:48.031Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 531,
+      "outputTokens": 202,
+      "primaryTokens": 733,
+      "reportedProviderCost": 0,
+      "promptSHA256": "e2fdb11a0f21e12ea295bd9abf786e6df0f8f45f2492d266179e5244d103ab40",
+      "answerSHA256": "6fd143c948a465a90c7c34767c27c211a306acd636b161a99776944007c5ac1a",
+      "rawSSEBytes": 29232,
+      "rawSSEFrames": 119,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 50.0,
+      "elapsedMilliseconds": 12438.994196999993,
+      "recomputedAnalyzer": {
+        "session": "kafka-literal-no-gain-native-1",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 733,
+        "transcriptMatches": [
+          {
+            "traceId": "bb7945e93ee3146d40ec835f36f01cd9",
+            "spanId": "ca918bc6d4288076",
+            "messageID": "msg_249bf6b78001iR7s09C2n7o70H",
+            "startPartID": "prt_249bf7e64001jC9b5BaT1uvCZo",
+            "finishPartID": "prt_249bf8b0d001zn3yAguun4bFjQ"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-literal-no-gain-candidate-1",
+      "case": "literal-no-gain",
+      "condition": "candidate",
+      "trial": 1,
+      "sessionID": "ses_db6406a0cffeF8iYegybzD7RL2",
+      "startedAt": "2026-12-06T05:07:00.471Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 531,
+      "outputTokens": 175,
+      "primaryTokens": 706,
+      "reportedProviderCost": 0,
+      "promptSHA256": "e2fdb11a0f21e12ea295bd9abf786e6df0f8f45f2492d266179e5244d103ab40",
+      "answerSHA256": "b083bcdc0eb9da1b26c133f4ea68d7ede3146e89479d2ff249c3d2c8b4092d01",
+      "rawSSEBytes": 27391,
+      "rawSSEFrames": 113,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 50.0,
+      "elapsedMilliseconds": 16550.304934,
+      "recomputedAnalyzer": {
+        "session": "kafka-literal-no-gain-candidate-1",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 706,
+        "transcriptMatches": [
+          {
+            "traceId": "4cc025fc76526b25f40579466fd9a2d9",
+            "spanId": "96e8df709ccd6ce4",
+            "messageID": "msg_249bf9d07001f0nbkxUbHYKTCP",
+            "startPartID": "prt_249bfb35b001Sq4dqngx1MpCnA",
+            "finishPartID": "prt_249bfcb10001VPERVavjjErP3l"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-empty-no-gain-candidate-1",
+      "case": "empty-no-gain",
+      "condition": "candidate",
+      "trial": 1,
+      "sessionID": "ses_db64029beffePWCWOgH6EWBYd4",
+      "startedAt": "2026-12-06T05:07:17.023Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 321,
+      "outputTokens": 90,
+      "primaryTokens": 411,
+      "reportedProviderCost": 0,
+      "promptSHA256": "2e41c00af19040fa42ab11f65ba621aff122aa1f123a0657fd52398d18293134",
+      "answerSHA256": "2a8c0a124c2347c75e979059cb787bb21c0ab5bf00c23a118689441defe017e6",
+      "rawSSEBytes": 20795,
+      "rawSSEFrames": 91,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 32.0,
+      "elapsedMilliseconds": 10823.977335000003,
+      "recomputedAnalyzer": {
+        "session": "kafka-empty-no-gain-candidate-1",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 411,
+        "transcriptMatches": [
+          {
+            "traceId": "741d74e19cb726f3a70f84d38fd4aaa0",
+            "spanId": "da06b74d0214bbc3",
+            "messageID": "msg_249bfdbd8001TI4E9GZqvTTvr7",
+            "startPartID": "prt_249bff28f001KA54qGLTO6S0DZ",
+            "finishPartID": "prt_249bff5fd001Qwod1Pukw9h9iD"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-empty-no-gain-native-1",
+      "case": "empty-no-gain",
+      "condition": "native",
+      "trial": 1,
+      "sessionID": "ses_db63fffe4ffezwV5sb0Z2IN35x",
+      "startedAt": "2026-12-06T05:07:27.847Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 321,
+      "outputTokens": 84,
+      "primaryTokens": 405,
+      "reportedProviderCost": 0,
+      "promptSHA256": "2e41c00af19040fa42ab11f65ba621aff122aa1f123a0657fd52398d18293134",
+      "answerSHA256": "e40bee2d747d402d65f2b8a6a2d789b5d4061e395cd830cf7497976991908b4a",
+      "rawSSEBytes": 21099,
+      "rawSSEFrames": 93,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 54.0,
+      "elapsedMilliseconds": 12964.990609999979,
+      "recomputedAnalyzer": {
+        "session": "kafka-empty-no-gain-native-1",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 405,
+        "transcriptMatches": [
+          {
+            "traceId": "3f13c4be04d5e1705511640a38e43842",
+            "spanId": "b1be53ba71b6b0dd",
+            "messageID": "msg_249c005c7001tLWT0TrYUtU93c",
+            "startPartID": "prt_249c01d37001Mj9OK0hx2z9eTa",
+            "finishPartID": "prt_249c0288c0018mJnL51DIPFw8j"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-named-addresses-candidate-2",
+      "case": "named-addresses",
+      "condition": "candidate",
+      "trial": 2,
+      "sessionID": "ses_db63fcce3ffeSv2TGieHGL3nII",
+      "startedAt": "2026-12-06T05:07:40.814Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 943,
+      "outputTokens": 433,
+      "primaryTokens": 1376,
+      "reportedProviderCost": 0,
+      "promptSHA256": "ee8b1b89e54d7a685840675373eaa16012f29c1493c30f276972dfa8de035380",
+      "answerSHA256": "afa878196e72a99cb4d4236ddcb830daed45714cdd9b89a37de65bfee6bc2d8b",
+      "rawSSEBytes": 43895,
+      "rawSSEFrames": 165,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 45.0,
+      "elapsedMilliseconds": 18200.336698,
+      "recomputedAnalyzer": {
+        "session": "kafka-named-addresses-candidate-2",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 1376,
+        "transcriptMatches": [
+          {
+            "traceId": "aa584ef7eb9fccc3c66a23c2e7f4df7c",
+            "spanId": "97dd28ce5d1ba860",
+            "messageID": "msg_249c039c6001NFAJ1iokVxCrBW",
+            "startPartID": "prt_249c051520017kXVqCOwKXrPRq",
+            "finishPartID": "prt_249c06f0c00131MCtqgSEqogif"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-named-addresses-native-2",
+      "case": "named-addresses",
+      "condition": "native",
+      "trial": 2,
+      "sessionID": "ses_db63f8744ffeVdBxk4L9HxfOzl",
+      "startedAt": "2026-12-06T05:07:59.015Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 1208,
+      "outputTokens": 485,
+      "primaryTokens": 1693,
+      "reportedProviderCost": 0,
+      "promptSHA256": "c4e93f9864c606d02e0df2516a08e8fc92d00ca9b468dc27b6d7ddb40724adb8",
+      "answerSHA256": "596a2346f0bab0ac0519ba63d4440c1ac55ef8fe86826a1a416b3f5ca80d0600",
+      "rawSSEBytes": 49332,
+      "rawSSEFrames": 182,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 31.0,
+      "elapsedMilliseconds": 16856.02805600001,
+      "recomputedAnalyzer": {
+        "session": "kafka-named-addresses-native-2",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 1693,
+        "transcriptMatches": [
+          {
+            "traceId": "ff7da88897fe7b0ebf30973addcf0d92",
+            "spanId": "3767925100cc25e3",
+            "messageID": "msg_249c07f3a001awx6eSg1RiBXW9",
+            "startPartID": "prt_249c092ef00155RU2LizUSpwwr",
+            "finishPartID": "prt_249c0b0f10013xnIP9ma8sSbEX"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-limited-empty-native-2",
+      "case": "limited-empty",
+      "condition": "native",
+      "trial": 2,
+      "sessionID": "ses_db63f4442ffejOcQ14be8O07a2",
+      "startedAt": "2026-12-06T05:08:15.873Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 888,
+      "outputTokens": 710,
+      "primaryTokens": 1598,
+      "reportedProviderCost": 0,
+      "promptSHA256": "1867c43f15ed4cbb81527bdc1b5f1dea1ff8f17c60f73bb97da7a34376637b31",
+      "answerSHA256": "5c0d5eecb0cee197d137378c7667d689d2053264da3bcc846a9fb2467168b972",
+      "rawSSEBytes": 62481,
+      "rawSSEFrames": 234,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 40.0,
+      "elapsedMilliseconds": 22624.96342700001,
+      "recomputedAnalyzer": {
+        "session": "kafka-limited-empty-native-2",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 1598,
+        "transcriptMatches": [
+          {
+            "traceId": "672c51c1da41764245b4b10e843d4e0b",
+            "spanId": "437f8b241ea7b46b",
+            "messageID": "msg_249c0c1be00105IfZEfsQiwdCl",
+            "startPartID": "prt_249c0d6d3001x1nQoCJ7VoA0Wx",
+            "finishPartID": "prt_249c109d4001BzRM1JfZI3wkZS"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-limited-empty-candidate-2",
+      "case": "limited-empty",
+      "condition": "candidate",
+      "trial": 2,
+      "sessionID": "ses_db63eecf1ffevkWplwSIQe0s5z",
+      "startedAt": "2026-12-06T05:08:38.499Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 813,
+      "outputTokens": 745,
+      "primaryTokens": 1558,
+      "reportedProviderCost": 0,
+      "promptSHA256": "01ca7dd26a4b3b19fba3b0168086eb15ada878d813e82ccc093f35ce07bbd588",
+      "answerSHA256": "f6cc11db369d3699fb055c0c6edbf02546be2dfbf8669a0c020a8897ea589cf8",
+      "rawSSEBytes": 63663,
+      "rawSSEFrames": 238,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 44.0,
+      "elapsedMilliseconds": 24886.45783,
+      "recomputedAnalyzer": {
+        "session": "kafka-limited-empty-candidate-2",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 1558,
+        "transcriptMatches": [
+          {
+            "traceId": "36f0d183105c8b6c51b2acd114565e78",
+            "spanId": "18d82c1ac2e27440",
+            "messageID": "msg_249c119c9001PDiJKLp1hVYJvK",
+            "startPartID": "prt_249c131b2001h82lKiFVcfpP0H",
+            "finishPartID": "prt_249c16aa2001gWwTrzZAQOuw8S"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-literal-no-gain-candidate-2",
+      "case": "literal-no-gain",
+      "condition": "candidate",
+      "trial": 2,
+      "sessionID": "ses_db63e8b93ffesTQ4oJ56Lt2Fkb",
+      "startedAt": "2026-12-06T05:09:03.386Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 531,
+      "outputTokens": 152,
+      "primaryTokens": 683,
+      "reportedProviderCost": 0,
+      "promptSHA256": "e2fdb11a0f21e12ea295bd9abf786e6df0f8f45f2492d266179e5244d103ab40",
+      "answerSHA256": "57ce064c64d8bd81aa90eddcdfa7203c2ff967555b9501d8ba3ce6aded36e023",
+      "rawSSEBytes": 25034,
+      "rawSSEFrames": 104,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 35.0,
+      "elapsedMilliseconds": 13168.252816000022,
+      "recomputedAnalyzer": {
+        "session": "kafka-literal-no-gain-candidate-2",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 683,
+        "transcriptMatches": [
+          {
+            "traceId": "2a5c145b807a2d7f170f71f5ddf661b8",
+            "spanId": "6737fea1eebf6480",
+            "messageID": "msg_249c17b7b001shs46Q0E4EMYRv",
+            "startPartID": "prt_249c191a9001Lpol2A8cdsFxJc",
+            "finishPartID": "prt_249c19e8d001E34pZaS7lR7yc1"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-literal-no-gain-native-2",
+      "case": "literal-no-gain",
+      "condition": "native",
+      "trial": 2,
+      "sessionID": "ses_db63e575affe4WovZh6IaUr1Ot",
+      "startedAt": "2026-12-06T05:09:16.555Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 531,
+      "outputTokens": 181,
+      "primaryTokens": 712,
+      "reportedProviderCost": 0,
+      "promptSHA256": "e2fdb11a0f21e12ea295bd9abf786e6df0f8f45f2492d266179e5244d103ab40",
+      "answerSHA256": "7e83263ac7c1afb6b5fdebf2fb37b3a779418ce85fba541e74b4fc18f3c1fde2",
+      "rawSSEBytes": 26907,
+      "rawSSEFrames": 110,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 50.0,
+      "elapsedMilliseconds": 10868.438399000006,
+      "recomputedAnalyzer": {
+        "session": "kafka-literal-no-gain-native-2",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 712,
+        "transcriptMatches": [
+          {
+            "traceId": "2f380133cf087ebd716d9ec97b65634f",
+            "spanId": "67b233180a553fdf",
+            "messageID": "msg_249c1ae930017sOagJCLzGDBlU",
+            "startPartID": "prt_249c1c34e001O27NZB26T5L7Uy",
+            "finishPartID": "prt_249c1c9100011Htl5tALrypcd3"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-empty-no-gain-native-2",
+      "case": "empty-no-gain",
+      "condition": "native",
+      "trial": 2,
+      "sessionID": "ses_db63e2c54ffeaDVOyLriqDA2HH",
+      "startedAt": "2026-12-06T05:09:27.425Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 321,
+      "outputTokens": 68,
+      "primaryTokens": 389,
+      "reportedProviderCost": 0,
+      "promptSHA256": "2e41c00af19040fa42ab11f65ba621aff122aa1f123a0657fd52398d18293134",
+      "answerSHA256": "276e87ffca102ff3ab2b7ff0a486f52d270d996dbd4390d9f9fa0f97909e169a",
+      "rawSSEBytes": 19329,
+      "rawSSEFrames": 86,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 33.0,
+      "elapsedMilliseconds": 10184.001694999984,
+      "recomputedAnalyzer": {
+        "session": "kafka-empty-no-gain-native-2",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 389,
+        "transcriptMatches": [
+          {
+            "traceId": "7062fb496d1b70838942c3dcad570a6c",
+            "spanId": "8d8cf2fe1b06a5ef",
+            "messageID": "msg_249c1d9b4001EKPYoqoOE27TOt",
+            "startPartID": "prt_249c1ed5d001CoYRUVTaR6vtRA",
+            "finishPartID": "prt_249c1f091001LdRmTXiiz0zLSr"
+          }
+        ]
+      }
+    },
+    {
+      "session": "kafka-empty-no-gain-candidate-2",
+      "case": "empty-no-gain",
+      "condition": "candidate",
+      "trial": 2,
+      "sessionID": "ses_db63e04b9ffe84BdVlckyi7kQy",
+      "startedAt": "2026-12-06T05:09:37.610Z",
+      "qualified": true,
+      "SDKAttempts": 1,
+      "nativeRetries": 0,
+      "providerHTTPRequestCount": null,
+      "inputTokens": 321,
+      "outputTokens": 66,
+      "primaryTokens": 387,
+      "reportedProviderCost": 0,
+      "promptSHA256": "2e41c00af19040fa42ab11f65ba621aff122aa1f123a0657fd52398d18293134",
+      "answerSHA256": "8d16be278505da768d8c7121e07126419d75472e4d3c6a4c29220dc0039e99d6",
+      "rawSSEBytes": 19314,
+      "rawSSEFrames": 86,
+      "rawSSEEqualsNDJSON": true,
+      "promptMatchesSDKAndExport": true,
+      "answerMatchesSDKAndExportAndNativeTranscript": true,
+      "backendGraceMilliseconds": 5000,
+      "backendForced": false,
+      "backendTerminationToCloseMilliseconds": 47.0,
+      "elapsedMilliseconds": 9662.219287000014,
+      "recomputedAnalyzer": {
+        "session": "kafka-empty-no-gain-candidate-2",
+        "allRecomputedAnalyzerFieldsMatch": true,
+        "structuralSuccess": true,
+        "accountingProblems": [],
+        "observedModelCalls": 1,
+        "nativeRetries": 0,
+        "primaryTokens": 387,
+        "transcriptMatches": [
+          {
+            "traceId": "c89ef6c87d17bd1cd2ce82df445d384f",
+            "spanId": "fcbd3dd36e19dbad",
+            "messageID": "msg_249c2012b001fX7PALUZXASQa5",
+            "startPartID": "prt_249c213fa001YuKBU7S6ROfqmt",
+            "finishPartID": "prt_249c21673001BbL1xuZKgO3rWU"
+          }
+        ]
+      }
+    }
+  ],
+  "rawArtifactHashes": [
+    {
+      "file": "kafka-named-addresses-native-1/backend-process.json",
+      "bytes": 656,
+      "sha256": "81fbe77876e42ffafdd390ae016adfd5bec48019fadd1a7e22ddb337549301a1"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/backend-ready.json",
+      "bytes": 891,
+      "sha256": "78ae184a16c3d0daac8c89a464b59864763880c759c02256b0dd3e50eace1301"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/export.stderr",
+      "bytes": 50,
+      "sha256": "e98198e076c5dfc8374e5530de1c24541bc50597c913f980edd89845b01ee75d"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/native-events-status.json",
+      "bytes": 466,
+      "sha256": "389bc1bc598eefe94908680bba6d7accaf11cf9f02b7578c847b95baa1dead18"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/native-events.ndjson",
+      "bytes": 59217,
+      "sha256": "e668f2dd226bb85850ee561e28127811eb1f883c43d263c0cbc29b1ee96542f5"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/native-events.sse",
+      "bytes": 50822,
+      "sha256": "bc958f14914fab281e01c2a2ec355c2151a3baba279987992cbdc86124548b46"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/native-session.json",
+      "bytes": 1525,
+      "sha256": "54aff4a8baffdf7834a3a9a69fc9a6fa71c366f868652c856d8d19edffd6fd48"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/process.json",
+      "bytes": 321,
+      "sha256": "953f5967207f1fe7258df6d1b9c94f503c8996d8cf066671240c1a73329c8924"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/result.json",
+      "bytes": 6398,
+      "sha256": "9e7933d45c34f615e801b4990922cb669bcc30fdc09188f3d484d0d8a4598cca"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/sdk-spans.json",
+      "bytes": 20002,
+      "sha256": "ea0aee36fad2fdb8e00f47a85e60fe8f028472bc6c65c339557dd5e46f0885c0"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/session.json",
+      "bytes": 9306,
+      "sha256": "6fe481a59b403b1a15ce511509db314ce3bba30e523ee7f1727f799f6c782b5b"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/started.json",
+      "bytes": 184,
+      "sha256": "313970cd070891577ad37cd6fb781f5fd1f0d5982ebf1f5cacacefe7cf7ed3a4"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "269b7b0548c41a129daa48b52f04a5b41f572290ee623ba2bcb67cc79a0402b3"
+    },
+    {
+      "file": "kafka-named-addresses-native-1/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "9c2164f01e5010ad2326b8e4fd77a22392f8bc28f64862eb4971298fad9579c3"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/backend-process.json",
+      "bytes": 658,
+      "sha256": "32a41c3320d11d1ce796a405ae189bcaed8cb774be748d625ee04bf4d167cc6d"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/backend-ready.json",
+      "bytes": 891,
+      "sha256": "f2b481e858dd61e0686bec74143b834642c62484e2f458f5ccc7b19bdb2ea1dd"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/export.stderr",
+      "bytes": 50,
+      "sha256": "dedf5cd74ebd60042bb3677e5847fc76ae607dbbd9c2055cfb985a11c9a9c293"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/native-events-status.json",
+      "bytes": 466,
+      "sha256": "0e76987f2acb11d8077d5cd2141f8233bf72a4cc14edd88cf552efdb741ed606"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/native-events.ndjson",
+      "bytes": 44280,
+      "sha256": "2b5e2be813cf20b725b00dc69d5ae216734d49769baf74b67c84fe8e4bafa704"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/native-events.sse",
+      "bytes": 37910,
+      "sha256": "1acebed393eb95158794bfc2c6b179a1e9a53bdf321b370e2e7a7cab1b7dd619"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/native-session.json",
+      "bytes": 1525,
+      "sha256": "d93de39b10ea95f0b68a24234dd384013c87cb275a7dab795c7e6f353198a204"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/process.json",
+      "bytes": 322,
+      "sha256": "c8824673e4fbca4002c340d43737b57f60d583e58229e7b8b509d77c99401f50"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/result.json",
+      "bytes": 5270,
+      "sha256": "21abbee2555a882d9fb606b096a07a4034ab089952bf7f63490ecf4557b92c97"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/sdk-spans.json",
+      "bytes": 16226,
+      "sha256": "cb7ceb3edccd5096ff766ad2d0442c4ac53ac8a2c2fcadead94f1b951b315c82"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/session.json",
+      "bytes": 7803,
+      "sha256": "5b1766c838d1cd0467e88ecc95b08d1ef5040c559e88d3c22a9fe6748016b77f"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/started.json",
+      "bytes": 187,
+      "sha256": "9f3ae06ee3e8fb554ed195f781ff90897b003c489bdda2fa437888734c5ae62c"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "5342c33027a33b23f8195bd956817db3b0f54ba319697b08849f7d03b6921444"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-1/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "70ed9b8478ea4385f3bd81d5e12ad5b792621fe293d9cd3f9f3076eb5427a304"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/backend-process.json",
+      "bytes": 669,
+      "sha256": "cade4ad1a6c9e38554b05704d908506ddba245b5f02f5f53bc71c34bf291c0e5"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/backend-ready.json",
+      "bytes": 891,
+      "sha256": "9fd08eacacea599fe7eef3ac674e99098eb39215e0fd45f43915e0b07fe4a739"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/export.stderr",
+      "bytes": 50,
+      "sha256": "9a28808a58b40321be7295b849dd50926529b56b2cf14bc19b15376ff52b2447"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/native-events-status.json",
+      "bytes": 466,
+      "sha256": "93c6ec6dc7dedb0e68e831e4ca6c93db9a2b67f8fecc236fa6556bb22ce76d88"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/native-events.ndjson",
+      "bytes": 64130,
+      "sha256": "eb5c5e65d766949d4e6c741d353363be581a094d1bc645f8abafe83ae08ba821"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/native-events.sse",
+      "bytes": 54970,
+      "sha256": "d4928c1af34017b857398db87dade8112236f0f37001a16ad3b51d4ba4073005"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/native-session.json",
+      "bytes": 1524,
+      "sha256": "6ff81dd2143ed9ff1093cf830bcab2f1cd5d83ec7da31165a4dbb719f6c4c78b"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/process.json",
+      "bytes": 328,
+      "sha256": "022b9bca3b1ab2fc23b13101010224aea19d5555d5ef7c7d5759ab647bb30306"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/result.json",
+      "bytes": 7429,
+      "sha256": "e05b4c56d84dccaf658ca2cbdfc956006fdde9a593620b100392b2f838a32445"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/sdk-spans.json",
+      "bytes": 16881,
+      "sha256": "fe7822645c3a7935020d3cb5e349d45a1ab0e2f1d919590b1e3ab0aaa25b1e3e"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/session.json",
+      "bytes": 8410,
+      "sha256": "ba53c25bec8ac2d387a55b6595ec67126b15fe8430512e088f7f328141892123"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/started.json",
+      "bytes": 185,
+      "sha256": "fba810b32584c677a9899243116e5545800d29e305a152725d8a3860c57e1723"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "5c78081aa2024b659be42e9544c6feb6bc444a7fabd734d09f9724f9166f3195"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-1/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "37bfae94b7de913615dc2019b51c7339936f55c581c539efedadefe07287946b"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/backend-process.json",
+      "bytes": 669,
+      "sha256": "eae5b770b7d181ccc606684128ada1c18066d78bd6762cfc7b99c9162ef5af0f"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/backend-ready.json",
+      "bytes": 891,
+      "sha256": "ada60d10e751b29cdb870e41643655f355f1eb4c6d6c434d8366ef8777ccb899"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/export.stderr",
+      "bytes": 50,
+      "sha256": "72ea2320305203f37634e2322c5e44ad6d55851555f01e96588175c579457fd6"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/native-events-status.json",
+      "bytes": 466,
+      "sha256": "913d9e4d1f28b5f52d5461e17ea34d7926cfd3a07fe76d7566ccca06adfd7274"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/native-events.ndjson",
+      "bytes": 78777,
+      "sha256": "018f39169c87072809fb9a3c81a9e33b12b828980830815def8322c8f667aefe"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/native-events.sse",
+      "bytes": 67592,
+      "sha256": "8613eaadfe9de9b77701e35defaa5520a5a1c0bb6a00c4576efcdbe03553c187"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/native-session.json",
+      "bytes": 1525,
+      "sha256": "04f0fc6472a95138396f286022b79d1f698dcbd8a940f18c8cdd7fd2d5c4691b"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/process.json",
+      "bytes": 328,
+      "sha256": "837e29502a0926e42b4448e536a1d234b5bcf3e73996ecf1f54384ac255f3ef2"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/result.json",
+      "bytes": 8893,
+      "sha256": "4d517a8330cde50bdaa5ea782525807b31585ff526347510219ef44fb35a6100"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/sdk-spans.json",
+      "bytes": 18735,
+      "sha256": "c4c1a6f2b172a87c891899dcf7ab90f166942d8f2c81290ca1e80e83e45ae13a"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/session.json",
+      "bytes": 9294,
+      "sha256": "a6a254a98da2e8595ce7f1be5af623e2e918f87e1aa02fd181ea2f3ba3c53de2"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/started.json",
+      "bytes": 182,
+      "sha256": "0968ab0745070952fbfda5610626467994a6e1ca391daa461956a87e2dcf088d"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "780054d6e0b4f11eea53136b0efa6ec13a94b7ec1854d71331a61dae9620f48c"
+    },
+    {
+      "file": "kafka-limited-empty-native-1/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "972d5fec59ddfe6e84605fe6ef425f6d6eb1f864cff9b1b94f453e503bb7e79a"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/backend-process.json",
+      "bytes": 669,
+      "sha256": "7278bf6bb8652843ff6b1ffc027212e6ee02569f7835a40ba04e284635c423e3"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/backend-ready.json",
+      "bytes": 891,
+      "sha256": "05841e2aa3edc0eb5b37e7e7e14efd97058aa1cf73564590776cfc6f88d4231f"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/export.stderr",
+      "bytes": 50,
+      "sha256": "8504981d1583db0cd73effdfb64c26cf109655c21905dd66622b71d642a28887"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/native-events-status.json",
+      "bytes": 466,
+      "sha256": "e45c80e885917263e9b7b6d3a0c9c2121f7fd8a25c681dd52bf31d24079654bd"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/native-events.ndjson",
+      "bytes": 34477,
+      "sha256": "20a94aafc2b4e186741ca0c19ecdb7e1a344d376f11d5d95844560b530557616"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/native-events.sse",
+      "bytes": 29232,
+      "sha256": "e178b70ce2d5ea149bd99b827cfaa94aced72d63c56aa6f3d13ebd43851d836f"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/native-session.json",
+      "bytes": 1525,
+      "sha256": "a1e9684fcb9a3cb36befc15d49e4f4341b9ce360c96e922e9787f2442fb1537c"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/process.json",
+      "bytes": 327,
+      "sha256": "e09f303907ef1cd7855f85997f9b41e276ac9e6fdaa9cde3e40abacf45548c37"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/result.json",
+      "bytes": 4319,
+      "sha256": "0bd249bab575fdb65cbf9bb7d83536e139ce4fb603296d23ebfa07fd9400d767"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/sdk-spans.json",
+      "bytes": 11344,
+      "sha256": "8121a22d5492dd58b8ed8fb59a205f1ea6aeea782c2ce59179cd45b93fe2549e"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/session.json",
+      "bytes": 5798,
+      "sha256": "dcd0c2aa403254499cb33a356e0f78d654eb834a1de0c483c96f475ca87943ff"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/started.json",
+      "bytes": 184,
+      "sha256": "24de28e17a6bb329de7afaa287742d6a1a16019d733b21c35923e16ae29a6eb5"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "1ce7dc9297a39d2ecb5306ba193ac9560a530e2c5bd131a33d52fec38bdb9043"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-1/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "63e5806ab00d930a207c1cd5a10a887ecbca2cb9e79c9a3fe68b9c0bb05153ba"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/backend-process.json",
+      "bytes": 664,
+      "sha256": "7b0bb7af5af0f41d417e2b7741aff2bfda5e765c51de14c9037e717cfb1a894f"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/backend-ready.json",
+      "bytes": 891,
+      "sha256": "aa20160c43527dab4680051a11660feddcc202617583f07d50614219a265f6da"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/export.stderr",
+      "bytes": 50,
+      "sha256": "39fc66483d63b580517eef654a319453455affea26a8c6a94e8dd54d32afb61c"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/native-events-status.json",
+      "bytes": 466,
+      "sha256": "f6bd5db446890e6334e505adc2a32c00bda260d48ae76951a6f43209ae590dc9"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/native-events.ndjson",
+      "bytes": 32366,
+      "sha256": "0dd91eaf1976e6ed6cee8fc211a0c105c66dd7e2d2acd8fb5e4f3ed2e110fb5c"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/native-events.sse",
+      "bytes": 27391,
+      "sha256": "00bc3364c992aa613d808cdf12b183accd73e35de28c41456f57330f27220ca7"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/native-session.json",
+      "bytes": 1524,
+      "sha256": "d01840c3c96129167f16ab8a8fd1cf47c3089a62b3abf97d023a7c13faa4e42b"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/process.json",
+      "bytes": 327,
+      "sha256": "a120579d89a398955d154bb92b5a5d17e6a18359106794a103f348e9fc790254"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/result.json",
+      "bytes": 3968,
+      "sha256": "355864158772acc965bdb3bd0e290ab3f1b6d469398e552077e2fe9e6548b87a"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/sdk-spans.json",
+      "bytes": 11001,
+      "sha256": "cfd1ca04e7765dacba9add3416677a05896759f59588e84920bb19d36d07f1c1"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/session.json",
+      "bytes": 5623,
+      "sha256": "a5439d6fa3e0ceded025e23c2ccb5fc1fcabcedcfd165674dce442e460681eb4"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/started.json",
+      "bytes": 187,
+      "sha256": "4fc57ca0ae93732e60a0aab0773d2ff4902c88a6c1d90f93a973fc9c97f89b00"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "e4ceef697128d8ab0735b58c7cc70df295d2fd6439cf58283dd19eae711ca81c"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-1/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "8c861310b977e88ba8025dca9699441c6ca25f402fcd633a8eb6ccacd8663fe0"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/backend-process.json",
+      "bytes": 669,
+      "sha256": "b5d48a24a0d5392f269e24a61c0f3eda58461bcb7b6808ca632c1fd2b04e0602"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/backend-ready.json",
+      "bytes": 891,
+      "sha256": "e6093eba36e20d98c0f689b1699cf88146d895adaa82a77ba029887d857d3946"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/export.stderr",
+      "bytes": 50,
+      "sha256": "04713d777a7009bfa7cdc5a659bde70b875c6a7a5cf97056b5595a0297ae3a2f"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/native-events-status.json",
+      "bytes": 465,
+      "sha256": "6fc0750a34fe4662890d5aa5da52ebff6d790fef596df511542b1ef9ee04fbf4"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/native-events.ndjson",
+      "bytes": 24789,
+      "sha256": "6d46de3cc35ac248221c4a1c7464c163c7c5475024398df702329f2a562695d8"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/native-events.sse",
+      "bytes": 20795,
+      "sha256": "5d207e8b9a406efb3171ddde10378485577d4e103795c18a3432c477f9a06017"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/native-session.json",
+      "bytes": 1524,
+      "sha256": "0f949d14ebde82e424da1827ab0044bce498158ace5ea9c16d44325cef38488a"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/process.json",
+      "bytes": 327,
+      "sha256": "3e34519d5ff59b1b1f79f21a6ddef345477ad0fb1f9639668a9e84525ecdb8a2"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/result.json",
+      "bytes": 3285,
+      "sha256": "ca1cabba0eeae1529f1c252090f9e7372e295bda5759a453df2cbf3f2dbb4452"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/sdk-spans.json",
+      "bytes": 8681,
+      "sha256": "d1e0d1f0905bbe51f6ceb72239a4e9c227cd6a8410a15d15b53b0b08486b12d7"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/session.json",
+      "bytes": 4666,
+      "sha256": "17cf1bc37e613d9f2cc3ebbce83f3f5b80fecad9500986830b53cf676ba47fb4"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/started.json",
+      "bytes": 185,
+      "sha256": "22f13df6149b764f9fb69d8e6421a177d588c93c77c5256d765e2ba6739c4c20"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "74b60f9e065062084f188d8c002b11426c8caa217a119df54cb45b487e062e5e"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-1/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "19b6854ae240f4aab4c439dbc8dc459f100012e4e1605162d0e36f169652c5b3"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/backend-process.json",
+      "bytes": 670,
+      "sha256": "0d8e709c95c0432cc97c8ad50cbea603491da02289e4431e1c4d043275a81dcf"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/backend-ready.json",
+      "bytes": 891,
+      "sha256": "850679523136dde424eebde3f9246848c026455a75c355739f91707755575afc"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/export.stderr",
+      "bytes": 50,
+      "sha256": "3806a7745e895540b566a60afb70dbe20aac1a9de6c1d6d97f49182f5cf9efaa"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/native-events-status.json",
+      "bytes": 465,
+      "sha256": "68d2732056e5145cf0ca559b85383c56e47496823d2483cea431447d90b5722a"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/native-events.ndjson",
+      "bytes": 25181,
+      "sha256": "8b6c0271623454290976f9910f2b4d58557756d37677af1a03159423de1bf7f0"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/native-events.sse",
+      "bytes": 21099,
+      "sha256": "500f9588928a8af12c52c2a5778dcd3c5ec3ea6b14ce67062f32d282a66d1dc1"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/native-session.json",
+      "bytes": 1527,
+      "sha256": "afe935372ec00eb01c51d3ebac2d6abd7c9456395f5def7e0ab7c5546f7e94ab"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/process.json",
+      "bytes": 328,
+      "sha256": "7eff8d94e420f862ed200ee07b8c04f32b7c11137a91d87dc1797ed2ae40ddf6"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/result.json",
+      "bytes": 3234,
+      "sha256": "6dcf0b0382ee8bd9eba246dc38ed813dd8cae554cb5485ecf00c2a153f5f98ca"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/sdk-spans.json",
+      "bytes": 8632,
+      "sha256": "c0c4e2b058fe6e5d990bd68af54f79fe71087caa2d782e7b8fc4100cf3d475c6"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/session.json",
+      "bytes": 4645,
+      "sha256": "f3931cb337789642813788cd0575fc3695fc40cfee8bed5a1d1916a2c9bc1562"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/started.json",
+      "bytes": 182,
+      "sha256": "6fe29f6eb9aa711bde460a6e669c1999f2ec72d0d31c309fc3ed8b31bf0a65f2"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "1847cc48023dfd37ae52c98028f8f6a4085dbedd69b0d294ef6e804ce847fb90"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-1/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "b38e6e08a43ccf0b34b45adf796b665a94957b162e4a71ac718a89cf1f29ef2b"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/backend-process.json",
+      "bytes": 664,
+      "sha256": "a6556fdc223504c3a4457f15ff505b3011c3e9e31380c04b12069796d61685f2"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/backend-ready.json",
+      "bytes": 891,
+      "sha256": "d5d7e3f16af5f3d187a76fa1eafb32abf5f02b8d2ac0651ddbf4a507e889d429"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/export.stderr",
+      "bytes": 50,
+      "sha256": "d02c3c4f8b5a8da7b357ae71a179ddae4e8a9fef5c4a9be455e7286e4840fab5"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/native-events-status.json",
+      "bytes": 466,
+      "sha256": "719ba70fcbc0f43acecce5ad8276be7d59d5df7df075e8b469b091071f21e6c2"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/native-events.ndjson",
+      "bytes": 51210,
+      "sha256": "f337d21f4f1b2dbd5f3e33d0c97ac0995859635b789a13e6a93d3f9f600cb787"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/native-events.sse",
+      "bytes": 43895,
+      "sha256": "6d64b0b8a45073b1d04756524895f5982ee93d200717266b0ae6adbf53d8eebc"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/native-session.json",
+      "bytes": 1526,
+      "sha256": "ed8f39bd2324535c9a55a40f26b550f7c569394ae41804228ef66c340f393f78"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/process.json",
+      "bytes": 328,
+      "sha256": "c25066d5a14720bd29dc6cba3c66741432acec0c05dea9663a3aa97ca3663d43"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/result.json",
+      "bytes": 6036,
+      "sha256": "8ae1f9790926c261a9838c5794f95f9de519f26914b0daf1dc73788e82afe8cc"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/sdk-spans.json",
+      "bytes": 16997,
+      "sha256": "198b4c22c1d29e6efa03fbea5f5021e73a494c6d425efcb828b7b5cc0dd3ae53"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/session.json",
+      "bytes": 8190,
+      "sha256": "2a19d7a35d7254fe9ebde27d8ce6996a67bf3928d4d5bbacab25fe7c78b44104"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/started.json",
+      "bytes": 187,
+      "sha256": "d66c2754fb63d7f8a31f9364bd3b3bf6662fa9bf0e7c342e6327929847ff0ffd"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "823a6fb3ee1694ccd49abdd9899208f892de8957b99972cbcc3ea96dee20a4fd"
+    },
+    {
+      "file": "kafka-named-addresses-candidate-2/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "5eafb9d5c5a69b8fff4213bced18d1e7e3a197fb780e266708fd69d9a378c731"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/backend-process.json",
+      "bytes": 668,
+      "sha256": "ff90f7b8508d969287d55422f25e7b9a15729cc1e7883055fc99bac1cf479740"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/backend-ready.json",
+      "bytes": 891,
+      "sha256": "fa175a075acf42f59dee835028a8b0c8fa38263e644646dc46ac98e60dea5b37"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/export.stderr",
+      "bytes": 50,
+      "sha256": "a4634fc875e5d3f6d25307b882b1665ab5e277cfbaee504778d6b480c12a2212"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/native-events-status.json",
+      "bytes": 466,
+      "sha256": "0dc4ad749c34f2d37e37d5499fddf71936a3877c11f389388958a28a20cc7a61"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/native-events.ndjson",
+      "bytes": 57412,
+      "sha256": "3a1374763d4a78aac8cde9ee794d6b06bb43735c772761cbe86421e9e6faf36d"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/native-events.sse",
+      "bytes": 49332,
+      "sha256": "16020f7bb4aa870f3c27ff1779e078b7eb54c78c5d91ed4b6f1a98a6ea944b95"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/native-session.json",
+      "bytes": 1523,
+      "sha256": "efde547c8c41cefcb3c8d07b95f0dcd2f9587c75586485d1731e13b06c51bde1"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/process.json",
+      "bytes": 322,
+      "sha256": "789aef43b66c17091eda0be81b3ab10da8aaa3113eabe5b6f9b0af9142cacbbe"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/result.json",
+      "bytes": 6341,
+      "sha256": "e48d02d90c890e67837e3f017d73df0cf9d26d6bf636456a18390cf8f716b25d"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/sdk-spans.json",
+      "bytes": 19933,
+      "sha256": "b9b954b95eaea2d2fef2fd8e465ae24208abda70c685a659b0fea97f4b7c1f1c"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/session.json",
+      "bytes": 9273,
+      "sha256": "4b05b92e394f9d6cc7f7ab4994de948941f7b4b433758c9eb6e65ba61ad298fe"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/started.json",
+      "bytes": 184,
+      "sha256": "dcfa78233b176406df2f400834730bbda1995ac5f4b8737f0a6088d146d4116c"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "ace82847a9a21a03e7b8038a88ec6f44a1706a3fa681031fb586df8103033208"
+    },
+    {
+      "file": "kafka-named-addresses-native-2/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "2c557000efd3a394607944f148f92404d196523cb69002ea7dc57a16448d40d8"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/backend-process.json",
+      "bytes": 669,
+      "sha256": "1d89884690fdaf2d3ab65fbfa53a0ac54e0c14fa545c30a1e6578dd2a0721571"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/backend-ready.json",
+      "bytes": 891,
+      "sha256": "1e456ba283a00666592a85f6649e6de8bc241003fa0d4ae64425fa831c085710"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/export.stderr",
+      "bytes": 50,
+      "sha256": "9261c6004f8c2514afc896b83494baa576f8a7d099c6c682be52e03855445b91"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/native-events-status.json",
+      "bytes": 466,
+      "sha256": "cda4d6722e3eab941878ff27483a4e9151b27a952644d764b4d4e2f1cf645184"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/native-events.ndjson",
+      "bytes": 72901,
+      "sha256": "7f2981ff998462f0e847bb6c692a2f16bd40213b781cc7e175d7e96b6b9c8380"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/native-events.sse",
+      "bytes": 62481,
+      "sha256": "4eeea4d1e8bcebce6fb201e3701aa477b6ba889c727df2ffd1b3bf43f1468f6d"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/native-session.json",
+      "bytes": 1524,
+      "sha256": "53f92adc2b8df5ca9839c6d19606cc2b544deb61ad63f2764882b19ca2c6a906"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/process.json",
+      "bytes": 328,
+      "sha256": "90cac8808308fa8112f49fec5144f585352868b97ef217670fc4840db7e0525e"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/result.json",
+      "bytes": 8002,
+      "sha256": "a5033c90d03e80be7419b1828f32f94f6af96cab7b6279de765a44ec37a51ec5"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/sdk-spans.json",
+      "bytes": 17839,
+      "sha256": "beee09989cdcb90dcf6d9064ddcca70f95e3388837a9d4891e2ad2aea3bb31d0"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/session.json",
+      "bytes": 8848,
+      "sha256": "44aeed017b8d3901514613bc800d1a6e692fac33bde918b89c8c2d831ab0d029"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/started.json",
+      "bytes": 182,
+      "sha256": "33435d0201ac4035d2e473df2c9aba966f3d822079a1db7274029af32f619826"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "3041cc991e1ee78197da322e069b4a04180a9373b0bb0b35c0ff103cf6c2b4a1"
+    },
+    {
+      "file": "kafka-limited-empty-native-2/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "cc7b089f41bbdde25bd3279e53cafde87f1394177b0611bdcb74abc6a8bee13c"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/backend-process.json",
+      "bytes": 668,
+      "sha256": "98f4695da0c7ecf1079310575b23f2b0acb9d48745838a83d4ad997e111d6d5f"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/backend-ready.json",
+      "bytes": 891,
+      "sha256": "2ac76abdfb197e8b1d5a02e275ec44956d8d9a78db592a1587b23221d66e68c2"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/export.stderr",
+      "bytes": 50,
+      "sha256": "7d9bfb4e933db3a2047c49a3127106ee154111180640eb446d0f8d24e46ae71e"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/native-events-status.json",
+      "bytes": 466,
+      "sha256": "bbaffc35b0f110bbb391cd87e92c2122a3c0e9ed0a4fa6350a3d27d7957a37df"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/native-events.ndjson",
+      "bytes": 74263,
+      "sha256": "82a56377e30d0a1d6a84c183472abb32de9ab1480f0c8f6b2a390d5b2ada0e55"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/native-events.sse",
+      "bytes": 63663,
+      "sha256": "54a1e204562721c0a716a8d1abc8e325e89d0a1ae1b7f4caa5d836fc1adbccc5"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/native-session.json",
+      "bytes": 1526,
+      "sha256": "f065b6df0dbb128b799fca5bea6ac7d920e51b38a374e61ee8719235a5cabdfe"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/process.json",
+      "bytes": 328,
+      "sha256": "5be2b5a3be23290e8b56ba3e2f6c5a25339389c676d007a2f26bb632142d172b"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/result.json",
+      "bytes": 8329,
+      "sha256": "7a1db8e8948c006b0c49f4a0a0b645044182fd1496dac40b032f20c395035640"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/sdk-spans.json",
+      "bytes": 17788,
+      "sha256": "ecd25e7c85ddf0981746b2a7653bb2a9c2b1f52b910a237fa30b3a529bbcd0e2"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/session.json",
+      "bytes": 8865,
+      "sha256": "fe764a4f523a53cae9553aa5e168763f17b1aa10a891a84dd894ae94a9a5bb47"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/started.json",
+      "bytes": 185,
+      "sha256": "b5cdde0bd2c3ed0bf342595723ec40445ddcf5e855b511414a595eaeab64183a"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "f436e7e7f10b221529381e88fab7192301896404e69b74f5020123fbaa594ce6"
+    },
+    {
+      "file": "kafka-limited-empty-candidate-2/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "c0f3d428737df83c7204e82d4f3d8d3044c8eb1cde36b86e43ebdac50d0a0fe0"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/backend-process.json",
+      "bytes": 670,
+      "sha256": "7ecfd09e9023b9a2afe6ba80af6c858c74e1a304c6858184d9d47f306b353866"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/backend-ready.json",
+      "bytes": 891,
+      "sha256": "a71be106cc96d579965be2c2972107880518c2514476eb568cc320c5e0c9fcf0"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/export.stderr",
+      "bytes": 50,
+      "sha256": "6a18820e4700dba7febcabe79b9c0d5d58d429145dcdd3629ff2494219876eeb"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/native-events-status.json",
+      "bytes": 466,
+      "sha256": "f4e55628c3db546a51f572ed58e10795960e058351652b58cc7d295ff91813c3"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/native-events.ndjson",
+      "bytes": 29604,
+      "sha256": "bfe87c885a794bfebc35438dbf4b21d6907bf169f8a84f4e9d2f758501917bae"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/native-events.sse",
+      "bytes": 25034,
+      "sha256": "2d0a38ed5cb0a755dfb7934706179986f6e736c640520ca6890e841538b4a966"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/native-session.json",
+      "bytes": 1525,
+      "sha256": "4721efd2980711ccd89bc4078a8eea8e72d1a315bdb8709618a02060027b5ca8"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/process.json",
+      "bytes": 328,
+      "sha256": "847291489e924654fe9bb9c49b75a53bebd22688377ff5f621960694e8c99d8f"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/result.json",
+      "bytes": 3844,
+      "sha256": "86d0ed0e409955f9072bd36a67471f97abe457b09e2df14645c93c4df13aaa03"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/sdk-spans.json",
+      "bytes": 10872,
+      "sha256": "b01f28ba8eb13f3fdc4bf7b49d4f4d7e9931792e944cdf7900a62906be69813a"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/session.json",
+      "bytes": 5559,
+      "sha256": "996eff841a5ddf808dd1acb2dd72072a8c34a034d0f2d01647d5a4514bc5e598"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/started.json",
+      "bytes": 187,
+      "sha256": "876933749b53fe613578cc2123fae84f4fe6938383b79fe90ebd236a5133bef1"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "ccf15180030b28aafa4639bd634f13eb91ffee81234565fb99b799470252bb86"
+    },
+    {
+      "file": "kafka-literal-no-gain-candidate-2/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "34292e4fb60ea4fd22a6f421bc80d870ee29e76037566e0f7168df9bf00d0af9"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/backend-process.json",
+      "bytes": 669,
+      "sha256": "375dc5b225ab923a3c9135a8bee416d5c4a22707b397bda193065266df3d8bf6"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/backend-ready.json",
+      "bytes": 891,
+      "sha256": "5498146597640894077e99964beaa40b40035c40ea7dbea8d3a5625ca8e72f33"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/export.stderr",
+      "bytes": 50,
+      "sha256": "9378c631219372a56bbb5f6825297152aa874b8c31fe86200961ee281bf676fe"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/native-events-status.json",
+      "bytes": 466,
+      "sha256": "5d9977ffac853264a4f06b6c56afdd443c404e143af26e46ef4a1922c92cb44a"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/native-events.ndjson",
+      "bytes": 31747,
+      "sha256": "8ae97510eaaad4cf897b158e2532d1ae28f8a2cdaef2eb24816d6da386714198"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/native-events.sse",
+      "bytes": 26907,
+      "sha256": "068b7b0011cdbc81b9f41950ef8feae941a2cfe1f9e6a28bfda05341b597ddbd"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/native-session.json",
+      "bytes": 1525,
+      "sha256": "d75ddf88aa13d577cb24b3cb86af50812e8f99de9fc9e3722790e52b7f1b4ae3"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/process.json",
+      "bytes": 327,
+      "sha256": "32d83290cb3b4736bdac7b7b04e37543769f3cd404d6e43f80d6adc8feb80d29"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/result.json",
+      "bytes": 4067,
+      "sha256": "9270f9e1f12703454c17c28d71fa83bb8e6efbfb97691d7d8d9094ae900819c9"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/sdk-spans.json",
+      "bytes": 11105,
+      "sha256": "738b0c7b81aedb60257cb597f2d0bdf39d0b36248593f0276ab3abbb95ca831c"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/session.json",
+      "bytes": 5672,
+      "sha256": "2a4222301f37a16145a093b9e527c9c748d11ca4c2f4640bae307e6da680f6cf"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/started.json",
+      "bytes": 184,
+      "sha256": "9bb44321c692ee77b4e99dbe3c4267b2c914702bc5e68eabc2530e2d3e008e26"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "f2113d902d46630969f1c6d01c2a8fe333f691833e2a88fcc4c939e9a43453ed"
+    },
+    {
+      "file": "kafka-literal-no-gain-native-2/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "ff558285cef1df8a74d997d41e7b6e289a0671512414d96b26b6a4fe35c13d33"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/backend-process.json",
+      "bytes": 671,
+      "sha256": "6fa7fd16d4e561349a6b46bf1ff443e92927961a511b141d1269165e1fd5d90f"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/backend-ready.json",
+      "bytes": 891,
+      "sha256": "77297a02aae276d5737eb1935a1cf7736af7c648b95a2c8757802dd6414adb5e"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/export.stderr",
+      "bytes": 50,
+      "sha256": "d3024917b83b870f26452bb6c46687d484d7559f28f32b25a93153b6e32dc7ef"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/native-events-status.json",
+      "bytes": 465,
+      "sha256": "0769037be7c9fb2b62221619e74110228f7216d7ed8eba8ae690a3237e0bfa02"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/native-events.ndjson",
+      "bytes": 23103,
+      "sha256": "6d667096e36501ef902c06170834bcf0681a8bb27bd48baf5ec16194d5a10c5c"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/native-events.sse",
+      "bytes": 19329,
+      "sha256": "7223da6f4be96d13bf2dae2adf33f4370f96620cfbcb7aab405256980710cedd"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/native-session.json",
+      "bytes": 1524,
+      "sha256": "770c00b3c92505518500e1b2599cfc2bd33c7cd80c4b877a2f0b69eae0d51efb"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/process.json",
+      "bytes": 329,
+      "sha256": "4a24ce9b4f77bb1db13400cf13d9f58e07d892fdbbbca5bad111ae087bf979a7"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/result.json",
+      "bytes": 3056,
+      "sha256": "76b597345ae49e36ec411767442d560e7b442881a2fcb6d22c7d0611bbade1d0"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/sdk-spans.json",
+      "bytes": 8468,
+      "sha256": "7e5bc88fbcf5dc25ec5b2dd20ca81ac483ce1ac34e7be1b2e31cea11b33572b1"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/session.json",
+      "bytes": 4553,
+      "sha256": "97611aae07068025f306b12fb895255c52459e373401477a39573a8c5b10d796"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/started.json",
+      "bytes": 182,
+      "sha256": "4ae24504e5274f7e4182dce16cc9e308365e48d23d9521c53f94f6820a149b2a"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "b3713d611eb30e3c4f01265d2cf8016b3e731a6011f90bf598a356961abb996c"
+    },
+    {
+      "file": "kafka-empty-no-gain-native-2/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "661ff9692ca0860ab07d5918865b055debc6e6d8b34c314ddbbb1e12e8082ce0"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/backend-process.json",
+      "bytes": 668,
+      "sha256": "6f79d5a5ddd64233e2a35e4fd34e422f57f6b3d57eacd267dc75a7d149b23ad9"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/backend-ready.json",
+      "bytes": 891,
+      "sha256": "1fba38c3628c1d447bae60455cd22e30f48315023268bff0ade9d5b391006bca"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/export.stderr",
+      "bytes": 50,
+      "sha256": "f61911069f8b284e67212148cef9799593bef29412bfd4694a132e75ab822c4e"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/native-events-status.json",
+      "bytes": 465,
+      "sha256": "89f5ffac1520897e449677113c53575bfdb680ae58b5da785494b5c931265410"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/native-events.ndjson",
+      "bytes": 23088,
+      "sha256": "e59f7ef0d544ae2289f9db9732043caafaacad55a546407c29b795d33c721c68"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/native-events.sse",
+      "bytes": 19314,
+      "sha256": "19ef39d09e4253c7ecadfca35f5fab71d75d5114397debacca7c59205810dbbf"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/native-session.json",
+      "bytes": 1525,
+      "sha256": "475d0922303597c7d42fe36856d7ad95fc8545e8256e50318ce4c230667ae0e8"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/process.json",
+      "bytes": 328,
+      "sha256": "c9f796b5e624da7a46fae37fef83b528dbc653b0343859c2d7c8eefd4c6f899d"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/result.json",
+      "bytes": 3038,
+      "sha256": "5eaf7d22cacb27c15539419385ca4f5325b59faaa624677ad39e0ef83c0a9ce1"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/sdk-spans.json",
+      "bytes": 8449,
+      "sha256": "e67119ab8f80426abe879b55f494549d71471e44c66f731eff6843bd4462dc11"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/session.json",
+      "bytes": 4544,
+      "sha256": "8d448df16feff26cffc561c3119b6124aaac1f7b746cf2e587d33679c72ed4f0"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/started.json",
+      "bytes": 185,
+      "sha256": "b0b7bf1cf82d32d576aeca454425d9bad3b014a04ea56ca6746f8805b3f3720b"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/stdout.jsonl",
+      "bytes": 250,
+      "sha256": "a90857387a2a221277d5368e6eb895a52ce99ec18391c10b4b4bc33701437c04"
+    },
+    {
+      "file": "kafka-empty-no-gain-candidate-2/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "ebefce71add7d72b86667c42db654c552be5889b8aa6725a865b1777df44ec25"
+    }
+  ],
+  "summary": {
+    "plannedSessions": 16,
+    "attemptedSessions": 16,
+    "distinctSessionIDs": 16,
+    "qualifiedSessions": 16,
+    "observedSDKAttempts": 16,
+    "nativeRetries": 0,
+    "operatorRetriesInRunReceipt": 0,
+    "providerHTTPRequestCount": null,
+    "minimumSessionStartGapMilliseconds": 10185.0,
+    "allDecodedBodyTextChecksExact": true,
+    "allControlsPromptIdentical": true,
+    "primaryKnownTokens": 16852,
+    "qualifiedPrimaryTokens": 16852,
+    "primaryTotals": {
+      "native": {
+        "sessions": 8,
+        "inputTokens": 5896,
+        "outputTokens": 3068,
+        "primaryTokens": 8964
+      },
+      "candidate": {
+        "sessions": 8,
+        "inputTokens": 5216,
+        "outputTokens": 2672,
+        "primaryTokens": 7888
+      }
+    },
+    "reductionVsNative": 0.12003569834895134,
+    "costGateMinimumReduction": 0.2,
+    "costGatePass": false,
+    "forcedCleanupCount": 0,
+    "unknownPrimaryCostSessions": 0
+  },
+  "knownUnknown": {
+    "known": "Every planned cell has one complete, correlated SDK doStream attempt with positive input/output counters, provider metadata crosschecks, identical native/export/SDK transcript, fresh identity, and orderly bounded backend closure. All failed semantic answers remain in full cost totals.",
+    "unknown": "Provider HTTP request count and independent billing are not observed. Zero monetary cost is provider metadata, not a billing receipt. This audit covers the frozen retained execution and does not assert external traffic completeness outside its native owned sessions.",
+    "scope": "Constructed schema-constrained stimuli; no live Kafka utility claim, no end-to-end or cross-cluster generalization."
+  }
+}

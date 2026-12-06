@@ -6,17 +6,19 @@ import { JSON_TEXT, overByteLimit } from "./auto-json.js";
 const ROOT = ["complete", "match_count", "matches", "matches_by_partition", "scanned_messages", "scanned_ranges", "stopped_reason", "topic"];
 const MESSAGE = ["encoding", "format", "headers", "key", "offset", "partition", "timestamp", "truncated", "value", "value_bytes"];
 const REQUIRED = MESSAGE.filter(key => key !== "headers");
-const IDENTITIES = new Set(["partition", "offset", "timestamp"]);
 const LIMITS = { max_matches: [10, 1000], max_messages_scanned: [10000, 100000000],
   max_value_bytes: [512, 1048576], timeout_seconds: [30, 3600] } as const;
 const ARGUMENTS = new Set(["topic", "direction", ...Object.keys(LIMITS)]);
 const INT64 = 9223372036854775807n, PARTITION = 2147483647n;
-const { openArray, closeArray, openObject, closeObject, comma } = JSON_TEXT;
-const columns: Piece = Object.freeze({ text: '"columns":' }), rows: Piece = Object.freeze({ text: '"rows":' });
-const encoding: Piece = Object.freeze({ text: '"cellEncoding":"Each row is one distinct returned record. Match cells to columns in order; never swap offset and partition. [] copies the previous row\'s exact value in that column, including payloads; it is not empty or missing."' });
+const { openArray, closeArray, openObject, closeObject, comma, colon } = JSON_TEXT;
+const records: Piece = Object.freeze({ text: '"records":' });
+const encoding: Piece = Object.freeze({ text: '"referenceEncoding":"sameAs copies the entire same field from the earlier record identified by partition and offset."' });
+const referenceStart = Object.freeze({ text: '{"sameAs":{"partition":' });
+const referenceOffset = Object.freeze({ text: ',"offset":' });
 type ObjectNode = Extract<JsonNode, { kind: "object" }>;
 interface Message { node: ObjectNode; partition: bigint; offset: bigint; time: string }
 interface Range { partition: bigint; start: bigint; end: bigint }
+interface InlineValue { partition: Span; offset: Span; referenceBytes: number }
 
 /** Go's native integer lexemes are decimal, bounded int64; never round Kafka addresses through Number. */
 function integer(node: JsonNode | undefined, source: string, maximum = INT64): bigint | undefined {
@@ -100,8 +102,9 @@ function ordered(left: Message, right: Message, newest: boolean): boolean {
 
 /**
  * Narrow kafka-mcp 0.2.8 method/schema contract, not binary or cluster attestation.
- * One native text result; only exact same-column lexical repeats become []. Each
- * occurrence keeps explicit partition/offset/timestamp and the original row order.
+ * One native text result; named fields retain their original member/record order.
+ * Only exact value/headers repeats can reference an earlier inline same-field value
+ * by its explicit Kafka address. No positional cells, implicit repeats or chains.
  */
 export const reduceAutomaticKafkaSearch: AutomaticReducer = observation => {
   const { source, tool, output, args, metadata, status, completeness } = observation;
@@ -156,22 +159,37 @@ export const reduceAutomaticKafkaSearch: AutomaticReducer = observation => {
   const pieces: Piece[] = [], required: Span[] = [];
   const evidence = (span: Span): void => { pieces.push(span); required.push(span); };
   if (matches.span[0] > 0) evidence([0, matches.span[0]]);
-  pieces.push(openObject, encoding, comma, columns, openArray);
-  messages[0]!.node.entries.forEach((entry, index) => { if (index) pieces.push(comma); evidence(entry.key.span); });
-  pieces.push(closeArray, comma, rows, openArray);
-  let previous: string[] | undefined;
+  pieces.push(openObject, encoding, comma, records, openArray);
+  const inline = { value: new Map<string, InlineValue>(), headers: new Map<string, InlineValue>() };
+  let references = 0;
   for (let row = 0; row < messages.length; row++) {
     if (row) pieces.push(comma);
-    pieces.push(openArray);
-    const values: string[] = [];
-    messages[row]!.node.entries.forEach((entry, column) => {
-      if (column) pieces.push(comma);
-      const literal = output.slice(...entry.value.span); values.push(literal);
-      if (!IDENTITIES.has(entry.name) && previous?.[column] === literal) pieces.push(openArray, closeArray);
-      else evidence(entry.value.span);
+    pieces.push(openObject);
+    const entries = messages[row]!.node.entries;
+    const partition = entries.find(entry => entry.name === "partition")!.value.span;
+    const offset = entries.find(entry => entry.name === "offset")!.value.span;
+    // These fixed syntax pieces and decimal source lexemes are all ASCII.
+    const address: InlineValue = { partition, offset,
+      referenceBytes: referenceStart.text.length + referenceOffset.text.length + 2 +
+        partition[1] - partition[0] + offset[1] - offset[0] };
+    entries.forEach((entry, index) => {
+      if (index) pieces.push(comma);
+      evidence(entry.key.span); pieces.push(colon);
+      const values = entry.name === "value" || entry.name === "headers" ? inline[entry.name] : undefined;
+      const literal = values && output.slice(...entry.value.span);
+      const prior = literal !== undefined ? values!.get(literal) : undefined;
+      if (prior && prior.referenceBytes < Buffer.byteLength(literal!, "utf8")) {
+        pieces.push(referenceStart); evidence(prior.partition);
+        pieces.push(referenceOffset); evidence(prior.offset); pieces.push(closeObject, closeObject);
+        references++;
+      } else {
+        evidence(entry.value.span);
+        if (literal !== undefined && !prior) values!.set(literal, address);
+      }
     });
-    pieces.push(closeArray); previous = values;
+    pieces.push(closeObject);
   }
+  if (!references) return;
   pieces.push(closeArray, closeObject);
   if (matches.span[1] < output.length) evidence([matches.span[1], output.length]);
   return { pieces, required };

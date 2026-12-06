@@ -1,0 +1,80 @@
+{
+  "id": "kafka-named-addresses-native-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1698
+  },
+  "startedAt": "2026-12-06T05:05:16.101Z",
+  "sessionID": "ses_db642023fffeb3vJGtUQ8kKE8i",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "0b1a09cf5e687b2c436f1a66495f148a",
+      "spanId": "1697825acb827ec0",
+      "parentSpanId": "2521d7f112d500b1",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796533531-NGeFl5CtzWni6xi6udH9",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"occurrences\": [\n      {\n        \"partition\": 2,\n        \"offset\": 6,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 1,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 2,\n        \"offset\": 7,\n        \"state\": \"paused\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 2,\n        \"state\": \"queued\"\n      }\n    ],\n    \"observed_states\": [\n      \"queued\",\n      \"paused\"\n    ],\n    \"differing_occurrence\": {\n      \"partition\": 2,\n      \"offset\": 7,\n      \"state\": \"paused\"\n    },\n    \"returned_count\": 4,\n    \"scanned_count\": 4,\n    \"per_partition_counts\": {\n      \"2\": 2,\n      \"7\": 2\n    },\n    \"reported_scan_boundary\": [\n      {\n        \"partition\": 2,\n        \"start\": 6,\n        \"end\": 8\n      },\n      {\n        \"partition\": 7,\n        \"start\": 1,\n        \"end\": 3\n      }\n    ],\n    \"cannot_establish\": [\n      \"Whether additional messages for evt-h8-lantern exist outside the scanned ranges (partition 2 offsets 6-7, partition 7 offsets 1-2).\",\n      \"The total number of partitions in the topic.\",\n      \"The full offset range for each partition.\",\n      \"Message ordering across different partitions.\"\n    ]\n  },\n  \"limitations\": [\n    \"The search was performed on topic 'lean-h8-lantern', not 'evt-h8-lantern' (evt-h8-lantern is the event_id within messages).\",\n    \"Scan ranges are reported as half-open intervals [start, end); messages at 'end' offset were not scanned.\",\n    \"Only 4 messages were scanned across 2 partitions; completeness for the event_id across the entire topic is unknown.\",\n    \"The 'stopped_reason' indicates 'range_exhausted', meaning the scan covered the requested ranges fully, but those ranges may not cover all partitions or offsets.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 1698,
+        "inputTokens": 1208,
+        "outputTokens": 490,
+        "reported": {
+          "ai.usage.inputTokens": 1208,
+          "ai.usage.inputTokenDetails.noCacheTokens": 1208,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 490,
+          "ai.usage.outputTokenDetails.textTokens": 490,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1698,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 1208,
+          "gen_ai.usage.output_tokens": 490
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 1208,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 490,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1698,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "0b1a09cf5e687b2c436f1a66495f148a",
+      "spanId": "1697825acb827ec0",
+      "messageID": "msg_249be071d0012iOp1LMqNwpLf1",
+      "startPartID": "prt_249be3662001raIdEL3LO442I2",
+      "finishPartID": "prt_249be77e6001aAiAiypT4azga5"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"occurrences\": [\n      {\n        \"partition\": 2,\n        \"offset\": 6,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 1,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 2,\n        \"offset\": 7,\n        \"state\": \"paused\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 2,\n        \"state\": \"queued\"\n      }\n    ],\n    \"observed_states\": [\n      \"queued\",\n      \"paused\"\n    ],\n    \"differing_occurrence\": {\n      \"partition\": 2,\n      \"offset\": 7,\n      \"state\": \"paused\"\n    },\n    \"returned_count\": 4,\n    \"scanned_count\": 4,\n    \"per_partition_counts\": {\n      \"2\": 2,\n      \"7\": 2\n    },\n    \"reported_scan_boundary\": [\n      {\n        \"partition\": 2,\n        \"start\": 6,\n        \"end\": 8\n      },\n      {\n        \"partition\": 7,\n        \"start\": 1,\n        \"end\": 3\n      }\n    ],\n    \"cannot_establish\": [\n      \"Whether additional messages for evt-h8-lantern exist outside the scanned ranges (partition 2 offsets 6-7, partition 7 offsets 1-2).\",\n      \"The total number of partitions in the topic.\",\n      \"The full offset range for each partition.\",\n      \"Message ordering across different partitions.\"\n    ]\n  },\n  \"limitations\": [\n    \"The search was performed on topic 'lean-h8-lantern', not 'evt-h8-lantern' (evt-h8-lantern is the event_id within messages).\",\n    \"Scan ranges are reported as half-open intervals [start, end); messages at 'end' offset were not scanned.\",\n    \"Only 4 messages were scanned across 2 partitions; completeness for the event_id across the entire topic is unknown.\",\n    \"The 'stopped_reason' indicates 'range_exhausted', meaning the scan covered the requested ranges fully, but those ranges may not cover all partitions or offsets.\"\n  ]\n}",
+  "elapsedMilliseconds": 34324.924944
+}
