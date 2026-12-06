@@ -1,0 +1,442 @@
+{
+  "reviewer": {
+    "name": "Dr. House",
+    "agent": "/root/dr_house_continuation_review",
+    "role": "independent economic evidence and conclusion-boundary review",
+    "kind": "AI-agent review; not a human or model-judge API assessment"
+  },
+  "sealedAtUTC": "2026-12-06T15:33:16.247175+00:00",
+  "phase": "local-groups-offline-feasibility-v1",
+  "inspectedHead": "a130d3366f76d6bad4304dbf7975075adfb1d13b",
+  "baseCommit": "262990886dfb76af0cd98271ba06fdf685835ba1",
+  "productionSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "scope": {
+    "newModelCallsMadeByReviewer": 0,
+    "newNativeCallsMadeByReviewer": 0,
+    "productionFilesEditedByReviewer": false,
+    "onlyWrittenArtifact": "/tmp/l99-local-groups-house-review.json",
+    "dataPreviouslySeen": true,
+    "freshHoldout": false,
+    "newSDKTokenMeasurement": false,
+    "codeAndOracleContractReview": "Lamport owns comprehensive implementation/preservation review. House independently decoded the sixteen measured views for these exact eight inputs without importing either encoder or project oracle."
+  },
+  "sources": {
+    "measurementDirectory": "/tmp/l99-local-groups-first-measurement",
+    "inputInventorySHA256": "1f6ca6c885e35b31226d11cbdfc011f0dd3cfe6d87fc28946f9e6ac89117e92e",
+    "planSHA256": "4d2634dc4e64e97f172eeebf13bb00c3d547363de4bbc05fee791333691b584b",
+    "measurementReportSHA256": "f751e29788f729191cfcb4f49669c8f3db2aa6e350e1240deccdd3dda2f6167d",
+    "prototypeSHA256": "3668646775e210614c2e9b16b162bb6715ece30e032bf7d73ffc63a5f6d57b56",
+    "oracleSHA256": "04c8d14e5471fc647af5c2b8679c9ae66255fb2e9ab7e46b006e87c122b49c49",
+    "measurementDriverSHA256": "fc6b4adc05feeea70084c04740c4b6553baa8c1d4a6d560ffb38a130c5f30b1f",
+    "originalProtocol8FormatterSHA256": "f246604c335b962e1d952dbb814d7e222c9b4f251a460804d086a230561680a9",
+    "checksumsSHA256": "f170746dbff8cf711b514e17364058064efb1952b21425dab72041a055158dd5",
+    "implementationBasisVerified": [
+      {
+        "file": "scripts/observed-output/kafka-local-groups.ts",
+        "bytes": 4350,
+        "sha256": "3668646775e210614c2e9b16b162bb6715ece30e032bf7d73ffc63a5f6d57b56"
+      },
+      {
+        "file": "tests/helpers/kafka-local-groups-oracle.ts",
+        "bytes": 7481,
+        "sha256": "04c8d14e5471fc647af5c2b8679c9ae66255fb2e9ab7e46b006e87c122b49c49"
+      },
+      {
+        "file": "scripts/observed-output/local-groups-feasibility.mjs",
+        "bytes": 11321,
+        "sha256": "fc6b4adc05feeea70084c04740c4b6553baa8c1d4a6d560ffb38a130c5f30b1f"
+      },
+      {
+        "file": "tests/observed-output-kafka-local-groups.test.ts",
+        "bytes": 12358,
+        "sha256": "737e3e4c88c0a888bf092efa91571ccce49ae61c051a532355f51d28b108f440"
+      },
+      {
+        "file": "tests/observed-output-local-groups-report.test.ts",
+        "bytes": 1021,
+        "sha256": "d2bff533c2877a6a69c0207ad0ff63c0f5477ef5c42560cadc261d63da410a28"
+      },
+      {
+        "file": "src/profiles/auto-kafka-search.ts",
+        "bytes": 12378,
+        "sha256": "f246604c335b962e1d952dbb814d7e222c9b4f251a460804d086a230561680a9"
+      },
+      {
+        "file": "src/core/automatic.ts",
+        "bytes": 3965,
+        "sha256": "456f965c8eb2fc4aa660a3639747856daf5fb8c468f6628ea82bb7ed35f09fdb"
+      },
+      {
+        "file": "src/core/structured-json.ts",
+        "bytes": 33257,
+        "sha256": "aa3e3e1e28126cf20921a2759f8e71afc44372978272e84fd1da473ff2eb7ca1"
+      },
+      {
+        "file": "src/core/structured-render.ts",
+        "bytes": 7265,
+        "sha256": "1daa7f7383fe686240bf32a9663ef685fb3729bfac31f0fd9de50f272bd08368"
+      },
+      {
+        "file": "tests/helpers/kafka-search-oracle.ts",
+        "bytes": 6017,
+        "sha256": "4642dfe9fe21002d534c28f95d4bf1542e2ec6153ca70a0ade2e49171fb2927a"
+      }
+    ]
+  },
+  "independentChecks": {
+    "frozenSourceFilesAndPlanHashes": true,
+    "measurementFilesVerified": 26,
+    "nativeInputsMatchedExactProducerResponseAndStdout": 4,
+    "syntheticInputsMatchedFrozenProtocol8OriginalStrings": 4,
+    "protocol8ViewsIndependentlyReconstructedOrUnchanged": 8,
+    "localGroupViewsIndependentlyReconstructedOrUnchanged": 8,
+    "compactOriginalBytesRecoveredForAllEightInputs": true,
+    "unchangedControlsByteExactInBothViews": 3,
+    "grammarAndOrderDescriptorCounted": true,
+    "identityFieldsKeptPerOccurrence": [
+      "partition",
+      "offset",
+      "timestamp",
+      "key"
+    ],
+    "sourceAndEvidenceFilesUnmodifiedByReviewer": true,
+    "method": "Independent Python JSON lexical tokenizer/AST retained every key/scalar token, expanded the fixed local grammar and previous sameAs grammar, and compared with original compact source bytes. Ordinary JSON parsing was used only for grammar validation and decoded member-name lookup; no production parser, renderer, encoder or test oracle was imported."
+  },
+  "rows": [
+    {
+      "id": "native-difference",
+      "stratum": "retained-native",
+      "originalBytes": 5684,
+      "protocol8Bytes": 3392,
+      "localGroupsBytes": 3476,
+      "localSavedBytes": 2208,
+      "localResultByteReduction": 0.3884588318085855,
+      "localBytesMinusProtocol8": 84,
+      "maximalTupleRunLengths": [
+        1,
+        6,
+        1,
+        1
+      ],
+      "emittedGroupSizes": [
+        6
+      ],
+      "zeroGrammarIdealMemberRemovalBytes": 2550,
+      "documentWrapperBytes": 317,
+      "innerGroupSyntaxNetOverheadBytes": 25,
+      "totalGrammarOverheadVersusIdeal": 342,
+      "sourceSHA256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03",
+      "protocol8ViewSHA256": "3eb419c89aec0f38b201de34d10ce0b793e15bb904f4ca6b34b8ce35042df34a",
+      "localGroupsViewSHA256": "22c6bdc984552c091f3f4dddfa4d1e48168617b4615a840003b8c1d4e29723b5",
+      "sourceVerifiedAgainstFrozenOriginal": true,
+      "protocol8Verification": "independent lexical reconstruction equals exact compact original bytes",
+      "localGroupsVerification": "independent lexical reconstruction equals exact compact original bytes",
+      "unchangedControl": false
+    },
+    {
+      "id": "native-identities",
+      "stratum": "retained-native",
+      "originalBytes": 1976,
+      "protocol8Bytes": 1584,
+      "localGroupsBytes": 1307,
+      "localSavedBytes": 669,
+      "localResultByteReduction": 0.33856275303643724,
+      "localBytesMinusProtocol8": -277,
+      "maximalTupleRunLengths": [
+        4
+      ],
+      "emittedGroupSizes": [
+        4
+      ],
+      "zeroGrammarIdealMemberRemovalBytes": 1011,
+      "documentWrapperBytes": 317,
+      "innerGroupSyntaxNetOverheadBytes": 25,
+      "totalGrammarOverheadVersusIdeal": 342,
+      "sourceSHA256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6",
+      "protocol8ViewSHA256": "0fbd6c6ca2ae9665fb2ad25fdfb10c19f39386286e39c1cd30ac64a49bb50278",
+      "localGroupsViewSHA256": "62f88d9dcb35fa54847765dcdc76da15d091c97f06aeb8c40b78dda5c52ff080",
+      "sourceVerifiedAgainstFrozenOriginal": true,
+      "protocol8Verification": "independent lexical reconstruction equals exact compact original bytes",
+      "localGroupsVerification": "independent lexical reconstruction equals exact compact original bytes",
+      "unchangedControl": false
+    },
+    {
+      "id": "native-limited",
+      "stratum": "retained-native",
+      "originalBytes": 1542,
+      "protocol8Bytes": 1326,
+      "localGroupsBytes": 1374,
+      "localSavedBytes": 168,
+      "localResultByteReduction": 0.10894941634241245,
+      "localBytesMinusProtocol8": 48,
+      "maximalTupleRunLengths": [
+        2
+      ],
+      "emittedGroupSizes": [
+        2
+      ],
+      "zeroGrammarIdealMemberRemovalBytes": 510,
+      "documentWrapperBytes": 317,
+      "innerGroupSyntaxNetOverheadBytes": 25,
+      "totalGrammarOverheadVersusIdeal": 342,
+      "sourceSHA256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67",
+      "protocol8ViewSHA256": "2b03709d9a2ebc8ee977cd676b2f9ab4ae3d7e8f2274109eefddc1d5cfabffba",
+      "localGroupsViewSHA256": "f3dfd927bce7e8892a0385873138a212107926ff96db98ab45fb538636867241",
+      "sourceVerifiedAgainstFrozenOriginal": true,
+      "protocol8Verification": "independent lexical reconstruction equals exact compact original bytes",
+      "localGroupsVerification": "independent lexical reconstruction equals exact compact original bytes",
+      "unchangedControl": false
+    },
+    {
+      "id": "native-no-gain",
+      "stratum": "retained-native",
+      "originalBytes": 154,
+      "protocol8Bytes": 154,
+      "localGroupsBytes": 154,
+      "localSavedBytes": 0,
+      "localResultByteReduction": 0.0,
+      "localBytesMinusProtocol8": 0,
+      "maximalTupleRunLengths": [],
+      "emittedGroupSizes": [],
+      "zeroGrammarIdealMemberRemovalBytes": 0,
+      "documentWrapperBytes": 0,
+      "innerGroupSyntaxNetOverheadBytes": 0,
+      "totalGrammarOverheadVersusIdeal": 0,
+      "sourceSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "protocol8ViewSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "localGroupsViewSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "sourceVerifiedAgainstFrozenOriginal": true,
+      "protocol8Verification": "byte-exact passthrough",
+      "localGroupsVerification": "byte-exact passthrough",
+      "unchangedControl": true
+    },
+    {
+      "id": "seen-named-addresses",
+      "stratum": "seen-protocol-8",
+      "originalBytes": 2627,
+      "protocol8Bytes": 1885,
+      "localGroupsBytes": 2463,
+      "localSavedBytes": 164,
+      "localResultByteReduction": 0.0624286258089075,
+      "localBytesMinusProtocol8": 578,
+      "maximalTupleRunLengths": [
+        2,
+        1,
+        1
+      ],
+      "emittedGroupSizes": [
+        2
+      ],
+      "zeroGrammarIdealMemberRemovalBytes": 506,
+      "documentWrapperBytes": 317,
+      "innerGroupSyntaxNetOverheadBytes": 25,
+      "totalGrammarOverheadVersusIdeal": 342,
+      "sourceSHA256": "a0f3658d3804d066cc3e9537d9a0e08d178274bca960114d90d24afd6bea448c",
+      "protocol8ViewSHA256": "f9abbcf20ca04a13f9f3d154acad84503b67bb7fcfa306c27aa5b46822041540",
+      "localGroupsViewSHA256": "d69fcd909bc6113d17d2ed415074c2be4543f3e03c835735587805d3e77d9b49",
+      "sourceVerifiedAgainstFrozenOriginal": true,
+      "protocol8Verification": "independent lexical reconstruction equals exact compact original bytes",
+      "localGroupsVerification": "independent lexical reconstruction equals exact compact original bytes",
+      "unchangedControl": false
+    },
+    {
+      "id": "seen-limited-empty",
+      "stratum": "seen-protocol-8",
+      "originalBytes": 1521,
+      "protocol8Bytes": 1393,
+      "localGroupsBytes": 1441,
+      "localSavedBytes": 80,
+      "localResultByteReduction": 0.05259697567389875,
+      "localBytesMinusProtocol8": 48,
+      "maximalTupleRunLengths": [
+        2,
+        1
+      ],
+      "emittedGroupSizes": [
+        2
+      ],
+      "zeroGrammarIdealMemberRemovalBytes": 422,
+      "documentWrapperBytes": 317,
+      "innerGroupSyntaxNetOverheadBytes": 25,
+      "totalGrammarOverheadVersusIdeal": 342,
+      "sourceSHA256": "5175aef97d5492aeeee95427227db5e93ac926c853e2b0de83157dfd3f81e950",
+      "protocol8ViewSHA256": "b09e08bc44c1894f92f8576d9427afc73735a2858a1e5e1d72beb5f957d7d13d",
+      "localGroupsViewSHA256": "f36538967ddc15a0b6c04178fba597517c9f617f2891727b45a4d579f53e7e4e",
+      "sourceVerifiedAgainstFrozenOriginal": true,
+      "protocol8Verification": "independent lexical reconstruction equals exact compact original bytes",
+      "localGroupsVerification": "independent lexical reconstruction equals exact compact original bytes",
+      "unchangedControl": false
+    },
+    {
+      "id": "seen-literal-no-gain",
+      "stratum": "seen-protocol-8",
+      "originalBytes": 718,
+      "protocol8Bytes": 718,
+      "localGroupsBytes": 718,
+      "localSavedBytes": 0,
+      "localResultByteReduction": 0.0,
+      "localBytesMinusProtocol8": 0,
+      "maximalTupleRunLengths": [
+        1,
+        1
+      ],
+      "emittedGroupSizes": [],
+      "zeroGrammarIdealMemberRemovalBytes": 0,
+      "documentWrapperBytes": 0,
+      "innerGroupSyntaxNetOverheadBytes": 0,
+      "totalGrammarOverheadVersusIdeal": 0,
+      "sourceSHA256": "046357ef2b6be151d2daed6d00b208e7434c45b2d78a370beb0904f60b15fbfb",
+      "protocol8ViewSHA256": "046357ef2b6be151d2daed6d00b208e7434c45b2d78a370beb0904f60b15fbfb",
+      "localGroupsViewSHA256": "046357ef2b6be151d2daed6d00b208e7434c45b2d78a370beb0904f60b15fbfb",
+      "sourceVerifiedAgainstFrozenOriginal": true,
+      "protocol8Verification": "byte-exact passthrough",
+      "localGroupsVerification": "byte-exact passthrough",
+      "unchangedControl": true
+    },
+    {
+      "id": "seen-empty-no-gain",
+      "stratum": "seen-protocol-8",
+      "originalBytes": 172,
+      "protocol8Bytes": 172,
+      "localGroupsBytes": 172,
+      "localSavedBytes": 0,
+      "localResultByteReduction": 0.0,
+      "localBytesMinusProtocol8": 0,
+      "maximalTupleRunLengths": [],
+      "emittedGroupSizes": [],
+      "zeroGrammarIdealMemberRemovalBytes": 0,
+      "documentWrapperBytes": 0,
+      "innerGroupSyntaxNetOverheadBytes": 0,
+      "totalGrammarOverheadVersusIdeal": 0,
+      "sourceSHA256": "38aebf478fa465af4f9e7d8640581e614075a65f94bdfd664955cc74faaddf78",
+      "protocol8ViewSHA256": "38aebf478fa465af4f9e7d8640581e614075a65f94bdfd664955cc74faaddf78",
+      "localGroupsViewSHA256": "38aebf478fa465af4f9e7d8640581e614075a65f94bdfd664955cc74faaddf78",
+      "sourceVerifiedAgainstFrozenOriginal": true,
+      "protocol8Verification": "byte-exact passthrough",
+      "localGroupsVerification": "byte-exact passthrough",
+      "unchangedControl": true
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "retained-native",
+      "cases": 4,
+      "originalBytes": 9356,
+      "protocol8Bytes": 6456,
+      "localGroupsBytes": 6311,
+      "protocol8SavedBytes": 2900,
+      "localGroupsSavedBytes": 3045,
+      "protocol8ResultByteReduction": 0.30996152201795635,
+      "localGroupsResultByteReduction": 0.32545959811885417,
+      "localBytesMinusProtocol8": -145,
+      "localRelativeSizeChangeAgainstProtocol8": -0.022459727385377937,
+      "zeroGrammarIdealMemberRemovalBytes": 4071,
+      "actualGrammarOverheadBytes": 1026,
+      "shareOfIdealElisionConsumedByGrammar": 0.2520265291083272,
+      "controls": 1
+    },
+    {
+      "stratum": "seen-protocol-8",
+      "cases": 4,
+      "originalBytes": 5038,
+      "protocol8Bytes": 4168,
+      "localGroupsBytes": 4794,
+      "protocol8SavedBytes": 870,
+      "localGroupsSavedBytes": 244,
+      "protocol8ResultByteReduction": 0.17268757443429927,
+      "localGroupsResultByteReduction": 0.0484319174275506,
+      "localBytesMinusProtocol8": 626,
+      "localRelativeSizeChangeAgainstProtocol8": 0.1501919385796544,
+      "zeroGrammarIdealMemberRemovalBytes": 928,
+      "actualGrammarOverheadBytes": 684,
+      "shareOfIdealElisionConsumedByGrammar": 0.7370689655172413,
+      "controls": 2
+    }
+  ],
+  "ciCrosscheck": {
+    "runID": 47667049201,
+    "runAttempt": 1,
+    "headSHA": "a130d3366f76d6bad4304dbf7975075adfb1d13b",
+    "conclusion": "success",
+    "runURL": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47667049201",
+    "archiveSHA256": "87c321409b0920e025a0b335f833c7d73deb859d30f16e87f039f27fb92587fe",
+    "archiveBytes": 22497,
+    "all26ObservedFilesMatchLocalEvidenceExactly": true,
+    "identity": {
+      "scope": "offline research prototype only; no provider requests",
+      "repository": "gustavomhss/HuGR-Lean",
+      "head": "a130d3366f76d6bad4304dbf7975075adfb1d13b",
+      "workflowSHA": "a130d3366f76d6bad4304dbf7975075adfb1d13b",
+      "base": "262990886dfb76af0cd98271ba06fdf685835ba1",
+      "freeze": "73372771ad2eac5f4e577f6f2231176b1b88b92d",
+      "sourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+      "changed": [
+        ".github/workflows/local-groups-feasibility.yml",
+        "docs/plans/observed-output/LOCAL-GROUPS-FEASIBILITY-PLAN.md",
+        "fixtures/observed-output/local-groups/inputs.json",
+        "fixtures/observed-output/local-groups/inputs.sha256",
+        "scripts/observed-output/kafka-local-groups.ts",
+        "scripts/observed-output/local-groups-feasibility.mjs",
+        "tests/helpers/kafka-local-groups-oracle.ts",
+        "tests/observed-output-kafka-local-groups.test.ts",
+        "tests/observed-output-local-groups-report.test.ts"
+      ],
+      "run": "47667049201",
+      "attempt": "1",
+      "platform": "linux",
+      "node": "v22.17.1"
+    }
+  },
+  "historicalPlanningArithmetic": {
+    "scope": "Conditional calculation using the CLOSED protocol-8 original costs; not a new measurement, token proxy, or necessary constraint when output length changes.",
+    "originalInputTokens": 5896,
+    "originalOutputTokens": 3068,
+    "originalTotalTokens": 8964,
+    "maximumCandidateTotalTokensAt20Percent": 7171,
+    "maximumCandidateInputTokensIfOriginalOutputHeldFixed": 4103,
+    "requiredInputSavingsUnderThatAssumption": 1793,
+    "unchangedControlInputTokens": 1704,
+    "requiredAllInputReductionUnderThatAssumption": 0.3041044776119403,
+    "requiredChangedCaseInputReductionUnderThatAssumption": 0.42771946564885494
+  },
+  "findings": [
+    {
+      "finding": "Measured bytes and provenance are correct.",
+      "detail": "All totals were recomputed from the actual files after comparison with the original sources, not accepted from the runner summary. All 26 measurement files also match exact-SHA CI output."
+    },
+    {
+      "finding": "The complete grammar adds 342 bytes in each of the five reduced cases.",
+      "detail": "Each measured reduced case has one emitted group. Independent decomposition separates the document wrapper from the group syntax; see per-case fields. The native ideal elision of 4071 bytes pays 1026 bytes overhead; readable diagnostics pay 684 of 928 ideal bytes."
+    },
+    {
+      "finding": "The native improvement over protocol 8 is small and concentrated.",
+      "detail": "Local groups save 3045 of 9356 bytes versus original, but only 145 bytes more than protocol 8. identities improves by 277 bytes; difference worsens by 84 and limited by 48; the control is unchanged. Run length alone therefore does not demonstrate superiority over address references."
+    },
+    {
+      "finding": "The short seen diagnostic loses most of its compression opportunity.",
+      "detail": "Local groups save only 244 of 5038 bytes and emit 626 more bytes than protocol 8. Both controls remain included and unchanged. This is a byte result on old data, not a new protocol-8 outcome."
+    },
+    {
+      "finding": "There is no measured model-comprehension or SDK-token result.",
+      "detail": "The prototype removes cross-record address lookup but still requires applying shared fields to each child. The no-gain literal counterexample remains unchanged. Byte-level reconstruction cannot establish that Nemotron will interpret any of these outputs correctly."
+    }
+  ],
+  "decision": {
+    "offlineEvidenceAccepted": true,
+    "offlineHypothesisOutcome": "Reconstructable local grouping demonstrated on retained inputs; insufficient economic reason to launch another campaign on the same short diagnostic.",
+    "recommendation": "Close this bounded offline investigation without production registration, prompt/grammar retuning, new corpus or model calls.",
+    "newModelCampaignJustifiedByThisEvidence": false,
+    "productionQualification": false,
+    "modelUtilityQualification": false,
+    "conditionalOpportunity": "Contiguous repetition with sufficiently large shared tuples and sufficient real workload prevalence can amortize fixed grammar overhead. Retain this as an unqualified architectural possibility only; the present samples do not establish prevalence, token savings, model comprehension or a general run-length threshold.",
+    "importantLimits": [
+      "Bytes are not tokens. A 32.55% native tool-result byte reduction does not establish the frozen 20% complete SDK-token criterion.",
+      "Do not pool the two strata to change the interpretation of the closed protocol-8 corpus or imply a representative workload distribution.",
+      "No claim that 20% complete-token reduction is mathematically impossible follows from this byte study. The no-go is an engineering decision about insufficient supporting opportunity.",
+      "No new benchmark may be manufactured with longer repeated payloads to make this fixed hypothesis appear to pass.",
+      "Do not shorten the frozen legend, drop recordFields, share key, regroup nonadjacent records or select cases in response to these measurements.",
+      "Historical protocols, original answers, disagreements, costs and HOLDs remain untouched."
+    ],
+    "agreementWithProposedClosure": "Agree, with the nuance that conditional opportunity depends on tuple size, repetition and real prevalence, not long runs alone; native difference has a six-record group yet is larger than protocol 8."
+  }
+}

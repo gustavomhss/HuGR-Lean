@@ -1,0 +1,260 @@
+{
+  "phase": "local-groups-offline-feasibility-v1",
+  "repository": "gustavomhss/HuGR-Lean",
+  "baseCommit": "262990886dfb76af0cd98271ba06fdf685835ba1",
+  "productionSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "plan": {
+    "file": "docs/plans/observed-output/LOCAL-GROUPS-FEASIBILITY-PLAN.md",
+    "bytes": 7738,
+    "sha256": "4d2634dc4e64e97f172eeebf13bb00c3d547363de4bbc05fee791333691b584b"
+  },
+  "scope": "One fixed unregistered prototype; retained inputs only; no model requests or fresh holdout.",
+  "groupingFields": [
+    "value",
+    "headers",
+    "value_bytes",
+    "format",
+    "encoding",
+    "truncated"
+  ],
+  "explicitOccurrenceFields": [
+    "partition",
+    "offset",
+    "timestamp",
+    "key"
+  ],
+  "groupEncoding": "Expand items in order. A shared group gives the same payload fields to every listed record; other items are complete records. Restore each record in recordFields order.",
+  "caseOrder": [
+    "native-difference",
+    "native-identities",
+    "native-limited",
+    "native-no-gain",
+    "seen-named-addresses",
+    "seen-limited-empty",
+    "seen-literal-no-gain",
+    "seen-empty-no-gain"
+  ],
+  "sourceFiles": [
+    {
+      "file": "fixtures/observed-output/kafka/corpus.json",
+      "bytes": 5490,
+      "sha256": "ff7d078a7fa190dad0532690414a48e841ae40440094fd73098d753dfe479c1f"
+    },
+    {
+      "file": "fixtures/observed-output/kafka/native/difference.arguments.json",
+      "bytes": 178,
+      "sha256": "823f44b22c7e5ee0f867c3404080a11e75b1bd6425f0f909ca39ad739ac316f6"
+    },
+    {
+      "file": "fixtures/observed-output/kafka/native/difference.text.json",
+      "bytes": 5684,
+      "sha256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03"
+    },
+    {
+      "file": "fixtures/observed-output/kafka/native/identities.arguments.json",
+      "bytes": 178,
+      "sha256": "20ee16e25d802f9a6c5ff7fc1d33617be862fadbebac9e94bd5031abeba9d349"
+    },
+    {
+      "file": "fixtures/observed-output/kafka/native/identities.text.json",
+      "bytes": 1976,
+      "sha256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6"
+    },
+    {
+      "file": "fixtures/observed-output/kafka/native/limited.arguments.json",
+      "bytes": 173,
+      "sha256": "d1a775f0d0d6b8c978ababd104e717cb33613e8e9d136a0c90007c2917040c9d"
+    },
+    {
+      "file": "fixtures/observed-output/kafka/native/limited.text.json",
+      "bytes": 1542,
+      "sha256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67"
+    },
+    {
+      "file": "fixtures/observed-output/kafka/native/no-gain.arguments.json",
+      "bytes": 175,
+      "sha256": "9aa7753eeeed5641554e9ea051749effdcff80f352af391243993d6fc51a420e"
+    },
+    {
+      "file": "fixtures/observed-output/kafka/native/no-gain.text.json",
+      "bytes": 154,
+      "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+    },
+    {
+      "file": "fixtures/observed-output/readable-kafka/corpus.json",
+      "bytes": 14306,
+      "sha256": "527fd817cb46738f4b201e9ff245146d550407ebc2c5b7eded211eae46d90d92"
+    }
+  ],
+  "cases": [
+    {
+      "id": "native-difference",
+      "stratum": "retained-native",
+      "source": {
+        "kind": "file",
+        "file": "fixtures/observed-output/kafka/native/difference.text.json"
+      },
+      "inputBytes": 5684,
+      "inputSHA256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03",
+      "call": {
+        "name": "search_messages",
+        "arguments": {
+          "topic": "lean-w0-kafka-difference",
+          "direction": "oldest_first",
+          "max_matches": 100,
+          "max_messages_scanned": 100,
+          "max_value_bytes": 4096,
+          "timeout_seconds": 10
+        }
+      },
+      "argumentsFile": "fixtures/observed-output/kafka/native/difference.arguments.json",
+      "unchangedControl": false
+    },
+    {
+      "id": "native-identities",
+      "stratum": "retained-native",
+      "source": {
+        "kind": "file",
+        "file": "fixtures/observed-output/kafka/native/identities.text.json"
+      },
+      "inputBytes": 1976,
+      "inputSHA256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6",
+      "call": {
+        "name": "search_messages",
+        "arguments": {
+          "topic": "lean-w0-kafka-identities",
+          "direction": "oldest_first",
+          "max_matches": 100,
+          "max_messages_scanned": 100,
+          "max_value_bytes": 4096,
+          "timeout_seconds": 10
+        }
+      },
+      "argumentsFile": "fixtures/observed-output/kafka/native/identities.arguments.json",
+      "unchangedControl": false
+    },
+    {
+      "id": "native-limited",
+      "stratum": "retained-native",
+      "source": {
+        "kind": "file",
+        "file": "fixtures/observed-output/kafka/native/limited.text.json"
+      },
+      "inputBytes": 1542,
+      "inputSHA256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67",
+      "call": {
+        "name": "search_messages",
+        "arguments": {
+          "topic": "lean-w0-kafka-limited",
+          "direction": "newest_first",
+          "max_matches": 2,
+          "max_messages_scanned": 100,
+          "max_value_bytes": 4096,
+          "timeout_seconds": 10
+        }
+      },
+      "argumentsFile": "fixtures/observed-output/kafka/native/limited.arguments.json",
+      "unchangedControl": false
+    },
+    {
+      "id": "native-no-gain",
+      "stratum": "retained-native",
+      "source": {
+        "kind": "file",
+        "file": "fixtures/observed-output/kafka/native/no-gain.text.json"
+      },
+      "inputBytes": 154,
+      "inputSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "call": {
+        "name": "search_messages",
+        "arguments": {
+          "topic": "lean-w0-kafka-no-gain",
+          "direction": "oldest_first",
+          "max_matches": 100,
+          "max_messages_scanned": 100,
+          "max_value_bytes": 4096,
+          "timeout_seconds": 10
+        }
+      },
+      "argumentsFile": "fixtures/observed-output/kafka/native/no-gain.arguments.json",
+      "unchangedControl": true
+    },
+    {
+      "id": "seen-named-addresses",
+      "stratum": "seen-protocol-8",
+      "source": {
+        "kind": "corpus-case",
+        "file": "fixtures/observed-output/readable-kafka/corpus.json",
+        "caseId": "named-addresses"
+      },
+      "inputBytes": 2627,
+      "inputSHA256": "a0f3658d3804d066cc3e9537d9a0e08d178274bca960114d90d24afd6bea448c",
+      "call": {
+        "name": "search_messages",
+        "arguments": {
+          "topic": "lean-h8-lantern",
+          "direction": "oldest_first"
+        }
+      },
+      "unchangedControl": false
+    },
+    {
+      "id": "seen-limited-empty",
+      "stratum": "seen-protocol-8",
+      "source": {
+        "kind": "corpus-case",
+        "file": "fixtures/observed-output/readable-kafka/corpus.json",
+        "caseId": "limited-empty"
+      },
+      "inputBytes": 1521,
+      "inputSHA256": "5175aef97d5492aeeee95427227db5e93ac926c853e2b0de83157dfd3f81e950",
+      "call": {
+        "name": "search_messages",
+        "arguments": {
+          "topic": "lean-h8-limited",
+          "direction": "newest_first",
+          "max_matches": 3
+        }
+      },
+      "unchangedControl": false
+    },
+    {
+      "id": "seen-literal-no-gain",
+      "stratum": "seen-protocol-8",
+      "source": {
+        "kind": "corpus-case",
+        "file": "fixtures/observed-output/readable-kafka/corpus.json",
+        "caseId": "literal-no-gain"
+      },
+      "inputBytes": 718,
+      "inputSHA256": "046357ef2b6be151d2daed6d00b208e7434c45b2d78a370beb0904f60b15fbfb",
+      "call": {
+        "name": "search_messages",
+        "arguments": {
+          "topic": "lean-h8-literals",
+          "direction": "oldest_first"
+        }
+      },
+      "unchangedControl": true
+    },
+    {
+      "id": "seen-empty-no-gain",
+      "stratum": "seen-protocol-8",
+      "source": {
+        "kind": "corpus-case",
+        "file": "fixtures/observed-output/readable-kafka/corpus.json",
+        "caseId": "empty-no-gain"
+      },
+      "inputBytes": 172,
+      "inputSHA256": "38aebf478fa465af4f9e7d8640581e614075a65f94bdfd664955cc74faaddf78",
+      "call": {
+        "name": "search_messages",
+        "arguments": {
+          "topic": "lean-h8-empty",
+          "direction": "oldest_first"
+        }
+      },
+      "unchangedControl": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+✖ local groups keep A,A,B,A contiguous, ordered and explicit without address references (9.114057ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 254.170795
+
+✖ failing tests:
+
+test at tests/observed-output-kafka-local-groups.test.ts:1:2752
+✖ local groups keep A,A,B,A contiguous, ordered and explicit without address references (9.114057ms)
+  AssertionError [ERR_ASSERTION]: Duplicate occurrence identity
+      at validateRecord (/workspace/scratch/774e6fc7127d/lean-l99-groups-author/tests/helpers/kafka-local-groups-oracle.ts:70:10)
+      at expand (/workspace/scratch/774e6fc7127d/lean-l99-groups-author/tests/helpers/kafka-local-groups-oracle.ts:102:9)
+      at <anonymous> (/workspace/scratch/774e6fc7127d/lean-l99-groups-author/tests/helpers/kafka-local-groups-oracle.ts:114:48)
+      at Array.map (<anonymous>)
+      at reconstructKafkaLocalGroups (/workspace/scratch/774e6fc7127d/lean-l99-groups-author/tests/helpers/kafka-local-groups-oracle.ts:112:32)
+      at assertKafkaLocalGroupsExact (/workspace/scratch/774e6fc7127d/lean-l99-groups-author/tests/helpers/kafka-local-groups-oracle.ts:119:16)
+      at changed (/workspace/scratch/774e6fc7127d/lean-l99-groups-author/tests/observed-output-kafka-local-groups.test.ts:36:3)
+      at TestContext.<anonymous> (/workspace/scratch/774e6fc7127d/lean-l99-groups-author/tests/observed-output-kafka-local-groups.test.ts:50:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,5 +1,21 @@
 # Utility and competitive follow-up
 
+The user subsequently authorized continuation after protocol 8. The separate
+[offline contiguous-group feasibility investigation](LOCAL-GROUPS-FEASIBILITY-RESULTS.md)
+is now complete in [draft PR #198](https://github.com/gustavomhss/HuGR-Lean/pull/198).
+Its fixed unregistered prototype reconstructs five transformed inputs and leaves
+three controls byte-exact. Complete result-byte savings are 32.54596% on four
+retained native captures and 4.84319% on four seen protocol-8 diagnostics; these
+are separate strata, not token or comprehension results. House independently
+verified the economics and recommends no new campaign; Lamport approved only
+offline preservation. Code `a130d3366f76d6bad4304dbf7975075adfb1d13b` passed
+exact-SHA Linux CI 47667049201. All first-measurement outputs, original CI ZIP,
+mutation logs and separately sealed reviews are retained. Production source and
+historical studies remain unchanged. This phase closes without new model calls,
+native integration, utility promotion, merge or release. A possible future
+opportunity requires sufficiently large repeated tuples and measured real
+workload prevalence; it is not an automatic next campaign.
+
 The user authorized a separate named-record correction after the protocol-7
 HOLD. That bounded [protocol-8 study](CLIENT-UTILITY-READABLE-KAFKA-PROTOCOL.md)
 has now completed all 16 fresh sessions with qualified native observation and
