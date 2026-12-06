@@ -1,0 +1,113 @@
+{
+  "schema": "contract-v11-independent-validation-1",
+  "reviewer": "Lamport",
+  "reviewedAt": "2026-12-06T22:41:13.029Z",
+  "candidateSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+  "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+  "pinsSHA256": "7c8c0b87740d7d015d0818c1101e2aa4ae7ecf0494393476295f27d5cc117ba9",
+  "qualificationSHA256": "343826f43f4b11fe08b83baa3cada2862cb66b30658840df1e8c5f1905ee6d5e",
+  "artifactSHA256": "35ce1672392fb76dbac0248ec8dfff2e06433aa99c18280e191f6c83982e9300",
+  "taskRevisionSHA256": "156bfdd4360adc2afd8d869912a89e20587360d66469cebd72493f5a959e8173",
+  "outputDirectory": "/tmp/louis100-p11-execution-20261206",
+  "ciRunID": 47709155193,
+  "runAttempt": 1,
+  "runtime": {
+    "version": "v24.22.3",
+    "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+  },
+  "sourceFilesComparedToCommit": 70,
+  "builtJavaScriptFiles": 97,
+  "frozenAssets": 248,
+  "workflows": 32,
+  "ciArchive": {
+    "members": 386,
+    "unpackedBytes": 4531820,
+    "archiveSHA256": "35ce1672392fb76dbac0248ec8dfff2e06433aa99c18280e191f6c83982e9300"
+  },
+  "preparedArchive": {
+    "members": 251,
+    "unpackedBytes": 2843262,
+    "archiveSHA256": "ba140c67fcf76f3111b9f8bbf45c63a6ea19166d6a964188b2df77273ff86862"
+  },
+  "rawControls": [
+    {
+      "id": "normal-current",
+      "knownTokens": 49,
+      "sdkCalls": 1,
+      "nativeEvents": 72,
+      "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+      "reanalysisSHA256": "dbadf4e9199b058bc318ded2de2d81dbb0eb129df0a4a9f7eee7d37d605c55e0"
+    },
+    {
+      "id": "normal-explicit",
+      "knownTokens": 49,
+      "sdkCalls": 1,
+      "nativeEvents": 72,
+      "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+      "reanalysisSHA256": "f470f23083967956bbebba04f5a43c9645e2e5eb43c8270a3c21dbe8656aaa84"
+    },
+    {
+      "id": "malformed-explicit",
+      "knownTokens": 49,
+      "sdkCalls": 1,
+      "nativeEvents": 72,
+      "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+      "reanalysisSHA256": "3be840c4f11313897cc6600528c5e0f96d07d9f5e8d289165f2977e471998c98"
+    },
+    {
+      "id": "forced-current",
+      "knownTokens": 49,
+      "sdkCalls": 1,
+      "nativeEvents": 72,
+      "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+      "reanalysisSHA256": "c6cb790107cf1eead219ef2bb2e9d1f2d3a1e6124f82a2539729b0231e6cf2f4"
+    }
+  ],
+  "preservation": [
+    {
+      "id": "case-1-versions",
+      "changed": true,
+      "roundtrip": true,
+      "originalSHA256": "cd472c56aa104a09859d4e1140594e8ff660a7091bc10c9c89cba0f41949b182",
+      "viewSHA256": "00bbbe41a0386e99d6873de0da608580074f11c78ac64262899316ec9d0dbb7d",
+      "originalBytes": 21519,
+      "viewBytes": 11810
+    },
+    {
+      "id": "case-2-partial-fanout",
+      "changed": true,
+      "roundtrip": true,
+      "originalSHA256": "992d545a09184a342ee396a2bfe0ddcfe2ab79375726525c904a0f54c8efbac6",
+      "viewSHA256": "1cad4ff804c6e1b07c130d18a2ad78dc15432474781c1457b8c49d71db683427",
+      "originalBytes": 5799,
+      "viewBytes": 3603
+    },
+    {
+      "id": "case-3-unrelated-equal",
+      "changed": true,
+      "roundtrip": true,
+      "originalSHA256": "b5fa6658e2e92c29c13702582f38cb69290c94ce0f1728c908c3fabf729bf5c8",
+      "viewSHA256": "a8a24ad43b2f0e383e8cbbed2f339d7e9a1f4ab6904ee070751008ea0d764a39",
+      "originalBytes": 7319,
+      "viewBytes": 3762
+    },
+    {
+      "id": "case-4-no-gain",
+      "changed": false,
+      "roundtrip": true,
+      "originalSHA256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60",
+      "viewSHA256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60",
+      "originalBytes": 2728,
+      "viewBytes": 2728
+    }
+  ],
+  "dependencies": {
+    "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+    "treeFiles": 3649,
+    "treeDirectories": 270,
+    "treeLinks": 7
+  },
+  "outputAbsent": true,
+  "modelsCalled": 0,
+  "sourceModified": false
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "contract-v11-method-review-1",
+  "protocol": 11,
+  "reviewer": "House",
+  "independent": true,
+  "decision": "approved",
+  "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+  "pinsSHA256": "7c8c0b87740d7d015d0818c1101e2aa4ae7ecf0494393476295f27d5cc117ba9",
+  "candidateSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+  "qualificationSHA256": "343826f43f4b11fe08b83baa3cada2862cb66b30658840df1e8c5f1905ee6d5e",
+  "artifactSHA256": "35ce1672392fb76dbac0248ec8dfff2e06433aa99c18280e191f6c83982e9300",
+  "taskRevisionSHA256": "156bfdd4360adc2afd8d869912a89e20587360d66469cebd72493f5a959e8173",
+  "outputDirectory": "/tmp/louis100-p11-execution-20261206",
+  "ciRunID": 47709155193,
+  "runAttempt": 1,
+  "reviewedAt": "2026-12-06T22:40:36.154035+00:00",
+  "reviewScope": "Final independent AI method/admission review of the exact pre-inference P11 package; no model performance judgment.",
+  "lens": "Adversarial diagnosis and correction (House lens); not a real-person review.",
+  "sourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "contractSHA256": "4c2a6f8a1b0ca42f212d63d1d86d4ef252696e71f706fb2ac6acd6b52832a86d",
+  "corpusManifestSHA256": "1c5ec5b8d65ba8923032a1a47c855a94ef80bc02c2e0542c9b27770773aef2f2",
+  "packageDirectory": "/workspace/scratch/0bf89586e39f/p11-study/fixtures/observed-output/contract-v11/admission/source-3ca6ca31",
+  "bundleDirectory": "/workspace/scratch/0bf89586e39f/p11-study/fixtures/observed-output/contract-v11/admission/source-3ca6ca31/prepared",
+  "reviewInputSHA256": "3cebaa45f8f56687240881c2382c3fd21b586e20cd945ecc34a24abc043d3ef1",
+  "ci": {
+    "id": 47709155193,
+    "head_sha": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+    "workflow_sha": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+    "platform": "linux",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "run_attempt": 1,
+    "workflow": "response-contract-study.yml"
+  },
+  "evidence": {
+    "archive": {
+      "file": "ci-proof.zip",
+      "bytes": 664790,
+      "sha256": "35ce1672392fb76dbac0248ec8dfff2e06433aa99c18280e191f6c83982e9300"
+    },
+    "artifactMetadata": {
+      "file": "artifact.json",
+      "bytes": 807,
+      "sha256": "de96d501898f6ead05ecfb35263ca29ea770159df0d5a22ae0371e98ee4c0b98"
+    },
+    "ciRun": {
+      "file": "ci-run.json",
+      "bytes": 13562,
+      "sha256": "728c3128a050708c834023a67985ea13ff5bf1e3a74c3bf3c87869d927f38a28"
+    },
+    "index": {
+      "file": "ci-index.json",
+      "bytes": 68131,
+      "sha256": "059c9f53dc893af2d0eba2a10cc2087920013f54a5736e2ae27c44b0872fc8b6"
+    },
+    "unpackedDirectory": "ci-unpacked"
+  },
+  "verification": {
+    "archiveMembers": 386,
+    "archiveUnpackedBytes": 4531820,
+    "frozenAssets": 248,
+    "pinnedSourceFilesMatchingGitHEAD": 70,
+    "readOnlyBundleValidationPassed": true,
+    "rawNativeControlReanalysisPassed": true,
+    "wholeStringPreservationPassed": true,
+    "singletonByteIdentical": true,
+    "prospectiveCommonTaskRevisionVerified": true,
+    "actualLocalDependencyTreeVerified": true,
+    "exactOfficialNodeVerified": true,
+    "exactNpmRuntimeVerified": true,
+    "executionDirectoryAbsentAtReview": true,
+    "newModelCallsByReviewer": 0,
+    "newProviderCallsByReviewer": 0,
+    "otherFinalReviewRead": false,
+    "sourceModified": false
+  },
+  "blockers": [],
+  "interpretationLimits": [
+    "The controlled native corpus includes semantic advice whose repetition differs between representations.",
+    "Four cases and two trials support a bounded descriptive diagnosis, without universal reliability, superiority or noninferiority claims.",
+    "Administrative blinding does not conceal representation or public system content.",
+    "Method admission assigns no answer correctness or deployment acceptance; prior P10 HOLD remains immutable.",
+    "Default Kafka reducer activation requires separate final integration isolation; this historical study bundle is not delivery qualification."
+  ],
+  "reportFile": "/tmp/louis100-p11-house-method-review.md",
+  "reportSHA256": "366e097bde638cf3839064a21dc62e760b9e5bb22101a3762031571c4407937c"
+}
