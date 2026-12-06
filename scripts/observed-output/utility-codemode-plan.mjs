@@ -135,7 +135,7 @@ export async function validateRuntime({ dependenciesRoot, executablePath, pins, 
   const require = createRequire(path.join(path.resolve(dependenciesRoot), "package.json"));
   assert.equal(hash(await readFile(require.resolve("@cloudflare/codemode/browser"))), pins.runtime.officialEntrySha256, "Changed official Code Mode entry");
   for (const [name, version] of Object.entries(pins.runtime.versions)) assert.equal(JSON.parse(await readFile(path.join(dependenciesRoot, "node_modules", name, "package.json"))).version, version);
-  assert.equal(hash(json(descriptor)), pins.runtimeDescriptorSHA256, "Changed complete official descriptor");
+  if (descriptor !== undefined) assert.equal(hash(json(descriptor)), pins.runtimeDescriptorSHA256, "Changed complete official descriptor");
   if (executablePath !== undefined) assert.equal(hash(await readFile(executablePath)), pins.runtime.browserExecutableSHA256, "Changed browser executable");
 }
 async function candidateViews(directory, corpus) {
@@ -162,7 +162,8 @@ export async function prepare({ candidateRoot, qualification, pins, pinsSHA256, 
   for (const item of q.builtFiles) add("candidate/dist/" + item.file, await readFile(path.join(dist, safe(item.file))), item.sha256);
   add("candidate/package.json", await readFile(path.join(candidateRoot, "package.json")), trusted.packageSHA256);
   assert.equal(JSON.parse(assets.get("candidate/package.json")).type, "module");
-  const { describeCodeMode } = await import(pathToFileURL(path.join(HERE, "codemode-runtime.mjs")).href), descriptor = await describeCodeMode({ dependenciesRoot });
+  await validateRuntime({ dependenciesRoot, pins: trusted });
+  const { describeCodeMode } = await import(pathToFileURL(path.join(HERE, "codemode-runtime.mjs")).href), descriptor = await describeCodeMode({ dependenciesRoot, expectedRuntime: trusted.runtime });
   await validateRuntime({ dependenciesRoot, pins: trusted, descriptor }); assets.set("runtime-descriptor.json", Buffer.from(json(descriptor)));
   add("runtime-package-lock.json", await readFile(path.join(dependenciesRoot, "package-lock.json")), trusted.runtime.packageLockSHA256);
   add("client-model.json", await readFile(path.join(ROOT, "docs/plans/observed-output/client-model-nemotron.json")), MODEL_METADATA_SHA256);

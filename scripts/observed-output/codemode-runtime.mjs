@@ -14,9 +14,14 @@ const PINNED = Object.freeze({ "@cloudflare/codemode": "0.5.7", acorn: "8.17.0",
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 const errorRecord = error => ({ name: error?.name ?? "Error", message: error?.message ?? String(error) });
 const descriptorOf = ({ name, description, inputSchema, outputSchema }) => ({ name, description, inputSchema, outputSchema });
+const hashPin = (actual, expected, label) => {
+  assert(typeof expected === "string" && /^[0-9a-f]{64}$/.test(expected), label + " SHA256 pin is required");
+  assert.equal(actual, expected, label + " SHA256 pin mismatch");
+};
 
-async function dependencies(dependenciesRoot) {
+async function dependencies(dependenciesRoot, expectedRuntime) {
   assert.equal(typeof dependenciesRoot, "string", "An explicitly installed, reviewed dependenciesRoot is required");
+  if (expectedRuntime !== undefined) assert(expectedRuntime && typeof expectedRuntime === "object" && !Array.isArray(expectedRuntime), "Invalid expectedRuntime");
   const root = resolve(dependenciesRoot), require = createRequire(join(root, "package.json")), versions = {};
   for (const [name, expected] of Object.entries(PINNED)) {
     const metadata = JSON.parse(await readFile(join(root, "node_modules", name, "package.json"), "utf8"));
@@ -24,13 +29,19 @@ async function dependencies(dependenciesRoot) {
     versions[name] = metadata.version;
   }
   const entry = require.resolve("@cloudflare/codemode/browser");
+  const officialEntrySha256 = sha256(await readFile(entry));
+  if (expectedRuntime !== undefined) {
+    assert.deepEqual(versions, expectedRuntime.versions, "Research dependency versions pin mismatch");
+    hashPin(sha256(await readFile(join(root, "package-lock.json"))), expectedRuntime.packageLockSHA256, "Package lock");
+    hashPin(officialEntrySha256, expectedRuntime.officialEntrySha256, "Official entry");
+  }
   const official = await import(pathToFileURL(entry).href);
-  return { root, require, official, versions, officialEntrySha256: sha256(await readFile(entry)) };
+  return { root, require, official, versions, officialEntrySha256 };
 }
 
-/** Generates the actual official descriptor; constructing the executor does not execute code. */
-export async function describeCodeMode({ dependenciesRoot }) {
-  const { official } = await dependencies(dependenciesRoot);
+/** Pin omission is reserved for technical bootstrap descriptor discovery, never an execution. */
+export async function describeCodeMode({ dependenciesRoot, expectedRuntime }) {
+  const { official } = await dependencies(dependenciesRoot, expectedRuntime === undefined ? undefined : structuredClone(expectedRuntime));
   return descriptorOf(official.createBrowserCodeTool({ tools: [{ ...HISTORICAL_READER,
     execute: () => { throw new Error("Descriptor-only reader cannot execute"); },
   }], executor: new official.IframeSandboxExecutor() }));
@@ -52,7 +63,7 @@ async function bounded(promise, milliseconds) {
  * whole process (including preparation and unresolved native shutdown); cleanupComplete is evidence,
  * never assumed. No browser installation, producer call, provider credential or oracle is supplied.
  */
-export async function runCodeModeReplay({ dependenciesRoot, call, text, code, executablePath,
+export async function runCodeModeReplay({ dependenciesRoot, expectedRuntime, call, text, code, executablePath,
   executorTimeoutMilliseconds = 30000, wallTimeoutMilliseconds = 45000, shutdownGraceMilliseconds = 5000 }) {
   assert.equal(typeof code, "string");
   for (const value of [executorTimeoutMilliseconds, wallTimeoutMilliseconds, shutdownGraceMilliseconds])
@@ -60,11 +71,17 @@ export async function runCodeModeReplay({ dependenciesRoot, call, text, code, ex
   assert(executorTimeoutMilliseconds < wallTimeoutMilliseconds, "Wall timeout must allow the official timeout to settle");
   if (executablePath !== undefined) assert.equal(typeof executablePath, "string");
   const reader = createCapturedCopyReader({ call, text });
-  const deps = await dependencies(dependenciesRoot);
+  assert(expectedRuntime && typeof expectedRuntime === "object" && !Array.isArray(expectedRuntime), "expectedRuntime is required for execution");
+  const pins = structuredClone(expectedRuntime);
+  assert.equal(typeof executablePath, "string", "A pinned executablePath is required for execution");
+  assert(typeof pins.bundleSha256 === "string" && /^[0-9a-f]{64}$/.test(pins.bundleSha256), "Bundle SHA256 pin is required");
+  assert(typeof pins.browserVersion === "string" && pins.browserVersion.length > 0, "Browser version pin is required");
+  hashPin(sha256(await readFile(executablePath)), pins.browserExecutableSHA256, "Browser executable");
+  const deps = await dependencies(dependenciesRoot, pins);
   const descriptor = descriptorOf(deps.official.createBrowserCodeTool({ tools: [{ ...HISTORICAL_READER,
     execute: () => { throw new Error("Node descriptor cannot execute"); },
   }], executor: new deps.official.IframeSandboxExecutor() }));
-  const { build } = deps.require("esbuild"), { chromium } = deps.require("playwright");
+  const { build } = deps.require("esbuild");
   // Inline the exact shared module into a fixed virtual sourcefile: no checkout path enters bundle comments.
   const deliverySource = await readFile(new URL("./codemode-delivery.mjs", import.meta.url), "utf8");
   const bundle = await build({ absWorkingDir: deps.root, stdin: {
@@ -74,6 +91,8 @@ export async function runCodeModeReplay({ dependenciesRoot, call, text, code, ex
   assert.equal(bundle.outputFiles.length, 1);
   const script = bundle.outputFiles[0].text;
   const runtime = { versions: deps.versions, officialEntrySha256: deps.officialEntrySha256, bundleSha256: sha256(script), browserVersion: null };
+  hashPin(runtime.bundleSha256, pins.bundleSha256, "Bundle");
+  const { chromium } = deps.require("playwright");
   const lifecycle = { startedAt: new Date().toISOString(), finishedAt: null, wallTimedOut: false, iframeTimedOut: false,
     browserPid: null, launchPending: false, cleanupComplete: false, forcedKill: false, exitCode: null, signalCode: null,
     cleanupErrors: [], networkRequests: [], browserConsole: [], pageErrors: [] };
@@ -101,6 +120,7 @@ export async function runCodeModeReplay({ dependenciesRoot, call, text, code, ex
     await launchPromise; checkActive();
     const browser = await chromium.connect(server.wsEndpoint(), { timeout: wallTimeoutMilliseconds }); checkActive();
     runtime.browserVersion = browser.version();
+    assert.equal(runtime.browserVersion, pins.browserVersion, "Browser version pin mismatch");
     const context = await browser.newContext({ serviceWorkers: "block", acceptDownloads: false }); checkActive();
     await context.route("**/*", async route => {
       lifecycle.networkRequests.push({ url: route.request().url(), method: route.request().method() });

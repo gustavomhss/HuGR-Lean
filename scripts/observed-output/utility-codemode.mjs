@@ -191,8 +191,9 @@ export async function run({ bundle, out, opencode, dependenciesRoot, executableP
   assert.equal(process.platform, "linux"); bundle = path.resolve(bundle); out = path.resolve(out); opencode = path.resolve(opencode);
   const checked = await validateBundle(bundle, manifestSHA256, pinsSHA256), { manifest, pins, config, descriptor } = checked;
   assert.equal(hash(await readFile(opencode)), CLIENT.binarySHA256); assert(executablePath, "Pinned browser executable required");
+  await validateRuntime({ dependenciesRoot, executablePath, pins });
   const { describeCodeMode } = await import(pathToFileURL(path.join(bundle, "harness/codemode-runtime.mjs")).href);
-  assert.deepEqual(await describeCodeMode({ dependenciesRoot }), descriptor); await validateRuntime({ dependenciesRoot, executablePath, pins, descriptor });
+  assert.deepEqual(await describeCodeMode({ dependenciesRoot, expectedRuntime: pins.runtime }), descriptor); await validateRuntime({ dependenciesRoot, executablePath, pins, descriptor });
   const { observeNativeSession } = await import(pathToFileURL(path.join(bundle, "harness/utility-client.mjs")).href);
   const { runSupervisedReplay, encodeReplayValue } = await import(pathToFileURL(path.join(bundle, "harness/codemode-supervisor.mjs")).href);
   const { decodeReplayValue } = await import(pathToFileURL(path.join(bundle, "harness/codemode-delivery.mjs")).href);
@@ -212,7 +213,7 @@ export async function run({ bundle, out, opencode, dependenciesRoot, executableP
       observe: args => observeNativeSession({ ...args, opencode, cwd, env, expectedResponseModel: pins.expectedResponseModel, expectedResponseProvider: pins.expectedResponseProvider }),
       replay: async ({ entry, code, workflow }) => {
         await validateRuntime({ dependenciesRoot, executablePath, pins, descriptor });
-        return runSupervisedReplay({ dependenciesRoot, call: entry.call, text: (await verified(bundle, entry.original)).toString("utf8"), code, executablePath,
+        return runSupervisedReplay({ dependenciesRoot, expectedRuntime: pins.runtime, call: entry.call, text: (await verified(bundle, entry.original)).toString("utf8"), code, executablePath,
           out: path.join(out, workflow, "official-runtime"), executorTimeoutMilliseconds: CONTROLS.cap.executorMilliseconds,
           wallTimeoutMilliseconds: CONTROLS.cap.runtimeWallMilliseconds, shutdownGraceMilliseconds: CONTROLS.cap.runtimeShutdownMilliseconds,
           processTimeoutMilliseconds: CONTROLS.cap.runtimeProcessMilliseconds });

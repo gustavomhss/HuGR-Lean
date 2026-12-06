@@ -149,21 +149,25 @@ export async function qualify({ dependenciesRoot, runtimeIdentity, browserRoot, 
   assert.equal(git("rev-parse", "HEAD:src"), SOURCE_TREE);
   assert.equal(git("diff", "4d915bc60066dc8d6263b2a374050160d0b79b1c", "--", "src", "package.json", "package-lock.json"), "");
   assert.equal(git("diff", "--diff-filter=MDT", "--name-only", "4d915bc60066dc8d6263b2a374050160d0b79b1c", "HEAD"), "", "Existing production/history files must remain unchanged");
-  const descriptor = await describeCodeMode({ dependenciesRoot });
+  const expectedRuntime = { versions: { "@cloudflare/codemode": "0.5.7", acorn: "8.17.0", esbuild: "0.28.2", playwright: "1.62.1" },
+    officialEntrySha256: "c0ec9b8a28fa99bf517f3e9e73efa1347cddf749ee7b6948b4c9e7606f30e706",
+    bundleSha256: "b43f13c7334df3bb327b26e0e4b26c4ec347a453e192406b3bf96515a16447a4",
+    browserVersion: "151.0.7922.34", packageLockSHA256: identity.packageLockSHA256, browserExecutableSHA256: identity.browserExecutableSHA256 };
+  const descriptor = await describeCodeMode({ dependenciesRoot, expectedRuntime });
   await mkdir(out, { recursive: false });
   await writeFile(join(out, "descriptor.json"), json(descriptor), { flag: "wx" });
   await writeFile(join(out, "input-manifest.json"), json(manifest), { flag: "wx" });
   await writeFile(join(out, "runtime-identity.json"), json(identity), { flag: "wx" });
-  const outcomes = []; let expectedRuntime;
+  const outcomes = []; let observedRuntime;
   for (const item of programs(entries)) {
-    const supervised = await runSupervisedReplay({ dependenciesRoot, executablePath, call: item.entry.call, text: item.entry.text,
+    const supervised = await runSupervisedReplay({ dependenciesRoot, executablePath, expectedRuntime, call: item.entry.call, text: item.entry.text,
       code: item.code, executorTimeoutMilliseconds: item.expected === "timeout" ? 100 : 30000,
       wallTimeoutMilliseconds: 35000, shutdownGraceMilliseconds: 5000,
       processTimeoutMilliseconds: item.expected === "preemption" ? 4000 : 45000, out: join(out, item.id) });
     let failure = null;
-    try { check(item, supervised, descriptor, expectedRuntime); }
+    try { check(item, supervised, descriptor, observedRuntime); }
     catch (error) { failure = { name: error.name, message: error.message }; }
-    expectedRuntime ??= supervised.execution?.runtime;
+    observedRuntime ??= supervised.execution?.runtime;
     const outcome = { id: item.id, expected: item.expected, passed: failure === null, failure, source: item.entry.id,
       sourceTextSHA256: item.entry.textSHA256, returnedTextSHA256: typeof supervised.execution?.output?.result === "string" ? hash(supervised.execution.output.result) : null,
       process: supervised.process, error: supervised.execution?.error ?? null, reader: supervised.execution?.reader ?? null,
@@ -174,7 +178,7 @@ export async function qualify({ dependenciesRoot, runtimeIdentity, browserRoot, 
   const report = { phase: "official-codemode-completed-receipt-qualification-v1", status: outcomes.every(x => x.passed) ? "qualified" : "failed",
     modelRequests: 0, kafkaProducerCalls: 0, manualProgramsOnly: true, head: git("rev-parse", "HEAD"), sourceTree: SOURCE_TREE,
     node: process.version, platform: process.platform, inputManifestSHA256: INPUT_SHA, descriptorSHA256: hash(json(descriptor)),
-    runtime: expectedRuntime ?? null, browser: identity, builtFiles, treeSHA256: hash(json(builtFiles)), outcomes,
+    runtime: observedRuntime ?? null, browser: identity, builtFiles, treeSHA256: hash(json(builtFiles)), outcomes,
     fourCompleteRoundTrips: outcomes.filter(x => x.expected === "identity" && x.passed).length,
     negativeControlsPassed: outcomes.filter(x => !["identity", "preemption"].includes(x.expected) && !x.expected.startsWith("delivery") && x.passed).length,
     deliveryControlsPassed: outcomes.filter(x => x.expected.startsWith("delivery") && x.passed).length,

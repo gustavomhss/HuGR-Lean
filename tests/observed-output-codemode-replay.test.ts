@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 // @ts-expect-error Research-only JavaScript boundary does not ship declarations.
 import { createCapturedCopyReader, HISTORICAL_READER, readCapturedCopyWire } from "../scripts/observed-output/codemode-replay.mjs";
 // @ts-expect-error Research-only JavaScript adapter does not ship declarations.
-import { runCodeModeReplay } from "../scripts/observed-output/codemode-runtime.mjs";
+import { describeCodeMode, runCodeModeReplay } from "../scripts/observed-output/codemode-runtime.mjs";
 // @ts-expect-error Shared browser-compatible research transport does not ship declarations.
 import { encodeReplayValue, decodeReplayValue, encodeReplayOutcome, encodeReplayArguments, ReplayValueError, REPLAY_DELIVERY_LIMIT_BYTES } from "../scripts/observed-output/codemode-delivery.mjs";
 
@@ -105,6 +108,46 @@ test("Code Mode rejects invalid execution requests before touching the runtime i
   for (const change of [{ code: 42 }, { executorTimeoutMilliseconds: 0 }, { wallTimeoutMilliseconds: 1 },
     { shutdownGraceMilliseconds: Infinity }, { executablePath: 42 }, { call: { name: "copy_messages", arguments: {} } }, { text: null }])
     await assert.rejects(runCodeModeReplay({ ...base, ...change }), (error: unknown) => error instanceof assert.AssertionError);
+});
+
+test("Code Mode pin guards reject mismatches before vendor entry evaluation", async () => {
+  const root = mkdtempSync(join(tmpdir(), "codemode-preimport-")), marker = join(root, "entry-ran"), executablePath = join(root, "browser-placeholder");
+  const hash = (text: string) => createHash("sha256").update(text).digest("hex"), wrong = "0".repeat(64);
+  const versions = { "@cloudflare/codemode": "0.5.7", acorn: "8.17.0", esbuild: "0.28.2", playwright: "1.62.1" };
+  const lock = '{"lockfileVersion":3}\n', browser = "never execute this fixture";
+  const entry = `import {writeFileSync} from 'node:fs'; writeFileSync(${JSON.stringify(marker)}, 'evaluated'); export const createBrowserCodeTool = () => ({name:'fixture'}); export class IframeSandboxExecutor {}`;
+  try {
+    writeFileSync(join(root, "package.json"), '{"type":"module"}'); writeFileSync(join(root, "package-lock.json"), lock);
+    writeFileSync(executablePath, browser);
+    for (const [name, version] of Object.entries(versions)) {
+      const directory = join(root, "node_modules", name); mkdirSync(directory, { recursive: true });
+      writeFileSync(join(directory, "package.json"), JSON.stringify({ name, version, type: "module",
+        ...(name === "@cloudflare/codemode" ? { exports: { "./browser": "./browser.mjs" } } : {}) }));
+    }
+    writeFileSync(join(root, "node_modules/@cloudflare/codemode/browser.mjs"), entry);
+    const expectedRuntime = { versions, officialEntrySha256: hash(entry), packageLockSHA256: hash(lock),
+      bundleSha256: wrong, browserVersion: "fixture-is-never-launched", browserExecutableSHA256: hash(browser) };
+    for (const mode of ["describe", "run"]) {
+      for (const [change, message] of [
+        [{ officialEntrySha256: wrong }, /Official entry SHA256 pin mismatch/],
+        [{ packageLockSHA256: wrong }, /Package lock SHA256 pin mismatch/],
+        [{ versions: { ...versions, acorn: "wrong" } }, /versions pin mismatch/],
+      ] as const) {
+        let rejected: any;
+        try {
+          const options = { dependenciesRoot: root, expectedRuntime: { ...expectedRuntime, ...change } };
+          if (mode === "describe") await describeCodeMode(options);
+          else await runCodeModeReplay({ ...options, ...source(), executablePath, code: "async () => {}" });
+        } catch (error) { rejected = error; }
+        assert.equal(existsSync(marker), false, "A mismatched vendor entry must never be evaluated");
+        assert(rejected); assert.match(rejected.message, message);
+      }
+    }
+    await assert.rejects(runCodeModeReplay({ dependenciesRoot: root, expectedRuntime: { ...expectedRuntime, browserExecutableSHA256: wrong },
+      ...source(), executablePath, code: "async () => {}" }), /Browser executable SHA256 pin mismatch/);
+    await assert.rejects(runCodeModeReplay({ dependenciesRoot: root, ...source(), executablePath, code: "async () => {}" }), /expectedRuntime is required/);
+    assert.equal(existsSync(marker), false);
+  } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
 test("Code Mode receipt arguments cross the wire losslessly before the exact-match gate", () => {

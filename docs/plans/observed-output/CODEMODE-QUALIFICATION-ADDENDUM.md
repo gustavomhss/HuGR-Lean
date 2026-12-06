@@ -96,3 +96,33 @@ mechanics; the synthetic 49 tokens are not economic study cost.
 The final CI and study reports, rather than this development narrative, supply
 the definitive head/run identities and results. Real requests require the
 separately reviewed Protocol 9 bundle and authorized provider access.
+
+## Final admission-order review, before activation
+
+The first complete CI at `c442ba674009757e43ac1c823f3ab225a7aed1b3`, run
+`47674629914`, passed all nineteen probes. Both reviewers independently verified
+the CI archive, 135 replay artifacts, 97 candidate files and the first prepared
+bundle. House independently reconstructed all 32 prompt/template files and
+verified all four representations. The prepared manifest was
+`48fcf167638aefe2379a4624a40bce72d638e4a4de4f8bbf81efa7e964f7016d`.
+
+Lamport then found that runtime hashes were checked too late: descriptor
+construction imported the entry before validating it, and the bundle pin was
+checked only after execution. The current bytes were correct, but the promised
+guard did not precede the action. That preparation is retained as superseded
+before activation, with zero real model requests.
+
+Execution now requires explicit runtime pins and the browser path. Versions,
+lock and entry hashes are checked before importing the vendor; executable bytes
+are checked before import/launch; the unchanged browser bundle is checked before
+loading Playwright or starting the browser; and the observed browser version is
+checked before page setup. Callers retain prechecks and the later evidence
+comparisons. A benign synthetic vendor module supplies a load marker for the
+regression: an early-import mutation makes the test fail, and exact restoration
+returns green. The final study harness's two accounting preservation probes were
+also rerun with raw host-saved logs after the caller changes.
+
+The protocol, questions, corpus, descriptor, prompts, views and browser bundle
+remain byte-identical. Updated runtime/harness pins, CI and a new prepared
+manifest are required before model execution; the superseded manifest is never
+an activated study.
