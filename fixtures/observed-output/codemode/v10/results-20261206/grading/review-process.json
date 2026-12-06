@@ -1,0 +1,32 @@
+{
+  "schema": "protocol10-grading-process-1",
+  "createdAt": "2026-12-06T20:52:05.130873+00:00",
+  "packetSHA256": "54cabd101c8b513084fe90b36064819ea52f1521c139b39080ef1bdbbc5d2e73",
+  "reviewers": [
+    {
+      "label": "House",
+      "agent": "/root/p10_house_blind",
+      "startedWithFreshContext": true
+    },
+    {
+      "label": "Lamport",
+      "agent": "/root/p10_lamport_blind",
+      "startedWithFreshContext": true
+    }
+  ],
+  "instructionsIdenticalExceptReviewerAndOutputPath": true,
+  "initialInputs": [
+    "reviewer/packet.json",
+    "the respective judgment template"
+  ],
+  "mappingAndCostsWithheldFromBothBeforeSeal": true,
+  "historicalAnswersAndPriorGradesWithheld": true,
+  "separateImmutableSealsBeforeComparison": true,
+  "criticalCorrectnessAgreements": 96,
+  "criticalCriteria": 96,
+  "wholeAnswerAgreements": 24,
+  "availableFinalAnswers": 24,
+  "booleanDisagreements": 0,
+  "independenceEvidence": "Operator context isolation and reviewer attestations; file hashing alone does not prove cognitive independence. Both are AI agents using the same available model family, not human judges.",
+  "afterSeal": "The operator checked actual delivered representations; a separate Lamport annotation addendum corrects presentation-only comments without changing any critical, whole-answer or completion-credit boolean."
+}

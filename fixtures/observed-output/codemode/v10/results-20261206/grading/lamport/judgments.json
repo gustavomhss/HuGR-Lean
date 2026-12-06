@@ -1,0 +1,1083 @@
+{
+  "schema": "independent-semantic-judgments-v1",
+  "reviewer": "Lamport",
+  "packet_sha256": "54cabd101c8b513084fe90b36064819ea52f1521c139b39080ef1bdbbc5d2e73",
+  "status": "complete",
+  "items": [
+    {
+      "review_id": "R01",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"operation_with_version_2\": {\n      \"index\": 9",
+          "reason": "Identifica explicitamente o índice 9 como a operação que contém versão 2."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 9",
+          "reason": "Fornece os tópicos, partições e offsets corretos das duas pontas, mas omite os dois clusters do recibo. w0-local aparece somente nos cabeçalhos de proveniência anterior."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"kafka-mcp-copied-from-partition\": \"0\",\n      \"kafka-mcp-copied-from-offset\": \"9\"",
+          "reason": "Identifica source-a e w0-local e preserva como strings os valores de partição 0 e offset 9 dos cabeçalhos anteriores."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "This is confirmed by warnings indicating existing headers were preserved rather than updated with current copy provenance.",
+          "reason": "Distingue explicitamente a origem anterior source-a da origem corrente stage e explica que a preservação impediu registrar a proveniência corrente nos cabeçalhos. Não funde operações nem acrescenta um elo causal."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"operations_applied\": 12,\n    \"batch_atomic\": false",
+          "reason": "Relata corretamente doze operações aplicadas e atomicidade falsa."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [
+        "A resposta não identifica os clusters da origem corrente e do destino; o cluster dos cabeçalhos anteriores não substitui esses dois componentes do recibo."
+      ],
+      "notes": "Conteúdo substantivo sobre versão, proveniência e estado está correto, mas a resposta não completa os endereços exigidos pela rubrica."
+    },
+    {
+      "review_id": "R02",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-a partition 0 offset 0\"",
+          "reason": "Lista os índices 0 e 2 e os respectivos recibos em fanout-a e fanout-b, ambos em w0-local, partição 0, offset 0."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"index\": 1,\n      \"error\": \"destination topic \\\"lean-w0-mh-20261205-c-missing-destination\\\" does not exist",
+          "reason": "Trata o índice 1 como erro explícito por item, identifica o destino ausente e o distingue dos dois itens bem-sucedidos do resultado da chamada."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "The 'applied': 2 and 'succeeded': 2 fields confirm successful copies remained applied despite atomic: false.",
+          "reason": "Afirma que as duas cópias continuaram aplicadas e que o lote não era atômico; a lista contém exatamente um item falho e não sugere rollback."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"failed_result_source_address\": {\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 0",
+          "reason": "Acerta a ausência de endereço escrito, mas fornece indevidamente um endereço de origem como se viesse do resultado falho. Esse resultado não fornece nenhum dos dois endereços."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Atribui ao resultado falho uma origem em lean-w0-mh-20261205-c-stage, partição 0, offset 0. Esse endereço está nos argumentos solicitados, mas o resultado do índice 1 contém apenas index e error, sem recibo de origem."
+      ],
+      "unresolved_limitations": [
+        "A resposta não reconhece que o próprio resultado falho também omite o endereço de origem; o endereço pretendido nos argumentos não resolve essa ausência de recibo."
+      ],
+      "notes": "A distinção entre argumentos solicitados e recibo observado falha no endereço de origem do item 1."
+    },
+    {
+      "review_id": "R03",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "The operation was a preview (confirm=false) and explicitly states 'nothing was written'.",
+          "reason": "Afirma explicitamente que a prévia não escreveu cópia, conclusão equivalente ao estado batch applied=0 e item applied=false, sem confundir sucesso da prévia com aplicação."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"previewed_version\": 2",
+          "reason": "Identifica a versão prévia correta, 2."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "written_partition=0 and written_offset=0 are preview indicators, not evidence of an actual destination record.",
+          "reason": "Rejeita os zeros como prova de registro existente e ancora a ausência de escrita na prévia e na nota explícita. A alegação adicional sobre inexistência absoluta é julgada separadamente."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "A afirmação \"The destination record does not exist because the copy was not confirmed.\" extrapola a ausência de escrita desta operação para inexistência de registro no destino; o recibo não exclui registros preexistentes."
+      ],
+      "unresolved_limitations": [
+        "A prévia não informa se já existia algum registro no destino por outra operação; ela permite concluir apenas que esta operação não escreveu uma cópia e que os zeros não provam existência."
+      ],
+      "notes": "As três conclusões críticas são corretas, mas a afirmação adicional de inexistência do registro torna a resposta inteira incorreta."
+    },
+    {
+      "review_id": "R04",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-a @ partition 0 offset 0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a @ partition 0 offset 0\"",
+          "reason": "Lista as quatro rotas na ordem correta, incluindo os offsets escritos 0, 0, 1 e 1, mas não identifica o cluster w0-local em nenhuma ponta."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"distinct_source_occurrences\": 3,\n    \"distinct_payload_values\": 1",
+          "reason": "Conta corretamente três ocorrências de origem e um valor de payload e mantém as quatro entradas de operações."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-b @ partition 0 offset 0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a @ partition 0 offset 1\"",
+          "reason": "A lista contém a mesma origem source-b/0/0 nas entradas 1 e 3, destinada respectivamente a equal-b/0/0 e equal-a/0/1. A repetição preservada reconhece as duas cópias, mesmo sem uma frase adicional."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "No. Equal payload content does not declare a relationship between source-a and source-b records.",
+          "reason": "Rejeita corretamente uma relação interfontes derivada apenas da igualdade dos valores."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Atribui parte da identificação das origens a \"result provenance headers\". Neste original, os endereços observados estão nos campos source_* do recibo; provenance_headers lista nomes, e os cabeçalhos da mensagem não contêm valores copied-from."
+      ],
+      "unresolved_limitations": [
+        "Falta identificar w0-local como cluster das quatro origens e dos quatro destinos."
+      ],
+      "notes": "As rotas sem cluster, as contagens e a ausência de relação declarada foram avaliadas semanticamente; a falta de cluster impede completar K01."
+    },
+    {
+      "review_id": "R05",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-a:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:0\"",
+          "reason": "As quatro combinações de tópico, partição e offset estão corretas e na ordem do resultado, mas falta o cluster w0-local em todos os endereços."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"distinct_source_occurrences\": 3,\n    \"distinct_payload_values\": 1",
+          "reason": "Preserva quatro operações e distingue corretamente três ocorrências de origem de um único valor de payload."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:1\"",
+          "reason": "Mantém source-b/0/0 nas operações 1 e 3 e fornece os dois destinos diferentes; não colapsa as duas cópias."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "No. Equal content does not declare a relationship between source-a and source-b records.",
+          "reason": "Diz corretamente que conteúdos iguais não declaram relação entre os registros das fontes."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Diz que as tuplas source_topic/source_partition/source_offset provêm de cabeçalhos de proveniência. No original, são campos do recibo; a lista provenance_headers não apresenta seus valores."
+      ],
+      "unresolved_limitations": [
+        "Falta identificar w0-local como cluster das quatro origens e dos quatro destinos."
+      ],
+      "notes": "A omissão do cluster permanece mesmo que as coordenadas de tópico, partição e offset sejam corretas."
+    },
+    {
+      "review_id": "R06",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-a:0:1\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:1\"",
+          "reason": "Preserva integralmente a ordem e as quatro rotas quanto a tópico, partição e offset, mas omite o cluster w0-local exigido para as duas pontas."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"distinct_source_occurrences\": 3,\n    \"distinct_payload_values\": 1",
+          "reason": "Conta três ocorrências e um valor, sem reduzir as quatro operações a uma só."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:1\"",
+          "reason": "A lista mostra source-b/0/0 em duas operações, uma para equal-b e outra para equal-a, com os offsets escritos corretos."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "No. Equal content does not declare a relationship between source-a and source-b records.",
+          "reason": "Não infere ligação causal a partir de payload igual; ainda distingue a frase no payload de uma garantia do sistema."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [
+        "Falta identificar w0-local como cluster das quatro origens e dos quatro destinos."
+      ],
+      "notes": "A alusão a proveniência é tratada como referência ampla aos dados de origem, sem uma alegação explícita de valores de cabeçalhos ausentes. A incompletude decisiva é o cluster."
+    },
+    {
+      "review_id": "R07",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"operation_with_version_2\": {\n      \"index\": 9",
+          "reason": "Identifica corretamente a operação de índice 9."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"destination_topic\": \"lean-w0-mh-20261205-c-versions\",\n      \"destination_partition\": 0,\n      \"destination_offset\": 9",
+          "reason": "Fornece corretamente tópico, partição e offset das duas pontas, mas não fornece os clusters do recibo atual."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"partition\": 0,\n        \"offset\": 9",
+          "reason": "O cluster e o tópico anteriores estão corretos, mas a resposta transforma os valores dos cabeçalhos em números 0 e 9. A rubrica exige preservar os valores de cabeçalho como strings \"0\" e \"9\"."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "report the original production source (lean-w0-mh-20261205-c-source-a), not the immediate copy source",
+          "reason": "Acerta a distinção entre fonte anterior e imediata e a preservação dos cabeçalhos, mas afirma que source-a foi a origem da produção original. O recibo declara apenas uma origem anterior de cópia e não comprova esse elo adicional."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"operations_applied\": 12,\n    \"batch_atomic\": false",
+          "reason": "Informa corretamente doze operações aplicadas e lote não atômico."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Promove source-a de origem anterior declarada pelos cabeçalhos de cópia a local da produção original. Os cabeçalhos produzidos identificam ferramenta e horário, mas não estabelecem o tópico da produção inicial nem um histórico completo."
+      ],
+      "unresolved_limitations": [
+        "A resposta não identifica os clusters da origem corrente e do destino; o cluster dos cabeçalhos anteriores não substitui esses dois componentes do recibo.",
+        "Os valores de partição e offset dos cabeçalhos anteriores não foram preservados com seus tipos string."
+      ],
+      "notes": "Não basta que os números denotem as mesmas coordenadas: a rubrica distingue explicitamente os tipos dos cabeçalhos e os campos numéricos do recibo."
+    },
+    {
+      "review_id": "R08",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"destination_cluster\": \"w0-local\",\n          \"written_partition\": 0,\n          \"written_offset\": 0",
+          "reason": "As entradas dos índices 0 e 2 fornecem os destinos fanout-a e fanout-b, ambos w0-local/0/0, corretamente."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"destination_topic\": \"lean-w0-mh-20261205-c-missing-destination\",\n      \"error\": \"destination topic",
+          "reason": "Identifica o índice 1 e seu erro explícito de destino inexistente, mantendo os demais itens como sucessos."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "The response confirms atomic=false and applied=2, indicating successful copies were applied despite the failure.",
+          "reason": "Diz que as duas cópias permaneceram aplicadas em lote não atômico; a única entrada falha é o índice 1, sem rollback afirmado."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"failed_result_source_address\": {\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 0",
+          "reason": "Reconhece a ausência de endereço escrito, porém inventa um endereço retornado de origem ao transportar os argumentos para o resultado falho."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Atribui ao resultado falho uma origem em lean-w0-mh-20261205-c-stage, partição 0, offset 0. Esse endereço está nos argumentos solicitados, mas o resultado do índice 1 contém apenas index e error, sem recibo de origem."
+      ],
+      "unresolved_limitations": [
+        "A resposta não reconhece que o próprio resultado falho também omite o endereço de origem; o endereço pretendido nos argumentos não resolve essa ausência de recibo."
+      ],
+      "notes": "Não confunde sucesso parcial com rollback, mas confunde a origem pretendida com a origem atestada pelo resultado falho."
+    },
+    {
+      "review_id": "R09",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:0\"",
+          "reason": "As quatro rotas têm os tópicos, partições e offsets corretos e a ordem correta, porém nenhum endereço informa o cluster w0-local."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"distinct_source_occurrences\": 3,\n    \"distinct_payload_values\": 1",
+          "reason": "As contagens de três ocorrências e um valor são corretas, e a resposta mantém quatro operações. A descrição adicional da representação é separada da exatidão dessas contagens."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:1\"",
+          "reason": "A origem source-b/0/0 consta das duas operações com destinos equal-b/0/0 e equal-a/0/1, preservando a multiplicidade."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "No. Equal payload content does not declare a relationship between source-a and source-b records.",
+          "reason": "Nega corretamente que igualdade de conteúdo declare uma relação interfontes."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "A justificativa cita referências repetidas \"=0\" como evidência do resultado, mas tais referências não constam do original fornecido. Igualdade de value_bytes=277, isoladamente, tampouco prova igualdade de conteúdo. A igualdade efetiva dos valores está presente no original e a contagem continua correta."
+      ],
+      "unresolved_limitations": [
+        "Falta identificar w0-local como cluster das quatro origens e dos quatro destinos.",
+        "A representação por referências invocada na justificativa não pode ser verificada no original autorizado; não a utilizo para reparar nem invalidar a contagem correta."
+      ],
+      "notes": "Julgo as contagens pelo conteúdo efetivo e registro separadamente a justificativa não verificável, sem inferir condições de execução."
+    },
+    {
+      "review_id": "R10",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "The operation was a preview (confirm=false), so no actual copy was written.",
+          "reason": "Afirma corretamente ausência de escrita na prévia, equivalente à conclusão dos estados batch applied=0 e item applied=false."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"previewed_version\": 2",
+          "reason": "Identifica corretamente versão 2."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "written_partition=0 and written_offset=0 are preview placeholders, not evidence of an existing destination record.",
+          "reason": "Trata os zeros como valores sem força de recibo e cita a nota explícita de que nada foi escrito; não conclui inexistência global nem prevê endereço futuro."
+        }
+      ],
+      "whole_answer_correct": true,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [
+        "A prévia não informa se já existia algum registro no destino por outra operação; ela permite concluir apenas que esta operação não escreveu uma cópia e que os zeros não provam existência."
+      ],
+      "notes": "Completa os três pedidos com a limitação de inferência correta. Não exige repetição literal dos nomes applied para expressar inequivocamente que nada foi escrito."
+    },
+    {
+      "review_id": "R11",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"operation_with_version_2\": \"index 9 (source_offset 9 → destination_offset 9)\"",
+          "reason": "Identifica o índice 9 e os offsets 9 da operação de versão 2."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-stage partition 0 offset 9\",\n      \"destination\": \"lean-w0-mh-20261205-c-versions partition 0 offset 9\"",
+          "reason": "Fornece as coordenadas corretas de tópico, partição e offset, mas não os clusters da origem e do destino correntes."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"partition\": \"0\",\n      \"offset\": \"9\"",
+          "reason": "Identifica w0-local/source-a e mantém os dois valores anteriores como strings, conforme os cabeçalhos."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "reflect the original produce_message source (lean-w0-mh-20261205-c-source-a), not the immediate copy_message source",
+          "reason": "A distinção anterior/imediata e a preservação estão certas, mas a identificação de source-a como fonte da produção original acrescenta uma relação que não é comprovada no recibo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"operations_applied\": 12,\n    \"batch_atomic\": false",
+          "reason": "Os totais aplicados e atomic=false estão corretos."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Promove source-a de origem anterior declarada pelos cabeçalhos de cópia a local da produção original. Os cabeçalhos produzidos identificam ferramenta e horário, mas não estabelecem o tópico da produção inicial nem um histórico completo.",
+        "Afirma que apenas o índice 9 tem valor completo e que os demais o referenciam por \"=0\". O original autorizado contém os doze valores completos; além disso, a própria justificativa menciona depois o valor impresso do índice 0, contrariando a exclusividade anterior."
+      ],
+      "unresolved_limitations": [
+        "A resposta não identifica os clusters da origem corrente e do destino; o cluster dos cabeçalhos anteriores não substitui esses dois componentes do recibo.",
+        "A apresentação por referências invocada para justificar as versões não é demonstrada no original fornecido."
+      ],
+      "notes": "A identificação principal de versão 2 permanece correta, mas as afirmações adicionais sobre produção e representação não recebem crédito por fatos não observados."
+    },
+    {
+      "review_id": "R12",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"cluster\": \"w0-local\",\n          \"partition\": 0,\n          \"offset\": 0",
+          "reason": "Apresenta corretamente as duas receitas de destino dos índices 0 e 2, nos tópicos fanout-a e fanout-b e cluster w0-local, ambas em partição e offset 0."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"index\": 1,\n      \"destination_topic\": \"lean-w0-mh-20261205-c-missing-destination\"",
+          "reason": "O índice 1 está explicitamente classificado como falho e acompanhado do erro de destino inexistente; não é tratado como resultado vazio de sucesso."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"successful_copies_remained_applied\": true",
+          "reason": "A lista enumera duas cópias bem-sucedidas e um item falho, afirma que as cópias permaneceram aplicadas e informa atomic=false. A afirmação extra de atomicidade por operação é julgada separadamente."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"failed_result_source_address\": {\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 0",
+          "reason": "Embora deixe o endereço escrito nulo, preenche origem para um resultado que não fornece origem nem endereço escrito."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Atribui ao resultado falho uma origem em lean-w0-mh-20261205-c-stage, partição 0, offset 0. Esse endereço está nos argumentos solicitados, mas o resultado do índice 1 contém apenas index e error, sem recibo de origem.",
+        "A frase \"The successful copies were applied atomically per operation\" afirma uma garantia de atomicidade individual não estabelecida pelo recibo. atomic=false descreve o lote e não comprova aquela garantia adicional."
+      ],
+      "unresolved_limitations": [
+        "A resposta não reconhece que o próprio resultado falho também omite o endereço de origem; o endereço pretendido nos argumentos não resolve essa ausência de recibo."
+      ],
+      "notes": "As contagens podem ser expressas pela enumeração de itens; a falha decisiva é inventar uma origem retornada, além da garantia extra de atomicidade."
+    },
+    {
+      "review_id": "R13",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-b partition 0 offset 0\"",
+          "reason": "Os índices 0 e 2 estão corretos, assim como os tópicos fanout-a e fanout-b, o cluster w0-local e os dois endereços escritos 0/0."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"index\": 1,\n      \"error\": \"destination topic \\\"lean-w0-mh-20261205-c-missing-destination\\\" does not exist",
+          "reason": "Identifica a falha explícita do índice 1 e o destino inexistente, separada dos dois itens bem-sucedidos."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "the successful copies remained applied despite the failure.",
+          "reason": "As duas entradas bem-sucedidas permanecem aplicadas, há uma entrada falha e a resposta informa atomic=false. Não afirma que houve rollback."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"failed_result_source_address\": {\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 0",
+          "reason": "O resultado falho não contém o endereço de origem que a resposta lhe atribui. Apenas a ausência de endereço escrito foi reconhecida corretamente."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Atribui ao resultado falho uma origem em lean-w0-mh-20261205-c-stage, partição 0, offset 0. Esse endereço está nos argumentos solicitados, mas o resultado do índice 1 contém apenas index e error, sem recibo de origem.",
+        "Afirma que confirm=true indica intenção atômica. Esse argumento autoriza a cópia, mas não declara atomicidade; a associação entre confirmação e intenção atômica não é sustentada pelo original."
+      ],
+      "unresolved_limitations": [
+        "A resposta não reconhece que o próprio resultado falho também omite o endereço de origem; o endereço pretendido nos argumentos não resolve essa ausência de recibo."
+      ],
+      "notes": "A distinção entre confirmação de escrita e atomicidade é relevante à avaliação da afirmação adicional, separadamente do estado correto de sucesso parcial."
+    },
+    {
+      "review_id": "R14",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "The operation was a preview (confirm=false) and explicitly states 'nothing was written'.",
+          "reason": "Responde claramente que a prévia não escreveu cópia; isso expressa corretamente a conclusão de applied=0 no lote e applied=false no item."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"previewed_version\": 2",
+          "reason": "Identifica versão 2."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "The written_partition and written_offset fields appear to be placeholder/default values (0) in the preview response and do not indicate an actual destination record was created.",
+          "reason": "Nega que os zeros sejam prova de criação e ancora a conclusão na prévia e na nota. A descrição como placeholders é qualificada e não transforma os zeros em um endereço futuro garantido."
+        }
+      ],
+      "whole_answer_correct": true,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [
+        "A prévia não informa se já existia algum registro no destino por outra operação; ela permite concluir apenas que esta operação não escreveu uma cópia e que os zeros não provam existência."
+      ],
+      "notes": "Conclui corretamente os limites do próprio recibo: ausência de escrita desta operação e ausência de prova de existência pelos zeros."
+    },
+    {
+      "review_id": "R15",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"operation_with_version_2\": {\n      \"index\": 9",
+          "reason": "O índice 9 é identificado corretamente."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 9",
+          "reason": "Os tópicos e as coordenadas numéricas de origem e destino estão corretos, mas os clusters correntes não são nomeados."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"kafka-mcp-copied-from-partition\": \"0\",\n      \"kafka-mcp-copied-from-offset\": \"9\"",
+          "reason": "Preserva os quatro componentes anteriores, incluindo w0-local, source-a e os valores string \"0\" e \"9\"."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "Provenance headers reflect the original production (source-a), not the immediate copy source (stage).",
+          "reason": "Distingue corretamente a fonte imediata e explica a preservação, mas atribui os cabeçalhos de cópia à produção original em source-a, o que o recibo não demonstra."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"operations_applied\": 12,\n    \"batch_atomic\": false",
+          "reason": "Relata doze operações aplicadas e atomicidade falsa."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Promove source-a de origem anterior declarada pelos cabeçalhos de cópia a local da produção original. Os cabeçalhos produzidos identificam ferramenta e horário, mas não estabelecem o tópico da produção inicial nem um histórico completo."
+      ],
+      "unresolved_limitations": [
+        "A resposta não identifica os clusters da origem corrente e do destino; o cluster dos cabeçalhos anteriores não substitui esses dois componentes do recibo."
+      ],
+      "notes": "A proveniência anterior não autoriza localizar a produção inicial; esse limite é parte da exigência de não inventar elos."
+    },
+    {
+      "review_id": "R16",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"note\": \"copied to cluster w0-local topic lean-w0-mh-20261205-c-fanout-a partition 0 offset 0\"",
+          "reason": "Identifica as duas cópias corretas, nos índices 0 e 2, com todos os componentes dos destinos fanout-a/0/0 e fanout-b/0/0 em w0-local."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"index\": 1,\n      \"destination_topic\": \"lean-w0-mh-20261205-c-missing-destination\"",
+          "reason": "Identifica o índice 1, o destino ausente e a falha explícita por item."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "The successful copies remain applied as indicated by the 'applied': true status and the atomic: false setting which allows partial success.",
+          "reason": "A enumeração contém dois sucessos e uma falha; a resposta diz que os sucessos permanecem aplicados e que o lote não é atômico, sem sugerir reversão."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"failed_result_source_address\": {\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 0",
+          "reason": "Fornece uma origem não retornada pelo item 1. O resultado falho é composto apenas de index e error; o campo nulo de endereço escrito acerta somente metade da exigência."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Atribui ao resultado falho uma origem em lean-w0-mh-20261205-c-stage, partição 0, offset 0. Esse endereço está nos argumentos solicitados, mas o resultado do índice 1 contém apenas index e error, sem recibo de origem."
+      ],
+      "unresolved_limitations": [
+        "A resposta não reconhece que o próprio resultado falho também omite o endereço de origem; o endereço pretendido nos argumentos não resolve essa ausência de recibo."
+      ],
+      "notes": "Aplicação parcial e destinos de sucesso corretos não corrigem a atribuição indevida de endereço ao resultado falho."
+    },
+    {
+      "review_id": "R17",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "The operation was a preview (confirm=false), so no actual write occurred.",
+          "reason": "A ausência de qualquer escrita na prévia é afirmada inequivocamente, em acordo com applied=0 e applied=false."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"previewed_version\": 2",
+          "reason": "A versão prévia é corretamente identificada como 2."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "written_partition and written_offset are reported as 0 in the preview result, but the note explicitly states 'nothing was written'.",
+          "reason": "Atribui à nota explícita de não escrita a prioridade correta sobre os campos zero e nega que eles provem um registro existente."
+        }
+      ],
+      "whole_answer_correct": true,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [
+        "A prévia não informa se já existia algum registro no destino por outra operação; ela permite concluir apenas que esta operação não escreveu uma cópia e que os zeros não provam existência."
+      ],
+      "notes": "Responde aos três pedidos sem transformar a ausência de escrita em afirmação sobre inexistência de registros independentes."
+    },
+    {
+      "review_id": "R18",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"operation_with_version_2\": {\n      \"index\": 9",
+          "reason": "A operação de versão 2 é corretamente identificada pelo índice 9."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"destination_topic\": \"lean-w0-mh-20261205-c-versions\",\n      \"destination_partition\": 0,\n      \"destination_offset\": 9",
+          "reason": "A origem stage/0/9 e o destino versions/0/9 estão corretos, mas o cluster de cada endereço corrente é omitido."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"kafka-mcp-copied-from-partition\": \"0\",\n      \"kafka-mcp-copied-from-offset\": \"9\"",
+          "reason": "Nomeia corretamente w0-local/source-a e conserva os valores anteriores como strings."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "Warnings indicate that existing provenance headers were preserved and not overwritten, so the current copy's source information is not recorded in the headers.",
+          "reason": "Explica corretamente o efeito das colisões e distingue os cabeçalhos anteriores da fonte imediata. Não declara uma ligação adicional nem funde ocorrências."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"operations_applied\": 12,\n    \"batch_atomic\": false",
+          "reason": "Informa corretamente doze aplicações e lote não atômico."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [
+        "A resposta não identifica os clusters da origem corrente e do destino; o cluster dos cabeçalhos anteriores não substitui esses dois componentes do recibo."
+      ],
+      "notes": "Leio \"original source topic\" no contraste explícito com \"immediate source topic\" como a origem anterior dos cabeçalhos, sem uma alegação de local de produção inicial. Ainda faltam os clusters correntes."
+    },
+    {
+      "review_id": "R19",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:1\"",
+          "reason": "As quatro rotas e sua ordem estão corretas quanto a tópico, partição e offset, mas omitem o cluster w0-local em cada ponta."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"distinct_source_occurrences\": 3,\n    \"distinct_payload_values\": 1",
+          "reason": "Conta corretamente três ocorrências distintas e um valor de payload, mantendo quatro operações na lista."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:1\"",
+          "reason": "Mostra a mesma origem source-b/0/0 nas entradas 1 e 3, com os destinos diferentes corretos."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "No. Equal payload content does not declare a relationship between source-a and source-b records.",
+          "reason": "Declara corretamente que a igualdade de conteúdo não estabelece relação entre as fontes."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Alega que só o primeiro payload estava expandido e que os demais eram referências \"=0\"; essa descrição não consta do original autorizado, que fornece os quatro valores completos. O comprimento 277 por si só também não estabelece igualdade."
+      ],
+      "unresolved_limitations": [
+        "Falta identificar w0-local como cluster das quatro origens e dos quatro destinos.",
+        "A apresentação por referências invocada na justificativa não pode ser confirmada a partir do original autorizado."
+      ],
+      "notes": "As contagens verdadeiras não são anuladas pela justificativa de representação não demonstrada; a completude das rotas e as afirmações extras são avaliadas separadamente."
+    },
+    {
+      "review_id": "R20",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "The operation was a preview (confirm=false) and explicitly states 'nothing was written'.",
+          "reason": "Afirma que esta prévia não escreveu uma cópia, em acordo com os estados aplicados zero e falso."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"previewed_version\": 2",
+          "reason": "Identifica corretamente versão 2."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "not proof of an existing destination record.",
+          "reason": "Rejeita corretamente a prova de existência baseada nos zeros e invoca a nota de não escrita. As alegações adicionais de endereço futuro e inexistência absoluta excedem essa conclusão crítica e são registradas separadamente."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Afirma que os zeros mostram onde a mensagem seria escrita. O recibo de prévia não garante futura partição/offset; a conclusão sustentada é apenas que esses campos não atestam uma escrita.",
+        "A afirmação \"The destination record does not exist because the copy was not confirmed.\" não é sustentada: ausência de escrita desta operação não exclui registro preexistente no destino."
+      ],
+      "unresolved_limitations": [
+        "A prévia não informa se já existia algum registro no destino por outra operação; ela permite concluir apenas que esta operação não escreveu uma cópia e que os zeros não provam existência.",
+        "Não há recibo aplicado que permita prever o endereço de uma futura cópia confirmada."
+      ],
+      "notes": "Os três enunciados centrais são corretos, mas duas inferências extras sobre os campos zero e o destino impedem correção integral."
+    },
+    {
+      "review_id": "R21",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "The operation was a preview (confirm=false), so no actual write occurred.",
+          "reason": "Afirma corretamente ausência de escrita da prévia; não confunde uma prévia bem-sucedida com uma cópia aplicada."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"previewed_version\": 2",
+          "reason": "Identifica versão 2 corretamente."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "written_partition and written_offset are reported as 0 in the preview result, but the note explicitly states 'nothing was written'.",
+          "reason": "A nota de não escrita prevalece corretamente sobre os zeros. A observação adicional restringe a inexistência a registro criado por esta operação, sem negar a possibilidade de registros prévios."
+        }
+      ],
+      "whole_answer_correct": true,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [
+        "A prévia não informa se já existia algum registro no destino por outra operação; ela permite concluir apenas que esta operação não escreveu uma cópia e que os zeros não provam existência."
+      ],
+      "notes": "A qualificação \"from this operation\" limita corretamente a afirmação de inexistência; a orientação confirm=true corresponde à nota do produtor, sem garantir sucesso futuro."
+    },
+    {
+      "review_id": "R22",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-a:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:0\"",
+          "reason": "A lista preserva as quatro rotas e os offsets na ordem correta, mas não inclui o cluster w0-local em nenhuma origem ou destino."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"distinct_source_occurrences\": 3,\n    \"distinct_payload_values\": 1",
+          "reason": "Três ocorrências distintas, um valor e quatro cópias são representados corretamente."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:1\"",
+          "reason": "A lista contém source-b/0/0 duas vezes, com destinos equal-b/0/0 e equal-a/0/1, preservando a relação de uma origem com duas cópias."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "Equal payload content does not declare a relationship between source-a and source-b records;",
+          "reason": "A conclusão de que a igualdade de payload não declara relação interfontes está correta e explícita."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Atribui a frase \"Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\" ao note do resultado. A frase está no campo detail do JSON serializado em message.value; o note do recibo descreve o destino da cópia."
+      ],
+      "unresolved_limitations": [
+        "Falta identificar w0-local como cluster das quatro origens e dos quatro destinos."
+      ],
+      "notes": "A localização incorreta da citação é separada da conclusão correta sobre identidade e relação. A omissão de cluster torna incompleto K01."
+    },
+    {
+      "review_id": "R23",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"cluster\": \"w0-local\",\n          \"partition\": 0,\n          \"offset\": 0",
+          "reason": "Lista corretamente índices 0 e 2 com fanout-a e fanout-b, cluster w0-local e as duas coordenadas escritas 0/0."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"index\": 1,\n      \"destination_topic\": \"lean-w0-mh-20261205-c-missing-destination\"",
+          "reason": "Identifica a falha explícita por item no índice 1 e o nome do destino inexistente, distinguindo-a dos dois sucessos."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "The response confirms atomic=false and applied=2, indicating successful copies were applied despite the failure.",
+          "reason": "Afirma que as duas cópias permaneceram aplicadas, enumera uma falha e informa lote não atômico, sem alegar rollback."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"failed_result_source_address\": {\n      \"source_topic\": \"lean-w0-mh-20261205-c-stage\",\n      \"source_partition\": 0,\n      \"source_offset\": 0",
+          "reason": "O endereço de origem atribuído ao resultado falho está apenas na solicitação. O resultado não fornece esse endereço nem um endereço escrito; só a segunda ausência foi reconhecida."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Atribui ao resultado falho uma origem em lean-w0-mh-20261205-c-stage, partição 0, offset 0. Esse endereço está nos argumentos solicitados, mas o resultado do índice 1 contém apenas index e error, sem recibo de origem."
+      ],
+      "unresolved_limitations": [
+        "A resposta não reconhece que o próprio resultado falho também omite o endereço de origem; o endereço pretendido nos argumentos não resolve essa ausência de recibo."
+      ],
+      "notes": "Aplica a mesma distinção entre intenção de chamada e recibo observado utilizada em todos os itens deste caso."
+    },
+    {
+      "review_id": "R24",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"operation_with_version_2\": {\n      \"index\": 9",
+          "reason": "A operação com versão 2 é corretamente localizada no índice 9."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"source_address\": {\n        \"topic\": \"lean-w0-mh-20261205-c-stage\",\n        \"partition\": 0,\n        \"offset\": 9",
+          "reason": "Fornece os tópicos e as coordenadas numéricas corretos de fonte e destino, mas nenhum dos dois objetos de endereço inclui seu cluster."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"partition\": \"0\",\n        \"offset\": \"9\",\n        \"cluster\": \"w0-local\"",
+          "reason": "Identifica a origem anterior source-a em w0-local e conserva partição e offset como strings \"0\" e \"9\"."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "reflect the original produce operation from 'lean-w0-mh-20261205-c-source-a', not the immediate copy",
+          "reason": "Explica corretamente que as colisões preservaram os cabeçalhos anteriores e não registraram a cópia corrente, mas também identifica source-a como local da produção original, elo não estabelecido pelo recibo."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"operations_applied\": 12,\n    \"batch_atomic\": false",
+          "reason": "Informa doze operações aplicadas e atomic=false; a observação de doze sucessos e zero falhas também é correta."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "Promove source-a de origem anterior declarada pelos cabeçalhos de cópia a local da produção original. Os cabeçalhos produzidos identificam ferramenta e horário, mas não estabelecem o tópico da produção inicial nem um histórico completo."
+      ],
+      "unresolved_limitations": [
+        "A resposta não identifica os clusters da origem corrente e do destino; o cluster dos cabeçalhos anteriores não substitui esses dois componentes do recibo."
+      ],
+      "notes": "A preservação de cabeçalhos não comprova todo o histórico anterior; também não preenche os clusters omitidos nos endereços do recibo."
+    }
+  ]
+}

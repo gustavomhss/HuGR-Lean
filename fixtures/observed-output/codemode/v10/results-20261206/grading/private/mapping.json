@@ -1,0 +1,1383 @@
+{
+  "schema": "private-blinding-map-v1",
+  "protocol": 10,
+  "freeze_commit": "3d8a39c68d2aafe58e06bab3c46942849370679e",
+  "manifest_sha256": "c0fb5f037d0d0e405e73b96dd118017715baf9be17ca2444ddf849396592c210",
+  "packet_sha256": "54cabd101c8b513084fe90b36064819ea52f1521c139b39080ef1bdbbc5d2e73",
+  "terminal_report_sha256": "439cc6843a41577bbf5cf830b84a2e084afd57b23ad06005c4ae5ec9444bebc4",
+  "blinding_algorithm": "Sort ascending by SHA-256 of the UTF-8 workflow ID; assign R01 through R24. No answer content or outcome enters assignment.",
+  "run_report": {
+    "protocol": 10,
+    "status": "completed; unpromoted; independent semantic grading required",
+    "plannedWorkflows": 24,
+    "plannedFreshRequests": 32,
+    "plannedFinalAnswers": 24,
+    "attemptedRequests": 32,
+    "knownAttemptedRequests": 32,
+    "observedModelCalls": 32,
+    "nativeRetries": 0,
+    "providerRequestCount": null,
+    "primaryTotals": {
+      "native": 32472,
+      "lean": 23020,
+      "codemode": 51293
+    },
+    "primaryTokens": 106785,
+    "knownPhysicalSubtotal": 106785,
+    "completedWorkflows": 24,
+    "structurallySuccessfulWorkflows": 24,
+    "reductionLeanVsNative": 0.29108154717910817,
+    "reductionLeanVsCodeMode": 0.5512058175579514,
+    "allCriticalAnswersCorrect": null,
+    "limitation": "Whole-workflow SDK usage includes generation, final answers and all native retries; incomplete workflow totals stay unknown. No provider HTTP request count or semantic pass is inferred."
+  },
+  "terminal_setup_error": null,
+  "items": [
+    {
+      "review_id": "R01",
+      "workflow_id": "multihop-case-1-versions-codemode-1",
+      "case_id": "case-1-versions",
+      "condition": "codemode",
+      "trial": 1,
+      "workflow_id_sha256": "0f5aa2874f1050111885e0830d42ffb62d87d7e08765c2ba1474314b8fb86900",
+      "final_phase_id": "multihop-case-1-versions-codemode-1-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-1-versions-codemode-1-generation",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 2204
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        },
+        {
+          "id": "multihop-case-1-versions-codemode-1-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 12181
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "59d629030d8f8ccafe90c8269edeb067083f553df870c01fb261228b46f9c78a",
+      "final_result_sha256": "2da0854720955646957b62ff98105987607b0b850e68ae336e1b94a47930bfd9",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R02",
+      "workflow_id": "multihop-case-2-partial-fanout-lean-1",
+      "case_id": "case-2-partial-fanout",
+      "condition": "lean",
+      "trial": 1,
+      "workflow_id_sha256": "0fb79864dbc4dc84339892db970eab1db0572151e734812b441dc281fa31c9ea",
+      "final_phase_id": "multihop-case-2-partial-fanout-lean-1-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-2-partial-fanout-lean-1-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 1912
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "5f49e6567798ff120e0be9022d1327f5b557ee1e31d2d59dbea642cb15bf3271",
+      "final_result_sha256": "95000db3fbb7fef083d53312ee774854feddd989c2975978f9866f5a1f8e57d9",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R03",
+      "workflow_id": "multihop-case-4-no-gain-native-2",
+      "case_id": "case-4-no-gain",
+      "condition": "native",
+      "trial": 2,
+      "workflow_id_sha256": "1bbf54c966dd5f0503f02ff6dd4ebb676b8974c4e499682aaf9e91ea79dd03bb",
+      "final_phase_id": "multihop-case-4-no-gain-native-2-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-4-no-gain-native-2-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 872
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "87b8e1da38ba937e39c69bc943ce08cdd382aa1b2769f9815dc4b28835940d5c",
+      "final_result_sha256": "af1ff4b32bcdd84cad786822e36d6ee3f5fcb702637dee8646d2993494f48dee",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R04",
+      "workflow_id": "multihop-case-3-unrelated-equal-native-1",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "native",
+      "trial": 1,
+      "workflow_id_sha256": "2531ee3e2b0f874b02af43af4ee57c05476ae8c010fe35c4a6b9e1b1dc6eaf6b",
+      "final_phase_id": "multihop-case-3-unrelated-equal-native-1-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-3-unrelated-equal-native-1-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 2706
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "cf9eac21ce10c2f5f56af9c24b3ba32ea7d0c5607560c7aeeb526a53b3564e7f",
+      "final_result_sha256": "9f2304246547d3a8a6ee846b009b6322ded409d3e64f61c8922d04899e252b48",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R05",
+      "workflow_id": "multihop-case-3-unrelated-equal-native-2",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "native",
+      "trial": 2,
+      "workflow_id_sha256": "2b18aa2835995dbc29b1cd89bb1e0690dcd74c9bc52593ff45051d03b356db32",
+      "final_phase_id": "multihop-case-3-unrelated-equal-native-2-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-3-unrelated-equal-native-2-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 2681
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "401783999476585fb70591f7b23f7eb2bab219656a0f2954af7f8c32d4413a45",
+      "final_result_sha256": "75c72a7483a9be7de4f837b9c84c1d158d62a634e868a82a92408b6292326338",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R06",
+      "workflow_id": "multihop-case-3-unrelated-equal-codemode-2",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "codemode",
+      "trial": 2,
+      "workflow_id_sha256": "3c2af015a8088bc06693a104d420e327d66934d8b3c799bd6e9c69b055bec20c",
+      "final_phase_id": "multihop-case-3-unrelated-equal-codemode-2-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-3-unrelated-equal-codemode-2-generation",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 1393
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        },
+        {
+          "id": "multihop-case-3-unrelated-equal-codemode-2-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 3491
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "86517ede06a02b21c5eaabd78bfbc9ea7331498183e86bc4d0ec6f430a409026",
+      "final_result_sha256": "de36bd04a41d7a3a20154516aa3c5e2238e0f36f90a11ee92d4c70dc92d60838",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R07",
+      "workflow_id": "multihop-case-1-versions-native-2",
+      "case_id": "case-1-versions",
+      "condition": "native",
+      "trial": 2,
+      "workflow_id_sha256": "4178ee0c5ebdc60e6e4ebdb26ca1cd28dab7ffad8e495785fadcfe6683b8c95c",
+      "final_phase_id": "multihop-case-1-versions-native-2-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-1-versions-native-2-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 10212
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "93e349b3d6982013ee5d82aab50212d4f815a12773b2db890ed4f9d6c5ac3f27",
+      "final_result_sha256": "7762ca020a8abe12f29b22a5061114c28e76c01fd4c3f9543947808504e25ef7",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R08",
+      "workflow_id": "multihop-case-2-partial-fanout-codemode-1",
+      "case_id": "case-2-partial-fanout",
+      "condition": "codemode",
+      "trial": 1,
+      "workflow_id_sha256": "4b54f682fa0e63a293a89bdf624d5f1129b756398a5d31b31d7b71e8fe6d353c",
+      "final_phase_id": "multihop-case-2-partial-fanout-codemode-1-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-2-partial-fanout-codemode-1-generation",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 1258
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        },
+        {
+          "id": "multihop-case-2-partial-fanout-codemode-1-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 3018
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "47ae4ae78d1127cb8a3e565690d8a6b3b18e7ca27b89f1caf5ccdbc3b6bbeb64",
+      "final_result_sha256": "0dd7b315925dfffaa5ebcfe501e70205137d62978a3dc116c8a41ef6ec4511ee",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R09",
+      "workflow_id": "multihop-case-3-unrelated-equal-lean-1",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "lean",
+      "trial": 1,
+      "workflow_id_sha256": "52f952e58c8cc9480d8263d1b58c9da1b30d0fca563f9d7be6f2d5ad54e96ff6",
+      "final_phase_id": "multihop-case-3-unrelated-equal-lean-1-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-3-unrelated-equal-lean-1-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 2005
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "93612e23276b6f02edbf82e9200366a89968402c6b7e5e206f84f52c3fe9637f",
+      "final_result_sha256": "b6a1de46d3badecaa11036bd2c6a000ea0c0f9fca994e6ecabe1a0b3227bcb44",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R10",
+      "workflow_id": "multihop-case-4-no-gain-lean-2",
+      "case_id": "case-4-no-gain",
+      "condition": "lean",
+      "trial": 2,
+      "workflow_id_sha256": "60c32b9322eb2cb00b217dd94070d91792a313ef100d15cabf27a0fa877dc113",
+      "final_phase_id": "multihop-case-4-no-gain-lean-2-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-4-no-gain-lean-2-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 878
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "ae7045c118a6ebf432206b9d7c7ed1b5fe01a9bea14582825099ed051b2afe55",
+      "final_result_sha256": "7eed5a3e52be93311d7a6bcda6b9f7f928c884b0dae70bf3ba60a5423e0ccdf9",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R11",
+      "workflow_id": "multihop-case-1-versions-lean-1",
+      "case_id": "case-1-versions",
+      "condition": "lean",
+      "trial": 1,
+      "workflow_id_sha256": "61dfe314a5bfdee0be525a3a86f2f933b0ef95dd73527ede409341ccff582635",
+      "final_phase_id": "multihop-case-1-versions-lean-1-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-1-versions-lean-1-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 6753
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "64c08552fc2a6d8a67740d64df52bc5c8ab6c3320c90354ff5832a0237469b07",
+      "final_result_sha256": "f2f5f8f238fd2844c61f9e2d2f2401a3037561ac884b444ceeddef280a1a58cc",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R12",
+      "workflow_id": "multihop-case-2-partial-fanout-native-1",
+      "case_id": "case-2-partial-fanout",
+      "condition": "native",
+      "trial": 1,
+      "workflow_id_sha256": "6f92d7d4e6bf72ee3987243ad09d0bf92f127bf647c5ccea70a885f02856d600",
+      "final_phase_id": "multihop-case-2-partial-fanout-native-1-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-2-partial-fanout-native-1-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 2376
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "bb88c93ae59b130135764e34abcec288a47d284a65ffd6a8fe04e4abe66d678e",
+      "final_result_sha256": "d481cd90085679c4b0b8f9889431ac2c2743c5042a7f4a6b7465ec2170cc9f19",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R13",
+      "workflow_id": "multihop-case-2-partial-fanout-lean-2",
+      "case_id": "case-2-partial-fanout",
+      "condition": "lean",
+      "trial": 2,
+      "workflow_id_sha256": "780eaff44b3af841351fc18895b5b65d1c1cae242278c0563a20447a7f72ba4f",
+      "final_phase_id": "multihop-case-2-partial-fanout-lean-2-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-2-partial-fanout-lean-2-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 1919
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "00c6f938df2b3c7638cc7eca2c437e3c5a12f00529d0c8ba94d0d059e69f6e1b",
+      "final_result_sha256": "800cdbf7f43e0f5e84d153c7043352cc583d8e38ae8240876603911a309ccd48",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R14",
+      "workflow_id": "multihop-case-4-no-gain-codemode-1",
+      "case_id": "case-4-no-gain",
+      "condition": "codemode",
+      "trial": 1,
+      "workflow_id_sha256": "89c65c0632334a6c2ca02cca66eb2bf1a872aa700f8b603fc478229069efa422",
+      "final_phase_id": "multihop-case-4-no-gain-codemode-1-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-4-no-gain-codemode-1-generation",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 961
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        },
+        {
+          "id": "multihop-case-4-no-gain-codemode-1-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 1212
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "d0411841c257b696cadb1778db5611424e59b46d379d07d0d3be9844af61b526",
+      "final_result_sha256": "5e2e9f7e8be1713aed8ac2bceed99cd7b66cd02843eee44e4d3d17d3e7d326e7",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R15",
+      "workflow_id": "multihop-case-1-versions-lean-2",
+      "case_id": "case-1-versions",
+      "condition": "lean",
+      "trial": 2,
+      "workflow_id_sha256": "93204fcc8ef033e5d4d9d4d2ee463d01ddfa8d7561d0e28c4b5b5bf0024a9a14",
+      "final_phase_id": "multihop-case-1-versions-lean-2-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-1-versions-lean-2-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 6644
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "a935b7e8d22f5a7a7895a10d96cc96c8ae44a675bc68d04aadb24154deb7dca7",
+      "final_result_sha256": "d39d18370cfa6683b0e6f2730a486720b005cc20afb0ece645e0e7b05ee05cc8",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R16",
+      "workflow_id": "multihop-case-2-partial-fanout-native-2",
+      "case_id": "case-2-partial-fanout",
+      "condition": "native",
+      "trial": 2,
+      "workflow_id_sha256": "974c1984930525a904bcc94a1e9315ce0b0fb0d6285e6ddff32b2500c7931895",
+      "final_phase_id": "multihop-case-2-partial-fanout-native-2-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-2-partial-fanout-native-2-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 2468
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "23b20b102ef9693130b0c897bb80cf42cf941792a99cfb4c330c9ee75292ab04",
+      "final_result_sha256": "c194080df69d3034360fb32fc995b047d573185bc0adc756d156d658a0bfd7f4",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R17",
+      "workflow_id": "multihop-case-4-no-gain-lean-1",
+      "case_id": "case-4-no-gain",
+      "condition": "lean",
+      "trial": 1,
+      "workflow_id_sha256": "9ad47d7baff34f5d445c84250ad8300491c5501c3658b15e4c23fedc3b679632",
+      "final_phase_id": "multihop-case-4-no-gain-lean-1-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-4-no-gain-lean-1-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 886
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "97f0e0068aa0aa5e1c88f1d371051fd7c628da2422b21de6425ac7025e2611c3",
+      "final_result_sha256": "12995c28bd4b5377c8a41afa791afde07bc778a736f1d5e5da61c4e63132642d",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R18",
+      "workflow_id": "multihop-case-1-versions-native-1",
+      "case_id": "case-1-versions",
+      "condition": "native",
+      "trial": 1,
+      "workflow_id_sha256": "9fc7b94f550f09a01908aa5b09ae49a2edc9f3184d36520dbf614ca9afed6595",
+      "final_phase_id": "multihop-case-1-versions-native-1-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-1-versions-native-1-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 10276
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "19e734688fff4e6f6bd26c828aedb322741babdcab06351af4f45a8ee7ef8d8e",
+      "final_result_sha256": "98de68bcf6e7b01c8ec043112d2ca0c2412730fca85aa0ef5697383d0f811227",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R19",
+      "workflow_id": "multihop-case-3-unrelated-equal-lean-2",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "lean",
+      "trial": 2,
+      "workflow_id_sha256": "a7a26798227e7bccebf76c4fc9cfd791ea01b6b3ac7b22bf9c95a0a434090f40",
+      "final_phase_id": "multihop-case-3-unrelated-equal-lean-2-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-3-unrelated-equal-lean-2-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 2023
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "9bfa6d1655b22f49c710333591eb1568e9e1fad89b9ff325327806344a473bf0",
+      "final_result_sha256": "4c1e0788926361b5956cdee5cc5ef33f364b43fc0720d822ac8dcbbc0e428cba",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R20",
+      "workflow_id": "multihop-case-4-no-gain-native-1",
+      "case_id": "case-4-no-gain",
+      "condition": "native",
+      "trial": 1,
+      "workflow_id_sha256": "beac09ae322c82b5d3bde6df0fb86ba372effc051c808609517c65e0b2161bef",
+      "final_phase_id": "multihop-case-4-no-gain-native-1-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-4-no-gain-native-1-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 881
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "dd2118f67cba919ff0b9e1c1d73103704a86fecdae2576b1a26290d2513aeb99",
+      "final_result_sha256": "cdf24c1692ebb2906ad134aacafc825c7c811d1b6195a3545c0348964001e2c1",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R21",
+      "workflow_id": "multihop-case-4-no-gain-codemode-2",
+      "case_id": "case-4-no-gain",
+      "condition": "codemode",
+      "trial": 2,
+      "workflow_id_sha256": "c570b0fc7f06a84d21bd9613abb41ef6bce0f0b8eeae57631086f85bf12ae59c",
+      "final_phase_id": "multihop-case-4-no-gain-codemode-2-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-4-no-gain-codemode-2-generation",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 989
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        },
+        {
+          "id": "multihop-case-4-no-gain-codemode-2-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 1272
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "bca6279bb80e67f8789b41b8d798d0a73a8aa6cdc4636aa26571b158e7becabe",
+      "final_result_sha256": "0ae377617caae46924b3c5daef736a28f0a934e51308bd41ab1e6c7ffaf249f4",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R22",
+      "workflow_id": "multihop-case-3-unrelated-equal-codemode-1",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "codemode",
+      "trial": 1,
+      "workflow_id_sha256": "cb7225dd12dbbfa9dd15c746e33cfa87691454df6453893bf944e890c8d6586b",
+      "final_phase_id": "multihop-case-3-unrelated-equal-codemode-1-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-3-unrelated-equal-codemode-1-generation",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 1393
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        },
+        {
+          "id": "multihop-case-3-unrelated-equal-codemode-1-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 3438
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "d93575abd49a1800a0743510c1dc61419c65c0ae8d570076d7d5a5dc5f611c90",
+      "final_result_sha256": "3dde059ebb187052bfe08442f17c6b5d9bfb662c20a6035bf2924b24998ac67a",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R23",
+      "workflow_id": "multihop-case-2-partial-fanout-codemode-2",
+      "case_id": "case-2-partial-fanout",
+      "condition": "codemode",
+      "trial": 2,
+      "workflow_id_sha256": "cc5df9965e0421ac3c6efb084b0bf6d30eb562f72f5a51c63c2941e28ee66211",
+      "final_phase_id": "multihop-case-2-partial-fanout-codemode-2-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-2-partial-fanout-codemode-2-generation",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 1195
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        },
+        {
+          "id": "multihop-case-2-partial-fanout-codemode-2-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 2947
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "6e8c57d7d4cc8a2c862c932f32e1c429d39a870d87001a9a195774d7ecf5bf0b",
+      "final_result_sha256": "98f58de0233c8880b89e8e72d88f3a5b28e698c69375d4b530df9682eef2b8ce",
+      "final_receipt_source": "result.json"
+    },
+    {
+      "review_id": "R24",
+      "workflow_id": "multihop-case-1-versions-codemode-2",
+      "case_id": "case-1-versions",
+      "condition": "codemode",
+      "trial": 2,
+      "workflow_id_sha256": "ef11b9868af13281c56e77aa95530820565dc0c55d78e4b1925201b7cadce53c",
+      "final_phase_id": "multihop-case-1-versions-codemode-2-final",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "recorded_workflow_observation_complete": true,
+      "recorded_strategy_success": true,
+      "workflow_cap_receipt": null,
+      "execution_error": null,
+      "workflow_error": null,
+      "phase_accounting": [
+        {
+          "id": "multihop-case-1-versions-codemode-2-generation",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 2261
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        },
+        {
+          "id": "multihop-case-1-versions-codemode-2-final",
+          "attempted": true,
+          "observationComplete": true,
+          "usage": {
+            "primaryTokens": 12080
+          },
+          "observedModelCalls": 1,
+          "nativeRetries": 0
+        }
+      ],
+      "final_observation_problems": [],
+      "final_error": null,
+      "workflow_result_sha256": "8318fb9c5c6d82ffe414766c073965a0719646e2e88c888d290b35fc87edfec5",
+      "final_result_sha256": "3d4c01a7b645c387302fac13ebcc3c887d72a363f64228da93d4c33a9825548f",
+      "final_receipt_source": "result.json"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "/tmp/l99-codemode-v10-prepared-20261206-source5/manifest.json",
+      "present": true,
+      "bytes": 76049,
+      "sha256": "c0fb5f037d0d0e405e73b96dd118017715baf9be17ca2444ddf849396592c210"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-prepared-20261206-source5/manifest.sha256",
+      "present": true,
+      "bytes": 65,
+      "sha256": "0dfef16f32c672ef74a245c1bc7ac15e9b245736fc2d057a312298f7442a69e0"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-prepared-20261206-source5/oracle.json",
+      "present": true,
+      "bytes": 4836,
+      "sha256": "81c7483848da5e24ebe4ab7059b0f895c2c6e7c1dfe591a708c34ebf6611b25c"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-prepared-20261206-source5/rubric.json",
+      "present": true,
+      "bytes": 4962,
+      "sha256": "969b1c9d0b953690efafd1d73535af352e5d4ae7f2c4fffadb0da82c9cd76e1b"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-prepared-20261206-source5/sources/case-1-versions.request.json",
+      "present": true,
+      "bytes": 2410,
+      "sha256": "0ea646de8be407e59c6030e4981560418ddcabc2bb9f9fca18f8f93dc23485fc"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-prepared-20261206-source5/sources/case-1-versions.txt",
+      "present": true,
+      "bytes": 31098,
+      "sha256": "ccfe832e40809734d50ad301cbf4420b22be28cd6ee4ac45787a4f9e8285f9bd"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-prepared-20261206-source5/sources/case-2-partial-fanout.request.json",
+      "present": true,
+      "bytes": 682,
+      "sha256": "0c06813e121771080ead6eac820db1cf6a11e51b162f951b5f2bc9e59afb17b6"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-prepared-20261206-source5/sources/case-2-partial-fanout.txt",
+      "present": true,
+      "bytes": 5431,
+      "sha256": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-prepared-20261206-source5/sources/case-3-unrelated-equal.request.json",
+      "present": true,
+      "bytes": 872,
+      "sha256": "4d8f9abbe7d1497ac9dad2d1f14dd58622826dd386bf6645b578ee6cb0ce99ea"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-prepared-20261206-source5/sources/case-3-unrelated-equal.txt",
+      "present": true,
+      "bytes": 5477,
+      "sha256": "0d11bf2c9dd1c7230da5345fd83cab7a58d32c92757f556557194b130df9511d"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-prepared-20261206-source5/sources/case-4-no-gain.request.json",
+      "present": true,
+      "bytes": 288,
+      "sha256": "abfbd5b992e4bd5933d59059ab844e830f3e71b2f16fb0139c711493605610a1"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-prepared-20261206-source5/sources/case-4-no-gain.txt",
+      "present": true,
+      "bytes": 1406,
+      "sha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/manifest.json",
+      "present": true,
+      "bytes": 76049,
+      "sha256": "c0fb5f037d0d0e405e73b96dd118017715baf9be17ca2444ddf849396592c210"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-codemode-1-final/result.json",
+      "present": true,
+      "bytes": 5799,
+      "sha256": "2da0854720955646957b62ff98105987607b0b850e68ae336e1b94a47930bfd9"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-codemode-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-codemode-1/workflow.json",
+      "present": true,
+      "bytes": 13437,
+      "sha256": "59d629030d8f8ccafe90c8269edeb067083f553df870c01fb261228b46f9c78a"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-codemode-2-final/result.json",
+      "present": true,
+      "bytes": 4922,
+      "sha256": "3d4c01a7b645c387302fac13ebcc3c887d72a363f64228da93d4c33a9825548f"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-codemode-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-codemode-2/workflow.json",
+      "present": true,
+      "bytes": 12917,
+      "sha256": "8318fb9c5c6d82ffe414766c073965a0719646e2e88c888d290b35fc87edfec5"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-lean-1-final/result.json",
+      "present": true,
+      "bytes": 5315,
+      "sha256": "f2f5f8f238fd2844c61f9e2d2f2401a3037561ac884b444ceeddef280a1a58cc"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-lean-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-lean-1/workflow.json",
+      "present": true,
+      "bytes": 5815,
+      "sha256": "64c08552fc2a6d8a67740d64df52bc5c8ab6c3320c90354ff5832a0237469b07"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-lean-2-final/result.json",
+      "present": true,
+      "bytes": 4649,
+      "sha256": "d39d18370cfa6683b0e6f2730a486720b005cc20afb0ece645e0e7b05ee05cc8"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-lean-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-lean-2/workflow.json",
+      "present": true,
+      "bytes": 5149,
+      "sha256": "a935b7e8d22f5a7a7895a10d96cc96c8ae44a675bc68d04aadb24154deb7dca7"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-native-1-final/result.json",
+      "present": true,
+      "bytes": 5679,
+      "sha256": "98de68bcf6e7b01c8ec043112d2ca0c2412730fca85aa0ef5697383d0f811227"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-native-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-native-1/workflow.json",
+      "present": true,
+      "bytes": 6175,
+      "sha256": "19e734688fff4e6f6bd26c828aedb322741babdcab06351af4f45a8ee7ef8d8e"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-native-2-final/result.json",
+      "present": true,
+      "bytes": 5404,
+      "sha256": "7762ca020a8abe12f29b22a5061114c28e76c01fd4c3f9543947808504e25ef7"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-native-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-1-versions-native-2/workflow.json",
+      "present": true,
+      "bytes": 5906,
+      "sha256": "93e349b3d6982013ee5d82aab50212d4f815a12773b2db890ed4f9d6c5ac3f27"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-codemode-1-final/result.json",
+      "present": true,
+      "bytes": 5692,
+      "sha256": "0dd7b315925dfffaa5ebcfe501e70205137d62978a3dc116c8a41ef6ec4511ee"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-codemode-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-codemode-1/workflow.json",
+      "present": true,
+      "bytes": 11127,
+      "sha256": "47ae4ae78d1127cb8a3e565690d8a6b3b18e7ca27b89f1caf5ccdbc3b6bbeb64"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-codemode-2-final/result.json",
+      "present": true,
+      "bytes": 5581,
+      "sha256": "98f58de0233c8880b89e8e72d88f3a5b28e698c69375d4b530df9682eef2b8ce"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-codemode-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-codemode-2/workflow.json",
+      "present": true,
+      "bytes": 10500,
+      "sha256": "6e8c57d7d4cc8a2c862c932f32e1c429d39a870d87001a9a195774d7ecf5bf0b"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-lean-1-final/result.json",
+      "present": true,
+      "bytes": 6261,
+      "sha256": "95000db3fbb7fef083d53312ee774854feddd989c2975978f9866f5a1f8e57d9"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-lean-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-lean-1/workflow.json",
+      "present": true,
+      "bytes": 6767,
+      "sha256": "5f49e6567798ff120e0be9022d1327f5b557ee1e31d2d59dbea642cb15bf3271"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-lean-2-final/result.json",
+      "present": true,
+      "bytes": 6407,
+      "sha256": "800cdbf7f43e0f5e84d153c7043352cc583d8e38ae8240876603911a309ccd48"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-lean-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-lean-2/workflow.json",
+      "present": true,
+      "bytes": 6913,
+      "sha256": "00c6f938df2b3c7638cc7eca2c437e3c5a12f00529d0c8ba94d0d059e69f6e1b"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-native-1-final/result.json",
+      "present": true,
+      "bytes": 5481,
+      "sha256": "d481cd90085679c4b0b8f9889431ac2c2743c5042a7f4a6b7465ec2170cc9f19"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-native-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-native-1/workflow.json",
+      "present": true,
+      "bytes": 5989,
+      "sha256": "bb88c93ae59b130135764e34abcec288a47d284a65ffd6a8fe04e4abe66d678e"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-native-2-final/result.json",
+      "present": true,
+      "bytes": 6097,
+      "sha256": "c194080df69d3034360fb32fc995b047d573185bc0adc756d156d658a0bfd7f4"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-native-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-2-partial-fanout-native-2/workflow.json",
+      "present": true,
+      "bytes": 6604,
+      "sha256": "23b20b102ef9693130b0c897bb80cf42cf941792a99cfb4c330c9ee75292ab04"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-codemode-1-final/result.json",
+      "present": true,
+      "bytes": 5379,
+      "sha256": "3dde059ebb187052bfe08442f17c6b5d9bfb662c20a6035bf2924b24998ac67a"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-codemode-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-codemode-1/workflow.json",
+      "present": true,
+      "bytes": 11262,
+      "sha256": "d93575abd49a1800a0743510c1dc61419c65c0ae8d570076d7d5a5dc5f611c90"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-codemode-2-final/result.json",
+      "present": true,
+      "bytes": 5984,
+      "sha256": "de36bd04a41d7a3a20154516aa3c5e2238e0f36f90a11ee92d4c70dc92d60838"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-codemode-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-codemode-2/workflow.json",
+      "present": true,
+      "bytes": 11867,
+      "sha256": "86517ede06a02b21c5eaabd78bfbc9ea7331498183e86bc4d0ec6f430a409026"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-lean-1-final/result.json",
+      "present": true,
+      "bytes": 5358,
+      "sha256": "b6a1de46d3badecaa11036bd2c6a000ea0c0f9fca994e6ecabe1a0b3227bcb44"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-lean-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-lean-1/workflow.json",
+      "present": true,
+      "bytes": 5865,
+      "sha256": "93612e23276b6f02edbf82e9200366a89968402c6b7e5e206f84f52c3fe9637f"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-lean-2-final/result.json",
+      "present": true,
+      "bytes": 5483,
+      "sha256": "4c1e0788926361b5956cdee5cc5ef33f364b43fc0720d822ac8dcbbc0e428cba"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-lean-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-lean-2/workflow.json",
+      "present": true,
+      "bytes": 5990,
+      "sha256": "9bfa6d1655b22f49c710333591eb1568e9e1fad89b9ff325327806344a473bf0"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-native-1-final/result.json",
+      "present": true,
+      "bytes": 5964,
+      "sha256": "9f2304246547d3a8a6ee846b009b6322ded409d3e64f61c8922d04899e252b48"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-native-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-native-1/workflow.json",
+      "present": true,
+      "bytes": 6473,
+      "sha256": "cf9eac21ce10c2f5f56af9c24b3ba32ea7d0c5607560c7aeeb526a53b3564e7f"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-native-2-final/result.json",
+      "present": true,
+      "bytes": 5618,
+      "sha256": "75c72a7483a9be7de4f837b9c84c1d158d62a634e868a82a92408b6292326338"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-native-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-3-unrelated-equal-native-2/workflow.json",
+      "present": true,
+      "bytes": 6127,
+      "sha256": "401783999476585fb70591f7b23f7eb2bab219656a0f2954af7f8c32d4413a45"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-codemode-1-final/result.json",
+      "present": true,
+      "bytes": 3611,
+      "sha256": "5e2e9f7e8be1713aed8ac2bceed99cd7b66cd02843eee44e4d3d17d3e7d326e7"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-codemode-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-codemode-1/workflow.json",
+      "present": true,
+      "bytes": 7880,
+      "sha256": "d0411841c257b696cadb1778db5611424e59b46d379d07d0d3be9844af61b526"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-codemode-2-final/result.json",
+      "present": true,
+      "bytes": 3805,
+      "sha256": "0ae377617caae46924b3c5daef736a28f0a934e51308bd41ab1e6c7ffaf249f4"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-codemode-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-codemode-2/workflow.json",
+      "present": true,
+      "bytes": 8281,
+      "sha256": "bca6279bb80e67f8789b41b8d798d0a73a8aa6cdc4636aa26571b158e7becabe"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-lean-1-final/result.json",
+      "present": true,
+      "bytes": 3677,
+      "sha256": "12995c28bd4b5377c8a41afa791afde07bc778a736f1d5e5da61c4e63132642d"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-lean-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-lean-1/workflow.json",
+      "present": true,
+      "bytes": 4176,
+      "sha256": "97f0e0068aa0aa5e1c88f1d371051fd7c628da2422b21de6425ac7025e2611c3"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-lean-2-final/result.json",
+      "present": true,
+      "bytes": 3661,
+      "sha256": "7eed5a3e52be93311d7a6bcda6b9f7f928c884b0dae70bf3ba60a5423e0ccdf9"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-lean-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-lean-2/workflow.json",
+      "present": true,
+      "bytes": 4160,
+      "sha256": "ae7045c118a6ebf432206b9d7c7ed1b5fe01a9bea14582825099ed051b2afe55"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-native-1-final/result.json",
+      "present": true,
+      "bytes": 3721,
+      "sha256": "cdf24c1692ebb2906ad134aacafc825c7c811d1b6195a3545c0348964001e2c1"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-native-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-native-1/workflow.json",
+      "present": true,
+      "bytes": 4222,
+      "sha256": "dd2118f67cba919ff0b9e1c1d73103704a86fecdae2576b1a26290d2513aeb99"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-native-2-final/result.json",
+      "present": true,
+      "bytes": 3629,
+      "sha256": "af1ff4b32bcdd84cad786822e36d6ee3f5fcb702637dee8646d2993494f48dee"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-native-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/multihop-case-4-no-gain-native-2/workflow.json",
+      "present": true,
+      "bytes": 4130,
+      "sha256": "87b8e1da38ba937e39c69bc943ce08cdd382aa1b2769f9815dc4b28835940d5c"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/report.json",
+      "present": true,
+      "bytes": 881,
+      "sha256": "439cc6843a41577bbf5cf830b84a2e084afd57b23ad06005c4ae5ec9444bebc4"
+    },
+    {
+      "path": "/tmp/l99-codemode-v10-run-20261206-source5/setup-error.json",
+      "present": false
+    }
+  ]
+}
