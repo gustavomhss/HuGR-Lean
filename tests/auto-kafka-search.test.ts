@@ -42,14 +42,14 @@ const embeddedArgs = () => ({ ...args(), max_value_bytes: 1048576 });
 
 test("Kafka native corpus reconstructs every lexical field, occurrence and scope fact", () => {
   const sizes: number[] = [];
-  for (const [name, bytes] of [["difference", 2103], ["identities", 958], ["limited", 1079]] as const) {
+  for (const [name, bytes] of [["difference", 2280], ["identities", 1135], ["limited", 1256]] as const) {
     const source = native(name), replacement = changed(source, args(name));
     assertKafkaSearchExact(source, replacement);
     assert.equal(Buffer.byteLength(replacement), bytes); sizes.push(bytes);
   }
   const noGain = result(native("no-gain"), args("no-gain"));
   assert.equal(noGain.status, "passthrough"); assert.equal(noGain.outputBytes, 154);
-  assert.equal(sizes.reduce((sum, bytes) => sum + bytes, 154), 4294);
+  assert.equal(sizes.reduce((sum, bytes) => sum + bytes, 154), 4825);
 });
 
 test("Kafka sharing retains explicit identities and the differing payload between equal payload runs", () => {
@@ -63,6 +63,24 @@ test("Kafka sharing retains explicit identities and the differing payload betwee
   assert.deepEqual(table.rows[2][column("headers")], []);
   for (const row of table.rows) for (const identity of ["partition", "offset", "timestamp"])
     assert.ok(!Array.isArray(row[column(identity)]), `${identity} must be explicit in every occurrence`);
+});
+
+test("Kafka table explains reading before cells and rejects address swaps or absent repeats", () => {
+  const source = native("limited"), replacement = changed(source, args("limited"));
+  const table = JSON.parse(replacement).matches;
+  assert.deepEqual(Object.keys(table), ["cellEncoding", "columns", "rows"]);
+  assert.equal(Buffer.byteLength(table.cellEncoding), 212);
+  const reconstructed = JSON.parse(reconstructKafkaSearch(replacement)).matches;
+  assert.equal(reconstructed.length, 2);
+  assert.ok(reconstructed[0].value.length > 0);
+  assert.equal(reconstructed[1].value, reconstructed[0].value, "[] carries the complete prior payload");
+  const swapped = JSON.parse(replacement), columns = swapped.matches.columns;
+  const offset = columns.indexOf("offset"), partition = columns.indexOf("partition");
+  [columns[offset], columns[partition]] = [columns[partition], columns[offset]];
+  assert.throws(() => assertKafkaSearchExact(source, JSON.stringify(swapped)), /Kafka reconstruction changed/);
+  const absent = JSON.parse(replacement), value = absent.matches.columns.indexOf("value");
+  absent.matches.rows[1][value] = "";
+  assert.throws(() => assertKafkaSearchExact(source, JSON.stringify(absent)), /Kafka reconstruction changed/);
 });
 
 test("Kafka method and complete-success identity are narrow and parameter-bound", () => {

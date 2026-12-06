@@ -1,0 +1,49 @@
+{
+  "reviewer": "Leslie Lamport review lens",
+  "verdict": "APPROVE frozen entrypoint source; two P2 findings closed. Final executable bundle and exact published CI remain separate gates.",
+  "reviewedAtUTC": "2026-12-05T21:20:22.690Z",
+  "scriptSHA256": "c31e05847994a95a87e7449afd0e20c33e7e9f4a911d76aa4d0246f225e48644",
+  "testSHA256": "12d85a95256fa2fddc9f9d1c3d5e59fc55700636a63d4fcc1cc68c0310410fa3",
+  "protocolSHA256": "9bb4ef909a159ab96b9821ff58e67c8d447ec8e4f35a23e0b422359fe7a65f2f",
+  "closedFindings": {
+    "buildBinding": {
+      "actualReceiptPins": [
+        "afca13d308f7c7fe2b690cc22322c2320aa88c459bfd3cf0d5baa3f12c0b0e0a",
+        "2b377f657599169e471a311b992d2133ef29a4e59f3671915f4c38725da55efb",
+        "62f7eb7313df069c38950edfb363d7388963546c23efa192b0de2b6ff111ec52",
+        "a87bebac8b3761beda1748f293de1bed7aeb06bfcad6a7c38f0a51454941e8fe"
+      ],
+      "actualCandidate": "fdc8252ba9b10cbbada55083a9bbc90b30a32297",
+      "actualRun": "47568794086",
+      "builtFiles": 97,
+      "coherentlyRehashedBuildRejected": true,
+      "error": "Changed qualified CI receipt: utility",
+      "guardBeforeCandidateImport": "Verified by source ordering and retained author marker regression; reviewer did not import candidate."
+    },
+    "instrumentationStop": {
+      "baseline": {
+        "structuralSuccess": true,
+        "primaryTokens": 2397,
+        "stop": false
+      },
+      "alteredSDKPrompt": {
+        "structuralSuccess": false,
+        "primaryTokens": 2397,
+        "policyViolation": false,
+        "accountingProblems": [],
+        "problems": [
+          "frozen user text changed or history present"
+        ],
+        "stop": true
+      },
+      "knownUsagePreserved": true
+    }
+  },
+  "unchangedHelpers": [
+    "utility-client.mjs",
+    "utility-client-evidence.mjs",
+    "utility-client-native-events.mjs"
+  ],
+  "scope": "Only two pure-function closure probes over saved JSON captures; no prepare/run invocation, test suite, candidate import, native/client/model/provider/CI execution or source edit.",
+  "remainingFindings": []
+}

@@ -1,0 +1,73 @@
+{
+  "base": "ee8fec5a933ef9da86520079b20ad332b3435e76",
+  "manifestPath": "/workspace/scratch/4a5060ca59f0/house-ci155/artifact/observed-utility/manifest.json",
+  "manifestSHA256": "e731d61208ec3944474e78747a030dc4d54def7f2d84b722053bd8d9f20b7f0d",
+  "files": {
+    "src/profiles/auto-kafka-search.ts": "02360b8724e4d69ff6d5f986f5131956b5f3bb6ebb298e5d37f9919feb913471",
+    "src/core/structured-render.ts": "4c43a1ff2d4d8eb93ea96628888fdeb7a28b2a420b959aa785428b2b812b720f",
+    "tests/helpers/kafka-search-oracle.ts": "d3ae38604203dc7a80c45c6d657f7de1fd846c7fb2ef8163f4e58e501314ca4a",
+    "tests/auto-kafka-search.test.ts": "f83aaa14f0b2eea7709c306c044752d18f6237618260ba095205024088c5c63e"
+  },
+  "unchangedCopySHA256": "305e6080665dfd11d7d9c3ae7e55253558d64987ab805899f327bc8efbd2c00a",
+  "cases": [
+    {
+      "id": "difference",
+      "status": "reduced",
+      "originalBytes": 5684,
+      "originalSHA256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03",
+      "historicalViewBytes": 2103,
+      "historicalViewSHA256": "eda902e0931ad72ab3c4e5d4fa7077499651d13bfa24a9ea35c58a010f3526f8",
+      "revisedViewBytes": 2280,
+      "revisedViewSHA256": "56b6e9a0076b5857492995e912bd35066b102d81e5cbf30007ee2d628226a6c4",
+      "reconstructedBytes": 5684,
+      "reconstructedSHA256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03",
+      "exactReconstruction": true
+    },
+    {
+      "id": "identities",
+      "status": "reduced",
+      "originalBytes": 1976,
+      "originalSHA256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6",
+      "historicalViewBytes": 958,
+      "historicalViewSHA256": "28684395876552ea584e5d6c8cb2565db57703f10e35c21ffb5a3e8506ba1160",
+      "revisedViewBytes": 1135,
+      "revisedViewSHA256": "0ae3ab335de5b26382161dac08536388aeb94ad8491f4c2141cdc6bcccf790f9",
+      "reconstructedBytes": 1976,
+      "reconstructedSHA256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6",
+      "exactReconstruction": true
+    },
+    {
+      "id": "limited",
+      "status": "reduced",
+      "originalBytes": 1542,
+      "originalSHA256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67",
+      "historicalViewBytes": 1079,
+      "historicalViewSHA256": "9c6f29eb611999306566cd21ff5e1d4783a777fca1283b3aef1ddd5604e2b93d",
+      "revisedViewBytes": 1256,
+      "revisedViewSHA256": "0bd7159bfb4297f66a2afcccdefebc763f2d0aaea9fe0ced73715ac3de6f4eff",
+      "reconstructedBytes": 1542,
+      "reconstructedSHA256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67",
+      "exactReconstruction": true
+    },
+    {
+      "id": "no-gain",
+      "status": "passthrough",
+      "originalBytes": 154,
+      "originalSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "historicalViewBytes": 154,
+      "historicalViewSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "revisedViewBytes": 154,
+      "revisedViewSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "reconstructedBytes": 154,
+      "reconstructedSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "exactReconstruction": true
+    }
+  ],
+  "totals": {
+    "originalBytes": 9356,
+    "revisedViewBytes": 4825,
+    "savedBytes": 4531,
+    "savedPercent": 48.428815733219324
+  },
+  "scope": "Offline source reducer and independent reconstruction only; no client, model or semantic utility claim."
+}

@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: observed-output namespace retains every frozen native capture and oracle
+ok 1 - observed-output namespace retains every frozen native capture and oracle
+  ---
+  duration_ms: 7.891269
+  type: 'test'
+  ...
+# Subtest: default automatic registry reaches both qualified native MCP candidates
+ok 2 - default automatic registry reaches both qualified native MCP candidates
+  ---
+  duration_ms: 24.510954
+  type: 'test'
+  ...
+# Subtest: Kafka revision freezes the whole 18-session/24-cell matrix and changes only candidate completed-result bytes
+ok 3 - Kafka revision freezes the whole 18-session/24-cell matrix and changes only candidate completed-result bytes
+  ---
+  duration_ms: 488.037706
+  type: 'test'
+  ...
+# Subtest: Kafka revision refuses incomplete native proof, wrong build identity and unsuccessful CI receipts
+ok 4 - Kafka revision refuses incomplete native proof, wrong build identity and unsuccessful CI receipts
+  ---
+  duration_ms: 10.838416
+  type: 'test'
+  ...
+# Subtest: Kafka revision rejects a coherently rehashed unqualified build before importing its module
+ok 5 - Kafka revision rejects a coherently rehashed unqualified build before importing its module
+  ---
+  duration_ms: 115.509562
+  type: 'test'
+  ...
+# Subtest: Kafka revision rejects coherent matrix, prompt, observer, view and adjudication tampering before execution
+ok 6 - Kafka revision rejects coherent matrix, prompt, observer, view and adjudication tampering before execution
+  ---
+  duration_ms: 1357.940496
+  type: 'test'
+  ...
+# Subtest: Kafka revision totals preserve failed known usage and unknowns without reporting empty multi-hop totals
+ok 7 - Kafka revision totals preserve failed known usage and unknowns without reporting empty multi-hop totals
+  ---
+  duration_ms: 0.639593
+  type: 'test'
+  ...
+# Subtest: Kafka revision stops structural observation drift while retaining its fully observed token cost
+ok 8 - Kafka revision stops structural observation drift while retaining its fully observed token cost
+  ---
+  duration_ms: 12.808042
+  type: 'test'
+  ...
+# Subtest: native SSE transcript uses native IDs/parts and independent SDK costs
+ok 9 - native SSE transcript uses native IDs/parts and independent SDK costs
+  ---
+  duration_ms: 4.871106
+  type: 'test'
+  ...
+# Subtest: native SSE incomplete, foreign, reordered and mutable final records fail accounting
+ok 10 - native SSE incomplete, foreign, reordered and mutable final records fail accounting
+  ---
+  duration_ms: 23.320954
+  type: 'test'
+  ...
+# Subtest: fully observed native invalid answer/cap retain cost; text disagreement stays unsuccessful
+ok 11 - fully observed native invalid answer/cap retain cost; text disagreement stays unsuccessful
+  ---
+  duration_ms: 1.31037
+  type: 'test'
+  ...
+# Subtest: native busy repetitions are state, harmless empty summary/diff are not attempts
+ok 12 - native busy repetitions are state, harmless empty summary/diff are not attempts
+  ---
+  duration_ms: 0.667254
+  type: 'test'
+  ...
+# Subtest: captured failed v4 streams replay native registry metadata without qualifying the attempts
+ok 13 - captured failed v4 streams replay native registry metadata without qualifying the attempts
+  ---
+  duration_ms: 3.055951
+  type: 'test'
+  ...
+# Subtest: only pinned registry metadata with exact payloads is admitted after readiness
+ok 14 - only pinned registry metadata with exact payloads is admitted after readiness
+  ---
+  duration_ms: 7.238372
+  type: 'test'
+  ...
+# Subtest: native retry evidence cannot disappear behind a fully observed final response
+ok 15 - native retry evidence cannot disappear behind a fully observed final response
+  ---
+  duration_ms: 1.188401
+  type: 'test'
+  ...
+# Subtest: native event readiness needs a complete frame and preserves split UTF-8
+ok 16 - native event readiness needs a complete frame and preserves split UTF-8
+  ---
+  duration_ms: 2.48988
+  type: 'test'
+  ...
+# Subtest: native SSE EOF before intentional close fails instead of reconnecting
+ok 17 - native SSE EOF before intentional close fails instead of reconnecting
+  ---
+  duration_ms: 42.820989
+  type: 'test'
+  ...
+# Subtest: native socket termination needs intentional cleanup, an intact frame and its normal owner receipt
+ok 18 - native socket termination needs intentional cleanup, an intact frame and its normal owner receipt
+  ---
+  duration_ms: 33.246569
+  type: 'test'
+  ...
+# Subtest: native subscriber cannot become ready before its complete connected event
+ok 19 - native subscriber cannot become ready before its complete connected event
+  ---
+  duration_ms: 5.805426
+  type: 'test'
+  ...
+# Subtest: owned native backend cleanup cancels the child and does not assume port zero
+ok 20 - owned native backend cleanup cancels the child and does not assume port zero
+  ---
+  duration_ms: 39.763221
+  type: 'test'
+  ...
+# Subtest: evidence collector does not complete merely because some telemetry arrived
+ok 21 - evidence collector does not complete merely because some telemetry arrived
+  ---
+  duration_ms: 1.653616
+  type: 'test'
+  ...
+# Subtest: quota classification uses error channels, never prompt or answer vocabulary
+ok 22 - quota classification uses error channels, never prompt or answer vocabulary
+  ---
+  duration_ms: 11.007551
+  type: 'test'
+  ...
+# Subtest: native retry order must match the ordered SDK failure/resumption gaps
+ok 23 - native retry order must match the ordered SDK failure/resumption gaps
+  ---
+  duration_ms: 1.001344
+  type: 'test'
+  ...
+# Subtest: OpenRouter inclusive usage crosschecks native adapter metadata without adding cache or reasoning twice
+ok 24 - OpenRouter inclusive usage crosschecks native adapter metadata without adding cache or reasoning twice
+  ---
+  duration_ms: 4.294784
+  type: 'test'
+  ...
+# Subtest: OpenRouter contradictory, missing or unsupported counters remain unknown despite positive SDK totals
+ok 25 - OpenRouter contradictory, missing or unsupported counters remain unknown despite positive SDK totals
+  ---
+  duration_ms: 9.996401
+  type: 'test'
+  ...
+# Subtest: OpenRouter response identity, effective parameters and paid responses stop the matrix with known token cost
+ok 26 - OpenRouter response identity, effective parameters and paid responses stop the matrix with known token cost
+  ---
+  duration_ms: 1.080784
+  type: 'test'
+  ...
+# Subtest: client usage retains inclusive counters without doubling aggregate/cache/reasoning
+ok 27 - client usage retains inclusive counters without doubling aggregate/cache/reasoning
+  ---
+  duration_ms: 0.191005
+  type: 'test'
+  ...
+# Subtest: client usage rejects adapter-masked zeros, missing counters and unsupported conventions
+ok 28 - client usage rejects adapter-masked zeros, missing counters and unsupported conventions
+  ---
+  duration_ms: 0.237654
+  type: 'test'
+  ...
+# Subtest: SDK artifact selection excludes request headers and unrelated telemetry
+ok 29 - SDK artifact selection excludes request headers and unrelated telemetry
+  ---
+  duration_ms: 0.859078
+  type: 'test'
+  ...
+# Subtest: duplicate exporter retries are counted once; conflicting identities fail
+ok 30 - duplicate exporter retries are counted once; conflicting identities fail
+  ---
+  duration_ms: 1.514185
+  type: 'test'
+  ...
+# Subtest: incomplete telemetry and session inventory cannot become a known token cost
+ok 31 - incomplete telemetry and session inventory cannot become a known token cost
+  ---
+  duration_ms: 1.077805
+  type: 'test'
+  ...
+# Subtest: question, directory, tool and model guards preserve the frozen study
+ok 32 - question, directory, tool and model guards preserve the frozen study
+  ---
+  duration_ms: 0.759659
+  type: 'test'
+  ...
+# Subtest: unsuccessful answer retains known actual attempt cost
+ok 33 - unsuccessful answer retains known actual attempt cost
+  ---
+  duration_ms: 0.391933
+  type: 'test'
+  ...
+# Subtest: a fully observed output-length cap is unsuccessful but its usage still counts
+ok 34 - a fully observed output-length cap is unsuccessful but its usage still counts
+  ---
+  duration_ms: 0.175714
+  type: 'test'
+  ...
+# Subtest: native retry attempts count separately without summing outer spans again
+ok 35 - native retry attempts count separately without summing outer spans again
+  ---
+  duration_ms: 0.33932
+  type: 'test'
+  ...
+# Subtest: divergent CLI answer fails the trial while complete SDK usage remains known
+ok 36 - divergent CLI answer fails the trial while complete SDK usage remains known
+  ---
+  duration_ms: 0.140118
+  type: 'test'
+  ...
+# Subtest: extra exported attempt without CLI or SDK evidence leaves accounting unknown
+ok 37 - extra exported attempt without CLI or SDK evidence leaves accounting unknown
+  ---
+  duration_ms: 0.404216
+  type: 'test'
+  ...
+# Subtest: missing, duplicate, foreign or reordered transcript identities cannot close the inventory
+ok 38 - missing, duplicate, foreign or reordered transcript identities cannot close the inventory
+  ---
+  duration_ms: 3.023736
+  type: 'test'
+  ...
+# Subtest: fully observed extra assistant remains unsuccessful but every attempt cost counts
+ok 39 - fully observed extra assistant remains unsuccessful but every attempt cost counts
+  ---
+  duration_ms: 0.366475
+  type: 'test'
+  ...
+# Subtest: native configuration validation rejects fallback agents and provider rewrites
+ok 40 - native configuration validation rejects fallback agents and provider rewrites
+  ---
+  duration_ms: 1.330565
+  type: 'test'
+  ...
+# Subtest: native catalog validation freezes the actual adapter and temperature capability
+ok 41 - native catalog validation freezes the actual adapter and temperature capability
+  ---
+  duration_ms: 0.692382
+  type: 'test'
+  ...
+# Subtest: corpus identity freeze permits only the selected Nemotron spellings and exact provider
+ok 42 - corpus identity freeze permits only the selected Nemotron spellings and exact provider
+  ---
+  duration_ms: 0.549997
+  type: 'test'
+  ...
+# Subtest: local OTLP receiver catches quota logs even when CLI stdout is empty
+ok 43 - local OTLP receiver catches quota logs even when CLI stdout is empty
+  ---
+  duration_ms: 38.035579
+  type: 'test'
+  ...
+# Subtest: offline prepare rejects an unreviewed bundle before a client can be started
+ok 44 - offline prepare rejects an unreviewed bundle before a client can be started
+  ---
+  duration_ms: 10.997969
+  type: 'test'
+  ...
+# Subtest: native process helper preserves stdin and reports time cap without inference
+ok 45 - native process helper preserves stdin and reports time cap without inference
+  ---
+  duration_ms: 133.914578
+  type: 'test'
+  ...
+# Subtest: matrix totals reuse declared logical cells and keep missing sessions unknown
+ok 46 - matrix totals reuse declared logical cells and keep missing sessions unknown
+  ---
+  duration_ms: 1.008039
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2413.235041

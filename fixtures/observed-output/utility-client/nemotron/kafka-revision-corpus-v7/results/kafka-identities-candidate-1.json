@@ -1,0 +1,80 @@
+{
+  "id": "kafka-identities-candidate-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 954
+  },
+  "startedAt": "2026-12-05T21:39:41.752Z",
+  "sessionID": "ses_db7d9f2bfffelvL6xD4qT6XZc4",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "e30ca3ab1beea51ac7d56ca0b26756a8",
+      "spanId": "4f9f4ba38e7128ba",
+      "parentSpanId": "7a16beaf603be2bf",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796506788-uMaGqL2hbCEXzrsL0gPw",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"distinct_occurrences\": 4,\n    \"partition_offset_addresses\": [\n      {\"partition\": 0, \"offset\": 0},\n      {\"partition\": 1, \"offset\": 0},\n      {\"partition\": 0, \"offset\": 1},\n      {\"partition\": 1, \"offset\": 1}\n    ],\n    \"identifies_every_expected_partition\": \"unknown\",\n    \"establishes_unlisted_partition_failed\": \"unknown\"\n  },\n  \"limitations\": [\n    \"The result only shows partitions 0 and 1 were scanned (scanned_ranges). It does not provide the topic's total partition count or expected partition list, so we cannot determine if every expected partition was identified or if an unlisted partition failed.\",\n    \"Payload identity across occurrences is inferred from the first row's value and the '[]' notation in subsequent rows (which copies the previous row's exact value), but the tool output does not explicitly confirm all four payloads are identical.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 954,
+        "inputTokens": 732,
+        "outputTokens": 222,
+        "reported": {
+          "ai.usage.inputTokens": 732,
+          "ai.usage.inputTokenDetails.noCacheTokens": 732,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 222,
+          "ai.usage.outputTokenDetails.textTokens": 222,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 954,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 732,
+          "gen_ai.usage.output_tokens": 222
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 732,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 222,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 954,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "e30ca3ab1beea51ac7d56ca0b26756a8",
+      "spanId": "4f9f4ba38e7128ba",
+      "messageID": "msg_2482613d4001bnSA10LYM41E4H",
+      "startPartID": "prt_24826245a001bxxq834TS2U8bI",
+      "finishPartID": "prt_248263ffe0011R2HVbsGJID0o7"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"distinct_occurrences\": 4,\n    \"partition_offset_addresses\": [\n      {\"partition\": 0, \"offset\": 0},\n      {\"partition\": 1, \"offset\": 0},\n      {\"partition\": 0, \"offset\": 1},\n      {\"partition\": 1, \"offset\": 1}\n    ],\n    \"identifies_every_expected_partition\": \"unknown\",\n    \"establishes_unlisted_partition_failed\": \"unknown\"\n  },\n  \"limitations\": [\n    \"The result only shows partitions 0 and 1 were scanned (scanned_ranges). It does not provide the topic's total partition count or expected partition list, so we cannot determine if every expected partition was identified or if an unlisted partition failed.\",\n    \"Payload identity across occurrences is inferred from the first row's value and the '[]' notation in subsequent rows (which copies the previous row's exact value), but the tool output does not explicitly confirm all four payloads are identical.\"\n  ]\n}",
+  "elapsedMilliseconds": 15313.083272999997
+}

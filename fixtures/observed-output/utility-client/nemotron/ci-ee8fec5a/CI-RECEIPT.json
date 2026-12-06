@@ -1,0 +1,100 @@
+{
+  "scope": "Exact-SHA protocol 6 tooling CI before corpus execution; deterministic fixture only, no real provider or corpus calls",
+  "sourceSHA": "ee8fec5a933ef9da86520079b20ad332b3435e76",
+  "sourceTree": "e5a69c3cbfea67883664e379e33161c044b1f9fd",
+  "reviewedTree": "e1506fc79dc2709a387fe1114d074e15686af49b",
+  "run": {
+    "id": 47564892789,
+    "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47564892789",
+    "attempt": 1,
+    "event": "push",
+    "branch": "codex/lean-openrouter-utility",
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-12-05T20:21:09Z",
+    "updatedAt": "2026-12-05T20:21:50Z"
+  },
+  "jobs": [
+    {
+      "id": 145814296292,
+      "name": "check",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record exact tooling and retained implementation identity",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run structure",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify historical and active frozen replay bundles",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check frozen corpus and native replay tooling without a provider",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the pinned native observer client",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prove native SDK observation against a local fixture",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload tooling verification",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifact": {
+    "id": 15951556309,
+    "name": "utility-client-ee8fec5a933ef9da86520079b20ad332b3435e76-47564892789",
+    "bytes": 18464,
+    "digest": "sha256:3fb099b544b736883a694f55d6a2e47ac4ce10d21ff1b7c5c453bb2c6902ffdd",
+    "createdAt": "2026-12-05T20:21:43Z",
+    "expired": false,
+    "headSHA": "ee8fec5a933ef9da86520079b20ad332b3435e76"
+  }
+}

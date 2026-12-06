@@ -258,6 +258,13 @@ test("evidence collector does not complete merely because some telemetry arrived
 
 
 test("quota classification uses error channels, never prompt or answer vocabulary", async () => {
+  for (const message of ["Rate limit exceeded", "google/gemma is temporarily rate-limited upstream"]) {
+    assert.equal(nativeEventAccessBlock({ type: "session.status", properties: { status: { type: "retry", message } } }), "rate_limit");
+    assert.equal(nativeEventAccessBlock({ type: "session.error", properties: { error: { message } } }), "rate_limit");
+    assert.equal(nativeEventAccessBlock({ type: "message.part.delta", properties: { delta: message } }), null);
+    assert.equal(cliAccessBlock(JSON.stringify({ type: "text", part: { text: message } }), "", false), null);
+    assert.equal(cliAccessBlock(JSON.stringify({ type: "error", error: { message } }), "", false), "rate_limit");
+  }
   const phrase = 'RateLimitError HTTP 429 statusCode:429';
   assert.equal(nativeEventAccessBlock({ type: "message.part.delta", properties: { delta: phrase } }), null);
   assert.equal(nativeEventAccessBlock({ type: "message.part.updated", properties: { part: { type: "text", text: phrase } } }), null);

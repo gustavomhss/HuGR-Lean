@@ -1,0 +1,153 @@
+{
+  "scope": "local deterministic fixture only; no real provider or utility result",
+  "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+  "adapter": {
+    "package": "@openrouter/ai-sdk-provider",
+    "version": "2.9.0",
+    "source": "5cef3c562b12c89c7ddbf1c88565e1219af6a302"
+  },
+  "requestedModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "syntheticResponseModel": "offline-fixture-response",
+  "syntheticResponseProvider": "Offline fixture provider",
+  "requests": 1,
+  "failures": [],
+  "observed": {
+    "attempted": true,
+    "execution": {
+      "exitCode": 0,
+      "signal": null,
+      "spawned": true,
+      "pid": 2519,
+      "stdout": "",
+      "stderr": "",
+      "timedOut": false,
+      "truncated": false,
+      "forced": false,
+      "elapsedMilliseconds": 1579.1221080000003
+    },
+    "backendReceipt": {
+      "exitCode": null,
+      "signal": "SIGTERM",
+      "spawned": true,
+      "pid": 2506,
+      "stdout": "Warning: OPENCODE_SERVER_PASSWORD is not set; server is unsecured.\nopencode server listening on http://127.0.0.1:4096\n",
+      "stderr": "",
+      "timedOut": false,
+      "truncated": false,
+      "forced": false,
+      "elapsedMilliseconds": 4025.2521890000003,
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--no-mdns"
+      ],
+      "url": "http://127.0.0.1:4096",
+      "readyAt": "2026-12-05T20:21:39.420Z",
+      "closedAt": "2026-12-05T20:21:42.405Z",
+      "cleanupRequested": true
+    },
+    "nativeSessionID": "ses_db8216936ffele5mjpTCsjZQZK",
+    "nativeEventsStatus": {
+      "ready": true,
+      "intentionalClose": true,
+      "intentionalCloseAt": 1796502102366,
+      "ended": true,
+      "bytes": 14843,
+      "records": 72,
+      "errors": [],
+      "reconnects": 0,
+      "termination": {
+        "kind": "error",
+        "receivedAt": 1796502102406,
+        "afterIntentionalClose": true,
+        "name": "AbortError",
+        "message": "This operation was aborted",
+        "frameComplete": true,
+        "expected": true
+      }
+    },
+    "analysis": {
+      "sessionID": "ses_db8216936ffele5mjpTCsjZQZK",
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "be93e3586ae828f7db6d254f2c0cfa3e",
+          "spanId": "2822f34f2e82b0a8",
+          "parentSpanId": "14ffe3bd9c6b63cd",
+          "responseModel": "offline-fixture-response",
+          "responseProvider": "Offline fixture provider",
+          "reportedCost": 0,
+          "responseID": "offline-fixture",
+          "finishReason": "stop",
+          "text": "{\"answer\":\"OK\",\"limitations\":[]}",
+          "usage": {
+            "primaryTokens": 49,
+            "inputTokens": 42,
+            "outputTokens": 7,
+            "reported": {
+              "ai.usage.inputTokens": 42,
+              "ai.usage.inputTokenDetails.noCacheTokens": 30,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 12,
+              "ai.usage.outputTokens": 7,
+              "ai.usage.outputTokenDetails.textTokens": 5,
+              "ai.usage.outputTokenDetails.reasoningTokens": 2,
+              "ai.usage.totalTokens": 49,
+              "ai.usage.reasoningTokens": 2,
+              "ai.usage.cachedInputTokens": 12,
+              "gen_ai.usage.input_tokens": 42,
+              "gen_ai.usage.output_tokens": 7
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 42,
+                "promptTokensDetails": {
+                  "cachedTokens": 12
+                },
+                "completionTokens": 7,
+                "completionTokensDetails": {
+                  "reasoningTokens": 2
+                },
+                "cost": 0,
+                "totalTokens": 49
+              },
+              "provider": "Offline fixture provider",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          },
+          "failed": false
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "be93e3586ae828f7db6d254f2c0cfa3e",
+          "spanId": "2822f34f2e82b0a8",
+          "messageID": "msg_247de9c2a001ejmcT13uM3P9FN",
+          "startPartID": "prt_247de9ce20010V3de307AuxV0g",
+          "finishPartID": "prt_247de9cef0017XUEKwzrVrI5tq"
+        }
+      ],
+      "observedModelCalls": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "usage": {
+        "primaryTokens": 49
+      },
+      "answer": "{\"answer\":\"OK\",\"limitations\":[]}"
+    },
+    "evidenceReadyAt": "2026-12-05T20:21:42.366Z",
+    "elapsedMilliseconds": 4030.9126960000003
+  },
+  "syntheticUsage": {
+    "input": 42,
+    "output": 7,
+    "total": 49
+  },
+  "observation": "official native server events and independent SDK spans; CLI output is literal, never reconstructed"
+}

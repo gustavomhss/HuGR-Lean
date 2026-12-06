@@ -1,0 +1,80 @@
+{
+  "id": "multihop-case-3-unrelated-equal-candidate-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 2031
+  },
+  "startedAt": "2026-12-05T20:36:25.298Z",
+  "sessionID": "ses_db813e09affepgy0d2c6QTejyc",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "1c94aab3a3b3c31f4bae7345d4541215",
+      "spanId": "36fcceb4305cd457",
+      "parentSpanId": "73cf9b3ec7df6980",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502993-9U3XZQKCaw0m73WjsFm5",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"copy_operations\": [\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:1\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:1\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:1\"\n      }\n    ],\n    \"distinct_source_occurrences\": 3,\n    \"distinct_payload_values\": 1,\n    \"equal_content_relationship\": \"No. Equal content does not declare a relationship between source-a and source-b records. The results show distinct Kafka occurrences (different source topics, partitions, and offsets) that happen to contain identical payload values. The note in result 0 explicitly states: 'distinct Kafka occurrences stay distinct.'\"\n  },\n  \"limitations\": \"The payload values for results 1, 2, and 3 are referenced as '=0' (same as result 0) rather than explicitly shown. While the identical value_bytes (277) and key ('order-42') strongly suggest identical content, the exact payload content for those records is not independently verified in the output.\"\n}",
+      "usage": {
+        "primaryTokens": 2031,
+        "inputTokens": 1608,
+        "outputTokens": 423,
+        "reported": {
+          "ai.usage.inputTokens": 1608,
+          "ai.usage.inputTokenDetails.noCacheTokens": 1608,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 423,
+          "ai.usage.outputTokenDetails.textTokens": 423,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 2031,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 1608,
+          "gen_ai.usage.output_tokens": 423
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 1608,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 423,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 2031,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "1c94aab3a3b3c31f4bae7345d4541215",
+      "spanId": "36fcceb4305cd457",
+      "messageID": "msg_247ec25ac001vYmJ7W8IPW4041",
+      "startPartID": "prt_247ec3f55001SBUhtSjqaZBZwU",
+      "finishPartID": "prt_247ec5380001tXjd9JiTAZiU70"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"copy_operations\": [\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:1\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:1\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:1\"\n      }\n    ],\n    \"distinct_source_occurrences\": 3,\n    \"distinct_payload_values\": 1,\n    \"equal_content_relationship\": \"No. Equal content does not declare a relationship between source-a and source-b records. The results show distinct Kafka occurrences (different source topics, partitions, and offsets) that happen to contain identical payload values. The note in result 0 explicitly states: 'distinct Kafka occurrences stay distinct.'\"\n  },\n  \"limitations\": \"The payload values for results 1, 2, and 3 are referenced as '=0' (same as result 0) rather than explicitly shown. While the identical value_bytes (277) and key ('order-42') strongly suggest identical content, the exact payload content for those records is not independently verified in the output.\"\n}",
+  "elapsedMilliseconds": 15660.461625999946
+}

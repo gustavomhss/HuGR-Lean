@@ -1,0 +1,80 @@
+{
+  "id": "kafka-identities-candidate-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 920
+  },
+  "startedAt": "2026-12-05T21:42:31.020Z",
+  "sessionID": "ses_db7d75d64ffewz8dy3pW9ff4IA",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "b1b2ac5a732a8af97d3cd3c8c675b103",
+      "spanId": "8236d5af74f2a15f",
+      "parentSpanId": "9e19d42a3ae0c593",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796506959-2H8Cxx87M5wxA4I0GCfC",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"distinct_occurrences\": 4,\n    \"partition_offset_addresses\": [\n      {\"partition\": 0, \"offset\": 0},\n      {\"partition\": 1, \"offset\": 0},\n      {\"partition\": 0, \"offset\": 1},\n      {\"partition\": 1, \"offset\": 1}\n    ],\n    \"identifies_every_expected_partition\": false,\n    \"establishes_unlisted_partition_failed\": false\n  },\n  \"limitations\": [\n    \"The result only shows partitions 0 and 1 were scanned (scanned_ranges).\",\n    \"No metadata about total expected partitions in the topic is provided.\",\n    \"Cannot determine if other partitions exist or if they failed.\",\n    \"Payload identity inferred from [] notation in result rows (copies previous row's exact value).\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 920,
+        "inputTokens": 732,
+        "outputTokens": 188,
+        "reported": {
+          "ai.usage.inputTokens": 732,
+          "ai.usage.inputTokenDetails.noCacheTokens": 732,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 188,
+          "ai.usage.outputTokenDetails.textTokens": 188,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 920,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 732,
+          "gen_ai.usage.output_tokens": 188
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 732,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 188,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 920,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "b1b2ac5a732a8af97d3cd3c8c675b103",
+      "spanId": "8236d5af74f2a15f",
+      "messageID": "msg_24828a8e9001YZJrcEoSlX7RYZ",
+      "startPartID": "prt_24828c14a001FPLqNoZVAbAM97",
+      "finishPartID": "prt_24828cdaf001ybcZ8X5r6zbH46"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"distinct_occurrences\": 4,\n    \"partition_offset_addresses\": [\n      {\"partition\": 0, \"offset\": 0},\n      {\"partition\": 1, \"offset\": 0},\n      {\"partition\": 0, \"offset\": 1},\n      {\"partition\": 1, \"offset\": 1}\n    ],\n    \"identifies_every_expected_partition\": false,\n    \"establishes_unlisted_partition_failed\": false\n  },\n  \"limitations\": [\n    \"The result only shows partitions 0 and 1 were scanned (scanned_ranges).\",\n    \"No metadata about total expected partitions in the topic is provided.\",\n    \"Cannot determine if other partitions exist or if they failed.\",\n    \"Payload identity inferred from [] notation in result rows (copies previous row's exact value).\"\n  ]\n}",
+  "elapsedMilliseconds": 13485.144
+}

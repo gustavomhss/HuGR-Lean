@@ -1,0 +1,80 @@
+{
+  "id": "kafka-difference-candidate-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1351
+  },
+  "startedAt": "2026-12-05T21:41:48.846Z",
+  "sessionID": "ses_db7d800ccffebWzVREFSXRv9Tk",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "9fd5b5d52d29760a234d7fb3ba00b0fb",
+      "spanId": "365fb7a0c89701ca",
+      "parentSpanId": "376ede1d7d0f381d",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796506915-q2U7YkvgLjOPW5JJrcqu",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"differing_status\": \"rejected\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference/2/1\",\n    \"occurrences_per_partition\": {\n      \"0\": 3,\n      \"1\": 3,\n      \"2\": 3\n    },\n    \"producer_scan_scope\": \"Scanned 3 messages per partition (offsets 0-2) across 3 partitions, total 9 messages scanned. Stopped because range exhausted.\"\n  },\n  \"limitations\": \"The producer's finite scan scope is inferred from the scan results (scanned_ranges and stopped_reason); no explicit producer-reported scan scope field is present in the result.\"\n}",
+      "usage": {
+        "primaryTokens": 1351,
+        "inputTokens": 1196,
+        "outputTokens": 155,
+        "reported": {
+          "ai.usage.inputTokens": 1196,
+          "ai.usage.inputTokenDetails.noCacheTokens": 1196,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 155,
+          "ai.usage.outputTokenDetails.textTokens": 155,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1351,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 1196,
+          "gen_ai.usage.output_tokens": 155
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 1196,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 155,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1351,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "9fd5b5d52d29760a234d7fb3ba00b0fb",
+      "spanId": "365fb7a0c89701ca",
+      "messageID": "msg_2482805ba001MUhfzmVHVIFoXu",
+      "startPartID": "prt_2482816c8001iT59hWSJhXJ1Xd",
+      "finishPartID": "prt_248282170001WEkspxN54PU72Q"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"differing_status\": \"rejected\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference/2/1\",\n    \"occurrences_per_partition\": {\n      \"0\": 3,\n      \"1\": 3,\n      \"2\": 3\n    },\n    \"producer_scan_scope\": \"Scanned 3 messages per partition (offsets 0-2) across 3 partitions, total 9 messages scanned. Stopped because range exhausted.\"\n  },\n  \"limitations\": \"The producer's finite scan scope is inferred from the scan results (scanned_ranges and stopped_reason); no explicit producer-reported scan scope field is present in the result.\"\n}",
+  "elapsedMilliseconds": 11594.545245999994
+}

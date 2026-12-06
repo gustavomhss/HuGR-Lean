@@ -1,0 +1,80 @@
+{
+  "id": "kafka-difference-task-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 693
+  },
+  "startedAt": "2026-12-05T20:28:33.915Z",
+  "sessionID": "ses_db81b1207ffeI7ZgwVGOVP669h",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "a1c609563162e7fb5155ac3cd0ace046",
+      "spanId": "b64394f96172b0d4",
+      "parentSpanId": "b6bf067837ec4218",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502522-eQbmmNkW987ck7GyNd9B",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"status_difference\": \"evt-w0-1042 has status 'rejected' while all other 8 events have status 'accepted'\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference, partition 1, offset 2\",\n    \"occurrences_per_partition\": {\n      \"partition_0\": 3,\n      \"partition_1\": 3,\n      \"partition_2\": 3\n    },\n    \"finite_scan_scope\": \"3 messages per partition (offsets 0-2), 9 total messages scanned across 3 partitions\"\n  },\n  \"limitations\": \"The search results do not contain the actual message content or keys, so the specific event ID 'evt-w0-1042' cannot be directly verified in the returned data. The identification is inferred from the single 'rejected' status at partition 1, offset 2.\"\n}",
+      "usage": {
+        "primaryTokens": 693,
+        "inputTokens": 494,
+        "outputTokens": 199,
+        "reported": {
+          "ai.usage.inputTokens": 494,
+          "ai.usage.inputTokenDetails.noCacheTokens": 494,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 199,
+          "ai.usage.outputTokenDetails.textTokens": 199,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 693,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 494,
+          "gen_ai.usage.output_tokens": 199
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 494,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 199,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 693,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "a1c609563162e7fb5155ac3cd0ace046",
+      "spanId": "b64394f96172b0d4",
+      "messageID": "msg_247e4f460001zSLqK7iplofHXG",
+      "startPartID": "prt_247e50e30001vA062lqpYV0WUB",
+      "finishPartID": "prt_247e520c2001hxg7pZkmSZ1Ft2"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"status_difference\": \"evt-w0-1042 has status 'rejected' while all other 8 events have status 'accepted'\",\n    \"topic_partition_offset\": \"lean-w0-kafka-difference, partition 1, offset 2\",\n    \"occurrences_per_partition\": {\n      \"partition_0\": 3,\n      \"partition_1\": 3,\n      \"partition_2\": 3\n    },\n    \"finite_scan_scope\": \"3 messages per partition (offsets 0-2), 9 total messages scanned across 3 partitions\"\n  },\n  \"limitations\": \"The search results do not contain the actual message content or keys, so the specific event ID 'evt-w0-1042' cannot be directly verified in the returned data. The identification is inferred from the single 'rejected' status at partition 1, offset 2.\"\n}",
+  "elapsedMilliseconds": 15298.689653000001
+}

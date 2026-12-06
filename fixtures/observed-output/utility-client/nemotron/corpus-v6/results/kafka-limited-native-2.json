@@ -1,0 +1,80 @@
+{
+  "id": "kafka-limited-native-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1449
+  },
+  "startedAt": "2026-12-05T20:34:22.390Z",
+  "sessionID": "ses_db815bff2ffeaMhxEl6q6q4znv",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "c34a809dae16206331dc9aa2d7ab2ba5",
+      "spanId": "eabb0432930cf8af",
+      "parentSpanId": "80a8772af4bf6b46",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502871-qEDgniYwIzJb4CdoviL5",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"occurrence_bodies_shown\": [\n      {\n        \"partition\": 2,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      },\n      {\n        \"partition\": 1,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      }\n    ],\n    \"order\": \"newest_first across partitions; within each partition, descending offset. The two returned matches are the newest (offset 1) from partitions 2 and 1 respectively. Partition 0's newest match (offset 1) was found but not returned because the global max_matches=2 limit was reached first.\",\n    \"search_finished_scope\": false,\n    \"stop_reason\": \"max_matches\",\n    \"can_absence_of_partition0_body_prove_no_match\": false,\n    \"reconciliation\": {\n      \"match_count\": 2,\n      \"scanned_messages\": 6,\n      \"matches_by_partition\": [\n        {\"partition\": 0, \"matches\": 2},\n        {\"partition\": 1, \"matches\": 2},\n        {\"partition\": 2, \"matches\": 2}\n      ],\n      \"scanned_ranges\": [\n        {\"partition\": 0, \"start\": 0, \"end\": 2},\n        {\"partition\": 1, \"start\": 0, \"end\": 2},\n        {\"partition\": 2, \"start\": 0, \"end\": 2}\n      ],\n      \"explanation\": \"Each partition has 2 matching messages (offsets 0 and 1). The search scanned all 6 messages (2 per partition) and found 6 total matches, but stopped after returning 2 matches due to max_matches=2. The returned matches are the newest from partitions 2 and 1; partition 0's newest match exists but was not returned.\"\n    }\n  },\n  \"limitations\": [\n    \"The result does not include the actual message bodies for partition 0 matches, so their content cannot be verified.\",\n    \"The exact tie-breaking order between partitions when timestamps are equal is not specified in the result.\",\n    \"The search was limited to 100 scanned messages and 10 seconds; larger topics might not be fully scanned.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 1449,
+        "inputTokens": 845,
+        "outputTokens": 604,
+        "reported": {
+          "ai.usage.inputTokens": 845,
+          "ai.usage.inputTokenDetails.noCacheTokens": 845,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 604,
+          "ai.usage.outputTokenDetails.textTokens": 604,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1449,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 845,
+          "gen_ai.usage.output_tokens": 604
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 845,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 604,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1449,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "c34a809dae16206331dc9aa2d7ab2ba5",
+      "spanId": "eabb0432930cf8af",
+      "messageID": "msg_247ea46af001D1Mpst74dsw1an",
+      "startPartID": "prt_247ea6040001xRuQSReghNJVSo",
+      "finishPartID": "prt_247ea9f490018SdymiTccIEVjO"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"occurrence_bodies_shown\": [\n      {\n        \"partition\": 2,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      },\n      {\n        \"partition\": 1,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      }\n    ],\n    \"order\": \"newest_first across partitions; within each partition, descending offset. The two returned matches are the newest (offset 1) from partitions 2 and 1 respectively. Partition 0's newest match (offset 1) was found but not returned because the global max_matches=2 limit was reached first.\",\n    \"search_finished_scope\": false,\n    \"stop_reason\": \"max_matches\",\n    \"can_absence_of_partition0_body_prove_no_match\": false,\n    \"reconciliation\": {\n      \"match_count\": 2,\n      \"scanned_messages\": 6,\n      \"matches_by_partition\": [\n        {\"partition\": 0, \"matches\": 2},\n        {\"partition\": 1, \"matches\": 2},\n        {\"partition\": 2, \"matches\": 2}\n      ],\n      \"scanned_ranges\": [\n        {\"partition\": 0, \"start\": 0, \"end\": 2},\n        {\"partition\": 1, \"start\": 0, \"end\": 2},\n        {\"partition\": 2, \"start\": 0, \"end\": 2}\n      ],\n      \"explanation\": \"Each partition has 2 matching messages (offsets 0 and 1). The search scanned all 6 messages (2 per partition) and found 6 total matches, but stopped after returning 2 matches due to max_matches=2. The returned matches are the newest from partitions 2 and 1; partition 0's newest match exists but was not returned.\"\n    }\n  },\n  \"limitations\": [\n    \"The result does not include the actual message bodies for partition 0 matches, so their content cannot be verified.\",\n    \"The exact tie-breaking order between partitions when timestamps are equal is not specified in the result.\",\n    \"The search was limited to 100 scanned messages and 10 seconds; larger topics might not be fully scanned.\"\n  ]\n}",
+  "elapsedMilliseconds": 26952.107568999985
+}

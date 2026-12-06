@@ -1,0 +1,80 @@
+{
+  "id": "multihop-case-1-versions-candidate-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 6667
+  },
+  "startedAt": "2026-12-05T20:35:18.758Z",
+  "sessionID": "ses_db814e3bcffeL7sWxNgp2rl7wW",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "9af789e0a3d51281a0f55afd9cb882a6",
+      "spanId": "a86ed1e69e4b1792",
+      "parentSpanId": "0d0a800ee87f8343",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502926-HJBojUWwAfp1CQfkTImN",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"operation_with_version_2\": \"The copy operation for source offset 9 (result index 9) contains version 2 in the message value.\",\n    \"copy_receipt_addresses\": {\n      \"source\": \"lean-w0-mh-20261205-c-stage (partition 0, offset 9)\",\n      \"destination\": \"lean-w0-mh-20261205-c-versions (partition 0, offset 9)\"\n    },\n    \"provenance_headers_earlier_source\": {\n      \"cluster\": \"w0-local\",\n      \"topic\": \"lean-w0-mh-20261205-c-source-a\",\n      \"partition\": \"0\",\n      \"offset\": \"9\"\n    },\n    \"headers_name_current_copy_source\": false,\n    \"operations_applied\": 12,\n    \"batch_atomic\": false\n  },\n  \"limitations\": \"The result uses a shorthand notation (=0) for repeated message values; only the first and the version-2 message (index 9) are shown in full. All provenance headers are identical across results, so the earlier source is the same for every operation. The warnings confirm that the current copy's source (lean-w0-mh-20261205-c-stage) was not recorded because the headers were already present.\"\n}",
+      "usage": {
+        "primaryTokens": 6667,
+        "inputTokens": 6368,
+        "outputTokens": 299,
+        "reported": {
+          "ai.usage.inputTokens": 6368,
+          "ai.usage.inputTokenDetails.noCacheTokens": 1984,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 4384,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 299,
+          "ai.usage.outputTokenDetails.textTokens": 299,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 6667,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 4384,
+          "gen_ai.usage.input_tokens": 6368,
+          "gen_ai.usage.output_tokens": 299
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 6368,
+            "promptTokensDetails": {
+              "cachedTokens": 4384
+            },
+            "completionTokens": 299,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 6667,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "9af789e0a3d51281a0f55afd9cb882a6",
+      "spanId": "a86ed1e69e4b1792",
+      "messageID": "msg_247eb2278001bEnN1IhtImwPnd",
+      "startPartID": "prt_247eb391d001X01CVQCK6UZ1II",
+      "finishPartID": "prt_247eb487800196T3DqPY7UnDS4"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"operation_with_version_2\": \"The copy operation for source offset 9 (result index 9) contains version 2 in the message value.\",\n    \"copy_receipt_addresses\": {\n      \"source\": \"lean-w0-mh-20261205-c-stage (partition 0, offset 9)\",\n      \"destination\": \"lean-w0-mh-20261205-c-versions (partition 0, offset 9)\"\n    },\n    \"provenance_headers_earlier_source\": {\n      \"cluster\": \"w0-local\",\n      \"topic\": \"lean-w0-mh-20261205-c-source-a\",\n      \"partition\": \"0\",\n      \"offset\": \"9\"\n    },\n    \"headers_name_current_copy_source\": false,\n    \"operations_applied\": 12,\n    \"batch_atomic\": false\n  },\n  \"limitations\": \"The result uses a shorthand notation (=0) for repeated message values; only the first and the version-2 message (index 9) are shown in full. All provenance headers are identical across results, so the earlier source is the same for every operation. The warnings confirm that the current copy's source (lean-w0-mh-20261205-c-stage) was not recorded because the headers were already present.\"\n}",
+  "elapsedMilliseconds": 13908.14211700001
+}

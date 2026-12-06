@@ -1,0 +1,80 @@
+{
+  "id": "kafka-no-gain-native-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 505
+  },
+  "startedAt": "2026-12-05T21:41:19.575Z",
+  "sessionID": "ses_db7d87498ffejVn5ZLiA27GSLG",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "e860e40d12336f83b89aac08d9ab6e58",
+      "spanId": "122dccf1181ac232",
+      "parentSpanId": "0ec5abe226a81355",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796506887-YuItZFPblWtZRkKxILXy",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely has no partitions or no messages). It does not prove an external event was lost; it only reflects the state of the topic at query time.\"\n  },\n  \"limitations\": \"Cannot determine if messages existed previously and were deleted/expired, or if the topic was never populated. No access to topic configuration (retention, partitions) or producer/consumer history.\"\n}",
+      "usage": {
+        "primaryTokens": 505,
+        "inputTokens": 363,
+        "outputTokens": 142,
+        "reported": {
+          "ai.usage.inputTokens": 363,
+          "ai.usage.inputTokenDetails.noCacheTokens": 363,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 142,
+          "ai.usage.outputTokenDetails.textTokens": 142,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 505,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 363,
+          "gen_ai.usage.output_tokens": 142
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 363,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 142,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 505,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "e860e40d12336f83b89aac08d9ab6e58",
+      "spanId": "122dccf1181ac232",
+      "messageID": "msg_2482791b6001enTc7uSINuUKfR",
+      "startPartID": "prt_24827a9de001N2P7vwNxDECU4Y",
+      "finishPartID": "prt_24827b6de001pllLsfEIIOtcAR"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates no partition ranges were available to scan (topic likely has no partitions or no messages). It does not prove an external event was lost; it only reflects the state of the topic at query time.\"\n  },\n  \"limitations\": \"Cannot determine if messages existed previously and were deleted/expired, or if the topic was never populated. No access to topic configuration (retention, partitions) or producer/consumer history.\"\n}",
+  "elapsedMilliseconds": 13446.326819000009
+}

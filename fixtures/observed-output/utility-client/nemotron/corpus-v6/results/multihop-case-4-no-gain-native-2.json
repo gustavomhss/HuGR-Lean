@@ -1,0 +1,80 @@
+{
+  "id": "multihop-case-4-no-gain-native-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 883
+  },
+  "startedAt": "2026-12-05T20:36:58.555Z",
+  "sessionID": "ses_db8135de7ffeWhLzGKXjJ82ptC",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "081d5c3e76b31a1300c2ca14358c63eb",
+      "spanId": "434b19e737b39fdc",
+      "parentSpanId": "7401a7c395709ef0",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796503027-nLtjXBI8CMyqLAxKHQhh",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"did_write_copy\": false,\n    \"previewed_version\": 2,\n    \"written_partition_0_and_written_offset_0_prove_destination_record_exists\": false\n  },\n  \"limitations\": [\n    \"The operation was a preview (confirm=false), so no actual write occurred.\",\n    \"written_partition and written_offset values of 0 are preview indicators, not proof of an existing destination record.\",\n    \"The note explicitly states 'nothing was written. Call again with confirm true to copy the message.'\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 883,
+        "inputTokens": 763,
+        "outputTokens": 120,
+        "reported": {
+          "ai.usage.inputTokens": 763,
+          "ai.usage.inputTokenDetails.noCacheTokens": 763,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 120,
+          "ai.usage.outputTokenDetails.textTokens": 120,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 883,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 763,
+          "gen_ai.usage.output_tokens": 120
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 763,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 120,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 883,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "081d5c3e76b31a1300c2ca14358c63eb",
+      "spanId": "434b19e737b39fdc",
+      "messageID": "msg_247ecab68001Ib4NJHMHUZblz9",
+      "startPartID": "prt_247ecc5bd001FbBvFv7uxzg9hf",
+      "finishPartID": "prt_247eccf08001cSaZ6rP0OHduej"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"did_write_copy\": false,\n    \"previewed_version\": 2,\n    \"written_partition_0_and_written_offset_0_prove_destination_record_exists\": false\n  },\n  \"limitations\": [\n    \"The operation was a preview (confirm=false), so no actual write occurred.\",\n    \"written_partition and written_offset values of 0 are preview indicators, not proof of an existing destination record.\",\n    \"The note explicitly states 'nothing was written. Call again with confirm true to copy the message.'\"\n  ]\n}",
+  "elapsedMilliseconds": 14091.846716
+}

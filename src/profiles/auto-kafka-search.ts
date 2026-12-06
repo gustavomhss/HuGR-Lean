@@ -13,7 +13,7 @@ const ARGUMENTS = new Set(["topic", "direction", ...Object.keys(LIMITS)]);
 const INT64 = 9223372036854775807n, PARTITION = 2147483647n;
 const { openArray, closeArray, openObject, closeObject, comma } = JSON_TEXT;
 const columns: Piece = Object.freeze({ text: '"columns":' }), rows: Piece = Object.freeze({ text: '"rows":' });
-const encoding: Piece = Object.freeze({ text: '"cellEncoding":"[] repeats previous row same column"' });
+const encoding: Piece = Object.freeze({ text: '"cellEncoding":"Each row is one distinct returned record. Match cells to columns in order; never swap offset and partition. [] copies the previous row\'s exact value in that column, including payloads; it is not empty or missing."' });
 type ObjectNode = Extract<JsonNode, { kind: "object" }>;
 interface Message { node: ObjectNode; partition: bigint; offset: bigint; time: string }
 interface Range { partition: bigint; start: bigint; end: bigint }
@@ -156,7 +156,7 @@ export const reduceAutomaticKafkaSearch: AutomaticReducer = observation => {
   const pieces: Piece[] = [], required: Span[] = [];
   const evidence = (span: Span): void => { pieces.push(span); required.push(span); };
   if (matches.span[0] > 0) evidence([0, matches.span[0]]);
-  pieces.push(openObject, columns, openArray);
+  pieces.push(openObject, encoding, comma, columns, openArray);
   messages[0]!.node.entries.forEach((entry, index) => { if (index) pieces.push(comma); evidence(entry.key.span); });
   pieces.push(closeArray, comma, rows, openArray);
   let previous: string[] | undefined;
@@ -172,7 +172,7 @@ export const reduceAutomaticKafkaSearch: AutomaticReducer = observation => {
     });
     pieces.push(closeArray); previous = values;
   }
-  pieces.push(closeArray, comma, encoding, closeObject);
+  pieces.push(closeArray, closeObject);
   if (matches.span[1] < output.length) evidence([matches.span[1], output.length]);
   return { pieces, required };
 };

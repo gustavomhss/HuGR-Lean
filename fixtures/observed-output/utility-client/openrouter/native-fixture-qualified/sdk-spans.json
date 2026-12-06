@@ -1,0 +1,126 @@
+[
+  {
+    "name": "ai.streamText.doStream",
+    "traceId": "dd0720204674b8d28e645f1d589a7350",
+    "spanId": "fb5942209ebdd5db",
+    "parentSpanId": "3dfad4ade39cb0ee",
+    "startTimeUnixNano": "1796500876696000000",
+    "endTimeUnixNano": "1796500876775281521",
+    "status": {
+      "code": 0
+    },
+    "attributes": {
+      "ai.model.provider": "openrouter",
+      "ai.model.id": "google/gemma-4-31b-it:free",
+      "ai.settings.maxOutputTokens": 4096,
+      "ai.settings.temperature": 0,
+      "ai.settings.maxRetries": 0,
+      "ai.prompt.messages": "[{\"role\":\"system\",\"content\":\"Return the fixture answer.\\nYou are powered by the model named google/gemma-4-31b-it:free. The exact model ID is openrouter/google/gemma-4-31b-it:free\\nHere is some useful information about the environment you are running in:\\n<env>\\n  Working directory: /workspace/scratch/4a5060ca59f0/openrouter-native-fixture-v5-2/cwd\\n  Workspace root folder: /\\n  Is directory a git repo: no\\n  Platform: linux\\n  Today's date: Sat Dec 05 2026\\n</env>\"},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Return the fixture answer.\\n\"}]}]",
+      "gen_ai.system": "openrouter",
+      "gen_ai.request.model": "google/gemma-4-31b-it:free",
+      "gen_ai.request.max_tokens": 4096,
+      "gen_ai.request.temperature": 0,
+      "session.id": "ses_db8341c67ffezx1O6DdQ5wOCSX",
+      "ai.response.msToFirstChunk": 47.19026400000075,
+      "ai.response.msToFinish": 61.088339000000815,
+      "ai.response.avgOutputTokensPerSecond": 114.58815405015197,
+      "ai.response.finishReason": "stop",
+      "ai.response.id": "offline-fixture",
+      "ai.response.model": "offline-fixture-response",
+      "ai.response.timestamp": "2026-12-05T20:01:16.741Z",
+      "ai.usage.inputTokens": 42,
+      "ai.usage.inputTokenDetails.noCacheTokens": 30,
+      "ai.usage.inputTokenDetails.cacheReadTokens": 12,
+      "ai.usage.outputTokens": 7,
+      "ai.usage.outputTokenDetails.textTokens": 5,
+      "ai.usage.outputTokenDetails.reasoningTokens": 2,
+      "ai.usage.totalTokens": 49,
+      "ai.usage.reasoningTokens": 2,
+      "ai.usage.cachedInputTokens": 12,
+      "gen_ai.response.finish_reasons": [
+        "stop"
+      ],
+      "gen_ai.response.id": "offline-fixture",
+      "gen_ai.response.model": "offline-fixture-response",
+      "gen_ai.usage.input_tokens": 42,
+      "gen_ai.usage.output_tokens": 7,
+      "ai.response.text": "{\"answer\":\"OK\",\"limitations\":[]}",
+      "ai.response.providerMetadata": "{\"openrouter\":{\"usage\":{\"promptTokens\":42,\"promptTokensDetails\":{\"cachedTokens\":12},\"completionTokens\":7,\"completionTokensDetails\":{\"reasoningTokens\":2},\"cost\":0,\"totalTokens\":49},\"provider\":\"Offline fixture provider\",\"reasoning_details\":[]}}"
+    },
+    "droppedAttributesCount": 0,
+    "droppedEventsCount": 0,
+    "droppedLinksCount": 0,
+    "events": [
+      {
+        "name": "ai.stream.firstChunk",
+        "timeUnixNano": "1796500876743478891",
+        "accessBlock": null,
+        "droppedAttributesCount": 0
+      },
+      {
+        "name": "ai.stream.finish",
+        "timeUnixNano": "1796500876757319120",
+        "accessBlock": null,
+        "droppedAttributesCount": 0
+      }
+    ],
+    "omittedAttributes": [
+      "ai.operationId",
+      "ai.request.headers.User-Agent",
+      "ai.request.headers.X-Session-Id",
+      "ai.request.headers.x-session-affinity",
+      "ai.telemetry.functionId",
+      "ai.telemetry.metadata.sessionId",
+      "ai.telemetry.metadata.userId",
+      "operation.name",
+      "resource.name"
+    ]
+  },
+  {
+    "name": "ai.streamText",
+    "traceId": "dd0720204674b8d28e645f1d589a7350",
+    "spanId": "3dfad4ade39cb0ee",
+    "parentSpanId": "bab90fc82138b900",
+    "startTimeUnixNano": "1796500876689000000",
+    "endTimeUnixNano": "1796500876776912535",
+    "status": {
+      "code": 0
+    },
+    "attributes": {
+      "ai.model.provider": "openrouter",
+      "ai.model.id": "google/gemma-4-31b-it:free",
+      "ai.settings.maxOutputTokens": 4096,
+      "ai.settings.temperature": 0,
+      "ai.settings.maxRetries": 0,
+      "ai.prompt": "{\"messages\":[{\"role\":\"system\",\"content\":\"Return the fixture answer.\\nYou are powered by the model named google/gemma-4-31b-it:free. The exact model ID is openrouter/google/gemma-4-31b-it:free\\nHere is some useful information about the environment you are running in:\\n<env>\\n  Working directory: /workspace/scratch/4a5060ca59f0/openrouter-native-fixture-v5-2/cwd\\n  Workspace root folder: /\\n  Is directory a git repo: no\\n  Platform: linux\\n  Today's date: Sat Dec 05 2026\\n</env>\"},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Return the fixture answer.\\n\"}]}]}",
+      "session.id": "ses_db8341c67ffezx1O6DdQ5wOCSX",
+      "ai.response.finishReason": "stop",
+      "ai.response.text": "{\"answer\":\"OK\",\"limitations\":[]}",
+      "ai.response.providerMetadata": "{\"openrouter\":{\"usage\":{\"promptTokens\":42,\"promptTokensDetails\":{\"cachedTokens\":12},\"completionTokens\":7,\"completionTokensDetails\":{\"reasoningTokens\":2},\"cost\":0,\"totalTokens\":49},\"provider\":\"Offline fixture provider\",\"reasoning_details\":[]}}",
+      "ai.usage.inputTokens": 42,
+      "ai.usage.inputTokenDetails.noCacheTokens": 30,
+      "ai.usage.inputTokenDetails.cacheReadTokens": 12,
+      "ai.usage.outputTokens": 7,
+      "ai.usage.outputTokenDetails.textTokens": 5,
+      "ai.usage.outputTokenDetails.reasoningTokens": 2,
+      "ai.usage.totalTokens": 49,
+      "ai.usage.reasoningTokens": 2,
+      "ai.usage.cachedInputTokens": 12
+    },
+    "droppedAttributesCount": 0,
+    "droppedEventsCount": 0,
+    "droppedLinksCount": 0,
+    "events": [],
+    "omittedAttributes": [
+      "ai.operationId",
+      "ai.request.headers.User-Agent",
+      "ai.request.headers.X-Session-Id",
+      "ai.request.headers.x-session-affinity",
+      "ai.telemetry.functionId",
+      "ai.telemetry.metadata.sessionId",
+      "ai.telemetry.metadata.userId",
+      "operation.name",
+      "resource.name"
+    ]
+  }
+]

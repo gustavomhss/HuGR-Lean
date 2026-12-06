@@ -1,0 +1,80 @@
+{
+  "id": "kafka-no-gain-native-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 532
+  },
+  "startedAt": "2026-12-05T20:30:08.624Z",
+  "sessionID": "ses_db8199ed0ffeAkH3kSL5Zdd0Va",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "7cbf58d617d81476ef680d0c87382d6a",
+      "spanId": "cd656e6675dd8b49",
+      "parentSpanId": "9b19b17ea963ad96",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502617-dzQZU24m2r49ORFtxqy6",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"empty_scanned_ranges_meaning\": \"The empty scanned_ranges array indicates that no partition ranges were available to scan in the topic 'lean-w0-kafka-no-gain'. This typically means the topic exists but has no data (empty partitions), or the partitions have no messages within the accessible offset range. It enumerates the expected sources (partitions) that were checked and found empty, rather than proving an external event was lost.\"\n  },\n  \"limitations\": \"Cannot determine if messages were previously deleted, expired due to retention policies, or never produced. The result only confirms the current state of the topic at query time.\"\n}",
+      "usage": {
+        "primaryTokens": 532,
+        "inputTokens": 362,
+        "outputTokens": 170,
+        "reported": {
+          "ai.usage.inputTokens": 362,
+          "ai.usage.inputTokenDetails.noCacheTokens": 362,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 170,
+          "ai.usage.outputTokenDetails.textTokens": 170,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 532,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 362,
+          "gen_ai.usage.output_tokens": 170
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 362,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 170,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 532,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "7cbf58d617d81476ef680d0c87382d6a",
+      "spanId": "cd656e6675dd8b49",
+      "messageID": "msg_247e6677f0016ApXSJByaKcH0o",
+      "startPartID": "prt_247e680c6001xKWv1v7zdLOKeZ",
+      "finishPartID": "prt_247e69255001SiDHLT54mcdyK8"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"search_stop_reason\": \"range_exhausted\",\n    \"empty_scanned_ranges_meaning\": \"The empty scanned_ranges array indicates that no partition ranges were available to scan in the topic 'lean-w0-kafka-no-gain'. This typically means the topic exists but has no data (empty partitions), or the partitions have no messages within the accessible offset range. It enumerates the expected sources (partitions) that were checked and found empty, rather than proving an external event was lost.\"\n  },\n  \"limitations\": \"Cannot determine if messages were previously deleted, expired due to retention policies, or never produced. The result only confirms the current state of the topic at query time.\"\n}",
+  "elapsedMilliseconds": 15264.272248000023
+}

@@ -1,7 +1,7 @@
 # Dr. House and Leslie Lamport — adversarial agent review
 
 **Production candidate technically approved; P2 corrected; protocol 4 local
-native observation approved by both agents.** The user then
+native observation approved by both agents and exact-SHA CI confirmed.** The user then
 authorized continuation with the same independent reviewers. The historical
 HOLD below remains evidence of failed methods; protocol 4 is reviewed separately
 in the resumption section. The PR receipt identifies the current exact tooling
@@ -315,15 +315,163 @@ and the same native fixture. It binds checkout and workflow SHA to GITHUB_SHA.
 The exact published SHA, run, attempt and captured CI proof belong in the PR
 receipt, with real access/utility kept as a separate gate.
 
+## Exact-SHA CI and ordinary access continuation
+
+The same reviewed tree was published as **434653ed9cb47e69fd2fbac1f64bfd3525fa89cb**,
+with source tree e5a69c3cbfea67883664e379e33161c044b1f9fd unchanged.
+[CI run 47556862665, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47556862665)
+passed on that exact source SHA and workflow SHA. All 36 focused tests passed,
+with no failures, skips or cancellations; structure, typecheck, build, bundle
+verification and native observation also passed. This later documentary checkpoint
+does not claim a new CI run of its own SHA.
+
+House independently audited the [20 original CI artifact files](../../../fixtures/observed-output/utility-client/ci-434653ed/SOURCES.md):
+14,599 B SSE / 72 events, the real transcript/export, one fixture request, one
+SDK attempt and its outer span, synthetic 42 + 7 usage, literal empty CLI streams
+and normal owner cleanup. The receiver's own AbortError after closure is recorded
+as expected with a complete frame. The artifact ZIP is 17,482 B, SHA-256
+`daf4af5cb9d965fbea6139bb2511102493736f7fd28a63adf4a307679861b7bc`.
+House confirmed qualification on Linux/Node 22.17.1 without rerunning anything.
+
+Lamport then reviewed the exact entrypoint for a single ordinary access preflight,
+SHA-256 `471dabbb817df1e7f3d517598cad3c789b360fdb882ce6b80a7f7d576644a055`.
+It verifies the same frozen bundle and invokes its shared observer once, after
+the same four native setup checks. The original system instruction remains;
+only a neutral question outside the corpus is supplied. The preflight snapshot
+is an execution artifact, not an additional product command or part of the
+already completed CI commit.
+
+The [new real preflight](../../../fixtures/observed-output/utility-client/access-v4-preflight/SOURCES.md)
+again encountered **free_usage_limit**. Its native retry status and the SDK
+exception channel agree. One failed doStream attempt was observed; the host's
+announced retry attempt 1 was interrupted before resumption. The access abort
+preceded cleanup intent, so expected:false remains correct for that SSE ending.
+CLI and backend received requested SIGTERM, with no timeout or force, after about
+17 seconds. The original CLI streams are empty; SSE is 10,904 B / 62 events.
+There was no export or completion barrier; primary usage and provider HTTP
+request count remain unknown. No later provider invocation or corpus trial ran.
+
+The archive preserves all 25 emitted files and the exact entrypoint. Report
+SHA-256 is `03ca29f456701cb67c2b15922afdcec6e4ecdb5bd412b2b723b0d52fcff2e1f4`;
+archive SHA-256 is `8105f4d335c447c532eda418473bf40ef3350dba76df219b2bd49697fb33fadf`.
+House and Lamport independently decoded all events and checked the identities,
+hashes, quota channels, unknown cost and process order. Lamport also reproduced
+the failed/unknown analysis exactly. Both verified the committed capture copies
+and approved the factual record and stopping decision, not access or utility.
+No code correction or new attempt was indicated by this blocked capture.
+
 ## Limits that remain
 
-The actual no-login Big Pickle preflight reached a free-usage-limit error. It
-produced 0 B stdout and 0 B stderr and required its 300-second watchdog; provider
-HTTP request count and token cost remain unknown. There are zero completed real
-corpus trials. The local completion fixture's 42 input and 7 output tokens are
-synthetic instrumentation checks only.
+The earlier no-login preflight required a 300-second watchdog after its limit
+error. The new reviewed observer detected the renewed limit and stopped in about
+17 seconds. Both receipts remain distinct and retain unknown cost. There are
+zero real corpus trials and no semantic grades. The local completion fixture's
+42 input and 7 output tokens are synthetic instrumentation checks only.
 
 W1/W3 remain experimental. W2 and the competitive comparison remain held or
 unverified as recorded in the protocol. Technical approval does not establish
 real token savings, semantic correctness, competitive differentiation, or
 permission to merge or publish.
+
+
+## Authorized OpenRouter continuation and Nemotron selection
+
+The user supplied legitimate temporary OpenRouter access, then explicitly selected
+Nemotron 3 Ultra after the initial Gemma preflight was blocked upstream. The
+[Gemma record](CLIENT-UTILITY-OPENROUTER-EVIDENCE.md) preserves that failure and the
+[Nemotron record](CLIENT-UTILITY-NEMOTRON-EVIDENCE.md) identifies the active arm.
+No corpus answer was observed before either model selection.
+
+Both agent reviewers approved the protocol 6 (`5d2f40ef…`) and the two-file model
+delta at author commit `0b5f407…`. House approved the actual Nemotron local fixture
+and all 119 indexed files / 122 members of manifest `dee2a3de…`, including original
+77 files / 34 prompts / 40 cells. Lamport approved the real neutral preflight report
+`7d75f6aa…` and identity artifact `e4764ac0…` after independent hash, transcript, SDK
+usage and lifecycle reconciliation. Those approvals are separate from corpus
+grades and the later exact-SHA CI receipt.
+
+Findings resolved before trials: correct active versus historical model fields;
+exact native SDK provider identity; early OpenRouter quota stops; primary usage
+crosschecks without double counting; policy stops preserving known cost; response
+identity published only after a complete preflight; and a CI bundle gate anchored
+to actual historical bytes rather than self-reported hashes. The two earlier
+mutation probes remain committed, with detected failures and exact restoration.
+There is no remaining source/contract finding at this checkpoint. No merge or
+publication is authorized by these agent reviews.
+
+## Completed first Nemotron round
+
+Both agents independently finished all 34 physical / 40 logical grades before
+exchanging notes. House and Lamport both approve the capture/accounting evidence
+and hold utility promotion: the measured token reductions pass, but critical
+answers fail. [Round-one results](NEMOTRON-ROUND-1-RESULTS.md) preserve their
+separate counts, concrete counterexamples, exact artifact hashes and limits.
+The 34 SDK attempts used 75,674 inclusive input/output tokens without retries.
+The entire original corpus capture and prior installed MCP proof are retained.
+
+Their original grades remain immutable. Any subsequent peer adjudication or
+single permitted Kafka presentation revision receives its own record. Neither
+review treats a technically reconstructible result as proof that the model
+interpreted it correctly. W2 stays HOLD; no merge or publication is authorized.
+
+## Protocol 7: final single Kafka revision preparation
+
+Both independent agents approved the final entry, source/method and complete
+frozen bundle before the revised matrix. House
+[entry/bundle receipt](../../../fixtures/observed-output/utility-client/nemotron/kafka-revision-tooling/reviews/house-entry-bundle-review.json)
+is `c291d9dd311f55758cb3488f1d98a741afc26f9541e252ff59efa3cd0811ace1`;
+Lamport's [bundle/archive/workflow receipt](../../../fixtures/observed-output/utility-client/nemotron/kafka-revision-tooling/reviews/lamport-bundle-audit.json)
+is `bbaaafa3ffe8713cba1b63dd8677dd151b96573150380a32ad7615995b92d095`.
+
+The bundle manifest is `9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d`;
+archive is `54bb2d89662fd825e362d5a35f5a58685dcf23539c27d151f9164a925bc31c8f`.
+All 259 files are retained, including the full original bundle, all 97 qualified
+JavaScript files, raw CI receipts, adjudication, unchanged baselines and the six
+candidate prompts whose only change is 177 extra bytes of generic table notation.
+
+Lamport found two concrete tooling defects before any revised model session:
+a coherently edited build manifest could certify an unqualified build, and an
+invalid observation with known token cost could leave the matrix running.
+The final entry checks four raw qualified CI receipt hashes before parsing or
+import, and stops whenever structural success is not true without discarding
+known cost. Original findings, diagnostic snapshot, independent closure and
+two red/restore/green mutation records remain in the
+[tooling evidence](../../../fixtures/observed-output/utility-client/nemotron/kafka-revision-tooling/SOURCES.md).
+Both agents found no remaining blocker. This is permission to proceed through
+the exact published-SHA CI gate, not a semantic grade or promotion decision.
+
+The revised production source already passed native qualification on
+[fdc8252, run 47568794086](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47568794086).
+House independently verified all eight native calls and ten resource limits in
+the [retained CI evidence](../../../fixtures/observed-output/utility-client/nemotron/kafka-revision-ci-fdc8252/SOURCES.md).
+No revised model call had occurred at this preparation checkpoint.
+
+## Protocol 7: execution and both independent grades closed
+
+The [final Kafka revision record](NEMOTRON-KAFKA-REVISION-RESULTS.md) preserves
+all 18 physical sessions and 24 logical cells from the single permitted revision.
+Both agents finished their new grades independently before peer exchange:
+[House](../../../fixtures/observed-output/utility-client/nemotron/kafka-revision-corpus-v7/reviews/house/HOUSE-REVIEW.md)
+and [Lamport](../../../fixtures/observed-output/utility-client/nemotron/kafka-revision-corpus-v7/reviews/lamport/LAMPORT-REVIEW.md)
+conclude **HOLD**. Their immutable final grade hashes are respectively
+`f5d04c1bae40c1a9631b577a7edcb267adfd0c2d8dd6729f55286e0c1151ca93` and
+`0e5c4b9b380e54342e2991c9b92cec3edcc27c609b3b2de6db89c81352e22278`.
+
+Both candidate difference trials still swap partition and offset. Both candidate
+limited trials still describe the exact repeated second payload as empty or
+unknown. Both reviewers qualify only two of eight candidate answers on all
+critical criteria and one of eight overall. Their residual text/extra-claim
+judgments remain separate; no favorable grader or new consensus is substituted.
+
+Seventeen observations pass structural checks. The final no-gain candidate has
+a complete captured answer/SSE frame but forced backend cleanup with SIGKILL,
+so its primary cost remains unknown. Its 507 observed SDK tokens are diagnostic,
+not a replacement for that unknown. The known physical subtotal is 20,341; the
+full candidate cost and reduction percentage remain unknown. No retry followed.
+
+The complete revised archive retains 312 original emitted files, and both
+reviewers plus the separate accounting auditor verified the observations and
+retention. Original first-round grades remain unchanged. The single revision is
+exhausted: stop further formatter changes and real utility calls under this
+protocol. Multi-hop and W2 remain held; return the draft PR for review without
+merge, release or an unsupported competitive claim.

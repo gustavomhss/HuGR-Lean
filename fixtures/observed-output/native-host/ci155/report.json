@@ -1,0 +1,440 @@
+{
+  "candidateSHA": "3e9dc5ef99213efc9616e58ea1674d3b85b990d4",
+  "tarballSHA256": "d5b794223910e9805b5a52208257ca862f6598f0b8c9309037f58e4b0ce06357",
+  "host": "OpenCode 1.18.17",
+  "producer": "kafka-mcp 0.2.8 / 0988c0c220d909d40643632ef875c4a568a0f089",
+  "syscallTrace": true,
+  "boundary": "Complete observed native producer lifetime: syscall stdin/stdout, before/after existing plugin hook, actual next-model HTTP result. One tools/call per case; parameters/argv unchanged. This does not enumerate all broker traffic from the host.",
+  "limitation": "Existing MCP plugin integration, not global shell activation. Fixture model controller establishes byte passage, not real-model diagnostic utility.",
+  "otherOutputProcessors": "Before/after observers only",
+  "reports": [
+    {
+      "case": "search-difference",
+      "candidateSHA": "3e9dc5ef99213efc9616e58ea1674d3b85b990d4",
+      "tarballSHA256": "d5b794223910e9805b5a52208257ca862f6598f0b8c9309037f58e4b0ce06357",
+      "tool": "kafka_search_messages",
+      "arguments": {
+        "topic": "lean-w0-kafka-difference",
+        "direction": "oldest_first",
+        "max_matches": 100,
+        "max_messages_scanned": 100,
+        "max_value_bytes": 4096,
+        "timeout_seconds": 10
+      },
+      "configuration": {
+        "mode": "lossless",
+        "automatic": true,
+        "raw": false
+      },
+      "inputBytes": 5684,
+      "outputBytes": 2103,
+      "modelBytes": 2103,
+      "inputSHA256": "2f24e89d19d59a6547b492656f9dd9323424c1392a108711249ebbaeca01350d",
+      "outputSHA256": "c016ff12133b7dd328d9f0312e07a966833d5917bcd03697c529d3890e8919a2",
+      "modelSHA256": "c016ff12133b7dd328d9f0312e07a966833d5917bcd03697c529d3890e8919a2",
+      "nativeToolCalls": 1,
+      "hostNativeCompletions": 1,
+      "syscallTrace": true,
+      "modelRequests": 2,
+      "independentReconstruction": true,
+      "untouchedControl": false,
+      "hostArtifacts": "/home/runner/work/_temp/observed-native/automatic-host-MR4XJl",
+      "fixtureModelController": true,
+      "realModelUtility": false
+    },
+    {
+      "case": "search-limited",
+      "candidateSHA": "3e9dc5ef99213efc9616e58ea1674d3b85b990d4",
+      "tarballSHA256": "d5b794223910e9805b5a52208257ca862f6598f0b8c9309037f58e4b0ce06357",
+      "tool": "kafka_search_messages",
+      "arguments": {
+        "topic": "lean-w0-kafka-limited",
+        "direction": "newest_first",
+        "max_matches": 2,
+        "max_messages_scanned": 100,
+        "max_value_bytes": 4096,
+        "timeout_seconds": 10
+      },
+      "configuration": {
+        "mode": "lossless",
+        "automatic": true,
+        "raw": false
+      },
+      "inputBytes": 1541,
+      "outputBytes": 1078,
+      "modelBytes": 1078,
+      "inputSHA256": "27bda8d1014613468d848c30b7dfef2db27c009561c7ec66be765e62feea2ff2",
+      "outputSHA256": "a649ce8334af88deb7d3b87ee7f02a95618973ce86348dc1c2b78299d9c73d9f",
+      "modelSHA256": "a649ce8334af88deb7d3b87ee7f02a95618973ce86348dc1c2b78299d9c73d9f",
+      "nativeToolCalls": 1,
+      "hostNativeCompletions": 1,
+      "syscallTrace": true,
+      "modelRequests": 2,
+      "independentReconstruction": true,
+      "untouchedControl": false,
+      "hostArtifacts": "/home/runner/work/_temp/observed-native/automatic-host-NxBWjR",
+      "fixtureModelController": true,
+      "realModelUtility": false
+    },
+    {
+      "case": "search-no-gain",
+      "candidateSHA": "3e9dc5ef99213efc9616e58ea1674d3b85b990d4",
+      "tarballSHA256": "d5b794223910e9805b5a52208257ca862f6598f0b8c9309037f58e4b0ce06357",
+      "tool": "kafka_search_messages",
+      "arguments": {
+        "topic": "lean-w0-kafka-no-gain",
+        "direction": "oldest_first",
+        "max_matches": 100,
+        "max_messages_scanned": 100,
+        "max_value_bytes": 4096,
+        "timeout_seconds": 10
+      },
+      "configuration": {
+        "mode": "lossless",
+        "automatic": true,
+        "raw": false
+      },
+      "inputBytes": 154,
+      "outputBytes": 154,
+      "modelBytes": 154,
+      "inputSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "outputSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "modelSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "nativeToolCalls": 1,
+      "hostNativeCompletions": 1,
+      "syscallTrace": true,
+      "modelRequests": 2,
+      "independentReconstruction": false,
+      "untouchedControl": true,
+      "hostArtifacts": "/home/runner/work/_temp/observed-native/automatic-host-Z2gbA9",
+      "fixtureModelController": true,
+      "realModelUtility": false
+    },
+    {
+      "case": "search-disabled",
+      "candidateSHA": "3e9dc5ef99213efc9616e58ea1674d3b85b990d4",
+      "tarballSHA256": "d5b794223910e9805b5a52208257ca862f6598f0b8c9309037f58e4b0ce06357",
+      "tool": "kafka_search_messages",
+      "arguments": {
+        "topic": "lean-w0-kafka-difference",
+        "direction": "oldest_first",
+        "max_matches": 100,
+        "max_messages_scanned": 100,
+        "max_value_bytes": 4096,
+        "timeout_seconds": 10
+      },
+      "configuration": {
+        "mode": "lossless",
+        "automatic": false,
+        "raw": false
+      },
+      "inputBytes": 5684,
+      "outputBytes": 5684,
+      "modelBytes": 5684,
+      "inputSHA256": "2f24e89d19d59a6547b492656f9dd9323424c1392a108711249ebbaeca01350d",
+      "outputSHA256": "2f24e89d19d59a6547b492656f9dd9323424c1392a108711249ebbaeca01350d",
+      "modelSHA256": "2f24e89d19d59a6547b492656f9dd9323424c1392a108711249ebbaeca01350d",
+      "nativeToolCalls": 1,
+      "hostNativeCompletions": 1,
+      "syscallTrace": true,
+      "modelRequests": 2,
+      "independentReconstruction": false,
+      "untouchedControl": true,
+      "hostArtifacts": "/home/runner/work/_temp/observed-native/automatic-host-u6jLdj",
+      "fixtureModelController": true,
+      "realModelUtility": false
+    },
+    {
+      "case": "copy-versions",
+      "candidateSHA": "3e9dc5ef99213efc9616e58ea1674d3b85b990d4",
+      "tarballSHA256": "d5b794223910e9805b5a52208257ca862f6598f0b8c9309037f58e4b0ce06357",
+      "tool": "kafka_copy_message",
+      "arguments": {
+        "confirm": true,
+        "items": [
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 0,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 1,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 2,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 3,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 4,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 5,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 6,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 7,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 8,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 9,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 10,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 11,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          }
+        ]
+      },
+      "configuration": {
+        "mode": "lossless",
+        "automatic": true,
+        "raw": false
+      },
+      "inputBytes": 31212,
+      "outputBytes": 15914,
+      "modelBytes": 15914,
+      "inputSHA256": "e8a124f1ac12dec1ac5c80d43e7c2dd4e50853b41cf636e699752ce93c1efc13",
+      "outputSHA256": "4e81727800b37b023e9480d5f79e10100165916e9e918a1fa9f0f83fb98b3429",
+      "modelSHA256": "4e81727800b37b023e9480d5f79e10100165916e9e918a1fa9f0f83fb98b3429",
+      "nativeToolCalls": 1,
+      "hostNativeCompletions": 1,
+      "syscallTrace": true,
+      "modelRequests": 2,
+      "independentReconstruction": true,
+      "untouchedControl": false,
+      "hostArtifacts": "/home/runner/work/_temp/observed-native/automatic-host-xx3Qpd",
+      "fixtureModelController": true,
+      "realModelUtility": false
+    },
+    {
+      "case": "copy-partial",
+      "candidateSHA": "3e9dc5ef99213efc9616e58ea1674d3b85b990d4",
+      "tarballSHA256": "d5b794223910e9805b5a52208257ca862f6598f0b8c9309037f58e4b0ce06357",
+      "tool": "kafka_copy_message",
+      "arguments": {
+        "confirm": true,
+        "items": [
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 0,
+            "destination_topic": "lean-w0-mh-native-proof-fanout-a"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 0,
+            "destination_topic": "lean-w0-mh-native-proof-missing-destination"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 0,
+            "destination_topic": "lean-w0-mh-native-proof-fanout-b"
+          }
+        ]
+      },
+      "configuration": {
+        "mode": "lossless",
+        "automatic": true,
+        "raw": false
+      },
+      "inputBytes": 5449,
+      "outputBytes": 3348,
+      "modelBytes": 3348,
+      "inputSHA256": "7280311a80fd67e7768681e2eb0a89de62db311791d8c113095974d8a2f79875",
+      "outputSHA256": "dc63c557845ea7a88826b3ad39f053146327092071f44e533ab38d0d5468d997",
+      "modelSHA256": "dc63c557845ea7a88826b3ad39f053146327092071f44e533ab38d0d5468d997",
+      "nativeToolCalls": 1,
+      "hostNativeCompletions": 1,
+      "syscallTrace": true,
+      "modelRequests": 2,
+      "independentReconstruction": true,
+      "untouchedControl": false,
+      "hostArtifacts": "/home/runner/work/_temp/observed-native/automatic-host-5PNkNT",
+      "fixtureModelController": true,
+      "realModelUtility": false
+    },
+    {
+      "case": "copy-no-gain",
+      "candidateSHA": "3e9dc5ef99213efc9616e58ea1674d3b85b990d4",
+      "tarballSHA256": "d5b794223910e9805b5a52208257ca862f6598f0b8c9309037f58e4b0ce06357",
+      "tool": "kafka_copy_message",
+      "arguments": {
+        "confirm": false,
+        "items": [
+          {
+            "source_topic": "lean-w0-mh-native-proof-source-a",
+            "source_partition": 0,
+            "source_offset": 9,
+            "destination_topic": "lean-w0-mh-native-proof-preview"
+          }
+        ]
+      },
+      "configuration": {
+        "mode": "lossless",
+        "automatic": true,
+        "raw": false
+      },
+      "inputBytes": 1410,
+      "outputBytes": 1410,
+      "modelBytes": 1410,
+      "inputSHA256": "5970aecf336f28a0d591aa27f2e59a3164721c7c7a1c8e365cc063508d7dcd43",
+      "outputSHA256": "5970aecf336f28a0d591aa27f2e59a3164721c7c7a1c8e365cc063508d7dcd43",
+      "modelSHA256": "5970aecf336f28a0d591aa27f2e59a3164721c7c7a1c8e365cc063508d7dcd43",
+      "nativeToolCalls": 1,
+      "hostNativeCompletions": 1,
+      "syscallTrace": true,
+      "modelRequests": 2,
+      "independentReconstruction": false,
+      "untouchedControl": true,
+      "hostArtifacts": "/home/runner/work/_temp/observed-native/automatic-host-zDhY2D",
+      "fixtureModelController": true,
+      "realModelUtility": false
+    },
+    {
+      "case": "copy-disabled",
+      "candidateSHA": "3e9dc5ef99213efc9616e58ea1674d3b85b990d4",
+      "tarballSHA256": "d5b794223910e9805b5a52208257ca862f6598f0b8c9309037f58e4b0ce06357",
+      "tool": "kafka_copy_message",
+      "arguments": {
+        "confirm": true,
+        "items": [
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 0,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 1,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 2,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 3,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 4,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 5,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 6,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 7,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 8,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 9,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 10,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          },
+          {
+            "source_topic": "lean-w0-mh-native-proof-stage",
+            "source_partition": 0,
+            "source_offset": 11,
+            "destination_topic": "lean-w0-mh-native-proof-versions"
+          }
+        ]
+      },
+      "configuration": {
+        "mode": "lossless",
+        "automatic": false,
+        "raw": false
+      },
+      "inputBytes": 31212,
+      "outputBytes": 31212,
+      "modelBytes": 31212,
+      "inputSHA256": "0aa584147984838807fabcdc67de45ba1ae0c31d026eaeca170e70ee4418f181",
+      "outputSHA256": "0aa584147984838807fabcdc67de45ba1ae0c31d026eaeca170e70ee4418f181",
+      "modelSHA256": "0aa584147984838807fabcdc67de45ba1ae0c31d026eaeca170e70ee4418f181",
+      "nativeToolCalls": 1,
+      "hostNativeCompletions": 1,
+      "syscallTrace": true,
+      "modelRequests": 2,
+      "independentReconstruction": false,
+      "untouchedControl": true,
+      "hostArtifacts": "/home/runner/work/_temp/observed-native/automatic-host-995msV",
+      "fixtureModelController": true,
+      "realModelUtility": false
+    }
+  ]
+}

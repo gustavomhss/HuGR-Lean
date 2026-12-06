@@ -1,0 +1,151 @@
+{
+  "scope": "one normal native availability preflight; outside corpus",
+  "protocol": 4,
+  "client": {
+    "version": "1.18.17",
+    "source": "02546dfc2e4515a4f90aaf9ceb3890df2ac2b479",
+    "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2"
+  },
+  "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+  "manifestSHA256": "42b943bb3fdef83d931710e70db4de833225d114494a6312c0bd06ef0dabf003",
+  "corpusTrials": 0,
+  "observerInvoked": true,
+  "cliInvocations": 1,
+  "providerRequestCount": null,
+  "accessBlocks": [
+    "free_usage_limit"
+  ],
+  "exactAnswer": false,
+  "complete": false,
+  "observed": {
+    "attempted": true,
+    "execution": {
+      "exitCode": null,
+      "signal": "SIGTERM",
+      "spawned": true,
+      "pid": 103,
+      "stdout": "",
+      "stderr": "",
+      "timedOut": false,
+      "truncated": false,
+      "forced": false,
+      "elapsedMilliseconds": 15276.922450999999
+    },
+    "backendReceipt": {
+      "exitCode": null,
+      "signal": "SIGTERM",
+      "spawned": true,
+      "pid": 85,
+      "stdout": "Warning: OPENCODE_SERVER_PASSWORD is not set; server is unsecured.\nopencode server listening on http://127.0.0.1:4096\n",
+      "stderr": "",
+      "timedOut": false,
+      "truncated": false,
+      "forced": false,
+      "elapsedMilliseconds": 16997.66661,
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--no-mdns"
+      ],
+      "url": "http://127.0.0.1:4096",
+      "readyAt": "2026-12-05T19:05:06.245Z",
+      "closedAt": "2026-12-05T19:05:21.755Z",
+      "cleanupRequested": true
+    },
+    "nativeSessionID": "ses_db8677f8cffeDr8OOgDJKl3FL2",
+    "nativeEventsStatus": {
+      "ready": true,
+      "intentionalClose": true,
+      "intentionalCloseAt": 1796497521734,
+      "ended": true,
+      "bytes": 10904,
+      "records": 62,
+      "errors": [
+        "This operation was aborted"
+      ],
+      "reconnects": 0,
+      "termination": {
+        "kind": "error",
+        "receivedAt": 1796497521722,
+        "afterIntentionalClose": false,
+        "name": "AbortError",
+        "message": "This operation was aborted",
+        "frameComplete": true,
+        "expected": false
+      }
+    },
+    "analysis": {
+      "sessionID": null,
+      "structuralSuccess": false,
+      "problems": [
+        "This operation was aborted",
+        "Native attached client did not finish normally",
+        "native session interrupted",
+        "native evidence barrier incomplete",
+        "missing native session export identity",
+        "native session directory differs from neutral cwd",
+        "native client did not finish normally",
+        "span belongs to another or unidentified session",
+        "span belongs to another or unidentified session",
+        "exported user message differs",
+        "exported agent/model differs",
+        "more than one assistant in the frozen no-history replay",
+        "transcript lacks session identity",
+        "unexpected exported message inventory/order",
+        "Native stream lacks complete session lifecycle",
+        "foreign or invalid SDK attempt lifetime",
+        "SDK attempt does not have one unambiguous native assistant lifetime",
+        "Native retry has no unique ended SDK attempt and resumption",
+        "final model answer incomplete or differs from session export"
+      ],
+      "accountingProblems": [
+        "This operation was aborted",
+        "Native attached client did not finish normally",
+        "native session interrupted",
+        "native evidence barrier incomplete",
+        "missing native session export identity",
+        "native client did not finish normally",
+        "span belongs to another or unidentified session",
+        "span belongs to another or unidentified session",
+        "transcript lacks session identity",
+        "unexpected exported message inventory/order",
+        "Native stream lacks complete session lifecycle",
+        "foreign or invalid SDK attempt lifetime",
+        "SDK attempt does not have one unambiguous native assistant lifetime",
+        "Native retry has no unique ended SDK attempt and resumption"
+      ],
+      "attempts": [
+        {
+          "traceId": "f41404077bd06bbef5793e21277dcb98",
+          "spanId": "32bd01ebaf7ec4b0",
+          "parentSpanId": "879f1190743065e5",
+          "responseModel": null,
+          "responseID": null,
+          "finishReason": null,
+          "text": null,
+          "usage": {
+            "primaryTokens": null,
+            "reason": "missing, zero or invalid SDK primary counter; adapter may mask absence",
+            "reported": {}
+          },
+          "failed": true
+        }
+      ],
+      "transcriptMatches": [],
+      "observedModelCalls": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "usage": {
+        "primaryTokens": null,
+        "reason": "unknown/incomplete SDK accounting; see attempts and problems"
+      },
+      "answer": ""
+    },
+    "error": "Native attached client did not finish normally",
+    "elapsedMilliseconds": 17011.482189
+  },
+  "promotion": "blocked pending corpus and review"
+}

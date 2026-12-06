@@ -8,6 +8,7 @@ import { mkdir, readFile, writeFile, lstat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
+import { setTimeout as delay } from "node:timers/promises";
 import { selectSpans, uniqueSpans, accessBlock, nativeEventAccessBlock, cliAccessBlock, analyze, summarize } from "./utility-client-evidence.mjs";
 import { nativeJSON, nativeTranscript, subscribeNativeEvents } from "./utility-client-native-events.mjs";
 
@@ -15,7 +16,13 @@ const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(H
 export const SOURCE_MANIFEST = "e731d61208ec3944474e78747a030dc4d54def7f2d84b722053bd8d9f20b7f0d";
 export const CLIENT = { version: "1.18.17", source: "02546dfc2e4515a4f90aaf9ceb3890df2ac2b479",
   binarySHA256: "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2" };
-export const MODEL_METADATA_SHA256 = "2b16a69f18f6dc54b793f64ba4dc9ede1f55187ae3712ccf5b88deba3c76e929";
+export const MODEL_METADATA_SHA256 = "d06218b492ad6f775d0919fc9c0944490f3161a485eaab3580d3b4b7626e4431";
+export const MODEL = { providerID: "openrouter", modelID: "nvidia/nemotron-3-ultra-550b-a55b:free", native: "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  allowedResponseModels: ["nvidia/nemotron-3-ultra-550b-a55b:free", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-3-ultra-550b-a55b-20260604", "nvidia/nemotron-3-ultra-550b-a55b-20260604:free"],
+  responseProvider: "Nvidia", sdk: { package: "@openrouter/ai-sdk-provider", version: "2.9.0", source: "5cef3c562b12c89c7ddbf1c88565e1219af6a302" } };
+export const OPENROUTER_BODY = { provider: { only: ["nvidia"], allow_fallbacks: false, require_parameters: true,
+  max_price: { prompt: 0, completion: 0, request: 0 } }, reasoning: { enabled: false } };
+export const SESSION_INTERVAL = 4000;
 const DEADLINE = 300000, LIMIT = 16 * 1024 * 1024;
 const json = x => JSON.stringify(x, null, 2) + "\n";
 const hash = x => createHash("sha256").update(x).digest("hex");
@@ -31,8 +38,9 @@ async function verified(root, artifact) {
   const bytes = await readFile(name); assert.equal(bytes.length, artifact.bytes); assert.equal(hash(bytes), artifact.sha256, `Changed frozen artifact ${artifact.file}`); return bytes;
 }
 export function clientConfig(system) {
-  return { model: "opencode/big-pickle", enabled_providers: ["opencode"], default_agent: "utility-replay",
-    agent: { "utility-replay": { mode: "primary", model: "opencode/big-pickle", prompt: system, temperature: 0, permission: { "*": "deny" } } },
+  return { model: MODEL.native, enabled_providers: [MODEL.providerID], default_agent: "utility-replay",
+    provider: { openrouter: { options: { extraBody: structuredClone(OPENROUTER_BODY) } } },
+    agent: { "utility-replay": { mode: "primary", model: MODEL.native, prompt: system, temperature: 0, permission: { "*": "deny" } } },
     permission: { "*": "deny" }, mcp: {}, plugin: [], instructions: [], share: "disabled", autoupdate: false,
     snapshot: false, compaction: { auto: false, prune: false }, experimental: { openTelemetry: true } };
 }
@@ -48,12 +56,18 @@ export const ENVIRONMENT = {
   OTEL_EXPORTER_OTLP_HEADERS: "", OTEL_RESOURCE_ATTRIBUTES: "",
 };
 export const SERVER_ARGV = ["serve", "--hostname", "127.0.0.1", "--port", "0", "--no-mdns"];
-export const ARGV = ["run", "--format", "json", "--thinking", "--model", "opencode/big-pickle", "--agent", "utility-replay", "--title", "Utility replay", "--dir", "{neutral-cwd}", "--attach", "{native-server}", "--session", "{native-session}"];
+export const ARGV = ["run", "--format", "json", "--thinking", "--model", MODEL.native, "--agent", "utility-replay", "--title", "Utility replay", "--dir", "{neutral-cwd}", "--attach", "{native-server}", "--session", "{native-session}"];
 export const LIFECYCLE = { serverArgv: SERVER_ARGV, server: "one owned native backend per session; URL from child readiness only",
   transcript: "native /event stream ready before fresh empty session creation; one attached CLI submission; no reconstructed CLI events",
   deadline: "one monotonic five-minute cap includes startup, attached client, export and evidence collection",
   cleanup: "stop backend after evidence or failure; SIGTERM then SIGKILL after 1500ms; retain receiver until backend closes; reanalyze final evidence" };
-export async function prepare({ bundle, out }) {
+export function validateResponseIdentity(model, provider, required = true) {
+  if (!required && model == null && provider == null) return;
+  assert(MODEL.allowedResponseModels.includes(model), "Freeze an observed response identity of the selected Nemotron model before corpus execution");
+  assert.equal(provider, MODEL.responseProvider, "Freeze the selected Nvidia response provider");
+}
+export async function prepare({ bundle, out, expectedResponseModel = null, expectedResponseProvider = null }) {
+  validateResponseIdentity(expectedResponseModel, expectedResponseProvider, false);
   bundle = path.resolve(bundle); out = path.resolve(out);
   const raw = await readFile(path.join(bundle, "manifest.json")); assert.equal(hash(raw), SOURCE_MANIFEST, "Use the reviewed CI155 bundle");
   const source = JSON.parse(raw); assert.equal(source.sessions.length, 34); assert.equal(source.cells.length, 40);
@@ -72,15 +86,20 @@ export async function prepare({ bundle, out }) {
     sessions.push({ ...session, prompt });
   }
   const config = await save("client-config.json", json(clientConfig(system)));
-  const modelBytes = await readFile(path.join(ROOT, "docs/plans/observed-output/client-model.json")); assert.equal(hash(modelBytes), MODEL_METADATA_SHA256);
+  const modelBytes = await readFile(path.join(ROOT, "docs/plans/observed-output/client-model-nemotron.json")); assert.equal(hash(modelBytes), MODEL_METADATA_SHA256);
   const nativeModel = await save("client-model.json", modelBytes);
-  await save("CLIENT-UTILITY-PROTOCOL.md", await readFile(path.join(ROOT, "docs/plans/observed-output/CLIENT-UTILITY-PROTOCOL.md")));
+  const priorProtocol = await readFile(path.join(ROOT, "docs/plans/observed-output/CLIENT-UTILITY-OPENROUTER-PROTOCOL.md"));
+  assert.equal(hash(priorProtocol), "b39c85aa91187680fbf893f06a523507f287adb5e3c2eb896cc08c448cafe1be", "Historical OpenRouter protocol changed");
+  await save("historical/CLIENT-UTILITY-OPENROUTER-PROTOCOL.md", priorProtocol);
+  await save("CLIENT-UTILITY-NEMOTRON-PROTOCOL.md", await readFile(path.join(ROOT, "docs/plans/observed-output/CLIENT-UTILITY-NEMOTRON-PROTOCOL.md")));
   for (const name of ["utility-client.mjs", "utility-client-evidence.mjs", "utility-client-native-events.mjs"]) await save("harness/" + name, await readFile(path.join(HERE, name)));
-  const manifest = { protocol: 4, sourceManifestSHA256: SOURCE_MANIFEST, preparedAt: new Date().toISOString(), client: CLIENT,
-    model: source.model, nativeModel, candidate: source.candidate, system, config, environment: ENVIRONMENT, argv: ARGV,
-    lifecycle: LIFECYCLE, cap: { milliseconds: DEADLINE, followupToolCalls: 0, nativeRetries: "unchanged pinned host policy; every attempt counts" },
+  const manifest = { protocol: 6, sourceManifestSHA256: SOURCE_MANIFEST, preparedAt: new Date().toISOString(), client: CLIENT,
+    model: MODEL, historicalModel: source.model, expectedResponseModel, expectedResponseProvider, nativeModel,
+    candidate: source.candidate, system, config, environment: ENVIRONMENT, argv: ARGV,
+    lifecycle: LIFECYCLE, cap: { milliseconds: DEADLINE, minimumSessionIntervalMilliseconds: SESSION_INTERVAL,
+      followupToolCalls: 0, nativeRetries: "unchanged pinned host policy; every attempt counts" },
     cases: source.cases, sessions, cells: source.cells, grading: "agent semantic grading, not human; original critical criteria unchanged",
-    observation: "SDK prompts and SDK-observed usage after compatible adapter, before OpenCode normalization; not raw HTTP/SSE", files };
+    observation: "SDK prompts and inclusive usage from the pinned OpenRouter adapter, crosschecked against SDK-delivered provider metadata; not raw provider HTTP/SSE", files };
   await put(out, "manifest.json", json(manifest)); await put(out, "manifest.sha256", hash(json(manifest)) + "\n");
   await put(out, "report.json", json({ status: "prepared; no client or provider executed", sessions: 34, cells: 40, primaryTokens: null, promotion: "blocked" }));
   return manifest;
@@ -175,7 +194,8 @@ export async function startNativeServer(binary, { cwd, env, deadline, signal, ar
     return { url, readyAt, result, signal: ended.signal, close };
   } catch (e) { e.backend = await close(); throw e; }
 }
-export async function observeNativeSession({ opencode, cwd, env, user, system, model = "opencode/big-pickle", title = "Utility replay",
+export async function observeNativeSession({ opencode, cwd, env, user, system, model = MODEL.native, title = "Utility replay",
+  expectedResponseModel = null, expectedResponseProvider = MODEL.responseProvider, allowedResponseModels = MODEL.allowedResponseModels,
   timeout = DEADLINE, signal, onAccessBlock = () => {}, save = async () => {} }) {
   const started = performance.now(), deadline = started + timeout, stop = new AbortController();
   const studySignal = AbortSignal.any([stop.signal, signal].filter(Boolean));
@@ -189,7 +209,8 @@ export async function observeNativeSession({ opencode, cwd, env, user, system, m
   const headers = env.OPENCODE_SERVER_PASSWORD ? { Authorization: "Basic " + Buffer.from(
     (env.OPENCODE_SERVER_USERNAME ?? "opencode") + ":" + env.OPENCODE_SERVER_PASSWORD).toString("base64") } : {};
   const review = extra => analyze({ spans: observer.spans, nativeEvents: { records: stream?.records ?? [], sessionID: nativeSessionID },
-    exported, user, system, cwd, expectedModel, exitCode: execution?.exitCode, signal: execution?.signal,
+    exported, user, system, cwd, expectedModel, expectedResponseModel, expectedResponseProvider, allowedResponseModels,
+    exitCode: execution?.exitCode, signal: execution?.signal,
     collectorErrors: [...observer.errors, ...(stream?.errors ?? []), ...extra] });
   try {
     backend = await startNativeServer(opencode, { cwd, env: { ...env, OTEL_EXPORTER_OTLP_ENDPOINT: observer.endpoint }, deadline, signal: studySignal });
@@ -207,7 +228,7 @@ export async function observeNativeSession({ opencode, cwd, env, user, system, m
     const empty = await nativeJSON(backend.url, `/session/${nativeSessionID}/message`, { cwd, deadline, signal: live, headers });
     assert.deepEqual(empty, [], "Native fresh session contains history");
     const argv = ARGV.map(a => a === "{neutral-cwd}" ? cwd : a === "{native-server}" ? backend.url : a === "{native-session}" ? nativeSessionID :
-      a === "opencode/big-pickle" ? model : a === "Utility replay" ? title : a);
+      a === MODEL.native ? model : a === "Utility replay" ? title : a);
     sessionReceipt = { sessionID: nativeSessionID, created, initialMessages: empty, subscriptionReady: true, argv,
       submitted: false, observation: "official native SSE stream; CLI stdout retained separately" };
     const initial = nativeTranscript({ records: stream.records, sessionID: nativeSessionID, requireComplete: false });
@@ -265,7 +286,7 @@ export async function observeNativeSession({ opencode, cwd, env, user, system, m
     nativeEventsStatus: stream?.status(), analysis: finalAnalysis, error: failure, evidenceReadyAt,
     elapsedMilliseconds: performance.now() - started };
 }
-function environment(root, config, endpoint = "") {
+export function clientEnvironment(root, config, endpoint = "") {
   const env = { ...process.env };
   // Isolate instructions/configuration, never rotate native credentials or the data identity.
   for (const key of Object.keys(env)) if (key.startsWith("OTEL_") || key.startsWith("OPENCODE_EXPERIMENTAL_")) delete env[key];
@@ -277,15 +298,15 @@ function environment(root, config, endpoint = "") {
 export function validateConfiguration(actual, agent, expected) {
   for (const key of ["model", "enabled_providers", "default_agent", "permission", "mcp", "plugin", "instructions", "share", "autoupdate", "snapshot", "compaction", "experimental"])
     assert.deepEqual(actual[key], expected[key], `Unexpected effective configuration: ${key}`);
-  assert(!actual.provider || Object.keys(actual.provider).length === 0, "Unexpected provider override");
+  assert.deepEqual(actual.provider, expected.provider, "Unexpected provider route or request override");
   const resolved = { ...actual.agent?.["utility-replay"] }; assert(Object.keys(resolved.options ?? {}).length === 0, "Unexpected agent options"); delete resolved.options;
   assert.deepEqual(resolved, expected.agent["utility-replay"]);
   assert.equal(agent.name, "utility-replay"); assert.equal(agent.mode, "primary"); assert.equal(agent.prompt, expected.agent["utility-replay"].prompt);
-  assert.equal(agent.temperature, 0); assert.deepEqual(agent.model, { providerID: "opencode", modelID: "big-pickle" });
+  assert.equal(agent.temperature, 0); assert.deepEqual(agent.model, { providerID: MODEL.providerID, modelID: MODEL.modelID });
   assert(agent.tools && Object.values(agent.tools).every(v => v === false), "Resolved agent exposes tools");
 }
 export function validateModel(stdout, expected) {
-  const entries = [...stdout.matchAll(/^opencode\/big-pickle\r?\n(\{[\s\S]*?^\})/gm)];
+  const entries = [...stdout.matchAll(/^openrouter\/nvidia\/nemotron-3-ultra-550b-a55b:free\r?\n(\{[\s\S]*?^\})/gm)];
   assert.equal(entries.length, 1, "Missing or ambiguous native model metadata");
   const actual = JSON.parse(entries[0][1]); assert.deepEqual(actual, expected, "Native model metadata changed"); return actual;
 }
@@ -293,12 +314,16 @@ export async function run({ bundle, out, opencode }) {
   assert.equal(process.platform, "linux", "This client qualification is pinned to Linux");
   bundle = path.resolve(bundle); out = path.resolve(out); opencode = path.resolve(opencode);
   const raw = await readFile(path.join(bundle, "manifest.json")); assert.equal(hash(raw), (await readFile(path.join(bundle, "manifest.sha256"), "utf8")).trim());
-  const manifest = JSON.parse(raw); assert.equal(manifest.protocol, 4); assert.equal(manifest.sourceManifestSHA256, SOURCE_MANIFEST);
+  const manifest = JSON.parse(raw); assert.equal(manifest.protocol, 6); assert.equal(manifest.sourceManifestSHA256, SOURCE_MANIFEST);
+  assert.deepEqual(manifest.model, MODEL); validateResponseIdentity(manifest.expectedResponseModel, manifest.expectedResponseProvider);
+  assert.deepEqual(manifest.cap, { milliseconds: DEADLINE, minimumSessionIntervalMilliseconds: SESSION_INTERVAL,
+    followupToolCalls: 0, nativeRetries: "unchanged pinned host policy; every attempt counts" });
   assert.deepEqual(manifest.client, CLIENT); assert.deepEqual(manifest.argv, ARGV); assert.deepEqual(manifest.environment, ENVIRONMENT);
   assert.deepEqual(manifest.lifecycle, LIFECYCLE);
   for (const item of manifest.files) await verified(bundle, item);
   const historical = await readFile(path.join(bundle, "historical/manifest.json")); assert.equal(hash(historical), SOURCE_MANIFEST);
   const source = JSON.parse(historical); assert.deepEqual(manifest.cells, source.cells); assert.deepEqual(manifest.cases, source.cases);
+  assert.deepEqual(manifest.historicalModel, source.model);
   assert.deepEqual(manifest.sessions.map(({ prompt, ...rest }) => rest), source.sessions);
   for (const item of manifest.sessions) {
     const original = JSON.parse(await verified(path.join(bundle, "historical"), item.request));
@@ -312,8 +337,8 @@ export async function run({ bundle, out, opencode }) {
   const model = JSON.parse(modelBytes);
   await mkdir(out); const runtime = path.join(out, "runtime"), cwd = path.join(runtime, "cwd");
   await mkdir(cwd, { recursive: true }); await mkdir(path.join(runtime, "config/opencode"), { recursive: true });
-  const env = environment(runtime, config), rows = [], usedSessions = new Set(), stop = new AbortController();
-  let blocked = false, setupError;
+  const env = clientEnvironment(runtime, config), rows = [], usedSessions = new Set(), stop = new AbortController();
+  let blocked = false, setupError, lastSessionStart;
   const interrupt = () => stop.abort(); process.once("SIGINT", interrupt); process.once("SIGTERM", interrupt);
   await put(out, "manifest.json", raw);
   await put(out, "run.json", json({ startedAt: new Date().toISOString(), manifestSHA256: hash(raw), client: CLIENT, cwd,
@@ -321,29 +346,36 @@ export async function run({ bundle, out, opencode }) {
   try {
     const version = await execute(opencode, ["--version"], { cwd, env, timeout: 30000, signal: stop.signal });
     assert.equal(version.exitCode, 0); assert.equal(version.stdout.trim(), CLIENT.version);
-    const metadata = await execute(opencode, ["models", "opencode", "--verbose"], { cwd, env, timeout: 60000, signal: stop.signal });
+    const metadata = await execute(opencode, ["models", MODEL.providerID, "--verbose"], { cwd, env, timeout: 60000, signal: stop.signal });
     assert.equal(metadata.exitCode, 0, "Native model metadata check failed"); validateModel(metadata.stdout, model);
     await put(out, "client-model.json", modelBytes);
     const cfg = await execute(opencode, ["debug", "config"], { cwd, env, timeout: 60000, signal: stop.signal });
     const agent = await execute(opencode, ["debug", "agent", "utility-replay"], { cwd, env, timeout: 60000, signal: stop.signal });
     assert.equal(cfg.exitCode, 0, "Effective config check failed"); assert.equal(agent.exitCode, 0, "Effective agent check failed");
     validateConfiguration(JSON.parse(cfg.stdout), JSON.parse(agent.stdout), config);
-    await put(out, "configuration-validation.json", json({ valid: true, expected: config, agentName: "utility-replay", model: "opencode/big-pickle", allToolsDisabled: true }));
+    await put(out, "configuration-validation.json", json({ valid: true, expected: config, agentName: "utility-replay", model: MODEL.native, allToolsDisabled: true }));
   } catch (e) { setupError = e.message; blocked = true; }
   try { for (const planned of manifest.sessions) {
     let row = { id: planned.id, attempted: false, structuralSuccess: false, usage: { primaryTokens: null } };
+    if (!blocked && !stop.signal.aborted && lastSessionStart !== undefined) {
+      let wait;
+      try { while ((wait = SESSION_INTERVAL - (performance.now() - lastSessionStart)) > 0) await delay(Math.ceil(wait), undefined, { signal: stop.signal }); }
+      catch { blocked = true; }
+    }
     if (blocked || stop.signal.aborted) row.error = setupError ?? "not attempted after access/instrumentation block or interruption";
     else {
       const user = (await verified(bundle, planned.prompt)).toString("utf8");
       row.startedAt = new Date().toISOString(); await put(out, `${planned.id}/started.json`, json(row));
+      lastSessionStart = performance.now();
       const result = await observeNativeSession({ opencode, cwd, env, user, system: manifest.system, signal: stop.signal,
+        expectedResponseModel: manifest.expectedResponseModel, expectedResponseProvider: manifest.expectedResponseProvider,
         onAccessBlock: () => { blocked = true; }, save: (name, bytes) => put(out, `${planned.id}/${name}`, bytes) });
       row = { ...row, ...result.analysis, attempted: result.attempted, error: result.error, elapsedMilliseconds: result.elapsedMilliseconds };
       if (result.nativeSessionID) {
         if (usedSessions.has(result.nativeSessionID)) { row.error = "Native session was reused"; row.usage.primaryTokens = null; row.structuralSuccess = false; }
         usedSessions.add(result.nativeSessionID);
       }
-      if (result.error || row.usage.primaryTokens === null) blocked = true;
+      if (result.error || row.policyViolation || row.usage.primaryTokens === null) blocked = true;
     }
     rows.push(row); await put(out, `${planned.id}/result.json`, json(row));
     console.log(`${planned.id}: ${row.structuralSuccess ? "awaiting agent semantic grading" : "unsuccessful/unattempted"}`);
@@ -353,10 +385,14 @@ export async function run({ bundle, out, opencode }) {
   await put(out, "report.json", json(summarize(manifest, rows))); return { manifest, rows };
 }
 export async function main(argv = process.argv.slice(2)) {
-  const { values: options } = parseArgs({ args: argv, options: { bundle: { type: "string" }, out: { type: "string" }, opencode: { type: "string" }, run: { type: "boolean" }, help: { type: "boolean" } } });
-  if (options.help) { console.log("Prepare offline: utility-client.mjs --bundle CI155_BUNDLE --out NEW_BUNDLE\nRun native client: utility-client.mjs --run --bundle REVIEWED_CLIENT_BUNDLE --out NEW_RUN --opencode PINNED_BINARY\nRead CLIENT-UTILITY-PROTOCOL.md. Never use partial evidence as a utility pass."); return; }
+  const { values: options } = parseArgs({ args: argv, options: { bundle: { type: "string" }, out: { type: "string" }, opencode: { type: "string" },
+    "response-model": { type: "string" }, "response-provider": { type: "string" }, run: { type: "boolean" }, help: { type: "boolean" } } });
+  if (options.help) { console.log("Prepare offline: utility-client.mjs --bundle CI155_BUNDLE --out NEW_BUNDLE --response-model OBSERVED_NEMOTRON_ID --response-provider 'Nvidia'\nRun native client: utility-client.mjs --run --bundle REVIEWED_CLIENT_BUNDLE --out NEW_RUN --opencode PINNED_BINARY\nRead CLIENT-UTILITY-NEMOTRON-PROTOCOL.md. An unset response identity cannot run the corpus."); return; }
   assert(options.bundle && options.out, "--bundle and new --out are required");
-  if (options.run) { assert(options.opencode, "--run requires --opencode"); await run(options); }
-  else { assert(!options.opencode, "Client execution requires --run"); await prepare(options); console.log("Prepared 34 native-client sessions, 40 cells; no provider calls."); }
+  if (options.run) { assert(options.opencode, "--run requires --opencode");
+    assert(!options["response-model"] && !options["response-provider"], "Response identity must be frozen during preparation"); await run(options); }
+  else { assert(!options.opencode, "Client execution requires --run"); await prepare({ ...options,
+    expectedResponseModel: options["response-model"], expectedResponseProvider: options["response-provider"] });
+    console.log("Prepared 34 native-client sessions, 40 cells; no provider calls."); }
 }
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) main().catch(e => { console.error(e.message); process.exitCode = 1; });

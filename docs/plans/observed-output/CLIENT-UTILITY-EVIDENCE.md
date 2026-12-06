@@ -1,7 +1,11 @@
 # Native client utility: evidence and limits
 
-Status: **protocol 4 passes the complete local native fixture; real utility is
-not yet measured**. The implementation candidate remains
+This page records the historical Big Pickle arm. The later, explicitly authorized
+[OpenRouter continuation](CLIENT-UTILITY-NEMOTRON-EVIDENCE.md) has its own protocol,
+model pins and receipts; it does not change the observations below.
+
+Status: **protocol 4 is qualified locally and in exact-SHA Linux CI; real
+utility remains blocked by the observed Big Pickle free-usage limit**. The implementation candidate remains
 `3e9dc5ef99213efc9616e58ea1674d3b85b990d4`, with
 [successful CI155](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47535084432).
 Production source tree: `e5a69c3cbfea67883664e379e33161c044b1f9fd`.
@@ -47,8 +51,16 @@ indexes their sizes and hashes and the exact source bytes:
 `6bc4a9f715d192876f3859f7f2354dd1e808ad122a102325b055336e06229a00`.
 The [report](../../../fixtures/observed-output/utility-client/native-events-v4-qualified/report.json)
 SHA-256 is `536ea9ccae8bbfb603d5464b13557921c373e4bfc94c88e847c9c6d954c8f51e`.
-This is local Linux/Node 24.22.3 evidence. The separate Linux CI uses Node 22.17.1
-and reruns the same deterministic native smoke at the published SHA.
+This is local Linux/Node 24.22.3 evidence. The separate Linux/Node 22.17.1
+[CI run 47556862665, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47556862665)
+passed on **434653ed9cb47e69fd2fbac1f64bfd3525fa89cb**: all 36 tests, structure,
+typecheck, build, frozen-bundle checks and the same native smoke. Checkout and
+workflow SHA equal that source SHA. The [preserved CI artifact](../../../fixtures/observed-output/utility-client/ci-434653ed/SOURCES.md)
+contains 20 original files, with 14,599 B / 72 native events, one fixture request,
+one SDK attempt and its outer span, and the same 49 synthetic tokens. House
+independently reconciled its bytes, export, accounting and owner cleanup.
+ZIP SHA-256: `daf4af5cb9d965fbea6139bb2511102493736f7fd28a63adf4a307679861b7bc`.
+This later documentary record is not another CI source revision.
 
 ## Failed attempts remain failed
 
@@ -92,13 +104,31 @@ Its stale inherited PWD is documented. Protocol 4 fixes both PWD and --dir and
 verifies the actual exported directory. No subsequent run may silently repair
 that original receipt or claim it used the revised method.
 
-At this source checkpoint, **zero real corpus trials have run**. After complete
-native qualification and exact-SHA CI, one ordinary availability preflight may
-use the same shared helper and inherited access identity. Access/quota failure
-or incomplete accounting stops execution. No login, provider substitution,
-endpoint or identity rotation, alternate runner, or selective retry is part of
-this continuation. The real run and any later block belong in a separate receipt.
-A local fixture and green tooling CI do not establish model utility or savings.
+After that exact-SHA CI and review, one new ordinary availability preflight
+used the same frozen observer and inherited identity. Its four read-only setup
+checks passed. The service again reported **free_usage_limit** through the SDK
+exception channel, corroborated by a native retry status with free_tier_limit.
+One CLI invocation and one failed SDK attempt were observed. The host announced
+retry attempt 1; the observer stopped before resumption. No further invocation
+followed the block. The provider HTTP request count remains unknown.
+
+The [complete new preflight receipt](../../../fixtures/observed-output/utility-client/access-v4-preflight/SOURCES.md)
+preserves all 25 emitted files and the exact reviewed entrypoint. The native
+stream has 10,904 B / 62 events; CLI stdout and stderr are both 0 B. CLI and owner
+received requested SIGTERM without timeout or force after about 17 seconds.
+The quota abort preceded cleanup intent, so the original stream error remains
+expected:false. Export and the completion barrier were not reached; missing SDK
+usage stays **primaryTokens:null**, not zero.
+
+Report SHA-256: `03ca29f456701cb67c2b15922afdcec6e4ecdb5bd412b2b723b0d52fcff2e1f4`.
+Original evidence manifest: `1759d500c94de9b06c76a7664ce0b5e4d3aecfbfcf447611b27e06e78243b021`.
+Archive: `8105f4d335c447c532eda418473bf40ef3350dba76df219b2bd49697fb33fadf`.
+
+**Zero of the 34 real corpus sessions ran; all 40 logical cells remain unevaluated.**
+There are no semantic grades or measured savings. No login, provider substitution,
+endpoint or identity rotation, alternate runner or operator retry was used.
+The technical observation gate is now passed; the observed service limit blocks
+real utility. A local fixture and green tooling CI do not override that block.
 
 ## Frozen protocol 4 bundle
 
@@ -151,7 +181,8 @@ GitHub approval.
 
 The integrated suite passed 36 tests before the final integration-notification
 delta; its two affected tests and typecheck then passed on the final files.
-The exact-SHA CI repeats the full focused suite. Six targeted mutations across
+Exact-SHA CI subsequently passed the full 36-test focused suite with no failures,
+skips or cancellations. Six targeted mutations across
 three new receipts demonstrate rejection of discarded accounting, missing stream
 readiness, wrong retry order, unrecognized metadata, premature transport closure
 and admitted connection changes; every source was restored exactly. Earlier P2

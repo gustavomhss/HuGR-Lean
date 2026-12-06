@@ -1,5 +1,29 @@
 # Utility and competitive follow-up
 
+The [single permitted Kafka revision is complete](NEMOTRON-KAFKA-REVISION-RESULTS.md)
+and remains **HOLD**. All 18 sessions were attempted; 17 passed structural
+observation. The last backend required forced cleanup, leaving full candidate
+cost unknown. The revised notation also retained critical interpretation errors.
+The complete original captures and separate independent agent reviews are in Git.
+This protocol permits no further formatter revision or utility campaign; stop for
+review without merge or release. Multi-hop and W2 retain their earlier HOLDs.
+
+The [first Nemotron round is now complete](NEMOTRON-ROUND-1-RESULTS.md):
+34 physical sessions / 40 logical cells, complete native accounting, token gates
+passed and critical-answer gates failed. Both families remain held for utility
+promotion. The historical access records below are not that later evaluation.
+
+The active user-selected model is now **Nemotron 3 Ultra**. See the
+[protocol 6 evidence](CLIENT-UTILITY-NEMOTRON-EVIDENCE.md) for its successful
+neutral native preflight, reviewed fixed corpus and subsequent CI/evaluation
+receipts. This does not reclassify the historical availability failures.
+
+The user subsequently authorized a temporary OpenRouter credential and a separate
+[OpenRouter evaluation arm](CLIENT-UTILITY-OPENROUTER-EVIDENCE.md). Its
+[protocol 5](CLIENT-UTILITY-OPENROUTER-PROTOCOL.md) preserves the historical
+Big Pickle experiment and explicitly declares the new model before corpus trials.
+The Big Pickle restrictions and outcomes below remain the history of that arm.
+
 Inspected 2026-12-05. **Utility and competitive differentiation remain unproved.**
 This is a continuation record, not a replacement protocol or a promotion decision.
 The follow-up branch keeps the reviewed implementation and historical experiment intact.
@@ -8,8 +32,11 @@ no-login access check and the separate local instrumentation proof.
 The [House and Lamport review](HOUSE-LAMPORT-REVIEW.md) closes the transcript
 accounting defect and preserves the subsequent failed qualification attempts.
 After the user authorized continuation, protocol 4 completed a fresh local
-native fixture proof with the official event stream and shared observer. The
-PR receipt records its exact-SHA tooling CI; production CI155 remains unchanged.
+native fixture proof with the official event stream and shared observer. Tooling
+CI also passed on 434653ed9cb47e69fd2fbac1f64bfd3525fa89cb. One subsequent ordinary
+Big Pickle preflight again hit free_usage_limit and stopped before the corpus.
+The [current client evidence](CLIENT-UTILITY-EVIDENCE.md) preserves that receipt;
+production CI155 remains unchanged.
 
 ## Reviewed candidate and frozen experiment
 
@@ -158,11 +185,17 @@ separate observation source. Both failed protocol 4 attempts remain preserved;
 the third local fixture completed the transcript/SDK/export barrier. This
 qualifies local instrumentation, not Big Pickle availability or corpus utility.
 
-Next: confirm the revised tooling CI at its exact SHA, then make one ordinary
-availability preflight through the same helper and inherited identity. If that
-completes with known accounting, execute the unchanged 34-session/40-cell bundle.
-An access block or incomplete observation stops execution without rotating model,
-provider, identity, endpoint or runner. Preserve every attempt and unattempted
-cell accurately. Dr. House and Leslie Lamport provide explicitly attributed
-agent grading under the unchanged criteria. W2 and the competitive comparison
-remain held/unverified. Stop for lead review before merge or publication.
+That sequence is now recorded: exact-SHA CI passed; one ordinary availability
+preflight encountered the real service limit and stopped after one observed SDK
+attempt. A native retry was announced but interrupted before resumption. Primary
+cost and provider HTTP request count are unknown. There were no further model
+calls, zero corpus trials and no semantic grades. The 34-session/40-cell matrix
+and original criteria remain frozen.
+
+Keep corpus execution stopped while that access block remains. A later legitimate
+availability change can reopen the same experiment; do not rotate model, provider,
+identity, endpoint or runner or selectively resume to obtain a favorable result.
+Dr. House and Leslie Lamport provide explicitly attributed agent review under
+the unchanged criteria. W2 and the competitive comparison remain held/unverified.
+The technical work and receipts are ready for lead review. No merge or publication
+is authorized by this continuation.
