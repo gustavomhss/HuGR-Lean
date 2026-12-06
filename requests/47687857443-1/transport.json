@@ -1,0 +1,65 @@
+{
+  "envelope": {
+    "candidateSha": "2131d3a3cb0af984d1f57c454359055a9cb122fe",
+    "choices": [
+      "ack"
+    ],
+    "createdAtUnixMs": 1796583144315,
+    "deadlineAtUnixMs": 1796583254315,
+    "nonce": "2cedaa80f197159511079090f162486ec1bde4ff67d67a865e93f512d3883c79",
+    "requestId": "4d4a6d8cc15fbe11f4bdb03218d04390",
+    "requestSha256": "8808e15894c76b42ee783cb289a2e983a49018e19e54a4b36aee979081ac0697",
+    "runAttempt": "1",
+    "runId": "47687857443",
+    "schema": "hugr-lean/mcp-mailbox-request/1",
+    "sessionId": "1bfb49032f8be78889ed7a348d4145f0"
+  },
+  "hashes": {
+    "envelopeSha256": "02b8374ac5982d18366001f3eccfded14124c4d3318dbb40ccbd5af12721ca25",
+    "prepareReceiptSha256": "4952faac66cd5911e55d2aff44daa9fcb4f791109e11e63929e5ee681cb73029",
+    "requestSha256": "8808e15894c76b42ee783cb289a2e983a49018e19e54a4b36aee979081ac0697"
+  },
+  "prepare_receipt": {
+    "envelope": {
+      "candidateSha": "2131d3a3cb0af984d1f57c454359055a9cb122fe",
+      "choices": [
+        "ack"
+      ],
+      "createdAtUnixMs": 1796583144315,
+      "deadlineAtUnixMs": 1796583254315,
+      "nonce": "2cedaa80f197159511079090f162486ec1bde4ff67d67a865e93f512d3883c79",
+      "requestId": "4d4a6d8cc15fbe11f4bdb03218d04390",
+      "requestSha256": "8808e15894c76b42ee783cb289a2e983a49018e19e54a4b36aee979081ac0697",
+      "runAttempt": "1",
+      "runId": "47687857443",
+      "schema": "hugr-lean/mcp-mailbox-request/1",
+      "sessionId": "1bfb49032f8be78889ed7a348d4145f0"
+    },
+    "envelopeSha256": "02b8374ac5982d18366001f3eccfded14124c4d3318dbb40ccbd5af12721ca25",
+    "mailboxPath": "responses/2cedaa80f197159511079090f162486ec1bde4ff67d67a865e93f512d3883c79.json",
+    "requestBytes": 226,
+    "requestSha256": "8808e15894c76b42ee783cb289a2e983a49018e19e54a4b36aee979081ac0697",
+    "responseTemplate": {
+      "candidateSha": "2131d3a3cb0af984d1f57c454359055a9cb122fe",
+      "choice": "ack",
+      "nonce": "2cedaa80f197159511079090f162486ec1bde4ff67d67a865e93f512d3883c79",
+      "requestId": "4d4a6d8cc15fbe11f4bdb03218d04390",
+      "requestSha256": "8808e15894c76b42ee783cb289a2e983a49018e19e54a4b36aee979081ac0697",
+      "runAttempt": "1",
+      "runId": "47687857443",
+      "schema": "hugr-lean/mcp-mailbox-response/1",
+      "sessionId": "1bfb49032f8be78889ed7a348d4145f0"
+    },
+    "schema": "hugr-lean/mcp-mailbox-preparation/1",
+    "scope": "Transport only. A Git commit does not prove a human origin or approval.",
+    "status": "prepared"
+  },
+  "rawRequestBase64": "ewogICJjaG9pY2VzIjogWwogICAgImFjayIKICBdLAogICJtZXNzYWdlIjogIlN5bnRoZXRpYyBjb21tdW5pY2F0aW9uIHRlc3Qgb25seS4gYWNrIGFja25vd2xlZGdlcyB0cmFuc3BvcnQsIG5vdCBhcHByb3ZhbC4iLAogICJyZXF1ZXN0SWQiOiAiNGQ0YTZkOGNjMTVmYmUxMWY0YmRiMDMyMThkMDQzOTAiLAogICJzY2hlbWEiOiAiaHVnci1sZWFuL21jcC1tYWlsYm94LXJlaGVhcnNhbC8xIgp9Cg==",
+  "schema": "hugr-lean/mcp-mailbox-publication/1",
+  "scope": "Transport only. A Git commit does not prove a human origin or approval.",
+  "sizes": {
+    "envelopeBytes": 530,
+    "prepareReceiptBytes": 1525,
+    "requestBytes": 226
+  }
+}
