@@ -1,0 +1,73 @@
+# Bounded MCP response transport preparation
+
+The current prototype's two candidate-versus-native medians passed on
+`774ea01c72c90e3f495926a49c2a8480c5996cad`. The genuine LeanCTX arm is still
+missing, so K3 and activation remain blocked. This change prepares and tests a
+communication path for a future real human elicitation. It does not call LeanCTX,
+kubectl, a model or a policy-setting command.
+
+## Supported human route
+
+LeanCTX 3.12.13, source
+[`d47f9783f1c214b81bd0e2111d6db7edccdbb1ce`](https://github.com/yvgude/lean-ctx/blob/d47f9783f1c214b81bd0e2111d6db7edccdbb1ce/rust/crates/lean-ctx-server/src/server/shell_approval.rs),
+supports genuine MCP form elicitation for an otherwise unlisted shell command.
+Its timeout is 110 seconds. A response needs an explicit decision; an automatic
+review response is not accepted as a human grant. No earlier chat continuation
+is substituted for the actual pending form.
+
+The official MCP Inspector 2.18.0, source
+[`20660ba5501e9a2637f46301782fdb4c595cad7e`](https://github.com/modelcontextprotocol/inspector/blob/20660ba5501e9a2637f46301782fdb4c595cad7e/clients/mcpdo/README.md#elicitation-support),
+documents parked form elicitations in `mcpdo`, including an agent relaying the
+request to a human. `elicitation/respond` completes the same pending call. The
+Inspector's ten-minute parking timeout does not extend LeanCTX's 110 seconds.
+The [MCP specification](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation)
+permits different user interfaces, while requiring clear server identity,
+reviewable answers, decline and cancel choices.
+
+These are source-audited capabilities, not an observed LeanCTX authorization or
+comparator execution. No client identity or reviewer metadata is manufactured.
+
+## Transport probe
+
+`scripts/kubectl-pods-mcp-mailbox.py` creates a synthetic request and checks a
+response envelope. The CLI accepts only `ack`, which is a communication-test
+acknowledgement with no authorization meaning. The assistant may acknowledge
+this synthetic probe automatically. It must never be relabelled as a human
+decision or supplied to an actual MCP server.
+
+The envelope binds the run, attempt, candidate, session, request, random nonce
+and hash of the complete request. The 110-second deadline starts when the
+request is prepared, including artifact upload and human/client transport time.
+The reader resolves an authenticated GitHub ref to a commit, reads the response
+at that exact commit and retains commit/blob/content identities. Missing
+responses are polled until the original deadline; an invalid, late or duplicate
+response cannot complete the probe. Repository commits prove transport only,
+not human origin.
+
+Responses live on `codex/lean-kubectl-mcp-mailbox`, separate from the product
+branch and the Actions feature branch. The CI token has only `contents: read`.
+No cluster credential, token, environment dump or raw capture belongs in that
+mailbox. It does not expose a runner port or create a public tunnel.
+
+The `kubectl-pods-mcp-relay.yml` workflow runs offline checks on relevant pushes.
+A push whose commit message contains `[k3-transport]`, or a manual dispatch,
+starts one bounded synthetic probe. The request is printed in a completed step
+and uploaded before the wait step, allowing live retrieval to be measured.
+The workflow preserves the outcome even after expiry. A successful probe proves
+only that this transport completed within its deadline; it is not K3 or K6.
+
+## Requirements before a real comparator call
+
+The real MCP request must reach the user in full, including its server, command,
+working directory and choice schema. Only the response actually selected by
+that person for that still-pending request can be relayed. Decline, cancel,
+expiry or a transport error ends that call without an automatic retry. The
+request displayed, actual user response, transport commit and consumption
+receipt must be retained as separate evidence.
+
+The current capture hook can keep a disposable kind cluster alive, but waiting
+does not freeze its state. Any real comparator experiment requires fresh
+corresponding native/candidate/Warning observations, a binding to the comparator's
+actual output and material-state checks. The earlier thirty trials cannot be
+combined with ten new LeanCTX trials. A complete new four-arm plan must be frozen
+before inference. No activation or process integration is enabled by this work.

@@ -1,0 +1,87 @@
+name: kubectl MCP transport probe
+on:
+  push:
+    branches: [codex/lean-kubectl-pods]
+    paths:
+      - '.github/workflows/kubectl-pods-mcp-relay.yml'
+      - 'scripts/kubectl-pods-mcp-*'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kubectl-mcp-transport-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - run: npm ci
+      - run: npm run structure
+      - run: npm run typecheck
+      - run: python3 scripts/kubectl-pods-mcp-mailbox-test.py
+      - run: npm run build
+  transport:
+    # An explicit test marker starts one communication probe, never a comparator.
+    # Ordinary pushes only run the offline checks above.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[k3-transport]')
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+      PROBE_ROOT: ${{ runner.temp }}/kubectl-mcp-transport
+      MAILBOX_REF: refs/heads/codex/lean-kubectl-mcp-mailbox
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check exact source before starting the clock
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert head == os.environ['CANDIDATE_SHA'] == os.environ['WORKFLOW_SHA']
+          assert os.environ['GITHUB_REPOSITORY'] == 'gustavomhss/HuGR-Lean'
+          PY
+      - name: Publish synthetic request with a 110 second deadline
+        run: |
+          python3 scripts/kubectl-pods-mcp-mailbox.py prepare \
+            --output "$PROBE_ROOT" --run-id "$GITHUB_RUN_ID" \
+            --run-attempt "$GITHUB_RUN_ATTEMPT" --candidate-sha "$CANDIDATE_SHA"
+          cat "$PROBE_ROOT/request.json" "$PROBE_ROOT/envelope.json"
+      - name: Preserve the request while the job is live
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubectl-mcp-request-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PROBE_ROOT }}
+          retention-days: 90
+          if-no-files-found: error
+      - name: Wait for the synthetic acknowledgement
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/kubectl-pods-mcp-mailbox.py wait \
+            --prepared "$PROBE_ROOT" --repository "$GITHUB_REPOSITORY" \
+            --mailbox-ref "$MAILBOX_REF"
+      - name: Preserve transport outcome even on expiry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubectl-mcp-transport-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PROBE_ROOT }}
+          retention-days: 90
+          if-no-files-found: error

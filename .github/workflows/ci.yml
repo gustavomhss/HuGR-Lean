@@ -69,6 +69,7 @@ jobs:
           python3 scripts/kubectl-pods-k3-judge-test.py
           python3 scripts/kubectl-pods-k3-openrouter-test.py
           python3 scripts/kubectl-pods-k3-four-arm-test.py
+          python3 scripts/kubectl-pods-mcp-mailbox-test.py
       - run: npm run build
       - run: npm run smoke
       - run: npm pack --dry-run
