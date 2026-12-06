@@ -86,12 +86,25 @@ The observer now scopes unrelated harness IO out after capture while preserving
 all lifecycle records and complete installed CLI, probe, broker and producer
 process files. Incomplete selected IO remains unqualified.
 
+The [ab28b98 run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47714872253)
+passed all **2,320 acceptance tests**; its separate compact-harness jobs failed.
+Codex's installed-chain diagnostic now observed `foreground_group_mismatch`:
+the namespace-local process group was 1, the terminal group was -1, and the
+corresponding `/proc` record had tty number 0. Explicit namespace birth mappings
+and the exact installed dash handoff bound that observation to the installed
+CLI. One shim, one installed CLI and one exact native `gh` ran; no document
+broker ran. The model transcript was rejected because the native tool truncated
+its original output. This qualifies the reported admission limitation in that
+configuration, not compact support or all Codex configurations. The retained
+artifact contains bounded facts, not the private trace for independent replay.
+
 The pinned [Codex Linux sandbox](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/linux-sandbox/src/bwrap.rs)
 requests a new session and a PID namespace. In its
 [vendored bubblewrap implementation](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/vendor/bubblewrap/bubblewrap.c),
 the new session detaches the controlling terminal. Inherited descriptors can
-still be TTYs with normal dimensions. This is a source-supported explanation
-to test, not a runtime conclusion from the older receipt.
+still be TTYs with normal dimensions. That source behavior is consistent with
+the observed foreground-group failure above; the older receipts alone did not
+establish that runtime fact.
 
 The private observer now requests strace's `--decode-pids=pidns` annotation and
 decodes the existing admission command, `/bin/ps -o pgid=,tpgid=,stat= -p PID`,
@@ -128,6 +141,23 @@ the supported 180-second timeout. When tmux is installed, the
 selects its persistent tmux pool. This is the harness's normal LocalWorkspace
 configuration. It is a separate route from Codex's sandbox, whose configuration
 and admission requirements remain unchanged.
+
+The first hosted OpenHands attempt at `ab28b98` exited zero after 569,105.5 ms,
+but failed at the native-evidence file inventory: the verifier requires 4–100
+events and 2–40 completion records. The old diagnostic did not retain counts
+after a parsing failure, so that receipt cannot distinguish missing files from
+excess files. It observed one shim, one exact native `gh`, two installed CLI
+launches and no document broker. Those counts do not identify the backend or
+the admission condition. A zero CLI exit also does not establish a successful
+inference: the pinned headless runner can report a conversation error and then
+exit normally.
+
+The progress observer now retains bounded inventory counts and a fixed failure
+stage even when private record parsing fails. Standard-descriptor ioctl facts
+are captured privately for admission diagnostics. These observations leave the
+literal model command, native terminal, strict evidence bounds and production
+foreground checks unchanged. No compact OpenHands coverage is claimed until
+the complete hosted proof passes.
 
 The same Nemotron model uses OpenRouter's standard Chat Completions endpoint
 through normal native agent settings. The provider credential is loaded from

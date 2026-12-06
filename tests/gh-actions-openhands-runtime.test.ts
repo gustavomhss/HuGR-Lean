@@ -93,7 +93,8 @@ with tempfile.TemporaryDirectory(prefix='lean-openhands-lifecycle-') as folder:
             completions.mkdir()
             (session / 'events/event-0.json').write_text(json.dumps({'kind': 'ActionEvent', 'tool_name': 'terminal',
                 'action': {'command': smoke.COMMAND}, 'private': canary}))
-            log = completions / 'native.json'
+            (completions / 'native').mkdir()
+            log = completions / 'native/native.json'
             log.write_text(json.dumps({'response': {'model': smoke.MODEL, 'private': canary}}))
             first = smoke.native_progress(conversations, completions, set(), set())
             stale = smoke.native_progress(conversations, completions, {session}, {log})
@@ -101,6 +102,24 @@ with tempfile.TemporaryDirectory(prefix='lean-openhands-lifecycle-') as folder:
             result = {'status': first['status'], 'qualification': first['qualification'],
                       'commands': first['exactCommand'], 'completions': first['successfulCompletions'],
                       'staleCommands': stale['exactCommand'], 'staleCompletions': stale['successfulCompletions']}
+        elif request['case'] in ('progress-bounds', 'progress-shape'):
+            conversations, completions = root / 'conversations', root / 'completions'
+            session = conversations / ('a' * 32)
+            (session / 'events').mkdir(parents=True)
+            completions.mkdir()
+            if request['case'] == 'progress-bounds':
+                for index in range(101):
+                    (session / 'events' / f'event-{index}.json').write_text(canary)
+            else:
+                (session / 'events/event-0.json').write_text(json.dumps({'kind': 'ActionEvent',
+                    'tool_name': 'terminal', 'action': None, 'private': canary}))
+            observed = smoke.native_progress(conversations, completions, set(), set())
+            assert canary not in json.dumps(observed)
+            assert observed['qualification'] is False and observed['status'] == 'unavailable'
+            result = {key: observed[key] for key in ('eventFiles', 'completionFiles',
+                      'eventCountWithinProofBounds', 'completionCountWithinProofBounds', 'unavailableStage')}
+            if request['case'] == 'progress-shape':
+                assert observed['recordsRead'] == 1 and observed['eventKinds']['ActionEvent'] == 1
         elif request['case'] == 'late-failure':
             evidence = root / 'evidence'
             def fail(_args, receipt, _area, _evidence):
@@ -158,4 +177,16 @@ test("a late proof failure cannot publish a passing native receipt", () => {
 test("native progress keeps private text out and excludes preexisting evidence", () => {
   assert.deepEqual(probe("progress-privacy"), { status: "observed", qualification: false,
     commands: 1, completions: 1, staleCommands: 0, staleCompletions: 0 });
+});
+
+test("native diagnostics retain inventory when file bounds prevent private parsing", () => {
+  assert.deepEqual(probe("progress-bounds"), { eventFiles: 101, completionFiles: 0,
+    eventCountWithinProofBounds: false, completionCountWithinProofBounds: false,
+    unavailableStage: "file_count_bound" });
+});
+
+test("native diagnostics identify a fixed malformed-record stage without private contents", () => {
+  assert.deepEqual(probe("progress-shape"), { eventFiles: 1, completionFiles: 0,
+    eventCountWithinProofBounds: false, completionCountWithinProofBounds: false,
+    unavailableStage: "event_fields" });
 });

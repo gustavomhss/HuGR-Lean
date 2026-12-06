@@ -22,6 +22,7 @@ import tempfile
 import time
 
 from gh_actions_codex_proof import COMMAND, MODEL, SHA, ProofError, check, validate_answer
+from gh_actions_admission_diagnostic import openhands_admission_diagnostics
 from gh_actions_openhands_trace import installed_document_program, native_trace_proof, scoped_trace
 from gh_actions_openhands_proof import (VERSION, SOURCE, SDK_VERSION, SDK_SOURCE, BINARY_SHA,
                                       load_native_evidence, transcript_proof)
@@ -75,32 +76,52 @@ def private_settings(settings, configured):
 def native_progress(conversations, completions, before_conversations, before_completions):
     """Fixed diagnostic counts only; never qualification or arbitrary native text."""
     result = {"qualification": False, "rawUploaded": False, "status": "unavailable"}
+    stage, count, error_classes = "conversation_inventory", {}, {}
     try:
         fresh = [path for path in conversations.iterdir() if path.is_dir() and path not in before_conversations and not path.is_symlink()]
         result["newConversations"] = len(fresh)
+        stage = "file_inventory"
         files = list(fresh[0].joinpath("events").glob("event-*.json")) if len(fresh) == 1 else []
-        logs = [path for path in completions.glob("*.json") if path not in before_completions]
+        logs = [path for path in completions.rglob("*.json") if path not in before_completions]
+        result.update({"eventFiles": len(files), "completionFiles": len(logs),
+                       "eventCountWithinProofBounds": 4 <= len(files) <= 100,
+                       "completionCountWithinProofBounds": 2 <= len(logs) <= 40})
+        stage = "file_count_bound"
         check(len(files) <= 100 and len(logs) <= 40, "private progress exceeds file bounds")
         count = {key: 0 for key in ("exactCommand", "emptyCommand", "otherCommand", "terminalObservations",
                  "compactHeadings", "recoveryFooters", "successfulCompletions", "failedCompletions",
-                 "exactResponseModel", "responseModelWithoutFreeSuffix", "otherResponseModel")}
-        error_classes = {}
+                 "exactResponseModel", "responseModelWithoutFreeSuffix", "otherResponseModel", "recordsRead")}
+        kinds = {key: 0 for key in ("ActionEvent", "ObservationEvent", "MessageEvent", "SystemPromptEvent", "AgentErrorEvent", "other")}
+        result["eventKinds"] = kinds
         total = 0
         for path in files + logs:
+            stage = "file_safety"
             root = conversations if path in files else completions
             check(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(root.resolve()) and
                   path.stat().st_size <= 16 * 1024**2, "private progress file is unsupported")
             data = path.read_bytes()
             total += len(data)
+            stage = "aggregate_byte_bound"
             check(total <= 64 * 1024**2, "private progress exceeds byte bounds")
+            stage = "json_record"
             row = json.loads(data)
             check(isinstance(row, dict), "private progress record is unsupported")
+            count["recordsRead"] += 1
+            if path in files:
+                kind = row.get("kind")
+                kinds[kind if isinstance(kind, str) and kind in kinds else "other"] += 1
+            stage = "event_fields"
             if row.get("kind") == "ActionEvent" and row.get("tool_name") == "terminal":
-                command = row.get("action", {}).get("command")
+                action = row.get("action")
+                check(isinstance(action, dict), "private terminal action shape is unsupported")
+                command = action.get("command")
                 count["exactCommand" if command == COMMAND else "emptyCommand" if command == "" else "otherCommand"] += 1
             if row.get("kind") == "ObservationEvent" and row.get("tool_name") == "terminal":
                 count["terminalObservations"] += 1
-                content = row.get("observation", {}).get("content", [])
+                observation = row.get("observation")
+                check(isinstance(observation, dict) and isinstance(observation.get("content", []), list),
+                      "private terminal observation shape is unsupported")
+                content = observation.get("content", [])
                 text = "".join(item.get("text", "") for item in content if isinstance(item, dict) and isinstance(item.get("text"), str))
                 count["compactHeadings"] += text.count("GitHub Actions — compact evidence")
                 count["recoveryFooters"] += text.count("local retention up to 7 days")
@@ -120,7 +141,9 @@ def native_progress(conversations, completions, before_conversations, before_com
         if error_classes:
             result["providerErrorClasses"] = error_classes
     except Exception:
-        pass
+        result.update({"unavailableStage": stage, **count})
+        if error_classes:
+            result["providerErrorClasses"] = error_classes
     return result
 
 
@@ -143,7 +166,7 @@ def model_run(args, env, area, receipt):
         prefix = area / "native-model.trace"
         command = [str(args.openhands_bin), "--headless", "--json", "-t", PROMPT]
         trace = [shutil.which("strace"), "--kill-on-exit", "-qq", "-ff", "-ttt", "-y", "-v", "-xx", "-s", "1048576",
-                 "-e", "trace=execve,read,write,writev,clone,clone3,fork,vfork,exit,exit_group", "-o", str(prefix),
+                 "-e", "trace=execve,read,write,writev,ioctl,clone,clone3,fork,vfork,exit,exit_group", "-o", str(prefix),
                  "/bin/bash", "-lc", shlex.join(command)]
         started = time.time()
         process = subprocess.Popen(trace, env=env, cwd=project, stdin=subprocess.DEVNULL,
@@ -245,6 +268,8 @@ def prove(args, receipt, area, evidence):
         try:
             receipt["traceScope"] = scoped_trace(area / "native-model.trace", scoped, native, args.node, args.lean)
             receipt["executionProgress"] = base.execution_progress(scoped, native, args.node, args.lean, global_root)
+            receipt["admissionDiagnostic"] = openhands_admission_diagnostics(
+                scoped, native, args.node, args.lean, global_root, shutil.which("tmux"))
         except Exception:
             receipt["traceScope"] = {"status": "unavailable", "qualification": False, "rawUploaded": False}
             scoped = None

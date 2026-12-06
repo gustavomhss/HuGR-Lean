@@ -2,7 +2,7 @@
 
 Primary sources inspected, not copied: OpenHands-CLI 2963442dacc7cea44e39b7c4e73724295c853465
 uv.lock; software-agent-sdk 4110929b788604d50d83ec693bc445ef8e0a3d38 tmux_pane_pool.py;
-libtmux v0.53.0 server.py; PyInstaller v6.15.0 pyi_utils_posix.c.
+libtmux v0.53.0 server.py and session.py; PyInstaller v6.15.0 pyi_utils_posix.c.
 No command, provider or product is adapted. No smoke-module imports.
 """
 import json
@@ -14,7 +14,7 @@ import subprocess
 
 from docker_ps_trace import events, executable
 from gh_actions_trace import inspect_trace
-from gh_actions_codex_proof import ARGV, SHA, ProofError, check, clone_pid_mapping, tool_environment_proof
+from gh_actions_codex_proof import ARGV, SHA, ProofError, check, clone_pid_mapping, exec_environment, tool_environment_proof
 
 
 def process_birth(body):
@@ -142,9 +142,10 @@ class ProcessGraph:
     def descends(self, origin, target, allowed_execs=()):
         if target["time"] < origin["time"] or not self.alive(target["pid"], target["time"]):
             return False
-        allowed = {id(event) for event in (origin, target, *allowed_execs)}
+        identity = lambda event: (event["pid"], event["time"], event["index"], event["body"])
+        allowed = {identity(event) for event in (origin, target, *allowed_execs)}
         def unchanged(pid, start, end):
-            return not any(start <= event["time"] <= end and id(event) not in allowed
+            return not any(start <= event["time"] <= end and identity(event) not in allowed
                            for event in self.launches.get(pid, []))
         pid, before, seen = target["pid"], target["time"], set()
         while pid != origin["pid"]:
@@ -221,6 +222,42 @@ def installed_shim_dispatch(shim):
         raise ProofError("installed gh shim dispatch could not be decoded") from None
 
 
+def installed_cli_calls(launches, node, lean):
+    return [(event, launch) for event, launch in launches if Path(launch[0].decode()).resolve() == Path(node).resolve() and
+            len(launch[1]) > 1 and launch[1][1] == str(Path(lean).with_name("global-run.js")).encode()]
+
+
+def installed_cli_role(argv):
+    """Parse only global-run's fixed option positions; never publish a supplied word."""
+    args = argv[2:]
+    shell = bool(args and args[0] == b"--shell-entry")
+    if shell:
+        args = args[1:]
+    if args and args[0] == b"--docker-context":
+        args = args[2:]
+    if len(args) < 3:
+        return "unknown"
+    if args[1] == b"gh":
+        return "gh"
+    if shell and args[1] in (b"bash", b"zsh"):
+        return "shell_entry"
+    return "other"
+
+
+def gh_collector_calls(installed, shim):
+    # Keep changed/malformed same-process activation candidates, so narrowing the
+    # role does not turn altered gh argv into an ignored unrelated startup call.
+    return [(event, launch) for event, launch in installed if installed_cli_role(launch[1]) == "gh" or
+            (shim is not None and event["pid"] == shim["pid"] and event["time"] > shim["time"])]
+
+
+def installed_cli_counts(installed):
+    roles = [installed_cli_role(launch[1]) for _, launch in installed]
+    return {"allInstalledCli": len(roles), "ghCliCandidates": roles.count("gh"),
+            "shellEntryCli": roles.count("shell_entry"), "otherCommandCli": roles.count("other"),
+            "unknownCli": roles.count("unknown")}
+
+
 def _tmux_session(path, argv, binary):
     if Path(path.decode()).resolve() != binary.resolve() or len(argv) != 13 or argv[0] != path:
         return False
@@ -228,6 +265,52 @@ def _tmux_session(path, argv, binary):
             re.fullmatch(rb"-sopenhands-pool-None-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}", argv[5]) is not None and
             argv[6:8] == [b"-d", b"-c"] and Path(argv[8].decode()).is_absolute() and
             argv[9:] == [b"-x", b"1000", b"-y", b"1000"])
+
+
+def _tmux_window(path, argv, binary):
+    return (Path(path.decode()).resolve() == binary.resolve() and len(argv) == 13 and argv[0] == path and
+            argv[1:4] == [b"-Lopenhands", b"new-window", b"-t"] and re.fullmatch(rb"\$[0-9]+:", argv[4]) is not None and
+            argv[5:7] == [b"-d", b"-P"] and argv[7].startswith(b"-c/") and
+            argv[8:10] == [b"-F#{window_id}", b"-n"] and re.fullmatch(rb"pane-[0-9]+", argv[10]) is not None and
+            argv[11:] == [b"-t" + argv[4], b"/bin/bash"])
+
+
+def native_backend_counts(observed, launches, graph, tmux_binary):
+    """Observed fixed argv shapes only; these counts do not qualify a backend."""
+    binary = Path(tmux_binary)
+    probes = [event for event, (path, argv) in launches if Path(path.decode()).resolve() == binary.resolve() and
+              argv == [b"tmux", b"-V"]]
+    exits = {"zero": 0, "nonzero": 0, "unverified": 0}
+    environments = []
+    for begin in probes:
+        try:
+            env = exec_environment(begin)
+            environments.append({"ldLibraryPathPresent": b"LD_LIBRARY_PATH" in env,
+                "ldLibraryPathNonempty": bool(env.get(b"LD_LIBRARY_PATH")),
+                "ldLibraryPathOrigPresent": b"LD_LIBRARY_PATH_ORIG" in env,
+                "ldLibraryPathOrigNonempty": bool(env.get(b"LD_LIBRARY_PATH_ORIG"))})
+        except Exception:
+            pass
+        ends = [(event, re.fullmatch(r"exit_group\(([0-9]{1,3})\)\s+= \?", event["body"])) for event in observed
+                if graph is not None and graph.group(event["pid"]) == graph.group(begin["pid"]) and event["time"] > begin["time"]]
+        ends = [(event, match) for event, match in ends if match is not None and int(match[1]) <= 255]
+        valid = len(ends) == 1 and graph.group_exits.get(graph.group(begin["pid"])) == ends[0][0]["time"] and \
+            graph.unchanged_until(begin, ends[0][0]["time"] - 1)
+        exits["zero" if valid and int(ends[0][1][1]) == 0 else "nonzero" if valid else "unverified"] += 1
+    bash = [argv for _, (path, argv) in launches if Path(path.decode()).resolve() == Path("/bin/bash").resolve()]
+    environment = {"status": "unavailable", "completeExecEnvironments": len(environments)}
+    if environments and len(environments) == len(probes):
+        if all(value == environments[0] for value in environments):
+            environment.update({"status": "observed", **environments[0]})
+        else:
+            environment["status"] = "conflicting"
+    return {"tmuxAvailabilityProbes": len(probes), "tmuxProbeExits": exits,
+            "tmuxProbeEnvironment": environment,
+            "tmuxNewSessions": sum(_tmux_session(path, argv, binary) for _, (path, argv) in launches),
+            "tmuxNewWindows": sum(_tmux_window(path, argv, binary) for _, (path, argv) in launches),
+            "plainBash": sum(len(argv) == 1 and argv[0] in (b"/bin/bash", b"bash", b"-bash") for argv in bash),
+            "bashCommand": sum(len(argv) >= 3 and argv[1] == b"-c" for argv in bash),
+            "tmuxBashHandoffs": bash.count([b"bash", b"-c", b"/bin/bash"])}
 
 
 def _native_trace_proof(prefix, native, node, lean, global_root, provider, github,
@@ -242,8 +325,9 @@ def _native_trace_proof(prefix, native, node, lean, global_root, provider, githu
         check(len(found) == 1, "native installed process identity is missing or ambiguous")
         return found[0]
     shim_event, shim_exec = matching(lambda path, argv: Path(path.decode()).resolve() == shim.resolve())
-    collector, collector_exec = matching(lambda path, argv: Path(path.decode()).resolve() == node.resolve() and
-                                         len(argv) > 1 and argv[1] == str(entry).encode())
+    collectors = gh_collector_calls(installed_cli_calls(launches, node, lean), shim_event)
+    check(len(collectors) == 1, "native installed gh identity is missing or ambiguous")
+    collector, collector_exec = collectors[0]
     gh, gh_exec = matching(lambda path, argv: Path(path.decode()).resolve() == native.resolve())
     expected = [arg.encode() for arg in ARGV]
     check(shim_event["pid"] == collector["pid"] and shim_event["time"] < collector["time"] and

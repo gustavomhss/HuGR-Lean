@@ -137,6 +137,18 @@ test("broker dispatch preserves the collector's validated native symlink spellin
   reject(request);
 });
 
+test("strict native trace selects gh among installed startup roles and still rejects another gh collector", t => {
+  const r = fixture(t), entry = join(r.lean, "..", "global-run.js"), enabled = join(r.global_root, "enabled");
+  writeFileSync(r.prefix + ".900", "1.000000 " + exec(r.node, [r.node, entry, "--shell-entry", enabled, "bash", "/bin/bash", "-i"]) + "\n");
+  assert.equal(probe(r).accepted, true);
+  writeFileSync(r.prefix + ".900", "1.000000 " + exec(r.node, [r.node, entry, enabled, "gh", r.native, "changed", ...argv.slice(1)]) + "\n");
+  reject(r);
+  rmSync(r.prefix + ".900");
+  change(r, 400, exec(r.node, [r.node, entry, enabled, "gh", r.native, ...argv]),
+    exec(r.node, [r.node, entry, enabled, "rg", r.native, ...argv]));
+  reject(r);
+});
+
 test("native graph rejects a sibling gh, late births, dead parents and reused PID edges", t => {
   const sibling = fixture(t);
   change(sibling, 500, "1.000017 clone(child_stack=NULL, flags=SIGCHLD) = 600\n", "");
