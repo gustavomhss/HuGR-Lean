@@ -1,0 +1,1072 @@
+{
+  "schema": "contract-v11-derived-interruption-ledger-1",
+  "isOriginalRunnerLedger": false,
+  "freezeCommit": "b14d22136d3a8bd9761a622dbc81345a06217a6c",
+  "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+  "nativeSubmissionKnown": 1,
+  "providerRequests": null,
+  "observedSDKCalls": null,
+  "primaryTokens": null,
+  "rows": [
+    {
+      "id": "case-1-versions-native-current-1",
+      "ordinal": 1,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": true,
+      "attemptedMeaning": "submission to the native host is established by the exact user message and native processing log; provider HTTP delivery is not established",
+      "nativeSubmissionKnown": true,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "nativeSessionID": "ses_db275b4ffffe0iq6RFbYuv48NU",
+      "nativeUserMessageSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+      "error": "Interrupted native host submission; no terminal observation, SDK usage or qualified cleanup persisted.",
+      "observationProblems": [
+        "Missing terminal native evidence",
+        "Missing reconciled SDK usage",
+        "Missing qualified cleanup"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 1
+      }
+    },
+    {
+      "id": "case-1-versions-lean-current-1",
+      "ordinal": 2,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 2
+      }
+    },
+    {
+      "id": "case-1-versions-native-explicit-1",
+      "ordinal": 3,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 3
+      }
+    },
+    {
+      "id": "case-1-versions-lean-explicit-1",
+      "ordinal": 4,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 4
+      }
+    },
+    {
+      "id": "case-2-partial-fanout-lean-current-1",
+      "ordinal": 5,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 5
+      }
+    },
+    {
+      "id": "case-2-partial-fanout-native-explicit-1",
+      "ordinal": 6,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 6
+      }
+    },
+    {
+      "id": "case-2-partial-fanout-lean-explicit-1",
+      "ordinal": 7,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 7
+      }
+    },
+    {
+      "id": "case-2-partial-fanout-native-current-1",
+      "ordinal": 8,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 8
+      }
+    },
+    {
+      "id": "case-3-unrelated-equal-native-explicit-1",
+      "ordinal": 9,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 9
+      }
+    },
+    {
+      "id": "case-3-unrelated-equal-lean-explicit-1",
+      "ordinal": 10,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 10
+      }
+    },
+    {
+      "id": "case-3-unrelated-equal-native-current-1",
+      "ordinal": 11,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 11
+      }
+    },
+    {
+      "id": "case-3-unrelated-equal-lean-current-1",
+      "ordinal": 12,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 12
+      }
+    },
+    {
+      "id": "case-4-no-gain-lean-explicit-1",
+      "ordinal": 13,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 13
+      }
+    },
+    {
+      "id": "case-4-no-gain-native-current-1",
+      "ordinal": 14,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 14
+      }
+    },
+    {
+      "id": "case-4-no-gain-lean-current-1",
+      "ordinal": 15,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 15
+      }
+    },
+    {
+      "id": "case-4-no-gain-native-explicit-1",
+      "ordinal": 16,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 16
+      }
+    },
+    {
+      "id": "case-1-versions-lean-explicit-2",
+      "ordinal": 17,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 17
+      }
+    },
+    {
+      "id": "case-1-versions-native-explicit-2",
+      "ordinal": 18,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 18
+      }
+    },
+    {
+      "id": "case-1-versions-lean-current-2",
+      "ordinal": 19,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 19
+      }
+    },
+    {
+      "id": "case-1-versions-native-current-2",
+      "ordinal": 20,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 20
+      }
+    },
+    {
+      "id": "case-2-partial-fanout-native-current-2",
+      "ordinal": 21,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 21
+      }
+    },
+    {
+      "id": "case-2-partial-fanout-lean-explicit-2",
+      "ordinal": 22,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 22
+      }
+    },
+    {
+      "id": "case-2-partial-fanout-native-explicit-2",
+      "ordinal": 23,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 23
+      }
+    },
+    {
+      "id": "case-2-partial-fanout-lean-current-2",
+      "ordinal": 24,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 24
+      }
+    },
+    {
+      "id": "case-3-unrelated-equal-lean-current-2",
+      "ordinal": 25,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 25
+      }
+    },
+    {
+      "id": "case-3-unrelated-equal-native-current-2",
+      "ordinal": 26,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 26
+      }
+    },
+    {
+      "id": "case-3-unrelated-equal-lean-explicit-2",
+      "ordinal": 27,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 27
+      }
+    },
+    {
+      "id": "case-3-unrelated-equal-native-explicit-2",
+      "ordinal": 28,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 28
+      }
+    },
+    {
+      "id": "case-4-no-gain-native-explicit-2",
+      "ordinal": 29,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 29
+      }
+    },
+    {
+      "id": "case-4-no-gain-lean-current-2",
+      "ordinal": 30,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 30
+      }
+    },
+    {
+      "id": "case-4-no-gain-native-current-2",
+      "ordinal": 31,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 31
+      }
+    },
+    {
+      "id": "case-4-no-gain-lean-explicit-2",
+      "ordinal": 32,
+      "isDerivedProjection": true,
+      "isOriginalRunnerResult": false,
+      "attempted": false,
+      "attemptedMeaning": "not initiated after the interrupted first workflow in the serial runner",
+      "nativeSubmissionKnown": false,
+      "providerRequests": null,
+      "observedModelCalls": null,
+      "nativeRetries": null,
+      "observationComplete": false,
+      "qualified": false,
+      "structuralSuccess": null,
+      "finalAnswerValid": false,
+      "finalAnswerAvailable": false,
+      "finalAnswerValidMeaning": "No valid final answer was recorded; this is availability, not a semantic judgment about any unobserved response.",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "primaryTokens": null
+      },
+      "semanticJudgment": null,
+      "error": "Not initiated after interrupted first workflow; no resume or replacement.",
+      "observationProblems": [
+        "Workflow not initiated"
+      ],
+      "provenance": {
+        "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+        "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+        "sourceSlotOrdinal": 32
+      }
+    }
+  ]
+}

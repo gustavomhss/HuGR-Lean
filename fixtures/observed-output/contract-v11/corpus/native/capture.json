@@ -1,0 +1,220 @@
+{
+  "schema": "contract-v11-native-capture-1",
+  "startedAt": "2026-12-06T21:41:33.747Z",
+  "scope": "Independent new native corpus; no model calls; no contract or reducer tuning",
+  "contractSHA256": "4c2a6f8a1b0ca42f212d63d1d86d4ef252696e71f706fb2ac6acd6b52832a86d",
+  "contractVariants": {
+    "current": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+    "explicit": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788"
+  },
+  "producer": {
+    "repository": "https://github.com/denizgursoy/kafka-mcp",
+    "commit": "0988c0c220d909d40643632ef875c4a568a0f089",
+    "tag": "v0.2.8",
+    "archiveUrl": "https://github.com/denizgursoy/kafka-mcp/releases/download/v0.2.8/kafka-mcp_Linux_x86_64.tar.gz",
+    "archiveSha256": "f679151efe8761f7716b945112b1a0aa0c1ad54a089a2eb52d9c5cfe52dd85bd",
+    "binarySha256": "cb7d22ccc14dbf48e5a5635b6ae9dddda75aca8fcf865ba83774e987cb697332",
+    "license": "MIT",
+    "executable": "/tmp/contract-capture-runtime-47705392574/kafka-mcp",
+    "actualSHA256": "cb7d22ccc14dbf48e5a5635b6ae9dddda75aca8fcf865ba83774e987cb697332"
+  },
+  "node": "v24.22.3",
+  "platform": "linux",
+  "scripts": {
+    "capture-native.mjs": "10bec3bec7e447a7b867a6695f1a718b165b07cc702d59d4d341848a099a2294",
+    "capture-transport.mjs": "7d804bd8baa64139569f7bef22fcf7e941b6765030d48175405ae11e7121f616"
+  },
+  "setupOnlyKnowledge": "Broker cluster IDs, setup inventories and first-hop setup receipts are not model-visible evidence. Oracle derivation is restricted to each case request and native returned text.",
+  "serverInfo": {
+    "origin": {
+      "name": "kafka-mcp-origin",
+      "version": "0.2.8"
+    },
+    "archive": {
+      "name": "kafka-mcp-archive",
+      "version": "0.2.8"
+    }
+  },
+  "processes": [
+    {
+      "endpoint": "origin",
+      "pid": 4944,
+      "argv": [
+        "/tmp/contract-capture-runtime-47705392574/kafka-mcp",
+        "--endpoint",
+        "origin"
+      ],
+      "startedAt": "2026-12-06T21:41:33.830Z",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "closedAt": "2026-12-06T21:41:35.586Z"
+      },
+      "forcedSignals": [],
+      "spawnError": null,
+      "unparsedTailBytes": 0,
+      "streamClosed": true,
+      "calls": [
+        {
+          "label": "origin-initialize",
+          "id": 1,
+          "method": "initialize",
+          "startedAt": "2026-12-06T21:41:33.836Z",
+          "endedAt": "2026-12-06T21:41:33.882Z",
+          "producerPID": 4944,
+          "producerAliveAfterResult": true
+        },
+        {
+          "label": "origin-tools-list",
+          "id": 2,
+          "method": "tools/list",
+          "startedAt": "2026-12-06T21:41:33.882Z",
+          "endedAt": "2026-12-06T21:41:33.898Z",
+          "producerPID": 4944,
+          "producerAliveAfterResult": true
+        },
+        {
+          "label": "setup-origin-topics",
+          "id": 3,
+          "method": "tools/call",
+          "startedAt": "2026-12-06T21:41:33.914Z",
+          "endedAt": "2026-12-06T21:41:34.143Z",
+          "producerPID": 4944,
+          "producerAliveAfterResult": true
+        },
+        {
+          "label": "setup-origin-seeds",
+          "id": 4,
+          "method": "tools/call",
+          "startedAt": "2026-12-06T21:41:34.305Z",
+          "endedAt": "2026-12-06T21:41:34.679Z",
+          "producerPID": 4944,
+          "producerAliveAfterResult": true
+        },
+        {
+          "label": "setup-first-hop",
+          "id": 5,
+          "method": "tools/call",
+          "startedAt": "2026-12-06T21:41:34.680Z",
+          "endedAt": "2026-12-06T21:41:35.111Z",
+          "producerPID": 4944,
+          "producerAliveAfterResult": true
+        },
+        {
+          "label": "setup-destination-padding",
+          "id": 6,
+          "method": "tools/call",
+          "startedAt": "2026-12-06T21:41:35.111Z",
+          "endedAt": "2026-12-06T21:41:35.138Z",
+          "producerPID": 4944,
+          "producerAliveAfterResult": true
+        },
+        {
+          "label": "case-3-unrelated-equal",
+          "id": 7,
+          "method": "tools/call",
+          "startedAt": "2026-12-06T21:41:35.444Z",
+          "endedAt": "2026-12-06T21:41:35.570Z",
+          "producerPID": 4944,
+          "producerAliveAfterResult": true
+        },
+        {
+          "label": "origin-live-after-cases",
+          "id": 8,
+          "method": "ping",
+          "startedAt": "2026-12-06T21:41:35.581Z",
+          "endedAt": "2026-12-06T21:41:35.582Z",
+          "producerPID": 4944,
+          "producerAliveAfterResult": true
+        }
+      ]
+    },
+    {
+      "endpoint": "archive",
+      "pid": 4949,
+      "argv": [
+        "/tmp/contract-capture-runtime-47705392574/kafka-mcp",
+        "--endpoint",
+        "archive"
+      ],
+      "startedAt": "2026-12-06T21:41:33.836Z",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "closedAt": "2026-12-06T21:41:35.590Z"
+      },
+      "forcedSignals": [],
+      "spawnError": null,
+      "unparsedTailBytes": 0,
+      "streamClosed": true,
+      "calls": [
+        {
+          "label": "archive-initialize",
+          "id": 1,
+          "method": "initialize",
+          "startedAt": "2026-12-06T21:41:33.899Z",
+          "endedAt": "2026-12-06T21:41:33.899Z",
+          "producerPID": 4949,
+          "producerAliveAfterResult": true
+        },
+        {
+          "label": "archive-tools-list",
+          "id": 2,
+          "method": "tools/list",
+          "startedAt": "2026-12-06T21:41:33.899Z",
+          "endedAt": "2026-12-06T21:41:33.913Z",
+          "producerPID": 4949,
+          "producerAliveAfterResult": true
+        },
+        {
+          "label": "setup-archive-topics",
+          "id": 3,
+          "method": "tools/call",
+          "startedAt": "2026-12-06T21:41:34.147Z",
+          "endedAt": "2026-12-06T21:41:34.305Z",
+          "producerPID": 4949,
+          "producerAliveAfterResult": true
+        },
+        {
+          "label": "case-1-versions",
+          "id": 4,
+          "method": "tools/call",
+          "startedAt": "2026-12-06T21:41:35.138Z",
+          "endedAt": "2026-12-06T21:41:35.355Z",
+          "producerPID": 4949,
+          "producerAliveAfterResult": true
+        },
+        {
+          "label": "case-2-partial-fanout",
+          "id": 5,
+          "method": "tools/call",
+          "startedAt": "2026-12-06T21:41:35.355Z",
+          "endedAt": "2026-12-06T21:41:35.443Z",
+          "producerPID": 4949,
+          "producerAliveAfterResult": true
+        },
+        {
+          "label": "case-4-no-gain",
+          "id": 6,
+          "method": "tools/call",
+          "startedAt": "2026-12-06T21:41:35.570Z",
+          "endedAt": "2026-12-06T21:41:35.581Z",
+          "producerPID": 4949,
+          "producerAliveAfterResult": true
+        },
+        {
+          "label": "archive-live-after-cases",
+          "id": 7,
+          "method": "ping",
+          "startedAt": "2026-12-06T21:41:35.582Z",
+          "endedAt": "2026-12-06T21:41:35.582Z",
+          "producerPID": 4949,
+          "producerAliveAfterResult": true
+        }
+      ]
+    }
+  ],
+  "failure": null,
+  "endedAt": "2026-12-06T21:41:35.590Z",
+  "cleanupProved": true
+}

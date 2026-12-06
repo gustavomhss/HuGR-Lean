@@ -1,0 +1,44 @@
+✖ P11 oracle keeps request intentions, current receipts and historical provenance separate (7.130222ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 348.683572
+
+✖ failing tests:
+
+test at tests/contract-v11-capture.test.ts:1:1756
+✖ P11 oracle keeps request intentions, current receipts and historical provenance separate (7.130222ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      absent: [
+        'cluster',
+  -     'topic',
+  -     'partition',
+  -     'offset'
+      ],
+  +   values: {
+  +     offset: 17,
+  +     partition: 2,
+  +     topic: 'synthetic-stage'
+  +   }
+  -   values: {}
+    }
+  
+      at TestContext.<anonymous> (/workspace/scratch/774e6fc7127d/lean-l99-contract-corpus/tests/contract-v11-capture.test.ts:33:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { values: { topic: 'synthetic-stage', partition: 2, offset: 17 }, absent: [ 'cluster' ] },
+    expected: { values: {}, absent: [ 'cluster', 'topic', 'partition', 'offset' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

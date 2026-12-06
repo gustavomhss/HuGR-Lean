@@ -1,0 +1,39 @@
+{
+  "schema": "response-contract-study-v11-1",
+  "createdAt": "2026-12-06T21:32:47.033763+00:00",
+  "status": "fixed before independent fresh case construction and before inference",
+  "userAuthorization": "Continue until everything is ready and merged, without routine permission stops.",
+  "sourceResultsCommit": "3b7c46bc3e785dbf5f3c92fb23ed390a6f41cfe3",
+  "historicalCandidateSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "current": {
+    "file": "current.txt",
+    "bytes": 299,
+    "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+  },
+  "explicit": {
+    "file": "explicit.txt",
+    "bytes": 937,
+    "sha256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788"
+  },
+  "plannedCases": 4,
+  "trialsPerCase": 2,
+  "conditions": [
+    "native-current",
+    "lean-current",
+    "native-explicit",
+    "lean-explicit"
+  ],
+  "plannedFreshSubmissions": 32,
+  "allNativeSingleFinalCalls": true,
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "fallback": false,
+  "newProviderCallsAtFreeze": 0,
+  "limits": {
+    "workflowMilliseconds": 300000,
+    "cleanupReserveMilliseconds": 10000,
+    "minimumSubmissionStartIntervalMilliseconds": 10000,
+    "maxOutputTokens": 4096
+  },
+  "caseSelection": "Independent new real captures within supported grammar; four classes versions/provenance, partial-fanout, equal payload with distinct occurrences, singleton no-gain preview; material differences rather than mere renaming; no new corpus used to tune these contract bytes."
+}

@@ -1,0 +1,95 @@
+name: verify response contract native study
+
+on:
+  push:
+    branches: ['codex/lean-response-contract-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      CONTRACT_EVIDENCE: /tmp/contract-v11-evidence-${{ github.run_id }}
+      CONTRACT_NODEDIST: /tmp/contract-v11-node-${{ github.run_id }}
+      CONTRACT_NATIVE: /tmp/contract-v11-opencode-${{ github.run_id }}
+      L99_NATIVE_DEPENDENCIES_ROOT: /tmp/contract-v11-native-dependencies-${{ github.run_id }}
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Obtain exact official Node and npm distribution
+        run: |
+          mkdir "$CONTRACT_NODEDIST" "$CONTRACT_EVIDENCE"
+          curl --fail --silent --show-error --location --connect-timeout 30 --max-time 120 https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.xz --output "$CONTRACT_NODEDIST/node.tar.xz"
+          python3 - <<'PY_NODE'
+          import hashlib, json, os, pathlib, tarfile
+          directory = pathlib.Path(os.environ['CONTRACT_NODEDIST'])
+          archive = directory / 'node.tar.xz'
+          digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+          assert digest == '4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb'
+          with tarfile.open(archive, 'r:xz') as package:
+              package.extractall(directory, filter='data')
+          runtime = directory / 'node-v24.22.3-linux-x64'
+          executable = hashlib.sha256((runtime / 'bin/node').read_bytes()).hexdigest()
+          assert executable == 'a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01'
+          report = {'archiveSHA256': digest, 'nodeExecutableSHA256': executable,
+                    'url': 'https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.xz', 'runtimeDirectory': str(runtime)}
+          (pathlib.Path(os.environ['CONTRACT_EVIDENCE']) / 'node-distribution.json').write_text(json.dumps(report, indent=2) + '\n')
+          with open(os.environ['GITHUB_PATH'], 'a') as target:
+              target.write(str(runtime / 'bin') + '\n')
+          with open(os.environ['GITHUB_ENV'], 'a') as target:
+              target.write('L99_NATIVE_NPM_CLI=' + str(runtime / 'lib/node_modules/npm/bin/npm-cli.js') + '\n')
+          PY_NODE
+      - name: Install pinned native host and complete real dependency tree
+        run: |
+          set -o pipefail
+          npm install --prefix "$CONTRACT_NATIVE" --save-exact --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.18.17 2>&1 | tee "$CONTRACT_EVIDENCE/native-install.log"
+          node scripts/observed-output/codemode-native-dependencies-install.mjs --npm-cli "$L99_NATIVE_NPM_CLI" --out "$L99_NATIVE_DEPENDENCIES_ROOT" --evidence "$CONTRACT_EVIDENCE/native-dependency-installation" 2>&1 | tee "$CONTRACT_EVIDENCE/native-dependency-installation.log"
+      - name: Check exact source, frozen native corpus, tests and candidate build
+        run: |
+          set -o pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$GITHUB_SHA" = "$WORKFLOW_SHA"
+          test "$(git rev-parse HEAD:src)" = '78ee9ba04ac329c27ca20937eb1373f949d84be1'
+          test -f fixtures/observed-output/contract-v11/corpus/manifest.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck 2>&1 | tee "$CONTRACT_EVIDENCE/typecheck.log"
+          npm run structure 2>&1 | tee "$CONTRACT_EVIDENCE/structure.log"
+          npm run build 2>&1 | tee "$CONTRACT_EVIDENCE/build.log"
+          node --import tsx --test tests/contract-v11*.test.ts tests/observed-output-utility-client-lifecycle.test.ts tests/observed-output-utility-client-dependencies.test.ts tests/observed-output-native-dependencies-install.test.ts 2>&1 | tee "$CONTRACT_EVIDENCE/tests.log"
+          python3 -B tests/contract-v11-grading.test.py -v 2>&1 | tee "$CONTRACT_EVIDENCE/grading-tests.log"
+          cp -R dist "$CONTRACT_EVIDENCE/candidate-dist"
+      - name: Prove load-bearing stop mutation and byte-exact restoration
+        run: |
+          set -o pipefail
+          node scripts/observed-output/contract-v11/mutation.mjs "$CONTRACT_EVIDENCE/mutation" 2>&1 | tee "$CONTRACT_EVIDENCE/mutation.log"
+          git diff --exit-code
+      - name: Qualify both actual system variants, malformed final and forced stop
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=5s 360s node --import tsx scripts/observed-output/contract-v11/qualification.mjs --binary "$CONTRACT_NATIVE/node_modules/opencode-linux-x64/bin/opencode" --corpus fixtures/observed-output/contract-v11/corpus --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" --native-dependencies-install-report "$CONTRACT_EVIDENCE/native-dependency-installation/report.json" --mutation-report "$CONTRACT_EVIDENCE/mutation/report.json" --out "$CONTRACT_EVIDENCE/native" 2>&1 | tee "$CONTRACT_EVIDENCE/native-qualification.log"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: response-contract-study-proof-${{ github.sha }}
+          path: |
+            ${{ env.CONTRACT_EVIDENCE }}
+            !${{ env.CONTRACT_EVIDENCE }}/native/*/cache/**
+            !${{ env.CONTRACT_EVIDENCE }}/native/*/config/**
+            !${{ env.CONTRACT_EVIDENCE }}/native/*/cwd/**
+            !${{ env.CONTRACT_EVIDENCE }}/native/*/data/**
+            !${{ env.CONTRACT_EVIDENCE }}/native/*/state/**
+            !${{ env.CONTRACT_EVIDENCE }}/native-dependency-installation/cache/**
+          if-no-files-found: error
+          retention-days: 30
