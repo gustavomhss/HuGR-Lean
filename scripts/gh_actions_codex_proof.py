@@ -337,7 +337,32 @@ def tool_environment_proof(processes, provider_credential, github_credential):
             "processes": checked, "environmentValuesUploaded": False}
 
 
-def trace_proof(prefix, native, node, lean, global_root, *, provider_credential, github_credential):
+def clone_pid_mapping(body):
+    """Decode only strace's explicit PID namespace annotation, never a guessed mapping.
+
+    Format inspected, not copied: strace/strace v6.8 src/{clone,pidns}.c.
+    --decode-pids=pidns prints the tracee ID followed by the tracer's ID.
+    A missing annotation may also mean translation failed, not equal namespaces.
+    """
+    if not body.startswith(("clone(", "clone3(")):
+        return None
+    match = re.fullmatch(r"clone3?\(.*\)\s+= ([0-9]+)(?: /\* ([1-9][0-9]*) in strace's PID NS \*/)?", body)
+    if match:
+        inner, host = int(match[1]), int(match[2] or match[1])
+        check(0 <= inner <= 2**31 - 1 and 0 <= host <= 2**31 - 1,
+              "native clone PID mapping is outside its supported range")
+        check(match[2] is None or inner != host, "native clone PID mapping is inconsistent")
+        if inner == 0:
+            check(match[2] is None, "native clone PID mapping is inconsistent")
+            return None
+        return inner, host, match[2] is not None
+    if re.fullmatch(r"clone3?\(.*\)\s+= -1 [A-Z][A-Z0-9_]* \([^\n]*\)", body):
+        return None
+    raise ProofError("private native clone PID mapping could not be decoded")
+
+
+def trace_proof(prefix, native, node, lean, global_root, *, provider_credential, github_credential,
+                pidns_translation=False):
     try:
         observed = events(prefix)
         launches = [(event, executable(event)) for event in observed if event["body"].startswith("execve(")]
@@ -365,15 +390,28 @@ def trace_proof(prefix, native, node, lean, global_root, *, provider_credential,
     except Exception:
         raise ProofError("private native terminal trace could not be decoded") from None
     check(source["brokerStream"] is not None and source["brokerEOF"], "native tool did not use the independent document collector")
+    mapped_incoming, mapped_targets = {}, {}
+    for event in observed:
+        mapping = clone_pid_mapping(event["body"])
+        if mapping and mapping[2]:
+            inner, host, _ = mapping
+            mapped_incoming.setdefault(host, []).append(event["pid"])
+            mapped_targets.setdefault((event["pid"], inner), set()).add(host)
     def family(origin):
         descendants = {origin["pid"]}
         for event in observed:
             if event["time"] < origin["time"] or event["pid"] not in descendants:
                 continue
             if event["body"].startswith(("clone(", "clone3(")):
-                match = re.search(r"\)\s+= ([0-9]+)$", event["body"])
-                if match:
-                    descendants.add(int(match[1]))
+                mapping = clone_pid_mapping(event["body"])
+                if mapping:
+                    inner_pid, host_pid, translated = mapping
+                    check(not pidns_translation or translated,
+                          "native lineage lacks an explicit PID namespace mapping")
+                    check(not translated or (mapped_incoming.get(host_pid) == [event["pid"]] and
+                          mapped_targets[(event["pid"], inner_pid)] == {host_pid} and host_pid != event["pid"]),
+                          "native lineage has ambiguous PID namespace mappings")
+                    descendants.add(host_pid)
         return descendants
     descendants = family(collector)
     check(source["brokerPid"] in descendants and source["nativePid"] in descendants,

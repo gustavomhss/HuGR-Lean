@@ -47,7 +47,8 @@ try:
         value = None
     elif request["kind"] == "trace":
         source, result = proof.trace_proof(*(Path(request[key]) for key in ("prefix", "native", "node", "lean", "global")),
-            provider_credential=request["provider_credential"], github_credential=request["github_credential"])
+            provider_credential=request["provider_credential"], github_credential=request["github_credential"],
+            pidns_translation=request.get("pidns_translation", False))
         value = {key: result[key] for key in ("nativeExecutions", "brokerEOF", "toolEnvironment")}
     elif request["kind"] == "environment":
         launches = [(event, proof.executable(event)) for event in proof.events(Path(request["prefix"]))]
@@ -333,6 +334,39 @@ test("independent trace binds native gh and collector to the model-opened intera
   ]);
   assert.equal(probe(traceFixture(t, "unrelated")).accepted, false, "an unrelated interactive shell cannot authorize attribution");
   assert.equal(probe(traceFixture(t, "replaced")).accepted, false, "a PID that replaced Bash cannot prove Bash retained the terminal");
+});
+
+test("namespace-aware trace proof uses explicit tracer PIDs and rejects bare-number collisions", t => {
+  const translated = () => {
+    const request = traceFixture(t);
+    request.pidns_translation = true;
+    for (const [pid, child, inner] of [[10, 20, 7], [20, 21, 8], [21, 22, 9]]) {
+      const file = request.prefix + "." + pid;
+      writeFileSync(file, readFileSync(file, "utf8").replace(`flags=SIGCHLD) = ${child}`,
+        `flags=SIGCHLD) = ${inner} /* ${child} in strace's PID NS */`));
+    }
+    return request;
+  };
+  assert.equal(probe(translated()).accepted, true);
+  for (const [pid, child, inner] of [[10, 20, 7], [20, 21, 8], [21, 22, 9]]) {
+    for (const replacement of [String(inner), String(child), `${inner} /* 99 in strace's PID NS */`,
+      `${inner} /* ${providerCanary} */`]) {
+      const request = translated(), file = request.prefix + "." + pid;
+      writeFileSync(file, readFileSync(file, "utf8").replace(`${inner} /* ${child} in strace's PID NS */`, replacement));
+      const result = probe(request);
+      assert.equal(result.accepted, false, "an absent or incorrect namespace mapping cannot identify the native family");
+      assert.equal(result.errorType, "ProofError");
+      assert.ok(!JSON.stringify(result).includes(providerCanary) && !JSON.stringify(result).includes("\\x"));
+    }
+  }
+  const bare = traceFixture(t);
+  bare.pidns_translation = true;
+  assert.equal(probe(bare).error, "native lineage lacks an explicit PID namespace mapping");
+  for (const edge of ["8 /* 21 in strace's PID NS */", "8 /* 99 in strace's PID NS */"] ) {
+    const request = translated(), file = request.prefix + ".20";
+    writeFileSync(file, readFileSync(file, "utf8") + `1.0000055 clone(child_stack=NULL, flags=SIGCHLD) = ${edge}\n`);
+    assert.equal(probe(request).error, "native lineage has ambiguous PID namespace mappings");
+  }
 });
 
 test("every native process must exclude provider credentials and retain the exact GitHub read credential", t => {

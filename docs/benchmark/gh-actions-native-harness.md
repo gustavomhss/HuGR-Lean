@@ -69,6 +69,38 @@ and ends polling when the shell has returned without a compact receipt. Input
 diagnostics publish fixed categories, including literal backslash-n input, while
 the strict proof still requires the exact command bytes and native argv.
 
+## Observe admission before attributing a native fallback
+
+The completed `889abcc` attempt sent the command with its real LF and observed
+one installed shim, one installed CLI and one exact native `gh` execution. It
+observed no document broker or compact receipt. Those execution counts alone
+do not identify which terminal admission condition declined the command.
+
+The pinned [Codex Linux sandbox](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/linux-sandbox/src/bwrap.rs)
+requests a new session and a PID namespace. In its
+[vendored bubblewrap implementation](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/vendor/bubblewrap/bubblewrap.c),
+the new session detaches the controlling terminal. Inherited descriptors can
+still be TTYs with normal dimensions. This is a source-supported explanation
+to test, not a runtime conclusion from the older receipt.
+
+The private observer now requests strace's `--decode-pids=pidns` annotation and
+decodes the existing admission command, `/bin/ps -o pgid=,tpgid=,stat= -p PID`,
+before trace cleanup even if conversation verification fails. The
+[strace PID translator](https://github.com/strace/strace/blob/v6.8/src/pidns.c)
+prints a tracee PID and, when translated, its tracer-namespace PID. This avoids
+treating a small PID inside the sandbox as the same process as a trace-file
+suffix outside it. An absent or ambiguous translation cannot establish that
+identity. Matching descriptor numbers is insufficient too: pinned
+[Node/libuv stdio](https://github.com/nodejs/node/blob/v22.17.1/deps/uv/src/unix/process.c)
+uses a socket pair whose endpoints can have different inode numbers.
+
+The diagnostic publishes only validated numeric process fields, fixed status
+categories and Boolean observations. It requires explicit process attribution
+before identifying the installed foreground check; otherwise that attribution
+remains unknown. The diagnostic is separate from compatibility qualification.
+It never publishes raw process output, environments or arbitrary paths, and
+does not change the model command, harness, sandbox or product admission checks.
+
 ## Why the session-owner experiment was rejected
 
 A local experiment replaced a session-leading Node shim with a persistent Ruby

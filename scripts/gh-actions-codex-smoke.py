@@ -21,6 +21,7 @@ import tempfile
 import time
 
 from docker_ps_trace import events, executable
+from gh_actions_admission_diagnostic import admission_diagnostics
 from gh_actions_trace import trace_diagnostics
 from gh_actions_codex_proof import (ARCHIVE_SHA, ARGV, BINARY_SHA, COMMAND, MODEL,
                                    SOURCE, VERSION, SHA, ProofError, check,
@@ -255,7 +256,7 @@ def model_run(args, env, area, cache, gh_cache, sessions, receipt):
              "--skip-git-repo-check", "--cd", str(project), "--add-dir", str(cache), "--add-dir", str(gh_cache),
              "--model", args.model, PROMPT]
     prefix = area / "native-model.trace"
-    trace = [shutil.which("strace"), "--kill-on-exit", "-qq", "-ff", "-ttt", "-y", "-v", "-xx",
+    trace = [shutil.which("strace"), "--kill-on-exit", "--decode-pids=pidns", "-qq", "-ff", "-ttt", "-y", "-v", "-xx",
              "-s", "1048576", "-e", "trace=execve,read,write,writev,clone,clone3,exit_group",
              "-o", str(prefix), "/bin/bash", "-lc", shlex.join(argv)]
     before = set(sessions.rglob("rollout-*.jsonl")) if sessions.exists() else set()
@@ -391,9 +392,12 @@ def prove(args, receipt, area, evidence):
     finally:
         receipt["executionProgress"] = execution_progress(area / "native-model.trace", native,
                                                           args.node, args.lean, global_root)
+        receipt["admissionDiagnostic"] = admission_diagnostics(area / "native-model.trace", native,
+                                                                args.node, args.lean, global_root)
     receipt["traceDiagnostics"] = trace_diagnostics(prefix)
     source, observed = trace_proof(prefix, native, args.node, args.lean, global_root,
-                                   provider_credential=os.environ["OPENROUTER_API_KEY"], github_credential=env["GH_TOKEN"])
+                                   provider_credential=os.environ["OPENROUTER_API_KEY"], github_credential=env["GH_TOKEN"],
+                                   pidns_translation=True)
     receipt["inference"]["providerCredentialExcludedFromTools"] = observed["toolEnvironment"]["providerCredentialExcludedFromTools"]
     original = source["brokerStream"]
     check(len(original) == proof["originalBytes"] and SHA(original) == proof["originalSHA256"],
