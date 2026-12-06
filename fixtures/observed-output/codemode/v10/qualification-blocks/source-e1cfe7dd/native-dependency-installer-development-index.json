@@ -1,0 +1,366 @@
+{
+  "schema": "native-dependency-installer-development-evidence-1",
+  "sealedAt": "2026-12-06T20:00:52.542064+00:00",
+  "commit": "8e8d47bb43e98d753b4328407c2c483153a642e5",
+  "base": "2396ac2b194449746be2b52c75b3358309635443",
+  "nativeHelperCommit": "0fb6d4cb130035a72dc6b5df229d038a710f6600",
+  "scope": "Preparatory npm installations and offline admission tests only; no native client or model request. The DNS failure precedes the explicit proxy-routing/npm-identity delta; r2 is a separate fresh installation.",
+  "verification": {
+    "focused": {
+      "passed": 3,
+      "failed": 0,
+      "log": "development/focused-post-typefix.log"
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "log": "development/typecheck-pass.log"
+    },
+    "structure": {
+      "exitCode": 0,
+      "log": "development/structure-pass.log"
+    },
+    "intermediateTypecheckFailure": {
+      "log": "development/typecheck-final.log",
+      "resolution": "Dynamic test index changed to Reflect.get; final typecheck passed."
+    },
+    "mutations": [
+      {
+        "receipt": "development/mutation.json",
+        "scope": "Pre-routing-delta ownership guard; matching source retained."
+      },
+      {
+        "receipt": "development/npm-tree-mutation.json",
+        "scope": "Final installer npm tree binding; exact source restoration."
+      }
+    ],
+    "trackedWorkingTreeClean": true,
+    "historicalFilesModified": [],
+    "modelRequests": 0,
+    "nativeClientProbes": 0,
+    "testsOrInstallationsDuringPackaging": 0
+  },
+  "installations": [
+    {
+      "id": "dns-failure",
+      "report": "installation-dns/report.json",
+      "status": "failed",
+      "directory": "/tmp/l99-native-dependency-installer-qualified-20261206",
+      "modelRequests": 0
+    },
+    {
+      "id": "routing-corrected-r2",
+      "report": "installation-r2/report.json",
+      "status": "qualified",
+      "directory": "/tmp/l99-native-dependency-installer-source-20261206-r2",
+      "modelRequests": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "path": "/tmp/l99-native-dependency-installation-evidence-20261206/cache",
+      "reason": "Isolated npm cache; explicitly excluded without traversal"
+    },
+    {
+      "path": "/tmp/l99-native-dependency-installation-evidence-20261206-r2/cache",
+      "reason": "Isolated npm cache; explicitly excluded without traversal"
+    },
+    {
+      "path": "/tmp/l99-native-dependency-installer-qualified-20261206",
+      "reason": "Partial reinstallable dependency tree; excluded without traversal"
+    },
+    {
+      "path": "/tmp/l99-native-dependency-installer-source-20261206-r2",
+      "reason": "Reinstallable dependency tree; excluded without traversal"
+    },
+    {
+      "path": "Node/npm distribution trees",
+      "reason": "Pinned identities retained; reinstallable binaries/packages omitted"
+    }
+  ],
+  "credentialScan": "development/credential-scan.json",
+  "files": [
+    {
+      "file": "development/credential-scan-blocked.json",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/credential-scan-blocked.json",
+      "bytes": 2709,
+      "sha256": "c66c6dbd41dc19ca8892e36ef40605a2a6d5d2f55d2c521d443efd2b51bfb14a"
+    },
+    {
+      "file": "development/credential-scan.json",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/credential-scan.json",
+      "bytes": 1041,
+      "sha256": "a045a9f656d3968fc3d58ae80fcd8537891b011114c0d4b603d463b5f95c2a6b"
+    },
+    {
+      "file": "development/dependency-helper-dns-source.mjs",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/dependency-helper-dns-source.mjs",
+      "bytes": 10318,
+      "sha256": "ea37c92a4e762b44762419d8ff9bce75e91a072dfe2a054869354d91ee0117fe"
+    },
+    {
+      "file": "development/dns-source-provenance.json",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/dns-source-provenance.json",
+      "bytes": 559,
+      "sha256": "dabe85e8cbec3f0d4dda6f5197522fcd6a93965e088dbdb41ee5c571641efc39"
+    },
+    {
+      "file": "development/focused-final-green.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/focused-final-green.log",
+      "bytes": 445,
+      "sha256": "10a04947d8cb3b203beae6b77f8604680e257878e1919c6d26ef73b603b12a17"
+    },
+    {
+      "file": "development/focused-first.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/focused-first.log",
+      "bytes": 444,
+      "sha256": "3961caa35ec2f5629e0ad7e5b22248a9159575389580a0a7d8cd2d6909960a90"
+    },
+    {
+      "file": "development/focused-post-typefix.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/focused-post-typefix.log",
+      "bytes": 444,
+      "sha256": "f333e5e7ba411fe97c1989f913dd2ffcdc8093b794efb155c8f4b147f2784789"
+    },
+    {
+      "file": "development/focused-proxy-npm.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/focused-proxy-npm.log",
+      "bytes": 444,
+      "sha256": "d34cddf4dbbfce21a18c08d12ac68ed31cfcda21f553397829b1a579ce0cdddb"
+    },
+    {
+      "file": "development/focused-restored-green.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/focused-restored-green.log",
+      "bytes": 445,
+      "sha256": "c82cc540f98de5f470273ea0499de6fa2fe26d0737abe63422191615633d7260"
+    },
+    {
+      "file": "development/installation-command-r2.json",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/installation-command-r2.json",
+      "bytes": 447,
+      "sha256": "62e5d8463ffcb7d4c0fda35964cef44472f9437b53bb52a641b2752497807269"
+    },
+    {
+      "file": "development/installation-command.json",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/installation-command.json",
+      "bytes": 444,
+      "sha256": "dcafb1fb1bfeb2b6f6f1d117ea4cc90247649d514c81283efb428ed9efebdec9"
+    },
+    {
+      "file": "development/installation-launcher-r2.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/installation-launcher-r2.log",
+      "bytes": 203,
+      "sha256": "afc9bffb91fcdd93c90fe4d8fe20072006eb516c306aef9c60a2eee8b9947095"
+    },
+    {
+      "file": "development/installation-launcher-result-r2.json",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/installation-launcher-result-r2.json",
+      "bytes": 106,
+      "sha256": "6bd7c16d701ab0ad9a13afa984a0e3a377ce3aaff6fc11201d15f6d5d7ec275e"
+    },
+    {
+      "file": "development/installation-launcher-result.json",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/installation-launcher-result.json",
+      "bytes": 106,
+      "sha256": "3c993bf234302322db25307266126eac5895496799a27959284c9caa664ae0d8"
+    },
+    {
+      "file": "development/installation-launcher.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/installation-launcher.log",
+      "bytes": 165,
+      "sha256": "28ff1ac5ed12a62a75582728a81a371731fd46f2fdd3ef490383cdbe6d20ae8f"
+    },
+    {
+      "file": "development/installer-dns-source.mjs",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/installer-dns-source.mjs",
+      "bytes": 16380,
+      "sha256": "b056cef3cb346e3cf586a2d012eb3a5e2497bbdd4fcd4f8dfc4f9d1fe88dabde"
+    },
+    {
+      "file": "development/mutation.json",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/mutation.json",
+      "bytes": 1071,
+      "sha256": "3f20030315b27be8f64f434dae7a142d8afe7f98231e39bd1a2c7275353c342a"
+    },
+    {
+      "file": "development/npm-tree-mutation.json",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/npm-tree-mutation.json",
+      "bytes": 1090,
+      "sha256": "cc33159d90b3f2130f8669276ae98a435b9df2656efcf2484134f5a149bc9be3"
+    },
+    {
+      "file": "development/npm-tree-red.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/npm-tree-red.log",
+      "bytes": 1051,
+      "sha256": "6b15831b5f5dc6447c639574920df124c02409b11b5aae0ce06a4edf63db0c37"
+    },
+    {
+      "file": "development/ownership-red.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/ownership-red.log",
+      "bytes": 1056,
+      "sha256": "a5ffd44d2acb4305d767770efa5dec55f17d3385b9dd781543c9f834cd1dc511"
+    },
+    {
+      "file": "development/proxy-retention-check-r2.json",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/proxy-retention-check-r2.json",
+      "bytes": 843,
+      "sha256": "61ae3edf616d1dd19628bd34d630214dc604eeb8a07f12fd0f8f8b487e2d92a9"
+    },
+    {
+      "file": "development/structure-final.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/structure-final.log",
+      "bytes": 1905,
+      "sha256": "5741044679e35e9ed6fd7ca72c0a09455bef507facc860513084fa1470f55685"
+    },
+    {
+      "file": "development/structure-pass.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/structure-pass.log",
+      "bytes": 1905,
+      "sha256": "5741044679e35e9ed6fd7ca72c0a09455bef507facc860513084fa1470f55685"
+    },
+    {
+      "file": "development/structure.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/structure.log",
+      "bytes": 1905,
+      "sha256": "5741044679e35e9ed6fd7ca72c0a09455bef507facc860513084fa1470f55685"
+    },
+    {
+      "file": "development/typecheck-final.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/typecheck-final.log",
+      "bytes": 801,
+      "sha256": "d886d0f0405614449bfabf0046ba94786680ad73665ea581f2e78eb7005c8ffc"
+    },
+    {
+      "file": "development/typecheck-pass.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/typecheck-pass.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "development/typecheck.log",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "development/valid-installation-fixture-v2.json",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/valid-installation-fixture-v2.json",
+      "bytes": 7827,
+      "sha256": "af8102cbe59d515568428e1696d6b70fedea7d0de5633d39dc6befd485c50915"
+    },
+    {
+      "file": "development/valid-installation-fixture.json",
+      "sourcePath": "/tmp/l99-native-dependency-installer-author-20261206/valid-installation-fixture.json",
+      "bytes": 6053,
+      "sha256": "5550b08ffacf437dbf992dec6f1861071c633eb1d0aa6499b66a10abe63350fd"
+    },
+    {
+      "file": "installation-dns/command.json",
+      "sourcePath": "/tmp/l99-native-dependency-installation-evidence-20261206/command.json",
+      "bytes": 1651,
+      "sha256": "e90c81d85f27f8952f346c824273e4479b9e6a810d5284abe205d8bc53dfac6b"
+    },
+    {
+      "file": "installation-dns/descendants.json",
+      "sourcePath": "/tmp/l99-native-dependency-installation-evidence-20261206/descendants.json",
+      "bytes": 418,
+      "sha256": "b9104e01c0ca1e0ed0aa0d4c4e7da8ddaca003ee8fbab7e1e5491848c790e07a"
+    },
+    {
+      "file": "installation-dns/npm-globalconfig",
+      "sourcePath": "/tmp/l99-native-dependency-installation-evidence-20261206/npm-globalconfig",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "installation-dns/npm-userconfig",
+      "sourcePath": "/tmp/l99-native-dependency-installation-evidence-20261206/npm-userconfig",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "installation-dns/report.json",
+      "sourcePath": "/tmp/l99-native-dependency-installation-evidence-20261206/report.json",
+      "bytes": 5314,
+      "sha256": "2eacccfd50733c638fbc1a5b07148e00dca2a74c363b827ebac3290dbfa409e8"
+    },
+    {
+      "file": "installation-dns/stderr.log",
+      "sourcePath": "/tmp/l99-native-dependency-installation-evidence-20261206/stderr.log",
+      "bytes": 367,
+      "sha256": "59b0cff9fa5c2e6d96c492fe305548694ed02ab7a68a47ee30e4d185bd70db37"
+    },
+    {
+      "file": "installation-dns/stdout.log",
+      "sourcePath": "/tmp/l99-native-dependency-installation-evidence-20261206/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "installation-r2/command.json",
+      "sourcePath": "/tmp/l99-native-dependency-installation-evidence-20261206-r2/command.json",
+      "bytes": 2909,
+      "sha256": "092d2598e9abd9e57b4db4e36a0bb772c4d07064727d281db16e2330076ab187"
+    },
+    {
+      "file": "installation-r2/descendants.json",
+      "sourcePath": "/tmp/l99-native-dependency-installation-evidence-20261206-r2/descendants.json",
+      "bytes": 417,
+      "sha256": "51d33baca91347306b3bf7bd62d38ce7ab668a3f5a66712ed1362700718e0a6c"
+    },
+    {
+      "file": "installation-r2/npm-globalconfig",
+      "sourcePath": "/tmp/l99-native-dependency-installation-evidence-20261206-r2/npm-globalconfig",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "installation-r2/npm-userconfig",
+      "sourcePath": "/tmp/l99-native-dependency-installation-evidence-20261206-r2/npm-userconfig",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "installation-r2/report.json",
+      "sourcePath": "/tmp/l99-native-dependency-installation-evidence-20261206-r2/report.json",
+      "bytes": 9042,
+      "sha256": "5431c5fc0a883e3fab7884e20bbf0c94b99f482fc81b94a379f5f42b0334be3f"
+    },
+    {
+      "file": "installation-r2/stderr.log",
+      "sourcePath": "/tmp/l99-native-dependency-installation-evidence-20261206-r2/stderr.log",
+      "bytes": 209,
+      "sha256": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c"
+    },
+    {
+      "file": "installation-r2/stdout.log",
+      "sourcePath": "/tmp/l99-native-dependency-installation-evidence-20261206-r2/stdout.log",
+      "bytes": 25,
+      "sha256": "19a558255bbde33000d51276e0db5eb955e7541dce9c6b00266928de44eab61e"
+    },
+    {
+      "file": "source/current/codemode-native-dependencies-install.mjs",
+      "sourcePath": "/workspace/scratch/774e6fc7127d/lean-l99-codemode-native-install-author/scripts/observed-output/codemode-native-dependencies-install.mjs",
+      "bytes": 18745,
+      "sha256": "d8f7519465abcd2c069a79f4f7dd13ac7c94cae95116890cae7a7d8f484f7eb5"
+    },
+    {
+      "file": "source/current/codemode-process-supervisor.py",
+      "sourcePath": "/workspace/scratch/774e6fc7127d/lean-l99-codemode-native-install-author/scripts/observed-output/codemode-process-supervisor.py",
+      "bytes": 4223,
+      "sha256": "ad0aed4f1d6bccf109cb74a3d53c774466134c5dc52a63d3d875be38e1aa87a8"
+    },
+    {
+      "file": "source/current/observed-output-native-dependencies-install.test.ts",
+      "sourcePath": "/workspace/scratch/774e6fc7127d/lean-l99-codemode-native-install-author/tests/observed-output-native-dependencies-install.test.ts",
+      "bytes": 8885,
+      "sha256": "0b57f40f1ac724e4f4ad4866734aa4c2d18a3758ddf42587761231cd47516c93"
+    },
+    {
+      "file": "source/current/utility-client-dependencies.mjs",
+      "sourcePath": "/workspace/scratch/774e6fc7127d/lean-l99-codemode-native-install-author/scripts/observed-output/utility-client-dependencies.mjs",
+      "bytes": 11902,
+      "sha256": "ebf08ebbdd3e05c5b2ad7b6451e5da81e3b3fd0217e6cc0638e629ce14ef300b"
+    }
+  ],
+  "indexArchivePath": "evidence-index.json"
+}

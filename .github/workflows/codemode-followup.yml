@@ -19,6 +19,7 @@ jobs:
       CODEMODE_RUNTIME: /tmp/codemode-runtime-${{ github.run_id }}
       CODEMODE_EVIDENCE: /tmp/codemode-followup-evidence-${{ github.run_id }}
       CODEMODE_NATIVE: /tmp/codemode-native-${{ github.run_id }}
+      L99_NATIVE_DEPENDENCIES_ROOT: /tmp/codemode-native-dependencies-${{ github.run_id }}
       PLAYWRIGHT_BROWSERS_PATH: /tmp/codemode-browsers-${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
@@ -96,6 +97,17 @@ jobs:
           set -o pipefail
           npm install --prefix "$CODEMODE_NATIVE" --save-exact --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.18.17 2>&1 | tee "$CODEMODE_EVIDENCE/native-install.log"
           sha256sum "$CODEMODE_NATIVE/node_modules/opencode-linux-x64/bin/opencode" > "$CODEMODE_EVIDENCE/native-binary.sha256"
+      - name: Prepare the exact native dependency tree before any backend
+        run: |
+          set -o pipefail
+          codemode_node_executable="$(command -v node)"
+          codemode_npm_cli="$(dirname "$codemode_node_executable")/../lib/node_modules/npm/bin/npm-cli.js"
+          python3 - "$codemode_npm_cli" <<'PY_NPM_ENV'
+          import os, pathlib, sys
+          with open(os.environ['GITHUB_ENV'], 'a') as target:
+              target.write('L99_NATIVE_NPM_CLI=' + str(pathlib.Path(sys.argv[1]).resolve()) + '\n')
+          PY_NPM_ENV
+          node scripts/observed-output/codemode-native-dependencies-install.mjs --npm-cli "$codemode_npm_cli" --out "$L99_NATIVE_DEPENDENCIES_ROOT" --evidence "$CODEMODE_EVIDENCE/native-dependency-installation" 2>&1 | tee "$CODEMODE_EVIDENCE/native-dependency-installation.log"
       - name: Check source and contract invariants
         run: |
           set -o pipefail
@@ -103,7 +115,8 @@ jobs:
           npm run typecheck 2>&1 | tee "$CODEMODE_EVIDENCE/typecheck.log"
           npm run structure 2>&1 | tee "$CODEMODE_EVIDENCE/structure.log"
           npm run build 2>&1 | tee "$CODEMODE_EVIDENCE/build.log"
-          node --import tsx --test tests/observed-output-codemode-replay.test.ts tests/observed-output-codemode-supervisor.test.ts tests/observed-output-codemode-study.test.ts tests/observed-output-codemode-v10-study.test.ts tests/observed-output-utility-client-lifecycle.test.ts tests/observed-output-codemode-followup-qualification.test.ts 2>&1 | tee "$CODEMODE_EVIDENCE/tests.log"
+          node --import tsx --test tests/observed-output-codemode-replay.test.ts tests/observed-output-codemode-supervisor.test.ts tests/observed-output-codemode-study.test.ts tests/observed-output-codemode-v10-study.test.ts tests/observed-output-utility-client-lifecycle.test.ts tests/observed-output-codemode-followup-qualification.test.ts tests/observed-output-utility-client-dependencies.test.ts tests/observed-output-native-dependencies-install.test.ts 2>&1 | tee "$CODEMODE_EVIDENCE/tests.log"
+          python3 -B tests/observed-output-codemode-v10-grading.test.py 2>&1 | tee "$CODEMODE_EVIDENCE/grading-tests.log"
       - name: Qualify all official replay controls
         run: |
           set -o pipefail
@@ -111,7 +124,7 @@ jobs:
       - name: Qualify native delivery and shutdown with synthetic responses
         run: |
           set -o pipefail
-          timeout --signal=TERM --kill-after=5s 360s node scripts/observed-output/codemode-followup-qualification.mjs --binary "$CODEMODE_NATIVE/node_modules/opencode-linux-x64/bin/opencode" --descriptor "$CODEMODE_EVIDENCE/replay/descriptor.json" --out "$CODEMODE_EVIDENCE/native" 2>&1 | tee "$CODEMODE_EVIDENCE/native-qualification.log"
+          timeout --signal=TERM --kill-after=5s 360s node scripts/observed-output/codemode-followup-qualification.mjs --binary "$CODEMODE_NATIVE/node_modules/opencode-linux-x64/bin/opencode" --descriptor "$CODEMODE_EVIDENCE/replay/descriptor.json" --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" --native-dependencies-install-report "$CODEMODE_EVIDENCE/native-dependency-installation/report.json" --out "$CODEMODE_EVIDENCE/native" 2>&1 | tee "$CODEMODE_EVIDENCE/native-qualification.log"
           git diff --exit-code
       - uses: actions/upload-artifact@v4
         if: always()
@@ -124,5 +137,6 @@ jobs:
             !${{ env.CODEMODE_EVIDENCE }}/native/*/cwd/**
             !${{ env.CODEMODE_EVIDENCE }}/native/*/data/**
             !${{ env.CODEMODE_EVIDENCE }}/native/*/state/**
+            !${{ env.CODEMODE_EVIDENCE }}/native-dependency-installation/cache/**
           if-no-files-found: error
           retention-days: 30

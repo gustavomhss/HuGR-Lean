@@ -10,6 +10,8 @@ import { SOURCE_TREE, INPUT_MANIFEST_SHA256, CASE_IDS, SOURCE_FILES, MODEL_METAD
   REQUIRED_HARNESS as LEGACY_HARNESS, CONTROLS as LEGACY_CONTROLS, SYSTEM, json, hash, safe, put, names, verified,
   checkedModelMetadata, validateMetadataSources, buildCorpus, validateRuntime } from "./utility-codemode-plan.mjs";
 import { GENERATION_INSTRUCTION, FINAL_CONTEXT, studyPlan } from "./utility-codemode-generation-contract.mjs";
+import { NATIVE_DEPENDENCIES_SPEC, validateNativeDependencies, validateNativeDependencyReceipt } from "./utility-client-dependencies.mjs";
+import { validateNativeDependencyInstallation } from "./codemode-native-dependencies-install.mjs";
 import { observationStatus, parseGeneration, studySummary as legacySummary } from "./utility-codemode.mjs";
 export { SOURCE_TREE, INPUT_MANIFEST_SHA256, CASE_IDS, SOURCE_FILES, MODEL_METADATA_FILE, METADATA_ADDENDUM,
   SYSTEM, json, hash, safe, put, names, verified, checkedModelMetadata, validateMetadataSources, buildCorpus, validateRuntime };
@@ -18,16 +20,18 @@ export const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.re
 export const PROTOCOL = "CLIENT-UTILITY-CODEMODE-V10-PROTOCOL.md";
 export const REQUIRED_HARNESS = [...LEGACY_HARNESS, "utility-codemode-v10-plan.mjs", "utility-codemode-v10.mjs",
   "utility-codemode-generation-contract.mjs", "utility-client-lifecycle.mjs", "utility-client-lifecycle-receiver.mjs", "utility-client-lifecycle-smoke.mjs",
-  "utility-client-lifecycle-process.mjs", "utility-client-lifecycle-process.py", "codemode-followup-qualification.mjs"];
+  "utility-client-lifecycle-process.mjs", "utility-client-lifecycle-process.py", "codemode-followup-qualification.mjs",
+  "utility-client-dependencies.mjs", "codemode-native-dependencies-install.mjs"];
 export const NATIVE_QUALIFICATION_SOURCES = ["utility-client-lifecycle.mjs", "utility-client-lifecycle-receiver.mjs", "utility-client-lifecycle-process.mjs",
   "utility-client-lifecycle-process.py", "utility-client-lifecycle-smoke.mjs", "utility-client.mjs", "utility-client-native-events.mjs", "utility-client-evidence.mjs",
-  "utility-codemode-plan.mjs", "utility-codemode-v10-plan.mjs", "utility-codemode-generation-contract.mjs", "utility-codemode-v10.mjs"];
+  "utility-codemode-plan.mjs", "utility-codemode-v10-plan.mjs", "utility-codemode-generation-contract.mjs", "utility-codemode-v10.mjs",
+  "utility-client-dependencies.mjs"];
 export const CLEANUP_BOUNDS = { eventsCloseMilliseconds: 1000, backendShutdownMilliseconds: 5000,
   otherChildShutdownMilliseconds: 1500, receiverDrainMilliseconds: 1000, reserveMilliseconds: 10000 };
 export const NODE_RUNTIME = Object.freeze({ version: "v24.22.3",
   executableSHA256: "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01" });
 const { lifecycle: legacyLifecycle, ...baseControls } = LEGACY_CONTROLS;
-export const CONTROLS = { ...baseControls, protocol: 10, nodeRuntime: NODE_RUNTIME,
+export const CONTROLS = { ...baseControls, protocol: 10, nodeRuntime: NODE_RUNTIME, nativeDependencies: NATIVE_DEPENDENCIES_SPEC,
   cap: { ...baseControls.cap, observerCleanupReserveMilliseconds: 10000 },
   interpretation: "Seen-data workflow diagnostic; changes from Protocol 9 are not causally isolated and establish no general superiority",
   changesFromProtocol9: ["Explicit nested generator JSON envelope; unchanged strict parser", "Separately qualified native observer lifecycle", "Uniform neutral earlier-capture context in Code Mode final prompts"],
@@ -67,6 +71,8 @@ export function checkedPins(raw, expected) {
   const pins = JSON.parse(raw); assert.equal(pins.protocol, 10); assert.equal(pins.repository, "gustavomhss/HuGR-Lean");
   assert(/^[0-9a-f]{40}$/.test(pins.candidateSHA)); assert.equal(pins.sourceTree, SOURCE_TREE);
   assert.deepEqual(pins.nodeRuntime, NODE_RUNTIME, "Missing or changed reviewed Node runtime");
+  assert.deepEqual(pins.nativeDependencies, NATIVE_DEPENDENCIES_SPEC, "Missing or changed native dependency tree");
+  assert.deepEqual(pins.nativeDependencies.nodeRuntime, pins.nodeRuntime, "Native dependency preparation used another Node runtime");
   for (const key of ["qualificationSHA256", "protocolSHA256", "oracleSHA256", "rubricSHA256", "reconstructionOracleSHA256", "packageSHA256", "runtimeDescriptorSHA256", "modelMetadataSHA256", "metadataAddendumSHA256", "nativeLifecycleQualificationSHA256", "generationContractSHA256", "finalContextSHA256"]) assert(digest(pins[key]), `Missing ${key}`);
   assert.deepEqual(Object.keys(pins.sourcesSHA256).sort(), [...SOURCE_FILES].sort());
   for (const [file, value] of Object.entries(pins.harnessSHA256)) { assert(/^[a-z0-9-]+\.(?:mjs|py)$/.test(file)); assert(digest(value)); }
@@ -112,6 +118,17 @@ export function validateQualification(pins, bytes) {
     "delivery-roundtrip", "delivery-undefined", "delivery-map", "delivery-sparse", "delivery-limit", "supervisor-preemption"]) assert(report.outcomes.some(item => item.id === id), `Missing qualification control: ${id}`);
   return q;
 }
+export function validateNativeDependencySource(pins, installation, dependencies, expectedDirectory) {
+  validateNativeDependencyInstallation(installation);
+  validateNativeDependencyReceipt(dependencies, { stage: "source" });
+  assert.deepEqual(installation.spec, pins.nativeDependencies, "Installed native dependency specification differs from admission");
+  assert.equal(installation.directory, dependencies.directory, "Native installation and qualified source directories differ");
+  if (expectedDirectory !== undefined) assert.equal(dependencies.directory, path.resolve(expectedDirectory), "Native dependency source differs from the frozen local installation");
+  assert(Date.parse(installation.finishedAt) <= Date.parse(dependencies.validatedAt), "Native source check must follow completed installation");
+  for (const [key, file] of [["installer", "codemode-native-dependencies-install.mjs"], ["supervisor", "codemode-process-supervisor.py"], ["dependencyHelper", "utility-client-dependencies.mjs"]])
+    assert.equal(installation.sourceSHA256[key], pins.harnessSHA256[file], `Unbound native installation source: ${file}`);
+  return { installation, dependencies };
+}
 export function validateNativeQualification(pins, bytes, qualification) {
   assert.equal(hash(bytes), pins.nativeLifecycleQualificationSHA256, "Changed native lifecycle qualification");
   const q = JSON.parse(bytes); assert.equal(q.protocol, 10); assert.equal(q.phase, "codemode-followup-native-qualification-v1");
@@ -121,6 +138,8 @@ export function validateNativeQualification(pins, bytes, qualification) {
   assert.equal(q.platform, "linux"); assert.equal(q.modelRequests, 0); assert.equal(q.kafkaProducerCalls, 0); assert.equal(q.syntheticRequests, 4);
   assert.deepEqual(pins.nodeRuntime, NODE_RUNTIME); assert.equal(q.node, pins.nodeRuntime.version, "Native qualification used a different Node version");
   assert.deepEqual(q.nodeRuntime, pins.nodeRuntime, "Native qualification Node executable differs from admission");
+  assert.deepEqual(q.nativeDependencies, pins.nativeDependencies, "Native qualification dependency tree differs from admission");
+  const { dependencies } = validateNativeDependencySource(pins, q.nativeDependencyInstallation, q.nativeDependenciesValidation);
   assert.equal(q.binarySHA256, CLIENT.binarySHA256); assert(digest(q.inputSHA256) && digest(q.promptSHA256));
   assert.equal(q.generationContractSHA256, pins.generationContractSHA256); assert.equal(q.finalContextSHA256, pins.finalContextSHA256);
   assert.deepEqual(q.lifecycle.bounds, CLEANUP_BOUNDS); assert.equal(CLEANUP_BOUNDS.reserveMilliseconds, CONTROLS.cap.observerCleanupReserveMilliseconds);
@@ -148,6 +167,14 @@ export function validateNativeQualification(pins, bytes, qualification) {
     assert.equal(owner.cleanupComplete, true); assert.deepEqual(owner.remainingChildren, []); assert.deepEqual(owner.killedPids, []);
     assert.equal(r.remainingProcessGroupObserved, false); assert.deepEqual(r.remainingOwnedIdentities, []);
     const observed = r.observed, analysis = observed.analysis;
+    const prepared = validateNativeDependencyReceipt(r.nativeDependencies?.preparation, { stage: "prepared" });
+    const checked = validateNativeDependencyReceipt(r.nativeDependencies?.beforeBackend, { stage: "before-backend" });
+    assert.equal(prepared.sourceDirectory, dependencies.directory, "Native control copied another dependency source");
+    assert.equal(prepared.directory, checked.directory, "Native control validated another configuration directory");
+    assert.equal(prepared.sourceDirectory, checked.sourceDirectory); assert.deepEqual(prepared.isolation, checked.isolation);
+    assert(Date.parse(dependencies.validatedAt) <= Date.parse(prepared.validatedAt) &&
+      Date.parse(prepared.validatedAt) <= Date.parse(checked.validatedAt) &&
+      Date.parse(checked.validatedAt) <= Date.parse(observed.backendReceipt.readyAt), "Native dependency checks must precede the backend");
     validateSetupReceipt(observed.execution); validateSetupReceipt(observed.exportReceipt);
     validateNativeProcessReceipt(observed.backendReceipt, item.mode === "forced" ? "forced" : "backend", CLEANUP_BOUNDS.backendShutdownMilliseconds);
     assert.deepEqual(r.observation, observationStatus(observed)); assert.deepEqual(r.generation, parseGeneration(analysis));
@@ -174,6 +201,7 @@ export function validateNativeQualification(pins, bytes, qualification) {
 }
 function validateForcedMatrix(matrix, attempts) {
   assert.equal(matrix.invocations, 1); assert.equal(matrix.nextSubmissionBlocked, true); assert.equal(matrix.knownPhysicalSubtotal, 49); assert.equal(matrix.primaryTokens, null);
+  assert.equal(matrix.nativeDependencyGuards, 1, "Forced-control next submission must stop before another dependency guard");
   assert.equal(matrix.rows.length, 2); assert(matrix.rows.every(row => row.phases.length === 1 && row.observationComplete === false && row.strategySuccess === false));
   const [first, next] = matrix.rows.map(row => row.phases[0]);
   assert.equal(first.attempted, true); assert.equal(first.observationComplete, false); assert.equal(first.usage.primaryTokens, null); assert.deepEqual(first.attempts, attempts);
@@ -206,14 +234,20 @@ async function candidateViews(directory, corpus) {
   }
   return views;
 }
-export async function prepare({ candidateRoot, qualification, nativeQualification, pins, pinsSHA256, dependenciesRoot, out }) {
+export async function prepare({ candidateRoot, qualification, nativeQualification, pins, pinsSHA256, dependenciesRoot, nativeDependenciesRoot, nativeDependencyInstallationFile, out }) {
   await validateCurrentNode();
   const pinBytes = await readFile(pins), trusted = checkedPins(pinBytes, pinsSHA256), qBytes = await readFile(qualification), q = validateQualification(trusted, qBytes);
   const nativeBytes = await readFile(nativeQualification), native = validateNativeQualification(trusted, nativeBytes, q);
   const lifecycle = await readPinnedLifecycle(trusted); assert.deepEqual(lifecycle, native.lifecycle, "Qualified native lifecycle differs");
+  const localInstallationBytes = await readFile(nativeDependencyInstallationFile), localDependencies = await validateNativeDependencies({ dependenciesRoot: nativeDependenciesRoot });
+  validateNativeDependencySource(trusted, JSON.parse(localInstallationBytes), localDependencies, nativeDependenciesRoot);
   const assets = new Map([["pins.json", pinBytes], ["qualification.json", qBytes], ["native-lifecycle-qualification.json", nativeBytes]]), add = (name, bytes, digest) => { assert.equal(hash(bytes), digest, `Changed reviewed source: ${name}`); assets.set(name, bytes); };
+  assets.set("native-dependencies/local-installation.json", localInstallationBytes);
+  assets.set("native-dependencies/local-validation.json", Buffer.from(json(localDependencies)));
   add("generation-instruction.txt", Buffer.from(GENERATION_INSTRUCTION), trusted.generationContractSHA256);
   add("final-context.txt", Buffer.from(FINAL_CONTEXT), trusted.finalContextSHA256);
+  add("native-dependencies/package.json", await readFile(path.join(HERE, "native-dependencies/package.json")), trusted.nativeDependencies.packageJSONSHA256);
+  add("native-dependencies/package-lock.json", await readFile(path.join(HERE, "native-dependencies/package-lock.json")), trusted.nativeDependencies.packageLockSHA256);
   add(PROTOCOL, await readFile(path.join(ROOT, "docs/plans/observed-output", PROTOCOL)), trusted.protocolSHA256);
   add("oracle.json", await readFile(path.join(ROOT, "fixtures/observed-output/multihop/oracle.json")), trusted.oracleSHA256);
   add("rubric.json", await readFile(path.join(ROOT, "docs/plans/observed-output/utility-grading.json")), trusted.rubricSHA256);
@@ -252,13 +286,18 @@ export async function validateBundle(bundle, manifestSHA256, pinsSHA256) {
   assert.deepEqual(await names(bundle), [...files.keys(), "manifest.json", "manifest.sha256", "report.json"].sort(), "Unexpected frozen file");
   const pins = checkedPins(files.get("pins.json"), pinsSHA256), q = validateQualification(pins, files.get("qualification.json"));
   const native = validateNativeQualification(pins, files.get("native-lifecycle-qualification.json"), q);
+  const localNativeDependencies = validateNativeDependencySource(pins, JSON.parse(files.get("native-dependencies/local-installation.json")), JSON.parse(files.get("native-dependencies/local-validation.json")));
   assert.deepEqual(manifest.lifecycle, native.lifecycle); assert.deepEqual(await readPinnedLifecycle(pins), native.lifecycle, "Use the qualified native observer");
   assert.equal(manifest.expectedResponseModel, pins.expectedResponseModel); assert.equal(manifest.expectedResponseProvider, pins.expectedResponseProvider);
   assert.deepEqual(manifest.candidate, { revision: q.candidateSHA, sourceTree: q.sourceTree, treeSHA256: q.treeSHA256 });
-  const fixed = ["pins.json", "qualification.json", "native-lifecycle-qualification.json", "generation-instruction.txt", "final-context.txt", PROTOCOL, METADATA_ADDENDUM, "oracle.json", "rubric.json", "runtime-descriptor.json", "runtime-package-lock.json", "client-model.json", "client-config.json", "candidate/package.json", "harness/kafka-copy-oracle.ts"];
+  const fixed = ["pins.json", "qualification.json", "native-lifecycle-qualification.json", "generation-instruction.txt", "final-context.txt", "native-dependencies/package.json", "native-dependencies/package-lock.json", "native-dependencies/local-installation.json", "native-dependencies/local-validation.json", PROTOCOL, METADATA_ADDENDUM, "oracle.json", "rubric.json", "runtime-descriptor.json", "runtime-package-lock.json", "client-model.json", "client-config.json", "candidate/package.json", "harness/kafka-copy-oracle.ts"];
   for (const [file, key] of [[PROTOCOL, "protocolSHA256"], ["generation-instruction.txt", "generationContractSHA256"], ["final-context.txt", "finalContextSHA256"], ["oracle.json", "oracleSHA256"], ["rubric.json", "rubricSHA256"], ["harness/kafka-copy-oracle.ts", "reconstructionOracleSHA256"], ["candidate/package.json", "packageSHA256"], ["runtime-descriptor.json", "runtimeDescriptorSHA256"]]) assert.equal(hash(files.get(file)), pins[key], `Changed reviewed artifact: ${file}`);
   assert.equal(hash(await readFile(path.join(ROOT, "docs/plans/observed-output", PROTOCOL))), pins.protocolSHA256, "Current Protocol 10 document differs");
   assert.equal(hash(files.get("runtime-package-lock.json")), pins.runtime.packageLockSHA256);
+  for (const [name, key] of [["package.json", "packageJSONSHA256"], ["package-lock.json", "packageLockSHA256"]]) {
+    assert.equal(hash(files.get("native-dependencies/" + name)), pins.nativeDependencies[key]);
+    assert.equal(hash(await readFile(path.join(HERE, "native-dependencies", name))), pins.nativeDependencies[key], "Use the qualified native dependency lock");
+  }
   await validateMetadataSources({ pins, modelBytes: files.get("client-model.json"), addendumBytes: files.get(METADATA_ADDENDUM) });
   const config = JSON.parse(files.get("client-config.json")); assert.deepEqual(config, clientConfig(SYSTEM));
   for (const [file, sha256] of Object.entries(pins.harnessSHA256)) { const name = "harness/" + file; fixed.push(name); assert.equal(hash(files.get(name)), sha256); assert.equal(hash(await readFile(path.join(HERE, file))), sha256, "Use the frozen harness"); }
@@ -272,5 +311,5 @@ export async function validateBundle(bundle, manifestSHA256, pinsSHA256) {
   for (const [name, bytes] of plan.prompts) { fixed.push(name); assert(files.get(name).equals(bytes), "Changed frozen prompt"); }
   assert.deepEqual([...files.keys()].sort(), fixed.sort(), "Unexpected study artifact");
   for (const [id, bytes] of await candidateViews(bundle, corpus)) assert(bytes.equals(views.get(id)), "View differs from qualified candidate");
-  return { raw, manifest, pins, config, descriptor, modelBytes: files.get("client-model.json") };
+  return { raw, manifest, pins, config, descriptor, localNativeDependencies, modelBytes: files.get("client-model.json") };
 }

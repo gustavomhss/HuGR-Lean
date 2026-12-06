@@ -139,3 +139,66 @@ this explicit executable for tests, preparation, validation and inference;
 the default platform binary is no longer admitted. The older local proofs
 remain linked to their original binary and are not substituted for the complete
 new exact-head qualification.
+
+## Complete native dependencies before starting a backend
+
+The third exact-head CI, run `47690710496` at source
+`e1cfe7ddd021b0d013730d2bb76208eaa0eab3df`, passed 52 tests and all 19
+official controls. Native `normal-a` passed, while `normal-b` required force.
+Both owned SSE subscriptions ended in about 3 ms. The failing backend had a
+transient SIGTERM handler at termination and retained 24 external TLS sockets;
+the successful backend had no observed SIGTERM handler and closed normally.
+The new aggregator correctly retained two synthetic requests and 98 known
+tokens, left the failed control's primary total unknown and marked the remaining
+two controls unattempted. The complete failed artifact remains in
+`qualification-blocks/source-e1cfe7dd`.
+
+The pinned OpenCode source starts configuration dependency installation with
+`Effect.forkDetach`; instance disposal does not join that detached work. The
+explicit join is reached through external-plugin initialization, which is not
+used by this disabled-plugin configuration. The source's `Npm.install` fast
+path can avoid `Arborist.reify` when a real installation already satisfies the
+declared names. These facts justify preparing the exact dependency tree before
+startup; the process snapshots still do not identify the observed callback or
+prove the cause of the historical run.
+
+The new helper validates a complete real tree, package/lock hashes and the
+effective config directory set, copies it into the isolated native configuration
+directory and revalidates it before every native command/backend. It rejects
+missing or changed files, directory markers, unexpected configuration sources
+and links outside the approved tree. The shared bootstrap uses the official
+Node/npm pair, a fresh lock-based installation, disabled scripts, explicit npm
+configuration and owned bounded process supervision. Every condition uses the
+same prepared path; no sleeps, repeated termination signals or relaxed backend
+receipt criteria substitute for readiness.
+
+The spec, helper, installer, package and lock are frozen and included in the
+qualification, pins and bundle. Preparation also freezes the actual local
+installation receipt and its subsequent source validation, separately from CI.
+The run must use that same absolute source directory, revalidate the complete
+tree and save the installation digest before any native setup. Both installation
+records bind all three installer/supervisor/helper source hashes. Setup timing
+is retained separately; repeated filesystem checks count inside each workflow
+cap. Complete new exact-head official and native qualification remains
+mandatory before any real request.
+
+The common supervised installer initially failed with a DNS error when its
+environment omitted the existing proxy settings; that failed directory and
+receipt remain unqualified and were not reused. The corrected fresh installation
+preserves proxy settings only in the child environment, records their digests
+without values and completed normally in approximately 9.35 seconds. The npm
+implementation, not merely its small CLI loader, is checked before execution.
+Its complete tree and the resulting dependency tree match the frozen specs.
+Integrated local verification passed 64 tests without skips, 7 grading-helper
+tests, typecheck and structure. Omitting the per-submission dependency guard
+caused the targeted negative to fail; exact restoration passed. These are
+development receipts and do not replace canonical CI qualification.
+
+One complete prepared-path development qualification at local source
+`173abc390ad15055b28a5fe493b9f712a0ff1b01` passed the four controls in
+31.61 seconds. The two ordinary backends closed 27 ms after SIGTERM, and the
+malformed-response backend closed in 47 ms. The deliberately held backend
+still required force at the existing bound, retained its known 49-token
+synthetic attempt, kept primary cost unknown and blocked the next submission.
+All four subreaper receipts completed without remaining descendants. These
+four synthetic requests are qualification evidence, not model utility results.

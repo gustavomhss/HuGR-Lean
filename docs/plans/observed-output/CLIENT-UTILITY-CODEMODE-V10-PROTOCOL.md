@@ -24,7 +24,7 @@ credential is an access prerequisite, not an inference result or zero cost.
 
 ## Declared changes from Protocol 9
 
-There are exactly three methodological changes in this comparison:
+This comparison declares three groups of methodological changes:
 
 1. The generation instruction states the complete nested `answer.code` JSON
    envelope explicitly and includes a literal example. The strict parser still
@@ -36,6 +36,8 @@ There are exactly three methodological changes in this comparison:
    backend receipt. Every native child uses Linux subreaper supervision, and
    the receiver has a bounded drain. The observer runtime is explicitly pinned
    to Node 24.22.3 and its exact executable, identically in CI and inference.
+   The native client's real configuration dependency tree is installed and
+   verified before startup, with the same preparation for every condition.
    The shutdown reserve rises from 6500 to
    10000 ms inside the unchanged phase/workflow caps; hard-stop rules remain active. This is qualified lifecycle hardening;
    the internal cause of Protocol 9's forced shutdown remains unknown.
@@ -135,6 +137,60 @@ binary. Pins and manifest bind it; qualification records the actual executable
 hash and version. The preparation, native setup and planned-submission path
 reject a different runtime before proceeding. The product's supported engine
 range is unchanged.
+
+### Native dependency preparation
+
+Before any native setup/debug process or session backend, prepare a real
+installation of `@opencode-ai/plugin@1.18.17` and its complete locked dependency
+tree in the isolated configuration directory. The pinned client's `Config`
+otherwise starts an asynchronous dependency installation even when no external
+plugins are enabled. Its `Npm.install` fast path returns without `reify` only
+when the installed directory exists and the lock covers the declared names.
+Admission uses the stronger complete-file proof below; existence markers are
+not evidence of installation.
+
+The frozen dependency source binds:
+
+- Package JSON SHA-256 `2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9`.
+- Lock SHA-256 `4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24`, including exact versions and registry integrity values.
+- Complete installed tree SHA-256 `dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db`, under the deterministic inventory algorithm in the pinned helper.
+- Official npm 11.19.1 from the same Node distribution, CLI SHA-256 `8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7`.
+- npm package JSON SHA-256 `f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6` and complete npm implementation tree SHA-256 `de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596`, verified before executing npm.
+
+The installation runs once in a new directory under the owned Linux supervisor,
+with a 120000 ms installation cap, scripts disabled, an isolated cache and
+explicit empty npm user/global configuration. Preserve the existing TLS trust
+configuration and the user's home/data identity. Preserve command, termination,
+stdout/stderr and descendant receipts. An error, timeout, forced cleanup,
+remaining descendant or incomplete tree blocks preparation; do not accept a
+partial installation or resume it as a qualified source.
+Inherit the existing network proxy settings when present; persist only their
+presence, length and digest, not proxy values. The installation receipt must
+prove the ordered sequence from process start and normal exit through tree
+validation and final receipt completion.
+
+Copy only the validated package, lock and real tree into the fresh configuration
+directory, preserving only confined internal symlinks. Validate every installed
+file and link, exact manifests and the effective configuration directory set.
+Project configuration must be disabled; the global configuration directory and
+`OPENCODE_CONFIG_DIR` must coincide. An existing `home/.opencode` or another
+unexpected configuration source blocks the run without changing that source.
+Revalidate immediately before every native setup/debug command and planned
+backend. Missing files, empty marker directories, changed bytes, escaping links
+or changed configuration paths fail before the next submission.
+
+The complete dependency spec belongs to pins, manifest, native qualification
+and run identity; package and lock bytes belong to the frozen bundle. Freeze
+the actual local installation receipt and a subsequent source revalidation in
+that bundle, separately from the CI installation. Bind both receipts to the
+reviewed installer, supervisor and dependency-helper hashes. The run must use
+the same absolute local source directory, revalidate it after frozen preparation
+and retain that receipt before any native setup. Retain the preparation receipt
+and each subsequent check.
+Common installation/copy time is setup evidence outside the model-token
+comparison. Per-submission rechecks count within the workflow's monotonic cap.
+No installation, added tool, plugin execution or model request is part of a
+per-submission recheck.
 
 The existing `SYSTEM` message is common to every native request. Native and
 Lean prompts contain the identical original question/call and their respective
@@ -279,6 +335,19 @@ its executable matches CI exactly. All prospective proofs, preparation and
 inference use that exact executable. Earlier local runtime proofs are preserved
 under their original identity and do not qualify the newly selected bytes.
 
+The third source, `e1cfe7ddd021b0d013730d2bb76208eaa0eab3df`, passed all
+52 tests and 19 official controls on the exact official Node executable. Its
+first normal native control passed; the second required SIGKILL. Both SSE
+subscriptions closed correctly in approximately 3 ms before SIGTERM. The
+failed backend had a transient SIGTERM handler active around termination and
+retained external sockets. This establishes a separate remaining backend
+failure; it does not identify that handler's callback. The pinned source shows
+the detached configuration installation and Arborist's signal handling, which
+justifies completing the real dependency preparation before startup. This
+removes that known asynchronous setup path prospectively. New qualification
+must demonstrate the prepared path and normal shutdown; no old failed receipt
+is relabeled or admitted, and the internal historical cause remains unknown.
+
 After the native idle/SDK evidence barrier, the new observer requests and awaits
 its own SSE closure, then requests backend termination with the existing
 5000 ms grace. It retains the OTLP receiver until the backend has closed and
@@ -295,6 +364,9 @@ exit or known SDK usage cannot substitute for this backend proof.
 
 Before any real inference, retain and review all of these controls:
 
+- A supervised, completed real dependency installation and complete tree
+  validation/copy, with missing/changed files, invalid links, unexpected config
+  paths and contradictory installation receipts rejected before startup.
 - Repeated normal completed sessions through the actual native client, with
   complete request bodies, SDK usage, session export, event barrier and process
   receipts. The delivered generation body must match the actual assembled
@@ -334,6 +406,7 @@ record must publish the frozen hashes and a new output path before inference.
 
 | Scope | Frozen cap |
 | --- | ---: |
+| Common native dependency installation, before the matrix | 120,000 ms |
 | Entire workflow, monotonic clock | 300,000 ms |
 | Generation phase, including observed shutdown | 120,000 ms |
 | Official executor | 30,000 ms |
@@ -347,12 +420,12 @@ record must publish the frozen hashes and a new output path before inference.
 | Owned OTLP receiver drain allowance | 1,000 ms |
 | Minimum interval between planned native submissions | 10,000 ms |
 
-The native shutdown reserve is the only changed aggregate allowance. Its
+The native shutdown reserve is the only changed workflow allowance. Its
 10000 ms covers SSE cancellation (1000), backend grace (5000), other native
 child grace (1500), OTLP drain (1000), and 1500 ms for ownership/reaping and
 bounded bookkeeping. All this time remains inside the phase/workflow caps;
 it is not added after them. Runtime and model output caps are unchanged.
-The final phase uses only the remaining workflow budget. All initialization,
+The final phase uses only the remaining workflow budget. All per-workflow initialization,
 waiting, runtime processing, evidence capture and cleanup count toward the
 aggregate deadline. The subreaper leaves cleanup time inside the process cap.
 Do not confuse the planned-submission interval with intervals of internal host

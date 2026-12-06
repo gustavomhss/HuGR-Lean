@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 // @ts-expect-error Research-only JavaScript helpers do not ship declarations.
-import { CONTROLS, SOURCE_FILES, REQUIRED_HARNESS, NATIVE_QUALIFICATION_SOURCES, CLEANUP_BOUNDS, NODE_RUNTIME, SYSTEM, json, hash, buildCorpus, studyPlan, checkedPins, validateQualification, validateNativeQualification, validateNativePrompt, validateNodeIdentity, validateCurrentNode } from "../scripts/observed-output/utility-codemode-v10-plan.mjs";
+import { CONTROLS, SOURCE_FILES, REQUIRED_HARNESS, NATIVE_QUALIFICATION_SOURCES, CLEANUP_BOUNDS, NODE_RUNTIME, SYSTEM, json, hash, buildCorpus, studyPlan, checkedPins, validateQualification, validateNativeQualification, validateNativePrompt, validateNodeIdentity, validateCurrentNode, validateNativeDependencySource } from "../scripts/observed-output/utility-codemode-v10-plan.mjs";
 // @ts-expect-error Research-only JavaScript helpers do not ship declarations.
 import { studyPlan as oldPlan, CONTROLS as OLD_CONTROLS } from "../scripts/observed-output/utility-codemode-plan.mjs";
 // @ts-expect-error Research-only JavaScript helpers do not ship declarations.
@@ -15,6 +15,8 @@ import { executeStudy, studySummary, parseGeneration, observationStatus, validat
 import { encodeReplayValue, decodeReplayValue } from "../scripts/observed-output/codemode-delivery.mjs";
 // @ts-expect-error The unchanged research client does not ship declarations.
 import { CLIENT } from "../scripts/observed-output/utility-client.mjs";
+// @ts-expect-error Research-only dependency guards do not ship declarations.
+import { NATIVE_DEPENDENCIES_SPEC } from "../scripts/observed-output/utility-client-dependencies.mjs";
 
 type Data = Record<string, any>;
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
@@ -58,9 +60,10 @@ function supervised(): Data {
   result.execution.browserDeliveryWire = JSON.stringify(encodeReplayValue(Object.fromEntries(fields.map(key => [key, result.execution[key]]))));
   result.transport = { ok: true, receipt: encodeReplayValue(result.execution) }; return result;
 }
-async function fakeRun(mutate?: (result: Data, phase: Data) => void) {
+async function fakeRun(mutate?: (result: Data, phase: Data) => void, beforeSubmission?: (phase: Data) => Promise<void>) {
   const setup = await plan(), saved = new Map<string, string>(), delivered: Data[] = []; let time = 0, calls = 0, replays = 0;
   const rows = await executeStudy({ manifest: setup.manifest, pins, descriptor, encode: encodeReplayValue, decode: decodeReplayValue,
+    beforeSubmission,
     now: () => time, sleep: async (ms: number) => { time += ms; },
     save: async (name: string, bytes: string | Buffer) => { assert(!saved.has(name), "No overwrites or repair"); saved.set(name, bytes.toString()); },
     loadPrompt: async (phase: Data) => setup.current.prompts.get(phase.prompt.file).toString(),
@@ -76,7 +79,7 @@ async function fakeRun(mutate?: (result: Data, phase: Data) => void) {
 }
 async function pinFixture(): Promise<Data> {
   const old = JSON.parse(await readFile(path.join(ROOT, "fixtures/observed-output/codemode/study/metadata-qualified/pins.json"), "utf8"));
-  return { ...old, protocol: 10, nodeRuntime: NODE_RUNTIME, nativeLifecycleQualificationSHA256: "e".repeat(64),
+  return { ...old, protocol: 10, nodeRuntime: NODE_RUNTIME, nativeDependencies: NATIVE_DEPENDENCIES_SPEC, nativeLifecycleQualificationSHA256: "e".repeat(64),
     generationContractSHA256: hash(GENERATION_INSTRUCTION), finalContextSHA256: hash(FINAL_CONTEXT),
     harnessSHA256: Object.fromEntries(REQUIRED_HARNESS.map((file: string) => [file, "d".repeat(64)])) };
 }
@@ -188,6 +191,8 @@ test("P10 pins require the new observer and exact generation and final context c
   assert.throws(() => check(missingObserver));
   for (const key of ["generationContractSHA256", "finalContextSHA256"]) assert.throws(() => check({ ...fixture, [key]: "f".repeat(64) }));
   const missingNode = structuredClone(fixture); delete missingNode.nodeRuntime; assert.throws(() => check(missingNode));
+  const missingDependencies = structuredClone(fixture); delete missingDependencies.nativeDependencies; assert.throws(() => check(missingDependencies));
+  assert.throws(() => check({ ...fixture, nativeDependencies: { ...NATIVE_DEPENDENCIES_SPEC, treeSHA256: "0".repeat(64) } }));
   assert.throws(() => check({ ...fixture, nodeRuntime: { ...NODE_RUNTIME, version: "v22.17.1" } }));
   assert.throws(() => check({ ...fixture, protocol: 9 }));
 });
@@ -215,8 +220,22 @@ test("native setup exit zero cannot hide forced descendants, inherited pipes or 
   ]) { const copy = structuredClone(receipt); mutate(copy); assert.throws(() => validateSetupReceipt(copy)); }
 });
 
+test("a dependency preflight failure blocks before entering the native submission and preserves unattempted slots", async () => {
+  let checks = 0;
+  const run = await fakeRun(undefined, async () => { checks++; throw new Error("Native dependency tree differs"); });
+  assert.equal(checks, 1); assert.equal(run.calls, 0); assert.equal(run.replays, 0);
+  const phases = run.rows.flatMap((row: Data) => row.phases);
+  assert.equal(phases.length, 32); assert(phases.every((phase: Data) => phase.attempted === false));
+  assert.equal(run.report.knownPhysicalSubtotal, 0); assert.equal(run.report.primaryTokens, null);
+});
+
 async function nativeQualificationFixture() {
   const pins = await pinFixture(), setup = await plan(), lifecycle = { version: "synthetic-qualification-test", bounds: CLEANUP_BOUNDS };
+  const synthetic = JSON.parse(await readFile(path.join(ROOT, "fixtures/observed-output/codemode/v10/unit/synthetic-native-installation.json"), "utf8"));
+  assert.equal(synthetic.syntheticOnly, true);
+  const installation = synthetic.installation;
+  installation.sourceSHA256 = { installer: pins.harnessSHA256["codemode-native-dependencies-install.mjs"],
+    supervisor: pins.harnessSHA256["codemode-process-supervisor.py"], dependencyHelper: pins.harnessSHA256["utility-client-dependencies.mjs"] };
   const phase = setup.current.phases.find((item: Data) => item.kind === "generation");
   const cases = [];
   for (const [index, [id, mode]] of [["normal-a", "normal"], ["normal-b", "normal"], ["malformed", "malformed"], ["forced", "forced"]].entries()) {
@@ -225,27 +244,35 @@ async function nativeQualificationFixture() {
       responseModel: "offline-fixture-response", responseProvider: "Offline fixture provider" });
     result.execution = processReceipt(101 + index * 30); result.exportReceipt = processReceipt(111 + index * 30);
     result.backendReceipt = { ...processReceipt(121 + index * 30), cleanupRequested: true, requestedSignal: 15,
-      shutdownGraceMilliseconds: 5000, exitCode: null, signal: "SIGTERM", terminationRequestedAt: "2026-12-06T00:00:00.000Z", closedAt: "2026-12-06T00:00:00.000Z" };
+      shutdownGraceMilliseconds: 5000, exitCode: null, signal: "SIGTERM", readyAt: "2026-12-06T00:00:00.000Z", terminationRequestedAt: "2026-12-06T00:00:00.000Z", closedAt: "2026-12-06T00:00:00.000Z" };
+    const configDirectory = `/tmp/synthetic-native-case-${index}/config/opencode`;
+    const preparation = { ...structuredClone(installation.validation), stage: "prepared", directory: configDirectory,
+      sourceDirectory: installation.directory, sourceTreeSHA256: NATIVE_DEPENDENCIES_SPEC.treeSHA256,
+      isolation: { projectConfigDisabled: true, globalConfigDirectory: configDirectory, configuredDirectory: configDirectory,
+        homeConfigDirectory: "/synthetic/original-home/.opencode", homeConfigAbsent: true, configDirectories: [configDirectory] } };
+    const beforeBackend = { ...structuredClone(preparation), stage: "before-backend" };
     result.lifecycle = { version: lifecycle.version, errors: [], ...Object.fromEntries(["eventsCloseRequestedAt", "eventsClosedAt", "backendCloseRequestedAt", "backendClosedAt", "receiverCloseRequestedAt", "receiverClosedAt"].map(key => [key, "2026-12-06T00:00:00.000Z"])) };
     if (mode === "malformed") { result.analysis.structuralSuccess = false; result.analysis.problems = ["final model answer incomplete or differs from session export"]; }
     let matrixControl = null;
     if (mode === "forced") {
       result.backendReceipt.forced = true; result.backendReceipt.signal = "SIGKILL"; result.analysis.usage.primaryTokens = null;
       result.analysis.structuralSuccess = false; result.analysis.problems = result.analysis.accountingProblems = ["native backend cleanup failed or exceeded its bound"];
-      const manifest = { protocol: 10, cap: CONTROLS.cap, nodeRuntime: CONTROLS.nodeRuntime, system: SYSTEM, cases: [{ id: "synthetic", question: "synthetic", call: {} }],
+      const manifest = { protocol: 10, cap: CONTROLS.cap, nodeRuntime: CONTROLS.nodeRuntime, nativeDependencies: CONTROLS.nativeDependencies, system: SYSTEM, cases: [{ id: "synthetic", question: "synthetic", call: {} }],
         workflows: [0, 1].map(n => ({ id: `control-${n}`, case: "synthetic", condition: "native", phases: [`control-${n}-final`] })),
         phases: [0, 1].map(n => ({ id: `control-${n}-final`, kind: "final", dynamic: false })) };
-      let invocations = 0;
+      let invocations = 0, nativeDependencyGuards = 0;
       const rows = await executeStudy({ manifest, pins: {}, descriptor: {}, loadPrompt: async () => "synthetic", save: async () => {},
+        beforeSubmission: async () => { nativeDependencyGuards++; },
         now: () => 0, sleep: async () => {}, observe: async () => { assert.equal(++invocations, 1); return result; },
         replay: async () => { throw new Error("No official execution in cleanup test"); } });
       const summary = studySummary(manifest, rows);
-      matrixControl = { invocations, nextSubmissionBlocked: true, knownPhysicalSubtotal: summary.knownPhysicalSubtotal, primaryTokens: summary.primaryTokens, rows, summary };
+      matrixControl = { invocations, nativeDependencyGuards, nextSubmissionBlocked: true, knownPhysicalSubtotal: summary.knownPhysicalSubtotal, primaryTokens: summary.primaryTokens, rows, summary };
     }
     cases.push({ id, mode, passed: true, failure: null,
       ownership: { mechanism: "linux-prctl-child-subreaper", subreaper: true, workerReturnCode: 0, timedOut: false, requestedSignal: null,
         capMilliseconds: 75000, elapsedMilliseconds: 100, cleanupComplete: true, remainingChildren: [], killedPids: [] },
       report: { schema: "native-lifecycle-qualification-1", mode, binarySHA256: CLIENT.binarySHA256, lifecycle,
+        nativeDependencies: { preparation, beforeBackend },
         inputSHA256: "f".repeat(64), promptSHA256: phase.prompt.sha256, requests: 1, failures: [], deliveredPromptMatches: true, deliveredExampleParserAccepted: true,
         syntheticUsage: { input: 42, output: 7, total: 49 }, sourceSHA256: Object.fromEntries(NATIVE_QUALIFICATION_SOURCES.map((file: string) => [file, pins.harnessSHA256[file]])),
         remainingProcessGroupObserved: false, remainingOwnedIdentities: [], observed: result, observation: observationStatus(result), generation: parseGeneration(result.analysis),
@@ -255,6 +282,7 @@ async function nativeQualificationFixture() {
   const qualification = { candidateSHA: pins.candidateSHA, artifactSHA256: "a".repeat(64) };
   const report = { protocol: 10, phase: "codemode-followup-native-qualification-v1", status: "qualified", candidateSHA: pins.candidateSHA, sourceTree: pins.sourceTree,
     artifactSHA256: qualification.artifactSHA256, evidenceIndexSHA256: "b".repeat(64), platform: "linux", node: NODE_RUNTIME.version, nodeRuntime: NODE_RUNTIME,
+    nativeDependencies: NATIVE_DEPENDENCIES_SPEC, nativeDependencyInstallation: installation, nativeDependenciesValidation: structuredClone(installation.validation),
     modelRequests: 0, kafkaProducerCalls: 0, syntheticRequests: 4,
     binarySHA256: CLIENT.binarySHA256, inputSHA256: "f".repeat(64), promptSHA256: phase.prompt.sha256,
     generationContractSHA256: pins.generationContractSHA256, finalContextSHA256: pins.finalContextSHA256, lifecycle,
@@ -262,6 +290,19 @@ async function nativeQualificationFixture() {
   const check = (value: Data) => { const bytes = Buffer.from(json(value)); return validateNativeQualification({ ...pins, nativeLifecycleQualificationSHA256: hash(bytes) }, bytes, qualification); };
   return { pins, setup, report: JSON.parse(json(report)), qualification, check };
 }
+
+test("local dependency admission binds the actual source directory, completed installation, chronology and exact installer sources", async () => {
+  const fixture = await nativeQualificationFixture(), installation = fixture.report.nativeDependencyInstallation;
+  const dependencies = fixture.report.nativeDependenciesValidation;
+  assert.doesNotThrow(() => validateNativeDependencySource(fixture.pins, installation, dependencies, installation.directory));
+  assert.throws(() => validateNativeDependencySource(fixture.pins, installation, dependencies, "/another/installed/tree"));
+  assert.throws(() => validateNativeDependencySource(fixture.pins, installation, { ...dependencies, directory: "/another/installed/tree" }));
+  assert.throws(() => validateNativeDependencySource(fixture.pins, installation, { ...dependencies, validatedAt: "2026-12-05T00:00:00.000Z" }));
+  for (const key of ["installer", "supervisor", "dependencyHelper"]) {
+    const changed = structuredClone(installation); changed.sourceSHA256[key] = "0".repeat(64);
+    assert.throws(() => validateNativeDependencySource(fixture.pins, changed, dependencies));
+  }
+});
 
 test("native admission reconciles four raw control receipts, owned cleanup and a real orchestration stop ledger", async () => {
   const fixture = await nativeQualificationFixture(); assert.deepEqual(fixture.check(fixture.report), fixture.report);
@@ -282,6 +323,16 @@ test("native declared counters cannot substitute for missing, contradictory or f
     (q: Data) => { q.modelRequests = 1; }, (q: Data) => { q.node = "v22.17.1"; }, (q: Data) => { q.lifecycle.bounds.reserveMilliseconds = 6500; },
     (q: Data) => { delete q.nodeRuntime; }, (q: Data) => { q.nodeRuntime.version = "v22.17.1"; },
     (q: Data) => { q.nodeRuntime.executableSHA256 = "0".repeat(64); },
+    (q: Data) => { delete q.nativeDependencies; }, (q: Data) => { delete q.nativeDependencyInstallation; },
+    (q: Data) => { q.nativeDependencyInstallation.process.forcedKill = true; },
+    (q: Data) => { q.nativeDependencyInstallation.ownership.remainingChildren = [{ pid: 123 }]; },
+    (q: Data) => { q.nativeDependencyInstallation.sourceSHA256.installer = "0".repeat(64); },
+    (q: Data) => { q.nativeDependenciesValidation.treeSHA256 = "0".repeat(64); },
+    (q: Data) => { delete q.cases[0].report.nativeDependencies; },
+    (q: Data) => { q.cases[0].report.nativeDependencies.preparation.treeSHA256 = "0".repeat(64); },
+    (q: Data) => { q.cases[0].report.nativeDependencies.beforeBackend.isolation.homeConfigAbsent = false; },
+    (q: Data) => { q.cases[0].report.nativeDependencies.beforeBackend.sourceDirectory = "/different/source"; },
+    (q: Data) => { q.cases[0].report.nativeDependencies.beforeBackend.validatedAt = "2026-12-07T00:00:00.000Z"; },
     (q: Data) => { q.cases.pop(); }, (q: Data) => { q.cases[1].id = "normal-a"; }, (q: Data) => { q.cases[0].passed = false; },
     (q: Data) => { q.cases[0].ownership.remainingChildren = [123]; }, (q: Data) => { q.cases[0].ownership.killedPids = [123]; },
     (q: Data) => { q.cases[0].report.deliveredPromptMatches = false; }, (q: Data) => { q.cases[0].report.promptSHA256 = "0".repeat(64); },
@@ -301,6 +352,7 @@ test("native declared counters cannot substitute for missing, contradictory or f
     (q: Data) => { q.cases[3].report.matrixControl = null; }, (q: Data) => { q.cases[3].report.matrixControl.knownPhysicalSubtotal = 0; },
     (q: Data) => { q.cases[3].report.matrixControl.rows[1].phases[0].attempted = true; },
     (q: Data) => { q.cases[3].report.matrixControl.rows[1].phases[0].usage.primaryTokens = 0; },
+    (q: Data) => { q.cases[3].report.matrixControl.nativeDependencyGuards = 2; },
   ];
   for (const mutate of mutations) { const copy = structuredClone(fixture.report); mutate(copy); assert.throws(() => fixture.check(copy)); }
 });

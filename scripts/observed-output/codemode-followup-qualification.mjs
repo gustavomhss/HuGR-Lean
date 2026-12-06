@@ -11,6 +11,8 @@ import { SYSTEM, SOURCE_FILES, SOURCE_TREE, buildCorpus, hash, json } from "./ut
 import { GENERATION_INSTRUCTION, FINAL_CONTEXT, generationPrompt, validateGenerationPrompt } from "./utility-codemode-generation-contract.mjs";
 import { LIFECYCLE } from "./utility-client-lifecycle.mjs";
 import { validateCurrentNode } from "./utility-codemode-v10-plan.mjs";
+import { NATIVE_DEPENDENCIES_SPEC, validateNativeDependencies, validateNativeDependencyReceipt } from "./utility-client-dependencies.mjs";
+import { validateNativeDependencyInstallation } from "./codemode-native-dependencies-install.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const PARENT = "18649abdc95f48699a93992ac6063afa7f4ac5b2";
@@ -48,6 +50,10 @@ function checkCase(item, report, inputSHA256, promptSHA256) {
   assert.equal(report.inputSHA256, inputSHA256); assert.equal(report.promptSHA256, promptSHA256);
   assert.equal(report.requests, 1); assert.deepEqual(report.failures, []); assert.equal(report.error, undefined);
   assert.equal(report.deliveredPromptMatches, true); assert.equal(report.deliveredExampleParserAccepted, true);
+  const prepared = validateNativeDependencyReceipt(report.nativeDependencies?.preparation, { stage: "prepared" });
+  const checked = validateNativeDependencyReceipt(report.nativeDependencies?.beforeBackend, { stage: "before-backend" });
+  assert.equal(prepared.directory, checked.directory);
+  assert(Date.parse(checked.validatedAt) <= Date.parse(report.observed.backendReceipt.readyAt), "Native dependencies were not checked before the backend");
   assert.equal(report.knownPhysicalSubtotal, 49); assert.equal(report.observed.analysis.observedModelCalls, 1);
   assert.equal(report.observed.analysis.attempts.length, 1);
   assert.equal(report.observed.analysis.attempts[0].usage.inputTokens, 42);
@@ -58,6 +64,7 @@ function checkCase(item, report, inputSHA256, promptSHA256) {
     assert.equal(report.observed.backendReceipt.forced, true); assert.equal(report.observed.backendReceipt.signal, "SIGKILL");
     assert.equal(report.observed.backendReceipt.shutdownGraceMilliseconds, 5000);
     assert.equal(report.forcedControl.ownershipRechecked, true); assert.equal(report.forcedControl.productionObserverFaultHook, false);
+    assert.equal(report.matrixControl.nativeDependencyGuards, 1);
   } else {
     assert.equal(report.observation.complete, true); assert.equal(report.generation.valid, item.mode === "normal");
     assert.equal(report.observed.backendReceipt.forced, false); assert.equal(report.observed.analysis.usage.primaryTokens, 49);
@@ -83,9 +90,13 @@ export function qualificationAccounting(cases) {
     knownSyntheticTokenSubtotal: attempted.reduce((n, item) => n + (Number.isSafeInteger(item.report?.knownPhysicalSubtotal) ? item.report.knownPhysicalSubtotal : 0), 0) };
 }
 
-export async function qualifyFollowup({ binary, descriptorFile, out }) {
+export async function qualifyFollowup({ binary, descriptorFile, nativeDependenciesRoot, nativeDependencyInstallationFile, out }) {
   assert.equal(process.platform, "linux"); binary = resolve(binary); out = resolve(out);
   const nodeRuntime = await validateCurrentNode();
+  nativeDependenciesRoot = resolve(nativeDependenciesRoot);
+  const nativeDependencyInstallation = validateNativeDependencyInstallation(JSON.parse(await readFile(nativeDependencyInstallationFile)));
+  const nativeDependenciesValidation = await validateNativeDependencies({ dependenciesRoot: nativeDependenciesRoot });
+  assert.equal(nativeDependencyInstallation.directory, nativeDependenciesValidation.directory);
   assert.equal(hash(await readFile(binary)), CLIENT.binarySHA256, "Changed native binary");
   assert.equal(git("rev-parse", "HEAD:src"), SOURCE_TREE);
   assert.equal(git("diff", "--diff-filter=MDT", "--name-only", PARENT, "HEAD"), "", "Closed historical files changed");
@@ -109,7 +120,7 @@ export async function qualifyFollowup({ binary, descriptorFile, out }) {
     const supervision = join(out, item.id + "-supervision"); await mkdir(supervision);
     const args = [join(ROOT, "scripts/observed-output/codemode-process-supervisor.py"), supervision, "75000", process.execPath,
       join(ROOT, "scripts/observed-output/utility-client-lifecycle-smoke.mjs"), binary, join(out, item.id),
-      join(out, "generation-input.json"), item.mode, join(ROOT, "scripts/observed-output/utility-codemode-v10.mjs")];
+      join(out, "generation-input.json"), item.mode, join(ROOT, "scripts/observed-output/utility-codemode-v10.mjs"), nativeDependenciesRoot];
     let result, failure = null;
     try { result = await run("python3", args, { cwd: ROOT, timeout: 85000, killSignal: "SIGTERM", maxBuffer: 2097152 }); }
     catch (error) { result = error; failure = { name: error.name, message: error.message, code: error.code, signal: error.signal }; }
@@ -138,6 +149,7 @@ export async function qualifyFollowup({ binary, descriptorFile, out }) {
     scope: "Infrastructure controls with local synthetic provider; no real model utility", modelRequests: 0, realProviderRequests: 0,
     ...qualificationAccounting(cases),
     kafkaProducerCalls: 0, candidateSHA: git("rev-parse", "HEAD"), sourceTree: SOURCE_TREE, platform: process.platform, node: process.version, nodeRuntime,
+    nativeDependencies: NATIVE_DEPENDENCIES_SPEC, nativeDependencyInstallation, nativeDependenciesValidation,
     lifecycle: LIFECYCLE, binarySHA256: CLIENT.binarySHA256, inputSHA256: hash(input), promptSHA256: hash(user),
     generationContractSHA256: hash(GENERATION_INSTRUCTION), finalContextSHA256: hash(FINAL_CONTEXT), contract, cases };
   await writeFile(join(out, "report.json"), json(report), { flag: "wx" });
@@ -146,6 +158,8 @@ export async function qualifyFollowup({ binary, descriptorFile, out }) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { values } = parseArgs({ options: { binary: { type: "string" }, descriptor: { type: "string" }, out: { type: "string" } } });
-  await qualifyFollowup({ binary: values.binary, descriptorFile: values.descriptor, out: values.out });
+  const { values } = parseArgs({ options: { binary: { type: "string" }, descriptor: { type: "string" }, out: { type: "string" },
+    "native-dependencies-root": { type: "string" }, "native-dependencies-install-report": { type: "string" } } });
+  await qualifyFollowup({ binary: values.binary, descriptorFile: values.descriptor, out: values.out,
+    nativeDependenciesRoot: values["native-dependencies-root"], nativeDependencyInstallationFile: values["native-dependencies-install-report"] });
 }

@@ -10,7 +10,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { setTimeout as delay } from "node:timers/promises";
 import { CLIENT, MODEL, clientEnvironment, validateConfiguration, validateModel } from "./utility-client.mjs";
-import { CONTROLS, json, hash, put, verified, prepare, validateBundle, validateRuntime, validateSetupReceipt, validateCurrentNode } from "./utility-codemode-v10-plan.mjs";
+import { CONTROLS, json, hash, put, verified, prepare, validateBundle, validateRuntime, validateSetupReceipt, validateCurrentNode, validateNativeDependencySource } from "./utility-codemode-v10-plan.mjs";
 import { finalPrompt, validateGenerationPrompt } from "./utility-codemode-generation-contract.mjs";
 import { observationStatus, parseGeneration, finalAnswerValid, runtimeStatus, publicExecution, studySummary as legacySummary } from "./utility-codemode.mjs";
 
@@ -22,9 +22,11 @@ export function studySummary(manifest, rows) {
   return { ...legacySummary(manifest, rows), protocol: 10 };
 }
 export async function executeStudy({ manifest, pins, descriptor, loadPrompt, observe, replay, encode, decode, save, signal,
+  beforeSubmission = async () => {},
   now = () => performance.now(), sleep = (ms, signal) => delay(ms, undefined, { signal }) }) {
   assert.equal(manifest.protocol, 10); assert.deepEqual(manifest.cap, CONTROLS.cap, "Changed phase/workflow limits");
   assert.deepEqual(manifest.nodeRuntime, CONTROLS.nodeRuntime, "Changed admitted Node runtime");
+  assert.deepEqual(manifest.nativeDependencies, CONTROLS.nativeDependencies, "Changed admitted native dependency tree");
   const rows = [], usedSessions = new Set(); let blocked = false, lastSubmissionStart;
   try {
   for (const planned of manifest.workflows) {
@@ -42,6 +44,7 @@ export async function executeStudy({ manifest, pins, descriptor, loadPrompt, obs
         const user = phase.dynamic ? finalPrompt(entry, generation, execution) : await loadPrompt(phase);
         if (phase.kind === "generation") validateGenerationPrompt(user);
         await save(`${phaseId}/prompt.txt`, user); await save(`${phaseId}/system.txt`, manifest.system);
+        await beforeSubmission(phase);
         const limit = Math.min(phase.kind === "generation" ? CONTROLS.cap.generationMilliseconds : deadline - now(), deadline - now());
         const timeout = Math.floor(limit - CONTROLS.cap.observerCleanupReserveMilliseconds); assert(timeout > 0, "Workflow cap lacks native cleanup reserve");
         const phaseStarted = now(), phaseStop = new AbortController(), timer = setTimeout(() => phaseStop.abort(), timeout);
@@ -91,7 +94,7 @@ export async function executeStudy({ manifest, pins, descriptor, loadPrompt, obs
   } catch (error) { error.partialRows = rows; throw error; }
   return rows;
 }
-export async function run({ bundle, out, opencode, dependenciesRoot, executablePath, manifestSHA256, pinsSHA256 }) {
+export async function run({ bundle, out, opencode, dependenciesRoot, nativeDependenciesRoot, executablePath, manifestSHA256, pinsSHA256 }) {
   const nodeRuntime = await validateCurrentNode();
   assert.equal(process.platform, "linux"); bundle = path.resolve(bundle); out = path.resolve(out); opencode = path.resolve(opencode);
   const checked = await validateBundle(bundle, manifestSHA256, pinsSHA256), { manifest, pins, config, descriptor } = checked;
@@ -102,27 +105,42 @@ export async function run({ bundle, out, opencode, dependenciesRoot, executableP
   const { observeNativeSession, LIFECYCLE } = await import(pathToFileURL(path.join(bundle, "harness/utility-client-lifecycle.mjs")).href);
   assert.deepEqual(LIFECYCLE, manifest.lifecycle, "Native lifecycle changed after admission");
   const { execute } = await import(pathToFileURL(path.join(bundle, "harness/utility-client-lifecycle-process.mjs")).href);
+  const nativeDependencies = await import(pathToFileURL(path.join(bundle, "harness/utility-client-dependencies.mjs")).href);
+  assert.deepEqual(nativeDependencies.NATIVE_DEPENDENCIES_SPEC, pins.nativeDependencies);
+  const localDependencies = await nativeDependencies.validateNativeDependencies({ dependenciesRoot: nativeDependenciesRoot });
+  validateNativeDependencySource(pins, checked.localNativeDependencies.installation, localDependencies, nativeDependenciesRoot);
+  assert(Date.parse(checked.localNativeDependencies.dependencies.validatedAt) <= Date.parse(localDependencies.validatedAt), "Native run validation precedes frozen preparation");
   const { runSupervisedReplay, encodeReplayValue } = await import(pathToFileURL(path.join(bundle, "harness/codemode-supervisor.mjs")).href);
   const { decodeReplayValue } = await import(pathToFileURL(path.join(bundle, "harness/codemode-delivery.mjs")).href);
   await mkdir(out); const runtime = path.join(out, "native-runtime"), cwd = path.join(runtime, "cwd");
   await mkdir(cwd, { recursive: true }); await mkdir(path.join(runtime, "config/opencode"), { recursive: true });
   const env = clientEnvironment(runtime, config), stop = new AbortController(), save = (name, bytes) => put(out, name, bytes);
+  const configDirectory = path.join(runtime, "config/opencode"); let preparedDependencies;
   const setup = async (name, argv, timeout) => {
     await validateCurrentNode(manifest.nodeRuntime);
+    const checked = await nativeDependencies.validatePreparedNativeDependencies({ configDirectory, env, receipt: preparedDependencies });
+    await save(`setup/${name}-dependencies.json`, json(checked));
     const receipt = await execute(opencode, argv, { cwd, env, timeout, signal: stop.signal, shutdownGrace: 1500 });
     await save(`setup/${name}.json`, json({ ...receipt, stdout: undefined, stderr: undefined,
       stdoutSHA256: hash(receipt.stdout), stderrSHA256: hash(receipt.stderr) }));
     return validateSetupReceipt(receipt);
   };
   const interrupt = () => stop.abort(); process.once("SIGINT", interrupt); process.once("SIGTERM", interrupt); let rows;
-  await save("manifest.json", checked.raw); await save("run.json", json({ startedAt: new Date().toISOString(), manifestSHA256, pinsSHA256, nodeRuntime, client: CLIENT, scope: CONTROLS.scope, availabilityRequests: 0 }));
+  await save("manifest.json", checked.raw); await save("run.json", json({ startedAt: new Date().toISOString(), manifestSHA256, pinsSHA256, nodeRuntime, nativeDependencies: pins.nativeDependencies, client: CLIENT, scope: CONTROLS.scope, availabilityRequests: 0 }));
+  await save("setup/native-dependency-source.json", json({ installationSHA256: hash(await readFile(path.join(bundle, "native-dependencies/local-installation.json"))), validation: localDependencies }));
   try {
+    preparedDependencies = await nativeDependencies.prepareNativeDependencies({ dependenciesRoot: nativeDependenciesRoot, configDirectory, env });
+    await save("setup/native-dependencies.json", json(preparedDependencies));
     const version = await setup("version", ["--version"], 30000); assert.equal(version.stdout.trim(), CLIENT.version);
     const metadata = await setup("models", ["models", MODEL.providerID, "--verbose"], 60000); validateModel(metadata.stdout, JSON.parse(checked.modelBytes));
     const cfg = await setup("config", ["debug", "config"], 60000);
     const agent = await setup("agent", ["debug", "agent", "utility-replay"], 60000);
     validateConfiguration(JSON.parse(cfg.stdout), JSON.parse(agent.stdout), config); await save("configuration-validation.json", json({ valid: true, expected: config, allToolsDisabled: true }));
     rows = await executeStudy({ manifest, pins, descriptor, save, signal: stop.signal, encode: encodeReplayValue, decode: decodeReplayValue,
+      beforeSubmission: async phase => {
+        const receipt = await nativeDependencies.validatePreparedNativeDependencies({ configDirectory, env, receipt: preparedDependencies });
+        await save(`${phase.id}/native-dependencies.json`, json(receipt));
+      },
       loadPrompt: async phase => (await verified(bundle, phase.prompt)).toString("utf8"),
       observe: args => observeNativeSession({ ...args, opencode, cwd, env, expectedResponseModel: pins.expectedResponseModel, expectedResponseProvider: pins.expectedResponseProvider }),
       replay: async ({ entry, code, workflow }) => {
@@ -147,19 +165,19 @@ export async function run({ bundle, out, opencode, dependenciesRoot, executableP
   await save("report.json", json(studySummary(manifest, rows))); return { manifest, rows };
 }
 export async function main(argv = process.argv.slice(2)) {
-  const keys = ["candidate-root", "qualification", "native-qualification", "pins", "pins-sha", "dependencies-root", "out", "bundle", "manifest-sha", "opencode", "browser"];
+  const keys = ["candidate-root", "qualification", "native-qualification", "pins", "pins-sha", "dependencies-root", "native-dependencies-root", "native-dependencies-install-report", "out", "bundle", "manifest-sha", "opencode", "browser"];
   const { values: options } = parseArgs({ args: argv, options: { ...Object.fromEntries(keys.map(key => [key, { type: "string" }])), run: { type: "boolean" }, help: { type: "boolean" } } });
-  if (options.help) { console.log("Prepare offline with node --import tsx: --candidate-root DIR --qualification FILE --native-qualification FILE --pins FILE --pins-sha REVIEWED_SHA --dependencies-root DIR --out NEW_DIR\nRun: --run --bundle DIR --manifest-sha REVIEWED_SHA --pins-sha REVIEWED_SHA --dependencies-root DIR --opencode PINNED_BINARY --browser PINNED_BINARY --out NEW_DIR"); return; }
-  assert(options.out && options["pins-sha"] && options["dependencies-root"], "Fresh output, reviewed pins and explicit runtime dependencies are required");
-  const common = { out: options.out, pinsSHA256: options["pins-sha"], dependenciesRoot: options["dependencies-root"] };
+  if (options.help) { console.log("Prepare offline with the qualified node --import tsx: --candidate-root DIR --qualification FILE --native-qualification FILE --pins FILE --pins-sha REVIEWED_SHA --dependencies-root DIR --native-dependencies-root DIR --native-dependencies-install-report FILE --out NEW_DIR\nRun: --run --bundle DIR --manifest-sha REVIEWED_SHA --pins-sha REVIEWED_SHA --dependencies-root DIR --native-dependencies-root DIR --opencode PINNED_BINARY --browser PINNED_BINARY --out NEW_DIR"); return; }
+  assert(options.out && options["pins-sha"] && options["dependencies-root"] && options["native-dependencies-root"], "Fresh output, reviewed pins and explicit runtime dependencies are required");
+  const common = { out: options.out, pinsSHA256: options["pins-sha"], dependenciesRoot: options["dependencies-root"], nativeDependenciesRoot: options["native-dependencies-root"] };
   if (options.run) {
-    for (const key of ["candidate-root", "qualification", "native-qualification", "pins"]) assert(!options[key], "Preparation options cannot alter replay");
+    for (const key of ["candidate-root", "qualification", "native-qualification", "pins", "native-dependencies-install-report"]) assert(!options[key], "Preparation options cannot alter replay");
     for (const key of ["bundle", "manifest-sha", "opencode", "browser"]) assert(options[key], `Missing --${key}`);
     await run({ ...common, bundle: options.bundle, manifestSHA256: options["manifest-sha"], opencode: options.opencode, executablePath: options.browser });
   } else {
     for (const key of ["bundle", "manifest-sha", "opencode", "browser"]) assert(!options[key], "Native execution requires --run");
-    for (const key of ["candidate-root", "qualification", "native-qualification", "pins"]) assert(options[key], `Missing --${key}`);
-    await prepare({ ...common, candidateRoot: options["candidate-root"], qualification: options.qualification, nativeQualification: options["native-qualification"], pins: options.pins });
+    for (const key of ["candidate-root", "qualification", "native-qualification", "pins", "native-dependencies-install-report"]) assert(options[key], `Missing --${key}`);
+    await prepare({ ...common, candidateRoot: options["candidate-root"], qualification: options.qualification, nativeQualification: options["native-qualification"], pins: options.pins, nativeDependencyInstallationFile: options["native-dependencies-install-report"] });
     console.log("Prepared 24 workflows, 32 fresh requests and 24 final answers; no model or code execution.");
   }
 }

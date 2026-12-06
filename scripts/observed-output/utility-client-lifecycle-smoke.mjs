@@ -10,6 +10,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { CLIENT, MODEL, ENVIRONMENT, OPENROUTER_BODY, clientConfig, clientEnvironment,
   observeNativeSession as observeLegacy } from "./utility-client.mjs";
 import { observeNativeSession, LIFECYCLE } from "./utility-client-lifecycle.mjs";
+import { NATIVE_DEPENDENCIES_SPEC, prepareNativeDependencies, validatePreparedNativeDependencies } from "./utility-client-dependencies.mjs";
 
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const json = value => JSON.stringify(value, null, 2) + "\n";
@@ -51,12 +52,14 @@ function groupExists(pgid) {
   try { process.kill(-pgid, 0); return true; } catch (error) { if (error.code === "ESRCH") return false; throw error; }
 }
 
-export async function runLifecycleSmoke({ binary, out, input, mode, studyModule }) {
+export async function runLifecycleSmoke({ binary, out, input, mode, studyModule, nativeDependenciesRoot }) {
   assert.equal(process.platform, "linux", "Owned-process qualification requires Linux");
   assert(["legacy", "normal", "malformed", "forced"].includes(mode), "Unknown synthetic qualification mode");
   binary = path.resolve(binary); out = path.resolve(out); input = path.resolve(input); studyModule = path.resolve(studyModule);
+  assert(nativeDependenciesRoot, "An installed, pinned native dependency source is required"); nativeDependenciesRoot = path.resolve(nativeDependenciesRoot);
   const binarySHA256 = hash(await readFile(binary)); assert.equal(binarySHA256, CLIENT.binarySHA256);
   const { CONTROLS, observationStatus, parseGeneration, executeStudy, studySummary } = await import(pathToFileURL(studyModule).href);
+  assert.deepEqual(CONTROLS.nativeDependencies, NATIVE_DEPENDENCIES_SPEC, "Study and smoke native dependencies differ");
   const inputBytes = await readFile(input), { user, system } = JSON.parse(inputBytes);
   assert(typeof user === "string" && user && typeof system === "string" && system);
   const example = user.split("Return exactly one JSON object with this shape:\n")[1]?.split("\n")[0];
@@ -149,7 +152,10 @@ export async function runLifecycleSmoke({ binary, out, input, mode, studyModule 
   const env = Object.fromEntries(Object.entries(inherited).filter(([key]) => permitted.has(key)));
   Object.assign(env, { XDG_DATA_HOME: path.join(out, "data"), XDG_CACHE_HOME: path.join(out, "cache"), XDG_STATE_HOME: path.join(out, "state") });
   await write("generation-input.json", inputBytes); await write("prompt.txt", user); await write("system.txt", system); await write("config.json", json(config));
+  const configDirectory = path.join(out, "config/opencode"), nativeDependencies = { preparation: null, beforeBackend: null };
   try {
+    nativeDependencies.preparation = await prepareNativeDependencies({ dependenciesRoot: nativeDependenciesRoot, configDirectory, env });
+    nativeDependencies.beforeBackend = await validatePreparedNativeDependencies({ configDirectory, env, receipt: nativeDependencies.preparation });
     observed = await (mode === "legacy" ? observeLegacy : observeNativeSession)({ opencode: binary, cwd, env, user, system,
       model: MODEL.native, title: "Utility lifecycle synthetic qualification", timeout: 60000, save,
       expectedResponseModel: responseModel, expectedResponseProvider: responseProvider, allowedResponseModels: [responseModel] });
@@ -158,32 +164,36 @@ export async function runLifecycleSmoke({ binary, out, input, mode, studyModule 
     clearInterval(monitor); await sampling; await snapshot("observer-returned");
     server.closeAllConnections(); await new Promise(resolve => server.close(resolve));
   }
+  await write("native-dependencies.json", json(nativeDependencies));
   const remainingProcessGroupObserved = owner ? groupExists(owner.pid) : null;
   const remainingOwnedIdentities = [];
   for (const row of [owner, observed?.execution].filter(Boolean)) if (await processIdentity(row.pid)) remainingOwnedIdentities.push(row.pid);
   const observation = observationStatus(observed), generation = parseGeneration(observed?.analysis ?? {});
   let matrixControl = null;
   if (mode === "forced" && observed) {
-    let invocations = 0;
-    const manifest = { protocol: 10, nodeRuntime: CONTROLS.nodeRuntime, cap: structuredClone(CONTROLS.cap), system, cases: [{ id: "synthetic-lifecycle", question: "synthetic", call: {} }],
+    let invocations = 0, nativeDependencyGuards = 0;
+    const manifest = { protocol: 10, nodeRuntime: CONTROLS.nodeRuntime, nativeDependencies: CONTROLS.nativeDependencies,
+      cap: structuredClone(CONTROLS.cap), system, cases: [{ id: "synthetic-lifecycle", question: "synthetic", call: {} }],
       workflows: [0, 1].map(index => ({ id: `synthetic-${index}`, condition: "native", case: "synthetic-lifecycle", phases: [`synthetic-${index}-final`] })),
       phases: [0, 1].map(index => ({ id: `synthetic-${index}-final`, kind: "final", dynamic: false })) };
     const rows = await executeStudy({ manifest, pins: {}, descriptor: {}, loadPrompt: async () => user,
+      beforeSubmission: async () => { nativeDependencyGuards++; return validatePreparedNativeDependencies({ configDirectory, env, receipt: nativeDependencies.preparation }); },
       observe: async () => { assert.equal(++invocations, 1, "Next submission was not blocked after forced cleanup"); return observed; },
       replay: async () => { throw new Error("Synthetic cleanup control must not execute a program"); }, encode: value => value, decode: value => value,
       save: (name, bytes) => write("matrix-control/" + name, bytes) });
     const summary = studySummary(manifest, rows);
-    matrixControl = { invocations, nextSubmissionBlocked: invocations === 1 && rows[1].phases[0].attempted === false,
+    assert.equal(nativeDependencyGuards, 1, "The blocked next submission must not pass another native dependency guard");
+    matrixControl = { invocations, nativeDependencyGuards, nextSubmissionBlocked: invocations === 1 && rows[1].phases[0].attempted === false,
       knownPhysicalSubtotal: summary.knownPhysicalSubtotal, primaryTokens: summary.primaryTokens, rows, summary };
     await write("matrix-control.json", json(matrixControl));
   }
   const sourceSHA256 = {};
-  for (const name of ["utility-client-lifecycle.mjs", "utility-client-lifecycle-smoke.mjs", "utility-client-lifecycle-receiver.mjs", "utility-client-lifecycle-process.mjs", "utility-client-lifecycle-process.py", "utility-client.mjs", "utility-client-native-events.mjs", "utility-client-evidence.mjs", "utility-codemode-plan.mjs"])
+  for (const name of ["utility-client-lifecycle.mjs", "utility-client-lifecycle-smoke.mjs", "utility-client-lifecycle-receiver.mjs", "utility-client-lifecycle-process.mjs", "utility-client-lifecycle-process.py", "utility-client-dependencies.mjs", "utility-client.mjs", "utility-client-native-events.mjs", "utility-client-evidence.mjs", "utility-codemode-plan.mjs"])
     sourceSHA256[name] = hash(await readFile(path.join(HERE, name)));
   sourceSHA256.studyModule = hash(await readFile(studyModule));
   for (const name of ["utility-codemode-v10-plan.mjs", "utility-codemode-generation-contract.mjs"]) sourceSHA256[name] = hash(await readFile(path.join(path.dirname(studyModule), name)));
   const report = { schema: "native-lifecycle-qualification-1", scope: "local synthetic provider only; not model utility or historical root-cause proof", mode,
-    binarySHA256, sourceSHA256, lifecycle: mode === "legacy" ? "historical observer" : LIFECYCLE,
+    binarySHA256, sourceSHA256, lifecycle: mode === "legacy" ? "historical observer" : LIFECYCLE, nativeDependencies,
     inputSHA256: hash(inputBytes), promptSHA256: hash(user), requests: requests.length, failures, error, syntheticUsage,
     deliveredPromptMatches: requests.length === 1 && requests[0].messages.filter(message => message.role === "user").length === 1 && requests[0].messages.find(message => message.role === "user").content === user,
     deliveredExampleParserAccepted: exampleParsed.valid, observation, generation,
@@ -207,9 +217,9 @@ export async function runLifecycleSmoke({ binary, out, input, mode, studyModule 
   return report;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  const [binary, out, input, mode, studyModule] = process.argv.slice(2);
-  assert(binary && out && input && mode && studyModule, "Usage: utility-client-lifecycle-smoke.mjs /pinned/opencode /new/out /generation-input.json legacy|normal|malformed|forced /study-module.mjs");
-  const report = await runLifecycleSmoke({ binary, out, input, mode, studyModule });
+  const [binary, out, input, mode, studyModule, nativeDependenciesRoot] = process.argv.slice(2);
+  assert(binary && out && input && mode && studyModule && nativeDependenciesRoot, "Usage: utility-client-lifecycle-smoke.mjs /pinned/opencode /new/out /generation-input.json legacy|normal|malformed|forced /study-module.mjs /installed/native-dependencies");
+  const report = await runLifecycleSmoke({ binary, out, input, mode, studyModule, nativeDependenciesRoot });
   console.log(json({ status: "passed", mode, requests: report.requests, observationComplete: report.observation.complete,
     generationValid: report.generation.valid, knownPhysicalSubtotal: report.knownPhysicalSubtotal, nextSubmissionBlocked: report.nextSubmissionBlocked }));
 }
