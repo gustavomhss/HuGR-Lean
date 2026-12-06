@@ -1,18 +1,41 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 // @ts-expect-error Research-only JavaScript helpers do not ship declarations.
-import { CASE_IDS, SOURCE_FILES, SOURCE_TREE, INPUT_MANIFEST_SHA256, CONTROLS, SYSTEM, json, hash, buildCorpus, studyPlan, finalPrompt, checkedPins, validateQualification } from "../scripts/observed-output/utility-codemode-plan.mjs";
+import { CASE_IDS, SOURCE_FILES, SOURCE_TREE, INPUT_MANIFEST_SHA256, REQUIRED_HARNESS, MODEL_METADATA_FILE, METADATA_ADDENDUM, CONTROLS, SYSTEM, json, hash, buildCorpus, studyPlan, finalPrompt, checkedPins, checkedModelMetadata, validateMetadataSources, validateQualification } from "../scripts/observed-output/utility-codemode-plan.mjs";
 // @ts-expect-error Research-only JavaScript driver does not ship declarations.
 import { executeStudy, observationStatus, parseGeneration, finalAnswerValid, runtimeStatus, publicExecution, studySummary } from "../scripts/observed-output/utility-codemode.mjs";
+// @ts-expect-error The unchanged research client does not ship declarations.
+import { MODEL, MODEL_METADATA_SHA256, validateModel } from "../scripts/observed-output/utility-client.mjs";
 
 type Data = Record<string, any>;
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const descriptor = { name: "codemode", description: "Synthetic descriptor used only by fake-run tests.", inputSchema: { type: "object" }, outputSchema: { type: "object" } };
 const runtime = { versions: { "@cloudflare/codemode": "0.5.7" }, officialEntrySha256: "a".repeat(64), bundleSha256: "b".repeat(64), browserVersion: "synthetic-test-browser" };
 const pins = { runtime };
+async function metadataFixture() {
+  const legacyBytes = await readFile(path.join(ROOT, "docs/plans/observed-output/client-model-nemotron.json"));
+  assert.equal(hash(legacyBytes), MODEL_METADATA_SHA256, "Historical snapshot remains unchanged");
+  const legacy = JSON.parse(legacyBytes.toString()), current = structuredClone(legacy);
+  current.family = "nemotron"; delete current.variants.none;
+  const modelBytes = Buffer.from(json(current));
+  assert.equal(hash(modelBytes), "56ebf4b68d45448fc1a7287ebbe9ce7a78d2e9717b7ce4ee929a2d4fd210adf8", "Fixture matches the captured pre-submission catalog exactly");
+  const addendumBytes = Buffer.from("Test-only metadata addendum fixture. No model request was made.\n");
+  return { legacyBytes, legacy, current, modelBytes, addendumBytes,
+    pins: { modelMetadataSHA256: hash(modelBytes), metadataAddendumSHA256: hash(addendumBytes) } };
+}
+function completePins(metadata: Data): Data {
+  const fields = ["qualificationSHA256", "protocolSHA256", "oracleSHA256", "rubricSHA256", "reconstructionOracleSHA256", "packageSHA256", "runtimeDescriptorSHA256"];
+  return { ...Object.fromEntries(fields.map(key => [key, "a".repeat(64)])), ...metadata,
+    protocol: 9, repository: "gustavomhss/HuGR-Lean", candidateSHA: "b".repeat(40), sourceTree: SOURCE_TREE,
+    sourcesSHA256: Object.fromEntries(SOURCE_FILES.map((file: string) => [file, "c".repeat(64)])),
+    harnessSHA256: Object.fromEntries(REQUIRED_HARNESS.map((file: string) => [file, "d".repeat(64)])),
+    runtime: { ...runtime, packageLockSHA256: "e".repeat(64), browserExecutableSHA256: "f".repeat(64) },
+    expectedResponseModel: MODEL.modelID, expectedResponseProvider: MODEL.responseProvider };
+}
 async function plan() {
   const sources = new Map<string, Buffer>();
   for (const file of SOURCE_FILES) sources.set(file, await readFile(path.join(ROOT, "fixtures/observed-output/multihop/native", file)));
@@ -248,4 +271,53 @@ test("qualification binds exact head/source tree, passed CI, complete build inve
     const bytes = Buffer.from(json(changed)); assert.throws(() => validateQualification({ ...p, qualificationSHA256: hash(bytes) }, bytes), /Missing qualification control/);
   }
   assert.throws(() => checkedPins(Buffer.from("{}"), undefined), /Reviewed pins/);
+});
+
+test("protocol 9 requires explicit catalog and addendum pins and rejects old or changed metadata", async () => {
+  const fixture = await metadataFixture(), reviewed = completePins(fixture.pins), bytes = Buffer.from(json(reviewed));
+  assert.deepEqual(checkedPins(bytes, hash(bytes)), reviewed);
+  for (const key of ["modelMetadataSHA256", "metadataAddendumSHA256"]) {
+    for (const value of [undefined, "", "not-a-sha256"]) {
+      const changed = { ...reviewed, [key]: value }, raw = Buffer.from(json(changed));
+      assert.throws(() => checkedPins(raw, hash(raw)), new RegExp(`Missing ${key}`));
+    }
+  }
+  assert.deepEqual(checkedModelMetadata(fixture.modelBytes, fixture.pins.modelMetadataSHA256), fixture.current);
+  assert.throws(() => checkedModelMetadata(fixture.legacyBytes, fixture.pins.modelMetadataSHA256), /Changed reviewed model metadata/);
+  assert.throws(() => checkedModelMetadata(fixture.modelBytes, "0".repeat(64)), /Changed reviewed model metadata/);
+  const tampered = Buffer.from(json({ ...fixture.current, family: "unexpected" }));
+  assert.throws(() => checkedModelMetadata(tampered, fixture.pins.modelMetadataSHA256), /Changed reviewed model metadata/);
+  for (const value of [null, [], "catalog", { ...fixture.current, id: "unapproved-model" }, { ...fixture.current, api: null }]) {
+    const raw = Buffer.from(json(value)); assert.throws(() => checkedModelMetadata(raw, hash(raw)));
+  }
+});
+
+test("protocol 9 checks both archived metadata/addendum bytes and the current reviewed source files", async () => {
+  const fixture = await metadataFixture(), sourceRoot = await mkdtemp(path.join(os.tmpdir(), "lean-codemode-metadata-test-"));
+  const directory = path.join(sourceRoot, "docs/plans/observed-output"), modelFile = path.join(directory, MODEL_METADATA_FILE), addendumFile = path.join(directory, METADATA_ADDENDUM);
+  try {
+    await mkdir(directory, { recursive: true }); await writeFile(modelFile, fixture.modelBytes); await writeFile(addendumFile, fixture.addendumBytes);
+    const options = { pins: fixture.pins, modelBytes: fixture.modelBytes, addendumBytes: fixture.addendumBytes, sourceRoot };
+    assert.deepEqual(await validateMetadataSources(options), fixture.current);
+    await assert.rejects(validateMetadataSources({ ...options, modelBytes: fixture.legacyBytes }), /Changed reviewed model metadata/);
+    await assert.rejects(validateMetadataSources({ ...options, addendumBytes: Buffer.from("Changed addendum") }), /Changed reviewed metadata addendum/);
+    await writeFile(modelFile, fixture.legacyBytes); await assert.rejects(validateMetadataSources(options), /Changed reviewed model metadata/);
+    await writeFile(modelFile, fixture.modelBytes); await writeFile(addendumFile, "Changed source addendum");
+    await assert.rejects(validateMetadataSources(options), /Current metadata addendum differs/);
+    await rm(modelFile); await assert.rejects(validateMetadataSources(options), { code: "ENOENT" });
+  } finally { await rm(sourceRoot, { recursive: true, force: true }); }
+});
+
+test("the unchanged native catalog validator still requires every field to match the newly frozen object", async () => {
+  const fixture = await metadataFixture(), stdout = `${MODEL.native}\n${json(fixture.current)}`;
+  assert.deepEqual(validateModel(stdout, fixture.current), fixture.current);
+  assert.throws(() => validateModel(stdout, fixture.legacy), /Native model metadata changed/);
+  for (const mutate of [
+    (model: Data) => { model.family = fixture.legacy.family; }, (model: Data) => { model.variants.none = fixture.legacy.variants.none; },
+    (model: Data) => { model.options.unreviewed = true; }, (model: Data) => { model.cost.input = 1; },
+    (model: Data) => { model.capabilities.temperature = false; }, (model: Data) => { model.name = "Changed catalog name"; },
+  ]) {
+    const changed = structuredClone(fixture.current); mutate(changed);
+    assert.throws(() => validateModel(`${MODEL.native}\n${json(changed)}`, fixture.current), /Native model metadata changed/);
+  }
 });

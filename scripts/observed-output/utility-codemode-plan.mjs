@@ -5,13 +5,15 @@ import { createRequire } from "node:module";
 import { lstat, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { CLIENT, MODEL, MODEL_METADATA_SHA256, ENVIRONMENT, ARGV, LIFECYCLE,
+import { CLIENT, MODEL, ENVIRONMENT, ARGV, LIFECYCLE,
   clientConfig, validateResponseIdentity } from "./utility-client.mjs";
 import { SYSTEM } from "./utility.mjs";
 export { SYSTEM };
 
 export const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "../..");
 export const PROTOCOL = "CLIENT-UTILITY-CODEMODE-PROTOCOL.md";
+export const MODEL_METADATA_FILE = "client-model-nemotron-codemode.json";
+export const METADATA_ADDENDUM = "CLIENT-UTILITY-CODEMODE-METADATA-ADDENDUM.md";
 export const SOURCE_TREE = "78ee9ba04ac329c27ca20937eb1373f949d84be1";
 export const INPUT_MANIFEST_SHA256 = "25def239d391bcaa30c7260937949fbd9d0d222f61eed17a8fa556757c1b0935";
 export const CASE_IDS = ["case-1-versions", "case-2-partial-fanout", "case-3-unrelated-equal", "case-4-no-gain"];
@@ -52,7 +54,7 @@ export function checkedPins(raw, expected) {
   assert(digest(expected), "Reviewed pins SHA-256 is required"); assert.equal(hash(raw), expected, "Changed reviewed pins");
   const pins = JSON.parse(raw); assert.equal(pins.protocol, 9); assert.equal(pins.repository, "gustavomhss/HuGR-Lean");
   assert(/^[0-9a-f]{40}$/.test(pins.candidateSHA)); assert.equal(pins.sourceTree, SOURCE_TREE);
-  for (const key of ["qualificationSHA256", "protocolSHA256", "oracleSHA256", "rubricSHA256", "reconstructionOracleSHA256", "packageSHA256", "runtimeDescriptorSHA256"]) assert(digest(pins[key]), `Missing ${key}`);
+  for (const key of ["qualificationSHA256", "protocolSHA256", "oracleSHA256", "rubricSHA256", "reconstructionOracleSHA256", "packageSHA256", "runtimeDescriptorSHA256", "modelMetadataSHA256", "metadataAddendumSHA256"]) assert(digest(pins[key]), `Missing ${key}`);
   assert.deepEqual(Object.keys(pins.sourcesSHA256).sort(), [...SOURCE_FILES].sort());
   for (const [file, value] of Object.entries(pins.harnessSHA256)) { assert(/^[a-z0-9-]+\.(?:mjs|py)$/.test(file)); assert(digest(value)); }
   for (const file of REQUIRED_HARNESS) assert(digest(pins.harnessSHA256[file]), `Missing harness pin: ${file}`);
@@ -60,6 +62,25 @@ export function checkedPins(raw, expected) {
   for (const key of ["packageLockSHA256", "officialEntrySha256", "bundleSha256", "browserExecutableSHA256"]) assert(digest(pins.runtime[key]), `Missing runtime ${key}`);
   assert(pins.runtime.versions && typeof pins.runtime.browserVersion === "string" && pins.runtime.browserVersion.length);
   validateResponseIdentity(pins.expectedResponseModel, pins.expectedResponseProvider); return pins;
+}
+export function checkedModelMetadata(bytes, expectedSHA256) {
+  assert(digest(expectedSHA256), "Reviewed model metadata SHA-256 is required");
+  assert.equal(hash(bytes), expectedSHA256, "Changed reviewed model metadata");
+  const metadata = JSON.parse(bytes);
+  assert(metadata !== null && typeof metadata === "object" && !Array.isArray(metadata), "Native model metadata must be a JSON object");
+  assert.equal(metadata.id, MODEL.modelID); assert.equal(metadata.providerID, MODEL.providerID);
+  assert(metadata.api !== null && typeof metadata.api === "object" && !Array.isArray(metadata.api), "Native model API metadata must be an object");
+  assert.equal(metadata.api.id, MODEL.modelID);
+  return metadata; // Preserve every field; the unchanged native client requires deep equality.
+}
+export async function validateMetadataSources({ pins, modelBytes, addendumBytes, sourceRoot = ROOT }) {
+  const metadata = checkedModelMetadata(modelBytes, pins.modelMetadataSHA256);
+  assert(digest(pins.metadataAddendumSHA256), "Reviewed metadata addendum SHA-256 is required");
+  assert.equal(hash(addendumBytes), pins.metadataAddendumSHA256, "Changed reviewed metadata addendum");
+  const directory = path.join(sourceRoot, "docs/plans/observed-output");
+  checkedModelMetadata(await readFile(path.join(directory, MODEL_METADATA_FILE)), pins.modelMetadataSHA256);
+  assert.equal(hash(await readFile(path.join(directory, METADATA_ADDENDUM))), pins.metadataAddendumSHA256, "Current metadata addendum differs from reviewed source");
+  return metadata;
 }
 export function validateQualification(pins, bytes) {
   assert.equal(hash(bytes), pins.qualificationSHA256, "Changed reviewed qualification"); const q = JSON.parse(bytes);
@@ -166,7 +187,9 @@ export async function prepare({ candidateRoot, qualification, pins, pinsSHA256, 
   const { describeCodeMode } = await import(pathToFileURL(path.join(HERE, "codemode-runtime.mjs")).href), descriptor = await describeCodeMode({ dependenciesRoot, expectedRuntime: trusted.runtime });
   await validateRuntime({ dependenciesRoot, pins: trusted, descriptor }); assets.set("runtime-descriptor.json", Buffer.from(json(descriptor)));
   add("runtime-package-lock.json", await readFile(path.join(dependenciesRoot, "package-lock.json")), trusted.runtime.packageLockSHA256);
-  add("client-model.json", await readFile(path.join(ROOT, "docs/plans/observed-output/client-model-nemotron.json")), MODEL_METADATA_SHA256);
+  const modelBytes = await readFile(path.join(ROOT, "docs/plans/observed-output", MODEL_METADATA_FILE));
+  checkedModelMetadata(modelBytes, trusted.modelMetadataSHA256); add("client-model.json", modelBytes, trusted.modelMetadataSHA256);
+  add(METADATA_ADDENDUM, await readFile(path.join(ROOT, "docs/plans/observed-output", METADATA_ADDENDUM)), trusted.metadataAddendumSHA256);
   assets.set("client-config.json", Buffer.from(json(clientConfig(SYSTEM))));
   const corpus = buildCorpus(JSON.parse(assets.get("oracle.json")), JSON.parse(assets.get("rubric.json")), sources);
   out = path.resolve(out); await mkdir(out); const files = []; for (const [file, bytes] of assets) files.push(await put(out, file, bytes));
@@ -187,9 +210,10 @@ export async function validateBundle(bundle, manifestSHA256, pinsSHA256) {
   const pins = checkedPins(files.get("pins.json"), pinsSHA256), q = validateQualification(pins, files.get("qualification.json"));
   assert.equal(manifest.expectedResponseModel, pins.expectedResponseModel); assert.equal(manifest.expectedResponseProvider, pins.expectedResponseProvider);
   assert.deepEqual(manifest.candidate, { revision: q.candidateSHA, sourceTree: q.sourceTree, treeSHA256: q.treeSHA256 });
-  const fixed = ["pins.json", "qualification.json", PROTOCOL, "oracle.json", "rubric.json", "runtime-descriptor.json", "runtime-package-lock.json", "client-model.json", "client-config.json", "candidate/package.json", "harness/kafka-copy-oracle.ts"];
+  const fixed = ["pins.json", "qualification.json", PROTOCOL, METADATA_ADDENDUM, "oracle.json", "rubric.json", "runtime-descriptor.json", "runtime-package-lock.json", "client-model.json", "client-config.json", "candidate/package.json", "harness/kafka-copy-oracle.ts"];
   for (const [file, key] of [[PROTOCOL, "protocolSHA256"], ["oracle.json", "oracleSHA256"], ["rubric.json", "rubricSHA256"], ["harness/kafka-copy-oracle.ts", "reconstructionOracleSHA256"], ["candidate/package.json", "packageSHA256"], ["runtime-descriptor.json", "runtimeDescriptorSHA256"]]) assert.equal(hash(files.get(file)), pins[key], `Changed reviewed artifact: ${file}`);
-  assert.equal(hash(files.get("runtime-package-lock.json")), pins.runtime.packageLockSHA256); assert.equal(hash(files.get("client-model.json")), MODEL_METADATA_SHA256);
+  assert.equal(hash(files.get("runtime-package-lock.json")), pins.runtime.packageLockSHA256);
+  await validateMetadataSources({ pins, modelBytes: files.get("client-model.json"), addendumBytes: files.get(METADATA_ADDENDUM) });
   const config = JSON.parse(files.get("client-config.json")); assert.deepEqual(config, clientConfig(SYSTEM));
   for (const [file, sha256] of Object.entries(pins.harnessSHA256)) { const name = "harness/" + file; fixed.push(name); assert.equal(hash(files.get(name)), sha256); assert.equal(hash(await readFile(path.join(HERE, file))), sha256, "Use the frozen harness"); }
   for (const item of q.builtFiles) { const name = "candidate/dist/" + item.file; fixed.push(name); assert.equal(hash(files.get(name)), item.sha256); }
