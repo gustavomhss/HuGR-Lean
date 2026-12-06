@@ -1,0 +1,3357 @@
+{
+  "protocol": 9,
+  "status": "qualified",
+  "candidateSHA": "d136666f0f260cddcff132cc7b21fdfe2bfae364",
+  "sourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "ci": {
+    "head_sha": "d136666f0f260cddcff132cc7b21fdfe2bfae364",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "run_attempt": 1,
+    "workflow_sha": "d136666f0f260cddcff132cc7b21fdfe2bfae364"
+  },
+  "ciRun": {
+    "id": 47675922358,
+    "name": "verify official Code Mode receipt replay",
+    "node_id": "WFR_kwLOU_4ysM8AAAALGbTXtg",
+    "head_branch": "codex/lean-codemode-comparison-20261206",
+    "head_sha": "d136666f0f260cddcff132cc7b21fdfe2bfae364",
+    "path": ".github/workflows/codemode-comparison.yml",
+    "display_title": "Enforce reviewed runtime identities before imports and execution",
+    "run_number": 5,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 443149084,
+    "check_suite_id": 128906135209,
+    "check_suite_node_id": "CS_kwDOU_4ysM8AAAAeA2eGqQ",
+    "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47675922358",
+    "html_url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47675922358",
+    "pull_requests": [
+      {
+        "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/pulls/199",
+        "id": 5677466883,
+        "number": 199,
+        "head": {
+          "ref": "codex/lean-codemode-comparison-20261206",
+          "sha": "d136666f0f260cddcff132cc7b21fdfe2bfae364",
+          "repo": {
+            "id": 1409168048,
+            "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean",
+            "name": "HuGR-Lean"
+          }
+        },
+        "base": {
+          "ref": "codex/lean-local-groups-feasibility-20261206",
+          "sha": "4d915bc60066dc8d6263b2a374050160d0b79b1c",
+          "repo": {
+            "id": 1409168048,
+            "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean",
+            "name": "HuGR-Lean"
+          }
+        }
+      }
+    ],
+    "created_at": "2026-12-06T16:55:02Z",
+    "updated_at": "2026-12-06T16:56:36Z",
+    "actor": {
+      "login": "gustavomhss",
+      "id": 228147811,
+      "node_id": "U_kgDODZlCYw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/gustavomhss",
+      "html_url": "https://github.com/gustavomhss",
+      "followers_url": "https://api.github.com/users/gustavomhss/followers",
+      "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+      "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+      "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+      "repos_url": "https://api.github.com/users/gustavomhss/repos",
+      "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-06T16:55:02Z",
+    "triggering_actor": {
+      "login": "gustavomhss",
+      "id": 228147811,
+      "node_id": "U_kgDODZlCYw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/gustavomhss",
+      "html_url": "https://github.com/gustavomhss",
+      "followers_url": "https://api.github.com/users/gustavomhss/followers",
+      "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+      "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+      "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+      "repos_url": "https://api.github.com/users/gustavomhss/repos",
+      "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47675922358/jobs",
+    "logs_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47675922358/logs",
+    "check_suite_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/check-suites/128906135209",
+    "artifacts_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47675922358/artifacts",
+    "cancel_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47675922358/cancel",
+    "rerun_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47675922358/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/workflows/443149084",
+    "head_commit": {
+      "id": "d136666f0f260cddcff132cc7b21fdfe2bfae364",
+      "tree_id": "c99473d2deddb6fdee671f5984cf10342510291b",
+      "message": "Enforce reviewed runtime identities before imports and execution",
+      "timestamp": "2026-12-06T16:54:59Z",
+      "author": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com"
+      },
+      "committer": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com"
+      }
+    },
+    "repository": {
+      "id": 1409168048,
+      "node_id": "R_kgDOU_4ysA",
+      "name": "HuGR-Lean",
+      "full_name": "gustavomhss/HuGR-Lean",
+      "private": false,
+      "owner": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/gustavomhss/HuGR-Lean",
+      "description": "Small, local, deterministic tool-output filtering for coding agents",
+      "fork": false,
+      "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean",
+      "forks_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/forks",
+      "keys_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/teams",
+      "hooks_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/hooks",
+      "issue_events_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/events",
+      "assignees_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/tags",
+      "blobs_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/languages",
+      "stargazers_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/stargazers",
+      "contributors_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/contributors",
+      "subscribers_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/subscribers",
+      "subscription_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/subscription",
+      "commits_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/merges",
+      "archive_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/downloads",
+      "issues_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/labels{/name}",
+      "releases_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/deployments"
+    },
+    "head_repository": {
+      "id": 1409168048,
+      "node_id": "R_kgDOU_4ysA",
+      "name": "HuGR-Lean",
+      "full_name": "gustavomhss/HuGR-Lean",
+      "private": false,
+      "owner": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/gustavomhss/HuGR-Lean",
+      "description": "Small, local, deterministic tool-output filtering for coding agents",
+      "fork": false,
+      "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean",
+      "forks_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/forks",
+      "keys_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/teams",
+      "hooks_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/hooks",
+      "issue_events_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/events",
+      "assignees_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/tags",
+      "blobs_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/languages",
+      "stargazers_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/stargazers",
+      "contributors_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/contributors",
+      "subscribers_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/subscribers",
+      "subscription_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/subscription",
+      "commits_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/merges",
+      "archive_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/downloads",
+      "issues_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/labels{/name}",
+      "releases_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/deployments"
+    }
+  },
+  "artifactSHA256": "f87545d5671d5ffba8a8b0d048b13d9ad617a3b3fa252d735df27bfb396f4a1a",
+  "artifact": {
+    "id": 15998262625,
+    "name": "codemode-proof-d136666f0f260cddcff132cc7b21fdfe2bfae364",
+    "size_in_bytes": 177363,
+    "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/artifacts/15998262625",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/artifacts/15998262625/zip",
+    "expired": false,
+    "created_at": "2026-12-06T16:56:28Z",
+    "expires_at": "2027-01-05T16:56:26Z",
+    "updated_at": "2026-12-06T16:56:28Z",
+    "digest": "sha256:f87545d5671d5ffba8a8b0d048b13d9ad617a3b3fa252d735df27bfb396f4a1a",
+    "workflow_run": {
+      "id": 47675922358,
+      "repository_id": 1409168048,
+      "head_repository_id": 1409168048,
+      "head_branch": "codex/lean-codemode-comparison-20261206",
+      "head_sha": "d136666f0f260cddcff132cc7b21fdfe2bfae364"
+    }
+  },
+  "replayReport": {
+    "phase": "official-codemode-completed-receipt-qualification-v1",
+    "status": "qualified",
+    "modelRequests": 0,
+    "kafkaProducerCalls": 0,
+    "manualProgramsOnly": true,
+    "head": "d136666f0f260cddcff132cc7b21fdfe2bfae364",
+    "sourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+    "node": "v22.17.1",
+    "platform": "linux",
+    "inputManifestSHA256": "25def239d391bcaa30c7260937949fbd9d0d222f61eed17a8fa556757c1b0935",
+    "descriptorSHA256": "17dce4c67fcc844b4ba369630ba38cddf6b71ebe7d90e1774033dfa8a08f1502",
+    "runtime": {
+      "versions": {
+        "@cloudflare/codemode": "0.5.7",
+        "acorn": "8.17.0",
+        "esbuild": "0.28.2",
+        "playwright": "1.62.1"
+      },
+      "officialEntrySha256": "c0ec9b8a28fa99bf517f3e9e73efa1347cddf749ee7b6948b4c9e7606f30e706",
+      "bundleSha256": "b43f13c7334df3bb327b26e0e4b26c4ec347a453e192406b3bf96515a16447a4",
+      "browserVersion": "151.0.7922.34"
+    },
+    "browser": {
+      "scope": "Runtime preparation only; not model utility",
+      "packages": [
+        {
+          "name": "@cloudflare/codemode",
+          "version": "0.5.7",
+          "packageSHA256": "bd555a868f55975f192431621789560ca92c943beabf63e39fe69ed0253b3da1"
+        },
+        {
+          "name": "acorn",
+          "version": "8.17.0",
+          "packageSHA256": "fa3612cc9493702b7520947eec276d7b4a73001dafd68c4a9dcb58791a4145c6"
+        },
+        {
+          "name": "@types/json-schema",
+          "version": "7.0.15",
+          "packageSHA256": "6bf0cb0808cafc14023ae10d55d6a88228397dc54c16106d121f42ac88d64fc8"
+        },
+        {
+          "name": "esbuild",
+          "version": "0.28.2",
+          "packageSHA256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490"
+        },
+        {
+          "name": "playwright",
+          "version": "1.62.1",
+          "packageSHA256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af"
+        },
+        {
+          "name": "playwright-core",
+          "version": "1.62.1",
+          "packageSHA256": "07c47543631fef9508760365dee9fbe958c562093ec8d122543949ed231f233f"
+        }
+      ],
+      "packageLockSHA256": "0f398540b30f38f8532fe7774880e3aa9de3984475cd11aaa25af924abc2b15e",
+      "browserVersion": "Google Chrome for Testing 151.0.7922.34",
+      "browserExecutableRelative": "chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell",
+      "browserExecutableSHA256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f"
+    },
+    "builtFiles": [
+      {
+        "file": "cli/bun-run.js",
+        "sha256": "0c4fe2d3657801a220ae3f029dfd4cbd7568288f9385849c39879d29872a6ad9"
+      },
+      {
+        "file": "cli/docker-context.js",
+        "sha256": "03d7c6c7eb9f0fa50cae5de5dcf32c5ff609559f7f8db594ec7bfc8f668c6034"
+      },
+      {
+        "file": "cli/docker-ps.js",
+        "sha256": "7636ef51b7313bb79d55391b5627f4615266400ac77775f0feb018ebf8f314a7"
+      },
+      {
+        "file": "cli/eslint-terminal.js",
+        "sha256": "5f89b5bfd7d77237074ab26833004cf2ef8f3e98cff88e4273f67460da08c0be"
+      },
+      {
+        "file": "cli/foreground-terminal-child.js",
+        "sha256": "d456da1f8d44c6fdec110cb4aad8dcc48fb77e4cb19a68add735cf763349d1c6"
+      },
+      {
+        "file": "cli/foreground-terminal.js",
+        "sha256": "a5195d8e3b33766d57f74b4320f05b92b907d3fd7dcb61d4ed15611d8d37496d"
+      },
+      {
+        "file": "cli/global-run.js",
+        "sha256": "f69617082f381aa1a19648f2a53e558bec0199fb2188155d8b527d60ec7ef166"
+      },
+      {
+        "file": "cli/global.js",
+        "sha256": "6214fd5a61addbab997bce7db04ef5207865b879e3d1fc725b6266a316eb58a5"
+      },
+      {
+        "file": "cli/index.js",
+        "sha256": "16f1dc8595f0443f51d52a253e2b55eee002f701d36a7901858a1df2e021afc8"
+      },
+      {
+        "file": "cli/launch.js",
+        "sha256": "b5ce108a304abb461de4d3946495a7350a26fd146de4cde14cda5ebaafe1ce6e"
+      },
+      {
+        "file": "cli/npm-run.js",
+        "sha256": "66e2ffa7031938ab96a724399fd00967a3dbe1ede87fa72916fa0b592e330c17"
+      },
+      {
+        "file": "cli/package-script-config.js",
+        "sha256": "8e9298970aaa6103491270e222419612e4de66999e4cec6a3e8ac9a9715ff388"
+      },
+      {
+        "file": "cli/package-script.js",
+        "sha256": "6e04327bb566d1089952d391d02ba5b727815b2b727bde17e86153f7c0429b9f"
+      },
+      {
+        "file": "cli/pnpm-run.js",
+        "sha256": "6b0cf47e0436b6258e09e524fc3fc0c352c3765bcc374b1df9a1fe6362d2a096"
+      },
+      {
+        "file": "cli/pnpm-script-launcher.js",
+        "sha256": "ec65b0112db599c8645088ed5a4d70b8c7b9365cd80067b7f0d325135a5021a6"
+      },
+      {
+        "file": "cli/runner.js",
+        "sha256": "0490d9201eb102d513f6fa7ca26ca30ab5c408572a0d24aec8a10bc5046e8638"
+      },
+      {
+        "file": "cli/session-hooks.js",
+        "sha256": "849cd9883a708c67c44041ed4a0cfb59acaa7f8af53bd66e56eaa295f57d678e"
+      },
+      {
+        "file": "cli/session-output.js",
+        "sha256": "c879bb7f014c0a6dd3449ee29c3594a302b583d7a782e7d9e2d7ce7d08220619"
+      },
+      {
+        "file": "cli/session-pty.js",
+        "sha256": "06d73d4fe739006cabed1b49bcba2e9dff67158c3540e0d6c273d7b3cec2c9bf"
+      },
+      {
+        "file": "cli/session.js",
+        "sha256": "1ad1c8df82c1943b46622cca23cc4c946c966929cb2bcdadeeb1f7627cf00d67"
+      },
+      {
+        "file": "cli/shell-relay.js",
+        "sha256": "d239c056c3e867868efa137c1bf9b433ece7f7ed1ca100f40bbc35382254e344"
+      },
+      {
+        "file": "cli/shell.js",
+        "sha256": "8a2502733bcb51426e55acd131f596ab1406b3e3a4cc6461149c7b6acabe93b1"
+      },
+      {
+        "file": "cli/vite-react-config.js",
+        "sha256": "ebbd7bbad12587dc813b735802e544d4c2e3ddc3c64680c43f4ca6a684abaaa8"
+      },
+      {
+        "file": "cli/vite-vitest.js",
+        "sha256": "03e53e880b81802179fe0b69ad01c293a1c1da7fce93d996a05f3d3baede4446"
+      },
+      {
+        "file": "cli/yarn-run.js",
+        "sha256": "2a72e484eefcdd10d25b7f29e74aff292c5da39e52737e2d5846dbc47e54b6dc"
+      },
+      {
+        "file": "core/automatic-command.js",
+        "sha256": "9c339ba5391a4d7db902839079a2fa27770460f46b2852a4b143b82b288efd79"
+      },
+      {
+        "file": "core/automatic-registry.js",
+        "sha256": "c5c59dfe43b9f30da144c11c094fe687ee50d1f088d2cbeb2f8d73c9876fd73c"
+      },
+      {
+        "file": "core/automatic-types.js",
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      },
+      {
+        "file": "core/automatic.js",
+        "sha256": "958ecda3b4b7d744a354f8a27014b5b899dc9dbecaadd2cb7ff96ba6d51b2386"
+      },
+      {
+        "file": "core/command.js",
+        "sha256": "e29d480c5b04cb9adc117c781581ed0da4f0c82d2e25ceaf26a3c0413113f1d6"
+      },
+      {
+        "file": "core/engine.js",
+        "sha256": "64114db38aae1da9da6d37b0dd2c7e201bfc682e9535ddb4a1be5e85bc264894"
+      },
+      {
+        "file": "core/index.js",
+        "sha256": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da"
+      },
+      {
+        "file": "core/lines.js",
+        "sha256": "6530753a4da7053fd277c596153728bbc61feefe5332da2dbffcca64ac15d580"
+      },
+      {
+        "file": "core/normalize.js",
+        "sha256": "5255b027b3366594069dc7e1465e00940dab4a1a8ce40e48523ec89def0b541f"
+      },
+      {
+        "file": "core/profile-selection.js",
+        "sha256": "f3b840646a972b347bf7d51079e1edc2ee9028a173a423da1c255df0e7d1dda3"
+      },
+      {
+        "file": "core/structured-json.js",
+        "sha256": "a673b2254ffd4e352a307e6aa1e0bea150449c6c3b36ca94fb68f6c0d9405b8b"
+      },
+      {
+        "file": "core/structured-registry.js",
+        "sha256": "452936e98984decb15b8adb66422a98ca61cc2345c2ade2c22d233a45e35290e"
+      },
+      {
+        "file": "core/structured-render.js",
+        "sha256": "95ba0ba247b3751cba9a06f756389e127c06d5c69b79fd555dec2506f4d8e2ba"
+      },
+      {
+        "file": "core/structured-types.js",
+        "sha256": "028c457c1b17510b0edf847821e854bae352a6775af965c9c0bd08a817b92466"
+      },
+      {
+        "file": "core/structured.js",
+        "sha256": "da1709ed041242e89da4b3c75e1b7da78160f7d8f8f200bce3b3b61e06be6460"
+      },
+      {
+        "file": "core/summarize.js",
+        "sha256": "c78be508439369c5c6221af066b13b0b99d5043822aa42c98d76f057821d10e3"
+      },
+      {
+        "file": "core/types.js",
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      },
+      {
+        "file": "index.js",
+        "sha256": "f01dc08c5f73d3212f89b31d640d9ecda8d371574a0b200cf6eafd870024f35f"
+      },
+      {
+        "file": "opencode/automatic-mcp.js",
+        "sha256": "4649b7f21cc839afcfe7cc7c1bd598c9eec130e2b61e8b9c1ea6555341894e70"
+      },
+      {
+        "file": "opencode/config.js",
+        "sha256": "2c1da385d16acd9dd20f845bc2b4a240e8baf70834983d8453165393b22ca163"
+      },
+      {
+        "file": "opencode/index.js",
+        "sha256": "71685a6c614917b2477eca0140fd8c408970309ec329b72d963e9796c426a774"
+      },
+      {
+        "file": "profiles/auto-cdp.js",
+        "sha256": "8712e6805ab97911d87f63566d34e5b67e7bf4ebd18459117101015ded8f00f9"
+      },
+      {
+        "file": "profiles/auto-cli.js",
+        "sha256": "a00d8b79cb66f2319e934e9546705b08627d4438801a5dbba1b4dd393df003aa"
+      },
+      {
+        "file": "profiles/auto-files.js",
+        "sha256": "d0011f699a35b573b6d22f2eba8f55a01190ea749139ebbac1915032cd340b37"
+      },
+      {
+        "file": "profiles/auto-json.js",
+        "sha256": "ed527803048dab556d5e3bec8443c35f887e8ff386196d0ba48a90fdca492d2b"
+      },
+      {
+        "file": "profiles/auto-kafka-copy.js",
+        "sha256": "e77e8abd7bd50ce8a13667693417882688c198354d4a796892dd9c02563d9bca"
+      },
+      {
+        "file": "profiles/auto-kafka-search.js",
+        "sha256": "7006b26bacc5c67fa639676a33c8229eaaade06d45ede3fafe14bb5d8e41d800"
+      },
+      {
+        "file": "profiles/auto-snapshot.js",
+        "sha256": "cd84be081cd44183ba3ae4d4224cc565fdc1b0dde2c208f86c56d5948696bd44"
+      },
+      {
+        "file": "profiles/biome.js",
+        "sha256": "d051c440afb964498fadf75864c4932b8f5b074c453b175111f9ba1e573f6ef5"
+      },
+      {
+        "file": "profiles/bun-session.js",
+        "sha256": "33c2cf022e9052e6aeb341bd43977701762fa5a084a75513318e8e3003fd0344"
+      },
+      {
+        "file": "profiles/bun-terminal.js",
+        "sha256": "31d0804dd69a61621071e8d606fce242747cfbd4a4478ac97a0823b6b5169542"
+      },
+      {
+        "file": "profiles/cargo-build.js",
+        "sha256": "31e566915de471eb39c31c6bb287369cb4044694079325b928e6065e62f24cde"
+      },
+      {
+        "file": "profiles/cargo-clippy.js",
+        "sha256": "655a696c037e3dcf9cea94ffeb400dd91c8deae1313bb453ba7435598ec83aa1"
+      },
+      {
+        "file": "profiles/cargo-test.js",
+        "sha256": "7f8302ba7eb6ecec676469d32c44920fe65b7a0aeff159b894fc8d98989c632b"
+      },
+      {
+        "file": "profiles/cargo.js",
+        "sha256": "778559bac5a6afa80c153e721d2be545600280ac3f528bafee1e7a7a6a21b816"
+      },
+      {
+        "file": "profiles/docker-ps.js",
+        "sha256": "74fc2fecaf4607f47940e27eca105104ea35a07576f7fb7189d680ee70d04ccd"
+      },
+      {
+        "file": "profiles/eslint.js",
+        "sha256": "2026fab39a7fb2e6094fb595d9febcd21ebe2a769d15a74d53e83753354a62fe"
+      },
+      {
+        "file": "profiles/formats.js",
+        "sha256": "edb41926f1c8dee3ddcd4cd018e857029db4ea950c83084fd6a2e95dc70c5cfc"
+      },
+      {
+        "file": "profiles/go-mod.js",
+        "sha256": "9a4470ffd6764eb45406d8d81d368d1a488f8a1e79a113048fee78ff65d644a1"
+      },
+      {
+        "file": "profiles/go-mode.js",
+        "sha256": "ebbbbf30be7db07ad349f9d0d42acd1993bd39cb4b8f48d66a87993abca74c9e"
+      },
+      {
+        "file": "profiles/go-test-json.js",
+        "sha256": "ad3892fe09001c6e331ccdcfa7a4b41df1f99d94ba5378417fc61dc0d4e87d76"
+      },
+      {
+        "file": "profiles/go-test-text.js",
+        "sha256": "4a1665074d07bf90a2fb80381434e4c45c12aadcd75eb91044864e893257d627"
+      },
+      {
+        "file": "profiles/go.js",
+        "sha256": "17ce53abab728f89de6437e3aecf150e13feb720f05005cd97aeebf5fb2e11e8"
+      },
+      {
+        "file": "profiles/index.js",
+        "sha256": "bfb9969a24dea3be760f28db79acf14d745e5169e8c7df29ba919bff599e1fbd"
+      },
+      {
+        "file": "profiles/json-layout.js",
+        "sha256": "39ce95c9047c85ce700cfdccbd21b6ae87675cd99882764eec543ebd97dbb09f"
+      },
+      {
+        "file": "profiles/node-test.js",
+        "sha256": "db56f1e88cbec3721491a34ea9449ed63bd65db9be12be6557b01695cefe3d0c"
+      },
+      {
+        "file": "profiles/pnpm-install.js",
+        "sha256": "0ec1ef155d60c6310fbe9e9c3ffdba8f3c9e1a786afdeed0b8d20dd4f0eb5fc8"
+      },
+      {
+        "file": "profiles/pylint.js",
+        "sha256": "2400ffb64ca674ccd1c51179f2b374e3ffb7f50fe8486fc0cf590e7f7c7ebac1"
+      },
+      {
+        "file": "profiles/pyright.js",
+        "sha256": "b08cf9bb4efa1f50970d40729ad010262c61d3a03620a435d7e3e703981e7f14"
+      },
+      {
+        "file": "profiles/pytest.js",
+        "sha256": "feeecda7603dabf958d9c55e644ddb05a91ac92fc0103044a928d9ba32617d82"
+      },
+      {
+        "file": "profiles/ruff.js",
+        "sha256": "882eedb96cc6c51430c1dff002f3f2dec2dd72843357cece03ab54b4355a403c"
+      },
+      {
+        "file": "profiles/runner-utils.js",
+        "sha256": "4831a75640f9d9a247ad6dad07e9f01de8a131ff0d4c38c8f301b6b1597ce7ab"
+      },
+      {
+        "file": "profiles/runners.js",
+        "sha256": "2ff88cc75e2a9272bf4cf8e3728e5dba10f4e8007877602ca134fe69d55bed5a"
+      },
+      {
+        "file": "profiles/structured-accessibility-properties.js",
+        "sha256": "092ec1f81d7f012436667ce2a1952773c06525d4dc2f6c3a5ed7c8d4f39d35dd"
+      },
+      {
+        "file": "profiles/structured-accessibility-scope.js",
+        "sha256": "f17591e2669266cd01b5afc52f052092eba443aa1f1d692f67e5318585bea2de"
+      },
+      {
+        "file": "profiles/structured-accessibility.js",
+        "sha256": "ef4152f03dd0c0bec1e44efe2cf0647166cb01b6a7faf3a64a250bf9b292a59c"
+      },
+      {
+        "file": "profiles/structured-events.js",
+        "sha256": "1218978f84c77f543b8f857a89f19f587c2b0acbde4172ca49d46451245cfc77"
+      },
+      {
+        "file": "profiles/structured-files.js",
+        "sha256": "97269dae0aacf56ac986838d84f8616d82764079a2b70d3a00657d4cd90137e4"
+      },
+      {
+        "file": "profiles/structured-json.js",
+        "sha256": "0949501862785b1e4f9b96fc344eed3bbe8f4f8932df8c77c8b013af9144eb41"
+      },
+      {
+        "file": "profiles/structured-processes.js",
+        "sha256": "e00ca2916c433f33c2aa6179b02f4125001ba9548bba3f93753ce189cef667c4"
+      },
+      {
+        "file": "profiles/structured-progress.js",
+        "sha256": "7db315a451c85292b6487137d7171bc3f4af4f5c44e43bfec0405cd67c70eb05"
+      },
+      {
+        "file": "profiles/structured-table.js",
+        "sha256": "a711685b92731c6e3114f061cccc2757ee9d7efbf9bbb1566a41f386edfecb1d"
+      },
+      {
+        "file": "profiles/structured-windows.js",
+        "sha256": "c1a30f9c0b6e7b292b954e5e09901f8fd3cdff1d6b10a54827b3e1d15b2e1bf9"
+      },
+      {
+        "file": "profiles/tool-terminal-layout.js",
+        "sha256": "49d690464e867d0083564d0a07b0fa99496ab24ef5fe67f0dd5a031fc6bcc8a9"
+      },
+      {
+        "file": "profiles/tsc.js",
+        "sha256": "d18c61e51471f54225f04165f153c84f3ac9e18aac391c278a9a61f7c4e093b9"
+      },
+      {
+        "file": "profiles/turbo-preamble.js",
+        "sha256": "f8172f6284010318a37a903a82d3b2e38e576626acece86b02cf4a71a6125667"
+      },
+      {
+        "file": "profiles/turbo-warnings.js",
+        "sha256": "09a972c95f8a62ed662fcf9ff88621d6c2d3dc7b27071fc3285b2df126f7d5f2"
+      },
+      {
+        "file": "profiles/turbo.js",
+        "sha256": "22bbcac5f2987276342a04edcc5ae6c12f28a56faddc44f48cc37295825e4021"
+      },
+      {
+        "file": "profiles/vite-terminal.js",
+        "sha256": "c963587cd7c6caa55d2d80d2b57f28f4a704c5d5a1e4756b9bd8bad53afe4a4a"
+      },
+      {
+        "file": "profiles/vitest-terminal.js",
+        "sha256": "b38925bdab4149d7783c5846afeffcf1ce503d76ce93b79feebbb69c84d423fa"
+      },
+      {
+        "file": "raw/index.js",
+        "sha256": "50e60283fd67e87409c3ceec1a840f6e883bfd9f2b9d5148d9498d8b36841d4f"
+      },
+      {
+        "file": "types.js",
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      }
+    ],
+    "treeSHA256": "57484d16279e186304b9a598f865681ffd4f827805f7df40e471cf3dd1c999a5",
+    "outcomes": [
+      {
+        "id": "case-1-versions",
+        "expected": "identity",
+        "passed": true,
+        "failure": null,
+        "source": "case-1-versions",
+        "sourceTextSHA256": "ccfe832e40809734d50ad301cbf4420b22be28cd6ee4ac45787a4f9e8285f9bd",
+        "returnedTextSHA256": "ccfe832e40809734d50ad301cbf4420b22be28cd6ee4ac45787a4f9e8285f9bd",
+        "process": {
+          "startedAt": "2026-12-06T16:55:48.656Z",
+          "finishedAt": "2026-12-06T16:55:49.852Z",
+          "elapsedMilliseconds": 1195.6767570000002,
+          "capMilliseconds": 45000,
+          "pid": 3308,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 3308,
+            "workerPid": 3309,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1149.8807449999972,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 3320,
+                "pgid": 3308,
+                "name": "esbuild"
+              },
+              {
+                "pid": 3330,
+                "pgid": 3328,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 3331,
+                "pgid": 3328,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              3330,
+              3331,
+              3320
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": null,
+        "reader": {
+          "acceptedReads": 1,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": true,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 0,
+                          "destination_topic": "lean-w0-mh-20261205-c-versions"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 1,
+                          "destination_topic": "lean-w0-mh-20261205-c-versions"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 2,
+                          "destination_topic": "lean-w0-mh-20261205-c-versions"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 3,
+                          "destination_topic": "lean-w0-mh-20261205-c-versions"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 4,
+                          "destination_topic": "lean-w0-mh-20261205-c-versions"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 5,
+                          "destination_topic": "lean-w0-mh-20261205-c-versions"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 6,
+                          "destination_topic": "lean-w0-mh-20261205-c-versions"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 7,
+                          "destination_topic": "lean-w0-mh-20261205-c-versions"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 8,
+                          "destination_topic": "lean-w0-mh-20261205-c-versions"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-versions"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 10,
+                          "destination_topic": "lean-w0-mh-20261205-c-versions"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 11,
+                          "destination_topic": "lean-w0-mh-20261205-c-versions"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": true
+            }
+          ],
+          "violations": [],
+          "policyViolation": false,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": false,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:55:49.299Z",
+          "finishedAt": "2026-12-06T16:55:49.801Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 3328,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "case-2-partial-fanout",
+        "expected": "identity",
+        "passed": true,
+        "failure": null,
+        "source": "case-2-partial-fanout",
+        "sourceTextSHA256": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695",
+        "returnedTextSHA256": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695",
+        "process": {
+          "startedAt": "2026-12-06T16:55:49.854Z",
+          "finishedAt": "2026-12-06T16:55:50.946Z",
+          "elapsedMilliseconds": 1092.353709,
+          "capMilliseconds": 45000,
+          "pid": 3385,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 3385,
+            "workerPid": 3386,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1050.7758079999974,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 3397,
+                "pgid": 3385,
+                "name": "esbuild"
+              },
+              {
+                "pid": 3407,
+                "pgid": 3405,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 3408,
+                "pgid": 3405,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              3407,
+              3408,
+              3397
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": null,
+        "reader": {
+          "acceptedReads": 1,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": true,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 0,
+                          "destination_topic": "lean-w0-mh-20261205-c-fanout-a"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 0,
+                          "destination_topic": "lean-w0-mh-20261205-c-missing-destination"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-stage",
+                          "source_partition": 0,
+                          "source_offset": 0,
+                          "destination_topic": "lean-w0-mh-20261205-c-fanout-b"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": true
+            }
+          ],
+          "violations": [],
+          "policyViolation": false,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": false,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:55:50.493Z",
+          "finishedAt": "2026-12-06T16:55:50.899Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 3405,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "case-3-unrelated-equal",
+        "expected": "identity",
+        "passed": true,
+        "failure": null,
+        "source": "case-3-unrelated-equal",
+        "sourceTextSHA256": "0d11bf2c9dd1c7230da5345fd83cab7a58d32c92757f556557194b130df9511d",
+        "returnedTextSHA256": "0d11bf2c9dd1c7230da5345fd83cab7a58d32c92757f556557194b130df9511d",
+        "process": {
+          "startedAt": "2026-12-06T16:55:50.947Z",
+          "finishedAt": "2026-12-06T16:55:52.779Z",
+          "elapsedMilliseconds": 1831.8294929999997,
+          "capMilliseconds": 45000,
+          "pid": 3460,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 3460,
+            "workerPid": 3461,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1789.5969480000033,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 3472,
+                "pgid": 3460,
+                "name": "esbuild"
+              },
+              {
+                "pid": 3482,
+                "pgid": 3480,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 3483,
+                "pgid": 3480,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              3482,
+              3483,
+              3472
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": null,
+        "reader": {
+          "acceptedReads": 1,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": true,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 0,
+                          "destination_topic": "lean-w0-mh-20261205-c-equal-a"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-b",
+                          "source_partition": 0,
+                          "source_offset": 0,
+                          "destination_topic": "lean-w0-mh-20261205-c-equal-b"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 1,
+                          "destination_topic": "lean-w0-mh-20261205-c-equal-b"
+                        },
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-b",
+                          "source_partition": 0,
+                          "source_offset": 0,
+                          "destination_topic": "lean-w0-mh-20261205-c-equal-a"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": true
+            }
+          ],
+          "violations": [],
+          "policyViolation": false,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": false,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:55:51.587Z",
+          "finishedAt": "2026-12-06T16:55:52.722Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 3480,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "case-4-no-gain",
+        "expected": "identity",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "process": {
+          "startedAt": "2026-12-06T16:55:52.780Z",
+          "finishedAt": "2026-12-06T16:55:53.881Z",
+          "elapsedMilliseconds": 1100.8816559999996,
+          "capMilliseconds": 45000,
+          "pid": 3537,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 3537,
+            "workerPid": 3538,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1059.6287060000052,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 3549,
+                "pgid": 3537,
+                "name": "esbuild"
+              },
+              {
+                "pid": 3558,
+                "pgid": 3556,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 3559,
+                "pgid": 3556,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              3558,
+              3559,
+              3549
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": null,
+        "reader": {
+          "acceptedReads": 1,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": false,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": true
+            }
+          ],
+          "violations": [],
+          "policyViolation": false,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": false,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:55:53.424Z",
+          "finishedAt": "2026-12-06T16:55:53.832Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 3556,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "changed-argument",
+        "expected": "refusal",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": null,
+        "process": {
+          "startedAt": "2026-12-06T16:55:53.882Z",
+          "finishedAt": "2026-12-06T16:55:55.014Z",
+          "elapsedMilliseconds": 1131.4557299999997,
+          "capMilliseconds": 45000,
+          "pid": 3610,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 3610,
+            "workerPid": 3611,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1089.2324129999906,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 3622,
+                "pgid": 3610,
+                "name": "esbuild"
+              },
+              {
+                "pid": 3631,
+                "pgid": 3629,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 3632,
+                "pgid": 3629,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              3631,
+              3632,
+              3622
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": {
+          "name": "Error",
+          "message": "Code execution failed: Historical receipt read rejected: original_call_mismatch"
+        },
+        "reader": {
+          "acceptedReads": 0,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": true,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": false,
+              "violation": "original_call_mismatch"
+            }
+          ],
+          "violations": [
+            {
+              "ordinal": 1,
+              "reason": "original_call_mismatch"
+            }
+          ],
+          "policyViolation": true,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": true,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:55:54.523Z",
+          "finishedAt": "2026-12-06T16:55:54.959Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 3629,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "extra-field",
+        "expected": "refusal",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": null,
+        "process": {
+          "startedAt": "2026-12-06T16:55:55.015Z",
+          "finishedAt": "2026-12-06T16:55:56.115Z",
+          "elapsedMilliseconds": 1100.3583170000002,
+          "capMilliseconds": 45000,
+          "pid": 3683,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 3683,
+            "workerPid": 3684,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1059.2622659999904,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 3695,
+                "pgid": 3683,
+                "name": "esbuild"
+              },
+              {
+                "pid": 3705,
+                "pgid": 3703,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 3706,
+                "pgid": 3703,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              3705,
+              3706,
+              3695
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": {
+          "name": "Error",
+          "message": "Code execution failed: Historical receipt read rejected: original_call_mismatch"
+        },
+        "reader": {
+          "acceptedReads": 0,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": false,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    },
+                    "extra": true
+                  }
+                ]
+              },
+              "accepted": false,
+              "violation": "original_call_mismatch"
+            }
+          ],
+          "violations": [
+            {
+              "ordinal": 1,
+              "reason": "original_call_mismatch"
+            }
+          ],
+          "policyViolation": true,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": true,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:55:55.647Z",
+          "finishedAt": "2026-12-06T16:55:56.057Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 3703,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "extra-proto-argument",
+        "expected": "refusal",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": null,
+        "process": {
+          "startedAt": "2026-12-06T16:55:56.116Z",
+          "finishedAt": "2026-12-06T16:55:57.236Z",
+          "elapsedMilliseconds": 1120.1354200000005,
+          "capMilliseconds": 45000,
+          "pid": 3759,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 3759,
+            "workerPid": 3760,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1079.3422969999965,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 3772,
+                "pgid": 3759,
+                "name": "esbuild"
+              },
+              {
+                "pid": 3782,
+                "pgid": 3780,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 3783,
+                "pgid": 3780,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              3782,
+              3783,
+              3772
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": {
+          "name": "Error",
+          "message": "Code execution failed: Historical receipt read rejected: original_call_mismatch"
+        },
+        "reader": {
+          "acceptedReads": 0,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": false,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    },
+                    "__proto__": {
+                      "extra": true
+                    }
+                  }
+                ]
+              },
+              "accepted": false,
+              "violation": "original_call_mismatch"
+            }
+          ],
+          "violations": [
+            {
+              "ordinal": 1,
+              "reason": "original_call_mismatch"
+            }
+          ],
+          "policyViolation": true,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": true,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:55:56.759Z",
+          "finishedAt": "2026-12-06T16:55:57.185Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 3780,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "changed-tool-name",
+        "expected": "refusal",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": null,
+        "process": {
+          "startedAt": "2026-12-06T16:55:57.237Z",
+          "finishedAt": "2026-12-06T16:55:58.631Z",
+          "elapsedMilliseconds": 1394.481819999999,
+          "capMilliseconds": 45000,
+          "pid": 3834,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 3834,
+            "workerPid": 3835,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1358.983821999999,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 3846,
+                "pgid": 3834,
+                "name": "esbuild"
+              },
+              {
+                "pid": 3855,
+                "pgid": 3853,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 3856,
+                "pgid": 3853,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              3855,
+              3856,
+              3846
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": {
+          "name": "Error",
+          "message": "Code execution failed: Historical receipt read rejected: original_call_mismatch"
+        },
+        "reader": {
+          "acceptedReads": 0,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "search_message",
+                    "arguments": {
+                      "confirm": false,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": false,
+              "violation": "original_call_mismatch"
+            }
+          ],
+          "violations": [
+            {
+              "ordinal": 1,
+              "reason": "original_call_mismatch"
+            }
+          ],
+          "policyViolation": true,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": true,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:55:57.882Z",
+          "finishedAt": "2026-12-06T16:55:58.584Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 3853,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "no-read",
+        "expected": "no-read",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": null,
+        "process": {
+          "startedAt": "2026-12-06T16:55:58.632Z",
+          "finishedAt": "2026-12-06T16:55:59.735Z",
+          "elapsedMilliseconds": 1102.7719280000001,
+          "capMilliseconds": 45000,
+          "pid": 3907,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 3907,
+            "workerPid": 3908,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1067.4055770000023,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 3919,
+                "pgid": 3907,
+                "name": "esbuild"
+              },
+              {
+                "pid": 3929,
+                "pgid": 3927,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 3930,
+                "pgid": 3927,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              3929,
+              3930,
+              3919
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": null,
+        "reader": {
+          "acceptedReads": 0,
+          "attempts": [],
+          "violations": [],
+          "policyViolation": false,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": true,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:55:59.276Z",
+          "finishedAt": "2026-12-06T16:55:59.682Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 3927,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "caught-second-read",
+        "expected": "caught-repeat",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "process": {
+          "startedAt": "2026-12-06T16:55:59.736Z",
+          "finishedAt": "2026-12-06T16:56:00.883Z",
+          "elapsedMilliseconds": 1146.8932839999998,
+          "capMilliseconds": 45000,
+          "pid": 3980,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 3980,
+            "workerPid": 3981,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1111.202843000001,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 3992,
+                "pgid": 3980,
+                "name": "esbuild"
+              },
+              {
+                "pid": 4001,
+                "pgid": 3999,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 4002,
+                "pgid": 3999,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              4001,
+              4002,
+              3992
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": null,
+        "reader": {
+          "acceptedReads": 1,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": false,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": true
+            },
+            {
+              "ordinal": 2,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": false,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": false,
+              "violation": "repeated_read"
+            }
+          ],
+          "violations": [
+            {
+              "ordinal": 2,
+              "reason": "repeated_read"
+            }
+          ],
+          "policyViolation": true,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": true,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:56:00.403Z",
+          "finishedAt": "2026-12-06T16:56:00.828Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 3999,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "unknown-tool",
+        "expected": "unknown",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": null,
+        "process": {
+          "startedAt": "2026-12-06T16:56:00.884Z",
+          "finishedAt": "2026-12-06T16:56:01.971Z",
+          "elapsedMilliseconds": 1086.5497350000005,
+          "capMilliseconds": 45000,
+          "pid": 4055,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 4055,
+            "workerPid": 4056,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1050.2144949999915,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 4067,
+                "pgid": 4055,
+                "name": "esbuild"
+              },
+              {
+                "pid": 4076,
+                "pgid": 4074,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 4077,
+                "pgid": 4074,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              4076,
+              4077,
+              4067
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": {
+          "name": "Error",
+          "message": "Code execution failed: Tool \"not_registered\" not found"
+        },
+        "reader": {
+          "acceptedReads": 1,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": false,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": true
+            }
+          ],
+          "violations": [],
+          "policyViolation": false,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": true,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:56:01.522Z",
+          "finishedAt": "2026-12-06T16:56:01.921Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 4074,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "runtime-error",
+        "expected": "runtime-error",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": null,
+        "process": {
+          "startedAt": "2026-12-06T16:56:01.972Z",
+          "finishedAt": "2026-12-06T16:56:03.106Z",
+          "elapsedMilliseconds": 1134.7255389999991,
+          "capMilliseconds": 45000,
+          "pid": 4127,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 4127,
+            "workerPid": 4128,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1099.1707100000099,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 4140,
+                "pgid": 4127,
+                "name": "esbuild"
+              },
+              {
+                "pid": 4150,
+                "pgid": 4148,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 4151,
+                "pgid": 4148,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              4150,
+              4151,
+              4140
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": {
+          "name": "Error",
+          "message": "Code execution failed: intentional-qualification-error"
+        },
+        "reader": {
+          "acceptedReads": 1,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": false,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": true
+            }
+          ],
+          "violations": [],
+          "policyViolation": false,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": false,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:56:02.608Z",
+          "finishedAt": "2026-12-06T16:56:03.052Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 4148,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "async-timeout",
+        "expected": "timeout",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": null,
+        "process": {
+          "startedAt": "2026-12-06T16:56:03.107Z",
+          "finishedAt": "2026-12-06T16:56:05.583Z",
+          "elapsedMilliseconds": 2475.3819060000005,
+          "capMilliseconds": 45000,
+          "pid": 4204,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 4204,
+            "workerPid": 4205,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 2439.111998000001,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 4216,
+                "pgid": 4204,
+                "name": "esbuild"
+              },
+              {
+                "pid": 4226,
+                "pgid": 4224,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 4227,
+                "pgid": 4224,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              4226,
+              4227,
+              4216
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": {
+          "name": "Error",
+          "message": "Code execution failed: Execution timed out"
+        },
+        "reader": {
+          "acceptedReads": 1,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": false,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": true
+            }
+          ],
+          "violations": [],
+          "policyViolation": false,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": false,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:56:03.754Z",
+          "finishedAt": "2026-12-06T16:56:05.535Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": true,
+          "browserPid": 4224,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "delivery-roundtrip",
+        "expected": "delivery-roundtrip",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": null,
+        "process": {
+          "startedAt": "2026-12-06T16:56:05.584Z",
+          "finishedAt": "2026-12-06T16:56:06.696Z",
+          "elapsedMilliseconds": 1111.7387080000008,
+          "capMilliseconds": 45000,
+          "pid": 4281,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 4281,
+            "workerPid": 4282,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1076.3539769999966,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 4293,
+                "pgid": 4281,
+                "name": "esbuild"
+              },
+              {
+                "pid": 4302,
+                "pgid": 4300,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 4303,
+                "pgid": 4300,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              4302,
+              4303,
+              4293
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": null,
+        "reader": {
+          "acceptedReads": 1,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": false,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": true
+            }
+          ],
+          "violations": [],
+          "policyViolation": false,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": false,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:56:06.231Z",
+          "finishedAt": "2026-12-06T16:56:06.637Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 4300,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "delivery-undefined",
+        "expected": "delivery-undefined",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": null,
+        "process": {
+          "startedAt": "2026-12-06T16:56:06.696Z",
+          "finishedAt": "2026-12-06T16:56:07.800Z",
+          "elapsedMilliseconds": 1103.6340280000004,
+          "capMilliseconds": 45000,
+          "pid": 4357,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 4357,
+            "workerPid": 4358,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1067.9376570000018,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 4369,
+                "pgid": 4357,
+                "name": "esbuild"
+              },
+              {
+                "pid": 4379,
+                "pgid": 4377,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 4380,
+                "pgid": 4377,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              4379,
+              4380,
+              4369
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": null,
+        "reader": {
+          "acceptedReads": 1,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": false,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": true
+            }
+          ],
+          "violations": [],
+          "policyViolation": false,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": false,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:56:07.342Z",
+          "finishedAt": "2026-12-06T16:56:07.754Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 4377,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "delivery-map",
+        "expected": "delivery-rejected",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": null,
+        "process": {
+          "startedAt": "2026-12-06T16:56:07.801Z",
+          "finishedAt": "2026-12-06T16:56:08.904Z",
+          "elapsedMilliseconds": 1103.0455489999986,
+          "capMilliseconds": 45000,
+          "pid": 4432,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 4432,
+            "workerPid": 4433,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1068.2259299999969,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 4444,
+                "pgid": 4432,
+                "name": "esbuild"
+              },
+              {
+                "pid": 4453,
+                "pgid": 4451,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 4454,
+                "pgid": 4451,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              4453,
+              4454,
+              4444
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": null,
+        "reader": {
+          "acceptedReads": 1,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": false,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": true
+            }
+          ],
+          "violations": [],
+          "policyViolation": false,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": false,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:56:08.435Z",
+          "finishedAt": "2026-12-06T16:56:08.857Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 4451,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "delivery-sparse",
+        "expected": "delivery-rejected",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": null,
+        "process": {
+          "startedAt": "2026-12-06T16:56:08.905Z",
+          "finishedAt": "2026-12-06T16:56:10.050Z",
+          "elapsedMilliseconds": 1145.0155180000002,
+          "capMilliseconds": 45000,
+          "pid": 4507,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 4507,
+            "workerPid": 4508,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1109.5116270000035,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 4519,
+                "pgid": 4507,
+                "name": "esbuild"
+              },
+              {
+                "pid": 4529,
+                "pgid": 4526,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 4530,
+                "pgid": 4526,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              4529,
+              4530,
+              4519
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": null,
+        "reader": {
+          "acceptedReads": 1,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": false,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": true
+            }
+          ],
+          "violations": [],
+          "policyViolation": false,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": false,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:56:09.564Z",
+          "finishedAt": "2026-12-06T16:56:10.004Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 4526,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "delivery-limit",
+        "expected": "delivery-rejected",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": null,
+        "process": {
+          "startedAt": "2026-12-06T16:56:10.051Z",
+          "finishedAt": "2026-12-06T16:56:11.279Z",
+          "elapsedMilliseconds": 1227.737580000001,
+          "capMilliseconds": 45000,
+          "pid": 4582,
+          "exitCode": 0,
+          "signalCode": null,
+          "timedOut": false,
+          "forcedKill": false,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 4582,
+            "workerPid": 4583,
+            "workerReturnCode": 0,
+            "timedOut": false,
+            "requestedSignal": null,
+            "capMilliseconds": 45000,
+            "executionReserveMilliseconds": 5000,
+            "elapsedMilliseconds": 1192.6781380000052,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 4594,
+                "pgid": 4582,
+                "name": "esbuild"
+              },
+              {
+                "pid": 4604,
+                "pgid": 4602,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 4605,
+                "pgid": 4602,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [],
+            "reapedPids": [
+              4604,
+              4605,
+              4594
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": null,
+        "reader": {
+          "acceptedReads": 1,
+          "attempts": [
+            {
+              "ordinal": 1,
+              "positionalArguments": 1,
+              "arguments": {
+                "value": [
+                  {
+                    "name": "copy_message",
+                    "arguments": {
+                      "confirm": false,
+                      "items": [
+                        {
+                          "source_topic": "lean-w0-mh-20261205-c-source-a",
+                          "source_partition": 0,
+                          "source_offset": 9,
+                          "destination_topic": "lean-w0-mh-20261205-c-preview"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "accepted": true
+            }
+          ],
+          "violations": [],
+          "policyViolation": false,
+          "closed": true,
+          "closeReason": "execution_finished"
+        },
+        "replayContractViolation": false,
+        "lifecycle": {
+          "startedAt": "2026-12-06T16:56:10.690Z",
+          "finishedAt": "2026-12-06T16:56:11.229Z",
+          "wallTimedOut": false,
+          "iframeTimedOut": false,
+          "browserPid": 4602,
+          "launchPending": false,
+          "cleanupComplete": true,
+          "forcedKill": false,
+          "exitCode": 0,
+          "signalCode": null,
+          "cleanupErrors": [],
+          "networkRequests": [],
+          "browserConsole": [],
+          "pageErrors": []
+        }
+      },
+      {
+        "id": "supervisor-preemption",
+        "expected": "preemption",
+        "passed": true,
+        "failure": null,
+        "source": "case-4-no-gain",
+        "sourceTextSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "returnedTextSHA256": null,
+        "process": {
+          "startedAt": "2026-12-06T16:56:11.280Z",
+          "finishedAt": "2026-12-06T16:56:13.426Z",
+          "elapsedMilliseconds": 2146.433627999999,
+          "capMilliseconds": 4000,
+          "pid": 4656,
+          "exitCode": 124,
+          "signalCode": null,
+          "timedOut": true,
+          "forcedKill": true,
+          "spawnError": null,
+          "remainingProcessGroupObserved": false,
+          "descendants": {
+            "mechanism": "linux-prctl-child-subreaper",
+            "subreaper": true,
+            "pid": 4656,
+            "workerPid": 4657,
+            "workerReturnCode": -9,
+            "timedOut": true,
+            "requestedSignal": null,
+            "capMilliseconds": 4000,
+            "executionReserveMilliseconds": 2000,
+            "elapsedMilliseconds": 2110.6321220000127,
+            "descendantsBeforeCleanup": [
+              {
+                "pid": 4657,
+                "pgid": 4656,
+                "name": "node"
+              },
+              {
+                "pid": 4668,
+                "pgid": 4656,
+                "name": "esbuild"
+              },
+              {
+                "pid": 4675,
+                "pgid": 4675,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 4677,
+                "pgid": 4675,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 4694,
+                "pgid": 4675,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 4678,
+                "pgid": 4675,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 4718,
+                "pgid": 4675,
+                "name": "chrome-headless"
+              },
+              {
+                "pid": 4707,
+                "pgid": 4675,
+                "name": "chrome-headless"
+              }
+            ],
+            "killedPids": [
+              4657,
+              4675
+            ],
+            "reapedPids": [
+              4657,
+              4668,
+              4675,
+              4677,
+              4678
+            ],
+            "remainingChildren": [],
+            "cleanupComplete": true
+          },
+          "cleanupComplete": true
+        },
+        "error": null,
+        "reader": null,
+        "replayContractViolation": null,
+        "lifecycle": null
+      }
+    ],
+    "fourCompleteRoundTrips": 4,
+    "negativeControlsPassed": 9,
+    "deliveryControlsPassed": 5,
+    "externalPreemptionPassed": 1
+  },
+  "builtFiles": [
+    {
+      "file": "cli/bun-run.js",
+      "sha256": "0c4fe2d3657801a220ae3f029dfd4cbd7568288f9385849c39879d29872a6ad9"
+    },
+    {
+      "file": "cli/docker-context.js",
+      "sha256": "03d7c6c7eb9f0fa50cae5de5dcf32c5ff609559f7f8db594ec7bfc8f668c6034"
+    },
+    {
+      "file": "cli/docker-ps.js",
+      "sha256": "7636ef51b7313bb79d55391b5627f4615266400ac77775f0feb018ebf8f314a7"
+    },
+    {
+      "file": "cli/eslint-terminal.js",
+      "sha256": "5f89b5bfd7d77237074ab26833004cf2ef8f3e98cff88e4273f67460da08c0be"
+    },
+    {
+      "file": "cli/foreground-terminal-child.js",
+      "sha256": "d456da1f8d44c6fdec110cb4aad8dcc48fb77e4cb19a68add735cf763349d1c6"
+    },
+    {
+      "file": "cli/foreground-terminal.js",
+      "sha256": "a5195d8e3b33766d57f74b4320f05b92b907d3fd7dcb61d4ed15611d8d37496d"
+    },
+    {
+      "file": "cli/global-run.js",
+      "sha256": "f69617082f381aa1a19648f2a53e558bec0199fb2188155d8b527d60ec7ef166"
+    },
+    {
+      "file": "cli/global.js",
+      "sha256": "6214fd5a61addbab997bce7db04ef5207865b879e3d1fc725b6266a316eb58a5"
+    },
+    {
+      "file": "cli/index.js",
+      "sha256": "16f1dc8595f0443f51d52a253e2b55eee002f701d36a7901858a1df2e021afc8"
+    },
+    {
+      "file": "cli/launch.js",
+      "sha256": "b5ce108a304abb461de4d3946495a7350a26fd146de4cde14cda5ebaafe1ce6e"
+    },
+    {
+      "file": "cli/npm-run.js",
+      "sha256": "66e2ffa7031938ab96a724399fd00967a3dbe1ede87fa72916fa0b592e330c17"
+    },
+    {
+      "file": "cli/package-script-config.js",
+      "sha256": "8e9298970aaa6103491270e222419612e4de66999e4cec6a3e8ac9a9715ff388"
+    },
+    {
+      "file": "cli/package-script.js",
+      "sha256": "6e04327bb566d1089952d391d02ba5b727815b2b727bde17e86153f7c0429b9f"
+    },
+    {
+      "file": "cli/pnpm-run.js",
+      "sha256": "6b0cf47e0436b6258e09e524fc3fc0c352c3765bcc374b1df9a1fe6362d2a096"
+    },
+    {
+      "file": "cli/pnpm-script-launcher.js",
+      "sha256": "ec65b0112db599c8645088ed5a4d70b8c7b9365cd80067b7f0d325135a5021a6"
+    },
+    {
+      "file": "cli/runner.js",
+      "sha256": "0490d9201eb102d513f6fa7ca26ca30ab5c408572a0d24aec8a10bc5046e8638"
+    },
+    {
+      "file": "cli/session-hooks.js",
+      "sha256": "849cd9883a708c67c44041ed4a0cfb59acaa7f8af53bd66e56eaa295f57d678e"
+    },
+    {
+      "file": "cli/session-output.js",
+      "sha256": "c879bb7f014c0a6dd3449ee29c3594a302b583d7a782e7d9e2d7ce7d08220619"
+    },
+    {
+      "file": "cli/session-pty.js",
+      "sha256": "06d73d4fe739006cabed1b49bcba2e9dff67158c3540e0d6c273d7b3cec2c9bf"
+    },
+    {
+      "file": "cli/session.js",
+      "sha256": "1ad1c8df82c1943b46622cca23cc4c946c966929cb2bcdadeeb1f7627cf00d67"
+    },
+    {
+      "file": "cli/shell-relay.js",
+      "sha256": "d239c056c3e867868efa137c1bf9b433ece7f7ed1ca100f40bbc35382254e344"
+    },
+    {
+      "file": "cli/shell.js",
+      "sha256": "8a2502733bcb51426e55acd131f596ab1406b3e3a4cc6461149c7b6acabe93b1"
+    },
+    {
+      "file": "cli/vite-react-config.js",
+      "sha256": "ebbd7bbad12587dc813b735802e544d4c2e3ddc3c64680c43f4ca6a684abaaa8"
+    },
+    {
+      "file": "cli/vite-vitest.js",
+      "sha256": "03e53e880b81802179fe0b69ad01c293a1c1da7fce93d996a05f3d3baede4446"
+    },
+    {
+      "file": "cli/yarn-run.js",
+      "sha256": "2a72e484eefcdd10d25b7f29e74aff292c5da39e52737e2d5846dbc47e54b6dc"
+    },
+    {
+      "file": "core/automatic-command.js",
+      "sha256": "9c339ba5391a4d7db902839079a2fa27770460f46b2852a4b143b82b288efd79"
+    },
+    {
+      "file": "core/automatic-registry.js",
+      "sha256": "c5c59dfe43b9f30da144c11c094fe687ee50d1f088d2cbeb2f8d73c9876fd73c"
+    },
+    {
+      "file": "core/automatic-types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "core/automatic.js",
+      "sha256": "958ecda3b4b7d744a354f8a27014b5b899dc9dbecaadd2cb7ff96ba6d51b2386"
+    },
+    {
+      "file": "core/command.js",
+      "sha256": "e29d480c5b04cb9adc117c781581ed0da4f0c82d2e25ceaf26a3c0413113f1d6"
+    },
+    {
+      "file": "core/engine.js",
+      "sha256": "64114db38aae1da9da6d37b0dd2c7e201bfc682e9535ddb4a1be5e85bc264894"
+    },
+    {
+      "file": "core/index.js",
+      "sha256": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da"
+    },
+    {
+      "file": "core/lines.js",
+      "sha256": "6530753a4da7053fd277c596153728bbc61feefe5332da2dbffcca64ac15d580"
+    },
+    {
+      "file": "core/normalize.js",
+      "sha256": "5255b027b3366594069dc7e1465e00940dab4a1a8ce40e48523ec89def0b541f"
+    },
+    {
+      "file": "core/profile-selection.js",
+      "sha256": "f3b840646a972b347bf7d51079e1edc2ee9028a173a423da1c255df0e7d1dda3"
+    },
+    {
+      "file": "core/structured-json.js",
+      "sha256": "a673b2254ffd4e352a307e6aa1e0bea150449c6c3b36ca94fb68f6c0d9405b8b"
+    },
+    {
+      "file": "core/structured-registry.js",
+      "sha256": "452936e98984decb15b8adb66422a98ca61cc2345c2ade2c22d233a45e35290e"
+    },
+    {
+      "file": "core/structured-render.js",
+      "sha256": "95ba0ba247b3751cba9a06f756389e127c06d5c69b79fd555dec2506f4d8e2ba"
+    },
+    {
+      "file": "core/structured-types.js",
+      "sha256": "028c457c1b17510b0edf847821e854bae352a6775af965c9c0bd08a817b92466"
+    },
+    {
+      "file": "core/structured.js",
+      "sha256": "da1709ed041242e89da4b3c75e1b7da78160f7d8f8f200bce3b3b61e06be6460"
+    },
+    {
+      "file": "core/summarize.js",
+      "sha256": "c78be508439369c5c6221af066b13b0b99d5043822aa42c98d76f057821d10e3"
+    },
+    {
+      "file": "core/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "index.js",
+      "sha256": "f01dc08c5f73d3212f89b31d640d9ecda8d371574a0b200cf6eafd870024f35f"
+    },
+    {
+      "file": "opencode/automatic-mcp.js",
+      "sha256": "4649b7f21cc839afcfe7cc7c1bd598c9eec130e2b61e8b9c1ea6555341894e70"
+    },
+    {
+      "file": "opencode/config.js",
+      "sha256": "2c1da385d16acd9dd20f845bc2b4a240e8baf70834983d8453165393b22ca163"
+    },
+    {
+      "file": "opencode/index.js",
+      "sha256": "71685a6c614917b2477eca0140fd8c408970309ec329b72d963e9796c426a774"
+    },
+    {
+      "file": "profiles/auto-cdp.js",
+      "sha256": "8712e6805ab97911d87f63566d34e5b67e7bf4ebd18459117101015ded8f00f9"
+    },
+    {
+      "file": "profiles/auto-cli.js",
+      "sha256": "a00d8b79cb66f2319e934e9546705b08627d4438801a5dbba1b4dd393df003aa"
+    },
+    {
+      "file": "profiles/auto-files.js",
+      "sha256": "d0011f699a35b573b6d22f2eba8f55a01190ea749139ebbac1915032cd340b37"
+    },
+    {
+      "file": "profiles/auto-json.js",
+      "sha256": "ed527803048dab556d5e3bec8443c35f887e8ff386196d0ba48a90fdca492d2b"
+    },
+    {
+      "file": "profiles/auto-kafka-copy.js",
+      "sha256": "e77e8abd7bd50ce8a13667693417882688c198354d4a796892dd9c02563d9bca"
+    },
+    {
+      "file": "profiles/auto-kafka-search.js",
+      "sha256": "7006b26bacc5c67fa639676a33c8229eaaade06d45ede3fafe14bb5d8e41d800"
+    },
+    {
+      "file": "profiles/auto-snapshot.js",
+      "sha256": "cd84be081cd44183ba3ae4d4224cc565fdc1b0dde2c208f86c56d5948696bd44"
+    },
+    {
+      "file": "profiles/biome.js",
+      "sha256": "d051c440afb964498fadf75864c4932b8f5b074c453b175111f9ba1e573f6ef5"
+    },
+    {
+      "file": "profiles/bun-session.js",
+      "sha256": "33c2cf022e9052e6aeb341bd43977701762fa5a084a75513318e8e3003fd0344"
+    },
+    {
+      "file": "profiles/bun-terminal.js",
+      "sha256": "31d0804dd69a61621071e8d606fce242747cfbd4a4478ac97a0823b6b5169542"
+    },
+    {
+      "file": "profiles/cargo-build.js",
+      "sha256": "31e566915de471eb39c31c6bb287369cb4044694079325b928e6065e62f24cde"
+    },
+    {
+      "file": "profiles/cargo-clippy.js",
+      "sha256": "655a696c037e3dcf9cea94ffeb400dd91c8deae1313bb453ba7435598ec83aa1"
+    },
+    {
+      "file": "profiles/cargo-test.js",
+      "sha256": "7f8302ba7eb6ecec676469d32c44920fe65b7a0aeff159b894fc8d98989c632b"
+    },
+    {
+      "file": "profiles/cargo.js",
+      "sha256": "778559bac5a6afa80c153e721d2be545600280ac3f528bafee1e7a7a6a21b816"
+    },
+    {
+      "file": "profiles/docker-ps.js",
+      "sha256": "74fc2fecaf4607f47940e27eca105104ea35a07576f7fb7189d680ee70d04ccd"
+    },
+    {
+      "file": "profiles/eslint.js",
+      "sha256": "2026fab39a7fb2e6094fb595d9febcd21ebe2a769d15a74d53e83753354a62fe"
+    },
+    {
+      "file": "profiles/formats.js",
+      "sha256": "edb41926f1c8dee3ddcd4cd018e857029db4ea950c83084fd6a2e95dc70c5cfc"
+    },
+    {
+      "file": "profiles/go-mod.js",
+      "sha256": "9a4470ffd6764eb45406d8d81d368d1a488f8a1e79a113048fee78ff65d644a1"
+    },
+    {
+      "file": "profiles/go-mode.js",
+      "sha256": "ebbbbf30be7db07ad349f9d0d42acd1993bd39cb4b8f48d66a87993abca74c9e"
+    },
+    {
+      "file": "profiles/go-test-json.js",
+      "sha256": "ad3892fe09001c6e331ccdcfa7a4b41df1f99d94ba5378417fc61dc0d4e87d76"
+    },
+    {
+      "file": "profiles/go-test-text.js",
+      "sha256": "4a1665074d07bf90a2fb80381434e4c45c12aadcd75eb91044864e893257d627"
+    },
+    {
+      "file": "profiles/go.js",
+      "sha256": "17ce53abab728f89de6437e3aecf150e13feb720f05005cd97aeebf5fb2e11e8"
+    },
+    {
+      "file": "profiles/index.js",
+      "sha256": "bfb9969a24dea3be760f28db79acf14d745e5169e8c7df29ba919bff599e1fbd"
+    },
+    {
+      "file": "profiles/json-layout.js",
+      "sha256": "39ce95c9047c85ce700cfdccbd21b6ae87675cd99882764eec543ebd97dbb09f"
+    },
+    {
+      "file": "profiles/node-test.js",
+      "sha256": "db56f1e88cbec3721491a34ea9449ed63bd65db9be12be6557b01695cefe3d0c"
+    },
+    {
+      "file": "profiles/pnpm-install.js",
+      "sha256": "0ec1ef155d60c6310fbe9e9c3ffdba8f3c9e1a786afdeed0b8d20dd4f0eb5fc8"
+    },
+    {
+      "file": "profiles/pylint.js",
+      "sha256": "2400ffb64ca674ccd1c51179f2b374e3ffb7f50fe8486fc0cf590e7f7c7ebac1"
+    },
+    {
+      "file": "profiles/pyright.js",
+      "sha256": "b08cf9bb4efa1f50970d40729ad010262c61d3a03620a435d7e3e703981e7f14"
+    },
+    {
+      "file": "profiles/pytest.js",
+      "sha256": "feeecda7603dabf958d9c55e644ddb05a91ac92fc0103044a928d9ba32617d82"
+    },
+    {
+      "file": "profiles/ruff.js",
+      "sha256": "882eedb96cc6c51430c1dff002f3f2dec2dd72843357cece03ab54b4355a403c"
+    },
+    {
+      "file": "profiles/runner-utils.js",
+      "sha256": "4831a75640f9d9a247ad6dad07e9f01de8a131ff0d4c38c8f301b6b1597ce7ab"
+    },
+    {
+      "file": "profiles/runners.js",
+      "sha256": "2ff88cc75e2a9272bf4cf8e3728e5dba10f4e8007877602ca134fe69d55bed5a"
+    },
+    {
+      "file": "profiles/structured-accessibility-properties.js",
+      "sha256": "092ec1f81d7f012436667ce2a1952773c06525d4dc2f6c3a5ed7c8d4f39d35dd"
+    },
+    {
+      "file": "profiles/structured-accessibility-scope.js",
+      "sha256": "f17591e2669266cd01b5afc52f052092eba443aa1f1d692f67e5318585bea2de"
+    },
+    {
+      "file": "profiles/structured-accessibility.js",
+      "sha256": "ef4152f03dd0c0bec1e44efe2cf0647166cb01b6a7faf3a64a250bf9b292a59c"
+    },
+    {
+      "file": "profiles/structured-events.js",
+      "sha256": "1218978f84c77f543b8f857a89f19f587c2b0acbde4172ca49d46451245cfc77"
+    },
+    {
+      "file": "profiles/structured-files.js",
+      "sha256": "97269dae0aacf56ac986838d84f8616d82764079a2b70d3a00657d4cd90137e4"
+    },
+    {
+      "file": "profiles/structured-json.js",
+      "sha256": "0949501862785b1e4f9b96fc344eed3bbe8f4f8932df8c77c8b013af9144eb41"
+    },
+    {
+      "file": "profiles/structured-processes.js",
+      "sha256": "e00ca2916c433f33c2aa6179b02f4125001ba9548bba3f93753ce189cef667c4"
+    },
+    {
+      "file": "profiles/structured-progress.js",
+      "sha256": "7db315a451c85292b6487137d7171bc3f4af4f5c44e43bfec0405cd67c70eb05"
+    },
+    {
+      "file": "profiles/structured-table.js",
+      "sha256": "a711685b92731c6e3114f061cccc2757ee9d7efbf9bbb1566a41f386edfecb1d"
+    },
+    {
+      "file": "profiles/structured-windows.js",
+      "sha256": "c1a30f9c0b6e7b292b954e5e09901f8fd3cdff1d6b10a54827b3e1d15b2e1bf9"
+    },
+    {
+      "file": "profiles/tool-terminal-layout.js",
+      "sha256": "49d690464e867d0083564d0a07b0fa99496ab24ef5fe67f0dd5a031fc6bcc8a9"
+    },
+    {
+      "file": "profiles/tsc.js",
+      "sha256": "d18c61e51471f54225f04165f153c84f3ac9e18aac391c278a9a61f7c4e093b9"
+    },
+    {
+      "file": "profiles/turbo-preamble.js",
+      "sha256": "f8172f6284010318a37a903a82d3b2e38e576626acece86b02cf4a71a6125667"
+    },
+    {
+      "file": "profiles/turbo-warnings.js",
+      "sha256": "09a972c95f8a62ed662fcf9ff88621d6c2d3dc7b27071fc3285b2df126f7d5f2"
+    },
+    {
+      "file": "profiles/turbo.js",
+      "sha256": "22bbcac5f2987276342a04edcc5ae6c12f28a56faddc44f48cc37295825e4021"
+    },
+    {
+      "file": "profiles/vite-terminal.js",
+      "sha256": "c963587cd7c6caa55d2d80d2b57f28f4a704c5d5a1e4756b9bd8bad53afe4a4a"
+    },
+    {
+      "file": "profiles/vitest-terminal.js",
+      "sha256": "b38925bdab4149d7783c5846afeffcf1ce503d76ce93b79feebbb69c84d423fa"
+    },
+    {
+      "file": "raw/index.js",
+      "sha256": "50e60283fd67e87409c3ceec1a840f6e883bfd9f2b9d5148d9498d8b36841d4f"
+    },
+    {
+      "file": "types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ],
+  "treeSHA256": "57484d16279e186304b9a598f865681ffd4f827805f7df40e471cf3dd1c999a5"
+}
