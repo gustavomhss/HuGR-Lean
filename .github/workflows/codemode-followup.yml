@@ -53,7 +53,7 @@ jobs:
             scope: 'Research runtime setup; qualification requires the separate complete replay report; no provider requests',
           }, null, 2) + '\n');
           assert.equal(process.version, 'v24.22.3');
-          assert.equal(nodeExecutableSHA256, 'acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa');
+          assert.equal(nodeExecutableSHA256, 'a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01');
           NODE
       - name: Install the locked temporary research runtime
         run: |

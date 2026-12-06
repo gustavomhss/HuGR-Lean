@@ -124,7 +124,12 @@ remain pre-inference access/setup blocks. No different model, paid route,
 identity rotation or credential substitution is a recovery mechanism.
 
 The research observer and orchestrator run on **Node 24.22.3**, executable
-SHA-256 `acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa`.
+SHA-256 `a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01`.
+Use the [official Linux x64 distribution](https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.xz),
+archive SHA-256 `4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb`,
+verified against the vendor's `SHASUMS256.txt`. The local and CI executables
+must have identical bytes, even when another distribution reports the same
+version string.
 This identity is distinct from the pinned OpenCode binary and the Chromium
 binary. Pins and manifest bind it; qualification records the actual executable
 hash and version. The preparation, native setup and planned-submission path
@@ -264,6 +269,15 @@ not that garbage collection caused the CI incident or the historical backend
 hang. Full canonical native qualification must pass on the pinned Node 24
 runtime. Background dependency installation and its signal handling remain a
 separate investigated risk, with hard-stop and known-cost retention unchanged.
+
+The second source, `48a441220043ec36f5ee802f3e1ed95a7af5411e`, stopped at
+the identity check before tests or native controls: the local platform's Node
+24.22.3 executable differed from the official distribution installed by CI.
+The failed bootstrap identity remains retained. The official Linux x64 archive
+was subsequently obtained and checked locally against its published checksum;
+its executable matches CI exactly. All prospective proofs, preparation and
+inference use that exact executable. Earlier local runtime proofs are preserved
+under their original identity and do not qualify the newly selected bytes.
 
 After the native idle/SDK evidence barrier, the new observer requests and awaits
 its own SSE closure, then requests backend termination with the existing

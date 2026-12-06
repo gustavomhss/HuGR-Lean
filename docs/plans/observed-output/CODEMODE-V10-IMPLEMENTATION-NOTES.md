@@ -109,7 +109,7 @@ the corresponding Node 22.17.1 blob is
 `b74ccf9deb837e54ff7c954c0ee6eab8783e2f1d`.
 No new SSE transport is introduced.
 
-The prospective qualification and inference path now require Node 24.22.3,
+The second source's prospective qualification and inference path required Node 24.22.3,
 executable SHA-256
 `acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa`.
 CI records the actual identity before rejecting a mismatch; pins, manifest and
@@ -120,3 +120,22 @@ failed CI, explain its backend's internal shutdown state, or establish the
 cause of Protocol 9's historical failure. Background dependency installation
 and signal handling were investigated separately; an unsuccessful attempt to
 observe that window is recorded as inconclusive, without relaxing the gates.
+
+## Exact official Node distribution after the bootstrap block
+
+Source `48a441220043ec36f5ee802f3e1ed95a7af5411e`, CI run `47690162068`,
+stopped at bootstrap because the CI Node 24.22.3 executable had different bytes
+from the platform-provided local executable. No tests, official/native controls
+or model requests ran in that attempt. Its actual identity and job log remain
+preserved under `qualification-blocks/source-48a44122`.
+
+The prospective pin now selects the official Linux x64 distribution from
+`https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.xz`.
+Archive SHA-256 `4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb`
+matches the vendor's `SHASUMS256.txt`; its local executable has SHA-256
+`a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01`,
+exactly matching the failed CI identity. The strict guard is unchanged. Use
+this explicit executable for tests, preparation, validation and inference;
+the default platform binary is no longer admitted. The older local proofs
+remain linked to their original binary and are not substituted for the complete
+new exact-head qualification.

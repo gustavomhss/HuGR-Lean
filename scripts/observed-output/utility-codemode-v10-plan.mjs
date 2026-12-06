@@ -25,7 +25,7 @@ export const NATIVE_QUALIFICATION_SOURCES = ["utility-client-lifecycle.mjs", "ut
 export const CLEANUP_BOUNDS = { eventsCloseMilliseconds: 1000, backendShutdownMilliseconds: 5000,
   otherChildShutdownMilliseconds: 1500, receiverDrainMilliseconds: 1000, reserveMilliseconds: 10000 };
 export const NODE_RUNTIME = Object.freeze({ version: "v24.22.3",
-  executableSHA256: "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa" });
+  executableSHA256: "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01" });
 const { lifecycle: legacyLifecycle, ...baseControls } = LEGACY_CONTROLS;
 export const CONTROLS = { ...baseControls, protocol: 10, nodeRuntime: NODE_RUNTIME,
   cap: { ...baseControls.cap, observerCleanupReserveMilliseconds: 10000 },

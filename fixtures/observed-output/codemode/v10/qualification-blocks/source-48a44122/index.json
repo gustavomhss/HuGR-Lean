@@ -1,0 +1,391 @@
+{
+  "scope": "Exact-head bootstrap rejection before tests, research/native installation or requests",
+  "status": "blocked",
+  "realProviderRequests": 0,
+  "syntheticRequests": 0,
+  "qualified": false,
+  "expectedNodeSHA256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+  "identity": {
+    "head": "48a441220043ec36f5ee802f3e1ed95a7af5411e",
+    "workflowSHA": "48a441220043ec36f5ee802f3e1ed95a7af5411e",
+    "sourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+    "platform": "linux",
+    "node": "v24.22.3",
+    "nodeExecutableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01",
+    "runId": "47690162068",
+    "runAttempt": "1",
+    "qualificationDriverPresent": true,
+    "scope": "Research runtime setup; qualification requires the separate complete replay report; no provider requests"
+  },
+  "ciRun": {
+    "id": 47690162068,
+    "name": "verify Code Mode follow-up qualification",
+    "node_id": "WFR_kwLOU_4ysM8AAAALGo4flA",
+    "head_branch": "codex/lean-codemode-followup-20261206",
+    "head_sha": "48a441220043ec36f5ee802f3e1ed95a7af5411e",
+    "path": ".github/workflows/codemode-followup.yml",
+    "display_title": "Bind the corrected Node runtime and retain failed native qualificatio\u2026",
+    "run_number": 2,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "workflow_id": 443267648,
+    "check_suite_id": 128943926990,
+    "check_suite_node_id": "CS_kwDOU_4ysM8AAAAeBaguzg",
+    "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47690162068",
+    "html_url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47690162068",
+    "pull_requests": [
+      {
+        "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/pulls/200",
+        "id": 5678922083,
+        "number": 200,
+        "head": {
+          "ref": "codex/lean-codemode-followup-20261206",
+          "sha": "48a441220043ec36f5ee802f3e1ed95a7af5411e",
+          "repo": {
+            "id": 1409168048,
+            "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean",
+            "name": "HuGR-Lean"
+          }
+        },
+        "base": {
+          "ref": "codex/lean-codemode-comparison-20261206",
+          "sha": "18649abdc95f48699a93992ac6063afa7f4ac5b2",
+          "repo": {
+            "id": 1409168048,
+            "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean",
+            "name": "HuGR-Lean"
+          }
+        }
+      }
+    ],
+    "created_at": "2026-12-06T19:14:02Z",
+    "updated_at": "2026-12-06T19:14:21Z",
+    "actor": {
+      "login": "gustavomhss",
+      "id": 228147811,
+      "node_id": "U_kgDODZlCYw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/gustavomhss",
+      "html_url": "https://github.com/gustavomhss",
+      "followers_url": "https://api.github.com/users/gustavomhss/followers",
+      "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+      "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+      "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+      "repos_url": "https://api.github.com/users/gustavomhss/repos",
+      "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-06T19:14:02Z",
+    "triggering_actor": {
+      "login": "gustavomhss",
+      "id": 228147811,
+      "node_id": "U_kgDODZlCYw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/gustavomhss",
+      "html_url": "https://github.com/gustavomhss",
+      "followers_url": "https://api.github.com/users/gustavomhss/followers",
+      "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+      "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+      "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+      "repos_url": "https://api.github.com/users/gustavomhss/repos",
+      "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47690162068/jobs",
+    "logs_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47690162068/logs",
+    "check_suite_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/check-suites/128943926990",
+    "artifacts_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47690162068/artifacts",
+    "cancel_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47690162068/cancel",
+    "rerun_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47690162068/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/workflows/443267648",
+    "head_commit": {
+      "id": "48a441220043ec36f5ee802f3e1ed95a7af5411e",
+      "tree_id": "6d9280a9aa4b962603cce13d97077832fa6cacde",
+      "message": "Bind the corrected Node runtime and retain failed native qualification evidence",
+      "timestamp": "2026-12-06T19:13:58Z",
+      "author": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com"
+      },
+      "committer": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com"
+      }
+    },
+    "repository": {
+      "id": 1409168048,
+      "node_id": "R_kgDOU_4ysA",
+      "name": "HuGR-Lean",
+      "full_name": "gustavomhss/HuGR-Lean",
+      "private": false,
+      "owner": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/gustavomhss/HuGR-Lean",
+      "description": "Small, local, deterministic tool-output filtering for coding agents",
+      "fork": false,
+      "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean",
+      "forks_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/forks",
+      "keys_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/teams",
+      "hooks_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/hooks",
+      "issue_events_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/events",
+      "assignees_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/tags",
+      "blobs_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/languages",
+      "stargazers_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/stargazers",
+      "contributors_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/contributors",
+      "subscribers_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/subscribers",
+      "subscription_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/subscription",
+      "commits_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/merges",
+      "archive_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/downloads",
+      "issues_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/labels{/name}",
+      "releases_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/deployments"
+    },
+    "head_repository": {
+      "id": 1409168048,
+      "node_id": "R_kgDOU_4ysA",
+      "name": "HuGR-Lean",
+      "full_name": "gustavomhss/HuGR-Lean",
+      "private": false,
+      "owner": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/gustavomhss/HuGR-Lean",
+      "description": "Small, local, deterministic tool-output filtering for coding agents",
+      "fork": false,
+      "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean",
+      "forks_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/forks",
+      "keys_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/teams",
+      "hooks_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/hooks",
+      "issue_events_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/events",
+      "assignees_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/tags",
+      "blobs_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/languages",
+      "stargazers_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/stargazers",
+      "contributors_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/contributors",
+      "subscribers_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/subscribers",
+      "subscription_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/subscription",
+      "commits_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/merges",
+      "archive_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/downloads",
+      "issues_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/labels{/name}",
+      "releases_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/deployments"
+    }
+  },
+  "jobs": [
+    {
+      "id": 146210565237,
+      "name": "qualify",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 47690162068,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Record exact bootstrap identity",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 4
+        },
+        {
+          "name": "Install the locked temporary research runtime",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Record actual runtime and browser files",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Install the pinned native host for local synthetic controls",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Check source and contract invariants",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Qualify all official replay controls",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9
+        },
+        {
+          "name": "Qualify native delivery and shutdown with synthetic responses",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 21
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    }
+  ],
+  "artifact": {
+    "id": 16004772080,
+    "name": "codemode-followup-proof-48a441220043ec36f5ee802f3e1ed95a7af5411e",
+    "size_in_bytes": 461,
+    "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/artifacts/16004772080",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/artifacts/16004772080/zip",
+    "expired": false,
+    "created_at": "2026-12-06T19:14:18Z",
+    "expires_at": "2027-01-05T19:14:18Z",
+    "updated_at": "2026-12-06T19:14:18Z",
+    "digest": "sha256:d60a8308accd6e53a5eadc6ccb6d7e1974e86795ef3484effabc3255703352f8",
+    "workflow_run": {
+      "id": 47690162068,
+      "repository_id": 1409168048,
+      "head_repository_id": 1409168048,
+      "head_branch": "codex/lean-codemode-followup-20261206",
+      "head_sha": "48a441220043ec36f5ee802f3e1ed95a7af5411e"
+    }
+  },
+  "artifactSHA256": "d60a8308accd6e53a5eadc6ccb6d7e1974e86795ef3484effabc3255703352f8",
+  "files": [
+    {
+      "file": "identity.json",
+      "bytes": 521,
+      "sha256": "8ff0ecc4785e97a73198a44229374833e5e3a5bc917898fdf548bad503c5929d"
+    }
+  ]
+}
