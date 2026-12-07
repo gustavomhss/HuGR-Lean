@@ -1,0 +1,604 @@
+{
+  "schema": "hugr-lean/kubectl-pods-json-v2-k3-plan/1",
+  "candidateSha": "bfa65718f7a30047c264bf709cd31b332244e909",
+  "candidateTree": "d657e85df9a37b423e3aeb3bdf40f4e120d0ba65",
+  "frozenCodecSha": "31ec4d88b5fcc3fda1934fd143bd13136ebda609",
+  "unchangedFromFreeze": true,
+  "sourceHashes": {
+    "docs/benchmark/kubectl-pods-json-v2-k3-freeze.json": "f0ef2e90e80822192869ef8d3ccd09f8e8b2c3df399ed20aa81118c93a9d15bd",
+    "docs/benchmark/kubectl-pods-json-v2-k3-protocol.md": "0038392a374c02a8d250288af1dbec100cd3098c28ad035e4f8654badebcfec7",
+    "scripts/kubectl-pods-json-judge.py": "dbacf5d55d5d1d1a0524671a4c6b3ae086507873e573c154adaf49945b61ffa8",
+    "scripts/kubectl-pods-json-k3.py": "9ab06340a7174323cf23c28b67abae9ba69ef62b66aff3cf356d9994ecadfe53",
+    "scripts/kubectl-pods-json-v2-k3-benchmark.mjs": "59ebaac2ccb20d64471710d9e0bc786a6b61f41689998e420c18c0a7ede5e474",
+    "scripts/kubectl-pods-json-v2-k3-evidence.py": "85a2659238ae4e1aa049ebf63abfb8eef3edccaffdd39158e9aa076c3119cc83",
+    "scripts/kubectl-pods-json-v2-k3-test.py": "9d28e26e7667f94c86c2915c89f1a9a0b80f609fb56aab03bee24dc1dcfa9ce3",
+    "scripts/kubectl-pods-json-v2-k3.py": "77a02291c80cb2975ec3e90fc5d6c806a7520d94a3ee72d501497aaba8315c3d",
+    "scripts/kubectl-pods-k3-evidence.py": "edc3eff47a09022b8ecd8a2a33bb2d0bcfb1ab28b9da8048a8a3f36d597dd049",
+    "scripts/kubectl-pods-k3-openrouter.py": "a22d58c799d301cfe8dca44505350bba29ab658e4d9fdcd49d3d1172a901458a",
+    "scripts/kubectl-pods-k3-run.py": "bccd491515643569930480ec2c2f1b32d21605e9c2c179d5c7d1f9345c5968ae"
+  },
+  "question": "Which observed pods are unready now, which regular or init containers are unready in each, and what current state and literal evidence support that answer? Use only the observation. Running is not readiness; historical warnings do not prove a current failure. Events are unavailable in a PodList JSON observation, even if pod status describes a problem. Do not use tools or recall: this measures the complete first view. Reply with JSON only, exactly these top-level keys: currentReadiness, events, unready. currentReadiness is 'known' or 'unavailable'; events is 'available' or 'unavailable'. unready is an array, each item with exactly namespace, pod, containers, evidence. Use literal namespace and pod names. Each containers item has exactly name, kind, state, reason, evidence. kind is 'containers' or 'initContainers'. state is the present state key: 'waiting', 'running', 'terminated', or 'unknown'. reason is its literal current reason, or null when absent. Every evidence value is an array of objects with exactly path and value. path is an absolute RFC6901 JSON pointer in the ORIGINAL PodList, beginning /items/N/. value is the exact JSON value at that path; JSON whitespace and object key order may differ. Pod evidence MUST include its Ready condition's status path and value 'False'. Each container evidence MUST include its ready path with value false AND one current-state witness: waiting.reason for a waiting container, running.startedAt for a running container, or terminated.reason for a terminated container. If that scalar is absent, include the entire state object at its state path instead. These references must belong to the named pod and container; display IDs or generated summaries are not original evidence. Include every observed unready pod and every currently unready regular or init container in it. Do not turn a completed init container into a failure or infer a reason that is absent. For a warning-events-only listing, current readiness cannot be established: return exactly {\"currentReadiness\":\"unavailable\",\"events\":\"available\",\"unready\":[]}.",
+  "questionSha256": "1fda05221623c1da5d376a3f3ec039a4990f5e9aaa94c1298035bbfd3e1164cd",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "settings": {
+    "transport": "official OpenRouter HTTPS, non-streaming",
+    "temperature": 0,
+    "max_tokens": 4096,
+    "reasoning": {
+      "enabled": false,
+      "effort": "none"
+    },
+    "provider": {
+      "only": [
+        "nvidia"
+      ],
+      "order": [
+        "nvidia"
+      ],
+      "allow_fallbacks": false,
+      "max_price": {
+        "prompt": 0,
+        "completion": 0,
+        "request": 0
+      }
+    },
+    "deadlineSeconds": 60,
+    "minimumRequestSpacingSeconds": 3.1,
+    "clientRetries": 0,
+    "tools": "not supplied",
+    "recall": "not used"
+  },
+  "seed": 69819,
+  "primaryClient": "v1.37.0",
+  "compatibilityClient": "v1.32.2",
+  "tokenizer": {
+    "package": "@dqbd/tiktoken",
+    "version": "1.0.22",
+    "encoding": "o200k_base"
+  },
+  "metrics": {
+    "primary": {
+      "sha256": "0da0bde24dc10dbff4f39227224626b8564f77a94a49e797c5e4d4d8ac89e935",
+      "client": "v1.37.0",
+      "verification": {
+        "schema": "hugr-lean/kubectl-pods-json-v2-input-verification/1",
+        "candidateSha": "bfa65718f7a30047c264bf709cd31b332244e909",
+        "metricsSha256": "0da0bde24dc10dbff4f39227224626b8564f77a94a49e797c5e4d4d8ac89e935",
+        "sourceHashes": {
+          "docs/benchmark/kubectl-pods-json-v2-k3-freeze.json": "f0ef2e90e80822192869ef8d3ccd09f8e8b2c3df399ed20aa81118c93a9d15bd",
+          "docs/benchmark/kubectl-pods-json-v2-k3-holdout.json": "db62ffdd095542498e656c603619fadd684e346dad4dd736292e014b92994151",
+          "docs/benchmark/kubectl-pods-json-v2-k3-protocol.md": "0038392a374c02a8d250288af1dbec100cd3098c28ad035e4f8654badebcfec7",
+          "package-lock.json": "0e1c63266c4a20c929ea86260aaaf953d8317987dd7992ea29c0692e0d18f8b4",
+          "package.json": "674b353bafbbbc641b0b883038963c8307cf557ae053eadcf9f17d2aa8d64a79",
+          "scripts/kubectl-pods-capture.py": "20546e1e20d964b87180417b7d53e1ed62b19616e678b9096592782dd4200d21",
+          "scripts/kubectl-pods-json-benchmark.mjs": "75be13d299196d61f77bfde58dad24e6910fa569af59f4e1931eddacf45f7f39",
+          "scripts/kubectl-pods-json-capture.py": "4bdbdb9ea288874219dfeae6bf8cbe6f79bca4d86769f0a08b9ac86aab714e2d",
+          "scripts/kubectl-pods-json-v2-benchmark.mjs": "8fd5fea58d2e4c8c168a79bd5f74b41b66a8dfeab719c733a8e594802fc0d489",
+          "scripts/kubectl-pods-json-v2-capture.py": "9eaa41e48e7e80ac622503977b60ff21968b1568870b6ee7006108baca7329e7",
+          "scripts/kubectl-pods-json-v2-checks.mjs": "778c4b14973e35be21ca04645703c0b48c7212e202bab00458ce446a11484611",
+          "scripts/kubectl-pods-json-v2-k3-benchmark-test.mjs": "6b33864e12a58da183b6f54436c00c904914c14b81b7594d6be2f22bb9bf0602",
+          "scripts/kubectl-pods-json-v2-k3-benchmark.mjs": "59ebaac2ccb20d64471710d9e0bc786a6b61f41689998e420c18c0a7ede5e474",
+          "src/cli/index.ts": "3c8a2387238ad56809f43c8ed0d4fbbfe3722c433ce1d5ba69a236e3c8700862",
+          "src/cli/kubectl-pods-json-v2-recover.ts": "af6e9029792f685cfb2e144444982f7a0473bd4af0c27908e21c8d977797b6f9",
+          "src/core/structured-json.ts": "aa3e3e1e28126cf20921a2759f8e71afc44372978272e84fd1da473ff2eb7ca1",
+          "src/profiles/kubectl-pods-json-codec.ts": "615636451bb1b428fb87d57b16204cd8ca30e46a5a9f515452753d4bd682e9b1",
+          "src/profiles/kubectl-pods-json-model.ts": "fe707f29d5d876c7f8de32b537a1afbb3c32eadeccc2c67122fb6532713d1e6b",
+          "src/profiles/kubectl-pods-json-recovery.ts": "80df7212c3c1ceba634f19ce749a7b307868b7f3d3aa84fb20f06b48247093bc",
+          "src/profiles/kubectl-pods-json-v2-codec.ts": "62a5233003f4dc49d93be306a3ed27824a9c4060a2229ffd62ac84507f69d2f6",
+          "src/profiles/kubectl-pods-json-v2-layout.ts": "4ff16732a9c7dd8ab5b9550cbd65d4136cfe1210880723bc03ebc25a947699fd",
+          "src/profiles/kubectl-pods-json-v2-view.ts": "3c31e96ff07e041a0753ead8b7f594dc887fc9dd07027be1f03af957278d349d",
+          "src/profiles/kubectl-pods-json-v2.ts": "f67f389cc53a7ebd7a31691b986a9f34c6cda9a78c0945e5ec294e2adb2cbf43",
+          "src/profiles/kubectl-pods-json-view.ts": "33d2dc89a7acf4572c9fe778c30ea7f5787fd9627d2d6f0a121aaab33239433a",
+          "src/profiles/kubectl-pods-json.ts": "db6bf441dbbc78f48cd50727c5783a4218d6f2c52aae1362c3bc0801b4fc523e"
+        },
+        "inputs": [
+          {
+            "id": "cart",
+            "originalSha256": "538089462996f6d314e7c8bc9cb5892c36d1da8b8b84761d717b3cbfda8040ee",
+            "viewSha256": "d5bc9d7eab6989c82453e702a218734a21711d3da676a5c412cd82fcb7441ed9",
+            "warningsSha256": "6cad072acc383a3d6ce3255780d703be1fa62cdd322aa04aef7f17de2213efcb",
+            "freshReplay": true,
+            "independentRecovery": true,
+            "sourceEvidenceVerified": true
+          },
+          {
+            "id": "inventory",
+            "originalSha256": "7924d12360a62bd609e7953058c4453ac9e4901ad4bacc72ba3027564ec44d52",
+            "viewSha256": "d5354e5d047f281d06c001fda0024db14abb18f4c8585209495f794a15cbfd50",
+            "warningsSha256": "a911f06ba0ec3133359acd7ad415fe90bf46d622da82b94c6575dbedc509eff8",
+            "freshReplay": true,
+            "independentRecovery": true,
+            "sourceEvidenceVerified": true
+          }
+        ]
+      }
+    },
+    "compatibility": {
+      "sha256": "69a885cab2829822ae227143af403ad68550e257f5e576f29dc8dea2e7b04024",
+      "client": "v1.32.2",
+      "verification": {
+        "schema": "hugr-lean/kubectl-pods-json-v2-input-verification/1",
+        "candidateSha": "bfa65718f7a30047c264bf709cd31b332244e909",
+        "metricsSha256": "69a885cab2829822ae227143af403ad68550e257f5e576f29dc8dea2e7b04024",
+        "sourceHashes": {
+          "docs/benchmark/kubectl-pods-json-v2-k3-freeze.json": "f0ef2e90e80822192869ef8d3ccd09f8e8b2c3df399ed20aa81118c93a9d15bd",
+          "docs/benchmark/kubectl-pods-json-v2-k3-holdout.json": "db62ffdd095542498e656c603619fadd684e346dad4dd736292e014b92994151",
+          "docs/benchmark/kubectl-pods-json-v2-k3-protocol.md": "0038392a374c02a8d250288af1dbec100cd3098c28ad035e4f8654badebcfec7",
+          "package-lock.json": "0e1c63266c4a20c929ea86260aaaf953d8317987dd7992ea29c0692e0d18f8b4",
+          "package.json": "674b353bafbbbc641b0b883038963c8307cf557ae053eadcf9f17d2aa8d64a79",
+          "scripts/kubectl-pods-capture.py": "20546e1e20d964b87180417b7d53e1ed62b19616e678b9096592782dd4200d21",
+          "scripts/kubectl-pods-json-benchmark.mjs": "75be13d299196d61f77bfde58dad24e6910fa569af59f4e1931eddacf45f7f39",
+          "scripts/kubectl-pods-json-capture.py": "4bdbdb9ea288874219dfeae6bf8cbe6f79bca4d86769f0a08b9ac86aab714e2d",
+          "scripts/kubectl-pods-json-v2-benchmark.mjs": "8fd5fea58d2e4c8c168a79bd5f74b41b66a8dfeab719c733a8e594802fc0d489",
+          "scripts/kubectl-pods-json-v2-capture.py": "9eaa41e48e7e80ac622503977b60ff21968b1568870b6ee7006108baca7329e7",
+          "scripts/kubectl-pods-json-v2-checks.mjs": "778c4b14973e35be21ca04645703c0b48c7212e202bab00458ce446a11484611",
+          "scripts/kubectl-pods-json-v2-k3-benchmark-test.mjs": "6b33864e12a58da183b6f54436c00c904914c14b81b7594d6be2f22bb9bf0602",
+          "scripts/kubectl-pods-json-v2-k3-benchmark.mjs": "59ebaac2ccb20d64471710d9e0bc786a6b61f41689998e420c18c0a7ede5e474",
+          "src/cli/index.ts": "3c8a2387238ad56809f43c8ed0d4fbbfe3722c433ce1d5ba69a236e3c8700862",
+          "src/cli/kubectl-pods-json-v2-recover.ts": "af6e9029792f685cfb2e144444982f7a0473bd4af0c27908e21c8d977797b6f9",
+          "src/core/structured-json.ts": "aa3e3e1e28126cf20921a2759f8e71afc44372978272e84fd1da473ff2eb7ca1",
+          "src/profiles/kubectl-pods-json-codec.ts": "615636451bb1b428fb87d57b16204cd8ca30e46a5a9f515452753d4bd682e9b1",
+          "src/profiles/kubectl-pods-json-model.ts": "fe707f29d5d876c7f8de32b537a1afbb3c32eadeccc2c67122fb6532713d1e6b",
+          "src/profiles/kubectl-pods-json-recovery.ts": "80df7212c3c1ceba634f19ce749a7b307868b7f3d3aa84fb20f06b48247093bc",
+          "src/profiles/kubectl-pods-json-v2-codec.ts": "62a5233003f4dc49d93be306a3ed27824a9c4060a2229ffd62ac84507f69d2f6",
+          "src/profiles/kubectl-pods-json-v2-layout.ts": "4ff16732a9c7dd8ab5b9550cbd65d4136cfe1210880723bc03ebc25a947699fd",
+          "src/profiles/kubectl-pods-json-v2-view.ts": "3c31e96ff07e041a0753ead8b7f594dc887fc9dd07027be1f03af957278d349d",
+          "src/profiles/kubectl-pods-json-v2.ts": "f67f389cc53a7ebd7a31691b986a9f34c6cda9a78c0945e5ec294e2adb2cbf43",
+          "src/profiles/kubectl-pods-json-view.ts": "33d2dc89a7acf4572c9fe778c30ea7f5787fd9627d2d6f0a121aaab33239433a",
+          "src/profiles/kubectl-pods-json.ts": "db6bf441dbbc78f48cd50727c5783a4218d6f2c52aae1362c3bc0801b4fc523e"
+        },
+        "inputs": [
+          {
+            "id": "cart",
+            "originalSha256": "ac96edc8d728cd550a89534891a3d4b3c0079cb0f71957a34dc347a812326f1c",
+            "viewSha256": "5375e85298760c885f27d72903d2a2ca062fdc519769c49fc940f8a6ac664099",
+            "warningsSha256": "0f2059c04aadf8c5fbf51a6720ccc8c05b7625f00f841dc6691eae3e6d1e30ee",
+            "freshReplay": true,
+            "independentRecovery": true,
+            "sourceEvidenceVerified": true
+          },
+          {
+            "id": "inventory",
+            "originalSha256": "a5613b1f8ce41b7b4395843ed014b1059591d98aae7a2da2e8de01e9c74ac48d",
+            "viewSha256": "090bc503e2e7db1606cdce714851f256331e23095f4dcbb3cd18c3fd7fe3b6f6",
+            "warningsSha256": "bd8b5157aedbff6daacef78bddc8088a5f217862f4b1eebf0d715ca564b26dcd",
+            "freshReplay": true,
+            "independentRecovery": true,
+            "sourceEvidenceVerified": true
+          }
+        ]
+      }
+    }
+  },
+  "modelCatalog": {
+    "sha256": "6e4c609044f6cbaae7d16b16b52bc4eb746bc20838fdc01cbe56f6bfba7f7157"
+  },
+  "captureDesignSha256": "db62ffdd095542498e656c603619fadd684e346dad4dd736292e014b92994151",
+  "captureCases": [
+    "cart",
+    "inventory"
+  ],
+  "freezeRecord": {
+    "path": "docs/benchmark/kubectl-pods-json-v2-k3-freeze.json",
+    "sha256": "f0ef2e90e80822192869ef8d3ccd09f8e8b2c3df399ed20aa81118c93a9d15bd"
+  },
+  "cases": {
+    "cart": {
+      "records": {
+        "native": {
+          "path": "../captures/cart/pods.json",
+          "bytes": 156711,
+          "sha256": "538089462996f6d314e7c8bc9cb5892c36d1da8b8b84761d717b3cbfda8040ee",
+          "tokens": 27382
+        },
+        "candidate": {
+          "path": "cart.view.txt",
+          "bytes": 15612,
+          "sha256": "d5bc9d7eab6989c82453e702a218734a21711d3da676a5c412cd82fcb7441ed9",
+          "tokens": 6185
+        },
+        "warnings": {
+          "path": "../captures/cart/warnings.txt",
+          "bytes": 1085,
+          "sha256": "6cad072acc383a3d6ce3255780d703be1fa62cdd322aa04aef7f17de2213efcb",
+          "tokens": 305
+        }
+      },
+      "tokenGate": true,
+      "target70Passed": true,
+      "target90Passed": false,
+      "reductionTokens": 0.7741216857789789,
+      "renderBudgetMs": 160.833532,
+      "renderLatencyMs": {
+        "samples": [
+          160.833532,
+          94.18599800000004,
+          122.22041100000001,
+          92.34313399999996,
+          95.7961049999999,
+          86.76603,
+          114.83432800000014,
+          91.87754800000016,
+          80.74137799999994,
+          82.41818899999998,
+          102.41570199999978
+        ],
+        "cold": 160.833532,
+        "warmSamples": [
+          94.18599800000004,
+          122.22041100000001,
+          92.34313399999996,
+          95.7961049999999,
+          86.76603,
+          114.83432800000014,
+          91.87754800000016,
+          80.74137799999994,
+          82.41818899999998,
+          102.41570199999978
+        ],
+        "warmMedian": 93.264566,
+        "gateBudget": 160.833532,
+        "worstObserved": 160.833532,
+        "scope": "Pure renderer and internal recovery; excludes native command, module/process startup and external decoder"
+      },
+      "oracle": {
+        "sha256": "84be1abd5e5fc7bda015ed073325b605f2b1e7cc9fe2fcdc85253c3738946458",
+        "pods": 12,
+        "unreadyPods": 2,
+        "unreadyContainers": 2
+      }
+    },
+    "inventory": {
+      "records": {
+        "native": {
+          "path": "../captures/inventory/pods.json",
+          "bytes": 208474,
+          "sha256": "7924d12360a62bd609e7953058c4453ac9e4901ad4bacc72ba3027564ec44d52",
+          "tokens": 36205
+        },
+        "candidate": {
+          "path": "inventory.view.txt",
+          "bytes": 24253,
+          "sha256": "d5354e5d047f281d06c001fda0024db14abb18f4c8585209495f794a15cbfd50",
+          "tokens": 9331
+        },
+        "warnings": {
+          "path": "../captures/inventory/warnings.txt",
+          "bytes": 1067,
+          "sha256": "a911f06ba0ec3133359acd7ad415fe90bf46d622da82b94c6575dbedc509eff8",
+          "tokens": 297
+        }
+      },
+      "tokenGate": true,
+      "target70Passed": true,
+      "target90Passed": false,
+      "reductionTokens": 0.7422731666896838,
+      "renderBudgetMs": 156.83291599999984,
+      "renderLatencyMs": {
+        "samples": [
+          130.0618149999998,
+          112.77529400000003,
+          156.83291599999984,
+          124.39709499999981,
+          107.70577300000014,
+          131.70847000000003,
+          113.0231530000001,
+          106.34381600000006,
+          144.54550299999983,
+          116.38825499999984,
+          115.42526899999984
+        ],
+        "cold": 130.0618149999998,
+        "warmSamples": [
+          112.77529400000003,
+          156.83291599999984,
+          124.39709499999981,
+          107.70577300000014,
+          131.70847000000003,
+          113.0231530000001,
+          106.34381600000006,
+          144.54550299999983,
+          116.38825499999984,
+          115.42526899999984
+        ],
+        "warmMedian": 115.90676199999984,
+        "gateBudget": 156.83291599999984,
+        "worstObserved": 156.83291599999984,
+        "scope": "Pure renderer and internal recovery; excludes native command, module/process startup and external decoder"
+      },
+      "oracle": {
+        "sha256": "14e6e5b817dd07c1aee0d0b1cb8097bc394120f0df4d2fae13bc63efc2f80b0c",
+        "pods": 10,
+        "unreadyPods": 2,
+        "unreadyContainers": 3
+      }
+    }
+  },
+  "compatibilityCases": {
+    "cart": {
+      "records": {
+        "native": {
+          "path": "../captures/cart/pods.json",
+          "bytes": 133941,
+          "sha256": "ac96edc8d728cd550a89534891a3d4b3c0079cb0f71957a34dc347a812326f1c",
+          "tokens": 24210
+        },
+        "candidate": {
+          "path": "cart.view.txt",
+          "bytes": 14742,
+          "sha256": "5375e85298760c885f27d72903d2a2ca062fdc519769c49fc940f8a6ac664099",
+          "tokens": 5990
+        },
+        "warnings": {
+          "path": "../captures/cart/warnings.txt",
+          "bytes": 808,
+          "sha256": "0f2059c04aadf8c5fbf51a6720ccc8c05b7625f00f841dc6691eae3e6d1e30ee",
+          "tokens": 222
+        }
+      },
+      "tokenGate": true,
+      "target70Passed": true,
+      "target90Passed": false,
+      "reductionTokens": 0.7525815778603883,
+      "renderBudgetMs": 213.393776,
+      "renderLatencyMs": {
+        "samples": [
+          213.393776,
+          120.85868000000005,
+          126.29137500000002,
+          159.224915,
+          114.32173499999999,
+          115.27939199999992,
+          111.3418959999999,
+          154.10949200000005,
+          100.50656200000003,
+          102.53885300000002,
+          129.84625699999992
+        ],
+        "cold": 213.393776,
+        "warmSamples": [
+          120.85868000000005,
+          126.29137500000002,
+          159.224915,
+          114.32173499999999,
+          115.27939199999992,
+          111.3418959999999,
+          154.10949200000005,
+          100.50656200000003,
+          102.53885300000002,
+          129.84625699999992
+        ],
+        "warmMedian": 118.06903599999998,
+        "gateBudget": 213.393776,
+        "worstObserved": 213.393776,
+        "scope": "Pure renderer and internal recovery; excludes native command, module/process startup and external decoder"
+      }
+    },
+    "inventory": {
+      "records": {
+        "native": {
+          "path": "../captures/inventory/pods.json",
+          "bytes": 178510,
+          "sha256": "a5613b1f8ce41b7b4395843ed014b1059591d98aae7a2da2e8de01e9c74ac48d",
+          "tokens": 32323
+        },
+        "candidate": {
+          "path": "inventory.view.txt",
+          "bytes": 24137,
+          "sha256": "090bc503e2e7db1606cdce714851f256331e23095f4dcbb3cd18c3fd7fe3b6f6",
+          "tokens": 9318
+        },
+        "warnings": {
+          "path": "../captures/inventory/warnings.txt",
+          "bytes": 1060,
+          "sha256": "bd8b5157aedbff6daacef78bddc8088a5f217862f4b1eebf0d715ca564b26dcd",
+          "tokens": 297
+        }
+      },
+      "tokenGate": true,
+      "target70Passed": true,
+      "target90Passed": false,
+      "reductionTokens": 0.7117223030040528,
+      "renderBudgetMs": 180.16761999999972,
+      "renderLatencyMs": {
+        "samples": [
+          138.26726699999972,
+          147.690791,
+          160.96187099999997,
+          171.78288699999985,
+          132.30311600000005,
+          129.0123510000003,
+          180.16761999999972,
+          138.49892999999975,
+          150.89385100000027,
+          144.65148700000054,
+          129.89511399999992
+        ],
+        "cold": 138.26726699999972,
+        "warmSamples": [
+          147.690791,
+          160.96187099999997,
+          171.78288699999985,
+          132.30311600000005,
+          129.0123510000003,
+          180.16761999999972,
+          138.49892999999975,
+          150.89385100000027,
+          144.65148700000054,
+          129.89511399999992
+        ],
+        "warmMedian": 146.17113900000027,
+        "gateBudget": 180.16761999999972,
+        "worstObserved": 180.16761999999972,
+        "scope": "Pure renderer and internal recovery; excludes native command, module/process startup and external decoder"
+      }
+    }
+  },
+  "trials": [
+    {
+      "case": "inventory",
+      "renderer": "candidate",
+      "repetition": 4
+    },
+    {
+      "case": "cart",
+      "renderer": "candidate",
+      "repetition": 5
+    },
+    {
+      "case": "inventory",
+      "renderer": "candidate",
+      "repetition": 3
+    },
+    {
+      "case": "cart",
+      "renderer": "warnings",
+      "repetition": 5
+    },
+    {
+      "case": "inventory",
+      "renderer": "native",
+      "repetition": 5
+    },
+    {
+      "case": "cart",
+      "renderer": "native",
+      "repetition": 5
+    },
+    {
+      "case": "inventory",
+      "renderer": "candidate",
+      "repetition": 5
+    },
+    {
+      "case": "inventory",
+      "renderer": "warnings",
+      "repetition": 3
+    },
+    {
+      "case": "cart",
+      "renderer": "native",
+      "repetition": 2
+    },
+    {
+      "case": "cart",
+      "renderer": "native",
+      "repetition": 3
+    },
+    {
+      "case": "cart",
+      "renderer": "warnings",
+      "repetition": 4
+    },
+    {
+      "case": "cart",
+      "renderer": "candidate",
+      "repetition": 2
+    },
+    {
+      "case": "inventory",
+      "renderer": "candidate",
+      "repetition": 2
+    },
+    {
+      "case": "cart",
+      "renderer": "candidate",
+      "repetition": 1
+    },
+    {
+      "case": "cart",
+      "renderer": "native",
+      "repetition": 1
+    },
+    {
+      "case": "cart",
+      "renderer": "candidate",
+      "repetition": 4
+    },
+    {
+      "case": "inventory",
+      "renderer": "native",
+      "repetition": 1
+    },
+    {
+      "case": "inventory",
+      "renderer": "native",
+      "repetition": 2
+    },
+    {
+      "case": "cart",
+      "renderer": "warnings",
+      "repetition": 2
+    },
+    {
+      "case": "cart",
+      "renderer": "candidate",
+      "repetition": 3
+    },
+    {
+      "case": "cart",
+      "renderer": "warnings",
+      "repetition": 1
+    },
+    {
+      "case": "inventory",
+      "renderer": "warnings",
+      "repetition": 5
+    },
+    {
+      "case": "inventory",
+      "renderer": "warnings",
+      "repetition": 4
+    },
+    {
+      "case": "inventory",
+      "renderer": "candidate",
+      "repetition": 1
+    },
+    {
+      "case": "inventory",
+      "renderer": "warnings",
+      "repetition": 1
+    },
+    {
+      "case": "cart",
+      "renderer": "native",
+      "repetition": 4
+    },
+    {
+      "case": "inventory",
+      "renderer": "warnings",
+      "repetition": 2
+    },
+    {
+      "case": "inventory",
+      "renderer": "native",
+      "repetition": 3
+    },
+    {
+      "case": "cart",
+      "renderer": "warnings",
+      "repetition": 3
+    },
+    {
+      "case": "inventory",
+      "renderer": "native",
+      "repetition": 4
+    }
+  ],
+  "maximumRequests": 30,
+  "activationAllowed": false,
+  "timeMetric": "Five planned slots per arm; wrong/error/timeout/unattempted=60000ms. Candidate median adds worst observed cold/warm render. Native command and process startup excluded.",
+  "criteria": {
+    "minimumTokenReductionPerCaseBothClients": 0.4,
+    "productTarget": [
+      0.7,
+      0.9
+    ],
+    "freshSessionsPerArmCase": 5,
+    "correctness": "candidate >= native and at least three correct candidate answers",
+    "time": "candidate median HTTP time-to-correct + worst observed render < native median HTTP time-to-correct",
+    "warningAlternate": "five independently graded current-readiness abstentions per case"
+  }
+}
