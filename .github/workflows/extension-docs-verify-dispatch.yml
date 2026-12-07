@@ -1,0 +1,74 @@
+name: Dispatch PR 215 documentation verification
+on:
+  push:
+    branches: [ci/extension-docs-dispatch-215]
+    paths: ['.github/workflows/extension-docs-verify-dispatch.yml']
+permissions:
+  contents: read
+  pull-requests: read
+  actions: write
+concurrency:
+  group: extension-docs-dispatch-215-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    if: contains(github.event.head_commit.message, '[extension-docs-verify-215]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch existing verification at the unchanged PR head
+        env:
+          DISPATCH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, urllib.parse, urllib.request
+          repository = 'gustavomhss/HuGR-Lean'
+          launcher = 'ci/extension-docs-dispatch-215'
+          target = 'docs/extension-catalog-2026-12-07'
+          candidate = '0a19786a8ab0dd57fa3d7f09d0394b816eea9c7d'
+          assert os.environ['GITHUB_REPOSITORY'] == repository
+          assert os.environ['GITHUB_EVENT_NAME'] == 'push'
+          assert os.environ['GITHUB_REF'] == 'refs/heads/' + launcher
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+          root = 'https://api.github.com/repos/' + repository
+          headers = {
+              'Authorization': 'Bearer ' + os.environ['DISPATCH_TOKEN'],
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json',
+              'User-Agent': 'hugr-lean-extension-docs-verify',
+              'X-GitHub-Api-Version': '2026-03-10',
+          }
+          def get(path):
+              with opener.open(urllib.request.Request(root + path, headers=headers), timeout=30) as response:
+                  return json.loads(response.read())
+          ref = get('/git/ref/heads/' + urllib.parse.quote(target, safe='/'))
+          assert ref['object']['sha'] == candidate, 'PR head moved; refusing dispatch'
+          pr = get('/pulls/215')
+          assert pr['state'] == 'open' and pr['head']['sha'] == candidate
+          assert pr['head']['ref'] == target and pr['head']['repo']['full_name'] == repository
+          body = {'ref': target, 'inputs': {'candidate_sha': candidate, 'linux_only': True, 'native_harness_only': False}, 'return_run_details': True}
+          raw = json.dumps(body, separators=(',', ':')).encode()
+          print(json.dumps({'candidate': candidate, 'requestSha256': hashlib.sha256(raw).hexdigest(), 'request': body}))
+          request = urllib.request.Request(root + '/actions/workflows/ci.yml/dispatches', data=raw, headers=headers, method='POST')
+          with opener.open(request, timeout=30) as response:
+              assert response.status in (200, 204)
+              data = response.read(16385)
+              assert len(data) <= 16384
+              receipt = {'candidate': candidate, 'httpStatus': response.status}
+              if response.status == 200:
+                  result = json.loads(data)
+                  run_id = result['workflow_run_id']
+                  assert type(run_id) is int and run_id > 0
+                  assert result['html_url'] == 'https://github.com/' + repository + '/actions/runs/' + str(run_id)
+                  receipt['createdRun'] = result
+              else:
+                  assert data == b''
+              print(json.dumps(receipt))
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+                  summary.write('Verified unchanged candidate: `' + candidate + '`\n\n')
+                  summary.write('Dispatch receipt: `' + json.dumps(receipt) + '`\n')
+          PY
