@@ -1,0 +1,76 @@
+name: prove complete request boundary on Linux
+
+on:
+  push:
+    branches: ['codex/lean-request-context-boundary-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: request-context-boundary-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      OUT: /tmp/request-context-${{ github.run_id }}-${{ github.run_attempt }}
+      INTEGRATION_EVIDENCE: /tmp/request-context-${{ github.run_id }}-${{ github.run_attempt }}
+      GITHUB_WORKFLOW_SHA: ${{ github.workflow_sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Reuse exact official Node distribution and checksums
+        run: bash scripts/observed-output/integration-runtime.sh
+      - name: Verify exact source and preserve the complete delivered baseline
+        run: python3 -B scripts/observed-output/request-context/identity.py "$OUT"
+      - name: Install locked development and native dependencies before isolation
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          sudo apt-get update -qq
+          sudo apt-get install -y ripgrep iproute2 util-linux
+          npm install --prefix "$RUNNER_TEMP/boundary-opencode" --save-exact --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.18.17 2>&1 | tee "$OUT/native-install.log"
+          node scripts/observed-output/codemode-native-dependencies-install.mjs \
+            --npm-cli "$(realpath "$(command -v npm)")" --out "$RUNNER_TEMP/boundary-sdk" \
+            --evidence "$OUT/native-dependency-installation" 2>&1 | tee "$OUT/native-dependency-installation.log"
+      - name: Check types, structure, preservation and adversarial mutations
+        run: |
+          set -euo pipefail
+          npm run typecheck 2>&1 | tee "$OUT/typecheck.log"
+          npm run structure 2>&1 | tee "$OUT/structure.log"
+          node --import tsx --test --test-reporter=tap tests/observed-request-context.test.ts 2>&1 | tee "$OUT/tests.tap"
+          node scripts/observed-output/request-context/mutation.mjs "$OUT/mutations" 2>&1 | tee "$OUT/mutations.log"
+          git diff --exit-code
+      - name: Exercise real OpenCode in a loopback-only network namespace
+        run: |
+          set -euo pipefail
+          sudo -n unshare --net -- bash scripts/observed-output/request-context/namespace.sh \
+            "$(id -u)" "$(id -g)" "$(realpath "$(command -v node)")" "$PWD" \
+            "$RUNNER_TEMP/boundary-opencode/node_modules/opencode-linux-x64/bin/opencode" \
+            "$RUNNER_TEMP/boundary-sdk" "$OUT/native" "$GITHUB_SHA" 2>&1 | tee "$OUT/native.log"
+          git diff --exit-code
+      - name: Independently restore actual receiver bodies to the captured originals
+        run: python3 -B scripts/observed-output/request-context/verify-native.py "$OUT/native" 2>&1 | tee "$OUT/independent-reversal.log"
+      - name: Retain only reviewable sources, reports and native HTTP evidence
+        if: always()
+        run: python3 -B scripts/observed-output/request-context/inventory.py "$OUT" "$OUT-reviewable"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: request-context-boundary-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/request-context-${{ github.run_id }}-${{ github.run_attempt }}-reviewable
+          if-no-files-found: error
+          retention-days: 30
