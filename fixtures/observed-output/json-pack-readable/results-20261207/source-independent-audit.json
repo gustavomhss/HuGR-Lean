@@ -1,0 +1,486 @@
+{
+  "head": "454c5b06f2ee896560958a8b0a4b0c25767ee951",
+  "base": "54b317de6e4137e100a25add570a3b53f364dd00",
+  "campaignID": "JSON-PACK-20261207-readable-defaultfull-1",
+  "baselineFilesPreserved": 4828,
+  "additions": [
+    ".github/workflows/json-pack-readable.yml",
+    "docs/plans/observed-output/JSON-PACK-READABLE-FOLLOWUP.md",
+    "fixtures/observed-output/json-pack-readable/SOURCES.md",
+    "fixtures/observed-output/json-pack-readable/pool-probe.zip",
+    "scripts/observed-output/json-pack/readable-plan.py",
+    "scripts/observed-output/json-pack/readable-qualify.mjs",
+    "scripts/observed-output/json-pack/readable-reconcile.py",
+    "scripts/observed-output/json-pack/readable-runner.mjs",
+    "scripts/observed-output/json-pack/readable-selection.mjs",
+    "tests/observed-json-pack-readable.test.ts"
+  ],
+  "sourceClosure": [
+    {
+      "file": "scripts/observed-output/json-pack/readable-runner.mjs",
+      "bytes": 23926,
+      "sha256": "d2dfe2639222558aef408e9f664a2da053574884246c4bc2e8552d5cf0de4f0e",
+      "imports": [
+        "node:crypto",
+        "node:child_process",
+        "node:fs/promises",
+        "node:http",
+        "node:path",
+        "node:url",
+        "node:util",
+        "node:timers/promises",
+        "../contract-p13/gateway.mjs",
+        "../utility-client.mjs",
+        "./replay-sse.mjs",
+        "./readable-selection.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/json-pack/readable-selection.mjs",
+      "bytes": 6673,
+      "sha256": "db6aec85e90be27407568485e93b3f15d0f4fa6da8f688c750614e388025b1d1",
+      "imports": []
+    },
+    {
+      "file": "scripts/observed-output/json-pack/replay-sse.mjs",
+      "bytes": 15561,
+      "sha256": "f8f5e18d5f07d27e55701303e3336101c2d4d4c595c33de8d110b90f97c40d33",
+      "imports": [
+        "../utility-client.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/utility-client.mjs",
+      "bytes": 36469,
+      "sha256": "d63e307a0b6b93e330e35337f34bf7a18bf6f7a9d247cff0534cefdb10fdf68f",
+      "imports": [
+        "node:assert/strict",
+        "node:crypto",
+        "node:child_process",
+        "node:http",
+        "node:fs/promises",
+        "node:path",
+        "node:url",
+        "node:util",
+        "node:timers/promises",
+        "./utility-client-evidence.mjs",
+        "./utility-client-native-events.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/utility-client-native-events.mjs",
+      "bytes": 17751,
+      "sha256": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1",
+      "imports": [
+        "node:assert/strict"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/utility-client-evidence.mjs",
+      "bytes": 26036,
+      "sha256": "bebe72862faf62e181289bc2d3b8bf465fa6ee0a22b043f2c3b5ed8d452f79cf",
+      "imports": [
+        "node:assert/strict",
+        "./utility-client-native-events.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/contract-p13/gateway.mjs",
+      "bytes": 19593,
+      "sha256": "11656d257c9c4acd348f0ef1a4e02727c7c85a91fea8d7c72a9541e60dbbcdcd",
+      "imports": [
+        "node:assert/strict",
+        "node:crypto",
+        "node:events",
+        "node:http",
+        "node:https",
+        "node:fs",
+        "node:path",
+        "../utility-client.mjs",
+        "../contract-v11/qualification-checks.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/contract-v11/qualification-checks.mjs",
+      "bytes": 6739,
+      "sha256": "a58974f37f51b4dfced769df66bc3b12d29cf47d45aee58a551c5fa519693cb5",
+      "imports": [
+        "node:assert/strict",
+        "../utility-client-dependencies.mjs",
+        "./plan.mjs",
+        "./accounting.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/contract-v11/accounting.mjs",
+      "bytes": 6290,
+      "sha256": "7d22a1ed9b58024cf81e18ad3ab559f57672fc7a6edc3e0161c91d4b3c2de56c",
+      "imports": [
+        "node:assert/strict",
+        "../utility-codemode.mjs",
+        "../utility-client-lifecycle.mjs",
+        "../utility-codemode-v10-plan.mjs",
+        "./plan.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/contract-v11/plan.mjs",
+      "bytes": 10108,
+      "sha256": "7f1a43a584ac2870646b4a6b704d6ce5504f7726c5985c8d1465bf1d5bfc16aa",
+      "imports": [
+        "node:assert/strict",
+        "node:fs/promises",
+        "node:path",
+        "node:url",
+        "../utility-client.mjs",
+        "../utility-client-lifecycle.mjs",
+        "../utility-client-dependencies.mjs",
+        "../utility-codemode-v10-plan.mjs",
+        "../utility-codemode-plan.mjs",
+        "../utility.mjs",
+        "./corpus-admission.mjs",
+        "./task-revision.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/contract-v11/task-revision.mjs",
+      "bytes": 3357,
+      "sha256": "493b37b8c12c81c9164f8ced4b8a14af9a63276f595e522a7a5e16828b7ad04b",
+      "imports": [
+        "node:assert/strict",
+        "node:crypto",
+        "node:fs/promises",
+        "node:url"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/contract-v11/corpus-admission.mjs",
+      "bytes": 6664,
+      "sha256": "5d1c022bfd5b0995d7816cce308e90a927a5c93a3e00b25638aec76fb2f42515",
+      "imports": [
+        "node:assert/strict",
+        "node:crypto"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/utility.mjs",
+      "bytes": 21845,
+      "sha256": "e7783a6eb5cf826cbd4a5672a6ba0a2af09ef4fe0d0b60260f4adb02d6b5ef27",
+      "imports": [
+        "node:assert/strict",
+        "node:crypto",
+        "node:child_process",
+        "node:fs/promises",
+        "node:path",
+        "node:url",
+        "node:util"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode-plan.mjs",
+      "bytes": 24419,
+      "sha256": "17958383a79d0c8387007c85bc08c1205e8a389f03c80357285a3d65c4d75ace",
+      "imports": [
+        "node:assert/strict",
+        "node:crypto",
+        "node:module",
+        "node:fs/promises",
+        "node:path",
+        "node:url",
+        "./utility-client.mjs",
+        "./utility.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode-v10-plan.mjs",
+      "bytes": 35745,
+      "sha256": "c693488c833040bd387216957688513e3668b1c49be697dec41386814f4ab0d4",
+      "imports": [
+        "node:assert/strict",
+        "node:fs/promises",
+        "node:path",
+        "node:url",
+        "./utility-client.mjs",
+        "./utility-codemode-plan.mjs",
+        "./utility-codemode-generation-contract.mjs",
+        "./utility-client-dependencies.mjs",
+        "./codemode-native-dependencies-install.mjs",
+        "./utility-codemode.mjs",
+        "./utility-codemode-generation-contract.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode-generation-contract.mjs",
+      "bytes": 3619,
+      "sha256": "90957f079919dada30eaa888119e000e5b144c7c9d56e45dee20442733a782e5",
+      "imports": [
+        "node:assert/strict",
+        "./utility-codemode-plan.mjs",
+        "./utility-codemode.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode.mjs",
+      "bytes": 26834,
+      "sha256": "217d632d272a90611e78cd89e3bf5b65b230cc0a38b6aafd2ac4694f63ad4a2a",
+      "imports": [
+        "node:assert/strict",
+        "node:fs/promises",
+        "node:path",
+        "node:url",
+        "node:util",
+        "node:timers/promises",
+        "./utility-client.mjs",
+        "./utility-codemode-plan.mjs",
+        "./utility-codemode-plan.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/codemode-native-dependencies-install.mjs",
+      "bytes": 18745,
+      "sha256": "d8f7519465abcd2c069a79f4f7dd13ac7c94cae95116890cae7a7d8f484f7eb5",
+      "imports": [
+        "node:assert/strict",
+        "node:child_process",
+        "node:crypto",
+        "node:fs",
+        "node:fs/promises",
+        "node:perf_hooks",
+        "node:path",
+        "node:url",
+        "node:util",
+        "./utility-client-dependencies.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/utility-client-dependencies.mjs",
+      "bytes": 11902,
+      "sha256": "ebf08ebbdd3e05c5b2ad7b6451e5da81e3b3fd0217e6cc0638e629ce14ef300b",
+      "imports": [
+        "node:assert/strict",
+        "node:crypto",
+        "node:fs/promises",
+        "node:os",
+        "node:path"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/utility-client-lifecycle.mjs",
+      "bytes": 15146,
+      "sha256": "c36f817d1c04c23910529f79743aed1ac98ef41da004f0cc918f75d6e42b2087",
+      "imports": [
+        "node:assert/strict",
+        "./utility-client.mjs",
+        "./utility-client-lifecycle-process.mjs",
+        "./utility-client-evidence.mjs",
+        "./utility-client-native-events.mjs",
+        "./utility-client-lifecycle-receiver.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/utility-client-lifecycle-receiver.mjs",
+      "bytes": 4987,
+      "sha256": "19a0cb19611f1ff333b9181687e9ba6edad4625976621a0bdc861a04d68e5969",
+      "imports": [
+        "node:assert/strict",
+        "node:http",
+        "./utility-client-evidence.mjs"
+      ]
+    },
+    {
+      "file": "scripts/observed-output/utility-client-lifecycle-process.mjs",
+      "bytes": 6852,
+      "sha256": "0e36cdcbb8679feff921037309edcb5b7dcfdb57cb5abd3c43b69db03370a61b",
+      "imports": [
+        "node:assert/strict",
+        "node:child_process",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:url",
+        "node:timers/promises",
+        "./utility-client.mjs"
+      ]
+    }
+  ],
+  "legacyDeferredImports": [
+    {
+      "file": "scripts/observed-output/utility.mjs",
+      "expression": "import(pathToFileURL(entry).href)",
+      "enclosingFunction": "tokenizer"
+    },
+    {
+      "file": "scripts/observed-output/utility.mjs",
+      "expression": "import(pathToFileURL(module).href)",
+      "enclosingFunction": "prepare"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode-plan.mjs",
+      "expression": "import(pathToFileURL(path.join(directory, \"candidate/dist/core/automatic.js\")).href)",
+      "enclosingFunction": "candidateViews"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode-plan.mjs",
+      "expression": "import(pathToFileURL(path.join(directory, \"harness/kafka-copy-oracle.ts\")).href)",
+      "enclosingFunction": "candidateViews"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode-plan.mjs",
+      "expression": "import(pathToFileURL(path.join(HERE, \"codemode-runtime.mjs\")).href)",
+      "enclosingFunction": "prepare"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode-v10-plan.mjs",
+      "expression": "import(pathToFileURL(path.join(HERE, \"utility-client-lifecycle.mjs\")).href)",
+      "enclosingFunction": "readPinnedLifecycle"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode-v10-plan.mjs",
+      "expression": "import(pathToFileURL(path.join(directory, \"candidate/dist/core/automatic.js\")).href)",
+      "enclosingFunction": "candidateViews"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode-v10-plan.mjs",
+      "expression": "import(pathToFileURL(path.join(directory, \"harness/kafka-copy-oracle.ts\")).href)",
+      "enclosingFunction": "candidateViews"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode-v10-plan.mjs",
+      "expression": "import(pathToFileURL(path.join(HERE, \"codemode-runtime.mjs\")).href)",
+      "enclosingFunction": "prepare"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode.mjs",
+      "expression": "import(pathToFileURL(path.join(bundle, \"harness/codemode-runtime.mjs\")).href)",
+      "enclosingFunction": "run"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode.mjs",
+      "expression": "import(pathToFileURL(path.join(bundle, \"harness/utility-client.mjs\")).href)",
+      "enclosingFunction": "run"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode.mjs",
+      "expression": "import(pathToFileURL(path.join(bundle, \"harness/codemode-supervisor.mjs\")).href)",
+      "enclosingFunction": "run"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode.mjs",
+      "expression": "import(pathToFileURL(path.join(bundle, \"harness/codemode-delivery.mjs\")).href)",
+      "enclosingFunction": "run"
+    }
+  ],
+  "archiveSHA256": "e76231d00709d1576e0f8dddd02f1daed5a6d928f197680bcdf3de7a7a289e49",
+  "archiveBytes": 833246,
+  "independentBodyPairs": [
+    {
+      "caseID": "case-1-versions",
+      "contract": "current",
+      "nativeRequestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+      "packRequestSHA256": "515ee096b92a50858a8ab5964f3cf6929ff7b1b5c0f4df659cd9a029d64ee645",
+      "trials": [
+        1,
+        2
+      ],
+      "nativeInputTokens": 6569,
+      "packInputTokens": 1939
+    },
+    {
+      "caseID": "case-1-versions",
+      "contract": "explicit",
+      "nativeRequestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+      "packRequestSHA256": "6b590dd0e5f4f47b89ee55d1b7df67aca165903c263d6a9a957c9153b26ef77a",
+      "trials": [
+        1,
+        2
+      ],
+      "nativeInputTokens": 6679,
+      "packInputTokens": 2049
+    },
+    {
+      "caseID": "case-2-partial-fanout",
+      "contract": "explicit",
+      "nativeRequestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+      "packRequestSHA256": "e1660f7d9e466482b5bfd119e730ed505f29798f7434cbaf7c99986c1b9d943e",
+      "trials": [
+        1,
+        2
+      ],
+      "nativeInputTokens": 2239,
+      "packInputTokens": 1534
+    },
+    {
+      "caseID": "case-2-partial-fanout",
+      "contract": "current",
+      "nativeRequestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+      "packRequestSHA256": "058500523ce0aa16979eb63d79b5011fa8198fb507f95de0a7db40d2da6b9bef",
+      "trials": [
+        1,
+        2
+      ],
+      "nativeInputTokens": 2129,
+      "packInputTokens": 1424
+    },
+    {
+      "caseID": "case-3-unrelated-equal",
+      "contract": "explicit",
+      "nativeRequestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+      "packRequestSHA256": "7187d5880839adf5cd8b00d78219bec5f86a4624e10469e2428cd61c065eec64",
+      "trials": [
+        1,
+        2
+      ],
+      "nativeInputTokens": 2825,
+      "packInputTokens": 1572
+    },
+    {
+      "caseID": "case-3-unrelated-equal",
+      "contract": "current",
+      "nativeRequestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+      "packRequestSHA256": "8b7a28984ee7a97446126b8ef194bd2d32ac84930a5e55b9dd2af63010d4ff24",
+      "trials": [
+        1,
+        2
+      ],
+      "nativeInputTokens": 2715,
+      "packInputTokens": 1462
+    },
+    {
+      "caseID": "case-4-no-gain",
+      "contract": "current",
+      "nativeRequestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+      "packRequestSHA256": "dc935678cf4ec583bd5f8458e995b5d0671c90dd2aa9e305062b6b6df6d103eb",
+      "trials": [
+        1,
+        2
+      ],
+      "nativeInputTokens": 1140,
+      "packInputTokens": 1017
+    },
+    {
+      "caseID": "case-4-no-gain",
+      "contract": "explicit",
+      "nativeRequestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+      "packRequestSHA256": "c76a37e3f50adf0f5398389bcd4be9ca406091612223ac8c53634d016e8af09f",
+      "trials": [
+        1,
+        2
+      ],
+      "nativeInputTokens": 1250,
+      "packInputTokens": 1127
+    }
+  ],
+  "allBodyPinsMatch": true,
+  "allTokenPinsMatch": true,
+  "planSHA256": "01c683de2825e5d052b0c4d5bf2981464d8ee642e628ec07155b3a154ba8831b",
+  "preflight": {
+    "campaignID": "JSON-PACK-20261207-readable-defaultfull-1",
+    "slots": 32,
+    "sourceCommit": "454c5b06f2ee896560958a8b0a4b0c25767ee951",
+    "dispatches": 0
+  },
+  "outputDirectoryCreated": false,
+  "rawAnswersRead": 0,
+  "newInferenceCalls": 0,
+  "dispatches": 0
+}

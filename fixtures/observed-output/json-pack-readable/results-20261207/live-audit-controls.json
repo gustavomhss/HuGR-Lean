@@ -1,0 +1,60 @@
+{
+  "schema": "readable-independent-accounting-offline-controls-1",
+  "auditorSHA256": "8d9e04064c999b0b59a6e3a9a55d8cf70cba1da470e0902dbdd75a6c68766c57",
+  "captures": "Only the four already-retained new qualification loopbacks",
+  "newInferenceCalls": 0,
+  "testsOrLoopbacksReexecuted": false,
+  "controls": [
+    {
+      "status": "FIXTURE_PASS_COMPLETE",
+      "integrityPass": true,
+      "campaignComplete": true,
+      "attemptedRows": 32,
+      "unattemptedRows": 0,
+      "dispatchAttempts": 32,
+      "knownUniqueReportedReceipts": 32,
+      "observedCompleteUsage": {
+        "inputTokens": 75340,
+        "outputTokens": 224,
+        "totalTokens": 75564,
+        "reportedCost": 0
+      }
+    },
+    {
+      "status": "FIXTURE_PASS_OBSERVED_STOP",
+      "integrityPass": true,
+      "campaignComplete": false,
+      "attemptedRows": 2,
+      "unattemptedRows": 30,
+      "dispatchAttempts": 2,
+      "knownUniqueReportedReceipts": 1,
+      "observedCompleteUsage": null
+    },
+    {
+      "status": "FIXTURE_PASS_OBSERVED_STOP",
+      "integrityPass": true,
+      "campaignComplete": false,
+      "attemptedRows": 2,
+      "unattemptedRows": 30,
+      "dispatchAttempts": 2,
+      "knownUniqueReportedReceipts": 0,
+      "observedCompleteUsage": null
+    },
+    {
+      "status": "FIXTURE_PASS_COMPLETE",
+      "integrityPass": true,
+      "campaignComplete": true,
+      "attemptedRows": 32,
+      "unattemptedRows": 0,
+      "dispatchAttempts": 32,
+      "knownUniqueReportedReceipts": 32,
+      "observedCompleteUsage": {
+        "inputTokens": 75340,
+        "outputTokens": 224,
+        "totalTokens": 75564,
+        "reportedCost": 0
+      }
+    }
+  ],
+  "pass": true
+}

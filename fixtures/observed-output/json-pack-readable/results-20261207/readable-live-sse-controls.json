@@ -1,0 +1,102 @@
+{
+  "schema": "independent-readable-sse-offline-controls-1",
+  "sourceSHA256": "4653042ac767b698c44e9d6908a26515ee189bb608f536f1e94e661352489246",
+  "newLoopbackStreamsMatched": 68,
+  "controls": [
+    {
+      "name": "missing_DONE_preserves_known_usage",
+      "qualified": false,
+      "usageKnown": true,
+      "problems": [
+        "done_count"
+      ]
+    },
+    {
+      "name": "duplicate_usage_is_unknown",
+      "qualified": false,
+      "usageKnown": false,
+      "problems": [
+        "choice_after_finish",
+        "finish_count",
+        "multiple_finish_events",
+        "multiple_usage_receipts",
+        "unknown_usage",
+        "usage_before_finish"
+      ]
+    },
+    {
+      "name": "duplicate_usage_after_DONE_is_unknown",
+      "qualified": false,
+      "usageKnown": false,
+      "problems": [
+        "choice_after_finish",
+        "content_after_done",
+        "data_after_done",
+        "finish_count",
+        "multiple_finish_events",
+        "multiple_usage_receipts",
+        "unknown_usage",
+        "usage_before_finish"
+      ]
+    },
+    {
+      "name": "model_drift_preserves_known_usage",
+      "qualified": false,
+      "usageKnown": true,
+      "problems": [
+        "identity_conflict",
+        "identity_outside_policy"
+      ]
+    },
+    {
+      "name": "nonzero_cost_is_known_and_disqualified",
+      "qualified": false,
+      "usageKnown": true,
+      "problems": [
+        "nonzero_cost"
+      ]
+    },
+    {
+      "name": "cap_excess_is_known_and_disqualified",
+      "qualified": false,
+      "usageKnown": true,
+      "problems": [
+        "output_cap"
+      ]
+    },
+    {
+      "name": "contradictory_total_is_unknown",
+      "qualified": false,
+      "usageKnown": false,
+      "problems": [
+        "inconsistent_inclusive_total",
+        "unknown_usage"
+      ]
+    },
+    {
+      "name": "empty_stop_echo_with_unique_usage",
+      "qualified": true,
+      "usageKnown": true,
+      "problems": []
+    },
+    {
+      "name": "usage_only_after_stop",
+      "qualified": true,
+      "usageKnown": true,
+      "problems": []
+    },
+    {
+      "name": "duplicate_decoded_usage_key_rejected",
+      "qualified": false,
+      "usageKnown": false,
+      "problems": [
+        "finish_count",
+        "invalid_event_json",
+        "unknown_usage"
+      ]
+    }
+  ],
+  "pass": true,
+  "newInferenceCalls": 0,
+  "answerSemanticsAssessed": false
+}
