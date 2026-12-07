@@ -424,7 +424,9 @@ def prove(args, receipt, area, evidence):
         fallback = native_write_proof(complete, native, args.node, args.lean, global_root,
             exec_script=native_dispatch, expected_shim_sha256=activated_shim_sha256,
             baseline_stdout={key: value[0][1] for key, value in baseline.items()},
-            provider_credential=os.environ["OPENROUTER_API_KEY"], github_credential=env["GH_TOKEN"])
+            provider_credential=os.environ["OPENROUTER_API_KEY"], github_credential=env["GH_TOKEN"],
+            control_prefixes={phase + "_" + kind: area / (phase + "-" + kind + ".trace")
+                              for phase in ("before", "after") for kind in ("pipe", "redirect")})
         check(distribution_manifest(args.lean) == manifest, "candidate distribution changed during native proof")
         receipt.update({"status": "passed_native_write_boundary", "compactHarnessSupport": "unqualified_foreground_group_mismatch",
                         "compact": False, "modelVisible": False, "distributionUnchangedAfter": True,
@@ -498,6 +500,8 @@ def main():
         receipt["status"] = "failed"
         receipt["compactHarnessSupport"] = "pending"
         receipt["error"] = str(error) if isinstance(error, ProofError) else "private proof failed: " + type(error).__name__
+        if isinstance(error, ProofError) and isinstance(getattr(error, "nativeDiagnostic", None), dict):
+            receipt["nativeWriteDiagnostic"] = error.nativeDiagnostic
     encoded = (json.dumps(receipt, indent=2, ensure_ascii=False) + "\n").encode()
     assert_no_credentials(encoded, [os.environ.get("OPENROUTER_API_KEY"), os.environ.get("GH_TOKEN")])
     (evidence / "codex-native-receipt.json").write_bytes(encoded)

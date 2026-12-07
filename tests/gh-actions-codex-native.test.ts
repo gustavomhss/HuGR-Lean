@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -36,10 +36,11 @@ try:
     value = native_write_proof(prefix, *(Path(r[key]) for key in ("native", "node", "lean", "global_root")),
         exec_script=r["exec_script"], expected_shim_sha256=r["shim_sha256"],
         baseline_stdout={key: base64.b64decode(data) for key, data in r["baseline"].items()},
-        provider_credential=r["provider"], github_credential=r["github"])
+        provider_credential=r["provider"], github_credential=r["github"], control_prefixes=r.get("control_prefixes"))
     print(json.dumps({"accepted": True, "value": value, "scope": scope}))
 except Exception as error:
     print(json.dumps({"accepted": False, "errorType": type(error).__name__,
+        "nativeDiagnostic": getattr(error, "nativeDiagnostic", None),
         "error": str(error) if isinstance(error, ProofError) else "private decoder rejected evidence"}))
 `;
 
@@ -299,8 +300,9 @@ test("foreground probe keeps complete stdout and stderr pipe diagnostics private
 test("unexpected shell-family exec remains failed with bounded private-safe role diagnostics", t => {
   const cases = [
     { parent: 4000, born: "2.000015", stamp: "2.000016", path: "/usr/bin/git", args: ["git", provider], kind: "git", native: 0 },
-    { parent: 4001, born: "1.000023", stamp: "1.000024", path: "/usr/bin/cat", args: ["cat"], kind: "cat_no_args", native: 1 },
-    { parent: 4001, born: "1.000023", stamp: "1.000024", path: "/usr/bin/cat", args: ["cat", provider], kind: "cat_with_args", native: 1 },
+    { parent: 4001, born: "1.000023", stamp: "1.000024", path: "/usr/local/bin/cat", args: ["cat"], kind: "cat", native: 1 },
+    { parent: 4001, born: "1.000023", stamp: "1.000024", path: "/usr/bin/cat", args: ["cat", provider], kind: "cat", native: 1 },
+    { parent: 4004, born: "1.000023", stamp: "1.000024", path: "/private/prefix/bin/git", args: ["git", "rev-parse", provider], kind: "git", native: 1 },
     { parent: 4001, born: "1.000023", stamp: "1.000024", path: "/private/" + provider, args: [provider], kind: "other", native: 1 },
   ];
   for (const sample of cases) {
@@ -310,10 +312,104 @@ test("unexpected shell-family exec remains failed with bounded private-safe role
     const result = probe(r);
     assert.equal(result.accepted, false); assert.equal(result.errorType, "ProofError");
     assert.match(result.error, /native fallback shell family executed an unexpected program/u);
-    assert.ok(result.error.includes(`classes=${sample.kind}:1`), result.error);
-    assert.ok(result.error.includes(`nativeFamily=${sample.native}`), result.error);
-    assert.ok(result.error.includes(`afterSoleNativeZeroExitRecord=${sample.native ? 0 : 1}`), result.error);
+    const d = result.nativeDiagnostic;
+    assert.equal(d.qualification, false); assert.equal(d.compact, false); assert.equal(d.modelVisible, false);
+    assert.deepEqual(d.classes, { [sample.kind]: 1 }); assert.equal(d.nativeFamilyExecs, sample.native);
+    assert.equal(d.status, "observed"); assert.equal(d.successfulUnexpectedExecs, 1);
+    assert.equal(d.executions[0].pathSHA256, hash(sample.path));
+    assert.equal(d.executions[0].argumentCount, sample.args.length);
+    assert.equal(d.executions[0].sharesNativeCloneThreadGroup, false);
     assert.ok(!result.error.includes(sample.path), "private executable path must not leave the trace");
     assert.ok(result.error.length < 512, "diagnosis must remain bounded");
   }
+});
+
+test("unexpected helper diagnosis separates clone groups, pipe endpoints, exits and private control matches", t => {
+  const r = fixture(t), helper = join(r.native, "..", "private", "brew"), payload = "#!/bin/sh\n# " + provider + "\n";
+  mkdirSync(join(helper, "..")); writeFileSync(helper, payload); chmodSync(helper, 0o755);
+  const args = [helper, "--prefix"], launch = exec(helper, args, [...env, "GH_PAGER=cat", "CI=true"]);
+  insert(r, 4004, "1.000023 clone3({flags=CLONE_VM|CLONE_VFORK, exit_signal=SIGCHLD}, 88) = 14 /* 4005 in strace's PID NS */");
+  writeFileSync(r.prefix + ".4005", ["1.000024 " + launch,
+    "1.000025 " + write(1, provider, "pipe:[9901]"), "1.000026 " + write(2, github, "pipe:[9902]"),
+    "1.000030 exit_group(0) = ?"].join("\n") + "\n");
+  insert(r, 4004, `1.000027 read(8<pipe:[9901]>, ${q(provider)}, 1024) = ${provider.length}`);
+  r.control_prefixes = {};
+  for (const phase of ["before_pipe", "before_redirect", "after_pipe", "after_redirect"]) {
+    const control = r.prefix + "-" + phase;
+    r.control_prefixes[phase] = control;
+    // Ordinary controls only traced execve; argv identity does not prove control IO or ancestry.
+    writeFileSync(control + ".9000", "1.000001 " + launch.replace(/\], \[[^]*\]\) = 0$/u, "], 0x1 /* env */) = 0") + "\n");
+  }
+  const result = probe(r); assert.equal(result.accepted, false);
+  const d = result.nativeDiagnostic, item = d.executions[0];
+  assert.equal(item.basenameClass, "brew"); assert.deepEqual(item.argumentClasses, ["--prefix"]);
+  assert.equal(item.file.status, "observed"); assert.equal(item.file.sha256, hash(payload));
+  assert.equal(item.file.kind, "script"); assert.equal(item.file.interpreterClass, "sh");
+  assert.equal(item.environment.ciNonempty, true); assert.equal(item.environment.ghPagerIsCat, true);
+  assert.equal(item.cloneThreadGroupLeaderPid, 4005); assert.equal(item.nativeFamily, true);
+  const born = d.lineage.find((entry: Request) => entry.pid === 4005).birth;
+  assert.equal(born.cloneCallerPid, 4004); assert.equal(born.operation, "clone3");
+  assert.equal(born.afterNativeExecNs, 6000);
+  assert.deepEqual(born.flags, ["CLONE_VM", "CLONE_VFORK"]);
+  const groups = d.lifecycleAndIo.groups;
+  const native = groups.find((group: Request) => group.cloneThreadGroupLeaderPid === 4001);
+  const helperGroup = groups.find((group: Request) => group.cloneThreadGroupLeaderPid === 4005);
+  assert.equal(native.zeroExitGroupCalls, 1); assert.equal(helperGroup.zeroExitGroupCalls, 1);
+  const written = helperGroup.io.find((row: Request) => row.fd === 1);
+  const read = native.io.find((row: Request) => row.fd === 8);
+  assert.equal(written.sinkClass, "pipe"); assert.equal(written.sinkSHA256, read.sinkSHA256);
+  assert.deepEqual(written.pids, [4005]); assert.deepEqual(read.pids, [4004]);
+  assert.equal(written.returnedBytes, provider.length);
+  for (const match of Object.values(item.ordinaryControlMatches) as Request[]) {
+    assert.equal(match.status, "observed"); assert.equal(match.exactLaunchMatches, 1);
+  }
+  const publicJson = JSON.stringify(d);
+  for (const privateText of [helper, payload, "pipe:[9901]", "CI=true", "GH_PAGER=cat"]) assert.ok(!publicJson.includes(privateText));
+  assert.ok(Buffer.byteLength(publicJson) < 128 * 1024);
+});
+
+test("unavailable fingerprints, control traces and environment do not erase independent rejected-exec facts", t => {
+  const r = fixture(t), helper = "/private/" + provider + "/missing-executable";
+  insert(r, 4004, "1.000023 clone(child_stack=NULL, flags=CLONE_VM|CLONE_THREAD) = 14 /* 4005 in strace's PID NS */");
+  const launch = exec(helper, [helper, "--config=" + github]).replace(/\], \[[^]*\]\) = 0$/u, "], 0x1 /* env */) = 0");
+  writeFileSync(r.prefix + ".4005", ["1.000024 " + launch,
+    "1.000025 " + write(1, provider).replace("1</dev/pts/9>", "1"),
+    "1.000026 " + write(2, github, "/private/" + provider).replace(/= [0-9]+$/u, "= ?"),
+    "1.000030 exit_group(1) = ?", "1.000031 +++ exited with 0 +++"].join("\n") + "\n");
+  r.control_prefixes = { before_pipe: r.prefix + "-missing", before_redirect: r.prefix + "-malformed" };
+  writeFileSync(r.control_prefixes.before_redirect + ".9000", "unfinished private " + provider);
+  const result = probe(r); assert.equal(result.accepted, false);
+  const d = result.nativeDiagnostic, item = d.executions[0];
+  assert.equal(d.status, "observed"); assert.equal(item.file.status, "unavailable");
+  assert.equal(item.environment.status, "unavailable"); assert.equal(item.pathSHA256, hash(helper));
+  assert.equal(item.sharesNativeCloneThreadGroup, true); assert.equal(item.execFromNonleaderCloneThread, true);
+  assert.equal(item.ordinaryControlMatches.before_pipe.status, "unavailable");
+  assert.equal(item.ordinaryControlMatches.before_redirect.status, "unavailable");
+  assert.equal(item.ordinaryControlMatches.after_pipe.status, "not_supplied");
+  const group = d.lifecycleAndIo.groups.find((entry: Request) => entry.cloneThreadGroupLeaderPid === 4001);
+  assert.equal(group.zeroExitGroupCalls, 1); assert.equal(group.nonzeroExitGroupCalls, 1);
+  assert.ok(group.exitRecords.some((row: Request) => row.pid === 4005 && row.kind === "exit_marker" && row.code === 0));
+  assert.ok(group.io.some((row: Request) => row.sinkClass === "unattributed"));
+  assert.ok(group.io.some((row: Request) => row.unparsedReturns === 1));
+});
+
+test("diagnosis bounds large process families without hiding rejection or concatenating argv identities", t => {
+  const r = fixture(t);
+  for (let index = 0; index < 80; index++) {
+    const pid = 4100 + index, helper = "/private/" + provider + "/helper";
+    insert(r, 4001, `1.000023 clone(child_stack=NULL, flags=SIGCHLD) = ${100 + index} /* ${pid} in strace's PID NS */`);
+    const args = index % 2 ? [helper, "a", "bc"] : [helper, "ab", "c"];
+    const rows = ["1.000024 " + exec(helper, args),
+      ...Array.from({ length: 30 }, (_, fd) => "1.000025 " + write(fd, provider, `pipe:[${10000 + index * 30 + fd}]`)),
+      "1.000030 exit_group(0) = ?"];
+    writeFileSync(r.prefix + "." + pid, rows.join("\n") + "\n");
+  }
+  const result = probe(r); assert.equal(result.accepted, false);
+  const d = result.nativeDiagnostic;
+  assert.equal(d.status, "observed"); assert.equal(d.successfulUnexpectedExecs, 80);
+  assert.equal(d.executions.length, 8); assert.equal(d.omittedExecutions, 72);
+  assert.equal(new Set(d.executions.map((item: Request) => item.argvSHA256)).size, 2);
+  assert.ok(d.omittedLineageNodes > 0); assert.ok(d.lifecycleAndIo.omittedGroups > 0);
+  assert.ok(d.lifecycleAndIo.groups.some((group: Request) => group.omittedIoRecords > 0));
+  assert.equal(d.qualification, false); assert.ok(Buffer.byteLength(JSON.stringify(d)) < 128 * 1024);
 });

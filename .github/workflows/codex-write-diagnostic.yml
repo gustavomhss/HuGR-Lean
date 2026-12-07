@@ -1,0 +1,90 @@
+name: Codex native write diagnosis
+on:
+  push:
+    branches: [codex/lean-codex-write-diagnostic]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: codex-write-diagnostic-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  codex-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      GH_TOKEN: ${{ github.token }}
+      GH_PROMPT_DISABLED: '1'
+      GH_PAGER: cat
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Provision the pinned native harness and command
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          git diff --exit-code a56247e1d105063e1610dc0c579f16b6267206c0 HEAD -- src fixtures package.json package-lock.json
+          CAPTURE_DIR="$RUNNER_TEMP/gh-codex-private-captures"
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-codex-evidence"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$RUNNER_TEMP/gh-codex-tools"
+          chmod 700 "$CAPTURE_DIR"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby zsh strace bubblewrap
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-codex-tools/gh.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-codex-tools/gh.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-codex-tools/gh.tar.gz" -C "$RUNNER_TEMP/gh-codex-tools"
+          sudo ln -sfn "$RUNNER_TEMP/gh-codex-tools/gh_2.79.0_linux_amd64/bin/gh" /usr/local/bin/gh
+          curl -fsSL --retry 2 https://github.com/openai/codex/releases/download/rust-v0.118.0/codex-x86_64-unknown-linux-musl.tar.gz -o "$RUNNER_TEMP/gh-codex-tools/codex.tar.gz"
+          echo 'e707ea65d7bbbc46a04afe731bf3c14a5b77522100cebf8bb93cffb95cf4610b  '"$RUNNER_TEMP/gh-codex-tools/codex.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-codex-tools/codex.tar.gz" -C "$RUNNER_TEMP/gh-codex-tools"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Pack and install the exact candidate
+        id: package
+        run: node scripts/gh-actions-package.mjs
+      - name: Verify compact delivery or the unchanged native write boundary
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          python3 scripts/gh-actions-codex-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" \
+            --codex-bin "$RUNNER_TEMP/gh-codex-tools/codex-x86_64-unknown-linux-musl" \
+            --model 'nvidia/nemotron-3.5-super-vl:free'
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          receipt = json.loads((Path(os.environ["EVIDENCE_DIR"]) / "codex-native-receipt.json").read_text())
+          assert receipt["candidateSha"] == os.environ["CANDIDATE_SHA"]
+          assert receipt["distributionUnchangedAfter"] and receipt["activationCount"] == 1
+          assert set(receipt["nativeControls"]) == {"pipe", "redirect"}
+          assert all(case["stdoutStderrExitByteExact"] for case in receipt["nativeControls"].values())
+          if receipt["status"] == "passed_compact_native_harness":
+              assert receipt["compactHarnessSupport"] == "qualified_interactive_native_terminal_only"
+              assert receipt["recovery"]["byteExact"] and receipt["firstView"]["bytes"] <= 16 * 1024
+          else:
+              assert receipt["status"] == "passed_native_write_boundary", "native boundary remains unqualified"
+              assert receipt["compactHarnessSupport"] == "unqualified_foreground_group_mismatch"
+              assert receipt["compact"] is False and receipt["modelVisible"] is False
+              native = receipt["nativeFallback"]
+              assert native["qualification"] and native["reason"] == "foreground_group_mismatch"
+              assert native["nativeExecutions"] == 1 and native["brokerExecutions"] == 0
+              assert native["nativeExitCode"] == 0 and native["interactiveShellOutlivedNative"]
+              assert native["stdout"]["baselineByteExact"] and native["installedChainPreNativeOutputBytes"] == 0
+              assert native["physicalMergedPTYStreamProved"] is False
+          PY
+      - name: Retain the bounded native-tool receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-write-diagnostic-${{ github.sha }}
+          path: ${{ runner.temp }}/gh-codex-evidence
+          if-no-files-found: error
