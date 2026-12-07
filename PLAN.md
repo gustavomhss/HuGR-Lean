@@ -43,4 +43,4 @@ meets declared budgets; lifecycle is documented and reproducible. Compatibility 
 One package, five modules: core, profiles, raw, opencode, cli. Every module has README, OWNERSHIP,
 MAINTENANCE, MANUAL and BLAST_RADIUS. Source/test/script files target 400 logical LOC; 401–600
 allowed, 601–750 tolerated, 751+ must split. `npm run structure` checks code size and document presence.
-Review judges document truth and quality. Production modules fit the target; deep raw tests use tolerance.
+Review judges document truth and quality. The 400-line target is guidance, not a reason to split cohesive code unnecessarily; hard limit 750 remains. See the [architecture map](docs/ARCHITECTURE.md) for explicit composition seams and the static dependency guard, and [feature ledger](docs/FEATURES.md) for inventory parity. Run the architecture/ledger regression test alongside structure and typecheck.
