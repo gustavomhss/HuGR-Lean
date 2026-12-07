@@ -1,0 +1,505 @@
+{
+  "schema": "independent-json-pack-accounting-review-1",
+  "reviewerRole": "Independent accounting and identity; no semantic grading",
+  "reviewedAtUTC": "2026-12-07T13:26:24.313676+00:00",
+  "phase": "qualified-plan-reviewed-awaiting-live-archive",
+  "campaignID": "JSON-PACK-20261207-api-replay-1",
+  "archive": {
+    "file": "/tmp/lean-json-pack-qualified-ci.zip",
+    "bytes": 833246,
+    "sha256": "e76231d00709d1576e0f8dddd02f1daed5a6d928f197680bcdf3de7a7a289e49"
+  },
+  "sourceCommit": "7c53ae0d4d6ae74faba9a646c2ab896208026cf8",
+  "sourceTree": "2e0534b81b20faf830e1ba948c93d18e8dfd98ba",
+  "offlineRunID": "47829600819",
+  "artifacts": {
+    "candidate-identity.json": {
+      "bytes": 1892,
+      "sha256": "ca25c98b9c9981183b69da098cb6431c216f0aad57721a82bd468c18d412bae8"
+    },
+    "evidence-manifest.json": {
+      "bytes": 128859,
+      "sha256": "c87b38c50f37ccf3f8bc6afecdaa566a9dfafa8b345252425152f911acf08f95"
+    },
+    "focused-tests.tap": {
+      "bytes": 28544,
+      "sha256": "9f84c8e3729d4ea691406a79900a668e6d6f1d84a08a5229b7a6c607e0e0c755"
+    },
+    "mutations/report.json": {
+      "bytes": 4915,
+      "sha256": "c697e24629a42f1c83c9b019b4ef4d26045cff16e8f7a728358e7678625f01aa"
+    },
+    "replay-plan/plan.json": {
+      "bytes": 137167,
+      "sha256": "422a9194434bd34046805d59107c81355f903ef1dc072c92f22eba64f5afb919"
+    },
+    "replay-qualification/qualification.json": {
+      "bytes": 1439,
+      "sha256": "e0ef23397fd83b954df583bd68ca5c5600429b36806da3beca2c80e86350c12f"
+    },
+    "tokens.json": {
+      "bytes": 102261,
+      "sha256": "7461ad40456b044925a48f1de7673556f6931928190613fc710eb4d9edcd1175"
+    },
+    "benchmark/report.json": {
+      "bytes": 142092,
+      "sha256": "ef0fd76164fe83e63b24c83c525d50b1107f051cd0e8e6979afa2ae0f9eeb9ff"
+    },
+    "typecheck.log": {
+      "bytes": 45,
+      "sha256": "b7203e4957545193aa833b1852519fb3f6da517145e9678628180300e042ddd3"
+    },
+    "structure.log": {
+      "bytes": 1970,
+      "sha256": "a36d0745675700bec846731f5ee8878f209597e2edcc9925ee80433dd67c5c52"
+    }
+  },
+  "method": "Independent Python byte/hash comparisons and SSE JSON accounting over retained files; read-only git object verification. No model calls, no credential access, no tests rerun, no repository changes.",
+  "verification": {
+    "archiveMembers": 607,
+    "evidenceManifestEntriesVerified": 606,
+    "sourceFilesVerifiedOnDiskAndInCommit": 157,
+    "baselineFilesUnchanged": 4751,
+    "addedPaths": 18,
+    "plannedSlots": 32,
+    "factorialDesign": "4 known development cases x 2 contracts x 2 representations x 2 trials",
+    "nativeHistoricalBodiesByteExact": 16,
+    "packPairsOnlyResultMayDiffer": 16,
+    "calibrationReceiptsReconciled": 32,
+    "calibrationTokenizationRecomputed": false,
+    "recordedHistoricalInputTokens": 86928,
+    "freshExpectedInputTokensByArm": {
+      "native-current": 25106,
+      "native-explicit": 25986,
+      "pack-current": 11548,
+      "pack-explicit": 12428
+    }
+  },
+  "focusedTestArtifactCounts": {
+    "tests": 128,
+    "pass": 128,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "mutationArtifactOutcomes": [
+    {
+      "id": "baseline",
+      "exitCode": 0,
+      "pass": 27,
+      "fail": 0
+    },
+    {
+      "id": "wrong-occurrence-provenance",
+      "exitCode": 1,
+      "pass": 12,
+      "fail": 15
+    },
+    {
+      "id": "corrupt-shared-fragment",
+      "exitCode": 1,
+      "pass": 23,
+      "fail": 4
+    },
+    {
+      "id": "present-null-becomes-string",
+      "exitCode": 1,
+      "pass": 26,
+      "fail": 1
+    },
+    {
+      "id": "drop-ordered-occurrence",
+      "exitCode": 1,
+      "pass": 11,
+      "fail": 16
+    },
+    {
+      "id": "normalize-string-lexemes",
+      "exitCode": 1,
+      "pass": 24,
+      "fail": 3
+    },
+    {
+      "id": "restored",
+      "exitCode": 0,
+      "pass": 27,
+      "fail": 0
+    }
+  ],
+  "loopbackControls": [
+    {
+      "mode": "normal",
+      "requests": 32,
+      "complete": true,
+      "stopped": false,
+      "knownRows": 32,
+      "invalidFinalJsonRows": 0,
+      "knownUniqueProviderUsage": {
+        "inputTokens": 75068,
+        "outputTokens": 224,
+        "totalTokens": 75292,
+        "reportedCost": 0
+      },
+      "conflictingResponseIDs": [],
+      "resultSHA256": "81196c65ac70c1f2c730538b2599b12b0850f83cec68cec98e1c82deadfbe05d"
+    },
+    {
+      "mode": "unknown-usage",
+      "requests": 2,
+      "complete": false,
+      "stopped": true,
+      "knownRows": 1,
+      "invalidFinalJsonRows": 0,
+      "knownUniqueProviderUsage": {
+        "inputTokens": 6569,
+        "outputTokens": 7,
+        "totalTokens": 6576,
+        "reportedCost": 0
+      },
+      "conflictingResponseIDs": [],
+      "resultSHA256": "d3a6e706f0a0dcd31e4269de3058c679866e120c9a49a4b82cbeb0cc466c11da"
+    },
+    {
+      "mode": "duplicate-identity",
+      "requests": 2,
+      "complete": false,
+      "stopped": true,
+      "knownRows": 2,
+      "invalidFinalJsonRows": 0,
+      "knownUniqueProviderUsage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "totalTokens": 0,
+        "reportedCost": 0
+      },
+      "conflictingResponseIDs": [
+        "gen-fixture-duplicate-identity-1"
+      ],
+      "resultSHA256": "4da90a1f3054231b723f8ef7a4f3b89beb3e612b300e90ce41b58445e63d47f5"
+    },
+    {
+      "mode": "invalid-final-json",
+      "requests": 32,
+      "complete": true,
+      "stopped": false,
+      "knownRows": 32,
+      "invalidFinalJsonRows": 1,
+      "knownUniqueProviderUsage": {
+        "inputTokens": 75068,
+        "outputTokens": 224,
+        "totalTokens": 75292,
+        "reportedCost": 0
+      },
+      "conflictingResponseIDs": [],
+      "resultSHA256": "c66333e1d68b002371a0ff5e15fd1e994e7bf29b1f8b81fd053d7fb460e25aa2"
+    }
+  ],
+  "bodyIdentityChecks": [
+    {
+      "id": "jp1-case-1-versions-native-current-1",
+      "ordinal": 1,
+      "requestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+      "historicalNativeWorkflowID": "case-1-versions-native-current-1",
+      "historicalNativeRequestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-1-versions-pack-current-1",
+      "ordinal": 2,
+      "requestSHA256": "d1779bbf67e2921774d447d309b875e1751328564fc1abb5e440745c5e6275fc",
+      "historicalNativeWorkflowID": "case-1-versions-native-current-1",
+      "historicalNativeRequestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-1-versions-native-explicit-1",
+      "ordinal": 3,
+      "requestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+      "historicalNativeWorkflowID": "case-1-versions-native-explicit-1",
+      "historicalNativeRequestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-1-versions-pack-explicit-1",
+      "ordinal": 4,
+      "requestSHA256": "3fdb3af19724e03eca32cbcc57ea0b123c23b578e022894d7ec9fee1f89da06c",
+      "historicalNativeWorkflowID": "case-1-versions-native-explicit-1",
+      "historicalNativeRequestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-pack-current-1",
+      "ordinal": 5,
+      "requestSHA256": "058500523ce0aa16979eb63d79b5011fa8198fb507f95de0a7db40d2da6b9bef",
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-current-1",
+      "historicalNativeRequestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-native-explicit-1",
+      "ordinal": 6,
+      "requestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-explicit-1",
+      "historicalNativeRequestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-pack-explicit-1",
+      "ordinal": 7,
+      "requestSHA256": "e1660f7d9e466482b5bfd119e730ed505f29798f7434cbaf7c99986c1b9d943e",
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-explicit-1",
+      "historicalNativeRequestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-native-current-1",
+      "ordinal": 8,
+      "requestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-current-1",
+      "historicalNativeRequestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-native-explicit-1",
+      "ordinal": 9,
+      "requestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-explicit-1",
+      "historicalNativeRequestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-pack-explicit-1",
+      "ordinal": 10,
+      "requestSHA256": "14802ddb36766e93af8365442379e0b78fa6a354ece5c6013bccefcb29c1862e",
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-explicit-1",
+      "historicalNativeRequestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-native-current-1",
+      "ordinal": 11,
+      "requestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-current-1",
+      "historicalNativeRequestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-pack-current-1",
+      "ordinal": 12,
+      "requestSHA256": "5a80ac6bd642c31bf613f144f21fea90630d833773a2b677bb1d60c49340fed0",
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-current-1",
+      "historicalNativeRequestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-4-no-gain-pack-explicit-1",
+      "ordinal": 13,
+      "requestSHA256": "c76a37e3f50adf0f5398389bcd4be9ca406091612223ac8c53634d016e8af09f",
+      "historicalNativeWorkflowID": "case-4-no-gain-native-explicit-1",
+      "historicalNativeRequestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-4-no-gain-native-current-1",
+      "ordinal": 14,
+      "requestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+      "historicalNativeWorkflowID": "case-4-no-gain-native-current-1",
+      "historicalNativeRequestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-4-no-gain-pack-current-1",
+      "ordinal": 15,
+      "requestSHA256": "dc935678cf4ec583bd5f8458e995b5d0671c90dd2aa9e305062b6b6df6d103eb",
+      "historicalNativeWorkflowID": "case-4-no-gain-native-current-1",
+      "historicalNativeRequestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-4-no-gain-native-explicit-1",
+      "ordinal": 16,
+      "requestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+      "historicalNativeWorkflowID": "case-4-no-gain-native-explicit-1",
+      "historicalNativeRequestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-1-versions-pack-explicit-2",
+      "ordinal": 17,
+      "requestSHA256": "3fdb3af19724e03eca32cbcc57ea0b123c23b578e022894d7ec9fee1f89da06c",
+      "historicalNativeWorkflowID": "case-1-versions-native-explicit-2",
+      "historicalNativeRequestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-1-versions-native-explicit-2",
+      "ordinal": 18,
+      "requestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+      "historicalNativeWorkflowID": "case-1-versions-native-explicit-2",
+      "historicalNativeRequestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-1-versions-pack-current-2",
+      "ordinal": 19,
+      "requestSHA256": "d1779bbf67e2921774d447d309b875e1751328564fc1abb5e440745c5e6275fc",
+      "historicalNativeWorkflowID": "case-1-versions-native-current-2",
+      "historicalNativeRequestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-1-versions-native-current-2",
+      "ordinal": 20,
+      "requestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+      "historicalNativeWorkflowID": "case-1-versions-native-current-2",
+      "historicalNativeRequestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-native-current-2",
+      "ordinal": 21,
+      "requestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-current-2",
+      "historicalNativeRequestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-pack-explicit-2",
+      "ordinal": 22,
+      "requestSHA256": "e1660f7d9e466482b5bfd119e730ed505f29798f7434cbaf7c99986c1b9d943e",
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-explicit-2",
+      "historicalNativeRequestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-native-explicit-2",
+      "ordinal": 23,
+      "requestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-explicit-2",
+      "historicalNativeRequestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-pack-current-2",
+      "ordinal": 24,
+      "requestSHA256": "058500523ce0aa16979eb63d79b5011fa8198fb507f95de0a7db40d2da6b9bef",
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-current-2",
+      "historicalNativeRequestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-pack-current-2",
+      "ordinal": 25,
+      "requestSHA256": "5a80ac6bd642c31bf613f144f21fea90630d833773a2b677bb1d60c49340fed0",
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-current-2",
+      "historicalNativeRequestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-native-current-2",
+      "ordinal": 26,
+      "requestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-current-2",
+      "historicalNativeRequestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-pack-explicit-2",
+      "ordinal": 27,
+      "requestSHA256": "14802ddb36766e93af8365442379e0b78fa6a354ece5c6013bccefcb29c1862e",
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-explicit-2",
+      "historicalNativeRequestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-native-explicit-2",
+      "ordinal": 28,
+      "requestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-explicit-2",
+      "historicalNativeRequestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-4-no-gain-native-explicit-2",
+      "ordinal": 29,
+      "requestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+      "historicalNativeWorkflowID": "case-4-no-gain-native-explicit-2",
+      "historicalNativeRequestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-4-no-gain-pack-current-2",
+      "ordinal": 30,
+      "requestSHA256": "dc935678cf4ec583bd5f8458e995b5d0671c90dd2aa9e305062b6b6df6d103eb",
+      "historicalNativeWorkflowID": "case-4-no-gain-native-current-2",
+      "historicalNativeRequestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-4-no-gain-native-current-2",
+      "ordinal": 31,
+      "requestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+      "historicalNativeWorkflowID": "case-4-no-gain-native-current-2",
+      "historicalNativeRequestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+      "nativeHistoricalBytesExact": true,
+      "onlyResultMayDiffer": true
+    },
+    {
+      "id": "jp1-case-4-no-gain-pack-explicit-2",
+      "ordinal": 32,
+      "requestSHA256": "c76a37e3f50adf0f5398389bcd4be9ca406091612223ac8c53634d016e8af09f",
+      "historicalNativeWorkflowID": "case-4-no-gain-native-explicit-2",
+      "historicalNativeRequestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+      "nativeHistoricalBytesExact": null,
+      "onlyResultMayDiffer": true
+    }
+  ],
+  "methodAssessment": {
+    "denominator": "Fresh provider-reported input+output from all 8 Native slots of the same contract. All 32 slots must qualify; never compare Pack against historical output totals.",
+    "unknownUsage": "Stop without retry or replacement; retain known unique gateway-bound usage and leave complete totals/reductions null.",
+    "duplicateIdentity": "Stop; repeated conflicting response ID is removed from known unique totals, rows are retained.",
+    "invalidAnswerJson": "Usage stays counted; structural invalidity is exposed without converting accounting completeness into semantic acceptance.",
+    "dispatchBound": "32 total slots; at most one observed dispatch per slot; no runner retry or model repair.",
+    "fixtureEvidenceMeaning": "Synthetic loopback transport/accounting qualification only; no live provider inference or semantic evidence.",
+    "corpus": "Previously inspected development cases. No holdout or generalization claim."
+  },
+  "semanticAcceptance": null,
+  "completeMinimumAchieved": null,
+  "completeTargetAchieved": null,
+  "independentBilling": null,
+  "remoteRequestCount": null,
+  "liveAccounting": null,
+  "blockers": [],
+  "initialAccountingQualificationPass": true
+}

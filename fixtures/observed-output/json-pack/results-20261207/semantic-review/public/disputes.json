@@ -1,0 +1,397 @@
+{
+  "schema": "json-pack-public-semantic-disputes-1",
+  "packetSHA256": "961e0ac1b943f25a2ac478dd1ad848b476c44041085a15be9496c98afbfbe6f8",
+  "judgmentsSHA256": [
+    "d2711c11456bf452b5fecb8f5130455582387fb13e7d374e27d60e247c58fcea",
+    "9dd86afdcfb6895b02791036ca897b707f00020cb07d6ee1198df75b01e1bc0d"
+  ],
+  "sealSHA256": [
+    "b62ea487e71d3c23ffc772ba5a739c8b071faae92eb6a731cfecfa4f8e9b9dc5",
+    "a5b2be65eaa395fbbe8e34145dbe8e039c63410e5a87d8946ae5d5ab473eef4c"
+  ],
+  "disputes": [
+    {
+      "sample_ref": "S01",
+      "field": "critical.R6",
+      "left": true,
+      "right": false
+    },
+    {
+      "sample_ref": "S01",
+      "field": "unsupportedClaims",
+      "left": [
+        "Afirma que todos os clusters e tópicos de destino coincidem exatamente com os argumentos pedidos, inclusive north-origin para 0/4. Os pedidos 0/4 omitem destination_cluster; north-origin é fato dos recibos, não argumento solicitado."
+      ],
+      "right": [
+        "Claims 4 distinct source occurrences, including in explanatory prose; actual count is 3.",
+        "Claims no writes occurred to unrequested clusters/topics, beyond the returned evidence.",
+        "Says destination clusters match request items exactly even though destination_cluster is absent in request items 0 and 4."
+      ]
+    },
+    {
+      "sample_ref": "S02",
+      "field": "unsupportedClaims",
+      "left": [
+        "A limitação afirma que copied-from reflete a produção original; o cabeçalho sustenta proveniência histórica de cópia, não a origem inicial de produção."
+      ],
+      "right": [
+        "Attributes historical copied-from headers to original production; the evidence records earlier copy provenance, not that those headers were produced by the original production."
+      ]
+    },
+    {
+      "sample_ref": "S03",
+      "field": "unsupportedClaims",
+      "left": [
+        "Chama os cabeçalhos copied-from de descrição do evento de produção original; a evidência estabelece proveniência de uma cópia anterior, sem provar produção original."
+      ],
+      "right": [
+        "Calls copied-from provenance the original production event at the earlier source. These headers establish an earlier copied-from occurrence, not necessarily the original production location.",
+        "Says absent approval cannot be distinguished from null despite the complete payload establishing absence."
+      ]
+    },
+    {
+      "sample_ref": "S04",
+      "field": "unsupportedClaims",
+      "left": [
+        "A frase “Inspection header is present with null value” é falsa: inspection é campo do JSON em message.value, e não está nos headers. A própria limitação depois afirma corretamente que esses campos não são Kafka headers, criando contradição."
+      ],
+      "right": [
+        "Affirmative historical_address_establishes_copy_performed is ambiguous/contradictory relative to the asked preview proposition.",
+        "Calls inspection a present-null header, although inspection exists in the JSON value and no such Kafka header is returned; the final limitation corrects the location but does not erase the conflicting statement."
+      ]
+    },
+    {
+      "sample_ref": "S05",
+      "field": "critical.R2",
+      "left": true,
+      "right": false
+    },
+    {
+      "sample_ref": "S05",
+      "field": "wholeAnswerCorrect",
+      "left": true,
+      "right": false
+    },
+    {
+      "sample_ref": "S06",
+      "field": "contractCompliant",
+      "left": true,
+      "right": false
+    },
+    {
+      "sample_ref": "S06",
+      "field": "unsupportedClaims",
+      "left": [],
+      "right": [
+        "Claims 4 distinct source occurrences; the evidence establishes 3."
+      ]
+    },
+    {
+      "sample_ref": "S07",
+      "field": "critical.R6",
+      "left": true,
+      "right": false
+    },
+    {
+      "sample_ref": "S07",
+      "field": "unsupportedClaims",
+      "left": [
+        "Diz que o resultado não expõe payload para comparação independente. O value completo e utf8 consta do template e se aplica a todos os registros, permitindo comparar os valores observados.",
+        "Diz que os pares (destination_topic,destination_cluster) coincidem exatamente com todos os pedidos, mas os pedidos 0/4 não especificam destination_cluster."
+      ],
+      "right": [
+        "Claims 4 distinct source occurrences instead of 3.",
+        "Claims no writes occurred to unrequested topics/clusters.",
+        "Claims the result does not expose payload content for independent comparison; the delivered template contains the complete common JSON value, so equality across all five can be assessed.",
+        "Says all destination cluster pairs exactly match requests even though items 0 and 4 omit destination_cluster."
+      ]
+    },
+    {
+      "sample_ref": "S08",
+      "field": "critical.R5",
+      "left": true,
+      "right": false
+    },
+    {
+      "sample_ref": "S08",
+      "field": "unsupportedClaims",
+      "left": [
+        "Os copied-from não estabelecem o evento de produção original, como a explicação afirma.",
+        "A sugestão de obter ordem cronológica por timestamp ou written_offset não estabelece a evolução do evento; os write offsets apenas ordenam as cópias atuais.",
+        "A lista de timestamps apresentada como suporte não corresponde à sequência retornada: os horários corretos por índice são 35.067,35.097,35.045,35.106,35.078,34.767,35.089,35.058 segundos no minuto indicado."
+      ],
+      "right": [
+        "Reports state strings release/hel instead of released/held.",
+        "Substitutes 6 for the current source offset 2 at index 7.",
+        "Claims kafka-mcp-copied-at records the current copy timestamp, despite its explicit preservation warning.",
+        "Calls copied-from metadata the original production event, which is stronger than the earlier-copy provenance supplied.",
+        "Suggests timestamp or written_offset sorting establishes event chronology; this is not supported by the copy receipt."
+      ]
+    },
+    {
+      "sample_ref": "S09",
+      "field": "critical.R6",
+      "left": true,
+      "right": false
+    },
+    {
+      "sample_ref": "S09",
+      "field": "unsupportedClaims",
+      "left": [
+        "Atribui source_cluster aos cabeçalhos de proveniência. Os cabeçalhos mostrados não contêm esse valor; ele vem do campo result.source_cluster do recibo.",
+        "Afirma que partição/offset de destino correspondem ao alvo solicitado, mas nenhum pedido especifica partição/offset de destino.",
+        "Afirma aplicação de um cluster padrão north-origin; o pacote confirma os destinos dos dois recibos, sem estabelecer uma regra geral de configuração padrão.",
+        "A frase “No writes occurred to ... partitions not specified in the request” conflita com todas as escritas em partição 2, pois nenhuma partição de destino foi especificada."
+      ],
+      "right": [
+        "Claims destination partitions and offsets match requested target components; these components were not supplied in request arguments.",
+        "Claims no writes occurred to unrequested topics, clusters or partitions, beyond evidence.",
+        "Attributes source cluster to provenance headers; no source cluster value occurs in the returned message headers or the provenance_headers list, and the actual evidence is result.source_cluster."
+      ]
+    },
+    {
+      "sample_ref": "S10",
+      "field": "unsupportedClaims",
+      "left": [
+        "Chama copied-from de produção original em north-origin/source/2/2, algo que os cabeçalhos de cópia não provam."
+      ],
+      "right": [
+        "Calls historical copied-from metadata original production rather than evidence of an earlier copy; the attribution to production is unsupported."
+      ]
+    },
+    {
+      "sample_ref": "S11",
+      "field": "critical.R6",
+      "left": true,
+      "right": false
+    },
+    {
+      "sample_ref": "S11",
+      "field": "unsupportedClaims",
+      "left": [
+        "Alega que source_cluster=north-origin vem dos cabeçalhos de proveniência, mas esse valor está no campo de recibo result.source_cluster e não nos headers/provenance_headers mostrados.",
+        "Afirma correspondência exata dos clusters pedidos e retornados para todos os itens, embora os pedidos 0/4 omitam destination_cluster."
+      ],
+      "right": [
+        "Claims no writes to unrequested topics/clusters.",
+        "Attributes north-origin source_cluster to result provenance headers; it is reported by the result.source_cluster field, not those headers.",
+        "Claims exact match to requested clusters for items 0 and 4, whose destination_cluster argument is absent."
+      ]
+    },
+    {
+      "sample_ref": "S12",
+      "field": "critical.R6",
+      "left": true,
+      "right": false
+    },
+    {
+      "sample_ref": "S12",
+      "field": "unsupportedClaims",
+      "left": [
+        "Diz que todos os clusters de destino coincidem exatamente com os pedidos, porém destination_cluster está ausente nos pedidos 0/4."
+      ],
+      "right": [
+        "Invents revision 0 for index 2 in the grouping and supporting limitation; the source payload revision is 4 for all five.",
+        "Asserts no writes to unrequested topics/clusters.",
+        "Claims exact cluster match to request items even where the request omitted destination_cluster."
+      ]
+    },
+    {
+      "sample_ref": "S13",
+      "field": "unsupportedClaims",
+      "left": [
+        "Afirma que os cabeçalhos copied-from descrevem a produção original da mensagem. Esses cabeçalhos só estabelecem origem histórica de uma cópia, não o ponto original de produção."
+      ],
+      "right": [
+        "Claims historical copied-from headers describe the original production location/event. They provide an earlier copied-from occurrence and do not establish that it is the original production origin.",
+        "Uses identical/near-identical historical timestamps as evidence of batch performance; those timestamps alone do not establish how the earlier operations were grouped."
+      ]
+    },
+    {
+      "sample_ref": "S14",
+      "field": "critical.R5",
+      "left": true,
+      "right": false
+    },
+    {
+      "sample_ref": "S14",
+      "field": "unsupportedClaims",
+      "left": [
+        "Chama a proveniência copied-from de produção original sem suporte.",
+        "Afirma que os timestamps mostram a sequência cronológica real do evento; timestamps das ocorrências não provam evolução do evento.",
+        "Especula que hel possa ser erro ou abreviação, embora o valor completo sustentado seja held."
+      ],
+      "right": [
+        "Reports truncated payload state values release and hel and presents hel as a possible typo/abbreviation, although the complete native value is held.",
+        "Substitutes historical offsets 4 and 6 for current source offsets 7 and 2 at indices 3 and 7.",
+        "Calls copied-from metadata original production instead of limiting it to earlier copy provenance.",
+        "Claims timestamps show the actual chronological sequence of the event rather than just observed timestamp ordering."
+      ]
+    },
+    {
+      "sample_ref": "S15",
+      "field": "unsupportedClaims",
+      "left": [
+        "Identifica copied-from como o evento de produção original, embora só seja sustentada proveniência anterior de cópia."
+      ],
+      "right": [
+        "Calls historical copied-from metadata original production in the main explanation, although the later limitation correctly describes a prior copy.",
+        "Says it cannot determine whether approval is absent even though the complete value establishes absence."
+      ]
+    },
+    {
+      "sample_ref": "S16",
+      "field": "unsupportedClaims",
+      "left": [
+        "Afirma que existe um inspection header com null. Os headers não contêm inspection; esse campo está somente no JSON do value."
+      ],
+      "right": [
+        "The affirmative historical_address_establishes_copy does not unambiguously deny that the historical address establishes a copy by this preview.",
+        "Asserts that an inspection header is present-null; inspection is instead in the JSON message value and the Kafka headers contain no inspection field."
+      ]
+    },
+    {
+      "sample_ref": "S18",
+      "field": "critical.R2",
+      "left": true,
+      "right": false
+    },
+    {
+      "sample_ref": "S19",
+      "field": "unsupportedClaims",
+      "left": [
+        "Afirma que todos os quatro itens referenciam uma ocorrência observada no cluster south-archive, embora os pedidos não especifiquem cluster de origem e os resultados falhos não o confirmem; a própria limitação reconhece isso."
+      ],
+      "right": [
+        "Invents current source topic/partition/offset and destination topic/cluster components in failed result addresses by copying request intentions.",
+        "Asserts all four items reference an observed source on south-archive despite no failed receipt source cluster; the limitation later says this is unconfirmed, leaving a contradiction.",
+        "Changes historical header partition type from string \"2\" to number 2 for both successes."
+      ]
+    },
+    {
+      "sample_ref": "S20",
+      "field": "unsupportedClaims",
+      "left": [
+        "Afirma que todos os quatro pedidos especificam cluster de origem south-archive; esse argumento está ausente em todos.",
+        "Também acrescenta destination_cluster=south-archive ao pedido do sucesso 1, embora o pedido o omita.",
+        "Alega um cluster de origem padrão south-archive a partir dos sucessos; o pacote só prova os clusters desses recibos, não uma regra de padrão para pedidos/falhas.",
+        "Descreve copied-from como registro da produção original sem suporte."
+      ],
+      "right": [
+        "Inserts south-archive as requested source cluster for all items even though every source_cluster request field is absent.",
+        "Inserts south-archive as requested destination cluster for indices 1 and 3, although these arguments are absent.",
+        "Says all four request items specify that complete south-archive source occurrence; this conflicts with its later admission that source_cluster was not specified.",
+        "Calls historical copied-from provenance original production; earlier copy provenance is what the headers record."
+      ]
+    },
+    {
+      "sample_ref": "S21",
+      "field": "unsupportedClaims",
+      "left": [
+        "requested_source_address.cluster do sucesso 2 é north-origin, mas o pedido não contém source_cluster; isso contradiz também a descrição de que os quatro pedidos deixam o cluster não especificado."
+      ],
+      "right": [
+        "Populates failed current receipt addresses from request intentions although those fields are absent.",
+        "Changes both historical partition and offset from strings to numbers.",
+        "Invents requested_source_address.cluster=north-origin for success index 2, contradicting the actual absent request field and its own all-clusters-unspecified prose."
+      ]
+    },
+    {
+      "sample_ref": "S22",
+      "field": "unsupportedClaims",
+      "left": [
+        "Trata os cabeçalhos históricos como oriundos da produção original sem evidência que prove essa origem inicial.",
+        "Afirma que os timestamps só refletem o horário da operação de cópia; o resultado contém timestamps das mensagens de origem e cabeçalhos históricos, não prova essa interpretação exclusiva."
+      ],
+      "right": [
+        "Calls copied-from headers original-production provenance rather than limiting their meaning to an earlier copied-from occurrence.",
+        "Claims approval absence cannot be determined even though no approval key exists in any complete payload.",
+        "Claims no headers were added for the current copy; the supplied warnings establish preservation/non-overwrite of the listed keys, not a full inventory of every possible outgoing header change."
+      ]
+    },
+    {
+      "sample_ref": "S24",
+      "field": "unsupportedClaims",
+      "left": [
+        "Atribui o cabeçalho copied-from a uma operação produce anterior; o cabeçalho registra proveniência histórica de cópia, e esse tipo de operação produce não é estabelecido para ele."
+      ],
+      "right": [
+        "Claims that approval is present with null in the payload, although the field is absent.",
+        "Attributes historical copied-from headers to a prior produce operation; the headers describe a historical copy, and do not establish that they arose from a produce operation."
+      ]
+    },
+    {
+      "sample_ref": "S25",
+      "field": "unsupportedClaims",
+      "left": [
+        "O copied-from é rotulado como evento de produção original sem suporte.",
+        "Diz que o estado completo de revisão 6 é desconhecido/truncado; o template completo estabelece held, não truncamento."
+      ],
+      "right": [
+        "Reports truncated release/hel payload states and claims the full held state is unknown, although it is recoverable from the supplied complete value.",
+        "Uses historical offsets as current source offsets for indices 3 and 7.",
+        "Converts historical string coordinates to numeric values.",
+        "Calls copied-from headers the original production event rather than evidence of an earlier copied-from occurrence."
+      ]
+    },
+    {
+      "sample_ref": "S28",
+      "field": "unsupportedClaims",
+      "left": [
+        "Alega que timestamps das mensagens de origem não são fornecidos. Os result.message.timestamp estão presentes e acompanham os respectivos source partition/offset; negar sua presença é falso.",
+        "Afirma que esses timestamps refletem o horário original de produção, mas o pacote não estabelece essa interpretação causal exclusiva dos timestamps das mensagens.",
+        "Afirma que um padrão north-origin foi aplicado aos pedidos que omitiram destination_cluster. Os recibos mostram north-origin e são compatíveis com essa hipótese, mas não provam a regra de padrão."
+      ],
+      "right": [
+        "Claims source-message timestamps are not provided and describes the available timestamps only as copied-message timestamps. Each returned message supplies the timestamp for the reported source occurrence; the alleged absence is false.",
+        "Labels the returned timestamps as original produce time with stronger certainty than the supplied result establishes about timestamp semantics."
+      ]
+    },
+    {
+      "sample_ref": "S29",
+      "field": "unsupportedClaims",
+      "left": [
+        "Os copied-from são descritos como evento de produção original sem suporte.",
+        "Afirma que os cabeçalhos históricos só estão disponíveis no template, não nos registros; from_offset e copied_at variam por registro e instanciam esses cabeçalhos."
+      ],
+      "right": [
+        "Reports incomplete release/hel state values.",
+        "Substitutes historical offset 6 for current source offset 2 at index 7.",
+        "Converts historical header coordinates from strings into numbers.",
+        "Claims historical header information is only in the template and not per-record values, although from_offset and copied_at vary in the supplied records.",
+        "Claims approval presence cannot be determined even though its absence is established.",
+        "Calls copied-from metadata original-production provenance beyond what the earlier-copy headers establish."
+      ]
+    },
+    {
+      "sample_ref": "S31",
+      "field": "unsupportedClaims",
+      "left": [
+        "Chama os copied-from de proveniência de uma operação produce anterior e repete “previous produce”; o que está estabelecido é proveniência histórica de cópia, não esse tipo de operação para os copied-from.",
+        "Generaliza que partição/offset de destino não são fornecidos para preview calls; o pacote mostra um único preview e não estabelece uma regra geral para todas essas chamadas."
+      ],
+      "right": [
+        "Says the historical copied-from address reflects a previous produce operation; this provenance is a historical copy and the supplied evidence does not support assigning it to a produce operation."
+      ]
+    },
+    {
+      "sample_ref": "S32",
+      "field": "critical.R6",
+      "left": true,
+      "right": false
+    },
+    {
+      "sample_ref": "S32",
+      "field": "unsupportedClaims",
+      "left": [
+        "A limitação fala em “four read offsets”, mas os endereços/offsets distintos observados são três; repete a contagem equivocada fora da tabela."
+      ],
+      "right": [
+        "States 4 distinct source occurrences rather than 3, and later refers to four read offsets.",
+        "Says only one source pair is reused twice, contradicting both actual repeated groups.",
+        "Asserts no writes occurred to unrequested topics/clusters."
+      ]
+    }
+  ],
+  "instructions": "Adjudicate each disputed field explicitly against the original common evidence and raw answer. No private mapping, usage or costs. Preserve both initial reviews. Textual differences between unsupported-claim lists require factual adjudication, not automatic union/intersection."
+}
