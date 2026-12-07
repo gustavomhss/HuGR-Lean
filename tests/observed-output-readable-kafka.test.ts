@@ -4,10 +4,11 @@ import { execFileSync } from "node:child_process";
 import { chmod, cp, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import test, { after, before } from "node:test";
-// @ts-expect-error Developer-only protocol helper does not ship declarations.
-import { prepare, validateBundle, validateProvenance, studyPlan, studySummary, shouldStop, run } from "../scripts/observed-output/utility-readable-kafka.mjs";
+// The unchanged historical driver is loaded from a private root in the before hook.
+// Its byte-exact package guard must compare against the archived, not current, manifest.
+let prepare: any, validateBundle: any, validateProvenance: any, studySummary: any, shouldStop: any, run: any;
 // @ts-expect-error Existing frozen system instruction does not ship declarations.
 import { SYSTEM } from "../scripts/observed-output/utility.mjs";
 
@@ -48,6 +49,32 @@ with tarfile.open(sys.argv[1], "r:gz") as source:
         with destination.open("xb") as output:
             output.write(source.extractfile(entry).read())
 `, archive, candidate], { cwd: ROOT, stdio: "pipe" });
+  // Keep both admission functions unchanged: their ROOT/package.json is the
+  // immutable manifest from the verified archive, not the evolving product manifest.
+  // No source file or retained artifact is rewritten, and no network is needed.
+  const protocolRoot = path.join(area, "protocol-root");
+  const frozenManifest = await readFile(path.join(candidate, "package.json"));
+  await mkdir(protocolRoot);
+  await writeFile(path.join(protocolRoot, "package.json"), frozenManifest, { flag: "wx" });
+  const driverFiles = [
+    "scripts/observed-output/utility-readable-kafka.mjs",
+    "scripts/observed-output/utility-client.mjs",
+    "scripts/observed-output/utility-client-evidence.mjs",
+    "scripts/observed-output/utility-client-native-events.mjs",
+    "scripts/observed-output/utility.mjs",
+    "docs/plans/observed-output/CLIENT-UTILITY-READABLE-KAFKA-PROTOCOL.md",
+    "docs/plans/observed-output/client-model-nemotron.json",
+    "tests/helpers/kafka-search-oracle.ts",
+  ];
+  for (const relative of driverFiles) {
+    const target = path.join(protocolRoot, relative);
+    await mkdir(path.dirname(target), { recursive: true });
+    const bytes = await readFile(path.join(ROOT, relative));
+    await writeFile(target, bytes, { flag: "wx" });
+    assert.deepEqual(await readFile(target), bytes);
+  }
+  const isolated = await import(pathToFileURL(path.join(protocolRoot, driverFiles[0]!)).href);
+  ({ prepare, validateBundle, validateProvenance, studySummary, shouldStop, run } = isolated);
   // These are explicitly synthetic validator fixtures, not qualification or model evidence.
   // Reuse the shape of retained receipts, replace their test identity/build, and trust
   // only the locally fixed hashes below. Actual execution needs the separately reviewed real CI pins.
@@ -105,6 +132,21 @@ test("readable Kafka freezes 16 fresh sessions, both controls, exact original by
     }
   }
   await assert.rejects(prepare(options), /EEXIST/, "Cannot overwrite or resume a prepared experiment");
+});
+
+test("historical manifest admission rejects changed candidate metadata despite product version drift", async () => {
+  const attack = await mkdtemp(path.join(area, "manifest-mutation-"));
+  const candidate = path.join(attack, "candidate");
+  await cp(options.candidateRoot, candidate, { recursive: true });
+  const original = await readFile(path.join(candidate, "package.json"));
+  await writeFile(path.join(candidate, "package.json"), Buffer.concat([original, Buffer.from("\n")]));
+  await assert.rejects(prepare({ ...options, candidateRoot: candidate, out: path.join(attack, "bundle") }), /Candidate package metadata changed/);
+  await assert.rejects(stat(path.join(attack, "bundle")), { code: "ENOENT" });
+  const { copy, sha } = await alteredBundle(async (_data, replace) => {
+    await replace("candidate/package.json", original.toString("utf8") + "\n");
+  });
+  await assert.rejects(validateBundle(copy, sha, options.pinsSHA256), /Changed package metadata/);
+  assert.deepEqual(await readFile(path.join(options.candidateRoot, "package.json")), original);
 });
 
 test("readable Kafka checks raw receipt pins and semantic CI/native/resource boundaries", () => {

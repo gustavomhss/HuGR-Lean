@@ -39,3 +39,33 @@ jobs:
           if python3 scripts/verify-release-archive.py "$stage" "$CANDIDATE" "$VERSION" "$ARCHIVE_DIGEST"; then exit 1; fi
           mv "$RUNNER_TEMP/original.tgz" "$archive"
           python3 scripts/verify-release-archive.py "$stage" "$CANDIDATE" "$VERSION" "$ARCHIVE_DIGEST"
+
+  version-drift:
+    if: github.ref_name == 'audit/lean-release-docs-consolidated-20261207'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Simulate a future version only in this disposable runner
+        run: |
+          set -euo pipefail
+          npm version 99.0.0 --no-git-tag-version --ignore-scripts
+          node --input-type=module <<'JS'
+          import { readFileSync,writeFileSync } from "node:fs";
+          for (const file of ["CHANGELOG.md","docs/RELEASE.md"]) {
+            const raw=readFileSync(file,"utf8");
+            writeFileSync(file, raw.replace(/^(#[^\n]*\n)/,"$1\n## 99.0.0 — 2026-12-07\n\nSynthetic version-drift probe only; never publish.\n"));
+          }
+          JS
+          node scripts/release-tag.mjs v99.0.0
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --import tsx --test tests/observed-output-readable-kafka.test.ts tests/release-entrypoints.test.ts tests/documentation-current.test.ts
+          npm run build
+          npm run smoke
+          echo "Synthetic version-drift probe completed; no tag, archive upload, commit or publication."

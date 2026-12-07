@@ -38,7 +38,11 @@ A manual dispatch must select the tag itself as its workflow ref, not a branch
 with a tag string as input. It runs the
 normal test partition on Linux/macOS/Windows (Node 22.17.1) and the six retained
 research test files on the exact pinned Linux x64 Node 24.22.3 distribution. The
-latter are evidence validation, not additional live-model experiments. The read-only
+latter are evidence validation, not additional live-model experiments. The
+retained Protocol 8 Kafka fixture test runs its unchanged byte-exact driver in
+an isolated root populated with the manifest from its hash-verified historical
+archive. A new product version does not change those archived inputs; the test
+still rejects both candidate and bundled manifest mutations. The read-only
 pack job independently inspects the archive inventory, compares every member
 to the checked source/build, checks package and npm integrity metadata, and runs
 the existing installed corpus/API/plugin/raw/CLI smoke against a byte-identical
