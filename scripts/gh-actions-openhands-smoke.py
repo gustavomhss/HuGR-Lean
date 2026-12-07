@@ -49,7 +49,12 @@ that finish call, without intermediate assistant messages or a separate final
 message. The JSON object must have exactly these keys:
 receipt: the full gh-actions recovery identifier;
 original_sha256: the original-log digest printed in the recovery footer;
-commands: the complete shared Run-script commands as an array of strings;
+commands: the complete shared Run-script commands as an array of strings.
+Copy one occurrence of the shared Run script, in its displayed source order.
+Do not concatenate repeated copies from different matrix members. Each command
+line in that one occurrence contributes exactly one string; preserve a repeated
+command only if it actually occurs more than once within that same occurrence.
+Do not add the Run heading, block markers, line labels, or evidence results;
 windows: an array of the three Windows members emitting failure evidence;
 siblings: an array of the three corresponding macOS/Linux members emitting PASS evidence.
 Every member has exactly job, step, line, body: the literal job label, literal
