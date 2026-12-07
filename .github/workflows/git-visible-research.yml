@@ -38,11 +38,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/token-venv"
           "$RUNNER_TEMP/token-venv/bin/pip" install --disable-pip-version-check --no-deps --only-binary=:all: -r scripts/observed-output/named-fields/requirements.txt
           "$RUNNER_TEMP/token-venv/bin/python" scripts/observed-output/context-wire/git-visible-tokens.py "$RUNNER_TEMP/git-wire/plan" "$RUNNER_TEMP/tokenizer"
-      - name: Selected one-shot live comparison
-        if: github.ref == 'refs/heads/codex/lean-git-visible-live-20261207' && github.event_name == 'push' && github.event.created == true && github.run_attempt == 1
-        env:
-          LEAN_OPENROUTER_NATIVE_TEST_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
-        run: node scripts/observed-output/context-wire/git-visible-replay.mjs live "$RUNNER_TEMP/git-wire/plan" "$RUNNER_TEMP/git-wire/live"
+      # Historical live execution is retained on its original frozen ref. Delivery is offline only.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

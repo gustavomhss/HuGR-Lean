@@ -1,0 +1,226 @@
+{
+  "schema": "independent-boundary-reader-controls-1",
+  "fixture": true,
+  "controls": 30,
+  "passed": 30,
+  "results": [
+    {
+      "name": "nested JSON text preserves exact escapes/numbers/whitespace",
+      "pass": true,
+      "expectation": "byte-exact",
+      "originalSHA256": "6b73bb2f7ea10b296de178d5fdc85102d0df0b798df6257768c18299cfb4f75e",
+      "encodedSHA256": "6d7a620bfd31a2d4f03b86a4fea4347ce60808b984aae8455af112a1e5a94645",
+      "prefixes": 1
+    },
+    {
+      "name": "empty tool content",
+      "pass": true,
+      "expectation": "byte-exact",
+      "originalSHA256": "160ac57b8132e08a347965d9540b76f946c9063ff55fac94657fac09cb7d92fb",
+      "encodedSHA256": "450cb53bb4a9555b2fec77d1e1c43f0b2bf143b268c3bb3e99ff8f7a1642ef44",
+      "prefixes": 1
+    },
+    {
+      "name": "original prefix survives as literal second layer",
+      "pass": true,
+      "expectation": "byte-exact",
+      "originalSHA256": "9b1ec87b8e33cffceb02ec841957e53186bb04edf35ca1497ffc4a014b1e9b85",
+      "encodedSHA256": "2ba96342a9b55e920f81c71cd2b94103de93cad1b73d6beebd28bd0f539b8e93",
+      "prefixes": 1
+    },
+    {
+      "name": "zero tools preserves all marker-looking literals",
+      "pass": true,
+      "expectation": "byte-exact",
+      "originalSHA256": "f81a230e1441e0045a263724f98cff35270fbc85a46f13269f1c0335cbd67493",
+      "encodedSHA256": "f81a230e1441e0045a263724f98cff35270fbc85a46f13269f1c0335cbd67493",
+      "prefixes": 0
+    },
+    {
+      "name": "escaped keys/role and surrogate lexemes",
+      "pass": true,
+      "expectation": "byte-exact",
+      "originalSHA256": "cd80a32c68419670f8fc7b09c0d387bdd5beac97913aecb54addda3e39a9ff56",
+      "encodedSHA256": "1f6640e12513fad3617c52436312035580a975b3d13eaf91f3eda077d4eda4db",
+      "prefixes": 1
+    },
+    {
+      "name": "raw UTF-8 byte offsets",
+      "pass": true,
+      "expectation": "byte-exact",
+      "originalSHA256": "74db9c7bfc7d6bb3dd2d4b54f3eff02ef0303a109e60c00980def13d0f535ef5",
+      "encodedSHA256": "3e0888b80c661be82827a1b9ada607120a2fe8f4c1d70866f0bbc68dadf49b0d",
+      "prefixes": 1
+    },
+    {
+      "name": "equal values remain two ordered occurrences",
+      "pass": true,
+      "expectation": "byte-exact",
+      "originalSHA256": "fa7f84846501135d51604580375bcb87ffd8a8d7b1d2ac98431019cb8c50966d",
+      "encodedSHA256": "5aeba7a1f147bee8919fa77e6c1fface1aa332728af708627d069c75fa1217c8",
+      "prefixes": 2
+    },
+    {
+      "name": "missing insertion",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Exact raw probe prefix missing",
+      "bytes": 231
+    },
+    {
+      "name": "escaped equivalent prefix is outside raw grammar",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Exact raw probe prefix missing",
+      "bytes": 153
+    },
+    {
+      "name": "duplicate literal key",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Duplicate decoded member name",
+      "bytes": 29
+    },
+    {
+      "name": "duplicate escaped key",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Duplicate decoded member name",
+      "bytes": 34
+    },
+    {
+      "name": "trailing data",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Trailing data",
+      "bytes": 129
+    },
+    {
+      "name": "truncated JSON",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Missing JSON delimiter",
+      "bytes": 245
+    },
+    {
+      "name": "invalid UTF-8",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Invalid UTF-8",
+      "bytes": 145
+    },
+    {
+      "name": "BOM refused",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Invalid JSON value",
+      "bytes": 128
+    },
+    {
+      "name": "unescaped control",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Unescaped JSON control",
+      "bytes": 145
+    },
+    {
+      "name": "tool array content",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Tool content string required",
+      "bytes": 127
+    },
+    {
+      "name": "message is not an object",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Message object required",
+      "bytes": 16
+    },
+    {
+      "name": "missing messages",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Messages array required",
+      "bytes": 2
+    },
+    {
+      "name": "nonstring role",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Message role string required",
+      "bytes": 55
+    },
+    {
+      "name": "invalid number",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Missing JSON delimiter",
+      "bytes": 22
+    },
+    {
+      "name": "input byte bound",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Input byte bound or unsupported input type",
+      "bytes": 4194305
+    },
+    {
+      "name": "depth bound",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "JSON depth/node bound",
+      "bytes": 155
+    },
+    {
+      "name": "node bound before full tree",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "JSON depth/node bound",
+      "bytes": 50025
+    },
+    {
+      "name": "patch count bound",
+      "pass": true,
+      "expectation": "refuse",
+      "reason": "Patch count bound",
+      "bytes": 3004
+    },
+    {
+      "name": "CLI wire/original SHA and sizes bound",
+      "pass": true,
+      "expectation": "pins-match"
+    },
+    {
+      "name": "wrong original SHA",
+      "pass": true,
+      "expectation": "pin-refusal",
+      "reason": "Refusal: Original body pin mismatch"
+    },
+    {
+      "name": "wrong wire SHA",
+      "pass": true,
+      "expectation": "pin-refusal",
+      "reason": "Refusal: Encoded body pin mismatch"
+    },
+    {
+      "name": "wrong count",
+      "pass": true,
+      "expectation": "pin-refusal",
+      "reason": "Refusal: Prefix count mismatch"
+    },
+    {
+      "name": "changed outside lexeme detected despite valid syntax and wire pin",
+      "pass": true,
+      "expectation": "original-pin-refusal"
+    }
+  ],
+  "oracleSHA256": "900f53412334b26409dd2490b9e3f8de84bf3b967da60c11c17d788da7c4a77c",
+  "harnessSHA256": "7ae8ba3798f7af7b2996b5467924aa31398ef3878f2de38cee8247fc97a502e2",
+  "encoderRead": false,
+  "realHostWriteThroughExecuted": false,
+  "modelCalls": 0,
+  "networkCalls": 0,
+  "productionActivation": false,
+  "meaning": "Synthetic controls of an independently written reader; not model utility, runtime installation or savings."
+}

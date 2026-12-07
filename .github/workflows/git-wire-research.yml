@@ -1,13 +1,13 @@
-name: Qualify controlled Git context replay on Linux
+name: Verify retained Git context research delivery on Linux
 on:
   push:
-    branches: [codex/lean-git-wire-*]
+    branches: [codex/lean-git-wire-20261207]
 permissions:
   contents: read
 jobs:
-  replay:
+  offline:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -15,29 +15,42 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Reconstruction and deterministic grading controls
-        run: node --test scripts/observed-output/context-wire/codec.test.mjs scripts/observed-output/context-wire/git-plan.test.mjs
+      - name: Verify unchanged production source and the concurrent boundary delivery
+        run: |
+          git fetch --no-tags --depth=1 origin 724606a6449c32136598c2aad56178efd8d3203f
+          test "$(git rev-parse HEAD:src)" = "$(git rev-parse FETCH_HEAD:src)"
+          git diff --name-status FETCH_HEAD HEAD | tee "$RUNNER_TEMP/delta.txt"
+          test -z "$(git diff --name-only --diff-filter=MDTR FETCH_HEAD HEAD)"
+      - name: Install locked package dependencies and check types and structure
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run structure
+          node --import tsx --test tests/observed-request-context.test.ts
+      - name: Adversarial anchor and existing wire tests
+        run: node --test scripts/observed-output/context-wire/codec.test.mjs scripts/observed-output/context-wire/git-plan.test.mjs scripts/observed-output/context-wire/git-visible-plan.test.mjs scripts/observed-output/context-wire/git-anchor-rows.test.mjs
       - name: Install pinned OpenCode and SDK
         run: npm install --prefix "$RUNNER_TEMP/host" --save-exact --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.18.17 @opencode-ai/plugin@1.18.17
-      - name: Capture eight genuine Git tool results in actual host requests
+      - name: Capture original and prior packed requests
         env:
           HUGR_OPENCODE_BINARY: ${{ runner.temp }}/host/node_modules/opencode-linux-x64/bin/opencode
           HUGR_SMOKE_DEPS: ${{ runner.temp }}/host
         run: |
-          mkdir "$RUNNER_TEMP/git-wire"
-          node scripts/observed-output/context-wire/git-host.mjs "$RUNNER_TEMP/git-wire/host"
-      - name: Freeze and qualify all 18 matched replay requests
+          mkdir "$RUNNER_TEMP/git-anchor"
+          node scripts/observed-output/context-wire/git-host.mjs "$RUNNER_TEMP/git-anchor/host"
+          node scripts/observed-output/context-wire/git-visible-plan.mjs "$RUNNER_TEMP/git-anchor/host" "$RUNNER_TEMP/git-anchor/plan"
+          node scripts/observed-output/context-wire/git-anchor-bench.mjs "$RUNNER_TEMP/git-anchor/plan" "$RUNNER_TEMP/git-anchor/anchor"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Independent byte-exact inverse and calibrated local token measurement
         run: |
-          node scripts/observed-output/context-wire/git-plan.mjs "$RUNNER_TEMP/git-wire/host" "$RUNNER_TEMP/git-wire/plan"
-          node scripts/observed-output/context-wire/git-replay.mjs fixture "$RUNNER_TEMP/git-wire/plan" "$RUNNER_TEMP/git-wire/fixture"
-      - name: Selected one-shot live comparison
-        if: github.ref == 'refs/heads/codex/lean-git-wire-live-20261207' && github.event_name == 'push' && github.event.created == true && github.run_attempt == 1
-        env:
-          LEAN_OPENROUTER_NATIVE_TEST_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
-        run: node scripts/observed-output/context-wire/git-replay.mjs live "$RUNNER_TEMP/git-wire/plan" "$RUNNER_TEMP/git-wire/live"
+          python3 -m venv "$RUNNER_TEMP/token-venv"
+          "$RUNNER_TEMP/token-venv/bin/pip" install --disable-pip-version-check --no-deps --only-binary=:all: -r scripts/observed-output/named-fields/requirements.txt
+          "$RUNNER_TEMP/token-venv/bin/python" scripts/observed-output/context-wire/git-anchor-audit.py "$RUNNER_TEMP/git-anchor/plan" "$RUNNER_TEMP/git-anchor/anchor" "$RUNNER_TEMP/tokenizer"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: git-wire-${{ github.sha }}-${{ github.run_id }}
-          path: ${{ runner.temp }}/git-wire
+          name: git-delivery-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/git-anchor
           if-no-files-found: error
