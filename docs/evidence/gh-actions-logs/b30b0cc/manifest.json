@@ -1,0 +1,95 @@
+{
+  "schema": "hugr-lean/bounded-evidence-manifest/1",
+  "candidateSha": "b30b0cc084cea43e04401ec1db3cb5fcfa111d1c",
+  "sourceTree": "d64a32f4669796ee75d2a82751207324cec34f21",
+  "productSrcTree": "17876edfd554e8ec2481abb44f0de4c5c628799a",
+  "repository": "gustavomhss/HuGR-Lean",
+  "runId": 47862846197,
+  "runAttempt": 1,
+  "workflowConclusion": "failure",
+  "qualification": false,
+  "jobs": {
+    "codex-native": "failure"
+  },
+  "nativePreflight": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "skipped": 0
+  },
+  "codex": {
+    "status": "failed",
+    "proofStage": "native_transcript",
+    "error": "model changed native shell options",
+    "callOrdinal": 0,
+    "tool": "exec_command",
+    "optionalLoginKeyPresent": true,
+    "optionValueDisclosed": false,
+    "unknownArgumentCount": 0,
+    "nativeToolFrameDiagnosticPresent": false,
+    "completeNativeWriteProofReached": false,
+    "finalDistributionIntegrityFieldPresent": false,
+    "explainsPrevious5fdFrameFailure": false
+  },
+  "inference": {
+    "exitCode": 0,
+    "elapsedMs": 43520.5,
+    "timedOut": false
+  },
+  "package": {
+    "source": "b30b0cc084cea43e04401ec1db3cb5fcfa111d1c",
+    "tree": "d64a32f4669796ee75d2a82751207324cec34f21",
+    "run": "47862846197",
+    "runAttempt": "1",
+    "filename": "hugr-lean-0.7.0.tgz",
+    "bytes": 293434,
+    "sha256": "4c572d068fc4de221d149e2161e4703cc4d8036d14cbea109962e22943269ce9",
+    "integrity": "sha512-cpzYgGzTn0ZQ0J9JQNssF+qqAURZofKgR4cOzEbzzQqDJf0a8S96UHfHlyL3notr0J2FvDvpTXjKbyh/aMh1NQ=="
+  },
+  "packageBytesDigestIntegrityMatch5fd": true,
+  "openhandsExecuted": false,
+  "publicNamedHoldoutExecuted": false,
+  "fullRegressionExecuted": false,
+  "archiveDigestsVerified": true,
+  "fullWorkflowLogsRetained": false,
+  "fullNativeLogsRetained": false,
+  "privateTracesRetained": false,
+  "modelRolloutsRetained": false,
+  "rawRecoveryStoreEntriesRetained": false,
+  "retainedFiles": [
+    {
+      "file": "README.md",
+      "bytes": 4410,
+      "sha256": "6d1e7a8e0e300248057977e41acb4a3073473fe97760d36a385cbc00feb030ec",
+      "origin": "generated bounded provenance or explanatory report"
+    },
+    {
+      "file": "codex/codex-native-receipt.json",
+      "bytes": 9203,
+      "sha256": "0a240a513f0035d6ad51bafaa7db91cbc3021eb12b4152146ea05bf3c7b02d64",
+      "artifactId": 16078338656,
+      "archiveMember": "codex-native-receipt.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "codex/package-provenance.json",
+      "bytes": 408,
+      "sha256": "d83fa1744ba178b07d15b0655eec9cbbe39c6e85ddbd1128a83485f5e6f529b1",
+      "artifactId": 16078338656,
+      "archiveMember": "package-provenance.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "github-actions-metadata.json",
+      "bytes": 6244,
+      "sha256": "ac9df80f318ece3d3ce37ecfcdde855ac2900117cd493bec3b69ffe9c24079f0",
+      "origin": "generated bounded provenance or explanatory report"
+    },
+    {
+      "file": "native-log-summary.json",
+      "bytes": 2049,
+      "sha256": "f736fc8e0e6666283ab73e62485abd0addcb1c5594899ad33251db2508f7fd0d",
+      "origin": "generated bounded provenance or explanatory report"
+    }
+  ]
+}
