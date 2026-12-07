@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
-import { ScriptTarget, transpileModule } from "typescript";
+import { ModuleKind, ScriptTarget, transpileModule } from "typescript";
+import { buildPreservingEntry } from "../src/cli/kubectl-bootstrap.js";
 import { nativeBashExec } from "../src/cli/global.js";
 
 const python = process.platform === "win32" ? "python" : "python3";
@@ -53,7 +54,7 @@ print(json.dumps(result))
 type Fixture = Record<string, any>;
 
 function probe(request: Fixture): Fixture {
-  const child = spawnSync(python, ["-c", bridge], { input: JSON.stringify(request), encoding: "utf8", timeout: 10000 });
+  const child = spawnSync(python, ["-c", bridge], { input: JSON.stringify(request), encoding: "utf8", timeout: 30000 });
   assert.ifError(child.error);
   assert.equal(child.status, 0, child.stderr);
   assert.equal(child.stderr, "");
@@ -62,13 +63,13 @@ function probe(request: Fixture): Fixture {
   return JSON.parse(child.stdout);
 }
 
-function fixture(t: { after(fn: () => void): void }): Fixture {
+function fixture(t: { after(fn: () => void): void }, nodeOverride?: string): Fixture {
   const root = mkdtempSync(join(tmpdir(), "lean-openhands-trace-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const native = join(root, "gh"), node = join(root, "node"), lean = join(root, "dist", "cli", "index.js");
+  const native = join(root, "gh"), node = nodeOverride ?? join(root, "node"), lean = join(root, "dist", "cli", "index.js");
   const global_root = join(root, "global"), shim = join(global_root, "bin", "gh"), entry = join(root, "dist", "cli", "global-run.js");
   const host = join(root, "openhands"), tmux = join(root, "tmux"), prefix = join(root, "trace");
-  for (const file of [native, node, lean, shim, entry, host, tmux]) { mkdirSync(join(file, ".."), { recursive: true }); writeFileSync(file, "fixture"); }
+  for (const file of [native, ...(nodeOverride ? [] : [node]), lean, shim, entry, host, tmux]) { mkdirSync(join(file, ".."), { recursive: true }); writeFileSync(file, "fixture"); }
   const shimDispatch = 'remaining=${PATH-/usr/bin:/bin}\n' + `exec '${node}' '${entry}' '${join(global_root, "enabled")}' gh "$target" "$@"\n`;
   writeFileSync(shim, '#!/bin/dash\nexec /bin/dash -c ' + "'" + shimDispatch.replaceAll("'", "'\\''") + "' gh \"$@\"\n");
   const hostArgs = [host, "--headless", "--json", "-t", prompt];
@@ -149,6 +150,88 @@ function configuredFixture(t: { after(fn: () => void): void }, nativeAlias = fal
   return Object.assign(r, { shellShim, record, nativeShell, shellDispatch, shellSource, shellEpochs: epochs, shellLines: lines,
     expectedShell: { shellRecordSHA256: digest(record), shellShimSHA256: digest(shellShim) } });
 }
+
+const compiledShellSupported = process.platform === "linux" && process.arch === "x64" && existsSync("/usr/bin/cc");
+
+async function preservingFixture(t: { after(fn: () => void): void }): Promise<Fixture> {
+  const r = fixture(t, process.execPath);
+  const root = dirname(r.global_root), shellShim = join(r.global_root, "shell", "bash");
+  const record = join(r.global_root, "shell.json"), nativeShell = "/bin/bash";
+  const entry = join(r.lean, "..", "global-run.js");
+  mkdirSync(dirname(shellShim), { recursive: true });
+  writeFileSync(join(root, "package.json"), '{"type":"module"}');
+  writeFileSync(join(r.lean, "..", "global.js"), "export const nativeBashExec = " + JSON.stringify(nativeBashExec) + ";\n");
+  const source = readFileSync(new URL("../src/cli/kubectl-bootstrap.ts", import.meta.url), "utf8");
+  writeFileSync(join(r.lean, "..", "kubectl-bootstrap.js"), transpileModule(source, {
+    compilerOptions: { target: ScriptTarget.ES2022, module: ModuleKind.ESNext },
+  }).outputText);
+  const pending = join(root, "configured-shell");
+  assert.equal(await buildPreservingEntry(pending, dirname(shellShim), "bash", r.node, entry, nativeBashExec, nativeShell), true,
+    "hosted Linux must reproduce the actual static preserving entry");
+  renameSync(pending, shellShim);
+  writeFileSync(record, JSON.stringify({ version: 1, native: nativeShell, program: "bash" }) + "\n", { mode: 0o600 });
+  const before = [...environment, "SHELL=" + shellShim], after = [...environment, "SHELL=" + nativeShell];
+  const lines = [
+    "1.0000100 " + exec(shellShim, ["bash", "-c", "/bin/bash"], before),
+    "1.0000105 " + exec(nativeShell, ["bash", "-c", "/bin/bash"], after),
+    "1.000011 " + exec("/bin/bash", ["/bin/bash"], after),
+  ];
+  change(r, 300, "1.000010 " + exec("/bin/bash", ["bash", "-c", "/bin/bash"]) + "\n1.000011 " + exec("/bin/bash", ["/bin/bash"]), lines.join("\n"));
+  const digest = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
+  return Object.assign(r, { shellShim, record, nativeShell, shellLines: lines,
+    expectedShell: { shellRecordSHA256: digest(record), shellShimSHA256: digest(shellShim), shellEntryKind: "static_preserving_bash" } });
+}
+
+test("actual static preserving entry requires a byte-identical trusted rebuild and exact three-epoch shell route",
+  { skip: !compiledShellSupported }, async t => {
+  const r = await preservingFixture(t);
+  assert.ok(readFileSync(r.shellShim).length > 128 * 1024);
+  const snapshot = probe({ ...r, snapshotOnly: true });
+  assert.equal(snapshot.accepted, true, snapshot.error);
+  assert.deepEqual(snapshot.snapshot, r.expectedShell);
+  const result = probe(r);
+  assert.equal(result.accepted, true, result.error);
+  assert.equal(result.value.nativeShellAncestry.kind, "installed_preserving_bash");
+  assert.equal(result.value.nativeShellAncestry.installedShellEntryExecutions, 1);
+  assert.equal(result.value.nativeShellAncestry.installedShellCliExecutions, 0);
+  assert.equal(result.value.nativeShellAncestry.preModelRebuildByteExact, true);
+  assert.deepEqual(result.value.toolEnvironment.processes.slice(0, 3).map((value: Fixture) => value.role),
+    ["configuredShellPreservingEntry", "configuredShellHandoff", "nativeBash"]);
+  assert.equal(result.value.nativeGhDescendsFromExactBroker, true);
+});
+
+test("preserving shell refuses modified binaries, legacy or missing anchors, and incorrect native exec or environment",
+  { skip: !compiledShellSupported }, async t => {
+  const r = await preservingFixture(t), file = r.prefix + ".300", original = readFileSync(file, "utf8");
+  const snapshot = probe({ ...r, snapshotOnly: true });
+  assert.equal(snapshot.accepted, true, snapshot.error);
+  for (const altered of [
+    { ...r, expectedShell: undefined },
+    { ...r, expectedShell: { shellRecordSHA256: r.expectedShell.shellRecordSHA256, shellShimSHA256: r.expectedShell.shellShimSHA256 } },
+    { ...r, expectedShell: { ...r.expectedShell, shellShimSHA256: "0".repeat(64) } },
+  ]) reject(altered);
+  for (const replacement of [
+    original.replace(r.shellLines[0], r.shellLines[0].replace(quoted("bash"), quoted(r.shellShim))),
+    original.replace(r.shellLines[1] + "\n", ""),
+    original.replace(r.shellLines[1], r.shellLines[1].replace(quoted("SHELL=" + r.nativeShell), quoted("SHELL=" + r.shellShim))),
+    original.replace(r.shellLines[1], r.shellLines[1].replace(quoted("GH_TOKEN=" + github), quoted("GH_TOKEN=changed"))),
+    original.replace(r.shellLines[1], r.shellLines[1].replace(quoted("PATH=/usr/bin:/bin"), quoted("OPENROUTER_API_KEY=" + provider))),
+    original.replace(r.shellLines[1], r.shellLines[1] + "\n1.0000107 " + exec("/unrelated/shell", ["shell"])),
+  ]) {
+    assert.notEqual(replacement, original);
+    writeFileSync(file, replacement);
+    reject(r);
+  }
+  writeFileSync(file, original);
+  const binary = readFileSync(r.shellShim), changed = Buffer.from(binary);
+  changed[changed.length - 1] = changed[changed.length - 1]! ^ 1;
+  writeFileSync(r.shellShim, changed);
+  reject(r);
+  // Even a freshly recomputed hash cannot bless changed code at the trusted preflight.
+  reject({ ...r, snapshotOnly: true });
+  writeFileSync(r.shellShim, binary);
+  assert.equal(probe(r).accepted, true);
+});
 
 test("native graph accepts exact PyInstaller restart, Python vfork, daemonized tmux and persistent Bash", t => {
   const result = probe(fixture(t));

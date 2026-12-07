@@ -58,6 +58,17 @@ try:
         event, launch = launches[0]
         value = proof.tool_environment_proof([("syntheticProcess", event)], request["provider_credential"], request["github_credential"])
         value["argv"] = [arg.decode() for arg in launch[1]]
+    elif request["kind"] == "prompt_contract":
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("smoke", Path.cwd() / "scripts/gh-actions-codex-smoke.py")
+        smoke = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(smoke)
+        lines = smoke.PROMPT.splitlines()
+        opening = [line for line in lines if line.startswith('{"cmd":')]
+        writing = [line for line in lines if line.startswith('{"session_id":SESSION_ID,')]
+        assert len(opening) == len(writing) == 1
+        value = {"open": json.loads(opening[0]), "write": json.loads(writing[0].replace("SESSION_ID", "71", 1)),
+                 "explicitNoFurtherExec": "Only write_stdin may be called after the first" in smoke.PROMPT}
     elif request["kind"] in ("timeout_progress", "timeout_run"):
         import importlib.util, subprocess, tempfile
         from types import SimpleNamespace
@@ -218,6 +229,22 @@ test("native proof rejects a substituted tool, modified gh command, or second in
   const literal = transcript();
   literal.rollout[5].payload.arguments = JSON.stringify({ session_id: 71, chars: command + "\\n" });
   assert.match(probe(literal).error, /command_literal_backslash_n$/u);
+});
+
+test("the real Codex task prompt supplies one exact native write object with decoded LF", () => {
+  const result = probe({ kind: "prompt_contract" });
+  assert.equal(result.accepted, true, result.error);
+  assert.deepEqual(result.value, {
+    open: { cmd: "/bin/bash -i", tty: true, yield_time_ms: 1000, max_output_tokens: 12000 },
+    write: { session_id: 71, chars: command + "\n", yield_time_ms: 10000, max_output_tokens: 12000 },
+    explicitNoFurtherExec: true,
+  });
+  const bare = transcript();
+  bare.rollout[5].payload.arguments = JSON.stringify({ ...result.value.write, chars: command });
+  assert.match(probe(bare).error, /command_without_newline$/u);
+  rejected(r => {
+    r.rollout.splice(7, 0, call("exec_command", "repair", { cmd: command, tty: true }), output("repair", view));
+  });
 });
 
 test("assistant-only compact text and an answer before the final tool output prove no consumption", () => {

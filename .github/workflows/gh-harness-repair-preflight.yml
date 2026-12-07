@@ -1,0 +1,61 @@
+name: GH harness repair - deterministic preflight
+on:
+  push:
+    branches: [codex/lean-gh-harness-repair-20261207]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Verify exact candidate and install native test prerequisites
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-harness-repair"
+          mkdir -p "$EVIDENCE_DIR"
+          printf '%s\n' "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+          sudo apt-get update -qq
+          sudo apt-get install -y tmux strace build-essential ruby
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Pack and require the exact previously qualified executable package
+        shell: bash
+        run: |
+          node scripts/gh-actions-package.mjs
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = json.loads((Path(os.environ["EVIDENCE_DIR"]) / "package-provenance.json").read_text())
+          assert p["source"] == os.environ["CANDIDATE_SHA"]
+          assert p["bytes"] == 416979
+          assert p["sha256"] == "d0d35466dc42d7a4a992a8c4ce863010a0a1c9a33fd7b7fa0cb32a27ea7886d5"
+          PY
+      - name: Focused strict native transcript, process graph and answer proofs
+        shell: bash
+        run: |
+          node --import tsx --test --test-concurrency=2 tests/gh-actions-openhands-trace.test.ts tests/gh-actions-openhands-proof.test.ts tests/gh-actions-openhands-runtime.test.ts tests/gh-actions-openhands-axis.test.ts tests/gh-actions-codex-proof.test.ts tests/gh-actions-codex-native.test.ts tests/gh-actions-codex-rejection-observation.test.ts | tee "$EVIDENCE_DIR/focused-tests.tap"
+      - name: Prove exact rebuilt shell and actual tmux ancestry before any model
+        run: python3 -B scripts/gh-integrated-shell-preflight.py
+      - name: Retain bounded preflight evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-harness-repair-${{ github.sha }}
+          path: ${{ runner.temp }}/gh-harness-repair
+          if-no-files-found: error

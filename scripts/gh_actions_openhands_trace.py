@@ -15,6 +15,7 @@ import subprocess
 
 from docker_ps_trace import events, executable
 from gh_actions_trace import inspect_trace
+from gh_actions_preserving_shell import MAX_ENTRY_BYTES, validate_preserving_elf, rebuild_preserving_elf
 from gh_actions_codex_proof import ARGV, SHA, ProofError, check, clone_pid_mapping, exec_environment, tool_environment_proof
 
 
@@ -236,7 +237,7 @@ def _installed_shell_bytes(path, limit):
 
 
 def _configured_bash_route(global_root, node, lean):
-    """The exact existing global activation record and its generated dash shim."""
+    """The exact global activation record and its generated Dash or preserving entry."""
     record = _installed_shell_bytes(global_root / "shell.json", 4096)
     route = json.loads(record)
     check(isinstance(route, dict) and set(route) == {"version", "native", "program"} and
@@ -248,8 +249,11 @@ def _configured_bash_route(global_root, node, lean):
                                 separators=(",", ":"), ensure_ascii=False) + "\n").encode(),
           "installed configured Bash record is not canonical")
     shim = global_root / "shell/bash"
-    data = _installed_shell_bytes(shim, 128 * 1024)
-    check(data.startswith(b"#!/bin/dash\n") and b"\x00" not in data,
+    data = _installed_shell_bytes(shim, MAX_ENTRY_BYTES)
+    if data.startswith(b"\x7fELF"):
+        validate_preserving_elf(shim, data)
+        return shim, str(native).encode(), None, record, data
+    check(len(data) <= 128 * 1024 and data.startswith(b"#!/bin/dash\n") and b"\x00" not in data,
           "installed configured Bash shim framing differs")
     source = data.decode()
     parts = shlex.split(source[len("#!/bin/dash\n"):], comments=False, posix=True)
@@ -271,8 +275,16 @@ def installed_shell_expectation(global_root, node, lean):
     its trust anchor from the same post-harness files it is asked to check.
     """
     try:
-        _, _, _, record, data = _configured_bash_route(*map(Path, (global_root, node, lean)))
-        return {"shellRecordSHA256": SHA(record), "shellShimSHA256": SHA(data)}
+        global_root, node, lean = map(Path, (global_root, node, lean))
+        shim, native, dispatch, record, data = _configured_bash_route(global_root, node, lean)
+        snapshot = {"shellRecordSHA256": SHA(record), "shellShimSHA256": SHA(data)}
+        if dispatch is None:
+            rebuild_preserving_elf(shim, Path(os.fsdecode(native)), node, lean, data)
+            check(_installed_shell_bytes(shim, MAX_ENTRY_BYTES) == data and
+                  _installed_shell_bytes(global_root / "shell.json", 4096) == record,
+                  "installed preserving Bash changed during trusted rebuild")
+            snapshot["shellEntryKind"] = "static_preserving_bash"
+        return snapshot
     except ProofError:
         raise
     except Exception:
@@ -283,22 +295,44 @@ def _tmux_bash_ancestry(tmux, shell, launches, graph, global_root, node, lean, e
     direct = [event for event, launch in launches if launch == (b"/bin/bash", [b"bash", b"-c", b"/bin/bash"])]
     if graph.descends(tmux, shell, direct):
         return [], {"kind": "direct_native_bash", "installedShellEntryExecutions": 0}
-    check(isinstance(expected_shell, dict) and set(expected_shell) == {"shellRecordSHA256", "shellShimSHA256"} and
-          all(isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value) for value in expected_shell.values()),
+    check(isinstance(expected_shell, dict) and
+          all(isinstance(expected_shell.get(key), str) and re.fullmatch(r"[a-f0-9]{64}", expected_shell[key])
+              for key in ("shellRecordSHA256", "shellShimSHA256")),
           "trusted configured shell expectation is unavailable")
     shim, native, dispatch, record, data = _configured_bash_route(global_root, node, lean)
-    check(expected_shell == {"shellRecordSHA256": SHA(record), "shellShimSHA256": SHA(data)},
-          "installed configured shell changed after trusted activation")
+    identity = {"shellRecordSHA256": SHA(record), "shellShimSHA256": SHA(data)}
+    if dispatch is None:
+        identity["shellEntryKind"] = "static_preserving_bash"
+    check(expected_shell == identity, "installed configured shell changed after trusted activation")
     arguments = [b"-c", b"/bin/bash"]
-    node_path, entry = str(node).encode(), str(lean.with_name("global-run.js")).encode()
-    expected = [
-        (str(shim).encode(), [b"bash", *arguments]),
-        (b"/bin/dash", [b"/bin/dash", b"-c", dispatch, native, *arguments]),
-        (node_path, [node_path, entry, b"--shell-entry", str(global_root / "enabled").encode(), b"bash", native, *arguments]),
-        (b"/bin/bash", [b"/bin/bash", b"-p", b"-c", exec_script.encode(), native, native, *arguments]),
-        (native, [native, *arguments]),
-        (b"/bin/bash", [b"/bin/bash"]),
-    ]
+    if dispatch is None:
+        # tmux's observed argv0 is the basename "bash", not the managed
+        # absolute entry. The preserving bootstrap therefore MUST bypass Node
+        # and exec the native Bash with the original argv, after restoring SHELL.
+        # Only this observed three-epoch route is admitted; a Node or symlink
+        # variant needs its own qualification, not a permissive subsequence.
+        expected = [
+            (str(shim).encode(), [b"bash", *arguments]),
+            (native, [b"bash", *arguments]),
+            (b"/bin/bash", [b"/bin/bash"]),
+        ]
+        roles = ("configuredShellPreservingEntry", "configuredShellHandoff")
+        before_native = 1
+        ancestry = {"kind": "installed_preserving_bash", "installedShellEntryExecutions": 1,
+                    "installedShellCliExecutions": 0, "preModelRebuildByteExact": True, **identity}
+    else:
+        node_path, entry = str(node).encode(), str(lean.with_name("global-run.js")).encode()
+        expected = [
+            (str(shim).encode(), [b"bash", *arguments]),
+            (b"/bin/dash", [b"/bin/dash", b"-c", dispatch, native, *arguments]),
+            (node_path, [node_path, entry, b"--shell-entry", str(global_root / "enabled").encode(), b"bash", native, *arguments]),
+            (b"/bin/bash", [b"/bin/bash", b"-p", b"-c", exec_script.encode(), native, native, *arguments]),
+            (native, [native, *arguments]),
+            (b"/bin/bash", [b"/bin/bash"]),
+        ]
+        before_native = 2
+        roles = ("configuredShellShim", "configuredShellDash", "configuredShellCli", "configuredShellDispatcher", "configuredShellHandoff")
+        ancestry = {"kind": "installed_configured_bash", "installedShellEntryExecutions": 1, **identity}
     starts = [event for event, launch in launches if event["pid"] == shell["pid"] and
               tmux["time"] < event["time"] < shell["time"] and launch == expected[0]]
     check(len(starts) == 1, "native configured Bash activation is missing or ambiguous")
@@ -307,11 +341,9 @@ def _tmux_bash_ancestry(tmux, shell, launches, graph, global_root, node, lean, e
     epochs = [event for event, _ in sequence]
     check([launch for _, launch in sequence] == expected and graph.descends(tmux, epochs[0]) and
           graph.descends(epochs[0], shell, epochs), "native configured Bash execution sequence differs")
-    check(all(exec_environment(event).get(b"SHELL") == (str(shim).encode() if index < 2 else native)
+    check(all(exec_environment(event).get(b"SHELL") == (str(shim).encode() if index < before_native else native)
               for index, event in enumerate(epochs)), "native configured Bash shell environment differs")
-    roles = ("configuredShellShim", "configuredShellDash", "configuredShellCli", "configuredShellDispatcher", "configuredShellHandoff")
-    return list(zip(roles, epochs[:-1])), {"kind": "installed_configured_bash", "installedShellEntryExecutions": 1,
-        "shellRecordSHA256": SHA(record), "shellShimSHA256": SHA(data)}
+    return list(zip(roles, epochs[:-1])), ancestry
 
 
 def installed_cli_calls(launches, node, lean):

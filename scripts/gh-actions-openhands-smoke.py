@@ -501,6 +501,7 @@ def prove(args, receipt, area, evidence):
     activation = base.execute([args.node, str(args.lean), "on"], env, area)
     check((activation.returncode, activation.stdout, activation.stderr) == (0, b"on\n", b""), "normal Lean activation failed")
     receipt["activationCount"] = 1
+    receipt["proofStage"] = "configured_shell_preflight"
     expected_shell = installed_shell_expectation(global_root, args.node, args.lean)
     receipt["activationShellBefore"] = dict(expected_shell)
     after = base.controls(env, area, native, "after", (args.node, args.lean, global_root))

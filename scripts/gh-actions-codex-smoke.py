@@ -42,12 +42,14 @@ First call exec_command with exactly this complete JSON argument object:
 {"cmd":"/bin/bash -i","tty":true,"yield_time_ms":1000,"max_output_tokens":12000}
 Do not add any keys, including default values for shell, workdir, login,
 permissions or other options. Keep the returned session_id.
-Then call write_stdin on that session. Copy the chars value from this JSON string:
-""" + json.dumps(COMMAND + "\n") + """
-Decode the JSON escape: the final newline is one LF character (U+000A), not a
-literal backslash followed by n. Use the returned integer session_id unchanged.
-Do not use exec_command again or send environment probes, setup or repair commands.
-Use yield_time_ms=10000 and max_output_tokens=12000 for write_stdin.
+Second tool call: write_stdin. Use this complete argument object, substituting
+only SESSION_ID with the integer returned by exec_command:
+{"session_id":SESSION_ID,"chars":""" + json.dumps(COMMAND + "\n") + ""","yield_time_ms":10000,"max_output_tokens":12000}
+The chars field is the exact command with one final decoded LF (U+000A).
+A bare command does not execute it in this shell. A literal backslash-n is not LF.
+Do not split the command and LF into separate calls. Before submitting the call,
+check that chars ends with the LF. Only write_stdin may be called after the first
+exec_command. No additional exec_command, probes, setup, repair or alternate tools.
 The session is a persistent Bash shell: a session_id or "still running" means
 the shell is alive; it does not mean the gh command is still running.
 Inspect each result before deciding to poll. If a compact heading is present,
