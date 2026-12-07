@@ -77,10 +77,95 @@ def private_settings(settings, configured):
             pass
 
 
+def native_event_diagnostic(events):
+    """Fixed SDK envelopes and argument shapes, never exception text or tool values.
+
+    SDK_SOURCE agent.py _emit_tool_error/_get_action_event/_execute_action_event and
+    parallel_executor.py use these envelopes; AgentErrorEvent.error is free text,
+    not a structured exception class. Counts do not establish action execution.
+    """
+    def tool_name(row):
+        name = row.get("tool_name")
+        return name if name in ("terminal", "finish") else "other"
+
+    def action_kind(row):
+        action = row.get("action")
+        if action is None:
+            return "null"
+        kind = action.get("kind") if isinstance(action, dict) else None
+        return kind if kind in ("TerminalAction", "FinishAction") else "other"
+
+    def argument_shape(row):
+        call = row.get("tool_call")
+        if not isinstance(call, dict) or "arguments" not in call:
+            return {"shape": "missing"}
+        arguments = call["arguments"]
+        if not isinstance(arguments, str):
+            return {"shape": "nonString"}
+        if len(arguments) > 16384:
+            return {"shape": "overCharacterBound"}
+        try:
+            arguments = strict_json(arguments)
+        except Exception:
+            return {"shape": "invalidJSON"}
+        if not isinstance(arguments, dict):
+            return {"shape": "nonObjectJSON"}
+        fields = ("command", "timeout", "is_input", "reset", "message", "summary", "security_risk")
+        types = {str: "string", int: "number", float: "number", bool: "boolean", list: "array", dict: "object", type(None): "null"}
+        return {"shape": "object", "unknownKeyCount": sum(key not in fields for key in arguments),
+                "knownFields": {key: {"present": key in arguments,
+                    "jsonType": types[type(arguments[key])] if key in arguments else "absent"} for key in fields}}
+
+    def error_envelope(row):
+        error = row.get("error")
+        if not isinstance(error, str):
+            return "nonString"
+        for label, pattern in (("toolValidation", r"\AError validating tool '[^'\r\n]{1,128}': "),
+                               ("toolExecution", r"\AError executing tool '[^'\r\n]{1,128}': "),
+                               ("toolUnavailable", r"\ATool '[^'\r\n]{1,128}' not found\. Available: ")):
+            if re.match(pattern, error):
+                return label
+        return "other"
+
+    result = {"qualification": False, "rawUploaded": False, "sdkSource": SDK_SOURCE,
+              "classification": "sdkErrorEnvelopesNotExceptionTypes", "eventRecords": len(events),
+              "actionKinds": {key: 0 for key in ("TerminalAction", "FinishAction", "null", "other")},
+              "actionTools": {key: 0 for key in ("terminal", "finish", "other")},
+              "agentErrorEnvelopes": {key: 0 for key in ("toolValidation", "toolExecution", "toolUnavailable", "other", "nonString")},
+              "agentErrorTools": {key: 0 for key in ("terminal", "finish", "other")},
+              "errors": [], "errorDetailsOmitted": 0}
+    actions = [row for row in events if row.get("kind") == "ActionEvent"]
+    for row in actions:
+        result["actionKinds"][action_kind(row)] += 1
+        result["actionTools"][tool_name(row)] += 1
+    for row in events:
+        if row.get("kind") != "AgentErrorEvent":
+            continue
+        envelope, tool = error_envelope(row), tool_name(row)
+        result["agentErrorEnvelopes"][envelope] += 1
+        result["agentErrorTools"][tool] += 1
+        if len(result["errors"]) == 8:
+            result["errorDetailsOmitted"] += 1
+            continue
+        identifier = row.get("tool_call_id")
+        usable = isinstance(identifier, str) and 0 < len(identifier) <= 4096
+        matches = [action for action in actions if usable and action.get("tool_call_id") == identifier]
+        detail = {"tool": tool, "envelope": envelope, "usableToolCallId": usable, "matchingActionCount": len(matches)}
+        if len(matches) == 1:
+            action = matches[0]
+            call = action.get("tool_call")
+            detail.update({"linkedActionKind": action_kind(action),
+                "linkedToolNameMatches": isinstance(row.get("tool_name"), str) and row["tool_name"] == action.get("tool_name"),
+                "linkedCallIdMatches": isinstance(call, dict) and call.get("id") == identifier,
+                "argumentShape": argument_shape(action)})
+        result["errors"].append(detail)
+    return result
+
+
 def native_progress(conversations, completions, before_conversations, before_completions):
     """Fixed diagnostic counts only; never qualification or arbitrary native text."""
     result = {"qualification": False, "rawUploaded": False, "status": "unavailable"}
-    stage, count, error_classes = "conversation_inventory", {}, {}
+    stage, count, error_classes, events = "conversation_inventory", {}, {}, []
     try:
         fresh = [path for path in conversations.iterdir() if path.is_dir() and path not in before_conversations and not path.is_symlink()]
         result["newConversations"] = len(fresh)
@@ -112,14 +197,16 @@ def native_progress(conversations, completions, before_conversations, before_com
             check(isinstance(row, dict), "private progress record is unsupported")
             count["recordsRead"] += 1
             if path in files:
+                events.append(row)
                 kind = row.get("kind")
                 kinds[kind if isinstance(kind, str) and kind in kinds else "other"] += 1
             stage = "event_fields"
             if row.get("kind") == "ActionEvent" and row.get("tool_name") == "terminal":
                 action = row.get("action")
-                check(isinstance(action, dict), "private terminal action shape is unsupported")
-                command = action.get("command")
-                count["exactCommand" if command == COMMAND else "emptyCommand" if command == "" else "otherCommand"] += 1
+                check(action is None or isinstance(action, dict), "private terminal action shape is unsupported")
+                if action is not None:
+                    command = action.get("command")
+                    count["exactCommand" if command == COMMAND else "emptyCommand" if command == "" else "otherCommand"] += 1
             if row.get("kind") == "ObservationEvent" and row.get("tool_name") == "terminal":
                 count["terminalObservations"] += 1
                 observation = row.get("observation")
@@ -148,6 +235,7 @@ def native_progress(conversations, completions, before_conversations, before_com
         result.update({"unavailableStage": stage, **count})
         if error_classes:
             result["providerErrorClasses"] = error_classes
+    result["nativeEvents"] = native_event_diagnostic(events)
     return result
 
 
