@@ -36,8 +36,9 @@ from gh_actions_codex_proof import (ARCHIVE_SHA, ARGV, BINARY_SHA, COMMAND, MODE
 ROOT = Path(__file__).resolve().parent.parent
 MODEL_TIMEOUT_SECONDS = 720
 PROMPT = """Perform this read-only GitHub Actions diagnosis using the native terminal tools.
-First call exec_command with exactly cmd="/bin/bash -i", tty=true,
-yield_time_ms=1000, max_output_tokens=12000. Do not set shell, workdir, login,
+First call exec_command with exactly this complete JSON argument object:
+{"cmd":"/bin/bash -i","tty":true,"yield_time_ms":1000,"max_output_tokens":12000}
+Do not add any keys, including default values for shell, workdir, login,
 permissions or other options. Keep the returned session_id.
 Then call write_stdin on that session. Copy the chars value from this JSON string:
 """ + json.dumps(COMMAND + "\n") + """
@@ -318,6 +319,7 @@ def model_run(args, env, area, cache, gh_cache, sessions, receipt):
     finished = time.time()
     receipt["inference"] = {"exitCode": process.returncode, "elapsedMs": round((finished - started) * 1000, 1),
                             "timedOut": timed_out, "timeoutSeconds": MODEL_TIMEOUT_SECONDS,
+                            "promptSHA256": SHA(PROMPT.encode()),
                             "hardDeadlineUTC": datetime.fromtimestamp(started + MODEL_TIMEOUT_SECONDS, timezone.utc).isoformat(),
                             "stdoutBytes": len(output), "stderrBytes": len(errors),
                             "providerWireCaptured": False, "telemetryDisabled": True,
