@@ -1,0 +1,152 @@
+{
+  "schema": "p13-dependency-gate-local-validation-1",
+  "baseCommit": "750289175ab6dbd6218ef8f1bde46566575e0458",
+  "commit": "750a1bc15a55d167c3921072e59412b04a4b823a",
+  "tree": "6ee961ddb04f5dacfbc2d428d296851a85bfb5bd",
+  "worktree": "/workspace/scratch/0bf89586e39f/p13-dependency-gate",
+  "clean": true,
+  "fileSHA256": {
+    "scripts/observed-output/contract-p13/plan.mjs": "807cc745e8745727280e20821b4a57059b10dc050835a78589c7fa9cc0f76b27",
+    "scripts/observed-output/contract-p13/admission.mjs": "795db5d7a28fb71a50fbd83e01d3344a1974c695bd902b417389bd612332caf9",
+    "scripts/observed-output/contract-p13/native-run.mjs": "dff110cddad9cbb893520f79d9a7adc62e5f400de8071b976670c46e7ef5bff1",
+    "scripts/observed-output/contract-p13/runner.mjs": "d6e96ecc397af80f582b4608384a10a038c53b01c3a21a1b3f4f909b7836ad74",
+    "tests/contract-p13-driver.test.ts": "a5cf5d6a69a6545ec4ecc02d058320b27ba4f737f8ac65d8ce9684cfc872c826"
+  },
+  "checks": {
+    "focused": {
+      "exitCode": 0,
+      "tests": 17,
+      "passed": 17
+    },
+    "mutation": {
+      "mutation": "Omit the strict current-installation/source/directory admission call",
+      "originalSHA256": "807cc745e8745727280e20821b4a57059b10dc050835a78589c7fa9cc0f76b27",
+      "mutatedSHA256": "8277d60397b428615eb4b0c176307df24a0405d9f360083327146530a30ecb84",
+      "exitCode": 1,
+      "restoredSHA256": "807cc745e8745727280e20821b4a57059b10dc050835a78589c7fa9cc0f76b27",
+      "restoredByteExact": true
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "execution": "sequential after preserved exit137"
+    },
+    "structure": {
+      "exitCode": 0,
+      "execution": "sequential after preserved exit137"
+    },
+    "historicalSourcePins": {
+      "exitCode": 0,
+      "count": 70
+    },
+    "diffCheck": {
+      "exitCode": 0
+    }
+  },
+  "node": "/tmp/l99-node24-official-runtime-20261206-uy3cxdo6/node-v24.22.3-linux-x64/bin/node",
+  "commands": {
+    "focused": "node --import tsx --test --test-concurrency=1 tests/contract-p13-driver.test.ts",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "structure": "node scripts/check-structure.mjs"
+  },
+  "nativeProcesses": 0,
+  "providerRequests": 0,
+  "credentialsRead": false,
+  "ciLaunches": 0,
+  "priorInterruptedChecks": {
+    "focused": {
+      "exitCode": 0,
+      "tests": 17
+    },
+    "typecheck": {
+      "exitCode": 137,
+      "outcome": "Killed; no cause inferred"
+    },
+    "structure": {
+      "exitCode": 137,
+      "outcome": "Killed; no cause inferred"
+    },
+    "concurrency": "focused/typecheck/structure started together; no native/provider process"
+  },
+  "logs": [
+    {
+      "file": "focused.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "focused.stdout",
+      "bytes": 2022,
+      "sha256": "e55ad97344e037af4cc7e2e176cb5f2555d509b8d917fa03f482c17009a44c47"
+    },
+    {
+      "file": "mutation.json",
+      "bytes": 398,
+      "sha256": "b54873432647eca2a5fc83641250d715e0182613d860659ec0f6e34514973bb3"
+    },
+    {
+      "file": "mutation.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "mutation.stdout",
+      "bytes": 1091,
+      "sha256": "3139d21da3ab3e090f23da905c39bbeecb3f992e3bc23290946f784916838f1f"
+    },
+    {
+      "file": "preliminary-checks.json",
+      "bytes": 323,
+      "sha256": "2f160167552e7b5e2435d4f9429030064d6806a6b60aadb16def415c028e8094"
+    },
+    {
+      "file": "source-pins.json",
+      "bytes": 1268,
+      "sha256": "f6d37d357a9b761d7e3600eefd349618e67b8dd70e103acbf465142502edd6c2"
+    },
+    {
+      "file": "source-pins.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "structure-interrupted.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "structure-interrupted.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "structure.stderr",
+      "bytes": 1801,
+      "sha256": "94988071ea44e6902540d125484035e717c4bf0940d3f1e047b29ef1918e104a"
+    },
+    {
+      "file": "structure.stdout",
+      "bytes": 104,
+      "sha256": "da35ac426d418116e1d85ff2de8e77f3b48fbe1e275507ebb843f4cac62c9f55"
+    },
+    {
+      "file": "typecheck-interrupted.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "typecheck-interrupted.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "typecheck.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "typecheck.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

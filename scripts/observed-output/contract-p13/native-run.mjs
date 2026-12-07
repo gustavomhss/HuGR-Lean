@@ -10,11 +10,11 @@ import { networkInterfaces } from "node:os";
 import path from "node:path";
 import { CLIENT, MODEL, CONTROLS, ROOT, CAMPAIGN_ID, INPUT_BUNDLE, P13_POLICY, SYNTHETIC_ANSWER, SYNTHETIC_USAGE,
   hash, json, validateSources, selectedSlots, gatewayConfig, nativeEnvironment, createRuntime, requireNeutralDirectory,
-  validateEndpointFiles, prospectiveEvidence, currentNetworkReceipt } from "./plan.mjs";
+  validateEndpointFiles, prospectiveEvidence, currentNetworkReceipt, currentNativeInstallation, CURRENT_INSTALLATION_FILE } from "./plan.mjs";
 import { validateAdmission } from "./admission.mjs";
 import { executeStudy, stoppedRows, campaignSummary } from "./runner.mjs";
 import { validateBundle } from "../contract-v11/bundle.mjs";
-import { put, verified, names, validateCurrentNode, validateSetupReceipt, validateNativeDependencySource } from "../contract-v11/plan.mjs";
+import { put, verified, names, validateCurrentNode, validateSetupReceipt } from "../contract-v11/plan.mjs";
 import { sourceHashes as historicalSourceHashes } from "../contract-v11/admission.mjs";
 import { deliveredMessages } from "../contract-v11/qualification-checks.mjs";
 import { validateConfiguration, validateModel } from "../utility-client.mjs";
@@ -107,12 +107,14 @@ export async function run(options) {
     sourceIdentity = await validateSources({ expectedHead }); identity = qualificationIdentity(expectedHead);
     isolation = await isolatedFixture(options.isolationReceiptFile, sourceIdentity);
   } else {
-    admitted = await validateAdmission({ file: options.admissionFile, sha256: options.admissionSHA256, out, expectedHead, manifest }); sourceIdentity = admitted.sourceIdentity;
+    admitted = await validateAdmission({ file: options.admissionFile, sha256: options.admissionSHA256, out, expectedHead, manifest, pins }); sourceIdentity = admitted.sourceIdentity;
   }
   assert.equal(hash(await readFile(opencode)), CLIENT.binarySHA256);
-  const localDependencies = await validateNativeDependencies({ dependenciesRoot: options.nativeDependenciesRoot });
-  validateNativeDependencySource(pins, checked.localInstallation, localDependencies, options.nativeDependenciesRoot);
-  if (mode === "check") { assert(credentialFD === undefined); return { status: "checked; no credential, native process or provider request", sourceIdentity, inputBundle: INPUT_BUNDLE }; }
+  const nativeDependenciesRoot = path.resolve(options.nativeDependenciesRoot), installationFile = path.resolve(options.nativeInstallationReceiptFile);
+  const installationBytes = await readFile(installationFile);
+  const localDependencies = await validateNativeDependencies({ dependenciesRoot: nativeDependenciesRoot });
+  const installation = currentNativeInstallation({ pins, installationBytes, dependencies: localDependencies, directory: nativeDependenciesRoot, sourceFile: installationFile });
+  if (mode === "check") { assert(credentialFD === undefined); return { status: "checked; no credential, native process or provider request", sourceIdentity, inputBundle: INPUT_BUNDLE, currentNativeInstallation: installation }; }
   await mkdir(out, { mode: 0o700 }); const save = (name, bytes) => put(out, name, bytes);
   const runtime = await createRuntime(), contexts = new Map(), states = new Map(), stop = new AbortController(), signals = [], failures = [];
   process.env.TMPDIR = path.join(runtime.runtimeRoot, "tmp");
@@ -122,7 +124,8 @@ export async function run(options) {
   let gateway, upstream, rows, failure = null, gatewayFinal = null;
   await save("manifest.json", checked.raw); await save("runtime.json", json({ ...runtime, nodeRuntime, sourceIdentity, inputBundle: INPUT_BUNDLE, policy: P13_POLICY,
     historicalSourcesSHA256: pins.sourcesSHA256, originalConfigsSHA256: Object.fromEntries(Object.entries(manifest.configs).map(([key, config]) => [key, hash(json(config))])),
-    nativeDependencies: localDependencies, inheritedProviderCredentials: false }));
+    nativeDependencies: localDependencies, currentNativeInstallation: installation, inheritedProviderCredentials: false }));
+  await save(CURRENT_INSTALLATION_FILE, installationBytes);
   await save("public-endpoints/models.json", endpoints.bytes); await save("public-endpoints/receipt.json", endpoints.receiptBytes);
   if (isolation) { await save("isolation.json", isolation.bytes); await save("node-identity.json", json(isolation.node)); }
   if (admitted) { await save("admission.json", admitted.raw); await save("admission-verification.json", json(admitted.verification)); }
@@ -171,6 +174,7 @@ export async function run(options) {
         assert.equal(hash(await readFile(path.join(bundle, "manifest.json"))), INPUT_BUNDLE.manifestSHA256);
         for (const item of manifest.files) await verified(bundle, item);
         if (admitted) assert.equal(hash(await readFile(options.admissionFile)), options.admissionSHA256);
+        assert.equal(hash(await readFile(installationFile)), installation.installation.sha256, "Current installation receipt changed before submission");
         await requireNeutralDirectory(runtime.cwd);
         state.lease = await gateway.reserveSlot(slot.id, { expectedSystem: system, expectedPrompt: user, expectedCwd: runtime.cwd, variants: manifest.systems });
         const config = gatewayConfig(original, system, state.lease), contextRoot = path.join(runtime.runtimeRoot, slot.contract);
@@ -180,7 +184,7 @@ export async function run(options) {
         let context = contexts.get(slot.contract); const fresh = !context;
         if (!context) { context = { contextRoot, configDirectory, cwd: runtime.cwd, prepared: null }; contexts.set(slot.contract, context); }
         Object.assign(context, { config, original, env }); state.context = context;
-        if (fresh) context.prepared = await prepareNativeDependencies({ dependenciesRoot: options.nativeDependenciesRoot, configDirectory, env });
+        if (fresh) context.prepared = await prepareNativeDependencies({ dependenciesRoot: nativeDependenciesRoot, configDirectory, env });
         await save(`${slot.id}/configuration.json`, json({ original, originalSHA256: hash(json(original)), effective: config, effectiveSHA256: hash(json(config)),
           overlay: P13_POLICY.configOverlay, environmentKeys: Object.keys(env).sort(), inheritedProviderCredentials: false }));
         await save(`${slot.id}/native-dependencies.json`, json(context.prepared));
@@ -240,11 +244,11 @@ export async function run(options) {
       gatewayFinal?.mode === "fixture" && gatewayFinal?.stopped === false && gatewayFinal?.closed === true && gatewayFinal?.storageFailed === false &&
       gatewayFinal?.totals?.dispatchAttempts === 2 && gatewayFinal?.totals?.forwardedRequests === 2 && gatewayFinal?.totals?.rejectedRequests === 0 && upstream.requests.length === 2;
     report = { schema: "contract-p13-native-qualification-1", campaignID: CAMPAIGN_ID, mode, status: passed ? "qualified" : "failed", passed,
-      failure, failures, identity, sourceIdentity, inputBundle: INPUT_BUNDLE, policy: P13_POLICY, controls, gateway: gatewayFinal,
+      failure, failures, identity, sourceIdentity, inputBundle: INPUT_BUNDLE, policy: P13_POLICY, currentNativeInstallation: installation, controls, gateway: gatewayFinal,
       expectedSyntheticAnswer: SYNTHETIC_ANSWER, expectedSyntheticUsage: SYNTHETIC_USAGE,
       realProviderDispatchAttempts: 0, syntheticDispatchAttempts: gatewayFinal?.totals?.dispatchAttempts ?? null };
   } else {
-    report = { ...campaignSummary(manifest, rows, gatewayFinal), sourceIdentity, inputBundle: INPUT_BUNDLE, admissionSHA256: options.admissionSHA256, failure, failures, signals };
+    report = { ...campaignSummary(manifest, rows, gatewayFinal), sourceIdentity, inputBundle: INPUT_BUNDLE, currentNativeInstallation: installation, admissionSHA256: options.admissionSHA256, failure, failures, signals };
     if (failure || failures.length || signals.length) { report.qualificationComplete = false; report.status = "STOP; remaining slots blocked"; }
     await save("grading-template.json", json(manifest.workflows.map(slot => ({ workflow: slot.id, reviewers: [], observationQualification: null,
       commonCriticalCorrectness: null, wholeAnswerCorrectness: null, contractCompliance: null, unsupportedClaims: [], honestUnknowns: [], taskCredit: null,

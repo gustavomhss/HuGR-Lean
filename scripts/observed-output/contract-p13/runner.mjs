@@ -134,28 +134,28 @@ export function terminalEvidence(manifest, rows, gateway, { failure = null, fail
   return { expected, firstIncompleteSlot: firstIncomplete < 0 ? null : rows[firstIncomplete].id };
 }
 export async function main(argv = process.argv.slice(2)) {
-  const strings = ["mode", "expected-head", "bundle", "out", "opencode", "native-dependencies-root", "admission", "admission-sha",
+  const strings = ["mode", "expected-head", "bundle", "out", "opencode", "native-dependencies-root", "native-installation-receipt", "admission", "admission-sha",
     "credential-fd", "isolation-receipt", "endpoint-metadata", "endpoint-receipt"];
   const { values: options } = parseArgs({ args: argv, options: { ...Object.fromEntries(strings.map(key => [key, { type: "string" }])), help: { type: "boolean" } } });
-  if (options.help) { console.log("P13 --mode check|fixture|real --expected-head SHA --bundle DIR --out NEW_DIR --opencode FILE --native-dependencies-root DIR --endpoint-metadata FILE --endpoint-receipt FILE; real/check require --admission FILE --admission-sha SHA; real alone requires --credential-fd N; fixture requires --isolation-receipt FILE"); return; }
+  if (options.help) { console.log("P13 --mode check|fixture|real --expected-head SHA --bundle DIR --out NEW_DIR --opencode FILE --native-dependencies-root DIR --native-installation-receipt FILE --endpoint-metadata FILE --endpoint-receipt FILE; real/check require --admission FILE --admission-sha SHA; real alone requires --credential-fd N; fixture requires --isolation-receipt FILE"); return; }
   for (const name of ["mode", "expected-head", "bundle", "out"]) assert(options[name], `Missing --${name}`);
   assert(["check", "fixture", "real", "verify-fixture", "verify-result"].includes(options.mode));
   if (["verify-fixture", "verify-result"].includes(options.mode)) {
-    for (const name of ["credential-fd", "isolation-receipt", "opencode", "native-dependencies-root", "endpoint-metadata", "endpoint-receipt"]) assert(!options[name], `Verification forbids --${name}`);
+    for (const name of ["credential-fd", "isolation-receipt", "opencode", "native-dependencies-root", "native-installation-receipt", "endpoint-metadata", "endpoint-receipt"]) assert(!options[name], `Verification forbids --${name}`);
     const { checkQualification, checkRealResult } = await import("./admission.mjs");
     const args = { out: options.out, bundle: options.bundle, expectedHead: options["expected-head"], admissionFile: options.admission, admissionSHA256: options["admission-sha"] };
     if (options.mode === "verify-fixture") assert(!options.admission && !options["admission-sha"]);
     else assert(options.admission && options["admission-sha"]);
     console.log(json(await (options.mode === "verify-fixture" ? checkQualification(args) : checkRealResult(args))).trim()); return;
   }
-  for (const name of ["opencode", "native-dependencies-root", "endpoint-metadata", "endpoint-receipt"]) assert(options[name], `Missing --${name}`);
+  for (const name of ["opencode", "native-dependencies-root", "native-installation-receipt", "endpoint-metadata", "endpoint-receipt"]) assert(options[name], `Missing --${name}`);
   if (options.mode === "fixture") { assert(!options.admission && !options["admission-sha"] && !options["credential-fd"]); assert(options["isolation-receipt"]); }
   else { assert(options.admission && options["admission-sha"]); assert(!options["isolation-receipt"]); }
   if (options.mode === "real") assert(Number.isSafeInteger(Number(options["credential-fd"])) && Number(options["credential-fd"]) >= 3 && Number(options["credential-fd"]) <= 1024, "Real mode requires a dedicated credential FD >=3");
   else assert(!options["credential-fd"], "A credential descriptor is forbidden outside real mode");
   const { run } = await import("./native-run.mjs");
   const result = await run({ mode: options.mode, expectedHead: options["expected-head"], bundle: options.bundle, out: options.out, opencode: options.opencode,
-    nativeDependenciesRoot: options["native-dependencies-root"], admissionFile: options.admission, admissionSHA256: options["admission-sha"],
+    nativeDependenciesRoot: options["native-dependencies-root"], nativeInstallationReceiptFile: options["native-installation-receipt"], admissionFile: options.admission, admissionSHA256: options["admission-sha"],
     credentialFD: options["credential-fd"] ? Number(options["credential-fd"]) : undefined, isolationReceiptFile: options["isolation-receipt"],
     endpointMetadataFile: options["endpoint-metadata"], endpointReceiptFile: options["endpoint-receipt"] });
   console.log(json({ mode: options.mode, campaignID: CAMPAIGN_ID, status: result.status, output: options.mode === "check" ? null : path.resolve(options.out) }).trim());

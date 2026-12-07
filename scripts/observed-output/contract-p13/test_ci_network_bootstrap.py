@@ -6,6 +6,7 @@ diagnostics/native-stop-repro/test_ci_network_bootstrap.py; same boundary tests
 against the additive P13 bootstrap module.
 """
 import errno
+import hashlib
 import json
 import os
 import pathlib
@@ -17,8 +18,8 @@ import unittest
 from unittest.mock import patch
 
 sys.dont_write_bytecode = True
-from ci_network_bootstrap import (CAP_KEYS, isolate_and_drop, require_dropped_identity, parse_identity_status,
-                                  read_owned_launch, standard_fds, close_inherited_fds, require_bootstrap_flags)
+from ci_network_bootstrap import (CAP_KEYS, ROOT, isolate_and_drop, require_dropped_identity, parse_identity_status,
+                                  read_owned_launch, standard_fds, close_inherited_fds, require_bootstrap_flags, resume_invocation)
 
 
 def original():
@@ -50,6 +51,36 @@ class FakeKernel:
 
 
 class BootstrapGuards(unittest.TestCase):
+    def test_resume_preserves_current_installation_path_without_environment_inheritance(self):
+        with tempfile.TemporaryDirectory(prefix='p13-resume-test-', dir='/tmp') as directory:
+            receipt = pathlib.Path(directory) / 'current-installation.json'; receipt.write_text('{}\n')
+            resume = {'node': '/official/bin/node', 'opencode': '/host/opencode', 'nativeDependenciesRoot': '/current/dependencies',
+                      'nativeInstallationReceipt': str(receipt), 'bundle': '/bundle', 'out': '/tmp/louis100-p13-fixture-12345-1',
+                      'expectedHead': 'a' * 40, 'endpointMetadata': '/public/models.json', 'endpointReceipt': '/public/receipt.json'}
+            ci = {'GITHUB_ACTIONS': 'true', 'GITHUB_SHA': 'a' * 40, 'WORKFLOW_SHA': 'a' * 40,
+                  'GITHUB_RUN_ID': '12345', 'GITHUB_RUN_ATTEMPT': '1', 'GITHUB_REPOSITORY': 'gustavomhss/HuGR-Lean',
+                  'GITHUB_REF': 'refs/heads/codex/lean-contract-p13-20261206', 'GITHUB_EVENT_NAME': 'push', 'RUNNER_OS': 'Linux',
+                  'GITHUB_WORKFLOW_REF': 'gustavomhss/HuGR-Lean/.github/workflows/contract-p13-replication.yml@refs/heads/codex/lean-contract-p13-20261206'}
+            intent = {'resume': resume, 'ciContext': ci,
+                      'launcherSHA256': hashlib.sha256((ROOT / 'fixtures/observed-output/contract-p13/planning/launch.py').read_bytes()).hexdigest()}
+            out = pathlib.Path('/tmp/louis100-p13-fixture-launch-12345-1')
+            with patch.dict(os.environ, {'P13_OPENROUTER_KEY': 'synthetic-not-a-key', 'NODE_OPTIONS': 'must-not-forward'}):
+                argv, environment = resume_invocation(intent, out)
+            self.assertEqual(argv.count('--native-installation-receipt'), 1)
+            self.assertEqual(argv[argv.index('--native-installation-receipt') + 1], str(receipt))
+            self.assertEqual(argv[argv.index('--native-dependencies-root') + 1], resume['nativeDependenciesRoot'])
+            self.assertEqual(set(environment), set(ci) | {'PATH', 'LANG', 'LC_ALL', 'TZ'})
+            self.assertNotIn('P13_OPENROUTER_KEY', environment)
+            self.assertNotIn('NODE_OPTIONS', environment)
+            alias = pathlib.Path(directory) / 'alias'; alias.symlink_to(receipt)
+            for invalid in ('relative.json', str(pathlib.Path(directory) / 'missing'), directory, str(alias)):
+                with self.subTest(receipt=invalid), self.assertRaises(AssertionError):
+                    resume['nativeInstallationReceipt'] = invalid
+                    resume_invocation(intent, out)
+            del resume['nativeInstallationReceipt']
+            with self.assertRaises(AssertionError):
+                resume_invocation(intent, out)
+
     def test_python_flags_fail_closed_without_assertions_or_isolation(self):
         valid = types.SimpleNamespace(isolated=1, no_site=1, optimize=0)
         require_bootstrap_flags(valid, True, True)

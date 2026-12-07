@@ -1,14 +1,14 @@
 // P13 prospective policy. Importing this module starts no process or network service.
 // Donors: HuGR-Lean (MIT), contract-v11/plan.mjs at 3ca6ca31fd295cd8d313da84e31062392cf8b7be;
 // diagnostics/native-stop-repro/{run-one.mjs,runtime_guard.py} at 4ca959b3d8a8412f4db32ca960e7ec945eaad31c.
-// Changes: separate campaign/source identity, one-dispatch transport overlay, fresh neutral runtime and native environment.
+// Changes: separate campaign/source identity, one-dispatch transport overlay, fresh neutral runtime and current installation binding.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { lstat, mkdir, mkdtemp, readFile, realpath } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { CLIENT, MODEL, ENVIRONMENT, clientConfig } from "../utility-client.mjs";
-import { CONTROLS, hash, json, checkedPublicEndpoints, validateMatrix } from "../contract-v11/plan.mjs";
+import { CONTROLS, hash, json, checkedPublicEndpoints, validateMatrix, validateNativeDependencySource } from "../contract-v11/plan.mjs";
 export { CLIENT, MODEL, CONTROLS, hash, json, validateMatrix };
 export const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "../../..");
 export const CAMPAIGN_ID = "P13-20261206-contract-replication-1";
@@ -46,6 +46,17 @@ export const SOURCE_FILES = Object.freeze([
 ]);
 export const digest = value => typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
 export const commit = value => typeof value === "string" && /^[0-9a-f]{40}$/.test(value);
+export const CURRENT_INSTALLATION_FILE = "native-dependencies/current-installation.json";
+// The historical bundle validates its own installation. This separate binding validates the current host's actual receipt.
+export function currentNativeInstallation({ pins, installationBytes, dependencies, directory, sourceFile }) {
+  assert(Buffer.isBuffer(installationBytes), "Current installation must retain the original bytes");
+  assert(typeof sourceFile === "string" && path.isAbsolute(sourceFile) && path.resolve(sourceFile) === sourceFile, "Absolute current installation receipt path required");
+  assert(typeof directory === "string" && path.isAbsolute(directory) && path.resolve(directory) === directory, "Absolute current dependency source required");
+  validateNativeDependencySource(pins, JSON.parse(installationBytes), dependencies, directory);
+  return { schema: "contract-p13-current-native-installation-1", sourceFile, directory,
+    installation: { file: CURRENT_INSTALLATION_FILE, bytes: installationBytes.length, sha256: hash(installationBytes) },
+    validationSHA256: hash(json(dependencies)) };
+}
 export async function sourceHashes(root = ROOT) {
   const entries = [];
   for (const file of SOURCE_FILES) { assert((await lstat(path.join(root, file))).isFile(), `Source must be a regular file: ${file}`); entries.push([file, hash(await readFile(path.join(root, file)))]); }

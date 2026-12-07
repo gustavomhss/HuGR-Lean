@@ -135,11 +135,12 @@ def validate(args):
     require(sys.platform == "linux" and platform.machine() == "x86_64" and os.getuid() > 0 and os.geteuid() == os.getuid(),
             "Execution requires an unprivileged Linux x64 runner")
     check_source(args.expected_head)
-    for name in ("node", "opencode", "native_dependencies_root", "bundle", "endpoint_metadata", "endpoint_receipt", "out", "launcher_out"):
+    for name in ("node", "opencode", "native_dependencies_root", "native_installation_receipt", "bundle", "endpoint_metadata", "endpoint_receipt", "out", "launcher_out"):
         value = Path(getattr(args, name))
         require(value.is_absolute() and ".." not in value.parts and not value.is_symlink(), "Runtime paths must be absolute and direct")
     require(sha(args.node) == NODE_SHA and sha(args.opencode) == OPENCODE_SHA, "Pinned executable identity differs")
     require(Path(args.bundle).is_dir() and Path(args.native_dependencies_root).is_dir(), "Missing prepared bundle/dependencies")
+    require(Path(args.native_installation_receipt).is_file(), "Missing current native installation receipt")
     require(Path(args.endpoint_metadata).is_file() and Path(args.endpoint_receipt).is_file(), "Missing public endpoint evidence")
     require(not Path(args.out).exists(), "Output is already reserved; no repeat is permitted")
     if not args.inside_ci_network_namespace:
@@ -165,7 +166,8 @@ def validate(args):
 def driver_command(args, plan, credential_fd=None):
     command = [args.node, "--import", "tsx", str(ROOT / DRIVER), "--mode", args.mode, "--expected-head", args.expected_head,
                "--bundle", args.bundle, "--out", args.out, "--opencode", args.opencode,
-               "--native-dependencies-root", args.native_dependencies_root, "--endpoint-metadata", args.endpoint_metadata,
+               "--native-dependencies-root", args.native_dependencies_root, "--native-installation-receipt", args.native_installation_receipt,
+               "--endpoint-metadata", args.endpoint_metadata,
                "--endpoint-receipt", args.endpoint_receipt]
     if args.mode == "fixture":
         command += ["--isolation-receipt", str(Path(args.launcher_out) / "ci-network-bootstrap.json")]
@@ -193,6 +195,7 @@ def fixture_boundary(args, ci):
     boundary = bootstrap_module()
     directory = Path(args.launcher_out)
     resume = {"node": args.node, "opencode": args.opencode, "nativeDependenciesRoot": args.native_dependencies_root,
+              "nativeInstallationReceipt": args.native_installation_receipt,
               "bundle": args.bundle, "out": args.out, "expectedHead": args.expected_head,
               "endpointMetadata": args.endpoint_metadata, "endpointReceipt": args.endpoint_receipt}
     if not args.inside_ci_network_namespace:
@@ -314,7 +317,7 @@ def run_driver(args, ci, plan, credential):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("check", "fixture", "real"), required=True)
-    for name in ("expected-head", "node", "opencode", "native-dependencies-root", "bundle", "out", "launcher-out",
+    for name in ("expected-head", "node", "opencode", "native-dependencies-root", "native-installation-receipt", "bundle", "out", "launcher-out",
                  "endpoint-metadata", "endpoint-receipt"):
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--plan")

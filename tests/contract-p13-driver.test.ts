@@ -5,13 +5,17 @@ import path from "node:path";
 // @ts-expect-error Prospective research helpers do not ship declarations.
 import { executeStudy, campaignSummary, terminalEvidence, stoppedRows, main } from "../scripts/observed-output/contract-p13/runner.mjs";
 // @ts-expect-error Prospective research helpers do not ship declarations.
-import { CAMPAIGN_ID, INPUT_BUNDLE, P13_POLICY, SOURCE_FILES, SYNTHETIC_ANSWER, hash, json, selectedSlots, gatewayConfig, nativeEnvironment, requireNeutralDirectory, prospectiveEvidence, validateEndpointFiles, currentNetworkReceipt } from "../scripts/observed-output/contract-p13/plan.mjs";
+import { CAMPAIGN_ID, INPUT_BUNDLE, P13_POLICY, SOURCE_FILES, SYNTHETIC_ANSWER, hash, json, selectedSlots, gatewayConfig, nativeEnvironment, requireNeutralDirectory, prospectiveEvidence, validateEndpointFiles, currentNetworkReceipt, currentNativeInstallation, CURRENT_INSTALLATION_FILE } from "../scripts/observed-output/contract-p13/plan.mjs";
 // @ts-expect-error Prospective research helpers do not ship declarations.
-import { validateAdmissionClaims, validateAuthorization } from "../scripts/observed-output/contract-p13/admission.mjs";
+import { validateAdmissionClaims, validateAuthorization, validateCurrentInstallationEvidence } from "../scripts/observed-output/contract-p13/admission.mjs";
 // @ts-expect-error Prospective research helpers do not ship declarations.
 import { captureCurrentNetwork } from "../scripts/observed-output/contract-p13/native-run.mjs";
 // @ts-expect-error Research helpers do not ship declarations.
 import { observationStatus } from "../scripts/observed-output/contract-v11/accounting.mjs";
+// @ts-expect-error Research-only validators do not ship declarations. Import starts no installation or native process.
+import { INSTALL_CAP, NPM_CI_ARGUMENTS } from "../scripts/observed-output/codemode-native-dependencies-install.mjs";
+// @ts-expect-error Research-only dependency specification does not ship declarations.
+import { NATIVE_DEPENDENCIES_SPEC } from "../scripts/observed-output/utility-client-dependencies.mjs";
 import { observed, plan, type Data } from "./contract-v11-fixtures.js";
 
 const timestamp = "2026-12-06T21:40:00.000Z";
@@ -247,9 +251,90 @@ test("P13 admission separates the unchanged historical input pins from the new e
     const changed = structuredClone(admission); mutate(changed); assert.throws(() => validateAdmissionClaims(changed, "/tmp/p13-fixed-output"));
   }
 });
+// Donor: tests/observed-output-native-dependencies-install.test.ts at 3ca6ca31fd295cd8d313da84e31062392cf8b7be (MIT).
+// Independently constructed synthetic installation records, never modified historical/admitted receipts or actual installations.
+function installationFixture(name: string, at: string): Data {
+  const spec = structuredClone(NATIVE_DEPENDENCIES_SPEC), directory = `/tmp/synthetic-${name}-dependencies`, evidenceDirectory = `/tmp/synthetic-${name}-installer`;
+  const nodeExecutable = "/synthetic/node/bin/node", npmCLI = "/synthetic/node/lib/node_modules/npm/bin/npm-cli.js";
+  const validation = { schema: "native-dependency-validation-1", stage: "source", validatedAt: at, directory, spec: structuredClone(spec), isolation: null,
+    ...Object.fromEntries(["packageJSONSHA256", "packageLockSHA256", "treeSHA256", "treeFiles", "treeDirectories", "treeLinks", "treeBytes"].map(key => [key, spec[key]])) };
+  return { schema: "native-dependency-installation-1", status: "qualified", startedAt: at, finishedAt: at, spec, directory, evidenceDirectory,
+    nodeExecutable, nodeRuntime: structuredClone(spec.nodeRuntime),
+    npm: { schema: "native-npm-runtime-validation-1", validatedAt: at, npmCLI, packageRoot: "/synthetic/node/lib/node_modules/npm", version: spec.npmVersion,
+      cliSHA256: spec.npmCLI_SHA256, packageJSONSHA256: spec.npmPackageJSONSHA256, treeSHA256: spec.npmTreeSHA256,
+      treeFiles: spec.npmTreeFiles, treeDirectories: spec.npmTreeDirectories, treeLinks: spec.npmTreeLinks, treeBytes: spec.npmTreeBytes, treeAlgorithm: spec.treeAlgorithm },
+    command: { executable: nodeExecutable, arguments: [npmCLI, ...NPM_CI_ARGUMENTS, `--userconfig=${evidenceDirectory}/npm-userconfig`,
+      `--globalconfig=${evidenceDirectory}/npm-globalconfig`, `--cache=${evidenceDirectory}/cache`], cwd: directory },
+    configuration: { userConfig: { file: `${evidenceDirectory}/npm-userconfig`, bytes: 0, sha256: hash("") },
+      globalConfig: { file: `${evidenceDirectory}/npm-globalconfig`, bytes: 0, sha256: hash("") }, cacheDirectory: `${evidenceDirectory}/cache` },
+    environment: { HOME: "/synthetic/home", PATH: "/synthetic/node/bin:/usr/bin:/bin", LANG: "C.UTF-8", LC_ALL: "C.UTF-8" },
+    proxyEnvironment: Object.fromEntries(["HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "all_proxy", "no_proxy"]
+      .map(key => [key, { present: false, bytes: null, sha256: null }])),
+    sourceSHA256: { installer: hash("synthetic installer"), supervisor: hash("synthetic supervisor"), dependencyHelper: hash("synthetic dependency helper") },
+    process: { startedAt: at, finishedAt: at, elapsedMilliseconds: 0, externalTimeoutMilliseconds: INSTALL_CAP.externalMilliseconds,
+      pid: 101, exitCode: 0, signalCode: null, spawnError: null, requestedSignal: null, timedOut: false, forcedKill: false,
+      closeObserved: true, remainingProcessGroupObserved: false, cleanupComplete: true },
+    ownership: { mechanism: "linux-prctl-child-subreaper", subreaper: true, pid: 101, workerPid: 102, workerReturnCode: 0,
+      timedOut: false, requestedSignal: null, capMilliseconds: INSTALL_CAP.ownerMilliseconds, executionReserveMilliseconds: 5000,
+      elapsedMilliseconds: 0, descendantsBeforeCleanup: [], killedPids: [], reapedPids: [], remainingChildren: [], cleanupComplete: true },
+    validation, artifacts: ["stdout.log", "stderr.log", "descendants.json"].map(file => ({ file, bytes: 0, sha256: hash("") })),
+    installationAttempts: 1, modelRequests: 0, failure: null };
+}
+function currentInstallationFixture(): Data {
+  const installation = installationFixture("current", "2026-12-07T02:20:12.715Z");
+  const dependencies = { ...structuredClone(installation.validation), validatedAt: "2026-12-07T02:20:13.000Z" };
+  const pins = { nativeDependencies: structuredClone(NATIVE_DEPENDENCIES_SPEC), sourcesSHA256: { "synthetic-source.mjs": hash("synthetic source") },
+    harnessSHA256: Object.fromEntries([["installer", "codemode-native-dependencies-install.mjs"], ["supervisor", "codemode-process-supervisor.py"],
+      ["dependencyHelper", "utility-client-dependencies.mjs"]].map(([key, file]) => [file, installation.sourceSHA256[key!]])) };
+  return { pins, installationBytes: Buffer.from(json(installation)), dependencies, directory: installation.directory, sourceFile: `${installation.evidenceDirectory}/report.json` };
+}
+test("P13 current installation rejects historical paths and accepts the current receipt without rewriting either record", () => {
+  const current = currentInstallationFixture(), historicalBytes = Buffer.from(json(installationFixture("historical", "2026-12-06T00:00:00.000Z")));
+  const historicalBefore = Buffer.from(historicalBytes), currentBefore = Buffer.from(current.installationBytes);
+  assert.throws(() => currentNativeInstallation({ ...current, installationBytes: historicalBytes }), /installation and qualified source directories differ/);
+  const binding = currentNativeInstallation(current);
+  assert.deepEqual(binding.installation, { file: CURRENT_INSTALLATION_FILE, bytes: currentBefore.length, sha256: hash(currentBefore) });
+  assert.equal(binding.directory, current.dependencies.directory); assert.equal(binding.validationSHA256, hash(json(current.dependencies)));
+  assert.deepEqual(historicalBytes, historicalBefore); assert.deepEqual(current.installationBytes, currentBefore);
+});
+test("P13 current installation keeps strict timestamp, spec, harness, source, tree and directory checks", () => {
+  for (const mutate of [
+    (v: Data) => { const r = JSON.parse(v.installationBytes); r.npm.validatedAt = "2026-12-08T00:00:00.000Z"; v.installationBytes = Buffer.from(json(r)); },
+    (v: Data) => { v.dependencies.validatedAt = "2026-12-07T02:20:12.714Z"; },
+    (v: Data) => { v.pins.nativeDependencies.package.version = "other-version"; },
+    (v: Data) => { v.pins.harnessSHA256["codemode-native-dependencies-install.mjs"] = "0".repeat(64); },
+    (v: Data) => { const r = JSON.parse(v.installationBytes); r.sourceSHA256.dependencyHelper = "0".repeat(64); v.installationBytes = Buffer.from(json(r)); },
+    (v: Data) => { v.dependencies.treeSHA256 = "0".repeat(64); },
+    (v: Data) => { v.dependencies.packageLockSHA256 = "0".repeat(64); },
+    (v: Data) => { v.directory = "/tmp/another-current-source"; },
+    (v: Data) => { v.sourceFile = "relative-report.json"; },
+  ]) { const value = currentInstallationFixture(); mutate(value); assert.throws(() => currentNativeInstallation(value)); }
+});
+test("P13 archived installation replay binds exact bytes, fresh source validation and report/runtime identity without filesystem access", () => {
+  const input = currentInstallationFixture(), binding = currentNativeInstallation(input);
+  const runtime = { sourceIdentity: { executionFreezeCommit: "c".repeat(40) }, inputBundle: INPUT_BUNDLE,
+    historicalSourcesSHA256: input.pins.sourcesSHA256, nativeDependencies: input.dependencies, currentNativeInstallation: binding };
+  const report = { sourceIdentity: runtime.sourceIdentity, inputBundle: INPUT_BUNDLE, currentNativeInstallation: binding };
+  const valid = () => ({ report: structuredClone(report), runtime: structuredClone(runtime), installationBytes: Buffer.from(input.installationBytes), pins: structuredClone(input.pins) });
+  assert.deepEqual(validateCurrentInstallationEvidence(valid()), binding);
+  for (const mutate of [
+    (v: Data) => { v.installationBytes = Buffer.concat([v.installationBytes, Buffer.from("\n")]); },
+    (v: Data) => { v.runtime.nativeDependencies.validatedAt = "2026-12-07T02:20:14.000Z"; },
+    (v: Data) => { v.runtime.currentNativeInstallation.installation.file = "native-dependencies/local-installation.json"; },
+    (v: Data) => { v.runtime.currentNativeInstallation.installation.sha256 = "0".repeat(64); },
+    (v: Data) => { v.report.currentNativeInstallation.sourceFile = "/tmp/other/report.json"; },
+    (v: Data) => { v.report.sourceIdentity.executionFreezeCommit = "d".repeat(40); },
+    (v: Data) => { v.runtime.historicalSourcesSHA256 = {}; },
+  ]) { const value = valid(); mutate(value); assert.throws(() => validateCurrentInstallationEvidence(value)); }
+});
+test("P13 runtime modes require the current installer receipt before opening any supplied path", async () => {
+  for (const mode of ["check", "fixture", "real"]) await assert.rejects(() => main(["--mode", mode, "--expected-head", "a".repeat(40),
+    "--bundle", "/nonexistent/frozen", "--out", "/nonexistent/out", "--opencode", "/nonexistent/native", "--native-dependencies-root", "/nonexistent/dependencies"]), /Missing --native-installation-receipt/);
+});
 test("P13 verify modes reject credential/native arguments before opening any supplied path", async () => {
   const common = ["--mode", "verify-fixture", "--expected-head", "a".repeat(40), "--bundle", "/nonexistent/frozen", "--out", "/nonexistent/retained"];
   await assert.rejects(() => main([...common, "--credential-fd", "3"]), /Verification forbids/);
   await assert.rejects(() => main([...common, "--opencode", "/nonexistent/native"]), /Verification forbids/);
+  await assert.rejects(() => main([...common, "--native-installation-receipt", "/nonexistent/report.json"]), /Verification forbids/);
   assert.throws(() => validateAuthorization({ schema: "contract-p13-user-authorization-1", campaignID: CAMPAIGN_ID, scope: {} }));
 });

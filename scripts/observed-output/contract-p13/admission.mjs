@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { CAMPAIGN_ID, INPUT_BUNDLE, P13_POLICY, SOURCE_FILES, WORKFLOW, hash, digest, commit, validateSources, selectedSlots, prospectiveEvidence, SYNTHETIC_ANSWER, currentNetworkReceipt } from "./plan.mjs";
+import { CAMPAIGN_ID, INPUT_BUNDLE, P13_POLICY, SOURCE_FILES, WORKFLOW, hash, digest, commit, validateSources, selectedSlots, prospectiveEvidence, SYNTHETIC_ANSWER, currentNetworkReceipt, currentNativeInstallation, CURRENT_INSTALLATION_FILE } from "./plan.mjs";
 import { verified, safe, names, checkedPublicEndpoints } from "../contract-v11/plan.mjs";
 import { observationStatus } from "../contract-v11/accounting.mjs";
 import { validateBundle } from "../contract-v11/bundle.mjs";
@@ -62,11 +62,22 @@ export function validateQualificationClaims(report, admission, manifest) {
   }
   assert(report.artifacts.length > 0 && new Set(report.artifacts.map(item => item.file)).size === report.artifacts.length);
   for (const item of report.artifacts) asset(item);
-  for (const file of ["report.json", "node-identity.json", "isolation.json", "runtime.json", "gateway-final.json", "public-endpoints/models.json", "public-endpoints/receipt.json"])
+  for (const file of ["report.json", "node-identity.json", "isolation.json", "runtime.json", CURRENT_INSTALLATION_FILE, "gateway-final.json", "public-endpoints/models.json", "public-endpoints/receipt.json"])
     assert(report.artifacts.some(item => item.file === file), `Missing qualified artifact: ${file}`);
   for (const control of report.controls) for (const file of ["result.json", "observed.json", "resources.ndjson", "owned-process-signals.ndjson", "prospective-policy-validation.json"])
     assert(report.artifacts.some(item => item.file === `${control.slotID}/${file}`), `Missing qualified workflow artifact: ${file}`);
   return report;
+}
+export function validateCurrentInstallationEvidence({ report, runtime, installationBytes, pins }) {
+  assert.deepEqual(runtime.sourceIdentity, report.sourceIdentity, "Current runtime belongs to another source identity");
+  assert.deepEqual(runtime.inputBundle, INPUT_BUNDLE); assert.deepEqual(report.inputBundle, INPUT_BUNDLE);
+  assert.deepEqual(runtime.historicalSourcesSHA256, pins.sourcesSHA256, "Current runtime historical sources changed");
+  const binding = runtime.currentNativeInstallation; assert(binding, "Current installation binding is missing");
+  const expected = currentNativeInstallation({ pins, installationBytes, dependencies: runtime.nativeDependencies,
+    directory: binding.directory, sourceFile: binding.sourceFile });
+  assert.deepEqual(binding, expected, "Current installation bytes, source validation or provenance changed");
+  assert.deepEqual(report.currentNativeInstallation, expected, "Report and current runtime installation differ");
+  return expected;
 }
 async function checkRetainedControls(directory, controls, fixture, read, requireTerminalGateway = true) {
   const load = async file => JSON.parse(await read(file)), gateway = await load("gateway-final.json"), rows = [];
@@ -93,14 +104,15 @@ async function checkRetainedControls(directory, controls, fixture, read, require
   }
   return { rows, gateway };
 }
-async function checkQualificationEvidence(report, directory) {
+async function checkQualificationEvidence(report, directory, pins) {
   const retained = new Map();
   for (const item of report.artifacts) retained.set(item.file, await verified(directory, item));
   assert.deepEqual(await names(directory), [...retained.keys(), "qualification.json"].sort(), "Qualification inventory differs from retained files");
   const read = async file => { assert(retained.has(file), `Missing retained qualified bytes: ${file}`); return retained.get(file); };
   const summary = JSON.parse(await read("report.json"));
-  for (const key of ["sourceIdentity", "inputBundle", "policy", "controls", "identity", "passed", "status", "failure", "failures"])
+  for (const key of ["sourceIdentity", "inputBundle", "policy", "currentNativeInstallation", "controls", "identity", "passed", "status", "failure", "failures"])
     assert.deepEqual(summary[key], report[key], `Qualified summary differs: ${key}`);
+  validateCurrentInstallationEvidence({ report, runtime: JSON.parse(await read("runtime.json")), installationBytes: await read(CURRENT_INSTALLATION_FILE), pins });
   await checkRetainedControls(directory, report.controls, true, read);
   const bootstrap = JSON.parse(await read("isolation.json")), node = JSON.parse(await read("node-identity.json"));
   assert.equal(bootstrap.schema, "contract-p13-ci-network-bootstrap-1"); assert.equal(bootstrap.mode, "fixture"); assert.equal(bootstrap.isolation, "ci-network-only");
@@ -123,7 +135,7 @@ async function checkQualificationEvidence(report, directory) {
   checkedPublicEndpoints(await read("public-endpoints/models.json"), await read("public-endpoints/receipt.json"));
   return retained;
 }
-export async function validateAdmission({ file, sha256, out, expectedHead, manifest }) {
+export async function validateAdmission({ file, sha256, out, expectedHead, manifest, pins }) {
   assert(digest(sha256)); const raw = await readFile(file); assert.equal(hash(raw), sha256, "Changed P13 admission");
   const admission = validateAdmissionClaims(JSON.parse(raw), out), root = path.dirname(path.resolve(file));
   const sourceIdentity = await validateSources({ expectedHead, freezeCommit: admission.freezeCommit, expectedHashes: admission.sourceSHA256 });
@@ -138,7 +150,7 @@ export async function validateAdmission({ file, sha256, out, expectedHead, manif
   assert.equal(ci.event, "push"); assert.equal(ci.path, `.github/workflows/${WORKFLOW}`);
   assert.equal(ci.repository?.full_name, "gustavomhss/HuGR-Lean");
   const qualificationRoot = path.dirname(path.join(root, admission.qualification.report.file));
-  const retained = await checkQualificationEvidence(qualification, qualificationRoot);
+  const retained = await checkQualificationEvidence(qualification, qualificationRoot, pins);
   for (const review of admission.reviews) {
     const receipt = JSON.parse(await read(review.receipt)); assert.equal(receipt.schema, "contract-p13-method-review-1");
     assert.equal(receipt.reviewer, review.reviewer); assert.equal(receipt.independent, true); assert.equal(receipt.decision, "approved");
@@ -152,21 +164,22 @@ export async function validateAdmission({ file, sha256, out, expectedHead, manif
       independentReviewers: admission.reviews.map(review => review.reviewer), credentialRead: false, modelRequests: 0 } };
 }
 export async function checkQualification({ out, bundle, expectedHead }) {
-  const report = JSON.parse(await readFile(path.join(out, "qualification.json"))), { manifest } = await validateBundle(bundle, INPUT_BUNDLE.manifestSHA256, INPUT_BUNDLE.pinsSHA256);
+  const report = JSON.parse(await readFile(path.join(out, "qualification.json"))), { manifest, pins } = await validateBundle(bundle, INPUT_BUNDLE.manifestSHA256, INPUT_BUNDLE.pinsSHA256);
   await validateSources({ expectedHead, freezeCommit: report.sourceIdentity.qualificationSourceCommit, expectedHashes: report.sourceIdentity.sourceSHA256 });
   assert.equal(report.sourceIdentity.qualificationSourceCommit, expectedHead);
   validateQualificationClaims(report, { freezeCommit: expectedHead, sourceSHA256: report.sourceIdentity.sourceSHA256,
     qualification: { ci: { id: Number(report.identity.runId), head_sha: expectedHead, workflow_sha: expectedHead } } }, manifest);
-  await checkQualificationEvidence(report, out);
+  await checkQualificationEvidence(report, out, pins);
   return { status: "qualified evidence independently verified", passed: true, campaignID: CAMPAIGN_ID, syntheticDispatchAttempts: 2, realProviderDispatchAttempts: 0 };
 }
 export async function checkRealResult({ out, bundle, expectedHead, admissionFile, admissionSHA256 }) {
-  const { manifest, raw } = await validateBundle(bundle, INPUT_BUNDLE.manifestSHA256, INPUT_BUNDLE.pinsSHA256);
-  const admitted = await validateAdmission({ file: admissionFile, sha256: admissionSHA256, out, expectedHead, manifest });
+  const { manifest, raw, pins } = await validateBundle(bundle, INPUT_BUNDLE.manifestSHA256, INPUT_BUNDLE.pinsSHA256);
+  const admitted = await validateAdmission({ file: admissionFile, sha256: admissionSHA256, out, expectedHead, manifest, pins });
   const read = file => readFile(path.join(out, safe(file))), report = JSON.parse(await read("report.json"));
   const optional = async file => { try { return await read(file); } catch (error) { if (error.code === "ENOENT") return null; throw error; } };
   assert.deepEqual(await read("manifest.json"), raw); assert.deepEqual(await read("admission.json"), admitted.raw);
   assert.deepEqual(report.sourceIdentity, admitted.sourceIdentity); assert.equal(report.admissionSHA256, admissionSHA256);
+  validateCurrentInstallationEvidence({ report, runtime: JSON.parse(await read("runtime.json")), installationBytes: await read(CURRENT_INSTALLATION_FILE), pins });
   assert.deepEqual(report.signals, JSON.parse(await read("signals.json")));
   const gateway = JSON.parse(await read("gateway-final.json")), files = await names(out), rows = [], partials = [];
   for (const slot of manifest.workflows) {

@@ -38,6 +38,7 @@ def plan():
 def args(directory, mode="real"):
     return SimpleNamespace(mode=mode, node="/official/bin/node", expected_head=HEAD, bundle="/bundle", out=str(directory / "out"),
         launcher_out=str(directory / "launcher"), opencode="/host/opencode", native_dependencies_root="/dependencies",
+        native_installation_receipt="/evidence/native-dependency-installation/report.json",
         endpoint_metadata="/public/models.json", endpoint_receipt="/public/receipt.json")
 
 
@@ -111,6 +112,48 @@ class LaunchGuards(unittest.TestCase):
         self.assertNotIn("--admission", command)
         with self.assertRaises(ValueError):
             launch.driver_command(args(Path("/tmp/test"), "fixture"), None, 99)
+
+    def test_current_installation_receipt_is_forwarded_in_every_execution_mode(self):
+        for mode in ("fixture", "check", "real"):
+            with self.subTest(mode=mode):
+                selected = args(Path("/tmp/test"), mode)
+                command = launch.driver_command(selected, None if mode == "fixture" else plan())
+                self.assertEqual(command.count("--native-installation-receipt"), 1)
+                self.assertEqual(command[command.index("--native-installation-receipt") + 1], selected.native_installation_receipt)
+
+    def test_current_installation_receipt_must_be_an_existing_direct_regular_file(self):
+        with tempfile.TemporaryDirectory(prefix="p13-current-installation-test-", dir="/tmp") as directory:
+            root = Path(directory)
+            selected = args(root, "fixture")
+            selected.plan, selected.inside_ci_network_namespace = None, False
+            selected.out = "/tmp/louis100-p13-fixture-12345-1"
+            selected.launcher_out = "/tmp/louis100-p13-fixture-launch-12345-1"
+            for name in ("bundle", "native_dependencies_root"):
+                value = root / name; value.mkdir(); setattr(selected, name, str(value))
+            for name in ("node", "opencode", "endpoint_metadata", "endpoint_receipt", "native_installation_receipt"):
+                value = root / name; value.write_text("synthetic fixture bytes\n"); setattr(selected, name, str(value))
+            actual_receipt = selected.native_installation_receipt
+            alias = root / "receipt-alias"; alias.symlink_to(actual_receipt)
+            with patch.dict(os.environ, ci("fixture"), clear=True), patch.object(launch, "check_source"), \
+                    patch.object(launch.os, "getuid", return_value=1001), patch.object(launch.os, "geteuid", return_value=1001), \
+                    patch.object(launch, "sha", side_effect=lambda file: launch.NODE_SHA if file == selected.node else launch.OPENCODE_SHA):
+                self.assertEqual(launch.validate(selected), (ci("fixture"), None))
+                for invalid in ("relative-report.json", str(root / "missing"), str(root), str(alias)):
+                    with self.subTest(receipt=invalid), self.assertRaises(ValueError):
+                        selected.native_installation_receipt = invalid
+                        launch.validate(selected)
+
+    def test_fixture_intent_binds_the_current_installation_receipt(self):
+        boundary = SimpleNamespace(read_identity=lambda: {"identity": "synthetic"}, require_original_identity=lambda value: value)
+        with tempfile.TemporaryDirectory(prefix="p13-intent-test-", dir="/tmp") as directory:
+            selected = args(Path(directory), "fixture")
+            selected.inside_ci_network_namespace = False
+            with patch.object(launch, "bootstrap_module", return_value=boundary), \
+                    patch.object(launch.subprocess, "run", return_value=SimpleNamespace(returncode=0)) as sudo:
+                self.assertEqual(launch.fixture_boundary(selected, ci("fixture")), 0)
+            intent = __import__("json").loads((Path(selected.launcher_out) / "launch-intent.json").read_text())
+            self.assertEqual(intent["resume"]["nativeInstallationReceipt"], selected.native_installation_receipt)
+            self.assertNotIn(launch.KEY_ENV, sudo.call_args.kwargs["env"])
 
     def test_missing_key_stops_before_any_child(self):
         with tempfile.TemporaryDirectory(prefix="p13-launch-test-", dir="/tmp") as directory:

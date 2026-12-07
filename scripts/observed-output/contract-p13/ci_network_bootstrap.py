@@ -220,6 +220,37 @@ def require_bootstrap_flags(flags, bytecode_disabled, debug_enabled):
         raise RuntimeError('Bootstrap requires Python -I -S -B with assertions enabled')
 
 
+def resume_invocation(original, out):
+    """Validate the reserved fixture arguments; no process or network activity."""
+    resume = original['resume']
+    assert set(resume) == {'node', 'opencode', 'nativeDependenciesRoot', 'nativeInstallationReceipt', 'bundle', 'out', 'expectedHead', 'endpointMetadata', 'endpointReceipt'}
+    for name in ('node', 'opencode', 'nativeDependenciesRoot', 'nativeInstallationReceipt', 'bundle', 'out', 'endpointMetadata', 'endpointReceipt'):
+        assert pathlib.Path(resume[name]).is_absolute()
+    installation = pathlib.Path(resume['nativeInstallationReceipt'])
+    assert '..' not in installation.parts and not installation.is_symlink() and installation.is_file(), 'Missing direct current native installation receipt'
+    assert re.fullmatch(r'[0-9a-f]{40}', resume['expectedHead'])
+    ci = original['ciContext']
+    assert set(ci) == set(CI_KEYS) and all(isinstance(value, str) for value in ci.values())
+    assert ci['GITHUB_ACTIONS'] == 'true' and ci['GITHUB_REPOSITORY'] == 'gustavomhss/HuGR-Lean'
+    assert ci['GITHUB_RUN_ATTEMPT'] == '1' and re.fullmatch(r'[1-9][0-9]*', ci['GITHUB_RUN_ID'])
+    assert ci['GITHUB_SHA'] == ci['WORKFLOW_SHA'] == resume['expectedHead']
+    assert ci['RUNNER_OS'] == 'Linux' and ci['GITHUB_EVENT_NAME'] == 'push'
+    assert ci['GITHUB_REF'] == 'refs/heads/codex/lean-contract-p13-20261206'
+    assert ci['GITHUB_WORKFLOW_REF'] == f"gustavomhss/HuGR-Lean/.github/workflows/contract-p13-replication.yml@{ci['GITHUB_REF']}"
+    assert str(out) == f"/tmp/louis100-p13-fixture-launch-{ci['GITHUB_RUN_ID']}-1"
+    assert resume['out'] == f"/tmp/louis100-p13-fixture-{ci['GITHUB_RUN_ID']}-1"
+    safe_env = {'PATH': f"{pathlib.Path(resume['node']).parent}:/usr/bin:/bin", 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8', 'TZ': 'UTC', **ci}
+    launcher = ROOT / 'fixtures/observed-output/contract-p13/planning/launch.py'
+    assert hashlib.sha256(launcher.read_bytes()).hexdigest() == original['launcherSHA256']
+    argv = ['/usr/bin/python3', '-I', '-S', '-B', str(launcher), '--mode', 'fixture',
+            '--inside-ci-network-namespace', '--launcher-out', str(out), '--out', resume['out'],
+            '--expected-head', resume['expectedHead'], '--node', resume['node'], '--opencode', resume['opencode'],
+            '--native-dependencies-root', resume['nativeDependenciesRoot'],
+            '--native-installation-receipt', resume['nativeInstallationReceipt'], '--bundle', resume['bundle'],
+            '--endpoint-metadata', resume['endpointMetadata'], '--endpoint-receipt', resume['endpointReceipt']]
+    return argv, safe_env
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', type=pathlib.Path, required=True)
@@ -250,29 +281,7 @@ def main():
     # This is the first write, after all privileges have been dropped and checked.
     with (args.out / 'ci-network-bootstrap.json').open('x') as handle:
         handle.write(json.dumps(receipt, indent=2) + '\n')
-    resume = original['resume']
-    assert set(resume) == {'node', 'opencode', 'nativeDependenciesRoot', 'bundle', 'out', 'expectedHead', 'endpointMetadata', 'endpointReceipt'}
-    for name in ('node', 'opencode', 'nativeDependenciesRoot', 'bundle', 'out', 'endpointMetadata', 'endpointReceipt'):
-        assert pathlib.Path(resume[name]).is_absolute()
-    assert re.fullmatch(r'[0-9a-f]{40}', resume['expectedHead'])
-    ci = original['ciContext']
-    assert set(ci) == set(CI_KEYS) and all(isinstance(value, str) for value in ci.values())
-    assert ci['GITHUB_ACTIONS'] == 'true' and ci['GITHUB_REPOSITORY'] == 'gustavomhss/HuGR-Lean'
-    assert ci['GITHUB_RUN_ATTEMPT'] == '1' and re.fullmatch(r'[1-9][0-9]*', ci['GITHUB_RUN_ID'])
-    assert ci['GITHUB_SHA'] == ci['WORKFLOW_SHA'] == resume['expectedHead']
-    assert ci['RUNNER_OS'] == 'Linux' and ci['GITHUB_EVENT_NAME'] == 'push'
-    assert ci['GITHUB_REF'] == 'refs/heads/codex/lean-contract-p13-20261206'
-    assert ci['GITHUB_WORKFLOW_REF'] == f"gustavomhss/HuGR-Lean/.github/workflows/contract-p13-replication.yml@{ci['GITHUB_REF']}"
-    assert str(args.out) == f"/tmp/louis100-p13-fixture-launch-{ci['GITHUB_RUN_ID']}-1"
-    assert resume['out'] == f"/tmp/louis100-p13-fixture-{ci['GITHUB_RUN_ID']}-1"
-    safe_env = {'PATH': f"{pathlib.Path(resume['node']).parent}:/usr/bin:/bin", 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8', 'TZ': 'UTC', **ci}
-    launcher = ROOT / 'fixtures/observed-output/contract-p13/planning/launch.py'
-    assert hashlib.sha256(launcher.read_bytes()).hexdigest() == original['launcherSHA256']
-    argv = ['/usr/bin/python3', '-I', '-S', '-B', str(launcher), '--mode', 'fixture',
-            '--inside-ci-network-namespace', '--launcher-out', str(args.out), '--out', resume['out'],
-            '--expected-head', resume['expectedHead'], '--node', resume['node'], '--opencode', resume['opencode'],
-            '--native-dependencies-root', resume['nativeDependenciesRoot'], '--bundle', resume['bundle'],
-            '--endpoint-metadata', resume['endpointMetadata'], '--endpoint-receipt', resume['endpointReceipt']]
+    argv, safe_env = resume_invocation(original, args.out)
     close_inherited_fds()
     os.execve(argv[0], argv, safe_env)
 

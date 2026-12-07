@@ -132,6 +132,7 @@ jobs:
             --node "$(realpath "$(command -v node)")" \
             --opencode "$P13_HOST/node_modules/opencode-linux-x64/bin/opencode" \
             --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" \
+            --native-installation-receipt "$INTEGRATION_EVIDENCE/native-dependency-installation/report.json" \
             --bundle "$INTEGRATION_EVIDENCE/prepared" \
             --endpoint-metadata "$INTEGRATION_EVIDENCE/public-endpoints/models.json" \
             --endpoint-receipt "$INTEGRATION_EVIDENCE/public-endpoints/receipt.json" \
@@ -149,6 +150,7 @@ jobs:
             --mode fixture --expected-head "$GITHUB_SHA" --node "$(realpath "$(command -v node)")" \
             --opencode "$P13_HOST/node_modules/opencode-linux-x64/bin/opencode" \
             --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" \
+            --native-installation-receipt "$INTEGRATION_EVIDENCE/native-dependency-installation/report.json" \
             --bundle "$INTEGRATION_EVIDENCE/prepared" \
             --endpoint-metadata "$INTEGRATION_EVIDENCE/public-endpoints/models.json" \
             --endpoint-receipt "$INTEGRATION_EVIDENCE/public-endpoints/receipt.json" \
@@ -174,6 +176,7 @@ jobs:
             --node "$(realpath "$(command -v node)")" \
             --opencode "$P13_HOST/node_modules/opencode-linux-x64/bin/opencode" \
             --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" \
+            --native-installation-receipt "$INTEGRATION_EVIDENCE/native-dependency-installation/report.json" \
             --bundle "$INTEGRATION_EVIDENCE/prepared" \
             --endpoint-metadata "$INTEGRATION_EVIDENCE/public-endpoints/models.json" \
             --endpoint-receipt "$INTEGRATION_EVIDENCE/public-endpoints/receipt.json" \
@@ -195,6 +198,7 @@ jobs:
             --node "$(realpath "$(command -v node)")" \
             --opencode "$P13_HOST/node_modules/opencode-linux-x64/bin/opencode" \
             --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" \
+            --native-installation-receipt "$INTEGRATION_EVIDENCE/native-dependency-installation/report.json" \
             --bundle "$INTEGRATION_EVIDENCE/prepared" \
             --endpoint-metadata "$INTEGRATION_EVIDENCE/public-endpoints/models.json" \
             --endpoint-receipt "$INTEGRATION_EVIDENCE/public-endpoints/receipt.json" \
