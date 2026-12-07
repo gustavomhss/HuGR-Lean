@@ -1,45 +1,35 @@
-name: Inspect exact Lean architecture and documentation snapshot
+name: Compose isolated Lean documentation and architecture candidate
 on:
   push:
     branches: [codex/lean-architecture-audit-20261207]
 permissions:
-  contents: read
+  contents: write
 jobs:
-  inventory:
+  compose:
+    if: github.repository == 'gustavomhss/HuGR-Lean' && github.run_attempt == 1 && github.event.head_commit.message == 'Compose exact documentation predecessor on isolated audit branch'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: e89aa0802033b036be73824b89c139dc35fe47c0
-          persist-credentials: false
-      - name: Freeze exact delivered tree and documentation candidate
+          fetch-depth: 0
+      - name: Merge only the verified documentation predecessor
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = e89aa0802033b036be73824b89c139dc35fe47c0
-          git fetch --no-tags --depth=1 origin 0a19786a8ab0dd57fa3d7f09d0394b816eea9c7d
-          test "$(git rev-parse FETCH_HEAD)" = 0a19786a8ab0dd57fa3d7f09d0394b816eea9c7d
-          mkdir "$RUNNER_TEMP/lean-architecture"
-          python3 - "$RUNNER_TEMP/lean-architecture" <<'PY'
-          import json,pathlib,subprocess,sys
-          out=pathlib.Path(sys.argv[1])
-          refs={"delivery":"e89aa0802033b036be73824b89c139dc35fe47c0","docs-candidate":"0a19786a8ab0dd57fa3d7f09d0394b816eea9c7d"}
-          def git(*a):
-              return subprocess.check_output(["git",*a])
-          for label,ref in refs.items():
-              raw=git("ls-tree","-rz","--full-tree",ref)
-              (out/(label+"-tree.bin")).write_bytes(raw)
-              paths=[row.split(b"\t",1)[1].decode() for row in raw.split(b"\0") if row]
-              if label=="delivery":
-                  selected=[p for p in paths if p.endswith(".md") or p.startswith(("src/","scripts/","tests/",".github/workflows/")) and pathlib.PurePosixPath(p).suffix in (".ts",".tsx",".js",".mjs",".cjs",".mts",".cts",".py",".sh",".c",".h",".yml",".yaml",".json",".rb") or p in ("package.json","package-lock.json","tsconfig.json","tsconfig.build.json","fixtures/profiles/index.json")]
-              else:
-                  selected=[p for p in paths if p.endswith(".md")]
-              subprocess.run(["git","archive","--format=tar.gz","--output="+str(out/(label+".tar.gz")),ref,*selected],check=True)
-              print(json.dumps(dict(label=label,commit=ref,tree=git("rev-parse",ref+"^{tree}").decode().strip(),tracked=len(paths),selected=len(selected))))
-          PY
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: lean-architecture-exact-snapshot
-          path: ${{ runner.temp }}/lean-architecture
-          if-no-files-found: error
-          retention-days: 3
+          base=e89aa0802033b036be73824b89c139dc35fe47c0
+          doc=0a19786a8ab0dd57fa3d7f09d0394b816eea9c7d
+          original=1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4
+          git fetch --no-tags origin "$doc" "$base"
+          git merge-base --is-ancestor "$base" HEAD
+          git merge-base --is-ancestor "$original" "$doc"
+          git diff --name-only "$original" "$doc" > "$RUNNER_TEMP/doc-files.txt"
+          test "$(wc -l < "$RUNNER_TEMP/doc-files.txt")" -eq 16
+          test -z "$(grep -v '\.md$' "$RUNNER_TEMP/doc-files.txt")"
+          test "$(git rev-parse HEAD:src)" = "$(git rev-parse "$base":src)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-ff "$doc" -m "Compose documentation consolidation predecessor #215"
+          test "$(git rev-parse HEAD:package-lock.json)" = "$(git rev-parse "$base":package-lock.json)"
+          git diff --exit-code "$base" HEAD -- ':!src/**/*.md' src
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          git rev-parse HEAD
