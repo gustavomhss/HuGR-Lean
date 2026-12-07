@@ -13,7 +13,7 @@ hugr-lean on
 hugr-lean status
 ```
 
-To evaluate the unreleased integrated source, use a disposable checkout and isolated account or HOME; review the package before installation. Do not mix it with an existing published-version installation.
+To evaluate the unreleased integrated source, use a fresh disposable Linux VM, container with a compatible interactive shell, or dedicated test account. Do not mount or reuse your normal home directory, shell configuration, Lean activation or npm global prefix. A different checkout or HOME alone is not sufficient: npm's global prefix and inherited XDG_CONFIG_HOME/ZDOTDIR can still point at an existing installation. Review the source and package before installation. The following Bash example uses a separate npm prefix inside that disposable environment.
 
 ```sh
 git clone https://github.com/gustavomhss/HuGR-Lean.git
@@ -22,13 +22,16 @@ git checkout --detach 1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4
 npm ci
 npm run build
 npm pack
-npm install -g ./hugr-lean-0.7.0.tgz
+npm install -g --prefix "$HOME/.local/hugr-lean-preview" ./hugr-lean-0.7.0.tgz
+export PATH="$HOME/.local/hugr-lean-preview/bin:$PATH"
+export SHELL="$(command -v bash)"
 hugr-lean on
+bash -il
 ```
 
-Open a new compatible shell. Run `hugr-lean on` again after installing a supported executable or updating from an older build so the activation can stage its shims. `hugr-lean off` restores native routing in the activated environment; see the [CLI lifecycle manual](../src/cli/MANUAL.md#global-activation). The development tarball still declares version 0.7.0; it is **not** the released v0.7.0 artifact.
+The child Bash inherits the preview prefix and loads the newly installed activation. Confirm `hugr-lean status` and the resolved executable before exercising the commands. Run `hugr-lean on` again after installing a supported executable or updating from an older build so the activation can stage its shims. `hugr-lean off` restores native routing in the activated environment; see the [CLI lifecycle manual](../src/cli/MANUAL.md#global-activation). The development tarball still declares version 0.7.0; it is **not** the released v0.7.0 artifact.
 
-Lean does not require a command prefix or extra LLM call for the native routes below. Its separate optional OpenCode adapter and pure core API have their own [contracts](../src/core/MANUAL.md). The command, producer and capture boundary matter: support in one route does not imply support in another.
+Lean does not require a command prefix or extra LLM call for the native routes below. Its optional [OpenCode adapter](../src/opencode/MANUAL.md) and [pure core API](../src/core/MANUAL.md) have separate contracts. The command, producer and capture boundary matter: support in one route does not imply support in another.
 
 ## Integrated extensions
 
@@ -77,7 +80,7 @@ Admission is restricted to those literal invocations, successful complete defaul
 turbo run lint build
 ```
 
-In an admitted captured shell result, Lean keeps original task identities, messages, file locations, diagnostic context and task/cache totals. Repeated task prefixes fold; validated generated-file inventory rows can be summarized. A warning index copies representative original diagnostics by package without removing their source task diagnostics.
+The warning navigation index belongs to the admitted captured shell route, not to the registered conservative `turbo` profile (which folds task prefixes and validated inventories without adding that index). In an admitted captured shell result, Lean keeps original task identities, messages, file locations, diagnostic context and task/cache totals. Repeated task prefixes fold; validated generated-file inventory rows can be summarized. A warning index copies representative original diagnostics by package without removing their source task diagnostics.
 
 **Real example:** [Hexclave replay](benchmark/turbo-warnings.md), with the [original workflow](https://github.com/hexclave/hexclave/actions/runs/47321529831). In the original 12,113-line report, the first indexed example for a package appeared at median line 9,301; in Lean's 7,426-line view it appeared at median line 49. All 522 warning-signal lines were retained. Reproduce the two views using the linked replay script, which extracts the same complete report and records its hash.
 
