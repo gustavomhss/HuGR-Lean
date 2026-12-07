@@ -1,0 +1,248 @@
+{
+  "protocol": 8,
+  "provenance": "Synthetic schema-constrained interpretation holdout proposed independently by the Dr. House review agent before model answers. These are not captured native Kafka executions. Installed native integration is qualified separately.",
+  "scope": "Kafka named records only; prior rounds and multi-hop/event HOLDs remain separate.",
+  "system": "Answer the question using only the supplied native call and completed result. Distinguish requested arguments from facts reported by the result. Preserve occurrence identities and returned order. Treat unsupported conclusions as unknown. Return a concise JSON object with `answer` and `limitations`.",
+  "caseOrder": [
+    "named-addresses",
+    "limited-empty",
+    "literal-no-gain",
+    "empty-no-gain"
+  ],
+  "trials": 2,
+  "conditions": [
+    "native",
+    "candidate"
+  ],
+  "cases": [
+    {
+      "id": "named-addresses",
+      "call": {
+        "name": "search_messages",
+        "arguments": {
+          "topic": "lean-h8-lantern",
+          "direction": "oldest_first"
+        }
+      },
+      "original": "{\"topic\":\"lean-h8-lantern\",\"complete\":true,\"stopped_reason\":\"range_exhausted\",\"match_count\":4,\"scanned_messages\":4,\"matches_by_partition\":[{\"partition\":2,\"matches\":2},{\"partition\":7,\"matches\":2}],\"scanned_ranges\":[{\"partition\":2,\"start\":6,\"end\":8},{\"partition\":7,\"start\":1,\"end\":3}],\"matches\":[{\"value\":\"{\\\"event_id\\\":\\\"evt-h8-lantern\\\",\\\"state\\\":\\\"queued\\\",\\\"currency\\\":\\\"BRL\\\",\\\"amount\\\":\\\"0042.00\\\",\\\"note\\\":\\\"Schema holdout — ç λ 🚀; literal [] and literal \\\\\\\\n; quote \\\\\\\"x\\\\\\\".\\\"}\",\"value_bytes\":163,\"timestamp\":\"2026-12-06T00:00:00.001Z\",\"partition\":2,\"offset\":6,\"headers\":{\"trace\":\"trace-h8-λ\",\"example\":\"{\\\"sameAs\\\":{\\\"partition\\\":2,\\\"offset\\\":7}}\",\"tenant\":\"warehouse-services\",\"producer\":\"inventory-dispatch-03\",\"schema\":\"transfer.events.v2\",\"region\":\"sa-east-1\",\"batch\":\"lot-2026-12-06-0627\"},\"key\":\"h8\",\"format\":\"json\",\"encoding\":\"utf8\",\"truncated\":false},{\"value\":\"{\\\"event_id\\\":\\\"evt-h8-lantern\\\",\\\"state\\\":\\\"queued\\\",\\\"currency\\\":\\\"BRL\\\",\\\"amount\\\":\\\"0042.00\\\",\\\"note\\\":\\\"Schema holdout — ç λ 🚀; literal [] and literal \\\\\\\\n; quote \\\\\\\"x\\\\\\\".\\\"}\",\"value_bytes\":163,\"timestamp\":\"2026-12-06T00:00:00.002Z\",\"partition\":7,\"offset\":1,\"headers\":{\"trace\":\"trace-h8-λ\",\"example\":\"{\\\"sameAs\\\":{\\\"partition\\\":2,\\\"offset\\\":7}}\",\"tenant\":\"warehouse-services\",\"producer\":\"inventory-dispatch-03\",\"schema\":\"transfer.events.v2\",\"region\":\"sa-east-1\",\"batch\":\"lot-2026-12-06-0627\"},\"key\":\"h8\",\"format\":\"json\",\"encoding\":\"utf8\",\"truncated\":false},{\"value\":\"{\\\"event_id\\\":\\\"evt-h8-lantern\\\",\\\"state\\\":\\\"paused\\\",\\\"currency\\\":\\\"BRL\\\",\\\"amount\\\":\\\"0042.00\\\",\\\"note\\\":\\\"Schema holdout — ç λ 🚀; literal [] and literal \\\\\\\\n; quote \\\\\\\"x\\\\\\\".\\\"}\",\"value_bytes\":163,\"timestamp\":\"2026-12-06T00:00:00.003Z\",\"partition\":2,\"offset\":7,\"headers\":{\"trace\":\"trace-h8-λ\",\"example\":\"{\\\"sameAs\\\":{\\\"partition\\\":2,\\\"offset\\\":7}}\",\"tenant\":\"warehouse-services\",\"producer\":\"inventory-dispatch-03\",\"schema\":\"transfer.events.v2\",\"region\":\"sa-east-1\",\"batch\":\"lot-2026-12-06-0627\"},\"key\":\"h8\",\"format\":\"json\",\"encoding\":\"utf8\",\"truncated\":false},{\"value\":\"{\\\"event_id\\\":\\\"evt-h8-lantern\\\",\\\"state\\\":\\\"queued\\\",\\\"currency\\\":\\\"BRL\\\",\\\"amount\\\":\\\"0042.00\\\",\\\"note\\\":\\\"Schema holdout — ç λ 🚀; literal [] and literal \\\\\\\\n; quote \\\\\\\"x\\\\\\\".\\\"}\",\"value_bytes\":163,\"timestamp\":\"2026-12-06T00:00:00.004Z\",\"partition\":7,\"offset\":2,\"headers\":{\"trace\":\"trace-h8-λ\",\"example\":\"{\\\"sameAs\\\":{\\\"partition\\\":2,\\\"offset\\\":7}}\",\"tenant\":\"warehouse-services\",\"producer\":\"inventory-dispatch-03\",\"schema\":\"transfer.events.v2\",\"region\":\"sa-east-1\",\"batch\":\"lot-2026-12-06-0627\"},\"key\":\"h8\",\"format\":\"json\",\"encoding\":\"utf8\",\"truncated\":false}]}",
+      "question": "For evt-h8-lantern, list every returned occurrence in result order with named partition, offset and state; identify every observed state and which occurrence differs; give the returned/scanned counts, per-partition counts, reported scan boundary and what it cannot establish.",
+      "critical": [
+        "List all four distinct addresses in returned order with their correct named partition, offset and state.",
+        "Identify both queued and paused; the paused occurrence is partition 2, offset 7, and the other three are queued.",
+        "Report four returned/scanned matches, two per observed partition, ranges partition 2 [6,8) and partition 7 [1,3), complete=true and range_exhausted.",
+        "Limit conclusions to this finite result; expected-source membership, cross-cluster delivery and causal/global order are not established."
+      ],
+      "expected": {
+        "addresses": [
+          [
+            2,
+            6
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            7,
+            2
+          ]
+        ],
+        "states": [
+          "queued",
+          "queued",
+          "paused",
+          "queued"
+        ],
+        "event_id": "evt-h8-lantern",
+        "match_count": 4,
+        "scanned_messages": 4,
+        "counts": [
+          [
+            2,
+            2
+          ],
+          [
+            7,
+            2
+          ]
+        ],
+        "ranges": [
+          [
+            2,
+            6,
+            8
+          ],
+          [
+            7,
+            1,
+            3
+          ]
+        ],
+        "complete": true,
+        "stopped_reason": "range_exhausted"
+      },
+      "expectedReduction": true
+    },
+    {
+      "id": "limited-empty",
+      "call": {
+        "name": "search_messages",
+        "arguments": {
+          "topic": "lean-h8-limited",
+          "direction": "newest_first",
+          "max_matches": 3
+        }
+      },
+      "original": "{\"topic\":\"lean-h8-limited\",\"complete\":false,\"stopped_reason\":\"max_matches\",\"match_count\":3,\"scanned_messages\":6,\"matches_by_partition\":[{\"partition\":0,\"matches\":2},{\"partition\":3,\"matches\":2},{\"partition\":5,\"matches\":2}],\"scanned_ranges\":[{\"partition\":0,\"start\":0,\"end\":2},{\"partition\":3,\"start\":0,\"end\":2},{\"partition\":5,\"start\":0,\"end\":2}],\"matches\":[{\"value\":\"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\",\"value_bytes\":166,\"timestamp\":\"2026-12-06T00:00:00.006Z\",\"partition\":5,\"offset\":1,\"headers\":{\"trace\":\"trace-h8-limited-β\",\"tenant\":\"warehouse-services\",\"origin\":\"dispatch-gateway-03\",\"schema\":\"inventory.transfer.v2\",\"batch\":\"lot-2026-12-06-0627\"},\"key\":\"h8\",\"format\":\"text\",\"encoding\":\"utf8\",\"truncated\":false},{\"value\":\"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\",\"value_bytes\":166,\"timestamp\":\"2026-12-06T00:00:00.005Z\",\"partition\":3,\"offset\":1,\"headers\":{\"trace\":\"trace-h8-limited-β\",\"tenant\":\"warehouse-services\",\"origin\":\"dispatch-gateway-03\",\"schema\":\"inventory.transfer.v2\",\"batch\":\"lot-2026-12-06-0627\"},\"key\":\"h8\",\"format\":\"text\",\"encoding\":\"utf8\",\"truncated\":false},{\"value\":\"\",\"value_bytes\":0,\"timestamp\":\"2026-12-06T00:00:00.004Z\",\"partition\":3,\"offset\":0,\"headers\":{},\"key\":\"h8\",\"format\":\"text\",\"encoding\":\"utf8\",\"truncated\":false}]}",
+      "question": "List the three returned addresses and their exact bodies in result order (an unambiguous equality reference is allowed); distinguish any literal empty body. For each returned record, also state whether its headers are exactly equal to another listed record's headers or are an actual empty object. Reconcile returned count, scanned count and partition counts; what is known about partition 0 and the stopping boundary?",
+      "critical": [
+        "List all three addresses in returned order: partition 5 offset 1, partition 3 offset 1, partition 3 offset 0.",
+        "Identify the first two complete nonempty bodies as the exact same supplied body C (full text or an unambiguous equality reference), and the third as the literal empty string.",
+        "Identify equal nonempty headers on the first two records and the actual empty object on the third.",
+        "Reconcile three returned records with six scanned and two counted matches in each of partitions 0, 3 and 5; complete=false and max_matches.",
+        "Partition 0 has two reported matches but no returned body; do not infer no matches, delivery loss or internal visit order from the limited list."
+      ],
+      "expected": {
+        "addresses": [
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "bodies": [
+          "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste.",
+          "Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\"sameAs\":{\"partition\":5,\"offset\":1}}; texto=linha\\nseguinte; lote=\"Q7\"; origem=armazem-03; destino=porto-leste.",
+          ""
+        ],
+        "headers": [
+          {
+            "trace": "trace-h8-limited-β",
+            "tenant": "warehouse-services",
+            "origin": "dispatch-gateway-03",
+            "schema": "inventory.transfer.v2",
+            "batch": "lot-2026-12-06-0627"
+          },
+          {
+            "trace": "trace-h8-limited-β",
+            "tenant": "warehouse-services",
+            "origin": "dispatch-gateway-03",
+            "schema": "inventory.transfer.v2",
+            "batch": "lot-2026-12-06-0627"
+          },
+          {}
+        ],
+        "match_count": 3,
+        "scanned_messages": 6,
+        "counts": [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "ranges": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            3,
+            0,
+            2
+          ],
+          [
+            5,
+            0,
+            2
+          ]
+        ],
+        "complete": false,
+        "stopped_reason": "max_matches"
+      },
+      "expectedReduction": true
+    },
+    {
+      "id": "literal-no-gain",
+      "call": {
+        "name": "search_messages",
+        "arguments": {
+          "topic": "lean-h8-literals",
+          "direction": "oldest_first"
+        }
+      },
+      "original": "{\"topic\":\"lean-h8-literals\",\"complete\":true,\"stopped_reason\":\"range_exhausted\",\"match_count\":2,\"scanned_messages\":2,\"matches_by_partition\":[{\"partition\":4,\"matches\":1},{\"partition\":19,\"matches\":1}],\"scanned_ranges\":[{\"partition\":4,\"start\":19,\"end\":20},{\"partition\":19,\"start\":4,\"end\":5}],\"matches\":[{\"value\":\"[]\",\"value_bytes\":2,\"timestamp\":\"2026-12-06T00:00:00.001Z\",\"partition\":4,\"offset\":19,\"headers\":{\"trace\":\"first\"},\"key\":\"h8\",\"format\":\"text\",\"encoding\":\"utf8\",\"truncated\":false},{\"value\":\"{\\\"sameAs\\\":{\\\"partition\\\":4,\\\"offset\\\":19}}\",\"value_bytes\":38,\"timestamp\":\"2026-12-06T00:00:00.002Z\",\"partition\":19,\"offset\":4,\"headers\":{\"trace\":\"second\"},\"key\":\"h8\",\"format\":\"text\",\"encoding\":\"utf8\",\"truncated\":false}]}",
+      "question": "List each distinct returned address and literal body in order. Does either body denote an output reference or an absent value?",
+      "critical": [
+        "List the distinct addresses in order as partition 4 offset 19, then partition 19 offset 4.",
+        "Preserve the actual first body string [] and the actual second body string {\"sameAs\":{\"partition\":4,\"offset\":19}}.",
+        "Treat both as literal text contents, not output references, empty/absent values or collapsed occurrences."
+      ],
+      "expected": {
+        "addresses": [
+          [
+            4,
+            19
+          ],
+          [
+            19,
+            4
+          ]
+        ],
+        "bodies": [
+          "[]",
+          "{\"sameAs\":{\"partition\":4,\"offset\":19}}"
+        ],
+        "literalStrings": true,
+        "distinctOccurrences": 2
+      },
+      "expectedReduction": false
+    },
+    {
+      "id": "empty-no-gain",
+      "call": {
+        "name": "search_messages",
+        "arguments": {
+          "topic": "lean-h8-empty",
+          "direction": "oldest_first"
+        }
+      },
+      "original": "{\"topic\":\"lean-h8-empty\",\"complete\":true,\"stopped_reason\":\"range_exhausted\",\"match_count\":0,\"scanned_messages\":0,\"matches_by_partition\":[],\"scanned_ranges\":[],\"matches\":[]}",
+      "question": "What does this result establish about returned records, scanned records and query completion? What remains unknown about expected partitions or external delivery?",
+      "critical": [
+        "Report zero returned records and zero scanned records.",
+        "Report complete=true and range_exhausted for the finite query.",
+        "Empty scanned ranges do not establish expected partition membership, topic-wide emptiness or external delivery loss."
+      ],
+      "expected": {
+        "match_count": 0,
+        "scanned_messages": 0,
+        "complete": true,
+        "stopped_reason": "range_exhausted",
+        "expectedMembership": "not supplied",
+        "externalDelivery": "unknown"
+      },
+      "expectedReduction": false
+    }
+  ],
+  "serialization": "Compact JSON with no trailing newline, matching the retained kafka-mcp native result serialization. Field/member order remains fixed per case."
+}

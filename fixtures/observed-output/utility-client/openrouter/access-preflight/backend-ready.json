@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "serve",
+    "--hostname",
+    "127.0.0.1",
+    "--port",
+    "0",
+    "--no-mdns"
+  ],
+  "url": "http://127.0.0.1:4096",
+  "readyAt": "2026-12-05T20:02:19.634Z",
+  "lifecycle": {
+    "serverArgv": [
+      "serve",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--no-mdns"
+    ],
+    "server": "one owned native backend per session; URL from child readiness only",
+    "transcript": "native /event stream ready before fresh empty session creation; one attached CLI submission; no reconstructed CLI events",
+    "deadline": "one monotonic five-minute cap includes startup, attached client, export and evidence collection",
+    "cleanup": "stop backend after evidence or failure; SIGTERM then SIGKILL after 1500ms; retain receiver until backend closes; reanalyze final evidence"
+  }
+}

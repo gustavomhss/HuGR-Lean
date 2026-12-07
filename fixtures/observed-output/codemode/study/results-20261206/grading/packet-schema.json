@@ -1,0 +1,18 @@
+{
+  "builder": "build_grading_packets.py",
+  "protocol": 9,
+  "freeze_commit": "b584996be6854adf0f267e59b62878867bee20e2",
+  "manifest_sha256": "3f34fe7cecbe843d3550879c931b2ef6807d84401f07719b0f9c5c718c68f497",
+  "blinding": "Ascending SHA-256 of UTF-8 workflow ID, with workflow ID as collision tie-breaker; R01 through R24. No answer/outcome input.",
+  "reviewer_packet": {
+    "cases": "Four case references with exact original questions, native calls/results, critical rubric and oracle expected facts.",
+    "items": "Exactly 24 final-answer slots, each with blinded ID, case reference, raw complete answer text/value, parsed response and exact final structural availability or missing-field indications.",
+    "excluded_administrative_fields": ["workflow_id", "condition", "trial", "usage", "execution_success", "strategy_success"],
+    "answer_content": "Preserved without truncation, redaction or generation-answer substitution. Labels appearing inside the model's own text are not altered."
+  },
+  "private_mapping": "Workflow/condition/trial/source hashes, final observation problems and errors, phase accounting, execution/strategy gates and terminal report remain separate from the reviewer packet.",
+  "judgments": "Separate blank House and Lamport templates use identical packet hashes and unchanged critical criteria. Each reviewer must seal independent item-level judgments before reconciliation. Builder does not grade.",
+  "terminal_requirement": "A root-sealed final report SHA and all 24 workflow/final slot receipts; qualified observations are not required. Missing/unattempted answer slots stay missing, never zero or fabricated.",
+  "prohibited_reads": ["control/provider.key", "native-runtime"],
+  "mutation_policy": "Read-only inputs and fresh exclusive output directory; no overwrite or resume."
+}

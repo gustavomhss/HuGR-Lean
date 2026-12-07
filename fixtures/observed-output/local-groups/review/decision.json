@@ -1,0 +1,73 @@
+{
+  "phase": "local-groups-offline-feasibility-v1",
+  "author": "root integrating independent House and Lamport agent reviews",
+  "status": "COMPLETE_OFFLINE_NO_GO_FOR_AUTOMATIC_UTILITY_CONTINUATION",
+  "baseCommit": "262990886dfb76af0cd98271ba06fdf685835ba1",
+  "freezeCommit": "73372771ad2eac5f4e577f6f2231176b1b88b92d",
+  "measuredCodeCommit": "a130d3366f76d6bad4304dbf7975075adfb1d13b",
+  "productionSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "inputInventorySHA256": "1f6ca6c885e35b31226d11cbdfc011f0dd3cfe6d87fc28946f9e6ac89117e92e",
+  "reportSHA256": "f751e29788f729191cfcb4f49669c8f3db2aa6e350e1240deccdd3dda2f6167d",
+  "independentReviews": [
+    {
+      "file": "review/house-review.json",
+      "sha256": "b4a6dcd712acc73876ca2e333ce97359daf8f9a3f1b6c2cc1fe4448e6a4f30c1",
+      "scope": "Economic evidence and limits of conclusions; independently reconstructed all measured outputs."
+    },
+    {
+      "file": "review/lamport-review.json",
+      "sha256": "bab988edc13492484e1fc0919ff19a003ee9610c437914b4b5144c9acd37ef07",
+      "scope": "Offline preservation, admission and independent oracle; no production qualification."
+    }
+  ],
+  "technicalResult": {
+    "reconstructedTransforms": 5,
+    "unchangedControls": 3,
+    "focusedCITests": 9,
+    "firstLinuxRun": 47667049201,
+    "firstLinuxRunAttempt": 1,
+    "firstLinuxRunConclusion": "success",
+    "all26FirstLocalFilesEqualCI": true,
+    "sourceOrHistoricFilesChanged": false
+  },
+  "measurements": [
+    {
+      "stratum": "retained-native",
+      "cases": 4,
+      "originalBytes": 9356,
+      "protocol8Bytes": 6456,
+      "localGroupsBytes": 6311,
+      "protocol8SavedBytes": 2900,
+      "localGroupsSavedBytes": 3045,
+      "protocol8Reduction": 0.30996152201795635,
+      "localGroupsReduction": 0.32545959811885417,
+      "localGroupsBytesMinusProtocol8": -145,
+      "reducedCases": 3,
+      "unchangedCases": 1
+    },
+    {
+      "stratum": "seen-protocol-8",
+      "cases": 4,
+      "originalBytes": 5038,
+      "protocol8Bytes": 4168,
+      "localGroupsBytes": 4794,
+      "protocol8SavedBytes": 870,
+      "localGroupsSavedBytes": 244,
+      "protocol8Reduction": 0.17268757443429927,
+      "localGroupsReduction": 0.0484319174275506,
+      "localGroupsBytesMinusProtocol8": 626,
+      "reducedCases": 2,
+      "unchangedCases": 2
+    }
+  ],
+  "reason": "Complete grammar overhead leaves only 4.84% result-byte saving on the seen short diagnostic. Native captures retain 32.55% result-byte saving but improve only 145 bytes over the old view, concentrated in one case. Neither stratum measures tokens, model comprehension or real workload prevalence. This is insufficient support for another automatic campaign.",
+  "modelSessions": 0,
+  "newNativeExecutions": 0,
+  "freshHoldout": false,
+  "sdkCost": null,
+  "modelComprehension": null,
+  "productionPromotion": false,
+  "mergeOrRelease": false,
+  "priorProtocol8": "Closed HOLD unchanged; original prompts, answers, grades, costs and 20% gate retained.",
+  "conditionalOpportunity": "Contiguous sufficiently large repeated tuples with measured real workload prevalence may amortize fixed grammar cost. Run length alone does not establish superiority. This remains an unqualified possibility; no manufactured favorable corpus or further inference belongs to this phase."
+}

@@ -1,0 +1,15 @@
+✔ fixed observer reasons survive fetch stack annotation without a request (1.489602ms)
+✔ secondary JS stop retains the original kill worker result and first fixed cause (36.405914ms)
+✔ secondary JS stop retains the original natural worker result and first fixed cause (60.015688ms)
+✔ unknown abort reasons are not copied into stop-request diagnostics (43.728937ms)
+✔ a process with no JS stop request has no invented stop provenance (40.305839ms)
+✔ premature fake backend kill remains unqualified after real SSE abort and cleanup (74.237337ms)
+✔ premature fake backend natural remains unqualified after real SSE abort and cleanup (74.176614ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 425.086507

@@ -1,0 +1,143 @@
+{
+  "id": "case-1-versions-native-explicit-1",
+  "attempted": true,
+  "observationComplete": true,
+  "finalAnswerValid": true,
+  "usage": {
+    "primaryTokens": 49
+  },
+  "startedAt": "2026-12-07T02:35:38.751Z",
+  "sessionID": "ses_db1a4a3b0ffekUzbCSlitkpRf2",
+  "structuralSuccess": true,
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "8d499da6361ef6935eca7a29f8314bc3",
+      "spanId": "1f539bb9563431c0",
+      "parentSpanId": "216f5fee477d2ef8",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "chatcmpl-p13-fixture-2",
+      "finishReason": "stop",
+      "text": "{\"answer\":{\"synthetic\":true},\"limitations\":[]}",
+      "usage": {
+        "primaryTokens": 49,
+        "inputTokens": 42,
+        "outputTokens": 7,
+        "reported": {
+          "ai.usage.inputTokens": 42,
+          "ai.usage.inputTokenDetails.noCacheTokens": 42,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.outputTokens": 7,
+          "ai.usage.outputTokenDetails.textTokens": 7,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 49,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 42,
+          "gen_ai.usage.output_tokens": 7
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 42,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 7,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 49
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "8d499da6361ef6935eca7a29f8314bc3",
+      "spanId": "1f539bb9563431c0",
+      "messageID": "msg_24e5b6113001xM9i4eiOGEyEC4",
+      "startPartID": "prt_24e5b61c3001yUHDYeFgTv6fuv",
+      "finishPartID": "prt_24e5b61ce0015GjVsMzQihg53x"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\"answer\":{\"synthetic\":true},\"limitations\":[]}",
+  "nativeSessionID": "ses_db1a4a3b0ffekUzbCSlitkpRf2",
+  "observationProblems": [],
+  "prospective": {
+    "schema": "contract-p13-prospective-evidence-1",
+    "valid": true,
+    "problems": [],
+    "scope": {
+      "created": "global",
+      "exported": "global"
+    },
+    "gateway": {
+      "slotID": "case-1-versions-native-explicit-1",
+      "ordinal": 2,
+      "reservedAt": "2026-12-07T02:35:31.484Z",
+      "closed": true,
+      "dispatchAttempts": 1,
+      "forwardedRequests": 1,
+      "rejectedRequests": 0,
+      "requestBodyComplete": true,
+      "upstreamHeadersReceived": true,
+      "upstreamComplete": true,
+      "upstreamTransportClosed": true,
+      "usageUnknown": true,
+      "violations": [],
+      "response": {
+        "statusCode": 200,
+        "contentType": "text/event-stream",
+        "bytes": 708,
+        "receivedBytes": 708,
+        "sha256": "ad98e1db46e48f7a78e7f692976a1e47933cb50208a4736aaf2c3fd835247398",
+        "complete": true,
+        "rawByteExact": true,
+        "credentialRedacted": false
+      },
+      "request": {
+        "bytes": 27543,
+        "sha256": "3913fa4efe83fa8d6b017b620f6c07df96c401407bf636b1c1cfadf17aa4799a",
+        "delivery": {
+          "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+          "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+          "deliveredSystemStrings": [
+            {
+              "bytes": 1328,
+              "sha256": "43c29124091bfef124e3b4319ed16eb1bcd61043bca605f7f9679944936974db"
+            }
+          ]
+        }
+      }
+    },
+    "observerPID": 2662,
+    "resourceSamples": 112,
+    "processSamples": 112,
+    "observedSyntheticUsage": {
+      "inputTokens": 42,
+      "outputTokens": 7,
+      "primaryTokens": 49,
+      "reportedCost": 0
+    },
+    "expectedSyntheticUsage": {
+      "inputTokens": 42,
+      "outputTokens": 7,
+      "primaryTokens": 49,
+      "reportedCost": 0
+    }
+  },
+  "elapsedMilliseconds": 21381.334975000005
+}

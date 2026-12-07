@@ -1,0 +1,80 @@
+{
+  "id": "kafka-limited-native-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1309
+  },
+  "startedAt": "2026-12-05T21:43:07.622Z",
+  "sessionID": "ses_db7d6cd95ffe5fFsIYM96maDmf",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "721bdfef3767cf205359712be8cac71b",
+      "spanId": "a8b921596c161ac6",
+      "parentSpanId": "fe90aebc0a957b63",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796506996-86cEE51EDZs1I9oETSWt",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"occurrence_bodies_shown\": [\n      {\n        \"partition\": 2,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      },\n      {\n        \"partition\": 1,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      }\n    ],\n    \"order\": \"newest_first across partitions; within each partition, offsets scanned from newest (1) to oldest (0). The first match found was partition 2 offset 1, then partition 1 offset 1.\",\n    \"search_finished_scope\": false,\n    \"stop_reason\": \"max_matches (2) reached after scanning 6 messages (2 per partition across partitions 0,1,2).\",\n    \"can_absence_of_partition0_body_prove_no_match\": \"No. Partition 0 was scanned (offsets 1→0) and yielded 2 matches (per matches_by_partition), but the global max_matches=2 limit was satisfied by the first two partitions visited (2 and 1), so partition 0’s matching records were never returned in the matches array. Absence from the returned matches does not imply absence in the partition.\"\n  },\n  \"limitations\": [\n    \"The result does not include the actual message bodies for partition 0 matches, so their content is unknown.\",\n    \"Partition visit order during the search is not explicitly reported; the observed order (2, then 1) is inferred from the matches array.\",\n    \"The stop reason confirms the search halted due to the match limit, not because all partitions were exhausted.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 1309,
+        "inputTokens": 846,
+        "outputTokens": 463,
+        "reported": {
+          "ai.usage.inputTokens": 846,
+          "ai.usage.inputTokenDetails.noCacheTokens": 846,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 463,
+          "ai.usage.outputTokenDetails.textTokens": 463,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1309,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 846,
+          "gen_ai.usage.output_tokens": 463
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 846,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 463,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1309,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "721bdfef3767cf205359712be8cac71b",
+      "spanId": "a8b921596c161ac6",
+      "messageID": "msg_2482938aa001otVqFUFrTWw35r",
+      "startPartID": "prt_248295104001H31JU5k82sEIVW",
+      "finishPartID": "prt_2482974ad00174YJbyATqzrCQD"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"occurrence_bodies_shown\": [\n      {\n        \"partition\": 2,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      },\n      {\n        \"partition\": 1,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      }\n    ],\n    \"order\": \"newest_first across partitions; within each partition, offsets scanned from newest (1) to oldest (0). The first match found was partition 2 offset 1, then partition 1 offset 1.\",\n    \"search_finished_scope\": false,\n    \"stop_reason\": \"max_matches (2) reached after scanning 6 messages (2 per partition across partitions 0,1,2).\",\n    \"can_absence_of_partition0_body_prove_no_match\": \"No. Partition 0 was scanned (offsets 1→0) and yielded 2 matches (per matches_by_partition), but the global max_matches=2 limit was satisfied by the first two partitions visited (2 and 1), so partition 0’s matching records were never returned in the matches array. Absence from the returned matches does not imply absence in the partition.\"\n  },\n  \"limitations\": [\n    \"The result does not include the actual message bodies for partition 0 matches, so their content is unknown.\",\n    \"Partition visit order during the search is not explicitly reported; the observed order (2, then 1) is inferred from the matches array.\",\n    \"The stop reason confirms the search halted due to the match limit, not because all partitions were exhausted.\"\n  ]\n}",
+  "elapsedMilliseconds": 19601.88965800003
+}

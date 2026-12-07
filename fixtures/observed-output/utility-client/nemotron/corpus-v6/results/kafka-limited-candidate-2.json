@@ -1,0 +1,80 @@
+{
+  "id": "kafka-limited-candidate-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1215
+  },
+  "startedAt": "2026-12-05T20:34:04.818Z",
+  "sessionID": "ses_db8160517ffeYiNXdEBprnfXlL",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "deedaf953f3b3e087796f9aa15b78f94",
+      "spanId": "7c9c643d6f3a5ce8",
+      "parentSpanId": "447dbed653d8676e",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502853-DCmxPyJPgh4DRphBV3kU",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"occurrence_bodies_shown\": [\n      {\n        \"partition\": 2,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      }\n    ],\n    \"order\": \"newest_first across partitions; within each partition, descending offset. The single rendered row is the newest message overall (partition 2, offset 1). The second match (partition 1, offset 1) is represented only as an empty repeat-row placeholder.\",\n    \"search_finished_scope\": false,\n    \"stop_reason\": \"max_matches (2 matches found, limit=2)\",\n    \"absence_of_partition0_body_proves_no_match\": false,\n    \"reconciliation\": {\n      \"returned_match_count\": 2,\n      \"scanned_messages\": 6,\n      \"per_partition_scanned\": {\n        \"partition_0\": 2,\n        \"partition_1\": 2,\n        \"partition_2\": 2\n      },\n      \"per_partition_matches_reported\": {\n        \"partition_0\": 2,\n        \"partition_1\": 2,\n        \"partition_2\": 2\n      },\n      \"note\": \"The sum of per-partition matches (6) exceeds the global match_count (2), indicating the per-partition figures are either cumulative maxima or inconsistent with the global limit. Only 2 messages were actually returned globally before the max_matches limit halted the search. Partition 0 has 2 matches according to the summary, but none appear in the rendered rows because the global limit was satisfied by partitions 2 and 1 first.\"\n    }\n  },\n  \"limitations\": [\n    \"Only one full message body is rendered; the second match is shown as an empty repeat-row placeholder, so its body is unknown.\",\n    \"The per-partition match counts (2 each) are inconsistent with the global match_count (2) and cannot be fully reconciled without additional metadata.\",\n    \"The search stopped early due to max_matches, so messages in partition 0 (and any remaining in partitions 1/2) were not returned even if they matched.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 1215,
+        "inputTokens": 702,
+        "outputTokens": 513,
+        "reported": {
+          "ai.usage.inputTokens": 702,
+          "ai.usage.inputTokenDetails.noCacheTokens": 702,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 513,
+          "ai.usage.outputTokenDetails.textTokens": 513,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1215,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 702,
+          "gen_ai.usage.output_tokens": 513
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 702,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 513,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1215,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "deedaf953f3b3e087796f9aa15b78f94",
+      "spanId": "7c9c643d6f3a5ce8",
+      "messageID": "msg_247ea01cc001UxCgj471HJqNHc",
+      "startPartID": "prt_247ea1ae7001u7BaO4E3O37FDM",
+      "finishPartID": "prt_247ea3646001AHgsphsmSsUFwt"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"occurrence_bodies_shown\": [\n      {\n        \"partition\": 2,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      }\n    ],\n    \"order\": \"newest_first across partitions; within each partition, descending offset. The single rendered row is the newest message overall (partition 2, offset 1). The second match (partition 1, offset 1) is represented only as an empty repeat-row placeholder.\",\n    \"search_finished_scope\": false,\n    \"stop_reason\": \"max_matches (2 matches found, limit=2)\",\n    \"absence_of_partition0_body_proves_no_match\": false,\n    \"reconciliation\": {\n      \"returned_match_count\": 2,\n      \"scanned_messages\": 6,\n      \"per_partition_scanned\": {\n        \"partition_0\": 2,\n        \"partition_1\": 2,\n        \"partition_2\": 2\n      },\n      \"per_partition_matches_reported\": {\n        \"partition_0\": 2,\n        \"partition_1\": 2,\n        \"partition_2\": 2\n      },\n      \"note\": \"The sum of per-partition matches (6) exceeds the global match_count (2), indicating the per-partition figures are either cumulative maxima or inconsistent with the global limit. Only 2 messages were actually returned globally before the max_matches limit halted the search. Partition 0 has 2 matches according to the summary, but none appear in the rendered rows because the global limit was satisfied by partitions 2 and 1 first.\"\n    }\n  },\n  \"limitations\": [\n    \"Only one full message body is rendered; the second match is shown as an empty repeat-row placeholder, so its body is unknown.\",\n    \"The per-partition match counts (2 each) are inconsistent with the global match_count (2) and cannot be fully reconciled without additional metadata.\",\n    \"The search stopped early due to max_matches, so messages in partition 0 (and any remaining in partitions 1/2) were not returned even if they matched.\"\n  ]\n}",
+  "elapsedMilliseconds": 17570.80641099997
+}

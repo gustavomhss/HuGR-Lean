@@ -326,15 +326,29 @@ function captureBlocks(text: string): { tool: string; text: string }[] {
   const blocks: { tool: string; text: string }[] = [];
   let capture: { records?: { direction: string; message: { id?: number; method?: string; params?: { name?: string }; result?: { content?: { type: string; text?: string }[] } } }[] };
   try { capture = JSON.parse(text); } catch { return blocks; }
+  if (!Array.isArray(capture?.records)) return blocks;
   const calls = new Map<number, string>();
-  for (const record of capture.records ?? []) {
-    const message = record.message;
+  for (const record of capture.records) {
+    const message = record?.message;
+    if (!message || typeof message !== "object") continue;
     if (record.direction === "send" && message.method === "tools/call" && message.id !== undefined) calls.set(message.id, message.params?.name ?? "");
     if (record.direction !== "receive" || message.id === undefined || !calls.has(message.id)) continue;
-    for (const block of message.result?.content ?? []) if (block.type === "text" && block.text !== undefined) blocks.push({ tool: calls.get(message.id)!, text: block.text });
+    const content = message.result?.content;
+    if (!Array.isArray(content)) continue;
+    for (const block of content) if (block?.type === "text" && typeof block.text === "string") blocks.push({ tool: calls.get(message.id)!, text: block.text });
   }
   return blocks;
 }
+
+test("fixture discovery distinguishes accounting counts from real MCP record and content arrays", () => {
+  assert.deepEqual(captureBlocks(JSON.stringify({ records: 72 })), []);
+  const call = { direction: "send", message: { id: 1, method: "tools/call", params: { name: "search_messages" } } };
+  const receipt = (content: unknown) => ({ direction: "receive", message: { id: 1, result: { content } } });
+  assert.deepEqual(captureBlocks(JSON.stringify({ records: [call, receipt(72)] })), []);
+  const text = '{"literal":"retained MCP text","offset":9007199254740993}';
+  assert.deepEqual(captureBlocks(JSON.stringify({ records: [call, receipt([{ type: "text", text }])] })),
+    [{ tool: "search_messages", text }]);
+});
 
 test("fixtures: every JSON-bearing fixture, embedded capture and MCP text block matches the tree path", () => {
   const r = rng(0xf17e);

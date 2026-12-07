@@ -44,6 +44,14 @@ in place of the package specifier. A local build can use the absolute `file:` UR
 - In the conservative pipeline, `automatic` defaults true; non-boolean values disable hook creation. Only native `glob`/`grep`/`read` (other native tools are not routed) need `metadata.truncated === false`; a `structuredTools` binding for the same tool takes precedence. `bash` tries automatic views only after the legacy result is `no_profile`/`unsupported_command` passthrough with `exit === 0` and `truncated === false`; `excludeCommands` still applies.
 - Hook inputs (`output.output`, `tool`, `args`, `metadata`) are read once into frozen copies before any decision. Native replacement is written only if `output.output` is still the original string.
 - MCP: when `output.output` is not a string, `content[]` is validated whole before parsing: `isError` absent or `false`, metadata/`_meta` without truncation or nonzero exit, 1–64 well-formed blocks, no `resource.blob`, total text plus `resource.text` (joined with two LF) at most `maxInputBytes`; error/clipping text refuses the packet. Each text block is filtered independently; the raw save captures the host-joined text. After the save the live packet is revalidated (same array, block identities, texts, tool and arguments) and `output.content` is replaced in one assignment; `structuredContent`, non-text blocks and annotations stay.
+- MCP arguments are copied into an independently owned, frozen JSON tree before admission and
+  again for the commit check. Nested values, own keys and array order must match; the caller's
+  objects remain mutable. Snapshots allow depth 64, 25,000 keys/values and at most
+  `maxInputBytes` UTF-8 bytes of keys/strings, separately from the output-text budget. An
+  initial snapshot with cycles, shared object references, non-JSON properties or an
+  over-limit tree bypasses processing and persistence. A changed or unsupported live
+  snapshot after saving suppresses replacement. Each property value is read once per
+  snapshot. These limits bound the copied tree; they are not a host-memory or RSS guarantee.
 - Disable with `enabled: false` or remove the plugin entry, then restart. Upgrade by replacing the compiled build and restarting; remove the entry before removing installed files.
 - Host compatibility evidence is [OpenCode 1.18.17 legacy CLI/macOS x86_64](../../docs/OPENCODE.md); the separate V2 route and broad package-install compatibility are not established by these module docs.
 

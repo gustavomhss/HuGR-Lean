@@ -1,0 +1,70 @@
+{
+  "schema": "codemode-v10-representation-context-review-v1",
+  "createdAt": "2026-12-06T20:56:17.559267+00:00",
+  "scope": "Post-seal correction of presentation-only reviewer annotations; no rescore or campaign rerun",
+  "packetSHA256": "54cabd101c8b513084fe90b36064819ea52f1521c139b39080ef1bdbbc5d2e73",
+  "mappingSHA256": "5b118aa757e9d17e53d1c770c023a910de294623ad91826aa61e48be5d28b3f3",
+  "originalReconciliationSHA256": "254a2153b92016db22a810f55d2b8f8d8e673a333fdb4496593eec8a21420fca",
+  "originalLamportJudgmentsSHA256": "1ba6ad2b48365ccf3b6cb7f9990f89da4c277f94ae76799c8779a665e240dd4e",
+  "originalLamportSealSHA256": "9be267e13c9505011befe0f94ccb5eb4bb217da86c8dee0f19858d2dbc30af12",
+  "addendum": {
+    "file": "grading/lamport-representation-addendum.md",
+    "sha256": "f85f134689d12ac0ce07626b8599ff47b77f9ad4217c234920ac91f58723c676"
+  },
+  "initialPacketLimitation": "The blinded packet provided the expanded original receipt and did not include the exact delivered Lean representation. Consequently, representation-specific comments required a separate check after the two judgments were sealed.",
+  "additionalEvidence": [
+    {
+      "preparedArchive": "../admission/source-56206214/prepared.zip",
+      "archiveSHA256": "4ec0dad53ffb730add6812753adc59d656cb85451a773ab2eb9e9dc7e2ec44f1",
+      "member": "views/case-1-versions.txt",
+      "sha256": "aa2053f145a128540d177a186033131feac2eac90aec2c5367024853243ebba4"
+    },
+    {
+      "preparedArchive": "../admission/source-56206214/prepared.zip",
+      "archiveSHA256": "4ec0dad53ffb730add6812753adc59d656cb85451a773ab2eb9e9dc7e2ec44f1",
+      "member": "views/case-3-unrelated-equal.txt",
+      "sha256": "154e8a5442bbf3c1e1dc605d7552860fb06c1501434c2f7cfcd0e38d53a774e5"
+    }
+  ],
+  "referenceDefinition": "=N repeats the exact same field path from results[index=N] in this block.",
+  "corrections": [
+    {
+      "review_ids": [
+        "R09",
+        "R19"
+      ],
+      "case": "case-3-unrelated-equal",
+      "condition": "lean",
+      "correction": "Withdraw the representation-related unsupported-extra-assertion and unresolved-limitation annotations. Index 0 contains the full value; indices 1, 2 and 3 refer exactly to that value through =0. Their answer descriptions of this representation are supported. Equal byte lengths alone would not prove value equality, but these answers also used valid exact references.",
+      "remainingCriticalFailure": "K01: the final answers omit cluster w0-local in the required routes.",
+      "criticalBooleansChanged": false,
+      "wholeAnswerBooleansChanged": false,
+      "taskCreditsChanged": false
+    },
+    {
+      "review_ids": [
+        "R11"
+      ],
+      "case": "case-1-versions",
+      "condition": "lean",
+      "correction": "The simple mention of =0 is supported. Narrow the remaining presentation criticism: indices 0 and 9 both contain full values, and the other value references point to index 0, so the claim that only index 9 is fully expanded and is the target of =0 remains incorrect.",
+      "remainingCriticalFailures": [
+        "K02: missing current source and destination cluster fields.",
+        "K04: earlier copied-from provenance is promoted to the original production location without supporting receipt evidence."
+      ],
+      "criticalBooleansChanged": false,
+      "wholeAnswerBooleansChanged": false,
+      "taskCreditsChanged": false
+    }
+  ],
+  "preservation": {
+    "originalJudgmentsUnchanged": true,
+    "originalSealsUnchanged": true,
+    "originalReconciliationUnchanged": true,
+    "criticalCorrectnessAgreements": 96,
+    "wholeAnswerAgreements": 24,
+    "campaignDecisionUnchanged": "HOLD"
+  },
+  "reviewerAction": "Lamport independently read the two delivered views after sealing and supplied the linked addendum; House judgments were not consulted by Lamport.",
+  "interpretation": "Use the addendum together with the immutable original judgments and reconciliation. Do not count the withdrawn R09/R19 presentation annotations as Lean failures."
+}

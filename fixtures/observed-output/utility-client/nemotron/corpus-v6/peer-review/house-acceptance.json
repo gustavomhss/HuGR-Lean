@@ -1,0 +1,50 @@
+{
+  "reviewer": "Dr. House agent",
+  "status": "APPROVE exact peer addendum; both current utility gates remain HOLD",
+  "reviewedAtUTC": "2026-12-05T20:56:05.770161+00:00",
+  "peerJSON": {
+    "file": "/workspace/scratch/4a5060ca59f0/nemotron-lamport-grading/peer-adjudication.json",
+    "sha256": "c915af37fd209b69061cb78652de4566903555277a40fb50e49b54b0e29b6dcb"
+  },
+  "peerMarkdown": {
+    "file": "/workspace/scratch/4a5060ca59f0/nemotron-lamport-grading/PEER-ADJUDICATION.md",
+    "sha256": "8804123bf1c51d5f68e5ff8554a9865eea37bea5830d334741883b5ddf70ac43"
+  },
+  "immutableOriginals": {
+    "House": "d4cea3e3ace023de61330f1b74aaae3155bdaa036b9fb05c071ceb321b1a3b9f",
+    "Lamport": "e0144a0fcfa6d4a9708ef8537bf25fccdf2c8f297f0bf1e4d4d248328a016818"
+  },
+  "verification": "All34 identities/result hashes, all134 exact physical criteria,14 recorded decisions,40 declared logical cells,104/134 and122/154 pass arithmetic verified. Four overall-only disagreements preserved. Originals unchanged.",
+  "acceptedDecisions": {
+    "omittedRequiredClusters": 8,
+    "falseProvenanceCollapse": 2,
+    "orthogonalFlagNormalizationsWithoutPassChange": 4,
+    "headerNameListDoesNotReturnHeaderValues": true
+  },
+  "remainingDisagreements": [
+    "kafka-limited-native-2",
+    "kafka-no-gain-candidate-1",
+    "kafka-no-gain-candidate-2",
+    "kafka-no-gain-native-2"
+  ],
+  "physicalSummary": {
+    "observations": 34,
+    "criticalPassed": 104,
+    "criticalCount": 134,
+    "allCriticalAnswers": 12,
+    "overallAgreedPass": 6,
+    "overallAgreedFail": 24,
+    "overallDisputed": 4
+  },
+  "logicalSummary": {
+    "observations": 40,
+    "criticalPassed": 122,
+    "criticalCount": 154,
+    "allCriticalAnswers": 16,
+    "overallAgreedPass": 8,
+    "overallAgreedFail": 26,
+    "overallDisputed": 6
+  },
+  "preRevisionMethod": "Required identities cannot be filled from input context; concise syntax must retain requested components. Repeated fields carry exact values. Arguments do not become returned receipts. Every extra factual claim requires evidence; unresolved scope wording remains disputed, not promoted.",
+  "modelsOrClientsExecutedByReviewer": 0
+}

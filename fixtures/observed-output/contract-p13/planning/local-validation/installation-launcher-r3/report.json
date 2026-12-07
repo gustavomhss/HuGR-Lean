@@ -1,0 +1,94 @@
+{
+  "schema": "p13-current-installation-launcher-validation-1",
+  "baseCommit": "750289175ab6dbd6218ef8f1bde46566575e0458",
+  "scope": "Pure offline Python guards, TypeScript typecheck and structure; no sudo, native client, provider, credential or CI execution",
+  "launcherTests": 14,
+  "bootstrapTests": 13,
+  "mutation": "Remove the required current-installation receipt regular-file/existence gate; missing file and directory must be rejected",
+  "mutationRejected": true,
+  "restoredByteExact": true,
+  "historicalPinsUnchanged": 70,
+  "checks": [
+    {
+      "label": "mutation",
+      "command": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "fixtures/observed-output/contract-p13/planning/test_launch.py",
+        "LaunchGuards.test_current_installation_receipt_must_be_an_existing_direct_regular_file"
+      ],
+      "exitCode": 1
+    },
+    {
+      "label": "launcher-restored",
+      "command": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "fixtures/observed-output/contract-p13/planning/test_launch.py"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "bootstrap",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/observed-output/contract-p13/test_ci_network_bootstrap.py"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "typecheck",
+      "command": [
+        "/tmp/l99-node24-official-runtime-20261206-uy3cxdo6/node-v24.22.3-linux-x64/bin/node",
+        "--max-old-space-size=384",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "structure",
+      "command": [
+        "/tmp/l99-node24-official-runtime-20261206-uy3cxdo6/node-v24.22.3-linux-x64/bin/node",
+        "--max-old-space-size=384",
+        "scripts/check-structure.mjs"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "files": [
+    {
+      "file": ".github/workflows/contract-p13-replication.yml",
+      "bytes": 16235,
+      "sha256": "39f8abc976520f79f98cd2634b5f32dc51a083fa262474119cfd4b8dfc4d69ee"
+    },
+    {
+      "file": "fixtures/observed-output/contract-p13/planning/launch.py",
+      "bytes": 19157,
+      "sha256": "5900056d368b36e660c6a942f3615ae514050e795620823fb3de184ef0eb140d"
+    },
+    {
+      "file": "fixtures/observed-output/contract-p13/planning/test_launch.py",
+      "bytes": 12729,
+      "sha256": "294a7288e6bf97a4aecdfe2d38fcf3bcab763ffa6636d3fa68c0a4d12bae2752"
+    },
+    {
+      "file": "scripts/observed-output/contract-p13/ci_network_bootstrap.py",
+      "bytes": 15087,
+      "sha256": "2aae2b182c7f1419bc909c9cf87881b8dd9e53c7ea3b84223659859bffb514b9"
+    },
+    {
+      "file": "scripts/observed-output/contract-p13/test_ci_network_bootstrap.py",
+      "bytes": 10568,
+      "sha256": "5cb58583051fe8e3f45bbe269a144cf4e30dc2b5ff97448e72b65d0c999dfe73"
+    }
+  ],
+  "commit": "9233b1fc2f2dcaae65349a11c38c8de76f94521d",
+  "tree": "e3598982427c73962cfb015b446d3201390c700e",
+  "worktreeClean": true
+}

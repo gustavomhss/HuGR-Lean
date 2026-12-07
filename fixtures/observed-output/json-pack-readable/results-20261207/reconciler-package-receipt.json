@@ -1,0 +1,40 @@
+{
+  "schema": "readable-reconciliation-package-integrity-1",
+  "synthetic": true,
+  "archive": {
+    "file": "/tmp/lean-readable-reconcile-validation/reconciler-validation.zip",
+    "bytes": 1204441,
+    "sha256": "d1889d0eec40a735ff01943f24f0646a63e3965824f20423cce4eb9588030d81"
+  },
+  "harness": {
+    "file": "/tmp/lean-readable-reconcile-validation/validate.py",
+    "bytes": 27908,
+    "sha256": "e289aebe13355a6dba0c4eb52b79babca58c77c53e2fcab4ab36be56e33ede2c"
+  },
+  "readme": {
+    "file": "/tmp/lean-readable-reconcile-validation/README.md",
+    "bytes": 7417,
+    "sha256": "19fd9b64842341795f0ea85bac4810f80332fd48fb2ab93ca738f6fbfcaa0c66"
+  },
+  "controlReceipt": {
+    "file": "/tmp/lean-readable-reconcile-validation/run-1/receipt.json",
+    "bytes": 11608,
+    "sha256": "c00534feec19f8e6254ad0116ced77e08d23c1ec01b0dbf63ecbc71a03163540"
+  },
+  "manifest": {
+    "file": "/tmp/lean-readable-reconcile-validation/package/files-manifest.json",
+    "bytes": 136487,
+    "sha256": "b001529881b64fa2ecfc67001186dc85f1d36c8f26f79c6c1eb768f24bb9ac85"
+  },
+  "packagedFiles": 700,
+  "allPackagedPinsVerified": true,
+  "derivedArchivesRestoredByteExact": 9,
+  "reports": 15,
+  "controlsPassed": 33,
+  "expectedRefusals": 18,
+  "positiveReportsSyntheticOnly": 15,
+  "externalOfflineArchivesIncluded": false,
+  "gatesRerunDuringPackaging": false,
+  "liveDataRead": false,
+  "rootSourceModified": false
+}

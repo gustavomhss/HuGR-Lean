@@ -1,0 +1,62 @@
+{
+  "schema": "contract-p13-preparation-failure-1",
+  "campaignID": "P13-20261206-contract-replication-1",
+  "sourceCommit": "756a31acc59dd102f13332149b1ab4994ba685ea",
+  "ciRunID": 47733266116,
+  "ciAttempt": 1,
+  "ciConclusion": "failure",
+  "artifactID": 16022308968,
+  "archiveSHA256": "267308e555d87134fb67835ad940ebb19655046637e82bf07359842015851bef",
+  "archiveBytes": 17282,
+  "archiveMembers": 29,
+  "verifiedManifestFiles": 28,
+  "failureStage": "isolatedFixture current-process interface assertion, before fixture output reservation",
+  "observedStderr": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'docker0',\n+   'enP14596s1',\n+   'eth0',\n    'lo'\n  ]\n\n",
+  "secondaryFailure": "qualification.json absent because the driver stopped at the pre-execution isolation assertion",
+  "qualificationComplete": false,
+  "realCampaignAdmitted": false,
+  "realCampaignStarted": false,
+  "realProviderInferenceRequests": 0,
+  "credentialTransport": "none",
+  "nativeWorkflowStarted": false,
+  "disposition": "Retain original failure; require a prospective corrected source, independent review and new exact-source synthetic qualification before real admission. P11/P12 remain terminal STOP.",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 2325,
+      "sha256": "cbf1e73b084d4b624a57bbfc5935f80c9d37b932bfcfcf45d1d9c5cdc365d2a2"
+    },
+    {
+      "file": "actions-artifacts.json",
+      "bytes": 899,
+      "sha256": "b18aa12c9cbc2074428af78fa91f607b644f366240c19048b0e8eb3a1230cdde"
+    },
+    {
+      "file": "actions-jobs.json",
+      "bytes": 3546,
+      "sha256": "54a7cba66ff1971dcccabc7749110221911f3b2949c2be07f53624aeee70fc23"
+    },
+    {
+      "file": "actions-run.json",
+      "bytes": 14964,
+      "sha256": "b79d3f6a6261a7bd9531b5b7557a0db4f12e8f1b14ff990b4503e3af0d894e1f"
+    },
+    {
+      "file": "artifact.zip",
+      "bytes": 17282,
+      "sha256": "267308e555d87134fb67835ad940ebb19655046637e82bf07359842015851bef"
+    },
+    {
+      "file": "job.zip",
+      "bytes": 19279,
+      "sha256": "47c5628d8fe62485c4cdf43ad062e4ae9adb133809bcfb668575789ce65b259a"
+    }
+  ],
+  "rawJobLog": {
+    "archive": "job.zip",
+    "member": "job.txt",
+    "bytes": 91973,
+    "sha256": "789ad652de6a6e6e05bf4feb06f53eb6630613f32c4c82a75f58c1c1bc35175d",
+    "rewritten": false
+  }
+}

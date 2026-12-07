@@ -1,0 +1,55 @@
+{
+  "protocol": 9,
+  "repository": "gustavomhss/HuGR-Lean",
+  "candidateSHA": "d136666f0f260cddcff132cc7b21fdfe2bfae364",
+  "sourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "qualificationSHA256": "ea3a7615ec53e8a03f4b3a845ce0d5abc12afc877798aa2283eafe5f471bf599",
+  "protocolSHA256": "0151b7ac86fb32d3114a5148c3583bae1eaa8a13e112b1f5f3d3f8b3c842bd9d",
+  "oracleSHA256": "81c7483848da5e24ebe4ab7059b0f895c2c6e7c1dfe591a708c34ebf6611b25c",
+  "rubricSHA256": "969b1c9d0b953690efafd1d73535af352e5d4ae7f2c4fffadb0da82c9cd76e1b",
+  "reconstructionOracleSHA256": "3deda5af10a434646b7c1a6bfe595984677e47ac3864bbb9780a0a68c644ba46",
+  "packageSHA256": "674b353bafbbbc641b0b883038963c8307cf557ae053eadcf9f17d2aa8d64a79",
+  "harnessSHA256": {
+    "utility-codemode.mjs": "217d632d272a90611e78cd89e3bf5b65b230cc0a38b6aafd2ac4694f63ad4a2a",
+    "utility-codemode-plan.mjs": "4eab77c9edf885c572e17e6ba65684ebd2e492a8e4e0acbc60d5b4f48d7bfd10",
+    "utility-client.mjs": "d63e307a0b6b93e330e35337f34bf7a18bf6f7a9d247cff0534cefdb10fdf68f",
+    "utility-client-evidence.mjs": "bebe72862faf62e181289bc2d3b8bf465fa6ee0a22b043f2c3b5ed8d452f79cf",
+    "utility-client-native-events.mjs": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1",
+    "utility.mjs": "e7783a6eb5cf826cbd4a5672a6ba0a2af09ef4fe0d0b60260f4adb02d6b5ef27",
+    "codemode-runtime.mjs": "fe3121d15041de362ef7a763266c51630af9c22f754e3517213100541be3300e",
+    "codemode-replay.mjs": "ad7bb6bdf2e411399143b0471f03e28755e2463afc7225bfc79b3ed448c67463",
+    "codemode-supervisor.mjs": "53e6cb7a4458ea27be25c266272f83ab01407e334354ff7c4956309c8ac81cee",
+    "codemode-delivery.mjs": "9761b6d5089e2da1dfe97e53af9f96d7d9f2b77bb99addb156e3da0688a4e870",
+    "codemode-process-supervisor.py": "ad0aed4f1d6bccf109cb74a3d53c774466134c5dc52a63d3d875be38e1aa87a8"
+  },
+  "sourcesSHA256": {
+    "case-1-versions.request.json": "0ea646de8be407e59c6030e4981560418ddcabc2bb9f9fca18f8f93dc23485fc",
+    "case-1-versions.rpc.json": "e8a5bd6804f8c9ce9d7e3701fc546448fe13446ea5dc542da615be1d453b018f",
+    "case-1-versions.txt": "ccfe832e40809734d50ad301cbf4420b22be28cd6ee4ac45787a4f9e8285f9bd",
+    "case-2-partial-fanout.request.json": "0c06813e121771080ead6eac820db1cf6a11e51b162f951b5f2bc9e59afb17b6",
+    "case-2-partial-fanout.rpc.json": "ec9e02de968d05481ecd6526181f8119ab76530b313f95f016e7a716185c81cb",
+    "case-2-partial-fanout.txt": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695",
+    "case-3-unrelated-equal.request.json": "4d8f9abbe7d1497ac9dad2d1f14dd58622826dd386bf6645b578ee6cb0ce99ea",
+    "case-3-unrelated-equal.rpc.json": "2380e55ea8d36290f41f39f609f446062132d6755c9665272cea43d6737fdec2",
+    "case-3-unrelated-equal.txt": "0d11bf2c9dd1c7230da5345fd83cab7a58d32c92757f556557194b130df9511d",
+    "case-4-no-gain.request.json": "abfbd5b992e4bd5933d59059ab844e830f3e71b2f16fb0139c711493605610a1",
+    "case-4-no-gain.rpc.json": "6fa2454587b60921761d356e99d0897db41dcfd2d0a9a6d48fde16d41aefb4cb",
+    "case-4-no-gain.txt": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725"
+  },
+  "runtimeDescriptorSHA256": "17dce4c67fcc844b4ba369630ba38cddf6b71ebe7d90e1774033dfa8a08f1502",
+  "runtime": {
+    "versions": {
+      "@cloudflare/codemode": "0.5.7",
+      "acorn": "8.17.0",
+      "esbuild": "0.28.2",
+      "playwright": "1.62.1"
+    },
+    "officialEntrySha256": "c0ec9b8a28fa99bf517f3e9e73efa1347cddf749ee7b6948b4c9e7606f30e706",
+    "bundleSha256": "b43f13c7334df3bb327b26e0e4b26c4ec347a453e192406b3bf96515a16447a4",
+    "browserVersion": "151.0.7922.34",
+    "packageLockSHA256": "0f398540b30f38f8532fe7774880e3aa9de3984475cd11aaa25af924abc2b15e",
+    "browserExecutableSHA256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f"
+  },
+  "expectedResponseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "expectedResponseProvider": "Nvidia"
+}

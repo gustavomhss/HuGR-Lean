@@ -1,0 +1,227 @@
+{
+  "schema": "nominal-v2-contract-review-1",
+  "protocolSHA256": "c3b4c6671e62a2d595e1feda83e5484bc3832c2aeae8c01545f2be80deacd657",
+  "sourceCommit": "425e7d850ff18c7b027a8e9dd0a750a651561649",
+  "verdict": "PASS_FOR_FREEZE_AND_OFFLINE_QUALIFICATION",
+  "checkedBodies": 32,
+  "distinctBodies": 16,
+  "differenceAgainstQualifiedBodies": "Only system text changed; all user messages, result views, call text and request parameters unchanged",
+  "allObservedInputDeltasMatchProtocol": true,
+  "tokenizerRerunByThisReviewer": false,
+  "inputTotalsAsMeasuredByResearchAgent": {
+    "native-current": 25386,
+    "pack-current": 11964,
+    "native-explicit": 25914,
+    "pack-explicit": 12492
+  },
+  "interpretationBeforeInference": [
+    "answer/limitations are fixed top-level keys; items/groups/conclusions describe categories, not mandatory spelling of keys.",
+    "Items use named objects with explicit index; groups are required only where requested, with complete membership.",
+    "Address values/absent retain exact component types and presence; null is never the missing sentinel.",
+    "No repeated prose does not remove an explanation required by the original question.",
+    "Explicit evidence origins and paths remain mandatory per requested factual claim.",
+    "Structural sanity is separate from manual contract compliance and common semantic correctness.",
+    "Emit once is scoped by occurrence, role and source; repeated identical literals across different requested rows remain permitted and necessary."
+  ],
+  "newInferenceCalls": 0,
+  "networkCalls": 0,
+  "credentialReads": 0,
+  "repositoryWrites": 0,
+  "liveAnswersOrJudgmentsInspected": false,
+  "semanticAcceptance": null,
+  "completeSavings": null,
+  "bodies": [
+    {
+      "id": "jpr1-case-1-versions-native-current-1",
+      "sha256": "9cbafff2ad94b05ef95298916b514c52bf0f79d8f01dd9897ab2cdc162600a06",
+      "bytes": 27123,
+      "reportedInputTokens": 6604
+    },
+    {
+      "id": "jpr1-case-1-versions-pack-current-1",
+      "sha256": "96e4cd7efda9106dd0903a690c17f94a734bbe928f27a36154a345e833a0a1bc",
+      "bytes": 8194,
+      "reportedInputTokens": 1974
+    },
+    {
+      "id": "jpr1-case-1-versions-native-explicit-1",
+      "sha256": "c7628bc6a955c2827239b3b6f547d8e89fa90c74fd7ebababf1861c01abf4e9a",
+      "bytes": 27505,
+      "reportedInputTokens": 6670
+    },
+    {
+      "id": "jpr1-case-1-versions-pack-explicit-1",
+      "sha256": "fb9741b1cbd9408b7854a36871eb0fe177d1a586b289c6a01c99223ad20c4699",
+      "bytes": 8576,
+      "reportedInputTokens": 2040
+    },
+    {
+      "id": "jpr1-case-2-partial-fanout-pack-current-1",
+      "sha256": "4d9b38ec119337f0aa6b3ec0fc8b3c03a2c403e919a2cf7657bcafd11507ee0c",
+      "bytes": 6441,
+      "reportedInputTokens": 1459
+    },
+    {
+      "id": "jpr1-case-2-partial-fanout-native-explicit-1",
+      "sha256": "c457e92e2efa5f0bacddd90faeef6c0edca47dd39ca5ba706e06f6da4cc3eb98",
+      "bytes": 9680,
+      "reportedInputTokens": 2230
+    },
+    {
+      "id": "jpr1-case-2-partial-fanout-pack-explicit-1",
+      "sha256": "7982fcce4861365bf6ec8c64cb55dd665a77f3a5d07b30731ad37dafcd2c021a",
+      "bytes": 6823,
+      "reportedInputTokens": 1525
+    },
+    {
+      "id": "jpr1-case-2-partial-fanout-native-current-1",
+      "sha256": "96cb5ea2ad4d7e0229fe132182824049c60d2724c3363f89d961394df5280764",
+      "bytes": 9298,
+      "reportedInputTokens": 2164
+    },
+    {
+      "id": "jpr1-case-3-unrelated-equal-native-explicit-1",
+      "sha256": "197abcc9001f5b101ec2731c0e7e7a5b966b2c4bcef4812e43f98f1ce30fde24",
+      "bytes": 11504,
+      "reportedInputTokens": 2816
+    },
+    {
+      "id": "jpr1-case-3-unrelated-equal-pack-explicit-1",
+      "sha256": "b2b864485885f7af43e572a74c5f651ea787079bc7e15a2e14303223cbe87b2e",
+      "bytes": 6964,
+      "reportedInputTokens": 1563
+    },
+    {
+      "id": "jpr1-case-3-unrelated-equal-native-current-1",
+      "sha256": "b1ce7fbbf84f98d6f7229aa84588c4b3529a7ffc20a0239edde599b41bd524fa",
+      "bytes": 11122,
+      "reportedInputTokens": 2750
+    },
+    {
+      "id": "jpr1-case-3-unrelated-equal-pack-current-1",
+      "sha256": "a057a47a9a99325f3719dacfe54b92f9b9135635db2f324750b0add0551015e8",
+      "bytes": 6582,
+      "reportedInputTokens": 1497
+    },
+    {
+      "id": "jpr1-case-4-no-gain-pack-explicit-1",
+      "sha256": "da0428d2396e086b0fe45932c44458b4e976d2282d9995c160f09bfff81a1664",
+      "bytes": 5074,
+      "reportedInputTokens": 1118
+    },
+    {
+      "id": "jpr1-case-4-no-gain-native-current-1",
+      "sha256": "917c95a99c6fa7e3791158797919d9d03e8d80fb50f735f2b4b9895e68049e51",
+      "bytes": 5323,
+      "reportedInputTokens": 1175
+    },
+    {
+      "id": "jpr1-case-4-no-gain-pack-current-1",
+      "sha256": "679e56061a938514d4bb96e6407740f278bb00481a704c8b1eca733d75c5903b",
+      "bytes": 4692,
+      "reportedInputTokens": 1052
+    },
+    {
+      "id": "jpr1-case-4-no-gain-native-explicit-1",
+      "sha256": "02d823db168f3c49e65b52cf763ba345e1d4a2b89f47ff6edaa1d750c01223fe",
+      "bytes": 5705,
+      "reportedInputTokens": 1241
+    },
+    {
+      "id": "jpr1-case-1-versions-pack-explicit-2",
+      "sha256": "fb9741b1cbd9408b7854a36871eb0fe177d1a586b289c6a01c99223ad20c4699",
+      "bytes": 8576,
+      "reportedInputTokens": 2040
+    },
+    {
+      "id": "jpr1-case-1-versions-native-explicit-2",
+      "sha256": "c7628bc6a955c2827239b3b6f547d8e89fa90c74fd7ebababf1861c01abf4e9a",
+      "bytes": 27505,
+      "reportedInputTokens": 6670
+    },
+    {
+      "id": "jpr1-case-1-versions-pack-current-2",
+      "sha256": "96e4cd7efda9106dd0903a690c17f94a734bbe928f27a36154a345e833a0a1bc",
+      "bytes": 8194,
+      "reportedInputTokens": 1974
+    },
+    {
+      "id": "jpr1-case-1-versions-native-current-2",
+      "sha256": "9cbafff2ad94b05ef95298916b514c52bf0f79d8f01dd9897ab2cdc162600a06",
+      "bytes": 27123,
+      "reportedInputTokens": 6604
+    },
+    {
+      "id": "jpr1-case-2-partial-fanout-native-current-2",
+      "sha256": "96cb5ea2ad4d7e0229fe132182824049c60d2724c3363f89d961394df5280764",
+      "bytes": 9298,
+      "reportedInputTokens": 2164
+    },
+    {
+      "id": "jpr1-case-2-partial-fanout-pack-explicit-2",
+      "sha256": "7982fcce4861365bf6ec8c64cb55dd665a77f3a5d07b30731ad37dafcd2c021a",
+      "bytes": 6823,
+      "reportedInputTokens": 1525
+    },
+    {
+      "id": "jpr1-case-2-partial-fanout-native-explicit-2",
+      "sha256": "c457e92e2efa5f0bacddd90faeef6c0edca47dd39ca5ba706e06f6da4cc3eb98",
+      "bytes": 9680,
+      "reportedInputTokens": 2230
+    },
+    {
+      "id": "jpr1-case-2-partial-fanout-pack-current-2",
+      "sha256": "4d9b38ec119337f0aa6b3ec0fc8b3c03a2c403e919a2cf7657bcafd11507ee0c",
+      "bytes": 6441,
+      "reportedInputTokens": 1459
+    },
+    {
+      "id": "jpr1-case-3-unrelated-equal-pack-current-2",
+      "sha256": "a057a47a9a99325f3719dacfe54b92f9b9135635db2f324750b0add0551015e8",
+      "bytes": 6582,
+      "reportedInputTokens": 1497
+    },
+    {
+      "id": "jpr1-case-3-unrelated-equal-native-current-2",
+      "sha256": "b1ce7fbbf84f98d6f7229aa84588c4b3529a7ffc20a0239edde599b41bd524fa",
+      "bytes": 11122,
+      "reportedInputTokens": 2750
+    },
+    {
+      "id": "jpr1-case-3-unrelated-equal-pack-explicit-2",
+      "sha256": "b2b864485885f7af43e572a74c5f651ea787079bc7e15a2e14303223cbe87b2e",
+      "bytes": 6964,
+      "reportedInputTokens": 1563
+    },
+    {
+      "id": "jpr1-case-3-unrelated-equal-native-explicit-2",
+      "sha256": "197abcc9001f5b101ec2731c0e7e7a5b966b2c4bcef4812e43f98f1ce30fde24",
+      "bytes": 11504,
+      "reportedInputTokens": 2816
+    },
+    {
+      "id": "jpr1-case-4-no-gain-native-explicit-2",
+      "sha256": "02d823db168f3c49e65b52cf763ba345e1d4a2b89f47ff6edaa1d750c01223fe",
+      "bytes": 5705,
+      "reportedInputTokens": 1241
+    },
+    {
+      "id": "jpr1-case-4-no-gain-pack-current-2",
+      "sha256": "679e56061a938514d4bb96e6407740f278bb00481a704c8b1eca733d75c5903b",
+      "bytes": 4692,
+      "reportedInputTokens": 1052
+    },
+    {
+      "id": "jpr1-case-4-no-gain-native-current-2",
+      "sha256": "917c95a99c6fa7e3791158797919d9d03e8d80fb50f735f2b4b9895e68049e51",
+      "bytes": 5323,
+      "reportedInputTokens": 1175
+    },
+    {
+      "id": "jpr1-case-4-no-gain-pack-explicit-2",
+      "sha256": "da0428d2396e086b0fe45932c44458b4e976d2282d9995c160f09bfff81a1664",
+      "bytes": 5074,
+      "reportedInputTokens": 1118
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "scope": "Canonical pinned-input prototype only; a same-author reverser plus old independent oracle is not a new independent key-codec oracle. No provider calls, no production activation.",
+  "rows": [
+    {
+      "id": "p13-copy/case-1-versions",
+      "family": "p13-copy",
+      "mode": "pack-6",
+      "originalFile": "benchmark/views/p13-copy/case-1-versions/result/pack-6.txt",
+      "file": "p13-copy--case-1-versions.txt",
+      "sourceSHA256": "f65905dfb83ca768108d86619bf31f17ab12536e91d4fd8770f07c7e64c3de54",
+      "candidateSHA256": "c6a2e29287f007718a3761354a0859eb988e90494800426886904ff8aca2f60f",
+      "originalBytes": 3944,
+      "candidateBytes": 3906,
+      "proposalBytes": 3906,
+      "changedObjects": 1,
+      "reason": "prototype-byte-smaller",
+      "tokens": {
+        "original": 1180,
+        "byteSelected": 1168,
+        "proposal": 1168
+      }
+    },
+    {
+      "id": "p13-copy/case-2-partial-fanout",
+      "family": "p13-copy",
+      "mode": "pack-2",
+      "originalFile": "benchmark/views/p13-copy/case-2-partial-fanout/result/pack-2.txt",
+      "file": "p13-copy--case-2-partial-fanout.txt",
+      "sourceSHA256": "cd33a8aa97fb820d49c7d624a4d47cf0375d213fa3d317fa48b194ed3a7535c1",
+      "candidateSHA256": "d68748c55abd31bc6a7235539c9a65df428181f69da9c76799f2089652cdbbad",
+      "originalBytes": 3146,
+      "candidateBytes": 3108,
+      "proposalBytes": 3108,
+      "changedObjects": 1,
+      "reason": "prototype-byte-smaller",
+      "tokens": {
+        "original": 874,
+        "byteSelected": 862,
+        "proposal": 862
+      }
+    },
+    {
+      "id": "p13-copy/case-3-unrelated-equal",
+      "family": "p13-copy",
+      "mode": "pack-6",
+      "originalFile": "benchmark/views/p13-copy/case-3-unrelated-equal/result/pack-6.txt",
+      "file": "p13-copy--case-3-unrelated-equal.txt",
+      "sourceSHA256": "6c67a5e131ffb234df978b95cf0c0bd32d7d38692e7590ea46381dd6217f5c07",
+      "candidateSHA256": "6c67a5e131ffb234df978b95cf0c0bd32d7d38692e7590ea46381dd6217f5c07",
+      "originalBytes": 3256,
+      "candidateBytes": 3256,
+      "proposalBytes": 3330,
+      "changedObjects": 1,
+      "reason": "instruction-overhead-exceeds-saving",
+      "tokens": {
+        "original": 891,
+        "byteSelected": 891,
+        "proposal": 916
+      }
+    },
+    {
+      "id": "p13-copy/case-4-no-gain",
+      "family": "p13-copy",
+      "mode": "pack-2",
+      "originalFile": "benchmark/views/p13-copy/case-4-no-gain/result/pack-2.txt",
+      "file": "p13-copy--case-4-no-gain.txt",
+      "sourceSHA256": "b358c4ce8db955b90c3986198d88c2d6317f81515170e5592a4c5d79c6f1197d",
+      "candidateSHA256": "b358c4ce8db955b90c3986198d88c2d6317f81515170e5592a4c5d79c6f1197d",
+      "originalBytes": 2101,
+      "candidateBytes": 2101,
+      "proposalBytes": 2101,
+      "changedObjects": 0,
+      "reason": "unchanged",
+      "tokens": {
+        "original": 618,
+        "byteSelected": 618,
+        "proposal": 618
+      }
+    },
+    {
+      "id": "multihop-copy/case-1-versions",
+      "family": "multihop-copy",
+      "mode": "pack-6",
+      "originalFile": "benchmark/views/multihop-copy/case-1-versions/result/pack-6.txt",
+      "file": "multihop-copy--case-1-versions.txt",
+      "sourceSHA256": "40651de7659a838de69d9a2faca6017c7fbced5cb4e9f3310775b51d3e477f09",
+      "candidateSHA256": "749df0ee628e84efbd8ec67f61dae04632e0d6905b655934403af7d7f4d530a2",
+      "originalBytes": 3530,
+      "candidateBytes": 3492,
+      "proposalBytes": 3492,
+      "changedObjects": 1,
+      "reason": "prototype-byte-smaller",
+      "tokens": {
+        "original": 1109,
+        "byteSelected": 1097,
+        "proposal": 1097
+      }
+    },
+    {
+      "id": "multihop-copy/case-2-partial-fanout",
+      "family": "multihop-copy",
+      "mode": "pack-2",
+      "originalFile": "benchmark/views/multihop-copy/case-2-partial-fanout/result/pack-2.txt",
+      "file": "multihop-copy--case-2-partial-fanout.txt",
+      "sourceSHA256": "085e998d58734956e14dad2e2575069711e49e3d78db9603970b3626021669b7",
+      "candidateSHA256": "085e998d58734956e14dad2e2575069711e49e3d78db9603970b3626021669b7",
+      "originalBytes": 3967,
+      "candidateBytes": 3967,
+      "proposalBytes": 3967,
+      "changedObjects": 0,
+      "reason": "unchanged",
+      "tokens": {
+        "original": 1266,
+        "byteSelected": 1266,
+        "proposal": 1266
+      }
+    },
+    {
+      "id": "multihop-copy/case-3-unrelated-equal",
+      "family": "multihop-copy",
+      "mode": "pack-6",
+      "originalFile": "benchmark/views/multihop-copy/case-3-unrelated-equal/result/pack-6.txt",
+      "file": "multihop-copy--case-3-unrelated-equal.txt",
+      "sourceSHA256": "a5a585e6c36b5a6f2c1afb84b47ae33a538d173b5db50494d00de57dbcf2dfa8",
+      "candidateSHA256": "a5a585e6c36b5a6f2c1afb84b47ae33a538d173b5db50494d00de57dbcf2dfa8",
+      "originalBytes": 2647,
+      "candidateBytes": 2647,
+      "proposalBytes": 2721,
+      "changedObjects": 1,
+      "reason": "instruction-overhead-exceeds-saving",
+      "tokens": {
+        "original": 770,
+        "byteSelected": 770,
+        "proposal": 795
+      }
+    },
+    {
+      "id": "multihop-copy/case-4-no-gain",
+      "family": "multihop-copy",
+      "mode": "native",
+      "originalFile": "benchmark/views/multihop-copy/case-4-no-gain/result/native.txt",
+      "file": "multihop-copy--case-4-no-gain.txt",
+      "sourceSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+      "candidateSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+      "originalBytes": 1406,
+      "candidateBytes": 1406,
+      "proposalBytes": 1406,
+      "changedObjects": 0,
+      "reason": "not-canonical-existing-pack",
+      "tokens": {
+        "original": 438,
+        "byteSelected": 438,
+        "proposal": 438
+      }
+    },
+    {
+      "id": "kafka-search/difference",
+      "family": "kafka-search",
+      "mode": "pack-2",
+      "originalFile": "benchmark/views/kafka-search/difference/result/pack-2.txt",
+      "file": "kafka-search--difference.txt",
+      "sourceSHA256": "cd55397145454f4a62bfa70f51ab33ad91aeead401a25e38b08bb3ae638ec1a0",
+      "candidateSHA256": "cd55397145454f4a62bfa70f51ab33ad91aeead401a25e38b08bb3ae638ec1a0",
+      "originalBytes": 2306,
+      "candidateBytes": 2306,
+      "proposalBytes": 2373,
+      "changedObjects": 1,
+      "reason": "instruction-overhead-exceeds-saving",
+      "tokens": {
+        "original": 703,
+        "byteSelected": 703,
+        "proposal": 724
+      }
+    },
+    {
+      "id": "kafka-search/identities",
+      "family": "kafka-search",
+      "mode": "pack-0",
+      "originalFile": "benchmark/views/kafka-search/identities/result/pack-0.txt",
+      "file": "kafka-search--identities.txt",
+      "sourceSHA256": "30540db479a0f6755c7e45d1d789d1e285312482f1286eca0f4b163714bd854a",
+      "candidateSHA256": "30540db479a0f6755c7e45d1d789d1e285312482f1286eca0f4b163714bd854a",
+      "originalBytes": 1435,
+      "candidateBytes": 1435,
+      "proposalBytes": 1502,
+      "changedObjects": 1,
+      "reason": "instruction-overhead-exceeds-saving",
+      "tokens": {
+        "original": 459,
+        "byteSelected": 459,
+        "proposal": 480
+      }
+    },
+    {
+      "id": "kafka-search/limited",
+      "family": "kafka-search",
+      "mode": "pack-0",
+      "originalFile": "benchmark/views/kafka-search/limited/result/pack-0.txt",
+      "file": "kafka-search--limited.txt",
+      "sourceSHA256": "8dc5b8d245feb62b6f916abc8aa13a4d6d50210d88a53b44cc30e1117d47280b",
+      "candidateSHA256": "8dc5b8d245feb62b6f916abc8aa13a4d6d50210d88a53b44cc30e1117d47280b",
+      "originalBytes": 1493,
+      "candidateBytes": 1493,
+      "proposalBytes": 1560,
+      "changedObjects": 1,
+      "reason": "instruction-overhead-exceeds-saving",
+      "tokens": {
+        "original": 450,
+        "byteSelected": 450,
+        "proposal": 471
+      }
+    },
+    {
+      "id": "kafka-search/no-gain",
+      "family": "kafka-search",
+      "mode": "native",
+      "originalFile": "benchmark/views/kafka-search/no-gain/result/native.txt",
+      "file": "kafka-search--no-gain.txt",
+      "sourceSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "candidateSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+      "originalBytes": 154,
+      "candidateBytes": 154,
+      "proposalBytes": 154,
+      "changedObjects": 0,
+      "reason": "not-canonical-existing-pack",
+      "tokens": {
+        "original": 48,
+        "byteSelected": 48,
+        "proposal": 48
+      }
+    }
+  ],
+  "fullInputDiagnostics": {
+    "current": {
+      "originalPackInput": 11548,
+      "keyProbeInput": 11500
+    },
+    "explicit": {
+      "originalPackInput": 12428,
+      "keyProbeInput": 12380
+    }
+  },
+  "modelRequests": 0,
+  "retainedReproducer": {
+    "file": "scripts/observed-output/json-pack/key-prefix-probe.mjs",
+    "sha256": "76aa6822cbbcf486fd720076673d468fb11d16d0b86c1d8d3e7b68ed7d91d570",
+    "originalPrototypeSHA256": "499a01ee1b4685c46491b3cfaa4a7481e4e73ab2162cdbbaf39403386a9377a6",
+    "adaptation": "CLI input/output paths and repository-relative oracle import; all generated view bytes reproduced exactly."
+  },
+  "measurementMethod": "Pinned official Nemotron tokenizer via named-fields/tokens.py; text_count on original/selected/proposed evidence. Reproduce each live Pack input exactly, then replace only its completed-result text with the selected probe view; preserve system, question, call display and answer contract. No model response or output-length assumption was added.",
+  "sourceArchiveSHA256": "75de48f1c985ea5ceb174d7f0980d667e89a2d8511729c021c817cc3be486053"
+}

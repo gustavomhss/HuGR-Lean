@@ -1,0 +1,219 @@
+{
+  "schema": "contract-p13-native-qualification-1",
+  "campaignID": "P13-20261206-contract-replication-1",
+  "mode": "fixture",
+  "status": "qualified",
+  "passed": true,
+  "failure": null,
+  "failures": [],
+  "identity": {
+    "head": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+    "workflowSHA": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+    "runId": "47736516807",
+    "runAttempt": "1",
+    "platform": "linux"
+  },
+  "sourceIdentity": {
+    "executionFreezeCommit": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+    "qualificationSourceCommit": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+    "deliveredSourceTree": "af7d9732e7d5cc8890c848cff57591f463bd7b37",
+    "sourceSHA256": {
+      "scripts/observed-output/contract-p13/plan.mjs": "807cc745e8745727280e20821b4a57059b10dc050835a78589c7fa9cc0f76b27",
+      "scripts/observed-output/contract-p13/admission.mjs": "795db5d7a28fb71a50fbd83e01d3344a1974c695bd902b417389bd612332caf9",
+      "scripts/observed-output/contract-p13/native-run.mjs": "dff110cddad9cbb893520f79d9a7adc62e5f400de8071b976670c46e7ef5bff1",
+      "scripts/observed-output/contract-p13/runner.mjs": "d6e96ecc397af80f582b4608384a10a038c53b01c3a21a1b3f4f909b7836ad74",
+      "scripts/observed-output/contract-p13/gateway.mjs": "11656d257c9c4acd348f0ef1a4e02727c7c85a91fea8d7c72a9541e60dbbcdcd",
+      "scripts/observed-output/contract-p13/ci_network_bootstrap.py": "2aae2b182c7f1419bc909c9cf87881b8dd9e53c7ea3b84223659859bffb514b9",
+      "scripts/observed-output/contract-p13/test_ci_network_bootstrap.py": "5cb58583051fe8e3f45bbe269a144cf4e30dc2b5ff97448e72b65d0c999dfe73",
+      "fixtures/observed-output/contract-p13/planning/launch.py": "5900056d368b36e660c6a942f3615ae514050e795620823fb3de184ef0eb140d",
+      "fixtures/observed-output/contract-p13/planning/test_launch.py": "294a7288e6bf97a4aecdfe2d38fcf3bcab763ffa6636d3fa68c0a4d12bae2752",
+      ".github/workflows/contract-p13-replication.yml": "39f8abc976520f79f98cd2634b5f32dc51a083fa262474119cfd4b8dfc4d69ee",
+      "tests/contract-p13-driver.test.ts": "a5cf5d6a69a6545ec4ecc02d058320b27ba4f737f8ac65d8ce9684cfc872c826",
+      "tests/contract-p13-gateway.test.ts": "7cb0f61aa9e6da6ddce3e5ad747d5c5304320907bbd840c4ee13477e096e426c",
+      "tests/observed-output-native-stop-diagnostic.test.ts": "028a1cc40576ebe16a7dff1d17487d232ef16b1f1c88748ebb611db77af7fd74",
+      "scripts/observed-output/native-stop-diagnostic/observer.mjs": "3e75bf00b9395085eda1d3fa4b57143953922aab63f908eb49c11cc79e98a862",
+      "scripts/observed-output/native-stop-diagnostic/process.mjs": "ded2372923bb5759927fe29ca748d014f48b679bcc2df0c7f08975fcdefaf92b",
+      "diagnostics/native-stop-repro/resource-sampler.mjs": "fc8ed92f1432032167cfd4567f91396eb53e7302e36ca88982f831faa029f2df",
+      "diagnostics/native-stop-repro/owned-process-probe.mjs": "c1f674297a0406b6cda5b1e80bc26e8edf1daba42239215f679d92945457d4c3",
+      "diagnostics/native-stop-repro/ci-network-identity.mjs": "99b63fa074da46f598acf8c480c67e825c7f8f1b1f68802562287512477ef373",
+      "scripts/observed-output/integration-runtime.sh": "7b68421558cce1d835d202f20b7d05c5322c6e07bf7421ee5527183ae1b96c08"
+    }
+  },
+  "inputBundle": {
+    "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+    "pinsSHA256": "7c8c0b87740d7d015d0818c1101e2aa4ae7ecf0494393476295f27d5cc117ba9",
+    "methodSourceSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+    "historicalSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1"
+  },
+  "policy": {
+    "schema": "contract-p13-policy-1",
+    "plannedSlots": 32,
+    "maximumDispatchAttempts": 32,
+    "maximumDispatchAttemptsPerSlot": 1,
+    "operatorRetries": 0,
+    "replacementSlots": 0,
+    "modelRepairs": 0,
+    "availabilityModelProbes": 0,
+    "fallback": false,
+    "workflowMilliseconds": 300000,
+    "cleanupReserveMilliseconds": 10000,
+    "minimumIntervalAfterFinishMilliseconds": 10000,
+    "outputTokens": 4096,
+    "temperature": 0,
+    "resourceSampleMilliseconds": 100,
+    "hostRetries": "Pinned native policy unchanged; subsequent dispatches rejected locally and campaign stopped",
+    "transport": "One fixed OpenRouter POST per slot, budget consumed durably before dispatch; no forwarding retry or redirect",
+    "nativeCredential": "Synthetic per-slot credential only; real credential held by gateway, never native environment or configuration",
+    "configOverlay": {
+      "baseURL": "per-slot owned loopback gateway",
+      "apiKey": "per-slot synthetic credential",
+      "small_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "lsp": false,
+      "formatter": false
+    },
+    "unknownUsage": "Unknown remains unknown; independently observed unique SDK attempt usage retained"
+  },
+  "currentNativeInstallation": {
+    "schema": "contract-p13-current-native-installation-1",
+    "sourceFile": "/tmp/louis100-p13-evidence-47736516807-1/native-dependency-installation/report.json",
+    "directory": "/tmp/louis100-p13-dependencies-47736516807-1",
+    "installation": {
+      "file": "native-dependencies/current-installation.json",
+      "bytes": 8485,
+      "sha256": "72df890bb7caaf26f47ea3199663161146e4dab009fd7ae81801e178387e01bf"
+    },
+    "validationSHA256": "8c485251f44e04d60ad85044650622854fe880e2fdc670be9e2ac18598a39e71"
+  },
+  "controls": [
+    {
+      "slotID": "case-1-versions-native-current-1",
+      "contract": "current",
+      "passed": true,
+      "observationComplete": true,
+      "syntheticAnswerExact": true,
+      "observedSyntheticUsage": {
+        "inputTokens": 42,
+        "outputTokens": 7,
+        "primaryTokens": 49,
+        "reportedCost": 0
+      }
+    },
+    {
+      "slotID": "case-1-versions-native-explicit-1",
+      "contract": "explicit",
+      "passed": true,
+      "observationComplete": true,
+      "syntheticAnswerExact": true,
+      "observedSyntheticUsage": {
+        "inputTokens": 42,
+        "outputTokens": 7,
+        "primaryTokens": 49,
+        "reportedCost": 0
+      }
+    }
+  ],
+  "gateway": {
+    "schema": "contract-p13-gateway-1",
+    "mode": "fixture",
+    "stopped": false,
+    "closed": true,
+    "storageFailed": false,
+    "violations": [],
+    "totals": {
+      "dispatchAttempts": 2,
+      "forwardedRequests": 2,
+      "rejectedRequests": 0
+    },
+    "usageUnknown": true,
+    "forwardingMeaning": "ClientRequest finish is local transport completion, not remote acceptance or usage",
+    "slots": [
+      {
+        "slotID": "case-1-versions-native-current-1",
+        "ordinal": 1,
+        "reservedAt": "2026-12-07T02:35:09.913Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 708,
+          "receivedBytes": 708,
+          "sha256": "7bb050d063faa467690393f4ceee0cced978f2c13a8b839835d388f112c1d187",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 26902,
+          "sha256": "fa743f39d758d12c3d422295a8ed9816c51e4e23da17dc4994b88d725a84e22d",
+          "delivery": {
+            "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "6604bb38da6ab3d7a138e1074aabeceaa120d7bae82f783e8e00a802095e123f"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-1-versions-native-explicit-1",
+        "ordinal": 2,
+        "reservedAt": "2026-12-07T02:35:31.484Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 708,
+          "receivedBytes": 708,
+          "sha256": "ad98e1db46e48f7a78e7f692976a1e47933cb50208a4736aaf2c3fd835247398",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 27543,
+          "sha256": "3913fa4efe83fa8d6b017b620f6c07df96c401407bf636b1c1cfadf17aa4799a",
+          "delivery": {
+            "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "43c29124091bfef124e3b4319ed16eb1bcd61043bca605f7f9679944936974db"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "expectedSyntheticAnswer": "{\"answer\":{\"synthetic\":true},\"limitations\":[]}",
+  "expectedSyntheticUsage": {
+    "inputTokens": 42,
+    "outputTokens": 7,
+    "primaryTokens": 49,
+    "reportedCost": 0
+  },
+  "realProviderDispatchAttempts": 0,
+  "syntheticDispatchAttempts": 2
+}

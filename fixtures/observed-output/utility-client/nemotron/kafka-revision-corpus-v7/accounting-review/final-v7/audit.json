@@ -1,0 +1,3479 @@
+{
+  "scope": "Read-only accounting, native observation and retained-file reconciliation; no semantic grading, execution, correction or rerun.",
+  "campaign": "/workspace/scratch/4a5060ca59f0/kafka-revision-corpus-v7",
+  "frozenBundle": "/workspace/scratch/4a5060ca59f0/kafka-revision-client-bundle-v7",
+  "manifestSHA256": "9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d",
+  "originalReportSHA256": "7c89380f9add1174882bf4e22ed6724e3a4fd05e1cfca0b1da55734eb254a675",
+  "harnessSHA256": {
+    "utility-kafka-revision.mjs": "c31e05847994a95a87e7449afd0e20c33e7e9f4a911d76aa4d0246f225e48644",
+    "utility-client.mjs": "1f037f1ea7920c02fc327dcedb9395d56685269a4323121070f87da55e3f177b",
+    "utility-client-evidence.mjs": "bebe72862faf62e181289bc2d3b8bf465fa6ee0a22b043f2c3b5ed8d452f79cf",
+    "utility-client-native-events.mjs": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1"
+  },
+  "auditScriptSHA256": "4383c7e13c7ff27babf86e5bf37d22e4c9293936d5356d74f45916e01d8ad0f7",
+  "outcome": "retained accounting reconciles exactly; one native cleanup failure remains unknown",
+  "issues": [],
+  "originalReportUnchanged": true,
+  "originalReport": {
+    "status": "unpromoted; agent semantic grading and independent evidence review required",
+    "plannedSessions": 18,
+    "attemptedSessions": 18,
+    "observedModelCalls": 18,
+    "providerRequestCount": null,
+    "families": {
+      "kafka": {
+        "primaryTotals": {
+          "native": 10975,
+          "candidate": null,
+          "task": 7519
+        },
+        "reductionVsNative": null,
+        "reductionVsTaskWorkflow": null
+      }
+    },
+    "allCriticalAnswersCorrect": null,
+    "limitation": "SDK observations after the pinned adapter, not raw provider HTTP/SSE; zero/missing primary counters unknown"
+  },
+  "reportRecomputedExactly": true,
+  "physical": {
+    "planned": 18,
+    "attempted": 18,
+    "structuralSuccesses": 17,
+    "distinctNativeSessions": 18,
+    "sdkAttempts": 18,
+    "outerSpans": 18,
+    "nativeRetries": 0,
+    "providerRequestCount": null,
+    "inputTokensObserved": 15892,
+    "outputTokensObserved": 4956,
+    "primaryTokensObservedAcrossAllLeaves": 20848,
+    "primaryTokensAcceptedForCompleteCampaign": null,
+    "knownPrimaryTokensSubtotal": 20341,
+    "observedTokensInUnknownTrials": [
+      {
+        "session": "kafka-no-gain-candidate-2",
+        "primaryTokensObserved": 507
+      }
+    ],
+    "reportedMonetaryCostObserved": 0,
+    "minimumStartIntervalMilliseconds": 11595
+  },
+  "logical": {
+    "cells": 24,
+    "physicalSessions": 18,
+    "reusedCells": 6,
+    "reuse": [
+      {
+        "family": "kafka",
+        "case": "identities",
+        "trial": 1,
+        "condition": "task",
+        "session": "kafka-identities-native-1",
+        "reused": true
+      },
+      {
+        "family": "kafka",
+        "case": "limited",
+        "trial": 1,
+        "condition": "task",
+        "session": "kafka-limited-native-1",
+        "reused": true
+      },
+      {
+        "family": "kafka",
+        "case": "no-gain",
+        "trial": 1,
+        "condition": "task",
+        "session": "kafka-no-gain-native-1",
+        "reused": true
+      },
+      {
+        "family": "kafka",
+        "case": "identities",
+        "trial": 2,
+        "condition": "task",
+        "session": "kafka-identities-native-2",
+        "reused": true
+      },
+      {
+        "family": "kafka",
+        "case": "limited",
+        "trial": 2,
+        "condition": "task",
+        "session": "kafka-limited-native-2",
+        "reused": true
+      },
+      {
+        "family": "kafka",
+        "case": "no-gain",
+        "trial": 2,
+        "condition": "task",
+        "session": "kafka-no-gain-native-2",
+        "reused": true
+      }
+    ],
+    "totals": {
+      "native": {
+        "cells": 8,
+        "primaryTokens": 10975,
+        "knownPrimaryTokensSubtotal": 10975,
+        "unknownCells": []
+      },
+      "candidate": {
+        "cells": 8,
+        "primaryTokens": null,
+        "knownPrimaryTokensSubtotal": 7974,
+        "unknownCells": [
+          "kafka-no-gain-candidate-2"
+        ]
+      },
+      "task": {
+        "cells": 8,
+        "primaryTokens": 7519,
+        "knownPrimaryTokensSubtotal": 7519,
+        "unknownCells": []
+      }
+    }
+  },
+  "retention": {
+    "files": 312,
+    "bytes": 2105602,
+    "runtimeDirectoryNotRead": true,
+    "note": "Only the six final campaign files and the 17 emitted files per planned session are read. No credential/runtime stores are traversed."
+  },
+  "csvSemantics": {
+    "primary_tokens": "Accepted session total; blank means unknown and is never zero-filled.",
+    "input_tokens": "Observed inclusive input summed once per SDK leaf, including failed/uncosted trials.",
+    "output_tokens": "Observed inclusive output summed once per SDK leaf; reasoning/cache details are not added again.",
+    "reported_monetary_cost": "Literal SDK-delivered provider metadata sum, including unqualified trials; this is not a billing receipt.",
+    "logical": "Six task cells reuse their own round's native result. Logical rows are comparison cells, not additional physical spend."
+  },
+  "limits": [
+    "SDK-boundary observations, not raw provider HTTP/SSE; provider HTTP request count remains unknown.",
+    "Partial CLI events remain separate from the complete native SSE/export transcript.",
+    "No semantic or promotion decision is made by this audit; unknown accounting remains unknown."
+  ],
+  "sessions": [
+    {
+      "session": "kafka-difference-native-1",
+      "family": "kafka",
+      "case": "difference",
+      "condition": "native",
+      "trial": 1,
+      "attempted": true,
+      "nativeSessionID": "ses_db7dad94effecq2awbp4pky3vf",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 35272,
+      "nativeEvents": 120,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 48,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 1,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7dad94effecq2awbp4pky3vf",
+          "partID": "prt_248255071001APqMe9a3pLI8jJ"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 2224,
+      "outputTokensObserved": 200,
+      "primaryTokensObserved": 2424,
+      "primaryTokensAccepted": 2424,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "46a571671ef85f1ba4815b5072b48b7c",
+          "spanId": "81375af0ac7198e0",
+          "parentSpanId": "2c9e8eae54810700",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506733-ZPby6RKV0zmfDEwmDMez",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "71fdacd9cf62187dd8506c6fd97eb61e2600698348d4409c2094c89a07d449cb",
+          "textBytes": 713,
+          "usage": {
+            "primaryTokens": 2424,
+            "inputTokens": 2224,
+            "outputTokens": 200,
+            "reported": {
+              "ai.usage.inputTokens": 2224,
+              "ai.usage.inputTokenDetails.noCacheTokens": 2224,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 200,
+              "ai.usage.outputTokenDetails.textTokens": 200,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 2424,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 2224,
+              "gen_ai.usage.output_tokens": 200
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 2224,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 200,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 2424,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "46a571671ef85f1ba4815b5072b48b7c",
+          "spanId": "81375af0ac7198e0",
+          "messageID": "msg_248252f68001GIOA3WCicU87rx",
+          "startPartID": "prt_248255071001APqMe9a3pLI8jJ",
+          "finishPartID": "prt_248255f27001IaEwvZ27VPhGTj"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 103,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 14457.820053999998
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 83,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 16967.110319,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:38:43.880Z",
+        "closedAt": "2026-12-05T21:38:59.445Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:38:59.406Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506739406,
+        "ended": true,
+        "bytes": 35272,
+        "records": 120,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506739444,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:38:59.406Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 39,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-difference-candidate-1",
+      "family": "kafka",
+      "case": "difference",
+      "condition": "candidate",
+      "trial": 1,
+      "attempted": true,
+      "nativeSessionID": "ses_db7da9716ffeCtuodRK3GklNNO",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 48928,
+      "nativeEvents": 182,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 109,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 2,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7da9716ffeCtuodRK3GklNNO",
+          "partID": "prt_2482586b80014ccg96y20pKaV2"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 1196,
+      "outputTokensObserved": 514,
+      "primaryTokensObserved": 1710,
+      "primaryTokensAccepted": 1710,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "154ad94e6543bfe4a332bf69c63f6556",
+          "spanId": "4fb5de7d3c1b5afa",
+          "parentSpanId": "3feea77536ec3836",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506747-lvXjUxDVxSqTiRJ4qr55",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "1cce7fb3bd5461ade158444fe8a06d97396f148572f366ebe4eb1b1131325982",
+          "textBytes": 1823,
+          "usage": {
+            "primaryTokens": 1710,
+            "inputTokens": 1196,
+            "outputTokens": 514,
+            "reported": {
+              "ai.usage.inputTokens": 1196,
+              "ai.usage.inputTokenDetails.noCacheTokens": 1196,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 514,
+              "ai.usage.outputTokenDetails.textTokens": 514,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 1710,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 1196,
+              "gen_ai.usage.output_tokens": 514
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 1196,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 514,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 1710,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "154ad94e6543bfe4a332bf69c63f6556",
+          "spanId": "4fb5de7d3c1b5afa",
+          "messageID": "msg_248256f0c00109Jn1zMN9NbNns",
+          "startPartID": "prt_2482586b80014ccg96y20pKaV2",
+          "finishPartID": "prt_24825bdd6001gNNxqdal5rafgq"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 170,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 21738.78187
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 151,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 24349.785464999997,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:39:00.838Z",
+        "closedAt": "2026-12-05T21:39:23.804Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:39:23.759Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506763759,
+        "ended": true,
+        "bytes": 48928,
+        "records": 182,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506763803,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:39:23.759Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 45,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-difference-task-1",
+      "family": "kafka",
+      "case": "difference",
+      "condition": "task",
+      "trial": 1,
+      "attempted": true,
+      "nativeSessionID": "ses_db7da37fcffeebdKrz7ur2Sn3w",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 29953,
+      "nativeEvents": 123,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 51,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 1,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7da37fcffeebdKrz7ur2Sn3w",
+          "partID": "prt_24825ec22001Z6C3tYMzYUlu4k"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 495,
+      "outputTokensObserved": 201,
+      "primaryTokensObserved": 696,
+      "primaryTokensAccepted": 696,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "b15923df73ea04d894c19ef5058b087e",
+          "spanId": "e4e46e52829b7bf7",
+          "parentSpanId": "b6c7472e10ebff59",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506773-R78wffADNbiBO7mkR28Y",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "4bf9845893d778ad73f7a10d4e396d1ad3830130d83d14403654dee1f2607c1d",
+          "textBytes": 704,
+          "usage": {
+            "primaryTokens": 696,
+            "inputTokens": 495,
+            "outputTokens": 201,
+            "reported": {
+              "ai.usage.inputTokens": 495,
+              "ai.usage.inputTokenDetails.noCacheTokens": 495,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 201,
+              "ai.usage.outputTokenDetails.textTokens": 201,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 696,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 495,
+              "gen_ai.usage.output_tokens": 201
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 495,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 201,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 696,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "b15923df73ea04d894c19ef5058b087e",
+          "spanId": "e4e46e52829b7bf7",
+          "messageID": "msg_24825cdd8001ZcNLdnkXr9jEti",
+          "startPartID": "prt_24825ec22001Z6C3tYMzYUlu4k",
+          "finishPartID": "prt_2482603d00010ldz5JG4HdtZLl"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 237,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 15320.722792
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 219,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 17935.382247999994,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:39:25.197Z",
+        "closedAt": "2026-12-05T21:39:41.746Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:39:41.719Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506781719,
+        "ended": true,
+        "bytes": 29953,
+        "records": 123,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506781745,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:39:41.719Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 27,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-identities-candidate-1",
+      "family": "kafka",
+      "case": "identities",
+      "condition": "candidate",
+      "trial": 1,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d9f2bfffelvL6xD4qT6XZc4",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 32468,
+      "nativeEvents": 129,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 57,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 1,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d9f2bfffelvL6xD4qT6XZc4",
+          "partID": "prt_24826245a001bxxq834TS2U8bI"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 732,
+      "outputTokensObserved": 222,
+      "primaryTokensObserved": 954,
+      "primaryTokensAccepted": 954,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "e30ca3ab1beea51ac7d56ca0b26756a8",
+          "spanId": "4f9f4ba38e7128ba",
+          "parentSpanId": "7a16beaf603be2bf",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506788-uMaGqL2hbCEXzrsL0gPw",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "c4f34a16cca1f2c1733aaf7fc360f48ce11b6972d647cfb49f3e9ba516150155",
+          "textBytes": 888,
+          "usage": {
+            "primaryTokens": 954,
+            "inputTokens": 732,
+            "outputTokens": 222,
+            "reported": {
+              "ai.usage.inputTokens": 732,
+              "ai.usage.inputTokenDetails.noCacheTokens": 732,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 222,
+              "ai.usage.outputTokenDetails.textTokens": 222,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 954,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 732,
+              "gen_ai.usage.output_tokens": 222
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 732,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 222,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 954,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "e30ca3ab1beea51ac7d56ca0b26756a8",
+          "spanId": "4f9f4ba38e7128ba",
+          "messageID": "msg_2482613d4001bnSA10LYM41E4H",
+          "startPartID": "prt_24826245a001bxxq834TS2U8bI",
+          "finishPartID": "prt_248263ffe0011R2HVbsGJID0o7"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 304,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 12996.764637
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 286,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 15307.22525000001,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:39:42.925Z",
+        "closedAt": "2026-12-05T21:39:57.060Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:39:57.010Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506797010,
+        "ended": true,
+        "bytes": 32468,
+        "records": 129,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506797059,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:39:57.010Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 50,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-identities-native-1",
+      "family": "kafka",
+      "case": "identities",
+      "condition": "native",
+      "trial": 1,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d9b675ffe0q9QJHbfeZsD21",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 27376,
+      "nativeEvents": 107,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 35,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 1,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d9b675ffe0q9QJHbfeZsD21",
+          "partID": "prt_2482667da001HYqabHdxeV9NJ0"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 986,
+      "outputTokensObserved": 142,
+      "primaryTokensObserved": 1128,
+      "primaryTokensAccepted": 1128,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "90669bba416200fc4b61306776adb6dc",
+          "spanId": "46ee623370c63ed4",
+          "parentSpanId": "e6811f02af07972f",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506805-FJjb1Z95Rxv9Oy1GC0w9",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "aed1f62807125a681cad94bb5f6060f53b674a2a181f12d3d5d56c111cc64e3b",
+          "textBytes": 632,
+          "usage": {
+            "primaryTokens": 1128,
+            "inputTokens": 986,
+            "outputTokens": 142,
+            "reported": {
+              "ai.usage.inputTokens": 986,
+              "ai.usage.inputTokenDetails.noCacheTokens": 986,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 142,
+              "ai.usage.outputTokenDetails.textTokens": 142,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 1128,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 986,
+              "gen_ai.usage.output_tokens": 142
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 986,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 142,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 1128,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "90669bba416200fc4b61306776adb6dc",
+          "spanId": "46ee623370c63ed4",
+          "messageID": "msg_248264f81001QNKzkBxEir07ti",
+          "startPartID": "prt_2482667da001HYqabHdxeV9NJ0",
+          "finishPartID": "prt_248268ebb001dS668Ed4L5ig34"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 372,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 17712.657349999994
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 353,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 20192.857114000013,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:39:58.353Z",
+        "closedAt": "2026-12-05T21:40:17.260Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:40:17.219Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506817219,
+        "ended": true,
+        "bytes": 27376,
+        "records": 107,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506817259,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:40:17.219Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 41,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-limited-native-1",
+      "family": "kafka",
+      "case": "limited",
+      "condition": "native",
+      "trial": 1,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d9676cffeDYjpQ7ZPaaeO6g",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 61310,
+      "nativeEvents": 228,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 155,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 2,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d9676cffeDYjpQ7ZPaaeO6g",
+          "partID": "prt_24826ba66001NVEdzVDcDOm809"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 846,
+      "outputTokensObserved": 675,
+      "primaryTokensObserved": 1521,
+      "primaryTokensAccepted": 1521,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "afa6615f61437c89b6878d1fce6ec2f1",
+          "spanId": "3fd1d02a12cc4eca",
+          "parentSpanId": "9e5f8ca14e72d1c1",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506826-MAWahvrfj45wSmVgEJwM",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "7c412a50051fda219d624223ec8740b2d751ee57acfd23295037835c2e0b4bcb",
+          "textBytes": 2637,
+          "usage": {
+            "primaryTokens": 1521,
+            "inputTokens": 846,
+            "outputTokens": 675,
+            "reported": {
+              "ai.usage.inputTokens": 846,
+              "ai.usage.inputTokenDetails.noCacheTokens": 846,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 675,
+              "ai.usage.outputTokenDetails.textTokens": 675,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 1521,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 846,
+              "gen_ai.usage.output_tokens": 675
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 846,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 675,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 1521,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "afa6615f61437c89b6878d1fce6ec2f1",
+          "spanId": "3fd1d02a12cc4eca",
+          "messageID": "msg_248269ea4001uvs8kjCQfev1u0",
+          "startPartID": "prt_24826ba66001NVEdzVDcDOm809",
+          "finishPartID": "prt_24826f1d2001SoDtfRerx3L9pT"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 438,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 22853.52874499999
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 420,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 25485.452609999993,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:40:18.590Z",
+        "closedAt": "2026-12-05T21:40:42.752Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:40:42.709Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506842709,
+        "ended": true,
+        "bytes": 61310,
+        "records": 228,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506842751,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:40:42.709Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 43,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-limited-candidate-1",
+      "family": "kafka",
+      "case": "limited",
+      "condition": "candidate",
+      "trial": 1,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d9034effeQ99cYWVB10vw87",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 53209,
+      "nativeEvents": 203,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 130,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 2,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d9034effeQ99cYWVB10vw87",
+          "partID": "prt_248271690001U24p3J7Mf0L9i2"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 741,
+      "outputTokensObserved": 485,
+      "primaryTokensObserved": 1226,
+      "primaryTokensAccepted": 1226,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "6745a43d4f76964dcdef7c3df3e07725",
+          "spanId": "8541599fe317aa81",
+          "parentSpanId": "c8674f65fd937333",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506850-hfeFFZI3epEI9xtN9PlM",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "23e27a36fd4c6e4ef1548798a509932e54bcfd7e2860f6861cb37081074fd8dd",
+          "textBytes": 1938,
+          "usage": {
+            "primaryTokens": 1226,
+            "inputTokens": 741,
+            "outputTokens": 485,
+            "reported": {
+              "ai.usage.inputTokens": 741,
+              "ai.usage.inputTokenDetails.noCacheTokens": 741,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 485,
+              "ai.usage.outputTokenDetails.textTokens": 485,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 1226,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 741,
+              "gen_ai.usage.output_tokens": 485
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 741,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 485,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 1226,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "6745a43d4f76964dcdef7c3df3e07725",
+          "spanId": "8541599fe317aa81",
+          "messageID": "msg_248270376001P3IQkUQaQHEO0B",
+          "startPartID": "prt_248271690001U24p3J7Mf0L9i2",
+          "finishPartID": "prt_248274ad7001MCvGLRP0SnIFWV"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 506,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 20010.842575999995
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 488,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 22746.48393799999,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:40:44.211Z",
+        "closedAt": "2026-12-05T21:41:05.508Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:41:05.456Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506865456,
+        "ended": true,
+        "bytes": 53209,
+        "records": 203,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506865507,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:41:05.456Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 52,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-no-gain-candidate-1",
+      "family": "kafka",
+      "case": "no-gain",
+      "condition": "candidate",
+      "trial": 1,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d8ab15ffeB3DCWsdy7XJCBR",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 28075,
+      "nativeEvents": 117,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 45,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 1,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d8ab15ffeB3DCWsdy7XJCBR",
+          "partID": "prt_24827737a001Y4T1BQeliL4wxM"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 363,
+      "outputTokensObserved": 170,
+      "primaryTokensObserved": 533,
+      "primaryTokensAccepted": 533,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "e9d0a3721ca5cc26279254b15ee6376f",
+          "spanId": "9bbc7a88869545c7",
+          "parentSpanId": "8b8f00c2869df6ad",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506873-LYs9tPlOYGZWzgoAzls7",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "35eb179ee96e9da88406479c8b78be72fb65b6386322fc08b47ca70c620ace60",
+          "textBytes": 763,
+          "usage": {
+            "primaryTokens": 533,
+            "inputTokens": 363,
+            "outputTokens": 170,
+            "reported": {
+              "ai.usage.inputTokens": 363,
+              "ai.usage.inputTokenDetails.noCacheTokens": 363,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 170,
+              "ai.usage.outputTokenDetails.textTokens": 170,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 533,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 363,
+              "gen_ai.usage.output_tokens": 170
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 363,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 170,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 533,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "e9d0a3721ca5cc26279254b15ee6376f",
+          "spanId": "9bbc7a88869545c7",
+          "messageID": "msg_248275b34001bpFsMCyFlVX5ne",
+          "startPartID": "prt_24827737a001Y4T1BQeliL4wxM",
+          "finishPartID": "prt_248278205001Jwcac6gqxhNXpS"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 574,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 11558.196570999979
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 555,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 14039.527187999978,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:41:06.808Z",
+        "closedAt": "2026-12-05T21:41:19.567Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:41:19.537Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506879537,
+        "ended": true,
+        "bytes": 28075,
+        "records": 117,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506879566,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:41:19.537Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 30,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-no-gain-native-1",
+      "family": "kafka",
+      "case": "no-gain",
+      "condition": "native",
+      "trial": 1,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d87498ffejVn5ZLiA27GSLG",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 26772,
+      "nativeEvents": 113,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 41,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 1,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d87498ffejVn5ZLiA27GSLG",
+          "partID": "prt_24827a9de001N2P7vwNxDECU4Y"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 363,
+      "outputTokensObserved": 142,
+      "primaryTokensObserved": 505,
+      "primaryTokensAccepted": 505,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "e860e40d12336f83b89aac08d9ab6e58",
+          "spanId": "122dccf1181ac232",
+          "parentSpanId": "0ec5abe226a81355",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506887-YuItZFPblWtZRkKxILXy",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "ca4c1545414c35b41ca93c83233d65fdf10f42282da7cc6610c1f5974cc8fc10",
+          "textBytes": 610,
+          "usage": {
+            "primaryTokens": 505,
+            "inputTokens": 363,
+            "outputTokens": 142,
+            "reported": {
+              "ai.usage.inputTokens": 363,
+              "ai.usage.inputTokenDetails.noCacheTokens": 363,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 142,
+              "ai.usage.outputTokenDetails.textTokens": 142,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 505,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 363,
+              "gen_ai.usage.output_tokens": 142
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 363,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 142,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 505,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "e860e40d12336f83b89aac08d9ab6e58",
+          "spanId": "122dccf1181ac232",
+          "messageID": "msg_2482791b6001enTc7uSINuUKfR",
+          "startPartID": "prt_24827a9de001N2P7vwNxDECU4Y",
+          "finishPartID": "prt_24827b6de001pllLsfEIIOtcAR"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 643,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 11126.361930000014
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 624,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 13439.839513999992,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:41:20.750Z",
+        "closedAt": "2026-12-05T21:41:33.016Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:41:32.966Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506892967,
+        "ended": true,
+        "bytes": 26772,
+        "records": 113,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506893015,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:41:32.966Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 49,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-difference-task-2",
+      "family": "kafka",
+      "case": "difference",
+      "condition": "task",
+      "trial": 2,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d83ef7ffeP37EuGqHj2O0WK",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 31014,
+      "nativeEvents": 127,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 55,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 1,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d83ef7ffeP37EuGqHj2O0WK",
+          "partID": "prt_24827e970001W8M8pUGXxRCMye"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 495,
+      "outputTokensObserved": 201,
+      "primaryTokensObserved": 696,
+      "primaryTokensAccepted": 696,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "7850a6b7080bda1620dc00d9b7356e88",
+          "spanId": "b7baee1ac0d91ab0",
+          "parentSpanId": "283f6da18e2bcf2e",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506904-J5l8w4CCyd4cgS3kC3FF",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "74414dd4e94976ded199c0879e9e72ce408b797c786ea6330ed879914bee83d2",
+          "textBytes": 749,
+          "usage": {
+            "primaryTokens": 696,
+            "inputTokens": 495,
+            "outputTokens": 201,
+            "reported": {
+              "ai.usage.inputTokens": 495,
+              "ai.usage.inputTokenDetails.noCacheTokens": 495,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 201,
+              "ai.usage.outputTokenDetails.textTokens": 201,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 696,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 495,
+              "gen_ai.usage.output_tokens": 201
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 495,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 201,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 696,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "7850a6b7080bda1620dc00d9b7356e88",
+          "spanId": "b7baee1ac0d91ab0",
+          "messageID": "msg_24827c758001b6RVrG7owaOjlm",
+          "startPartID": "prt_24827e970001W8M8pUGXxRCMye",
+          "finishPartID": "prt_24827f4ff0016FaXLHVSRaCdjg"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 710,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 13294.266929000005
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 691,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 15816.545931,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:41:34.472Z",
+        "closedAt": "2026-12-05T21:41:48.840Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:41:48.785Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506908785,
+        "ended": true,
+        "bytes": 31014,
+        "records": 127,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506908839,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:41:48.785Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 55,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-difference-candidate-2",
+      "family": "kafka",
+      "case": "difference",
+      "condition": "candidate",
+      "trial": 2,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d800ccffebWzVREFSXRv9Tk",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 28567,
+      "nativeEvents": 110,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 39,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d800ccffebWzVREFSXRv9Tk",
+          "partID": "prt_2482816c8001iT59hWSJhXJ1Xd"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 1196,
+      "outputTokensObserved": 155,
+      "primaryTokensObserved": 1351,
+      "primaryTokensAccepted": 1351,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "9fd5b5d52d29760a234d7fb3ba00b0fb",
+          "spanId": "365fb7a0c89701ca",
+          "parentSpanId": "376ede1d7d0f381d",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506915-q2U7YkvgLjOPW5JJrcqu",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "5f2dbead7816c61815cf5df215d3fd1051192ef50d712235aa85650a5ed3a4d9",
+          "textBytes": 555,
+          "usage": {
+            "primaryTokens": 1351,
+            "inputTokens": 1196,
+            "outputTokens": 155,
+            "reported": {
+              "ai.usage.inputTokens": 1196,
+              "ai.usage.inputTokenDetails.noCacheTokens": 1196,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 155,
+              "ai.usage.outputTokenDetails.textTokens": 155,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 1351,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 1196,
+              "gen_ai.usage.output_tokens": 155
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 1196,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 155,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 1351,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "9fd5b5d52d29760a234d7fb3ba00b0fb",
+          "spanId": "365fb7a0c89701ca",
+          "messageID": "msg_2482805ba001MUhfzmVHVIFoXu",
+          "startPartID": "prt_2482816c8001iT59hWSJhXJ1Xd",
+          "finishPartID": "prt_248282170001WEkspxN54PU72Q"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 776,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 8771.713315
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 758,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 11589.11838,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:41:50.382Z",
+        "closedAt": "2026-12-05T21:42:00.436Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:42:00.381Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506920381,
+        "ended": true,
+        "bytes": 28567,
+        "records": 110,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506920435,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:42:00.381Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 55,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-difference-native-2",
+      "family": "kafka",
+      "case": "difference",
+      "condition": "native",
+      "trial": 2,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d7d443ffeNsFo8gnAW22qo0",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 35292,
+      "nativeEvents": 120,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 48,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 1,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d7d443ffeNsFo8gnAW22qo0",
+          "partID": "prt_248284967001DlVxTkowLXAovR"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 2224,
+      "outputTokensObserved": 200,
+      "primaryTokensObserved": 2424,
+      "primaryTokensAccepted": 2424,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "ff84d7ca74f01ee595bc11a651e4370a",
+          "spanId": "b4917f76f86a3461",
+          "parentSpanId": "0c3a20b26949d69b",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506928-0mFriWbazXcZAXmYrFQd",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "71fdacd9cf62187dd8506c6fd97eb61e2600698348d4409c2094c89a07d449cb",
+          "textBytes": 713,
+          "usage": {
+            "primaryTokens": 2424,
+            "inputTokens": 2224,
+            "outputTokens": 200,
+            "reported": {
+              "ai.usage.inputTokens": 2224,
+              "ai.usage.inputTokenDetails.noCacheTokens": 2224,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 200,
+              "ai.usage.outputTokenDetails.textTokens": 200,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 2424,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 2224,
+              "gen_ai.usage.output_tokens": 200
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 2224,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 200,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 2424,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "ff84d7ca74f01ee595bc11a651e4370a",
+          "spanId": "b4917f76f86a3461",
+          "messageID": "msg_2482831b4001IBrL1t5t6fSPYP",
+          "startPartID": "prt_248284967001DlVxTkowLXAovR",
+          "finishPartID": "prt_2482862a5001Zy8Eq1Kl3n3S62"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 844,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 14065.962021999992
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 825,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 16747.89735700001,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:42:01.807Z",
+        "closedAt": "2026-12-05T21:42:17.190Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:42:17.151Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506937151,
+        "ended": true,
+        "bytes": 35292,
+        "records": 120,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506937189,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:42:17.151Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 39,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-identities-native-2",
+      "family": "kafka",
+      "case": "identities",
+      "condition": "native",
+      "trial": 2,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d79249ffez2KT4K48EpUWW5",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 28204,
+      "nativeEvents": 110,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 38,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 1,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d79249ffez2KT4K48EpUWW5",
+          "partID": "prt_248288b7b001mVE6nhF4JSPaX2"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 986,
+      "outputTokensObserved": 176,
+      "primaryTokensObserved": 1162,
+      "primaryTokensAccepted": 1162,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "2599dc02b75bd211650801eabbf2aad1",
+          "spanId": "07a75d35e1241371",
+          "parentSpanId": "4741055eff1e30b0",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506945-3H0qGK84CKmlySxeLQS7",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "604eb9400413b433ac7472e57e67bfd25700d847c5a5f5028be1a235dd81c027",
+          "textBytes": 629,
+          "usage": {
+            "primaryTokens": 1162,
+            "inputTokens": 986,
+            "outputTokens": 176,
+            "reported": {
+              "ai.usage.inputTokens": 986,
+              "ai.usage.inputTokenDetails.noCacheTokens": 986,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 176,
+              "ai.usage.outputTokenDetails.textTokens": 176,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 1162,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 986,
+              "gen_ai.usage.output_tokens": 176
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 986,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 176,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 1162,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "2599dc02b75bd211650801eabbf2aad1",
+          "spanId": "07a75d35e1241371",
+          "messageID": "msg_248287401001VVi5Z5ViN50D9C",
+          "startPartID": "prt_248288b7b001mVE6nhF4JSPaX2",
+          "finishPartID": "prt_2482898f7001bRDabNvK9pBd4e"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 911,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 11073.38870500002
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 892,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 13815.007155,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:42:18.684Z",
+        "closedAt": "2026-12-05T21:42:31.013Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:42:30.961Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506950961,
+        "ended": true,
+        "bytes": 28204,
+        "records": 110,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506951011,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:42:30.961Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 52,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-identities-candidate-2",
+      "family": "kafka",
+      "case": "identities",
+      "condition": "candidate",
+      "trial": 2,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d75d64ffewz8dy3pW9ff4IA",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 29354,
+      "nativeEvents": 118,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 46,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 1,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d75d64ffewz8dy3pW9ff4IA",
+          "partID": "prt_24828c14a001FPLqNoZVAbAM97"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 732,
+      "outputTokensObserved": 188,
+      "primaryTokensObserved": 920,
+      "primaryTokensAccepted": 920,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "b1b2ac5a732a8af97d3cd3c8c675b103",
+          "spanId": "8236d5af74f2a15f",
+          "parentSpanId": "9e19d42a3ae0c593",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506959-2H8Cxx87M5wxA4I0GCfC",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "0c738b0f8ccdb292bca5052cb89aa19b89db129ffa0d24769beec89d91d5438b",
+          "textBytes": 693,
+          "usage": {
+            "primaryTokens": 920,
+            "inputTokens": 732,
+            "outputTokens": 188,
+            "reported": {
+              "ai.usage.inputTokens": 732,
+              "ai.usage.inputTokenDetails.noCacheTokens": 732,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 188,
+              "ai.usage.outputTokenDetails.textTokens": 188,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 920,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 732,
+              "gen_ai.usage.output_tokens": 188
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 732,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 188,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 920,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "b1b2ac5a732a8af97d3cd3c8c675b103",
+          "spanId": "8236d5af74f2a15f",
+          "messageID": "msg_24828a8e9001YZJrcEoSlX7RYZ",
+          "startPartID": "prt_24828c14a001FPLqNoZVAbAM97",
+          "finishPartID": "prt_24828cdaf001ybcZ8X5r6zbH46"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 979,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 11027.78847900001
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 960,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 13478.751315000001,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:42:32.217Z",
+        "closedAt": "2026-12-05T21:42:44.500Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:42:44.451Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506964451,
+        "ended": true,
+        "bytes": 29354,
+        "records": 118,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506964499,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:42:44.451Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 49,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-limited-candidate-2",
+      "family": "kafka",
+      "case": "limited",
+      "condition": "candidate",
+      "trial": 2,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d727b2ffeJzAdWvSmumGgJX",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 57189,
+      "nativeEvents": 218,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 145,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 2,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d727b2ffeJzAdWvSmumGgJX",
+          "partID": "prt_24828f412001thHUzOeVyuulNo"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 741,
+      "outputTokensObserved": 539,
+      "primaryTokensObserved": 1280,
+      "primaryTokensAccepted": 1280,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "5014295a14cd4a2eb7de230146d175a5",
+          "spanId": "48f05d6bf2b0befd",
+          "parentSpanId": "cbabdde921a1ea99",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506972-u3851jNqRv8CAQygEaln",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "67231f2c3187a7a59a68e182b82bba3034f651786ca5bd3e53779efa2b0a9021",
+          "textBytes": 2074,
+          "usage": {
+            "primaryTokens": 1280,
+            "inputTokens": 741,
+            "outputTokens": 539,
+            "reported": {
+              "ai.usage.inputTokens": 741,
+              "ai.usage.inputTokenDetails.noCacheTokens": 741,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 539,
+              "ai.usage.outputTokenDetails.textTokens": 539,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 1280,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 741,
+              "gen_ai.usage.output_tokens": 539
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 741,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 539,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 1280,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "5014295a14cd4a2eb7de230146d175a5",
+          "spanId": "48f05d6bf2b0befd",
+          "messageID": "msg_24828de3b0012fgA6JPMIRz9S2",
+          "startPartID": "prt_24828f412001thHUzOeVyuulNo",
+          "finishPartID": "prt_24829280c001LRNNRS34gLAVl2"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 1046,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 20423.47970300002
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 1028,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 23108.55329100002,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:42:45.966Z",
+        "closedAt": "2026-12-05T21:43:07.616Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:43:07.578Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796506987578,
+        "ended": true,
+        "bytes": 57189,
+        "records": 218,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796506987615,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:43:07.578Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 38,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-limited-native-2",
+      "family": "kafka",
+      "case": "limited",
+      "condition": "native",
+      "trial": 2,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d6cd95ffe5fFsIYM96maDmf",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 50318,
+      "nativeEvents": 190,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 118,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 1,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d6cd95ffe5fFsIYM96maDmf",
+          "partID": "prt_248295104001H31JU5k82sEIVW"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 846,
+      "outputTokensObserved": 463,
+      "primaryTokensObserved": 1309,
+      "primaryTokensAccepted": 1309,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "721bdfef3767cf205359712be8cac71b",
+          "spanId": "a8b921596c161ac6",
+          "parentSpanId": "fe90aebc0a957b63",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796506996-86cEE51EDZs1I9oETSWt",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "19a1b145b306d848a4f3e7a23fbb47ee107072588f87bf86b82cad36f49a4737",
+          "textBytes": 1813,
+          "usage": {
+            "primaryTokens": 1309,
+            "inputTokens": 846,
+            "outputTokens": 463,
+            "reported": {
+              "ai.usage.inputTokens": 846,
+              "ai.usage.inputTokenDetails.noCacheTokens": 846,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 463,
+              "ai.usage.outputTokenDetails.textTokens": 463,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 1309,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 846,
+              "gen_ai.usage.output_tokens": 463
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 846,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 463,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 1309,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "721bdfef3767cf205359712be8cac71b",
+          "spanId": "a8b921596c161ac6",
+          "messageID": "msg_2482938aa001otVqFUFrTWw35r",
+          "startPartID": "prt_248295104001H31JU5k82sEIVW",
+          "finishPartID": "prt_2482974ad00174YJbyATqzrCQD"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 1115,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 16965.33048299997
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 1096,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 19595.085873999982,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:43:09.045Z",
+        "closedAt": "2026-12-05T21:43:27.218Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:43:27.186Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796507007186,
+        "ended": true,
+        "bytes": 50318,
+        "records": 190,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796507007217,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:43:27.186Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 32,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-no-gain-native-2",
+      "family": "kafka",
+      "case": "no-gain",
+      "condition": "native",
+      "trial": 2,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d681d6ffe8656uUIl1GY6DV",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 27526,
+      "nativeEvents": 116,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 44,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 1,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d681d6ffe8656uUIl1GY6DV",
+          "partID": "prt_248299adf001XNTBPYpuAQM6Br"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 363,
+      "outputTokensObserved": 139,
+      "primaryTokensObserved": 502,
+      "primaryTokensAccepted": 502,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": true,
+      "policyViolation": false,
+      "problems": [],
+      "accountingProblems": [],
+      "attempts": [
+        {
+          "traceId": "7a0953dce08aa9acb333e45bf0b1ec8f",
+          "spanId": "5574da3fefe57fbc",
+          "parentSpanId": "c405d0fd999d2a57",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796507015-vihA0fXkzdySqM5bScLN",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "eae9f08899aea6fdbfd5fde8246e998316f5bd7c046a24892b5daff6d6508bc9",
+          "textBytes": 610,
+          "usage": {
+            "primaryTokens": 502,
+            "inputTokens": 363,
+            "outputTokens": 139,
+            "reported": {
+              "ai.usage.inputTokens": 363,
+              "ai.usage.inputTokenDetails.noCacheTokens": 363,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 139,
+              "ai.usage.outputTokenDetails.textTokens": 139,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 502,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 363,
+              "gen_ai.usage.output_tokens": 139
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 363,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 139,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 502,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "7a0953dce08aa9acb333e45bf0b1ec8f",
+          "spanId": "5574da3fefe57fbc",
+          "messageID": "msg_2482984470016hI2vDVOr8bMV3",
+          "startPartID": "prt_248299adf001XNTBPYpuAQM6Br",
+          "finishPartID": "prt_24829a7330011YpRV9QXC7uByO"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 1182,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 10501.348479000037
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "spawned": true,
+        "pid": 1163,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 13036.248190999962,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:43:28.438Z",
+        "closedAt": "2026-12-05T21:43:40.262Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:43:40.231Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796507020231,
+        "ended": true,
+        "bytes": 27526,
+        "records": 116,
+        "errors": [],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796507020262,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": true
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:43:40.231Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": true,
+      "cleanupMilliseconds": 31,
+      "auditIssues": []
+    },
+    {
+      "session": "kafka-no-gain-candidate-2",
+      "family": "kafka",
+      "case": "no-gain",
+      "condition": "candidate",
+      "trial": 2,
+      "attempted": true,
+      "nativeSessionID": "ses_db7d64e23ffexZ1Ha4UlFdvKKe",
+      "retentionFiles": 17,
+      "missingFiles": [],
+      "extraFiles": [],
+      "rawSSEBytes": 26815,
+      "nativeEvents": 113,
+      "eventTypes": {
+        "catalog.updated": 2,
+        "integration.updated": 1,
+        "message.part.delta": 41,
+        "message.part.updated": 5,
+        "message.updated": 4,
+        "plugin.added": 45,
+        "reference.updated": 1,
+        "server.connected": 1,
+        "server.heartbeat": 1,
+        "session.created": 1,
+        "session.diff": 2,
+        "session.idle": 1,
+        "session.status": 4,
+        "session.updated": 4
+      },
+      "wireComplete": true,
+      "wireMatchesLedger": true,
+      "cliBytes": 250,
+      "cliEvents": [
+        {
+          "type": "step_start",
+          "sessionID": "ses_db7d64e23ffexZ1Ha4UlFdvKKe",
+          "partID": "prt_24829cdb2001LqPmKKDyYru4Xx"
+        }
+      ],
+      "finalCLITranscriptComplete": false,
+      "nativeExportLedgerReady": true,
+      "nativeExportLedgerProblems": [],
+      "telemetrySpansRaw": 2,
+      "telemetrySpansUnique": 2,
+      "sdkOuterSpans": 1,
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "providerRequestCount": null,
+      "inputTokensObserved": 363,
+      "outputTokensObserved": 144,
+      "primaryTokensObserved": 507,
+      "primaryTokensAccepted": null,
+      "reportedMonetaryCostObserved": 0,
+      "structuralSuccess": false,
+      "policyViolation": false,
+      "problems": [
+        "Native SSE disconnect lacks complete frame and normal owned backend cleanup receipt",
+        "native session interrupted",
+        "native backend cleanup failed or exceeded its bound"
+      ],
+      "accountingProblems": [
+        "Native SSE disconnect lacks complete frame and normal owned backend cleanup receipt",
+        "native session interrupted",
+        "native backend cleanup failed or exceeded its bound"
+      ],
+      "attempts": [
+        {
+          "traceId": "6dad4a41313f12d40f10ab3834dfcf37",
+          "spanId": "63dd2d66c3c3fff6",
+          "parentSpanId": "a98e17e7ff471ebd",
+          "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "responseProvider": "Nvidia",
+          "reportedCost": 0,
+          "responseID": "gen-1796507028-kjp7KO9Mly7bx4nPH4l3",
+          "finishReason": "stop",
+          "failed": false,
+          "textSHA256": "f597b7b4073fd7007bb97198a451d8c5892587151e45ba014a864962f7714289",
+          "textBytes": 629,
+          "usage": {
+            "primaryTokens": 507,
+            "inputTokens": 363,
+            "outputTokens": 144,
+            "reported": {
+              "ai.usage.inputTokens": 363,
+              "ai.usage.inputTokenDetails.noCacheTokens": 363,
+              "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+              "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+              "ai.usage.outputTokens": 144,
+              "ai.usage.outputTokenDetails.textTokens": 144,
+              "ai.usage.outputTokenDetails.reasoningTokens": 0,
+              "ai.usage.totalTokens": 507,
+              "ai.usage.reasoningTokens": 0,
+              "ai.usage.cachedInputTokens": 0,
+              "gen_ai.usage.input_tokens": 363,
+              "gen_ai.usage.output_tokens": 144
+            },
+            "providerMetadata": {
+              "usage": {
+                "promptTokens": 363,
+                "promptTokensDetails": {
+                  "cachedTokens": 0
+                },
+                "completionTokens": 144,
+                "completionTokensDetails": {
+                  "reasoningTokens": 0
+                },
+                "cost": 0,
+                "totalTokens": 507,
+                "costDetails": {
+                  "upstreamInferenceCost": 0
+                }
+              },
+              "provider": "Nvidia",
+              "reasoning_details": []
+            },
+            "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+          }
+        }
+      ],
+      "transcriptMatches": [
+        {
+          "traceId": "6dad4a41313f12d40f10ab3834dfcf37",
+          "spanId": "63dd2d66c3c3fff6",
+          "messageID": "msg_24829b7b1001d5rNP2waFv106h",
+          "startPartID": "prt_24829cdb2001LqPmKKDyYru4Xx",
+          "finishPartID": "prt_24829d85a001KIr5IEcMRUmUNT"
+        }
+      ],
+      "process": {
+        "exitCode": 0,
+        "signal": null,
+        "spawned": true,
+        "pid": 1248,
+        "timedOut": false,
+        "truncated": false,
+        "forced": false,
+        "elapsedMilliseconds": 9839.849583000003
+      },
+      "backend": {
+        "exitCode": null,
+        "signal": "SIGKILL",
+        "spawned": true,
+        "pid": 1230,
+        "timedOut": false,
+        "truncated": false,
+        "forced": true,
+        "elapsedMilliseconds": 14081.806999999972,
+        "argv": [
+          "serve",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "0",
+          "--no-mdns"
+        ],
+        "url": "http://127.0.0.1:4096",
+        "readyAt": "2026-12-05T21:43:41.463Z",
+        "closedAt": "2026-12-05T21:43:54.351Z",
+        "cleanupRequested": true,
+        "evidenceReadyAt": "2026-12-05T21:43:52.813Z"
+      },
+      "streamStatus": {
+        "ready": true,
+        "intentionalClose": true,
+        "intentionalCloseAt": 1796507032813,
+        "ended": true,
+        "bytes": 26815,
+        "records": 113,
+        "errors": [
+          "Native SSE disconnect lacks complete frame and normal owned backend cleanup receipt"
+        ],
+        "reconnects": 0,
+        "termination": {
+          "kind": "error",
+          "receivedAt": 1796507034351,
+          "afterIntentionalClose": true,
+          "name": "TypeError",
+          "message": "terminated",
+          "causeCode": "UND_ERR_SOCKET",
+          "causeMessage": "other side closed",
+          "frameComplete": true,
+          "expected": false
+        }
+      },
+      "telemetryStatus": {
+        "errors": [],
+        "accessBlocks": [],
+        "evidenceReadyAt": "2026-12-05T21:43:52.813Z"
+      },
+      "normalCLI": true,
+      "lifecycleComplete": false,
+      "cleanupMilliseconds": 1538,
+      "auditIssues": []
+    }
+  ]
+}

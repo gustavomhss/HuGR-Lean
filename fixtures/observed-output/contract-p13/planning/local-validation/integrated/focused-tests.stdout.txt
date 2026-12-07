@@ -1,0 +1,360 @@
+TAP version 13
+# Subtest: P13 preserves all 32 frozen positions, finalization and 10s-after-finish spacing
+ok 1 - P13 preserves all 32 frozen positions, finalization and 10s-after-finish spacing
+  ---
+  duration_ms: 4559.221058
+  type: 'test'
+  ...
+# Subtest: P13 fixture selects only current and explicit native controls through the same runner
+ok 2 - P13 fixture selects only current and explicit native controls through the same runner
+  ---
+  duration_ms: 215.34047
+  type: 'test'
+  ...
+# Subtest: P13 terminal STOP verification preserves null counts, known partial usage and final cleanup failure
+ok 3 - P13 terminal STOP verification preserves null counts, known partial usage and final cleanup failure
+  ---
+  duration_ms: 6.914387
+  type: 'test'
+  ...
+# Subtest: P13 incomplete SDK accounting and a second native attempt stop later positions without replacing usage
+ok 4 - P13 incomplete SDK accounting and a second native attempt stop later positions without replacing usage
+  ---
+  duration_ms: 328.525781
+  type: 'test'
+  ...
+# Subtest: P13 finalization failure cannot mask original transport failure or start a replacement
+ok 5 - P13 finalization failure cannot mask original transport failure or start a replacement
+  ---
+  duration_ms: 322.095482
+  type: 'test'
+  ...
+# Subtest: P13 requires complete resource, gateway, neutral project and original stop timing evidence
+ok 6 - P13 requires complete resource, gateway, neutral project and original stop timing evidence
+  ---
+  duration_ms: 1.173666
+  type: 'test'
+  ...
+# Subtest: P13 overlays only closed gateway fields and cannot forward an ambient credential through native environment
+ok 7 - P13 overlays only closed gateway fields and cannot forward an ambient credential through native environment
+  ---
+  duration_ms: 3.980641
+  type: 'test'
+  ...
+# Subtest: P13 rejects a runtime under a Git ancestor without starting a process
+ok 8 - P13 rejects a runtime under a Git ancestor without starting a process
+  ---
+  duration_ms: 2.943921
+  type: 'test'
+  ...
+# Subtest: P13 public endpoint proof is rejected when stale, even with unchanged zero-price bytes
+ok 9 - P13 public endpoint proof is rejected when stale, even with unchanged zero-price bytes
+  ---
+  duration_ms: 1.905759
+  type: 'test'
+  ...
+# Subtest: P13 admission separates the unchanged historical input pins from the new executable freeze
+ok 10 - P13 admission separates the unchanged historical input pins from the new executable freeze
+  ---
+  duration_ms: 1.56777
+  type: 'test'
+  ...
+# Subtest: P13 verify modes reject credential/native arguments before opening any supplied path
+ok 11 - P13 verify modes reject credential/native arguments before opening any supplied path
+  ---
+  duration_ms: 0.958713
+  type: 'test'
+  ...
+# Subtest: P13 gateway preserves both native contracts, raw bytes and header boundaries
+ok 12 - P13 gateway preserves both native contracts, raw bytes and header boundaries
+  ---
+  duration_ms: 32.411693
+  type: 'test'
+  ...
+# Subtest: P13 gateway blocks non-Nvidia route before dispatch
+ok 13 - P13 gateway blocks non-Nvidia route before dispatch
+  ---
+  duration_ms: 3.553178
+  type: 'test'
+  ...
+# Subtest: P13 gateway rejects altered payload, reasoning, tools, history and ambiguous JSON
+    # Subtest: fallback
+    ok 1 - fallback
+      ---
+      duration_ms: 2.587595
+      type: 'test'
+      ...
+    # Subtest: price
+    ok 2 - price
+      ---
+      duration_ms: 2.456127
+      type: 'test'
+      ...
+    # Subtest: reasoning
+    ok 3 - reasoning
+      ---
+      duration_ms: 2.438851
+      type: 'test'
+      ...
+    # Subtest: model
+    ok 4 - model
+      ---
+      duration_ms: 2.430258
+      type: 'test'
+      ...
+    # Subtest: output cap
+    ok 5 - output cap
+      ---
+      duration_ms: 2.121133
+      type: 'test'
+      ...
+    # Subtest: missing usage
+    ok 6 - missing usage
+      ---
+      duration_ms: 2.03303
+      type: 'test'
+      ...
+    # Subtest: tools
+    ok 7 - tools
+      ---
+      duration_ms: 2.196206
+      type: 'test'
+      ...
+    # Subtest: history
+    ok 8 - history
+      ---
+      duration_ms: 1.962925
+      type: 'test'
+      ...
+    # Subtest: user
+    ok 9 - user
+      ---
+      duration_ms: 2.011738
+      type: 'test'
+      ...
+    # Subtest: system
+    ok 10 - system
+      ---
+      duration_ms: 2.009715
+      type: 'test'
+      ...
+    # Subtest: instructions
+    ok 11 - instructions
+      ---
+      duration_ms: 1.98632
+      type: 'test'
+      ...
+    # Subtest: explicit leak
+    ok 12 - explicit leak
+      ---
+      duration_ms: 2.603839
+      type: 'test'
+      ...
+    # Subtest: duplicate key
+    ok 13 - duplicate key
+      ---
+      duration_ms: 2.001703
+      type: 'test'
+      ...
+    # Subtest: noncanonical whitespace
+    ok 14 - noncanonical whitespace
+      ---
+      duration_ms: 2.182775
+      type: 'test'
+      ...
+    # Subtest: malformed
+    ok 15 - malformed
+      ---
+      duration_ms: 1.672337
+      type: 'test'
+      ...
+    1..15
+ok 14 - P13 gateway rejects altered payload, reasoning, tools, history and ambiguous JSON
+  ---
+  duration_ms: 34.24331
+  type: 'test'
+  ...
+# Subtest: P13 gateway rejects auth, method and route without forwarding or echoing input
+    # Subtest: {"auth":"Bearer wrong"}
+    ok 1 - {"auth":"Bearer wrong"}
+      ---
+      duration_ms: 2.641415
+      type: 'test'
+      ...
+    # Subtest: {"method":"GET"}
+    ok 2 - {"method":"GET"}
+      ---
+      duration_ms: 4.908298
+      type: 'test'
+      ...
+    # Subtest: {"pathname":"/synthetic-secret"}
+    ok 3 - {"pathname":"/synthetic-secret"}
+      ---
+      duration_ms: 2.011547
+      type: 'test'
+      ...
+    # Subtest: {"headers":{"content-type":"text/plain"}}
+    ok 4 - {"headers":{"content-type":"text/plain"}}
+      ---
+      duration_ms: 1.972849
+      type: 'test'
+      ...
+    1..4
+ok 15 - P13 gateway rejects auth, method and route without forwarding or echoing input
+  ---
+  duration_ms: 12.049646
+  type: 'test'
+  ...
+# Subtest: P13 gateway consumes a concurrent slot once and blocks a second local attempt
+ok 16 - P13 gateway consumes a concurrent slot once and blocks a second local attempt
+  ---
+  duration_ms: 3.304454
+  type: 'test'
+  ...
+# Subtest: P13 gateway rejects a stale token even when the next slot repeats the prompt
+ok 17 - P13 gateway rejects a stale token even when the next slot repeats the prompt
+  ---
+  duration_ms: 3.728732
+  type: 'test'
+  ...
+# Subtest: P13 gateway preserves retryable upstream errors and never retries them
+ok 18 - P13 gateway preserves retryable upstream errors and never retries them
+  ---
+  duration_ms: 3.193987
+  type: 'test'
+  ...
+# Subtest: P13 gateway preserves redirect bodies but cannot follow or expose Location
+ok 19 - P13 gateway preserves redirect bodies but cannot follow or expose Location
+  ---
+  duration_ms: 2.905954
+  type: 'test'
+  ...
+# Subtest: P13 gateway redacts an exact credential reflected across response chunks
+ok 20 - P13 gateway redacts an exact credential reflected across response chunks
+  ---
+  duration_ms: 4.273132
+  type: 'test'
+  ...
+# Subtest: P13 gateway stops an aborted in-flight transport with unknown usage and bounded cleanup
+ok 21 - P13 gateway stops an aborted in-flight transport with unknown usage and bounded cleanup
+  ---
+  duration_ms: 2.705112
+  type: 'test'
+  ...
+# Subtest: P13 gateway fails closed when its dispatch journal cannot be persisted
+ok 22 - P13 gateway fails closed when its dispatch journal cannot be persisted
+  ---
+  duration_ms: 2.180892
+  type: 'test'
+  ...
+# Subtest: P13 gateway admits 32 sequential slots and rejects slot 33
+ok 23 - P13 gateway admits 32 sequential slots and rejects slot 33
+  ---
+  duration_ms: 57.133602
+  type: 'test'
+  ...
+# Subtest: P13 gateway configuration cannot redirect a live credential or enable a nonloopback fixture
+ok 24 - P13 gateway configuration cannot redirect a live credential or enable a nonloopback fixture
+  ---
+  duration_ms: 1.341169
+  type: 'test'
+  ...
+# Subtest: fixed observer reasons survive fetch stack annotation without a request
+ok 25 - fixed observer reasons survive fetch stack annotation without a request
+  ---
+  duration_ms: 1.563373
+  type: 'test'
+  ...
+# Subtest: secondary JS stop retains the original kill worker result and first fixed cause
+ok 26 - secondary JS stop retains the original kill worker result and first fixed cause
+  ---
+  duration_ms: 39.95116
+  type: 'test'
+  ...
+# Subtest: secondary JS stop retains the original natural worker result and first fixed cause
+ok 27 - secondary JS stop retains the original natural worker result and first fixed cause
+  ---
+  duration_ms: 42.758526
+  type: 'test'
+  ...
+# Subtest: unknown abort reasons are not copied into stop-request diagnostics
+ok 28 - unknown abort reasons are not copied into stop-request diagnostics
+  ---
+  duration_ms: 41.787193
+  type: 'test'
+  ...
+# Subtest: a process with no JS stop request has no invented stop provenance
+ok 29 - a process with no JS stop request has no invented stop provenance
+  ---
+  duration_ms: 32.033704
+  type: 'test'
+  ...
+# Subtest: premature fake backend kill remains unqualified after real SSE abort and cleanup
+ok 30 - premature fake backend kill remains unqualified after real SSE abort and cleanup
+  ---
+  duration_ms: 62.710666
+  type: 'test'
+  ...
+# Subtest: premature fake backend natural remains unqualified after real SSE abort and cleanup
+ok 31 - premature fake backend natural remains unqualified after real SSE abort and cleanup
+  ---
+  duration_ms: 61.53016
+  type: 'test'
+  ...
+# Subtest: local SSE cancellation never substitutes for a normal owned backend receipt
+ok 32 - local SSE cancellation never substitutes for a normal owned backend receipt
+  ---
+  duration_ms: 1.340247
+  type: 'test'
+  ...
+# Subtest: complete frames also require a completed expected event termination and ordered cleanup
+ok 33 - complete frames also require a completed expected event termination and ordered cleanup
+  ---
+  duration_ms: 0.154042
+  type: 'test'
+  ...
+# Subtest: close awaits the owned SSE, keeps telemetry through backend exit, then drains the receiver
+ok 34 - close awaits the owned SSE, keeps telemetry through backend exit, then drains the receiver
+  ---
+  duration_ms: 4.026771
+  type: 'test'
+  ...
+# Subtest: a delayed cancelled SSE completion cannot prevent backend and receiver cleanup
+ok 35 - a delayed cancelled SSE completion cannot prevent backend and receiver cleanup
+  ---
+  duration_ms: 1004.635116
+  type: 'test'
+  ...
+# Subtest: an incomplete OTLP request is destroyed within the drain bound without erasing known usage
+ok 36 - an incomplete OTLP request is destroyed within the drain bound without erasing known usage
+  ---
+  duration_ms: 1030.519721
+  type: 'test'
+  ...
+# Subtest: the admitted process owner reaps a detached child that inherits stdout after its leader exits
+ok 37 - the admitted process owner reaps a detached child that inherits stdout after its leader exits
+  ---
+  duration_ms: 190.428319
+  type: 'test'
+  ...
+# Subtest: the admitted process owner preserves literal output and records forced SIGTERM cleanup
+ok 38 - the admitted process owner preserves literal output and records forced SIGTERM cleanup
+  ---
+  duration_ms: 1575.175366
+  type: 'test'
+  ...
+# Subtest: the qualified Node 24 SSE cancellation remains effective after garbage collection
+ok 39 - the qualified Node 24 SSE cancellation remains effective after garbage collection
+  ---
+  duration_ms: 980.647303
+  type: 'test'
+  ...
+1..39
+# tests 58
+# suites 0
+# pass 58
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11386.596517

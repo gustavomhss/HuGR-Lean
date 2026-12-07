@@ -1,0 +1,19 @@
+{
+  "scope": "Synthetic oracle-boundary mutation, not native evidence or model utility",
+  "file": "tests/contract-v11-capture-oracle.mjs",
+  "mutation": "Replace returned current source with intended request fields",
+  "beforeSHA256": "6b45f2cfe1bfb8c8d333058d989c9dabb7706436edaa184fb82af9ea51206678",
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "--test-name-pattern=P11 oracle keeps request",
+    "tests/contract-v11-capture.test.ts"
+  ],
+  "mutantSHA256": "68b4559c7abf746376a55e0eeb87cb35bcf7ddd2ef5f72b440656fdea5bb1de2",
+  "mutantExitCode": 1,
+  "restoredSHA256": "6b45f2cfe1bfb8c8d333058d989c9dabb7706436edaa184fb82af9ea51206678",
+  "restoredTestsExitCode": 0,
+  "typecheckExitCode": 0
+}

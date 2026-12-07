@@ -1,0 +1,26 @@
+test_only_first_branch_creation_can_admit_live (__main__.LaunchGuards.test_only_first_branch_creation_can_admit_live) ... 
+  test_only_first_branch_creation_can_admit_live (__main__.LaunchGuards.test_only_first_branch_creation_can_admit_live) (field='created', value=False) ... FAIL
+  test_only_first_branch_creation_can_admit_live (__main__.LaunchGuards.test_only_first_branch_creation_can_admit_live) (field='created', value='true') ... FAIL
+
+======================================================================
+FAIL: test_only_first_branch_creation_can_admit_live (__main__.LaunchGuards.test_only_first_branch_creation_can_admit_live) (field='created', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/0bf89586e39f/p13-execution/fixtures/observed-output/contract-p13/planning/test_launch.py", line 51, in test_only_first_branch_creation_can_admit_live
+    with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_only_first_branch_creation_can_admit_live (__main__.LaunchGuards.test_only_first_branch_creation_can_admit_live) (field='created', value='true')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/0bf89586e39f/p13-execution/fixtures/observed-output/contract-p13/planning/test_launch.py", line 51, in test_only_first_branch_creation_can_admit_live
+    with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=2)

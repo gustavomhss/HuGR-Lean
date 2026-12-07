@@ -1,0 +1,141 @@
+{
+  "schema": "codemode-v10-published-admission-1",
+  "status": "admitted to one new execution after publication of this package",
+  "createdAt": "2026-12-06T20:24:18.030836+00:00",
+  "sourceCommit": "56206214777f3d8717a2cee124390b0710a74901",
+  "sourceGitTree": "cd65a80fd0a6c294259179a64c20459272659c5a",
+  "productionSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "ciRunId": 47695735797,
+  "ciAttempt": 1,
+  "ciEvent": "push",
+  "ciConclusion": "success",
+  "ciArtifactSHA256": "3ef2947ff2b21ee4b1fd34bb5095f8b39d5543ba1b72c866db887fb4e2c77769",
+  "preparedArchiveSHA256": "4ec0dad53ffb730add6812753adc59d656cb85451a773ab2eb9e9dc7e2ec44f1",
+  "manifestSHA256": "c0fb5f037d0d0e405e73b96dd118017715baf9be17ca2444ddf849396592c210",
+  "pinsSHA256": "faaf36bf57eae87c420e1db36096525d1108ed0c02a57db7ef774635fbda4683",
+  "freshWorkflows": 24,
+  "plannedSubmissions": 32,
+  "finalAnswerSlots": 24,
+  "realModelRequestsBeforePublication": 0,
+  "priorAnswersReused": 0,
+  "reviewers": [
+    {
+      "reviewer": "House",
+      "file": "house-final-admission.md",
+      "sha256": "90baf87ce758fb023da0865719d1f48ca4e8e703b444bd5401c472f27483ac41",
+      "verdict": "GO after publication"
+    },
+    {
+      "reviewer": "Lamport",
+      "file": "lamport-final-admission.md",
+      "sha256": "5f5b0135599f6fe11103d7db45176c7437a33745feb78f0b886126207297c613",
+      "verdict": "GO after publication"
+    }
+  ],
+  "executionPlanSHA256": "0be8f990a27c016cb089a7c569bc40c53b9878b503272b399ad89710d82e3c82",
+  "newRunDirectory": "/tmp/l99-codemode-v10-run-20261206-source5",
+  "operatorRetries": 0,
+  "resumePermitted": false,
+  "files": [
+    {
+      "file": "ADMISSION.md",
+      "bytes": 3576,
+      "sha256": "3f0a9ea59550e0bf02154733d811eb0d5590d23d05154f12d5ccb954d8a772b6"
+    },
+    {
+      "file": "bundle-validation.json",
+      "bytes": 704,
+      "sha256": "5ec5e4af2f0a994f2303e69d95e1610a5a0176bcb1ebc3c50dd3b39841dc613e"
+    },
+    {
+      "file": "ci-index.json",
+      "bytes": 64884,
+      "sha256": "7bc2f82611072a8d91c592a64896d813dede2fa04cf10aff49f96a21767c359e"
+    },
+    {
+      "file": "ci-job.log",
+      "bytes": 99927,
+      "sha256": "a949933c27334fe567f540686d4137c4a2d3341fadd020805e1215ff73cb8cb1"
+    },
+    {
+      "file": "ci-proof.zip",
+      "bytes": 349847,
+      "sha256": "3ef2947ff2b21ee4b1fd34bb5095f8b39d5543ba1b72c866db887fb4e2c77769"
+    },
+    {
+      "file": "execution-plan.json",
+      "bytes": 2533,
+      "sha256": "0be8f990a27c016cb089a7c569bc40c53b9878b503272b399ad89710d82e3c82"
+    },
+    {
+      "file": "grading-tooling.json",
+      "bytes": 781,
+      "sha256": "f6a045077e565e03cf1104a6e6293248f4ebd1b47cbc7a0e76c23dbd5ac439b7"
+    },
+    {
+      "file": "house-final-admission.md",
+      "bytes": 8666,
+      "sha256": "90baf87ce758fb023da0865719d1f48ca4e8e703b444bd5401c472f27483ac41"
+    },
+    {
+      "file": "lamport-final-admission.md",
+      "bytes": 12847,
+      "sha256": "5f5b0135599f6fe11103d7db45176c7437a33745feb78f0b886126207297c613"
+    },
+    {
+      "file": "local-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "local-installation-source.json",
+      "bytes": 679,
+      "sha256": "6b455f45a12f908371a19abbf9ef3ba4104202e9a52f1b273b40fe1ad1c59c4c"
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 76049,
+      "sha256": "c0fb5f037d0d0e405e73b96dd118017715baf9be17ca2444ddf849396592c210"
+    },
+    {
+      "file": "manifest.sha256",
+      "bytes": 65,
+      "sha256": "0dfef16f32c672ef74a245c1bc7ac15e9b245736fc2d057a312298f7442a69e0"
+    },
+    {
+      "file": "native-lifecycle-qualification.json",
+      "bytes": 104618,
+      "sha256": "b4326a1b24bd029e8510988d464e288db35fd4f2d42bb5e80477d1b61016aa81"
+    },
+    {
+      "file": "pins.json",
+      "bytes": 6890,
+      "sha256": "faaf36bf57eae87c420e1db36096525d1108ed0c02a57db7ef774635fbda4683"
+    },
+    {
+      "file": "pins.sha256",
+      "bytes": 65,
+      "sha256": "c1618a04b4c3b235e64332a20519f6e18fbf4e35a75266ffd17e3f1ed21d7e38"
+    },
+    {
+      "file": "prepared-index.json",
+      "bytes": 33178,
+      "sha256": "897d18a8d53e595e8d17dd14054fe207d50ed8a13dc8f0f3e54744f3f0923c50"
+    },
+    {
+      "file": "prepared.zip",
+      "bytes": 448458,
+      "sha256": "4ec0dad53ffb730add6812753adc59d656cb85451a773ab2eb9e9dc7e2ec44f1"
+    },
+    {
+      "file": "preservation.json",
+      "bytes": 30985,
+      "sha256": "898c34767b37d5b418ad99081ee7641932dc3beffcdbbaa163ecfa695056ee67"
+    },
+    {
+      "file": "qualification.json",
+      "bytes": 118343,
+      "sha256": "8589508ddf089bc71542817e50e27fb97d7eb1ae9bad46989fc9b91bb9769adb"
+    }
+  ]
+}

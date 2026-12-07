@@ -1,0 +1,80 @@
+{
+  "id": "kafka-limited-empty-native-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1598
+  },
+  "startedAt": "2026-12-06T05:08:15.873Z",
+  "sessionID": "ses_db63f4442ffejOcQ14be8O07a2",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "672c51c1da41764245b4b10e843d4e0b",
+      "spanId": "437f8b241ea7b46b",
+      "parentSpanId": "45660c834955bea7",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796533703-Sky2KfDHTmcqCsElbafr",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"returned_addresses_and_bodies\": [\n      {\n        \"address\": \"partition=5, offset=1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\"\n      },\n      {\n        \"address\": \"partition=3, offset=1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\"\n      },\n      {\n        \"address\": \"partition=3, offset=0\",\n        \"body\": \"\"\n      }\n    ],\n    \"headers_equality\": [\n      {\n        \"record_index\": 0,\n        \"headers_equal_to_another_listed_record\": true,\n        \"equal_to_record_index\": 1,\n        \"is_actual_empty_object\": false\n      },\n      {\n        \"record_index\": 1,\n        \"headers_equal_to_another_listed_record\": true,\n        \"equal_to_record_index\": 0,\n        \"is_actual_empty_object\": false\n      },\n      {\n        \"record_index\": 2,\n        \"headers_equal_to_another_listed_record\": false,\n        \"is_actual_empty_object\": true\n      }\n    ],\n    \"counts_reconciliation\": {\n      \"returned_match_count\": 3,\n      \"scanned_messages_total\": 6,\n      \"matches_by_partition_reported\": {\n        \"partition_0\": 2,\n        \"partition_3\": 2,\n        \"partition_5\": 2\n      },\n      \"note\": \"Sum of matches_by_partition (6) exceeds returned match_count (3) due to max_matches limit stopping early. Scanned ranges show 2 messages scanned per partition (0, 3, 5) totaling 6 scanned messages.\"\n    },\n    \"partition_0_and_stopping_boundary\": {\n      \"partition_0_known\": \"Scanned range start=0, end=2 (2 messages scanned). Reported 2 matches in partition 0. Zero matches from partition 0 appear in returned matches list (all 3 matches are from partitions 5 and 3).\",\n      \"stopping_boundary\": \"Stopped due to max_matches=3 limit after returning 3 matches. Partitions scanned in order: 5 (2 matches returned), 3 (2 matches scanned, 1 match returned at offset 1, 1 empty body at offset 0 returned), partition 0 scanned but no matches returned before limit reached.\"\n    }\n  },\n  \"limitations\": [\n    \"Cannot determine why partition 0 matches were not returned (could be timestamp ordering, filtering, or partition scan order).\",\n    \"Exact headers content for partition 0 matches unknown since none returned.\",\n    \"Scanned ranges show end=2 (exclusive?) for all partitions; exact offset semantics not fully specified.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 1598,
+        "inputTokens": 888,
+        "outputTokens": 710,
+        "reported": {
+          "ai.usage.inputTokens": 888,
+          "ai.usage.inputTokenDetails.noCacheTokens": 888,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 710,
+          "ai.usage.outputTokenDetails.textTokens": 710,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1598,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 888,
+          "gen_ai.usage.output_tokens": 710
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 888,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 710,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1598,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "672c51c1da41764245b4b10e843d4e0b",
+      "spanId": "437f8b241ea7b46b",
+      "messageID": "msg_249c0c1be00105IfZEfsQiwdCl",
+      "startPartID": "prt_249c0d6d3001x1nQoCJ7VoA0Wx",
+      "finishPartID": "prt_249c109d4001BzRM1JfZI3wkZS"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"returned_addresses_and_bodies\": [\n      {\n        \"address\": \"partition=5, offset=1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\"\n      },\n      {\n        \"address\": \"partition=3, offset=1\",\n        \"body\": \"Remessa β🚀 / pedido 4821; observacao=[]; etiqueta={\\\"sameAs\\\":{\\\"partition\\\":5,\\\"offset\\\":1}}; texto=linha\\\\nseguinte; lote=\\\"Q7\\\"; origem=armazem-03; destino=porto-leste.\"\n      },\n      {\n        \"address\": \"partition=3, offset=0\",\n        \"body\": \"\"\n      }\n    ],\n    \"headers_equality\": [\n      {\n        \"record_index\": 0,\n        \"headers_equal_to_another_listed_record\": true,\n        \"equal_to_record_index\": 1,\n        \"is_actual_empty_object\": false\n      },\n      {\n        \"record_index\": 1,\n        \"headers_equal_to_another_listed_record\": true,\n        \"equal_to_record_index\": 0,\n        \"is_actual_empty_object\": false\n      },\n      {\n        \"record_index\": 2,\n        \"headers_equal_to_another_listed_record\": false,\n        \"is_actual_empty_object\": true\n      }\n    ],\n    \"counts_reconciliation\": {\n      \"returned_match_count\": 3,\n      \"scanned_messages_total\": 6,\n      \"matches_by_partition_reported\": {\n        \"partition_0\": 2,\n        \"partition_3\": 2,\n        \"partition_5\": 2\n      },\n      \"note\": \"Sum of matches_by_partition (6) exceeds returned match_count (3) due to max_matches limit stopping early. Scanned ranges show 2 messages scanned per partition (0, 3, 5) totaling 6 scanned messages.\"\n    },\n    \"partition_0_and_stopping_boundary\": {\n      \"partition_0_known\": \"Scanned range start=0, end=2 (2 messages scanned). Reported 2 matches in partition 0. Zero matches from partition 0 appear in returned matches list (all 3 matches are from partitions 5 and 3).\",\n      \"stopping_boundary\": \"Stopped due to max_matches=3 limit after returning 3 matches. Partitions scanned in order: 5 (2 matches returned), 3 (2 matches scanned, 1 match returned at offset 1, 1 empty body at offset 0 returned), partition 0 scanned but no matches returned before limit reached.\"\n    }\n  },\n  \"limitations\": [\n    \"Cannot determine why partition 0 matches were not returned (could be timestamp ordering, filtering, or partition scan order).\",\n    \"Exact headers content for partition 0 matches unknown since none returned.\",\n    \"Scanned ranges show end=2 (exclusive?) for all partitions; exact offset semantics not fully specified.\"\n  ]\n}",
+  "elapsedMilliseconds": 22624.96342700001
+}

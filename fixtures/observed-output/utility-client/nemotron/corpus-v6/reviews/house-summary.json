@@ -1,0 +1,190 @@
+{
+  "reviewer": "Dr. House agent",
+  "status": "complete independent review; not yet reconciled with peer",
+  "verdict": "HOLD both candidate families; token-cost gate passes but semantic gates fail",
+  "bundleManifestSHA256": "dee2a3dedfee0ae64b8607478da3de07480c795e63eb6aa0c8d1856fc5440e25",
+  "corpusReportSHA256": "62930906f95e3f53a7173b76d47d3a6b4949ff99c5ea38cfe6a585d688254872",
+  "gradesSHA256": "d4cea3e3ace023de61330f1b74aaae3155bdaa036b9fb05c071ceb321b1a3b9f",
+  "physical": {
+    "rows": 34,
+    "overallCorrect": 12,
+    "allCriticalAnsweredCorrectly": 20,
+    "criteria": 134,
+    "answered": 128,
+    "correctAssertions": 118,
+    "answeredAndCorrect": 114,
+    "unanswered": 6,
+    "incorrectAssertions": 16,
+    "rowsWithUnsupportedClaims": 19
+  },
+  "logical": {
+    "rows": 40,
+    "overallCorrect": 16,
+    "allCriticalAnsweredCorrectly": 24,
+    "criteria": 154,
+    "answered": 147,
+    "correctAssertions": 137,
+    "answeredAndCorrect": 132,
+    "unanswered": 7,
+    "incorrectAssertions": 17,
+    "rowsWithUnsupportedClaims": 20
+  },
+  "physicalByFamilyCondition": {
+    "kafka/native": {
+      "rows": 8,
+      "overallCorrect": 4,
+      "allCriticalAnsweredCorrectly": 4,
+      "criteria": 30,
+      "answered": 27,
+      "correctAssertions": 28,
+      "answeredAndCorrect": 25,
+      "unanswered": 3,
+      "incorrectAssertions": 2,
+      "rowsWithUnsupportedClaims": 2
+    },
+    "kafka/candidate": {
+      "rows": 8,
+      "overallCorrect": 2,
+      "allCriticalAnsweredCorrectly": 4,
+      "criteria": 30,
+      "answered": 30,
+      "correctAssertions": 24,
+      "answeredAndCorrect": 24,
+      "unanswered": 0,
+      "incorrectAssertions": 6,
+      "rowsWithUnsupportedClaims": 5
+    },
+    "kafka/task": {
+      "rows": 2,
+      "overallCorrect": 0,
+      "allCriticalAnsweredCorrectly": 0,
+      "criteria": 10,
+      "answered": 7,
+      "correctAssertions": 6,
+      "answeredAndCorrect": 5,
+      "unanswered": 3,
+      "incorrectAssertions": 4,
+      "rowsWithUnsupportedClaims": 2
+    },
+    "multihop/native": {
+      "rows": 8,
+      "overallCorrect": 3,
+      "allCriticalAnsweredCorrectly": 6,
+      "criteria": 32,
+      "answered": 32,
+      "correctAssertions": 30,
+      "answeredAndCorrect": 30,
+      "unanswered": 0,
+      "incorrectAssertions": 2,
+      "rowsWithUnsupportedClaims": 5
+    },
+    "multihop/candidate": {
+      "rows": 8,
+      "overallCorrect": 3,
+      "allCriticalAnsweredCorrectly": 6,
+      "criteria": 32,
+      "answered": 32,
+      "correctAssertions": 30,
+      "answeredAndCorrect": 30,
+      "unanswered": 0,
+      "incorrectAssertions": 2,
+      "rowsWithUnsupportedClaims": 5
+    }
+  },
+  "logicalByFamilyCondition": {
+    "kafka/native": {
+      "rows": 8,
+      "overallCorrect": 4,
+      "allCriticalAnsweredCorrectly": 4,
+      "criteria": 30,
+      "answered": 27,
+      "correctAssertions": 28,
+      "answeredAndCorrect": 25,
+      "unanswered": 3,
+      "incorrectAssertions": 2,
+      "rowsWithUnsupportedClaims": 2
+    },
+    "kafka/candidate": {
+      "rows": 8,
+      "overallCorrect": 2,
+      "allCriticalAnsweredCorrectly": 4,
+      "criteria": 30,
+      "answered": 30,
+      "correctAssertions": 24,
+      "answeredAndCorrect": 24,
+      "unanswered": 0,
+      "incorrectAssertions": 6,
+      "rowsWithUnsupportedClaims": 5
+    },
+    "kafka/task": {
+      "rows": 8,
+      "overallCorrect": 4,
+      "allCriticalAnsweredCorrectly": 4,
+      "criteria": 30,
+      "answered": 26,
+      "correctAssertions": 25,
+      "answeredAndCorrect": 23,
+      "unanswered": 4,
+      "incorrectAssertions": 5,
+      "rowsWithUnsupportedClaims": 3
+    },
+    "multihop/native": {
+      "rows": 8,
+      "overallCorrect": 3,
+      "allCriticalAnsweredCorrectly": 6,
+      "criteria": 32,
+      "answered": 32,
+      "correctAssertions": 30,
+      "answeredAndCorrect": 30,
+      "unanswered": 0,
+      "incorrectAssertions": 2,
+      "rowsWithUnsupportedClaims": 5
+    },
+    "multihop/candidate": {
+      "rows": 8,
+      "overallCorrect": 3,
+      "allCriticalAnsweredCorrectly": 6,
+      "criteria": 32,
+      "answered": 32,
+      "correctAssertions": 30,
+      "answeredAndCorrect": 30,
+      "unanswered": 0,
+      "incorrectAssertions": 2,
+      "rowsWithUnsupportedClaims": 5
+    }
+  },
+  "primaryTokensByLogicalCondition": {
+    "kafka/native": 11013,
+    "kafka/candidate": 8029,
+    "kafka/task": 7608,
+    "multihop/native": 32319,
+    "multihop/candidate": 22912
+  },
+  "uniquePhysicalTokenTotal": 75674,
+  "providerRequestCount": null,
+  "observedModelCalls": 34,
+  "nativeRetries": 0,
+  "unattempted": 0,
+  "followups": 0,
+  "costReduction": {
+    "kafka": {
+      "primaryTotals": {
+        "native": 11013,
+        "candidate": 8029,
+        "task": 7608
+      },
+      "reductionVsNative": 0.2709525106692091,
+      "reductionVsTaskWorkflow": -0.055336487907465814
+    },
+    "multihop": {
+      "primaryTotals": {
+        "native": 32319,
+        "candidate": 22912
+      },
+      "reductionVsNative": 0.2910671741081098,
+      "reductionVsTaskWorkflow": null
+    }
+  },
+  "finalIndependent": true,
+  "peerGradesConsulted": false
+}

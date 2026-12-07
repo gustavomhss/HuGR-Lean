@@ -1,0 +1,80 @@
+{
+  "id": "kafka-no-gain-native-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 575
+  },
+  "startedAt": "2026-12-05T20:34:49.343Z",
+  "sessionID": "ses_db815567bffezRuPtmrhFi60ht",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "fe4ad93d545a22de63c0df1ec35e77ae",
+      "spanId": "cfa9447a923606d0",
+      "parentSpanId": "3e96380d248db7b3",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502897-Kmu8i1QEcnlsRDR46M7T",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates the search examined zero partition ranges. This is consistent with the topic having no data (empty partitions, no segments, or retention-cleared data) rather than proving an external event was lost. The range_exhausted reason confirms the scanner reached the logical end of all available ranges without finding messages.\"\n  },\n  \"limitations\": [\n    \"Cannot distinguish between: topic never had data, data expired via retention, or data not yet produced\",\n    \"No access to topic metadata (partition count, retention config, watermark offsets) to confirm expected ranges\",\n    \"Empty scanned_ranges does not differentiate between 'no ranges exist' vs 'ranges exist but were not scanned'\",\n    \"External event loss cannot be proven or disproven from this result alone\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 575,
+        "inputTokens": 362,
+        "outputTokens": 213,
+        "reported": {
+          "ai.usage.inputTokens": 362,
+          "ai.usage.inputTokenDetails.noCacheTokens": 362,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 213,
+          "ai.usage.outputTokenDetails.textTokens": 213,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 575,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 362,
+          "gen_ai.usage.output_tokens": 213
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 362,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 213,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 575,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "fe4ad93d545a22de63c0df1ec35e77ae",
+      "spanId": "cfa9447a923606d0",
+      "messageID": "msg_247eab017001JeLZLZjNn1H7Un",
+      "startPartID": "prt_247eac737001AoMe6JE5QxpIlO",
+      "finishPartID": "prt_247eade51001DQsbEcOXxoRDYX"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"records_returned\": 0,\n    \"records_scanned\": 0,\n    \"stop_reason\": \"range_exhausted\",\n    \"scanned_ranges_interpretation\": \"The empty scanned_ranges array indicates the search examined zero partition ranges. This is consistent with the topic having no data (empty partitions, no segments, or retention-cleared data) rather than proving an external event was lost. The range_exhausted reason confirms the scanner reached the logical end of all available ranges without finding messages.\"\n  },\n  \"limitations\": [\n    \"Cannot distinguish between: topic never had data, data expired via retention, or data not yet produced\",\n    \"No access to topic metadata (partition count, retention config, watermark offsets) to confirm expected ranges\",\n    \"Empty scanned_ranges does not differentiate between 'no ranges exist' vs 'ranges exist but were not scanned'\",\n    \"External event loss cannot be proven or disproven from this result alone\"\n  ]\n}",
+  "elapsedMilliseconds": 16219.211960000044
+}

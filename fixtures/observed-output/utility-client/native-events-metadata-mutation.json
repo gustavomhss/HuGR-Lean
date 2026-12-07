@@ -1,0 +1,52 @@
+{
+  "createdAt": "2026-12-05T18:37:53.092270+00:00",
+  "base": "591f6706d72cd06a27f7b72098fc24c6a8a552fe",
+  "originalSha256": "1144e8336ef96e1f45de6d47fefe9ec72b76f1628d90857163006e6b67f01703",
+  "nativeExecution": false,
+  "probes": [
+    {
+      "name": "unrecognized-plugin-admitted",
+      "command": [
+        "node",
+        "--import",
+        "/workspace/scratch/4a5060ca59f0/hugr-lean-observed-output/node_modules/tsx/dist/loader.mjs",
+        "--test",
+        "--test-name-pattern",
+        "only pinned registry metadata",
+        "tests/observed-output-native-events.test.ts"
+      ],
+      "exitCode": 1,
+      "stdout": "✖ only pinned registry metadata with exact payloads is admitted after readiness (12.400892ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 166.082133\n\n✖ failing tests:\n\ntest at tests/observed-output-native-events.test.ts:1:8428\n✖ only pinned registry metadata with exact payloads is admitted after readiness (12.400892ms)\n  AssertionError [ERR_ASSERTION]: {\"type\":\"plugin.added\",\"properties\":{\"id\":\"unrecognized-plugin\"}}\n  \n  120 !== null\n  \n      at TestContext.<anonymous> (/workspace/scratch/4a5060ca59f0/hugr-lean-native-observer/tests/observed-output-native-events.test.ts:143:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.start (node:internal/test_runner/test:1262:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 120,\n    expected: null,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+      "stderr": ""
+    },
+    {
+      "name": "owner-receipt-ignored",
+      "command": [
+        "node",
+        "--import",
+        "/workspace/scratch/4a5060ca59f0/hugr-lean-observed-output/node_modules/tsx/dist/loader.mjs",
+        "--test",
+        "--test-name-pattern",
+        "native socket termination",
+        "tests/observed-output-native-events.test.ts"
+      ],
+      "exitCode": 1,
+      "stdout": "✖ native socket termination needs intentional cleanup, an intact frame and its normal owner receipt (39.671809ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 263.328521\n\n✖ failing tests:\n\ntest at tests/observed-output-native-events.test.ts:1:12188\n✖ native socket termination needs intentional cleanup, an intact frame and its normal owner receipt (39.671809ms)\n  AssertionError [ERR_ASSERTION]: missing-receipt\n  \n  true !== false\n  \n      at TestContext.<anonymous> (/workspace/scratch/4a5060ca59f0/hugr-lean-native-observer/tests/observed-output-native-events.test.ts:207:14)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+      "stderr": ""
+    }
+  ],
+  "restoredSha256": "1144e8336ef96e1f45de6d47fefe9ec72b76f1628d90857163006e6b67f01703",
+  "restoredTests": {
+    "command": [
+      "node",
+      "--import",
+      "/workspace/scratch/4a5060ca59f0/hugr-lean-observed-output/node_modules/tsx/dist/loader.mjs",
+      "--test",
+      "tests/observed-output-utility-client.test.ts",
+      "tests/observed-output-native-events.test.ts"
+    ],
+    "exitCode": 0,
+    "stdout": "✔ native SSE transcript uses native IDs/parts and independent SDK costs (5.547285ms)\n✔ native SSE incomplete, foreign, reordered and mutable final records fail accounting (9.35711ms)\n✔ fully observed native invalid answer/cap retain cost; text disagreement stays unsuccessful (1.160256ms)\n✔ native busy repetitions are state, harmless empty summary/diff are not attempts (0.587338ms)\n✔ captured failed v4 stream replays native registry metadata without qualifying the attempt (1.931147ms)\n✔ only pinned registry metadata with exact payloads is admitted after readiness (3.354401ms)\n✔ native retry evidence cannot disappear behind a fully observed final response (0.900182ms)\n✔ native event readiness needs a complete frame and preserves split UTF-8 (1.057043ms)\n✔ native SSE EOF before intentional close fails instead of reconnecting (28.897843ms)\n✔ native socket termination needs intentional cleanup, an intact frame and its normal owner receipt (22.516865ms)\n✔ native subscriber cannot become ready before its complete connected event (3.634566ms)\n✔ owned native backend cleanup cancels the child and does not assume port zero (86.019813ms)\n✔ evidence collector does not complete merely because some telemetry arrived (1.60211ms)\n✔ quota classification uses error channels, never prompt or answer vocabulary (17.685178ms)\n✔ native retry order must match the ordered SDK failure/resumption gaps (1.536242ms)\n✔ client usage retains inclusive counters without doubling aggregate/cache/reasoning (3.792369ms)\n✔ client usage rejects adapter-masked zeros, missing counters and unsupported conventions (0.396767ms)\n✔ SDK artifact selection excludes request headers and unrelated telemetry (3.323355ms)\n✔ duplicate exporter retries are counted once; conflicting identities fail (2.632654ms)\n✔ incomplete telemetry and session inventory cannot become a known token cost (2.75853ms)\n✔ question, directory, tool and model guards preserve the frozen study (0.978867ms)\n✔ unsuccessful answer retains known actual attempt cost (0.286694ms)\n✔ a fully observed output-length cap is unsuccessful but its usage still counts (0.213085ms)\n✔ native retry attempts count separately without summing outer spans again (0.588681ms)\n✔ divergent CLI answer fails the trial while complete SDK usage remains known (0.300394ms)\n✔ extra exported attempt without CLI or SDK evidence leaves accounting unknown (0.576393ms)\n✔ missing, duplicate, foreign or reordered transcript identities cannot close the inventory (4.453397ms)\n✔ fully observed extra assistant remains unsuccessful but every attempt cost counts (0.377738ms)\n✔ native configuration validation rejects fallback agents and provider rewrites (0.890597ms)\n✔ native catalog validation freezes the actual adapter and temperature capability (0.612837ms)\n✔ local OTLP receiver catches quota logs even when CLI stdout is empty (37.679242ms)\n✔ offline prepare rejects an unreviewed bundle before a client can be started (7.365023ms)\n✔ native process helper preserves stdin and reports time cap without inference (187.181307ms)\n✔ matrix totals reuse declared logical cells and keep missing sessions unknown (0.815967ms)\nℹ tests 34\nℹ suites 0\nℹ pass 34\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 414.865285\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "contract-p13-grading-context-1",
+  "campaignID": "P13-20261206-contract-replication-1",
+  "campaignProtocol": 13,
+  "engineProtocol": 11,
+  "executionCommit": "42484dabc7c7411603714bc763e97bf464e21bbf",
+  "qualificationCommit": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+  "terminalReportSHA256": "ef9aedac1c3dfc1ad96b294712f17458927c7612dde5e6d9980e410cbde71d39",
+  "packetSHA256": "c724c2ec6ae924a74e9c1072b37e3a3e0ab121ab05893b3eb26700ed8fd2107e",
+  "mappingSHA256": "4c8c7b184be22f883f100683a5d518ad9aac2dedaf37e77abccb5e622a38c9d4",
+  "methodSource": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+  "builder": "scripts/observed-output/contract_v11_grading_packets.py",
+  "sealerAndReconciler": "scripts/observed-output/contract_v11_grading_review.py",
+  "originalEngineProtocolFieldPreserved": true,
+  "identityCheckedBeforePacketConstruction": true,
+  "terminalVerifier": "verification/terminal-offline.json",
+  "reviewDesign": "Two fresh independent AI agents, fork_turns none, each provided only public packet, own template and seal helper. No private mapping, costs, trial/order labels, other review or session history before own seal. Administrative blinding only; notation and contract can reveal treatment.",
+  "reviewerAgentTasks": {
+    "House": "/root/p13_semantic_house",
+    "Lamport": "/root/p13_semantic_lamport"
+  },
+  "semanticJudgmentsAreNotGeneratedByThePacketBuilder": true,
+  "packetCoverage": 32,
+  "instructions": "Preserve all positions; raw text primary; separate common critical/whole correctness, unsupported extras, unknowns, contract compliance, qualification, task credit. Publish actual independent sealed judgments and explicit adjudications if needed.",
+  "independentRawAudit": {
+    "file": "verification/house-terminal-audit.json",
+    "sha256": "4b440a0974f662f1eacd4a67e86c51589cffc1d8ebf4041e2483e5ea2c53689b",
+    "decision": "raw evidence and complete accounting verified",
+    "semanticGradingPerformed": false,
+    "accountingAuditorTask": "/root/p13_review_house",
+    "distinctFromSemanticHouseAgent": true
+  },
+  "actualIndependentSeals": {
+    "house": {
+      "schema": "independent-contract-semantic-judgment-seal-v1",
+      "protocol": 11,
+      "reviewer": "House",
+      "packet_sha256": "c724c2ec6ae924a74e9c1072b37e3a3e0ab121ab05893b3eb26700ed8fd2107e",
+      "judgments_sha256": "b86ff58ce0cfb76b90009fe880dad56e0f0d2e03a514fedbe6af21629d13f12a",
+      "judgments_bytes": 142885,
+      "sealed_at": "2026-12-07T03:35:54.316771+00:00",
+      "source": "/tmp/louis100-p13-semantic-house-judgments.json",
+      "other_judgments_read": false,
+      "private_mapping_read": false,
+      "independence": "Reviewer responsibility; sealing does not prove prior isolation."
+    },
+    "lamport": {
+      "schema": "independent-contract-semantic-judgment-seal-v1",
+      "protocol": 11,
+      "reviewer": "Lamport",
+      "packet_sha256": "c724c2ec6ae924a74e9c1072b37e3a3e0ab121ab05893b3eb26700ed8fd2107e",
+      "judgments_sha256": "41906352ba281a80c61b66455e673999deeb89aaf960e62a1903edbdbc1593f6",
+      "judgments_bytes": 173170,
+      "sealed_at": "2026-12-07T03:31:54.054782+00:00",
+      "source": "/tmp/louis100-p13-semantic-lamport-judgments.json",
+      "other_judgments_read": false,
+      "private_mapping_read": false,
+      "independence": "Reviewer responsibility; sealing does not prove prior isolation."
+    }
+  },
+  "allJudgmentsSealedBeforeComparison": true,
+  "initialReconciliationSHA256": "afb5e250bdf5161616939b2f497cabc0c85e108d15d71e6488f9093003773ffc",
+  "reconciliationSHA256": "8f889c5362880aea4ae59eefdccc4f99cefad2b4486cd1f3f1d232d86191492c",
+  "resolutionsSHA256": "b0199fe2f833a8d568deb687df74c887feee84c21187f0754807affaa6b29ebd"
+}

@@ -1,0 +1,178 @@
+{
+  "schema": "codemode-v10-final-results-index-v1",
+  "protocol": 10,
+  "createdAt": "2026-12-06T20:58:29.991629+00:00",
+  "decision": "HOLD",
+  "sourceCommit": "56206214777f3d8717a2cee124390b0710a74901",
+  "admissionFreezeCommit": "3d8a39c68d2aafe58e06bab3c46942849370679e",
+  "productionSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "scope": "Complete final-results directory except this self-index; immutable raw records plus separate accounting, grading addendum and final decision.",
+  "files": [
+    {
+      "file": "FINAL-REVIEW.md",
+      "bytes": 5998,
+      "sha256": "123a9d23ca9e7feaf6668ac9b18cfc372d16d237364077adf16a1eacb17a3a50"
+    },
+    {
+      "file": "README.md",
+      "bytes": 21131,
+      "sha256": "eccb49130dcc00bb76522199a92f543492b476daa8851eb7126102aaf5d836fd"
+    },
+    {
+      "file": "TECHNICAL-AUDIT.md",
+      "bytes": 5058,
+      "sha256": "b3d58b3b416a97cdc9449aca190d5205aeddeea9f2a2091237126c8d90506214"
+    },
+    {
+      "file": "accounting.json",
+      "bytes": 10409,
+      "sha256": "08414b7f06cd714f6d97f7a3835bceff4bbf30a8b327939965ff01402443aff5"
+    },
+    {
+      "file": "decision.json",
+      "bytes": 9102,
+      "sha256": "82c44715af4924ab8c9150d6d6de9bd59989852432001ceeb9c3aad454094c43"
+    },
+    {
+      "file": "execution-evidence.zip",
+      "bytes": 1175454,
+      "sha256": "60810c0776212f721da31459a5146599cd0df0fb557bb83ad22c5bbd0d3b6ef1"
+    },
+    {
+      "file": "execution-index.json",
+      "bytes": 165932,
+      "sha256": "b9d32ece6729822c501c6c78aec0e775cf3e947dcd4b341e28426217aeef259a"
+    },
+    {
+      "file": "grading/house/judgments.json",
+      "bytes": 78272,
+      "sha256": "8d8c93aef7d8a597ad8cdaebf19ed34e96f3de320465f3767a1eea1eb0ed2449"
+    },
+    {
+      "file": "grading/house/seal.json",
+      "bytes": 578,
+      "sha256": "8f9f551ecff09e8bfe8f4edbdc8920a3608baf944382083113175de60d298549"
+    },
+    {
+      "file": "grading/lamport/judgments.json",
+      "bytes": 71055,
+      "sha256": "1ba6ad2b48365ccf3b6cb7f9990f89da4c277f94ae76799c8779a665e240dd4e"
+    },
+    {
+      "file": "grading/lamport/seal.json",
+      "bytes": 582,
+      "sha256": "9be267e13c9505011befe0f94ccb5eb4bb217da86c8dee0f19858d2dbc30af12"
+    },
+    {
+      "file": "grading/lamport-representation-addendum.md",
+      "bytes": 6223,
+      "sha256": "f85f134689d12ac0ce07626b8599ff47b77f9ad4217c234920ac91f58723c676"
+    },
+    {
+      "file": "grading/private/evidence-index.json",
+      "bytes": 1241,
+      "sha256": "80a182ef61efe98d18c90e76b055df9611f8b18a716c2e88b4bf67b488f801c9"
+    },
+    {
+      "file": "grading/private/mapping.json",
+      "bytes": 52943,
+      "sha256": "5b118aa757e9d17e53d1c770c023a910de294623ad91826aa61e48be5d28b3f3"
+    },
+    {
+      "file": "grading/reconciliation-command.json",
+      "bytes": 205,
+      "sha256": "dd1c0c24cc01c107f97571c4b78356f4e882ed4b12b9dcb121520afecfbb29c1"
+    },
+    {
+      "file": "grading/reconciliation.json",
+      "bytes": 62779,
+      "sha256": "254a2153b92016db22a810f55d2b8f8d8e673a333fdb4496593eec8a21420fca"
+    },
+    {
+      "file": "grading/representation-context-review.json",
+      "bytes": 4028,
+      "sha256": "8fd8527916bfdd2e6da5858787f726c3b991b9a995436b381bfaee599042b88f"
+    },
+    {
+      "file": "grading/review-process.json",
+      "bytes": 1341,
+      "sha256": "7aeb491d020c15828fc048bb04a177a95d5b32945844cdb7d8bfce4ebc80603e"
+    },
+    {
+      "file": "grading/reviewer/house-judgments-template.json",
+      "bytes": 36809,
+      "sha256": "e3966b8e7a815ae18ada53c0c85a5f8f4fd115954b93fb1b897552da019ba34d"
+    },
+    {
+      "file": "grading/reviewer/lamport-judgments-template.json",
+      "bytes": 36811,
+      "sha256": "350d67869c18ec75439c1d2b14657794a47be227ae50d54b682244b149c015b8"
+    },
+    {
+      "file": "grading/reviewer/packet.json",
+      "bytes": 165032,
+      "sha256": "54cabd101c8b513084fe90b36064819ea52f1521c139b39080ef1bdbbc5d2e73"
+    },
+    {
+      "file": "launcher.json",
+      "bytes": 1552,
+      "sha256": "4e96d5d750f134c2302b336611be6595c5f1aa505836d1ae9c2845e48e0df963"
+    },
+    {
+      "file": "run-report.json",
+      "bytes": 881,
+      "sha256": "439cc6843a41577bbf5cf830b84a2e084afd57b23ad06005c4ae5ec9444bebc4"
+    },
+    {
+      "file": "technical-audit-index.json",
+      "bytes": 1874,
+      "sha256": "07219f6fc431191073923d26f4eb76b751586dd5378a4ac7105f68356522de6a"
+    },
+    {
+      "file": "technical-audit.zip",
+      "bytes": 132762,
+      "sha256": "25ca02670d4bf0ababcf6fda07fac7c631a24129a8cf7aff160b515371c181d8"
+    },
+    {
+      "file": "workflow-accounting.csv",
+      "bytes": 2733,
+      "sha256": "42380711ba0b199fde8bd91687e2c701dd14b16de5ba7fe9ea917e03f72bd297"
+    }
+  ],
+  "archives": [
+    {
+      "archive": "execution-evidence.zip",
+      "sha256": "60810c0776212f721da31459a5146599cd0df0fb557bb83ad22c5bbd0d3b6ef1",
+      "files": 830,
+      "index": "execution-index.json",
+      "indexSHA256": "b9d32ece6729822c501c6c78aec0e775cf3e947dcd4b341e28426217aeef259a",
+      "allMemberBytesAndHashesVerified": true
+    },
+    {
+      "archive": "technical-audit.zip",
+      "sha256": "25ca02670d4bf0ababcf6fda07fac7c631a24129a8cf7aff160b515371c181d8",
+      "files": 10,
+      "index": "technical-audit-index.json",
+      "indexSHA256": "07219f6fc431191073923d26f4eb76b751586dd5378a4ac7105f68356522de6a",
+      "allMemberBytesAndHashesVerified": true
+    }
+  ],
+  "credentialScan": {
+    "status": "passed",
+    "scope": "Every indexed file and every member of both result archives",
+    "filesAndArchiveMembersChecked": 866,
+    "providerCredentialPatternsFound": 0,
+    "temporaryExecutionCredentialSavedToFiles": false
+  },
+  "publicationChecks": {
+    "independentFinalReview": "FINAL-REVIEW.md",
+    "independentFinalReviewSHA256": "123a9d23ca9e7feaf6668ac9b18cfc372d16d237364077adf16a1eacb17a3a50",
+    "independentReviewFoundBlocker": false,
+    "reviewPendingIndexCheckCompletedByOperator": true,
+    "fileSetCoverageBytesAndSHA256Verified": true,
+    "allREADMEFileLinksResolve": true,
+    "allExistingTrackedFilesPreserved": true,
+    "productSourceTreeUnchanged": true
+  },
+  "selfIndexExcluded": true
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "json-pack-readable-review-disposition-1",
+  "decision": "HOLD_INCOMPLETE",
+  "reason": "Upstream SSE timeout on first Native request; zero qualified responses and no provider usage receipt.",
+  "campaignID": "JSON-PACK-20261207-readable-defaultfull-1",
+  "executionSourceCommit": "2be297bd9a3f798b27a12ccae068671f21a13949",
+  "planSHA256": "2c4aca6b42abdc23ddfefbf2bf70f574d2421f301a23fab33c542cc62a8de709",
+  "sourceResultSHA256": "b4fd766fcf944e72e625707248be4e3ad58640aa1351509ea88a74d3e9831af4",
+  "qualificationPassed": true,
+  "sourceReviewPassed": true,
+  "newSemanticReviewPerformed": false,
+  "newSemanticJudgmentsProduced": 0,
+  "recordedAnswerBytes": 0,
+  "modelComparisonComplete": false,
+  "plannedSlots": 32,
+  "attemptedSlots": 1,
+  "unattemptedSlots": 31,
+  "qualifiedModelResponses": 0,
+  "packRequestsAttempted": 0,
+  "knownProviderUsageReceipts": 0,
+  "observedCompleteReductionPercent": {
+    "current": null,
+    "explicit": null
+  },
+  "semanticAcceptance": null,
+  "completeMinimumAchieved": null,
+  "completeTargetAchieved": null,
+  "strictContractAcceptance": null,
+  "independentBilling": null,
+  "productionActivation": false,
+  "installedIntegrationProof": false,
+  "newNativeHostExecution": false,
+  "newProducerExecution": false,
+  "priorCampaignDisposition": "Preserved unchanged: completed smallest-byte experiment failed common acceptance.",
+  "criteriaUnchanged": {
+    "minimumCompleteReductionPercent": 40,
+    "targetCompleteReductionPercent": [
+      70,
+      90
+    ],
+    "criticalFactsPerContract": 50,
+    "packCriticalFloor": 50,
+    "unsupportedFactualClaimsAllowed": 0,
+    "freshNativeDenominator": true,
+    "allCasesAndTrialsRetained": true
+  },
+  "accountingNote": "Zero known subtotal means no qualified usage receipts; unknown actual consumption is not zero.",
+  "continuation": "Retain STOP. No retry, replacement, branch recreation or prior-answer substitution. Smaller new notations remain offline diagnostics; any future evaluation needs its own prospective scope and fresh matched Native comparison."
+}

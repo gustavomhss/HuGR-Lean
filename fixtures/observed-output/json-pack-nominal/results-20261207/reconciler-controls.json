@@ -1,0 +1,422 @@
+{
+  "schema": "nominal-reconciliation-synthetic-controls-1",
+  "synthetic": true,
+  "campaignID": "JSON-PACK-20261207-nominal-contract-v2-1",
+  "sourceCommit": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60",
+  "sourceTree": "e9d134c5d78c7e931e85c09d5359a9fc11ba1d58",
+  "sourcePlanSHA256": "40cfac55fc9dc546d96b2053703e84b5bac1dfc5ab0e0c6cc644068a2aa22162",
+  "sourceFiles": [
+    {
+      "file": "/workspace/scratch/b688d3c3e08f/lean-nominal-qualified/scripts/observed-output/json-pack/nominal-reconcile.py",
+      "bytes": 27037,
+      "sha256": "486f160e972c57345128cda0027999ea0d2196ed5ea7a1f73d3e6b6b8c9c7320"
+    },
+    {
+      "file": "/workspace/scratch/b688d3c3e08f/lean-nominal-qualified/scripts/observed-output/json-pack/nominal-review.py",
+      "bytes": 15059,
+      "sha256": "3d1297fbb3bc2604fb52efc7187f605eb725f7f4f635654763b878cc4d8e1ca9"
+    },
+    {
+      "file": "/workspace/scratch/b688d3c3e08f/lean-nominal-qualified/scripts/observed-output/json-pack/replay-sse.mjs",
+      "bytes": 15561,
+      "sha256": "f8f5e18d5f07d27e55701303e3336101c2d4d4c595c33de8d110b90f97c40d33"
+    },
+    {
+      "file": "/workspace/scratch/b688d3c3e08f/lean-nominal-qualified/scripts/observed-output/json-pack/nominal-protocol.json",
+      "bytes": 11834,
+      "sha256": "c3b4c6671e62a2d595e1feda83e5484bc3832c2aeae8c01545f2be80deacd657"
+    }
+  ],
+  "harness": {
+    "file": "/tmp/lean-nominal-reconcile-validation/validate.py",
+    "bytes": 30988,
+    "sha256": "63841fbe99cdf739dc6f438acf640bacece6b4daeefffa57ffaa14f535854042"
+  },
+  "newOfflineArchive": {
+    "file": "/tmp/lean-json-pack-nominal-qualified-ci.zip",
+    "bytes": 851075,
+    "sha256": "d69e404237a614fb8471ee08041523e9efc2ece0a37887c7048245080e3ba547"
+  },
+  "oldOfflineArchive": {
+    "file": "/workspace/scratch/b688d3c3e08f/lean-nominal-qualified/fixtures/observed-output/json-pack-readable/results-20261207/qualification-ci.zip",
+    "bytes": 839202,
+    "sha256": "97cd2d2d835488fcf8f52289afe2170fff56fa860a935c93333f432bd7791228"
+  },
+  "sourceCompatibility": {
+    "donorCommit": "425e7d850ff18c7b027a8e9dd0a750a651561649",
+    "sourceCommitObservedDuringPreparation": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60",
+    "targetFiles": [
+      {
+        "file": "/workspace/scratch/b688d3c3e08f/lean-nominal-qualified/scripts/observed-output/json-pack/nominal-reconcile.py",
+        "bytes": 27037,
+        "sha256": "486f160e972c57345128cda0027999ea0d2196ed5ea7a1f73d3e6b6b8c9c7320"
+      },
+      {
+        "file": "/workspace/scratch/b688d3c3e08f/lean-nominal-qualified/scripts/observed-output/json-pack/nominal-review.py",
+        "bytes": 15059,
+        "sha256": "3d1297fbb3bc2604fb52efc7187f605eb725f7f4f635654763b878cc4d8e1ca9"
+      },
+      {
+        "file": "/workspace/scratch/b688d3c3e08f/lean-nominal-qualified/scripts/observed-output/json-pack/replay-sse.mjs",
+        "bytes": 15561,
+        "sha256": "f8f5e18d5f07d27e55701303e3336101c2d4d4c595c33de8d110b90f97c40d33"
+      },
+      {
+        "file": "/workspace/scratch/b688d3c3e08f/lean-nominal-qualified/scripts/observed-output/json-pack/nominal-protocol.json",
+        "bytes": 11834,
+        "sha256": "c3b4c6671e62a2d595e1feda83e5484bc3832c2aeae8c01545f2be80deacd657"
+      }
+    ],
+    "donorFiles": [
+      {
+        "file": "scripts/observed-output/json-pack/readable-reconcile.py",
+        "bytes": 27013,
+        "sha256": "a0d48d6cc6132d0e561c647ced27a19a8fed851cce2094773d599cbda4913800"
+      },
+      {
+        "file": "scripts/observed-output/json-pack/review.py",
+        "bytes": 13480,
+        "sha256": "3c49c733168b3cdc65804c72c26b7eaf7b0bddd7b8b6c95e6fefd7fb1194ced5"
+      },
+      {
+        "file": "scripts/observed-output/json-pack/replay-sse.mjs",
+        "bytes": 15561,
+        "sha256": "f8f5e18d5f07d27e55701303e3336101c2d4d4c595c33de8d110b90f97c40d33"
+      }
+    ],
+    "reconcilerOnlyHeaderCampaignHelperChanged": true,
+    "reviewOnlyCampaignGuardAndSixInterpretationsChanged": true,
+    "protocolSHA256": "c3b4c6671e62a2d595e1feda83e5484bc3832c2aeae8c01545f2be80deacd657"
+  },
+  "sourceChecks": {
+    "file": "/tmp/lean-nominal-reconcile-validation/source_checks.py",
+    "bytes": 6655,
+    "sha256": "30ea61b27ad34d6f20d83274b1199b09342f7802ffcd813867ce0adeb1ce554c"
+  },
+  "onlyHeaderCampaignHelperChangedInReconciler": true,
+  "controls": [
+    {
+      "control": "agreement-floor-only",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/agreement-floor-only.json",
+        "bytes": 143517,
+        "sha256": "9f9580ab82b4f696348fb9540d35bbe0b6784599825d38dec1592e405476dca3"
+      }
+    },
+    {
+      "control": "exact-40",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/exact-40.json",
+        "bytes": 143537,
+        "sha256": "83c0502af32a71c34740a3e4500382dd3ca4b362ab590747bdb96b9bb6c34d8f"
+      }
+    },
+    {
+      "control": "one-token-below-40",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/one-token-below-40.json",
+        "bytes": 143649,
+        "sha256": "0241d63b38c7e05a934210f307ab5351fad0bc8e836a98d1d72988f07c78c02f"
+      }
+    },
+    {
+      "control": "exact-70",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/exact-70.json",
+        "bytes": 143537,
+        "sha256": "a2d48194d8c96c839615a65502d60f19917bc1d3c95ca12a173e17ead3ac9c9c"
+      }
+    },
+    {
+      "control": "one-token-below-70",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/one-token-below-70.json",
+        "bytes": 143625,
+        "sha256": "cbcd9722380bc8121c1743a02d054ce114ab1103abfa112f5d08838dd4b0e216"
+      }
+    },
+    {
+      "control": "common-disagreement",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/common-disagreement.json",
+        "bytes": 144268,
+        "sha256": "644af67cc4146205cea2a726a304ea361c6395d51f03a0474e00b60ee2f3ca24"
+      }
+    },
+    {
+      "control": "explicit-adjudication",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/explicit-adjudication.json",
+        "bytes": 145865,
+        "sha256": "13db94ce1608cc9e8e68766f4d6206a6894b3d24481f21cbb667826f77fa619e"
+      }
+    },
+    {
+      "control": "pack-contract-disagreement",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/pack-contract-disagreement.json",
+        "bytes": 143908,
+        "sha256": "3fdd6db60dc1eda261b15c4141d6479079bf798e4f2c7661d2ac394f64a3aae6"
+      }
+    },
+    {
+      "control": "native-contract-disagreement",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/native-contract-disagreement.json",
+        "bytes": 143916,
+        "sha256": "a1738e8cecc72341b798dba030d14e642198c40d57b20573758edd4e8460c5e1"
+      }
+    },
+    {
+      "control": "contract-consensus-fail",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/contract-consensus-fail.json",
+        "bytes": 143538,
+        "sha256": "f98912e2eaf82b4eac6bf629f93026e680641766b75599e68e2b3f303834ca31"
+      }
+    },
+    {
+      "control": "unsupported-list-disagreement",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/unsupported-list-disagreement.json",
+        "bytes": 144155,
+        "sha256": "d7c2b6f8cf00a6d91e68854c6683026caecb07a3196ea1d9089bf793ec2a57da"
+      }
+    },
+    {
+      "control": "consensus-extra",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/consensus-extra.json",
+        "bytes": 143654,
+        "sha256": "6224385ef401a646d68abee7fa3724f84fa5148cd4bc7d66fd0f65816403dfe9"
+      }
+    },
+    {
+      "control": "native-failure-does-not-lower-critical-floor",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/native-failure-does-not-lower-critical-floor.json",
+        "bytes": 143536,
+        "sha256": "0b6524f75cea11c9d5cc7dee204d9479797f5331fd73132476cc4b76f936a4ff"
+      }
+    },
+    {
+      "control": "unknown-usage",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/unknown-usage.json",
+        "bytes": 110941,
+        "sha256": "b484d838f08b8b16e5afa5dd28c000756e9851bf6598e5205ed615bcb40af2ef"
+      }
+    },
+    {
+      "control": "invalid-final-json",
+      "pass": true,
+      "fixture": true,
+      "outcome": "synthetic-only",
+      "report": {
+        "file": "/tmp/lean-nominal-reconcile-validation/run-1/reports/invalid-final-json.json",
+        "bytes": 143628,
+        "sha256": "a91857b63d40b60778d1165528560064dc2f9a3a781a319ee6499491370d25fe"
+      }
+    },
+    {
+      "control": "old-campaign-coherent-rejected",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Result schema/campaign",
+      "outputCreated": false,
+      "nominalPacketBuilderAlsoRejectedOldCampaign": true
+    },
+    {
+      "control": "cross-campaign-mapping-rejected",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Mapping packet identity",
+      "outputCreated": false
+    },
+    {
+      "control": "recorded-null",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Every recorded answer requires completed judgments",
+      "outputCreated": false
+    },
+    {
+      "control": "missing-sample",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Incomplete/reordered judgments",
+      "outputCreated": false
+    },
+    {
+      "control": "missing-criterion",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Incomplete criterion coverage",
+      "outputCreated": false
+    },
+    {
+      "control": "duplicate-json-key",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Duplicate JSON key: passed",
+      "outputCreated": false
+    },
+    {
+      "control": "nonstandard-json-number",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Nonstandard JSON constant: NaN",
+      "outputCreated": false
+    },
+    {
+      "control": "same-reviewer-rejected",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Two distinct reviewers required",
+      "outputCreated": false
+    },
+    {
+      "control": "invalid-seal-hash",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Seal byte identity",
+      "outputCreated": false
+    },
+    {
+      "control": "invalid-mapping-coverage",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "32 sample/mapping coverage",
+      "outputCreated": false
+    },
+    {
+      "control": "changed-delivery",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Public delivery binding",
+      "outputCreated": false
+    },
+    {
+      "control": "changed-answer",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Public answer binding",
+      "outputCreated": false
+    },
+    {
+      "control": "fixture-live-scope",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Fixture/live mismatch",
+      "outputCreated": false
+    },
+    {
+      "control": "expected-input-plan-binding",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Frozen expected input count changed",
+      "outputCreated": false
+    },
+    {
+      "control": "request-drift-with-repinned-manifest",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Request identity",
+      "outputCreated": false
+    },
+    {
+      "control": "consumed-asset-missing-pin",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Consumed file lacks manifest pin:",
+      "outputCreated": false
+    },
+    {
+      "control": "adjudication-wrong-review-binding",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Adjudication input seals/reviews",
+      "outputCreated": false
+    },
+    {
+      "control": "adjudication-cannot-rewrite-agreement",
+      "pass": true,
+      "fixture": true,
+      "outcome": "rejected",
+      "reason": "Adjudication must resolve a unique recorded dispute",
+      "outputCreated": false
+    }
+  ],
+  "passed": 33,
+  "failed": 0,
+  "semanticAssessmentPerformed": false,
+  "modelOrNetworkCalls": 0,
+  "liveResponsesOrJudgmentsRead": false,
+  "repositoryFilesModified": false,
+  "meaning": "SYNTHETIC administrative control only; no assessment of answer content or independence.",
+  "limitations": [
+    "All real acceptance fields stay null for fixtures.",
+    "Threshold counters are deliberately constructed synthetic accounting, not a token-length or quality observation.",
+    "The reconciler binds pinned SSE/analysis bytes but does not itself reparse SSE; threshold derivatives were separately reparsed with the pinned SSE helper.",
+    "Synthetic sealed reviewer declarations exercise administrative checks; they do not establish actual reviewer independence."
+  ]
+}

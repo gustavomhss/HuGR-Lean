@@ -1,0 +1,153 @@
+{
+  "schema": "contract-p13-house-independent-replay-1",
+  "reviewer": "House",
+  "reviewedAtUTC": "2026-12-07T02:41:10.132Z",
+  "decision": "passed",
+  "qualificationSHA256": "ece68d25c49303ff0d86f0d1e9451301e854f26bc3907314fe09cad31d241374",
+  "sourceCommit": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+  "sourceFiles": 19,
+  "historicalPins": 70,
+  "ciRunID": 47736516807,
+  "ciAttempt": 1,
+  "ciConclusion": "success",
+  "archiveSHA256": "3dd3e052ac5b782dc6257f43e1ca0909a6ca90840ed6a094d9ad0313b2c60e83",
+  "archiveBytes": 254076,
+  "archivedQualificationFiles": 107,
+  "fixtureVerifier": {
+    "status": "qualified evidence independently verified",
+    "passed": true,
+    "campaignID": "P13-20261206-contract-replication-1",
+    "syntheticDispatchAttempts": 2,
+    "realProviderDispatchAttempts": 0
+  },
+  "currentInstallation": {
+    "schema": "contract-p13-current-native-installation-1",
+    "sourceFile": "/tmp/louis100-p13-evidence-47736516807-1/native-dependency-installation/report.json",
+    "directory": "/tmp/louis100-p13-dependencies-47736516807-1",
+    "installation": {
+      "file": "native-dependencies/current-installation.json",
+      "bytes": 8485,
+      "sha256": "72df890bb7caaf26f47ea3199663161146e4dab009fd7ae81801e178387e01bf"
+    },
+    "validationSHA256": "8c485251f44e04d60ad85044650622854fe880e2fdc670be9e2ac18598a39e71"
+  },
+  "currentInstallationEqualsCIInstallerBytes": true,
+  "networkNamespace": "net:[4026532750]",
+  "originalNetworkNamespace": "net:[4026531833]",
+  "uid": 1001,
+  "gid": 1001,
+  "allCapabilitiesZero": true,
+  "noNewPrivs": 1,
+  "interfaces": [
+    "lo"
+  ],
+  "liveStepsSkipped": true,
+  "syntheticDispatchAttempts": 2,
+  "realProviderDispatchAttemptsInQualification": 0,
+  "gatewayViolations": [],
+  "independentNativeExecutions": 0,
+  "independentProviderRequests": 0,
+  "credentialsRead": false,
+  "originalEvidenceModified": false,
+  "controls": [
+    {
+      "slotID": "case-1-versions-native-current-1",
+      "nativeSessionID": "ses_db1a4f769ffe9uE1lIHdboSOEF",
+      "sdkSpans": 2,
+      "nativeSSEBytes": 40272,
+      "nativeEvents": 72,
+      "rawSSEMatchesNDJSON": true,
+      "independentAnalysisMatches": true,
+      "analysisSHA256": "cfbee6f6e6ef5e1f510d5de152775fb869814797822f99d4ec03da4361051d77",
+      "usage": {
+        "inputTokens": 42,
+        "outputTokens": 7,
+        "primaryTokens": 49,
+        "reportedCost": 0
+      },
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "gatewayDispatchAttempts": 1,
+      "gatewayForwardedRequests": 1,
+      "requestSHA256": "fa743f39d758d12c3d422295a8ed9816c51e4e23da17dc4994b88d725a84e22d",
+      "responseSHA256": "7bb050d063faa467690393f4ceee0cced978f2c13a8b839835d388f112c1d187",
+      "requestBytes": 26902,
+      "responseBytes": 708,
+      "resourceRows": 116,
+      "processSamples": 114,
+      "statusReadings": 410,
+      "unavailableStatus": 0,
+      "backendIdentityMatched": true,
+      "backendSignal": "SIGTERM",
+      "backendForced": false,
+      "cleanupComplete": true,
+      "stopRequest": {
+        "reason": "owned-backend-close",
+        "requestedAt": "2026-12-07T02:35:20.972Z",
+        "requestedElapsedMilliseconds": 3546.339806,
+        "supervisorPID": 2813,
+        "supervisorExitObserved": false,
+        "requestedSignal": "SIGTERM",
+        "killReturnValue": true,
+        "killErrorCode": null
+      },
+      "evidenceReadyAt": "2026-12-07T02:35:20.964Z",
+      "lifecycleErrors": [],
+      "elapsedMilliseconds": 11700.349576,
+      "negativeContradictorySDKUsageRejected": true,
+      "negativeAccountingProblems": [
+        "contradictory SDK counters"
+      ]
+    },
+    {
+      "slotID": "case-1-versions-native-explicit-1",
+      "nativeSessionID": "ses_db1a4a3b0ffekUzbCSlitkpRf2",
+      "sdkSpans": 2,
+      "nativeSSEBytes": 40272,
+      "nativeEvents": 72,
+      "rawSSEMatchesNDJSON": true,
+      "independentAnalysisMatches": true,
+      "analysisSHA256": "ee1ecc19a85d85cebf361e1a3af804ed0623c4166714033d147f117b3a4edee0",
+      "usage": {
+        "inputTokens": 42,
+        "outputTokens": 7,
+        "primaryTokens": 49,
+        "reportedCost": 0
+      },
+      "sdkAttempts": 1,
+      "nativeRetries": 0,
+      "gatewayDispatchAttempts": 1,
+      "gatewayForwardedRequests": 1,
+      "requestSHA256": "3913fa4efe83fa8d6b017b620f6c07df96c401407bf636b1c1cfadf17aa4799a",
+      "responseSHA256": "ad98e1db46e48f7a78e7f692976a1e47933cb50208a4736aaf2c3fd835247398",
+      "requestBytes": 27543,
+      "responseBytes": 708,
+      "resourceRows": 114,
+      "processSamples": 112,
+      "statusReadings": 409,
+      "unavailableStatus": 0,
+      "backendIdentityMatched": true,
+      "backendSignal": "SIGTERM",
+      "backendForced": false,
+      "cleanupComplete": true,
+      "stopRequest": {
+        "reason": "owned-backend-close",
+        "requestedAt": "2026-12-07T02:35:42.339Z",
+        "requestedElapsedMilliseconds": 3586.5536310000025,
+        "supervisorPID": 2950,
+        "supervisorExitObserved": false,
+        "requestedSignal": "SIGTERM",
+        "killReturnValue": true,
+        "killErrorCode": null
+      },
+      "evidenceReadyAt": "2026-12-07T02:35:42.337Z",
+      "lifecycleErrors": [],
+      "elapsedMilliseconds": 21381.334975000005,
+      "negativeContradictorySDKUsageRejected": true,
+      "negativeAccountingProblems": [
+        "contradictory SDK counters"
+      ]
+    }
+  ],
+  "limitation": "Two synthetic native controls qualify orchestration and observation. They establish no real-provider acceptance, internal request count, billing, semantic result or token-saving conclusion. Previous terminal failures and unknown usage remain unchanged."
+}

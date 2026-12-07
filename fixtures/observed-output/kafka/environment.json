@@ -1,0 +1,43 @@
+{
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "node": "v24.22.3",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+  "broker": {
+    "name": "Apache Kafka",
+    "version": "4.1.2",
+    "commitId": "c82fd9b934b4c1e6",
+    "archiveUrl": "https://downloads.apache.org/kafka/4.1.2/kafka_2.13-4.1.2.tgz",
+    "archiveSha256": "18795e0b9a89de0ed8443ad83365e26f6407813afec4fe139c1acb0c3364e6dc",
+    "archiveSha512": "78ac6e488b1071122f9608dfdb363f6fe50e1dbbc492347002c0398dfbf77e0d8caa5bf794c5937379721004dfe92025937d238b0faf4eb715529417fd43b491",
+    "license": "Apache-2.0",
+    "clusterIdFromFormat": "0QbESuZ5TiSfPsjl8Kkglw",
+    "bootstrap": "127.0.0.1:19092",
+    "configuration": "setup/kafka-mcp.yaml",
+    "sourceMeaning": "w0-local is a configured connection label; clusterIdFromFormat is environment setup evidence, not a field reported by search_messages."
+  },
+  "producer": {
+    "repository": "https://github.com/denizgursoy/kafka-mcp",
+    "commit": "0988c0c220d909d40643632ef875c4a568a0f089",
+    "tag": "v0.2.8",
+    "archiveUrl": "https://github.com/denizgursoy/kafka-mcp/releases/download/v0.2.8/kafka-mcp_Linux_x86_64.tar.gz",
+    "archiveSha256": "f679151efe8761f7716b945112b1a0aa0c1ad54a089a2eb52d9c5cfe52dd85bd",
+    "binarySha256": "cb7d22ccc14dbf48e5a5635b6ae9dddda75aca8fcf865ba83774e987cb697332",
+    "license": "MIT"
+  },
+  "lean": {
+    "version": "0.7.0",
+    "sourceBase": "4be5942f1283781c70131cb5cc98d11be97e695c",
+    "configuration": {
+      "mode": "lossless",
+      "automatic": true,
+      "raw": false
+    },
+    "proof": "direct existing hook replay only; installed native host proof is an integrator dependency",
+    "otherOutputProcessors": []
+  },
+  "limitations": [
+    "Separate exec calls have separate loopback namespaces; broker and capture client must be children of one exec call.",
+    "No Docker and no Go compiler were required; the verified native producer release and Kafka Java distribution were used."
+  ]
+}

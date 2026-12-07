@@ -1,0 +1,62 @@
+{
+  "schema": "codemode-v10-execution-plan-1",
+  "scope": "One new Protocol 10 matrix after publication of this admission; no resume of Protocol 9",
+  "sourceCommit": "56206214777f3d8717a2cee124390b0710a74901",
+  "ciRunId": 47695735797,
+  "manifestSHA256": "c0fb5f037d0d0e405e73b96dd118017715baf9be17ca2444ddf849396592c210",
+  "pinsSHA256": "faaf36bf57eae87c420e1db36096525d1108ed0c02a57db7ef774635fbda4683",
+  "cwd": "/workspace/scratch/774e6fc7127d/lean-l99-codemode-followup",
+  "command": [
+    "/tmp/l99-node24-official-runtime-20261206-uy3cxdo6/node-v24.22.3-linux-x64/bin/node",
+    "--import",
+    "tsx",
+    "scripts/observed-output/utility-codemode-v10.mjs",
+    "--run",
+    "--bundle",
+    "/tmp/l99-codemode-v10-prepared-20261206-source5",
+    "--manifest-sha",
+    "c0fb5f037d0d0e405e73b96dd118017715baf9be17ca2444ddf849396592c210",
+    "--pins-sha",
+    "faaf36bf57eae87c420e1db36096525d1108ed0c02a57db7ef774635fbda4683",
+    "--dependencies-root",
+    "/tmp/l99-codemode-runtime-20261206",
+    "--native-dependencies-root",
+    "/tmp/l99-native-dependency-installer-source-20261206-r2",
+    "--opencode",
+    "/tmp/l99-opencode-runtime-20261206/node_modules/opencode-linux-x64/bin/opencode",
+    "--browser",
+    "/tmp/l99-codemode-browser-qualified-20261206/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell",
+    "--out",
+    "/tmp/l99-codemode-v10-run-20261206-source5"
+  ],
+  "newRunDirectory": "/tmp/l99-codemode-v10-run-20261206-source5",
+  "freshWorkflows": 24,
+  "plannedSubmissions": 32,
+  "provider": "OpenRouter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "providerOnly": [
+    "nvidia"
+  ],
+  "allowFallbacks": false,
+  "credential": {
+    "source": "Previously supplied by the user for this authorized comparison",
+    "environmentVariable": "OPENROUTER_API_KEY",
+    "valueRecorded": false
+  },
+  "operatorRetries": 0,
+  "resumePermitted": false,
+  "beforeRequests": [
+    "Complete exact-head qualification",
+    "Validate frozen bundle and byte preservation",
+    "Independent House and Lamport reviews",
+    "Publish all admission artifacts and reviews"
+  ],
+  "afterRun": [
+    "Preserve terminal report and raw receipts including failures and unattempted slots",
+    "Build blind 24-slot grading packet",
+    "Seal House and Lamport independently before comparison",
+    "Reconcile all divergences before aggregate quality/cost decision",
+    "Remove temporary credential and confirm owned cleanup",
+    "Publish findings without merge or release"
+  ]
+}

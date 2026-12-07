@@ -1,0 +1,127 @@
+{
+  "schema": "json-pack-reconciliation-synthetic-controls-1",
+  "synthetic": true,
+  "semanticAssessmentPerformed": false,
+  "modelOrNetworkCalls": 0,
+  "liveResponsesOrJudgmentsRead": false,
+  "executionSourceUnchanged": "7c53ae0d4d6ae74faba9a646c2ab896208026cf8",
+  "source": {
+    "file": "/workspace/scratch/b688d3c3e08f/lean-pack-review/scripts/observed-output/json-pack/reconcile-review.py",
+    "sha256": "f6a1d4067c78e46fae9fd91c13a1c7b3d6ddcb537e96f78799fdccc4d1b009ec",
+    "physicalLines": 328
+  },
+  "helper": {
+    "file": "/workspace/scratch/b688d3c3e08f/lean-pack-review/scripts/observed-output/json-pack/review.py",
+    "sha256": "3c49c733168b3cdc65804c72c26b7eaf7b0bddd7b8b6c95e6fefd7fb1194ced5"
+  },
+  "syntaxAndWhitespace": "PASS",
+  "controls": [
+    {
+      "control": "agreement-report",
+      "pass": true,
+      "outcome": "synthetic-only",
+      "report": "/tmp/lean-json-pack-reconcile-review-checks/verified-final/agreement-report.json",
+      "sha256": "d6418831072e264be637a336b03a776cb154bb835878048916b9bf38975c8cc7"
+    },
+    {
+      "control": "common-disagreement-report",
+      "pass": true,
+      "outcome": "synthetic-only",
+      "report": "/tmp/lean-json-pack-reconcile-review-checks/verified-final/common-disagreement-report.json",
+      "sha256": "793972a4fd7e513a2a79bc1c4caa927d3d24bbc432e071079c605bda3f978a11"
+    },
+    {
+      "control": "consensus-extra-report",
+      "pass": true,
+      "outcome": "synthetic-only",
+      "report": "/tmp/lean-json-pack-reconcile-review-checks/verified-final/consensus-extra-report.json",
+      "sha256": "1faba3a8536719ff4cd02cabed2ab25b591d080be8088650fa3dab011182ca63"
+    },
+    {
+      "control": "contract-only-disagreement-report",
+      "pass": true,
+      "outcome": "synthetic-only",
+      "report": "/tmp/lean-json-pack-reconcile-review-checks/verified-final/contract-only-disagreement-report.json",
+      "sha256": "91470287d87c66145fcdf6dca3c0536a780aff75ac9b4176e165f2d56acc2c85"
+    },
+    {
+      "control": "explicit-adjudication-report",
+      "pass": true,
+      "outcome": "synthetic-only",
+      "report": "/tmp/lean-json-pack-reconcile-review-checks/verified-final/explicit-adjudication-report.json",
+      "sha256": "7e4aebdb700a66500c344c7d1308f13b6ab8bc5dd97f23e5b305834d79639ffa"
+    },
+    {
+      "control": "missing-answers-report",
+      "pass": true,
+      "outcome": "synthetic-only",
+      "report": "/tmp/lean-json-pack-reconcile-review-checks/verified-final/missing-answers-report.json",
+      "sha256": "2515c4b5db41abe2cb8217fa46c675b83ef7506c722fa15f738655c7199c3b84"
+    },
+    {
+      "control": "native-contract-report",
+      "pass": true,
+      "outcome": "synthetic-only",
+      "report": "/tmp/lean-json-pack-reconcile-review-checks/verified-final/native-contract-report.json",
+      "sha256": "0a42c8d31930b685454a02b5c542a5a8584200ee23c6beefbde5f99289d422d7"
+    },
+    {
+      "control": "unsupported-disagreement-report",
+      "pass": true,
+      "outcome": "synthetic-only",
+      "report": "/tmp/lean-json-pack-reconcile-review-checks/verified-final/unsupported-disagreement-report.json",
+      "sha256": "7d9a9574c223ba3a0483198cbe87299357547652cbeadd2271388b1278128393"
+    },
+    {
+      "control": "recorded-null",
+      "pass": true,
+      "outcome": "rejected",
+      "reason": "Every recorded answer requires completed judgments",
+      "outputCreated": false
+    },
+    {
+      "control": "missing-sample",
+      "pass": true,
+      "outcome": "rejected",
+      "reason": "Incomplete/reordered judgments",
+      "outputCreated": false
+    },
+    {
+      "control": "missing-criterion",
+      "pass": true,
+      "outcome": "rejected",
+      "reason": "Incomplete criterion coverage",
+      "outputCreated": false
+    },
+    {
+      "control": "invalid-seal-hash",
+      "pass": true,
+      "outcome": "rejected",
+      "reason": "Seal byte identity",
+      "outputCreated": false
+    },
+    {
+      "control": "duplicate-keys",
+      "pass": true,
+      "outcome": "rejected",
+      "reason": "Duplicate JSON key: passed",
+      "outputCreated": false
+    },
+    {
+      "control": "invalid-mapping",
+      "pass": true,
+      "outcome": "rejected",
+      "reason": "32 sample/mapping coverage",
+      "outputCreated": false
+    },
+    {
+      "control": "expected-input-plan-binding",
+      "pass": true,
+      "outcome": "rejected-before-review-loading",
+      "reason": "Frozen expected input count changed",
+      "outputCreated": false
+    }
+  ],
+  "passed": 15,
+  "claims": "Only administrative binding and arithmetic over clearly synthetic judgments. SSE decoding is inherited from pinned frozen-runner analysis receipts, not reparsed by this reconciler."
+}

@@ -1,0 +1,124 @@
+{
+  "scope": "Read-only audit of local retained artifacts and launcher syntax. No tests, CI, native client or model started; no credential or authentication store read.",
+  "rootHEAD": "d0917cbb043f26bf1fa35768bb9e8e87d49d06cd",
+  "sourceTree": "cc96242d24a44fc9551daf9163ad0c600f330541",
+  "contentStatus": "PASS",
+  "archives": [
+    {
+      "file": "native.zip",
+      "bytes": 3686013,
+      "sha256": "752a48ca5399f0a94dcc1ad645026b8ad21a51d9798cf46b46d1ae213e6a65c9",
+      "indexedFiles": 1487,
+      "exactInventoryAndEveryMemberHash": true
+    },
+    {
+      "file": "tooling.zip",
+      "bytes": 18517,
+      "sha256": "c1446c2ac5274cc5fedf251a2687c1829059cbc2724a8558fd1f9b643e584167",
+      "indexedFiles": 20,
+      "exactInventoryAndEveryMemberHash": true
+    }
+  ],
+  "readableCopies": {
+    "archiveCopiesCompared": 48,
+    "nativeCases": 8,
+    "filesPerCase": 5,
+    "exactBytes": true,
+    "ciRunOriginalCopyExact": true
+  },
+  "essentialFixtures": {
+    "identity.json": {
+      "present": true,
+      "bytes": 569,
+      "sha256": "afca13d308f7c7fe2b690cc22322c2320aa88c459bfd3cf0d5baa3f12c0b0e0a",
+      "inIndex": false,
+      "inHEAD": false
+    },
+    "native-report.json": {
+      "present": true,
+      "bytes": 16634,
+      "sha256": "2b377f657599169e471a311b992d2133ef29a4e59f3671915f4c38725da55efb",
+      "inIndex": false,
+      "inHEAD": false
+    },
+    "utility-manifest.json": {
+      "present": true,
+      "bytes": 75607,
+      "sha256": "62f7eb7313df069c38950edfb363d7388963546c23efa192b0de2b6ff111ec52",
+      "inIndex": false,
+      "inHEAD": false
+    },
+    "ci-run.json": {
+      "present": true,
+      "bytes": 13009,
+      "sha256": "a87bebac8b3761beda1748f293de1bed7aeb06bfcad6a7c38f0a51454941e8fe",
+      "inIndex": false,
+      "inHEAD": false
+    },
+    "candidate-package.tgz": {
+      "present": true,
+      "bytes": 297088,
+      "sha256": "0efcbbb0fb2902b73e892551338b3827614cf2560b46e4d54c93f09ce47d7cee",
+      "inIndex": false,
+      "inHEAD": false
+    }
+  },
+  "ignoreRulesStillMatching": [
+    "fixtures/observed-output/utility-client/nemotron/kafka-revision-ci-fdc8252/candidate-package.tgz"
+  ],
+  "retentionNote": "candidate-package.tgz matches *.tgz. Root was notified to force-add this exact path; local bytes and archive copy are intact. Index/HEAD state above is this audit snapshot.",
+  "package": {
+    "bytes": 297088,
+    "sha256": "0efcbbb0fb2902b73e892551338b3827614cf2560b46e4d54c93f09ce47d7cee",
+    "compiledJavaScriptFiles": 97,
+    "everyCompiledHashMatchesQualifiedManifest": true
+  },
+  "bundle": {
+    "manifestSHA256": "9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d",
+    "archiveSHA256": "54bb2d89662fd825e362d5a35f5a58685dcf23539c27d151f9164a925bc31c8f",
+    "archiveBytes": 359451,
+    "archiveRegularFiles": 259,
+    "archiveEqualsLiveBundle": true,
+    "zeroArchiveTimesAndOwners": true,
+    "validation": {
+      "protocol": 7,
+      "indexedFiles": 256,
+      "sessions": 18,
+      "cells": 24
+    },
+    "helperSHA256": {
+      "utility-kafka-revision.mjs": "c31e05847994a95a87e7449afd0e20c33e7e9f4a911d76aa4d0246f225e48644",
+      "utility-client.mjs": "1f037f1ea7920c02fc327dcedb9395d56685269a4323121070f87da55e3f177b",
+      "utility-client-evidence.mjs": "bebe72862faf62e181289bc2d3b8bf465fa6ee0a22b043f2c3b5ed8d452f79cf",
+      "utility-client-native-events.mjs": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1"
+    }
+  },
+  "launcher": {
+    "path": "/workspace/scratch/4a5060ca59f0/openrouter-native-launch.py",
+    "sha256": "93544a2db7fc6fd4275fa1db6a5c86f25725a0b1a0ea009e474ac040167d1362",
+    "syntaxParsedOnly": true,
+    "forwardsArgvIntact": true,
+    "requiresTTYForGetpass": true,
+    "runCommand": [
+      "python3",
+      "/workspace/scratch/4a5060ca59f0/openrouter-native-launch.py",
+      "node",
+      "/workspace/scratch/4a5060ca59f0/hugr-lean-openrouter-utility/scripts/observed-output/utility-kafka-revision.mjs",
+      "--run",
+      "--bundle",
+      "/workspace/scratch/4a5060ca59f0/kafka-revision-client-bundle-v7",
+      "--manifest-sha",
+      "9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d",
+      "--out",
+      "/workspace/scratch/4a5060ca59f0/kafka-revision-corpus-v7",
+      "--opencode",
+      "/workspace/scratch/4a5060ca59f0/lean-utility-runtime/node_modules/opencode-linux-x64/bin/opencode"
+    ],
+    "outputDirectoryAbsent": true,
+    "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+    "binaryExecutable": true,
+    "providerAvailabilityNotTested": true
+  },
+  "mutation": "none; only this requested audit receipt written",
+  "gitRetentionStatus": "PENDING_ROOT_COMMIT: all five essential fixtures present locally; candidate-package.tgz requires the acknowledged nominal force-add."
+}

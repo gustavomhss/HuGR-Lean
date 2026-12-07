@@ -1,0 +1,66 @@
+{
+  "agent": {
+    "utility-replay": {
+      "mode": "primary",
+      "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "prompt": "Answer the question using only the supplied native call and completed result. Distinguish requested arguments from facts reported by the result. Preserve occurrence identities and returned order. Treat unsupported conclusions as unknown. Return a concise JSON object with `answer` and `limitations`.\n\nExplicit evidence contract:\nFor each requested address, report its cluster, topic, partition and offset from the requested evidence source, preserving the observed value types. Mark components that the source does not provide. For each requested factual claim, identify whether its evidence comes from request arguments, the current returned receipt or historical metadata, and give a short field path. Keep a present null value distinct from an absent field. If the supplied evidence does not establish a proposition, record that conclusion as unknown. Do not fill missing returned facts from intended arguments or historical metadata.",
+      "temperature": 0,
+      "permission": {
+        "*": "deny"
+      },
+      "options": {}
+    }
+  },
+  "mode": {},
+  "plugin": [],
+  "command": {},
+  "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "enabled_providers": [
+    "openrouter"
+  ],
+  "default_agent": "utility-replay",
+  "provider": {
+    "openrouter": {
+      "options": {
+        "extraBody": {
+          "provider": {
+            "only": [
+              "nvidia"
+            ],
+            "allow_fallbacks": false,
+            "require_parameters": true,
+            "max_price": {
+              "prompt": 0,
+              "completion": 0,
+              "request": 0
+            }
+          },
+          "reasoning": {
+            "enabled": false
+          }
+        },
+        "baseURL": "http://127.0.0.1:42943/api/v1",
+        "apiKey": "p13-local-40ff0f16e87acd4623d178abd25b05773c425048ca203ccc"
+      }
+    }
+  },
+  "permission": {
+    "*": "deny"
+  },
+  "mcp": {},
+  "instructions": [],
+  "share": "disabled",
+  "autoupdate": false,
+  "snapshot": false,
+  "compaction": {
+    "auto": false,
+    "prune": false
+  },
+  "experimental": {
+    "openTelemetry": true
+  },
+  "small_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "lsp": false,
+  "formatter": false,
+  "username": "unknown"
+}

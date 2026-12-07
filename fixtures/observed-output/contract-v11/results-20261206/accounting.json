@@ -1,0 +1,77 @@
+{
+  "protocol": 11,
+  "status": "closed incomplete after administrative interruption; no resume or replacement",
+  "plannedWorkflows": 32,
+  "plannedFreshRequests": 32,
+  "plannedFinalAnswers": 32,
+  "attemptedRequests": 1,
+  "knownAttemptedRequests": 1,
+  "observedModelCalls": null,
+  "nativeRetries": null,
+  "providerRequestCount": null,
+  "primaryTotals": {
+    "native-current": null,
+    "lean-current": null,
+    "native-explicit": null,
+    "lean-explicit": null
+  },
+  "inputTotals": {
+    "native-current": null,
+    "lean-current": null,
+    "native-explicit": null,
+    "lean-explicit": null
+  },
+  "outputTotals": {
+    "native-current": null,
+    "lean-current": null,
+    "native-explicit": null,
+    "lean-explicit": null
+  },
+  "primaryTokens": null,
+  "knownPhysicalSubtotal": 0,
+  "knownInputTokenSubtotal": 0,
+  "knownOutputTokenSubtotal": 0,
+  "conflictingAttemptIdentities": [],
+  "completedWorkflows": 0,
+  "structurallySuccessfulWorkflows": 0,
+  "reductionLeanVsNative": {
+    "current": null,
+    "explicit": null
+  },
+  "contractTokenDifference": {
+    "native": null,
+    "lean": null,
+    "interaction": null
+  },
+  "allCriticalAnswersCorrect": null,
+  "taskCredit": null,
+  "promotion": "HOLD; no qualified P11 utility comparison",
+  "limitation": "Full SDK input/output costs include the system contract, final answer and every observed native attempt. Unqualified totals stay unknown; known unique attempt costs remain. Native submission counts do not establish provider HTTP counts or independent billing.",
+  "schema": "contract-v11-derived-interruption-summary-1",
+  "isOriginalRunnerReport": false,
+  "derivation": {
+    "method": "Unchanged pure studySummary over the independent audit slot ledger; no native observer, provider, model or subprocess invoked.",
+    "auditFile": "../raw-evidence/audit/louis100-p11-interruption-audit.json",
+    "auditSHA256": "1db4af4dcdc33a699a761c795d87ecd02c4a645ae6462f1fc13004b92344b48d",
+    "accountingSourceSHA256": "7d22a1ed9b58024cf81e18ad3ab559f57672fc7a6edc3e0161c91d4b3c2de56c",
+    "freezeCommit": "b14d22136d3a8bd9761a622dbc81345a06217a6c",
+    "candidateSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+    "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5"
+  },
+  "attemptedRequestsMeaning": "Known submissions to the native OpenCode host, not provider HTTP or SDK request count.",
+  "nativeSubmissionKnown": 1,
+  "providerRequests": null,
+  "observedSDKCalls": null,
+  "incurredInputTokens": null,
+  "incurredOutputTokens": null,
+  "incurredPrimaryTokens": null,
+  "monetaryCost": null,
+  "knownSubtotalsMeaning": "The pure helper emits zero over an empty qualified-attempt ledger. These are recorded-known subtotals only, not evidence of zero incurred tokens, zero provider calls or zero monetary cost.",
+  "recordedFinalAnswerTexts": 0,
+  "remainingSlotsNotInitiated": 31,
+  "qualifiedCleanup": false,
+  "semanticGradingApplicable": false,
+  "semanticJudgmentsProduced": 0,
+  "originalTerminalReportExists": false,
+  "decision": "STOP_INCOMPLETE_OBSERVATION_AFTER_ADMINISTRATIVE_INTERRUPTION"
+}

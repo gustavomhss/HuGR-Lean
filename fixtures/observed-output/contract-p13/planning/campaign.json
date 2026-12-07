@@ -1,0 +1,102 @@
+{
+  "schema": "contract-p13-campaign-plan-1",
+  "campaignID": "P13-20261206-contract-replication-1",
+  "campaignProtocol": 13,
+  "historicalEngineProtocol": 11,
+  "status": "prospective; source implementation and exact-source qualification pending; not admitted for external execution",
+  "planCreatedAt": "2026-12-07T01:37:50Z",
+  "userClientDate": "2026-12-06",
+  "planningBaseSHA": "4ca959b3d8a8412f4db32ca960e7ec945eaad31c",
+  "productionSourceTree": "af7d9732e7d5cc8890c848cff57591f463bd7b37",
+  "historicalMethodSourceSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+  "historicalCandidateSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "authorization": {
+    "file": "authorization.json",
+    "sha256": "24f279bdfa1d0ef29a29f61a476222c51d6eace4b514d9921c166316b16a51cc"
+  },
+  "protocolDocument": {
+    "repositoryPath": "docs/plans/observed-output/CLIENT-UTILITY-CONTRACT-P13-REPLICATION.md",
+    "sha256": "1f6acf7ca401e9f1acafa81a8d9f7732d50b690ad580fc5c2146e62174db5e1e"
+  },
+  "inputs": {
+    "reuse": "Byte-identical historical P12 prepared bundle and original P11 inputs; known controlled corpus replication; no holdout claim",
+    "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+    "pinsSHA256": "7c8c0b87740d7d015d0818c1101e2aa4ae7ecf0494393476295f27d5cc117ba9",
+    "preparedArchiveSHA256": "ba140c67fcf76f3111b9f8bbf45c63a6ea19166d6a964188b2df77273ff86862",
+    "qualificationSHA256": "343826f43f4b11fe08b83baa3cada2862cb66b30658840df1e8c5f1905ee6d5e",
+    "ciArchiveSHA256": "35ce1672392fb76dbac0248ec8dfff2e06433aa99c18280e191f6c83982e9300",
+    "corpusManifestSHA256": "1c5ec5b8d65ba8923032a1a47c855a94ef80bc02c2e0542c9b27770773aef2f2",
+    "contractSHA256": "4c2a6f8a1b0ca42f212d63d1d86d4ef252696e71f706fb2ac6acd6b52832a86d",
+    "taskRevisionSHA256": "156bfdd4360adc2afd8d869912a89e20587360d66469cebd72493f5a959e8173",
+    "expectedResponseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "expectedResponseProvider": "Nvidia",
+    "conditions": [
+      "native-current",
+      "lean-current",
+      "native-explicit",
+      "lean-explicit"
+    ],
+    "caseCount": 4,
+    "trialsPerCaseCondition": 2,
+    "order": "Exact unchanged manifest.workflows; one fresh native session per slot"
+  },
+  "historicalBundleDirectory": "fixtures/observed-output/contract-p12/admission/source-3ca6ca31",
+  "priorCampaigns": {
+    "P11": "terminal STOP; no resume; provider acceptance/counts/usage unknown",
+    "P12": "terminal STOP; no resume; provider acceptance/counts/usage unknown",
+    "answersOrCostsImported": false
+  },
+  "budget": {
+    "plannedSlots": 32,
+    "plannedNativeWorkflows": 32,
+    "maxNativeWorkflowSubmissions": 32,
+    "maxOutboundDispatchAttemptsPerSlot": 1,
+    "maxOutboundDispatchAttemptsCampaign": 32,
+    "operatorRetries": 0,
+    "modelRepairs": 0,
+    "availabilityModelProbes": 0,
+    "replacementSlots": 0,
+    "workflowMilliseconds": 300000,
+    "cleanupReserveMilliseconds": 10000,
+    "minimumCooldownAfterObservationMilliseconds": 10000,
+    "modelOutputTokenCap": 4096,
+    "nativeAutomaticRetries": "Pinned native implementation unchanged; extra attempts denied locally before another outbound dispatch; violation stops campaign; all observed SDK attempts counted",
+    "externalProviderInternalAttempts": "Not independently observable; outbound dispatch intent is not acceptance, usage or billing proof"
+  },
+  "executionChanges": {
+    "gateway": "Fixed local transport with one-use slot lease, exact payload/route checks, no retry or redirect, real key held only by gateway",
+    "observer": "Explicit PR204 diagnostic observer/process imports; preserved original lifecycle semantics and first JS stop request",
+    "resources": "Per-slot resource and owned-process sampling covering preflight, native observation and cleanup",
+    "runtime": "Fresh explicit /tmp runtime, no Git ancestor, project global; native environment contains only synthetic gateway credential",
+    "configurationOverlay": [
+      "gateway baseURL and per-slot synthetic apiKey",
+      "same fixed small_model",
+      "lsp=false",
+      "formatter=false"
+    ],
+    "historicalConfigsRewritten": false
+  },
+  "outputDirectory": "/tmp/louis100-p13-execution-20261206",
+  "launcherDirectory": "/tmp/louis100-p13-launch-20261206",
+  "publishedResultsPath": "fixtures/observed-output/contract-p13/results-20261206",
+  "qualification": {
+    "newExactSourceLinuxCIRequired": true,
+    "syntheticCurrentAndExplicitRequired": true,
+    "newGatewayBoundAndSTOPProofRequired": true,
+    "realProviderCalls": 0
+  },
+  "admission": {
+    "newRequired": true,
+    "actualIndependentReviewReceiptsRequired": 2,
+    "historicalReviewsAreNotNewApproval": true,
+    "newSourceHashesSeparateFromHistorical70Pins": true
+  },
+  "liveSourceLease": {
+    "ref": "refs/heads/codex/lean-contract-p13-live-20261206",
+    "event": "push",
+    "created": true,
+    "runAttempt": 1,
+    "retention": "Keep live branch and terminal ledger; no deletion/recreation or resume after terminal outcome"
+  },
+  "noReleaseOrDefaultActivation": true
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "contract-v11-semantic-reconciliation-v1",
+  "protocol": 11,
+  "status": "awaiting_explicit_resolution",
+  "packetSHA256": "c724c2ec6ae924a74e9c1072b37e3a3e0ab121ab05893b3eb26700ed8fd2107e",
+  "mappingSHA256": "4c8c7b184be22f883f100683a5d518ad9aac2dedaf37e77abccb5e622a38c9d4",
+  "terminalReportSHA256": "ef9aedac1c3dfc1ad96b294712f17458927c7612dde5e6d9980e410cbde71d39",
+  "independentSealSHA256": {
+    "House": "b070ab33345a6562e27af19fcd2d3f77130077919885162ff971c7f10237cbed",
+    "Lamport": "7e8b22b9658c7336ca8a1a5b9e94fc62b93baea2de0897bbb87b0f378fa27727"
+  },
+  "independentJudgmentSHA256": {
+    "House": "b86ff58ce0cfb76b90009fe880dad56e0f0d2e03a514fedbe6af21629d13f12a",
+    "Lamport": "41906352ba281a80c61b66455e673999deeb89aaf960e62a1903edbdbc1593f6"
+  },
+  "originalJudgmentsUnchanged": true,
+  "agreementBeforeReconciliation": {
+    "availableAnswers": 32,
+    "criticalCriteria": 200,
+    "criticalCorrectnessAgreements": 194,
+    "wholeAnswerAgreements": 31
+  },
+  "disagreements": [
+    {
+      "review_id": "R03",
+      "criterion_id": "K06",
+      "field": "correct",
+      "House": false,
+      "Lamport": true
+    },
+    {
+      "review_id": "R04",
+      "criterion_id": "K06",
+      "field": "correct",
+      "House": false,
+      "Lamport": true
+    },
+    {
+      "review_id": "R09",
+      "criterion_id": "K01",
+      "field": "correct",
+      "House": true,
+      "Lamport": false
+    },
+    {
+      "review_id": "R13",
+      "criterion_id": "K06",
+      "field": "correct",
+      "House": false,
+      "Lamport": true
+    },
+    {
+      "review_id": "R29",
+      "criterion_id": null,
+      "field": "whole_answer_correct",
+      "House": false,
+      "Lamport": true
+    },
+    {
+      "review_id": "R29",
+      "criterion_id": "K06",
+      "field": "correct",
+      "House": false,
+      "Lamport": true
+    },
+    {
+      "review_id": "R31",
+      "criterion_id": "K06",
+      "field": "correct",
+      "House": false,
+      "Lamport": true
+    }
+  ],
+  "resolutions": [],
+  "resolutionsSHA256": null,
+  "condition": null,
+  "items": null,
+  "campaignDecision": null,
+  "costsRecomputed": false
+}

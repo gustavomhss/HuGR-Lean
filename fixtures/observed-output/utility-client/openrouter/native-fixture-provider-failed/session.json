@@ -1,0 +1,148 @@
+{
+  "info": {
+    "id": "ses_db8369cd9ffeqO0lQDh1T2uD6p",
+    "slug": "kind-otter",
+    "projectID": "global",
+    "directory": "/workspace/scratch/4a5060ca59f0/openrouter-native-fixture-v5/cwd",
+    "path": "workspace/scratch/4a5060ca59f0/openrouter-native-fixture-v5/cwd",
+    "title": "Utility OpenRouter observer fixture",
+    "agent": "utility-replay",
+    "model": {
+      "id": "google/gemma-4-31b-it:free",
+      "providerID": "openrouter",
+      "variant": "default"
+    },
+    "version": "1.18.17",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 30,
+      "output": 5,
+      "reasoning": 2,
+      "cache": {
+        "read": 12,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1796500710182,
+      "updated": 1796500713104
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1796500711631
+        },
+        "agent": "utility-replay",
+        "model": {
+          "providerID": "openrouter",
+          "modelID": "google/gemma-4-31b-it:free"
+        },
+        "id": "msg_247c968cf001V8qAQqxQ4F3fw2",
+        "sessionID": "ses_db8369cd9ffeqO0lQDh1T2uD6p"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Return the fixture answer.\n",
+          "id": "prt_247c968d8001n8qnKWSyu21AvR",
+          "sessionID": "ses_db8369cd9ffeqO0lQDh1T2uD6p",
+          "messageID": "msg_247c968cf001V8qAQqxQ4F3fw2"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_247c968cf001V8qAQqxQ4F3fw2",
+        "role": "assistant",
+        "mode": "utility-replay",
+        "agent": "utility-replay",
+        "path": {
+          "cwd": "/workspace/scratch/4a5060ca59f0/openrouter-native-fixture-v5/cwd",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 49,
+          "input": 30,
+          "output": 5,
+          "reasoning": 2,
+          "cache": {
+            "write": 0,
+            "read": 12
+          }
+        },
+        "modelID": "google/gemma-4-31b-it:free",
+        "providerID": "openrouter",
+        "time": {
+          "created": 1796500712644,
+          "completed": 1796500712915
+        },
+        "finish": "stop",
+        "id": "msg_247c96cc4001WkCGT3aYPb2bBh",
+        "sessionID": "ses_db8369cd9ffeqO0lQDh1T2uD6p"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_247c96dbd001BfYPm5kdOUHZkD",
+          "sessionID": "ses_db8369cd9ffeqO0lQDh1T2uD6p",
+          "messageID": "msg_247c96cc4001WkCGT3aYPb2bBh"
+        },
+        {
+          "type": "text",
+          "text": "{\"answer\":\"OK\",\"limitations\":[]}",
+          "time": {
+            "start": 1796500712898,
+            "end": 1796500712902
+          },
+          "id": "prt_247c96dc2001laNGWTvKAGBmOp",
+          "sessionID": "ses_db8369cd9ffeqO0lQDh1T2uD6p",
+          "messageID": "msg_247c96cc4001WkCGT3aYPb2bBh"
+        },
+        {
+          "reason": "stop",
+          "type": "step-finish",
+          "tokens": {
+            "total": 49,
+            "input": 30,
+            "output": 5,
+            "reasoning": 2,
+            "cache": {
+              "write": 0,
+              "read": 12
+            }
+          },
+          "cost": 0,
+          "id": "prt_247c96dcb001OAi03YkuEtj67B",
+          "sessionID": "ses_db8369cd9ffeqO0lQDh1T2uD6p",
+          "messageID": "msg_247c96cc4001WkCGT3aYPb2bBh"
+        }
+      ]
+    }
+  ]
+}

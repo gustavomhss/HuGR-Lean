@@ -1,0 +1,77 @@
+{
+  "schema": "observed-integration-p11-local-compatibility-1",
+  "recordedAt": "2026-12-06T22:50:19.001157+00:00",
+  "status": "qualified locally; final exact-candidate Linux CI and review remain required",
+  "candidateSHA": "2bde0ef48615a68581359ac8b57bd68307c49da8",
+  "candidateTree": "7a9fa3ee2019879fb2883aa997bba4e3b7a1b445",
+  "candidateSourceTree": "af7d9732e7d5cc8890c848cff57591f463bd7b37",
+  "mergeParents": [
+    "91c2128f22e212081171eee88cad6e1180645b0b",
+    "b14d22136d3a8bd9761a622dbc81345a06217a6c"
+  ],
+  "deliveryAncestor": "0639699d0db929d31ba139e3785dfdab2b0237bf",
+  "preservation": {
+    "sourceIdenticalToIntegration": true,
+    "deliveryCLIAndPackageUnchanged": true,
+    "allP11FilesUnchanged": true,
+    "defaultKafkaReducersInactive": true,
+    "mergeConflicts": false,
+    "compatibilityPatchRequired": false
+  },
+  "runtime": {
+    "node": "/tmp/l99-node24-official-runtime-20261206-uy3cxdo6/node-v24.22.3-linux-x64/bin/node",
+    "version": "v24.22.3",
+    "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+  },
+  "checks": {
+    "typescriptP11Tests": {
+      "exitCode": 0,
+      "tests": 36,
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0
+    },
+    "pythonGradingTests": {
+      "exitCode": 0,
+      "tests": 5,
+      "passed": 5
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "arguments": [
+        "--max-old-space-size=2048",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ]
+    },
+    "gitDiffCheck": {
+      "exitCode": 0
+    }
+  },
+  "files": [
+    {
+      "file": "p11-tests.tap",
+      "bytes": 4160,
+      "sha256": "a58a3b7ccd0a2d057dfbedf81159486021d0b14e2ea6b6410ca61da520f737ea"
+    },
+    {
+      "file": "grading-tests.log",
+      "bytes": 913,
+      "sha256": "3fe3465e824830e8072f5c7741f5f226e53664cc367c7c344cc82ab88d888395"
+    },
+    {
+      "file": "typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": {
+    "remoteMutation": false,
+    "newModelCalls": 0,
+    "realNativeCampaigns": 0,
+    "realExecutionResultsRead": false,
+    "sourceModified": false,
+    "testFixturesModified": false
+  },
+  "limitation": "The final P11 outcome is not included in this local candidate. These focused checks do not substitute for final integrated Linux CI or semantic grading."
+}

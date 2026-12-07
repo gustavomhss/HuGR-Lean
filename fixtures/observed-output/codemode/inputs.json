@@ -1,0 +1,291 @@
+{
+  "phase": "official-codemode-completed-receipt-qualification-v1",
+  "baseCommit": "4d915bc60066dc8d6263b2a374050160d0b79b1c",
+  "productionSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "scope": "Four historical completed native copy receipts; no Kafka execution or model call in qualification.",
+  "plan": {
+    "file": "docs/plans/observed-output/CODEMODE-COMPARISON-PLAN.md",
+    "bytes": 9068,
+    "sha256": "30f13dc5679acec179bcd7f3eb0e40fa06fa06f772da39decd07849db5c272b7"
+  },
+  "runtimeLock": {
+    "file": "fixtures/observed-output/codemode/runtime/package-lock.json",
+    "bytes": 17089,
+    "sha256": "0f398540b30f38f8532fe7774880e3aa9de3984475cd11aaa25af924abc2b15e"
+  },
+  "officialPackage": {
+    "name": "@cloudflare/codemode",
+    "version": "0.5.7",
+    "source": "fdaa297333fd51877eedd91eca9d4590e7f3a990",
+    "integrity": "sha512-wRjpLP0f7AmHmBf62+KpfN3E2kRr9UV+xEw0qj6qbXbe9S/mRBAkkzlpYHsDT0zma21EfFVnWbLH2EBwMjse7g==",
+    "tarballSHA256": "8afdd2150d7be6585e3204e4cf51345fece5c21697b0b52747e09ce764bc1888",
+    "entry": "@cloudflare/codemode/browser",
+    "license": "MIT",
+    "sourceFiles": [
+      "packages/codemode/src/browser.ts",
+      "packages/codemode/src/browser-tool.ts",
+      "packages/codemode/src/iframe-executor.ts",
+      "packages/codemode/src/run-code.ts",
+      "packages/codemode/src/normalize.ts"
+    ],
+    "modifications": "No vendor source changes; only evaluation adapters are new."
+  },
+  "sourceFiles": [
+    {
+      "file": "fixtures/observed-output/multihop/native/case-1-versions.request.json",
+      "bytes": 2410,
+      "sha256": "0ea646de8be407e59c6030e4981560418ddcabc2bb9f9fca18f8f93dc23485fc"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/native/case-1-versions.rpc.json",
+      "bytes": 65133,
+      "sha256": "e8a5bd6804f8c9ce9d7e3701fc546448fe13446ea5dc542da615be1d453b018f"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/native/case-1-versions.txt",
+      "bytes": 31098,
+      "sha256": "ccfe832e40809734d50ad301cbf4420b22be28cd6ee4ac45787a4f9e8285f9bd"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/native/case-2-partial-fanout.request.json",
+      "bytes": 682,
+      "sha256": "0c06813e121771080ead6eac820db1cf6a11e51b162f951b5f2bc9e59afb17b6"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/native/case-2-partial-fanout.rpc.json",
+      "bytes": 11449,
+      "sha256": "ec9e02de968d05481ecd6526181f8119ab76530b313f95f016e7a716185c81cb"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/native/case-2-partial-fanout.txt",
+      "bytes": 5431,
+      "sha256": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/native/case-3-unrelated-equal.request.json",
+      "bytes": 872,
+      "sha256": "4d8f9abbe7d1497ac9dad2d1f14dd58622826dd386bf6645b578ee6cb0ce99ea"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/native/case-3-unrelated-equal.rpc.json",
+      "bytes": 11747,
+      "sha256": "2380e55ea8d36290f41f39f609f446062132d6755c9665272cea43d6737fdec2"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/native/case-3-unrelated-equal.txt",
+      "bytes": 5477,
+      "sha256": "0d11bf2c9dd1c7230da5345fd83cab7a58d32c92757f556557194b130df9511d"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/native/case-4-no-gain.request.json",
+      "bytes": 288,
+      "sha256": "abfbd5b992e4bd5933d59059ab844e830f3e71b2f16fb0139c711493605610a1"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/native/case-4-no-gain.rpc.json",
+      "bytes": 3089,
+      "sha256": "6fa2454587b60921761d356e99d0897db41dcfd2d0a9a6d48fde16d41aefb4cb"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/native/case-4-no-gain.txt",
+      "bytes": 1406,
+      "sha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/native/requests.jsonl",
+      "bytes": 12269,
+      "sha256": "c73ddb0dbcc5058e9ec49076f1212acb747a0cde5b59dfd5fe5203411aefed21"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/oracle.json",
+      "bytes": 4836,
+      "sha256": "81c7483848da5e24ebe4ab7059b0f895c2c6e7c1dfe591a708c34ebf6611b25c"
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-1-versions",
+      "call": {
+        "name": "copy_message",
+        "arguments": {
+          "confirm": true,
+          "items": [
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 1,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 2,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 3,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 4,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 5,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 6,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 7,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 8,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 9,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 10,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 11,
+              "destination_topic": "lean-w0-mh-20261205-c-versions"
+            }
+          ]
+        }
+      },
+      "request": "fixtures/observed-output/multihop/native/case-1-versions.request.json",
+      "response": "fixtures/observed-output/multihop/native/case-1-versions.rpc.json",
+      "text": "fixtures/observed-output/multihop/native/case-1-versions.txt",
+      "textBytes": 31098,
+      "textSHA256": "ccfe832e40809734d50ad301cbf4420b22be28cd6ee4ac45787a4f9e8285f9bd"
+    },
+    {
+      "id": "case-2-partial-fanout",
+      "call": {
+        "name": "copy_message",
+        "arguments": {
+          "confirm": true,
+          "items": [
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-fanout-a"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-missing-destination"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-stage",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-fanout-b"
+            }
+          ]
+        }
+      },
+      "request": "fixtures/observed-output/multihop/native/case-2-partial-fanout.request.json",
+      "response": "fixtures/observed-output/multihop/native/case-2-partial-fanout.rpc.json",
+      "text": "fixtures/observed-output/multihop/native/case-2-partial-fanout.txt",
+      "textBytes": 5431,
+      "textSHA256": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695"
+    },
+    {
+      "id": "case-3-unrelated-equal",
+      "call": {
+        "name": "copy_message",
+        "arguments": {
+          "confirm": true,
+          "items": [
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-a",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-equal-a"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-b",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-equal-b"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-a",
+              "source_partition": 0,
+              "source_offset": 1,
+              "destination_topic": "lean-w0-mh-20261205-c-equal-b"
+            },
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-b",
+              "source_partition": 0,
+              "source_offset": 0,
+              "destination_topic": "lean-w0-mh-20261205-c-equal-a"
+            }
+          ]
+        }
+      },
+      "request": "fixtures/observed-output/multihop/native/case-3-unrelated-equal.request.json",
+      "response": "fixtures/observed-output/multihop/native/case-3-unrelated-equal.rpc.json",
+      "text": "fixtures/observed-output/multihop/native/case-3-unrelated-equal.txt",
+      "textBytes": 5477,
+      "textSHA256": "0d11bf2c9dd1c7230da5345fd83cab7a58d32c92757f556557194b130df9511d"
+    },
+    {
+      "id": "case-4-no-gain",
+      "call": {
+        "name": "copy_message",
+        "arguments": {
+          "confirm": false,
+          "items": [
+            {
+              "source_topic": "lean-w0-mh-20261205-c-source-a",
+              "source_partition": 0,
+              "source_offset": 9,
+              "destination_topic": "lean-w0-mh-20261205-c-preview"
+            }
+          ]
+        }
+      },
+      "request": "fixtures/observed-output/multihop/native/case-4-no-gain.request.json",
+      "response": "fixtures/observed-output/multihop/native/case-4-no-gain.rpc.json",
+      "text": "fixtures/observed-output/multihop/native/case-4-no-gain.txt",
+      "textBytes": 1406,
+      "textSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725"
+    }
+  ]
+}

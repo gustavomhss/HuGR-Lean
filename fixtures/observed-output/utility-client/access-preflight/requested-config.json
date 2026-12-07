@@ -1,0 +1,30 @@
+{
+  "model": "opencode/big-pickle",
+  "default_agent": "utility-replay",
+  "agent": {
+    "utility-replay": {
+      "mode": "primary",
+      "prompt": "Reply with exactly OK.",
+      "temperature": 0,
+      "permission": {
+        "*": "deny"
+      }
+    }
+  },
+  "permission": {
+    "*": "deny"
+  },
+  "mcp": {},
+  "plugin": [],
+  "instructions": [],
+  "share": "disabled",
+  "autoupdate": false,
+  "snapshot": false,
+  "compaction": {
+    "auto": false,
+    "prune": false
+  },
+  "experimental": {
+    "openTelemetry": false
+  }
+}

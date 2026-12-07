@@ -1,0 +1,253 @@
+{
+  "schema": "codemode-v10-final-decision-v1",
+  "protocol": 10,
+  "createdAt": "2026-12-06T20:56:17.559267+00:00",
+  "decision": "HOLD",
+  "executionStatus": "completed",
+  "promotionStatus": "unpromoted",
+  "reason": "Lean meets the frozen full-cost token-reduction threshold but fails the all-critical-correctness requirement. Competitor failures do not rescue that gate.",
+  "sourceCommit": "56206214777f3d8717a2cee124390b0710a74901",
+  "admissionFreezeCommit": "3d8a39c68d2aafe58e06bab3c46942849370679e",
+  "closedProtocol9Parent": "18649abdc95f48699a93992ac6063afa7f4ac5b2",
+  "productionSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "gates": {
+    "completeQualifiedObservation": {
+      "passed": true,
+      "plannedWorkflows": 24,
+      "completedWorkflows": 24,
+      "observationQualifiedFinalAnswers": 24,
+      "observedSDKCalls": 32,
+      "nativeRetries": 0
+    },
+    "minimumLeanFullCostReduction": {
+      "passed": true,
+      "comparator": "native",
+      "minimum": 0.2,
+      "observed": 0.29108154717910817,
+      "accountingIncludes": "Input and output tokens in all observed SDK attempts; Code Mode generation and final calls are both included in their condition total."
+    },
+    "allLeanCriticalCorrectness": {
+      "passed": false,
+      "correct": 24,
+      "required": 32,
+      "wholeAnswersCorrect": 2,
+      "plannedFinalAnswers": 8
+    },
+    "preservation": {
+      "passed": true,
+      "evidenceFile": "../admission/source-56206214/preservation.json",
+      "evidenceSHA256": "898c34767b37d5b418ad99081ee7641932dc3beffcdbbaa163ecfa695056ee67",
+      "qualificationFile": "../admission/source-56206214/qualification.json",
+      "qualificationSHA256": "8589508ddf089bc71542817e50e27fb97d7eb1ae9bad46989fc9b91bb9769adb",
+      "unchangedNativeLeanPrompts": 16,
+      "priorAnswersReused": 0,
+      "priorTrackedFilesModifiedDeletedOrTypeChanged": 0,
+      "productSourceTreeUnchanged": true
+    },
+    "combinedPassed": false
+  },
+  "conditions": {
+    "native": {
+      "workflows": 8,
+      "sdkAttempts": 8,
+      "inputTokens": 29768,
+      "outputTokens": 2704,
+      "primaryTokens": 32472,
+      "criticalCorrect": 24,
+      "criticalCriteria": 32,
+      "wholeAnswersCorrect": 0,
+      "qualifiedTaskCredits": 0,
+      "plannedFinalAnswers": 8,
+      "allCriticalCorrect": false
+    },
+    "lean": {
+      "workflows": 8,
+      "sdkAttempts": 8,
+      "inputTokens": 20320,
+      "outputTokens": 2700,
+      "primaryTokens": 23020,
+      "criticalCorrect": 24,
+      "criticalCriteria": 32,
+      "wholeAnswersCorrect": 2,
+      "qualifiedTaskCredits": 2,
+      "plannedFinalAnswers": 8,
+      "allCriticalCorrect": false
+    },
+    "codemode": {
+      "workflows": 8,
+      "sdkAttempts": 16,
+      "inputTokens": 45506,
+      "outputTokens": 5787,
+      "primaryTokens": 51293,
+      "criticalCorrect": 25,
+      "criticalCriteria": 32,
+      "wholeAnswersCorrect": 2,
+      "qualifiedTaskCredits": 2,
+      "plannedFinalAnswers": 8,
+      "allCriticalCorrect": false
+    }
+  },
+  "comparisons": {
+    "leanVsOriginalReduction": 0.29108154717910817,
+    "codeModeVsOriginalReduction": -0.5796070460704608,
+    "leanVsCodeModeReduction": 0.5512058175579514
+  },
+  "totals": {
+    "plannedSubmissions": 32,
+    "observedSDKCalls": 32,
+    "providerHTTPRequestCount": null,
+    "inputTokens": 95594,
+    "outputTokens": 11191,
+    "primaryTokens": 106785,
+    "nativeRetries": 0
+  },
+  "codeModeBreakdown": {
+    "generation": {
+      "sdkAttempts": 8,
+      "inputTokens": 8506,
+      "outputTokens": 3148,
+      "primaryTokens": 11654
+    },
+    "final": {
+      "sdkAttempts": 8,
+      "inputTokens": 37000,
+      "outputTokens": 2639,
+      "primaryTokens": 39639
+    },
+    "generatedProgramsExecuted": 8
+  },
+  "provider": {
+    "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "responseProvider": "Nvidia",
+    "fallbackEnabled": false,
+    "sdkReportedCostTotal": 0,
+    "currency": "USD",
+    "independentBillingVerified": false,
+    "actualHTTPRequestsCounted": false
+  },
+  "semanticReview": {
+    "reviewers": [
+      "House",
+      "Lamport"
+    ],
+    "freshAgentContexts": true,
+    "conditionAndCostMappingWithheldBeforeSeal": true,
+    "separateSealsBeforeComparison": true,
+    "criticalCorrectnessAgreements": 96,
+    "criticalCriteria": 96,
+    "wholeAnswerAgreements": 24,
+    "availableFinalAnswers": 24,
+    "booleanDisagreements": 0,
+    "postSealRepresentationAddendumChangesBooleans": false,
+    "independenceLimit": "Two AI agents using the same available model family; isolation is based on operator process and reviewer attestations, not a proof from file hashes or a human-expert panel."
+  },
+  "rawEvidencePreserved": {
+    "terminalRunReportUnchanged": true,
+    "originalJudgmentsAndSealsUnchanged": true,
+    "initialReconciliationUnchanged": true,
+    "separateDecisionRequiredBecauseRawReportAndReconciliationIntentionallyDoNotSetCampaignDecision": true
+  },
+  "scopeLimits": [
+    "Four previously seen Kafka cases and two trials per condition; no population-level or unseen-case generalization.",
+    "The no-gain Native and Lean prompts are byte-identical; their differing answers cannot establish a causal compression benefit.",
+    "Protocol 10 includes several declared method changes; this run does not isolate the causal effect of any single change.",
+    "Workflow and generated-program success are structural execution results, not semantic correctness.",
+    "Missing required cluster fields are completeness failures under the frozen rubric; they are not evidence of a wrong cluster, route corruption or lost source bytes.",
+    "The exact provider HTTP request count and independent billed charges were not observed."
+  ],
+  "admission": {
+    "file": "../admission/source-56206214/admission.json",
+    "sha256": "86364827cfb0483dd1a763ff0df026d1659323cdee5acceb5009b182aa8fa51e",
+    "manifestSHA256": "c0fb5f037d0d0e405e73b96dd118017715baf9be17ca2444ddf849396592c210",
+    "pinsSHA256": "faaf36bf57eae87c420e1db36096525d1108ed0c02a57db7ef774635fbda4683",
+    "sourceCIRunId": 47695735797,
+    "sourceCIConclusion": "success",
+    "admissionFreezeCIRunId": 47697509062,
+    "admissionFreezeCIConclusion": "success"
+  },
+  "artifacts": [
+    {
+      "file": "run-report.json",
+      "sha256": "439cc6843a41577bbf5cf830b84a2e084afd57b23ad06005c4ae5ec9444bebc4"
+    },
+    {
+      "file": "accounting.json",
+      "sha256": "08414b7f06cd714f6d97f7a3835bceff4bbf30a8b327939965ff01402443aff5"
+    },
+    {
+      "file": "workflow-accounting.csv",
+      "sha256": "42380711ba0b199fde8bd91687e2c701dd14b16de5ba7fe9ea917e03f72bd297"
+    },
+    {
+      "file": "launcher.json",
+      "sha256": "4e96d5d750f134c2302b336611be6595c5f1aa505836d1ae9c2845e48e0df963"
+    },
+    {
+      "file": "execution-evidence.zip",
+      "sha256": "60810c0776212f721da31459a5146599cd0df0fb557bb83ad22c5bbd0d3b6ef1"
+    },
+    {
+      "file": "execution-index.json",
+      "sha256": "b9d32ece6729822c501c6c78aec0e775cf3e947dcd4b341e28426217aeef259a"
+    },
+    {
+      "file": "TECHNICAL-AUDIT.md",
+      "sha256": "b3d58b3b416a97cdc9449aca190d5205aeddeea9f2a2091237126c8d90506214"
+    },
+    {
+      "file": "technical-audit.zip",
+      "sha256": "25ca02670d4bf0ababcf6fda07fac7c631a24129a8cf7aff160b515371c181d8"
+    },
+    {
+      "file": "technical-audit-index.json",
+      "sha256": "07219f6fc431191073923d26f4eb76b751586dd5378a4ac7105f68356522de6a"
+    },
+    {
+      "file": "grading/reviewer/packet.json",
+      "sha256": "54cabd101c8b513084fe90b36064819ea52f1521c139b39080ef1bdbbc5d2e73"
+    },
+    {
+      "file": "grading/private/mapping.json",
+      "sha256": "5b118aa757e9d17e53d1c770c023a910de294623ad91826aa61e48be5d28b3f3"
+    },
+    {
+      "file": "grading/house/judgments.json",
+      "sha256": "8d8c93aef7d8a597ad8cdaebf19ed34e96f3de320465f3767a1eea1eb0ed2449"
+    },
+    {
+      "file": "grading/house/seal.json",
+      "sha256": "8f9f551ecff09e8bfe8f4edbdc8920a3608baf944382083113175de60d298549"
+    },
+    {
+      "file": "grading/lamport/judgments.json",
+      "sha256": "1ba6ad2b48365ccf3b6cb7f9990f89da4c277f94ae76799c8779a665e240dd4e"
+    },
+    {
+      "file": "grading/lamport/seal.json",
+      "sha256": "9be267e13c9505011befe0f94ccb5eb4bb217da86c8dee0f19858d2dbc30af12"
+    },
+    {
+      "file": "grading/reconciliation.json",
+      "sha256": "254a2153b92016db22a810f55d2b8f8d8e673a333fdb4496593eec8a21420fca"
+    },
+    {
+      "file": "grading/review-process.json",
+      "sha256": "7aeb491d020c15828fc048bb04a177a95d5b32945844cdb7d8bfce4ebc80603e"
+    },
+    {
+      "file": "grading/lamport-representation-addendum.md",
+      "sha256": "f85f134689d12ac0ce07626b8599ff47b77f9ad4217c234920ac91f58723c676"
+    },
+    {
+      "file": "grading/representation-context-review.json",
+      "sha256": "8fd8527916bfdd2e6da5858787f726c3b991b9a995436b381bfaee599042b88f"
+    }
+  ],
+  "publicationDisposition": {
+    "draftPullRequest": 200,
+    "mergePerformed": false,
+    "releasePerformed": false,
+    "productPromotionPerformed": false,
+    "furtherCampaignStarted": false
+  }
+}

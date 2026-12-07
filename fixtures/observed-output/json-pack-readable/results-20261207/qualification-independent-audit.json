@@ -1,0 +1,140 @@
+{
+  "schema": "readable-ci-independent-audit-1",
+  "pass": true,
+  "status": "PASS",
+  "archive": {
+    "file": "/tmp/lean-json-pack-readable-qualified-ci.zip",
+    "bytes": 839202,
+    "sha256": "97cd2d2d835488fcf8f52289afe2170fff56fa860a935c93333f432bd7791228"
+  },
+  "runIDFromArtifact": "47845550269",
+  "jobIDProvidedByLead": "146720265457",
+  "artifactIDProvidedByLead": "16070978286",
+  "head": "2be297bd9a3f798b27a12ccae068671f21a13949",
+  "tree": "5f45868bd9374d72347d56933ce8899a41ebee85",
+  "base": "54b317de6e4137e100a25add570a3b53f364dd00",
+  "baselineFilesPreserved": 4828,
+  "addedFiles": [
+    ".github/workflows/json-pack-readable.yml",
+    "docs/plans/observed-output/JSON-PACK-READABLE-FOLLOWUP.md",
+    "fixtures/observed-output/json-pack-readable/SOURCES.md",
+    "fixtures/observed-output/json-pack-readable/pool-probe.zip",
+    "scripts/observed-output/json-pack/readable-plan.py",
+    "scripts/observed-output/json-pack/readable-qualify.mjs",
+    "scripts/observed-output/json-pack/readable-reconcile.py",
+    "scripts/observed-output/json-pack/readable-runner.mjs",
+    "scripts/observed-output/json-pack/readable-selection.mjs",
+    "tests/observed-json-pack-readable.test.ts"
+  ],
+  "manifest": {
+    "entriesChecked": 606,
+    "archiveFiles": 607,
+    "extraFilesExceptManifest": [],
+    "allSizeAndDigestsMatch": true
+  },
+  "sourceFilesCheckedAgainstCommitAndWorkspace": 170,
+  "benchmarkSourceFilesChecked": 144,
+  "planSHA256": "2c4aca6b42abdc23ddfefbf2bf70f574d2421f301a23fab33c542cc62a8de709",
+  "requestBodiesChecked": 32,
+  "requestPairsDerivedInPriorIndependentReview": 8,
+  "priorIndependentDerivationReceipt": {
+    "file": "/tmp/json-pack-readable-independent-review.json",
+    "sha256": "b2c73908dba1c793b6a2a8bce8f95674fa6711b020030f2432aa82a5522e9149"
+  },
+  "inputTotals": {
+    "native-current": 25106,
+    "pack-current": 11684,
+    "native-explicit": 25986,
+    "pack-explicit": 12564
+  },
+  "historicalCalibration": {
+    "matches": 32,
+    "mismatches": 0,
+    "tokens": 86928,
+    "predecessorInputsReproduced": 16
+  },
+  "viewsIdenticalToImmutableQualification": 168,
+  "packViews": {
+    "transformed": 68,
+    "unchanged": 28
+  },
+  "focusedTestsFromRetainedTAP": {
+    "tests": 140,
+    "pass": 140,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "mutationBaselineAndRestoredPassed": 27,
+  "mutationFailuresFromRetainedTAP": [
+    15,
+    4,
+    1,
+    16,
+    3
+  ],
+  "loopbacksFromRetainedRequestsAndSSE": [
+    {
+      "mode": "normal",
+      "requests": 32,
+      "rowsRetained": 32,
+      "complete": true,
+      "knownRows": 32,
+      "structurallyInvalidRows": 0,
+      "resultSHA256": "b9f37aa8f535e5a2e71f88072dae73328c8003e96365008898799d05a614cd46"
+    },
+    {
+      "mode": "unknown-usage",
+      "requests": 2,
+      "rowsRetained": 32,
+      "complete": false,
+      "knownRows": 1,
+      "structurallyInvalidRows": 0,
+      "resultSHA256": "30d4e394247c2e8ebf20e7fe98c06aebe077097ffb7e4d49a7fc7ba577a8aedd"
+    },
+    {
+      "mode": "duplicate-identity",
+      "requests": 2,
+      "rowsRetained": 32,
+      "complete": false,
+      "knownRows": 2,
+      "structurallyInvalidRows": 0,
+      "resultSHA256": "6e4a669cc4b064b4e216c40fcc9b6aa750da08975e907bee0ad0f8d169bb8445"
+    },
+    {
+      "mode": "invalid-final-json",
+      "requests": 32,
+      "rowsRetained": 32,
+      "complete": true,
+      "knownRows": 32,
+      "structurallyInvalidRows": 1,
+      "resultSHA256": "d79de59bb2ca8da409b54cf7eea41ec6df1b4dea3364a61cd7426f5dca397874"
+    }
+  ],
+  "extractedDirectory": "/tmp/json-pack-readable-ci-audit-07z0uhv8",
+  "preflight": {
+    "campaignID": "JSON-PACK-20261207-readable-defaultfull-1",
+    "slots": 32,
+    "sourceCommit": "2be297bd9a3f798b27a12ccae068671f21a13949",
+    "dispatches": 0,
+    "outputDirectoryCreated": false,
+    "credentialLookupPerformed": false
+  },
+  "testsReexecuted": false,
+  "loopbacksReexecuted": false,
+  "newInferenceCalls": 0,
+  "credentialsRead": false,
+  "productionActivation": false,
+  "semanticAcceptance": null,
+  "completeWorkflowSavingsAcceptance": null,
+  "limitations": [
+    "Audit of the local artifact supplied by the lead; no separate GitHub API lookup of job/artifact service metadata.",
+    "Counters in loopbacks are synthetic and are not provider usage or semantic proof.",
+    "No live output or judgment was read. No tests, mutations, tokenizer workload or model campaign was rerun."
+  ],
+  "auditSource": {
+    "file": "/tmp/json-pack-readable-ci-audit.py",
+    "sha256": "92cd9778bf0536e49952dc5a46ae8adec1f0f56f2478eba1360e9dceb0b6ec3c"
+  }
+}

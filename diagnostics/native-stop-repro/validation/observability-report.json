@@ -1,0 +1,67 @@
+{
+  "scope": "prospective diagnostics only; no historical study readmission",
+  "worktree": "/workspace/scratch/0bf89586e39f/native-stop-observability",
+  "branch": "codex/louis100-native-stop-observability-20261206",
+  "base": "80c272530e37173669b3d5192e2d7b6d383e447d",
+  "commit": "8aadf7dcc4ca0a804c2e7b0aa4113594b22ab210",
+  "sourceTree": "af7d9732e7d5cc8890c848cff57591f463bd7b37",
+  "changes": [
+    "A\tscripts/observed-output/native-stop-diagnostic/observer.mjs",
+    "A\tscripts/observed-output/native-stop-diagnostic/process.mjs",
+    "A\ttests/observed-output-native-stop-diagnostic.test.ts"
+  ],
+  "files": [
+    {
+      "path": "scripts/observed-output/native-stop-diagnostic/process.mjs",
+      "sha256": "ded2372923bb5759927fe29ca748d014f48b679bcc2df0c7f08975fcdefaf92b"
+    },
+    {
+      "path": "scripts/observed-output/native-stop-diagnostic/observer.mjs",
+      "sha256": "3e75bf00b9395085eda1d3fa4b57143953922aab63f908eb49c11cc79e98a862"
+    },
+    {
+      "path": "tests/observed-output-native-stop-diagnostic.test.ts",
+      "sha256": "028a1cc40576ebe16a7dff1d17487d232ef16b1f1c88748ebb611db77af7fd74"
+    }
+  ],
+  "validation": {
+    "focusedTests": "7 passed, 0 failed, 0 skipped",
+    "typecheckExitCode": 0,
+    "structureExitCode": 0,
+    "mutation": "erasing worker signal was rejected; new process file restored byte-for-byte; 7 focused tests passed again",
+    "historicalMDTChanges": false,
+    "productionSourceChanged": false,
+    "cleanWorktree": true
+  },
+  "logs": [
+    {
+      "path": "/tmp/louis100-native-stop-observability-tests.log",
+      "sha256": "3f60bc79f0c82101db046cc6b9b12332eb08e836368a9d54bbd011ce83175a56"
+    },
+    {
+      "path": "/tmp/louis100-native-stop-observability-tests-final.log",
+      "sha256": "3a31aaebdfb8486d526f0571ef40969fdb71e83844e537cb2a11e996f905f3be"
+    },
+    {
+      "path": "/tmp/louis100-native-stop-observability-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/louis100-native-stop-observability-structure.log",
+      "sha256": "aa6d59ebd4aa16c9b7d81d734a1d37cd530acc83ea9dbb0a2cc9584549d05dbb"
+    },
+    {
+      "path": "/tmp/louis100-native-stop-observability-mutation.json",
+      "sha256": "2db99e374b48df92359f0411a651974dbf6be782a3116191f463b5914585d246"
+    },
+    {
+      "path": "/tmp/louis100-native-stop-observability-mutation.log",
+      "sha256": "6e24c84f0999427686c83807f6066a40fd2ad75503da541f0c40d2b34fb684bb"
+    }
+  ],
+  "nativeHostExecuted": false,
+  "externalProviderRequests": false,
+  "credentialOrEnvironmentReads": false,
+  "signalsTimeoutsOrGatesChanged": false,
+  "reasonStackRegression": "reason registry is frozen, individual abort errors remain extensible; pre-aborted fetch returns the original reason"
+}

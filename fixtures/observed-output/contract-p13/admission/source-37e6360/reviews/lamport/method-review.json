@@ -1,0 +1,146 @@
+{
+  "schema": "contract-p13-method-review-1",
+  "reviewer": "Lamport",
+  "independent": true,
+  "decision": "approved",
+  "reviewedAtUTC": "2026-12-07T02:49:14.139198Z",
+  "binding": {
+    "campaignID": "P13-20261206-contract-replication-1",
+    "freezeCommit": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+    "sourceSHA256": {
+      "scripts/observed-output/contract-p13/plan.mjs": "807cc745e8745727280e20821b4a57059b10dc050835a78589c7fa9cc0f76b27",
+      "scripts/observed-output/contract-p13/admission.mjs": "795db5d7a28fb71a50fbd83e01d3344a1974c695bd902b417389bd612332caf9",
+      "scripts/observed-output/contract-p13/native-run.mjs": "dff110cddad9cbb893520f79d9a7adc62e5f400de8071b976670c46e7ef5bff1",
+      "scripts/observed-output/contract-p13/runner.mjs": "d6e96ecc397af80f582b4608384a10a038c53b01c3a21a1b3f4f909b7836ad74",
+      "scripts/observed-output/contract-p13/gateway.mjs": "11656d257c9c4acd348f0ef1a4e02727c7c85a91fea8d7c72a9541e60dbbcdcd",
+      "scripts/observed-output/contract-p13/ci_network_bootstrap.py": "2aae2b182c7f1419bc909c9cf87881b8dd9e53c7ea3b84223659859bffb514b9",
+      "scripts/observed-output/contract-p13/test_ci_network_bootstrap.py": "5cb58583051fe8e3f45bbe269a144cf4e30dc2b5ff97448e72b65d0c999dfe73",
+      "fixtures/observed-output/contract-p13/planning/launch.py": "5900056d368b36e660c6a942f3615ae514050e795620823fb3de184ef0eb140d",
+      "fixtures/observed-output/contract-p13/planning/test_launch.py": "294a7288e6bf97a4aecdfe2d38fcf3bcab763ffa6636d3fa68c0a4d12bae2752",
+      ".github/workflows/contract-p13-replication.yml": "39f8abc976520f79f98cd2634b5f32dc51a083fa262474119cfd4b8dfc4d69ee",
+      "tests/contract-p13-driver.test.ts": "a5cf5d6a69a6545ec4ecc02d058320b27ba4f737f8ac65d8ce9684cfc872c826",
+      "tests/contract-p13-gateway.test.ts": "7cb0f61aa9e6da6ddce3e5ad747d5c5304320907bbd840c4ee13477e096e426c",
+      "tests/observed-output-native-stop-diagnostic.test.ts": "028a1cc40576ebe16a7dff1d17487d232ef16b1f1c88748ebb611db77af7fd74",
+      "scripts/observed-output/native-stop-diagnostic/observer.mjs": "3e75bf00b9395085eda1d3fa4b57143953922aab63f908eb49c11cc79e98a862",
+      "scripts/observed-output/native-stop-diagnostic/process.mjs": "ded2372923bb5759927fe29ca748d014f48b679bcc2df0c7f08975fcdefaf92b",
+      "diagnostics/native-stop-repro/resource-sampler.mjs": "fc8ed92f1432032167cfd4567f91396eb53e7302e36ca88982f831faa029f2df",
+      "diagnostics/native-stop-repro/owned-process-probe.mjs": "c1f674297a0406b6cda5b1e80bc26e8edf1daba42239215f679d92945457d4c3",
+      "diagnostics/native-stop-repro/ci-network-identity.mjs": "99b63fa074da46f598acf8c480c67e825c7f8f1b1f68802562287512477ef373",
+      "scripts/observed-output/integration-runtime.sh": "7b68421558cce1d835d202f20b7d05c5322c6e07bf7421ee5527183ae1b96c08"
+    },
+    "inputBundle": {
+      "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+      "pinsSHA256": "7c8c0b87740d7d015d0818c1101e2aa4ae7ecf0494393476295f27d5cc117ba9",
+      "methodSourceSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+      "historicalSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1"
+    },
+    "outputDirectory": "/tmp/louis100-p13-execution-20261206",
+    "policy": {
+      "schema": "contract-p13-policy-1",
+      "plannedSlots": 32,
+      "maximumDispatchAttempts": 32,
+      "maximumDispatchAttemptsPerSlot": 1,
+      "operatorRetries": 0,
+      "replacementSlots": 0,
+      "modelRepairs": 0,
+      "availabilityModelProbes": 0,
+      "fallback": false,
+      "workflowMilliseconds": 300000,
+      "cleanupReserveMilliseconds": 10000,
+      "minimumIntervalAfterFinishMilliseconds": 10000,
+      "outputTokens": 4096,
+      "temperature": 0,
+      "resourceSampleMilliseconds": 100,
+      "hostRetries": "Pinned native policy unchanged; subsequent dispatches rejected locally and campaign stopped",
+      "transport": "One fixed OpenRouter POST per slot, budget consumed durably before dispatch; no forwarding retry or redirect",
+      "nativeCredential": "Synthetic per-slot credential only; real credential held by gateway, never native environment or configuration",
+      "configOverlay": {
+        "baseURL": "per-slot owned loopback gateway",
+        "apiKey": "per-slot synthetic credential",
+        "small_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+        "lsp": false,
+        "formatter": false
+      },
+      "unknownUsage": "Unknown remains unknown; independently observed unique SDK attempt usage retained"
+    }
+  },
+  "qualificationSHA256": "ece68d25c49303ff0d86f0d1e9451301e854f26bc3907314fe09cad31d241374",
+  "authorizationSHA256": "24f279bdfa1d0ef29a29f61a476222c51d6eace4b514d9921c166316b16a51cc",
+  "campaignSHA256": "34c92c6fac7495850d7364412dd9aa938bafd506e8155f7fbbbee50bf4b0c0c1",
+  "reviewRequestSHA256": "22cd0875a14e6c07df1dc6fefa4724f75ca45e95fc6417d6bd158f8ed2612483",
+  "source": {
+    "commit": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+    "repositoryTree": "6512e09f7bc4faaaab1b5f7e60f7b5bdb58a7e89",
+    "srcTree": "af7d9732e7d5cc8890c848cff57591f463bd7b37",
+    "sourceFilesRecheckedAtReceipt": 19,
+    "historicalPinsVerified": 70,
+    "implementationParticipation": false,
+    "otherReviewerFindingsRead": false,
+    "otherReviewerCommunication": false
+  },
+  "qualificationCI": {
+    "id": 47736516807,
+    "head_sha": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+    "workflow_sha": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "platform": "linux",
+    "workflow": "contract-p13-replication.yml",
+    "jobID": 146357719898,
+    "artifactID": 16023522848,
+    "archiveBytes": 254076,
+    "archiveSHA256": "3dd3e052ac5b782dc6257f43e1ca0909a6ca90840ed6a094d9ad0313b2c60e83",
+    "liveStepsSkipped": true,
+    "syntheticControls": 2,
+    "realProviderDispatchAttempts": 0
+  },
+  "scope": "Independent approval of the method and retained qualification evidence for the exact concrete binding above, before the one authorized prospective P13 campaign. This receipt is one of the required independent reviews, not a declaration of completed admission or real execution.",
+  "blockingFindings": [],
+  "observations": [
+    "Read the controlling repository instructions, protocol, campaign, authorization, executable source, tests and preservation addendum independently. The original P13 campaign, authorization and protocol bytes are preserved; P11 and P12 remain terminal STOP records.",
+    "Verified the exact published commit and repository tree, all 19 bound executable/source files and all 70 historical pins. Rechecked the 19 source hashes immediately before creating this receipt.",
+    "Independently reconciled CI run, job and artifact metadata with the exact source commit, attempt 1 and successful qualification. The three live workflow steps were skipped. Verified 137 unique safe ZIP members, 136 uploaded-file hashes, 107 qualification artifact files and 251 historical bundle members.",
+    "Verified current installation bytes against the actual CI native-dependency-installation/report.json and rederived the current installation binding from retained current validation records. No historical installation record was altered or substituted; offline replay does not require the old CI installation directory to exist locally.",
+    "Verified fresh network namespace, loopback-only current process inventory, unprivileged UID/GID, empty supplementary groups, zero capabilities and no_new_privs. Kept bootstrap ioctl flags and Node process interface evidence distinct. Rejected an additional addressless eth0 in an in-memory negative control.",
+    "Verified gateway journals and their predispatch intent order, the exact two canonical outbound request byte sequences, pinned prompt/system delivery, free NVIDIA-only route, max prices zero, disabled fallback, and byte-exact complete synthetic SSE responses. Each control recorded one dispatch, one forwarding and no rejection.",
+    "Decoded both raw native SSE streams using fresh chunk boundaries and reconciled all 72 events per control with the retained NDJSON. Re-ran analyze independently from raw SDK spans, native events and export, using frozen prompts and raw process status; each complete normalized result matched the retained analysis.",
+    "Each synthetic control contains one SDK call, zero native retries, two SDK spans, the exact synthetic answer and synthetic counters of 42 input plus 7 output tokens. Contradictory SDK usage and altered exported answer text were rejected by separate in-memory negative controls.",
+    "Reconstructed execution, preflight, session, backend, event-stream, lifecycle, export and configuration receipts. Recomputed process/resource evidence and the prospective proof, including backend identity, evidence-ready barrier before stop, complete cleanup without forced kill and a 10011.492578 ms interval between controls.",
+    "Reviewed the fixed one-time launcher and workflow gates: the exact 32-position plan, one outbound POST maximum per slot and 32 overall, durable predispatch consumption, no operator retry, no replacement, no model repair, no availability probe, no forwarding retry/redirect and no fallback. Runtime failures stop the prospective campaign and preserve partial and unknown observations."
+  ],
+  "limits": [
+    "Approval binds only the source hashes, frozen corpus, policy, output directory, authorization, campaign and qualification hashes stated above. Subsequent admission data may be added only while preserving those bound executable bytes.",
+    "Synthetic qualification establishes the tested observation and transport controls; it does not establish live provider availability, remote acceptance, billing, actual provider usage, semantic benchmark success or realized cost. Fixture token counters are synthetic and are not estimates of Nemotron usage.",
+    "Local dispatch and ClientRequest.finish are not evidence of provider acceptance or provider usage. Gateway usage remains unknown; original P11/P12 unknown usage remains unknown. Independently observed unique SDK-attempt usage retains its separate meaning.",
+    "This is a replication over an already inspected corpus, not a holdout evaluation. Real answers, if obtained, still require the planned independent semantic assessment.",
+    "The first-creation branch and attempt-1 checks stop ordinary pushes and reruns; they are not a durable lock against manual branch deletion and recreation. This approval authorizes no replacement launch or restart.",
+    "The coordinator must retain the other actual independent approval and assemble a valid exact admission before the one authorized real campaign. This review did not perform admission, launch native processes, invoke a provider, read credentials, run CI or create a live branch."
+  ],
+  "supportingEvidence": [
+    {
+      "file": "louis100-p13-lamport-inventory-audit.json",
+      "bytes": 1082,
+      "sha256": "41c7a0a8cc68be732195805e6ce8a562c7a95e5a3ca91446fb6dc800c65249af"
+    },
+    {
+      "file": "louis100-p13-lamport-raw-replay.mjs",
+      "bytes": 22066,
+      "sha256": "d2d049999d3668052400dead3cf398b9450f14dbf12a86c7aa6d7e6748ca9241"
+    },
+    {
+      "file": "louis100-p13-lamport-raw-replay.json",
+      "bytes": 5732,
+      "sha256": "572fe808b0a83c5a151206ba86411cfb4ef79f362c37690a1033ad41435c8b50"
+    }
+  ],
+  "reviewExecution": {
+    "originalFilesModified": false,
+    "providerRequests": 0,
+    "nativeClientExecutions": 0,
+    "credentialAccess": false,
+    "ciInvocations": 0,
+    "liveBranchCreated": false,
+    "offlineReplayOnly": true
+  }
+}

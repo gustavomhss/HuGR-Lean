@@ -1,0 +1,214 @@
+{
+  "schema": "louis99.protocol9.pre-submission-metadata-preservation.v1",
+  "scope": "Raw evidence of a blocked pre-submission setup, read-only catalog observation, and separate deterministic local observer fixture. No real model utility results.",
+  "archive": {
+    "file": "blocked-setup-and-model-metadata.zip",
+    "bytes": 43330,
+    "sha256": "036558034248c39e4f8b4e65c3119a90fe935591a2f65654c617bb093b0bdbc5",
+    "member_count": 21,
+    "compression": "DEFLATE",
+    "compression_level": 9,
+    "member_timestamp": [
+      1980,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "member_order": "lexicographic",
+    "member_permissions": "regular file 0444",
+    "deterministic_rebuild_byte_identical": true
+  },
+  "members": [
+    {
+      "member": "blocked-setup/grading-template.json",
+      "source": "/tmp/l99-codemode-study-run-20261206/grading-template.json",
+      "bytes": 30345,
+      "sha256": "a8fef0c4316ac6843224b51ffeb722d02326c56a38a6cc6acb9a3623baac251a"
+    },
+    {
+      "member": "blocked-setup/manifest.json",
+      "source": "/tmp/l99-codemode-study-run-20261206/manifest.json",
+      "bytes": 70133,
+      "sha256": "2072ecbce0f012ab957517d9634954e6c487688e69a7fa25d06845a083b07b8b"
+    },
+    {
+      "member": "blocked-setup/report.json",
+      "source": "/tmp/l99-codemode-study-run-20261206/report.json",
+      "bytes": 832,
+      "sha256": "2e3dfcd7c28d7205c02584c6fd46681a30030420e0fa4d40a6904b1012c36735"
+    },
+    {
+      "member": "blocked-setup/run.json",
+      "source": "/tmp/l99-codemode-study-run-20261206/run.json",
+      "bytes": 585,
+      "sha256": "76f4192608b144fb74e97088ee5b0c4433bcd8791c326e8f9bb7b07ecc6cc928"
+    },
+    {
+      "member": "blocked-setup/setup-error.json",
+      "source": "/tmp/l99-codemode-study-run-20261206/setup-error.json",
+      "bytes": 562,
+      "sha256": "ec0dc5be51c9c037208466a434890042d01579f82ef7253d5a62edccd0d693c7"
+    },
+    {
+      "member": "catalog-observation/model.json",
+      "source": "/tmp/l99-codemode-model-metadata-20261206/model.json",
+      "bytes": 1125,
+      "sha256": "56ebf4b68d45448fc1a7287ebbe9ce7a78d2e9717b7ce4ee929a2d4fd210adf8"
+    },
+    {
+      "member": "catalog-observation/models.stderr",
+      "source": "/tmp/l99-codemode-model-metadata-20261206/models.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "catalog-observation/models.stdout",
+      "source": "/tmp/l99-codemode-model-metadata-20261206/models.stdout",
+      "bytes": 393180,
+      "sha256": "8568c7b930ac211d6d4ccc7d859d7e19aba33e1683fdc9bb9bb639e5ede44914"
+    },
+    {
+      "member": "catalog-observation/process.json",
+      "source": "/tmp/l99-codemode-model-metadata-20261206/process.json",
+      "bytes": 649,
+      "sha256": "85ac8e38d03aa93b36fcc94bfca850ef81c5eaee68e0510ad7852b08983979ae"
+    },
+    {
+      "member": "launcher-control/launcher.json",
+      "source": "/tmp/l99-codemode-study-control-20261206/launcher.json",
+      "bytes": 249,
+      "sha256": "bdf9db1510f260d0ab9b865b9862400d9554fd9296349fab4dd4e3b947d2f483"
+    },
+    {
+      "member": "launcher-control/stderr.log",
+      "source": "/tmp/l99-codemode-study-control-20261206/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "launcher-control/stdout.log",
+      "source": "/tmp/l99-codemode-study-control-20261206/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "native-observer-fixture/backend-process.json",
+      "source": "/tmp/l99-codemode-native-observer-smoke-1/backend-process.json",
+      "bytes": 654,
+      "sha256": "fa67a6a68b6454b89be85ffbc29321e2bcc8376d83f127a16cba84b59072b7cc"
+    },
+    {
+      "member": "native-observer-fixture/config.json",
+      "source": "/tmp/l99-codemode-native-observer-smoke-1/config.json",
+      "bytes": 1351,
+      "sha256": "4ca045bef970bfb323dd910937598876f81fdaa4ffa998d238af053035a33016"
+    },
+    {
+      "member": "native-observer-fixture/native-events-status.json",
+      "source": "/tmp/l99-codemode-native-observer-smoke-1/native-events-status.json",
+      "bytes": 465,
+      "sha256": "67f49c39e56abf8b9ad5be3b72015534469bf531f3b684cb9f6899c781221832"
+    },
+    {
+      "member": "native-observer-fixture/native-session.json",
+      "source": "/tmp/l99-codemode-native-observer-smoke-1/native-session.json",
+      "bytes": 1506,
+      "sha256": "0a22a32a60c44908e46fbd45716bb73751b909bdba70b47af2273a61ca0f8106"
+    },
+    {
+      "member": "native-observer-fixture/process.json",
+      "source": "/tmp/l99-codemode-native-observer-smoke-1/process.json",
+      "bytes": 327,
+      "sha256": "8be0a00134ae65b8a5844c6a49f612a99b431451c933d4f83351c46410d36ff7"
+    },
+    {
+      "member": "native-observer-fixture/report.json",
+      "source": "/tmp/l99-codemode-native-observer-smoke-1/report.json",
+      "bytes": 5436,
+      "sha256": "7f3bddb805986adf96f1852f92384d136d3de5d1396efea90946ae6580079258"
+    },
+    {
+      "member": "native-observer-fixture/requests.json",
+      "source": "/tmp/l99-codemode-native-observer-smoke-1/requests.json",
+      "bytes": 1161,
+      "sha256": "4fabc061287e3727254d71a64576d92679e1a384821a8547bd6ebaed53fda960"
+    },
+    {
+      "member": "native-observer-fixture/sdk-spans.json",
+      "source": "/tmp/l99-codemode-native-observer-smoke-1/sdk-spans.json",
+      "bytes": 6085,
+      "sha256": "793fe098c5e293d56f7760806127d0b059b3754e2b369b221aa3f34375fe9f6f"
+    },
+    {
+      "member": "native-observer-fixture/telemetry-status.json",
+      "source": "/tmp/l99-codemode-native-observer-smoke-1/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "358bb94df341e57c091fbe253895ed7894a8626015d6b0b0eb022e91dc77d534"
+    }
+  ],
+  "bindings": {
+    "blocked_manifest_sha256": "2072ecbce0f012ab957517d9634954e6c487688e69a7fa25d06845a083b07b8b",
+    "original_pins_sha256": "ba85abaac9b884fe1e96bc7512a36222a45dfdd90b3f529ab2281d76ed3bf059",
+    "current_model_metadata_sha256": "56ebf4b68d45448fc1a7287ebbe9ce7a78d2e9717b7ce4ee929a2d4fd210adf8",
+    "historical_model_metadata_sha256": "d06218b492ad6f775d0919fc9c0944490f3161a485eaab3580d3b4b7626e4431",
+    "main_protocol_sha256": "0151b7ac86fb32d3114a5148c3583bae1eaa8a13e112b1f5f3d3f8b3c842bd9d",
+    "runtime_candidate": {
+      "revision": "d136666f0f260cddcff132cc7b21fdfe2bfae364",
+      "sourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+      "treeSHA256": "57484d16279e186304b9a598f865681ffd4f827805f7df40e471cf3dd1c999a5"
+    }
+  },
+  "no_calls_meaning": {
+    "blocked_setup_attempted_native_submissions": 0,
+    "blocked_setup_observed_sdk_calls": 0,
+    "blocked_setup_completed_workflows": 0,
+    "planned_real_submissions_unattempted": 32,
+    "real_condition_totals": {
+      "native": null,
+      "lean": null,
+      "codemode": null
+    },
+    "real_primary_total": null,
+    "real_provider_http_request_count": null,
+    "catalog": "read-only native metadata listing, not inference",
+    "local_fixture_requests": 1,
+    "local_fixture_only": true,
+    "fixture_usage_is_synthetic": true,
+    "methodological_go": "A new reviewed pre-submission snapshot/addendum/bundle may precede the unused original 32-submission budget; the blocked attempt remains closed and is not resumed."
+  },
+  "credential_pattern_scan": {
+    "source_files_scanned": 21,
+    "pattern_match_counts": {
+      "openrouter_token": 0,
+      "openai_style_token": 0,
+      "github_token": 0,
+      "aws_access_key": 0,
+      "google_api_key": 0,
+      "private_key": 0,
+      "bearer_authorization": 0,
+      "credential_assignment": 1
+    },
+    "recognized_provider_access_token_or_private_key_matches": 0,
+    "generic_credential_assignment_matches": 1,
+    "classified_synthetic_loopback_fixture_matches": 1,
+    "unresolved_matches": 0,
+    "matched_values_disclosed": 0,
+    "scope": "Included allowlisted source bytes only; no credential file was inspected; pattern scan is not a universal secret detector."
+  },
+  "review": {
+    "file": "house-review.md",
+    "bytes": 7575,
+    "sha256": "6ac5e6d3e88af3fd9e5382958bba5288ee0488a064cef2f75b1fa4e9c9461e75",
+    "reviewer": "/root/dr_house_continuation_review",
+    "status": "methodological-go-with-pre-submission-conditions; not model-result or runtime promotion"
+  },
+  "preservation": {
+    "source_bytes_modified": false,
+    "source_files_read": 21,
+    "explicit_allowlist_only": true,
+    "archive_member_bytes_equal_sources": true,
+    "git_changes_or_pushes": false
+  }
+}

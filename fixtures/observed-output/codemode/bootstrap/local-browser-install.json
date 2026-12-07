@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "node_modules/playwright/cli.js",
+    "install",
+    "chromium",
+    "--only-shell"
+  ],
+  "playwright": "1.62.1",
+  "browserRevision": "1234",
+  "browserVersion": "151.0.7922.34",
+  "exitCode": 1,
+  "outcome": "Execution environment refused the pinned browser CDN download with HTTP403 Site Unavailable.",
+  "url": "https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip",
+  "installerAttempts": 5,
+  "operatorRetries": 0,
+  "source": "exec tool chunks38c408 and a3e8f9; combined tool output observed, separate raw stream files were not captured",
+  "nextStep": "The planned isolated Linux CI installs the same pinned browser; no version substitution or model call."
+}

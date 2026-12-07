@@ -1,0 +1,46 @@
+{
+  "reviewer": "Leslie Lamport review lens",
+  "createdAtUTC": "2026-12-05T21:15:41.018521+00:00",
+  "scope": "preliminary offline adversarial review; no candidate/native/client/model/CI execution",
+  "sourceSnapshot": {
+    "file": "entry-wip-before-fixes.mjs",
+    "sha256": "ccddf563cd369ae19cbe75f13f34fa6fcfbe77e2456b29f2a7847e01c2f83d68",
+    "note": "Captured after the pure probes while both missing guards were still absent."
+  },
+  "findings": [
+    {
+      "id": "P2-build-binding",
+      "locations": "validateProvenance builtFiles/treeSHA checks and prepare candidate import",
+      "procedure": "Load the four actual fdc8252 CI JSON receipts. Change only utility.candidate.builtFiles core/automatic.js sha256 to e repeated64, recompute treeSHA256 over JSON.stringify(builtFiles,null,2)+newline, then call pure validateProvenance.",
+      "observed": {
+        "accepted": true,
+        "runId": "47568794086",
+        "candidateSHA": "fdc8252ba9b10cbbada55083a9bbc90b30a32297",
+        "nativeTarballClaimUnchanged": true,
+        "originalBuildTree": "da6578622bd5a7cc24fe199ad050e2c9aadd74c579fb7b5457b7043378de8025",
+        "changedBuildTree": "590ef570866d404fa20964a92f611522ed0c3e81b7660fda304e621ddc0f995e"
+      },
+      "minimumFix": "Pin exact bytes of the actual four CI receipts before parse/import and during frozen bundle validation."
+    },
+    {
+      "id": "P2-known-cost-instrumentation-stop",
+      "locations": "new run loop blocked predicate",
+      "procedure": "Replay analyze over original kafka-difference-native-1 saved capture. In memory only, append changed to the SDK leaf user prompt while leaving export, SSE, usage and identity intact.",
+      "observed": {
+        "baselineStructuralSuccess": true,
+        "baselinePrimaryTokens": 2397,
+        "changedStructuralSuccess": false,
+        "changedPrimaryTokens": 2397,
+        "policyViolation": false,
+        "accountingProblems": [],
+        "problems": [
+          "frozen user text changed or history present"
+        ],
+        "currentLoopBlocks": false
+      },
+      "minimumFix": "Conservatively stop following sessions on structuralSuccess !== true while retaining known costs and all captures. Explicitly declare stop for invalid JSON/capped formal answer before any revision7 answer."
+    }
+  ],
+  "rootDecision": "Both findings accepted; author implementing fixes. Final code/hash closure pending.",
+  "firstRoundUnaffected": "All34 original protocol6 sessions were structurally complete with exact frozen prompts; no original evidence or grade was edited."
+}

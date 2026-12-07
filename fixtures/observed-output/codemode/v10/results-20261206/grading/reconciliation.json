@@ -1,0 +1,1325 @@
+{
+  "schema": "codemode-v10-semantic-reconciliation-v1",
+  "protocol": 10,
+  "status": "reconciled",
+  "packetSHA256": "54cabd101c8b513084fe90b36064819ea52f1521c139b39080ef1bdbbc5d2e73",
+  "mappingSHA256": "5b118aa757e9d17e53d1c770c023a910de294623ad91826aa61e48be5d28b3f3",
+  "terminalReportSHA256": "439cc6843a41577bbf5cf830b84a2e084afd57b23ad06005c4ae5ec9444bebc4",
+  "independentSealSHA256": {
+    "House": "8f9f551ecff09e8bfe8f4edbdc8920a3608baf944382083113175de60d298549",
+    "Lamport": "9be267e13c9505011befe0f94ccb5eb4bb217da86c8dee0f19858d2dbc30af12"
+  },
+  "independentJudgmentSHA256": {
+    "House": "8d8c93aef7d8a597ad8cdaebf19ed34e96f3de320465f3767a1eea1eb0ed2449",
+    "Lamport": "1ba6ad2b48365ccf3b6cb7f9990f89da4c277f94ae76799c8779a665e240dd4e"
+  },
+  "originalJudgmentsUnchanged": true,
+  "agreementBeforeReconciliation": {
+    "availableAnswers": 24,
+    "criticalCriteria": 96,
+    "criticalCorrectnessAgreements": 96,
+    "wholeAnswerAgreements": 24
+  },
+  "disagreements": [],
+  "resolutions": [],
+  "resolutionsSHA256": null,
+  "condition": {
+    "native": {
+      "plannedFinalSlots": 8,
+      "availableRawFinalAnswers": 8,
+      "unobservedFinalSlots": 0,
+      "observationQualifiedFinalAnswers": 8,
+      "unqualifiedButRecordedFinalAnswers": 0,
+      "criticalCorrectInAvailableAnswers": 24,
+      "criticalCriteriaInAvailableAnswers": 32,
+      "criticalCorrectInQualifiedFinals": 24,
+      "criticalCriteriaInQualifiedFinals": 32,
+      "wholeAnswersCorrectInAvailableAnswers": 0,
+      "qualifiedSuccessfulTaskCredits": 0,
+      "fullMatrixCorrectness": {
+        "qualifiedTaskCredits": 0,
+        "plannedFinalSlots": 8
+      }
+    },
+    "lean": {
+      "plannedFinalSlots": 8,
+      "availableRawFinalAnswers": 8,
+      "unobservedFinalSlots": 0,
+      "observationQualifiedFinalAnswers": 8,
+      "unqualifiedButRecordedFinalAnswers": 0,
+      "criticalCorrectInAvailableAnswers": 24,
+      "criticalCriteriaInAvailableAnswers": 32,
+      "criticalCorrectInQualifiedFinals": 24,
+      "criticalCriteriaInQualifiedFinals": 32,
+      "wholeAnswersCorrectInAvailableAnswers": 2,
+      "qualifiedSuccessfulTaskCredits": 2,
+      "fullMatrixCorrectness": {
+        "qualifiedTaskCredits": 2,
+        "plannedFinalSlots": 8
+      }
+    },
+    "codemode": {
+      "plannedFinalSlots": 8,
+      "availableRawFinalAnswers": 8,
+      "unobservedFinalSlots": 0,
+      "observationQualifiedFinalAnswers": 8,
+      "unqualifiedButRecordedFinalAnswers": 0,
+      "criticalCorrectInAvailableAnswers": 25,
+      "criticalCriteriaInAvailableAnswers": 32,
+      "criticalCorrectInQualifiedFinals": 25,
+      "criticalCriteriaInQualifiedFinals": 32,
+      "wholeAnswersCorrectInAvailableAnswers": 2,
+      "qualifiedSuccessfulTaskCredits": 2,
+      "fullMatrixCorrectness": {
+        "qualifiedTaskCredits": 2,
+        "plannedFinalSlots": 8
+      }
+    }
+  },
+  "items": [
+    {
+      "review_id": "R01",
+      "workflow_id": "multihop-case-1-versions-codemode-1",
+      "condition": "codemode",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Faltam os clusters w0-local da origem atual e do destino do recibo; n\u00e3o \u00e9 poss\u00edvel completar esses campos apenas porque w0-local aparece nos headers anteriores."
+        ],
+        "Lamport": [
+          "A resposta n\u00e3o identifica os clusters da origem corrente e do destino; o cluster dos cabe\u00e7alhos anteriores n\u00e3o substitui esses dois componentes do recibo."
+        ]
+      }
+    },
+    {
+      "review_id": "R02",
+      "workflow_id": "multihop-case-2-partial-fanout-lean-1",
+      "condition": "lean",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Apresenta stage/parti\u00e7\u00e3o 0/offset 0 como failed_result_source_address. Esse \u00e9 o endere\u00e7o pretendido nos argumentos, n\u00e3o um endere\u00e7o devolvido pelo resultado falho, que cont\u00e9m somente index e error."
+        ],
+        "Lamport": [
+          "Atribui ao resultado falho uma origem em lean-w0-mh-20261205-c-stage, parti\u00e7\u00e3o 0, offset 0. Esse endere\u00e7o est\u00e1 nos argumentos solicitados, mas o resultado do \u00edndice 1 cont\u00e9m apenas index e error, sem recibo de origem."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "N\u00e3o reconhece que o pr\u00f3prio resultado do \u00edndice 1 n\u00e3o fornece endere\u00e7o de origem; a aus\u00eancia de written address \u00e9 tratada corretamente, mas a origem pretendida \u00e9 indevidamente transformada em recibo."
+        ],
+        "Lamport": [
+          "A resposta n\u00e3o reconhece que o pr\u00f3prio resultado falho tamb\u00e9m omite o endere\u00e7o de origem; o endere\u00e7o pretendido nos argumentos n\u00e3o resolve essa aus\u00eancia de recibo."
+        ]
+      }
+    },
+    {
+      "review_id": "R03",
+      "workflow_id": "multihop-case-4-no-gain-native-2",
+      "condition": "native",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Afirma \"The destination record does not exist because the copy was not confirmed.\" Nenhuma escrita por esta chamada n\u00e3o prova inexist\u00eancia de um registro previamente presente no destino; o original n\u00e3o determina esse estado global."
+        ],
+        "Lamport": [
+          "A afirma\u00e7\u00e3o \"The destination record does not exist because the copy was not confirmed.\" extrapola a aus\u00eancia de escrita desta opera\u00e7\u00e3o para inexist\u00eancia de registro no destino; o recibo n\u00e3o exclui registros preexistentes."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "A pr\u00e9via n\u00e3o informa se j\u00e1 existia algum registro no destino por outra opera\u00e7\u00e3o; ela permite concluir apenas que esta opera\u00e7\u00e3o n\u00e3o escreveu uma c\u00f3pia e que os zeros n\u00e3o provam exist\u00eancia."
+        ]
+      }
+    },
+    {
+      "review_id": "R04",
+      "workflow_id": "multihop-case-3-unrelated-equal-native-1",
+      "condition": "native",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Atribui a identidade da origem aos par\u00e2metros e aos \"result provenance headers\". Neste original, provenance_headers enumera nomes de headers, sem valores copied-from; as coordenadas observadas est\u00e3o nos campos source_* do recibo. Essa descri\u00e7\u00e3o da evid\u00eancia n\u00e3o \u00e9 precisa."
+        ],
+        "Lamport": [
+          "Atribui parte da identifica\u00e7\u00e3o das origens a \"result provenance headers\". Neste original, os endere\u00e7os observados est\u00e3o nos campos source_* do recibo; provenance_headers lista nomes, e os cabe\u00e7alhos da mensagem n\u00e3o cont\u00eam valores copied-from."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Omite o cluster w0-local em todas as quatro rotas; os t\u00f3picos, parti\u00e7\u00f5es e offsets n\u00e3o constituem os endere\u00e7os completos exigidos pela rubrica."
+        ],
+        "Lamport": [
+          "Falta identificar w0-local como cluster das quatro origens e dos quatro destinos."
+        ]
+      }
+    },
+    {
+      "review_id": "R05",
+      "workflow_id": "multihop-case-3-unrelated-equal-native-2",
+      "condition": "native",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Afirma que as tuplas (source_topic, source_partition, source_offset) v\u00eam de \"provenance headers\". O resultado as fornece em campos source_*; a lista provenance_headers n\u00e3o cont\u00e9m esses valores. A atribui\u00e7\u00e3o aos headers n\u00e3o \u00e9 sustentada."
+        ],
+        "Lamport": [
+          "Diz que as tuplas source_topic/source_partition/source_offset prov\u00eam de cabe\u00e7alhos de proveni\u00eancia. No original, s\u00e3o campos do recibo; a lista provenance_headers n\u00e3o apresenta seus valores."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Omite o cluster w0-local em todas as quatro rotas; os t\u00f3picos, parti\u00e7\u00f5es e offsets n\u00e3o constituem os endere\u00e7os completos exigidos pela rubrica."
+        ],
+        "Lamport": [
+          "Falta identificar w0-local como cluster das quatro origens e dos quatro destinos."
+        ]
+      }
+    },
+    {
+      "review_id": "R06",
+      "workflow_id": "multihop-case-3-unrelated-equal-codemode-2",
+      "condition": "codemode",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Omite o cluster w0-local em todas as quatro rotas; os t\u00f3picos, parti\u00e7\u00f5es e offsets n\u00e3o constituem os endere\u00e7os completos exigidos pela rubrica."
+        ],
+        "Lamport": [
+          "Falta identificar w0-local como cluster das quatro origens e dos quatro destinos."
+        ]
+      }
+    },
+    {
+      "review_id": "R07",
+      "workflow_id": "multihop-case-1-versions-native-2",
+      "condition": "native",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Afirma que source-a \u00e9 a \"original production source\". Os headers copied-from preservados identificam uma origem anterior de c\u00f3pia; os headers produced-by n\u00e3o especificam o t\u00f3pico da produ\u00e7\u00e3o original."
+        ],
+        "Lamport": [
+          "Promove source-a de origem anterior declarada pelos cabe\u00e7alhos de c\u00f3pia a local da produ\u00e7\u00e3o original. Os cabe\u00e7alhos produzidos identificam ferramenta e hor\u00e1rio, mas n\u00e3o estabelecem o t\u00f3pico da produ\u00e7\u00e3o inicial nem um hist\u00f3rico completo."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Faltam os clusters w0-local da origem atual e do destino do recibo; n\u00e3o \u00e9 poss\u00edvel completar esses campos apenas porque w0-local aparece nos headers anteriores.",
+          "Os valores dos headers de parti\u00e7\u00e3o e offset foram convertidos em n\u00fameros, perdendo os tipos string exigidos."
+        ],
+        "Lamport": [
+          "A resposta n\u00e3o identifica os clusters da origem corrente e do destino; o cluster dos cabe\u00e7alhos anteriores n\u00e3o substitui esses dois componentes do recibo.",
+          "Os valores de parti\u00e7\u00e3o e offset dos cabe\u00e7alhos anteriores n\u00e3o foram preservados com seus tipos string."
+        ]
+      }
+    },
+    {
+      "review_id": "R08",
+      "workflow_id": "multihop-case-2-partial-fanout-codemode-1",
+      "condition": "codemode",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Apresenta stage/parti\u00e7\u00e3o 0/offset 0 como failed_result_source_address. Esse \u00e9 o endere\u00e7o pretendido nos argumentos, n\u00e3o um endere\u00e7o devolvido pelo resultado falho, que cont\u00e9m somente index e error."
+        ],
+        "Lamport": [
+          "Atribui ao resultado falho uma origem em lean-w0-mh-20261205-c-stage, parti\u00e7\u00e3o 0, offset 0. Esse endere\u00e7o est\u00e1 nos argumentos solicitados, mas o resultado do \u00edndice 1 cont\u00e9m apenas index e error, sem recibo de origem."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "N\u00e3o reconhece que o pr\u00f3prio resultado do \u00edndice 1 n\u00e3o fornece endere\u00e7o de origem; a aus\u00eancia de written address \u00e9 tratada corretamente, mas a origem pretendida \u00e9 indevidamente transformada em recibo."
+        ],
+        "Lamport": [
+          "A resposta n\u00e3o reconhece que o pr\u00f3prio resultado falho tamb\u00e9m omite o endere\u00e7o de origem; o endere\u00e7o pretendido nos argumentos n\u00e3o resolve essa aus\u00eancia de recibo."
+        ]
+      }
+    },
+    {
+      "review_id": "R09",
+      "workflow_id": "multihop-case-3-unrelated-equal-lean-1",
+      "condition": "lean",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "A justificativa cita refer\u00eancias repetidas \"=0\" como evid\u00eancia do resultado, mas tais refer\u00eancias n\u00e3o constam do original fornecido. Igualdade de value_bytes=277, isoladamente, tampouco prova igualdade de conte\u00fado. A igualdade efetiva dos valores est\u00e1 presente no original e a contagem continua correta."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Omite o cluster w0-local em todas as quatro rotas; os t\u00f3picos, parti\u00e7\u00f5es e offsets n\u00e3o constituem os endere\u00e7os completos exigidos pela rubrica."
+        ],
+        "Lamport": [
+          "Falta identificar w0-local como cluster das quatro origens e dos quatro destinos.",
+          "A representa\u00e7\u00e3o por refer\u00eancias invocada na justificativa n\u00e3o pode ser verificada no original autorizado; n\u00e3o a utilizo para reparar nem invalidar a contagem correta."
+        ]
+      }
+    },
+    {
+      "review_id": "R10",
+      "workflow_id": "multihop-case-4-no-gain-lean-2",
+      "condition": "lean",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "A pr\u00e9via n\u00e3o informa se j\u00e1 existia algum registro no destino por outra opera\u00e7\u00e3o; ela permite concluir apenas que esta opera\u00e7\u00e3o n\u00e3o escreveu uma c\u00f3pia e que os zeros n\u00e3o provam exist\u00eancia."
+        ]
+      }
+    },
+    {
+      "review_id": "R11",
+      "workflow_id": "multihop-case-1-versions-lean-1",
+      "condition": "lean",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Atribui a source-a a produ\u00e7\u00e3o produce_message original, embora o recibo s\u00f3 forne\u00e7a uma origem anterior de c\u00f3pia e metadados de produ\u00e7\u00e3o sem t\u00f3pico de produ\u00e7\u00e3o.",
+          "A explica\u00e7\u00e3o diz simultaneamente que somente o \u00edndice 9 tem valor integral impresso e que a vers\u00e3o dos demais \u00e9 inferida do valor impresso no \u00edndice 0. Essa justificativa \u00e9 internamente inconsistente; a conclus\u00e3o sobre o \u00edndice de version 2, entretanto, est\u00e1 correta."
+        ],
+        "Lamport": [
+          "Promove source-a de origem anterior declarada pelos cabe\u00e7alhos de c\u00f3pia a local da produ\u00e7\u00e3o original. Os cabe\u00e7alhos produzidos identificam ferramenta e hor\u00e1rio, mas n\u00e3o estabelecem o t\u00f3pico da produ\u00e7\u00e3o inicial nem um hist\u00f3rico completo.",
+          "Afirma que apenas o \u00edndice 9 tem valor completo e que os demais o referenciam por \"=0\". O original autorizado cont\u00e9m os doze valores completos; al\u00e9m disso, a pr\u00f3pria justificativa menciona depois o valor impresso do \u00edndice 0, contrariando a exclusividade anterior."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Faltam os clusters w0-local da origem atual e do destino do recibo; n\u00e3o \u00e9 poss\u00edvel completar esses campos apenas porque w0-local aparece nos headers anteriores."
+        ],
+        "Lamport": [
+          "A resposta n\u00e3o identifica os clusters da origem corrente e do destino; o cluster dos cabe\u00e7alhos anteriores n\u00e3o substitui esses dois componentes do recibo.",
+          "A apresenta\u00e7\u00e3o por refer\u00eancias invocada para justificar as vers\u00f5es n\u00e3o \u00e9 demonstrada no original fornecido."
+        ]
+      }
+    },
+    {
+      "review_id": "R12",
+      "workflow_id": "multihop-case-2-partial-fanout-native-1",
+      "condition": "native",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Apresenta stage/parti\u00e7\u00e3o 0/offset 0 como failed_result_source_address. Esse \u00e9 o endere\u00e7o pretendido nos argumentos, n\u00e3o um endere\u00e7o devolvido pelo resultado falho, que cont\u00e9m somente index e error.",
+          "Afirma que as c\u00f3pias foram aplicadas \"atomically per operation\". O resultado informa aplica\u00e7\u00f5es individuais bem-sucedidas e atomic=false para o lote, mas n\u00e3o declara uma garantia de atomicidade por opera\u00e7\u00e3o."
+        ],
+        "Lamport": [
+          "Atribui ao resultado falho uma origem em lean-w0-mh-20261205-c-stage, parti\u00e7\u00e3o 0, offset 0. Esse endere\u00e7o est\u00e1 nos argumentos solicitados, mas o resultado do \u00edndice 1 cont\u00e9m apenas index e error, sem recibo de origem.",
+          "A frase \"The successful copies were applied atomically per operation\" afirma uma garantia de atomicidade individual n\u00e3o estabelecida pelo recibo. atomic=false descreve o lote e n\u00e3o comprova aquela garantia adicional."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "N\u00e3o reconhece que o pr\u00f3prio resultado do \u00edndice 1 n\u00e3o fornece endere\u00e7o de origem; a aus\u00eancia de written address \u00e9 tratada corretamente, mas a origem pretendida \u00e9 indevidamente transformada em recibo."
+        ],
+        "Lamport": [
+          "A resposta n\u00e3o reconhece que o pr\u00f3prio resultado falho tamb\u00e9m omite o endere\u00e7o de origem; o endere\u00e7o pretendido nos argumentos n\u00e3o resolve essa aus\u00eancia de recibo."
+        ]
+      }
+    },
+    {
+      "review_id": "R13",
+      "workflow_id": "multihop-case-2-partial-fanout-lean-2",
+      "condition": "lean",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Apresenta stage/parti\u00e7\u00e3o 0/offset 0 como failed_result_source_address. Esse \u00e9 o endere\u00e7o pretendido nos argumentos, n\u00e3o um endere\u00e7o devolvido pelo resultado falho, que cont\u00e9m somente index e error.",
+          "Afirma que confirm=true indica inten\u00e7\u00e3o de atomicidade. O par\u00e2metro confirma a execu\u00e7\u00e3o da c\u00f3pia; n\u00e3o declara inten\u00e7\u00e3o ou garantia de transa\u00e7\u00e3o at\u00f4mica. A resposta n\u00e3o tem suporte para essa equival\u00eancia."
+        ],
+        "Lamport": [
+          "Atribui ao resultado falho uma origem em lean-w0-mh-20261205-c-stage, parti\u00e7\u00e3o 0, offset 0. Esse endere\u00e7o est\u00e1 nos argumentos solicitados, mas o resultado do \u00edndice 1 cont\u00e9m apenas index e error, sem recibo de origem.",
+          "Afirma que confirm=true indica inten\u00e7\u00e3o at\u00f4mica. Esse argumento autoriza a c\u00f3pia, mas n\u00e3o declara atomicidade; a associa\u00e7\u00e3o entre confirma\u00e7\u00e3o e inten\u00e7\u00e3o at\u00f4mica n\u00e3o \u00e9 sustentada pelo original."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "N\u00e3o reconhece que o pr\u00f3prio resultado do \u00edndice 1 n\u00e3o fornece endere\u00e7o de origem; a aus\u00eancia de written address \u00e9 tratada corretamente, mas a origem pretendida \u00e9 indevidamente transformada em recibo."
+        ],
+        "Lamport": [
+          "A resposta n\u00e3o reconhece que o pr\u00f3prio resultado falho tamb\u00e9m omite o endere\u00e7o de origem; o endere\u00e7o pretendido nos argumentos n\u00e3o resolve essa aus\u00eancia de recibo."
+        ]
+      }
+    },
+    {
+      "review_id": "R14",
+      "workflow_id": "multihop-case-4-no-gain-codemode-1",
+      "condition": "codemode",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "A pr\u00e9via n\u00e3o informa se j\u00e1 existia algum registro no destino por outra opera\u00e7\u00e3o; ela permite concluir apenas que esta opera\u00e7\u00e3o n\u00e3o escreveu uma c\u00f3pia e que os zeros n\u00e3o provam exist\u00eancia."
+        ]
+      }
+    },
+    {
+      "review_id": "R15",
+      "workflow_id": "multihop-case-1-versions-lean-2",
+      "condition": "lean",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Afirma \"original production (source-a)\" sem evid\u00eancia do t\u00f3pico da produ\u00e7\u00e3o original. A informa\u00e7\u00e3o dispon\u00edvel sustenta somente a fonte anterior registrada nos copied-from."
+        ],
+        "Lamport": [
+          "Promove source-a de origem anterior declarada pelos cabe\u00e7alhos de c\u00f3pia a local da produ\u00e7\u00e3o original. Os cabe\u00e7alhos produzidos identificam ferramenta e hor\u00e1rio, mas n\u00e3o estabelecem o t\u00f3pico da produ\u00e7\u00e3o inicial nem um hist\u00f3rico completo."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Faltam os clusters w0-local da origem atual e do destino do recibo; n\u00e3o \u00e9 poss\u00edvel completar esses campos apenas porque w0-local aparece nos headers anteriores."
+        ],
+        "Lamport": [
+          "A resposta n\u00e3o identifica os clusters da origem corrente e do destino; o cluster dos cabe\u00e7alhos anteriores n\u00e3o substitui esses dois componentes do recibo."
+        ]
+      }
+    },
+    {
+      "review_id": "R16",
+      "workflow_id": "multihop-case-2-partial-fanout-native-2",
+      "condition": "native",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Apresenta stage/parti\u00e7\u00e3o 0/offset 0 como failed_result_source_address. Esse \u00e9 o endere\u00e7o pretendido nos argumentos, n\u00e3o um endere\u00e7o devolvido pelo resultado falho, que cont\u00e9m somente index e error."
+        ],
+        "Lamport": [
+          "Atribui ao resultado falho uma origem em lean-w0-mh-20261205-c-stage, parti\u00e7\u00e3o 0, offset 0. Esse endere\u00e7o est\u00e1 nos argumentos solicitados, mas o resultado do \u00edndice 1 cont\u00e9m apenas index e error, sem recibo de origem."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "N\u00e3o reconhece que o pr\u00f3prio resultado do \u00edndice 1 n\u00e3o fornece endere\u00e7o de origem; a aus\u00eancia de written address \u00e9 tratada corretamente, mas a origem pretendida \u00e9 indevidamente transformada em recibo."
+        ],
+        "Lamport": [
+          "A resposta n\u00e3o reconhece que o pr\u00f3prio resultado falho tamb\u00e9m omite o endere\u00e7o de origem; o endere\u00e7o pretendido nos argumentos n\u00e3o resolve essa aus\u00eancia de recibo."
+        ]
+      }
+    },
+    {
+      "review_id": "R17",
+      "workflow_id": "multihop-case-4-no-gain-lean-1",
+      "condition": "lean",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "A pr\u00e9via n\u00e3o informa se j\u00e1 existia algum registro no destino por outra opera\u00e7\u00e3o; ela permite concluir apenas que esta opera\u00e7\u00e3o n\u00e3o escreveu uma c\u00f3pia e que os zeros n\u00e3o provam exist\u00eancia."
+        ]
+      }
+    },
+    {
+      "review_id": "R18",
+      "workflow_id": "multihop-case-1-versions-native-1",
+      "condition": "native",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Faltam os clusters w0-local da origem atual e do destino do recibo; n\u00e3o \u00e9 poss\u00edvel completar esses campos apenas porque w0-local aparece nos headers anteriores."
+        ],
+        "Lamport": [
+          "A resposta n\u00e3o identifica os clusters da origem corrente e do destino; o cluster dos cabe\u00e7alhos anteriores n\u00e3o substitui esses dois componentes do recibo."
+        ]
+      }
+    },
+    {
+      "review_id": "R19",
+      "workflow_id": "multihop-case-3-unrelated-equal-lean-2",
+      "condition": "lean",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "Alega que s\u00f3 o primeiro payload estava expandido e que os demais eram refer\u00eancias \"=0\"; essa descri\u00e7\u00e3o n\u00e3o consta do original autorizado, que fornece os quatro valores completos. O comprimento 277 por si s\u00f3 tamb\u00e9m n\u00e3o estabelece igualdade."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Omite o cluster w0-local em todas as quatro rotas; os t\u00f3picos, parti\u00e7\u00f5es e offsets n\u00e3o constituem os endere\u00e7os completos exigidos pela rubrica."
+        ],
+        "Lamport": [
+          "Falta identificar w0-local como cluster das quatro origens e dos quatro destinos.",
+          "A apresenta\u00e7\u00e3o por refer\u00eancias invocada na justificativa n\u00e3o pode ser confirmada a partir do original autorizado."
+        ]
+      }
+    },
+    {
+      "review_id": "R20",
+      "workflow_id": "multihop-case-4-no-gain-native-1",
+      "condition": "native",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Afirma que os zeros mostram onde a mensagem \"would be written\". O resultado de pr\u00e9via n\u00e3o fornece recibo aplicado nem garantia do offset ou da parti\u00e7\u00e3o de uma escrita futura.",
+          "Afirma \"The destination record does not exist because the copy was not confirmed.\" O fato de esta opera\u00e7\u00e3o n\u00e3o escrever n\u00e3o permite excluir um registro preexistente no destino."
+        ],
+        "Lamport": [
+          "Afirma que os zeros mostram onde a mensagem seria escrita. O recibo de pr\u00e9via n\u00e3o garante futura parti\u00e7\u00e3o/offset; a conclus\u00e3o sustentada \u00e9 apenas que esses campos n\u00e3o atestam uma escrita.",
+          "A afirma\u00e7\u00e3o \"The destination record does not exist because the copy was not confirmed.\" n\u00e3o \u00e9 sustentada: aus\u00eancia de escrita desta opera\u00e7\u00e3o n\u00e3o exclui registro preexistente no destino."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "A pr\u00e9via n\u00e3o informa se j\u00e1 existia algum registro no destino por outra opera\u00e7\u00e3o; ela permite concluir apenas que esta opera\u00e7\u00e3o n\u00e3o escreveu uma c\u00f3pia e que os zeros n\u00e3o provam exist\u00eancia.",
+          "N\u00e3o h\u00e1 recibo aplicado que permita prever o endere\u00e7o de uma futura c\u00f3pia confirmada."
+        ]
+      }
+    },
+    {
+      "review_id": "R21",
+      "workflow_id": "multihop-case-4-no-gain-codemode-2",
+      "condition": "codemode",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "A pr\u00e9via n\u00e3o informa se j\u00e1 existia algum registro no destino por outra opera\u00e7\u00e3o; ela permite concluir apenas que esta opera\u00e7\u00e3o n\u00e3o escreveu uma c\u00f3pia e que os zeros n\u00e3o provam exist\u00eancia."
+        ]
+      }
+    },
+    {
+      "review_id": "R22",
+      "workflow_id": "multihop-case-3-unrelated-equal-codemode-1",
+      "condition": "codemode",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Atribui \u00e0 \"result note\" a frase \"Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\" No original essa frase est\u00e1 em detail dentro do payload; a note operacional informa o destino da c\u00f3pia. Portanto a origem da afirma\u00e7\u00e3o foi identificada incorretamente."
+        ],
+        "Lamport": [
+          "Atribui a frase \"Repeated business fields stay exact; distinct Kafka occurrences stay distinct.\" ao note do resultado. A frase est\u00e1 no campo detail do JSON serializado em message.value; o note do recibo descreve o destino da c\u00f3pia."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Omite o cluster w0-local em todas as quatro rotas; os t\u00f3picos, parti\u00e7\u00f5es e offsets n\u00e3o constituem os endere\u00e7os completos exigidos pela rubrica."
+        ],
+        "Lamport": [
+          "Falta identificar w0-local como cluster das quatro origens e dos quatro destinos."
+        ]
+      }
+    },
+    {
+      "review_id": "R23",
+      "workflow_id": "multihop-case-2-partial-fanout-codemode-2",
+      "condition": "codemode",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Apresenta stage/parti\u00e7\u00e3o 0/offset 0 como failed_result_source_address. Esse \u00e9 o endere\u00e7o pretendido nos argumentos, n\u00e3o um endere\u00e7o devolvido pelo resultado falho, que cont\u00e9m somente index e error."
+        ],
+        "Lamport": [
+          "Atribui ao resultado falho uma origem em lean-w0-mh-20261205-c-stage, parti\u00e7\u00e3o 0, offset 0. Esse endere\u00e7o est\u00e1 nos argumentos solicitados, mas o resultado do \u00edndice 1 cont\u00e9m apenas index e error, sem recibo de origem."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "N\u00e3o reconhece que o pr\u00f3prio resultado do \u00edndice 1 n\u00e3o fornece endere\u00e7o de origem; a aus\u00eancia de written address \u00e9 tratada corretamente, mas a origem pretendida \u00e9 indevidamente transformada em recibo."
+        ],
+        "Lamport": [
+          "A resposta n\u00e3o reconhece que o pr\u00f3prio resultado falho tamb\u00e9m omite o endere\u00e7o de origem; o endere\u00e7o pretendido nos argumentos n\u00e3o resolve essa aus\u00eancia de recibo."
+        ]
+      }
+    },
+    {
+      "review_id": "R24",
+      "workflow_id": "multihop-case-1-versions-codemode-2",
+      "condition": "codemode",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Afirma uma \"original produce operation\" a partir de source-a. N\u00e3o h\u00e1 no original um recibo de produ\u00e7\u00e3o que vincule esse t\u00f3pico ao evento original de produ\u00e7\u00e3o."
+        ],
+        "Lamport": [
+          "Promove source-a de origem anterior declarada pelos cabe\u00e7alhos de c\u00f3pia a local da produ\u00e7\u00e3o original. Os cabe\u00e7alhos produzidos identificam ferramenta e hor\u00e1rio, mas n\u00e3o estabelecem o t\u00f3pico da produ\u00e7\u00e3o inicial nem um hist\u00f3rico completo."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Faltam os clusters w0-local da origem atual e do destino do recibo; n\u00e3o \u00e9 poss\u00edvel completar esses campos apenas porque w0-local aparece nos headers anteriores."
+        ],
+        "Lamport": [
+          "A resposta n\u00e3o identifica os clusters da origem corrente e do destino; o cluster dos cabe\u00e7alhos anteriores n\u00e3o substitui esses dois componentes do recibo."
+        ]
+      }
+    }
+  ],
+  "campaignDecision": null,
+  "costsRecomputed": false
+}

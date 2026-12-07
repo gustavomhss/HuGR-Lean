@@ -1,0 +1,402 @@
+name: verify utility replay tooling
+
+on:
+  push:
+    branches: [codex/lean-utility-access-review, codex/lean-openrouter-utility, codex/lean-readable-results-20261206]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Record exact tooling and retained implementation identity
+        env:
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { writeFileSync } from 'node:fs';
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+          const head = git('rev-parse', 'HEAD');
+          assert.match(head, /^[0-9a-f]{40}$/);
+          assert.equal(head, process.env.GITHUB_SHA);
+          assert.equal(head, process.env.WORKFLOW_SHA);
+          const sourceTree = git('rev-parse', 'HEAD:src');
+          assert.equal(sourceTree, '78ee9ba04ac329c27ca20937eb1373f949d84be1');
+          writeFileSync(`${process.env.RUNNER_TEMP}/utility-identity.json`, JSON.stringify({
+            scope: 'named Kafka records and bounded backend cleanup; no real provider requests',
+            head, workflowSHA: process.env.WORKFLOW_SHA, sourceTree,
+            historicalImplementation: '3e9dc5ef99213efc9616e58ea1674d3b85b990d4',
+            historicalSourceTree: 'e5a69c3cbfea67883664e379e33161c044b1f9fd',
+            run: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT,
+            node: process.version, platform: process.platform,
+          }, null, 2) + '\n', { flag: 'wx' });
+          NODE
+      - run: npm ci
+      - run: npm run structure
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Verify original frozen replay bundles
+        run: |
+          python3 - <<'PY_BUNDLE'
+          import hashlib, json, pathlib, tarfile
+          digest = lambda data: hashlib.sha256(data).hexdigest()
+          base = pathlib.Path('fixtures/observed-output/utility-client')
+          bundles = [('prepared', 4, '42b943bb3fdef83d931710e70db4de833225d114494a6312c0bd06ef0dabf003', '4c571d0884ccd31d01615000231901842bd8b27aa82bfc0cfbc894e7ddc091ba'),
+                     ('openrouter/prepared', 5, '29ecd08bd38aac8fc98a2d9acdddbbfc0142a2301c78a11c128b94f380393d02', '8adc39c5a661f2dcdb24375ff4fcc73fb7508389540283b52c245db0444c542b'),
+                     ('nemotron/prepared', 6, 'dee2a3dedfee0ae64b8607478da3de07480c795e63eb6aa0c8d1856fc5440e25', '188604f8e4e827823290c0293e8d2eff5a8e919685c19f8d29fb818f7173c311')]
+          for relative, protocol_number, pinned_manifest, pinned_archive in bundles:
+              nemotron_history = protocol_number == 6
+              root = base / relative
+              archive = root / 'client-bundle.tar.gz'
+              archive_hash = digest(archive.read_bytes())
+              assert (root / 'archive.sha256').read_text() == archive_hash + '  client-bundle.tar.gz\n'
+              if pinned_archive:
+                  assert archive_hash == pinned_archive
+              with tarfile.open(archive, 'r:gz') as frozen:
+                  members = frozen.getmembers()
+                  assert all(item.isfile() for item in members)
+                  read = lambda name: frozen.extractfile('client-bundle/' + name).read()
+                  raw = read('manifest.json')
+                  assert raw == (root / 'manifest.json').read_bytes()
+                  manifest_hash = digest(raw)
+                  assert read('manifest.sha256').decode().strip() == manifest_hash
+                  manifest = json.loads(raw)
+                  assert manifest['protocol'] == protocol_number
+                  if pinned_manifest:
+                      assert manifest_hash == pinned_manifest
+                  source_raw = read('historical/manifest.json')
+                  assert digest(source_raw) == 'e731d61208ec3944474e78747a030dc4d54def7f2d84b722053bd8d9f20b7f0d'
+                  source = json.loads(source_raw)
+                  assert len(source['files']) == 77
+                  for original in source['files']:
+                      original_bytes = read('historical/' + original['file'])
+                      assert len(original_bytes) == original['bytes'] and digest(original_bytes) == original['sha256']
+                  assert manifest['cases'] == source['cases'] and manifest['cells'] == source['cells']
+                  assert [{k: v for k, v in entry.items() if k != 'prompt'} for entry in manifest['sessions']] == source['sessions']
+                  for session in manifest['sessions']:
+                      request = json.loads(read('historical/' + session['request']['file']))
+                      assert read(session['prompt']['file']).decode('utf-8') == request['messages'][1]['content']
+                      assert manifest['system'] == request['messages'][0]['content']
+                  assert len(manifest['sessions']) == 34 and len(manifest['cells']) == 40
+                  assert manifest['sourceManifestSHA256'] == 'e731d61208ec3944474e78747a030dc4d54def7f2d84b722053bd8d9f20b7f0d'
+                  expected = {item['file'] for item in manifest['files']} | {'manifest.json', 'manifest.sha256', 'report.json'}
+                  assert len(expected) == len(manifest['files']) + 3 == len(members)
+                  assert {item.name for item in members} == {'client-bundle/' + name for name in expected}
+                  for item in manifest['files']:
+                      data = read(item['file'])
+                      assert len(data) == item['bytes'] and digest(data) == item['sha256'], item['file']
+                  if nemotron_history:
+                      assert manifest['protocol'] == 6
+                      assert manifest['model']['native'] == 'openrouter/nvidia/nemotron-3-ultra-550b-a55b:free'
+                      model, provider = manifest['expectedResponseModel'], manifest['expectedResponseProvider']
+                      assert (model is None and provider is None) or (model in manifest['model']['allowedResponseModels'] and provider == 'Nvidia')
+                      # All historical executable bytes remain bound to the exact
+                      # pinned archive/manifest and per-file hashes above. The
+                      # new lifecycle method is qualified separately below.
+                      protocol = 'CLIENT-UTILITY-NEMOTRON-PROTOCOL.md'
+                      assert read(protocol) == pathlib.Path('docs/plans/observed-output', protocol).read_bytes()
+                      assert read('client-model.json') == pathlib.Path('docs/plans/observed-output/client-model-nemotron.json').read_bytes()
+              print(f'{relative}: verified {len(members)} frozen files; manifest {manifest_hash}; archive {archive_hash}; zero provider calls.')
+          PY_BUNDLE
+      - name: Verify the frozen single Kafka revision
+        env:
+          KAFKA_REVISION_BUNDLE: ${{ runner.temp }}/kafka-revision-v7
+        run: |
+          python3 - <<'PY_REVISION'
+          import hashlib, json, os, pathlib, tarfile
+          root = pathlib.Path('fixtures/observed-output/utility-client/nemotron/kafka-revision-prepared')
+          archive = root / 'client-bundle.tar.gz'
+          digest = lambda data: hashlib.sha256(data).hexdigest()
+          pinned = '9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d'
+          archived = '54bb2d89662fd825e362d5a35f5a58685dcf23539c27d151f9164a925bc31c8f'
+          assert digest(archive.read_bytes()) == archived
+          assert (root / 'archive.sha256').read_text() == archived + '  client-bundle.tar.gz\n'
+          target = pathlib.Path(os.environ['KAFKA_REVISION_BUNDLE'])
+          target.mkdir()
+          with tarfile.open(archive, 'r:gz') as frozen:
+              members = frozen.getmembers()
+              assert len(members) == 259 == len({m.name for m in members})
+              for member in members:
+                  p = pathlib.PurePosixPath(member.name)
+                  assert member.isfile() and not p.is_absolute() and '..' not in p.parts
+                  assert p.parts[0] == 'client-bundle' and len(p.parts) > 1
+                  dest = target.joinpath(*p.parts[1:])
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  with dest.open('xb') as output:
+                      output.write(frozen.extractfile(member).read())
+          raw = (target / 'manifest.json').read_bytes()
+          assert raw == (root / 'manifest.json').read_bytes() and digest(raw) == pinned
+          for name in ('manifest.sha256', 'report.json'):
+              assert (target / name).read_bytes() == (root / name).read_bytes()
+          protocol = 'CLIENT-UTILITY-KAFKA-REVISION-PROTOCOL.md'
+          assert (target / protocol).read_bytes() == pathlib.Path('docs/plans/observed-output', protocol).read_bytes()
+          print(f'Kafka revision: {len(members)} exact frozen files; manifest {pinned}; archive {archived}.')
+          PY_REVISION
+          node --input-type=module <<'NODE_REVISION'
+          import { pathToFileURL } from 'node:url';
+          const { validateBundle } = await import(pathToFileURL(`${process.env.KAFKA_REVISION_BUNDLE}/harness/utility-kafka-revision.mjs`).href);
+          const { manifest } = await validateBundle(process.env.KAFKA_REVISION_BUNDLE,
+            '9303c025ee4ea82ae450d28ee90e01bfcee0b4eb11d973015406e90d182a841d');
+          console.log(`Protocol ${manifest.protocol}: ${manifest.sessions.length} physical sessions / ${manifest.cells.length} logical cells validated; zero provider calls.`);
+          NODE_REVISION
+      - name: Verify the reviewed readable Kafka bundle and raw CI archive
+        env:
+          READABLE_KAFKA_BUNDLE: ${{ runner.temp }}/readable-kafka-v8
+        run: |
+          python3 - <<'PY_READABLE'
+          import hashlib, json, os, pathlib, re, tarfile
+          root = pathlib.Path('fixtures/observed-output/readable-kafka')
+          digest = lambda data: hashlib.sha256(data).hexdigest()
+          prepared = root / 'prepared'
+          archive = prepared / 'client-bundle.tar.gz'
+          archived = '590133d85b8189b238bb768d778daea55e8a51f474ec6c1936b9af0bf585764e'
+          manifest_sha = '9081d7fdcbbd24576509cc0570c80bc4948bf971b968af2d08120a8389a0f646'
+          assert digest(archive.read_bytes()) == archived
+          assert (prepared / 'archive.sha256').read_text() == archived + '  client-bundle.tar.gz\n'
+          target = pathlib.Path(os.environ['READABLE_KAFKA_BUNDLE'])
+          target.mkdir()
+          with tarfile.open(archive, 'r:gz') as frozen:
+              members = frozen.getmembers()
+              assert len(members) == 140 == len({m.name for m in members})
+              for member in members:
+                  p = pathlib.PurePosixPath(member.name)
+                  assert member.isfile() and not p.is_absolute() and '..' not in p.parts
+                  assert p.parts[0] == 'client-bundle' and len(p.parts) > 1
+                  dest = target.joinpath(*p.parts[1:])
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  with dest.open('xb') as output:
+                      output.write(frozen.extractfile(member).read())
+          for name in ('manifest.json', 'manifest.sha256'):
+              assert (target / name).read_bytes() == (prepared / name).read_bytes()
+          assert digest((target / 'manifest.json').read_bytes()) == manifest_sha
+          qualification = root / 'qualification'
+          retained = qualification / 'raw-ci-evidence.tar.gz'
+          retained_sha = 'd6b13ed6e065fd9fa33ba2f464e1cb42fc803e6d662eaf0d90ef378efec3c9e6'
+          assert digest(retained.read_bytes()) == retained_sha
+          assert (qualification / 'raw-ci-evidence.sha256').read_text() == retained_sha + '  raw-ci-evidence.tar.gz\n'
+          inventory_raw = (qualification / 'raw-ci-inventory.json').read_bytes()
+          assert digest(inventory_raw) == '9831a680208b880ef80380a72091134007dbc17a4f75d65aa67a532c418fb635'
+          inventory = json.loads(inventory_raw)
+          assert len(inventory['files']) == 1510 == len({item['file'] for item in inventory['files']})
+          kept = [item for item in inventory['files'] if item['retained']]
+          assert len(kept) == 881
+          for item in inventory['files']:
+              operational = re.fullmatch(r'native/observed-native/automatic-host-[^/]+/data/opencode/opencode\.db(?:-shm|-wal)?', item['file']) or re.fullmatch(r'native/observed-native/automatic-installed-[^/]+/node-compile-cache/.+', item['file'])
+              assert item['retained'] == (not bool(operational))
+          with tarfile.open(retained, 'r:gz') as evidence:
+              members = evidence.getmembers()
+              expected = {'ci-evidence/' + item['file'] for item in kept} | {'ci-evidence/raw-ci-inventory.json'}
+              assert all(member.isfile() for member in members)
+              assert len(members) == len(expected) and {member.name for member in members} == expected
+              assert evidence.extractfile('ci-evidence/raw-ci-inventory.json').read() == inventory_raw
+              for item in kept:
+                  raw = evidence.extractfile('ci-evidence/' + item['file']).read()
+                  assert len(raw) == item['bytes'] and digest(raw) == item['sha256']
+          observed = root / 'observed'
+          captured = observed / 'observation-evidence.tar.gz'
+          captured_sha = 'dbf9ad42c55c296d95a11b60516246be2f94812566f681030e3b2e3c2ac5e646'
+          assert digest(captured.read_bytes()) == captured_sha
+          assert (observed / 'archive.sha256').read_text() == captured_sha + '  observation-evidence.tar.gz\n'
+          index_raw = (observed / 'inventory.json').read_bytes()
+          assert digest(index_raw) == '9982b5af3b7e0b2fd0a7a6835a3127e9f4ced0310922db8dee1474b3fe9b57f1'
+          index = json.loads(index_raw)
+          assert index['counts'] == {'originalFiles': 304, 'retainedOriginalFiles': 303, 'excludedOperationalFiles': 1, 'plannedResultRows': 16}
+          assert [item['path'] for item in index['files'] if not item['retained']] == ['observed/runtime/config/opencode/.gitignore']
+          with tarfile.open(captured, 'r:gz') as evidence:
+              kept = [item for item in index['files'] if item['retained']]
+              expected = {'observation-evidence/' + item['path'] for item in kept} | {'observation-evidence/inventory.json'}
+              members = evidence.getmembers()
+              assert len(members) == len(expected) and {member.name for member in members} == expected
+              assert all(member.isfile() for member in members)
+              assert evidence.extractfile('observation-evidence/inventory.json').read() == index_raw
+              for item in kept:
+                  raw = evidence.extractfile('observation-evidence/' + item['path']).read()
+                  assert len(raw) == item['bytes'] and digest(raw) == item['sha256']
+              for item in index['reviewCopies']:
+                  assert (observed / item['path']).read_bytes() == evidence.extractfile('observation-evidence/' + item['source']).read()
+          publication_raw = (observed / 'publication-index.json').read_bytes()
+          assert digest(publication_raw) == '84e3ccfa764dd01e5331bd211eb55ddaf11df8e0466ee001fd6639bbb4a77480'
+          publication = json.loads(publication_raw)
+          assert {p.relative_to(observed).as_posix() for p in observed.rglob('*') if p.is_file()} == {item['path'] for item in publication['files']} | {'publication-index.json'}
+          for item in publication['files']:
+              raw = (observed / item['path']).read_bytes()
+              assert len(raw) == item['bytes'] and digest(raw) == item['sha256']
+          review = root / 'review'
+          review_raw = (review / 'index.json').read_bytes()
+          assert digest(review_raw) == '64c05575bcdfcc2ceb41ea2d9b2534d02d4c7bfb131f605aa56a6473213274ba'
+          review_index = json.loads(review_raw)
+          assert {p.name for p in review.iterdir() if p.is_file()} == {item['file'] for item in review_index['files']} | {'index.json'}
+          for item in review_index['files']:
+              raw = (review / item['file']).read_bytes()
+              assert len(raw) == item['bytes'] and digest(raw) == item['sha256']
+          decision = json.loads((review / 'decision.json').read_bytes())
+          assert decision['decision'] == 'HOLD'
+          assert decision['gates'] == {'completeQualifiedAccounting': True, 'everyCandidateCriticalCriterionAnsweredCorrectlyByBothReviewers': False, 'candidateWholeAnswerAccuracyNoWorseForBothReviewers': False, 'fullCostReductionAtLeast20Percent': False}
+          print('Protocol 8: frozen inputs, raw engineering evidence and all 16 completed native observations retained with exact hashes; no provider calls.')
+          PY_READABLE
+          node --import tsx --input-type=module <<'NODE_READABLE'
+          import assert from 'node:assert/strict';
+          import { createHash } from 'node:crypto';
+          import { readFile } from 'node:fs/promises';
+          import { validateBundle } from './scripts/observed-output/utility-readable-kafka.mjs';
+          const { manifest } = await validateBundle(process.env.READABLE_KAFKA_BUNDLE,
+            '9081d7fdcbbd24576509cc0570c80bc4948bf971b968af2d08120a8389a0f646',
+            '2a3f069e5dfd939b2e2b738584412b986dad43cf5f8fb21be2e1158370aba2c5');
+          for (const file of manifest.candidate.builtFiles) {
+            const bytes = await readFile(`dist/${file.file}`);
+            assert.equal(createHash('sha256').update(bytes).digest('hex'), file.sha256);
+          }
+          console.log(`Protocol ${manifest.protocol}: ${manifest.sessions.length} fresh sessions, all 97 current compiled files match the reviewed build; zero provider calls.`);
+          NODE_READABLE
+      - name: Check frozen corpus and native replay tooling without a provider
+        run: |
+          node --import tsx --test tests/observed-output-corpus.test.ts tests/observed-output-utility-client.test.ts \
+            tests/observed-output-native-events.test.ts \
+            tests/observed-output-lifecycle.test.ts \
+            tests/observed-output-kafka-revision.test.ts \
+            tests/observed-output-readable-kafka.test.ts \
+            | tee "$RUNNER_TEMP/utility-tests.log"
+          git diff --exit-code
+      - name: Install the pinned native observer client
+        run: |
+          npm install --prefix "$RUNNER_TEMP/utility-runtime" --ignore-scripts --no-audit --no-fund --save-exact opencode-linux-x64@1.18.17
+      - name: Prove native SDK observation against a local fixture
+        run: |
+          node scripts/observed-output/utility-client-smoke.mjs \
+            "$RUNNER_TEMP/utility-runtime/node_modules/opencode-linux-x64/bin/opencode" \
+            "$RUNNER_TEMP/utility-native-fixture"
+      - name: Upload tooling verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: utility-client-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/utility-identity.json
+            ${{ runner.temp }}/utility-tests.log
+            ${{ runner.temp }}/utility-native-fixture/report.json
+            ${{ runner.temp }}/utility-native-fixture/config.json
+            ${{ runner.temp }}/utility-native-fixture/requests.json
+            ${{ runner.temp }}/utility-native-fixture/sdk-spans.json
+            ${{ runner.temp }}/utility-native-fixture/telemetry-status.json
+            ${{ runner.temp }}/utility-native-fixture/stdout.jsonl
+            ${{ runner.temp }}/utility-native-fixture/stderr.txt
+            ${{ runner.temp }}/utility-native-fixture/process.json
+            ${{ runner.temp }}/utility-native-fixture/native-events.sse
+            ${{ runner.temp }}/utility-native-fixture/native-events.ndjson
+            ${{ runner.temp }}/utility-native-fixture/native-events-status.json
+            ${{ runner.temp }}/utility-native-fixture/native-session.json
+            ${{ runner.temp }}/utility-native-fixture/session.json
+            ${{ runner.temp }}/utility-native-fixture/export.stderr
+            ${{ runner.temp }}/utility-native-fixture/backend-ready.json
+            ${{ runner.temp }}/utility-native-fixture/backend.stdout
+            ${{ runner.temp }}/utility-native-fixture/backend.stderr
+            ${{ runner.temp }}/utility-native-fixture/backend-process.json
+          if-no-files-found: error
+  kafka_revision_native:
+    name: revised Kafka native preservation
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Bind native proof to the actual push and checkout
+        env:
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { writeFileSync } from 'node:fs';
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+          const head = git('rev-parse', 'HEAD'), sourceTree = git('rev-parse', 'HEAD:src');
+          assert.equal(process.env.GITHUB_REPOSITORY, 'gustavomhss/HuGR-Lean');
+          assert(['push', 'workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME));
+          assert.equal(head, process.env.GITHUB_SHA);
+          assert.equal(head, process.env.WORKFLOW_SHA);
+          assert.equal(sourceTree, '78ee9ba04ac329c27ca20937eb1373f949d84be1');
+          writeFileSync(`${process.env.RUNNER_TEMP}/observed-candidate.json`, JSON.stringify({
+            scope: 'candidate identity only; named Kafka records, no real-model inference',
+            status: 'verified', candidateSha: head, checkoutSha: head,
+            githubSha: process.env.GITHUB_SHA, workflowSha: process.env.WORKFLOW_SHA,
+            sourceTree, repository: process.env.GITHUB_REPOSITORY,
+            event: process.env.GITHUB_EVENT_NAME, runId: process.env.GITHUB_RUN_ID,
+            runAttempt: process.env.GITHUB_RUN_ATTEMPT, node: process.version,
+            platform: process.platform,
+          }, null, 2) + '\n', { flag: 'wx' });
+          NODE
+      - run: npm ci
+      - run: npm run build
+      - name: Verify unchanged corpus and independent preservation
+        run: |
+          (cd fixtures/observed-output/kafka && sha256sum --check SHA256SUMS)
+          (cd fixtures/observed-output/multihop && sha256sum --check SHA256SUMS)
+          (cd fixtures/observed-output/events && sha256sum --check SHA256SUMS)
+          node --import tsx --test tests/auto-kafka-search.test.ts tests/auto-kafka-copy.test.ts tests/automatic-plugin.test.ts
+      - name: Install the original native proof prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y strace ripgrep
+          npm install --prefix "$RUNNER_TEMP/observed-deps" --save-exact --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.18.17 @opencode-ai/plugin@1.18.17
+          python3 scripts/observed-output/setup-native.py "$RUNNER_TEMP/observed-producers"
+      - name: Prove one original call and exact next-request bytes
+        env:
+          CANDIDATE_SHA: ${{ github.sha }}
+          KAFKA_DIST: ${{ runner.temp }}/observed-producers/kafka_2.13-4.1.2
+          KAFKA_MCP_BIN: ${{ runner.temp }}/observed-producers/kafka-mcp
+          HUGR_OPENCODE_BINARY: ${{ runner.temp }}/observed-deps/node_modules/opencode-linux-x64/bin/opencode
+          HUGR_SMOKE_DEPS: ${{ runner.temp }}/observed-deps
+          OBSERVED_NATIVE_ROOT: ${{ runner.temp }}/observed-native
+        run: bash scripts/observed-output/native-run.sh
+      - name: Verify the original paired resource budgets
+        env:
+          CANDIDATE_SHA: ${{ github.sha }}
+        run: node scripts/observed-output/resources.mjs "$RUNNER_TEMP/observed-resources"
+      - name: Freeze candidate views without model calls
+        run: node scripts/observed-output/utility.mjs --out "$RUNNER_TEMP/observed-utility"
+      - name: Retain exact candidate proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kafka-revision-native-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/observed-candidate.json
+            ${{ runner.temp }}/observed-producers/runtime.json
+            ${{ runner.temp }}/observed-native
+            ${{ runner.temp }}/observed-resources/*measurement.json
+            ${{ runner.temp }}/observed-resources/report.json
+            ${{ runner.temp }}/observed-utility
+            !${{ runner.temp }}/observed-native/broker/data/**
+            !${{ runner.temp }}/observed-native/**/node_modules/**
+            !${{ runner.temp }}/observed-native/**/cache/**
+          if-no-files-found: error

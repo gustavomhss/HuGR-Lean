@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "decision": "HOLD",
+  "objective": "W2 bounded event/lifecycle result",
+  "leanBase": "4be5942f1283781c70131cb5cc98d11be97e695c",
+  "sources": {
+    "upstream": {
+      "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "commit": "73a2583e5c78860e73e3ec23f30a75463643a307",
+      "version": "1.15.0",
+      "license": "Apache-2.0",
+      "npmTarball": {
+        "url": "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-1.15.0.tgz",
+        "integrity": "sha512-aTzn91oqq4e/uHE8NJvXF21yGS4svisILdBisKJ1jx1BZEuxRbuZTokCAYe2cD7KimB3MY/PTJH4gkIPMu67Pw==",
+        "bytes": 2933918,
+        "sha256": "c1f7d20fce72c1624deb0381c3ac1a8009bfbf4a48007cfb1f1a2b002209d6e9"
+      },
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "package-lock.json",
+          "bytes": 245911,
+          "sha256": "c92d1e4b545ba600e0aca68a15af8385dd096fb7f2127aa4752d6ce676bafac6"
+        },
+        {
+          "path": "src/tools/network.ts",
+          "bytes": 13860,
+          "sha256": "bc14a6e68af0c0d681d37940685538990f22398aee93d3bd710bcf95f30b80d1"
+        },
+        {
+          "path": "src/formatters/NetworkFormatter.ts",
+          "bytes": 12156,
+          "sha256": "77927adece4eea2e9d1b57103daf3311415cbf789f85bac75652cc0cdb53fcf5"
+        },
+        {
+          "path": "src/collectors/PageCollector.ts",
+          "bytes": 16529,
+          "sha256": "0e994fae5a63bf3527cfc43d27b438c5db86bcd450a7b06bde347e644262b1f1"
+        },
+        {
+          "path": "src/ToolHandler.ts",
+          "bytes": 20306,
+          "sha256": "a881394a1735fa401979e20e13a26394fe0f979394a7385f713216c0a4598eda"
+        }
+      ]
+    },
+    "alternative": {
+      "repository": "https://github.com/johan-gorter/chrome-devtools-mcp",
+      "commit": "78148ee9603ece58103653fd4e39a3e95e748203",
+      "branch": "feat/websocket-inspection",
+      "version": "1.6.0",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 11357,
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+        },
+        {
+          "path": "package-lock.json",
+          "bytes": 310372,
+          "sha256": "3ea10a8b9354d93981a02cbb421b7b80fce24565a897f7b6e6252c9a883f219c"
+        },
+        {
+          "path": "src/WebSocketCollector.ts",
+          "bytes": 8297,
+          "sha256": "35aa561498a82dd48ba3ed00052f80f6f6311baa5eaf16447eddcf8a2e3a6399"
+        },
+        {
+          "path": "src/tools/websockets.ts",
+          "bytes": 8052,
+          "sha256": "54d75e18337657b62dac0a07cae4588f4ad9ff8a8560cc5e8f118f52bdb1c576"
+        },
+        {
+          "path": "src/McpResponse.ts",
+          "bytes": 44925,
+          "sha256": "408010beb75e8b5c8b22917ba6674567397ecca4e878118549d0f8cbbfd59e7d"
+        },
+        {
+          "path": "src/ToolHandler.ts",
+          "bytes": 9510,
+          "sha256": "6b0409eb866f2956a50eab7a02758a8913fd07acb2661c34fc1614d2c3a15bbf"
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "directory": "upstream-1.15.0",
+      "sourceSha": "73a2583e5c78860e73e3ec23f30a75463643a307",
+      "capturedAt": "2026-12-05T05:46:30.470Z",
+      "serverInfo": {
+        "name": "chrome_devtools",
+        "title": "Chrome DevTools MCP server",
+        "version": "1.15.0"
+      },
+      "producerEntry": {
+        "bytes": 942,
+        "sha256": "e8b0290a8fe9a1edc31d595ccc870df926bfaaafe19fb14cd4d8d47bf6194979"
+      },
+      "calls": 14,
+      "windows": 4,
+      "singleProducerPid": 16,
+      "allResultReceiptsWhileProducerAlive": true,
+      "finalPingResponseId": 14,
+      "selectedResults": [
+        {
+          "label": "window-1-network",
+          "responseId": 5,
+          "tool": "list_network_requests",
+          "args": {
+            "pageId": 2,
+            "pageSize": 50,
+            "resourceTypes": [
+              "fetch"
+            ]
+          },
+          "textFile": "upstream-1.15.0/window-1-network.text-0.txt"
+        },
+        {
+          "label": "window-2-network",
+          "responseId": 7,
+          "tool": "list_network_requests",
+          "args": {
+            "pageId": 2,
+            "pageSize": 50,
+            "resourceTypes": [
+              "fetch"
+            ]
+          },
+          "textFile": "upstream-1.15.0/window-2-network.text-0.txt"
+        },
+        {
+          "label": "window-3-network-interrupted",
+          "responseId": 9,
+          "tool": "list_network_requests",
+          "args": {
+            "pageId": 2,
+            "pageSize": 50,
+            "resourceTypes": [
+              "fetch"
+            ]
+          },
+          "textFile": "upstream-1.15.0/window-3-network-interrupted.text-0.txt"
+        },
+        {
+          "label": "window-4-network-one-row",
+          "responseId": 10,
+          "tool": "list_network_requests",
+          "args": {
+            "pageId": 2,
+            "pageSize": 1,
+            "pageIdx": 0,
+            "resourceTypes": [
+              "fetch"
+            ]
+          },
+          "textFile": "upstream-1.15.0/window-4-network-one-row.text-0.txt"
+        },
+        {
+          "label": "network-eventsource-scope",
+          "responseId": 12,
+          "tool": "list_network_requests",
+          "args": {
+            "pageId": 2,
+            "resourceTypes": [
+              "eventsource"
+            ]
+          },
+          "textFile": "upstream-1.15.0/network-eventsource-scope.text-0.txt"
+        }
+      ]
+    },
+    {
+      "directory": "fork-78148ee",
+      "sourceSha": "78148ee9603ece58103653fd4e39a3e95e748203",
+      "capturedAt": "2026-12-05T05:46:31.498Z",
+      "serverInfo": {
+        "name": "chrome_devtools",
+        "title": "Chrome DevTools MCP server",
+        "version": "1.6.0"
+      },
+      "producerEntry": {
+        "bytes": 942,
+        "sha256": "9f380d06e1ac05b257e27e708c0cc4b4ba190e285ed6eb6c8aa50978d98a12c5"
+      },
+      "calls": 19,
+      "windows": 4,
+      "singleProducerPid": 16,
+      "allResultReceiptsWhileProducerAlive": true,
+      "finalPingResponseId": 19,
+      "selectedResults": [
+        {
+          "label": "window-1-ws-recovery",
+          "responseId": 6,
+          "tool": "list_websocket_messages",
+          "args": {
+            "pageId": 2,
+            "wsId": 1,
+            "pageSize": 50
+          },
+          "textFile": "fork-78148ee/window-1-ws-recovery.text-0.txt"
+        },
+        {
+          "label": "window-2-ws-order",
+          "responseId": 9,
+          "tool": "list_websocket_messages",
+          "args": {
+            "pageId": 2,
+            "wsId": 1,
+            "pageSize": 50
+          },
+          "textFile": "fork-78148ee/window-2-ws-order.text-0.txt"
+        },
+        {
+          "label": "connections-3-interrupted",
+          "responseId": 11,
+          "tool": "list_websocket_connections",
+          "args": {
+            "pageId": 2,
+            "includePreservedConnections": true
+          },
+          "textFile": "fork-78148ee/connections-3-interrupted.text-0.txt"
+        },
+        {
+          "label": "window-3-ws-interrupted",
+          "responseId": 12,
+          "tool": "list_websocket_messages",
+          "args": {
+            "pageId": 2,
+            "wsId": 1,
+            "pageSize": 50
+          },
+          "textFile": "fork-78148ee/window-3-ws-interrupted.text-0.txt"
+        },
+        {
+          "label": "window-4-ws-one-row",
+          "responseId": 14,
+          "tool": "list_websocket_messages",
+          "args": {
+            "pageId": 2,
+            "wsId": 2,
+            "pageSize": 50
+          },
+          "textFile": "fork-78148ee/window-4-ws-one-row.text-0.txt"
+        },
+        {
+          "label": "control-ws-retention",
+          "responseId": 15,
+          "tool": "list_websocket_messages",
+          "args": {
+            "pageId": 2,
+            "wsId": 2,
+            "pageSize": 3
+          },
+          "textFile": "fork-78148ee/control-ws-retention.text-0.txt"
+        },
+        {
+          "label": "control-ws-previews",
+          "responseId": 16,
+          "tool": "list_websocket_messages",
+          "args": {
+            "pageId": 2,
+            "wsId": 2,
+            "filter": "long:"
+          },
+          "textFile": "fork-78148ee/control-ws-previews.text-0.txt"
+        },
+        {
+          "label": "control-ws-newlines",
+          "responseId": 17,
+          "tool": "list_websocket_messages",
+          "args": {
+            "pageId": 2,
+            "wsId": 2,
+            "filter": "line one"
+          },
+          "textFile": "fork-78148ee/control-ws-newlines.text-0.txt"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "WS message window before versus after actual socket close",
+      "before": "fork-78148ee/window-2-ws-order.text-0.txt",
+      "after": "fork-78148ee/window-3-ws-interrupted.text-0.txt",
+      "byteIdentical": true,
+      "sha256": "ee7525c32833fea6b28bf1b366033c75ee044cf8591f9e81d49ba1dc059c367f",
+      "conclusion": "Connection lifecycle cannot be inferred from this message result; separate native connection result supplies closed state."
+    }
+  ],
+  "qualification": {
+    "realNativeProducerCaptures": true,
+    "multipleWindowsWhileLive": true,
+    "eligibleMcpTextCarrier": true,
+    "inProcessExistingHookReplay": true,
+    "freshNativeConsumerBetweenWindows": false,
+    "nativeOpenCodeToModelProof": false,
+    "fullEventLifecycleWindow": false,
+    "fullWebSocketPayloads": false,
+    "sseMessageWindow": false,
+    "modelCorpus": "proposed, not admitted",
+    "modelTrials": 0,
+    "tokenReductionMeasured": false,
+    "resourceBenchmark": false,
+    "implementation": false
+  },
+  "artifacts": [
+    {
+      "path": "SOURCES.md",
+      "bytes": 6303,
+      "sha256": "22566b49265a31b01bade4e79f06147081c2f298293e0f3f381b6b2bfb60d040"
+    },
+    {
+      "path": "fork-78148ee/capture-metadata.json",
+      "bytes": 9076,
+      "sha256": "9cf683d2b9f281d92284eebacb18a2f828b7dc11e37b0e95c4f67b9f03542921"
+    },
+    {
+      "path": "fork-78148ee/connections-3-interrupted.text-0.txt",
+      "bytes": 147,
+      "sha256": "ce8e01ab6425c2594ba414e0291df39a8b55d6dd8b441e4a648abd97c21d3c21"
+    },
+    {
+      "path": "fork-78148ee/control-ws-newlines.text-0.txt",
+      "bytes": 130,
+      "sha256": "89e998a27f6d5633c505193eeed75cd10a9c5a063e316f1402ec3aaaddfe0b14"
+    },
+    {
+      "path": "fork-78148ee/control-ws-previews.text-0.txt",
+      "bytes": 277,
+      "sha256": "adb456037fed3426f6532e1a626ff067861e65aeceb4a5f86cc76d0a0b80256d"
+    },
+    {
+      "path": "fork-78148ee/control-ws-retention.text-0.txt",
+      "bytes": 292,
+      "sha256": "161c501a9b95ecc6d7d61b2dcfa179448fceef565b97f52f7d771e73f08017a3"
+    },
+    {
+      "path": "fork-78148ee/producer.stderr.txt",
+      "bytes": 619,
+      "sha256": "ee2b01ac9e33ebe271b882a9f5dfea145597a3e9c70726a5727f7642a83b7642"
+    },
+    {
+      "path": "fork-78148ee/producer.stdin.jsonl",
+      "bytes": 2631,
+      "sha256": "38b06f2752641b52e70a5996d7ef5597cbe80a81a7726e60fcef611fbd0ef550"
+    },
+    {
+      "path": "fork-78148ee/producer.stdout.jsonl",
+      "bytes": 36030,
+      "sha256": "4033462e23948be48b7c76ebacf41919712abc22e09bd08d0dfcd3d490fbc97c"
+    },
+    {
+      "path": "fork-78148ee/window-1-ws-recovery.text-0.txt",
+      "bytes": 891,
+      "sha256": "e987cfe7b2eb6b9bdeda6e15c2de328cdaaaf32a7351a47b96cf18848fbf847b"
+    },
+    {
+      "path": "fork-78148ee/window-2-ws-order.text-0.txt",
+      "bytes": 1160,
+      "sha256": "ee7525c32833fea6b28bf1b366033c75ee044cf8591f9e81d49ba1dc059c367f"
+    },
+    {
+      "path": "fork-78148ee/window-3-ws-interrupted.text-0.txt",
+      "bytes": 1160,
+      "sha256": "ee7525c32833fea6b28bf1b366033c75ee044cf8591f9e81d49ba1dc059c367f"
+    },
+    {
+      "path": "fork-78148ee/window-4-ws-one-row.text-0.txt",
+      "bytes": 157,
+      "sha256": "d1a1a32c56b66aa2f691f905f19f8740dfdad7693c08f186382328ebb1c389fc"
+    },
+    {
+      "path": "hook-replay.json",
+      "bytes": 8762,
+      "sha256": "e6479aecab70183cdd8e341f75bf8dbdca0ff028e0f02e50cb499e89bbb33848"
+    },
+    {
+      "path": "upstream-1.15.0/capture-metadata.json",
+      "bytes": 7992,
+      "sha256": "f3bef03974b5611e07a555849069ae860fdf7e5de89d086ad77f56f16cfa8558"
+    },
+    {
+      "path": "upstream-1.15.0/network-eventsource-scope.text-0.txt",
+      "bytes": 97,
+      "sha256": "02653bf9551af11892819d83db98163470aefd1b4cf7ea1ab7bfbb00104d8411"
+    },
+    {
+      "path": "upstream-1.15.0/producer.stderr.txt",
+      "bytes": 637,
+      "sha256": "1bb04a2fba015dcc9503e1776783df2d138313913ceb4a2cd192f5d25cf9f8d8"
+    },
+    {
+      "path": "upstream-1.15.0/producer.stdin.jsonl",
+      "bytes": 2038,
+      "sha256": "ea9204cf577f5fb47634860f8d07dfeaf9a53f4d544d5e3b44430bb98fb2ca10"
+    },
+    {
+      "path": "upstream-1.15.0/producer.stdout.jsonl",
+      "bytes": 36936,
+      "sha256": "db9de60429998b4e45c5869a11032b8851527d4f568c0d5d5d9cee6a2e1cd6d2"
+    },
+    {
+      "path": "upstream-1.15.0/window-1-network.text-0.txt",
+      "bytes": 506,
+      "sha256": "a8a7547b7947a107b7155c18ca97d1ac22fdae70f6d7a5de0cbe9569a44324a9"
+    },
+    {
+      "path": "upstream-1.15.0/window-2-network.text-0.txt",
+      "bytes": 622,
+      "sha256": "c0de152b94e68addd29e85cce6f66bda64a887db7deb7411c6cde7d6d80621d6"
+    },
+    {
+      "path": "upstream-1.15.0/window-3-network-interrupted.text-0.txt",
+      "bytes": 631,
+      "sha256": "986813adf7ee9080d41eb290ce40821e0b2c3e316a2928aef8389f017efd4cf1"
+    },
+    {
+      "path": "upstream-1.15.0/window-4-network-one-row.text-0.txt",
+      "bytes": 129,
+      "sha256": "6471fafc427650f126cefc75356b09013ed27b556f3e56df9a5d75f6149f9f9d"
+    }
+  ]
+}

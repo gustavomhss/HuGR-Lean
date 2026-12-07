@@ -1,0 +1,15 @@
+{
+  "name": "copy_message",
+  "arguments": {
+    "confirm": false,
+    "items": [
+      {
+        "source_topic": "l99-p11-native-stage",
+        "source_partition": 2,
+        "source_offset": 7,
+        "destination_topic": "l99-p11-native-preview-out",
+        "destination_cluster": "north-origin"
+      }
+    ]
+  }
+}

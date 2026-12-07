@@ -1,0 +1,160 @@
+{
+  "schema": "github-service-qualification-receipt-1",
+  "repo": "gustavomhss/HuGR-Lean",
+  "pullRequest": 208,
+  "sourceCommit": "2be297bd9a3f798b27a12ccae068671f21a13949",
+  "runID": 47845550269,
+  "jobs": [
+    {
+      "id": 146720265457,
+      "name": "Linux exact reconstruction, mutations and complete-prompt token counts",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47845550269,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Verify exact source and complete preservation of the delivered baseline",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Reuse the exact official Node 24.22.3 distribution and digest checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install the locked development dependencies without lifecycle scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify structure, types and focused preservation tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Require independent reconstruction to reject five independent lexical, provenance and occurrence mutations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Measure all twelve frozen captures with all eight fixed feature combinations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Install pinned local tokenizer libraries in a separate environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Calibrate official tokenizer assets and measure candidate inputs without inference",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Freeze the separate defaultFull 32-slot plan without inference or credentials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Qualify the exact planned bodies and STOP behavior against owned loopback fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Check current public zero-price NVIDIA routing before the selected live campaign",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14
+        },
+        {
+          "name": "Execute the separately selected fresh Native and defaultFull API comparison once",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15
+        },
+        {
+          "name": "Inventory only reviewable reports, views and qualification logs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16070978286,
+      "name": "json-pack-readable-2be297bd9a3f798b27a12ccae068671f21a13949-47845550269-1",
+      "size_in_bytes": 839202,
+      "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/artifacts/16070978286",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/artifacts/16070978286/zip",
+      "expired": false,
+      "created_at": "2026-12-07T14:45:38Z",
+      "expires_at": "2027-01-06T14:45:37Z",
+      "updated_at": "2026-12-07T14:45:38Z",
+      "digest": "sha256:97cd2d2d835488fcf8f52289afe2170fff56fa860a935c93333f432bd7791228",
+      "workflow_run": {
+        "id": 47845550269,
+        "repository_id": 1409168048,
+        "head_repository_id": 1409168048,
+        "head_branch": "codex/lean-json-pack-readable-20261207",
+        "head_sha": "2be297bd9a3f798b27a12ccae068671f21a13949"
+      }
+    }
+  ]
+}

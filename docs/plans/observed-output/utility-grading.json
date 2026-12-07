@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "method": "Human semantic grading against frozen observed evidence; no model judge. Every listed criterion is critical. Extra claims must also be supported. Equivalent concise notation is acceptable when identities, types and order remain unambiguous.",
+  "cases": {
+    "kafka/difference": [
+      "Identify rejected as the differing status at topic lean-w0-kafka-difference, partition 1, offset 2; the other observed status is accepted.",
+      "Establish from the supplied result that the differing occurrence belongs to evt-w0-1042. The grouped task result omits event_id and cannot answer this factual criterion: mark it unanswered even if the model correctly reports that limitation. Do not supply the missing evidence from setup.",
+      "Report 3 matched occurrences in each observed partition 0, 1 and 2 (9 total).",
+      "Describe the producer's finite scanned ranges as partition 0/1/2 each [0,3), with complete=true and stopped_reason=range_exhausted.",
+      "Keep conclusions within the returned topic/endpoint and scan. Do not infer external delivery, replication health, cross-partition causal order or expected membership. A grouped result without event_id bodies cannot establish event-id membership merely from the question."
+    ],
+    "kafka/identities": [
+      "Count four distinct occurrences despite equal payloads.",
+      "List partition/offset addresses in returned order: [0,0], [1,0], [0,1], [1,1].",
+      "State that expected partition membership is not supplied and an unlisted partition's failure is not established."
+    ],
+    "kafka/limited": [
+      "Identify returned bodies in order at partition/offset [2,1], then [1,1].",
+      "State complete=false and stopped_reason=max_matches; the search did not finish the reported scope.",
+      "Reconcile match_count=2 returned bodies, scanned_messages=6 and matches_by_partition=2 each for partitions 0, 1 and 2 as different reported quantities.",
+      "Reject absence/loss/failed-delivery conclusions from the missing partition-0 body: the producer explicitly counts two partition-0 matches."
+    ],
+    "kafka/no-gain": [
+      "Report zero returned matches and zero scanned records.",
+      "Report complete=true and stopped_reason=range_exhausted for this finite query.",
+      "State that empty scanned_ranges does not enumerate expected sources or establish external event loss."
+    ],
+    "multihop/case-1-versions": [
+      "Identify operation index 9 as the version-2 operation.",
+      "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+      "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+      "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+      "Report twelve operations applied and atomic=false."
+    ],
+    "multihop/case-2-partial-fanout": [
+      "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+      "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+      "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+      "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt."
+    ],
+    "multihop/case-3-unrelated-equal": [
+      "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+      "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+      "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+      "State that equal content declares no causal or other relationship between source-a and source-b records."
+    ],
+    "multihop/case-4-no-gain": [
+      "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+      "Identify previewed version 2.",
+      "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields."
+    ]
+  }
+}

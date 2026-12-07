@@ -1,0 +1,126 @@
+[
+  {
+    "name": "ai.streamText.doStream",
+    "traceId": "0cce690532a35a597183671e3482ca05",
+    "spanId": "eeb92623bee1fa5c",
+    "parentSpanId": "f1088bc53daa0e1c",
+    "startTimeUnixNano": "1796501595318000000",
+    "endTimeUnixNano": "1796501595654318701",
+    "status": {
+      "code": 0
+    },
+    "attributes": {
+      "ai.model.provider": "openrouter",
+      "ai.model.id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "ai.settings.maxOutputTokens": 4096,
+      "ai.settings.temperature": 0,
+      "ai.settings.maxRetries": 0,
+      "ai.prompt.messages": "[{\"role\":\"system\",\"content\":\"Return the fixture answer.\\nYou are powered by the model named nvidia/nemotron-3-ultra-550b-a55b:free. The exact model ID is openrouter/nvidia/nemotron-3-ultra-550b-a55b:free\\nHere is some useful information about the environment you are running in:\\n<env>\\n  Working directory: /workspace/scratch/4a5060ca59f0/nemotron-native-fixture-v6/cwd\\n  Workspace root folder: /\\n  Is directory a git repo: no\\n  Platform: linux\\n  Today's date: Sat Dec 05 2026\\n</env>\"},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Return the fixture answer.\\n\"}]}]",
+      "gen_ai.system": "openrouter",
+      "gen_ai.request.model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "gen_ai.request.max_tokens": 4096,
+      "gen_ai.request.temperature": 0,
+      "session.id": "ses_db82926edffeHuFSzOd4QE9YjS",
+      "ai.response.msToFirstChunk": 309.83848300000045,
+      "ai.response.msToFinish": 323.1997110000002,
+      "ai.response.avgOutputTokensPerSecond": 21.65843520819236,
+      "ai.response.finishReason": "stop",
+      "ai.response.id": "offline-fixture",
+      "ai.response.model": "offline-fixture-response",
+      "ai.response.timestamp": "2026-12-05T20:13:15.626Z",
+      "ai.usage.inputTokens": 42,
+      "ai.usage.inputTokenDetails.noCacheTokens": 30,
+      "ai.usage.inputTokenDetails.cacheReadTokens": 12,
+      "ai.usage.outputTokens": 7,
+      "ai.usage.outputTokenDetails.textTokens": 5,
+      "ai.usage.outputTokenDetails.reasoningTokens": 2,
+      "ai.usage.totalTokens": 49,
+      "ai.usage.reasoningTokens": 2,
+      "ai.usage.cachedInputTokens": 12,
+      "gen_ai.response.finish_reasons": [
+        "stop"
+      ],
+      "gen_ai.response.id": "offline-fixture",
+      "gen_ai.response.model": "offline-fixture-response",
+      "gen_ai.usage.input_tokens": 42,
+      "gen_ai.usage.output_tokens": 7,
+      "ai.response.text": "{\"answer\":\"OK\",\"limitations\":[]}",
+      "ai.response.providerMetadata": "{\"openrouter\":{\"usage\":{\"promptTokens\":42,\"promptTokensDetails\":{\"cachedTokens\":12},\"completionTokens\":7,\"completionTokensDetails\":{\"reasoningTokens\":2},\"cost\":0,\"totalTokens\":49},\"provider\":\"Offline fixture provider\",\"reasoning_details\":[]}}"
+    },
+    "droppedAttributesCount": 0,
+    "droppedEventsCount": 0,
+    "droppedLinksCount": 0,
+    "events": [
+      {
+        "name": "ai.stream.firstChunk",
+        "timeUnixNano": "1796501595628074342",
+        "accessBlock": null,
+        "droppedAttributesCount": 0
+      },
+      {
+        "name": "ai.stream.finish",
+        "timeUnixNano": "1796501595641390233",
+        "accessBlock": null,
+        "droppedAttributesCount": 0
+      }
+    ],
+    "omittedAttributes": [
+      "ai.operationId",
+      "ai.request.headers.User-Agent",
+      "ai.request.headers.X-Session-Id",
+      "ai.request.headers.x-session-affinity",
+      "ai.telemetry.functionId",
+      "ai.telemetry.metadata.sessionId",
+      "ai.telemetry.metadata.userId",
+      "operation.name",
+      "resource.name"
+    ]
+  },
+  {
+    "name": "ai.streamText",
+    "traceId": "0cce690532a35a597183671e3482ca05",
+    "spanId": "f1088bc53daa0e1c",
+    "parentSpanId": "5dbdb623cf1f46f1",
+    "startTimeUnixNano": "1796501595313000000",
+    "endTimeUnixNano": "1796501595655567971",
+    "status": {
+      "code": 0
+    },
+    "attributes": {
+      "ai.model.provider": "openrouter",
+      "ai.model.id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "ai.settings.maxOutputTokens": 4096,
+      "ai.settings.temperature": 0,
+      "ai.settings.maxRetries": 0,
+      "ai.prompt": "{\"messages\":[{\"role\":\"system\",\"content\":\"Return the fixture answer.\\nYou are powered by the model named nvidia/nemotron-3-ultra-550b-a55b:free. The exact model ID is openrouter/nvidia/nemotron-3-ultra-550b-a55b:free\\nHere is some useful information about the environment you are running in:\\n<env>\\n  Working directory: /workspace/scratch/4a5060ca59f0/nemotron-native-fixture-v6/cwd\\n  Workspace root folder: /\\n  Is directory a git repo: no\\n  Platform: linux\\n  Today's date: Sat Dec 05 2026\\n</env>\"},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Return the fixture answer.\\n\"}]}]}",
+      "session.id": "ses_db82926edffeHuFSzOd4QE9YjS",
+      "ai.response.finishReason": "stop",
+      "ai.response.text": "{\"answer\":\"OK\",\"limitations\":[]}",
+      "ai.response.providerMetadata": "{\"openrouter\":{\"usage\":{\"promptTokens\":42,\"promptTokensDetails\":{\"cachedTokens\":12},\"completionTokens\":7,\"completionTokensDetails\":{\"reasoningTokens\":2},\"cost\":0,\"totalTokens\":49},\"provider\":\"Offline fixture provider\",\"reasoning_details\":[]}}",
+      "ai.usage.inputTokens": 42,
+      "ai.usage.inputTokenDetails.noCacheTokens": 30,
+      "ai.usage.inputTokenDetails.cacheReadTokens": 12,
+      "ai.usage.outputTokens": 7,
+      "ai.usage.outputTokenDetails.textTokens": 5,
+      "ai.usage.outputTokenDetails.reasoningTokens": 2,
+      "ai.usage.totalTokens": 49,
+      "ai.usage.reasoningTokens": 2,
+      "ai.usage.cachedInputTokens": 12
+    },
+    "droppedAttributesCount": 0,
+    "droppedEventsCount": 0,
+    "droppedLinksCount": 0,
+    "events": [],
+    "omittedAttributes": [
+      "ai.operationId",
+      "ai.request.headers.User-Agent",
+      "ai.request.headers.X-Session-Id",
+      "ai.request.headers.x-session-affinity",
+      "ai.telemetry.functionId",
+      "ai.telemetry.metadata.sessionId",
+      "ai.telemetry.metadata.userId",
+      "operation.name",
+      "resource.name"
+    ]
+  }
+]

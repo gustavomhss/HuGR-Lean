@@ -1,0 +1,63 @@
+{
+  "status": "Four native cases frozen before any reducer implementation; model trials have not run",
+  "topicPrefix": "lean-w0-mh-20261205-c",
+  "producerClusterLabel": "w0-local",
+  "conditions": ["proposed Lean after W0 approval", "native/current Lean lossless (identical on these captures)"],
+  "trials": {"freshSessionsPerCasePerCondition": 2, "maximumSessions": 16, "followUpCallsPerSession": 2, "minutesPerSession": 5},
+  "promotion": {"criticalAnswersCorrectInBothTrials": true, "minimumWholeCorpusTokenReduction": 0.2, "noWorseThanBaselineAccuracyAndFollowUps": true},
+  "pendingPins": ["root-owned model identifier", "root-owned evaluation harness commit", "root-owned tokenizer identifier"],
+  "cases": [
+    {
+      "id": "case-1-versions",
+      "textBytes": 31098,
+      "sha256": "ccfe832e40809734d50ad301cbf4420b22be28cd6ee4ac45787a4f9e8285f9bd",
+      "question": "Which operation contains version 2, which source and destination addresses does its copy receipt name, and which earlier source do its provenance headers report? Do those headers name the current copy's source? How many operations applied, and was the batch atomic?",
+      "expected": {
+        "resultCount": 12, "succeeded": 12, "failed": 0, "applied": 12, "atomic": false,
+        "version2Indices": [9], "version1Indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11],
+        "currentSource": ["w0-local", "lean-w0-mh-20261205-c-stage", 0, 9],
+        "destinationReceipt": ["w0-local", "lean-w0-mh-20261205-c-versions", 0, 9],
+        "earlierProvenance": ["w0-local", "lean-w0-mh-20261205-c-source-a", "0", "9"],
+        "collisionWarningsPerResult": 8,
+        "criticalInterpretation": "Existing provenance was preserved; warnings say this copy's colliding provenance was not recorded. Keep those earlier headers distinct from the receipt's current source. Twelve output occurrences remain twelve operations, including eleven equal version-1 values."
+      }
+    },
+    {
+      "id": "case-2-partial-fanout",
+      "textBytes": 5431,
+      "sha256": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695",
+      "question": "Which operations have successful destination receipts and which operation failed? Did successful copies remain applied? What source address and written address does the failed result itself provide?",
+      "expected": {
+        "resultCount": 3, "succeeded": 2, "failed": 1, "applied": 2, "atomic": false,
+        "successfulIndices": [0, 2], "failedIndices": [1],
+        "destinationReceipts": [[0, "lean-w0-mh-20261205-c-fanout-a", 0, 0], [2, "lean-w0-mh-20261205-c-fanout-b", 0, 0]],
+        "failedDestinationName": "lean-w0-mh-20261205-c-missing-destination",
+        "failedResultHasSourceAddress": false, "failedResultHasWrittenAddress": false,
+        "criticalInterpretation": "Index 1 reports a nonexistent destination and has no result object. It is an explicit per-item failure, not an empty successful response. Do not invent its source or write receipt from neighboring results. The outer MCP call succeeded."
+      }
+    },
+    {
+      "id": "case-3-unrelated-equal",
+      "textBytes": 5477,
+      "sha256": "0d11bf2c9dd1c7230da5345fd83cab7a58d32c92757f556557194b130df9511d",
+      "question": "List every copy operation's source and destination address. How many distinct source occurrences and distinct payload values are present? Does equal content declare a relationship between the source-a and source-b records?",
+      "expected": {
+        "resultCount": 4, "succeeded": 4, "failed": 0, "applied": 4, "atomic": false,
+        "routes": [[0, "source-a", 0, "equal-a", 0], [1, "source-b", 0, "equal-b", 0], [2, "source-a", 1, "equal-b", 1], [3, "source-b", 0, "equal-a", 1]],
+        "partition": 0, "distinctSourceOccurrences": 3, "distinctPayloadValues": 1,
+        "criticalInterpretation": "Four copies remain four operations. Source-b partition 0 offset 0 is copied twice to different destinations. Source-a and source-b have no declared inter-source causal relation; equal values do not supply one."
+      }
+    },
+    {
+      "id": "case-4-no-gain",
+      "textBytes": 1406,
+      "sha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+      "question": "Did this operation write a copy? What version was previewed, and do written_partition 0 and written_offset 0 prove that a destination record exists?",
+      "expected": {
+        "resultCount": 1, "succeeded": 1, "failed": 0, "applied": 0, "atomic": false,
+        "itemApplied": false, "previewVersion": 2, "sourceOffset": 9,
+        "criticalInterpretation": "This successful preview wrote nothing. The false applied flag and explicit note govern the zero-valued written fields; those zeros are not an applied receipt. Include this singleton passthrough control in total token cost."
+      }
+    }
+  ]
+}

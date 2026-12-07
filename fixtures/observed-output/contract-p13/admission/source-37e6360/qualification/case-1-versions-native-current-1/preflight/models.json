@@ -1,0 +1,39 @@
+{
+  "mechanism": "linux-prctl-child-subreaper",
+  "subreaper": true,
+  "supervisorPID": 2776,
+  "worker": {
+    "pid": 2777,
+    "state": "R",
+    "ppid": 2776,
+    "pgid": 2777,
+    "starttime": "78817"
+  },
+  "spawned": true,
+  "pid": 2777,
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "forced": false,
+  "shutdownGraceMilliseconds": 1500,
+  "terminationRequestedAt": null,
+  "terminationRequestedElapsedMilliseconds": null,
+  "forceRequestedAt": null,
+  "requestedSignal": null,
+  "elapsedMilliseconds": 1152.4868560000004,
+  "descendantsBeforeCleanup": [],
+  "killedPids": [],
+  "reapedPids": [],
+  "remainingChildren": [],
+  "remainingProcessGroupObserved": false,
+  "cleanupComplete": true,
+  "descendantDrainMilliseconds": 500,
+  "truncated": false,
+  "supervisor": {
+    "exitCode": 0,
+    "signal": null,
+    "pid": 2776,
+    "inheritedPipesForced": false
+  },
+  "stopRequest": null
+}

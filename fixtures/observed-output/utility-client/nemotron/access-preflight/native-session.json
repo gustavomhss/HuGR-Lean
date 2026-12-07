@@ -1,0 +1,65 @@
+{
+  "sessionID": "ses_db8278d06ffemfd5u4KubuSp5Z",
+  "created": {
+    "id": "ses_db8278d06ffemfd5u4KubuSp5Z",
+    "slug": "quick-pixel",
+    "projectID": "global",
+    "directory": "/workspace/scratch/4a5060ca59f0/nemotron-native-preflight-v6/runtime/cwd",
+    "path": "workspace/scratch/4a5060ca59f0/nemotron-native-preflight-v6/runtime/cwd",
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "title": "Utility Nemotron access preflight",
+    "version": "1.18.17",
+    "time": {
+      "created": 1796501697273,
+      "updated": 1796501697273
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ]
+  },
+  "initialMessages": [],
+  "subscriptionReady": true,
+  "argv": [
+    "run",
+    "--format",
+    "json",
+    "--thinking",
+    "--model",
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "--agent",
+    "utility-replay",
+    "--title",
+    "Utility Nemotron access preflight",
+    "--dir",
+    "/workspace/scratch/4a5060ca59f0/nemotron-native-preflight-v6/runtime/cwd",
+    "--attach",
+    "http://127.0.0.1:4096",
+    "--session",
+    "ses_db8278d06ffemfd5u4KubuSp5Z"
+  ],
+  "submitted": true,
+  "observation": "official native SSE stream; CLI stdout retained separately"
+}

@@ -1,0 +1,297 @@
+{
+  "schema": "contract-p13-terminal-decision-1",
+  "campaignID": "P13-20261206-contract-replication-1",
+  "recordedAt": "2026-12-07T03:41:39.433329+00:00",
+  "executionCommit": "42484dabc7c7411603714bc763e97bf464e21bbf",
+  "executionDisposition": "COMPLETED",
+  "useDisposition": "HOLD",
+  "reason": "Both Lean conditions save at least20% complete tokens, but neither passes all common critical criteria in both repetitions and both have fewer wholly correct answers than their comparable Native baseline.",
+  "observationComplete": true,
+  "originalExecutionReportUnmodified": true,
+  "originalReportSHA256": "ef9aedac1c3dfc1ad96b294712f17458927c7612dde5e6d9980e410cbde71d39",
+  "reconciliationSHA256": "8f889c5362880aea4ae59eefdccc4f99cefad2b4486cd1f3f1d232d86191492c",
+  "resolutionsSHA256": "b0199fe2f833a8d568deb687df74c887feee84c21187f0754807affaa6b29ebd",
+  "sensitivitySHA256": "71246096d4b53567571e213d7dcea73abd00a2f0743d8ad119c78bbae78d9f1d",
+  "accountingSHA256": "db1f2f6fa4d228cf134fc97dfdb33a6bb9c3d556af0a0bd7f4a4152b2049a424",
+  "independentRawAuditSHA256": "4b440a0974f662f1eacd4a67e86c51589cffc1d8ebf4041e2483e5ea2c53689b",
+  "condition": {
+    "native-current": {
+      "plannedAnswers": 8,
+      "availableAnswers": 8,
+      "qualifiedObservations": 8,
+      "criticalCorrect": 47,
+      "criticalPlanned": 50,
+      "answersWithAllCriticalCorrect": 5,
+      "wholeCorrect": 4,
+      "qualifiedTaskCredits": 4,
+      "publicContractCompliantByReviewer": {
+        "House": 3,
+        "Lamport": 4
+      }
+    },
+    "lean-current": {
+      "plannedAnswers": 8,
+      "availableAnswers": 8,
+      "qualifiedObservations": 8,
+      "criticalCorrect": 49,
+      "criticalPlanned": 50,
+      "answersWithAllCriticalCorrect": 7,
+      "wholeCorrect": 3,
+      "qualifiedTaskCredits": 3,
+      "publicContractCompliantByReviewer": {
+        "House": 3,
+        "Lamport": 3
+      }
+    },
+    "native-explicit": {
+      "plannedAnswers": 8,
+      "availableAnswers": 8,
+      "qualifiedObservations": 8,
+      "criticalCorrect": 49,
+      "criticalPlanned": 50,
+      "answersWithAllCriticalCorrect": 7,
+      "wholeCorrect": 3,
+      "qualifiedTaskCredits": 3,
+      "publicContractCompliantByReviewer": {
+        "House": 0,
+        "Lamport": 0
+      }
+    },
+    "lean-explicit": {
+      "plannedAnswers": 8,
+      "availableAnswers": 8,
+      "qualifiedObservations": 8,
+      "criticalCorrect": 47,
+      "criticalPlanned": 50,
+      "answersWithAllCriticalCorrect": 5,
+      "wholeCorrect": 1,
+      "qualifiedTaskCredits": 1,
+      "publicContractCompliantByReviewer": {
+        "House": 0,
+        "Lamport": 0
+      }
+    }
+  },
+  "useGates": {
+    "current": {
+      "checks": {
+        "preservationAndFrozenEvidenceVerified": true,
+        "allPlannedObservationsQualified": true,
+        "everyLeanCriticalCriterionCorrectInBothTrials": false,
+        "leanWholeAnswersNoWorseThanComparableNative": false,
+        "completeTokenReductionAtLeast20Percent": true
+      },
+      "allChecksPass": false,
+      "decision": "HOLD",
+      "nativeCriticalCorrect": 47,
+      "leanCriticalCorrect": 49,
+      "criticalPlannedEach": 50,
+      "nativeWholeAnswersCorrect": 4,
+      "leanWholeAnswersCorrect": 3,
+      "finalAnswersEach": 8,
+      "completeTokenReduction": 0.2374160301831232,
+      "blockingChecks": [
+        "everyLeanCriticalCriterionCorrectInBothTrials",
+        "leanWholeAnswersNoWorseThanComparableNative"
+      ]
+    },
+    "explicit": {
+      "checks": {
+        "preservationAndFrozenEvidenceVerified": true,
+        "allPlannedObservationsQualified": true,
+        "everyLeanCriticalCriterionCorrectInBothTrials": false,
+        "leanWholeAnswersNoWorseThanComparableNative": false,
+        "completeTokenReductionAtLeast20Percent": true
+      },
+      "allChecksPass": false,
+      "decision": "HOLD",
+      "nativeCriticalCorrect": 49,
+      "leanCriticalCorrect": 47,
+      "criticalPlannedEach": 50,
+      "nativeWholeAnswersCorrect": 3,
+      "leanWholeAnswersCorrect": 1,
+      "finalAnswersEach": 8,
+      "completeTokenReduction": 0.22633829818610823,
+      "blockingChecks": [
+        "everyLeanCriticalCriterionCorrectInBothTrials",
+        "leanWholeAnswersNoWorseThanComparableNative"
+      ]
+    }
+  },
+  "criticalFailures": [
+    {
+      "reviewID": "R01",
+      "workflowID": "case-1-versions-native-current-1",
+      "condition": "native-current",
+      "trial": 1,
+      "failedCriteria": [
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": true,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "reviewID": "R04",
+      "workflowID": "case-3-unrelated-equal-native-current-1",
+      "condition": "native-current",
+      "trial": 1,
+      "failedCriteria": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": true,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "reviewID": "R07",
+      "workflowID": "case-4-no-gain-lean-explicit-2",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "failedCriteria": [
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": true,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "reviewID": "R08",
+      "workflowID": "case-1-versions-lean-explicit-2",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "failedCriteria": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": true,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "reviewID": "R09",
+      "workflowID": "case-1-versions-lean-current-2",
+      "condition": "lean-current",
+      "trial": 2,
+      "failedCriteria": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": true,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "reviewID": "R11",
+      "workflowID": "case-1-versions-native-explicit-1",
+      "condition": "native-explicit",
+      "trial": 1,
+      "failedCriteria": [
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": true,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "reviewID": "R15",
+      "workflowID": "case-1-versions-native-current-2",
+      "condition": "native-current",
+      "trial": 2,
+      "failedCriteria": [
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": true,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "reviewID": "R24",
+      "workflowID": "case-3-unrelated-equal-lean-explicit-2",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "failedCriteria": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": true,
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "aggregateDescriptiveCounts": {
+    "answers": 32,
+    "criticalCorrect": 192,
+    "criticalPlanned": 200,
+    "answersWithAllCriticalCorrect": 24,
+    "wholeAnswersCorrect": 11,
+    "qualifiedTaskCredits": 11,
+    "allCriticalCorrectButNotWholeCorrect": 13
+  },
+  "independentAgreementBeforeAdjudication": {
+    "availableAnswers": 32,
+    "criticalCriteria": 200,
+    "criticalCorrectnessAgreements": 194,
+    "wholeAnswerAgreements": 31
+  },
+  "booleanDisagreementsAdjudicated": 7,
+  "contractDiagnosticsNotCollapsedAcrossReviewers": true,
+  "descriptiveContractEffects": {
+    "native": {
+      "criticalCorrectChange": 2,
+      "criticalDenominatorEach": 50,
+      "wholeAnswerCorrectChange": -1,
+      "answerDenominatorEach": 8,
+      "completeTokenChange": 1304
+    },
+    "lean": {
+      "criticalCorrectChange": -2,
+      "criticalDenominatorEach": 50,
+      "wholeAnswerCorrectChange": -2,
+      "answerDenominatorEach": 8,
+      "completeTokenChange": 1370
+    }
+  },
+  "interaction": {
+    "wholeAnswerCorrectCountDifferenceOfDifferences": -1,
+    "criticalCorrectCountDifferenceOfDifferences": -4,
+    "completeTokenDifferenceOfDifferences": 66,
+    "interpretation": "Descriptive only; no population-level interaction estimate or controlled-randomness inference."
+  },
+  "reportedReadingsAllRemainHOLD": true,
+  "defaultKafkaActivation": false,
+  "productionSourceUnchanged": true,
+  "npmReleaseOrTag": false,
+  "priorCampaigns": {
+    "P11": "terminal STOP; usage unknown, unchanged",
+    "P12": "terminal STOP; usage unknown, unchanged",
+    "combinedP11P12P13Usage": null
+  },
+  "campaignContinuation": {
+    "operatorRetry": false,
+    "answerRepair": false,
+    "replacement": false,
+    "resume": false,
+    "newModelCampaignIncluded": false
+  },
+  "limits": [
+    "Four previously inspected controlled cases, not a holdout or production sample.",
+    "Semantic hints in payloads and dependent criteria/repetitions limit generalization.",
+    "Administrative blinding only; representations/contracts can reveal treatment.",
+    "Task credit, public-contract compliance, semantic correctness and observation qualification remain distinct.",
+    "Reported monetary cost zero does not establish independent billing; provider-internal request count remains unknown."
+  ]
+}

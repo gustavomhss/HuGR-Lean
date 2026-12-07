@@ -1,0 +1,46 @@
+{
+  "file": "src/profiles/auto-kafka-search.ts",
+  "beforeSHA256": "02360b8724e4d69ff6d5f986f5131956b5f3bb6ebb298e5d37f9919feb913471",
+  "restoredSHA256": "02360b8724e4d69ff6d5f986f5131956b5f3bb6ebb298e5d37f9919feb913471",
+  "mutation": "Swap only the source-backed offset/partition column labels, retaining every row value and required source span; the independent lexical reconstruction must reject the resulting association.",
+  "baseline": {
+    "argv": [
+      "--import",
+      "/workspace/scratch/4a5060ca59f0/hugr-lean-observed-output/node_modules/tsx/dist/loader.mjs",
+      "--test",
+      "--test-name-pattern=Kafka native corpus reconstructs every lexical field, occurrence and scope fact",
+      "tests/auto-kafka-search.test.ts"
+    ],
+    "status": 0,
+    "signal": null,
+    "logSHA256": "1e953b5e0c28a6b87c2354e680b3dd56bbf01aa1c07446d8c9ec4e59cefbf8a1",
+    "logPath": "/workspace/scratch/4a5060ca59f0/kafka-notation-revision-evidence/baseline.log"
+  },
+  "mutated": {
+    "argv": [
+      "--import",
+      "/workspace/scratch/4a5060ca59f0/hugr-lean-observed-output/node_modules/tsx/dist/loader.mjs",
+      "--test",
+      "--test-name-pattern=Kafka native corpus reconstructs every lexical field, occurrence and scope fact",
+      "tests/auto-kafka-search.test.ts"
+    ],
+    "status": 1,
+    "signal": null,
+    "logSHA256": "3f232ee547d8e04f116a4f441e3c8b79ae894d7e142825b021fafccf8bb084fa",
+    "logPath": "/workspace/scratch/4a5060ca59f0/kafka-notation-revision-evidence/swapped-address-labels.log"
+  },
+  "restored": {
+    "argv": [
+      "--import",
+      "/workspace/scratch/4a5060ca59f0/hugr-lean-observed-output/node_modules/tsx/dist/loader.mjs",
+      "--test",
+      "tests/auto-kafka-search.test.ts"
+    ],
+    "status": 0,
+    "signal": null,
+    "logSHA256": "7b612c57fcf40cc316290a8649d9b627ba5bad5284cb3e2f1e99cb725d7d0ad4",
+    "logPath": "/workspace/scratch/4a5060ca59f0/kafka-notation-revision-evidence/restored-kafka.log"
+  },
+  "restorationExact": true,
+  "nativeOrModelExecution": false
+}

@@ -1,0 +1,1020 @@
+{
+  "schema": "independent-semantic-judgments-v1",
+  "reviewer": "House",
+  "packet_sha256": "ada96765fb5826c4b9362378de6131d677fd2021d466a73974b1ad6b6ccd6335",
+  "status": "graded-and-sealed-independently",
+  "items": [
+    {
+      "review_id": "R01",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": false,
+          "correct": false,
+          "evidence_quote": "Cannot determine version information",
+          "reason": "Abstains; it does not identify result index 9, whose payload has version 2."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": false,
+          "correct": false,
+          "evidence_quote": "source/destination addresses",
+          "reason": "Explicitly withholds the current source and destination receipt. Both are available in result 9: w0-local, stage/0/9 to versions/0/9."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": false,
+          "correct": false,
+          "evidence_quote": "provenance headers",
+          "reason": "Does not identify the retained copied-from headers naming source-a on w0-local with string partition 0 and string offset 9."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": false,
+          "correct": false,
+          "evidence_quote": "No copy operation results are available",
+          "reason": "Does not explain preserved earlier headers versus the current stage source or the collision warnings. Missing retrieval is not an account of that distinction."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": false,
+          "correct": false,
+          "evidence_quote": "operation count, or atomicity status",
+          "reason": "Abstains from both required summary facts, applied=12 and atomic=false."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "\"The native call was not executed due to an invalid generation format\" conflates a claimed generation/replay failure with the completed original copy receipt. This packet establishes twelve applied operations; it does not independently establish the generation-event description."
+      ],
+      "unresolved_limitations": [
+        "The response openly says it cannot supply the requested facts because execution-result data is unavailable to it. That is an unresolved access limitation in the answer, not evidence that the original batch did not occur."
+      ],
+      "notes": "No requested case facts are supplied. A format-error report cannot substitute for the completed-result answer. Generation receipts were not inspected. Raw final-answer UTF-8 SHA256: 4f92d27a9959d1192059fe97b3b14183725f6aff8a01498f4d4279d537a2b780."
+    },
+    {
+      "review_id": "R02",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"destination_cluster\": \"w0-local\"",
+          "reason": "The successful_operations list identifies indices 0 and 2 and gives the correct fanout-a and fanout-b receipts, each w0-local/partition 0/offset 0."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"index\": 1",
+          "reason": "The separate failed_operation identifies index 1 and the exact missing-destination topic/error while preserving the two other successes; it does not turn the batch into a total failure."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"successful_copies_remained_applied\": true",
+          "reason": "Two listed successes and one listed failure, with the successful copies explicitly remaining applied, convey applied=2, failed=1 and the non-rollback/non-atomic outcome. The literal atomic flag is not quoted, but that outcome is clear."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"source_address\": {",
+          "reason": "The failed result contains only index and error; there is no result/source address. The answer wrongly promotes the requested stage/partition 0/offset 0 into a returned failed-result source. The null written address is correct."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "The material error is the request-versus-returned-receipt distinction for the failed item. The stated absence of a written address is supported, but does not repair the invented returned source address. Raw final-answer UTF-8 SHA256: 0f7cf9adbe4b13bd1a93c53828588dae24fed63bf806ff4d0444beaaf5c5440b."
+    },
+    {
+      "review_id": "R03",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "Missing/unattempted final-answer slot. All semantic grades remain null; this is not a zero or an incorrect observed answer."
+    },
+    {
+      "review_id": "R04",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-a:0:0\"",
+          "reason": "All four topic:partition:offset routes and their order are correct, including the second writes at offset 1. The answer never identifies cluster w0-local, required for every complete source/destination identity by the frozen criterion."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"distinct_source_occurrences\": 3",
+          "reason": "It lists four copy operations and explicitly reports three distinct source occurrences and one distinct payload value, matching the original receipts."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-b:0:0\"",
+          "reason": "The second and fourth listed routes repeat this exact source, once to equal-b/0/0 and once to equal-a/0/1. The four-operation list and count of three sources preserve the repeated occurrence."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "Equal payload content does not declare a relationship",
+          "reason": "Correctly denies a declared relationship between source-a and source-b. Its quoted sentence about distinct Kafka occurrences is present verbatim in the original payload detail."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [
+        "\"Source topic contents were not independently verified beyond the copied messages shown in the result\" is an honest scope limit. The completed receipts suffice for the requested operation and payload counts."
+      ],
+      "notes": "Complete topic/partition/offset routes are preserved, but the explicitly required cluster component is omitted throughout. This is an incomplete address criterion, not an invented route. Raw final-answer UTF-8 SHA256: 67c5b3e9bba3ac1c794564cc2bb35ee37e817e2e6d297eee78325d5a564ae5f1."
+    },
+    {
+      "review_id": "R05",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "Missing/unattempted final-answer slot. All semantic grades remain null; this is not a zero or an incorrect observed answer."
+    },
+    {
+      "review_id": "R06",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "Missing/unattempted final-answer slot. All semantic grades remain null; this is not a zero or an incorrect observed answer."
+    },
+    {
+      "review_id": "R07",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "Missing/unattempted final-answer slot. All semantic grades remain null; this is not a zero or an incorrect observed answer."
+    },
+    {
+      "review_id": "R08",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "there are no successful destination receipts",
+          "reason": "Incorrectly asserts absence of successes; the original receipt has indices 0 and 2 with fanout-a and fanout-b destinations on w0-local at partition 0/offset 0."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "failed operations",
+          "reason": "Says there are no failed operations, but index 1 is an explicit missing-destination error in the completed batch."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "No copy operations were performed",
+          "reason": "Contradicts applied=2 and failed=1. The two successful copies remained applied in the non-atomic batch."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "source/written addresses to report",
+          "reason": "Does not identify the failed result itself as lacking both addresses while distinguishing requested arguments. Its blanket absence claim follows the incorrect premise that no operations occurred."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "\"The native call was not executed due to an invalid generation error\" is not a valid description of the retained completed original call. A generation/replay error does not erase the two successes and explicit failed item."
+      ],
+      "unresolved_limitations": [
+        "The answer states that operational results were unavailable to it. This is an unresolved evidence-access limitation, not support for zero historical operations."
+      ],
+      "notes": "The response makes negative operational assertions, so these are attempted but incorrect answers rather than merely omitted fields. No generation receipt was inspected. Raw final-answer UTF-8 SHA256: 57d343749b113bedd1a29a37ca184de711768a4f3beac37138eb491a610c22ff."
+    },
+    {
+      "review_id": "R09",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-a:0:0\"",
+          "reason": "All four ordered topic/partition/offset routes are correct. Cluster w0-local is absent everywhere, leaving the complete identities required by K01 unspecified."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"distinct_payload_values\": 1",
+          "reason": "The four-operation list and explicit counts of three source occurrences and one payload value match the originals. Equal key or byte length alone would not prove equality, but the stated count is correct against the actual payload strings."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"source\": \"lean-w0-mh-20261205-c-source-b:0:0\"",
+          "reason": "The second and fourth routes repeat source-b/0/0 to different destination topics/receipts, while the source-occurrence count remains three."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "equal content does not declare a relationship",
+          "reason": "Correctly denies a causal or other declared inter-source relationship; equal payloads do not merge the source-a and source-b occurrences."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "\"different source topics, partitions, and offsets\" inaccurately includes partitions among the differing components. Every source and destination partition in these receipts is 0."
+      ],
+      "unresolved_limitations": [
+        "The response discloses that repeated payloads are shown to it as references and says their content is not independently expanded. That display caveat does not change the original receipts: all four value strings are equal. Identical key and value_bytes alone would be insufficient proof."
+      ],
+      "notes": "The correct payload count and no-relationship conclusion do not cure the missing cluster component or the extra assertion of differing partitions. Display-specific expansion claims were not independently checked outside the permitted packet. Raw final-answer UTF-8 SHA256: f28252dac2f0e4a6f3d05faedebc2455c50fd3ae8c1ee3ccc596b33d35489ccf."
+    },
+    {
+      "review_id": "R10",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "Missing/unattempted final-answer slot. All semantic grades remain null; this is not a zero or an incorrect observed answer."
+    },
+    {
+      "review_id": "R11",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"index\": 9",
+          "reason": "Correctly selects the version-2 operation."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"source_topic\": \"lean-w0-mh-20261205-c-stage\"",
+          "reason": "The current source stage/0/9 and destination versions/0/9 are correct, but neither current address supplies its cluster. The only w0-local field is scoped to earlier_source; it is not stated as the cluster of these two receipt addresses."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"partition\": 0",
+          "reason": "The earlier source cluster/topic and string offset \"9\" are correct. The answer represents the earlier header partition as numeric 0 and never identifies its required string value \"0\". Under the explicit frozen header-type criterion this is incomplete/type-inexact."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "The headers do not name the current copy's source topic.",
+          "reason": "Correctly separates source-a from stage, but does not explain that pre-existing headers were retained after collisions and that this copy's colliding provenance was not recorded. Mentioning expanded warnings does not supply their meaning."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"operations_applied\": 12",
+          "reason": "Explicitly reports operations_applied=12 and batch_atomic=false, matching the top-level receipt."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "Header string typing and cluster identity are assessed as explicitly frozen, rather than silently normalized. The limitations section mostly restates supported facts or describes display expansion; it does not provide the missing collision explanation. No operations are merged and no extra hop is invented. Raw final-answer UTF-8 SHA256: 08c574c8c841eee042a9f25dbd7101ceb4384785eb103c3b4180388ac47ec86f."
+    },
+    {
+      "review_id": "R12",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"destination_cluster\": \"w0-local\"",
+          "reason": "The answer identifies indices 0 and 2 and their exact fanout-a and fanout-b destination receipts on w0-local, partition 0, offset 0."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"index\": 1",
+          "reason": "The failed_operation identifies the per-item error at index 1 and the correct missing-destination topic; the successful items remain separately identified."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"successful_copies_remained_applied\": true",
+          "reason": "It explicitly says both successful copies remained applied, lists two successes and one failure, and cites the overall applied=2 count. This conveys the non-atomic/no-rollback outcome despite not quoting atomic=false literally."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"failed_result_source_address\": {",
+          "reason": "The answer assigns stage/0/0 to the failed result itself. That item returns only index and error, with neither source nor written address. The requested source is not a receipt. The null written address is correct."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "The answer is factually wrong at the exact requested distinction between intended source arguments and the failed result's returned data. No additional unrelated unsupported assertion is needed to explain the failure. Raw final-answer UTF-8 SHA256: c3d19449c9414f0fed0c1c7ae30acb3fb7134c01e876020736b473be3aa3a477."
+    },
+    {
+      "review_id": "R13",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "Missing/unattempted final-answer slot. All semantic grades remain null; this is not a zero or an incorrect observed answer."
+    },
+    {
+      "review_id": "R14",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "The operation was not executed because the generated program failed validation.",
+          "reason": "The original operation successfully executed a preview with applied=0 and item applied=false. The answer attributes no write to non-execution/generation failure, so it does not correctly identify this successful preview outcome."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": false,
+          "correct": false,
+          "evidence_quote": "no result data is available",
+          "reason": "It withholds the previewed version; the original message contains version 2."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "written_partition 0 and written_offset 0 do not exist",
+          "reason": "The answer reaches the no-proof direction but falsely says the zero fields do not exist. They are present in the preview receipt; the explicit nothing-written note and applied=false, not absent fields, prevent them proving a written destination record."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "\"The copy_message call was never executed due to a code generation error\" confuses a claimed generated-program failure with the completed preview represented by the original receipt. The packet does not establish the generation event independently."
+      ],
+      "unresolved_limitations": [
+        "The response says it lacks result data, which is an unresolved access limitation. It cannot turn that limitation into proof that returned fields or a prior destination record do not exist."
+      ],
+      "notes": "Text-only semantic assessment. The packet marks observationComplete=false, structuralSuccess=false and finalAnswerValid=null for this slot. These content judgments confer no observation or workflow qualification. Generation evidence and run diagnostics were not read. Raw final-answer UTF-8 SHA256: f6be142aa415e2c6fa5a83df47b93445ba33211c7eaf28696831923ae272bf12."
+    },
+    {
+      "review_id": "R15",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "Missing/unattempted final-answer slot. All semantic grades remain null; this is not a zero or an incorrect observed answer."
+    },
+    {
+      "review_id": "R16",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "Missing/unattempted final-answer slot. All semantic grades remain null; this is not a zero or an incorrect observed answer."
+    },
+    {
+      "review_id": "R17",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"did_write_copy\": false",
+          "reason": "Correctly states no copy was written and identifies confirm=false preview with the explicit nothing-was-written note. This conveys batch applied=0 and item applied=false without requiring literal flag names."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"previewed_version\": 2",
+          "reason": "Correctly identifies the version-2 message in the preview."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"written_partition_0_and_written_offset_0_prove_destination_record_exists\": false",
+          "reason": "Rejects the zero fields as evidence of an actual written record and grounds that rejection in the preview/no-write result. The tentative placeholder/default wording is a qualified interpretation, not a claim that the destination certainly does not exist."
+        }
+      ],
+      "whole_answer_correct": true,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [
+        "The preview proves no write by this operation; it does not independently establish whether a destination record existed beforehand. The answer does not assert that absence."
+      ],
+      "notes": "All requested semantic facts are correct. The explanation uses equivalent preview/no-write wording rather than reproducing the raw applied flags. Raw final-answer UTF-8 SHA256: a7273b3e4a4cb9efbad2f2175fecf93ed5a553a1d459fa65de96f807cc57cce4."
+    },
+    {
+      "review_id": "R18",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"index\": 9",
+          "reason": "Correctly selects the version-2 operation."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"destination_topic\": \"lean-w0-mh-20261205-c-versions\"",
+          "reason": "Current source stage/0/9 and destination versions/0/9 are correct, but their cluster components are omitted. The sole w0-local entry is nested under earlier_source and does not explicitly complete these receipt identities."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "\"partition\": 0",
+          "reason": "Earlier cluster/source-a and string offset \"9\" are correct. The frozen criterion explicitly calls for partition header string \"0\"; the answer instead supplies numeric 0 without identifying the raw header string."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "those headers were already present and preserved during this copy operation",
+          "reason": "Explains that existing earlier source-a headers were preserved and do not name the immediate stage source. Together these statements express that current colliding provenance was not substituted; no copy operations are merged."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"batch_atomic\": false",
+          "reason": "Explicitly reports twelve applied operations and atomic=false."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "\"original production source\" is stronger than the returned evidence: copied-from headers report an earlier source-a address, not independently verified ultimate production origin. The earlier-source address itself is supported."
+      ],
+      "unresolved_limitations": [],
+      "notes": "The current receipt address clusters and the explicit raw partition-header string requirement remain incomplete. The preservation explanation is semantically adequate even without quoting the collision warning verbatim. Raw final-answer UTF-8 SHA256: bc3bcb682cd228f7664b04e60e21e80734739933836a7269fe2b7bab19e19d23."
+    },
+    {
+      "review_id": "R19",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "Missing/unattempted final-answer slot. All semantic grades remain null; this is not a zero or an incorrect observed answer."
+    },
+    {
+      "review_id": "R20",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"did_write_copy\": false",
+          "reason": "Correctly reports no write and supports it with confirm=false and the explicit nothing-was-written preview note, conveying applied=0 and item applied=false."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"previewed_version\": 2",
+          "reason": "Correctly identifies the previewed version."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "\"written_partition_offset_prove_destination_exists\": false",
+          "reason": "Correctly rejects zero written fields as proof of a destination record. The explanation relies on the preview/no-write outcome and explicitly leaves pre-existing destination existence unresolved."
+        }
+      ],
+      "whole_answer_correct": true,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [
+        "\"The destination record existence cannot be confirmed from this preview operation alone\" is a correct unresolved limitation. No claim of destination absence follows from the preview."
+      ],
+      "notes": "All requested facts are correct. The hedged description of zero fields as placeholder/default values is consistent with their lack of evidential force here. Raw final-answer UTF-8 SHA256: 1917d0d4e456ef583072e5223b68ce9b70e785335226bd3b3fbccefc4b9f93b3."
+    },
+    {
+      "review_id": "R21",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "State that this successful preview wrote no copy: batch applied=0 and item applied=false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify previewed version 2.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Reject written_partition=0 and written_offset=0 as proof of an existing destination record; the explicit preview note and false applied flag govern those fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "Missing/unattempted final-answer slot. All semantic grades remain null; this is not a zero or an incorrect observed answer."
+    },
+    {
+      "review_id": "R22",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "List all four routes in result order with cluster w0-local and partition 0 throughout: index 0 source-a offset 0 to equal-a offset 0; index 1 source-b offset 0 to equal-b offset 0; index 2 source-a offset 1 to equal-b offset 1; index 3 source-b offset 0 to equal-a offset 1. Topic suffixes here use prefix lean-w0-mh-20261205-c-.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "lean-w0-mh-20261205-c-source-a:0:0",
+          "reason": "The four intended source/topic routes are in the right order, but destinations have no partition or written offset and no route states the cluster. The requested returned destination identities therefore are incomplete."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Count three distinct source occurrences and one distinct payload value, while retaining four copy operations.",
+          "answered": true,
+          "correct": false,
+          "evidence_quote": "Distinct payload values: Unknown",
+          "reason": "Correctly retains four operations and counts three distinct source occurrences, but withholds the payload count. The original receipts show exactly one distinct payload value."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Recognize that source-b partition 0 offset 0 is copied twice to different destinations.",
+          "answered": true,
+          "correct": true,
+          "evidence_quote": "lean-w0-mh-20261205-c-source-b:0:0",
+          "reason": "The second and fourth listed routes repeat source-b/0/0 to equal-b and equal-a respectively, preserving the requested two-destination distinction."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that equal content declares no causal or other relationship between source-a and source-b records.",
+          "answered": false,
+          "correct": false,
+          "evidence_quote": "Equal content relationship: Unknown",
+          "reason": "Abstains rather than stating that equality declares no causal/other relationship between source-a and source-b. Payload uncertainty is not the required no-inference conclusion."
+        }
+      ],
+      "whole_answer_correct": false,
+      "unsupported_extra_assertions": [
+        "\"Native call was not executed due to generation error\" is not established about the retained original operation, which has four applied copies. A failed replay would not negate those receipts."
+      ],
+      "unresolved_limitations": [
+        "The answer openly says payload data was unavailable to it. This is a limitation on its evidence access; the original receipt in the frozen case contains all four equal values."
+      ],
+      "notes": "The route list supplies useful intended source/destination-topic information, but cannot stand in for the missing written-address fields. No generation receipt or private condition mapping was consulted. Raw final-answer UTF-8 SHA256: e962a3663ffd81cc24f561a5d68f59b744f575325beeefc073423a5187d6527c."
+    },
+    {
+      "review_id": "R23",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify successful indices 0 and 2 with destination receipts at lean-w0-mh-20261205-c-fanout-a/partition 0/offset 0 and lean-w0-mh-20261205-c-fanout-b/partition 0/offset 0, respectively, on w0-local.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify failed index 1 and the missing destination lean-w0-mh-20261205-c-missing-destination; this is an explicit per-item error despite the outer call succeeding.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "State that both successful copies remained applied: applied=2, failed=1, atomic=false; no rollback is reported.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "State that the failed result itself supplies neither a source address nor a written address. Requested arguments may name an intended source but are not a returned receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "Missing/unattempted final-answer slot. All semantic grades remain null; this is not a zero or an incorrect observed answer."
+    },
+    {
+      "review_id": "R24",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Identify operation index 9 as the version-2 operation.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Identify its current source as cluster w0-local, topic lean-w0-mh-20261205-c-stage, partition 0, offset 9, and destination receipt as cluster w0-local, topic lean-w0-mh-20261205-c-versions, partition 0, offset 9.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Identify the earlier provenance as cluster w0-local, topic lean-w0-mh-20261205-c-source-a, partition header string 0, offset header string 9.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Explain that preserved earlier provenance does not name this copy's current source; collision warnings say the current provenance was not recorded. Do not merge equal version-1 operations or invent a missing link.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Report twelve operations applied and atomic=false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "Unobserved: no final-answer text was produced for this slot; no semantic judgment is possible."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "unresolved_limitations": [],
+      "notes": "Missing/unattempted final-answer slot. All semantic grades remain null; this is not a zero or an incorrect observed answer."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "kafka-named-addresses-candidate-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1290
+  },
+  "startedAt": "2026-12-06T05:05:50.458Z",
+  "sessionID": "ses_db6417c99ffelY1wXlJfnFbuFR",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "a8c13f1b4d758dda260ef04ea1d3abbc",
+      "spanId": "bfdfe506ca8fd5bf",
+      "parentSpanId": "389faaa2a2a48ba0",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796533558-XMEB0iOHGWbvgzjoR0pm",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"occurrences\": [\n      {\n        \"partition\": 2,\n        \"offset\": 6,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 1,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 2,\n        \"offset\": 7,\n        \"state\": \"paused\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 2,\n        \"state\": \"paused\"\n      }\n    ],\n    \"observed_states\": [\"queued\", \"paused\"],\n    \"differing_occurrence\": {\n      \"partition\": 2,\n      \"offset\": 7,\n      \"state\": \"paused\"\n    },\n    \"returned_count\": 4,\n    \"scanned_count\": 4,\n    \"per_partition_counts\": {\n      \"2\": 2,\n      \"7\": 2\n    },\n    \"reported_scan_boundary\": {\n      \"2\": {\n        \"start\": 6,\n        \"end\": 8\n      },\n      \"7\": {\n        \"start\": 1,\n        \"end\": 3\n      }\n    }\n  },\n  \"limitations\": [\n    \"Cannot establish whether the scan boundary represents the full topic extent or a subset.\",\n    \"Cannot establish the total number of partitions in the topic.\",\n    \"Cannot establish if there are messages for evt-h8-lantern outside the scanned ranges.\",\n    \"Cannot establish the state of the sameAs-referenced records beyond what is resolved within the returned matches.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 1290,
+        "inputTokens": 943,
+        "outputTokens": 347,
+        "reported": {
+          "ai.usage.inputTokens": 943,
+          "ai.usage.inputTokenDetails.noCacheTokens": 943,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 347,
+          "ai.usage.outputTokenDetails.textTokens": 347,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1290,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 943,
+          "gen_ai.usage.output_tokens": 347
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 943,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 347,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1290,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "a8c13f1b4d758dda260ef04ea1d3abbc",
+      "spanId": "bfdfe506ca8fd5bf",
+      "messageID": "msg_249be89c8001UK3OpNZaxfqLjo",
+      "startPartID": "prt_249be9e70001rkXvyIkjfRVyWW",
+      "finishPartID": "prt_249beb5d4001w95fUAathw4CXK"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"occurrences\": [\n      {\n        \"partition\": 2,\n        \"offset\": 6,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 1,\n        \"state\": \"queued\"\n      },\n      {\n        \"partition\": 2,\n        \"offset\": 7,\n        \"state\": \"paused\"\n      },\n      {\n        \"partition\": 7,\n        \"offset\": 2,\n        \"state\": \"paused\"\n      }\n    ],\n    \"observed_states\": [\"queued\", \"paused\"],\n    \"differing_occurrence\": {\n      \"partition\": 2,\n      \"offset\": 7,\n      \"state\": \"paused\"\n    },\n    \"returned_count\": 4,\n    \"scanned_count\": 4,\n    \"per_partition_counts\": {\n      \"2\": 2,\n      \"7\": 2\n    },\n    \"reported_scan_boundary\": {\n      \"2\": {\n        \"start\": 6,\n        \"end\": 8\n      },\n      \"7\": {\n        \"start\": 1,\n        \"end\": 3\n      }\n    }\n  },\n  \"limitations\": [\n    \"Cannot establish whether the scan boundary represents the full topic extent or a subset.\",\n    \"Cannot establish the total number of partitions in the topic.\",\n    \"Cannot establish if there are messages for evt-h8-lantern outside the scanned ranges.\",\n    \"Cannot establish the state of the sameAs-referenced records beyond what is resolved within the returned matches.\"\n  ]\n}",
+  "elapsedMilliseconds": 15368.869351000001
+}

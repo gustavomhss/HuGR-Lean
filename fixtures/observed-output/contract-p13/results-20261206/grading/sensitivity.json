@@ -1,0 +1,307 @@
+{
+  "schema": "contract-p13-semantic-decision-sensitivity-1",
+  "originalIndependentJudgmentsUnchanged": true,
+  "originalReviewerResults": {
+    "House": {
+      "condition": {
+        "native-current": {
+          "criticalCorrect": 45,
+          "criticalPlanned": 50,
+          "wholeCorrect": 3,
+          "contractCompliant": 3
+        },
+        "lean-current": {
+          "criticalCorrect": 49,
+          "criticalPlanned": 50,
+          "wholeCorrect": 3,
+          "contractCompliant": 3
+        },
+        "native-explicit": {
+          "criticalCorrect": 47,
+          "criticalPlanned": 50,
+          "wholeCorrect": 3,
+          "contractCompliant": 0
+        },
+        "lean-explicit": {
+          "criticalCorrect": 47,
+          "criticalPlanned": 50,
+          "wholeCorrect": 1,
+          "contractCompliant": 0
+        }
+      },
+      "useGates": {
+        "current": {
+          "checks": {
+            "preservationAndFrozenEvidenceVerified": true,
+            "allPlannedObservationsQualified": true,
+            "everyLeanCriticalCriterionCorrectInBothTrials": false,
+            "leanWholeAnswersNoWorseThanComparableNative": true,
+            "completeTokenReductionAtLeast20Percent": true
+          },
+          "allChecksPass": false,
+          "decision": "HOLD",
+          "nativeCriticalCorrect": 45,
+          "leanCriticalCorrect": 49,
+          "criticalPlannedEach": 50,
+          "nativeWholeAnswersCorrect": 3,
+          "leanWholeAnswersCorrect": 3,
+          "finalAnswersEach": 8,
+          "completeTokenReduction": 0.2374160301831232,
+          "blockingChecks": [
+            "everyLeanCriticalCriterionCorrectInBothTrials"
+          ]
+        },
+        "explicit": {
+          "checks": {
+            "preservationAndFrozenEvidenceVerified": true,
+            "allPlannedObservationsQualified": true,
+            "everyLeanCriticalCriterionCorrectInBothTrials": false,
+            "leanWholeAnswersNoWorseThanComparableNative": false,
+            "completeTokenReductionAtLeast20Percent": true
+          },
+          "allChecksPass": false,
+          "decision": "HOLD",
+          "nativeCriticalCorrect": 47,
+          "leanCriticalCorrect": 47,
+          "criticalPlannedEach": 50,
+          "nativeWholeAnswersCorrect": 3,
+          "leanWholeAnswersCorrect": 1,
+          "finalAnswersEach": 8,
+          "completeTokenReduction": 0.22633829818610823,
+          "blockingChecks": [
+            "everyLeanCriticalCriterionCorrectInBothTrials",
+            "leanWholeAnswersNoWorseThanComparableNative"
+          ]
+        }
+      }
+    },
+    "Lamport": {
+      "condition": {
+        "native-current": {
+          "criticalCorrect": 47,
+          "criticalPlanned": 50,
+          "wholeCorrect": 4,
+          "contractCompliant": 4
+        },
+        "lean-current": {
+          "criticalCorrect": 49,
+          "criticalPlanned": 50,
+          "wholeCorrect": 3,
+          "contractCompliant": 3
+        },
+        "native-explicit": {
+          "criticalCorrect": 49,
+          "criticalPlanned": 50,
+          "wholeCorrect": 3,
+          "contractCompliant": 0
+        },
+        "lean-explicit": {
+          "criticalCorrect": 47,
+          "criticalPlanned": 50,
+          "wholeCorrect": 1,
+          "contractCompliant": 0
+        }
+      },
+      "useGates": {
+        "current": {
+          "checks": {
+            "preservationAndFrozenEvidenceVerified": true,
+            "allPlannedObservationsQualified": true,
+            "everyLeanCriticalCriterionCorrectInBothTrials": false,
+            "leanWholeAnswersNoWorseThanComparableNative": false,
+            "completeTokenReductionAtLeast20Percent": true
+          },
+          "allChecksPass": false,
+          "decision": "HOLD",
+          "nativeCriticalCorrect": 47,
+          "leanCriticalCorrect": 49,
+          "criticalPlannedEach": 50,
+          "nativeWholeAnswersCorrect": 4,
+          "leanWholeAnswersCorrect": 3,
+          "finalAnswersEach": 8,
+          "completeTokenReduction": 0.2374160301831232,
+          "blockingChecks": [
+            "everyLeanCriticalCriterionCorrectInBothTrials",
+            "leanWholeAnswersNoWorseThanComparableNative"
+          ]
+        },
+        "explicit": {
+          "checks": {
+            "preservationAndFrozenEvidenceVerified": true,
+            "allPlannedObservationsQualified": true,
+            "everyLeanCriticalCriterionCorrectInBothTrials": false,
+            "leanWholeAnswersNoWorseThanComparableNative": false,
+            "completeTokenReductionAtLeast20Percent": true
+          },
+          "allChecksPass": false,
+          "decision": "HOLD",
+          "nativeCriticalCorrect": 49,
+          "leanCriticalCorrect": 47,
+          "criticalPlannedEach": 50,
+          "nativeWholeAnswersCorrect": 3,
+          "leanWholeAnswersCorrect": 1,
+          "finalAnswersEach": 8,
+          "completeTokenReduction": 0.22633829818610823,
+          "blockingChecks": [
+            "everyLeanCriticalCriterionCorrectInBothTrials",
+            "leanWholeAnswersNoWorseThanComparableNative"
+          ]
+        }
+      }
+    }
+  },
+  "adjudicatedCondition": {
+    "native-current": {
+      "plannedAnswers": 8,
+      "availableAnswers": 8,
+      "qualifiedObservations": 8,
+      "criticalCorrect": 47,
+      "criticalPlanned": 50,
+      "answersWithAllCriticalCorrect": 5,
+      "wholeCorrect": 4,
+      "qualifiedTaskCredits": 4,
+      "publicContractCompliantByReviewer": {
+        "House": 3,
+        "Lamport": 4
+      }
+    },
+    "lean-current": {
+      "plannedAnswers": 8,
+      "availableAnswers": 8,
+      "qualifiedObservations": 8,
+      "criticalCorrect": 49,
+      "criticalPlanned": 50,
+      "answersWithAllCriticalCorrect": 7,
+      "wholeCorrect": 3,
+      "qualifiedTaskCredits": 3,
+      "publicContractCompliantByReviewer": {
+        "House": 3,
+        "Lamport": 3
+      }
+    },
+    "native-explicit": {
+      "plannedAnswers": 8,
+      "availableAnswers": 8,
+      "qualifiedObservations": 8,
+      "criticalCorrect": 49,
+      "criticalPlanned": 50,
+      "answersWithAllCriticalCorrect": 7,
+      "wholeCorrect": 3,
+      "qualifiedTaskCredits": 3,
+      "publicContractCompliantByReviewer": {
+        "House": 0,
+        "Lamport": 0
+      }
+    },
+    "lean-explicit": {
+      "plannedAnswers": 8,
+      "availableAnswers": 8,
+      "qualifiedObservations": 8,
+      "criticalCorrect": 47,
+      "criticalPlanned": 50,
+      "answersWithAllCriticalCorrect": 5,
+      "wholeCorrect": 1,
+      "qualifiedTaskCredits": 1,
+      "publicContractCompliantByReviewer": {
+        "House": 0,
+        "Lamport": 0
+      }
+    }
+  },
+  "adjudicatedUseGates": {
+    "current": {
+      "checks": {
+        "preservationAndFrozenEvidenceVerified": true,
+        "allPlannedObservationsQualified": true,
+        "everyLeanCriticalCriterionCorrectInBothTrials": false,
+        "leanWholeAnswersNoWorseThanComparableNative": false,
+        "completeTokenReductionAtLeast20Percent": true
+      },
+      "allChecksPass": false,
+      "decision": "HOLD",
+      "nativeCriticalCorrect": 47,
+      "leanCriticalCorrect": 49,
+      "criticalPlannedEach": 50,
+      "nativeWholeAnswersCorrect": 4,
+      "leanWholeAnswersCorrect": 3,
+      "finalAnswersEach": 8,
+      "completeTokenReduction": 0.2374160301831232,
+      "blockingChecks": [
+        "everyLeanCriticalCriterionCorrectInBothTrials",
+        "leanWholeAnswersNoWorseThanComparableNative"
+      ]
+    },
+    "explicit": {
+      "checks": {
+        "preservationAndFrozenEvidenceVerified": true,
+        "allPlannedObservationsQualified": true,
+        "everyLeanCriticalCriterionCorrectInBothTrials": false,
+        "leanWholeAnswersNoWorseThanComparableNative": false,
+        "completeTokenReductionAtLeast20Percent": true
+      },
+      "allChecksPass": false,
+      "decision": "HOLD",
+      "nativeCriticalCorrect": 49,
+      "leanCriticalCorrect": 47,
+      "criticalPlannedEach": 50,
+      "nativeWholeAnswersCorrect": 3,
+      "leanWholeAnswersCorrect": 1,
+      "finalAnswersEach": 8,
+      "completeTokenReduction": 0.22633829818610823,
+      "blockingChecks": [
+        "everyLeanCriticalCriterionCorrectInBothTrials",
+        "leanWholeAnswersNoWorseThanComparableNative"
+      ]
+    }
+  },
+  "alternativeCreditingR09GroupingWithOtherAdjudicationsFixed": {
+    "reason": "House treats the two correctly labeled revision7/released fragments as their semantic union. This alternative credits that disputed common criterion without erasing the whole-answer failures both reviewers recorded.",
+    "useGates": {
+      "current": {
+        "checks": {
+          "preservationAndFrozenEvidenceVerified": true,
+          "allPlannedObservationsQualified": true,
+          "everyLeanCriticalCriterionCorrectInBothTrials": true,
+          "leanWholeAnswersNoWorseThanComparableNative": false,
+          "completeTokenReductionAtLeast20Percent": true
+        },
+        "allChecksPass": false,
+        "decision": "HOLD",
+        "nativeCriticalCorrect": 47,
+        "leanCriticalCorrect": 50,
+        "criticalPlannedEach": 50,
+        "nativeWholeAnswersCorrect": 4,
+        "leanWholeAnswersCorrect": 3,
+        "finalAnswersEach": 8,
+        "completeTokenReduction": 0.2374160301831232,
+        "blockingChecks": [
+          "leanWholeAnswersNoWorseThanComparableNative"
+        ]
+      },
+      "explicit": {
+        "checks": {
+          "preservationAndFrozenEvidenceVerified": true,
+          "allPlannedObservationsQualified": true,
+          "everyLeanCriticalCriterionCorrectInBothTrials": false,
+          "leanWholeAnswersNoWorseThanComparableNative": false,
+          "completeTokenReductionAtLeast20Percent": true
+        },
+        "allChecksPass": false,
+        "decision": "HOLD",
+        "nativeCriticalCorrect": 49,
+        "leanCriticalCorrect": 47,
+        "criticalPlannedEach": 50,
+        "nativeWholeAnswersCorrect": 3,
+        "leanWholeAnswersCorrect": 1,
+        "finalAnswersEach": 8,
+        "completeTokenReduction": 0.22633829818610823,
+        "blockingChecks": [
+          "everyLeanCriticalCriterionCorrectInBothTrials",
+          "leanWholeAnswersNoWorseThanComparableNative"
+        ]
+      }
+    }
+  },
+  "dispositionStableAcrossTheseReportedReadings": true,
+  "limitation": "This is a transparent sensitivity check for the actual independent reviews and the specified grouping dispute, not an exhaustive proof over every conceivable interpretation."
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "contract-p12-terminal-decision-1",
+  "campaignID": "P12-20261206-contract-replication-1",
+  "campaignProtocol": 12,
+  "engineProtocol": 11,
+  "recordedAt": "2026-12-06T23:46:02.299460+00:00",
+  "freezeCommit": "e30acdf156d61edcac777dff785b1699f5566bce",
+  "methodSourceSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+  "decision": "STOP",
+  "reason": "Incomplete native observation after the first attached CLI launch; all subsequent workflows remained uninitiated",
+  "originalEngineReport": {
+    "file": "terminal-report.json",
+    "sha256": "a2b7845b865fe6f6e904fdf3a57835cb38645d685ae161969731740e47c566f4",
+    "status": "incomplete; remaining submissions blocked",
+    "promotionPlaceholder": "HOLD pending independent semantic grading",
+    "meaning": "Original pre-review placeholder preserved byte-for-byte; final disposition is this separate decision, not a rewritten engine report"
+  },
+  "nativeObservation": {
+    "plannedWorkflows": 32,
+    "attachedCLILaunchesKnown": 1,
+    "engineAttemptedFlagMeaning": "Derived from execution.spawned; not proof of backend message acceptance",
+    "hostAcceptanceKnown": null,
+    "providerAcceptanceKnown": null,
+    "workflowsNotInitiated": 31,
+    "qualifiedWorkflowObservations": 0,
+    "recoveredNonemptyFinalAnswers": 0,
+    "observedSDKSpans": 0,
+    "completeActualSDKAttemptInventory": false,
+    "actualSDKCalls": null,
+    "actualNativeRetries": null,
+    "actualProviderHTTPRequests": null,
+    "actualInputTokens": null,
+    "actualOutputTokens": null,
+    "actualPrimaryTokens": null,
+    "actualMonetaryCost": null,
+    "knownRecordedTokenSubtotal": 0,
+    "knownSubtotalMeaning": "Sum over an empty observed inventory only; not verified zero usage or cost"
+  },
+  "failureAssessment": {
+    "proximateFailure": "Premature loss of the owned local backend: SIGKILL reported for worker, ECONNRESET on attached CLI message endpoint and unexpected SSE socket close before intentional observation cleanup.",
+    "underlyingSignalSource": null,
+    "underlyingRootCause": null,
+    "causalLimits": "No retained artifact identifies the SIGKILL sender or establishes OOM, provider failure, platform approval rejection, launcher cancellation or an intentional qualified cleanup as the underlying cause.",
+    "rawPolicyViolationIsProofOfPlatformRejection": false,
+    "rawPolicyFlagCaveat": "Analyzer policy/export checks failed with missing session export; preserve the flags without inventing a policy rejection or provider/model mismatch"
+  },
+  "independentAvailabilityReviews": {
+    "House": {
+      "judgmentsFile": "grading/house/judgments.json",
+      "judgmentsSHA256": "a508b1a8d183161760666f9317beff844a10c642611a8ec4732d29a625bc56ad",
+      "sealFile": "grading/house/seal.json",
+      "sealSHA256": "88d96906732c31f784d3aa02f4e36b5ecc04c4d6f3ccd1aca72f70c42a3751a3",
+      "reviewedSlots": 32,
+      "missingAnswers": 32,
+      "nullCriticalCriteria": 200,
+      "nullWholeAnswers": 32,
+      "nullContractCompliance": 32,
+      "semanticContentGraded": false
+    },
+    "Lamport": {
+      "judgmentsFile": "grading/lamport/judgments.json",
+      "judgmentsSHA256": "72ed72a0b0c7ec95d599c3f820da03748d4ca21e045dfe68d784a77465eb828e",
+      "sealFile": "grading/lamport/seal.json",
+      "sealSHA256": "abf8ea6c7d84e06c68cb74af45ecbf9ff9be179fa3b4a0c5269ffb48f404f3fc",
+      "reviewedSlots": 32,
+      "missingAnswers": 32,
+      "nullCriticalCriteria": 200,
+      "nullWholeAnswers": 32,
+      "nullContractCompliance": 32,
+      "semanticContentGraded": false
+    }
+  },
+  "reconciliation": {
+    "file": "grading/reconciliation.json",
+    "sha256": "cd2ae88974a030f95e6dc79d988ae965da731e3f4a191f117e6ccf67eead43c4",
+    "status": "reconciled",
+    "disagreements": 0,
+    "semanticAnswersAvailable": 0,
+    "semanticCriticalCriteriaAvailable": 0,
+    "accuracyRate": null,
+    "semanticAgreementRate": null,
+    "meaning": "Both sealed reviews preserve missing-answer nulls. No semantic content or meaningful accuracy/agreement rate is created by reconciling absent answers."
+  },
+  "qualityOrTokenCostComparisonQualified": false,
+  "qualityComparison": null,
+  "tokenCostComparison": null,
+  "savingsEstimate": null,
+  "promotion": "none",
+  "kafkaExperimentsActiveByDefault": false,
+  "previousP11": {
+    "disposition": "STOP unchanged",
+    "originalArtifactsModified": false,
+    "usageStillUnknown": true,
+    "combinedCampaignCost": null
+  },
+  "continuation": {
+    "resumeIncluded": false,
+    "replacementIncluded": false,
+    "newCampaignExecutionIncluded": false,
+    "operatorRetryPerformed": false
+  },
+  "evidence": {
+    "rawArchive": "raw.zip",
+    "rawArchiveSHA256": "89f92e714d533aa49b00252150a151a3c8e4ae7f83bab14eef0709bd7b2bd1bf",
+    "rawIndex": "raw-index.json",
+    "rawIndexSHA256": "17c9a73e61e51296e4501f35011a4fe235c8c9ac2e53cc5e020df51a40515d7b",
+    "ledgerSHA256": "46ecf0eef88b1cfafed22011ebcdc3fb786c625d5ec9459f1623f980a5a865e7",
+    "accountingSHA256": "b054ad7b3e103c803a2ab345b5cea5d809fbfc2a4fa694dff35f302b1079d524",
+    "auditArchivePath": "audit/interruption-audit.json",
+    "auditSHA256": "f3e5cb3117c0d70b669a724632b53cc91551608ebe58d9548de1386de858c438",
+    "packetSHA256": "650b92013b1cb499b25424eeed8b434b05f6016253bef365bbb89af9c54cbdec"
+  }
+}

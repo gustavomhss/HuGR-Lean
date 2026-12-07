@@ -1,0 +1,110 @@
+{
+  "schema": "contract-p12-campaign-plan-1",
+  "campaignID": "P12-20261206-contract-replication-1",
+  "campaignProtocol": 12,
+  "engineProtocol": 11,
+  "status": "prospective; awaiting two independent final receipts and a new published admission",
+  "planCreatedAt": "2026-12-06T23:21:17.277113+00:00",
+  "planningBaseSHA": "ddde5b948e92e23bc733d067cc4d1110e4cfa44d",
+  "deliveryMergeSHA": "dd9e4b3891406dee57e11566292169558dab2783",
+  "methodSourceSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+  "historicalCandidateSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+  "originalMethodFreezeCommit": "b14d22136d3a8bd9761a622dbc81345a06217a6c",
+  "newCampaignFreezeCommit": null,
+  "authorization": {
+    "file": "authorization.json",
+    "sha256": "fba6f2c00280318fa612e0b7eb322c5b60b23a0e3ac17da3c24c5416b1296a30",
+    "questionItemId": "[\"request_user_input_async\",\"call_609a1536f2dd4231964b9097deda1c43\",0]"
+  },
+  "protocolDocument": {
+    "repositoryPath": "docs/plans/observed-output/CLIENT-UTILITY-CONTRACT-P12-REPLICATION.md",
+    "sha256": "b308c724d71b9a98393bf94f3cc8d3c7655de24278f013eb9cb8ed4c167c69b2"
+  },
+  "inputs": {
+    "reuse": "Byte-identical frozen P11 method inputs; existing preparedAt retained; no fresh-corpus claim",
+    "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+    "pinsSHA256": "7c8c0b87740d7d015d0818c1101e2aa4ae7ecf0494393476295f27d5cc117ba9",
+    "preparedArchiveSHA256": "ba140c67fcf76f3111b9f8bbf45c63a6ea19166d6a964188b2df77273ff86862",
+    "qualificationSHA256": "343826f43f4b11fe08b83baa3cada2862cb66b30658840df1e8c5f1905ee6d5e",
+    "ciArchiveSHA256": "35ce1672392fb76dbac0248ec8dfff2e06433aa99c18280e191f6c83982e9300",
+    "corpusManifestSHA256": "1c5ec5b8d65ba8923032a1a47c855a94ef80bc02c2e0542c9b27770773aef2f2",
+    "contractSHA256": "4c2a6f8a1b0ca42f212d63d1d86d4ef252696e71f706fb2ac6acd6b52832a86d",
+    "taskRevisionSHA256": "156bfdd4360adc2afd8d869912a89e20587360d66469cebd72493f5a959e8173",
+    "expectedResponseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "expectedResponseProvider": "Nvidia",
+    "conditions": [
+      "native-current",
+      "lean-current",
+      "native-explicit",
+      "lean-explicit"
+    ],
+    "caseCount": 4,
+    "trialsPerCaseCondition": 2,
+    "order": "Exact unchanged manifest.workflows; one fresh native session per slot"
+  },
+  "priorP11": {
+    "disposition": "STOP; immutable and not resumed or replaced",
+    "decisionPath": "fixtures/observed-output/contract-v11/results-20261206/decision.json",
+    "decisionSHA256": "215294537660eeb6b0d3c413af50f7529c79d7db0ff0b3cfa044ad95eae087e2",
+    "ledgerPath": "fixtures/observed-output/contract-v11/results-20261206/slot-ledger.json",
+    "ledgerSHA256": "68fb4af0273e0d4336a35392e7e2f2a3db1f0b806106750ebfea6f30b07f21f2",
+    "accountingPath": "fixtures/observed-output/contract-v11/results-20261206/accounting.json",
+    "accountingSHA256": "4525d6566d8179842c2a8a9fe7cfd97ba1293c373d0a00547e33507bde32e99f",
+    "nativeSubmissionKnown": 1,
+    "providerRequests": null,
+    "observedSDKCalls": null,
+    "primaryTokens": null,
+    "monetaryCost": null,
+    "remainingSlotsNotInitiated": 31,
+    "priorCostsOrAnswersImportedIntoP12": false
+  },
+  "budget": {
+    "plannedNativeWorkflows": 32,
+    "plannedFinalAnswers": 32,
+    "maxNativeWorkflowSubmissions": 32,
+    "operatorRetries": 0,
+    "modelRepairs": 0,
+    "availabilityModelProbes": 0,
+    "replacementSlots": 0,
+    "workflowMilliseconds": 300000,
+    "cleanupReserveMilliseconds": 10000,
+    "minimumSubmissionStartIntervalMilliseconds": 10000,
+    "modelOutputTokenCap": 4096,
+    "providerHTTPBudgetInterpretation": "32 is a native workflow submission cap, not a verified provider HTTP request count; all observed automatic native attempts remain counted"
+  },
+  "outputDirectory": "/tmp/louis100-p12-execution-20261206",
+  "launcherDirectory": "/tmp/louis100-p12-launch-20261206",
+  "publishedResultsPath": "fixtures/observed-output/contract-p12/results-20261206",
+  "admissionDirectory": "fixtures/observed-output/contract-p12/admission/source-3ca6ca31",
+  "newApprovalReceiptsRequired": 2,
+  "reviewReceiptEngineSchema": "contract-v11-method-review-1",
+  "additionalReviewBindings": [
+    "campaignID",
+    "campaignProtocol",
+    "engineProtocol",
+    "campaignPlanSHA256",
+    "authorizationSHA256",
+    "protocolDocumentSHA256",
+    "priorP11LedgerSHA256",
+    "launcherSHA256"
+  ],
+  "newAdmissionRequired": true,
+  "oldP11ApprovalsReusableAsNewApprovals": false,
+  "methodSourceChanged": false,
+  "methodRuntimeChanged": false,
+  "newMethodCIClaimed": false,
+  "qualificationEvidence": {
+    "ciRunID": 47709155193,
+    "runAttempt": 1,
+    "sourceSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+    "purpose": "Proof of byte-identical method engine only, not a new P12 run"
+  },
+  "noReleaseOrDefaultActivation": true,
+  "launcher": {
+    "repositoryPath": "fixtures/observed-output/contract-p12/planning/launch.py",
+    "sha256": "ae5451a8dc47413872cd2c05bc55468c1d0101558fa22cb35efed701c3221b45",
+    "scope": "New campaign guard only; not part of unchanged method engine",
+    "exceptionStopGraceSeconds": 15,
+    "forcedExitWaitSeconds": 5
+  }
+}

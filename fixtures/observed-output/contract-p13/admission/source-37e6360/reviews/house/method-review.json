@@ -1,0 +1,279 @@
+{
+  "schema": "contract-p13-method-review-1",
+  "reviewer": "House",
+  "independent": true,
+  "decision": "approved",
+  "reviewedAtUTC": "2026-12-07T02:43:03.893629+00:00",
+  "binding": {
+    "campaignID": "P13-20261206-contract-replication-1",
+    "freezeCommit": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+    "sourceSHA256": {
+      "scripts/observed-output/contract-p13/plan.mjs": "807cc745e8745727280e20821b4a57059b10dc050835a78589c7fa9cc0f76b27",
+      "scripts/observed-output/contract-p13/admission.mjs": "795db5d7a28fb71a50fbd83e01d3344a1974c695bd902b417389bd612332caf9",
+      "scripts/observed-output/contract-p13/native-run.mjs": "dff110cddad9cbb893520f79d9a7adc62e5f400de8071b976670c46e7ef5bff1",
+      "scripts/observed-output/contract-p13/runner.mjs": "d6e96ecc397af80f582b4608384a10a038c53b01c3a21a1b3f4f909b7836ad74",
+      "scripts/observed-output/contract-p13/gateway.mjs": "11656d257c9c4acd348f0ef1a4e02727c7c85a91fea8d7c72a9541e60dbbcdcd",
+      "scripts/observed-output/contract-p13/ci_network_bootstrap.py": "2aae2b182c7f1419bc909c9cf87881b8dd9e53c7ea3b84223659859bffb514b9",
+      "scripts/observed-output/contract-p13/test_ci_network_bootstrap.py": "5cb58583051fe8e3f45bbe269a144cf4e30dc2b5ff97448e72b65d0c999dfe73",
+      "fixtures/observed-output/contract-p13/planning/launch.py": "5900056d368b36e660c6a942f3615ae514050e795620823fb3de184ef0eb140d",
+      "fixtures/observed-output/contract-p13/planning/test_launch.py": "294a7288e6bf97a4aecdfe2d38fcf3bcab763ffa6636d3fa68c0a4d12bae2752",
+      ".github/workflows/contract-p13-replication.yml": "39f8abc976520f79f98cd2634b5f32dc51a083fa262474119cfd4b8dfc4d69ee",
+      "tests/contract-p13-driver.test.ts": "a5cf5d6a69a6545ec4ecc02d058320b27ba4f737f8ac65d8ce9684cfc872c826",
+      "tests/contract-p13-gateway.test.ts": "7cb0f61aa9e6da6ddce3e5ad747d5c5304320907bbd840c4ee13477e096e426c",
+      "tests/observed-output-native-stop-diagnostic.test.ts": "028a1cc40576ebe16a7dff1d17487d232ef16b1f1c88748ebb611db77af7fd74",
+      "scripts/observed-output/native-stop-diagnostic/observer.mjs": "3e75bf00b9395085eda1d3fa4b57143953922aab63f908eb49c11cc79e98a862",
+      "scripts/observed-output/native-stop-diagnostic/process.mjs": "ded2372923bb5759927fe29ca748d014f48b679bcc2df0c7f08975fcdefaf92b",
+      "diagnostics/native-stop-repro/resource-sampler.mjs": "fc8ed92f1432032167cfd4567f91396eb53e7302e36ca88982f831faa029f2df",
+      "diagnostics/native-stop-repro/owned-process-probe.mjs": "c1f674297a0406b6cda5b1e80bc26e8edf1daba42239215f679d92945457d4c3",
+      "diagnostics/native-stop-repro/ci-network-identity.mjs": "99b63fa074da46f598acf8c480c67e825c7f8f1b1f68802562287512477ef373",
+      "scripts/observed-output/integration-runtime.sh": "7b68421558cce1d835d202f20b7d05c5322c6e07bf7421ee5527183ae1b96c08"
+    },
+    "inputBundle": {
+      "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+      "pinsSHA256": "7c8c0b87740d7d015d0818c1101e2aa4ae7ecf0494393476295f27d5cc117ba9",
+      "methodSourceSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+      "historicalSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1"
+    },
+    "outputDirectory": "/tmp/louis100-p13-execution-20261206",
+    "policy": {
+      "schema": "contract-p13-policy-1",
+      "plannedSlots": 32,
+      "maximumDispatchAttempts": 32,
+      "maximumDispatchAttemptsPerSlot": 1,
+      "operatorRetries": 0,
+      "replacementSlots": 0,
+      "modelRepairs": 0,
+      "availabilityModelProbes": 0,
+      "fallback": false,
+      "workflowMilliseconds": 300000,
+      "cleanupReserveMilliseconds": 10000,
+      "minimumIntervalAfterFinishMilliseconds": 10000,
+      "outputTokens": 4096,
+      "temperature": 0,
+      "resourceSampleMilliseconds": 100,
+      "hostRetries": "Pinned native policy unchanged; subsequent dispatches rejected locally and campaign stopped",
+      "transport": "One fixed OpenRouter POST per slot, budget consumed durably before dispatch; no forwarding retry or redirect",
+      "nativeCredential": "Synthetic per-slot credential only; real credential held by gateway, never native environment or configuration",
+      "configOverlay": {
+        "baseURL": "per-slot owned loopback gateway",
+        "apiKey": "per-slot synthetic credential",
+        "small_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+        "lsp": false,
+        "formatter": false
+      },
+      "unknownUsage": "Unknown remains unknown; independently observed unique SDK attempt usage retained"
+    }
+  },
+  "qualificationSHA256": "ece68d25c49303ff0d86f0d1e9451301e854f26bc3907314fe09cad31d241374",
+  "authorizationSHA256": "24f279bdfa1d0ef29a29f61a476222c51d6eace4b514d9921c166316b16a51cc",
+  "campaignSHA256": "34c92c6fac7495850d7364412dd9aa938bafd506e8155f7fbbbee50bf4b0c0c1",
+  "scope": "Independent prospective method and code review, exact-source CI audit, and read-only raw native evidence replay for the concrete P13 binding. No semantic grading or real-provider execution claim.",
+  "independence": {
+    "executionCodeAuthored": false,
+    "otherMethodReviewRead": false,
+    "nativeClientExecutedByReviewer": false,
+    "providerRequestsByReviewer": 0,
+    "credentialRead": false,
+    "originalEvidenceModified": false
+  },
+  "evidence": {
+    "sourceCommit": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+    "sourceTree": "6512e09f7bc4faaaab1b5f7e60f7b5bdb58a7e89",
+    "prospectiveSourceFilesVerified": 19,
+    "unchangedHistoricalSourcePinsVerified": 70,
+    "ci": {
+      "id": 47736516807,
+      "head_sha": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+      "workflow_sha": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "platform": "linux",
+      "workflow": "contract-p13-replication.yml"
+    },
+    "ciRecordSHA256": "24622b06f6255ca5c8d81ce0cd5fe535c897dd9aca433ce1f84a47d45128043d",
+    "jobID": 146357719898,
+    "archive": {
+      "file": "/tmp/louis100-p13-ci-47736516807/artifact.zip",
+      "bytes": 254076,
+      "sha256": "3dd3e052ac5b782dc6257f43e1ca0909a6ca90840ed6a094d9ad0313b2c60e83"
+    },
+    "uploadFilesVerified": 137,
+    "qualificationArtifactFilesVerified": 107,
+    "sensitiveFilesWithheld": [],
+    "focusedTypeScriptTestsPassed": 64,
+    "launcherPythonTestsPassed": 14,
+    "bootstrapPythonTestsPassed": 13,
+    "typecheck": "passed in exact-source CI",
+    "structure": "passed in exact-source CI",
+    "build": "passed in exact-source CI",
+    "currentInstallationEqualsCIInstallerBytes": true,
+    "currentInstallation": {
+      "schema": "contract-p13-current-native-installation-1",
+      "sourceFile": "/tmp/louis100-p13-evidence-47736516807-1/native-dependency-installation/report.json",
+      "directory": "/tmp/louis100-p13-dependencies-47736516807-1",
+      "installation": {
+        "file": "native-dependencies/current-installation.json",
+        "bytes": 8485,
+        "sha256": "72df890bb7caaf26f47ea3199663161146e4dab009fd7ae81801e178387e01bf"
+      },
+      "validationSHA256": "8c485251f44e04d60ad85044650622854fe880e2fdc670be9e2ac18598a39e71"
+    },
+    "nativeQualificationControls": [
+      {
+        "slotID": "case-1-versions-native-current-1",
+        "nativeSessionID": "ses_db1a4f769ffe9uE1lIHdboSOEF",
+        "sdkSpans": 2,
+        "nativeSSEBytes": 40272,
+        "nativeEvents": 72,
+        "rawSSEMatchesNDJSON": true,
+        "independentAnalysisMatches": true,
+        "analysisSHA256": "cfbee6f6e6ef5e1f510d5de152775fb869814797822f99d4ec03da4361051d77",
+        "usage": {
+          "inputTokens": 42,
+          "outputTokens": 7,
+          "primaryTokens": 49,
+          "reportedCost": 0
+        },
+        "sdkAttempts": 1,
+        "nativeRetries": 0,
+        "gatewayDispatchAttempts": 1,
+        "gatewayForwardedRequests": 1,
+        "requestSHA256": "fa743f39d758d12c3d422295a8ed9816c51e4e23da17dc4994b88d725a84e22d",
+        "responseSHA256": "7bb050d063faa467690393f4ceee0cced978f2c13a8b839835d388f112c1d187",
+        "requestBytes": 26902,
+        "responseBytes": 708,
+        "resourceRows": 116,
+        "processSamples": 114,
+        "statusReadings": 410,
+        "unavailableStatus": 0,
+        "backendIdentityMatched": true,
+        "backendSignal": "SIGTERM",
+        "backendForced": false,
+        "cleanupComplete": true,
+        "stopRequest": {
+          "reason": "owned-backend-close",
+          "requestedAt": "2026-12-07T02:35:20.972Z",
+          "requestedElapsedMilliseconds": 3546.339806,
+          "supervisorPID": 2813,
+          "supervisorExitObserved": false,
+          "requestedSignal": "SIGTERM",
+          "killReturnValue": true,
+          "killErrorCode": null
+        },
+        "evidenceReadyAt": "2026-12-07T02:35:20.964Z",
+        "lifecycleErrors": [],
+        "elapsedMilliseconds": 11700.349576,
+        "negativeContradictorySDKUsageRejected": true,
+        "negativeAccountingProblems": [
+          "contradictory SDK counters"
+        ]
+      },
+      {
+        "slotID": "case-1-versions-native-explicit-1",
+        "nativeSessionID": "ses_db1a4a3b0ffekUzbCSlitkpRf2",
+        "sdkSpans": 2,
+        "nativeSSEBytes": 40272,
+        "nativeEvents": 72,
+        "rawSSEMatchesNDJSON": true,
+        "independentAnalysisMatches": true,
+        "analysisSHA256": "ee1ecc19a85d85cebf361e1a3af804ed0623c4166714033d147f117b3a4edee0",
+        "usage": {
+          "inputTokens": 42,
+          "outputTokens": 7,
+          "primaryTokens": 49,
+          "reportedCost": 0
+        },
+        "sdkAttempts": 1,
+        "nativeRetries": 0,
+        "gatewayDispatchAttempts": 1,
+        "gatewayForwardedRequests": 1,
+        "requestSHA256": "3913fa4efe83fa8d6b017b620f6c07df96c401407bf636b1c1cfadf17aa4799a",
+        "responseSHA256": "ad98e1db46e48f7a78e7f692976a1e47933cb50208a4736aaf2c3fd835247398",
+        "requestBytes": 27543,
+        "responseBytes": 708,
+        "resourceRows": 114,
+        "processSamples": 112,
+        "statusReadings": 409,
+        "unavailableStatus": 0,
+        "backendIdentityMatched": true,
+        "backendSignal": "SIGTERM",
+        "backendForced": false,
+        "cleanupComplete": true,
+        "stopRequest": {
+          "reason": "owned-backend-close",
+          "requestedAt": "2026-12-07T02:35:42.339Z",
+          "requestedElapsedMilliseconds": 3586.5536310000025,
+          "supervisorPID": 2950,
+          "supervisorExitObserved": false,
+          "requestedSignal": "SIGTERM",
+          "killReturnValue": true,
+          "killErrorCode": null
+        },
+        "evidenceReadyAt": "2026-12-07T02:35:42.337Z",
+        "lifecycleErrors": [],
+        "elapsedMilliseconds": 21381.334975000005,
+        "negativeContradictorySDKUsageRejected": true,
+        "negativeAccountingProblems": [
+          "contradictory SDK counters"
+        ]
+      }
+    ],
+    "syntheticDispatchAttempts": 2,
+    "realProviderDispatchAttemptsInQualification": 0,
+    "networkNamespace": "net:[4026532750]",
+    "originalNetworkNamespace": "net:[4026531833]",
+    "onlyLoopback": true,
+    "uid": 1001,
+    "gid": 1001,
+    "allCapabilitiesZero": true,
+    "noNewPrivs": 1,
+    "replay": {
+      "sourceFile": "/tmp/louis100-p13-house-independent-replay.json",
+      "bytes": 5659,
+      "sha256": "c8c0d194ec99ddfaa39940877a47794d1ad82120107937cc9b5d00ca8721471b"
+    },
+    "replayScript": {
+      "sourceFile": "/tmp/louis100-p13-house-raw-replay.mjs",
+      "bytes": 18811,
+      "sha256": "39d3093e1087505c7f7d8f20d71a260f4b94e8056bd84309930794f8b0cea936"
+    }
+  },
+  "reviewedControls": [
+    "Gateway captures the active lease before awaits, consumes and flushes one dispatch intent before the fixed POST, never refunds an attempted dispatch, and rejects a second or stale-token submission locally.",
+    "Only the gateway holds the real credential; native configuration receives per-slot synthetic credentials and an explicit environment. No forwarding retry, redirect, non-Nvidia route or paid fallback is admitted.",
+    "The 32-slot matrix, historical compiled candidate, prompts and two contracts are validated from the unchanged bundle; prospective source and CI identity are bound separately.",
+    "The ordinary one-time branch-creation/run-attempt guards, fresh outputs, retained terminal ledger, offline fixture isolation, real-step credential boundary and archived admission checks were inspected.",
+    "STOP integrity is separated from scientific completion: retained partial usage and unknown fields survive, later positions cannot dispatch, and verify-result may pass integrity without converting STOP into success.",
+    "The current-process network correction and current-installation receipt correction retain the strict gates and preserve both failed qualification attempts.",
+    "For both controls, raw native SSE exactly reconstructs the retained events; independent analyze() over SDK spans, native events and export exactly matches the retained analysis. In-memory contradictory SDK counters are rejected with unknown complete usage.",
+    "The gateway raw request/response bodies, route, usage, synthetic upstream receipt and journal agree. All available owned-process status samples show the unprivileged identity and zero capabilities; original worker SIGTERM and successful cleanup remain linked to a stop request after the evidence barrier."
+  ],
+  "resolvedFindings": [
+    {
+      "finding": "STOP verifier previously exited before auditing preserved partial evidence",
+      "resolution": "Final source verifies 32 positions, per-slot dispatch bounds, no later attempts, retained partial evidence and recomputed known/unknown accounting."
+    },
+    {
+      "finding": "Shared sysfs mount did not describe the current network namespace",
+      "failedCI": 47733266116,
+      "failedSource": "756a31acc59dd102f13332149b1ab4994ba685ea",
+      "resolution": "Current /proc/self/net inventory/routes, complementary address evidence, stable identity and separately retained bootstrap ioctl flags."
+    },
+    {
+      "finding": "Historical installer receipt was incorrectly compared to the current runner directory",
+      "failedCI": 47734866251,
+      "failedSource": "750289175ab6dbd6218ef8f1bde46566575e0458",
+      "resolution": "Explicit current receipt, strict unchanged validator, original-byte preservation and offline binding replay."
+    }
+  ],
+  "limits": [
+    "Approval is restricted to the exact binding above. Admission must contain both actual independent receipts and pass the published verifier before the single live campaign starts.",
+    "The qualification uses two synthetic native controls. It is not evidence of real OpenRouter/Nvidia acceptance, provider-internal request count, billing, scientific result or token savings.",
+    "Native workflow counts, SDK attempts, gateway dispatch/local transport completion and provider acceptance/billing remain distinct observations. Unknown provider request counts and incomplete totals stay unknown.",
+    "The live branch-creation guard prevents ordinary reruns and later pushes while the branch is retained. It is not an adversarial cross-run lock against an authorized owner deleting/recreating the branch or changing the workflow; retain the branch and ledger, with no recreation or resume.",
+    "A real failure or STOP does not authorize replacement slots, retry, model repair or fallback. The maximum is 32 external dispatch attempts, one per frozen slot.",
+    "P11 and P12 remain terminal STOP; previous unknown usage and both failed P13 qualifications remain preserved.",
+    "The future controlled-corpus replication requires independent semantic grading and complete cost accounting before any acceptance claim. This approval implies no default Kafka activation, release or population generalization."
+  ]
+}

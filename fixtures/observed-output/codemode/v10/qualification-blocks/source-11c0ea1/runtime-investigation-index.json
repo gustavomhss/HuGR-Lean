@@ -1,0 +1,530 @@
+{
+  "scope": "Synthetic runtime investigation and source corrections; not an inference admission or historical root-cause proof",
+  "realProviderRequests": 0,
+  "archive": {
+    "file": "runtime-investigation.zip",
+    "bytes": 165630,
+    "sha256": "81138bbf2d658aea5e8dae167d502e5887eb3d6cb724b65112bf8269f7c45087"
+  },
+  "files": [
+    {
+      "file": "investigation/arborist-window-native/arborist-window-control.json",
+      "bytes": 204203,
+      "sha256": "0b77f8879ef662541890b4c52330fb251cd3b2d230a4421d1e4a343128d986d5"
+    },
+    {
+      "file": "investigation/arborist-window-native/backend-ownership.json",
+      "bytes": 518,
+      "sha256": "e100f15a2d5ee30ab2040dfdbb3ec7a92b7c2bb8923b9acf1d0324baeac06532"
+    },
+    {
+      "file": "investigation/arborist-window-native/backend-process.json",
+      "bytes": 1329,
+      "sha256": "96164591d141b7978c598375a681de8c0de1dc962271e5e24ccf7509c9eda66e"
+    },
+    {
+      "file": "investigation/arborist-window-native/backend-ready.json",
+      "bytes": 1859,
+      "sha256": "93907c41cabc9a44f58d020b5ed33e3845a0229fdc38db1d26396598719b0ba2"
+    },
+    {
+      "file": "investigation/arborist-window-native/backend.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "investigation/arborist-window-native/backend.stdout",
+      "bytes": 118,
+      "sha256": "ca384972cf88c2dd5c3e1b102843584eedf0d819bf3369bd1415a86d91dc166d"
+    },
+    {
+      "file": "investigation/arborist-window-native/config.json",
+      "bytes": 1624,
+      "sha256": "2465b4cffdc99eab7cfc501567b692a2ca9f9f3e424fd1dceca5cd48a1840963"
+    },
+    {
+      "file": "investigation/arborist-window-native/export-process.json",
+      "bytes": 873,
+      "sha256": "2b70ada1e8dc2a1bfd5c92a03117650f3b7d21eb2445e3cfb2708b0494dc0fae"
+    },
+    {
+      "file": "investigation/arborist-window-native/export.stderr",
+      "bytes": 50,
+      "sha256": "e6fef0ef23644bcf6e9167eae6bbf45824334c226aa324c0219d625d0e50b665"
+    },
+    {
+      "file": "investigation/arborist-window-native/generation-input.json",
+      "bytes": 5254,
+      "sha256": "9222053d923686ef8f519172711d5ba38bab08ab27f5956b41983433ac8f8f33"
+    },
+    {
+      "file": "investigation/arborist-window-native/native-events-status.json",
+      "bytes": 406,
+      "sha256": "60c8260a0c08af44a1fe2dfc45bba88e184da538b5b48e860aa94fdbce613724"
+    },
+    {
+      "file": "investigation/arborist-window-native/native-events.ndjson",
+      "bytes": 22872,
+      "sha256": "a099c9e800ec96cfa760625d9907c58269208f0ae9f30a06a5e9b9a8fd688ffa"
+    },
+    {
+      "file": "investigation/arborist-window-native/native-events.sse",
+      "bytes": 19714,
+      "sha256": "5ae48f858b4a1d8326a4acefc5d5a931c2e7e4504346399e6eb3c335504f6e40"
+    },
+    {
+      "file": "investigation/arborist-window-native/native-evidence-barrier.json",
+      "bytes": 280,
+      "sha256": "b375420a82ca88143c2fa4df42f31044af77ad710d8c81e4602f60e88e5e30a4"
+    },
+    {
+      "file": "investigation/arborist-window-native/native-lifecycle.json",
+      "bytes": 728,
+      "sha256": "bbd5c64d656eb69755369867cc6819c1fe9484661e004024fd50d3acb27f5f25"
+    },
+    {
+      "file": "investigation/arborist-window-native/native-session.json",
+      "bytes": 1586,
+      "sha256": "9bbbf5c71ee83be2c81dcd0fbe60452ca831a5f760fe568cb7ec07a365eccfa7"
+    },
+    {
+      "file": "investigation/arborist-window-native/owned-process-snapshots.json",
+      "bytes": 109307,
+      "sha256": "b99bddebe013aefba390f17c58a5dd22d84886d4058f7ce6cba78c21085e0723"
+    },
+    {
+      "file": "investigation/arborist-window-native/process.json",
+      "bytes": 874,
+      "sha256": "d93e4947808ab713ad43d3d523683ffad7325f3177f6f6cf65343fb06ee78a0f"
+    },
+    {
+      "file": "investigation/arborist-window-native/prompt.txt",
+      "bytes": 4211,
+      "sha256": "267d1a5db226411e60685bc790ef8bebaf3b36a398fde92279e79910b57a9088"
+    },
+    {
+      "file": "investigation/arborist-window-native/report.json",
+      "bytes": 11689,
+      "sha256": "8fa39b080b08906501c91047f53ced77651e334d4f7918f0a4502863f750b70f"
+    },
+    {
+      "file": "investigation/arborist-window-native/requests.json",
+      "bytes": 5945,
+      "sha256": "c9350d4874a61574310fb1275c3ad4a3a69077ebe68f031bb3a06343d96b391a"
+    },
+    {
+      "file": "investigation/arborist-window-native/sdk-spans.json",
+      "bytes": 16912,
+      "sha256": "5b1f9aeca8394c5c13e590dd602ccbf2a063e81132201fcbdf9bd49477dd4fcb"
+    },
+    {
+      "file": "investigation/arborist-window-native/session.json",
+      "bytes": 8433,
+      "sha256": "8bb5290ae932996f13493ebd870d14520c1ac4ccf730fabcf553bf5dc0af7aa5"
+    },
+    {
+      "file": "investigation/arborist-window-native/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "investigation/arborist-window-native/stdout.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "investigation/arborist-window-native/system.txt",
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "file": "investigation/arborist-window-native/telemetry-status.json",
+      "bytes": 90,
+      "sha256": "0be83da2c40ed6deb602e34f6c9193b33d046a79779a4cdfb0ce600705a41954"
+    },
+    {
+      "file": "investigation/arborist-window-probe.mjs",
+      "bytes": 19554,
+      "sha256": "9705a8688b52be203c78850f2ec82106410c41edcc75bdcb88b1bfd2955ea77d"
+    },
+    {
+      "file": "investigation/arborist-window-supervision/command.json",
+      "bytes": 895,
+      "sha256": "0913e6cb6de4a0d2a204b0edfdaf1b261aee5489f32dba40dfc53ee90d793415"
+    },
+    {
+      "file": "investigation/arborist-window-supervision/descendants.json",
+      "bytes": 415,
+      "sha256": "666f69a96fdf5ee6a7e63b8d82337e957cb688b3fb4ac76a4cfd80cd5c29a9be"
+    },
+    {
+      "file": "investigation/arborist-window-supervision/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "investigation/arborist-window-supervision/stdout.log",
+      "bytes": 185,
+      "sha256": "b2a814cc001c46c2451479e593fe4abbd1aff061a206141c6f19bd31d9605a31"
+    },
+    {
+      "file": "investigation/fetch-abort-node22-gc-process.json",
+      "bytes": 343,
+      "sha256": "c8568111957cb8edddf7bbcba8fe9a21b35f6e0e387e222b2046a3cc28041350"
+    },
+    {
+      "file": "investigation/fetch-abort-node22-gc.json",
+      "bytes": 5660,
+      "sha256": "27d4fb11bfeea69f8220c44d18dad99e38f161e0ac6545bb01080f47d1a7f7f1"
+    },
+    {
+      "file": "investigation/fetch-abort-node22-gc.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "investigation/fetch-abort-node22-gc.stdout",
+      "bytes": 103,
+      "sha256": "148f096a76838cc2242a28ba12e0ebf6188df92106f8fa1245f58be4bb09b3e5"
+    },
+    {
+      "file": "investigation/fetch-abort-node22-none-process.json",
+      "bytes": 348,
+      "sha256": "ef7f3e9d757054978759d89d14054d07599b87162fd92e3b0626b0ac9e1df9a3"
+    },
+    {
+      "file": "investigation/fetch-abort-node22-none.json",
+      "bytes": 4014,
+      "sha256": "51a3912ba02ca69330e49eddd5a818e4092bca9c712cef1b744a5665a2e28b96"
+    },
+    {
+      "file": "investigation/fetch-abort-node22-none.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "investigation/fetch-abort-node22-none.stdout",
+      "bytes": 105,
+      "sha256": "e60ca66ed08fa61a793270cf01e2e23d2077bec70856c646ec0b107ef332a231"
+    },
+    {
+      "file": "investigation/fetch-abort-node24-gc-process.json",
+      "bytes": 269,
+      "sha256": "79f29cfdf2de28693a952bc9f261486819cedcbb491f10ed2e376d55b1a26982"
+    },
+    {
+      "file": "investigation/fetch-abort-node24-gc.json",
+      "bytes": 4013,
+      "sha256": "a3837337076039dc79b1afe4527c25ec2635fb66770b79290ab8fe2611ea5a8c"
+    },
+    {
+      "file": "investigation/fetch-abort-node24-gc.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "investigation/fetch-abort-node24-gc.stdout",
+      "bytes": 104,
+      "sha256": "a27cf1fdc20bc2f813c2428c3756c883bafa1ad00de5231bf217ed5aa8b70091"
+    },
+    {
+      "file": "investigation/fetch-abort-node24-none-process.json",
+      "bytes": 273,
+      "sha256": "03e6ba900e1f1f5fcba5899236ef38e5b38c3cf88a38ce7fbea253d17da72fb3"
+    },
+    {
+      "file": "investigation/fetch-abort-node24-none.json",
+      "bytes": 4015,
+      "sha256": "fcbc1d360016e16d7f1d989ead38362424fd230cc39ff7892458b56440595de2"
+    },
+    {
+      "file": "investigation/fetch-abort-node24-none.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "investigation/fetch-abort-node24-none.stdout",
+      "bytes": 106,
+      "sha256": "deae11fcfdf3c89441e46a090a5fc947151859eb1e3ccd7ce42c96ea674568c3"
+    },
+    {
+      "file": "investigation/fetch-abort-probe-v2.mjs",
+      "bytes": 2407,
+      "sha256": "01c3b1aafc4bfde76e1343facbccafa3c201b59343167af1d43e9bfde2d98167"
+    },
+    {
+      "file": "investigation/fetch-abort-probe.mjs",
+      "bytes": 2146,
+      "sha256": "08dc89ac3354ca461b63e84f2360d6abc0d23600d1259f1bb0ed7c3b59a1f152"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node22-gc-process.json",
+      "bytes": 350,
+      "sha256": "2b6ba3898848cf9d2aabb6c95667f1714a67b0af3eb6ba1ec052c6a27c232b36"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node22-gc.json",
+      "bytes": 7327,
+      "sha256": "3c6809eb7d044c8ada986a9dca3a06030ed35d3378df2937319fff6b9dcad557"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node22-gc.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node22-gc.stdout",
+      "bytes": 96,
+      "sha256": "9113ab4847a7b108a812ad77c4a42ecb99f395b20447ffc4f0db5c99471de3e2"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node22-none-process.json",
+      "bytes": 354,
+      "sha256": "e7ca5de00b9dceff4e87602b2e5170858a54a1531e7dc201b2cf8731ef429490"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node22-none.json",
+      "bytes": 7401,
+      "sha256": "45b37526d33d5903cfb847dad6339aebe014819863ab125e1d0caf1a53567af2"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node22-none.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node22-none.stdout",
+      "bytes": 106,
+      "sha256": "3e3502262247baafddef257b0f5c5f1d6084f7513b13d179c2bf94647e3173f6"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node24-gc-process.json",
+      "bytes": 275,
+      "sha256": "dc7472c8419ee842b789c5db3198e3e1bb90d7b54486648b7e766f829e34dd59"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node24-gc.json",
+      "bytes": 7389,
+      "sha256": "cabba712f3021d7c46651e2ac29eb7523271a8d5bad5dc66cd701756fdfea9e2"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node24-gc.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node24-gc.stdout",
+      "bytes": 104,
+      "sha256": "62666c5fd057a3099d06ff85092abce38e599593861bc166e12672e36558393c"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node24-none-process.json",
+      "bytes": 279,
+      "sha256": "648b20907ebc0db829b1d866bf2ec1f61ba74ce6b7181f5e60455ebe20f99741"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node24-none.json",
+      "bytes": 7392,
+      "sha256": "d83789a1afe1ab270b67efb668836f994b5d977bd410f7640b96677b88b51b32"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node24-none.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "investigation/fetch-abort-v2-node24-none.stdout",
+      "bytes": 106,
+      "sha256": "b4814f8e049675c2a3b023a69de5dacb271f0e84f1b045bc8e1f9a13749b7360"
+    },
+    {
+      "file": "investigation/investigation-index.json",
+      "bytes": 4183,
+      "sha256": "7809a17c6e07ce8c1cc4507a8ed0d380e4eb9e475736e897fbfc282422313307"
+    },
+    {
+      "file": "investigation/pinned-source/arborist-reify.js",
+      "bytes": 55896,
+      "sha256": "a993e32062ea6d363b285a33e327bdf5c2191346ce11fccc576fa7c36fbd969a"
+    },
+    {
+      "file": "investigation/pinned-source/arborist-signal-handling.js",
+      "bytes": 2245,
+      "sha256": "d87d5e87a6ed0ed5e52fecd1348cabb946ff8867da695feb84a815acadde2a55"
+    },
+    {
+      "file": "investigation/pinned-source/manifest.json",
+      "bytes": 6057,
+      "sha256": "eb0b201f3119785ad92d8b85a8028186f0b5a1998cae9550f89d0386cc9daae7"
+    },
+    {
+      "file": "investigation/pinned-source/npm-LICENSE",
+      "bytes": 9742,
+      "sha256": "7610d223851f421d315df5e77974f1c68a04b97e02060e5bbbcf13d95e3ca257"
+    },
+    {
+      "file": "investigation/pinned-source/opencode-LICENSE",
+      "bytes": 1065,
+      "sha256": "625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b"
+    },
+    {
+      "file": "investigation/pinned-source/opencode-config.ts",
+      "bytes": 26924,
+      "sha256": "b0fd57d860661ce70e7fbd06e7f2cc24417c70d3db4207ad97129ac1b649997e"
+    },
+    {
+      "file": "investigation/pinned-source/opencode-core-package.json",
+      "bytes": 4264,
+      "sha256": "a5755478ee72f2d1d289a41975d70f6f35f26ff2220c78be2a26b187f3e2eef1"
+    },
+    {
+      "file": "investigation/pinned-source/opencode-flags.ts",
+      "bytes": 3298,
+      "sha256": "f387ba5da5b24bb8fa316c8bc32aac778552c7bb199b42ed17adef03714ce6c5"
+    },
+    {
+      "file": "investigation/pinned-source/opencode-instance-handler.ts",
+      "bytes": 3568,
+      "sha256": "7fa2b632158fcb9fc74194bdb1ebc77428247119a1feb13afc00b0f4bd35a9a4"
+    },
+    {
+      "file": "investigation/pinned-source/opencode-instance-store.ts",
+      "bytes": 8605,
+      "sha256": "c58f544c50acbe6cfe78b198507e67cc4e76e488b4abddc00b66d7f4786ffa92"
+    },
+    {
+      "file": "investigation/pinned-source/opencode-npm.ts",
+      "bytes": 9072,
+      "sha256": "e43b39cad6096633471e30615770512b972fd2931dd0a0bb7df774be38b945a7"
+    },
+    {
+      "file": "investigation/pinned-source/opencode-plugin.ts",
+      "bytes": 11275,
+      "sha256": "2d522b8891e5cc3087e6bb1064c93a0b58fc8b0a9678c524f4c3ae4dda029df8"
+    },
+    {
+      "file": "investigation/pinned-source/source-records.json",
+      "bytes": 4687,
+      "sha256": "97a51459c033e4c040c60bc2411607f5ced2406c811515fc984f08dcda3b6e7c"
+    },
+    {
+      "file": "investigation/pinned-source/undici-LICENSE",
+      "bytes": 1090,
+      "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+    },
+    {
+      "file": "investigation/pinned-source/undici-fetch-node22.js",
+      "bytes": 82102,
+      "sha256": "ab80f3a37eb928c43e6b540ae2818d130c58cc28a2144a65ed25c9a3365c1932"
+    },
+    {
+      "file": "investigation/pinned-source/undici-fetch-node24.js",
+      "bytes": 89638,
+      "sha256": "2cf8903bb2c17d83794edbd800adac4e8077cf9a21d315acf812d2f614e24bd6"
+    },
+    {
+      "file": "validation/false-close-timestamp-mutant-red-process.json",
+      "bytes": 354,
+      "sha256": "3d3528d7d270f833b354f2e9e54ccc7473db8cc7e13c893d4804c8418d66bec5"
+    },
+    {
+      "file": "validation/false-close-timestamp-mutant-red.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/false-close-timestamp-mutant-red.stdout",
+      "bytes": 2816,
+      "sha256": "570280a76662b04989124eb66ddd9b11a4c370b5b232388accbf8354554fdd23"
+    },
+    {
+      "file": "validation/observer-mutant.mjs",
+      "bytes": 15124,
+      "sha256": "a54d7c4ba4e4afd5c8c80ccfe05584dcac87a4a055736a823989b7aba2c14369"
+    },
+    {
+      "file": "validation/observer-original.mjs",
+      "bytes": 15146,
+      "sha256": "c36f817d1c04c23910529f79743aed1ac98ef41da004f0cc918f75d6e42b2087"
+    },
+    {
+      "file": "validation/restored-green-process.json",
+      "bytes": 337,
+      "sha256": "775816f090811c2b820e71df35a82d3d63da27d9e0aa30c22bbf41978d1737ac"
+    },
+    {
+      "file": "validation/restored-green.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/restored-green.stdout",
+      "bytes": 2061,
+      "sha256": "510b81860a950407350510e781b41ef86782a4717ef34001946b9031b6ac89dd"
+    },
+    {
+      "file": "validation/structure-process.json",
+      "bytes": 229,
+      "sha256": "3db0d55fd494975a76ff469bc444ecb4f583d1f04d5c5d681762bbb90ed4897f"
+    },
+    {
+      "file": "validation/structure.stderr",
+      "bytes": 1951,
+      "sha256": "93cbcb143659612f4cb3855a1863f352f82794bcf4bebb804337b11d649990fa"
+    },
+    {
+      "file": "validation/structure.stdout",
+      "bytes": 169,
+      "sha256": "f47f4844d13182a37683041987752fd97bcc89ac7be76df720fe1769069b1bd8"
+    },
+    {
+      "file": "validation/typecheck-process.json",
+      "bytes": 228,
+      "sha256": "90aa1e8a41a637e7584a0203d0a8da3fa3c69214206e0765b53347b2983eb2a0"
+    },
+    {
+      "file": "validation/typecheck.stderr",
+      "bytes": 150,
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829"
+    },
+    {
+      "file": "validation/typecheck.stdout",
+      "bytes": 45,
+      "sha256": "b7203e4957545193aa833b1852519fb3f6da517145e9678628180300e042ddd3"
+    },
+    {
+      "file": "validation/unit-green-process.json",
+      "bytes": 333,
+      "sha256": "60191fcc17843f7ebf95d94de5098832368ed8be5775d14a1348f477d88f2ea8"
+    },
+    {
+      "file": "validation/unit-green.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/unit-green.stdout",
+      "bytes": 2059,
+      "sha256": "45753bc58138b3a0633fd79ad8340825b1c8f4fd93eca7bdb1a4bec2aec2df81"
+    },
+    {
+      "file": "validation/validation.json",
+      "bytes": 2197,
+      "sha256": "707336c0639f0510afa4886ace653d406234a1744cfc55d2747f09b3809b4c0c"
+    }
+  ],
+  "excludedDisposableRuntimeFiles": [
+    "investigation/arborist-window-native/config/opencode/.gitignore",
+    "investigation/arborist-window-native/data/opencode/log/opencode.log",
+    "investigation/arborist-window-native/data/opencode/opencode.db",
+    "investigation/arborist-window-native/data/opencode/opencode.db-shm",
+    "investigation/arborist-window-native/data/opencode/opencode.db-wal",
+    "investigation/arborist-window-native/state/opencode/locks/60db50e0e7d2dd23a74665fa881a2be4ecf224f0.lock/heartbeat",
+    "investigation/arborist-window-native/state/opencode/locks/60db50e0e7d2dd23a74665fa881a2be4ecf224f0.lock/meta.json"
+  ],
+  "notes": [
+    "Conclusions use corrected fetch-abort-v2 probes; original probe outputs and their measurement limitation are retained.",
+    "Node22 GC control closed0/6 within800ms; Node24 GC control closed6/6; Node24 selected with exact executable pin.",
+    "One targeted Arborist window probe was inconclusive; no configuration or grace change was made."
+  ]
+}

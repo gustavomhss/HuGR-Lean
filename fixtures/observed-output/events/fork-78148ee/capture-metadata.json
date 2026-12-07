@@ -1,0 +1,339 @@
+{
+  "capturedAt": "2026-12-05T05:46:31.498Z",
+  "producer": "fork",
+  "sourceSha": "78148ee9603ece58103653fd4e39a3e95e748203",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/workspace/scratch/4a5060ca59f0/events-producer-ws-fork/build/src/bin/chrome-devtools-mcp.js",
+    "--headless",
+    "--isolated",
+    "--executablePath=/tmp/chromium",
+    "--chrome-arg=--no-sandbox",
+    "--chrome-arg=--disable-dev-shm-usage",
+    "--no-usage-statistics",
+    "--no-performance-crux",
+    "--experimental-page-id-routing"
+  ],
+  "node": "v24.22.3",
+  "browser": "Chromium 158.0.8127.0",
+  "browserSha256": "1f698044a68e18c1ce0cce74be25413f176806f19f15a44de5bb02cd578996af",
+  "captureScriptSha256": "9a266cb129862c294ca989326a60eaee8ef60171887a7d0f29680b6652f89d6a",
+  "fixtureScriptSha256": "f5ee277cb00130d0ecdcb386aaee0a04688ddd8ae2a0fbed656d0caa3d3bf99f",
+  "host": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "6.18.64"
+  },
+  "fixtureUrl": "http://127.0.0.1:36173/",
+  "pageId": 2,
+  "calls": [
+    {
+      "label": "initialize",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2024-11-05",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "hugr-lean-w0-native-capture",
+          "version": "1.0.0"
+        }
+      },
+      "startedAt": "2026-12-05T05:46:28.086Z",
+      "endedAt": "2026-12-05T05:46:29.661Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "tools-list",
+      "id": 2,
+      "method": "tools/list",
+      "params": {},
+      "startedAt": "2026-12-05T05:46:29.662Z",
+      "endedAt": "2026-12-05T05:46:29.670Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "open-fixture",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "new_page",
+        "arguments": {
+          "url": "http://127.0.0.1:36173/"
+        }
+      },
+      "startedAt": "2026-12-05T05:46:29.671Z",
+      "endedAt": "2026-12-05T05:46:30.032Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "ws-open-alpha",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate_script",
+        "arguments": {
+          "pageId": 2,
+          "function": "async () => await window.openChannel('alpha')"
+        }
+      },
+      "startedAt": "2026-12-05T05:46:30.033Z",
+      "endedAt": "2026-12-05T05:46:30.239Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "connections-1",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "list_websocket_connections",
+        "arguments": {
+          "pageId": 2
+        }
+      },
+      "startedAt": "2026-12-05T05:46:30.391Z",
+      "endedAt": "2026-12-05T05:46:30.397Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "window-1-ws-recovery",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "list_websocket_messages",
+        "arguments": {
+          "pageId": 2,
+          "wsId": 1,
+          "pageSize": 50
+        }
+      },
+      "startedAt": "2026-12-05T05:46:30.398Z",
+      "endedAt": "2026-12-05T05:46:30.400Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "ws-same-document-navigation",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate_script",
+        "arguments": {
+          "pageId": 2,
+          "function": "() => { history.pushState({}, '', '/?phase=second'); return location.href; }"
+        }
+      },
+      "startedAt": "2026-12-05T05:46:30.401Z",
+      "endedAt": "2026-12-05T05:46:30.604Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "ws-open-beta",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate_script",
+        "arguments": {
+          "pageId": 2,
+          "function": "async () => await window.openChannel('beta')"
+        }
+      },
+      "startedAt": "2026-12-05T05:46:30.605Z",
+      "endedAt": "2026-12-05T05:46:30.808Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "window-2-ws-order",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "list_websocket_messages",
+        "arguments": {
+          "pageId": 2,
+          "wsId": 1,
+          "pageSize": 50
+        }
+      },
+      "startedAt": "2026-12-05T05:46:30.960Z",
+      "endedAt": "2026-12-05T05:46:30.961Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "connections-2",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "list_websocket_connections",
+        "arguments": {
+          "pageId": 2
+        }
+      },
+      "startedAt": "2026-12-05T05:46:30.967Z",
+      "endedAt": "2026-12-05T05:46:30.969Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "connections-3-interrupted",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "list_websocket_connections",
+        "arguments": {
+          "pageId": 2,
+          "includePreservedConnections": true
+        }
+      },
+      "startedAt": "2026-12-05T05:46:31.123Z",
+      "endedAt": "2026-12-05T05:46:31.126Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "window-3-ws-interrupted",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "list_websocket_messages",
+        "arguments": {
+          "pageId": 2,
+          "wsId": 1,
+          "pageSize": 50
+        }
+      },
+      "startedAt": "2026-12-05T05:46:31.128Z",
+      "endedAt": "2026-12-05T05:46:31.129Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "connections-beta",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "list_websocket_connections",
+        "arguments": {
+          "pageId": 2
+        }
+      },
+      "startedAt": "2026-12-05T05:46:31.129Z",
+      "endedAt": "2026-12-05T05:46:31.130Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "window-4-ws-one-row",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "list_websocket_messages",
+        "arguments": {
+          "pageId": 2,
+          "wsId": 2,
+          "pageSize": 50
+        }
+      },
+      "startedAt": "2026-12-05T05:46:31.130Z",
+      "endedAt": "2026-12-05T05:46:31.131Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "control-ws-retention",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "list_websocket_messages",
+        "arguments": {
+          "pageId": 2,
+          "wsId": 2,
+          "pageSize": 3
+        }
+      },
+      "startedAt": "2026-12-05T05:46:31.302Z",
+      "endedAt": "2026-12-05T05:46:31.304Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "control-ws-previews",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "list_websocket_messages",
+        "arguments": {
+          "pageId": 2,
+          "wsId": 2,
+          "filter": "long:"
+        }
+      },
+      "startedAt": "2026-12-05T05:46:31.454Z",
+      "endedAt": "2026-12-05T05:46:31.455Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "control-ws-newlines",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "list_websocket_messages",
+        "arguments": {
+          "pageId": 2,
+          "wsId": 2,
+          "filter": "line one"
+        }
+      },
+      "startedAt": "2026-12-05T05:46:31.456Z",
+      "endedAt": "2026-12-05T05:46:31.457Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "control-invalid-page",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "list_network_requests",
+        "arguments": {
+          "pageId": 999999,
+          "pageSize": 1
+        }
+      },
+      "startedAt": "2026-12-05T05:46:31.458Z",
+      "endedAt": "2026-12-05T05:46:31.459Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    },
+    {
+      "label": "producer-live-after-windows",
+      "id": 19,
+      "method": "ping",
+      "params": {},
+      "startedAt": "2026-12-05T05:46:31.459Z",
+      "endedAt": "2026-12-05T05:46:31.460Z",
+      "producerPid": 16,
+      "producerAliveAfterResult": true
+    }
+  ],
+  "fixtureRequests": [
+    {
+      "method": "GET",
+      "path": "/"
+    }
+  ],
+  "producerExit": {
+    "code": 0,
+    "signal": null
+  },
+  "newConsumerContext": "not established; one stdio capture client, fresh native harness/model proof pending",
+  "byteBoundary": "MCP stdio response line verbatim; text files are exact decoded text block bytes"
+}

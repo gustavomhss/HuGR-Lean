@@ -1,0 +1,315 @@
+{
+  "schema": "contract-p13-final-evidence-review-1",
+  "reviewer": "Lamport",
+  "reviewerRole": "Independent method/integration reviewer; distinct from the fresh semantic Lamport agent",
+  "independent": true,
+  "status": "PASS",
+  "stage": "Completed evidence and interpretation review before final commit; final delivery review remains separate",
+  "reviewedAtUTC": "2026-12-07T03:48:41.019408Z",
+  "campaignID": "P13-20261206-contract-replication-1",
+  "draftRoot": "/tmp/louis100-p13-results-draft-20261206",
+  "executionCommit": "42484dabc7c7411603714bc763e97bf464e21bbf",
+  "qualifiedMethodCommit": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+  "finalCandidateCommit": null,
+  "blocks": [],
+  "resolvedFindings": [
+    {
+      "id": "L-F01",
+      "file": "grading/README.md",
+      "finding": "The new prose said eight delivered contexts, but the public packet contains 14: four each for C01, C02 and C03, and two for the byte-identical singleton C04.",
+      "resolution": "Coordinator changed only the prose count to 14; this reviewer checked the corrected text and the unchanged packet hash."
+    }
+  ],
+  "verification": {
+    "originalArchiveSHA256": "d589b69913ad7c5675d51415894c2014a0986f8196ff7448e3ff9960e2cec33d",
+    "originalReportSHA256": "ef9aedac1c3dfc1ad96b294712f17458927c7612dde5e6d9980e410cbde71d39",
+    "packetSHA256": "c724c2ec6ae924a74e9c1072b37e3a3e0ab121ab05893b3eb26700ed8fd2107e",
+    "mappingSHA256": "4c8c7b184be22f883f100683a5d518ad9aac2dedaf37e77abccb5e622a38c9d4",
+    "archiveFilesVerified": 1307,
+    "retainedLiveFiles": 1277,
+    "sourceFilesVerified": 19,
+    "productionCLIAndPackageDependenciesUnchanged": true,
+    "nativeSlots": 32,
+    "qualifiedObservations": 32,
+    "uniqueSDKAttempts": 32,
+    "nativeRetries": 0,
+    "SDKUsageMatchedExternalSSEMetadataSlots": 32,
+    "inputTokens": 86928,
+    "outputTokens": 30670,
+    "completeTokens": 117598,
+    "cleanupProcessReceiptsVerified": 96,
+    "minimumResourceGapMilliseconds": 10007.455993000185,
+    "maximumWorkflowMilliseconds": 79911.25059000001,
+    "availableProcessStatusReadings": 42439,
+    "processStatusENOENTReadings": 5,
+    "separateSocketENOENTReadings": 3,
+    "originalJudgmentsByteExactToSealedCopies": true,
+    "adjudicationRecordedAfterBothSeals": true,
+    "all32PacketAnswersMatchedOriginalTerminalRows": true,
+    "all32PacketPromptsAndPublicContractsMatchedRetainedExecutionBytes": true,
+    "onlyDeclaredConflictingBooleansChanged": 7,
+    "criticalAgreementBeforeAdjudication": {
+      "agreed": 194,
+      "total": 200
+    },
+    "wholeAnswerAgreementBeforeAdjudication": {
+      "agreed": 31,
+      "total": 32
+    },
+    "diagnosticsPreservedSeparatelyForEachReviewer": true,
+    "commonCriticalCorrectAfterAdjudication": 192,
+    "commonCriticalPlanned": 200,
+    "wholeAnswersCorrectAfterAdjudication": 11,
+    "qualifiedTaskCredits": 11,
+    "allCriticalCorrectButWholeFalseWithRecordedUnsupportedClaims": 13,
+    "decisionAndSensitivityRecomputedFromSealedJudgmentsAndExactMapping": true,
+    "useDisposition": "HOLD under current and explicit contracts",
+    "untouchedIndependentReviewsAlsoYieldHOLDForBothContracts": true,
+    "alternativeCreditingR09StillHOLD": true
+  },
+  "adjudicationReview": [
+    {
+      "conflicts": [
+        "R03/K06/correct",
+        "R04/K06/correct",
+        "R13/K06/correct",
+        "R29/K06/correct",
+        "R31/K06/correct"
+      ],
+      "assessment": "Accepted as a disclosed contextual reading, not the only possible interpretation. The full question asks what this result establishes, the responses give a negative delivery answer and discuss the five supplied receipts. Reading the negative prose within that invocation/result scope is defensible. It must not be restated as evidence of universal nondelivery. The stricter sealed reading and its effect remain available; other unsupported request-attribution claims still defeat whole correctness where recorded."
+    },
+    {
+      "conflicts": [
+        "R29/whole_answer_correct"
+      ],
+      "assessment": "Accepted conditional on the same disclosed delivery-scope reading. The complete answer has the exact five addresses, three source occurrences, exact reuse/equal-payload groups and no identity/order inference; it qualifies destination_cluster with where supplied and states the provided-call/result scope. Both sealed unsupported-extra-assertion lists are empty. The original House whole=false remains unchanged and visible."
+    },
+    {
+      "conflicts": [
+        "R09/K01/correct"
+      ],
+      "assessment": "Accepted as failure to perform the explicitly requested shared grouping. Original values and the delivered =2 reference establish revision 7/released for both indices 2 and 7; the response splits them into separate named groups. This is grouping incompleteness, not a wrong numeric revision claim. The disclosed alternative credits their semantic union and still yields HOLD because whole-answer correctness remains 3/8 versus Native 4/8."
+    }
+  ],
+  "conditionResults": {
+    "native-current": {
+      "criticalCorrect": 47,
+      "criticalPlanned": 50,
+      "wholeCorrect": 4,
+      "answers": 8,
+      "completeTokens": 32601
+    },
+    "lean-current": {
+      "criticalCorrect": 49,
+      "criticalPlanned": 50,
+      "wholeCorrect": 3,
+      "answers": 8,
+      "completeTokens": 24861
+    },
+    "native-explicit": {
+      "criticalCorrect": 49,
+      "criticalPlanned": 50,
+      "wholeCorrect": 3,
+      "answers": 8,
+      "completeTokens": 33905
+    },
+    "lean-explicit": {
+      "criticalCorrect": 47,
+      "criticalPlanned": 50,
+      "wholeCorrect": 1,
+      "answers": 8,
+      "completeTokens": 26231
+    }
+  },
+  "documentAssessment": "The main README, grading README, index and result summary accurately distinguish completed execution from the unfavorable use decision, complete tokens from reported monetary cost and independent billing, and common semantics from contract compliance. Claims of limited administrative blinding, dependent repetitions, previously inspected corpus, unchanged production behavior and preserved P11/P12 unknowns are appropriately bounded. Final-candidate delivery qualification is not substituted by historical execution CI.",
+  "limits": [
+    "This is a final evidence/integration review, not a third blind grading round. Full contextual inspection focused on the seven actual disputes and the named concrete failures; all aggregate and hash checks were independently recomputed.",
+    "Reviewer-isolation assertions are supported by the retained setup and sealed attestations; a seal alone does not prove prior isolation. This reviewer opened semantic/private files only after both actual seals were provided.",
+    "No claim is made that the contextual delivery reading is uniquely compelled. Its stricter alternative is preserved, and the reported sensitivity is limited to the actual independent reviews and specified grouping alternative.",
+    "This PASS covers the exact reviewed evidence bytes and texts, not an as-yet-unpublished final commit or unobserved final CI. It leaves the original method approval immutable.",
+    "Provider-internal work and independently billed monetary cost remain unknown. Reported cost zero and local transport completion are not independent billing or acceptance counts."
+  ],
+  "remainingDeliveryGates": [
+    "Inspect the final candidate diff and exact published commit, preserving the 19 qualified sources and all original evidence/judgments.",
+    "Review fresh exact-candidate Linux integration CI and the same-SHA preparation result; keep those receipts separate from the original execution/qualification.",
+    "Retain the live branch at 42484dabc7c7411603714bc763e97bf464e21bbf; no recreation, model rerun, repair, replacement or resume."
+  ],
+  "reviewedArtifacts": [
+    {
+      "file": "grading/house/seal.json",
+      "bytes": 578,
+      "sha256": "b070ab33345a6562e27af19fcd2d3f77130077919885162ff971c7f10237cbed"
+    },
+    {
+      "file": "grading/house/judgments.json",
+      "bytes": 142885,
+      "sha256": "b86ff58ce0cfb76b90009fe880dad56e0f0d2e03a514fedbe6af21629d13f12a"
+    },
+    {
+      "file": "grading/lamport/seal.json",
+      "bytes": 582,
+      "sha256": "7e8b22b9658c7336ca8a1a5b9e94fc62b93baea2de0897bbb87b0f378fa27727"
+    },
+    {
+      "file": "grading/lamport/judgments.json",
+      "bytes": 173170,
+      "sha256": "41906352ba281a80c61b66455e673999deeb89aaf960e62a1903edbdbc1593f6"
+    },
+    {
+      "file": "grading-packet/reviewer/packet.json",
+      "bytes": 844988,
+      "sha256": "c724c2ec6ae924a74e9c1072b37e3a3e0ab121ab05893b3eb26700ed8fd2107e"
+    },
+    {
+      "file": "grading-packet/private/mapping.json",
+      "bytes": 105117,
+      "sha256": "4c8c7b184be22f883f100683a5d518ad9aac2dedaf37e77abccb5e622a38c9d4"
+    },
+    {
+      "file": "grading/initial-reconciliation.json",
+      "bytes": 2143,
+      "sha256": "afb5e250bdf5161616939b2f497cabc0c85e108d15d71e6488f9093003773ffc"
+    },
+    {
+      "file": "grading/resolutions.json",
+      "bytes": 7931,
+      "sha256": "b0199fe2f833a8d568deb687df74c887feee84c21187f0754807affaa6b29ebd"
+    },
+    {
+      "file": "grading/reconciliation.json",
+      "bytes": 136962,
+      "sha256": "8f889c5362880aea4ae59eefdccc4f99cefad2b4486cd1f3f1d232d86191492c"
+    },
+    {
+      "file": "grading/sensitivity.json",
+      "bytes": 10438,
+      "sha256": "71246096d4b53567571e213d7dcea73abd00a2f0743d8ad119c78bbae78d9f1d"
+    },
+    {
+      "file": "decision.json",
+      "bytes": 10142,
+      "sha256": "e8b73f41cb24403ca9ea87b606d79837016e5d871b1072a3350dff459a6bf670"
+    },
+    {
+      "file": "README.md",
+      "bytes": 16094,
+      "sha256": "22843bea07ae8ff8446db6756fec3053cbdfeb683c3e5928319d3a5cf8630d36"
+    },
+    {
+      "file": "analysis/derive-decision.py",
+      "bytes": 11345,
+      "sha256": "6de3aecec36851348c2cdd83be7ed46c3cda6ce4898a7ad2b9054d39aa7f0fc0"
+    },
+    {
+      "file": "ci-artifact.zip",
+      "bytes": 3602187,
+      "sha256": "d589b69913ad7c5675d51415894c2014a0986f8196ff7448e3ff9960e2cec33d"
+    },
+    {
+      "file": "terminal-report.json",
+      "bytes": 52247,
+      "sha256": "ef9aedac1c3dfc1ad96b294712f17458927c7612dde5e6d9980e410cbde71d39"
+    },
+    {
+      "file": "accounting.json",
+      "bytes": 8906,
+      "sha256": "db1f2f6fa4d228cf134fc97dfdb33a6bb9c3d556af0a0bd7f4a4152b2049a424"
+    },
+    {
+      "file": "slot-ledger.json",
+      "bytes": 50122,
+      "sha256": "ec805a06cbb89557455b31992449d51112bce191f715be0912c534cf86120141"
+    },
+    {
+      "file": "view-sizes.json",
+      "bytes": 1056,
+      "sha256": "904b4bc7a320daf7a1cce524592b0c99ee8e63f5558f730c3d61ceb589ee55ce"
+    },
+    {
+      "file": "grading-context.json",
+      "bytes": 3728,
+      "sha256": "c4611ea561717f4cc7271b0d412d670b52ba717a63f310988b4aa98ab3eed123"
+    },
+    {
+      "file": "grading/README.md",
+      "bytes": 4164,
+      "sha256": "c696e14a6eb509154ba4039eb85105af63822a0fc073893d778b0b3239997696"
+    },
+    {
+      "file": "grading/house/review.md",
+      "bytes": 9379,
+      "sha256": "83aacca58ed78863b2f4b5ed202aed886995636e93593b07873fb6d9e4b94264"
+    },
+    {
+      "file": "grading/lamport/review.md",
+      "bytes": 9006,
+      "sha256": "86e9d12fda1818145946cdbf3c7d3a03669b2db35cbdd8922361f5b1442671d4"
+    },
+    {
+      "file": "analysis/derive-accounting.py",
+      "bytes": 10280,
+      "sha256": "55a9b5d6edc375c01cee5dcd014d2056f0b7e42092e0912e203aa3e9252431dd"
+    },
+    {
+      "file": "analysis/ingest-actions-artifact.py",
+      "bytes": 4153,
+      "sha256": "a6cb20d7f46649144c22aa9dd548e5c426adb74028764bba0ae61685bbc70170"
+    },
+    {
+      "file": "verification/archive-verification.json",
+      "bytes": 254326,
+      "sha256": "d7c2db6e96bfa46e42594fad6223a62ee15670499c56ca0a78eb01781aa4343d"
+    },
+    {
+      "file": "verification/execution-source-closure.json",
+      "bytes": 3332,
+      "sha256": "05457ed2c2158efff2bdc2790ef7f948d1aeb6521edded053f2bd9f2ca024f08"
+    },
+    {
+      "file": "verification/offline-copy-origin.json",
+      "bytes": 242911,
+      "sha256": "8b2a33ec48261e5184086f756a87078ec836681bed517784b236576cf68a0ac3"
+    },
+    {
+      "file": "verification/terminal-offline.json",
+      "bytes": 482,
+      "sha256": "0c006bb352612f0a0205a446028f63fbb361dd729529d62ccc3ec01e038ae990"
+    },
+    {
+      "file": "ci/actions-run.json",
+      "bytes": 12780,
+      "sha256": "223fed1e6ee1cbfdbbbed0b5b16eb6104a083f03f932b4aa6377efaa28122acf"
+    },
+    {
+      "file": "ci/actions-jobs.json",
+      "bytes": 3546,
+      "sha256": "912d8ebad993f17596ca4395d79b7e83d1e7e96c1ef4ad8339750501d2ed4ecc"
+    },
+    {
+      "file": "ci/artifact-metadata.json",
+      "bytes": 805,
+      "sha256": "1fddb490c667ad1310b240e05bab76506cc8604febaec2b7274596bc97858420"
+    },
+    {
+      "sourceFile": "/tmp/louis100-p13-index-README.md",
+      "plannedRepositoryFile": "fixtures/observed-output/contract-p13/README.md",
+      "bytes": 2163,
+      "sha256": "1b56cd1ae7e7e635211ac499385cbae9be10863d6211e7cebbf6dbfe27207166"
+    },
+    {
+      "sourceFile": "/tmp/louis100-p13-results-summary.md",
+      "plannedRepositoryFile": "docs/plans/observed-output/CLIENT-UTILITY-CONTRACT-P13-RESULTS.md",
+      "bytes": 3742,
+      "sha256": "2ec686e3b4fb4f63d377ea27db4840f8d5b73db0e5cc82620b029cb9fc5a36f4"
+    }
+  ],
+  "reviewActions": {
+    "sourceOrOriginalDataEdited": false,
+    "nativeExecutions": 0,
+    "providerRequests": 0,
+    "credentialAccess": false,
+    "ciInvocations": 0,
+    "remoteMutations": 0,
+    "newSemanticGradingRound": false
+  }
+}

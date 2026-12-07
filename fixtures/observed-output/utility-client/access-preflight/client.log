@@ -1,0 +1,31 @@
+timestamp=2026-12-05T16:17:56.722Z level=INFO run=3e67ed7b message="creating instance" directory=/workspace/scratch/4a5060ca59f0/lean-utility-access-preflight/cwd
+timestamp=2026-12-05T16:17:56.724Z level=INFO run=3e67ed7b message=fromDirectory directory=/workspace/scratch/4a5060ca59f0/lean-utility-access-preflight/cwd
+timestamp=2026-12-05T16:17:56.757Z level=INFO run=3e67ed7b message=bootstrapping directory=/workspace/scratch/4a5060ca59f0/lean-utility-access-preflight/cwd
+timestamp=2026-12-05T16:17:56.764Z level=INFO run=3e67ed7b message=loading path=/workspace/scratch/4a5060ca59f0/lean-utility-access-preflight/config/opencode/config.json
+timestamp=2026-12-05T16:17:56.765Z level=INFO run=3e67ed7b message=loading path=/workspace/scratch/4a5060ca59f0/lean-utility-access-preflight/config/opencode/opencode.json
+timestamp=2026-12-05T16:17:56.765Z level=INFO run=3e67ed7b message=loading path=/workspace/scratch/4a5060ca59f0/lean-utility-access-preflight/config/opencode/opencode.jsonc
+timestamp=2026-12-05T16:17:56.806Z level=INFO run=3e67ed7b message=loading path=/workspace/scratch/4a5060ca59f0/lean-utility-access-preflight/config-dir/opencode.json
+timestamp=2026-12-05T16:17:56.806Z level=INFO run=3e67ed7b message=loading path=/workspace/scratch/4a5060ca59f0/lean-utility-access-preflight/config-dir/opencode.jsonc
+timestamp=2026-12-05T16:17:57.078Z level=INFO run=3e67ed7b message="all LSPs are disabled"
+timestamp=2026-12-05T16:17:57.080Z level=INFO run=3e67ed7b message="all formatters are disabled"
+timestamp=2026-12-05T16:17:57.080Z level=INFO run=3e67ed7b message=init
+timestamp=2026-12-05T16:17:57.405Z level=INFO run=3e67ed7b message="creating instance" directory=/workspace/scratch/4a5060ca59f0
+timestamp=2026-12-05T16:17:57.406Z level=INFO run=3e67ed7b message=fromDirectory directory=/workspace/scratch/4a5060ca59f0
+timestamp=2026-12-05T16:17:57.446Z level=INFO run=3e67ed7b message=bootstrapping directory=/workspace/scratch/4a5060ca59f0
+timestamp=2026-12-05T16:17:57.461Z level=INFO run=3e67ed7b message=loading path=/workspace/scratch/4a5060ca59f0/lean-utility-access-preflight/config-dir/opencode.json
+timestamp=2026-12-05T16:17:57.462Z level=INFO run=3e67ed7b message=loading path=/workspace/scratch/4a5060ca59f0/lean-utility-access-preflight/config-dir/opencode.jsonc
+timestamp=2026-12-05T16:17:57.500Z level=INFO run=3e67ed7b message="all LSPs are disabled"
+timestamp=2026-12-05T16:17:57.501Z level=INFO run=3e67ed7b message="all formatters are disabled"
+timestamp=2026-12-05T16:17:57.501Z level=INFO run=3e67ed7b message=init
+timestamp=2026-12-05T16:17:57.506Z level=INFO run=3e67ed7b message=created id=ses_db90086fdffeZpNdOnDF5nujbn slug=quiet-harbor version=1.18.17 projectID=global directory=/workspace/scratch/4a5060ca59f0 path=workspace/scratch/4a5060ca59f0 workspaceID=undefined parentID=undefined title="Utility access preflight" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1796487477506 time.updated=1796487477506
+timestamp=2026-12-05T16:17:57.531Z level=INFO run=3e67ed7b message="event connected"
+timestamp=2026-12-05T16:17:58.289Z level=INFO run=3e67ed7b message=loop session.id=ses_db90086fdffeZpNdOnDF5nujbn step=0
+timestamp=2026-12-05T16:17:58.306Z level=INFO run=3e67ed7b message="shell tool using shell" shell=/usr/bin/bash
+timestamp=2026-12-05T16:17:58.427Z level=INFO run=3e67ed7b message="watcher backend" directory=/workspace/scratch/4a5060ca59f0 platform=linux backend=inotify
+timestamp=2026-12-05T16:17:58.439Z level=INFO run=3e67ed7b message="project copy refresh started" projectID=global
+timestamp=2026-12-05T16:17:58.442Z level=INFO run=3e67ed7b message="project copy refresh done" projectID=global updated=[] removed=[]
+timestamp=2026-12-05T16:17:58.463Z level=INFO run=3e67ed7b message="booting location services" directory=/workspace/scratch/4a5060ca59f0 workspaceID=undefined
+timestamp=2026-12-05T16:17:58.467Z level=INFO run=3e67ed7b message=process session.id=ses_db90086fdffeZpNdOnDF5nujbn messageID=msg_246ff7c15001jn4ubOH34sTkek
+timestamp=2026-12-05T16:17:58.469Z level=INFO run=3e67ed7b message=stream providerID=opencode modelID=big-pickle session.id=ses_db90086fdffeZpNdOnDF5nujbn small=false agent=utility-replay mode=primary
+timestamp=2026-12-05T16:17:58.475Z level=INFO run=3e67ed7b message="llm runtime selected" llm.runtime=ai-sdk llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-05T16:18:03.622Z level=ERROR run=3e67ed7b message="stream error" providerID=opencode modelID=big-pickle session.id=ses_db90086fdffeZpNdOnDF5nujbn small=false agent=utility-replay mode=primary error.error="AI_APICallError: Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"

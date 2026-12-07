@@ -1,0 +1,1398 @@
+{
+  "protocol": 11,
+  "status": "completed; independent semantic grading required",
+  "plannedWorkflows": 32,
+  "plannedFreshRequests": 32,
+  "plannedFinalAnswers": 32,
+  "attemptedRequests": 32,
+  "knownAttemptedRequests": 32,
+  "observedModelCalls": 32,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "primaryTotals": {
+    "native-current": 32601,
+    "lean-current": 24861,
+    "native-explicit": 33905,
+    "lean-explicit": 26231
+  },
+  "inputTotals": {
+    "native-current": 25106,
+    "lean-current": 17478,
+    "native-explicit": 25986,
+    "lean-explicit": 18358
+  },
+  "outputTotals": {
+    "native-current": 7495,
+    "lean-current": 7383,
+    "native-explicit": 7919,
+    "lean-explicit": 7873
+  },
+  "primaryTokens": 117598,
+  "knownPhysicalSubtotal": 117598,
+  "knownInputTokenSubtotal": 86928,
+  "knownOutputTokenSubtotal": 30670,
+  "conflictingAttemptIdentities": [],
+  "completedWorkflows": 32,
+  "structurallySuccessfulWorkflows": 32,
+  "reductionLeanVsNative": {
+    "current": 0.23741603018312318,
+    "explicit": 0.2263382981861083
+  },
+  "contractTokenDifference": {
+    "native": 1304,
+    "lean": 1370,
+    "interaction": 66
+  },
+  "allCriticalAnswersCorrect": null,
+  "taskCredit": null,
+  "promotion": "HOLD pending independent semantic grading",
+  "limitation": "Gateway dispatch is a transport observation, not proof of remote acceptance or provider billing. Unknown/incomplete usage remains unknown; original SDK/process receipts are retained.",
+  "campaignProtocol": 13,
+  "orchestrationProtocol": 13,
+  "campaignID": "P13-20261206-contract-replication-1",
+  "policy": {
+    "schema": "contract-p13-policy-1",
+    "plannedSlots": 32,
+    "maximumDispatchAttempts": 32,
+    "maximumDispatchAttemptsPerSlot": 1,
+    "operatorRetries": 0,
+    "replacementSlots": 0,
+    "modelRepairs": 0,
+    "availabilityModelProbes": 0,
+    "fallback": false,
+    "workflowMilliseconds": 300000,
+    "cleanupReserveMilliseconds": 10000,
+    "minimumIntervalAfterFinishMilliseconds": 10000,
+    "outputTokens": 4096,
+    "temperature": 0,
+    "resourceSampleMilliseconds": 100,
+    "hostRetries": "Pinned native policy unchanged; subsequent dispatches rejected locally and campaign stopped",
+    "transport": "One fixed OpenRouter POST per slot, budget consumed durably before dispatch; no forwarding retry or redirect",
+    "nativeCredential": "Synthetic per-slot credential only; real credential held by gateway, never native environment or configuration",
+    "configOverlay": {
+      "baseURL": "per-slot owned loopback gateway",
+      "apiKey": "per-slot synthetic credential",
+      "small_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "lsp": false,
+      "formatter": false
+    },
+    "unknownUsage": "Unknown remains unknown; independently observed unique SDK attempt usage retained"
+  },
+  "historicalEngineProtocol": 11,
+  "gateway": {
+    "schema": "contract-p13-gateway-1",
+    "mode": "live",
+    "stopped": false,
+    "closed": true,
+    "storageFailed": false,
+    "violations": [],
+    "totals": {
+      "dispatchAttempts": 32,
+      "forwardedRequests": 32,
+      "rejectedRequests": 0
+    },
+    "usageUnknown": true,
+    "forwardingMeaning": "ClientRequest finish is local transport completion, not remote acceptance or usage",
+    "slots": [
+      {
+        "slotID": "case-1-versions-native-current-1",
+        "ordinal": 1,
+        "reservedAt": "2026-12-07T02:56:25.423Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 72130,
+          "receivedBytes": 72130,
+          "sha256": "9e9f3f28bb15a0cdccfc32b6491d239d216eeaf7d5f1f4e5680af3240d1c36be",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 26902,
+          "sha256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+          "delivery": {
+            "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-1-versions-lean-current-1",
+        "ordinal": 2,
+        "reservedAt": "2026-12-07T02:57:12.491Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 66923,
+          "receivedBytes": 66923,
+          "sha256": "9a0edb04740d8101d941ad50fdaa7de0bc22ecd8579c8ad418a1d7eae03fd765",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 16468,
+          "sha256": "0963fb6d61412ad043b68022fb77630a2fc1b35f56f2e188a29d3d2896597d42",
+          "delivery": {
+            "userSHA256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-1-versions-native-explicit-1",
+        "ordinal": 3,
+        "reservedAt": "2026-12-07T02:57:44.406Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 68991,
+          "receivedBytes": 68991,
+          "sha256": "c87210b2a0aa4942badb917ce6e0edb3555cf6a525ece36ca91e6167926bb626",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 27543,
+          "sha256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+          "delivery": {
+            "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-1-versions-lean-explicit-1",
+        "ordinal": 4,
+        "reservedAt": "2026-12-07T02:59:04.323Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 71199,
+          "receivedBytes": 71199,
+          "sha256": "4849191ec0151cc60594677713020b9b7be6b0d97d3305d113f34adaad1631ad",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 17109,
+          "sha256": "b9c50aa9b15a6783c3d2d9fc1c666216f832ef7d42be1a5a1d4953a3c3ff46a8",
+          "delivery": {
+            "userSHA256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-2-partial-fanout-lean-current-1",
+        "ordinal": 5,
+        "reservedAt": "2026-12-07T02:59:45.428Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 91681,
+          "receivedBytes": 91681,
+          "sha256": "9d83153885c8129153519707a52aaa3bb0adf73efff370897962e7b0e0634928",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 6676,
+          "sha256": "9be413c4183cf8e3926628547071214ccea89711807fa9b05662f290dba297e2",
+          "delivery": {
+            "userSHA256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-2-partial-fanout-native-explicit-1",
+        "ordinal": 6,
+        "reservedAt": "2026-12-07T03:00:27.702Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 83752,
+          "receivedBytes": 83752,
+          "sha256": "378b2ab53a4511c5042b5a813281f92066f11174f1f605939b71ef7f7159a956",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 9718,
+          "sha256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+          "delivery": {
+            "userSHA256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-2-partial-fanout-lean-explicit-1",
+        "ordinal": 7,
+        "reservedAt": "2026-12-07T03:01:09.609Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 90306,
+          "receivedBytes": 90306,
+          "sha256": "34306261ae147a60690b00e0aa0c6e2a8ca9890de7115e5d9809ef48e5eced0e",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 7317,
+          "sha256": "24a50a2c186a2557896e649d5bde0d7eb6c232934cb6d897f87d07aa72d58400",
+          "delivery": {
+            "userSHA256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-2-partial-fanout-native-current-1",
+        "ordinal": 8,
+        "reservedAt": "2026-12-07T03:02:26.873Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 78807,
+          "receivedBytes": 78807,
+          "sha256": "5a378c29effea1e12465dfcaf08fd5915d3270a0cb8c1cfa706febe4aeaaea76",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 9077,
+          "sha256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+          "delivery": {
+            "userSHA256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-3-unrelated-equal-native-explicit-1",
+        "ordinal": 9,
+        "reservedAt": "2026-12-07T03:03:13.446Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 68228,
+          "receivedBytes": 68228,
+          "sha256": "704476af2ad43d81d1e58ee1f09e41c35a2bd83714e05a1ba2f9e65431f725fd",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 11542,
+          "sha256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+          "delivery": {
+            "userSHA256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-3-unrelated-equal-lean-explicit-1",
+        "ordinal": 10,
+        "reservedAt": "2026-12-07T03:04:00.133Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 73465,
+          "receivedBytes": 73465,
+          "sha256": "301fc6950d9fa8a8e4b8fdccd1931823b92010302cdf573381c5cca0f0cb8ae0",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 7502,
+          "sha256": "fee88904d9ab32263653537210a5a746a1bd0a7724734f36ca0476aa30569ea1",
+          "delivery": {
+            "userSHA256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-3-unrelated-equal-native-current-1",
+        "ordinal": 11,
+        "reservedAt": "2026-12-07T03:04:41.085Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 65431,
+          "receivedBytes": 65431,
+          "sha256": "23aa1b1411e00f1e082d57b4519c8dea1a7e77beed75ee161f3ef1b62d043360",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 10901,
+          "sha256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+          "delivery": {
+            "userSHA256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-3-unrelated-equal-lean-current-1",
+        "ordinal": 12,
+        "reservedAt": "2026-12-07T03:05:22.032Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 64312,
+          "receivedBytes": 64312,
+          "sha256": "48f78ef164e33a2cc76e106a4fe9c364687d890fd2bf71d4e06b4688eed34204",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 6861,
+          "sha256": "07d2cb5d2ad74233d82c159f8804d1e5c92212a95af8a48dcfc59a32b72a2770",
+          "delivery": {
+            "userSHA256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-4-no-gain-lean-explicit-1",
+        "ordinal": 13,
+        "reservedAt": "2026-12-07T03:06:01.507Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 28699,
+          "receivedBytes": 28699,
+          "sha256": "7181be6ec8b26fac033554aa52987e68a8aa32ddad16fef241742a516b12caed",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 5743,
+          "sha256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+          "delivery": {
+            "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-4-no-gain-native-current-1",
+        "ordinal": 14,
+        "reservedAt": "2026-12-07T03:06:29.476Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 31615,
+          "receivedBytes": 31615,
+          "sha256": "fb7ee318d2bff6828075a7052861c714e0865ca9ff7ac8a07604a5a9020b358e",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 5102,
+          "sha256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+          "delivery": {
+            "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-4-no-gain-lean-current-1",
+        "ordinal": 15,
+        "reservedAt": "2026-12-07T03:06:56.377Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 32382,
+          "receivedBytes": 32382,
+          "sha256": "c82e9693858161a866b51e0287b8b85bd0ce5f7901ecb23df29d8b086c7ae7ec",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 5102,
+          "sha256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+          "delivery": {
+            "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-4-no-gain-native-explicit-1",
+        "ordinal": 16,
+        "reservedAt": "2026-12-07T03:07:27.520Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 32808,
+          "receivedBytes": 32808,
+          "sha256": "0f3246214f7845a8a3e3d9661778cece1b2d2fa518b5e85b9c5564d1b7b5f8c4",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 5743,
+          "sha256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+          "delivery": {
+            "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-1-versions-lean-explicit-2",
+        "ordinal": 17,
+        "reservedAt": "2026-12-07T03:07:52.980Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 69989,
+          "receivedBytes": 69989,
+          "sha256": "b5995140182894a1e37898079c3492fbc4137c3054e3f48c73e55ab1501e585f",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 17109,
+          "sha256": "b9c50aa9b15a6783c3d2d9fc1c666216f832ef7d42be1a5a1d4953a3c3ff46a8",
+          "delivery": {
+            "userSHA256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-1-versions-native-explicit-2",
+        "ordinal": 18,
+        "reservedAt": "2026-12-07T03:08:25.900Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 69556,
+          "receivedBytes": 69556,
+          "sha256": "0d193fe528a253dca22cfd41c5675e25471242dec2271d43040fc58c180a164a",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 27543,
+          "sha256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+          "delivery": {
+            "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-1-versions-lean-current-2",
+        "ordinal": 19,
+        "reservedAt": "2026-12-07T03:09:33.281Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 66914,
+          "receivedBytes": 66914,
+          "sha256": "8b88ff4b186885b7ce2d8c506270091115c62d6477f65e46d1430d50906de157",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 16468,
+          "sha256": "0963fb6d61412ad043b68022fb77630a2fc1b35f56f2e188a29d3d2896597d42",
+          "delivery": {
+            "userSHA256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-1-versions-native-current-2",
+        "ordinal": 20,
+        "reservedAt": "2026-12-07T03:10:11.290Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 58439,
+          "receivedBytes": 58439,
+          "sha256": "382aecb80479f0817955469d35038823b42cd54db8f5b564cedc8bc8c714b0d5",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 26902,
+          "sha256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+          "delivery": {
+            "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-2-partial-fanout-native-current-2",
+        "ordinal": 21,
+        "reservedAt": "2026-12-07T03:10:47.614Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 92613,
+          "receivedBytes": 92613,
+          "sha256": "2541f5deed1a4452340574c9bec67cb7777208d589c8e0838b4a669682f6aa8c",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 9077,
+          "sha256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+          "delivery": {
+            "userSHA256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-2-partial-fanout-lean-explicit-2",
+        "ordinal": 22,
+        "reservedAt": "2026-12-07T03:11:30.865Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 90490,
+          "receivedBytes": 90490,
+          "sha256": "93c6dbcead8df320b1727dd428160fe9abaa7059a2b05f6cae948dc2d127624d",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 7317,
+          "sha256": "24a50a2c186a2557896e649d5bde0d7eb6c232934cb6d897f87d07aa72d58400",
+          "delivery": {
+            "userSHA256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-2-partial-fanout-native-explicit-2",
+        "ordinal": 23,
+        "reservedAt": "2026-12-07T03:12:16.272Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 84567,
+          "receivedBytes": 84567,
+          "sha256": "45b1c10481e472cb221e1a2b277a45274b1eefe560d42740a5b696503e89f40a",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 9718,
+          "sha256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+          "delivery": {
+            "userSHA256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-2-partial-fanout-lean-current-2",
+        "ordinal": 24,
+        "reservedAt": "2026-12-07T03:12:55.193Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 73076,
+          "receivedBytes": 73076,
+          "sha256": "95f1f00323467ffe151dd92af0fbf8b932d71c5d6f5d2dab684291f7fc92534e",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 6676,
+          "sha256": "9be413c4183cf8e3926628547071214ccea89711807fa9b05662f290dba297e2",
+          "delivery": {
+            "userSHA256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-3-unrelated-equal-lean-current-2",
+        "ordinal": 25,
+        "reservedAt": "2026-12-07T03:13:37.310Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 47476,
+          "receivedBytes": 47476,
+          "sha256": "7d60880d954cdb5f81f5b8b790bd554c5263141a7e37f88faa8fa62b5cd5f391",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 6861,
+          "sha256": "07d2cb5d2ad74233d82c159f8804d1e5c92212a95af8a48dcfc59a32b72a2770",
+          "delivery": {
+            "userSHA256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-3-unrelated-equal-native-current-2",
+        "ordinal": 26,
+        "reservedAt": "2026-12-07T03:14:06.874Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 56992,
+          "receivedBytes": 56992,
+          "sha256": "c762f5908585aae5375f168a048b4a1bc5fcc2804889f358548884bd4316c34c",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 10901,
+          "sha256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+          "delivery": {
+            "userSHA256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-3-unrelated-equal-lean-explicit-2",
+        "ordinal": 27,
+        "reservedAt": "2026-12-07T03:14:38.717Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 68252,
+          "receivedBytes": 68252,
+          "sha256": "3e776aa309534267e07f3b5ec3c183256372addee54b1cbc35f865fbce6060d3",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 7502,
+          "sha256": "fee88904d9ab32263653537210a5a746a1bd0a7724734f36ca0476aa30569ea1",
+          "delivery": {
+            "userSHA256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-3-unrelated-equal-native-explicit-2",
+        "ordinal": 28,
+        "reservedAt": "2026-12-07T03:15:21.314Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 68374,
+          "receivedBytes": 68374,
+          "sha256": "d68359d465d840a4ded6506b7e0e7bfba15f3ec19db2b41a1714cfa5be626b35",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 11542,
+          "sha256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+          "delivery": {
+            "userSHA256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-4-no-gain-native-explicit-2",
+        "ordinal": 29,
+        "reservedAt": "2026-12-07T03:16:04.359Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 32537,
+          "receivedBytes": 32537,
+          "sha256": "c82d7d3e21054f6c94c656a164a1596a0be3e7db53b2363fae8797346b1d887e",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 5743,
+          "sha256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+          "delivery": {
+            "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-4-no-gain-lean-current-2",
+        "ordinal": 30,
+        "reservedAt": "2026-12-07T03:16:30.544Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 31241,
+          "receivedBytes": 31241,
+          "sha256": "7040912c96412f4011753907e28039fbe5dfb1e7c8dd67838d0b05e340ce7571",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 5102,
+          "sha256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+          "delivery": {
+            "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-4-no-gain-native-current-2",
+        "ordinal": 31,
+        "reservedAt": "2026-12-07T03:16:56.358Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 31247,
+          "receivedBytes": 31247,
+          "sha256": "e59095c27ce9b1dc6ea21fb09b785959152775018059d6ab085134aac049912c",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 5102,
+          "sha256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+          "delivery": {
+            "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+            "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 690,
+                "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slotID": "case-4-no-gain-lean-explicit-2",
+        "ordinal": 32,
+        "reservedAt": "2026-12-07T03:17:34.394Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 33611,
+          "receivedBytes": 33611,
+          "sha256": "fd3a53d8e2654fcd08e4ddcab9428220599c5f69de03b17f1729509195884fdc",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 5743,
+          "sha256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+          "delivery": {
+            "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+            "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1328,
+                "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "maximumAuthorizedExternalDispatches": 32,
+  "gatewayDispatchAttempts": 32,
+  "gatewayForwardedRequests": 32,
+  "qualificationComplete": true,
+  "sourceIdentity": {
+    "executionFreezeCommit": "42484dabc7c7411603714bc763e97bf464e21bbf",
+    "qualificationSourceCommit": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+    "deliveredSourceTree": "af7d9732e7d5cc8890c848cff57591f463bd7b37",
+    "sourceSHA256": {
+      "scripts/observed-output/contract-p13/plan.mjs": "807cc745e8745727280e20821b4a57059b10dc050835a78589c7fa9cc0f76b27",
+      "scripts/observed-output/contract-p13/admission.mjs": "795db5d7a28fb71a50fbd83e01d3344a1974c695bd902b417389bd612332caf9",
+      "scripts/observed-output/contract-p13/native-run.mjs": "dff110cddad9cbb893520f79d9a7adc62e5f400de8071b976670c46e7ef5bff1",
+      "scripts/observed-output/contract-p13/runner.mjs": "d6e96ecc397af80f582b4608384a10a038c53b01c3a21a1b3f4f909b7836ad74",
+      "scripts/observed-output/contract-p13/gateway.mjs": "11656d257c9c4acd348f0ef1a4e02727c7c85a91fea8d7c72a9541e60dbbcdcd",
+      "scripts/observed-output/contract-p13/ci_network_bootstrap.py": "2aae2b182c7f1419bc909c9cf87881b8dd9e53c7ea3b84223659859bffb514b9",
+      "scripts/observed-output/contract-p13/test_ci_network_bootstrap.py": "5cb58583051fe8e3f45bbe269a144cf4e30dc2b5ff97448e72b65d0c999dfe73",
+      "fixtures/observed-output/contract-p13/planning/launch.py": "5900056d368b36e660c6a942f3615ae514050e795620823fb3de184ef0eb140d",
+      "fixtures/observed-output/contract-p13/planning/test_launch.py": "294a7288e6bf97a4aecdfe2d38fcf3bcab763ffa6636d3fa68c0a4d12bae2752",
+      ".github/workflows/contract-p13-replication.yml": "39f8abc976520f79f98cd2634b5f32dc51a083fa262474119cfd4b8dfc4d69ee",
+      "tests/contract-p13-driver.test.ts": "a5cf5d6a69a6545ec4ecc02d058320b27ba4f737f8ac65d8ce9684cfc872c826",
+      "tests/contract-p13-gateway.test.ts": "7cb0f61aa9e6da6ddce3e5ad747d5c5304320907bbd840c4ee13477e096e426c",
+      "tests/observed-output-native-stop-diagnostic.test.ts": "028a1cc40576ebe16a7dff1d17487d232ef16b1f1c88748ebb611db77af7fd74",
+      "scripts/observed-output/native-stop-diagnostic/observer.mjs": "3e75bf00b9395085eda1d3fa4b57143953922aab63f908eb49c11cc79e98a862",
+      "scripts/observed-output/native-stop-diagnostic/process.mjs": "ded2372923bb5759927fe29ca748d014f48b679bcc2df0c7f08975fcdefaf92b",
+      "diagnostics/native-stop-repro/resource-sampler.mjs": "fc8ed92f1432032167cfd4567f91396eb53e7302e36ca88982f831faa029f2df",
+      "diagnostics/native-stop-repro/owned-process-probe.mjs": "c1f674297a0406b6cda5b1e80bc26e8edf1daba42239215f679d92945457d4c3",
+      "diagnostics/native-stop-repro/ci-network-identity.mjs": "99b63fa074da46f598acf8c480c67e825c7f8f1b1f68802562287512477ef373",
+      "scripts/observed-output/integration-runtime.sh": "7b68421558cce1d835d202f20b7d05c5322c6e07bf7421ee5527183ae1b96c08"
+    }
+  },
+  "inputBundle": {
+    "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+    "pinsSHA256": "7c8c0b87740d7d015d0818c1101e2aa4ae7ecf0494393476295f27d5cc117ba9",
+    "methodSourceSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+    "historicalSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1"
+  },
+  "currentNativeInstallation": {
+    "schema": "contract-p13-current-native-installation-1",
+    "sourceFile": "/tmp/louis100-p13-evidence-47738843724-1/native-dependency-installation/report.json",
+    "directory": "/tmp/louis100-p13-dependencies-47738843724-1",
+    "installation": {
+      "file": "native-dependencies/current-installation.json",
+      "bytes": 8485,
+      "sha256": "4c882ef3aef3399ef0cffb0f7162b9e90507853f9c40ac906b18bff0a3a305c7"
+    },
+    "validationSHA256": "a85cc01d244dbf6a91e363c3181265da06f657c13787d9a0ab12c58e80409251"
+  },
+  "admissionSHA256": "1138a5c8de66653ffa7d37b105df08579137d9752efecb446fa040d5cca80f71",
+  "failure": null,
+  "failures": [],
+  "signals": []
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "json-pack-nominal-live-selection-1",
+  "selectedAtUTC": "2026-12-07T16:01:28.833008+00:00",
+  "sourceCommit": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60",
+  "sourceTree": "e9d134c5d78c7e931e85c09d5359a9fc11ba1d58",
+  "campaignID": "JSON-PACK-20261207-nominal-contract-v2-1",
+  "planSHA256": "40cfac55fc9dc546d96b2053703e84b5bac1dfc5ab0e0c6cc644068a2aa22162",
+  "selectedBranch": "codex/lean-json-pack-nominal-live-20261207",
+  "qualification": {
+    "runID": 47859831633,
+    "jobID": 146770623358,
+    "artifactID": 16078735512,
+    "archive": {
+      "file": "/tmp/lean-json-pack-nominal-qualified-ci.zip",
+      "bytes": 851075,
+      "sha256": "d69e404237a614fb8471ee08041523e9efc2ece0a37887c7048245080e3ba547"
+    },
+    "bothLiveOnlyStepsSkipped": true
+  },
+  "independentCIReview": {
+    "file": "/tmp/lean-next-nominal-review/ci-receipt.json",
+    "bytes": 5273,
+    "sha256": "b2cd774b3b55d73be3fafc5556b605d088f9e561b0f3d2e86b3b7b41b7554e90"
+  },
+  "reconcilerControls": {
+    "file": "/tmp/lean-nominal-reconcile-validation/run-1/receipt.json",
+    "bytes": 14387,
+    "sha256": "b25c68be614f11a522a6a9b096c314dca97fc49531144b574fefbeb67f02ce1c"
+  },
+  "contractReview": {
+    "file": "/workspace/scratch/b688d3c3e08f/lean-nominal-qualified/fixtures/observed-output/json-pack-nominal/contract-review-receipt.json",
+    "bytes": 8390,
+    "sha256": "5c6020c8f8b806f1d0727caed996b12f84f845832c8733ee829268fff8d5eeb1"
+  },
+  "frozenRefsVerified": [
+    {
+      "branch": "delivery/github-ready",
+      "head": "425e7d850ff18c7b027a8e9dd0a750a651561649",
+      "tree": "65cfb3011c958c8f230876c7b09c796ceba0d312"
+    },
+    {
+      "branch": "codex/lean-json-pack-nominal-20261207",
+      "head": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60",
+      "tree": "e9d134c5d78c7e931e85c09d5359a9fc11ba1d58"
+    },
+    {
+      "branch": "codex/lean-json-pack-readable-live-20261207",
+      "head": "2be297bd9a3f798b27a12ccae068671f21a13949",
+      "tree": "5f45868bd9374d72347d56933ce8899a41ebee85"
+    },
+    {
+      "branch": "codex/lean-json-pack-live-20261207",
+      "head": "7c53ae0d4d6ae74faba9a646c2ab896208026cf8",
+      "tree": "2e0534b81b20faf830e1ba948c93d18e8dfd98ba"
+    },
+    {
+      "branch": "codex/lean-contract-p13-live-20261206",
+      "head": "42484dabc7c7411603714bc763e97bf464e21bbf",
+      "tree": "8b6c95725e89c9c845ca8e032cc3233685b56a11"
+    }
+  ],
+  "previousReadableDisposition": "HOLD_INCOMPLETE; preserved, never retried or replaced",
+  "scope": "Fresh matched Native and Pack under prospectively frozen nominal-v2, unchanged questions, call arguments, result views and rubric",
+  "maximumAttempts": 32,
+  "maximumAttemptsPerPosition": 1,
+  "retries": 0,
+  "replacementSlots": 0,
+  "modelRepairs": 0,
+  "availabilityModelProbes": 0,
+  "newModelCallsAtSelection": 0,
+  "apiKeyValueRead": false,
+  "credentialSource": "Existing Actions secret LEAN_OPENROUTER_NATIVE_TEST_KEY",
+  "productionActivation": false,
+  "semanticAcceptance": null,
+  "completeMinimumAchieved": null,
+  "completeTargetAchieved": null,
+  "leadReview": "Approved this specific qualified one-shot execution under the user authorization to continue; actual outputs and usage remain unknown."
+}

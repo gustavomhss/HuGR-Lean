@@ -1,0 +1,80 @@
+{
+  "scope": "Official Node distribution aligned with CI; offline integration only",
+  "nodeRuntime": {
+    "version": "v24.22.3",
+    "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+  },
+  "testsPassed": 52,
+  "typecheckExitCode": 0,
+  "structureExitCode": 0,
+  "priorPlatformNodeRejected": true,
+  "realProviderRequests": 0,
+  "nativeProbes": 0,
+  "archive": {
+    "file": "official-node-validation.zip",
+    "bytes": 8711,
+    "sha256": "d1e8c6910d23072b5e1e447707ada6329e07a9cb9860be945021ee95234c6727"
+  },
+  "files": [
+    {
+      "file": "official-node/SHASUMS256.txt",
+      "bytes": 3171,
+      "sha256": "06d17307d84ec057dd2783863f12cb228c9273f9424b330532e4e3699f5d47c9"
+    },
+    {
+      "file": "official-node/provenance.json",
+      "bytes": 2400,
+      "sha256": "82b236ba47ccb36ca01c0b0f48d415aeaf517b6daa46d224ba0834257ef75563"
+    },
+    {
+      "file": "official-node/sse-gc-test.json",
+      "bytes": 816,
+      "sha256": "eaf30b984b84b0b4b8e790bff8571b055fb52229707ea7626f60dab3e5ece6e0"
+    },
+    {
+      "file": "official-node/sse-gc-test.stdout",
+      "bytes": 355,
+      "sha256": "d4515041822b97aea2fcb54e050f2b17e8ab07401e1dfd30da9fef5cd27a39a6"
+    },
+    {
+      "file": "official-node/sse-gc-test.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "integration/default-runtime-rejection.log",
+      "bytes": 221,
+      "sha256": "184ee3d5dc835461a5b15211dd9e5df5b26edc6a75f61b700269719acb769822"
+    },
+    {
+      "file": "integration/structure-exit.json",
+      "bytes": 148,
+      "sha256": "13613b284719c71cd958ad5768f8e2e95f83e2dfeabe94ed360130ea3823c917"
+    },
+    {
+      "file": "integration/structure.log",
+      "bytes": 2120,
+      "sha256": "8efbcc5734dd2f3b5d2a8e45e41d0a4259f5a63e844c3ab782b4c9c9598c6f59"
+    },
+    {
+      "file": "integration/tests-exit.json",
+      "bytes": 467,
+      "sha256": "fb23f3ea37869e353b6ed8c85a4748f587bd75ef270b03625e1d3271859e6803"
+    },
+    {
+      "file": "integration/tests.log",
+      "bytes": 5923,
+      "sha256": "2f5f71a5906ac6d9f93c1c0479b82aa122ad6880252fe3e7e79ae5e46da1abe8"
+    },
+    {
+      "file": "integration/typecheck-exit.json",
+      "bytes": 148,
+      "sha256": "85449d789aab267f4a56ff5cb17f7b4c9c639ebc8040b1da94da9d9f249b6ffd"
+    },
+    {
+      "file": "integration/typecheck.log",
+      "bytes": 195,
+      "sha256": "049d9b860cc3989bb315fe7d38dbe357c86b6ee4c81703809b10ce0d235f69aa"
+    }
+  ]
+}

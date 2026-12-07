@@ -1,0 +1,23 @@
+{
+  "scope": "Prospective bootstrap-only workflow validation after full npm identity rejected the CI-provided distribution; no relaxed pins",
+  "sourceWorkflowSHA256": "ad39ab2ecc1044a6977e476ce55c2df6b442b0f0f91da166bcdb502594e230b6",
+  "validation": {
+    "yamlParsed": true,
+    "bashSyntaxScriptsChecked": 9,
+    "bootstrapBeforeIdentityAndAnyNpm": true
+  },
+  "independentReview": {
+    "reviewer": "Lamport agent",
+    "verdict": "No material blocker in restricted workflow delta; canonical exact-head CI still required",
+    "checked": [
+      "Archive SHA before extraction",
+      "Safe tar extraction",
+      "Node executable SHA",
+      "GITHUB_PATH consumed in later steps",
+      "Unchanged complete npm pin",
+      "Failed CI receipt retained before any npm attempt"
+    ]
+  },
+  "modelRequests": 0,
+  "newNativeProbes": 0
+}

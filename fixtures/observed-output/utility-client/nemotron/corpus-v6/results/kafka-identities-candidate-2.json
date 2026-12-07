@@ -1,0 +1,80 @@
+{
+  "id": "kafka-identities-candidate-2",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 945
+  },
+  "startedAt": "2026-12-05T20:33:45.442Z",
+  "sessionID": "ses_db816500affefdGqLyM7vQ7qmx",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "b036ecfe09ddc9517569917c81164224",
+      "spanId": "f715ff49d315e467",
+      "parentSpanId": "e05066df2787abd8",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502834-UncN9VaQUBLOy4lGXjhv",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"distinct_occurrences\": 4,\n    \"partition_offset_addresses\": [\n      {\"partition\": 0, \"offset\": 0},\n      {\"partition\": 1, \"offset\": 0},\n      {\"partition\": 0, \"offset\": 1},\n      {\"partition\": 1, \"offset\": 1}\n    ],\n    \"identifies_every_expected_partition\": false,\n    \"establishes_unlisted_partition_failed\": false\n  },\n  \"limitations\": [\n    \"Only partitions 0 and 1 were scanned (scanned_ranges covers exactly these two partitions).\",\n    \"The search scanned only the first 2 messages per partition (start=0, end=2) and stopped because the range was exhausted (stopped_reason=range_exhausted).\",\n    \"No information is provided about the total number of partitions in the topic, so we cannot determine whether other partitions exist or whether any unlisted partition failed.\",\n    \"Rows 2–4 contain empty arrays for all columns, so their payload content cannot be verified as identical to the first row; only their partition/offset coordinates are known.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 945,
+        "inputTokens": 693,
+        "outputTokens": 252,
+        "reported": {
+          "ai.usage.inputTokens": 693,
+          "ai.usage.inputTokenDetails.noCacheTokens": 693,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 252,
+          "ai.usage.outputTokenDetails.textTokens": 252,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 945,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 693,
+          "gen_ai.usage.output_tokens": 252
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 693,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 252,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 945,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "b036ecfe09ddc9517569917c81164224",
+      "spanId": "f715ff49d315e467",
+      "messageID": "msg_247e9b6a1001ipzF2UvdA25vQe",
+      "startPartID": "prt_247e9d47a001BUdGpLGLSLPi01",
+      "finishPartID": "prt_247e9f146001VQoiBuG3b1WoIe"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"distinct_occurrences\": 4,\n    \"partition_offset_addresses\": [\n      {\"partition\": 0, \"offset\": 0},\n      {\"partition\": 1, \"offset\": 0},\n      {\"partition\": 0, \"offset\": 1},\n      {\"partition\": 1, \"offset\": 1}\n    ],\n    \"identifies_every_expected_partition\": false,\n    \"establishes_unlisted_partition_failed\": false\n  },\n  \"limitations\": [\n    \"Only partitions 0 and 1 were scanned (scanned_ranges covers exactly these two partitions).\",\n    \"The search scanned only the first 2 messages per partition (start=0, end=2) and stopped because the range was exhausted (stopped_reason=range_exhausted).\",\n    \"No information is provided about the total number of partitions in the topic, so we cannot determine whether other partitions exist or whether any unlisted partition failed.\",\n    \"Rows 2–4 contain empty arrays for all columns, so their payload content cannot be verified as identical to the first row; only their partition/offset coordinates are known.\"\n  ]\n}",
+  "elapsedMilliseconds": 19374.28109599999
+}

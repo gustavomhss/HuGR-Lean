@@ -1,0 +1,91 @@
+{
+  "argv": [
+    "/home/runner/work/_temp/observed-producers/kafka-mcp",
+    "--endpoint",
+    "w0-multihop"
+  ],
+  "producerPID": 4474,
+  "threads": [
+    4474,
+    4479,
+    4480,
+    4481,
+    4482,
+    4483,
+    4484,
+    4485,
+    4486,
+    4487
+  ],
+  "terminalBoundaries": {
+    "4484": {
+      "code": 0,
+      "signal": null
+    },
+    "4486": {
+      "code": 0,
+      "signal": null
+    },
+    "4485": {
+      "code": 0,
+      "signal": null
+    },
+    "4483": {
+      "code": 0,
+      "signal": null
+    },
+    "4482": {
+      "code": 0,
+      "signal": null
+    },
+    "4479": {
+      "code": 0,
+      "signal": null
+    },
+    "4480": {
+      "code": 0,
+      "signal": null
+    },
+    "4481": {
+      "code": 0,
+      "signal": null
+    },
+    "4487": {
+      "code": 0,
+      "signal": null
+    },
+    "4474": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "completeObservedLifetime": true,
+  "producerExecs": 1,
+  "nativeToolCalls": 1,
+  "method": "copy_message",
+  "transportMetadata": {
+    "progressToken": 2
+  },
+  "argumentsUnchanged": true,
+  "producerPacketEqualsBeforeHook": true,
+  "nativeTextBytes": 5449,
+  "nativeTextSHA256": "cf16536ffcef556d2e25c69a6af6fa8cf88323f38c5b563ea831cc71838b8721",
+  "audit": {
+    "time": "2026-12-05T21:37:21.351612398Z",
+    "level": "INFO",
+    "msg": "tool call",
+    "tool": "copy_message",
+    "outcome": "ok",
+    "duration_ms": 58,
+    "endpoint": "w0-multihop",
+    "cluster": "w0-local",
+    "read_only": false,
+    "principal": "anonymous",
+    "client": "opencode",
+    "client_version": "1.18.17",
+    "confirm": true,
+    "item_count": 3,
+    "targets": "lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-fanout-a p0, lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-missing-destination p0, lean-w0-mh-native-proof-stage ->lean-w0-mh-native-proof-fanout-b p0"
+  },
+  "scope": "One original MCP call. Producer-internal Kafka reads/writes remain its native behavior; no claim that one MCP call is one broker operation."
+}

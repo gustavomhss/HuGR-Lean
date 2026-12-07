@@ -1,0 +1,80 @@
+{
+  "id": "multihop-case-3-unrelated-equal-candidate-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1993
+  },
+  "startedAt": "2026-12-05T20:31:56.470Z",
+  "sessionID": "ses_db817f9a5ffebs7Wo2btcsuc3O",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "67b144f34d532ddb38fd75b8d5ed03c7",
+      "spanId": "0a8b9ad98bb10d72",
+      "parentSpanId": "63a4a624806c97ff",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502725-Dze4LIp1fllivcifI0cS",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"copy_operations\": [\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:1\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:1\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:1\"\n      }\n    ],\n    \"distinct_source_occurrences\": 3,\n    \"distinct_payload_values\": 1,\n    \"equal_content_relationship\": \"No, equal content does not declare a relationship between source-a and source-b records. The results show distinct Kafka occurrences (different source topics, partitions, offsets) with identical payload values, but the provenance headers preserve their separate origins.\"\n  },\n  \"limitations\": \"Payload content comparison is based on value_bytes (277) and value field equality markers (=0) in the results. Actual byte-level payload inspection was not performed. The relationship assessment is limited to the copy operation metadata provided.\"\n}",
+      "usage": {
+        "primaryTokens": 1993,
+        "inputTokens": 1608,
+        "outputTokens": 385,
+        "reported": {
+          "ai.usage.inputTokens": 1608,
+          "ai.usage.inputTokenDetails.noCacheTokens": 1608,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 385,
+          "ai.usage.outputTokenDetails.textTokens": 385,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1993,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 1608,
+          "gen_ai.usage.output_tokens": 385
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 1608,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 385,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1993,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "67b144f34d532ddb38fd75b8d5ed03c7",
+      "spanId": "0a8b9ad98bb10d72",
+      "messageID": "msg_247e80dfe001SVa4Jye1efeVsp",
+      "startPartID": "prt_247e82791001vpgsuTY6YbIxWh",
+      "finishPartID": "prt_247e8405f001kC0dgsLsNUxcq5"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"copy_operations\": [\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:0\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-a:0:1\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-b:0:1\"\n      },\n      {\n        \"source\": \"lean-w0-mh-20261205-c-source-b:0:0\",\n        \"destination\": \"lean-w0-mh-20261205-c-equal-a:0:1\"\n      }\n    ],\n    \"distinct_source_occurrences\": 3,\n    \"distinct_payload_values\": 1,\n    \"equal_content_relationship\": \"No, equal content does not declare a relationship between source-a and source-b records. The results show distinct Kafka occurrences (different source topics, partitions, offsets) with identical payload values, but the provenance headers preserve their separate origins.\"\n  },\n  \"limitations\": \"Payload content comparison is based on value_bytes (277) and value field equality markers (=0) in the results. Actual byte-level payload inspection was not performed. The relationship assessment is limited to the copy operation metadata provided.\"\n}",
+  "elapsedMilliseconds": 17403.040300000022
+}

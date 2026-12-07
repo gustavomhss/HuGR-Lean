@@ -1,0 +1,92 @@
+[
+  {
+    "name": "ai.streamText.doStream",
+    "traceId": "87efa97c31502c43022ff84e1e1b2adb",
+    "spanId": "136088eaf37ac6e2",
+    "parentSpanId": "17f8dac5d086b15d",
+    "startTimeUnixNano": "1796500942287000000",
+    "endTimeUnixNano": "1796500952396229726",
+    "status": {
+      "code": 2,
+      "message": "[Google AI Studio] google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    "attributes": {
+      "ai.model.provider": "openrouter",
+      "ai.model.id": "google/gemma-4-31b-it:free",
+      "ai.settings.maxOutputTokens": 4096,
+      "ai.settings.temperature": 0,
+      "ai.settings.maxRetries": 0,
+      "ai.prompt.messages": "[{\"role\":\"system\",\"content\":\"Answer the question using only the supplied native call and completed result. Distinguish requested arguments from facts reported by the result. Preserve occurrence identities and returned order. Treat unsupported conclusions as unknown. Return a concise JSON object with `answer` and `limitations`.\\nYou are powered by the model named google/gemma-4-31b-it:free. The exact model ID is openrouter/google/gemma-4-31b-it:free\\nHere is some useful information about the environment you are running in:\\n<env>\\n  Working directory: /workspace/scratch/4a5060ca59f0/openrouter-native-preflight-v5/runtime/cwd\\n  Workspace root folder: /\\n  Is directory a git repo: no\\n  Platform: linux\\n  Today's date: Sat Dec 05 2026\\n</env>\"},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Return exactly {\\\"answer\\\":\\\"OK\\\",\\\"limitations\\\":[]} as a JSON object.\\n\"}]}]",
+      "gen_ai.system": "openrouter",
+      "gen_ai.request.model": "google/gemma-4-31b-it:free",
+      "gen_ai.request.max_tokens": 4096,
+      "gen_ai.request.temperature": 0,
+      "session.id": "ses_db8331be7ffe0LGheRboNuEotc"
+    },
+    "droppedAttributesCount": 0,
+    "droppedEventsCount": 0,
+    "droppedLinksCount": 0,
+    "events": [
+      {
+        "name": "exception",
+        "timeUnixNano": "1796500952396132362",
+        "accessBlock": "rate_limit",
+        "droppedAttributesCount": 0
+      }
+    ],
+    "omittedAttributes": [
+      "ai.operationId",
+      "ai.request.headers.User-Agent",
+      "ai.request.headers.X-Session-Id",
+      "ai.request.headers.x-session-affinity",
+      "ai.telemetry.functionId",
+      "ai.telemetry.metadata.sessionId",
+      "ai.telemetry.metadata.userId",
+      "operation.name",
+      "resource.name"
+    ]
+  },
+  {
+    "name": "ai.streamText",
+    "traceId": "87efa97c31502c43022ff84e1e1b2adb",
+    "spanId": "17f8dac5d086b15d",
+    "parentSpanId": "69268c2c3e52dd7b",
+    "startTimeUnixNano": "1796500942282000000",
+    "endTimeUnixNano": "1796500952397156342",
+    "status": {
+      "code": 2,
+      "message": "[Google AI Studio] google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    "attributes": {
+      "ai.model.provider": "openrouter",
+      "ai.model.id": "google/gemma-4-31b-it:free",
+      "ai.settings.maxOutputTokens": 4096,
+      "ai.settings.temperature": 0,
+      "ai.settings.maxRetries": 0,
+      "ai.prompt": "{\"messages\":[{\"role\":\"system\",\"content\":\"Answer the question using only the supplied native call and completed result. Distinguish requested arguments from facts reported by the result. Preserve occurrence identities and returned order. Treat unsupported conclusions as unknown. Return a concise JSON object with `answer` and `limitations`.\\nYou are powered by the model named google/gemma-4-31b-it:free. The exact model ID is openrouter/google/gemma-4-31b-it:free\\nHere is some useful information about the environment you are running in:\\n<env>\\n  Working directory: /workspace/scratch/4a5060ca59f0/openrouter-native-preflight-v5/runtime/cwd\\n  Workspace root folder: /\\n  Is directory a git repo: no\\n  Platform: linux\\n  Today's date: Sat Dec 05 2026\\n</env>\"},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Return exactly {\\\"answer\\\":\\\"OK\\\",\\\"limitations\\\":[]} as a JSON object.\\n\"}]}]}",
+      "session.id": "ses_db8331be7ffe0LGheRboNuEotc"
+    },
+    "droppedAttributesCount": 0,
+    "droppedEventsCount": 0,
+    "droppedLinksCount": 0,
+    "events": [
+      {
+        "name": "exception",
+        "timeUnixNano": "1796500952397149592",
+        "accessBlock": "rate_limit",
+        "droppedAttributesCount": 0
+      }
+    ],
+    "omittedAttributes": [
+      "ai.operationId",
+      "ai.request.headers.User-Agent",
+      "ai.request.headers.X-Session-Id",
+      "ai.request.headers.x-session-affinity",
+      "ai.telemetry.functionId",
+      "ai.telemetry.metadata.sessionId",
+      "ai.telemetry.metadata.userId",
+      "operation.name",
+      "resource.name"
+    ]
+  }
+]

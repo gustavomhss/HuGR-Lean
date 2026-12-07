@@ -1,0 +1,183 @@
+{
+  "scope": "Offline contract and integration validation; no real provider requests; CI admission separate",
+  "realProviderRequests": 0,
+  "integrationSourceHead": "b56fbb487dea05e959b61c107c5d9dc4e3d07f6f",
+  "checks": {
+    "focusedTests": {
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "tests/observed-output-codemode-replay.test.ts",
+        "tests/observed-output-codemode-supervisor.test.ts",
+        "tests/observed-output-codemode-study.test.ts",
+        "tests/observed-output-codemode-v10-study.test.ts",
+        "tests/observed-output-utility-client-lifecycle.test.ts"
+      ],
+      "exitCode": 0,
+      "passed": 48,
+      "failed": 0
+    },
+    "typecheckExitCode": 0,
+    "structureExitCode": 0,
+    "buildExitCode": 0
+  },
+  "archive": {
+    "file": "contract-integration-20261206.zip",
+    "bytes": 23004,
+    "sha256": "808fca6c41adc65d5d55391d8bcdd3b0f26be8ef6faff2053f7f6a72d73dc54c"
+  },
+  "files": [
+    {
+      "file": "contract/contract-after.log",
+      "bytes": 903,
+      "sha256": "82c0122084560bc1f4baa9103e8a2bb738badc4745e508122139bae403f629d4"
+    },
+    {
+      "file": "contract/contract-before.log",
+      "bytes": 904,
+      "sha256": "4f9d43046286dacf5c32070af002246d8a07cc4f4df3665b0f0f0f7f04503eb2"
+    },
+    {
+      "file": "contract/contract-mutation-receipt.json",
+      "bytes": 810,
+      "sha256": "38dea8b41f583bf0337dd08f1dc6fa922a5999cf90cfd742ee1c89a378cb5366"
+    },
+    {
+      "file": "contract/contract-nested-envelope-red.log",
+      "bytes": 1479,
+      "sha256": "343895c4300392533a6c69ec9e91b93160b0e8067655f784c1c22f602132a24b"
+    },
+    {
+      "file": "contract/evidence-index.json",
+      "bytes": 6681,
+      "sha256": "fb1b8cd3573006a55f67d3e60bbb37c263a55b51b625f689233171a0a3a86a83"
+    },
+    {
+      "file": "contract/focused-complete.log",
+      "bytes": 1348,
+      "sha256": "0a03705ab67c909e41cde50d88b66ddb0df228a7ef870fb5571ed4224540a848"
+    },
+    {
+      "file": "contract/focused-final.log",
+      "bytes": 1241,
+      "sha256": "f46a5f227bb75b06cdb4fefcf4ff5c7ca472ae0f3e81736f728309c38bda5c3b"
+    },
+    {
+      "file": "contract/focused-initial.log",
+      "bytes": 904,
+      "sha256": "7bca0bdf093a76bb651dfee4363ce68e12364f520f6a513537609051be3cacbd"
+    },
+    {
+      "file": "contract/focused-native-schema-restored.log",
+      "bytes": 1236,
+      "sha256": "8006215ca738378fc378deed31f3a5d7a119b5c3378d68361692f32e507c6f8a"
+    },
+    {
+      "file": "contract/focused-native-schema.log",
+      "bytes": 4863,
+      "sha256": "a1bcc9a556fa1c98ecc87c99827c81f61e5a748a2889c6b8dbbc8095959b2eea"
+    },
+    {
+      "file": "contract/focused-ready.log",
+      "bytes": 1351,
+      "sha256": "d06ac2c2406eb84955ca55a06336bdef1cefee141c612516a5aab8894dcbd5a2"
+    },
+    {
+      "file": "contract/generation-contract.before.mjs",
+      "bytes": 3619,
+      "sha256": "90957f079919dada30eaa888119e000e5b144c7c9d56e45dee20442733a782e5"
+    },
+    {
+      "file": "contract/generation-contract.mutant.mjs",
+      "bytes": 3610,
+      "sha256": "a22aead632ba8c10de214a21b694bcadd290c4a8b93077981b0eb587d530b51f"
+    },
+    {
+      "file": "contract/schema-compatibility.log",
+      "bytes": 829,
+      "sha256": "6fe6bbafbfabcb5952f929ca9bda86546db5883968c72df93069cdee4005639a"
+    },
+    {
+      "file": "contract/structure-complete.log",
+      "bytes": 2120,
+      "sha256": "24af11c27c2f63f32e071ecc1e617f318d973b7e62a83305e41f72aa5f03364c"
+    },
+    {
+      "file": "contract/structure-final.log",
+      "bytes": 2120,
+      "sha256": "24af11c27c2f63f32e071ecc1e617f318d973b7e62a83305e41f72aa5f03364c"
+    },
+    {
+      "file": "contract/structure-initial.log",
+      "bytes": 2120,
+      "sha256": "24af11c27c2f63f32e071ecc1e617f318d973b7e62a83305e41f72aa5f03364c"
+    },
+    {
+      "file": "contract/structure-native-schema.log",
+      "bytes": 2120,
+      "sha256": "24af11c27c2f63f32e071ecc1e617f318d973b7e62a83305e41f72aa5f03364c"
+    },
+    {
+      "file": "contract/structure-ready.log",
+      "bytes": 2120,
+      "sha256": "24af11c27c2f63f32e071ecc1e617f318d973b7e62a83305e41f72aa5f03364c"
+    },
+    {
+      "file": "contract/typecheck-after-contract.log",
+      "bytes": 195,
+      "sha256": "049d9b860cc3989bb315fe7d38dbe357c86b6ee4c81703809b10ce0d235f69aa"
+    },
+    {
+      "file": "contract/typecheck-complete.log",
+      "bytes": 195,
+      "sha256": "049d9b860cc3989bb315fe7d38dbe357c86b6ee4c81703809b10ce0d235f69aa"
+    },
+    {
+      "file": "contract/typecheck-final.log",
+      "bytes": 195,
+      "sha256": "049d9b860cc3989bb315fe7d38dbe357c86b6ee4c81703809b10ce0d235f69aa"
+    },
+    {
+      "file": "contract/typecheck-initial.log",
+      "bytes": 526,
+      "sha256": "9a62f3bf5f5020def3085b22a47ca971dcf7ecae72629cfd8dc3fa35b6c9cb5a"
+    },
+    {
+      "file": "contract/typecheck-native-schema.log",
+      "bytes": 195,
+      "sha256": "049d9b860cc3989bb315fe7d38dbe357c86b6ee4c81703809b10ce0d235f69aa"
+    },
+    {
+      "file": "contract/typecheck-ready.log",
+      "bytes": 195,
+      "sha256": "049d9b860cc3989bb315fe7d38dbe357c86b6ee4c81703809b10ce0d235f69aa"
+    },
+    {
+      "file": "integration/build.log",
+      "bytes": 201,
+      "sha256": "733d4775ab56ced359785436d9bb2dba011c879bb12d4bd453389f5a01ac9dfc"
+    },
+    {
+      "file": "integration/structure.log",
+      "bytes": 2120,
+      "sha256": "8597bf7d33766048d165d4d19a778c2d6ee2d9b9e2a12324082021918c85b803"
+    },
+    {
+      "file": "integration/tests.log",
+      "bytes": 5448,
+      "sha256": "7463e2751769d9ec0e8453c01e620ff66543112f4b2bc3b528419b150a1fccdd"
+    },
+    {
+      "file": "integration/typecheck.log",
+      "bytes": 195,
+      "sha256": "049d9b860cc3989bb315fe7d38dbe357c86b6ee4c81703809b10ce0d235f69aa"
+    }
+  ],
+  "houseMethodReview": {
+    "file": "house-method-review.md",
+    "bytes": 14351,
+    "sha256": "0e6802c5be2752e59494dfcf471dcd3f2cafe3d0baf5318a51410da20238ee31"
+  }
+}

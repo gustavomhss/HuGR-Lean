@@ -1,0 +1,46 @@
+{
+  "schema": "nominal-reconciliation-package-integrity-1",
+  "synthetic": true,
+  "archive": {
+    "file": "/tmp/lean-nominal-reconcile-validation/reconciler-validation.zip",
+    "bytes": 1347335,
+    "sha256": "af16c3d279ba210f2e2a305382c9f1c860c9defc49bee2fe9ac84198a3defab7"
+  },
+  "harness": {
+    "file": "/tmp/lean-nominal-reconcile-validation/validate.py",
+    "bytes": 30988,
+    "sha256": "63841fbe99cdf739dc6f438acf640bacece6b4daeefffa57ffaa14f535854042"
+  },
+  "sourceChecks": {
+    "file": "/tmp/lean-nominal-reconcile-validation/source_checks.py",
+    "bytes": 6655,
+    "sha256": "30ea61b27ad34d6f20d83274b1199b09342f7802ffcd813867ce0adeb1ce554c"
+  },
+  "readme": {
+    "file": "/tmp/lean-nominal-reconcile-validation/EXECUTION.md",
+    "bytes": 6511,
+    "sha256": "183763df8f5369097540adb279fe5488df4f83967cfde04bbbf7467f66a6ff5b"
+  },
+  "controlReceipt": {
+    "file": "/tmp/lean-nominal-reconcile-validation/run-1/receipt.json",
+    "bytes": 14387,
+    "sha256": "b25c68be614f11a522a6a9b096c314dca97fc49531144b574fefbeb67f02ce1c"
+  },
+  "manifest": {
+    "file": "/tmp/lean-nominal-reconcile-validation/package/files-manifest.json",
+    "bytes": 140158,
+    "sha256": "ad6a5f66bc2cc33b742ec28bd7f05b9e9545b7337c01324ad1ac2e20801fa240"
+  },
+  "packagedFiles": 723,
+  "allPackagedPinsVerified": true,
+  "derivedArchivesRestoredByteExact": 9,
+  "uniqueBlobCount": 339,
+  "reports": 15,
+  "controlsPassed": 33,
+  "expectedRefusals": 18,
+  "positiveReportsSyntheticOnly": 15,
+  "externalOfflineArchivesIncluded": false,
+  "gatesRerunDuringPackaging": false,
+  "liveDataRead": false,
+  "rootSourceModified": false
+}

@@ -1,0 +1,148 @@
+{
+  "info": {
+    "id": "ses_db82926edffeHuFSzOd4QE9YjS",
+    "slug": "playful-wolf",
+    "projectID": "global",
+    "directory": "/workspace/scratch/4a5060ca59f0/nemotron-native-fixture-v6/cwd",
+    "path": "workspace/scratch/4a5060ca59f0/nemotron-native-fixture-v6/cwd",
+    "title": "Utility OpenRouter observer fixture",
+    "agent": "utility-replay",
+    "model": {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "providerID": "openrouter",
+      "variant": "default"
+    },
+    "version": "1.18.17",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 30,
+      "output": 5,
+      "reasoning": 2,
+      "cache": {
+        "read": 12,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1796501592338,
+      "updated": 1796501595666
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1796501593802
+        },
+        "agent": "utility-replay",
+        "model": {
+          "providerID": "openrouter",
+          "modelID": "nvidia/nemotron-3-ultra-550b-a55b:free"
+        },
+        "id": "msg_247d6deca0010BmPiIbEjZ1oum",
+        "sessionID": "ses_db82926edffeHuFSzOd4QE9YjS"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Return the fixture answer.\n",
+          "id": "prt_247d6ded9001N50ofoNDLKdacP",
+          "sessionID": "ses_db82926edffeHuFSzOd4QE9YjS",
+          "messageID": "msg_247d6deca0010BmPiIbEjZ1oum"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_247d6deca0010BmPiIbEjZ1oum",
+        "role": "assistant",
+        "mode": "utility-replay",
+        "agent": "utility-replay",
+        "path": {
+          "cwd": "/workspace/scratch/4a5060ca59f0/nemotron-native-fixture-v6/cwd",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 49,
+          "input": 30,
+          "output": 5,
+          "reasoning": 2,
+          "cache": {
+            "write": 0,
+            "read": 12
+          }
+        },
+        "modelID": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "providerID": "openrouter",
+        "time": {
+          "created": 1796501594984,
+          "completed": 1796501595657
+        },
+        "finish": "stop",
+        "id": "msg_247d6e368001XRyWWi42r7wPRk",
+        "sessionID": "ses_db82926edffeHuFSzOd4QE9YjS"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_247d6e5ef001Ad9ny4NUhwlZSe",
+          "sessionID": "ses_db82926edffeHuFSzOd4QE9YjS",
+          "messageID": "msg_247d6e368001XRyWWi42r7wPRk"
+        },
+        {
+          "type": "text",
+          "text": "{\"answer\":\"OK\",\"limitations\":[]}",
+          "time": {
+            "start": 1796501595637,
+            "end": 1796501595642
+          },
+          "id": "prt_247d6e5f50012ccUJVChciBY50",
+          "sessionID": "ses_db82926edffeHuFSzOd4QE9YjS",
+          "messageID": "msg_247d6e368001XRyWWi42r7wPRk"
+        },
+        {
+          "reason": "stop",
+          "type": "step-finish",
+          "tokens": {
+            "total": 49,
+            "input": 30,
+            "output": 5,
+            "reasoning": 2,
+            "cache": {
+              "write": 0,
+              "read": 12
+            }
+          },
+          "cost": 0,
+          "id": "prt_247d6e600001eRAS6xc5rpMJeO",
+          "sessionID": "ses_db82926edffeHuFSzOd4QE9YjS",
+          "messageID": "msg_247d6e368001XRyWWi42r7wPRk"
+        }
+      ]
+    }
+  ]
+}

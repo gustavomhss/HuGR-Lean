@@ -1,0 +1,35 @@
+{
+  "schema": "named-fields-candidate-identity-1",
+  "candidateSHA": "003d0027f8e21cebae7301b4dde92398a0a20e70",
+  "workflowSHA": "003d0027f8e21cebae7301b4dde92398a0a20e70",
+  "baseCommit": "aba5fee051248bf19d2fa72e22bdbf65e5d25888",
+  "candidateTree": "e5ecf13d6dbbcef008deae0270dd1c113004a3c7",
+  "event": "push",
+  "runID": "47815185647",
+  "runAttempt": "1",
+  "ref": "refs/heads/codex/lean-named-fields-20261207",
+  "baselineFilesPreserved": 4729,
+  "allBaselineFilesUnchanged": true,
+  "preservedProductionIdentities": {
+    "src": "af7d9732e7d5cc8890c848cff57591f463bd7b37",
+    "package.json": "6681e692f0b8a1a835b75890e7eed7e1ecf88154",
+    "package-lock.json": "637909ed9795759f427a0587eab62de2ac72c554"
+  },
+  "addedPaths": [
+    ".github/workflows/named-fields-candidate.yml",
+    "docs/plans/observed-output/NAMED-FIELDS-CANDIDATE.md",
+    "fixtures/observed-output/named-fields/SOURCES.md",
+    "fixtures/observed-output/named-fields/corpus.json",
+    "scripts/observed-output/named-fields/benchmark.mjs",
+    "scripts/observed-output/named-fields/budget.mjs",
+    "scripts/observed-output/named-fields/codec.ts",
+    "scripts/observed-output/named-fields/mutation.mjs",
+    "scripts/observed-output/named-fields/requirements.txt",
+    "scripts/observed-output/named-fields/syntax.ts",
+    "scripts/observed-output/named-fields/tokenizer.json",
+    "scripts/observed-output/named-fields/tokens.py",
+    "tests/helpers/named-fields-oracle.ts",
+    "tests/observed-named-fields.test.ts"
+  ],
+  "scope": "Offline qualification only; no new producer, model or native-host execution"
+}

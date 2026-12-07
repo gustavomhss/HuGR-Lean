@@ -1,0 +1,55 @@
+{
+  "schema": "json-pack-direct-api-qualification-1",
+  "campaignID": "JSON-PACK-20261207-readable-defaultfull-1",
+  "planSHA256": "2c4aca6b42abdc23ddfefbf2bf70f574d2421f301a23fab33c542cc62a8de709",
+  "sourceCommit": "2be297bd9a3f798b27a12ccae068671f21a13949",
+  "externalModelCalls": 0,
+  "credentialsRead": false,
+  "nativeHostExecution": false,
+  "producerExecution": false,
+  "installedIntegrationProof": false,
+  "productionActivation": false,
+  "controls": [
+    {
+      "mode": "normal",
+      "requests": 32,
+      "complete": true,
+      "stopped": false,
+      "knownRows": 32,
+      "structureInvalidRows": 0,
+      "resultSHA256": "b9f37aa8f535e5a2e71f88072dae73328c8003e96365008898799d05a614cd46",
+      "pass": true
+    },
+    {
+      "mode": "unknown-usage",
+      "requests": 2,
+      "complete": false,
+      "stopped": true,
+      "knownRows": 1,
+      "structureInvalidRows": 0,
+      "resultSHA256": "30d4e394247c2e8ebf20e7fe98c06aebe077097ffb7e4d49a7fc7ba577a8aedd",
+      "pass": true
+    },
+    {
+      "mode": "duplicate-identity",
+      "requests": 2,
+      "complete": false,
+      "stopped": true,
+      "knownRows": 2,
+      "structureInvalidRows": 0,
+      "resultSHA256": "6e4a669cc4b064b4e216c40fcc9b6aa750da08975e907bee0ad0f8d169bb8445",
+      "pass": true
+    },
+    {
+      "mode": "invalid-final-json",
+      "requests": 32,
+      "complete": true,
+      "stopped": false,
+      "knownRows": 32,
+      "structureInvalidRows": 1,
+      "resultSHA256": "d79de59bb2ca8da409b54cf7eea41ec6df1b4dea3364a61cd7426f5dca397874",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

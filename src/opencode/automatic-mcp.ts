@@ -31,6 +31,59 @@ const flagsValid = (metadata: unknown): boolean => metadata === undefined || (re
   (metadata.truncated === undefined || metadata.truncated === false) &&
   (metadata.exit === undefined || metadata.exit === 0));
 
+/**
+ * Own immutable JSON tree: at most depth 64, 25,000 keys/values and `limit` UTF-8 bytes of keys/strings.
+ * Reject non-tree graphs and non-JSON properties rather than reading a caller's field more than once.
+ * Reflection lists only the current container's keys; check its width before reading/copying any values.
+ */
+function snapshotArgs(args: Record<string, unknown>, limit: number): Readonly<Record<string, unknown>> | undefined {
+  let nodes = 25000, bytes = limit;
+  const seen = new WeakSet<object>();
+  const check = (condition: unknown): void => { if (!condition) throw new Error("Unsupported MCP arguments"); };
+  const string = (value: string): void => {
+    check(value.length <= bytes);
+    bytes -= Buffer.byteLength(value, "utf8"); check(bytes >= 0);
+  };
+  function copy(value: unknown, depth: number): unknown {
+    check(depth <= 64 && --nodes >= 0);
+    if (value === null || typeof value === "boolean") return value;
+    if (typeof value === "string") { string(value); return value; }
+    if (typeof value === "number") { check(Number.isFinite(value)); return value; }
+    check(value !== null && typeof value === "object");
+    const source = value as object;
+    check(!seen.has(source)); seen.add(source);
+    const array = Array.isArray(source), prototype = Object.getPrototypeOf(source);
+    check(array ? prototype === Array.prototype : prototype === Object.prototype || prototype === null);
+    const length = array ? (source as unknown[]).length : 0;
+    if (array) check(Number.isSafeInteger(length) && length >= 0 && length <= nodes);
+    const keys = Reflect.ownKeys(source);
+    check(array ? keys.length === length + 1 : keys.length * 2 <= nodes);
+    const result = (array ? [] : Object.create(null)) as Record<string, unknown>;
+    let index = 0;
+    for (const key of keys) {
+      if (array && key === "length") { check(index === length); continue; }
+      check(typeof key === "string" && Object.getOwnPropertyDescriptor(source, key)?.enumerable === true);
+      const name = key as string;
+      if (array) check(name === String(index++));
+      else { check(depth < 64 && --nodes >= 0); string(name); }
+      result[name] = copy(Reflect.get(source, name), depth + 1);
+    }
+    return Object.freeze(result);
+  }
+  try { return copy(args, 0) as Readonly<Record<string, unknown>>; }
+  catch { return undefined; }
+}
+
+/** Both operands are bounded, getter-free snapshots owned by this module. */
+function sameArgs(left: unknown, right: unknown): boolean {
+  if (Object.is(left, right)) return true;
+  if (left === null || right === null || typeof left !== "object" || typeof right !== "object" ||
+      Array.isArray(left) !== Array.isArray(right)) return false;
+  const keys = Object.keys(left), other = Object.keys(right);
+  return keys.length === other.length && keys.every((key, index) => key === other[index] &&
+    sameArgs((left as Record<string, unknown>)[key], (right as Record<string, unknown>)[key]));
+}
+
 type Packet = { tool: string; args: Readonly<Record<string, unknown>>; metadata: unknown; content: unknown[]; items: unknown[];
   copies: Readonly<Record<string, unknown>>[]; segments: { index: number; text: string }[]; texts: Map<number, string> };
 
@@ -41,8 +94,8 @@ function readPacket(input: Record<string, unknown>, output: Record<string, unkno
   const meta = record(actualMeta) ? Object.freeze({ ...actualMeta }) : actualMeta;
   if (typeof tool !== "string" || !tool.length || !record(actualArgs) ||
       (isError !== undefined && isError !== false) || !flagsValid(metadata) || !flagsValid(meta)) return;
-  const args = Object.freeze({ ...actualArgs });
-  if (!Array.isArray(content)) return;
+  const args = snapshotArgs(actualArgs, limit);
+  if (!args || !Array.isArray(content)) return;
   const length = content.length;
   if (!Number.isSafeInteger(length) || length < 1 || length > 64) return;
   const items: unknown[] = [], copies: Readonly<Record<string, unknown>>[] = [];
@@ -105,10 +158,6 @@ export async function filterMcpResult(input: Record<string, unknown>, output: Re
   // Revalidate the live packet in full: the host may have changed anything while persistence awaited.
   // Commit only when it is still the same array, every slot is the validated block and all text is unchanged.
   const live = readPacket(input, output, limit);
-  const sameArgs = (left: Readonly<Record<string, unknown>>, right: Readonly<Record<string, unknown>>) => {
-    const keys = Object.keys(left);
-    return keys.length === Object.keys(right).length && keys.every(key => Object.hasOwn(right, key) && Object.is(left[key], right[key]));
-  };
   if (!live || live.tool !== tool || !sameArgs(live.args, args) || live.content !== packet.content || live.items.length !== packet.items.length ||
       live.items.some((item, index) => item !== packet.items[index]) || live.segments.length !== segments.length ||
       live.segments.some((segment, index) => segment.index !== segments[index]!.index || segment.text !== segments[index]!.text)) return;

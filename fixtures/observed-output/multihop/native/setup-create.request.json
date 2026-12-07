@@ -1,0 +1,80 @@
+{
+  "name": "create_topic",
+  "arguments": {
+    "confirm": true,
+    "items": [
+      {
+        "topic": "lean-w0-mh-20261205-c-source-a",
+        "partitions": 1,
+        "replication_factor": 1,
+        "configs": {
+          "retention.ms": "3600000"
+        }
+      },
+      {
+        "topic": "lean-w0-mh-20261205-c-source-b",
+        "partitions": 1,
+        "replication_factor": 1,
+        "configs": {
+          "retention.ms": "3600000"
+        }
+      },
+      {
+        "topic": "lean-w0-mh-20261205-c-stage",
+        "partitions": 1,
+        "replication_factor": 1,
+        "configs": {
+          "retention.ms": "3600000"
+        }
+      },
+      {
+        "topic": "lean-w0-mh-20261205-c-versions",
+        "partitions": 1,
+        "replication_factor": 1,
+        "configs": {
+          "retention.ms": "3600000"
+        }
+      },
+      {
+        "topic": "lean-w0-mh-20261205-c-fanout-a",
+        "partitions": 1,
+        "replication_factor": 1,
+        "configs": {
+          "retention.ms": "3600000"
+        }
+      },
+      {
+        "topic": "lean-w0-mh-20261205-c-fanout-b",
+        "partitions": 1,
+        "replication_factor": 1,
+        "configs": {
+          "retention.ms": "3600000"
+        }
+      },
+      {
+        "topic": "lean-w0-mh-20261205-c-equal-a",
+        "partitions": 1,
+        "replication_factor": 1,
+        "configs": {
+          "retention.ms": "3600000"
+        }
+      },
+      {
+        "topic": "lean-w0-mh-20261205-c-equal-b",
+        "partitions": 1,
+        "replication_factor": 1,
+        "configs": {
+          "retention.ms": "3600000"
+        }
+      },
+      {
+        "topic": "lean-w0-mh-20261205-c-preview",
+        "partitions": 1,
+        "replication_factor": 1,
+        "configs": {
+          "retention.ms": "3600000"
+        }
+      }
+    ]
+  }
+}

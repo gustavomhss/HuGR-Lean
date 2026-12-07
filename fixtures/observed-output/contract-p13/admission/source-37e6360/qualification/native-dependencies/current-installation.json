@@ -1,0 +1,230 @@
+{
+  "schema": "native-dependency-installation-1",
+  "status": "qualified",
+  "startedAt": "2026-12-07T02:34:43.834Z",
+  "finishedAt": "2026-12-07T02:34:45.804Z",
+  "spec": {
+    "schema": "opencode-config-dependencies-1",
+    "package": {
+      "name": "@opencode-ai/plugin",
+      "version": "1.18.17"
+    },
+    "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+    "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+    "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+    "treeFiles": 3649,
+    "treeDirectories": 270,
+    "treeLinks": 7,
+    "treeBytes": 55634166,
+    "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+    "nodeRuntime": {
+      "version": "v24.22.3",
+      "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+    },
+    "npmVersion": "11.19.1",
+    "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+    "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+    "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+    "npmTreeFiles": 1926,
+    "npmTreeDirectories": 454,
+    "npmTreeLinks": 0,
+    "npmTreeBytes": 12205960
+  },
+  "directory": "/tmp/louis100-p13-dependencies-47736516807-1",
+  "evidenceDirectory": "/tmp/louis100-p13-evidence-47736516807-1/native-dependency-installation",
+  "nodeExecutable": "/home/runner/work/_temp/lean-integration-node.jA78yU/node-v24.22.3-linux-x64/bin/node",
+  "nodeRuntime": {
+    "version": "v24.22.3",
+    "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+  },
+  "npm": {
+    "schema": "native-npm-runtime-validation-1",
+    "validatedAt": "2026-12-07T02:34:44.216Z",
+    "npmCLI": "/home/runner/work/_temp/lean-integration-node.jA78yU/node-v24.22.3-linux-x64/lib/node_modules/npm/bin/npm-cli.js",
+    "packageRoot": "/home/runner/work/_temp/lean-integration-node.jA78yU/node-v24.22.3-linux-x64/lib/node_modules/npm",
+    "version": "11.19.1",
+    "cliSHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+    "packageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+    "treeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+    "treeFiles": 1926,
+    "treeDirectories": 454,
+    "treeLinks": 0,
+    "treeBytes": 12205960,
+    "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1"
+  },
+  "command": {
+    "executable": "/home/runner/work/_temp/lean-integration-node.jA78yU/node-v24.22.3-linux-x64/bin/node",
+    "arguments": [
+      "/home/runner/work/_temp/lean-integration-node.jA78yU/node-v24.22.3-linux-x64/lib/node_modules/npm/bin/npm-cli.js",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      "--registry=https://registry.npmjs.org",
+      "--userconfig=/tmp/louis100-p13-evidence-47736516807-1/native-dependency-installation/npm-userconfig",
+      "--globalconfig=/tmp/louis100-p13-evidence-47736516807-1/native-dependency-installation/npm-globalconfig",
+      "--cache=/tmp/louis100-p13-evidence-47736516807-1/native-dependency-installation/cache"
+    ],
+    "cwd": "/tmp/louis100-p13-dependencies-47736516807-1"
+  },
+  "configuration": {
+    "userConfig": {
+      "file": "/tmp/louis100-p13-evidence-47736516807-1/native-dependency-installation/npm-userconfig",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "globalConfig": {
+      "file": "/tmp/louis100-p13-evidence-47736516807-1/native-dependency-installation/npm-globalconfig",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cacheDirectory": "/tmp/louis100-p13-evidence-47736516807-1/native-dependency-installation/cache"
+  },
+  "environment": {
+    "HOME": "/home/runner",
+    "PATH": "/home/runner/work/_temp/lean-integration-node.jA78yU/node-v24.22.3-linux-x64/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8"
+  },
+  "proxyEnvironment": {
+    "HTTP_PROXY": {
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    "HTTPS_PROXY": {
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    "ALL_PROXY": {
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    "NO_PROXY": {
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    "http_proxy": {
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    "https_proxy": {
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    "all_proxy": {
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    "no_proxy": {
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    }
+  },
+  "sourceSHA256": {
+    "installer": "d8f7519465abcd2c069a79f4f7dd13ac7c94cae95116890cae7a7d8f484f7eb5",
+    "supervisor": "ad0aed4f1d6bccf109cb74a3d53c774466134c5dc52a63d3d875be38e1aa87a8",
+    "dependencyHelper": "ebf08ebbdd3e05c5b2ad7b6451e5da81e3b3fd0217e6cc0638e629ce14ef300b"
+  },
+  "process": {
+    "startedAt": "2026-12-07T02:34:44.219Z",
+    "finishedAt": "2026-12-07T02:34:45.346Z",
+    "elapsedMilliseconds": 1126.851649,
+    "externalTimeoutMilliseconds": 130000,
+    "pid": 2322,
+    "exitCode": 0,
+    "signalCode": null,
+    "timedOut": false,
+    "forcedKill": false,
+    "spawnError": null,
+    "requestedSignal": null,
+    "closeObserved": true,
+    "remainingProcessGroupObserved": false,
+    "cleanupComplete": true
+  },
+  "ownership": {
+    "mechanism": "linux-prctl-child-subreaper",
+    "subreaper": true,
+    "pid": 2322,
+    "workerPid": 2323,
+    "workerReturnCode": 0,
+    "timedOut": false,
+    "requestedSignal": null,
+    "capMilliseconds": 120000,
+    "executionReserveMilliseconds": 5000,
+    "elapsedMilliseconds": 1097.5652870000658,
+    "descendantsBeforeCleanup": [],
+    "killedPids": [],
+    "reapedPids": [],
+    "remainingChildren": [],
+    "cleanupComplete": true
+  },
+  "validation": {
+    "schema": "native-dependency-validation-1",
+    "stage": "source",
+    "validatedAt": "2026-12-07T02:34:45.803Z",
+    "directory": "/tmp/louis100-p13-dependencies-47736516807-1",
+    "spec": {
+      "schema": "opencode-config-dependencies-1",
+      "package": {
+        "name": "@opencode-ai/plugin",
+        "version": "1.18.17"
+      },
+      "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+      "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+      "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+      "treeFiles": 3649,
+      "treeDirectories": 270,
+      "treeLinks": 7,
+      "treeBytes": 55634166,
+      "treeAlgorithm": "sha256-json-sorted-path-type-size-content-executable-link-v1",
+      "nodeRuntime": {
+        "version": "v24.22.3",
+        "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+      },
+      "npmVersion": "11.19.1",
+      "npmCLI_SHA256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+      "npmPackageJSONSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+      "npmTreeSHA256": "de5b2ac2203960d9aec33385c5b10a8589128b0685709713a9067c9f9fb0e596",
+      "npmTreeFiles": 1926,
+      "npmTreeDirectories": 454,
+      "npmTreeLinks": 0,
+      "npmTreeBytes": 12205960
+    },
+    "packageJSONSHA256": "2f0949ce464fcf77ca2ebe05d6879b324fff72dcc95822f1e6e45369292bc1c9",
+    "packageLockSHA256": "4daafbfce4cd26c743ad464e4fe90a89ab7090a0a47ef7b58adf8b18c7ea0a24",
+    "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+    "treeFiles": 3649,
+    "treeDirectories": 270,
+    "treeLinks": 7,
+    "treeBytes": 55634166,
+    "isolation": null
+  },
+  "artifacts": [
+    {
+      "file": "stdout.log",
+      "bytes": 25,
+      "sha256": "004fe3e96d22125f74e06c37012dd1151492c34d8e5bb3a783b914f399cc6b67"
+    },
+    {
+      "file": "stderr.log",
+      "bytes": 209,
+      "sha256": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c"
+    },
+    {
+      "file": "descendants.json",
+      "bytes": 423,
+      "sha256": "7d4451795beb7d1288e36da192750570a42541b8b5da6d2dab568fe89579bba8"
+    }
+  ],
+  "installationAttempts": 1,
+  "modelRequests": 0,
+  "failure": null
+}

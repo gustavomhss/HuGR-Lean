@@ -1,0 +1,39 @@
+{
+  "schema": "contract-p13-user-authorization-1",
+  "campaignID": "P13-20261206-contract-replication-1",
+  "receiptCreatedAt": "2026-12-07T01:37:50Z",
+  "userClientDate": "2026-12-06",
+  "userMessageTimestamp": null,
+  "source": "Current conversation: user continued the proposed next real-provider campaign after the completed PR204 diagnostic integration. Earlier explicit destination/content authorization and complete-and-merge authorization persist; their earlier P12 execution remains closed.",
+  "currentUserInstruction": "Pode seguir irmao",
+  "priorExplicitAnswer": "Autorizar a nova rodada de 32 testes",
+  "priorQuestionItemId": "[\"request_user_input_async\",\"call_609a1536f2dd4231964b9097deda1c43\",0]",
+  "scope": {
+    "newCampaignOnly": true,
+    "plannedNativeWorkflows": 32,
+    "payload": "Frozen questions, contracts, native call arguments and outputs of the four controlled Kafka benchmarks from PR #201",
+    "destinationServices": ["OpenRouter", "NVIDIA"],
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "route": "NVIDIA only, zero price, no fallback",
+    "existingTemporaryCredentialAuthorized": true,
+    "credentialContentsRecorded": false,
+    "credentialValueReadDuringPlanning": false,
+    "existingActionsSecretName": "LEAN_OPENROUTER_NATIVE_TEST_KEY",
+    "secretExistenceObservation": "Read-only GitHub Actions repository-secret names; no secret value read or changed",
+    "maxOutboundDispatchAttemptsPerSlot": 1,
+    "maxOutboundDispatchAttemptsCampaign": 32,
+    "operatorRetries": 0,
+    "modelRepairs": 0,
+    "availabilityModelProbes": 0,
+    "preserveP11AndP12TerminalSTOP": true,
+    "priorUnknownUsageRemainsUnknown": true,
+    "completeAndMergeReviewedWork": true
+  },
+  "excluded": [
+    "Resuming or replacing P11 or P12 slots",
+    "Adaptive retries, replacement slots or another campaign after P13 terminates",
+    "Different model/provider, paid route or fallback",
+    "Bypassing any new platform rejection",
+    "Default Kafka reducer activation, npm publication or tag release"
+  ]
+}

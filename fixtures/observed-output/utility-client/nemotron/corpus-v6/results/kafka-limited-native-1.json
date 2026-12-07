@@ -1,0 +1,80 @@
+{
+  "id": "kafka-limited-native-1",
+  "attempted": true,
+  "structuralSuccess": true,
+  "usage": {
+    "primaryTokens": 1304
+  },
+  "startedAt": "2026-12-05T20:29:18.033Z",
+  "sessionID": "ses_db81a64e8ffew4Q9mjLsr5In2L",
+  "policyViolation": false,
+  "problems": [],
+  "accountingProblems": [],
+  "attempts": [
+    {
+      "traceId": "3f6c76d824ef401a68a8a939a58c3ba0",
+      "spanId": "e270d358e9d8a684",
+      "parentSpanId": "ef599abb6d85aaa6",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "reportedCost": 0,
+      "responseID": "gen-1796502566-j2FJ9FnsoRr8hNogCGqJ",
+      "finishReason": "stop",
+      "text": "{\n  \"answer\": {\n    \"occurrence_bodies_shown\": [\n      {\n        \"partition\": 2,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      },\n      {\n        \"partition\": 1,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      }\n    ],\n    \"order\": \"newest_first across partitions; within each partition, descending offset. The two returned matches are the newest message (offset 1) from partition 2, then the newest from partition 1.\",\n    \"search_finished_scope\": false,\n    \"stop_reason\": \"max_matches (2) reached after scanning 6 messages (2 per partition across partitions 0, 1, 2).\",\n    \"can_absence_of_partition_0_body_prove_no_match\": \"No. Partition 0 was scanned (offsets 0–1) and matches_by_partition reports 2 matches there, but the global max_matches=2 cap was satisfied by partitions 2 and 1 first, so partition 0’s matching bodies were not returned. Absence from the matches array does not imply absence in the partition.\"\n  },\n  \"limitations\": [\n    \"The result does not include the actual message bodies from partition 0, only the per-partition match count.\",\n    \"Scanned range per partition is only the first two offsets (0–1); earlier or later offsets were not examined.\",\n    \"The search stopped as soon as the global match quota was met, not after exhausting the topic or the per-partition scanned ranges.\"\n  ]\n}",
+      "usage": {
+        "primaryTokens": 1304,
+        "inputTokens": 845,
+        "outputTokens": 459,
+        "reported": {
+          "ai.usage.inputTokens": 845,
+          "ai.usage.inputTokenDetails.noCacheTokens": 845,
+          "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+          "ai.usage.inputTokenDetails.cacheWriteTokens": 0,
+          "ai.usage.outputTokens": 459,
+          "ai.usage.outputTokenDetails.textTokens": 459,
+          "ai.usage.outputTokenDetails.reasoningTokens": 0,
+          "ai.usage.totalTokens": 1304,
+          "ai.usage.reasoningTokens": 0,
+          "ai.usage.cachedInputTokens": 0,
+          "gen_ai.usage.input_tokens": 845,
+          "gen_ai.usage.output_tokens": 459
+        },
+        "providerMetadata": {
+          "usage": {
+            "promptTokens": 845,
+            "promptTokensDetails": {
+              "cachedTokens": 0
+            },
+            "completionTokens": 459,
+            "completionTokensDetails": {
+              "reasoningTokens": 0
+            },
+            "cost": 0,
+            "totalTokens": 1304,
+            "costDetails": {
+              "upstreamInferenceCost": 0
+            }
+          },
+          "provider": "Nvidia",
+          "reasoning_details": []
+        },
+        "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+      },
+      "failed": false
+    }
+  ],
+  "transcriptMatches": [
+    {
+      "traceId": "3f6c76d824ef401a68a8a939a58c3ba0",
+      "spanId": "e270d358e9d8a684",
+      "messageID": "msg_247e5a152001ggFmTuXcThatyy",
+      "startPartID": "prt_247e5ba48001yC9yVVzoy9GIH7",
+      "finishPartID": "prt_247e5dfe7001nME5To5ldbtDu6"
+    }
+  ],
+  "observedModelCalls": 1,
+  "nativeRetries": 0,
+  "providerRequestCount": null,
+  "answer": "{\n  \"answer\": {\n    \"occurrence_bodies_shown\": [\n      {\n        \"partition\": 2,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      },\n      {\n        \"partition\": 1,\n        \"offset\": 1,\n        \"value\": \"{\\\"event_id\\\":\\\"evt-w0-1042\\\",\\\"service\\\":\\\"billing-worker\\\",\\\"status\\\":\\\"accepted\\\",\\\"currency\\\":\\\"USD\\\",\\\"amount\\\":\\\"125.00\\\",\\\"note\\\":\\\"Qualification data only — αβ 🚀; preserve a literal \\\\\\\\n and \\\\\\\"quotes\\\\\\\".\\\"}\"\n      }\n    ],\n    \"order\": \"newest_first across partitions; within each partition, descending offset. The two returned matches are the newest message (offset 1) from partition 2, then the newest from partition 1.\",\n    \"search_finished_scope\": false,\n    \"stop_reason\": \"max_matches (2) reached after scanning 6 messages (2 per partition across partitions 0, 1, 2).\",\n    \"can_absence_of_partition_0_body_prove_no_match\": \"No. Partition 0 was scanned (offsets 0–1) and matches_by_partition reports 2 matches there, but the global max_matches=2 cap was satisfied by partitions 2 and 1 first, so partition 0’s matching bodies were not returned. Absence from the matches array does not imply absence in the partition.\"\n  },\n  \"limitations\": [\n    \"The result does not include the actual message bodies from partition 0, only the per-partition match count.\",\n    \"Scanned range per partition is only the first two offsets (0–1); earlier or later offsets were not examined.\",\n    \"The search stopped as soon as the global match quota was met, not after exhausting the topic or the per-partition scanned ranges.\"\n  ]\n}",
+  "elapsedMilliseconds": 20550.562963000004
+}
