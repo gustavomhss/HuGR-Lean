@@ -1,0 +1,62 @@
+name: Qualify MCP terminal-boundary fix and dispatch verify
+on:
+  push:
+    branches: [ci/mcp-trace-proof-dispatch-220]
+    paths: ['.github/workflows/mcp-trace-proof-dispatch-220.yml']
+permissions:
+  contents: read
+concurrency:
+  group: mcp-trace-proof-220-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: contains(github.event.head_commit.message, '[mcp-trace-verify-220]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 497fe68f2cc5df084543f8394f84c87373a2ac5d
+          persist-credentials: false
+      - name: Verify exact checkout and replay immutable failed trace
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "497fe68f2cc5df084543f8394f84c87373a2ac5d"
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/16109176581/zip > "$RUNNER_TEMP/original.zip"
+          echo "82b8af2e9e5509b47e63d0f77f69b05d04cf12953ca4da1f6e1fa7716110016c  $RUNNER_TEMP/original.zip" | sha256sum --check
+          python3 scripts/observed-output/mcp-trace-test.py --artifact "$RUNNER_TEMP/original.zip"
+          python3 scripts/docker-ps-trace-test.py
+          python3 scripts/docker-ps-observer-test.py
+  dispatch:
+    needs: replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    steps:
+      - name: Dispatch unchanged verify at the exact PR head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "gustavomhss/HuGR-Lean"
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/ci/mcp-trace-proof-dispatch-220
+          gh api repos/gustavomhss/HuGR-Lean/pulls/222 > "$RUNNER_TEMP/pr.json"
+          python3 - <<'PY'
+          import json, os, pathlib
+          p=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'pr.json').read_text())
+          assert p['state']=='open' and p['head']['sha']=='497fe68f2cc5df084543f8394f84c87373a2ac5d'
+          assert p['head']['ref']=='fix/mcp-trace-terminal-boundary-220' and p['head']['repo']['full_name']=='gustavomhss/HuGR-Lean'
+          assert p['base']['ref']=='delivery/github-ready'
+          PY
+          printf '%s\n' '{"ref":"fix/mcp-trace-terminal-boundary-220","inputs":{"candidate_sha":"497fe68f2cc5df084543f8394f84c87373a2ac5d","linux_only":true,"native_harness_only":false},"return_run_details":true}' | gh api --method POST repos/gustavomhss/HuGR-Lean/actions/workflows/ci.yml/dispatches --input -
