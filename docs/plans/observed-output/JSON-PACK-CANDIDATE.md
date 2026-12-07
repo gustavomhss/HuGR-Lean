@@ -1,0 +1,139 @@
+# Integrated lossless JSON packing candidate
+
+## Objective and scope
+
+The user's acceptance floor is **40% fewer tokens for complete equivalent
+workflows**, with a **70–90% target**. This candidate removes repetition across
+object structures, equal values and string fragments while retaining every
+field, type, occurrence and provenance relation. Savings measured on an evidence
+string alone do not establish that floor.
+
+The immutable input baseline is `e67de6d67e331b7f9381620e001c31297f9483ca`
+(PR #206). All files present in that tree, including production code, package
+dependencies, historical campaigns and the first named-field study, remain
+unchanged. New code lives under `scripts/observed-output/json-pack` with an
+independent test oracle. It is not registered in the production runtime.
+
+## Representation and preservation
+
+`lean-json-pack/1` declares disjoint array paths; data elsewhere remains literal.
+Arrays contain ordered literal segments and object templates instantiated with
+ordered named records. Original key spelling/order and scalar lexemes survive.
+Missing members are not inferred from nulls, and equal occurrences are not
+merged. Different shapes/types become literal slots or separate segments.
+
+Five explicit operations compose inside templates:
+
+| Operation | Meaning |
+| --- | --- |
+| `field` | Insert an opaque value from the current named record. |
+| `literal` | Preserve an array or other value without interpreting its contents. |
+| `json-string` | Expand a compact object/array and quote its exact text as a string. |
+| `join` | Join exact raw string-token prefix, record slot and suffix. |
+| `strings` | Apply shared exact edges to every ordered string-array slot. |
+
+Equal **vectors of raw slot lexemes** can share an alias across multiple
+explicit template leaves. Each occurrence and field location still exists.
+Aliases resolve directly to literal record values, never through other aliases.
+Original arrays that resemble operators are protected as opaque literals.
+
+Only a canonical, compact, UTF-8-stable JSON string can be opened, at most one
+layer. Opening consumes cumulative original-plus-opened byte/node budgets.
+Fragments never split an escape or a surrogate pair, including backslash runs
+whose apparent suffixes have different lexical boundaries. Large/ambiguous or
+unprofitable inputs decline and retain their original representation.
+
+Nested shape signatures use interned child IDs so source depth does not cause
+exponential escaping/allocation. A deep-object regression guards this bound.
+
+The full envelope and its exact operation-specific instructions count toward
+size and token totals. The encoder requires a smaller complete byte
+representation; this is not treated as proof of token savings.
+
+## Feature interactions and selection
+
+The benchmark evaluates all eight combinations of JSON-string opening, string
+factoring and equal-slot sharing. `encodeJsonPack(input)` means all features
+enabled. It does not silently select a different combination.
+
+Separate, explicit policies measure the default, the smallest complete byte
+view, and the smallest complete-prompt token count. Selection uses only the
+input and candidate sizes, never case names, expected answers or model outputs.
+Original input remains an eligible choice. An additional diagnostic includes
+the old current and named-field formats and is labeled separately.
+
+More layers can increase tokens. In this development corpus, string factoring
+plus equal-slot sharing generally beats also opening JSON strings; all eight
+outcomes remain in the report. No case, singleton or empty control is omitted.
+
+## Evidence and accounting
+
+The twelve pinned captures consist of four P13 copies, four multihop copies
+and four searches. They were already inspected during development; they are
+not held-out data, twelve production distributions or new producer executions.
+Reduced views are independently reconstructed and compared lexically;
+unchanged views are verified by byte identity.
+Whitespace outside tokens may change under the format; the retained captures
+also reconstruct byte-exactly.
+
+The official Nemotron tokenizer assets and research dependencies are reused
+from the immutable named-fields manifest. Before reporting candidate counts,
+the script reproduces all 32 historical provider input counts exactly and also
+reproduces all 16 historical Lean inputs by replacing the recorded native
+result. This covers 86,928 calibration input tokens, not new inference.
+
+Full-prompt accounting preserves the recorded system messages, questions,
+native-call display, framing and answer contracts. Result-only is the primary
+scope compatible with the existing after-hook. A call-plus-result display
+diagnostic is separate: it does not modify actual arguments/invocations and is
+not an installed integration claim.
+
+Local development measurements before Linux qualification:
+
+| Metric | Native | Candidate selected by bytes | Reduction |
+| --- | ---: | ---: | ---: |
+| P13 result evidence, four captures | 10,342 | 3,563 | 65.55% |
+| Multihop result evidence, four captures | 12,695 | 3,583 | 71.78% |
+| Search result evidence, four captures | 3,131 | 1,660 | 46.98% |
+| P13 complete input, current contract, eight workflows | 25,106 | 11,548 | 54.00% |
+| P13 complete input, explicit contract, eight workflows | 25,986 | 12,428 | 52.17% |
+
+Keeping the *old* Lean outputs would imply 41.93% and 40.12% complete savings;
+those are counterfactuals, not observed candidate results. The explicit margin
+is only 42 tokens, so no full-workflow acceptance follows from that projection.
+New provider outputs, semantic quality and complete usage must be observed
+against an equivalent fresh Native condition. The 70–90% complete target has
+not been demonstrated.
+
+## Verification and reproduction
+
+The independent oracle imports no production parser, encoder or syntax
+constants. It validates the envelope, operations, path isolation, exact rule,
+record keys, output size/depth/node bounds and complete lexical reconstruction.
+Focused tests cover provenance, absence/null, large numbers, escape spellings,
+duplicate keys, marker-like data, Unicode, order and repeated occurrences.
+Five disposable source mutations must fail through independent reconstruction:
+wrong occurrence, corrupt shared fragment, null-to-string, dropped occurrence
+and normalized escapes. Baseline and exact restoration must pass.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run structure
+npm run typecheck
+node --import tsx --test tests/observed-json-pack.test.ts
+node scripts/observed-output/json-pack/mutation.mjs /tmp/pack-mutations-new
+node --import tsx scripts/observed-output/json-pack/benchmark.mjs --out /tmp/pack-benchmark-new
+python3 -m venv /tmp/pack-tokenizer-runtime-new
+/tmp/pack-tokenizer-runtime-new/bin/python -m pip install --no-deps --only-binary=:all: \
+  -r scripts/observed-output/named-fields/requirements.txt
+PYTHONDONTWRITEBYTECODE=1 /tmp/pack-tokenizer-runtime-new/bin/python \
+  scripts/observed-output/json-pack/tokens.py --prepare \
+  --tokenizer-dir /tmp/pack-tokenizer-assets-new \
+  --report /tmp/pack-benchmark-new/report.json --out /tmp/pack-benchmark-new/tokens.json
+```
+
+The dedicated Linux workflow binds checkout, event, workflow and requested
+commit identities, checks every baseline file unchanged, runs focused gates and
+retains reviewable artifacts. It performs no new inference or native execution.
+Promotion requires fresh complete accounting and independent semantic review;
+exact decoding alone cannot establish model comprehension.
