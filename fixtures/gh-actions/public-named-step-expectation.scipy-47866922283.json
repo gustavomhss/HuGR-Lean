@@ -1,0 +1,35 @@
+{
+  "name": "public-named",
+  "repository": "scipy/scipy",
+  "runId": "47866922283",
+  "attempt": 1,
+  "headSha": "8cfff863f12bf8a1e78ac0ef63c87c6e20a3e7a4",
+  "workflowPath": ".github/workflows/windows.yml",
+  "totalJobs": 4,
+  "jobs": [
+    {
+      "id": 146823585698,
+      "label": "fast, py3.12/npAny, spin",
+      "conclusion": "failure",
+      "stepNumber": 5
+    },
+    {
+      "id": 146823585503,
+      "label": "fast, py3.12/npAny, spin (Win-ARM64), no pythran",
+      "conclusion": "success",
+      "stepNumber": 6
+    }
+  ],
+  "step": "Test",
+  "failedJobs": [
+    "fast, py3.12/npAny, spin"
+  ],
+  "siblingJobs": [
+    "fast, py3.12/npAny, spin (Win-ARM64), no pythran"
+  ],
+  "failureBody": "FAILED scipy\\cluster\\vq\\tests\\test_vq.py::TestKMeans::test_large_features[numpy] - worker 'gw0' crashed while running 'build-install/Lib/site-packages/scipy/cluster/vq/tests/test_vq.py::TestKMeans::test_large_features[numpy]'",
+  "siblingBody": "== 90128 passed, 8981 skipped, 219 xfailed, 23 xpassed in 427.97s (0:07:07) ===",
+  "siblingMeaning": "Win-ARM64 aggregate under the native Test step, not proof that the specific failed x86-64 test passed on ARM64.",
+  "sourceLicense": "BSD 3-Clause and component notices",
+  "sourceLicenseUrl": "https://github.com/scipy/scipy/blob/8cfff863f12bf8a1e78ac0ef63c87c6e20a3e7a4/LICENSE.txt"
+}

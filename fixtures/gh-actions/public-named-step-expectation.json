@@ -1,35 +1,35 @@
 {
   "name": "public-named",
   "repository": "scipy/scipy",
-  "runId": "47866922283",
+  "runId": "47869432195",
   "attempt": 1,
-  "headSha": "8cfff863f12bf8a1e78ac0ef63c87c6e20a3e7a4",
-  "workflowPath": ".github/workflows/windows.yml",
-  "totalJobs": 4,
+  "headSha": "e7c2ed0b4f28127d75b9931d74ef0e935998e450",
+  "workflowPath": ".github/workflows/linux_blas.yml",
+  "totalJobs": 5,
   "jobs": [
     {
-      "id": 146823585698,
-      "label": "fast, py3.12/npAny, spin",
+      "id": 146806503167,
+      "label": "scipy-openblas ILP64",
       "conclusion": "failure",
-      "stepNumber": 5
+      "stepNumber": 7
     },
     {
-      "id": 146823585503,
-      "label": "fast, py3.12/npAny, spin (Win-ARM64), no pythran",
+      "id": 146806503195,
+      "label": "MKL ILP64 (cython-blas ILP64)",
       "conclusion": "success",
-      "stepNumber": 6
+      "stepNumber": 8
     }
   ],
-  "step": "Test",
+  "step": "Test linalg ILP64 downstream test package",
   "failedJobs": [
-    "fast, py3.12/npAny, spin"
+    "scipy-openblas ILP64"
   ],
   "siblingJobs": [
-    "fast, py3.12/npAny, spin (Win-ARM64), no pythran"
+    "MKL ILP64 (cython-blas ILP64)"
   ],
-  "failureBody": "FAILED scipy\\cluster\\vq\\tests\\test_vq.py::TestKMeans::test_large_features[numpy] - worker 'gw0' crashed while running 'build-install/Lib/site-packages/scipy/cluster/vq/tests/test_vq.py::TestKMeans::test_large_features[numpy]'",
-  "siblingBody": "== 90128 passed, 8981 skipped, 219 xfailed, 23 xpassed in 427.97s (0:07:07) ===",
-  "siblingMeaning": "Win-ARM64 aggregate under the native Test step, not proof that the specific failed x86-64 test passed on ARM64.",
+  "failureBody": "FAILED ilp64_tests/test_direct.py::TestBLASLevel1::test_dnrm2_large_vector - numpy._core._exceptions._ArrayMemoryError: Unable to allocate 16.0 GiB for an array with shape (2147483648,) and data type float64",
+  "siblingBody": "============================== 17 passed in 0.79s ==============================",
+  "siblingMeaning": "MKL ILP64 aggregate in the same native downstream test-package step. The aggregate is not independent evidence of the individual OpenBLAS test outcome on MKL.",
   "sourceLicense": "BSD 3-Clause and component notices",
-  "sourceLicenseUrl": "https://github.com/scipy/scipy/blob/8cfff863f12bf8a1e78ac0ef63c87c6e20a3e7a4/LICENSE.txt"
+  "sourceLicenseUrl": "https://github.com/scipy/scipy/blob/e7c2ed0b4f28127d75b9931d74ef0e935998e450/LICENSE.txt"
 }
