@@ -1,13 +1,15 @@
 import { constants, existsSync } from "node:fs";
-import { access, appendFile, lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, rmdir, stat, unlink, writeFile } from "node:fs/promises";
+import { access, appendFile, lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, rmdir, stat, symlink, unlink, writeFile } from "node:fs/promises";
 import { homedir, userInfo } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveProgram, supportsProcessReplacement } from "./launch.js";
 import { sessionStartup } from "./session-hooks.js";
 import { dockerContextStartup } from "./docker-context.js";
+import { kubectlContextStartup } from "./kubectl-context.js";
+import { buildPreservingEntry, preservingShellStartup } from "./kubectl-bootstrap.js";
 
-export const globalPrograms = ["bash", "sh", "rg", "bun", "tsc", "tsgo", "npm", "pnpm", "yarn", "vite", "vitest", "eslint", "docker", "turbo", "curl"] as const;
+export const globalPrograms = ["bash", "sh", "rg", "bun", "tsc", "tsgo", "npm", "pnpm", "yarn", "vite", "vitest", "eslint", "docker", "turbo", "curl", "kubectl"] as const;
 const entry = fileURLToPath(new URL("./global-run.js", import.meta.url));
 const marker = "# >>> hugr-lean PATH >>>";
 const shellMarker = "# >>> hugr-lean SHELL >>>";
@@ -202,8 +204,19 @@ esac
   if (!hasDocker && existing.includes("# >>> hugr-lean Docker context >>>")) {
     throw new Error("Startup file already has a different Hugr Lean Docker context block");
   }
-  if (hasPath && hasShell && hasSession && hasDocker) return undefined;
-  return { file, block: (hasPath ? "" : block) + (hasShell ? "" : shell) + (hasSession ? "" : session) + (hasDocker ? "" : docker) };
+  const kubectl = kubectlContextStartup(join(dirname(directory), "enabled"), join(directory, "kubectl"));
+  const hasKubectl = existing.includes(kubectl);
+  if (!hasKubectl && existing.includes("# >>> hugr-lean Kubernetes context >>>")) {
+    throw new Error("Startup file already has a different Hugr Lean Kubernetes context block");
+  }
+  const preserving = preservingShellStartup(route.native, route.entry);
+  const hasPreserving = existing.includes(preserving);
+  if (!hasPreserving && existing.includes("# >>> hugr-lean preserving SHELL >>>")) {
+    throw new Error("Startup file already has a different Hugr Lean preserving SHELL block");
+  }
+  if (hasPath && hasShell && hasSession && hasDocker && hasKubectl && hasPreserving) return undefined;
+  return { file, block: (hasPath ? "" : block) + (hasShell ? "" : shell) + (hasSession ? "" : session) +
+    (hasDocker ? "" : docker) + (hasKubectl ? "" : kubectl) + (hasPreserving ? "" : preserving) };
 }
 
 async function stageGlobalPrograms(directory: string, route: ShellRoute): Promise<void> {
@@ -212,16 +225,31 @@ async function stageGlobalPrograms(directory: string, route: ShellRoute): Promis
   // Temporary files live on the same filesystem as the shims so existing sessions see complete files.
   const temp = await mkdtemp(join(root, "install-"));
   try {
+    const pendingShell = join(temp, "configured-shell"), pendingKubectl = join(temp, "kubectl-native");
+    const compiled = await Promise.all([
+      buildPreservingEntry(pendingShell, dirname(route.entry), route.program, process.execPath, entry, nativeBashExec, route.native),
+      buildPreservingEntry(pendingKubectl, directory, "kubectl", process.execPath, entry, nativeBashExec),
+    ]);
+    const preserving = compiled.every(Boolean);
     const paths = (process.env.PATH ?? "/usr/bin:/bin").split(":").filter((path) => resolve(path) !== directory);
     for (const program of globalPrograms) {
+      if (program === "kubectl" && !preserving) {
+        await rm(join(directory, program), { force: true });
+        continue;
+      }
       if (!resolveProgram(program, paths, join(directory, program))) continue;
       const pending = join(temp, program);
-      await writeFile(pending, shim(directory, program), { mode: 0o700 });
+      if (program === "kubectl") await rename(pendingKubectl, pending);
+      else await writeFile(pending, shim(directory, program), { mode: 0o700 });
       await rename(pending, join(directory, program));
     }
     await mkdir(dirname(route.entry), { recursive: true, mode: 0o700 });
-    const pendingShell = join(temp, "configured-shell"), pendingRecord = join(temp, "shell.json");
-    await writeFile(pendingShell, shim(dirname(route.entry), route.program, route.native), { mode: 0o700 });
+    const pendingRecord = join(temp, "shell.json");
+    if (!preserving) {
+      await rm(pendingShell, { force: true });
+      if (process.platform === "linux") await symlink(route.native, pendingShell);
+      else await writeFile(pendingShell, shim(dirname(route.entry), route.program, route.native), { mode: 0o700 });
+    }
     await writeFile(pendingRecord, JSON.stringify({ version: route.version, native: route.native, program: route.program }) + "\n", { mode: 0o600 });
     await rename(pendingShell, route.entry);
     await rename(pendingRecord, join(root, "shell.json"));

@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Offline adversarial checks for the proof, with immutable prior inputs.
+
+No kubectl, cluster, model, credential, ptrace, or CI request is executed here.
+The localhost HTTP cases exercise only the controlled API and its journal.
+"""
+import argparse
+import contextlib
+import copy
+import hashlib
+import http.client
+import importlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import unittest
+
+sys.dont_write_bytecode = True
+common = importlib.import_module("kubectl-native-common")
+fixture_module = importlib.import_module("kubectl-native-fixtures")
+api_module = importlib.import_module("kubectl-native-api")
+client = importlib.import_module("kubectl-native-client")
+replay = importlib.import_module("kubectl-native-replay")
+FIXTURES = None
+
+
+class Fixtures(unittest.TestCase):
+    def test_original_identity(self):
+        manifest = fixture_module.verify(FIXTURES)
+        self.assertEqual(set(manifest["files"]), {"cart", "dispatch"})
+        self.assertGreater(manifest["files"]["cart"]["pods"], 1)
+
+    def test_corrupt_zip_declined_before_extract(self):
+        raw = bytearray((FIXTURES / "original.zip").read_bytes())
+        raw[100] ^= 1
+        version = json.loads((FIXTURES / "fixtures.json").read_text())["clientVersion"]
+        with tempfile.TemporaryDirectory() as root:
+            with self.assertRaisesRegex(AssertionError, "ZIP identity"):
+                fixture_module.extract(version, bytes(raw), Path(root))
+            self.assertEqual(list(Path(root).iterdir()), [])
+
+    def test_changed_fixture_and_swapped_manifest_declined(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root) / "fixtures"
+            shutil.copytree(FIXTURES, directory)
+            cart = directory / "cart.json"
+            original = cart.read_bytes()
+            cart.write_bytes(original + b" ")
+            with self.assertRaises(AssertionError):
+                fixture_module.verify(directory)
+            cart.write_bytes(original)
+            manifest = json.loads((directory / "fixtures.json").read_text())
+            manifest["files"]["cart"]["path"] = "dispatch.json"
+            common.save(directory / "fixtures.json", manifest)
+            with self.assertRaises(AssertionError):
+                fixture_module.verify(directory)
+
+    def test_only_allowlisted_native_files_are_extracted(self):
+        version = json.loads((FIXTURES / "fixtures.json").read_text())["clientVersion"]
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            fixture_module.extract(version, (FIXTURES / "original.zip").read_bytes(), directory)
+            self.assertEqual({file.name for file in directory.iterdir()}, {"cart.json", "dispatch.json"})
+
+
+class APIControls(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.directory = Path(self.temp.name)
+        self.api = api_module.API(FIXTURES, self.directory)
+        self.thread = threading.Thread(target=self.api.server.serve_forever, kwargs={"poll_interval": 0.01})
+        self.thread.start()
+
+    def tearDown(self):
+        self.api.release.set()
+        self.api.server.shutdown()
+        self.thread.join(2)
+        self.api.server.server_close()
+        self.temp.cleanup()
+
+    def request(self, method, path, headers=None):
+        connection = http.client.HTTPConnection("127.0.0.1", self.api.server.server_port, timeout=4)
+        try:
+            connection.request(method, path, headers=headers or {})
+            response = connection.getresponse()
+            return response.status, response.read()
+        finally:
+            connection.close()
+
+    def test_sequential_unheld_cases_need_no_release(self):
+        for case in ("cart", "dispatch"):
+            self.api.configure({"case": case, "hold": False})
+            status, body = self.request("GET", f"/api/v1/namespaces/{case}/pods?labelSelector=app%3D{case}")
+            self.assertEqual(status, 200)
+            value = json.loads(body)
+            original = json.loads((FIXTURES / f"{case}.json").read_bytes())
+            self.assertEqual(value["items"], original["items"])
+            self.assertEqual(value["kind"], "PodList")
+            self.assertFalse(self.api.snapshot()["blocked"])
+            self.assertEqual(len(self.api.snapshot()["requests"]), 1)
+
+    def test_blocked_request_cannot_be_reconfigured(self):
+        self.api.configure({"case": "cart", "hold": True})
+        replies = []
+        waiter = threading.Thread(target=lambda: replies.append(self.request("GET", "/api/v1/namespaces/cart/pods")))
+        waiter.start()
+        self.assertTrue(self.api.waiting.wait(2))
+        deadline = time.monotonic() + 2
+        while not self.api.blocked.is_set() and time.monotonic() < deadline:
+            time.sleep(0.001)
+        with self.assertRaisesRegex(AssertionError, "still blocked"):
+            self.api.configure({"case": "dispatch", "hold": False})
+        self.api.release.set()
+        waiter.join(3)
+        self.assertEqual(replies[0][0], 200)
+        self.api.configure({"case": "dispatch", "hold": False})
+
+    def test_every_method_is_journaled_before_refusal(self):
+        self.api.configure({"case": "cart"})
+        methods = ("POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS", "TRACE", "UNKNOWN")
+        for method in methods:
+            status, _ = self.request(method, "/api/v1/namespaces/cart/pods?unexpected=1")
+            self.assertEqual(status, 405)
+        records = self.api.snapshot()["requests"]
+        self.assertEqual([record["method"] for record in records], list(methods))
+        self.assertTrue(all(record["query"] == "unexpected=1" for record in records))
+        self.assertEqual(len((self.directory / "requests-1.jsonl").read_text().splitlines()), len(methods))
+
+    def test_auth_values_never_reach_journal_or_files(self):
+        sentinel = "synthetic-private-auth-value-that-must-not-be-retained"
+        self.api.configure({"case": "cart"})
+        self.request("GET", "/api?duplicate=one&duplicate=two", {"Authorization": "Bearer " + sentinel})
+        value = self.api.snapshot()
+        self.assertTrue(value["requests"][0]["headers"]["authorizationPresent"])
+        self.assertEqual(value["requests"][0]["query"], "duplicate=one&duplicate=two")
+        self.assertNotIn(sentinel, json.dumps(value))
+        for file in self.directory.iterdir():
+            self.assertNotIn(sentinel.encode(), file.read_bytes())
+
+    def test_discovery_and_unknown_paths_are_observed(self):
+        self.api.configure({"case": "cart"})
+        for path, kind in (("/api", "APIVersions"), ("/apis", "APIGroupList"), ("/api/v1", "APIResourceList")):
+            status, raw = self.request("GET", path)
+            self.assertEqual((status, json.loads(raw)["kind"]), (200, kind))
+        self.assertEqual(self.request("GET", "/unexpected")[0], 404)
+        self.assertEqual([row["path"] for row in self.api.snapshot()["requests"]], ["/api", "/apis", "/api/v1", "/unexpected"])
+
+    def test_full_request_multiset_preserves_query_duplicates_and_headers(self):
+        row = {"method": "GET", "path": "/api/v1/pods", "query": "labelSelector=app%3Dcart", "headers": {"accept": "application/json"}}
+        other = {**row, "path": "/api"}
+        original = {"requests": [row, other]}
+        self.assertEqual(client.request_set(original), client.request_set({"requests": [other, row]}))
+        self.assertNotEqual(client.request_set(original), client.request_set({"requests": [row, other, row]}))
+        for changed in ({**row, "query": "labelSelector=app%3Ddispatch"}, {**row, "method": "POST"},
+                        {**row, "headers": {"accept": "application/vnd.kubernetes.protobuf"}}):
+            self.assertNotEqual(client.request_set(original), client.request_set({"requests": [changed, other]}))
+
+
+class ProcessAndTransport(unittest.TestCase):
+    def test_live_process_argv_identity_and_negative_controls(self):
+        code = "import sys; print('ready', flush=True); sys.stdin.buffer.read(1)"
+        args = ["-c", code]
+        child = subprocess.Popen([sys.executable, *args], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        try:
+            self.assertEqual(child.stdout.readline(), b"ready\n")
+            snapshot = common.process_snapshot(os.getpid(), Path(sys.executable), args)
+            self.assertEqual(snapshot["pid"], child.pid)
+            self.assertEqual(snapshot["argv"][1:], args)
+            self.assertTrue(snapshot["startTimeTicks"].isdecimal())
+            with self.assertRaisesRegex(AssertionError, "argv changed"):
+                common.process_snapshot(os.getpid(), Path(sys.executable), ["-c", "different"])
+            with self.assertRaises(AssertionError):
+                common.process_snapshot(os.getpid(), Path("/bin/false"), args)
+        finally:
+            child.communicate(b"x", timeout=3)
+
+    def test_bash_zsh_pty_preserves_bytes_and_real_onlcr(self):
+        payload = b"plain\nUTF-8: caf\xc3\xa9\nraw:\x00\xff\n"
+        for shell in ("/bin/bash", "/bin/zsh"):
+            self.assertTrue(Path(shell).is_file(), "offline transport check requires both shells")
+            with tempfile.TemporaryDirectory() as root:
+                directory = Path(root)
+                env = common.environment(directory, shell, Path("/usr/bin"))
+                file = directory / "bytes.bin"
+                file.write_bytes(payload)
+                for onlcr in (False, True):
+                    with common.Session(shell, env, onlcr=onlcr) as terminal:
+                        body, status = terminal.command("cat " + str(file))
+                    self.assertEqual(status, 0)
+                    # This known test input checks kernel behavior; production
+                    # proof records themselves are never normalized.
+                    self.assertEqual(body, payload.replace(b"\n", b"\r\n") if onlcr else payload)
+
+    def test_replay_partial_stdout_failure_and_signal_remain_distinct(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            env = common.environment(directory, "/bin/bash", Path("/usr/bin"))
+            env["KUBECTL_NATIVE_REPLAY_CONFIG"] = str(directory / "config.json")
+            emitter = Path(__file__).with_name("kubectl-native-emitter.py")
+            for mode, code in (("partial-failure", 17), ("signal-int", -2), ("signal-term", -15)):
+                area = directory / mode
+                replay.configure(directory / "config.json", area, FIXTURES / "cart.json", mode)
+                result = common.run([sys.executable, str(emitter), "get", "pods", "-n", "cart", "-l", "app=cart", "-o", "json"], env)
+                self.assertEqual(result.returncode, code)
+                self.assertEqual(result.stdout, (area / "original.stdout").read_bytes())
+                self.assertEqual(result.stderr, (area / "original.stderr").read_bytes())
+                replay.journal(area, 1)
+
+
+def main():
+    global FIXTURES
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fixtures", type=Path, required=True)
+    parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--only")
+    args = parser.parse_args()
+    FIXTURES = args.fixtures.resolve()
+    suite = unittest.defaultTestLoader.loadTestsFromName(args.only, sys.modules[__name__]) if args.only else unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    if args.receipt:
+        common.save(args.receipt, {"schema": "hugr-lean/kubectl-native-offline-tests/1", "tests": result.testsRun,
+            "failures": len(result.failures), "errors": len(result.errors), "skips": len(result.skipped),
+            "fixtureManifestSha256": common.sha((FIXTURES / "fixtures.json").read_bytes()),
+            "externalModelRequests": 0, "nativeKubectlInvocations": 0, "ptrace": False})
+    return 0 if result.wasSuccessful() else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

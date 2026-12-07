@@ -30,6 +30,9 @@ jobs:
       matrix:
         os: ${{ fromJSON(inputs.linux_only && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest","windows-latest"]') }}
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      actions: read
     defaults:
       run:
         shell: bash
@@ -150,6 +153,42 @@ jobs:
             materials: materials.map(file => ({ path: file, sha256: createHash('sha256').update(readFileSync(file)).digest('hex') })) }, null, 2) + '\n');
           cpSync(process.env.IDENTITY_PATH, path.join(dir, 'candidate-identity.json'));
           NODE
+      - name: Read pinned inputs for deterministic installed kubectl proof
+        if: matrix.os == 'ubuntu-latest'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/kubectl-native-fixtures.py --client-version v1.37.0 \
+            --output "$RUNNER_TEMP/kubectl-native-fixtures"
+      - name: Check deterministic installed kubectl process and recovery contracts
+        id: kubectl_replay
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          if ! test -x /bin/zsh; then
+            sudo apt-get update -qq
+            sudo apt-get install -y zsh
+          fi
+          python3 scripts/kubectl-native-test.py --fixtures "$RUNNER_TEMP/kubectl-native-fixtures" \
+            --receipt "$RUNNER_TEMP/kubectl-native-offline.json"
+          python3 scripts/kubectl-native-proof.py \
+            --lean "$RUNNER_TEMP/lean-package/consumer/node_modules/.bin/hugr-lean" \
+            --client-version v1.37.0 --shell bash --replay-only \
+            --fixtures "$RUNNER_TEMP/kubectl-native-fixtures" --output "$RUNNER_TEMP/kubectl-native-replay" \
+            --candidate-sha '${{ inputs.candidate_sha }}' --package-provenance "$RUNNER_TEMP/lean-package/package-provenance.json"
+      - name: Preserve deterministic installed kubectl proof
+        if: always() && matrix.os == 'ubuntu-latest' && steps.kubectl_replay.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubectl-native-replay-${{ inputs.candidate_sha }}
+          path: |
+            ${{ runner.temp }}/kubectl-native-offline.json
+            ${{ runner.temp }}/kubectl-native-replay
+            ${{ runner.temp }}/kubectl-native-fixtures/fixtures.json
+            !${{ runner.temp }}/kubectl-native-replay/**/node_modules/**
+            !${{ runner.temp }}/kubectl-native-replay/**/home/cache/**
+            !${{ runner.temp }}/kubectl-native-replay/**/home/data/**
+            !${{ runner.temp }}/kubectl-native-replay/**/home/state/**
+          if-no-files-found: error
       - name: Build the pinned observer for the native Docker terminal proof
         id: docker_observer
         if: matrix.os == 'ubuntu-latest'

@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, fstatSync, statSync } from "node:fs";
-import { isAbsolute } from "node:path";
+import { dirname, isAbsolute, join } from "node:path";
 import { isatty } from "node:tty";
 import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
@@ -10,6 +10,8 @@ import { bunRunTerminalReport } from "./bun-run.js";
 import { curlJsonTerminalReport } from "./curl-json.js";
 import { dockerPsTerminalReport } from "./docker-ps.js";
 import { literalDockerContext } from "./docker-context.js";
+import { literalKubectlContext } from "./kubectl-context.js";
+import { kubectlPodsJsonTerminalReport } from "./kubectl-native.js";
 import { eslintTerminalReport } from "./eslint-terminal.js";
 import { runForegroundTerminal } from "./foreground-terminal.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
@@ -66,6 +68,7 @@ async function main(): Promise<void> {
   const shellEntry = supplied[0] === "--shell-entry";
   if (shellEntry) supplied.shift();
   const dockerContext = supplied[0] === "--docker-context" ? (supplied.shift(), supplied.shift()) : undefined;
+  const kubectlContext = supplied[0] === "--kubectl-context" ? (supplied.shift(), supplied.shift()) : undefined;
   const [state, program, real, ...args] = supplied;
   if (!state || !isAbsolute(state) || !program || !real ||
       !(globalPrograms.some((name) => name === program) || shellEntry && program === "zsh") ||
@@ -95,6 +98,7 @@ async function main(): Promise<void> {
       : program === "eslint" ? eslintTerminalReport(args, real)
       : program === "curl" ? curlJsonTerminalReport(args)
       : program === "docker" ? literalDockerContext(dockerContext, invoked) ? dockerPsTerminalReport(invoked) : undefined
+      : program === "kubectl" ? literalKubectlContext(kubectlContext, invoked) ? kubectlPodsJsonTerminalReport(invoked) : undefined
       : !bun ? terminalCompilerReport(invoked)
       : args[0] === "run" && !process.env.HUGR_LEAN_BUN_ACTIVE ? bunRunTerminalReport(args) : undefined;
     if (report) {
@@ -103,7 +107,9 @@ async function main(): Promise<void> {
     }
   }
   const command = active ? (terminal ? admittedTerminalSearch(args)
-    : bun ? admittedBun(args) : shell ? admittedShellCommand(args) : undefined) : undefined;
+    : bun ? admittedBun(args) : shell ? admittedShellCommand(args, {
+      shell: real, configuredEntry: shellEntry, kubectlShim: join(dirname(state), "bin", "kubectl"),
+    }) : undefined) : undefined;
   if (!command) return replaceProcess(dispatcher, [dispatcher, ...argv], process.env);
   const env = bun ? { ...process.env, ...bunCapture } : undefined;
   finishObserved(await runObserved(dispatcher, argv, { command, mergeOutput: terminal, env }));

@@ -7,6 +7,8 @@ import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
 import { matchTurboCommand } from "../profiles/turbo.js";
 import { restoreIgnoredSignal } from "./launch.js";
+import { admitKubectlPodsJson } from "./kubectl-native.js";
+import { admittedKubectlShellCommand, type KubectlShellEntry } from "./kubectl-shell.js";
 
 const relayEntry = fileURLToPath(new URL("./shell-relay.js", import.meta.url));
 const drainGraceMs = 150;
@@ -14,13 +16,14 @@ const forwardedSignals = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
 type Signal = typeof forwardedSignals[number];
 type Exit = { code: number | null; signal: NodeJS.Signals | null };
 
-export function admittedShellCommand(args: readonly string[]): string | undefined {
+export function admittedShellCommand(args: readonly string[], entry?: KubectlShellEntry): string | undefined {
   if (process.platform === "win32" || [0, 1, 2].some(isatty)) return;
   const command = args.length === 2 && (args[0] === "-c" || args[0] === "-lc") ? args[1]
     : args.length === 3 && args[0] === "-l" && args[1] === "-c" ? args[2] : undefined;
   if (command === undefined) return;
   const argv = tokenizeCommand(command);
   if (!argv) return;
+  if (admitKubectlPodsJson(argv)) return admittedKubectlShellCommand(args, entry);
   const profile = getProfiles().find((candidate) => candidate.match(argv));
   if (!profile) return;
   // Reject nonliteral spellings before replacing the original descriptors.

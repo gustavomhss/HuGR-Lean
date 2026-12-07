@@ -50,8 +50,9 @@ hugr-lean --version
 The separate v2 feasibility format uses `hugr-lean recover kubectl-pods-json-v2 < view.txt`.
 It receives only the serialized view and verifies the original plus the entire
 visible index before stdout. Existing v1 views retain the command below. Both
-formats are unregistered research prototypes; decoder installation is not native
-terminal/harness activation or K3 acceptance.
+format modules remain pure and are not registered as legacy profiles. Decoder
+installation alone is not evidence of native terminal/harness behavior. The
+development candidate's separate v2 integration is described below.
 
 The pod-JSON research candidate includes a self-contained decoder:
 
@@ -70,6 +71,60 @@ while restoring the independently recorded original line endings.
 This command is included in the packed development candidate, not asserted for
 the published npm version. It does not activate kubectl comparison. The explicit
 JSON route remains gated by the [pod contract](../../docs/KUBECTL-PODS-BRIEF.md).
+
+### Candidate pod JSON integration
+
+The development candidate adds a finite native route after the existing global
+activation. Open a new compatible terminal after running `hugr-lean on`, then
+use the original command:
+
+```sh
+kubectl get pods -n checkout -l app=checkout -o json
+```
+
+The command runs once with its original executable, arguments and kubeconfig.
+The CLI uses the complete successful output to show observed replica groups,
+pod/container differences and exact source references. The same display includes
+the data and instruction needed to restore every original byte. It makes no
+extra Kubernetes request and does not infer Events, desired replicas or a cause
+that is not present in the observation.
+
+Admission requires `get`, one of `pod`, `pods` or `po`, one explicit namespace,
+an explicit supported equality selector and explicit JSON output. The source
+owns the finite short/long flag grammar; unsupported values or spellings remain
+native. Empty and one-pod results, a namespace mismatch, malformed/ambiguous
+JSON, unknown fields that prevent safe interpretation, unsuccessful or incomplete
+output, and a view that is not smaller keep the original output.
+
+On Linux, activation builds the optional preserving entry with the system C
+compiler. If that compiler is unavailable or compilation fails, kubectl stays
+native and the configured shell keeps its native route. This entry checks the
+inherited environment, descriptors and signal state before starting Node;
+exported shell functions and startup options require native execution.
+
+Foreground Bash/Zsh use the existing terminal broker and a compatible complete
+command context. The additive Kubernetes block extends only Lean's recognized
+Docker hooks. Alias/function calls, compounds, ordinary pipelines, redirections,
+foreign hooks and missing context remain native. Existing Docker startup bytes
+are preserved; running `on` again stages the candidate's additional shim/block.
+
+For normal noninteractive tools, the initial route is Linux with the configured
+Bash shell entry, a literal `-c` command, separate captured stdout/stderr and a
+confirmed direct host parent. Login shells, noninteractive Zsh, custom or unknown
+shell/parent identities, startup files, inherited shell functions and ambiguous
+descriptors remain native. A Bash command nested inside an ordinary pipeline
+does not gain admission merely because both outputs are pipes.
+
+`kubectl describe`, watch, mutating commands, resource names, mixed kinds,
+all-namespace and manifest inputs remain native. The existing generic `filter`,
+profile registry and OpenCode plugin do not acquire a new pod-JSON reducer.
+The native process route is separate from those APIs.
+
+The user accepted the measured 67–76% token reduction with correct answers.
+Historical K3 timing remains unchanged: it did not improve in both measured
+cases. The [installed qualification protocol](../../docs/benchmark/kubectl-native-protocol-2026-12-07.md)
+defines the exact client, shell and harness evidence; this candidate description
+does not assert a new npm release or support beyond the recorded tests.
 
 ### Global activation
 

@@ -2,7 +2,7 @@
 
 Internal, pure full-stream parsers for narrow native success grammars and explicit structured interchange formats; the core owns final size acceptance.
 
-The `kubectl-pods-json*.ts` files are a **pure, unregistered prototype** for the
+The v1 `kubectl-pods-json.ts` and its view/codec files are a **pure, unregistered prototype** for the
 explicit native `kubectl get pods ... -o json` command. They validate a complete
 supported JSON List, identify values by actual member paths and UTF-16 spans,
 and associate each status with its named container. Shared configuration requires
@@ -15,12 +15,17 @@ reducer or `hugr-lean on` route. The [first JSON measurements](../../docs/benchm
 missed the 40% token threshold in both cases and both client versions. No model
 trial or activation followed, as required by the [K1–K6 contract](../../docs/KUBECTL-PODS-BRIEF.md).
 
-The versioned `kubectl-pods-json-v2*.ts` prototype explores shared structures and
+The versioned `kubectl-pods-json-v2*.ts` representation uses shared structures and
 exact deltas plus a compact evidence index. Its recovery command is
 `hugr-lean recover kubectl-pods-json-v2`. V1 decoding remains unchanged. Counts on
 the already exposed workload designs are feasibility/regression evidence, not
-fresh K3 qualification. The product target is 70–90% fewer complete-view tokens;
-40% remains only the admission floor. Neither prototype is activated by `on`.
+fresh K3 qualification. The completed r2 campaign recorded 30/30 correct
+responses; its original timing criterion remained negative. The user subsequently
+accepted the observed 67–76% complete-view token reduction and authorized native
+qualification of this unchanged representation. The development candidate's
+[CLI route](../cli/MANUAL.md#candidate-pod-json-integration) owns activation,
+command grammar, identity and process checks. These modules remain pure, outside
+the profile and automatic registries; v1 and describe routes stay unactivated.
 
 The other `kubectl-pods*.ts` files retain the historical describe-text research.
 Its measured views and separate recovery codec do not establish arbitrary source
