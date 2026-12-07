@@ -1,0 +1,39 @@
+{
+  "schema": "json-pack-readable-live-root-audit-1",
+  "archive": {
+    "bytes": 873595,
+    "sha256": "1fb10d31b53c3744f355ab548e66fdc3e1254923700eed425e4cda40f19a808d"
+  },
+  "runID": 47846864229,
+  "jobID": 146724840039,
+  "artifactID": 16072911229,
+  "executionSourceCommit": "2be297bd9a3f798b27a12ccae068671f21a13949",
+  "planSHA256": "2c4aca6b42abdc23ddfefbf2bf70f574d2421f301a23fab33c542cc62a8de709",
+  "manifestFilesVerified": 621,
+  "planEqualToQualification": true,
+  "plannedPositions": 32,
+  "attemptedPositions": 1,
+  "unattemptedPositions": 31,
+  "qualifiedResponses": 0,
+  "knownUsageReceipts": 0,
+  "completeProviderTokens": null,
+  "upstreamHttpStatus": 200,
+  "upstreamSseError": {
+    "code": 504,
+    "message": "The operation was aborted",
+    "metadata": {
+      "error_type": "timeout"
+    }
+  },
+  "responseID": "gen-1796655139-WhYNXr7x70U8Nl7FxIdf",
+  "responseModel": "unknown",
+  "responseProvider": "Nvidia",
+  "primaryAndMirrorBytes": 10727,
+  "primaryAndMirrorSHA256": "c4882b6f84d29f13ac4c4d1fefcfb328cd673851c111cb7de40ba734408ddfbe",
+  "recordedAnswerBytes": 0,
+  "interpretation": "Service-reported upstream timeout on the first Native request. Not a Pack execution or local 300-second timeout. Known subtotal zero means no known receipts, not zero consumption.",
+  "semanticAcceptance": null,
+  "completeMinimumAchieved": null,
+  "completeTargetAchieved": null,
+  "productionActivation": false
+}

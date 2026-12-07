@@ -1,0 +1,659 @@
+{
+  "schema": "readable-independent-live-accounting-audit-1",
+  "archive": {
+    "file": "/tmp/lean-json-pack-readable-live-ci.zip",
+    "bytes": 873595,
+    "sha256": "1fb10d31b53c3744f355ab548e66fdc3e1254923700eed425e4cda40f19a808d",
+    "manifestEntries": 621,
+    "archiveFiles": 622
+  },
+  "sourceCommit": "2be297bd9a3f798b27a12ccae068671f21a13949",
+  "sourceTree": "5f45868bd9374d72347d56933ce8899a41ebee85",
+  "baselineFilesPreserved": 4828,
+  "sourceFilesVerified": 170,
+  "planSHA256": "2c4aca6b42abdc23ddfefbf2bf70f574d2421f301a23fab33c542cc62a8de709",
+  "runIDFromArtifact": "47846864229",
+  "mode": "live",
+  "productionActivation": false,
+  "integrityPass": true,
+  "status": "PASS_OBSERVED_STOP",
+  "campaignComplete": false,
+  "plannedSlots": 32,
+  "rowsRetained": 32,
+  "attemptedRows": 1,
+  "unattemptedRows": 31,
+  "qualifiedRows": 0,
+  "dispatchAttempts": 1,
+  "forwardedRequests": 1,
+  "rejectedRequests": 0,
+  "knownUniqueReportedReceipts": 0,
+  "knownUniqueReportedSubtotal": {
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "totalTokens": 0,
+    "reportedCost": 0
+  },
+  "subtotalIsEmptySetNotProofOfZeroConsumption": true,
+  "observedCompleteUsage": null,
+  "observedCompleteCost": null,
+  "conflictingResponseIDs": [],
+  "contracts": {
+    "current": {
+      "native": {
+        "slots": 8,
+        "complete": false,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      },
+      "pack": {
+        "slots": 8,
+        "complete": false,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      },
+      "reportedCompleteReductionPercent": null,
+      "semanticAcceptance": null
+    },
+    "explicit": {
+      "native": {
+        "slots": 8,
+        "complete": false,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      },
+      "pack": {
+        "slots": 8,
+        "complete": false,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null
+      },
+      "reportedCompleteReductionPercent": null,
+      "semanticAcceptance": null
+    }
+  },
+  "rows": [
+    {
+      "ordinal": 1,
+      "slotID": "jpr1-case-1-versions-native-current-1",
+      "condition": "native-current",
+      "representation": "native",
+      "attempted": true,
+      "qualified": false,
+      "problems": [
+        "api_error",
+        "choices_shape",
+        "done_count",
+        "finish_count",
+        "identity_outside_policy",
+        "missing_chunks",
+        "unknown_usage"
+      ],
+      "responseID": "gen-1796655139-WhYNXr7x70U8Nl7FxIdf",
+      "responseModel": "unknown",
+      "responseProvider": "Nvidia",
+      "finishReason": null,
+      "usageKnown": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "usageReceipts": 0,
+      "doneEvents": 0,
+      "answerBytes": 0,
+      "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "apiErrors": [
+        {
+          "eventSHA256": "edc86c5f60ead9ff8b15e87764f7c7b326f216f363ecf49dd3231c5d05ae1585",
+          "error": {
+            "code": 504,
+            "message": "The operation was aborted",
+            "metadata": {
+              "error_type": "timeout"
+            }
+          }
+        }
+      ],
+      "semanticAssessment": null,
+      "usageBoundToGateway": true,
+      "transportQualified": true,
+      "duplicateResponseID": false,
+      "responseBytes": 10727,
+      "responseSHA256": "c4882b6f84d29f13ac4c4d1fefcfb328cd673851c111cb7de40ba734408ddfbe",
+      "localMirrorSHA256": "c4882b6f84d29f13ac4c4d1fefcfb328cd673851c111cb7de40ba734408ddfbe",
+      "requestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+      "httpStatus": 200,
+      "startedAt": "2026-12-07T14:52:19.147Z",
+      "finishedAt": "2026-12-07T14:55:25.416Z"
+    },
+    {
+      "ordinal": 2,
+      "slotID": "jpr1-case-1-versions-pack-current-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 3,
+      "slotID": "jpr1-case-1-versions-native-explicit-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 4,
+      "slotID": "jpr1-case-1-versions-pack-explicit-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 5,
+      "slotID": "jpr1-case-2-partial-fanout-pack-current-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 6,
+      "slotID": "jpr1-case-2-partial-fanout-native-explicit-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 7,
+      "slotID": "jpr1-case-2-partial-fanout-pack-explicit-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 8,
+      "slotID": "jpr1-case-2-partial-fanout-native-current-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 9,
+      "slotID": "jpr1-case-3-unrelated-equal-native-explicit-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 10,
+      "slotID": "jpr1-case-3-unrelated-equal-pack-explicit-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 11,
+      "slotID": "jpr1-case-3-unrelated-equal-native-current-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 12,
+      "slotID": "jpr1-case-3-unrelated-equal-pack-current-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 13,
+      "slotID": "jpr1-case-4-no-gain-pack-explicit-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 14,
+      "slotID": "jpr1-case-4-no-gain-native-current-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 15,
+      "slotID": "jpr1-case-4-no-gain-pack-current-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 16,
+      "slotID": "jpr1-case-4-no-gain-native-explicit-1",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 17,
+      "slotID": "jpr1-case-1-versions-pack-explicit-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 18,
+      "slotID": "jpr1-case-1-versions-native-explicit-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 19,
+      "slotID": "jpr1-case-1-versions-pack-current-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 20,
+      "slotID": "jpr1-case-1-versions-native-current-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 21,
+      "slotID": "jpr1-case-2-partial-fanout-native-current-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 22,
+      "slotID": "jpr1-case-2-partial-fanout-pack-explicit-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 23,
+      "slotID": "jpr1-case-2-partial-fanout-native-explicit-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 24,
+      "slotID": "jpr1-case-2-partial-fanout-pack-current-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 25,
+      "slotID": "jpr1-case-3-unrelated-equal-pack-current-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 26,
+      "slotID": "jpr1-case-3-unrelated-equal-native-current-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 27,
+      "slotID": "jpr1-case-3-unrelated-equal-pack-explicit-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 28,
+      "slotID": "jpr1-case-3-unrelated-equal-native-explicit-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 29,
+      "slotID": "jpr1-case-4-no-gain-native-explicit-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 30,
+      "slotID": "jpr1-case-4-no-gain-pack-current-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 31,
+      "slotID": "jpr1-case-4-no-gain-native-current-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    },
+    {
+      "ordinal": 32,
+      "slotID": "jpr1-case-4-no-gain-pack-explicit-2",
+      "attempted": false,
+      "qualified": false,
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null
+    }
+  ],
+  "accountingSource": "provider-reported captured SSE; independent billing unknown",
+  "remoteRequestCount": null,
+  "independentBilling": null,
+  "semanticAcceptance": null,
+  "stopReasonRecorded": "API error in SSE event",
+  "startedAt": "2026-12-07T14:52:19.137Z",
+  "finishedAt": "2026-12-07T14:55:25.475Z",
+  "evidenceGaps": [],
+  "resultSHA256": "b4fd766fcf944e72e625707248be4e3ad58640aa1351509ea88a74d3e9831af4",
+  "answerSemanticsAssessed": false,
+  "newInferenceCallsByAuditor": 0,
+  "credentialsReadByAuditor": false,
+  "auditorSources": [
+    {
+      "file": "/tmp/readable-live-audit.py",
+      "sha256": "8d9e04064c999b0b59a6e3a9a55d8cf70cba1da470e0902dbdd75a6c68766c57"
+    },
+    {
+      "file": "/tmp/readable-live-sse.py",
+      "sha256": "4653042ac767b698c44e9d6908a26515ee189bb608f536f1e94e661352489246"
+    }
+  ],
+  "limitations": [
+    "The audit reads pinned retained evidence, not provider-internal request counts or independent billing.",
+    "Answer text is hashed for byte binding only; no semantic quality is inferred.",
+    "An empty known-receipt subtotal never establishes zero usage or zero actual cost."
+  ]
+}

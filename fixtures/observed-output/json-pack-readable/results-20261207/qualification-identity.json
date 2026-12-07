@@ -1,0 +1,38 @@
+{
+  "schema": "json-pack-candidate-identity-1",
+  "candidateSHA": "2be297bd9a3f798b27a12ccae068671f21a13949",
+  "campaignID": "JSON-PACK-20261207-readable-defaultfull-1",
+  "selection": "defaultFull",
+  "workflowSHA": "2be297bd9a3f798b27a12ccae068671f21a13949",
+  "baseCommit": "54b317de6e4137e100a25add570a3b53f364dd00",
+  "candidateTree": "5f45868bd9374d72347d56933ce8899a41ebee85",
+  "event": "push",
+  "runID": "47845550269",
+  "runAttempt": "1",
+  "ref": "refs/heads/codex/lean-json-pack-readable-20261207",
+  "baselineFilesPreserved": 4828,
+  "allBaselineFilesUnchanged": true,
+  "preservedProductionIdentities": {
+    "src": "af7d9732e7d5cc8890c848cff57591f463bd7b37",
+    "package.json": "6681e692f0b8a1a835b75890e7eed7e1ecf88154",
+    "package-lock.json": "637909ed9795759f427a0587eab62de2ac72c554"
+  },
+  "addedPaths": [
+    ".github/workflows/json-pack-readable.yml",
+    "docs/plans/observed-output/JSON-PACK-READABLE-FOLLOWUP.md",
+    "fixtures/observed-output/json-pack-readable/SOURCES.md",
+    "fixtures/observed-output/json-pack-readable/pool-probe.zip",
+    "scripts/observed-output/json-pack/readable-plan.py",
+    "scripts/observed-output/json-pack/readable-qualify.mjs",
+    "scripts/observed-output/json-pack/readable-reconcile.py",
+    "scripts/observed-output/json-pack/readable-runner.mjs",
+    "scripts/observed-output/json-pack/readable-selection.mjs",
+    "tests/observed-json-pack-readable.test.ts"
+  ],
+  "scope": "Exact-source qualification; optional direct API replay only on the dedicated branch-creation event at attempt 1",
+  "liveRequested": false,
+  "newProducerExecution": false,
+  "newNativeHostExecution": false,
+  "installedIntegrationProof": false,
+  "productionActivation": false
+}
