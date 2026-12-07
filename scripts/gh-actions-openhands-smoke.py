@@ -305,6 +305,33 @@ def native_environment():
     return env
 
 
+def answer_recovery_diagnostic(answer, identifier, digest):
+    """Bounded equality and shapes only; never return or normalize answer values."""
+    result = {"qualification": False, "rawAnswerUploaded": False, "status": "unavailable"}
+    if not isinstance(answer, dict):
+        return result
+    fields = {}
+    kinds = {type(None): "null", bool: "boolean", int: "number", float: "number",
+             str: "string", list: "array", dict: "object"}
+    for field, wanted, pattern in (("receipt", identifier, r"gh-actions:[a-f0-9]{32}"),
+                                   ("original_sha256", digest, r"[a-f0-9]{64}")):
+        value = answer.get(field)
+        size = len(value) if isinstance(value, str) else None
+        text = value if size is not None and size <= 16 * 1024 else None
+        exact = text == wanted
+        fields[field] = {"present": field in answer, "jsonType": kinds.get(type(value), "other"),
+            "characters": min(size, 16 * 1024) if size is not None else None,
+            "charactersCapped": size is not None and size > 16 * 1024,
+            "exactMatch": exact, "canonicalShape": text is not None and re.fullmatch(pattern, text) is not None,
+            "asciiWhitespaceOnlyDifference": text is not None and not exact and text.strip(" \t\r\n\f\v") == wanted,
+            "asciiCaseOnlyDifference": text is not None and not exact and text.isascii() and text.lower() == wanted}
+        if field == "receipt":
+            fields[field].update({"identifierOnlyMatch": text == identifier.removeprefix("gh-actions:"),
+                "recallCommandOnlyMatch": text == "hugr-lean recall " + identifier,
+                "fullOutputFooterOnlyMatch": text == "[full output: hugr-lean recall " + identifier + "]"})
+    return {**result, "status": "observed", "fields": fields}
+
+
 def prove(args, receipt, area, evidence):
     env = native_environment()
     receipt["pythonBytecodeWrites"] = "disabled_by_standard_PYTHONDONTWRITEBYTECODE"
@@ -405,6 +432,8 @@ def prove(args, receipt, area, evidence):
         "firstView": {"bytes": len(view.encode()), "lines": len(view.splitlines()), "sha256": SHA(view.encode())}})
     receipt["proofStage"] = "model_answer"
     expected = json.loads(expectation.read_text())
+    receipt["modelRecoveryDiagnostic"] = answer_recovery_diagnostic(
+        proof["answer"], proof["receipt"], proof["originalSHA256"])
     try:
         validate_answer(proof["answer"], oracle["script"], proof["receipt"], proof["originalSHA256"], expected)
     except ProofError as error:

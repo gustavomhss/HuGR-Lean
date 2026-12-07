@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 
@@ -13,6 +14,27 @@ spec = importlib.util.spec_from_file_location("codex_smoke", Path.cwd() / "scrip
 smoke = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(smoke)
 request = json.load(sys.stdin)
+if request.get("helper"):
+    with tempfile.TemporaryDirectory(prefix="lean-helper-trust-anchor-") as directory:
+        path = Path(directory) / "infocmp"
+        path.write_bytes(b"fixed-helper-image")
+        path.chmod(0o755)
+        if request["helper"] == "symlink":
+            link = Path(directory) / "link"
+            link.symlink_to(path)
+            path = link
+        elif request["helper"] == "nonexecutable":
+            path.chmod(0o644)
+        elif request["helper"] == "oversized":
+            with path.open("wb") as output:
+                output.truncate(8 * 1024**2 + 1)
+        elif request["helper"] == "missing":
+            path.unlink()
+        try:
+            print(json.dumps({"accepted": True, "sha256": smoke.native_helper_expectation(path)}))
+        except smoke.ProofError:
+            print(json.dumps({"accepted": False}))
+    sys.exit(0)
 failure = smoke.ProofError("native fallback shell family executed an unexpected program")
 if request["diagnostic"]:
     failure.nativeDiagnostic = request["diagnostic"]
@@ -73,4 +95,21 @@ test("an earlier rejection does not invent a native-exec diagnosis", () => {
   assert.equal(result.receipt.status, "failed");
   assert.equal(result.receipt.nativeWriteDiagnostic, undefined);
   assert.equal(result.receipt.distributionUnchangedAfter, undefined);
+});
+
+test("the helper trust anchor is captured from a bounded regular executable before observation", () => {
+  function snapshot(helper: string): any {
+    const child = spawnSync(process.platform === "win32" ? "python" : "python3", ["-B", "-c", bridge], {
+      input: JSON.stringify({ helper }), encoding: "utf8", timeout: 10000,
+    });
+    assert.ifError(child.error);
+    assert.equal(child.status, 0, child.stderr);
+    assert.equal(child.stderr, "");
+    return JSON.parse(child.stdout);
+  }
+  const accepted = snapshot("regular");
+  assert.equal(accepted.accepted, true);
+  assert.equal(accepted.sha256, createHash("sha256").update("fixed-helper-image").digest("hex"));
+  for (const helper of ["symlink", "nonexecutable", "oversized"]) assert.equal(snapshot(helper).accepted, false);
+  assert.deepEqual(snapshot("missing"), { accepted: true, sha256: null });
 });

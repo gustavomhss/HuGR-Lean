@@ -19,12 +19,13 @@ from gh_actions_codex_proof import clone_pid_mapping, exec_environment
 
 SHA = lambda value: hashlib.sha256(value).hexdigest()
 NAMES = frozenset(b"gh git bash sh dash env ps stty tty cat less more pager sed grep awk gawk nawk tr cut head tail sort wc xargs find printf echo true false dircolors tput dirname basename uname date id whoami hostname readlink realpath which clear_console locale loginctl xdg-open xdg-settings open brew node npm npx corepack bun deno python python3 ruby perl ssh curl wget nc busybox dpkg rpm apt apt-get snap yum dnf openssl kill timeout sleep ls pwd printenv tee script setsid dbus-send gpg security pass git-credential-manager git-credential-cache git-credential-store codex".split())
+NAMES = NAMES | {b"infocmp"}
 OPTIONS = {value.encode(): value for value in (
     "--prefix", "--version", "--help", "--exec-path", "--show-toplevel", "--git-dir", "--is-inside-work-tree",
     "--get", "--get-regexp", "--list", "--global", "--system", "--local", "--null", "--format", "--pretty",
     "--log", "--attempt", "--repo", "--no-pager", "--quiet", "--norc", "--noprofile", "--login",
     "-c", "-p", "-i", "-o", "-l", "-s", "-n", "-v", "-h", "-R", "-F", "-X", "-q", "-r", "-e",
-    "config", "remote", "rev-parse", "log", "show", "run", "view", "core.pager", "credential.helper")}
+    "config", "remote", "rev-parse", "log", "show", "run", "view", "core.pager", "credential.helper", "-1", "dumb")}
 PHASES = ("before_pipe", "before_redirect", "after_pipe", "after_redirect")
 MAX_EXECS, MAX_NODES, MAX_GROUPS, MAX_STREAMS = 8, 64, 12, 12
 
@@ -166,14 +167,22 @@ def _sink(body):
             "sinkClass": kind, "sinkSHA256": SHA(value) if value is not None else None}
 
 
+def _io_priority(item):
+    return (item["fd"] not in (1, 2), item["phase"] != "after_native_exec", item["sinkClass"] != "pipe", item["fd"])
+
+
 def _io_add(rows, event, native_time):
     item = _section(_sink, event["body"])
     if not item or "fd" not in item:
-        return False
+        return 1
     item["phase"] = "before_native_exec" if event["time"] < native_time else "after_native_exec"
     key = (item["fd"], item["direction"], item["sinkSHA256"], item["phase"])
+    omitted = 0
     if key not in rows and len(rows) >= 256:
-        return False
+        worst = max(rows, key=lambda value: _io_priority(rows[value]))
+        if _io_priority(item) >= _io_priority(rows[worst]):
+            return 1
+        omitted = rows.pop(worst)["calls"]
     row = rows.setdefault(key, {**item, "pids": [], "calls": 0, "returnedBytes": 0, "errorReturns": 0, "unparsedReturns": 0})
     if event["pid"] not in row["pids"]:
         row["pids"].append(event["pid"])
@@ -185,7 +194,7 @@ def _io_add(rows, event, native_time):
         row["errorReturns"] += 1
     else:
         row["unparsedReturns"] += 1
-    return True
+    return omitted
 
 
 def _groups(observed, pids, incoming, native_begin):
@@ -204,8 +213,7 @@ def _groups(observed, pids, incoming, native_begin):
             continue
         row, body = groups[mapping[event["pid"]]], event["body"]
         if body.startswith(("read(", "write(", "writev(")):
-            if not _io_add(row["io"], event, native_begin["time"]):
-                row["omittedIoRecords"] += 1
+            row["omittedIoRecords"] += _io_add(row["io"], event, native_begin["time"])
         if not body.startswith(("exit(", "exit_group(", "+++ exited", "+++ killed")):
             continue
         call = re.fullmatch(r"(exit_group|exit)\((-?[0-9]+)\)\s+= \?", body)
@@ -232,7 +240,7 @@ def _groups(observed, pids, incoming, native_begin):
             if rank(record) < rank(row["exitRecords"][worst]):
                 row["exitRecords"][worst] = record
     for row in groups.values():
-        streams = sorted(row["io"].values(), key=lambda item: (item["fd"] not in (1, 2), item["sinkClass"] != "pipe", item["fd"]))
+        streams = sorted(row["io"].values(), key=_io_priority)
         row["omittedIoRecords"] += sum(item["calls"] for item in streams[MAX_STREAMS:])
         row["io"] = streams[:MAX_STREAMS]
     return {"status": "observed", "groups": list(groups.values()), "omittedGroups": len(set(mapping.values())) - len(groups),
@@ -246,15 +254,26 @@ def _controls(prefixes):
         if not prefixes or phase not in prefixes:
             result[phase] = {"status": "not_supplied"}
             continue
+        metadata = {"status": "unavailable", "reason": "trace_read_unavailable"}
         try:
             prefix = Path(prefixes[phase])
             files = list(prefix.parent.glob(prefix.name + ".[0-9]*"))
-            if not files or len(files) > 128 or sum(file.stat().st_size for file in files) > 16 * 1024**2:
-                raise ValueError
+            metadata["traceFiles"] = len(files)
+            if not files or len(files) > 128:
+                metadata["reason"] = "no_trace_files" if not files else "file_count_bound"
+                result[phase] = metadata
+                continue
+            metadata["traceBytes"] = sum(file.stat().st_size for file in files)
+            if metadata["traceBytes"] > 16 * 1024**2:
+                metadata["reason"] = "byte_count_bound"
+                result[phase] = metadata
+                continue
+            metadata["reason"] = "trace_decode_rejected"
             launches = [launch for event in events(prefix) if (launch := executable(event)) is not None]
-            result[phase] = {"status": "observed", "launches": [(SHA(path), _argv_hash(argv)) for path, argv in launches]}
+            result[phase] = {**metadata, "status": "observed", "reason": "complete_exec_trace",
+                             "launches": [(SHA(path), _argv_hash(argv)) for path, argv in launches]}
         except Exception:
-            result[phase] = {"status": "unavailable"}
+            result[phase] = metadata
     return result
 
 
@@ -293,6 +312,8 @@ def unexpected_exec_diagnostic(unexpected, native_members, native_begin, observe
             for phase, control in controls.items():
                 pairs = control.get("launches", [])
                 matched[phase] = {"status": control["status"],
+                                  **{key: control[key] for key in ("reason", "traceFiles", "traceBytes") if key in control},
+                                  "scope": "exec_matches_anywhere_in_control_no_ancestry_or_IO_claim",
                                   "exactPathMatches": sum(path == identity["pathSHA256"] for path, _ in pairs),
                                   "exactArgvMatches": sum(args == identity["argvSHA256"] for _, args in pairs),
                                   "exactLaunchMatches": pairs.count((identity["pathSHA256"], identity["argvSHA256"]))}
