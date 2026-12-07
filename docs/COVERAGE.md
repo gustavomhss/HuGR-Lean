@@ -10,8 +10,27 @@ This inventory describes the conservative profile/automatic pipeline. Default su
 has a different admission, storage and recovery contract; see the [adapter manual](../src/opencode/MANUAL.md).
 Current publication and audit status are in [DELIVERY.md](DELIVERY.md).
 
-Historical post-implementation inventory at native integration baseline `20ce6cd`, package version 0.2.0. This is source coverage, not a new specification or fresh execution receipt. Native captures, fixture replay, installed-artifact proof and host compatibility have distinct reach.
+The original native integration inventory was established at `20ce6cd` (0.2.0). Subsequent registry and native-route additions are reflected below; this remains source coverage, not a fresh execution receipt. Native captures, fixture replay, installed-artifact proof and host compatibility have distinct reach.
 One MIT TypeScript package: root default plugin only, library `hugr-lean/core`, storage `hugr-lean/raw`, bin `hugr-lean` at `dist/cli/index.js`; [package manifest](../package.json), [plan](../PLAN.md), and [shared types](../src/core/types.ts) define the boundary.
+
+## Activation and integration routes
+
+[Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) and unreleased delivery source are different artifacts.
+The [extension guide](EXTENSIONS.md) and [results index](benchmark/EXTENSION-RESULTS.md) describe the integrated additions at 1604bab6.
+A registered profile, direct foreground shim, captured shell collector, automatic host view and explicit structured API are distinct admission points.
+
+| Route | Admitted command/tool families | Scope |
+| --- | --- | --- |
+| Published global activation / managed terminal | bash, sh, numbered rg, Bun, tsc, tsgo, npm, pnpm, Yarn, Vite, Vitest, ESLint | Exact forms and required configurations in the [terminal manual](../src/cli/MANUAL.md); shim presence alone is not compaction |
+| Integrated Docker | literal docker ps / -a / --all | Registered profile and bounded foreground/captured shell routes |
+| Integrated Turbo | supported successful lint/build reports | Captured Bash/sh; interactive process remains native |
+| Integrated curl | literal curl -q -fsS with one HTTPS URL | Foreground JSON display only; pipe/file bytes native; outside legacy/automatic registry |
+| Integrated kubectl | get pod/pods/po with explicit namespace, equality selector and JSON output | Linux native Bash/Zsh foreground and narrow real OpenCode/Bash; separate v2 codec, not a registry profile |
+| Standalone filter / pure core | Registered profile and eligible automatic observations | Actual success/completeness facts required; see [core manual](../src/core/MANUAL.md) |
+| Optional OpenCode adapter | Native tool and bounded MCP observations | Conservative and summarize modes have different preservation/recall contracts |
+| Explicit structured API | Declared format and schema | [Structured tool reference](STRUCTURED-TOOLS.md); not automatic capture |
+
+[Pending GitHub Actions and held research](RESEARCH.md) are not enabled product coverage. In particular, generic JSON handling does not imply the native curl or Kubernetes codecs, and CDP snapshots do not imply continuous event capture.
 
 ## Profile coverage
 The [default registry](../src/profiles/index.ts) contains 22 IDs below. Complete shell exit 0, supported identity, full admitted grammar, intact required evidence, and smaller UTF-8 bytes are necessary. Registration is not full-family support; Jest/Vitest plain streams preserve identity. [Manual](../src/profiles/MANUAL.md) records launchers, layout and version bounds.
@@ -30,7 +49,7 @@ The [default registry](../src/profiles/index.ts) contains 22 IDs below. Complete
 | `go-test-json` | Complete lifecycle; every Output event, package/skip event and nonzero elapsed token retained; JSON wins argv routing over bench; benchmark-bearing output streams refused, but -bench alone does not forbid ordinary test-stream reductions | [source](../src/profiles/go-test-json.ts), [G02 cases and pins](../fixtures/profiles/go-test-json/CASES.md) |
 | `pnpm-install` | Original ignore-scripts + ignore-pnpmfile required; only validated progress removed, peer/deprecation/dependency/timing evidence retained | [source](../src/profiles/pnpm-install.ts), [P02 cases](../fixtures/profiles/pnpm-install/CASES.md), [pins](../fixtures/profiles/pnpm-install/SOURCES.md) |
 | `cargo-clippy` | Leading compile/check only; entire warning/context/help/summary/later-progress suffix retained | [source](../src/profiles/cargo-clippy.ts), [C03 cases](../fixtures/profiles/cargo-clippy/CASES.md), [pins](../fixtures/profiles/cargo-clippy/SOURCES.md) |
-| `turbo` | Complete successful Turbo lint/build streams and grouped reports. Folds repeated task prefixes, summarizes validated tsdown artifact inventories and adds warning examples by package when the result fits within the savings. | [source](../src/profiles/turbo.ts), [captures](../fixtures/profiles/turbo/SOURCES.md), [large build replay](benchmark/turbo-warnings.md) |
+| `turbo` | Complete successful Turbo lint/build streams and grouped reports. The registered profile folds repeated task prefixes and summarizes validated tsdown artifact inventories. The separate captured-shell renderer can also add warning examples by package when the result fits within the savings. | [source](../src/profiles/turbo.ts), [captures](../fixtures/profiles/turbo/SOURCES.md), [large build replay](benchmark/turbo-warnings.md) |
 | `eslint` | Stylish exit-zero warnings: outer LF only (two bytes); interior untouched | [source](../src/profiles/eslint.ts), [L01 cases](../fixtures/profiles/eslint/CASES.md), [pins](../fixtures/profiles/eslint/SOURCES.md) |
 | `biome` | Successful check/lint: decorative header bars only; messages/context/fixes/terminal blank pair retained | [source](../src/profiles/biome.ts), [L02 cases](../fixtures/profiles/biome/CASES.md), [pins](../fixtures/profiles/biome/SOURCES.md) |
 | `ruff` | Explicit check JSON + original --exit-zero, actual exit 0; canonical layout only, every token retained, native no-LF EOF unchanged | [source](../src/profiles/ruff.ts), [L03 cases](../fixtures/profiles/ruff/CASES.md), [pins](../fixtures/profiles/ruff/SOURCES.md) |

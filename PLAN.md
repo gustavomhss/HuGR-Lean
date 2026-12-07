@@ -3,8 +3,7 @@
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.
 Default summarize mode has a separate lossy/recovery contract in the [core manual](src/core/MANUAL.md)
-and [adapter manual](src/opencode/MANUAL.md). [Delivery status](docs/DELIVERY.md) records the
-published 0.4.0 artifact and its limitations; this plan is not a release receipt.
+and [adapter manual](src/opencode/MANUAL.md). [Delivery status](docs/DELIVERY.md) distinguishes the current publication, integrated source and historical artifacts (including 0.4.0 and its limitations); this plan is not a release receipt.
 
 ## Intent
 One local MIT TypeScript package. Deterministic post-execution filtering, no extra model call.

@@ -1,5 +1,41 @@
 # Changelog
 
+## Unreleased — integrated delivery source
+
+This section records changes after v0.7.0, not an npm release or a new version.
+See the [extension guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/EXTENSIONS.md)
+and [evidence index](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/EXTENSION-RESULTS.md).
+
+### Added
+
+- Native Docker default container-table compaction (`docker ps`, `-a`, `--all`):
+  preserve all seven displayed fields and order; replace only alignment padding.
+  Compatible shell and descriptor checks retain native fallback (PR #189).
+- Turborepo captured reports: fold task prefixes, summarize validated generated
+  inventories and surface representative warnings by package without removing
+  their original diagnostics. Direct interactive Turbo stays native (PR #190).
+- Native foreground HTTP JSON view for literal `curl -q -fsS` HTTPS requests:
+  shared lexical values, row schemas and URL recipes. Pipe/file output stays
+  native; the view is not ordinary JSON or a byte-exact whitespace archive (PR #191).
+- Native Linux Pod JSON v2 comparison for explicit namespace, equality selector
+  and JSON output. Retain exact pod/container evidence and self-contained original
+  bytes using `hugr-lean recover kubectl-pods-json-v2`. Bash/Zsh foreground and
+  bounded OpenCode/Bash host qualification; `describe` stays native (PR #195).
+
+### Preservation and validation
+
+- Preserve actual native shell/argv and refusal boundaries for the new routes.
+  Correct the Docker installed-proof observer and retain frozen measurement
+  sources and all prior failure evidence. The integrated Linux and kubectl
+  matrix CI passed at c22a8a5; four general-suite skips and the optional
+  OpenCode Docker skip remain documented.
+- Integrate research evidence and conservative MCP argument-snapshot handling
+  while keeping Kafka reducers absent from the default automatic registry (PR #202).
+  Subsequent packing, request-boundary and Git research is retained without
+  production activation. GitHub Actions matrix logs remain pending in PR #193.
+  See the [research ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/RESEARCH.md).
+
+
 ## 0.7.0 — 2026-12-03
 
 - Add `hugr-lean on --terminal` for a managed Bash or Zsh session. Run supported `bun install`, `bun build` and `bun test` commands normally and compact their recognized successful reports. Bun keeps its foreground PID, terminal descriptors, signals and exit status.

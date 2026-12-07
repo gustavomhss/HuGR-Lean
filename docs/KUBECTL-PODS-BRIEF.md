@@ -1,5 +1,15 @@
 # Compare Kubernetes replicas in native pod JSON
 
+**Delivery update (2026-12-07):** [PR #195](https://github.com/gustavomhss/HuGR-Lean/pull/195)
+was merged in [1604bab6](https://github.com/gustavomhss/HuGR-Lean/commit/1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4)
+after exact combined candidate c22a8a5 passed Linux verification and the four-job
+native matrix. The [final integration index](benchmark/EXTENSION-RESULTS.md#kubernetes-pod-json)
+records the final package and CI identities, skips, merge and limits; the
+[extension guide](EXTENSIONS.md#kubernetes-compare-observed-pod-replicas) describes current source usage.
+No tag or release occurred. The original work-order and qualification notes below
+are historical; the original negative K3 timing outcome remains unchanged.
+
+
 **Implementation owner** Astra. **Product base** `delivery/github-ready` at `0639699d0db929d31ba139e3785dfdab2b0237bf` with #191 merged. **Work branch** `codex/lean-kubectl-pods`. The [Actions package](https://github.com/gustavomhss/HuGR-Lean/tree/codex/lean-ci-matrix-logs) is independent. Keep these patches separate. Both features may touch the global launcher and hosted workflow. Inspect the current base before final integration and coordinate overlap if the Actions feature lands while this work is open.
 
 ## Product behavior

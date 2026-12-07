@@ -1,5 +1,16 @@
 # Delivery status
 
+## Current delivery snapshot — 2026-12-07
+
+- **Published:** [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0), with its dated [release notes](RELEASE.md#070--2026-12-03). The package manifest in the delivery branch still declares 0.7.0.
+- **Integrated but unreleased:** Docker (#189), Turborepo (#190), HTTP JSON (#191) and native Kubernetes pod JSON (#195), as of [1604bab6](https://github.com/gustavomhss/HuGR-Lean/commit/1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4). [User guide](EXTENSIONS.md) · [complete coverage](COVERAGE.md) · [benchmark and qualification index](benchmark/EXTENSION-RESULTS.md).
+- **Pending or held:** GitHub Actions #193 remains open; merged Kafka, JSON packing and request/Git-context research are not enabled product reducers. [Research status](RESEARCH.md).
+- **Release boundary:** no new version, tag or publication is implied. Candidate CI and merge identity are not a new post-merge full verification or a publication receipt.
+
+The following sections are preserved historical audit records for v0.4.0 and
+v0.4.1. Their historical references to the current checkout do not describe the
+December delivery branch. They remain useful for understanding older artifacts.
+
 ## Published: 0.4.0
 
 `hugr-lean@0.4.0` is published on npm and as a
