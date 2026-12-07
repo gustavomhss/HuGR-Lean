@@ -91,6 +91,24 @@ def assert_no_credentials(data, secrets):
           "credential containment check failed; no diagnostic payload published")
 
 
+def native_helper_expectation(path):
+    """Hold a bounded helper identity before the model can run any command."""
+    if not path.exists():
+        return None
+    check(not path.is_symlink() and path.resolve() == path, "native helper path is not a fixed regular location")
+    descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0))
+    with os.fdopen(descriptor, "rb") as file:
+        before = os.fstat(file.fileno())
+        check(stat.S_ISREG(before.st_mode) and before.st_mode & 0o111 and 0 < before.st_size <= 8 * 1024**2,
+              "native helper is not a bounded executable file")
+        data = file.read(8 * 1024**2 + 1)
+        after = os.fstat(file.fileno())
+    identity = lambda value: (value.st_dev, value.st_ino, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+    check(len(data) == before.st_size and identity(before) == identity(after),
+          "native helper changed while its pre-model identity was captured")
+    return SHA(data)
+
+
 def distribution_manifest(lean):
     installed, source = lean.parent.parent, ROOT / "dist"
     originals = {file.relative_to(source).as_posix(): file for file in source.rglob("*") if file.is_file()}
@@ -402,6 +420,11 @@ def prove(args, receipt, area, evidence):
           "default private runtime state overlaps published evidence")
     native_dispatch = installed_document_program(args.node, args.lean)["execScript"]
     activated_shim_sha256 = SHA((global_root / "bin/gh").read_bytes())
+    infocmp_binary = Path("/usr/bin/infocmp")
+    expected_infocmp_sha256 = native_helper_expectation(infocmp_binary)
+    receipt["nativeHelperTrustAnchor"] = {"program": "infocmp", "sha256": expected_infocmp_sha256,
+        "observedBeforeModel": expected_infocmp_sha256 is not None,
+        "scope": "filesystem identity before model execution; not an exec-image measurement"}
     try:
         proof, prefix = model_run(args, env, area, cache, gh_cache, codex_home / "sessions", receipt)
     finally:
@@ -424,7 +447,10 @@ def prove(args, receipt, area, evidence):
         fallback = native_write_proof(complete, native, args.node, args.lean, global_root,
             exec_script=native_dispatch, expected_shim_sha256=activated_shim_sha256,
             baseline_stdout={key: value[0][1] for key, value in baseline.items()},
-            provider_credential=os.environ["OPENROUTER_API_KEY"], github_credential=env["GH_TOKEN"])
+            provider_credential=os.environ["OPENROUTER_API_KEY"], github_credential=env["GH_TOKEN"],
+            infocmp_binary=infocmp_binary, expected_infocmp_sha256=expected_infocmp_sha256,
+            control_prefixes={phase + "_" + kind: area / (phase + "-" + kind + ".trace")
+                              for phase in ("before", "after") for kind in ("pipe", "redirect")})
         check(distribution_manifest(args.lean) == manifest, "candidate distribution changed during native proof")
         receipt.update({"status": "passed_native_write_boundary", "compactHarnessSupport": "unqualified_foreground_group_mismatch",
                         "compact": False, "modelVisible": False, "distributionUnchangedAfter": True,
@@ -498,6 +524,8 @@ def main():
         receipt["status"] = "failed"
         receipt["compactHarnessSupport"] = "pending"
         receipt["error"] = str(error) if isinstance(error, ProofError) else "private proof failed: " + type(error).__name__
+        if isinstance(error, ProofError) and isinstance(getattr(error, "nativeDiagnostic", None), dict):
+            receipt["nativeWriteDiagnostic"] = error.nativeDiagnostic
     encoded = (json.dumps(receipt, indent=2, ensure_ascii=False) + "\n").encode()
     assert_no_credentials(encoded, [os.environ.get("OPENROUTER_API_KEY"), os.environ.get("GH_TOKEN")])
     (evidence / "codex-native-receipt.json").write_bytes(encoded)

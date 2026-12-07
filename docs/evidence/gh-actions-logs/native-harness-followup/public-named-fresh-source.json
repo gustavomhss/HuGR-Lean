@@ -1,0 +1,54 @@
+{
+  "schema": "hugr-lean/public-named-expectation-source/1",
+  "qualification": false,
+  "productBase": "a56247e1d105063e1610dc0c579f16b6267206c0",
+  "discoveryStartedAt": "2026-12-07T13:07:33Z",
+  "selection": "latest completed Vite push matrix with a failed Windows and successful Ubuntu Node 26 step; chosen from metadata before compact output",
+  "boundedRepositories": [
+    "vitejs/vite",
+    "vitest-dev/vitest",
+    "rollup/rollup",
+    "pytest-dev/pytest"
+  ],
+  "run": {
+    "id": 47825827263,
+    "attempt": 1,
+    "headSha": "2b88f0c5c82699e8d600a6b39d5cd8bebe49d2d8",
+    "workflowPath": ".github/workflows/ci.yml",
+    "totalJobs": 10,
+    "completedAt": "2026-12-07T13:05:47Z",
+    "url": "https://github.com/vitejs/vite/actions/runs/47825827263"
+  },
+  "evidenceSource": "decoded public job log endpoint via GitHub connector; no product parser or compact view",
+  "expectationPinnedBeforeCompactView": true,
+  "nativeNamedLabelsQualified": false,
+  "sourceLogs": [
+    {
+      "jobId": 146651910284,
+      "role": "failure",
+      "apiStepNumber": 13,
+      "apiStepLabel": "Test serve (bundled dev)",
+      "jobLocalLine": 576,
+      "sourceRow": "2026-12-07T13:02:52.3682396Z \u001b[31m\u001b[1mError\u001b[22m: Timeout waiting for browser logs. Waiting for: /hot updated/\u001b[39m",
+      "logEndpoint": "https://api.github.com/repos/vitejs/vite/actions/jobs/146651910284/logs"
+    },
+    {
+      "jobId": 146651917360,
+      "role": "sibling",
+      "apiStepNumber": 13,
+      "apiStepLabel": "Test serve (bundled dev)",
+      "jobLocalLine": 551,
+      "sourceRow": "2026-12-07T13:02:06.0129600Z \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m899 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m515 skipped\u001b[39m\u001b[2m | \u001b[22m\u001b[90m57 todo\u001b[39m\u001b[90m (1471)\u001b[39m",
+      "logEndpoint": "https://api.github.com/repos/vitejs/vite/actions/jobs/146651917360/logs"
+    }
+  ],
+  "commandAnchor": "pnpm run test-serve-bundled",
+  "limitations": [
+    "API step metadata establishes provenance only; the strict gate must independently observe the actual named step in tab-framed native gh output.",
+    "jobLocalLine is not a physical line number in the whole native run output.",
+    "The successful sibling aggregate does not prove the individually failing Windows test passed.",
+    "No precise step-log availability lifetime is assumed."
+  ],
+  "historicalExpectation": "fixtures/gh-actions/public-named-step-expectation.vite-47810029436.json",
+  "rawLogsUploaded": false
+}
