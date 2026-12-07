@@ -15,6 +15,13 @@ reducer or `hugr-lean on` route. The [first JSON measurements](../../docs/benchm
 missed the 40% token threshold in both cases and both client versions. No model
 trial or activation followed, as required by the [K1–K6 contract](../../docs/KUBECTL-PODS-BRIEF.md).
 
+The versioned `kubectl-pods-json-v2*.ts` prototype explores shared structures and
+exact deltas plus a compact evidence index. Its recovery command is
+`hugr-lean recover kubectl-pods-json-v2`. V1 decoding remains unchanged. Counts on
+the already exposed workload designs are feasibility/regression evidence, not
+fresh K3 qualification. The product target is 70–90% fewer complete-view tokens;
+40% remains only the admission floor. Neither prototype is activated by `on`.
+
 The other `kubectl-pods*.ts` files retain the historical describe-text research.
 Its measured views and separate recovery codec do not establish arbitrary source
 ownership in describe text. `kubectl describe pods` remains native. The

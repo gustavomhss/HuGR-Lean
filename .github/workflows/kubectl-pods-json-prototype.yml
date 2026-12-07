@@ -99,6 +99,7 @@ jobs:
           python3 scripts/kubectl-pods-json-judge-test.py
           python3 scripts/kubectl-pods-json-k3-test.py
           node --import tsx --test scripts/kubectl-pods-json-benchmark-test.mjs
+          node --test scripts/kubectl-pods-json-v2-checks-test.mjs
       - run: npm run build
       - name: Generate native JSON mixed rollouts and warning alternate
         run: |
@@ -127,6 +128,27 @@ jobs:
                                 f"{row['reductionTokens']:.4%} | {row['tokenGate']} |\n")
               summary.write('\nToken misses are retained as measured results. This job verifies evidence and recovery; '
                             'a green job is not K3 approval. No inference or activation occurs.\n')
+          PY
+      - name: Measure v2 on the exposed workload designs
+        run: |
+          node --import tsx scripts/kubectl-pods-json-v2-benchmark.mjs \
+            "$PROOF_ROOT/captures" "$PROOF_ROOT/measurements-v2" "$TOKENIZER_DEPS"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ['PROOF_ROOT']) / 'measurements-v2/metrics.json').read_text())
+          assert report['candidateSha'] == os.environ['CANDIDATE_SHA'] and not report['workingTreeDirty']
+          assert report['K3'] == 'NOT_QUALIFIED' and report['modelRequests'] == 0 and not report['activation']
+          assert len(report['inputs']) == 2 and all(row['admitted'] for row in report['inputs'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('### V2 feasibility on previously exposed workload designs\n\n')
+              summary.write('| Case | Native tokens | Complete v2 view | Reduction | At least 70% |\n')
+              summary.write('| --- | ---: | ---: | ---: | --- |\n')
+              for row in report['inputs']:
+                  summary.write(f"| {row['id']} | {row['original']['tokens']} | {row['view']['tokens']} | "
+                                f"{row['reductionTokens']:.4%} | {row['target70Passed']} |\n")
+              summary.write('\nFeasibility only: complete recovery and evidence count toward tokens. '
+                            'These workload designs are already exposed. No model/holdout qualification or activation.\n')
           PY
       - name: Recover each view through a clean installed candidate
         run: |
@@ -157,6 +179,21 @@ jobs:
                      'observations': observations, 'decoderInput': 'serialized view stdin only',
                      'activation': False, 'modelRequests': 0}
           (root / 'package/packed-recovery.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          v2 = json.loads((root / 'measurements-v2/metrics.json').read_text())
+          v2_observations = []
+          for row in v2['inputs']:
+              original = Path(row['original']['path']).read_bytes()
+              view = Path(row['view']['path']).read_bytes()
+              for transport, data in [('lf', view), ('crlf', view.replace(b'\n', b'\r\n'))]:
+                  result = subprocess.run([str(installed), 'recover', 'kubectl-pods-json-v2'], input=data,
+                                          capture_output=True, cwd=root / 'consumer', timeout=30)
+                  assert result.returncode == 0 and result.stderr == b'' and result.stdout == original
+                  v2_observations.append({'case': row['id'], 'viewTransport': transport, 'byteExact': True,
+                                          'originalSha256': hashlib.sha256(original).hexdigest()})
+          v2_receipt = {**receipt, 'schema': 'hugr-lean/kubectl-pods-json-v2-packed-recovery/1',
+                        'observations': v2_observations, 'qualification': 'exposed-design feasibility; not K3',
+                        'K3': 'NOT_QUALIFIED'}
+          (root / 'package/packed-recovery-v2.json').write_text(json.dumps(v2_receipt, indent=2) + '\n')
           PY
           rm -r "$PROOF_ROOT/consumer"
       - name: Preserve native captures and identity even on failure

@@ -139,6 +139,7 @@ async function main(): Promise<void> {
       profiles: profiles.map((profile) => profile.id), defaultRawDirectory: defaultRawDirectory(), pluginURL: new URL("../index.js", import.meta.url).href })}\n`);
     else await write(`${current}\n`);
   } else if (command === "filter") await filterStdin(filterArguments(args));
+  else if (command === "recover" && args[0] === "kubectl-pods-json-v2") await (await import("./kubectl-pods-json-v2-recover.js")).recoverKubectlPodsJsonV2(args);
   else if (command === "recover") await (await import("./kubectl-pods-json-recover.js")).recoverKubectlPodsJson(args);
   else if (command === "raw") await raw(args);
   else if (command === "recall") await recall(args);

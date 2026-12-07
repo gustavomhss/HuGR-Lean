@@ -14,7 +14,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const git = (...args) => execFileSync("git", ["-C", root, ...args], { encoding: "utf8", maxBuffer: 8 * 1024 * 1024 }).trim();
 const save = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2) + "\n", { mode: 0o600 });
-const sourcePaths = () => readdirSync(join(root, "src/profiles")).filter(name => /^kubectl-pods-json.*\.ts$/u.test(name))
+const sourcePaths = () => readdirSync(join(root, "src/profiles")).filter(name => /^kubectl-pods-json.*\.ts$/u.test(name) && !name.startsWith("kubectl-pods-json-v2"))
   .sort().map(name => "src/profiles/" + name);
 const sourceHashes = () => Object.fromEntries([...sourcePaths(), "scripts/kubectl-pods-json-benchmark.mjs"]
   .map(path => [path, hash(readFileSync(join(root, path)))]));

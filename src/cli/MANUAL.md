@@ -47,6 +47,12 @@ hugr-lean --version
 
 ### Candidate pod JSON recovery
 
+The separate v2 feasibility format uses `hugr-lean recover kubectl-pods-json-v2 < view.txt`.
+It receives only the serialized view and verifies the original plus the entire
+visible index before stdout. Existing v1 views retain the command below. Both
+formats are unregistered research prototypes; decoder installation is not native
+terminal/harness activation or K3 acceptance.
+
 The pod-JSON research candidate includes a self-contained decoder:
 
 ```sh
