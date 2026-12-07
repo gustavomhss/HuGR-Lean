@@ -111,7 +111,7 @@ jobs:
           printf '%s\n' "$CANDIDATE" > source-commit.txt
           consumer=$(mktemp -d "$RUNNER_TEMP/lean-release-consumer.XXXXXX")
           cd "$consumer"
-          npm init -y >/dev/null
+          printf '{"name":"lean-release-consumer","private":true,"type":"module"}\n' > package.json
           npm install "$stage/$artifact" --ignore-scripts --no-audit --no-fund --package-lock=false
           test "$(./node_modules/.bin/hugr-lean --version)" = "$version"
           ./node_modules/.bin/hugr-lean doctor > doctor.json

@@ -32,7 +32,10 @@ The numbered release sections below remain unchanged.
 
 ### Final publication gate
 
-The release workflow resolves the requested tag to a single commit, runs the
+The release workflow resolves the requested tag to a single commit and requires
+that the triggering GitHub ref and SHA match that tag/commit for provenance.
+A manual dispatch must select the tag itself as its workflow ref, not a branch
+with a tag string as input. It runs the
 normal test partition on Linux/macOS/Windows (Node 22.17.1) and the six retained
 research test files on the exact pinned Linux x64 Node 24.22.3 distribution. The
 latter are evidence validation, not additional live-model experiments. The read-only

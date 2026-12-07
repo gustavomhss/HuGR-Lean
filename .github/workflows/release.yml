@@ -38,6 +38,10 @@ jobs:
           set -euo pipefail
           node scripts/release-tag.mjs "$RELEASE_TAG"
           candidate=$(git rev-parse HEAD)
+          # npm provenance identifies the triggering GitHub source/ref, not an
+          # arbitrary checkout. Manual dispatch must use this exact tag as its ref.
+          test "$GITHUB_REF" = "refs/tags/$RELEASE_TAG"
+          test "$GITHUB_SHA" = "$candidate"
           bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$candidate"
           echo "candidate_sha=$candidate" >> "$GITHUB_OUTPUT"
   check:
@@ -70,6 +74,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$GITHUB_REF" = "refs/tags/$RELEASE_TAG"
+          test "$GITHUB_SHA" = "$CANDIDATE"
           node scripts/release-tag.mjs "$RELEASE_TAG" --notes "$RUNNER_TEMP/notes.md"
           test "$RELEASE_TAG" = "v$VERSION"
           bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
