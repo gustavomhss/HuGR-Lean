@@ -1,0 +1,81 @@
+name: GH named source eligibility preflight
+on:
+  push:
+    branches: [codex/lean-gh-named-preflight-20261207]
+    paths: ['.github/workflows/gh-named-preflight.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gh-named-preflight-3eafbe47bc57c3824f1f4be9c495ea67aa192ba7
+  cancel-in-progress: false
+jobs:
+  eligibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CANDIDATE_SHA: 3eafbe47bc57c3824f1f4be9c495ea67aa192ba7
+      GH_TOKEN: ${{ github.token }}
+      GH_PROMPT_DISABLED: '1'
+      GH_PAGER: cat
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3eafbe47bc57c3824f1f4be9c495ea67aa192ba7
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Pin native gh and check exact source
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          mkdir -p "$RUNNER_TEMP/gh-pinned" "$RUNNER_TEMP/named-preflight"
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-pinned/archive.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-pinned/archive.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-pinned/archive.tar.gz" -C "$RUNNER_TEMP/gh-pinned"
+          echo "$RUNNER_TEMP/gh-pinned/gh_2.79.0_linux_amd64/bin" >> "$GITHUB_PATH"
+      - name: Observe existing frozen source set without renderer or model
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { spawnSync } from 'node:child_process';
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          import { performance } from 'node:perf_hooks';
+          import { loadNamedSourceSet, selectNamedSource } from './scripts/gh-actions-named-source.mjs';
+          const gh = args => {
+            const result = spawnSync('gh', args, { encoding: null, maxBuffer: 64 * 1024 * 1024, timeout: 240_000 });
+            assert.equal(result.error, undefined, 'native gh spawn failed');
+            assert.equal(result.status, 0, 'native gh command failed');
+            return result;
+          };
+          const version = gh(['--version']).stdout.toString('utf8').split('\n')[0];
+          assert.match(version, /^gh version 2\.79\.0(?: |$)/u);
+          const directory = 'fixtures/gh-actions';
+          const sourceSet = loadNamedSourceSet(readFileSync(join(directory, 'public-named-source-set.json')),
+            filename => readFileSync(join(directory, filename)));
+          const provenance = Object.fromEntries(['CANDIDATE_SHA','GITHUB_SHA','GITHUB_WORKFLOW_SHA','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','GITHUB_REPOSITORY'].map(key => [key, process.env[key]]));
+          const output = join(process.env.RUNNER_TEMP, 'named-preflight', 'named-source-selection.json');
+          const { selected, receipt } = await selectNamedSource(sourceSet, candidate => {
+            const pin = candidate.expectation;
+            const args = ['run', 'view', pin.runId, '--log', '--repo', pin.repository, '--attempt', String(pin.attempt)];
+            const endpoint = `repos/${pin.repository}/actions/runs/${pin.runId}/attempts/${pin.attempt}`;
+            const captureStartedAt = new Date().toISOString(), fetchStart = performance.now(), result = gh(args);
+            const fetchMs = performance.now() - fetchStart;
+            const run = JSON.parse(gh(['api', endpoint]).stdout);
+            const jobs = JSON.parse(gh(['api', endpoint + '/jobs?per_page=100']).stdout);
+            return { bytes: result.stdout, args, captureStartedAt, fetchMs, nativeStatus: result.status, nativeStderrBytes: result.stderr.length, run, jobs };
+          }, receipt => writeFileSync(output, JSON.stringify({ ...provenance, nativeVersion: version, ...receipt }, null, 2) + '\n'));
+          console.log(JSON.stringify({ status: receipt.status, candidates: receipt.candidates, selected: receipt.selected }));
+          assert.ok(selected, 'no independently pinned source has both native named-step results');
+          JS
+      - name: Retain metadata only
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-named-preflight-3eafbe47bc57c3824f1f4be9c495ea67aa192ba7
+          path: ${{ runner.temp }}/named-preflight/named-source-selection.json
+          if-no-files-found: error
