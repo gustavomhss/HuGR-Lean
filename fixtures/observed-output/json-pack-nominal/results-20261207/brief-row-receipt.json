@@ -1,0 +1,55 @@
+{
+  "schema": "independent-brief-row-corpus-qualification-1",
+  "sourceCommit": "425e7d850ff18c7b027a8e9dd0a750a651561649",
+  "sourceArchiveSHA256": "8b31bcef2c21fb06f0a9086663bf6e82039c9a64e85b04d6aa230ccbae79d8d9",
+  "originalArchiveCheckedThisRun": true,
+  "caseCount": 12,
+  "modesPerCase": 8,
+  "variantsPerCaseMode": 3,
+  "viewsChecked": 288,
+  "formatCounts": {
+    "lean-json-pack-brief/0": 108,
+    "lean-json-pack-row/0": 28,
+    "lean-json-pack-row-brief/0": 28,
+    "lean-json-pack/1": 40,
+    "native": 84
+  },
+  "newSyntaxReversions": 164,
+  "byteExactOldViewMatches": 288,
+  "oldOracleLexicalComparisons": 204,
+  "nativePassthroughByteComparisons": 84,
+  "nativeExpandedByteExact": 204,
+  "rowOperatorsReversed": 96,
+  "individualRowFieldsRestored": 784,
+  "controls": {
+    "count": 75,
+    "passed": 75,
+    "byExpectation": {
+      "accept": 11,
+      "reject": 48,
+      "source-mismatch": 16
+    }
+  },
+  "pass": true,
+  "independence": {
+    "newReaderAuthor": "/root/compact_contract_research",
+    "mutationAuthor": "/root/compact_contract_research/mutation_review",
+    "forbiddenOriginalSourceFilesRead": [],
+    "sameAuthorRestoredOutputsRead": false,
+    "originalEncoderOrReversorImported": false,
+    "oldOracleReused": "Separately authored frozen tests/helpers/json-pack-oracle.ts; not an independent encoder-generalization proof"
+  },
+  "newInferenceCalls": 0,
+  "networkCalls": 0,
+  "credentialsRead": false,
+  "repositoryWrites": false,
+  "newSemanticAcceptance": null,
+  "newCompleteReductionPercent": null,
+  "activation": false,
+  "limits": [
+    "Retained-syntax and lexical-inversion qualification for all supplied views only.",
+    "Not a general encoder proof, resource/performance benchmark or model-comprehension test.",
+    "Valid encodings of changed data require the pinned-old-view and Native comparison to detect semantic drift.",
+    "New legends/row notation remain outside the nominal campaign and production."
+  ]
+}

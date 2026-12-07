@@ -1,0 +1,75 @@
+{
+  "schema": "nominal-reviewed-disposition-1",
+  "executionSourceCommit": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60",
+  "planSHA256": "40cfac55fc9dc546d96b2053703e84b5bac1dfc5ab0e0c6cc644068a2aa22162",
+  "disposition": "HOLD_INCOMPLETE",
+  "reason": "Provider SSE timeout after 14 qualified responses; 17 later positions remain unattempted. Observed critical failures and nominal-contract failures also prevent an integrity or activation claim.",
+  "modelAttempted": 15,
+  "qualifiedResponses": 14,
+  "recordedAnswerArtifacts": 15,
+  "recordedNonemptyAnswers": 14,
+  "recordedEmptyFailure": 1,
+  "unattempted": 17,
+  "knownUniqueReportedSubtotal": {
+    "inputTokens": 35585,
+    "outputTokens": 18792,
+    "totalTokens": 54377,
+    "reportedCost": 0
+  },
+  "completeUsage": null,
+  "completeCost": null,
+  "completeReductionPercent": null,
+  "semanticAcceptance": null,
+  "completeMinimumAchieved": null,
+  "completeTargetAchieved": null,
+  "reconciledGlobal": {
+    "commonAcceptance": null,
+    "targetAcceptance": null,
+    "strictContractAcceptance": null
+  },
+  "semanticReviewsSealed": 2,
+  "actualSemanticDisputesAdjudicated": 12,
+  "unresolvedSemanticDisputes": 0,
+  "criticalCounts": {
+    "native-current": {
+      "planned": 50,
+      "true": 21,
+      "false": 4,
+      "unknown": 25
+    },
+    "pack-current": {
+      "planned": 50,
+      "true": 15,
+      "false": 10,
+      "unknown": 25
+    },
+    "native-explicit": {
+      "planned": 50,
+      "true": 18,
+      "false": 1,
+      "unknown": 31
+    },
+    "pack-explicit": {
+      "planned": 50,
+      "true": 22,
+      "false": 3,
+      "unknown": 25
+    }
+  },
+  "emptyArtifactHandling": "All six criteria for the recorded empty failed slot are false for lack of an answer; this does not establish a model misunderstanding. The 17 absent artifacts keep null judgments.",
+  "newIndependentNotationQualification": {
+    "views": 288,
+    "controls": 75,
+    "completeWorkflowSavings": null,
+    "newModelCalls": 0,
+    "composedWithNominalCampaign": false
+  },
+  "nativeHostExecution": false,
+  "producerExecution": false,
+  "installedIntegrationProof": false,
+  "productionActivation": false,
+  "retries": 0,
+  "replacementSlots": 0,
+  "modelRepairs": 0,
+  "availabilityModelProbes": 0
+}

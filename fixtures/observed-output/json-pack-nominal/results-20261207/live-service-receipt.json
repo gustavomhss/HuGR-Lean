@@ -1,0 +1,147 @@
+{
+  "schema": "json-pack-nominal-live-service-receipt-1",
+  "repository": "gustavomhss/HuGR-Lean",
+  "run": {
+    "id": 47861301538,
+    "headSHA": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60",
+    "headBranch": "codex/lean-json-pack-nominal-live-20261207",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "attempt": 1,
+    "createdAt": "2026-12-07T16:01:50Z",
+    "updatedAt": "2026-12-07T16:11:56Z",
+    "htmlURL": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47861301538"
+  },
+  "jobs": [
+    {
+      "id": 146775803402,
+      "name": "Linux exact reconstruction, mutations and complete-prompt token counts",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify exact source and complete preservation of the delivered baseline",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reuse the exact official Node 24.22.3 distribution and digest checks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the locked development dependencies without lifecycle scripts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify structure, types and focused preservation tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require independent reconstruction to reject five independent lexical, provenance and occurrence mutations",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Measure all twelve frozen captures with all eight fixed feature combinations",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned local tokenizer libraries in a separate environment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Calibrate official tokenizer assets and measure candidate inputs without inference",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Freeze the symmetric nominal-contract 32-slot plan without inference or credentials",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Qualify the exact planned bodies and STOP behavior against owned loopback fixtures",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check current public zero-price NVIDIA routing before the selected live campaign",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute the selected fresh Native and Pack nominal-contract comparison once",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Inventory only reviewable reports, views and qualification logs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16080130084,
+      "name": "json-pack-nominal-bf3d24d3294f7aea7dcb475fb6c2f52201524d60-47861301538-1",
+      "bytes": 1046733,
+      "digest": "sha256:9dc76c471e1bf75744a5a06fb0c93ac29e64a91a58f3755afe5362da82acdd35",
+      "expired": false,
+      "createdAt": "2026-12-07T16:11:52Z",
+      "workflowRun": {
+        "id": 47861301538,
+        "repository_id": 1409168048,
+        "head_repository_id": 1409168048,
+        "head_branch": "codex/lean-json-pack-nominal-live-20261207",
+        "head_sha": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60"
+      }
+    }
+  ],
+  "branchCreationTime": {
+    "current_time": "2026-12-07 16:01:49 UTC"
+  },
+  "productionActivation": false
+}

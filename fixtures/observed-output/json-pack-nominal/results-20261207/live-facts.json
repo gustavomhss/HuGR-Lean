@@ -1,0 +1,204 @@
+{
+  "schema": "nominal-live-accounting-facts-1",
+  "source": {
+    "receiptSHA256": "8df087bc6a73fcffc311d605ceff580beb168d7e084cd1e94309de6b71bfcea0",
+    "archiveSHA256": "9dc76c471e1bf75744a5a06fb0c93ac29e64a91a58f3755afe5362da82acdd35",
+    "archiveBytes": 1046733,
+    "runIDFromArtifact": "47861301538",
+    "jobIDProvidedByLead": "146775803402",
+    "artifactIDProvidedByLead": "16080130084"
+  },
+  "status": "PASS_OBSERVED_STOP",
+  "campaignComplete": false,
+  "sourceCommit": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60",
+  "planSHA256": "40cfac55fc9dc546d96b2053703e84b5bac1dfc5ab0e0c6cc644068a2aa22162",
+  "frozenAuditorAndPreparationFilesUnchanged": true,
+  "manifestEntries": 691,
+  "archiveFiles": 692,
+  "sourceFilesVerified": 180,
+  "counts": {
+    "plannedSlots": 32,
+    "rowsRetained": 32,
+    "attemptedRows": 15,
+    "unattemptedRows": 17,
+    "qualifiedRows": 14,
+    "dispatchAttempts": 15,
+    "forwardedRequests": 15,
+    "rejectedRequests": 0,
+    "knownUniqueReportedReceipts": 14
+  },
+  "knownUniqueReportedSubtotal": {
+    "inputTokens": 35585,
+    "outputTokens": 18792,
+    "totalTokens": 54377,
+    "reportedCost": 0
+  },
+  "completeUsage": null,
+  "completeCost": null,
+  "completeReductions": {
+    "current": null,
+    "explicit": null
+  },
+  "qualifiedModels": {
+    "nvidia/nemotron-3-ultra-550b-a55b:free": 14
+  },
+  "qualifiedProviders": {
+    "Nvidia": 14
+  },
+  "distinctAttemptedResponseIDs": 15,
+  "distinctKnownReceiptIDs": 14,
+  "attemptedResponseIDs": [
+    {
+      "ordinal": 1,
+      "id": "gen-1796659364-dsGm3l1DtjPLz043jnm0",
+      "usageKnown": true
+    },
+    {
+      "ordinal": 2,
+      "id": "gen-1796659382-j05Lwg6TpCDqYu4yaGwp",
+      "usageKnown": true
+    },
+    {
+      "ordinal": 3,
+      "id": "gen-1796659399-xHwF7vLT0kod42asl64q",
+      "usageKnown": true
+    },
+    {
+      "ordinal": 4,
+      "id": "gen-1796659417-IlAtIoZKDVYvIrnIYVhV",
+      "usageKnown": true
+    },
+    {
+      "ordinal": 5,
+      "id": "gen-1796659431-8i6eEshotuVLHaeCktUP",
+      "usageKnown": true
+    },
+    {
+      "ordinal": 6,
+      "id": "gen-1796659444-NWSvW04Qyajh90ZDXZTe",
+      "usageKnown": true
+    },
+    {
+      "ordinal": 7,
+      "id": "gen-1796659458-us2Fh4QrjNwrrGUneWZQ",
+      "usageKnown": true
+    },
+    {
+      "ordinal": 8,
+      "id": "gen-1796659472-sXPIWA04laqj7Otc5Y4F",
+      "usageKnown": true
+    },
+    {
+      "ordinal": 9,
+      "id": "gen-1796659486-VKanWwYQch1fDWemQauD",
+      "usageKnown": true
+    },
+    {
+      "ordinal": 10,
+      "id": "gen-1796659498-gSmnYupUA4uWqsIhU9UJ",
+      "usageKnown": true
+    },
+    {
+      "ordinal": 11,
+      "id": "gen-1796659510-ecjNE7of35n40QDZ17b7",
+      "usageKnown": true
+    },
+    {
+      "ordinal": 12,
+      "id": "gen-1796659522-RzJpjk0dRaVz9R5C62fx",
+      "usageKnown": true
+    },
+    {
+      "ordinal": 13,
+      "id": "gen-1796659534-jQUBg1kpBVYA0iQBVkay",
+      "usageKnown": true
+    },
+    {
+      "ordinal": 14,
+      "id": "gen-1796659677-GqWIztMEWYvJASvWTYQf",
+      "usageKnown": true
+    },
+    {
+      "ordinal": 15,
+      "id": "gen-1796659728-MdX8irb4X2G4T7OBBs2t",
+      "usageKnown": false
+    }
+  ],
+  "requestCaptureBytesTotal": 154901,
+  "responseCaptureBytesTotal": 1119664,
+  "lastAttempt": {
+    "ordinal": 15,
+    "slotID": "jpn1-case-4-no-gain-pack-current-1",
+    "responseID": "gen-1796659728-MdX8irb4X2G4T7OBBs2t",
+    "requestBytes": 4692,
+    "requestSHA256": "679e56061a938514d4bb96e6407740f278bb00481a704c8b1eca733d75c5903b",
+    "responseBytes": 10427,
+    "responseSHA256": "d6243f3b71caa8ce59d724904a0c40acd7c5c1fb2b2224414acf1febd1c70866",
+    "captureEqualsMirror": true,
+    "httpStatus": 200,
+    "transportQualified": true,
+    "responseQualified": false,
+    "literalError": {
+      "code": 504,
+      "message": "The operation was aborted",
+      "metadata": {
+        "error_type": "timeout"
+      }
+    },
+    "errorEventSHA256": "3a5b6bbfc603e39974a8418405cdda935bbc40849c0518ca949b3b0ef7d0f0ec",
+    "responseModel": "unknown",
+    "responseProvider": "Nvidia",
+    "usageReceipts": 0,
+    "usageKnown": false,
+    "usage": {
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "reportedCost": null,
+      "reasoningTokens": null
+    },
+    "finishReason": null,
+    "doneEvents": 0,
+    "retainedAnswerBytes": 0,
+    "startedAtUTC": "2026-12-07T16:08:48.380Z",
+    "finishedAtUTC": "2026-12-07T16:11:49.456Z",
+    "elapsedMilliseconds": 181076,
+    "localTimeoutMilliseconds": 300000,
+    "conclusion": "Captured upstream SSE reports timeout. Which upstream component aborted is not established; no codec cause is inferred."
+  },
+  "timing": {
+    "startedAtUTC": "2026-12-07T16:02:44.618Z",
+    "finishedAtUTC": "2026-12-07T16:11:49.505Z",
+    "elapsedMilliseconds": 544887,
+    "interSlotIntervalsMilliseconds": [
+      10006.0,
+      10007.0,
+      10009.0,
+      10007.0,
+      10010.0,
+      10009.0,
+      10008.0,
+      10006.0,
+      10009.0,
+      10006.0,
+      10009.0,
+      10013.0,
+      10014.0,
+      10009.0
+    ],
+    "minimumInterval": 10006.0,
+    "medianInterval": 10009.0,
+    "maximumInterval": 10014.0
+  },
+  "semanticAcceptance": null,
+  "answerSemanticsAssessed": false,
+  "modelCallsByAuditor": 0,
+  "networkCallsByAuditor": 0,
+  "auditorChangedToFitOutcome": false,
+  "limitations": [
+    "The zero reported cost applies only to 14 known unique receipts; slot 15 has no usage/cost receipt.",
+    "Zero retained answer bytes for slot 15 do not establish zero generated/billed tokens or cost.",
+    "Forwarded request count is the gateway observation, not an independently verified provider-internal count.",
+    "The stream reports timeout, but does not establish which upstream component triggered it."
+  ]
+}

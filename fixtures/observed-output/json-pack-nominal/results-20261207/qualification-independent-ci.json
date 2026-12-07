@@ -1,0 +1,149 @@
+{
+  "schema": "nominal-ci-independent-audit-1",
+  "pass": true,
+  "status": "PASS_OFFLINE_EXACT_HEAD_QUALIFICATION",
+  "archive": {
+    "file": "/tmp/lean-json-pack-nominal-qualified-ci.zip",
+    "bytes": 851075,
+    "sha256": "d69e404237a614fb8471ee08041523e9efc2ece0a37887c7048245080e3ba547"
+  },
+  "runIDFromArtifact": "47859831633",
+  "jobIDProvidedByLead": "146770623358",
+  "artifactIDProvidedByLead": "16078735512",
+  "head": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60",
+  "tree": "e9d134c5d78c7e931e85c09d5359a9fc11ba1d58",
+  "base": "425e7d850ff18c7b027a8e9dd0a750a651561649",
+  "baselineFilesPreserved": 4871,
+  "addedFiles": [
+    ".github/workflows/json-pack-nominal.yml",
+    "docs/plans/observed-output/JSON-PACK-NOMINAL-PROSPECTUS.md",
+    "fixtures/observed-output/json-pack-nominal/SOURCES.md",
+    "fixtures/observed-output/json-pack-nominal/context-audit.zip",
+    "fixtures/observed-output/json-pack-nominal/contract-review-receipt.json",
+    "fixtures/observed-output/json-pack-nominal/contract-review.md",
+    "fixtures/observed-output/json-pack-nominal/offline-proposals.zip",
+    "scripts/observed-output/json-pack/nominal-plan.py",
+    "scripts/observed-output/json-pack/nominal-protocol.json",
+    "scripts/observed-output/json-pack/nominal-qualify.mjs",
+    "scripts/observed-output/json-pack/nominal-reconcile.py",
+    "scripts/observed-output/json-pack/nominal-review.py",
+    "scripts/observed-output/json-pack/nominal-runner.mjs",
+    "scripts/observed-output/json-pack/nominal-selection.mjs",
+    "tests/observed-json-pack-nominal.test.ts"
+  ],
+  "manifest": {
+    "entriesChecked": 606,
+    "archiveFiles": 607,
+    "extraFilesExceptManifest": [],
+    "allSizeAndDigestsMatch": true
+  },
+  "sourceFilesCheckedAgainstCommitAndWorkspace": 180,
+  "benchmarkSourceFilesChecked": 151,
+  "planSHA256": "40cfac55fc9dc546d96b2053703e84b5bac1dfc5ab0e0c6cc644068a2aa22162",
+  "requestBodiesChecked": 32,
+  "requestPairsDerivedInPriorIndependentReview": 8,
+  "uniqueBodyPinsIndependentlyDerived": 16,
+  "remotePlanDiffersOnlySourceCommit": true,
+  "priorIndependentDerivationReceipt": {
+    "file": "/tmp/lean-next-nominal-review/body-input-receipt.json",
+    "sha256": "7498a26e00bd8fee2bd45408002a75af20b08a7392f88add0fbbf517ea22c9cd"
+  },
+  "inputTotals": {
+    "native-current": 25386,
+    "pack-current": 11964,
+    "native-explicit": 25914,
+    "pack-explicit": 12492
+  },
+  "historicalCalibration": {
+    "matches": 32,
+    "mismatches": 0,
+    "tokens": 86928,
+    "predecessorInputsReproduced": 16
+  },
+  "viewsIdenticalToImmutableQualification": 168,
+  "packViews": {
+    "transformed": 68,
+    "unchanged": 28
+  },
+  "focusedTestsFromRetainedTAP": {
+    "tests": 158,
+    "pass": 158,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "mutationBaselineAndRestoredPassed": 27,
+  "mutationFailuresFromRetainedTAP": [
+    15,
+    4,
+    1,
+    16,
+    3
+  ],
+  "loopbacksFromRetainedRequestsAndSSE": [
+    {
+      "mode": "normal",
+      "requests": 32,
+      "rowsRetained": 32,
+      "complete": true,
+      "knownRows": 32,
+      "structurallyInvalidRows": 0,
+      "resultSHA256": "74d68455e4b003b56191b50ae87bbc8652012d5a37b3828c24d3387e7fd290ea"
+    },
+    {
+      "mode": "unknown-usage",
+      "requests": 2,
+      "rowsRetained": 32,
+      "complete": false,
+      "knownRows": 1,
+      "structurallyInvalidRows": 0,
+      "resultSHA256": "05f9e2a3e533f18d902c0f1190d02be9f940e717740fc7fc5e85bf9ad6abd3c8"
+    },
+    {
+      "mode": "duplicate-identity",
+      "requests": 2,
+      "rowsRetained": 32,
+      "complete": false,
+      "knownRows": 2,
+      "structurallyInvalidRows": 0,
+      "resultSHA256": "1f281b752ff5454f9e49942f6165b5f24669c7fe73fecc20d0dda3005de055a3"
+    },
+    {
+      "mode": "invalid-final-json",
+      "requests": 32,
+      "rowsRetained": 32,
+      "complete": true,
+      "knownRows": 32,
+      "structurallyInvalidRows": 1,
+      "resultSHA256": "4fd055ea82897c42f63ecdb3d536975e9e3159db749b29793c9566092163d6e4"
+    }
+  ],
+  "extractedDirectory": "/tmp/json-pack-nominal-ci-audit-wx1hegns",
+  "preflight": {
+    "campaignID": "JSON-PACK-20261207-nominal-contract-v2-1",
+    "slots": 32,
+    "sourceCommit": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60",
+    "dispatches": 0,
+    "planSHA256": "40cfac55fc9dc546d96b2053703e84b5bac1dfc5ab0e0c6cc644068a2aa22162",
+    "outputCreated": false,
+    "networkListenerStarted": false,
+    "credentialRead": false
+  },
+  "testsReexecuted": false,
+  "loopbacksReexecuted": false,
+  "newInferenceCalls": 0,
+  "credentialsRead": false,
+  "productionActivation": false,
+  "semanticAcceptance": null,
+  "completeWorkflowSavingsAcceptance": null,
+  "limitations": [
+    "Audit of the local artifact supplied by the lead; no separate GitHub API lookup of job/artifact service metadata.",
+    "Counters in loopbacks are synthetic and are not provider usage or semantic proof.",
+    "No live output or judgment was read. No tests, mutations, loopbacks or model campaign were rerun for this CI audit; tokenizer calibration was independently checked in the preceding input derivation."
+  ],
+  "auditSource": {
+    "file": "/tmp/lean-next-nominal-review/audit-ci.py",
+    "sha256": "900b79a1849aeb0029cab00dd4d08cc4113e66e23cc8e4bfca217c5454275607"
+  }
+}
