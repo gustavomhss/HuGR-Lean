@@ -305,6 +305,25 @@ def transcript_proof(rollout, live, model, cwd, expected_prompt, *, allow_native
             "distinctSubsequentModelResponse": True, "liveRolloutAnswerEqual": True}
 
 
+def answer_job_attribution_diagnostic(answer, expected):
+    """Fixed group names and counts only; never an answer, label or qualification."""
+    unavailable = {"qualification": False, "rawAnswerUploaded": False, "status": "unavailable"}
+    if not isinstance(answer, dict):
+        return unavailable
+    for group, field in (("windows", "failedJobs"), ("siblings", "siblingJobs")):
+        rows = answer.get(group)
+        if not isinstance(rows, list) or len(rows) != 3 or not all(isinstance(row, dict) for row in rows):
+            return unavailable
+        labels = [row.get("job") for row in rows if isinstance(row.get("job"), str)]
+        observed, wanted = set(labels), set(expected[field])
+        if observed != wanted or len(labels) != len(rows):
+            return {"qualification": False, "rawAnswerUploaded": False, "group": group,
+                    "expectedJobs": len(wanted), "returnedRows": len(rows),
+                    "missingExpectedJobs": len(wanted - observed), "unexpectedUniqueLabels": len(observed - wanted),
+                    "duplicateLabelRows": len(labels) - len(observed), "invalidLabelRows": len(rows) - len(labels)}
+    return unavailable
+
+
 def validate_answer(answer, script, identifier, digest, expected):
     check(isinstance(answer, dict) and set(answer) == {"receipt", "original_sha256", "commands", "windows", "siblings"},
           "model answer schema differs")

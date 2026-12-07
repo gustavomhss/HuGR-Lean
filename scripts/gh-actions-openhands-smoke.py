@@ -21,7 +21,7 @@ import subprocess
 import tempfile
 import time
 
-from gh_actions_codex_proof import COMMAND, MODEL, SHA, ProofError, check, validate_answer
+from gh_actions_codex_proof import COMMAND, MODEL, SHA, ProofError, check, validate_answer, answer_job_attribution_diagnostic
 from gh_actions_admission_diagnostic import openhands_admission_diagnostics
 from gh_actions_openhands_trace import installed_document_program, installed_shell_expectation, native_trace_proof, scoped_trace
 from gh_actions_openhands_proof import (VERSION, SOURCE, SDK_VERSION, SDK_SOURCE,
@@ -392,17 +392,27 @@ def prove(args, receipt, area, evidence):
     checked = base.execute([args.node, str(ROOT / "scripts/gh-actions-script-proof.mjs"), str(original_file), str(view_file), str(expectation)], env, ROOT)
     check(checked.returncode == 0, "independent six-job source and display oracle failed")
     oracle = json.loads(checked.stdout)
+    # These facts already passed their own gates. A later model or integrity
+    # failure must retain them without claiming complete harness qualification.
+    view = proof["modelView"]
+    receipt.update({"independentOracle": oracle,
+        "recovery": {"originalBytes": len(original), "originalSHA256": SHA(original), "recoveredSHA256": SHA(recovered.stdout),
+                     "byteExact": True, "rawDirectoryMode": "0700", "rawFileMode": "0600", "rawUploaded": False},
+        "firstView": {"bytes": len(view.encode()), "lines": len(view.splitlines()), "sha256": SHA(view.encode())}})
     receipt["proofStage"] = "model_answer"
-    validate_answer(proof["answer"], oracle["script"], proof["receipt"], proof["originalSHA256"], json.loads(expectation.read_text()))
+    expected = json.loads(expectation.read_text())
+    try:
+        validate_answer(proof["answer"], oracle["script"], proof["receipt"], proof["originalSHA256"], expected)
+    except ProofError as error:
+        if str(error) == "model job attribution differs":
+            receipt["modelAnswerDiagnostic"] = answer_job_attribution_diagnostic(proof["answer"], expected)
+        raise
     receipt["proofStage"] = "installed_candidate_integrity"
     check(base.distribution_manifest(args.lean) == manifest, "installed candidate changed during native proof")
     view = proof.pop("modelView")
     base.assert_no_credentials(view.encode(), [os.environ["OPENROUTER_API_KEY"], env.get("GH_TOKEN")])
     receipt.update({"nativeEvidenceVerifiedBeforeHostIntegrity": True, "distributionUnchangedAfter": True,
-        "conversation": proof, "trace": observed, "independentOracle": oracle,
-        "recovery": {"originalBytes": len(original), "originalSHA256": SHA(original), "recoveredSHA256": SHA(recovered.stdout),
-                     "byteExact": True, "rawDirectoryMode": "0700", "rawFileMode": "0600", "rawUploaded": False},
-        "firstView": {"bytes": len(view.encode()), "lines": len(view.splitlines()), "sha256": SHA(view.encode())}})
+        "conversation": proof, "trace": observed})
     receipt["proofStage"] = "native_host_integrity"
     receipt["hostInstallationAfter"] = verify_native_installation(args.openhands_bin, evidence, env, area, receipt)
     check(receipt["hostInstallationAfter"] == receipt["hostInstallationBefore"],

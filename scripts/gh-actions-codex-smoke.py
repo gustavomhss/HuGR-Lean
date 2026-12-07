@@ -41,13 +41,20 @@ Then call write_stdin on that session. Copy the chars value from this JSON strin
 Decode the JSON escape: the final newline is one LF character (U+000A), not a
 literal backslash followed by n. Use the returned integer session_id unchanged.
 Do not use exec_command again or send environment probes, setup or repair commands.
-Use yield_time_ms=10000 and max_output_tokens=12000 for write_stdin. Poll that same session using empty
-chars until you have the complete compact view, including its original-byte
-count, SHA-256 and recovery receipt. Do not run any other command, tool, wrapper,
-pipe or redirection. When the view is complete, send the JSON-decoded chars value
-"exit\\n" through write_stdin and poll empty input until the session exits successfully.
-If the shell prompt returns with an error or original log but no compact recovery
-footer, close the shell the same way and report inability immediately. Do not keep
+Use yield_time_ms=10000 and max_output_tokens=12000 for write_stdin.
+The session is a persistent Bash shell: a session_id or "still running" means
+the shell is alive; it does not mean the gh command is still running.
+Inspect each result before deciding to poll. If a compact heading is present,
+poll empty chars until its original-byte count, SHA-256 and recovery receipt are
+complete. If instead you see ordinary log rows or a truncated original log,
+with no compact heading or recovery marker, send the JSON-decoded chars value
+"exit\\n" on your NEXT call. Do not wait for a recovery receipt in original logs.
+If output is empty and has no compact marker, allow at most TWO consecutive
+empty polls, then send "exit\\n". Closing is queued in the same shell and the
+independent observer will check that gh itself completed successfully.
+After a complete compact view, also send "exit\\n". After sending exit, poll
+empty input until the session exits, then report the observed result or inability.
+Do not run any other command, tool, wrapper, pipe or redirection. Do not keep
 polling an idle shell or try additional commands to repair the environment.
 Use only the terminal output you just observed. Return a JSON object, without
 Markdown fences, with exactly these keys:

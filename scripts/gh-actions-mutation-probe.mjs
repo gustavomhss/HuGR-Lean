@@ -77,6 +77,11 @@ probe('src/profiles/gh-actions-view.ts',
   'if (false) { aggregate = row; break; }',
   ['tests/gh-actions-first-view.test.ts'],
   /not ok .*named-step comparison retains a literal test aggregate before timing and blank trailing rows/u);
+probe('src/profiles/gh-actions-view.ts',
+  'showFailures(prioritized.slice(0, 1), log.jobs.length > 1 ? budget * 0.44 : budget, true);',
+  'showFailures(prioritized.slice(0, 8), budget, true);',
+  ['tests/gh-actions-sibling-budget.test.ts'],
+  /not ok .*a late named-step sibling retains its aggregate despite earlier large unrelated diagnostics/u);
 const report = { candidateSha: process.env.CANDIDATE_SHA, restored: true, checks };
 writeFileSync(path.join(process.env.EVIDENCE_DIR, 'mutation-preservation.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report));

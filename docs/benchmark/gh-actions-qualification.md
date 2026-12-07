@@ -158,3 +158,45 @@ actual artifact hashes and each harness result separately. The local commits
 above remain recovery provenance when publication assigns a different commit
 identity. The authorized endpoint is a verified draft for final review;
 merge, tagging and release remain outside this continuation.
+
+## First hosted continuation: retained negative results
+
+Candidate `b5a39345b94684b6c43a99085bd9a75eceb82cfb`, tree
+`d7732617e3aa96bf20eb7502be84e1e466ea55de`, ran in
+[47817789525, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47817789525/attempts/1).
+Its required public and installed named-step gates rejected the result. The
+original Vite stdout still measured 1,251,046 bytes with SHA-256
+`90c11dc96708e7d369463b308c0e13ca76532e887116c630acaac4ee8910aa87`.
+The first view now quoted the Windows failure at L3167–L3185, but large
+secondary diagnostic excerpts consumed the comparison budget before the
+Ubuntu Node 26 aggregate at L4387 was reached. Comparisons for earlier Node
+24, 20 and 22 jobs were present. The pinned expectation remained unchanged.
+The installed capture recovered its complete original exactly and then failed
+the same display oracle; recovery alone did not qualify this named pair.
+
+The OpenHands job reached its model-answer gate after independently verifying
+the same-invocation original, exact recall and all six jq source results. It
+then failed with `model job attribution differs`. Its bounded artifact does
+not contain the raw answer, so the exact label mistake cannot be reconstructed.
+Final post-execution host/package integrity gates were not reached. This
+attempt is not a complete compact-harness pass, and later passing evidence
+must retain its own candidate and attempt rather than replacing this result.
+
+The same run's full regression finished with 2,420 passes, one failure and zero
+skips. `real-capture-boundary.test.ts` failed because its instant-exit producer
+could close both pipes before the queued `running.json` write permitted either
+mocked append to start. A controlled startup-write barrier reproduced that
+exact failure. The test now uses the existing authenticated ownership channel
+to keep the producer alive until both append calls start. Its original timing,
+drain, decode and pending-at-close assertions remain in force.
+
+Codex reached its 720-second deadline with one `exec_command`, one command-LF
+write and 62 empty polls, without sending the shell exit input. The diagnostic
+observed one native `gh` launch, no broker and foreground-group mismatch; the
+independent native-write qualification was not reached. This timeout remains a
+failed observation with no inferred successful native exit or final usage.
+The follow-up prompt explicitly distinguishes a persistent shell from its
+child command, closes after original output without compact markers, and
+bounds empty polling before sending exit. The complete transcript, attributable
+native exit, independent write buffers and package-integrity gates remain
+mandatory; prompt completion by itself cannot qualify the route.

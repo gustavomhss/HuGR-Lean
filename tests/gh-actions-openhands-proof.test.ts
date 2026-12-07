@@ -27,6 +27,86 @@ r = json.load(sys.stdin)
 try:
     if r["kind"] == "decode":
         value = proof.strict_json(r["text"])
+    elif r["kind"] == "answer-receipt":
+        import contextlib, importlib.util, io, os, tempfile
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        spec = importlib.util.spec_from_file_location("smoke", Path.cwd() / "scripts/gh-actions-openhands-smoke.py")
+        smoke = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(smoke)
+        with tempfile.TemporaryDirectory(prefix="lean-answer-receipt-") as folder:
+            root = Path(folder)
+            home, area, evidence, source = (root / name for name in ("home", "area", "evidence", "source"))
+            for path in (home, area, evidence, source / "fixtures/gh-actions"):
+                path.mkdir(parents=True)
+            console, lean, node = root / "openhands", root / "lean.js", root / "node"
+            console.write_text("synthetic official entrypoint")
+            candidate, original = "c" * 40, b"private original source must not be published\n"
+            digest = smoke.SHA(original)
+            answer = r["answer"]
+            answer["original_sha256"] = digest
+            observed = {"answer": answer, "receipt": answer["receipt"], "originalSHA256": digest,
+                        "originalBytes": len(original), "modelView": r["view"]}
+            oracle = {"script": r["script"], "renderedRows": 6, "renderedExcerpts": 6}
+            (source / "fixtures/gh-actions/jq-mixed-script-expectation.json").write_text(json.dumps(r["expected"]))
+            (evidence / "package-provenance.json").write_text(json.dumps({"source": candidate, "run": "1", "runAttempt": "1"}))
+            raw = home / ".cache/hugr-lean/gh-actions"
+            raw.mkdir(parents=True, mode=0o700)
+            raw_file = raw / (answer["receipt"].removeprefix("gh-actions:") + ".json")
+            raw_file.write_text("private recovery record"); raw_file.chmod(0o600)
+            counters = {"distribution": 0, "host": 0}
+            def distribution(_lean):
+                counters["distribution"] += 1
+                return {"sha256": ("different" if r.get("integrityFailure") and counters["distribution"] == 2 else "same")}
+            def host(*args):
+                counters["host"] += 1
+                return {"verified": True, "manifestDigest": "d" * 64, "files": 2}
+            def execute(argv, env, cwd):
+                result = SimpleNamespace(returncode=0, stdout=b"", stderr=b"")
+                if argv == [str(console), "--version"]: result.stdout = b"OpenHands CLI 1.16.0\n"
+                elif argv == [str(node), "--version"]: result.stdout = b"v22.17.1\n"
+                elif argv == [str(root / "gh"), "--version"]: result.stdout = b"gh version 2.79.0\n"
+                elif argv[0] == "/usr/bin/ruby": result.stdout = b"synthetic Ruby\n"
+                elif argv == [str(root / "tmux"), "-V"]: result.stdout = b"tmux 3.4\n"
+                elif argv == [str(root / "tmux"), "-L", "openhands", "list-sessions"]: result.returncode = 1
+                elif argv == ["git", "rev-parse", "HEAD"]: result.stdout = (candidate + "\n").encode()
+                elif argv == [str(node), str(lean), "on"]: result.stdout = b"on\n"
+                elif argv == [str(node), str(lean), "recall", answer["receipt"]]: result.stdout = original
+                elif len(argv) > 1 and argv[1] == str(source / "scripts/gh-actions-script-proof.mjs"):
+                    result.stdout = json.dumps(oracle).encode()
+                    if r.get("oracleFailure"): result.returncode = 1
+                else: raise AssertionError("unexpected external boundary in controlled receipt test")
+                return result
+            real_is_file = Path.is_file
+            env = {"HOME": str(home), "GITHUB_ACTIONS": "true", "CANDIDATE_SHA": candidate,
+                   "GITHUB_RUN_ID": "1", "GITHUB_RUN_ATTEMPT": "1", "EVIDENCE_DIR": str(evidence),
+                   "CAPTURE_DIR": str(area), "OPENROUTER_API_KEY": "synthetic-private-label-canary", "GH_TOKEN": "synthetic-github-canary"}
+            with contextlib.ExitStack() as stack:
+                for item in [patch.object(smoke, "ROOT", source), patch.object(Path, "home", return_value=home),
+                    patch.object(Path, "is_file", lambda path: str(path) == "/usr/bin/ruby" or real_is_file(path)),
+                    patch.object(smoke.platform, "system", return_value="Linux"), patch.object(smoke.platform, "machine", return_value="x86_64"),
+                    patch.object(smoke.shutil, "which", side_effect=lambda name: str(root / name)),
+                    patch.object(smoke, "verify_native_installation", side_effect=host),
+                    patch.object(smoke.base, "execute", side_effect=execute),
+                    patch.object(smoke.base, "distribution_manifest", side_effect=distribution),
+                    patch.object(smoke.base, "controls", return_value={key: ((0, b"native", b""), {}) for key in ("pipe", "redirect")}),
+                    patch.object(smoke, "installed_document_program", return_value="synthetic verified broker"),
+                    patch.object(smoke, "installed_shell_expectation", return_value={}),
+                    patch.object(smoke, "model_run", return_value=(observed, area / "trace")),
+                    patch.object(smoke, "scoped_trace", return_value={}),
+                    patch.object(smoke.base, "execution_progress", return_value={}),
+                    patch.object(smoke, "openhands_admission_diagnostics", return_value={}),
+                    patch.object(smoke, "native_trace_proof", return_value=(original, {"nativeExecutions": 1})),
+                    patch.object(sys, "argv", ["smoke", "node", str(lean), "--openhands-bin", str(console)]),
+                    patch.dict(os.environ, env, clear=True), contextlib.redirect_stdout(io.StringIO())]:
+                    stack.enter_context(item)
+                try: smoke.main()
+                except SystemExit as error: exit_code = error.code
+            saved = json.loads((evidence / "openhands-native-receipt.json").read_text())
+            value = {"exitCode": exit_code, "receipt": saved, "checks": counters,
+                     "viewPublished": (evidence / "openhands-model-visible-first-screen.txt").exists()}
+            assert "synthetic-private-label-canary" not in json.dumps(value)
+            assert original.decode().strip() not in json.dumps(value)
     else:
         if r["kind"] == "files":
             rows, logs, metadata = proof.load_native_evidence(Path(r["conversations"]), Path(r["completions_dir"]),
@@ -74,6 +154,64 @@ function answerFixture(): Row {
     script: { commands, locations: [...windows.map(row => ({ ...row, role: "failure", resultLines: [row.line] })),
       ...siblings.map(row => ({ ...row, role: "sibling", resultLines: [row.line] }))] } };
 }
+
+test("a wrong model label retains verified source facts with bounded counts and remains failed before integrity gates", () => {
+  for (const group of ["windows", "siblings"]) for (const label of ["synthetic-private-label-canary", null]) {
+    const request: Row = { kind: "answer-receipt", view, ...answerFixture() };
+    request.answer[group][0].job = label;
+    const result = probe(request);
+    assert.equal(result.accepted, true);
+    const { receipt: saved, checks } = result.value;
+    assert.equal(result.value.exitCode, 1);
+    assert.equal(result.value.viewPublished, false);
+    assert.equal(saved.status, "failed");
+    assert.equal(saved.compactHarnessSupport, "pending");
+    assert.equal(saved.error, "model job attribution differs");
+    assert.equal(saved.proofStage, "model_answer");
+    assert.equal(saved.independentOracle.renderedRows, 6);
+    assert.equal(saved.recovery.byteExact, true);
+    assert.equal(saved.recovery.originalSHA256, saved.recovery.recoveredSHA256);
+    assert.equal(saved.firstView.bytes, Buffer.byteLength(view));
+    assert.deepEqual(saved.modelAnswerDiagnostic, { qualification: false, rawAnswerUploaded: false,
+      group, expectedJobs: 3, returnedRows: 3, missingExpectedJobs: 1, unexpectedUniqueLabels: label === null ? 0 : 1,
+      duplicateLabelRows: 0, invalidLabelRows: label === null ? 1 : 0 });
+    for (const key of ["conversation", "trace", "distributionUnchangedAfter", "hostInstallationAfter", "harnessUnchangedAfter",
+      "nativeEvidenceVerifiedBeforeHostIntegrity"]) assert.equal(saved[key], undefined, key);
+    assert.deepEqual(checks, { distribution: 1, host: 2 });
+  }
+});
+
+test("duplicate model labels remain rejected and diagnostics never replace later source or integrity gates", () => {
+  const duplicate: Row = { kind: "answer-receipt", view, ...answerFixture() };
+  duplicate.answer.siblings[0] = { ...duplicate.answer.siblings[1] };
+  const result = probe(duplicate);
+  assert.equal(result.accepted, true);
+  assert.equal(result.value.exitCode, 1);
+  assert.deepEqual(result.value.receipt.modelAnswerDiagnostic, { qualification: false, rawAnswerUploaded: false,
+    group: "siblings", expectedJobs: 3, returnedRows: 3, missingExpectedJobs: 1, unexpectedUniqueLabels: 0,
+    duplicateLabelRows: 1, invalidLabelRows: 0 });
+  for (const failure of ["oracleFailure", "integrityFailure"]) {
+    const failed = probe({ kind: "answer-receipt", view, ...answerFixture(), [failure]: true });
+    assert.equal(failed.accepted, true);
+    assert.equal(failed.value.exitCode, 1);
+    assert.equal(failed.value.receipt.status, "failed");
+    assert.equal(failed.value.receipt.distributionUnchangedAfter, undefined);
+    assert.equal(failed.value.receipt.harnessUnchangedAfter, undefined);
+    assert.equal(failed.value.receipt.modelAnswerDiagnostic, undefined);
+    assert.equal(failed.value.receipt.proofStage, failure === "oracleFailure" ? "source_oracle" : "installed_candidate_integrity");
+    assert.equal(Boolean(failed.value.receipt.independentOracle), failure === "integrityFailure");
+    assert.deepEqual(failed.value.checks, { distribution: failure === "integrityFailure" ? 2 : 1, host: 2 });
+  }
+  const passed = probe({ kind: "answer-receipt", view, ...answerFixture() });
+  assert.equal(passed.accepted, true);
+  assert.equal(passed.value.exitCode, 0);
+  assert.equal(passed.value.receipt.status, "passed_compact_native_harness");
+  assert.equal(passed.value.receipt.proofStage, "complete");
+  assert.equal(passed.value.receipt.distributionUnchangedAfter, true);
+  assert.equal(passed.value.receipt.harnessUnchangedAfter, true);
+  assert.equal(passed.value.receipt.modelAnswerDiagnostic, undefined);
+  assert.deepEqual(passed.value.checks, { distribution: 2, host: 3 });
+});
 
 function fixture(options: { poll?: boolean; finish?: boolean; started?: number; context?: boolean; stringContext?: boolean } = {}): Row {
   const started = options.started ?? 1800000000, cwd = process.cwd();

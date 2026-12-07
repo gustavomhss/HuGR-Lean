@@ -6,25 +6,40 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
-import { bounded } from "./process-readiness.js";
+import { bounded, ownershipChannel } from "./process-readiness.js";
 
 const { captureCommand } = await import(new URL("../scripts/real-world/capture.mjs", import.meta.url).href);
 const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
 
-test("native/pipe duration excludes independently delayed live log drain and decoder", { skip: process.platform === "win32" }, async () => {
+test("native/pipe duration excludes independently delayed live log drain and decoder", { skip: process.platform === "win32", timeout: 20000 }, async () => {
   const root = await fs.mkdtemp(path.join(tmpdir(), "lean-capture-boundary-"));
-  const append = fs.appendFile, spawn = childProcess.spawn, Decoder = globalThis.TextDecoder;
+  const append = fs.appendFile, writeFile = fs.writeFile, spawn = childProcess.spawn, Decoder = globalThis.TextDecoder;
   let spawnAt = 0, closeAt = 0, exitAt = 0, appendCalls = 0, decodeAt = 0;
   let closed!: () => void, completedWrites = 0, pendingAtClose = 0, pendingAtDecode = -1;
   const closures = new Set<string>(), drainStarts: number[] = [], writes: Promise<void>[] = [];
   const pipesClosed = new Promise<void>(resolve => { closed = resolve; });
+  let runningStarted!: () => void, releaseRunning!: () => void, stdoutSeen!: () => void, appendsStarted!: () => void;
+  const runningHeld = new Promise<void>(resolve => { runningStarted = resolve; });
+  const runningRelease = new Promise<void>(resolve => { releaseRunning = resolve; });
+  const outputReady = new Promise<void>(resolve => { stdoutSeen = resolve; });
+  const writesReady = new Promise<void>(resolve => { appendsStarted = resolve; });
+  let owner: Awaited<ReturnType<typeof ownershipChannel>> | undefined;
   let capture: Promise<any> | undefined;
   const failures: unknown[] = [];
   const record = (error: unknown) => { if (!failures.includes(error)) failures.push(error); };
   const retain = async (step: () => unknown) => { try { await step(); } catch (error) { record(error); } };
   try {
+    owner = await ownershipChannel();
+    fs.writeFile = (async (...args: Parameters<typeof writeFile>) => {
+      if (args[0] === path.join(root, "running.json")) {
+        runningStarted();
+        await bounded(runningRelease, "LIVE_LOG_RUNNING_WRITE_RELEASE_MISSING");
+      }
+      return writeFile(...args);
+    }) as typeof writeFile;
     fs.appendFile = (...args: Parameters<typeof append>) => {
       appendCalls++;
+      if (appendCalls === 2) appendsStarted();
       const write = (async () => {
         await bounded(pipesClosed, "LIVE_LOG_PIPE_CLOSURE_MISSING");
         drainStarts.push(performance.now());
@@ -35,6 +50,7 @@ test("native/pipe duration excludes independently delayed live log drain and dec
     };
     childProcess.spawn = ((...args: any[]) => {
       const child = Reflect.apply(spawn, childProcess, args);
+      child.stdout?.once("data", stdoutSeen);
       child.on("message", (message: any) => {
         if (message.type === "spawn") spawnAt = performance.now() - Number(process.hrtime.bigint() - BigInt(message.started)) / 1e6;
         if (message.type === "exit") exitAt = performance.now();
@@ -55,9 +71,19 @@ test("native/pipe duration excludes independently delayed live log drain and dec
       }
     };
     const producer = Buffer.from("producer 🦣\r\n");
-    const command = `exec ${quote(process.execPath)} -e ${quote(`process.stdout.write(Buffer.from(${JSON.stringify([...producer])}));`)}`;
-    capture = captureCommand({ command, cwd: root }, process.env, { logDir: root });
-    const captured = await capture;
+    const command = `exec ${quote(process.execPath)} -e ${quote(`${owner.source}\nprocess.stdout.write(Buffer.from(${JSON.stringify([...producer])}));`)}`;
+    const activeCapture: Promise<any> = captureCommand({ command, cwd: root }, process.env, { logDir: root, timeout: 5000 });
+    capture = activeCapture; void capture.catch(() => {}); // Settlement below retains failures during readiness.
+    // Force the startup-log delay which raced the old instant-exit producer.
+    // A live authenticated peer keeps its pipes open until both appends exist.
+    await bounded(Promise.all([runningHeld, outputReady]), "LIVE_LOG_STARTUP_BOUNDARY_MISSING");
+    await owner.ping();
+    assert.equal(appendCalls, 0, "RUNNING_WRITE_DELAY_DID_NOT_BLOCK_APPEND_QUEUE");
+    releaseRunning();
+    await bounded(writesReady, "LIVE_LOG_APPEND_READINESS_MISSING");
+    assert.equal(closures.size, 0, "PRODUCER_CLOSED_BEFORE_APPEND_READINESS");
+    await owner.stop();
+    const captured = await bounded(activeCapture, "LIVE_LOG_CAPTURE_DID_NOT_SETTLE");
     assert.ok(spawnAt && exitAt && closeAt && appendCalls >= 2, "BOUNDARY_INSTRUMENT_DID_NOT_ENGAGE");
     assert.deepEqual([...closures].sort(), ["stderr", "stdout"], "BOTH_PIPE_CLOSE_OBSERVATIONS_MISSING");
     assert.ok(pendingAtClose >= 2, "LIVE_LOG_NOT_PENDING_AT_PIPE_CLOSE");
@@ -70,19 +96,23 @@ test("native/pipe duration excludes independently delayed live log drain and dec
     assert.ok(Math.abs(captured.exitDurationMs - (exitAt - spawnAt)) < 50, "EXIT_DURATION_NOT_NATIVE_EXIT");
     assert.ok(decodeAt - closeAt >= 180, "LIVE_LOG_DELAY_CONTROL_MISSING");
     assert.ok(captured.bookkeepingMs >= 330, "BOOKKEEPING_PHASE_NOT_SEPARATE");
+    assert.equal(captured.exitCode, 0); assert.equal(captured.complete, true);
     assert.equal(captured.encodingError, undefined);
     assert.equal(captured.output, producer.toString("utf8"));
     assert.deepEqual(captured.raw, producer);
     assert.deepEqual(await fs.readFile(path.join(root, "original.live")), producer);
   } catch (error) { record(error);
   } finally {
-    await retain(async () => { if (capture) await capture; }); // Settle before snapshotting writes; deduplicate the primary error.
+    releaseRunning();
+    await retain(async () => { if (owner) await owner.stop(); });
+    await retain(async () => { if (capture) await bounded(capture, "LIVE_LOG_TEARDOWN_CAPTURE_TIMEOUT"); }); // Settle before snapshotting writes.
     await retain(async () => {
-      const settled = await Promise.allSettled(writes);
+      const settled = await bounded(Promise.allSettled(writes), "LIVE_LOG_TEARDOWN_WRITES_TIMEOUT");
       const rejected = settled.filter(result => result.status === "rejected");
       if (rejected.length) throw new AggregateError(rejected.map(result => result.reason), "LIVE_LOG_TEARDOWN_WRITE_FAILED");
     });
     await retain(() => { fs.appendFile = append; });
+    await retain(() => { fs.writeFile = writeFile; });
     await retain(() => { childProcess.spawn = spawn; });
     await retain(() => { globalThis.TextDecoder = Decoder; });
     await retain(() => syncBuiltinESMExports());

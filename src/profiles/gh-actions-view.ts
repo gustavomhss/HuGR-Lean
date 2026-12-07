@@ -94,25 +94,34 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
 
   // First failure and its original body precede all inventories and sharing data.
   const covered = new Set<number>();
-  for (const event of prioritized.slice(0, 8)) {
-    if (covered.has(event.line)) continue;
-    const job = log.jobs[event.occurrence - 1]!;
-    const position = job.rows.indexOf(event);
-    const after = ghActionsFailureContext(job, position, body => command.test(body));
-    const continuation = (count: number) => count < after.length ? `Failure continuation: ${range(after, count)} in the original recovery entry.\n` : "";
-    let shown = 0, rowBytes = 0;
-    for (let count = 1; count <= after.length; count++) {
-      rowBytes += Buffer.byteLength(displayedRow(after[count - 1]!));
-      const size = Buffer.byteLength(excerptTitle(after, "Emitted failure", count)) + rowBytes;
-      if (rowBytes > budget * 0.6 || bytes + size + endingBytes > budget) break;
-      if (bytes + size + Buffer.byteLength(continuation(count)) + endingBytes <= budget) shown = count;
+  function showFailures(events: readonly GhActionsRow[], limit: number, primary = false): void {
+    for (const event of events) {
+      if (covered.has(event.line)) continue;
+      if (bytes + endingBytes >= limit) break;
+      const job = indexes[event.occurrence - 1]!.job;
+      const position = job.rows.indexOf(event);
+      const after = ghActionsFailureContext(job, position, body => command.test(body));
+      const continuation = (count: number) => count < after.length ? `Failure continuation: ${range(after, count)} in the original recovery entry.\n` : "";
+      let shown = 0, rowBytes = 0;
+      for (let count = 1; count <= after.length; count++) {
+        rowBytes += Buffer.byteLength(displayedRow(after[count - 1]!));
+        const size = Buffer.byteLength(excerptTitle(after, "Emitted failure", count)) + rowBytes + Buffer.byteLength(continuation(count));
+        if (rowBytes > budget * 0.6 || bytes + size + endingBytes > budget) break;
+        // Reserve sibling context before secondary diagnostics. A single primary
+        // source row may exceed the soft share, but never the complete view bound.
+        if (bytes + size + endingBytes > limit && !(primary && count === 1)) break;
+        shown = count;
+      }
+      if (shown) excerpt(after.slice(0, shown), "Emitted failure", continuation(shown));
+      if (!shown) {
+        const location = `Emitted failure — #${event.occurrence} ${safe(event.job)} | ${safe(event.step)} | L${event.line} (body in original)\n` +
+          `Failure continuation: ${range(after)} in the original recovery entry.\n`;
+        if (bytes + Buffer.byteLength(location) + endingBytes <= limit) add(location);
+      }
+      after.slice(0, shown).forEach(row => covered.add(row.line));
     }
-    if (shown) excerpt(after.slice(0, shown), "Emitted failure", continuation(shown));
-    if (!shown) add(`Emitted failure — #${event.occurrence} ${safe(event.job)} | ${safe(event.step)} | L${event.line} (body in original)\n` +
-      `Failure continuation: ${range(after)} in the original recovery entry.\n`);
-    after.slice(0, shown).forEach(row => covered.add(row.line));
-    if (bytes > budget * 0.44) break;
   }
+  showFailures(prioritized.slice(0, 1), log.jobs.length > 1 ? budget * 0.44 : budget, true);
   if (!failures.length) {
     add("No recognized failure marker in this capture; this does not establish job success.\n");
     for (const job of log.jobs.slice(0, 6)) {
@@ -206,6 +215,7 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
     }
     if (bytes > budget * 0.78) break;
   }
+  showFailures(prioritized.slice(1, 8), budget * 0.78);
   const otherMarkers = failures.filter(row => !covered.has(row.line) && !emitted.has(row.line));
   if (otherMarkers.length) add(`\nOther emitted failure markers (original locations): ${otherMarkers.slice(0, 32).map(locator).join(", ")}` +
     (otherMarkers.length > 32 ? `; ${otherMarkers.length - 32} more retained in original` : "") + "\n");
