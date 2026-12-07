@@ -25,7 +25,7 @@ from gh_actions_codex_proof import COMMAND, MODEL, SHA, ProofError, check, valid
 from gh_actions_admission_diagnostic import openhands_admission_diagnostics
 from gh_actions_openhands_trace import installed_document_program, installed_shell_expectation, native_trace_proof, scoped_trace
 from gh_actions_openhands_proof import (VERSION, SOURCE, SDK_VERSION, SDK_SOURCE,
-                                      load_native_evidence, transcript_proof)
+                                      load_native_evidence, strict_json, transcript_proof)
 
 ROOT = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location("matrix_codex_smoke", ROOT / "scripts/gh-actions-codex-smoke.py")
@@ -219,11 +219,68 @@ def private_paths_disjoint(area, evidence, env):
           "private and published evidence trees overlap")
 
 
-def verify_native_installation(console, evidence, env, area):
+def installation_failure_diagnostic(data):
+    """Allow only fixed stages and bounded inventory metadata, never native text."""
+    categories = ("bytecode", "pythonSource", "distributionMetadata", "otherFiles",
+                  "directories", "symlinks", "interpreter")
+    stages = ("arguments", "baseline_read", "runtime_identity", "console_entrypoint", "inventory", "installed_records",
+              "pinned_versions", "console_metadata", "interpreter_identity", "ci_identity", "evidence_scope",
+              "snapshot_comparison", "wheel_metadata", "wheel_download", "wheel_contents", "provenance_write", "result")
+    def digest(value):
+        return isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value)
+    def number(value, lower, upper):
+        return type(value) is int and lower <= value <= upper
+    def snapshot(value):
+        if value is None:
+            return
+        check(isinstance(value, dict) and set(value) == {"manifestDigest", "files", "bytes", "categories"} and
+              digest(value["manifestDigest"]) and number(value["files"], 1, 100001) and
+              number(value["bytes"], 0, 2147483648) and isinstance(value["categories"], dict) and
+              set(value["categories"]) == set(categories), "invalid native inventory diagnostic")
+        for group in value["categories"].values():
+            check(isinstance(group, dict) and set(group) == {"entries", "bytes", "sha256"} and
+                  number(group["entries"], 0, 100001) and number(group["bytes"], 0, 2147483648) and digest(group["sha256"]),
+                  "invalid native inventory category")
+        groups = value["categories"]
+        check(sum(group["entries"] for group in groups.values()) <= 100001 and
+              sum(group["bytes"] for group in groups.values()) == value["bytes"] and
+              sum(groups[name]["entries"] for name in categories if name != "directories") == value["files"] and
+              groups["interpreter"]["entries"] == 1 and groups["directories"]["bytes"] == groups["symlinks"]["bytes"] == 0,
+              "native inventory totals are inconsistent")
+    try:
+        check(isinstance(data, bytes) and len(data) <= 32768, "native diagnostic exceeds its bound")
+        result = strict_json(data)
+        check(isinstance(result, dict) and set(result) == {"verified", "reason", "diagnostic"} and
+              result["verified"] is False and result["reason"] == "native_package_provenance_unverified",
+              "invalid native verification diagnostic")
+        value = result["diagnostic"]
+        check(isinstance(value, dict) and set(value) == {"schema", "stage", "qualification", "rawUploaded", "baseline",
+              "current", "manifestMatches", "changedCategories"} and value["schema"] == "openhands-package-diagnostic-v1" and
+              value["stage"] in stages and value["qualification"] is False and value["rawUploaded"] is False,
+              "invalid native diagnostic metadata")
+        before, after = value["baseline"], value["current"]
+        snapshot(before)
+        snapshot(after)
+        if before is None or after is None:
+            check(value["manifestMatches"] is None and value["changedCategories"] is None,
+                  "native inventory diagnostic invents a comparison")
+        else:
+            check(type(value["manifestMatches"]) is bool and
+                  value["manifestMatches"] == (before["manifestDigest"] == after["manifestDigest"]) and
+                  value["changedCategories"] == [name for name in categories if before["categories"][name] != after["categories"][name]],
+                  "native inventory diagnostic comparison differs")
+        return value
+    except Exception:
+        return {"status": "unavailable", "qualification": False, "rawUploaded": False}
+
+
+def verify_native_installation(console, evidence, env, area, diagnostic_sink=None):
     python = console.parent / "python"
     check(python.is_file(), "official OpenHands tool interpreter is absent")
     checked = base.execute([str(python), "-I", "-B", str(ROOT / "scripts/gh-actions-openhands-package.py"),
                            "--console", str(console), "--evidence-dir", str(evidence), "--verify"], env, area)
+    if checked.returncode != 0 and diagnostic_sink is not None:
+        diagnostic_sink["hostInstallationDiagnostic"] = installation_failure_diagnostic(checked.stdout)
     check(checked.returncode == 0, "official OpenHands Python installation integrity differs")
     try:
         result = json.loads(checked.stdout)
@@ -252,11 +309,16 @@ def prove(args, receipt, area, evidence):
           "native gh, Node, tmux, strace and system Ruby are required")
     native, args.node = Path(native_path), str(Path(node).resolve())
     check(args.openhands_bin.is_file(), "official OpenHands console entrypoint is absent")
-    receipt["hostInstallationBefore"] = verify_native_installation(args.openhands_bin, evidence, env, area)
+    receipt["proofStage"] = "native_host_before"
+    receipt["hostInstallationBefore"] = verify_native_installation(args.openhands_bin, evidence, env, area, receipt)
     receipt["hostConsoleSHA256"] = SHA(args.openhands_bin.read_bytes())
     version = base.execute([str(args.openhands_bin), "--version"], env, area)
     check(version.returncode == 0 and re.fullmatch(r"(?:OpenHands|openhands)(?: CLI)?(?: version)?[ :]+" + re.escape(VERSION) + r"\s*", version.stdout.decode()),
           "unqualified OpenHands version")
+    receipt["proofStage"] = "native_host_after_version"
+    check(verify_native_installation(args.openhands_bin, evidence, env, area, receipt) == receipt["hostInstallationBefore"],
+          "official OpenHands installation changed during version inspection")
+    receipt["hostInstallationAfterVersionVerified"] = True
     check(base.execute([args.node, "--version"], env, area).stdout == b"v22.17.1\n", "unqualified Node version")
     gh_version = base.execute([str(native), "--version"], env, area).stdout.decode().splitlines()[0]
     check(re.search(r"\b2\.79\.0\b", gh_version), "unqualified gh version")
@@ -306,8 +368,10 @@ def prove(args, receipt, area, evidence):
         os.environ["OPENROUTER_API_KEY"], env["GH_TOKEN"], args.openhands_bin, shutil.which("tmux"), PROMPT, expected_program,
         expected_shell=expected_shell)
     check(len(original) == proof["originalBytes"] and SHA(original) == proof["originalSHA256"], "model receipt differs from same-invocation original")
+    receipt["proofStage"] = "exact_recall"
     recovered = base.execute([args.node, str(args.lean), "recall", proof["receipt"]], env, area)
     check((recovered.returncode, recovered.stdout, recovered.stderr) == (0, original, b""), "native harness recall is not byte exact")
+    receipt["proofStage"] = "recovery_permissions"
     raw_dir = Path.home() / ".cache/hugr-lean/gh-actions"
     raw_file = raw_dir / (proof["receipt"].removeprefix("gh-actions:") + ".json")
     check(stat.S_IMODE(raw_dir.stat().st_mode) == 0o700 and stat.S_IMODE(raw_file.stat().st_mode) == 0o600 and
@@ -315,22 +379,28 @@ def prove(args, receipt, area, evidence):
     original_file, view_file = area / "oracle-original.log", area / "oracle-view.txt"
     original_file.write_bytes(original)
     view_file.write_text(proof["modelView"])
+    receipt["proofStage"] = "source_oracle"
     expectation = ROOT / "fixtures/gh-actions/jq-mixed-script-expectation.json"
     checked = base.execute([args.node, str(ROOT / "scripts/gh-actions-script-proof.mjs"), str(original_file), str(view_file), str(expectation)], env, ROOT)
     check(checked.returncode == 0, "independent six-job source and display oracle failed")
     oracle = json.loads(checked.stdout)
+    receipt["proofStage"] = "model_answer"
     validate_answer(proof["answer"], oracle["script"], proof["receipt"], proof["originalSHA256"], json.loads(expectation.read_text()))
+    receipt["proofStage"] = "installed_candidate_integrity"
     check(base.distribution_manifest(args.lean) == manifest, "installed candidate changed during native proof")
-    check(verify_native_installation(args.openhands_bin, evidence, env, area) == receipt["hostInstallationBefore"],
-          "official OpenHands installation changed during native proof")
     view = proof.pop("modelView")
-    receipt.update({"status": "passed_compact_native_harness", "compactHarnessSupport": "qualified_native_tmux_terminal_only",
-        "distributionUnchangedAfter": True, "harnessUnchangedAfter": True,
+    base.assert_no_credentials(view.encode(), [os.environ["OPENROUTER_API_KEY"], env.get("GH_TOKEN")])
+    receipt.update({"nativeEvidenceVerifiedBeforeHostIntegrity": True, "distributionUnchangedAfter": True,
         "conversation": proof, "trace": observed, "independentOracle": oracle,
         "recovery": {"originalBytes": len(original), "originalSHA256": SHA(original), "recoveredSHA256": SHA(recovered.stdout),
                      "byteExact": True, "rawDirectoryMode": "0700", "rawFileMode": "0600", "rawUploaded": False},
         "firstView": {"bytes": len(view.encode()), "lines": len(view.splitlines()), "sha256": SHA(view.encode())}})
-    base.assert_no_credentials(view.encode(), [os.environ["OPENROUTER_API_KEY"], env.get("GH_TOKEN")])
+    receipt["proofStage"] = "native_host_integrity"
+    receipt["hostInstallationAfter"] = verify_native_installation(args.openhands_bin, evidence, env, area, receipt)
+    check(receipt["hostInstallationAfter"] == receipt["hostInstallationBefore"],
+          "official OpenHands installation changed during native proof")
+    receipt.update({"status": "passed_compact_native_harness", "compactHarnessSupport": "qualified_native_tmux_terminal_only",
+                    "harnessUnchangedAfter": True, "proofStage": "complete"})
     return view
 
 

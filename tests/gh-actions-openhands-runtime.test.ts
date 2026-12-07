@@ -147,11 +147,58 @@ with tempfile.TemporaryDirectory(prefix='lean-openhands-lifecycle-') as folder:
                         assert canary not in str(error)
                         rejected += 1
             result = {'usesToolInterpreter': True, 'rejected': rejected}
+        elif request['case'] == 'installation-diagnostic':
+            names = ('bytecode', 'pythonSource', 'distributionMetadata', 'otherFiles', 'directories', 'symlinks', 'interpreter')
+            baseline = {'manifestDigest': 'a' * 64, 'files': 6, 'bytes': 50,
+                        'categories': {name: {'entries': 1, 'bytes': 0 if name in ('directories', 'symlinks') else 10,
+                                              'sha256': 'b' * 64} for name in names}}
+            current = json.loads(json.dumps(baseline))
+            current['manifestDigest'] = 'c' * 64
+            current['categories']['bytecode']['sha256'] = 'd' * 64
+            diagnostic = {'schema': 'openhands-package-diagnostic-v1', 'stage': 'snapshot_comparison',
+                          'qualification': False, 'rawUploaded': False, 'baseline': baseline, 'current': current,
+                          'manifestMatches': False, 'changedCategories': ['bytecode']}
+            record = {'verified': False, 'reason': 'native_package_provenance_unverified', 'diagnostic': diagnostic}
+            encode = lambda value: json.dumps(value).encode()
+            assert smoke.installation_failure_diagnostic(encode(record)) == diagnostic
+            incomplete = json.loads(json.dumps(record))
+            incomplete['diagnostic'].update(current=None, manifestMatches=None, changedCategories=None)
+            assert smoke.installation_failure_diagnostic(encode(incomplete)) == incomplete['diagnostic']
+            variants = [canary.encode(), b'x' * 32769, encode({**record, 'private': canary})]
+            for fields in ({'stage': canary}, {'rawUploaded': True}, {'qualification': True},
+                           {'manifestMatches': 0}, {'changedCategories': ['otherFiles']},
+                           {'changedCategories': ['bytecode', 'bytecode']}, {'private': canary}):
+                variants.append(encode({**record, 'diagnostic': {**diagnostic, **fields}}))
+            for field, value in (('files', True), ('files', 7), ('bytes', -1), ('bytes', 51), ('manifestDigest', canary), ('private', canary)):
+                changed = {**current, field: value}
+                variants.append(encode({**record, 'diagnostic': {**diagnostic, 'current': changed}}))
+            for fields in ({'entries': 100002}, {'bytes': 2147483649}, {'sha256': canary}, {'private': canary}):
+                changed = json.loads(json.dumps(record))
+                changed['diagnostic']['current']['categories']['bytecode'].update(fields)
+                variants.append(encode(changed))
+            unavailable = {'status': 'unavailable', 'qualification': False, 'rawUploaded': False}
+            for value in variants:
+                assert smoke.installation_failure_diagnostic(value) == unavailable
+            binary = root / 'tool/bin/openhands'
+            binary.parent.mkdir(parents=True)
+            (binary.parent / 'python').symlink_to(sys.executable)
+            sink = {}
+            with patch.object(smoke.base, 'execute', return_value=SimpleNamespace(returncode=1, stdout=encode(record))):
+                try:
+                    smoke.verify_native_installation(binary, root / 'evidence', {}, area, sink)
+                    raise AssertionError('diagnostic converted a failed integrity check to success')
+                except smoke.ProofError:
+                    pass
+            assert sink == {'hostInstallationDiagnostic': diagnostic}
+            result = {'rejectedPrivateOrInvalid': len(variants), 'failedGatePreserved': True,
+                      'changedCategories': sink['hostInstallationDiagnostic']['changedCategories']}
         elif request['case'] == 'late-failure':
             evidence = root / 'evidence'
             def fail(_args, receipt, _area, _evidence):
                 receipt['status'] = 'passed_compact_native_harness'
                 receipt['compactHarnessSupport'] = 'qualified_native_tmux_terminal_only'
+                receipt['nativeEvidenceVerifiedBeforeHostIntegrity'] = True
+                receipt['proofStage'] = 'native_host_integrity'
                 raise smoke.ProofError('synthetic final gate rejected')
             with patch.object(smoke, 'prove', side_effect=fail), patch.object(sys, 'argv',
                     ['smoke', 'node', '/synthetic/lean', '--openhands-bin', '/synthetic/openhands']), \
@@ -164,6 +211,8 @@ with tempfile.TemporaryDirectory(prefix='lean-openhands-lifecycle-') as folder:
                     status = error.code
             receipt = json.loads((evidence / 'openhands-native-receipt.json').read_text())
             result = {'status': status, 'receiptStatus': receipt['status'], 'support': receipt['compactHarnessSupport'],
+                      'verifiedEvidenceRetained': receipt['nativeEvidenceVerifiedBeforeHostIntegrity'],
+                      'proofStage': receipt['proofStage'],
                       'viewPublished': (evidence / 'openhands-model-visible-first-screen.txt').exists()}
         else:
             raise AssertionError('unknown synthetic case')
@@ -198,7 +247,8 @@ test("artifacts cannot contain or be contained by native private state", () => {
 });
 
 test("a late proof failure cannot publish a passing native receipt", () => {
-  assert.deepEqual(probe("late-failure"), { status: 1, receiptStatus: "failed", support: "pending", viewPublished: false });
+  assert.deepEqual(probe("late-failure"), { status: 1, receiptStatus: "failed", support: "pending", viewPublished: false,
+    verifiedEvidenceRetained: true, proofStage: "native_host_integrity" });
 });
 
 test("native progress keeps private text out and excludes preexisting evidence", () => {
@@ -220,4 +270,9 @@ test("native diagnostics identify a fixed malformed-record stage without private
 
 test("native installation verification uses the tool interpreter and rejects untrusted metadata", () => {
   assert.deepEqual(probe("installation-verification"), { usesToolInterpreter: true, rejected: 6 });
+});
+
+test("failed host integrity retains only bounded inventory diagnostics and cannot qualify the harness", () => {
+  assert.deepEqual(probe("installation-diagnostic"), { rejectedPrivateOrInvalid: 20,
+    failedGatePreserved: true, changedCategories: ["bytecode"] });
 });

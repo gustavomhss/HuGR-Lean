@@ -237,6 +237,29 @@ Codex's separate 955ecf5 attempt failed literal-input verification at
 so that attempt establishes no installed admission cause. Its 2,722-byte ZIP
 has SHA-256 `bbf7307e2f9fded044aa3f36bb555389de0eb59b49f96f32785fa7205563ce66`.
 
+The [bc65cca run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47722461598)
+observed the same one-command/two-completion shape in 18,543.5 ms. The verifier
+advanced beyond the native-context and configured-shell checks, then failed
+with `official OpenHands Python installation integrity differs`. By the
+driver's execution order, the transcript, independent stream, exact recall,
+six-job answer and installed Lean checks preceded that final host check. This
+is an execution-order inference: the failure artifact did not retain those
+intermediate proof objects and cannot independently replay them. Its ZIP is
+6,585 bytes, SHA-256
+`89c67fb5208162ec7f8b20323ac688fcfff5eed33dd0ecadb8768fe91a386122`.
+The retained failure does not identify a changed file or distinguish inventory,
+RECORD, version, console, identity or read failures. Compact qualification
+remains pending.
+
+The host verifier now reports only fixed failure stages and bounded inventory
+category counts, byte totals and digests. No paths, file contents, exceptions
+or stderr enter that diagnosis. Complete manifest equality, official-wheel
+identity and installed RECORD checks still apply to every file, including
+bytecode. A read-only check after the ordinary version query detects an earlier
+initialization change before model inference. Verified native evidence is
+retained before the final host check, while any late failure still leaves the
+overall receipt failed and prevents publication of a qualified first view.
+
 After the harness exits, the private observer omits unrelated startup reads and
 writes before decoding the trace. It preserves execution and process-creation
 events and the

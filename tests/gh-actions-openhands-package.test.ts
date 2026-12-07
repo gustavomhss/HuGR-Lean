@@ -50,6 +50,24 @@ with tempfile.TemporaryDirectory(prefix='lean-package-proof-') as folder:
             try: call()
             except m.PackageError: rejected+=1
             else: raise AssertionError('changed package accepted')
+        def failed_verification(previous=baseline):
+            destination=evidence/m.PROVENANCE; data=m.canonical(previous)+b'\n'; destination.write_bytes(data)
+            before=destination.stat().st_mtime_ns; output=io.StringIO()
+            with patch.object(sys,'argv',['package','--console',str(console),'--evidence-dir',str(evidence),'--verify']), \
+                 patch.object(m.urllib.request,'urlopen') as network, contextlib.redirect_stdout(output):
+                try: m.main()
+                except SystemExit as error: assert error.code==1
+                else: raise AssertionError('changed package accepted')
+            assert network.call_count==0 and destination.read_bytes()==data and destination.stat().st_mtime_ns==before
+            value=json.loads(output.getvalue())
+            assert set(value)=={'verified','reason','diagnostic'} and value['verified'] is False
+            assert value['reason']=='native_package_provenance_unverified'
+            assert canary not in output.getvalue() and str(area) not in output.getvalue()
+            diagnostic=value['diagnostic']
+            assert set(diagnostic)=={'schema','stage','qualification','rawUploaded','baseline','current','manifestMatches','changedCategories'}
+            assert diagnostic['schema']=='openhands-package-diagnostic-v1'
+            assert diagnostic['qualification'] is False and diagnostic['rawUploaded'] is False
+            return diagnostic
         if request['case']=='manifest':
             changed=site/'extra.py'; changed.write_text(canary)
             current,_,_=m.inspect_installation(console); reject(lambda:m.verify_snapshot(current,baseline)); changed.unlink()
@@ -125,9 +143,58 @@ with tempfile.TemporaryDirectory(prefix='lean-package-proof-') as folder:
                     except SystemExit as error: assert error.code==1
                     else: raise AssertionError('overlapping artifact accepted')
                 assert network.call_count==0 and not (destination/m.PROVENANCE).exists()
-                assert json.loads(output.getvalue())=={'verified':False,'reason':'native_package_provenance_unverified'}
+                value=json.loads(output.getvalue())
+                assert value['verified'] is False and value['reason']=='native_package_provenance_unverified'
+                assert value['diagnostic']['stage']=='evidence_scope' and value['diagnostic']['baseline'] is None
+                assert value['diagnostic']['current'] is not None and canary not in output.getvalue()
                 rejected+=1
             result={'rejected':rejected}
+        elif request['case']=='diagnostic-bytecode':
+            bytecode=site/'cache.pyc'; bytecode.write_bytes(b'first')
+            before,_,_=m.inspect_installation(console); previous={**before,'wheels':baseline['wheels']}
+            bytecode.write_bytes(b'other')
+            changed=failed_verification(previous)
+            assert changed['stage']=='snapshot_comparison' and changed['manifestMatches'] is False
+            assert changed['changedCategories']==['bytecode']
+            assert changed['baseline']['files']==changed['current']['files']
+            assert changed['baseline']['bytes']==changed['current']['bytes']
+            (site/'second.pyc').write_bytes(canary.encode())
+            added=failed_verification(previous)
+            assert added['stage']=='snapshot_comparison' and added['changedCategories']==['bytecode']
+            assert added['current']['files']==added['baseline']['files']+1
+            assert added['current']['categories']['bytecode']['entries']==2
+            result={'changedRejected':True,'addedRejected':True,'classifiedOnly':True}
+        elif request['case']=='diagnostic-stages':
+            source=site/'openhands/__init__.py'; saved=source.read_bytes(); source.write_text('changed '+canary)
+            record=failed_verification(); source.write_bytes(saved)
+            assert record['stage']=='installed_records' and record['changedCategories']==['pythonSource']
+            assert record['manifestMatches'] is False
+            saved=console.read_bytes(); console.write_bytes(saved+canary.encode())
+            entrypoint=failed_verification(); console.write_bytes(saved)
+            assert entrypoint['stage']=='console_entrypoint' and entrypoint['current'] is None
+            assert entrypoint['baseline'] is not None and entrypoint['manifestMatches'] is None
+            with patch.object(m.os,'scandir',side_effect=PermissionError(canary)):
+                missing=failed_verification()
+            assert missing['stage']=='inventory' and missing['current'] is None and missing['changedCategories'] is None
+            identity=failed_verification({**baseline,'candidateSha':'b'*40})
+            assert identity['stage']=='snapshot_comparison' and identity['manifestMatches'] is True
+            assert identity['changedCategories']==[]
+            result={'recordStage':True,'consoleStage':True,'inventoryStage':True,'identityStillRejected':True}
+        elif request['case']=='diagnostic-bounds':
+            for key,value in [('entries',True),('entries',-1),('entries',m.MAX_FILES+2),('bytes',m.MAX_BYTES+1),
+                              ('sha256',canary),('private',canary)]:
+                altered=json.loads(json.dumps(baseline)); altered['inventoryCategories']['bytecode'][key]=value
+                diagnostic=failed_verification(altered)
+                assert diagnostic['stage']=='snapshot_comparison' and diagnostic['baseline'] is None
+                assert diagnostic['current'] is not None and diagnostic['manifestMatches'] is None
+                assert diagnostic['changedCategories'] is None
+                rejected+=1
+            altered=json.loads(json.dumps(baseline)); altered['inventoryCategories'][canary]={}
+            diagnostic=failed_verification(altered)
+            assert diagnostic['baseline'] is None; rejected+=1
+            safe=m.failure_diagnostic({'stage':canary,'current':original,'baseline':None})
+            assert safe['stage']=='arguments' and canary not in json.dumps(safe)
+            result={'rejected':rejected,'fixedStage':True,'noRawData':True}
         else: raise AssertionError('unknown case')
     print(json.dumps(result))
 `;
@@ -167,4 +234,13 @@ test("package inventory rejects external symlinks and special files without read
 });
 test("package provenance rejects evidence inside or containing the tool environment", options, () => {
   assert.deepEqual(probe("overlap"), { rejected: 2 });
+});
+test("package diagnostics identify changed or added bytecode while continuing to reject both", options, () => {
+  assert.deepEqual(probe("diagnostic-bytecode"), { changedRejected: true, addedRejected: true, classifiedOnly: true });
+});
+test("package failure stages preserve collected inventory without replacing integrity gates", options, () => {
+  assert.deepEqual(probe("diagnostic-stages"), { recordStage: true, consoleStage: true, inventoryStage: true, identityStillRejected: true });
+});
+test("package diagnostics reject unbounded or private baseline metadata and emit only fixed fields", options, () => {
+  assert.deepEqual(probe("diagnostic-bounds"), { rejected: 7, fixedStage: true, noRawData: true });
 });

@@ -33,6 +33,12 @@ ENTRYPOINT = "openhands_cli.entrypoint:main"
 PROVENANCE = "openhands-package-provenance.json"
 CONSOLE_BODY_SHA = "e3a4b8725af1c34529ff22160c1c7354576bb7c03f7147c4f75914d9eea18de8"
 MAX_FILES, MAX_BYTES, MAX_FILE_BYTES = 100000, 2 * 1024**3, 256 * 1024**2
+CATEGORIES = ("bytecode", "pythonSource", "distributionMetadata", "otherFiles",
+              "directories", "symlinks", "interpreter")
+STAGES = ("arguments", "baseline_read", "runtime_identity", "console_entrypoint", "inventory",
+          "installed_records", "pinned_versions", "console_metadata", "interpreter_identity", "ci_identity",
+          "evidence_scope", "snapshot_comparison", "wheel_metadata", "wheel_download", "wheel_contents",
+          "provenance_write", "result")
 WHEELS = (
     ("openhands", VERSION, 218947, "e5495ddc76bff6ad8cf332b2e366c665f6735da31bc60fba9d430e19d11ffd3d",
      "9b/af/5a3e5dca3c6e4beaac030bf944227e9efe54c40f3b3eca226d33d4680760"),
@@ -58,6 +64,69 @@ def sha(data):
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()
+
+
+def stage(diagnostic, value):
+    check(value in STAGES)
+    if diagnostic is not None:
+        diagnostic["stage"] = value
+
+
+def category_summary(rows):
+    """Name-based inventory classes, never an assertion that a change is benign."""
+    groups = {name: [] for name in CATEGORIES}
+    for row in rows:
+        path, kind = row[:2]
+        if path == "@python-interpreter":
+            category = "interpreter"
+        elif kind in ("directory", "symlink"):
+            category = {"directory": "directories", "symlink": "symlinks"}[kind]
+        elif any(part.endswith((".dist-info", ".egg-info")) for part in PurePosixPath(path).parts):
+            category = "distributionMetadata"
+        else:
+            category = {".pyc": "bytecode", ".py": "pythonSource"}.get(PurePosixPath(path).suffix, "otherFiles")
+        groups[category].append(row)
+    return {name: {"entries": len(group), "bytes": sum(row[3] for row in group
+                  if row[1] == "file" or row[0] == "@python-interpreter"),
+                  "sha256": sha(canonical(group))} for name, group in groups.items()}
+
+
+def diagnostic_snapshot(value):
+    """Project only validated counts and digests, even from an altered baseline."""
+    try:
+        categories = value["inventoryCategories"]
+        check(isinstance(categories, dict) and set(categories) == set(CATEGORIES))
+        result = {}
+        for name in CATEGORIES:
+            row = categories[name]
+            check(isinstance(row, dict) and set(row) == {"entries", "bytes", "sha256"})
+            check(type(row["entries"]) is int and 0 <= row["entries"] <= MAX_FILES + 1 and
+                  type(row["bytes"]) is int and 0 <= row["bytes"] <= MAX_BYTES and
+                  isinstance(row["sha256"], str) and re.fullmatch(r"[a-f0-9]{64}", row["sha256"]))
+            result[name] = {key: row[key] for key in ("entries", "bytes", "sha256")}
+        check(isinstance(value["manifestDigest"], str) and re.fullmatch(r"[a-f0-9]{64}", value["manifestDigest"]) and
+              type(value["files"]) is int and 0 < value["files"] <= MAX_FILES + 1 and
+              type(value["bytes"]) is int and 0 <= value["bytes"] <= MAX_BYTES)
+        check(sum(row["entries"] for row in result.values()) <= MAX_FILES + 1 and
+              sum(row["bytes"] for row in result.values()) == value["bytes"] and
+              sum(row["entries"] for name, row in result.items() if name != "directories") == value["files"] and
+              result["interpreter"]["entries"] == 1 and
+              result["directories"]["bytes"] == result["symlinks"]["bytes"] == 0)
+        return {"manifestDigest": value["manifestDigest"], "files": value["files"],
+                "bytes": value["bytes"], "categories": result}
+    except Exception:
+        return None
+
+
+def failure_diagnostic(diagnostic):
+    before, after = (diagnostic_snapshot(diagnostic.get(key)) for key in ("baseline", "current"))
+    both = before is not None and after is not None
+    return {"schema": "openhands-package-diagnostic-v1",
+            "stage": diagnostic["stage"] if diagnostic.get("stage") in STAGES else "arguments",
+            "qualification": False, "rawUploaded": False, "baseline": before, "current": after,
+            "manifestMatches": before["manifestDigest"] == after["manifestDigest"] if both else None,
+            "changedCategories": [name for name in CATEGORIES if before["categories"][name] != after["categories"][name]]
+                                 if both else None}
 
 
 def read_file(path, limit):
@@ -120,7 +189,7 @@ def manifest(root, interpreter):
     rows.sort(key=lambda row: row[0])
     check(total + python_bytes <= MAX_BYTES)
     return {"manifestDigest": sha(canonical(rows)), "files": sum(row[1] != "directory" for row in rows),
-            "bytes": total + python_bytes}, files
+            "bytes": total + python_bytes, "inventoryCategories": category_summary(rows)}, files
 
 
 def normalized(name):
@@ -198,27 +267,37 @@ def ci_identity():
     return identity
 
 
-def inspect_installation(console):
+def inspect_installation(console, diagnostic=None):
+    stage(diagnostic, "runtime_identity")
     root, interpreter = Path(sys.prefix).resolve(), Path(sys.executable).resolve()
     site = Path(sysconfig.get_path("purelib")).resolve()
     check(sys.prefix != sys.base_prefix and sys.version.split()[0] == PYTHON_VERSION and
           sys.platform == "linux" and site.is_relative_to(root) and console == root / "bin/openhands" and
           not console.is_symlink() and os.access(console, os.X_OK))
+    stage(diagnostic, "console_entrypoint")
     script = read_file(console, 4096)
     shebang, separator, body = script.partition(b"\n")
     check(separator and shebang.startswith(b"#!/") and
           Path(shebang[2:].decode()).parent == root / "bin" and
           Path(shebang[2:].decode()).resolve() == interpreter and sha(body) == CONSOLE_BODY_SHA)
+    stage(diagnostic, "inventory")
     snapshot, inventory = manifest(root, interpreter)
+    if diagnostic is not None:
+        diagnostic["current"] = snapshot
+    stage(diagnostic, "installed_records")
     distributions, versions, records = record_checks(site, root, inventory)
+    stage(diagnostic, "pinned_versions")
     for name, version in (("openhands", VERSION), ("openhands-sdk", SDK_VERSION),
                           ("openhands-tools", SDK_VERSION), ("openhands-workspace", "1.11.1"),
                           ("libtmux", "0.53.0"), ("litellm", "1.83.14")):
         check(name in distributions and distributions[name].version == version)
+    stage(diagnostic, "console_metadata")
     entrypoints = [entry.value for entry in distributions["openhands"].entry_points
                    if entry.group == "console_scripts" and entry.name == "openhands"]
     check(entrypoints == [ENTRYPOINT])
+    stage(diagnostic, "interpreter_identity")
     python_digest, _, _ = file_digest(interpreter)
+    stage(diagnostic, "ci_identity")
     result = {"schema": SCHEMA, **ci_identity(), "version": VERSION, "source": SOURCE,
         "sdkVersion": SDK_VERSION, "sdkSource": SDK_SOURCE, "uvVersion": UV_VERSION,
         "repositoryLockUsed": False, "installation": "official_uv_tool_install", "compileBytecode": True,
@@ -229,9 +308,11 @@ def inspect_installation(console):
     return result, distributions, inventory
 
 
-def verify_snapshot(current, previous):
+def verify_snapshot(current, previous, diagnostic=None):
+    stage(diagnostic, "snapshot_comparison")
     check(isinstance(previous, dict) and set(previous) == {*current, "wheels"} and
           all(previous[key] == value for key, value in current.items()))
+    stage(diagnostic, "wheel_metadata")
     wheels = previous["wheels"]
     check(isinstance(wheels, list) and len(wheels) == len(WHEELS))
     for wheel, pin in zip(wheels, WHEELS):
@@ -247,26 +328,34 @@ def main():
     parser.add_argument("--evidence-dir", type=Path, required=True)
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
+    diagnostic = {"stage": "arguments"}
     try:
         console, evidence = args.console.absolute(), args.evidence_dir.absolute()
         check(all("\n" not in str(path) and "\r" not in str(path) for path in (console, evidence)) and
               evidence.is_dir() and not evidence.is_symlink())
-        current, distributions, inventory = inspect_installation(console)
+        destination = evidence / PROVENANCE
+        if args.verify:
+            stage(diagnostic, "baseline_read")
+            previous = json.loads(read_file(destination, 128 * 1024))
+            diagnostic["baseline"] = previous
+        current, distributions, inventory = inspect_installation(console, diagnostic)
+        stage(diagnostic, "evidence_scope")
         environment = Path(current["environmentPath"])
         check(not evidence.resolve().is_relative_to(environment) and
               not environment.is_relative_to(evidence.resolve()))
-        destination = evidence / PROVENANCE
         if args.verify:
-            previous = json.loads(read_file(destination, 128 * 1024))
-            verify_snapshot(current, previous)
+            verify_snapshot(current, previous, diagnostic)
         else:
             current["wheels"] = []
             for pin in WHEELS:
                 expected = wheel_identity(pin)
+                stage(diagnostic, "wheel_download")
                 with urllib.request.urlopen(expected["url"], timeout=60) as response:
                     check(response.geturl() == expected["url"])
                     blob = response.read(expected["bytes"] + 1)
+                stage(diagnostic, "wheel_contents")
                 current["wheels"].append(verify_wheel(blob, expected, distributions[pin[0]], inventory))
+            stage(diagnostic, "provenance_write")
             data = canonical(current) + b"\n"
             check(len(data) <= 128 * 1024)
             with open(destination, "xb", opener=lambda name, flags: os.open(name, flags | os.O_NOFOLLOW, 0o644)) as stream:
@@ -274,9 +363,11 @@ def main():
             if os.environ.get("GITHUB_OUTPUT"):
                 with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
                     stream.write(f"console={console}\npython={sys.executable}\nprovenance={destination}\n")
+        stage(diagnostic, "result")
         print(json.dumps({"verified": True, "manifestDigest": current["manifestDigest"], "files": current["files"]}))
     except Exception:
-        print(json.dumps({"verified": False, "reason": "native_package_provenance_unverified"}))
+        print(json.dumps({"verified": False, "reason": "native_package_provenance_unverified",
+                          "diagnostic": failure_diagnostic(diagnostic)}))
         raise SystemExit(1) from None
 
 
