@@ -1,0 +1,41 @@
+name: Matrix handled-signal review
+on:
+  push:
+    branches: [codex/lean-matrix-signal-probe-bb8]
+permissions:
+  contents: read
+concurrency:
+  group: matrix-signal-review-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  handled-signals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Verify unchanged production candidate and provision Ruby
+        run: |
+          test "$(git rev-parse HEAD^)" = bb8e17bf34507bf545d4ba4a31c2b6066abb1ca9
+          git diff --exit-code bb8e17bf34507bf545d4ba4a31c2b6066abb1ca9 HEAD -- src package.json package-lock.json scripts
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby
+      - run: npm ci
+      - run: npm run build
+      - name: Compare handled signals against the native producer
+        run: |
+          python3 review-probes/handled_signal_probe.py "$(command -v node)" "$PWD/dist/cli/index.js" > "$RUNNER_TEMP/handled-signals.json"
+      - name: Retain bounded signal comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: handled-signals-${{ github.sha }}
+          path: ${{ runner.temp }}/handled-signals.json
+          if-no-files-found: error
