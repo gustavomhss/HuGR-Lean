@@ -1,5 +1,13 @@
 # Integrated lossless JSON packing candidate
 
+**Disposition: HOLD for production and for the complete-workflow acceptance
+goal.** Exact reconstruction passed, but the most compact selected view did
+not preserve the model's factual performance. After two independent reviews
+and explicit adjudication, Pack scored 39/50 critical criteria in each
+contract; fresh Native scored 42/50 and 46/50. The explicit cost reduction was
+also below 40%. The evidence below is retained as a failed candidate result,
+not as a rollout or an accepted 40–90% result.
+
 ## Objective and scope
 
 The user's acceptance floor is **40% fewer tokens for complete equivalent
@@ -92,7 +100,7 @@ scope compatible with the existing after-hook. A call-plus-result display
 diagnostic is separate: it does not modify actual arguments/invocations and is
 not an installed integration claim.
 
-Local development measurements before Linux qualification:
+Measurements reproduced by the exact-source Linux qualification:
 
 | Metric | Native | Candidate selected by bytes | Reduction |
 | --- | ---: | ---: | ---: |
@@ -197,3 +205,131 @@ target remains 70–90%, and neither can pass without independent semantic revie
 of all critical facts, unsupported assertions and whole-answer quality. Output
 syntax, exact reconstruction and a favorable percentage cannot substitute for
 that review.
+
+## Executed comparison and retained evidence
+
+The frozen execution source is
+`7c53ae0d4d6ae74faba9a646c2ab896208026cf8`, tree
+`2e0534b81b20faf830e1ba948c93d18e8dfd98ba`. Qualification run
+[47829600819](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47829600819)
+passed 128 focused tests, all five independent reconstruction mutations and all
+four loopback controls. The 96 result views contain 68 independently
+reconstructed transformations and 28 byte-identical fallbacks. The 96 count is
+not a count of independent source captures.
+
+Live run
+[47829963422](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47829963422)
+completed all 32 positions with 32 distinct qualified provider receipts. Its
+plan is byte-identical to the qualified plan, SHA-256
+`422a9194434bd34046805d59107c81355f903ef1dc072c92f22eba64f5afb919`.
+An independent accounting reviewer reconciled every request, raw gateway
+response, SSE mirror, analysis, receipt and ledger row, including 776 artifact
+pins and 157 source pins. No request was retried or replaced.
+
+| Contract | Representation | Complete inputs | Actual outputs | Actual total |
+| --- | --- | ---: | ---: | ---: |
+| Current | Fresh Native | 25,106 | 7,357 | 32,463 |
+| Current | Pack | 11,548 | 7,152 | 18,700 |
+| Explicit | Fresh Native | 25,986 | 7,608 | 33,594 |
+| Explicit | Pack | 12,428 | 7,992 | 20,420 |
+
+The observed complete reductions are **42.395958% current** and
+**39.215336% explicit**. The explicit condition is below the 40% numerical floor.
+Its Pack outputs consume 384 more tokens than its fresh Native outputs. The
+whole experiment consumed 105,177 reported tokens; reported cost is zero.
+Independent billing and internal provider request/retry counts remain unknown.
+Neither the historical-output projection nor a pooled average is used to
+replace the failed per-contract floor. Semantic acceptance is reported in the
+independent review artifacts, separately from CI and usage qualification.
+
+`fixtures/observed-output/json-pack/results-20261207` retains both original
+Actions ZIPs, source/run/artifact identities, the exact live plan and ledger,
+provider totals, public route metadata and the independent accounting reports.
+The qualification ZIP is 833,246 bytes, SHA-256
+`e76231d00709d1576e0f8dddd02f1daed5a6d928f197680bcdf3de7a7a289e49`.
+The live ZIP is 1,215,454 bytes, SHA-256
+`75de48f1c985ea5ceb174d7f0980d667e89a2d8511729c021c817cc3be486053`.
+Source added later for review and analysis is not part of the frozen execution
+closure and does not retroactively change its identity or result.
+
+## Independent semantic review and decision
+
+Two reviewers in separate fresh contexts each evaluated all 32 raw answers
+against the same original evidence and 200 critical criterion instances. They
+had no private mapping, usage, costs, treatment labels, trial labels or access
+to each other's judgments before sealing their exact files. The notation and
+public contract can reveal the treatment, so this is administrative blinding.
+A third fresh reviewer explicitly adjudicated all 37 disputed fields while
+remaining without the private mapping or costs. Original opinions, seals,
+disputes and explanations remain preserved in `semantic-review/`.
+
+| Condition | Critical facts | Whole answers correct | Contract compliant | Structurally valid only |
+| --- | ---: | ---: | ---: | ---: |
+| Native current | 42/50 | 0/8 | 1/8 | 8/8 |
+| Pack current | 39/50 | 3/8 | 4/8 | 8/8 |
+| Native explicit | 46/50 | 2/8 | 0/8 | 8/8 |
+| Pack explicit | 39/50 | 0/8 | 0/8 | 8/8 |
+
+These are four known cases with repetitions, not 32 independent cases. Whole
+correctness includes unsupported factual extras; extra contract requirements
+remain separate from the common critical rubric. Both reviews and the
+adjudicator used raw text, including a duplicated answer property, without
+silently repairing or normalizing the answer. A success count clearly stated
+in prose is accepted as a fact; a missing field is not silently equated with
+JSON null. Negatives scoped to the observed batch are distinguished from
+unsupported claims about other destinations or times.
+
+The selected representation caused a concrete readability problem in the
+versions case: the shared JSON-string suffix contained the final `d` of
+`released`/`held`, while record slots contained `release`/`hel`. The oracle
+restores the original strings exactly, but the model repeatedly reported the
+unexpanded fragments as complete states. Other answers confused current and
+historical coordinates, lost coordinate types, omitted an occurrence or
+miscounted equal-source groups. Native also made factual errors; those errors
+do not excuse additional candidate failures.
+
+The declared common gate requires all Pack critical facts, no unsupported
+extras, whole-answer quality at least equal to fresh Native, complete usage,
+and at least 40% complete savings in both contracts. **Both contracts fail the
+quality gate; explicit also fails the numerical floor.** Common, target and
+strict-contract acceptance are therefore all `false`, with no unresolved
+disputes. The raw runner summary retains its original `null` semantic fields;
+the separately hashed reconciliation supplies the later decision.
+
+The codec's default opens canonical JSON strings and retains their inner
+scalars explicitly. That already-qualified offline representation costs 136
+additional input tokens per contract compared with the smallest-byte policy;
+it was not the treatment used in this run. A future readability comparison
+must be a separately identified, prospectively frozen experiment with fresh
+Native controls. It cannot replace or relabel these failed observations.
+
+## Remaining complete-workflow budget
+
+The post-execution `budget.py` diagnostic independently reproduces all 32 fresh
+input counts as well as the 32 historical calibration counts. It preserves
+every original system instruction, question, call display and message wrapper
+while measuring an intentionally empty result. Empty evidence is **not** a
+candidate representation or an acceptable delivery.
+
+| Diagnostic, same fresh Native denominator | Current | Explicit |
+| --- | ---: | ---: |
+| Maximum total tokens at 40% reduction | 19,477 | 20,156 |
+| Maximum total tokens at 70% reduction | 9,738 | 10,078 |
+| Maximum total tokens at 90% reduction | 3,246 | 3,359 |
+| Observed Pack input alone | 11,548 | 12,428 |
+| Fixed input with an empty result | 4,422 | 5,302 |
+
+The current Pack input alone exceeds the entire 70% budget, even if its answer
+were empty. At 90%, the unchanged framing alone exceeds the entire budget,
+even with an empty result and answer. These calculations identify the limits
+of this result-only boundary; they do not establish globally optimal
+compression or permit deleting evidence. The explicit condition needs at
+least 264 fewer complete tokens at the observed denominator merely to cross
+40%; a future answer length is unobserved and cannot be assumed constant.
+
+A further canonical-input prototype factored repeated object-key prefixes.
+After including its full rule, it saved 12 evidence tokens in each of two P13
+cases, or 48 input tokens per contract. Other cases declined or grew. This
+same-author prototype reverser was followed by the old independent lexical
+oracle; it is not an independent qualification of a new key codec. It was not
+used in the live experiment, activated, or credited as observed model savings.

@@ -1,0 +1,42 @@
+{
+  "schema": "json-pack-candidate-identity-1",
+  "candidateSHA": "7c53ae0d4d6ae74faba9a646c2ab896208026cf8",
+  "workflowSHA": "7c53ae0d4d6ae74faba9a646c2ab896208026cf8",
+  "baseCommit": "e67de6d67e331b7f9381620e001c31297f9483ca",
+  "candidateTree": "2e0534b81b20faf830e1ba948c93d18e8dfd98ba",
+  "event": "push",
+  "runID": "47829600819",
+  "runAttempt": "1",
+  "ref": "refs/heads/codex/lean-json-pack-20261207",
+  "baselineFilesPreserved": 4751,
+  "allBaselineFilesUnchanged": true,
+  "preservedProductionIdentities": {
+    "src": "af7d9732e7d5cc8890c848cff57591f463bd7b37",
+    "package.json": "6681e692f0b8a1a835b75890e7eed7e1ecf88154",
+    "package-lock.json": "637909ed9795759f427a0587eab62de2ac72c554"
+  },
+  "addedPaths": [
+    ".github/workflows/json-pack-candidate.yml",
+    "docs/plans/observed-output/JSON-PACK-CANDIDATE.md",
+    "fixtures/observed-output/json-pack/SOURCES.md",
+    "fixtures/observed-output/json-pack/corpus.json",
+    "scripts/observed-output/json-pack/benchmark.mjs",
+    "scripts/observed-output/json-pack/codec.ts",
+    "scripts/observed-output/json-pack/lexical.ts",
+    "scripts/observed-output/json-pack/mutation.mjs",
+    "scripts/observed-output/json-pack/replay-plan.py",
+    "scripts/observed-output/json-pack/replay-qualify.mjs",
+    "scripts/observed-output/json-pack/replay-runner.mjs",
+    "scripts/observed-output/json-pack/replay-sse.mjs",
+    "scripts/observed-output/json-pack/syntax.ts",
+    "scripts/observed-output/json-pack/tokens.py",
+    "tests/helpers/json-pack-oracle.ts",
+    "tests/observed-json-pack-replay-sse.test.ts",
+    "tests/observed-json-pack-replay.test.ts",
+    "tests/observed-json-pack.test.ts"
+  ],
+  "scope": "Exact-source qualification; optional direct API replay only on the dedicated branch-creation event at attempt 1",
+  "liveRequested": false,
+  "newProducerExecution": false,
+  "newNativeHostExecution": false
+}

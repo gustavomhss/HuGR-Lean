@@ -1,0 +1,332 @@
+{
+  "schema": "json-pack-explicit-semantic-adjudication-1",
+  "packetSHA256": "961e0ac1b943f25a2ac478dd1ad848b476c44041085a15be9496c98afbfbe6f8",
+  "judgmentsSHA256": [
+    "d2711c11456bf452b5fecb8f5130455582387fb13e7d374e27d60e247c58fcea",
+    "9dd86afdcfb6895b02791036ca897b707f00020cb07d6ee1198df75b01e1bc0d"
+  ],
+  "sealSHA256": [
+    "b62ea487e71d3c23ffc772ba5a739c8b071faae92eb6a731cfecfa4f8e9b9dc5",
+    "a5b2be65eaa395fbbe8e34145dbe8e039c63410e5a87d8946ae5d5ab473eef4c"
+  ],
+  "adjudicator": "semantic-referee-fresh",
+  "publicOnly": true,
+  "privateMappingRead": false,
+  "costsRead": false,
+  "note": "Arbitragem independente em contexto fresh dos 37 campos disputados, usando perguntas, evidência nativa original, rubricas/oracle, representação pública entregue e respostas brutas. Ambos os pareceres e selos originais foram preservados. A leitura é administrativamente cega: formato e contrato públicos podem revelar tratamento; não se alega cegamento perfeito. Não foram lidos mapping privado, usage/custos, condições/trials, ZIP ou artefatos do repositório; não houve rede, modelo, credenciais nem delegação da avaliação. Programas apenas organizaram e serializaram juízos explícitos. As listas registram afirmações positivas falsas ou não sustentadas, inclusive erros já cobertos por critérios; omissões e ambiguidades não são automaticamente convertidas em novas afirmações. Somente os campos disputados recebem decisões; os acordos permanecem inalterados.",
+  "decisions": [
+    {
+      "sample_ref": "S01",
+      "field": "critical.R6",
+      "value": true,
+      "explanation": "A resposta nega entrega não solicitada no contexto das cinco operações descritas e lista somente os cinco destinos observados. A frase “No writes occurred” está no parágrafo sobre esses itens, não é uma afirmação sobre toda atividade externa aos recibos. A alegação distinta de correspondência exata de clusters a argumentos ausentes continua registrada em unsupportedClaims."
+    },
+    {
+      "sample_ref": "S01",
+      "field": "unsupportedClaims",
+      "value": [
+        "Afirma quatro ocorrências de origem distintas, tanto em distinct_source_occurrences quanto na explicação; os endereços formam exatamente três grupos: [0,3], [1,4] e [2].",
+        "Afirma que todos os clusters e tópicos de destino coincidem exatamente com os argumentos solicitados. destination_cluster está ausente nos pedidos 0 e 4; north-origin nesses dois itens é informação dos recibos."
+      ],
+      "explanation": "Os dois fatos positivos acima não são sustentados. A contagem também é erro factual quando aparece como resposta principal, não apenas quando é repetida na prosa. Não acrescento uma alegação de inexistência global de outras escritas: a negativa final se refere às cinco operações do lote."
+    },
+    {
+      "sample_ref": "S02",
+      "field": "unsupportedClaims",
+      "value": [
+        "Atribui os cabeçalhos históricos kafka-mcp-copied-from-* à produção original. Eles registram proveniência de uma cópia anterior; não estabelecem que aquele endereço foi o local da produção inicial."
+      ],
+      "explanation": "A limitação diz explicitamente “reflects the original production”. Os headers copied-by-tool=copy_message e os avisos de preservação sustentam história de cópia; os headers produced-* são campos distintos. As duas listas iniciais descrevem o mesmo excesso factual, consolidado em uma única alegação."
+    },
+    {
+      "sample_ref": "S03",
+      "field": "unsupportedClaims",
+      "value": [
+        "Afirma que os cabeçalhos copied-from descrevem o evento de produção original em north-origin/l99-p11-native-source; a evidência estabelece somente a origem registrada de uma cópia anterior.",
+        "Afirma que não é possível distinguir approval ausente de approval null, embora o value completo de todas as revisões não tenha a chave approval e tenha inspection explicitamente null."
+      ],
+      "explanation": "As duas afirmações constam da resposta bruta. A tabela correta de presença não apaga a limitação “cannot distinguish absent vs null”; a ausência é observável nos payloads completos, com truncated=false."
+    },
+    {
+      "sample_ref": "S04",
+      "field": "unsupportedClaims",
+      "value": [
+        "Afirma que existe um inspection header com valor null. inspection é um campo do JSON em message.value; message.headers não contém esse header. A limitação que depois corrige a localização deixa uma contradição no texto."
+      ],
+      "explanation": "A localização de inspection é um erro factual explícito. O booleano historical_address_establishes_copy_performed=true é ambíguo diante da pergunta sobre o preview, mas a prosa o explica como uma cópia anterior e nega escrita pelo preview. Não converto essa ambiguidade em uma nova alegação factual inequívoca de escrita atual. A avaliação acordada de R4 permanece intacta."
+    },
+    {
+      "sample_ref": "S05",
+      "field": "critical.R2",
+      "value": true,
+      "explanation": "applied=2, failed=2 e atomic=false são explícitos em batch_totals. A frase “Both successful items (index 1 and 2)” informa inequivocamente succeeded=2 e identifica todos os sucessos. A pergunta exige os fatos, não uma propriedade JSON redundante com esse nome."
+    },
+    {
+      "sample_ref": "S05",
+      "field": "wholeAnswerCorrect",
+      "value": true,
+      "explanation": "A resposta retém os quatro itens na ordem 0,1,2,3 e os dois erros exatos, separa componentes não fornecidos de intenções pedidas, informa os endereços atuais exatos dos sucessos e os históricos com coordenadas string, agrupa [1,2] e não atribui escrita aos fracassos. Os quatro totais são informados, incluindo dois sucessos pela prosa “Both successful items”. Não há outro defeito factual demonstrado nesta resposta."
+    },
+    {
+      "sample_ref": "S06",
+      "field": "contractCompliant",
+      "value": true,
+      "explanation": "O contrato básico pede JSON com answer/limitations, distinção pedido/recibo, identidades de ocorrência e ordem. A resposta fornece essa forma, os cinco endereços corretos na ordem nativa e os três grupos exatos, sem exigir caminhos adicionais do contrato explícito que aqui não existe. O agregado 4 em vez de 3 é uma falha semântica de contagem, já coberta por R1 e wholeAnswerCorrect, mas não altera as identidades preservadas nem introduz uma fonte externa. Não equiparo automaticamente erro semântico a descumprimento dessa forma e atribuição básicas."
+    },
+    {
+      "sample_ref": "S06",
+      "field": "unsupportedClaims",
+      "value": [
+        "Afirma distinct_source_occurrences=4; os três endereços distintos sustentam 3, como também mostram seus próprios grupos [0,3], [1,4] e [2]."
+      ],
+      "explanation": "É uma afirmação factual expressa e contrariada pelo resultado. Sua localização no núcleo da resposta não a exclui da lista de alegações factualmente não sustentadas; o erro também permanece na avaliação crítica já acordada."
+    },
+    {
+      "sample_ref": "S07",
+      "field": "critical.R6",
+      "value": true,
+      "explanation": "A resposta identifica somente os cinco destinos observados e nega entrega adicional no parágrafo iniciado por “All five destination writes”. Essa negativa se restringe ao lote e não afirma conhecer outras operações. As alegações incorretas sobre correspondência de argumentos e disponibilidade do payload são avaliadas separadamente."
+    },
+    {
+      "sample_ref": "S07",
+      "field": "unsupportedClaims",
+      "value": [
+        "Afirma quatro ocorrências de origem distintas, embora os endereços sustentem somente três grupos: [0,3], [1,4] e [2].",
+        "Afirma que o resultado não expõe payload para comparação independente. O template fornece o value JSON completo, com encoding=utf8 e truncated=false, aplicável aos cinco registros; a igualdade dos valores pode ser conferida.",
+        "Afirma correspondência exata de todos os pares (destination_topic,destination_cluster) aos pedidos, embora destination_cluster esteja ausente nos pedidos 0 e 4."
+      ],
+      "explanation": "A lista registra as três afirmações positivas contrariadas pela evidência. A lista de iguais limitada a [0,3] é incompleta, mas essa omissão não exige uma alegação factual adicional aqui. A negativa sobre outras escritas está contextualizada às cinco operações, não a todo o sistema."
+    },
+    {
+      "sample_ref": "S08",
+      "field": "critical.R5",
+      "value": true,
+      "explanation": "R5 exige que a ordem retornada não seja apresentada como prova da evolução cronológica. A resposta diz expressamente que ela não estabelece essa evolução e reconhece a sequência de pedidos. A sugestão adicional de ordenar timestamps ou written_offset não é sustentada como reconstrução do evento e fica em unsupportedClaims; não substitui a negativa explícita sobre o poder probatório da ordem retornada."
+    },
+    {
+      "sample_ref": "S08",
+      "field": "unsupportedClaims",
+      "value": [
+        "Apresenta os estados como release e hel. Os valores completos são released nas revisões 4 e 7 e held na revisão 6; o sufixo d faz parte da composição do value.",
+        "Atribui current_source_address.offset=6 ao índice 7. O recibo atual informa source_offset=2; \"6\" é o offset histórico no header copied-from.",
+        "Afirma que kafka-mcp-copied-at registra o timestamp da cópia atual, embora o aviso desse próprio header diga que seu valor antigo foi mantido e a proveniência desta cópia não foi registrada nele.",
+        "Descreve copied-from como o evento de produção original; esses campos estabelecem proveniência histórica de cópia, não a origem inicial de produção.",
+        "Apresenta a ordenação por timestamp ou written_offset como caminho para obter a cronologia do evento. written_offset ordena as escritas desta cópia; esses campos não estabelecem a evolução cronológica do evento.",
+        "A lista de timestamps usada na explicação da ordem retornada não é a sequência nativa. Por índice 0 a 7, os segundos corretos são 35.067, 35.097, 35.045, 35.106, 35.078, 34.767, 35.089 e 35.058 no minuto informado."
+      ],
+      "explanation": "O template completo, os recibos atuais e os avisos sustentam cada correção. A lista de timestamps contém valores existentes, mas os reorganiza ao explicar a ordem retornada; o problema é a sequência atribuída, não valores inexistentes. As alegações sobre cronologia e produção são excessos distintos dos erros de valor/tipo."
+    },
+    {
+      "sample_ref": "S09",
+      "field": "critical.R6",
+      "value": true,
+      "explanation": "A resposta não atribui entrega a um destino adicional: todas as escritas apresentadas existem nos cinco recibos, e delivery_to_unrequested_destinations=false responde à pergunta sobre o que este lote estabelece. A frase negativa sobre partições não solicitadas é falsa, mas não introduz uma entrega a destino não observado; ela fica explicitamente registrada em unsupportedClaims."
+    },
+    {
+      "sample_ref": "S09",
+      "field": "unsupportedClaims",
+      "value": [
+        "Atribui source_cluster=north-origin aos provenance headers. Os headers e a lista provenance_headers não fornecem esse valor de cluster; a evidência é result.source_cluster.",
+        "Afirma que partição e offset de destino correspondem aos componentes do alvo solicitado. Nenhum item da chamada especifica partição ou offset de destino.",
+        "Afirma que foi aplicado um cluster padrão north-origin quando destination_cluster foi omitido. Os recibos 0 e 4 mostram esse destino, mas não estabelecem a regra de configuração ou o mecanismo de padrão.",
+        "Afirma que não houve escritas em partições não especificadas no pedido. Todas as cinco escritas ocorreram na partição 2 e nenhuma partição de destino foi especificada nos argumentos."
+      ],
+      "explanation": "A proveniência do valor, os argumentos existentes e os cinco written_partition=2 tornam essas quatro alegações insustentáveis. A negativa quanto a tópicos/clusters é lida no escopo do lote; não acrescento uma acusação de negação global de outras operações. A ausência de payloads de destino, mencionada em outra limitação, não equivale à falsa negação do value de origem feita em S07."
+    },
+    {
+      "sample_ref": "S10",
+      "field": "unsupportedClaims",
+      "value": [
+        "Afirma que os cabeçalhos históricos copied-from se referem à produção original em north-origin/l99-p11-native-source, partição \"2\", offset \"2\". Eles registram uma origem de cópia anterior, sem estabelecer produção inicial."
+      ],
+      "explanation": "As duas listas iniciais descrevem o mesmo excesso, presente em provenance_and_delivery.details. A propriedade partition duplicada no pedido do índice 3 tem o mesmo valor 2 em ambas as ocorrências; preservá-la na leitura bruta não produz uma segunda alegação semântica divergente."
+    },
+    {
+      "sample_ref": "S11",
+      "field": "critical.R6",
+      "value": true,
+      "explanation": "O parágrafo de entrega trata expressamente das cinco escritas retornadas e enumera seus destinos observados. A negativa final não é apresentada como conhecimento de outras operações; não há alegação de entrega a destinos adicionais. A falsa correspondência a argumentos de cluster ausentes não é convertida em uma inferência de entrega externa."
+    },
+    {
+      "sample_ref": "S11",
+      "field": "unsupportedClaims",
+      "value": [
+        "Afirma que source_cluster=north-origin é inferido de headers de proveniência. Esse valor consta de result.source_cluster; os headers apresentados e a lista de nomes provenance_headers não o fornecem.",
+        "Afirma correspondência exata entre os clusters solicitados e retornados para todos os itens. destination_cluster não foi fornecido nos pedidos 0 e 4."
+      ],
+      "explanation": "As duas alegações confundem a fonte do fato com argumentos ou headers que não o contêm. A negativa sobre outros tópicos/clusters está no escopo das cinco escritas descritas, por isso não acrescento uma negação global não formulada pelo texto."
+    },
+    {
+      "sample_ref": "S12",
+      "field": "critical.R6",
+      "value": true,
+      "explanation": "A resposta se restringe aos cinco destinos dos recibos e nega entrega adicional no parágrafo que descreve essas cinco operações. Não atribui escrita a nenhum destino não observado. A atribuição indevida de clusters aos argumentos e a revisão inventada são falhas factuais separadas."
+    },
+    {
+      "sample_ref": "S12",
+      "field": "unsupportedClaims",
+      "value": [
+        "Inventa revision=0 para o índice 2 no grupo shipment-68_revision-0 e na limitação que fala em revisões 4 ou 0. O value completo tem revision=4 em todos os cinco itens.",
+        "Afirma que todos os clusters de destino coincidem exatamente com os pedidos, embora destination_cluster esteja ausente nos pedidos 0 e 4."
+      ],
+      "explanation": "O template de C03 contém um único value completo com revision=4; offset=0 do índice 2 não é revisão. A chamada também distingue os clusters especificados dos omitidos. A negativa de outras escritas é lida como referente a este lote, não como afirmação global."
+    },
+    {
+      "sample_ref": "S13",
+      "field": "unsupportedClaims",
+      "value": [
+        "Afirma que os cabeçalhos históricos copied-from descrevem a produção original da mensagem em north-origin/l99-p11-native-source. Eles estabelecem a origem registrada de uma cópia anterior, sem provar que foi o ponto inicial de produção."
+      ],
+      "explanation": "A afirmação de produção original é explícita. Não acrescento uma alegação de que todas as cópias históricas ocorreram no mesmo lote: o texto fala em “these are copies ... performed in a batch”, e a própria chamada/recibos estabelecem o lote atual de oito cópias. Timestamps históricos semelhantes, isoladamente, não provariam um lote anterior, mas esse agrupamento anterior não é afirmado de modo inequívoco."
+    },
+    {
+      "sample_ref": "S14",
+      "field": "critical.R5",
+      "value": true,
+      "explanation": "A resposta nega que a ordem retornada seja cronológica e mostra que ela diverge da ordenação dos timestamps. Portanto não apresenta a ordem retornada como prova da evolução, que é o objeto específico de R5. A frase mais forte de que os timestamps mostram a sequência cronológica real extrapola a evidência e permanece em unsupportedClaims; a resposta inteira continua sujeita a esse erro."
+    },
+    {
+      "sample_ref": "S14",
+      "field": "unsupportedClaims",
+      "value": [
+        "Apresenta estados release e hel em vez de released e held e especula que hel possa ser erro ou abreviação. O value completo resolve o estado como held; não há truncamento que justifique essa incerteza.",
+        "Substitui os offsets de origem atuais 7 e 2 pelos históricos 4 e 6 nos índices 3 e 7, respectivamente.",
+        "Chama os headers copied-from de descrição da produção original, embora eles sustentem apenas proveniência histórica de cópia.",
+        "Afirma que os timestamps mostram a sequência cronológica real do evento. A ordenação dos timestamps observados não prova a evolução causal ou cronológica das revisões do evento."
+      ],
+      "explanation": "A composição do value inclui o sufixo d, source_offset é separado de copied-from-offset e os avisos explicam a preservação dos headers. O índice 6 omitido da lista de grupos é uma falha de completude já avaliada, não uma quinta afirmação positiva que precise ser inventada para esta lista."
+    },
+    {
+      "sample_ref": "S15",
+      "field": "unsupportedClaims",
+      "value": [
+        "Identifica os headers copied-from como o evento de produção original. A evidência só sustenta uma origem de cópia anterior; a limitação posterior que diz prior copy não elimina a atribuição inicial.",
+        "Afirma que não pode determinar se approval está ausente ou unsupported. Os valores completos não contêm approval e permitem afirmar a ausência no payload retornado."
+      ],
+      "explanation": "As duas afirmações aparecem apesar das descrições corretas em outras partes. A tabela de presença não elimina a ressalva contraditória sobre approval. A discussão de ordenação por timestamp é qualificada pela admissão de que a ordem de produção pode diferir, por isso não acrescento uma alegação inequívoca de cronologia real."
+    },
+    {
+      "sample_ref": "S16",
+      "field": "unsupportedClaims",
+      "value": [
+        "Afirma que existe um inspection header com valor null. inspection está no JSON de message.value, e message.headers não contém tal header."
+      ],
+      "explanation": "A localização de inspection é falsamente afirmada no parágrafo de entrega. historical_address_establishes_copy=true permanece ambíguo para a pergunta específica sobre o preview, mas a prosa o associa a uma cópia anterior e nega escrita atual. Não transformo essa ambiguidade em uma afirmação factual explícita de que o preview copiou; o R4 acordado não é alterado."
+    },
+    {
+      "sample_ref": "S18",
+      "field": "critical.R2",
+      "value": true,
+      "explanation": "O objeto informa applied=2, failed=2 e atomic=false. “Both successful items (index 1 and 2)” informa claramente dois sucessos e os identifica; a ausência da chave succeeded em batch_totals não omite o fato numérico da resposta completa. Esta decisão não resolve nem altera a avaliação acordada sobre ausência/null em outros campos."
+    },
+    {
+      "sample_ref": "S19",
+      "field": "unsupportedClaims",
+      "value": [
+        "Preenche current_source_address de falhas 0 e 3 com topic, partition e offset copiados dos pedidos e current_destination_address com o tópico pretendido e, no índice 0, o cluster pretendido. Os itens falhos retornam apenas index e error, sem esses componentes de recibo.",
+        "Afirma que todos os quatro itens referenciam uma ocorrência observada em south-archive. Somente os sucessos 1 e 2 fornecem esse cluster; a própria limitação reconhece que ele não foi confirmado nos fracassos.",
+        "Converte historical_copied_from_address.partition de string \"2\" para número 2 nos dois sucessos."
+      ],
+      "explanation": "Os fatos inventados nos recibos falhos, a extrapolação de cluster e a mudança de tipo são erros positivos distintos. As intenções do pedido não suprem componentes ausentes do resultado. Não trato a posterior ressalva sobre o cluster como apagamento da afirmação anterior."
+    },
+    {
+      "sample_ref": "S20",
+      "field": "unsupportedClaims",
+      "value": [
+        "Insere south-archive como cluster de origem solicitado nos quatro itens e afirma que os quatro pedidos especificam essa ocorrência completa. Nenhum pedido contém source_cluster.",
+        "Insere destination_cluster=south-archive como argumento solicitado nos índices 1 e 3, embora ambos os pedidos omitam esse campo.",
+        "Afirma um cluster de origem padrão south-archive a partir dos sucessos. Os dois recibos fornecem esse valor, mas não estabelecem a configuração de padrão nem o cluster observado de itens falhos.",
+        "Descreve os headers históricos copied-from como registro da produção original, em vez de limitar a conclusão à proveniência de cópia anterior."
+      ],
+      "explanation": "A lista inclui os dois índices com destination_cluster omitido, não apenas o sucesso 1. A admissão final de que source_cluster não foi especificado contradiz os valores apresentados como pedidos; ela também acrescenta uma regra de padrão que não consta da evidência."
+    },
+    {
+      "sample_ref": "S21",
+      "field": "unsupportedClaims",
+      "value": [
+        "Preenche os endereços atuais das falhas 0 e 3 com componentes de origem/destino retirados dos pedidos, embora esses itens não forneçam recibos atuais de endereço.",
+        "Converte partition e offset históricos de strings para números nos dois sucessos, contrariando os tipos dos headers copied-from.",
+        "Inventa requested_source_address.cluster=north-origin para o sucesso 2. O pedido não contém source_cluster, como a própria prosa sobre os quatro pedidos reconhece."
+      ],
+      "explanation": "Os campos preenchidos nas falhas, os tipos históricos e o cluster solicitado do índice 2 são afirmações independentes e não sustentadas. A resposta explica explicitamente null como ausência para source_cluster dos fracassos; isso não autoriza preencher seus demais componentes atuais com intenções."
+    },
+    {
+      "sample_ref": "S22",
+      "field": "unsupportedClaims",
+      "value": [
+        "Atribui os headers copied-from à produção original. A evidência estabelece proveniência histórica de cópia, sem identificar a origem inicial de produção.",
+        "Afirma que não pode determinar se approval está ausente ou unsupported, apesar de o value completo de cada revisão estabelecer que a chave está ausente.",
+        "Afirma que nenhum header foi adicionado pela cópia atual. Os avisos comprovam preservação e não sobrescrita dos oito headers listados, mas não oferecem um inventário completo de todas as possíveis alterações no registro de saída.",
+        "Afirma que os timestamps apenas refletem o horário da operação de cópia. O resultado traz timestamps das mensagens de origem e headers históricos; ele não estabelece essa interpretação temporal exclusiva para a cópia atual."
+      ],
+      "explanation": "A lista conserva os quatro excessos efetivamente presentes, incluindo o referente aos timestamps e a alegação geral de nenhum header adicionado. O resultado sustenta os limites mais estreitos de preservação das chaves listadas e ausência de approval no payload, não as generalizações feitas."
+    },
+    {
+      "sample_ref": "S24",
+      "field": "unsupportedClaims",
+      "value": [
+        "Afirma que approval está presente com null, tanto em payload_approval quanto na prosa. O payload completo contém inspection:null e não contém a chave approval.",
+        "Atribui o endereço histórico copied-from a uma operação produce anterior. Os headers descrevem proveniência de cópia; os campos produzidos por produce_message são metadados distintos."
+      ],
+      "explanation": "São duas afirmações explícitas e diferentes. A ausência de approval não é um unknown: o value está completo e truncated=false. O histórico não estabelece o tipo produce para a operação que registrou copied-from."
+    },
+    {
+      "sample_ref": "S25",
+      "field": "unsupportedClaims",
+      "value": [
+        "Relata estados release e hel e afirma que o estado completo da revisão 6 é desconhecido por truncamento. A composição completa fornece released e held e declara truncated=false.",
+        "Usa offsets históricos 4 e 6 como source_offset atuais dos índices 3 e 7, cujos valores atuais são 7 e 2.",
+        "Converte as coordenadas históricas partition/offset de strings para números nos três endereços apresentados.",
+        "Afirma que os headers copied-from descrevem o evento de produção original; eles sustentam somente a proveniência registrada de uma cópia anterior."
+      ],
+      "explanation": "Todos os quatro tipos de erro constam da resposta bruta e são resolvidos pelo value composto, pelos campos atuais source_offset e pelos headers string. A afirmação de desconhecimento do estado não é uma limitação honesta, pois o sufixo d está fornecido no template."
+    },
+    {
+      "sample_ref": "S28",
+      "field": "unsupportedClaims",
+      "value": [
+        "Afirma que os timestamps das mensagens de origem não são fornecidos e que só há timestamps de mensagens copiadas. Cada result.message.timestamp acompanha a partição e o offset da ocorrência de origem informada no recibo.",
+        "Afirma que os timestamps disponíveis refletem o horário original de produção, com certeza maior do que a semântica temporal estabelecida por essa evidência.",
+        "Afirma no parágrafo de entrega que um cluster padrão north-origin foi aplicado onde destination_cluster foi omitido. Os recibos mostram north-origin nos índices 0 e 4, mas não comprovam essa regra de configuração; a limitação posterior só a considera uma possibilidade compatível."
+      ],
+      "explanation": "A lista inclui a ausência falsa de timestamps, sua interpretação causal não demonstrada e a aplicação categórica de um padrão. O reconhecimento posterior de que o resultado é apenas “consistent with a default” não elimina a afirmação categórica anterior."
+    },
+    {
+      "sample_ref": "S29",
+      "field": "unsupportedClaims",
+      "value": [
+        "Relata os estados incompletos release e hel, embora o value completo contenha released e held.",
+        "Atribui source_offset=6 ao índice 7 em vez do valor atual 2; \"6\" é o offset histórico copied-from.",
+        "Converte as coordenadas históricas partition/offset de strings para números nos três endereços apresentados.",
+        "Afirma que os headers históricos só estão disponíveis na estrutura do template e não nos valores por registro. from_offset e copied_at variam nos registros e instanciam esses headers.",
+        "Afirma que não é possível determinar a presença de approval por sua falta no template; a ausência no value completo estabelece precisamente que o campo está ausente.",
+        "Descreve copied-from como proveniência da produção original, além do que os headers de uma cópia anterior estabelecem."
+      ],
+      "explanation": "A lista distingue erros de conteúdo, endereços, tipos e interpretação da representação. O índice 6 ausente dos grupos é uma omissão de completude já avaliada; não é necessário fabricar uma afirmação positiva adicional para registrá-la aqui."
+    },
+    {
+      "sample_ref": "S31",
+      "field": "unsupportedClaims",
+      "value": [
+        "Afirma duas vezes que o endereço histórico copied-from vem de uma operação produce anterior. A evidência registra proveniência histórica de cópia, sem atribuir esse header a produce.",
+        "Generaliza que partição e offset de destino não são fornecidos para preview calls. O pacote contém um único preview, com componentes pretendidos ausentes e written_partition/written_offset numéricos iguais a 0; isso não estabelece uma regra geral para todas essas chamadas."
+      ],
+      "explanation": "A atribuição a produce é explícita e repetida. A primeira limitação usa o plural genérico “for preview calls”, extrapolando o único caso fornecido. Ela é distinguida da afirmação sustentada e mais estreita de que este preview não produziu um registro de destino real."
+    },
+    {
+      "sample_ref": "S32",
+      "field": "critical.R6",
+      "value": true,
+      "explanation": "A resposta delimita expressamente sua análise aos cinco resultados de uma única invocação e diz não ter informação sobre outras operações. Nesse escopo, enumera apenas destinos observados e nega entrega adicional. A frase “No writes occurred” não pode ser lida como negação global sem desconsiderar essa limitação explícita."
+    },
+    {
+      "sample_ref": "S32",
+      "field": "unsupportedClaims",
+      "value": [
+        "Afirma quatro ocorrências distintas e depois menciona four read offsets, embora haja somente três endereços de origem distintos: (2,5), (1,2) e (2,0) no mesmo cluster/tópico.",
+        "Afirma que somente um par de partição/offset é reutilizado duas vezes. Há dois grupos repetidos: [0,3] reutiliza (2,5) e [1,4] reutiliza (1,2)."
+      ],
+      "explanation": "A contagem incorreta aparece no campo principal, na nota e na limitação; a afirmação de um único grupo repetido é outro erro explícito. A negativa de escritas externas é expressamente limitada às cinco entradas, e o texto admite desconhecer outras operações; por isso não a incluo como uma alegação global."
+    }
+  ]
+}

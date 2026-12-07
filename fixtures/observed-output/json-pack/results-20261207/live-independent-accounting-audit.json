@@ -1,0 +1,1263 @@
+{
+  "schema": "independent-json-pack-accounting-live-review-1",
+  "reviewerRole": "Independent accounting and identity; no semantic grading",
+  "reviewedAtUTC": "2026-12-07T13:52:59.480265+00:00",
+  "campaignID": "JSON-PACK-20261207-api-replay-1",
+  "initialReceipt": {
+    "file": "/tmp/json-pack-accounting-review.json",
+    "bytes": 21042,
+    "sha256": "140fea02b270527e72efae93bdc1b098128c00414c64d9b33da9d4d4e90ce1a1"
+  },
+  "initialReview": {
+    "schema": "independent-json-pack-accounting-review-1",
+    "reviewerRole": "Independent accounting and identity; no semantic grading",
+    "reviewedAtUTC": "2026-12-07T13:26:24.313676+00:00",
+    "phase": "qualified-plan-reviewed-awaiting-live-archive",
+    "campaignID": "JSON-PACK-20261207-api-replay-1",
+    "archive": {
+      "file": "/tmp/lean-json-pack-qualified-ci.zip",
+      "bytes": 833246,
+      "sha256": "e76231d00709d1576e0f8dddd02f1daed5a6d928f197680bcdf3de7a7a289e49"
+    },
+    "sourceCommit": "7c53ae0d4d6ae74faba9a646c2ab896208026cf8",
+    "sourceTree": "2e0534b81b20faf830e1ba948c93d18e8dfd98ba",
+    "offlineRunID": "47829600819",
+    "artifacts": {
+      "candidate-identity.json": {
+        "bytes": 1892,
+        "sha256": "ca25c98b9c9981183b69da098cb6431c216f0aad57721a82bd468c18d412bae8"
+      },
+      "evidence-manifest.json": {
+        "bytes": 128859,
+        "sha256": "c87b38c50f37ccf3f8bc6afecdaa566a9dfafa8b345252425152f911acf08f95"
+      },
+      "focused-tests.tap": {
+        "bytes": 28544,
+        "sha256": "9f84c8e3729d4ea691406a79900a668e6d6f1d84a08a5229b7a6c607e0e0c755"
+      },
+      "mutations/report.json": {
+        "bytes": 4915,
+        "sha256": "c697e24629a42f1c83c9b019b4ef4d26045cff16e8f7a728358e7678625f01aa"
+      },
+      "replay-plan/plan.json": {
+        "bytes": 137167,
+        "sha256": "422a9194434bd34046805d59107c81355f903ef1dc072c92f22eba64f5afb919"
+      },
+      "replay-qualification/qualification.json": {
+        "bytes": 1439,
+        "sha256": "e0ef23397fd83b954df583bd68ca5c5600429b36806da3beca2c80e86350c12f"
+      },
+      "tokens.json": {
+        "bytes": 102261,
+        "sha256": "7461ad40456b044925a48f1de7673556f6931928190613fc710eb4d9edcd1175"
+      },
+      "benchmark/report.json": {
+        "bytes": 142092,
+        "sha256": "ef0fd76164fe83e63b24c83c525d50b1107f051cd0e8e6979afa2ae0f9eeb9ff"
+      },
+      "typecheck.log": {
+        "bytes": 45,
+        "sha256": "b7203e4957545193aa833b1852519fb3f6da517145e9678628180300e042ddd3"
+      },
+      "structure.log": {
+        "bytes": 1970,
+        "sha256": "a36d0745675700bec846731f5ee8878f209597e2edcc9925ee80433dd67c5c52"
+      }
+    },
+    "method": "Independent Python byte/hash comparisons and SSE JSON accounting over retained files; read-only git object verification. No model calls, no credential access, no tests rerun, no repository changes.",
+    "verification": {
+      "archiveMembers": 607,
+      "evidenceManifestEntriesVerified": 606,
+      "sourceFilesVerifiedOnDiskAndInCommit": 157,
+      "baselineFilesUnchanged": 4751,
+      "addedPaths": 18,
+      "plannedSlots": 32,
+      "factorialDesign": "4 known development cases x 2 contracts x 2 representations x 2 trials",
+      "nativeHistoricalBodiesByteExact": 16,
+      "packPairsOnlyResultMayDiffer": 16,
+      "calibrationReceiptsReconciled": 32,
+      "calibrationTokenizationRecomputed": false,
+      "recordedHistoricalInputTokens": 86928,
+      "freshExpectedInputTokensByArm": {
+        "native-current": 25106,
+        "native-explicit": 25986,
+        "pack-current": 11548,
+        "pack-explicit": 12428
+      }
+    },
+    "focusedTestArtifactCounts": {
+      "tests": 128,
+      "pass": 128,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "mutationArtifactOutcomes": [
+      {
+        "id": "baseline",
+        "exitCode": 0,
+        "pass": 27,
+        "fail": 0
+      },
+      {
+        "id": "wrong-occurrence-provenance",
+        "exitCode": 1,
+        "pass": 12,
+        "fail": 15
+      },
+      {
+        "id": "corrupt-shared-fragment",
+        "exitCode": 1,
+        "pass": 23,
+        "fail": 4
+      },
+      {
+        "id": "present-null-becomes-string",
+        "exitCode": 1,
+        "pass": 26,
+        "fail": 1
+      },
+      {
+        "id": "drop-ordered-occurrence",
+        "exitCode": 1,
+        "pass": 11,
+        "fail": 16
+      },
+      {
+        "id": "normalize-string-lexemes",
+        "exitCode": 1,
+        "pass": 24,
+        "fail": 3
+      },
+      {
+        "id": "restored",
+        "exitCode": 0,
+        "pass": 27,
+        "fail": 0
+      }
+    ],
+    "loopbackControls": [
+      {
+        "mode": "normal",
+        "requests": 32,
+        "complete": true,
+        "stopped": false,
+        "knownRows": 32,
+        "invalidFinalJsonRows": 0,
+        "knownUniqueProviderUsage": {
+          "inputTokens": 75068,
+          "outputTokens": 224,
+          "totalTokens": 75292,
+          "reportedCost": 0
+        },
+        "conflictingResponseIDs": [],
+        "resultSHA256": "81196c65ac70c1f2c730538b2599b12b0850f83cec68cec98e1c82deadfbe05d"
+      },
+      {
+        "mode": "unknown-usage",
+        "requests": 2,
+        "complete": false,
+        "stopped": true,
+        "knownRows": 1,
+        "invalidFinalJsonRows": 0,
+        "knownUniqueProviderUsage": {
+          "inputTokens": 6569,
+          "outputTokens": 7,
+          "totalTokens": 6576,
+          "reportedCost": 0
+        },
+        "conflictingResponseIDs": [],
+        "resultSHA256": "d3a6e706f0a0dcd31e4269de3058c679866e120c9a49a4b82cbeb0cc466c11da"
+      },
+      {
+        "mode": "duplicate-identity",
+        "requests": 2,
+        "complete": false,
+        "stopped": true,
+        "knownRows": 2,
+        "invalidFinalJsonRows": 0,
+        "knownUniqueProviderUsage": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "totalTokens": 0,
+          "reportedCost": 0
+        },
+        "conflictingResponseIDs": [
+          "gen-fixture-duplicate-identity-1"
+        ],
+        "resultSHA256": "4da90a1f3054231b723f8ef7a4f3b89beb3e612b300e90ce41b58445e63d47f5"
+      },
+      {
+        "mode": "invalid-final-json",
+        "requests": 32,
+        "complete": true,
+        "stopped": false,
+        "knownRows": 32,
+        "invalidFinalJsonRows": 1,
+        "knownUniqueProviderUsage": {
+          "inputTokens": 75068,
+          "outputTokens": 224,
+          "totalTokens": 75292,
+          "reportedCost": 0
+        },
+        "conflictingResponseIDs": [],
+        "resultSHA256": "c66333e1d68b002371a0ff5e15fd1e994e7bf29b1f8b81fd053d7fb460e25aa2"
+      }
+    ],
+    "bodyIdentityChecks": [
+      {
+        "id": "jp1-case-1-versions-native-current-1",
+        "ordinal": 1,
+        "requestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+        "historicalNativeWorkflowID": "case-1-versions-native-current-1",
+        "historicalNativeRequestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-1-versions-pack-current-1",
+        "ordinal": 2,
+        "requestSHA256": "d1779bbf67e2921774d447d309b875e1751328564fc1abb5e440745c5e6275fc",
+        "historicalNativeWorkflowID": "case-1-versions-native-current-1",
+        "historicalNativeRequestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-1-versions-native-explicit-1",
+        "ordinal": 3,
+        "requestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+        "historicalNativeWorkflowID": "case-1-versions-native-explicit-1",
+        "historicalNativeRequestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-1-versions-pack-explicit-1",
+        "ordinal": 4,
+        "requestSHA256": "3fdb3af19724e03eca32cbcc57ea0b123c23b578e022894d7ec9fee1f89da06c",
+        "historicalNativeWorkflowID": "case-1-versions-native-explicit-1",
+        "historicalNativeRequestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-pack-current-1",
+        "ordinal": 5,
+        "requestSHA256": "058500523ce0aa16979eb63d79b5011fa8198fb507f95de0a7db40d2da6b9bef",
+        "historicalNativeWorkflowID": "case-2-partial-fanout-native-current-1",
+        "historicalNativeRequestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-native-explicit-1",
+        "ordinal": 6,
+        "requestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+        "historicalNativeWorkflowID": "case-2-partial-fanout-native-explicit-1",
+        "historicalNativeRequestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-pack-explicit-1",
+        "ordinal": 7,
+        "requestSHA256": "e1660f7d9e466482b5bfd119e730ed505f29798f7434cbaf7c99986c1b9d943e",
+        "historicalNativeWorkflowID": "case-2-partial-fanout-native-explicit-1",
+        "historicalNativeRequestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-native-current-1",
+        "ordinal": 8,
+        "requestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+        "historicalNativeWorkflowID": "case-2-partial-fanout-native-current-1",
+        "historicalNativeRequestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-native-explicit-1",
+        "ordinal": 9,
+        "requestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+        "historicalNativeWorkflowID": "case-3-unrelated-equal-native-explicit-1",
+        "historicalNativeRequestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-pack-explicit-1",
+        "ordinal": 10,
+        "requestSHA256": "14802ddb36766e93af8365442379e0b78fa6a354ece5c6013bccefcb29c1862e",
+        "historicalNativeWorkflowID": "case-3-unrelated-equal-native-explicit-1",
+        "historicalNativeRequestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-native-current-1",
+        "ordinal": 11,
+        "requestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+        "historicalNativeWorkflowID": "case-3-unrelated-equal-native-current-1",
+        "historicalNativeRequestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-pack-current-1",
+        "ordinal": 12,
+        "requestSHA256": "5a80ac6bd642c31bf613f144f21fea90630d833773a2b677bb1d60c49340fed0",
+        "historicalNativeWorkflowID": "case-3-unrelated-equal-native-current-1",
+        "historicalNativeRequestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-pack-explicit-1",
+        "ordinal": 13,
+        "requestSHA256": "c76a37e3f50adf0f5398389bcd4be9ca406091612223ac8c53634d016e8af09f",
+        "historicalNativeWorkflowID": "case-4-no-gain-native-explicit-1",
+        "historicalNativeRequestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-native-current-1",
+        "ordinal": 14,
+        "requestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+        "historicalNativeWorkflowID": "case-4-no-gain-native-current-1",
+        "historicalNativeRequestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-pack-current-1",
+        "ordinal": 15,
+        "requestSHA256": "dc935678cf4ec583bd5f8458e995b5d0671c90dd2aa9e305062b6b6df6d103eb",
+        "historicalNativeWorkflowID": "case-4-no-gain-native-current-1",
+        "historicalNativeRequestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-native-explicit-1",
+        "ordinal": 16,
+        "requestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+        "historicalNativeWorkflowID": "case-4-no-gain-native-explicit-1",
+        "historicalNativeRequestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-1-versions-pack-explicit-2",
+        "ordinal": 17,
+        "requestSHA256": "3fdb3af19724e03eca32cbcc57ea0b123c23b578e022894d7ec9fee1f89da06c",
+        "historicalNativeWorkflowID": "case-1-versions-native-explicit-2",
+        "historicalNativeRequestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-1-versions-native-explicit-2",
+        "ordinal": 18,
+        "requestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+        "historicalNativeWorkflowID": "case-1-versions-native-explicit-2",
+        "historicalNativeRequestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-1-versions-pack-current-2",
+        "ordinal": 19,
+        "requestSHA256": "d1779bbf67e2921774d447d309b875e1751328564fc1abb5e440745c5e6275fc",
+        "historicalNativeWorkflowID": "case-1-versions-native-current-2",
+        "historicalNativeRequestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-1-versions-native-current-2",
+        "ordinal": 20,
+        "requestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+        "historicalNativeWorkflowID": "case-1-versions-native-current-2",
+        "historicalNativeRequestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-native-current-2",
+        "ordinal": 21,
+        "requestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+        "historicalNativeWorkflowID": "case-2-partial-fanout-native-current-2",
+        "historicalNativeRequestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-pack-explicit-2",
+        "ordinal": 22,
+        "requestSHA256": "e1660f7d9e466482b5bfd119e730ed505f29798f7434cbaf7c99986c1b9d943e",
+        "historicalNativeWorkflowID": "case-2-partial-fanout-native-explicit-2",
+        "historicalNativeRequestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-native-explicit-2",
+        "ordinal": 23,
+        "requestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+        "historicalNativeWorkflowID": "case-2-partial-fanout-native-explicit-2",
+        "historicalNativeRequestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-pack-current-2",
+        "ordinal": 24,
+        "requestSHA256": "058500523ce0aa16979eb63d79b5011fa8198fb507f95de0a7db40d2da6b9bef",
+        "historicalNativeWorkflowID": "case-2-partial-fanout-native-current-2",
+        "historicalNativeRequestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-pack-current-2",
+        "ordinal": 25,
+        "requestSHA256": "5a80ac6bd642c31bf613f144f21fea90630d833773a2b677bb1d60c49340fed0",
+        "historicalNativeWorkflowID": "case-3-unrelated-equal-native-current-2",
+        "historicalNativeRequestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-native-current-2",
+        "ordinal": 26,
+        "requestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+        "historicalNativeWorkflowID": "case-3-unrelated-equal-native-current-2",
+        "historicalNativeRequestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-pack-explicit-2",
+        "ordinal": 27,
+        "requestSHA256": "14802ddb36766e93af8365442379e0b78fa6a354ece5c6013bccefcb29c1862e",
+        "historicalNativeWorkflowID": "case-3-unrelated-equal-native-explicit-2",
+        "historicalNativeRequestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-native-explicit-2",
+        "ordinal": 28,
+        "requestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+        "historicalNativeWorkflowID": "case-3-unrelated-equal-native-explicit-2",
+        "historicalNativeRequestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-native-explicit-2",
+        "ordinal": 29,
+        "requestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+        "historicalNativeWorkflowID": "case-4-no-gain-native-explicit-2",
+        "historicalNativeRequestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-pack-current-2",
+        "ordinal": 30,
+        "requestSHA256": "dc935678cf4ec583bd5f8458e995b5d0671c90dd2aa9e305062b6b6df6d103eb",
+        "historicalNativeWorkflowID": "case-4-no-gain-native-current-2",
+        "historicalNativeRequestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-native-current-2",
+        "ordinal": 31,
+        "requestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+        "historicalNativeWorkflowID": "case-4-no-gain-native-current-2",
+        "historicalNativeRequestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+        "nativeHistoricalBytesExact": true,
+        "onlyResultMayDiffer": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-pack-explicit-2",
+        "ordinal": 32,
+        "requestSHA256": "c76a37e3f50adf0f5398389bcd4be9ca406091612223ac8c53634d016e8af09f",
+        "historicalNativeWorkflowID": "case-4-no-gain-native-explicit-2",
+        "historicalNativeRequestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+        "nativeHistoricalBytesExact": null,
+        "onlyResultMayDiffer": true
+      }
+    ],
+    "methodAssessment": {
+      "denominator": "Fresh provider-reported input+output from all 8 Native slots of the same contract. All 32 slots must qualify; never compare Pack against historical output totals.",
+      "unknownUsage": "Stop without retry or replacement; retain known unique gateway-bound usage and leave complete totals/reductions null.",
+      "duplicateIdentity": "Stop; repeated conflicting response ID is removed from known unique totals, rows are retained.",
+      "invalidAnswerJson": "Usage stays counted; structural invalidity is exposed without converting accounting completeness into semantic acceptance.",
+      "dispatchBound": "32 total slots; at most one observed dispatch per slot; no runner retry or model repair.",
+      "fixtureEvidenceMeaning": "Synthetic loopback transport/accounting qualification only; no live provider inference or semantic evidence.",
+      "corpus": "Previously inspected development cases. No holdout or generalization claim."
+    },
+    "semanticAcceptance": null,
+    "completeMinimumAchieved": null,
+    "completeTargetAchieved": null,
+    "independentBilling": null,
+    "remoteRequestCount": null,
+    "liveAccounting": null,
+    "blockers": [],
+    "initialAccountingQualificationPass": true
+  },
+  "liveReview": {
+    "archive": {
+      "file": "/tmp/lean-json-pack-live-ci.zip",
+      "bytes": 1215454,
+      "sha256": "75de48f1c985ea5ceb174d7f0980d667e89a2d8511729c021c817cc3be486053"
+    },
+    "runID": "47829963422",
+    "runAttempt": 1,
+    "coordinatorSuppliedJobID": "146665963851",
+    "coordinatorSuppliedArtifactID": "16067230214",
+    "runIDVerifiedFromArtifact": true,
+    "jobAndArtifactIDsIndependentlyVerified": false,
+    "sourceCommit": "7c53ae0d4d6ae74faba9a646c2ab896208026cf8",
+    "sourceTree": "2e0534b81b20faf830e1ba948c93d18e8dfd98ba",
+    "planSHA256": "422a9194434bd34046805d59107c81355f903ef1dc072c92f22eba64f5afb919",
+    "resultSHA256": "955d25c58e7e08d0036aaaf71b2ef8a0df42e31f0706776e7d02ad72fd56ddc6",
+    "verification": {
+      "manifestEntriesVerified": 776,
+      "sourceFilesVerifiedOnDiskAndInCommit": 157,
+      "plannedSlots": 32,
+      "attemptedSlots": 32,
+      "observedDispatchAttempts": 32,
+      "observedForwardedRequests": 32,
+      "observedRejectedRequests": 0,
+      "rawSseGatewayMirrorReconciled": 32,
+      "uniqueStableResponseIDs": 32,
+      "singleTerminalUsageReceipts": 32,
+      "nativeHistoricalBodiesByteExact": 16,
+      "packPairsOnlyResultMayDiffer": 16,
+      "gatewayEvents": 193,
+      "runnerEvents": 64,
+      "minimumPostCompletionSpacingSeconds": 10.006,
+      "responseModels": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "responseProviders": [
+        "Nvidia"
+      ]
+    },
+    "knownUniqueProviderUsage": {
+      "inputTokens": 75068,
+      "outputTokens": 30109,
+      "totalTokens": 105177,
+      "reportedCost": 0
+    },
+    "contracts": {
+      "current": {
+        "native": {
+          "slots": 8,
+          "inputTokens": 25106,
+          "outputTokens": 7357,
+          "totalTokens": 32463
+        },
+        "pack": {
+          "slots": 8,
+          "inputTokens": 11548,
+          "outputTokens": 7152,
+          "totalTokens": 18700
+        },
+        "observedCompleteReductionPercent": 42.39595847580322,
+        "numericReductionAtLeast40Percent": true,
+        "numericReductionIn70To90Percent": false,
+        "semanticAcceptance": null,
+        "completeMinimumAchieved": null,
+        "completeTargetAchieved": null
+      },
+      "explicit": {
+        "native": {
+          "slots": 8,
+          "inputTokens": 25986,
+          "outputTokens": 7608,
+          "totalTokens": 33594
+        },
+        "pack": {
+          "slots": 8,
+          "inputTokens": 12428,
+          "outputTokens": 7992,
+          "totalTokens": 20420
+        },
+        "observedCompleteReductionPercent": 39.215336071917605,
+        "numericReductionAtLeast40Percent": false,
+        "numericReductionIn70To90Percent": false,
+        "semanticAcceptance": null,
+        "completeMinimumAchieved": null,
+        "completeTargetAchieved": null
+      }
+    },
+    "slots": [
+      {
+        "id": "jp1-case-1-versions-native-current-1",
+        "ordinal": 1,
+        "caseID": "case-1-versions",
+        "contract": "current",
+        "representation": "native",
+        "trial": 1,
+        "requestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+        "responseSHA256": "3ca5b1bf885dab92fdc997047ad3aaef8fb43a3d117511864f60f47f1fd9a5fb",
+        "responseID": "gen-1796649839-TASCFlfdbCbaIgo4KfEP",
+        "usage": {
+          "inputTokens": 6569,
+          "outputTokens": 941,
+          "totalTokens": 7510,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-1-versions-pack-current-1",
+        "ordinal": 2,
+        "caseID": "case-1-versions",
+        "contract": "current",
+        "representation": "pack",
+        "trial": 1,
+        "requestSHA256": "d1779bbf67e2921774d447d309b875e1751328564fc1abb5e440745c5e6275fc",
+        "responseSHA256": "b493097e7814f23f1327212c4c78163cc8d83abe194bdd7f866a356a509fd7b8",
+        "responseID": "gen-1796649908-1k4EPHcRFWFhUrWuz24m",
+        "usage": {
+          "inputTokens": 1900,
+          "outputTokens": 937,
+          "totalTokens": 2837,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-1-versions-native-explicit-1",
+        "ordinal": 3,
+        "caseID": "case-1-versions",
+        "contract": "explicit",
+        "representation": "native",
+        "trial": 1,
+        "requestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+        "responseSHA256": "83acbb25aab5958fb1cce280370779651550f4da0762540f7d776b2ecbc1aa67",
+        "responseID": "gen-1796649954-TUkFHsMVT91wwg5IXrUi",
+        "usage": {
+          "inputTokens": 6679,
+          "outputTokens": 1036,
+          "totalTokens": 7715,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-1-versions-pack-explicit-1",
+        "ordinal": 4,
+        "caseID": "case-1-versions",
+        "contract": "explicit",
+        "representation": "pack",
+        "trial": 1,
+        "requestSHA256": "3fdb3af19724e03eca32cbcc57ea0b123c23b578e022894d7ec9fee1f89da06c",
+        "responseSHA256": "c8875f5df986970f123e680c066248cc4d0c111c9c3ddbea1e88d66c5099c0d6",
+        "responseID": "gen-1796650020-7j5pND4y3AKtcP0qodL1",
+        "usage": {
+          "inputTokens": 2010,
+          "outputTokens": 1120,
+          "totalTokens": 3130,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-pack-current-1",
+        "ordinal": 5,
+        "caseID": "case-2-partial-fanout",
+        "contract": "current",
+        "representation": "pack",
+        "trial": 1,
+        "requestSHA256": "058500523ce0aa16979eb63d79b5011fa8198fb507f95de0a7db40d2da6b9bef",
+        "responseSHA256": "ed1002c097199fd39efd279f8670588cded41afd0a3c1ba0a82a8ed28f0526a4",
+        "responseID": "gen-1796650053-bSo0BGCzjWdEtFKClX8F",
+        "usage": {
+          "inputTokens": 1424,
+          "outputTokens": 1295,
+          "totalTokens": 2719,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-native-explicit-1",
+        "ordinal": 6,
+        "caseID": "case-2-partial-fanout",
+        "contract": "explicit",
+        "representation": "native",
+        "trial": 1,
+        "requestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+        "responseSHA256": "66eef361a5b9d75378dc223a9834cd8d00ce2324b38c0471c86482588bea090e",
+        "responseID": "gen-1796650104-tVwEavX5udOgdtJ4FdJq",
+        "usage": {
+          "inputTokens": 2239,
+          "outputTokens": 1229,
+          "totalTokens": 3468,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-pack-explicit-1",
+        "ordinal": 7,
+        "caseID": "case-2-partial-fanout",
+        "contract": "explicit",
+        "representation": "pack",
+        "trial": 1,
+        "requestSHA256": "e1660f7d9e466482b5bfd119e730ed505f29798f7434cbaf7c99986c1b9d943e",
+        "responseSHA256": "09975efcfcdf8af985ed15913bd85f502914af07943e02ef25f316c43610763c",
+        "responseID": "gen-1796650154-D40gAtTaDBuK9WgL2r8r",
+        "usage": {
+          "inputTokens": 1534,
+          "outputTokens": 1446,
+          "totalTokens": 2980,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-native-current-1",
+        "ordinal": 8,
+        "caseID": "case-2-partial-fanout",
+        "contract": "current",
+        "representation": "native",
+        "trial": 1,
+        "requestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+        "responseSHA256": "dc33a92c4d94930690c0aa4b8a9307afd581af5cebabbced4cd29ec8138d95d3",
+        "responseID": "gen-1796650217-x1jpPlTPdYBIEicCgkPA",
+        "usage": {
+          "inputTokens": 2129,
+          "outputTokens": 1459,
+          "totalTokens": 3588,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-native-explicit-1",
+        "ordinal": 9,
+        "caseID": "case-3-unrelated-equal",
+        "contract": "explicit",
+        "representation": "native",
+        "trial": 1,
+        "requestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+        "responseSHA256": "32eb900072dd82557f1f273c04364b2f54ca8e307816de8b65c4024a21c37a56",
+        "responseID": "gen-1796650274-FYKHKdT7nDG3kPYrosEW",
+        "usage": {
+          "inputTokens": 2825,
+          "outputTokens": 1048,
+          "totalTokens": 3873,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-pack-explicit-1",
+        "ordinal": 10,
+        "caseID": "case-3-unrelated-equal",
+        "contract": "explicit",
+        "representation": "pack",
+        "trial": 1,
+        "requestSHA256": "14802ddb36766e93af8365442379e0b78fa6a354ece5c6013bccefcb29c1862e",
+        "responseSHA256": "6b737c30e047f1b1d1dc37330339b9bab110d2f0491ede26cd41756da823f698",
+        "responseID": "gen-1796650321-krMwKNi5A1dhd7qmtPQf",
+        "usage": {
+          "inputTokens": 1543,
+          "outputTokens": 1041,
+          "totalTokens": 2584,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-native-current-1",
+        "ordinal": 11,
+        "caseID": "case-3-unrelated-equal",
+        "contract": "current",
+        "representation": "native",
+        "trial": 1,
+        "requestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+        "responseSHA256": "db77a94b31c2f1134e469270703eafd04c2b782e6f0f5bbd69d990da527f49c1",
+        "responseID": "gen-1796650460-hHC2GkAMqfgZbbsiFpDa",
+        "usage": {
+          "inputTokens": 2715,
+          "outputTokens": 820,
+          "totalTokens": 3535,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-pack-current-1",
+        "ordinal": 12,
+        "caseID": "case-3-unrelated-equal",
+        "contract": "current",
+        "representation": "pack",
+        "trial": 1,
+        "requestSHA256": "5a80ac6bd642c31bf613f144f21fea90630d833773a2b677bb1d60c49340fed0",
+        "responseSHA256": "7cbc6bb8801021d7f7543b4ce069ee4b4e4621d081c19d9be997e7a537df5c18",
+        "responseID": "gen-1796650490-irPFaB3o1byxSybV4xCM",
+        "usage": {
+          "inputTokens": 1433,
+          "outputTokens": 956,
+          "totalTokens": 2389,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-pack-explicit-1",
+        "ordinal": 13,
+        "caseID": "case-4-no-gain",
+        "contract": "explicit",
+        "representation": "pack",
+        "trial": 1,
+        "requestSHA256": "c76a37e3f50adf0f5398389bcd4be9ca406091612223ac8c53634d016e8af09f",
+        "responseSHA256": "67740eaa93f547af1db24d5b57d9bed8411ae095127e2adfd96fe4121ec448fb",
+        "responseID": "gen-1796650529-IuTtyJosOAtdZpdSxMra",
+        "usage": {
+          "inputTokens": 1127,
+          "outputTokens": 480,
+          "totalTokens": 1607,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-native-current-1",
+        "ordinal": 14,
+        "caseID": "case-4-no-gain",
+        "contract": "current",
+        "representation": "native",
+        "trial": 1,
+        "requestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+        "responseSHA256": "5bb85dffab71f02f4fc95d9dae653d68e53d5522684c58a56bf3a3822292aa3c",
+        "responseID": "gen-1796650563-gc7rSXTIDEMcPEtsI2W4",
+        "usage": {
+          "inputTokens": 1140,
+          "outputTokens": 428,
+          "totalTokens": 1568,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-pack-current-1",
+        "ordinal": 15,
+        "caseID": "case-4-no-gain",
+        "contract": "current",
+        "representation": "pack",
+        "trial": 1,
+        "requestSHA256": "dc935678cf4ec583bd5f8458e995b5d0671c90dd2aa9e305062b6b6df6d103eb",
+        "responseSHA256": "9169cb62b0f927f30450ee7aec7a0d75dc1893e3ad0c2bbdd59dfd816ebbce88",
+        "responseID": "gen-1796650586-XY1JYdXbC35t54Qhz6nk",
+        "usage": {
+          "inputTokens": 1017,
+          "outputTokens": 401,
+          "totalTokens": 1418,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-native-explicit-1",
+        "ordinal": 16,
+        "caseID": "case-4-no-gain",
+        "contract": "explicit",
+        "representation": "native",
+        "trial": 1,
+        "requestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+        "responseSHA256": "cdc71db9471878d19fe36965cbeac119c31754db300e6eae05b412c5c5daeceb",
+        "responseID": "gen-1796650609-eBWVa6l7r8nlYpRNEbpJ",
+        "usage": {
+          "inputTokens": 1250,
+          "outputTokens": 447,
+          "totalTokens": 1697,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-1-versions-pack-explicit-2",
+        "ordinal": 17,
+        "caseID": "case-1-versions",
+        "contract": "explicit",
+        "representation": "pack",
+        "trial": 2,
+        "requestSHA256": "3fdb3af19724e03eca32cbcc57ea0b123c23b578e022894d7ec9fee1f89da06c",
+        "responseSHA256": "1a14ab26b39b67a2c791f987554ae6aa92453dd53151ba6f33cd91f38aab4743",
+        "responseID": "gen-1796650633-HEH2ImxbkRXylyuCWmyP",
+        "usage": {
+          "inputTokens": 2010,
+          "outputTokens": 1042,
+          "totalTokens": 3052,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-1-versions-native-explicit-2",
+        "ordinal": 18,
+        "caseID": "case-1-versions",
+        "contract": "explicit",
+        "representation": "native",
+        "trial": 2,
+        "requestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+        "responseSHA256": "0500f1e91e295d6f8c57fe4a5b11affa2d965c3de000c3f275a639a5cf041754",
+        "responseID": "gen-1796650680-T7t08d0GRciISgGgVRms",
+        "usage": {
+          "inputTokens": 6679,
+          "outputTokens": 922,
+          "totalTokens": 7601,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-1-versions-pack-current-2",
+        "ordinal": 19,
+        "caseID": "case-1-versions",
+        "contract": "current",
+        "representation": "pack",
+        "trial": 2,
+        "requestSHA256": "d1779bbf67e2921774d447d309b875e1751328564fc1abb5e440745c5e6275fc",
+        "responseSHA256": "526989b2ec40e0bb255a39f8cb5ea964c4d89f7c93acdfbe6cf71caa88bfb097",
+        "responseID": "gen-1796650724-MltuyibuNStYiXiySBsh",
+        "usage": {
+          "inputTokens": 1900,
+          "outputTokens": 925,
+          "totalTokens": 2825,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-1-versions-native-current-2",
+        "ordinal": 20,
+        "caseID": "case-1-versions",
+        "contract": "current",
+        "representation": "native",
+        "trial": 2,
+        "requestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+        "responseSHA256": "058e0b52bc3d5a3481fbbb1340278a62825288c8b16f9d47d10dee146974bade",
+        "responseID": "gen-1796650776-tyaQ93iUznoJZU1ATyxN",
+        "usage": {
+          "inputTokens": 6569,
+          "outputTokens": 934,
+          "totalTokens": 7503,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-native-current-2",
+        "ordinal": 21,
+        "caseID": "case-2-partial-fanout",
+        "contract": "current",
+        "representation": "native",
+        "trial": 2,
+        "requestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+        "responseSHA256": "8da01508d21dd8e59d2f5bd0b6feddd3ce582e9f2bc2a50a8823b66b956ef77f",
+        "responseID": "gen-1796650834-qTMYAyVYNyTgDwPGAwbW",
+        "usage": {
+          "inputTokens": 2129,
+          "outputTokens": 1423,
+          "totalTokens": 3552,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-pack-explicit-2",
+        "ordinal": 22,
+        "caseID": "case-2-partial-fanout",
+        "contract": "explicit",
+        "representation": "pack",
+        "trial": 2,
+        "requestSHA256": "e1660f7d9e466482b5bfd119e730ed505f29798f7434cbaf7c99986c1b9d943e",
+        "responseSHA256": "ce5d5f22da3581e1349cc1eb76334447b341be5e6ec5d0b7482e6989e4b98ca1",
+        "responseID": "gen-1796650897-2isqEj0vRG9sTT9jKDr9",
+        "usage": {
+          "inputTokens": 1534,
+          "outputTokens": 1469,
+          "totalTokens": 3003,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-native-explicit-2",
+        "ordinal": 23,
+        "caseID": "case-2-partial-fanout",
+        "contract": "explicit",
+        "representation": "native",
+        "trial": 2,
+        "requestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+        "responseSHA256": "12c06aaf23653503ed1312d9327ce0fdf4b428021ba5538fe0db86de29c7b197",
+        "responseID": "gen-1796650969-G59NF4xcLGYoe8tRlhiL",
+        "usage": {
+          "inputTokens": 2239,
+          "outputTokens": 1278,
+          "totalTokens": 3517,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-2-partial-fanout-pack-current-2",
+        "ordinal": 24,
+        "caseID": "case-2-partial-fanout",
+        "contract": "current",
+        "representation": "pack",
+        "trial": 2,
+        "requestSHA256": "058500523ce0aa16979eb63d79b5011fa8198fb507f95de0a7db40d2da6b9bef",
+        "responseSHA256": "0911570e741c7a27e5fdf7c4bfccc10909b6ce5b2662c23acf379b3ac94a3207",
+        "responseID": "gen-1796651022-51Gs4gtoDlrhgh3OBsu4",
+        "usage": {
+          "inputTokens": 1424,
+          "outputTokens": 1360,
+          "totalTokens": 2784,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-pack-current-2",
+        "ordinal": 25,
+        "caseID": "case-3-unrelated-equal",
+        "contract": "current",
+        "representation": "pack",
+        "trial": 2,
+        "requestSHA256": "5a80ac6bd642c31bf613f144f21fea90630d833773a2b677bb1d60c49340fed0",
+        "responseSHA256": "a51fd42a12810cff297bba3fe04c78791ffc4884415b933d52c4485741e06644",
+        "responseID": "gen-1796651083-pOVZrP36FmAOqbYgZRPF",
+        "usage": {
+          "inputTokens": 1433,
+          "outputTokens": 850,
+          "totalTokens": 2283,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-native-current-2",
+        "ordinal": 26,
+        "caseID": "case-3-unrelated-equal",
+        "contract": "current",
+        "representation": "native",
+        "trial": 2,
+        "requestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+        "responseSHA256": "159d85d1108e108051b3e845ef03d67d3605e59f18ff604ab556556c931ff303",
+        "responseID": "gen-1796651138-kZ66sftnsEo2SLs7unjI",
+        "usage": {
+          "inputTokens": 2715,
+          "outputTokens": 916,
+          "totalTokens": 3631,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-pack-explicit-2",
+        "ordinal": 27,
+        "caseID": "case-3-unrelated-equal",
+        "contract": "explicit",
+        "representation": "pack",
+        "trial": 2,
+        "requestSHA256": "14802ddb36766e93af8365442379e0b78fa6a354ece5c6013bccefcb29c1862e",
+        "responseSHA256": "da209a4fefac05dfe88abc46aaa0750e2cf5b3fe9554527747304d119ca38364",
+        "responseID": "gen-1796651181-Qj63sbmOEsC0tTbaWyY7",
+        "usage": {
+          "inputTokens": 1543,
+          "outputTokens": 992,
+          "totalTokens": 2535,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-3-unrelated-equal-native-explicit-2",
+        "ordinal": 28,
+        "caseID": "case-3-unrelated-equal",
+        "contract": "explicit",
+        "representation": "native",
+        "trial": 2,
+        "requestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+        "responseSHA256": "62f1dc35f0eb124831b62c1b1fac1287d1910014a82493d2cf06d3f1e305fedd",
+        "responseID": "gen-1796651232-xQ5B5qjmck6ZYtVqJzzW",
+        "usage": {
+          "inputTokens": 2825,
+          "outputTokens": 1187,
+          "totalTokens": 4012,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-native-explicit-2",
+        "ordinal": 29,
+        "caseID": "case-4-no-gain",
+        "contract": "explicit",
+        "representation": "native",
+        "trial": 2,
+        "requestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+        "responseSHA256": "648cc5199de81b38efa338ff5d4088398bdb355f652c3941508132787598f992",
+        "responseID": "gen-1796651290-3ATO5PurnikOjJWqZxnQ",
+        "usage": {
+          "inputTokens": 1250,
+          "outputTokens": 461,
+          "totalTokens": 1711,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-pack-current-2",
+        "ordinal": 30,
+        "caseID": "case-4-no-gain",
+        "contract": "current",
+        "representation": "pack",
+        "trial": 2,
+        "requestSHA256": "dc935678cf4ec583bd5f8458e995b5d0671c90dd2aa9e305062b6b6df6d103eb",
+        "responseSHA256": "9c79e5423cfaf96df3daf5a62c5fc07a3046d08828ffda9161ab247936bea046",
+        "responseID": "gen-1796651319-k5RbO0mhXQ4Jh4PMCo97",
+        "usage": {
+          "inputTokens": 1017,
+          "outputTokens": 428,
+          "totalTokens": 1445,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-native-current-2",
+        "ordinal": 31,
+        "caseID": "case-4-no-gain",
+        "contract": "current",
+        "representation": "native",
+        "trial": 2,
+        "requestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+        "responseSHA256": "72d8e2a08b0f60555dbadbb2ba486fe10edd87c159fe4171c7fa6a3a571f423f",
+        "responseID": "gen-1796651347-QNjsgkwSAPebAGIXCmEN",
+        "usage": {
+          "inputTokens": 1140,
+          "outputTokens": 436,
+          "totalTokens": 1576,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      },
+      {
+        "id": "jp1-case-4-no-gain-pack-explicit-2",
+        "ordinal": 32,
+        "caseID": "case-4-no-gain",
+        "contract": "explicit",
+        "representation": "pack",
+        "trial": 2,
+        "requestSHA256": "c76a37e3f50adf0f5398389bcd4be9ca406091612223ac8c53634d016e8af09f",
+        "responseSHA256": "13da24bb527e0ab443feb7eb508e36341a6faf241b6c15703f40e0058c40fbec",
+        "responseID": "gen-1796651382-J7UAfTYMS5DGOxGIV7u1",
+        "usage": {
+          "inputTokens": 1127,
+          "outputTokens": 402,
+          "totalTokens": 1529,
+          "reportedCost": 0,
+          "reasoningTokens": 0
+        },
+        "requestExactPlan": true,
+        "rawSseMirrorHashesMatch": true
+      }
+    ],
+    "accountingPass": true,
+    "blockers": [],
+    "semanticAcceptance": null,
+    "completeMinimumAchieved": null,
+    "completeTargetAchieved": null,
+    "independentBilling": null,
+    "remoteRequestCount": null,
+    "limitations": [
+      "Usage is provider-reported SSE, not independently billed cost.",
+      "Gateway counts establish local observed dispatch and forwarding; provider-internal retries and total remote request counts remain unknown.",
+      "No answer content was semantically reviewed. Text bytes were reconciled only.",
+      "The two-contract 40 percent numeric threshold is not satisfied because explicit is below 40 percent; accepted reductions remain null pending independent semantic review.",
+      "Previously inspected development cases; no holdout or generalization claim."
+    ]
+  },
+  "method": "Read-only Python raw byte/hash checks, strict independent SSE JSON parsing, independent token summation, and read-only git object checks. No model call, network call, credential lookup, or repository change.",
+  "pass": true,
+  "blockers": []
+}

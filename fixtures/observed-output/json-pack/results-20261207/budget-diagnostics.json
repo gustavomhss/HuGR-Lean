@@ -1,0 +1,378 @@
+{
+  "schema": "json-pack-post-execution-budget-diagnostics-1",
+  "sourceArchiveSHA256": "75de48f1c985ea5ceb174d7f0980d667e89a2d8511729c021c817cc3be486053",
+  "sourceResultSHA256": "955d25c58e7e08d0036aaaf71b2ef8a0df42e31f0706776e7d02ad72fd56ddc6",
+  "executionSourceCommit": "7c53ae0d4d6ae74faba9a646c2ab896208026cf8",
+  "historicalCalibrationMatches": 32,
+  "freshInputCalibrationMatches": 32,
+  "conditionTotalsRecomputedFromUniqueGatewayBoundRows": true,
+  "tokenizer": {
+    "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+    "revision": "02462641f13d3af838b904f48195b9bb8a1e4ebc",
+    "files": [
+      {
+        "file": "tokenizer.json",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/resolve/02462641f13d3af838b904f48195b9bb8a1e4ebc/tokenizer.json",
+        "bytes": 17077484,
+        "sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7"
+      },
+      {
+        "file": "tokenizer_config.json",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/resolve/02462641f13d3af838b904f48195b9bb8a1e4ebc/tokenizer_config.json",
+        "bytes": 177209,
+        "sha256": "10f93eabcb9b1602fbb991d6308e787ce1df28ee9cd7a1c6d1e8c3f338b957bc"
+      },
+      {
+        "file": "chat_template.jinja",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/resolve/02462641f13d3af838b904f48195b9bb8a1e4ebc/chat_template.jinja",
+        "bytes": 10152,
+        "sha256": "82753bef5cedc4932c1ed509b5c9a12be680fd86d1adb65bc3f7398d11c8eebc"
+      },
+      {
+        "file": "special_tokens_map.json",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/resolve/02462641f13d3af838b904f48195b9bb8a1e4ebc/special_tokens_map.json",
+        "bytes": 563,
+        "sha256": "e9435fefd6d838fd9fcbbc44b97a8e3ff322be7f6dfb7e4fd2468586574bb52b"
+      }
+    ],
+    "baseURL": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/resolve/02462641f13d3af838b904f48195b9bb8a1e4ebc",
+    "license": "OpenMDW-1.1 (NVIDIA model assets; downloaded separately, not relicensed by this repository)",
+    "sourceModelCard": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/blob/02462641f13d3af838b904f48195b9bb8a1e4ebc/README.md"
+  },
+  "contracts": {
+    "current": {
+      "observed": {
+        "native": {
+          "slots": 8,
+          "complete": true,
+          "inputTokens": 25106,
+          "outputTokens": 7357,
+          "totalTokens": 32463
+        },
+        "pack": {
+          "slots": 8,
+          "complete": true,
+          "inputTokens": 11548,
+          "outputTokens": 7152,
+          "totalTokens": 18700
+        },
+        "observedCompleteReductionPercent": 42.39595847580322,
+        "semanticAcceptance": null,
+        "completeMinimumAchieved": null,
+        "completeTargetAchieved": null
+      },
+      "totalTokenBudgets": {
+        "40": 19477,
+        "70": 9738,
+        "90": 3246
+      },
+      "additionalTokensRequiredFor40PercentAtObservedDenominator": 0,
+      "counterfactualOnly": {
+        "emptyResultInputTokens": 4422,
+        "zeroOutputWithObservedPackInputReductionPercent": 64.42719403628747,
+        "emptyResultWithObservedPackOutputReductionPercent": 64.34710285555863,
+        "emptyResultAndZeroOutputReductionPercent": 86.37833841604288
+      }
+    },
+    "explicit": {
+      "observed": {
+        "native": {
+          "slots": 8,
+          "complete": true,
+          "inputTokens": 25986,
+          "outputTokens": 7608,
+          "totalTokens": 33594
+        },
+        "pack": {
+          "slots": 8,
+          "complete": true,
+          "inputTokens": 12428,
+          "outputTokens": 7992,
+          "totalTokens": 20420
+        },
+        "observedCompleteReductionPercent": 39.215336071917605,
+        "semanticAcceptance": null,
+        "completeMinimumAchieved": null,
+        "completeTargetAchieved": null
+      },
+      "totalTokenBudgets": {
+        "40": 20156,
+        "70": 10078,
+        "90": 3359
+      },
+      "additionalTokensRequiredFor40PercentAtObservedDenominator": 264,
+      "counterfactualOnly": {
+        "emptyResultInputTokens": 5302,
+        "zeroOutputWithObservedPackInputReductionPercent": 63.00529856521998,
+        "emptyResultWithObservedPackOutputReductionPercent": 60.42745728403882,
+        "emptyResultAndZeroOutputReductionPercent": 84.21741977734119
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "jp1-case-1-versions-native-current-1",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "observedInputTokens": 6569,
+      "hypotheticalEmptyResultInputTokens": 720
+    },
+    {
+      "id": "jp1-case-1-versions-pack-current-1",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "observedInputTokens": 1900,
+      "hypotheticalEmptyResultInputTokens": 720
+    },
+    {
+      "id": "jp1-case-1-versions-native-explicit-1",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "observedInputTokens": 6679,
+      "hypotheticalEmptyResultInputTokens": 830
+    },
+    {
+      "id": "jp1-case-1-versions-pack-explicit-1",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "observedInputTokens": 2010,
+      "hypotheticalEmptyResultInputTokens": 830
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-pack-current-1",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "observedInputTokens": 1424,
+      "hypotheticalEmptyResultInputTokens": 550
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-native-explicit-1",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "observedInputTokens": 2239,
+      "hypotheticalEmptyResultInputTokens": 660
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-pack-explicit-1",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "observedInputTokens": 1534,
+      "hypotheticalEmptyResultInputTokens": 660
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-native-current-1",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "observedInputTokens": 2129,
+      "hypotheticalEmptyResultInputTokens": 550
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-native-explicit-1",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "observedInputTokens": 2825,
+      "hypotheticalEmptyResultInputTokens": 652
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-pack-explicit-1",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "observedInputTokens": 1543,
+      "hypotheticalEmptyResultInputTokens": 652
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-native-current-1",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "observedInputTokens": 2715,
+      "hypotheticalEmptyResultInputTokens": 542
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-pack-current-1",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "observedInputTokens": 1433,
+      "hypotheticalEmptyResultInputTokens": 542
+    },
+    {
+      "id": "jp1-case-4-no-gain-pack-explicit-1",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "observedInputTokens": 1127,
+      "hypotheticalEmptyResultInputTokens": 509
+    },
+    {
+      "id": "jp1-case-4-no-gain-native-current-1",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "observedInputTokens": 1140,
+      "hypotheticalEmptyResultInputTokens": 399
+    },
+    {
+      "id": "jp1-case-4-no-gain-pack-current-1",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "observedInputTokens": 1017,
+      "hypotheticalEmptyResultInputTokens": 399
+    },
+    {
+      "id": "jp1-case-4-no-gain-native-explicit-1",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "observedInputTokens": 1250,
+      "hypotheticalEmptyResultInputTokens": 509
+    },
+    {
+      "id": "jp1-case-1-versions-pack-explicit-2",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "observedInputTokens": 2010,
+      "hypotheticalEmptyResultInputTokens": 830
+    },
+    {
+      "id": "jp1-case-1-versions-native-explicit-2",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "observedInputTokens": 6679,
+      "hypotheticalEmptyResultInputTokens": 830
+    },
+    {
+      "id": "jp1-case-1-versions-pack-current-2",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "observedInputTokens": 1900,
+      "hypotheticalEmptyResultInputTokens": 720
+    },
+    {
+      "id": "jp1-case-1-versions-native-current-2",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "observedInputTokens": 6569,
+      "hypotheticalEmptyResultInputTokens": 720
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-native-current-2",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "observedInputTokens": 2129,
+      "hypotheticalEmptyResultInputTokens": 550
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-pack-explicit-2",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "observedInputTokens": 1534,
+      "hypotheticalEmptyResultInputTokens": 660
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-native-explicit-2",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "observedInputTokens": 2239,
+      "hypotheticalEmptyResultInputTokens": 660
+    },
+    {
+      "id": "jp1-case-2-partial-fanout-pack-current-2",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "observedInputTokens": 1424,
+      "hypotheticalEmptyResultInputTokens": 550
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-pack-current-2",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "observedInputTokens": 1433,
+      "hypotheticalEmptyResultInputTokens": 542
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-native-current-2",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "observedInputTokens": 2715,
+      "hypotheticalEmptyResultInputTokens": 542
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-pack-explicit-2",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "observedInputTokens": 1543,
+      "hypotheticalEmptyResultInputTokens": 652
+    },
+    {
+      "id": "jp1-case-3-unrelated-equal-native-explicit-2",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "observedInputTokens": 2825,
+      "hypotheticalEmptyResultInputTokens": 652
+    },
+    {
+      "id": "jp1-case-4-no-gain-native-explicit-2",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "observedInputTokens": 1250,
+      "hypotheticalEmptyResultInputTokens": 509
+    },
+    {
+      "id": "jp1-case-4-no-gain-pack-current-2",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "observedInputTokens": 1017,
+      "hypotheticalEmptyResultInputTokens": 399
+    },
+    {
+      "id": "jp1-case-4-no-gain-native-current-2",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "observedInputTokens": 1140,
+      "hypotheticalEmptyResultInputTokens": 399
+    },
+    {
+      "id": "jp1-case-4-no-gain-pack-explicit-2",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "observedInputTokens": 1127,
+      "hypotheticalEmptyResultInputTokens": 509
+    }
+  ],
+  "modelRequests": 0,
+  "limitations": [
+    "Empty evidence and zero answers are impossible lossless deliveries; they are deliberately invalid counterfactuals used only to expose the fixed framing/output budget.",
+    "These diagnostics are not candidate representations, new model receipts, semantic acceptance or proof of optimal compression.",
+    "Observed output lengths may change under a future representation. The empty-result-plus-observed-output calculation is not a universal bound.",
+    "The fixed framing diagnostic applies only while system text, question, native-call display and message framing remain unchanged.",
+    "Four inspected development cases with repetitions do not establish held-out or installed-runtime behavior."
+  ]
+}

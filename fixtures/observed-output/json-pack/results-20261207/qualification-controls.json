@@ -1,0 +1,51 @@
+{
+  "schema": "json-pack-direct-api-qualification-1",
+  "planSHA256": "422a9194434bd34046805d59107c81355f903ef1dc072c92f22eba64f5afb919",
+  "sourceCommit": "7c53ae0d4d6ae74faba9a646c2ab896208026cf8",
+  "externalModelCalls": 0,
+  "credentialsRead": false,
+  "nativeHostExecution": false,
+  "controls": [
+    {
+      "mode": "normal",
+      "requests": 32,
+      "complete": true,
+      "stopped": false,
+      "knownRows": 32,
+      "structureInvalidRows": 0,
+      "resultSHA256": "81196c65ac70c1f2c730538b2599b12b0850f83cec68cec98e1c82deadfbe05d",
+      "pass": true
+    },
+    {
+      "mode": "unknown-usage",
+      "requests": 2,
+      "complete": false,
+      "stopped": true,
+      "knownRows": 1,
+      "structureInvalidRows": 0,
+      "resultSHA256": "d3a6e706f0a0dcd31e4269de3058c679866e120c9a49a4b82cbeb0cc466c11da",
+      "pass": true
+    },
+    {
+      "mode": "duplicate-identity",
+      "requests": 2,
+      "complete": false,
+      "stopped": true,
+      "knownRows": 2,
+      "structureInvalidRows": 0,
+      "resultSHA256": "4da90a1f3054231b723f8ef7a4f3b89beb3e612b300e90ce41b58445e63d47f5",
+      "pass": true
+    },
+    {
+      "mode": "invalid-final-json",
+      "requests": 32,
+      "complete": true,
+      "stopped": false,
+      "knownRows": 32,
+      "structureInvalidRows": 1,
+      "resultSHA256": "c66333e1d68b002371a0ff5e15fd1e994e7bf29b1f8b81fd053d7fb460e25aa2",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "json-pack-reviewed-disposition-1",
+  "disposition": "HOLD",
+  "executionSourceCommit": "7c53ae0d4d6ae74faba9a646c2ab896208026cf8",
+  "knownCases": 4,
+  "trialsPerCase": 2,
+  "responses": 32,
+  "criticalCriteriaPerCondition": 50,
+  "structuralValidityOnly": 32,
+  "dataReconstructionQualified": true,
+  "completeMinimumAccepted": false,
+  "completeTargetAccepted": false,
+  "strictContractAccepted": false,
+  "productionActivation": false,
+  "installedIntegrationProof": false,
+  "unresolvedSemanticDisputes": 0,
+  "reasons": [
+    "Pack has 39/50 critical criteria in each contract, below the complete factual gate and below fresh Native at 42/50 and 46/50.",
+    "Explicit complete savings of 39.215336% are below 40%; current savings of 42.395958% do not override the quality failure.",
+    "The model treated a compressed JSON-string fragment as a whole scalar; exact byte reconstruction alone was insufficient for model comprehension."
+  ],
+  "reviewEvidence": [
+    {
+      "file": "semantic-review/public/packet.json",
+      "bytes": 524719,
+      "sha256": "961e0ac1b943f25a2ac478dd1ad848b476c44041085a15be9496c98afbfbe6f8"
+    },
+    {
+      "file": "semantic-review/reviewer-A-judgments.json",
+      "bytes": 70356,
+      "sha256": "d2711c11456bf452b5fecb8f5130455582387fb13e7d374e27d60e247c58fcea"
+    },
+    {
+      "file": "semantic-review/reviewer-A-seal.json",
+      "bytes": 513,
+      "sha256": "b62ea487e71d3c23ffc772ba5a739c8b071faae92eb6a731cfecfa4f8e9b9dc5"
+    },
+    {
+      "file": "semantic-review/reviewer-B-judgments.json",
+      "bytes": 79719,
+      "sha256": "9dd86afdcfb6895b02791036ca897b707f00020cb07d6ee1198df75b01e1bc0d"
+    },
+    {
+      "file": "semantic-review/reviewer-B-seal.json",
+      "bytes": 513,
+      "sha256": "a5b2be65eaa395fbbe8e34145dbe8e039c63410e5a87d8946ae5d5ab473eef4c"
+    },
+    {
+      "file": "semantic-review/adjudication.json",
+      "bytes": 30558,
+      "sha256": "b8ed62cfef0e2d43fdf115575f2df740b48512bdf790a523956dfb3bc0cd8a97"
+    },
+    {
+      "file": "semantic-review/reconciliation.json",
+      "bytes": 422969,
+      "sha256": "98b65632d775a031c4de50cc4916d40d501943b2ab6397be31d0fecc37282ef6"
+    },
+    {
+      "file": "budget-diagnostics.json",
+      "bytes": 13204,
+      "sha256": "a79fcae5f732c5db589d246d64874e4c67660e736c50ef244739eb6ee388e2c0"
+    }
+  ],
+  "preservation": "Every original provider receipt, answer, prior review and failed condition remains retained. No repair, retry, replacement or pooled-mean acceptance."
+}

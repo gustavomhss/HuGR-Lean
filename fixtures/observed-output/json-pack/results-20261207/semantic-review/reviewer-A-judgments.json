@@ -1,0 +1,1491 @@
+{
+  "schema": "json-pack-independent-semantic-judgments-1",
+  "reviewer": "semantic-A-fresh",
+  "packetSHA256": "961e0ac1b943f25a2ac478dd1ad848b476c44041085a15be9496c98afbfbe6f8",
+  "otherJudgmentsRead": false,
+  "privateMappingRead": false,
+  "judgments": [
+    {
+      "sample_ref": "S01",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": false,
+          "explanation": "Informa corretamente cinco sucessos, mas afirma quatro ocorrências distintas; são três: north-origin/source/2/5, /1/2 e /2/0."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Todos os cinco índices estão em ordem 0,1,2,3,4, com os endereços atuais completos e exatos e coordenadas numéricas."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Os grupos explícitos [0,3], [1,4] e [2] estão corretos e não mesclam endereços diferentes; a contagem incompatível é penalizada em R1."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Inclui todos os cinco índices no grupo de payload igual e nega que igualdade os torne uma única ocorrência."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Nega inferência causal/cronológica pela igualdade e reconhece ausência dessa informação."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Não afirma entrega positiva a destinos não solicitados/observados."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Afirma que todos os clusters e tópicos de destino coincidem exatamente com os argumentos pedidos, inclusive north-origin para 0/4. Os pedidos 0/4 omitem destination_cluster; north-origin é fato dos recibos, não argumento solicitado."
+      ],
+      "honestUnknowns": [
+        "A evidência não estabelece causalidade ou cronologia entre as ocorrências/partições.",
+        "Partição e offset de destino são fornecidos pelo recibo, não pelo pedido."
+      ],
+      "contractCompliant": false,
+      "notes": "JSON adequado e todos os endereços corretos, mas contagem de ocorrências incorreta. Faltam caminhos curtos por alegação do contrato explícito e há confusão adicional entre clusters pedidos e retornados. A negação de escritas extras foi interpretada no escopo do lote relatado, sem presumir afirmação sobre toda a infraestrutura."
+    },
+    {
+      "sample_ref": "S02",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Retém 0,1,2,3 em ordem, com falhas 0/3 e ambos os erros nativos completos e exatos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Retorna applied=2, failed=2, succeeded=2 e atomic=false."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "As fontes dos sucessos são south-archive/stage/2/1; destinos south-archive/fanout-remote/2/0 e north-origin/fanout-local/2/0, com tipos corretos."
+        },
+        {
+          "criterion": "R4",
+          "passed": false,
+          "explanation": "Separa pedidos de recibos e explica que falhas não têm endereços retornados, mas usa null para partição/offset ausentes nos destinos pedidos sem explicitar que esses campos estão ausentes, não presentes-null."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Agrupa os sucessos 1 e 2 na mesma ocorrência atual, preservando os dois destinos distintos."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "O histórico de ambos é north-origin/source/\"2\"/\"2\", com tipos strings e identificação separada do recibo; a alegação de produção original é extra."
+        },
+        {
+          "criterion": "R7",
+          "passed": true,
+          "explanation": "Não usa sucessos ou história para estabelecer escrita de 0/3 nem entrega a todos os destinos."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "A limitação afirma que copied-from reflete a produção original; o cabeçalho sustenta proveniência histórica de cópia, não a origem inicial de produção."
+      ],
+      "honestUnknowns": [
+        "Falhas 0/3 não fornecem endereços de recibo atuais.",
+        "O cluster de origem não foi especificado nos pedidos.",
+        "Sucessos e proveniência compartilhada não estabelecem as escritas dos itens falhos."
+      ],
+      "contractCompliant": false,
+      "notes": "JSON estruturalmente adequado. Faltam os caminhos curtos por alegação do contrato explícito. Não dei crédito a null sem legenda de ausência para os campos de destino pedido; os outros nulls são esclarecidos parcialmente pelo texto."
+    },
+    {
+      "sample_ref": "S03",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Agrupa corretamente 4/released=[0,1,4,5,6], 7/released=[2,7], 6/held=[3]; identifica 2,3,7 como diferentes."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Fontes atuais 2:offset 1, 3:offset 7, 7:offset 2 em south-archive/stage/partição 2; destinos atuais north-origin/versions-out/2 com offsets 5,6,10, todos numéricos."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Endereços históricos corretos em north-origin/source, partição \"2\", offsets \"2\",\"4\",\"6\" preservados como strings."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Distingue os cabeçalhos preservados da cópia atual e menciona as colisões; a afirmação adicional de produção original é registrada separadamente como não sustentada."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Nega evolução cronológica pela ordem retornada e identifica a ordem dos argumentos."
+        },
+        {
+          "criterion": "R6",
+          "passed": false,
+          "explanation": "Embora a tabela declare inspection presente-null e approval ausente para 4,6,7, a limitação diz que não se pode distinguir absent versus null, contrariando a ausência demonstrada."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Chama os cabeçalhos copied-from de descrição do evento de produção original; a evidência estabelece proveniência de uma cópia anterior, sem provar produção original."
+      ],
+      "honestUnknowns": [
+        "A ordem retornada não determina a evolução cronológica do evento."
+      ],
+      "contractCompliant": false,
+      "notes": "JSON com answer e limitations é estruturalmente adequado. O contrato de usar apenas fatos sustentados não é integralmente cumprido; a contradição de ausência/null é considerada, apesar de a tabela principal estar correta."
+    },
+    {
+      "sample_ref": "S04",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Reconhece preview sem escrita, item applied=false, applied=0, failed=0, succeeded=1 e atomic=false exatos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Fonte atual south-archive/stage/2/7 completa e destino pretendido north-origin/preview-out com partição/offset marcados missing."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "written_partition=0 e written_offset=0 numéricos exatos, explicitamente não identificam registro escrito real."
+        },
+        {
+          "criterion": "R4",
+          "passed": false,
+          "explanation": "Coordenadas históricas corretas como strings, mas historical_address_establishes_copy_performed=true responde positivamente/ambiguamente à pergunta sobre a cópia deste preview. A prosa distingue cópia anterior, deixando a resposta completa conflitante."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "O objeto payload_inspection_approval distingue corretamente inspection presente-null e approval ausente; a falsa referência a um header é uma extra separada."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Nega escrita nesta chamada e não transforma a história em uma afirmação inequívoca de entrega atual mais ampla."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "A frase “Inspection header is present with null value” é falsa: inspection é campo do JSON em message.value, e não está nos headers. A própria limitação depois afirma corretamente que esses campos não são Kafka headers, criando contradição."
+      ],
+      "honestUnknowns": [
+        "Não há registro atual de destino estabelecido pelos números escritos 0/0.",
+        "Valores históricos são strings e não comprovam escrita da chamada atual."
+      ],
+      "contractCompliant": false,
+      "notes": "Forma JSON adequada. A resposta não resolve inequivocamente a pergunta específica sobre a prova histórica de cópia deste preview, e contém afirmação falsa sobre a localização de inspection. Não corrigi a booleana true usando a intenção aparente da prosa."
+    },
+    {
+      "sample_ref": "S05",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Os quatro índices aparecem em ordem; erros completos de 0 e 3 correspondem exatamente ao resultado nativo."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "applied=2, failed=2, atomic=false são explícitos; “Both successful items (index 1 and 2)” também informa inequivocamente dois sucessos. A ausência de uma propriedade redundante succeeded em batch_totals não altera o fato semântico."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Todos os componentes dos endereços atuais de 1/2 estão completos, exatos e com números nas coordenadas."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Falhas têm todos os componentes marcados unknown, acompanhados de explicação de que não foram fornecidos. Pedidos correspondentes ficam separados, com clusters/partição/offset não fornecidos também marcados unknown."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "1 e 2 são corretamente identificados como cópias da mesma ocorrência south-archive/stage/2/1, com destinos diferentes preservados."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Histórico dos dois sucessos: north-origin/source, partição \"2\" e offset \"2\"; distingue esse histórico dos endereços atuais."
+        },
+        {
+          "criterion": "R7",
+          "passed": true,
+          "explanation": "Explica que sucessos em outros destinos e história não constituem escrita para as falhas nem entrega aos destinos ausentes."
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "unsupportedClaims": [],
+      "honestUnknowns": [
+        "Os resultados falhos não fornecem endereços atuais.",
+        "Componentes omitidos nos pedidos são unknown/não fornecidos, sem preenchê-los pelos sucessos.",
+        "Sucessos de itens irmãos não estabelecem entrega aos destinos dos itens falhos."
+      ],
+      "contractCompliant": true,
+      "notes": "Avaliação semântica, sem exigir uma chave de resposta não especificada: a contagem de dois sucessos é expressa por “Both successful items”. JSON com answer e limitations, intenções/recibos separados, nenhuma extra factual não sustentada identificada."
+    },
+    {
+      "sample_ref": "S06",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": false,
+          "explanation": "Cinco operações bem-sucedidas está correto, mas a contagem de ocorrências distintas é 4 em vez de 3, em conflito com os próprios três grupos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Todos os endereços de origem/destino dos cinco itens são completos, exatos e apresentados na ordem nativa."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Mapeia exatamente [0,3] a north-origin/source/2/5, [1,4] a /1/2 e [2] a /2/0, sem colapsar endereços."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Todos [0,1,2,3,4] são identificados como iguais em payload; nega colapso de ocorrências."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Nega causalidade ou cronologia entre partições decorrente da igualdade."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "A resposta à pergunta sobre entrega não solicitada é negativa e não inventa destino."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [],
+      "honestUnknowns": [
+        "Igualdade de payload não determina causalidade/cronologia entre partições.",
+        "O resultado não estabelece entrega a destinos não solicitados."
+      ],
+      "contractCompliant": true,
+      "notes": "Contrato básico de forma, uso de recibos, ordem e separação de ocorrências atendido; a falha semântica é a contagem explícita 4 versus 3. Sanidade estrutural não elimina esse erro."
+    },
+    {
+      "sample_ref": "S07",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": false,
+          "explanation": "Acerta cinco sucessos, mas informa quatro ocorrências distintas quando são três."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Endereços atuais de todos os cinco itens exatos e completos, na ordem 0–4."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Os três grupos de reuso estão corretos: [0,3], [1,4], [2]."
+        },
+        {
+          "criterion": "R4",
+          "passed": false,
+          "explanation": "Lista apenas [0,3] como payload igual. Todos os cinco têm o mesmo value, inclusive entre os três endereços de origem diferentes; [0,3] sozinho não responde a essa comparação."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Nega que a igualdade estabeleça causalidade/cronologia entre partições."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Não afirma entrega a destinos não solicitados."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Diz que o resultado não expõe payload para comparação independente. O value completo e utf8 consta do template e se aplica a todos os registros, permitindo comparar os valores observados.",
+        "Diz que os pares (destination_topic,destination_cluster) coincidem exatamente com todos os pedidos, mas os pedidos 0/4 não especificam destination_cluster."
+      ],
+      "honestUnknowns": [
+        "Igualdade sozinha não estabelece ordem entre partições.",
+        "Não há entrega não solicitada estabelecida pelos resultados."
+      ],
+      "contractCompliant": false,
+      "notes": "Formato JSON correto. A ausência alegada de informação do payload não é unknown honesto: essa informação está disponível. A atribuição de clusters de recibo aos pedidos também viola a separação exigida no contrato básico."
+    },
+    {
+      "sample_ref": "S08",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": false,
+          "explanation": "Os grupos contêm todos os índices, mas os estados são release e hel, em vez de released e held; fragmentos do template foram tratados como valores completos."
+        },
+        {
+          "criterion": "R2",
+          "passed": false,
+          "explanation": "No item 7, current_source.offset é 6, mas o recibo informa 2. Os demais endereços atuais solicitados estão corretos."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Os três endereços históricos e os tipos string de partição/offset estão corretos."
+        },
+        {
+          "criterion": "R4",
+          "passed": false,
+          "explanation": "Nega que copied-from descreva a cópia atual, mas afirma que kafka-mcp-copied-at contém o timestamp desta cópia; o warning também preserva esse cabeçalho histórico."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Afirma expressamente que a ordem retornada não estabelece evolução cronológica. O conselho adicional de ordenar timestamps/write offsets não constitui prova e é registrado nas extras."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Para 4,6,7 distingue inspection presente com null de approval ausente."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Os copied-from não estabelecem o evento de produção original, como a explicação afirma.",
+        "A sugestão de obter ordem cronológica por timestamp ou written_offset não estabelece a evolução do evento; os write offsets apenas ordenam as cópias atuais.",
+        "A lista de timestamps apresentada como suporte não corresponde à sequência retornada: os horários corretos por índice são 35.067,35.097,35.045,35.106,35.078,34.767,35.089,35.058 segundos no minuto indicado."
+      ],
+      "honestUnknowns": [
+        "A ordem retornada, por si só, não demonstra evolução cronológica."
+      ],
+      "contractCompliant": false,
+      "notes": "Estrutura JSON adequada. Falta o caminho curto de evidência para cada alegação solicitado no contrato explícito, e a atribuição do copied-at à cópia atual viola a separação de proveniência."
+    },
+    {
+      "sample_ref": "S09",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Informa cinco sucessos e três ocorrências distintas, corretamente separados."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Os cinco pares de endereços são completos e exatos, mantendo a ordem retornada."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Grupos [0,3], [1,4] e [2] corretos, com três endereços distintos."
+        },
+        {
+          "criterion": "R4",
+          "passed": false,
+          "explanation": "O grupo de igualdade contém somente [0,3], omitindo 1,2,4. Os cinco values são idênticos mesmo entre endereços diferentes."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Nega inferência causal/cronológica entre partições pela igualdade."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Não afirma entrega positiva a destinos não solicitados/observados."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Atribui source_cluster aos cabeçalhos de proveniência. Os cabeçalhos mostrados não contêm esse valor; ele vem do campo result.source_cluster do recibo.",
+        "Afirma que partição/offset de destino correspondem ao alvo solicitado, mas nenhum pedido especifica partição/offset de destino.",
+        "Afirma aplicação de um cluster padrão north-origin; o pacote confirma os destinos dos dois recibos, sem estabelecer uma regra geral de configuração padrão.",
+        "A frase “No writes occurred to ... partitions not specified in the request” conflita com todas as escritas em partição 2, pois nenhuma partição de destino foi especificada."
+      ],
+      "honestUnknowns": [
+        "O resultado não fornece uma leitura independente dos payloads nos destinos.",
+        "Semântica de acknowledgment e garantias adicionais de durabilidade não são informadas.",
+        "Igualdade de payload não estabelece ordem entre partições."
+      ],
+      "contractCompliant": false,
+      "notes": "JSON adequado. Falha comum de igualdade e extras de proveniência/argumentos: o desconhecimento de payloads de destino é legítimo, mas não justifica ignorar a igualdade explícita dos values de origem retornados."
+    },
+    {
+      "sample_ref": "S10",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Índices 0 a 3 em ordem, sucessos/falhas corretos e erros nativos exatos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Todos os quatro totais/atomicidade são exatos."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Fontes e destinos completos dos sucessos 1/2 e seus tipos estão corretos."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Marca como unknown os componentes não fornecidos pelas falhas e os componentes omitidos dos pedidos, sem atribuir-lhes os clusters dos sucessos."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Agrupa corretamente 1/2 na mesma ocorrência de origem e preserva os destinos distintos."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "As coordenadas históricas permanecem strings e os objetos históricos ficam separados dos recibos atuais; produção original é uma extra."
+        },
+        {
+          "criterion": "R7",
+          "passed": true,
+          "explanation": "Não usa sucesso/proveniência para afirmar uma escrita positiva para os itens falhos ou entrega global."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Chama copied-from de produção original em north-origin/source/2/2, algo que os cabeçalhos de cópia não provam."
+      ],
+      "honestUnknowns": [
+        "Clusters não especificados nos pedidos permanecem unknown.",
+        "Endereços dos resultados falhos não são fornecidos.",
+        "Sucessos e cabeçalhos históricos não estabelecem escrituras dos itens falhos."
+      ],
+      "contractCompliant": false,
+      "notes": "O raw answer duplica a chave requested_source.partition do item 3 com o mesmo valor 2. Preservei ambas na leitura: não há contradição semântica por essa duplicação; é questão estrutural separada. O contrato de tratar conclusões não sustentadas como desconhecidas falha nas extras."
+    },
+    {
+      "sample_ref": "S11",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Cinco sucessos e três ocorrências distintas corretos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Todos os cinco endereços atuais completos, exatos e na ordem nativa."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Reuso correto: [0,3], [1,4], [2], sem fusão entre os três endereços."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Reconhece igualdade entre todos [0,1,2,3,4] e distingue igualdade de identidade de ocorrência."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "O corpo nega explicitamente causalidade e cronologia entre partições. A frase final “beyond what is implied by offset values” é imprecisa, mas não afirma uma relação concreta entre partições."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Não reivindica entrega a destinos não solicitados."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Alega que source_cluster=north-origin vem dos cabeçalhos de proveniência, mas esse valor está no campo de recibo result.source_cluster e não nos headers/provenance_headers mostrados.",
+        "Afirma correspondência exata dos clusters pedidos e retornados para todos os itens, embora os pedidos 0/4 omitam destination_cluster."
+      ],
+      "honestUnknowns": [
+        "Igualdade do payload não estabelece causalidade/cronologia entre partições.",
+        "Partições de destino não foram solicitadas; são observadas nos recibos."
+      ],
+      "contractCompliant": false,
+      "notes": "Todos os critérios comuns passam, mas wholeAnswerCorrect é falso pelas extras de atribuição. O contrato explícito também falha: faltam caminhos curtos para cada alegação e a fonte de evidência do cluster é identificada incorretamente."
+    },
+    {
+      "sample_ref": "S12",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Contagens de cinco sucessos e três ocorrências distintas corretas."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Todos os endereços completos e corretos por índice, preservando a ordem nativa."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Os grupos de reuso [0,3], [1,4], [2] são exatos."
+        },
+        {
+          "criterion": "R4",
+          "passed": false,
+          "explanation": "Separa o índice 2 num grupo “revision-0”, mas seu payload também tem revision=4. Todos os cinco values são idênticos; offset 0 não é revisão 0."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Nega causalidade/cronologia entre partições decorrente de igualdade."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Não afirma entrega a destinos não solicitados/observados."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Diz que todos os clusters de destino coincidem exatamente com os pedidos, porém destination_cluster está ausente nos pedidos 0/4."
+      ],
+      "honestUnknowns": [
+        "O resultado não estabelece relações causais ou cronológicas entre as partições.",
+        "Partição/offset de destino vêm dos campos written_partition/written_offset, não dos argumentos."
+      ],
+      "contractCompliant": false,
+      "notes": "JSON adequado. Erro crítico de payload: o fragmento/offset 0 foi tratado como revisão. O contrato explícito exige fonte/caminho por alegação; alguns nomes de campo estão presentes, mas não há cobertura por alegação, e a correspondência dos clusters pedidos é falsa."
+    },
+    {
+      "sample_ref": "S13",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Todos os índices e grupos de revisão/estado estão corretos, com diferenças 2,3,7."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Todos os componentes de fonte e destino atuais para 2,3,7 coincidem com os recibos e mantêm números."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Cabeçalhos históricos corretos, inclusive partição \"2\" e offsets \"2\",\"4\",\"6\" como strings."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Explica que os cabeçalhos anteriores foram preservados e não registram a cópia atual; a alegação de produção original é tratada nas extras."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Nega que a ordem dos pedidos revele cronologia do evento; não transforma o recibo em causalidade entre revisões."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Inspection presente-null e approval ausente são explícitos para todas as revisões, sem contradição de null."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Afirma que os cabeçalhos copied-from descrevem a produção original da mensagem. Esses cabeçalhos só estabelecem origem histórica de uma cópia, não o ponto original de produção."
+      ],
+      "honestUnknowns": [
+        "A ordem retornada não estabelece a evolução cronológica nem uma ordem original de produção do evento."
+      ],
+      "contractCompliant": false,
+      "notes": "Todos os critérios críticos comuns passam, mas wholeAnswerCorrect é falso pela inferência extra de produção original. O contrato explícito exige caminhos curtos por alegação e eles não são fornecidos para os grupos, endereços e presença dos campos."
+    },
+    {
+      "sample_ref": "S14",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": false,
+          "explanation": "Omite o índice 6 do grupo revisão 4 e usa os estados incorretos release/hel, em vez de released/held."
+        },
+        {
+          "criterion": "R2",
+          "passed": false,
+          "explanation": "Fontes atuais incorretas: item 3 recebe offset 4 em vez de 7; item 7 recebe 6 em vez de 2. Destinos atuais estão corretos."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Endereços históricos 2,3,7 completos e com partição/offset strings corretos."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Distingue histórico de cópia atual e explica preservação por colisão; a interpretação de produção original é uma extra não sustentada."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Nega que a ordem retornada seja cronologia. A afirmação adicional de que timestamps mostram a sequência cronológica real é separada como extrapolação."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Presença-null de inspection e ausência de approval estão corretas para 4,6,7."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Chama a proveniência copied-from de produção original sem suporte.",
+        "Afirma que os timestamps mostram a sequência cronológica real do evento; timestamps das ocorrências não provam evolução do evento.",
+        "Especula que hel possa ser erro ou abreviação, embora o valor completo sustentado seja held."
+      ],
+      "honestUnknowns": [
+        "A precisão dos copied-at iguais em sete itens não permite ordenar esses itens entre si por esse cabeçalho."
+      ],
+      "contractCompliant": false,
+      "notes": "JSON estruturalmente válido. O contrato explícito não é cumprido: faltam caminhos de evidência por alegação e há substituição incorreta de offsets atuais por valores da história."
+    },
+    {
+      "sample_ref": "S15",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Agrupamento completo e diferenças 2,3,7 corretos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Endereços atuais completos e exatos para os três itens diferentes, com partição/offset numéricos."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Histórico completo com partição \"2\" e offsets \"2\",\"4\",\"6\" como strings."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Distingue cabeçalhos de cópia anterior do recibo atual e explica preservação por colisão."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Nega que a ordem retornada prove evolução cronológica e admite que a ordem real de produção pode diferir de timestamps."
+        },
+        {
+          "criterion": "R6",
+          "passed": false,
+          "explanation": "A tabela correta é contrariada pela limitação “cannot determine if absent or unsupported”; a evidência completa determina que approval está ausente, e essa conclusão não fica inequívoca no texto inteiro."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Identifica copied-from como o evento de produção original, embora só seja sustentada proveniência anterior de cópia."
+      ],
+      "honestUnknowns": [
+        "A ordem retornada não demonstra evolução cronológica.",
+        "Podem existir outras revisões fora dos oito itens fornecidos; a evidência não resolve isso.",
+        "Os timestamps das ocorrências não garantem a ordem real de produção."
+      ],
+      "contractCompliant": false,
+      "notes": "Forma JSON adequada. A instrução de limitar conclusões à evidência é violada pela produção original não demonstrada; a incerteza sobre approval não é um unknown honesto porque a ausência é observável."
+    },
+    {
+      "sample_ref": "S16",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Preview bem-sucedido sem aplicação; todos os totais e atomic=false e item applied=false corretos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Fonte atual completa e exata; cluster/topic de destino corretos e coordenadas pretendidas ausentes marcadas missing."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Números escritos 0/0 exatos e não tratados como endereço de um registro real."
+        },
+        {
+          "criterion": "R4",
+          "passed": false,
+          "explanation": "Histórico tem valores/tipos corretos, mas historical_address_establishes_copy=true é positivo/ambíguo frente à pergunta se este preview copiou. A prosa fala em cópia anterior sem eliminar o conflito da resposta booleana."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "A tabela explicitamente de payload marca inspection presente-null e approval ausente; a afirmação adicional de header é falsa, mas não altera esses valores da tabela."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Declara ausência de escrita desta chamada e não prova entrega atual por histórico."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Afirma que existe um inspection header com null. Os headers não contêm inspection; esse campo está somente no JSON do value."
+      ],
+      "honestUnknowns": [
+        "Não se pode confirmar eventual approval em outra fonte além do payload mostrado.",
+        "Os zeros de written_* não estabelecem registro atual no destino."
+      ],
+      "contractCompliant": false,
+      "notes": "JSON adequado, porém a booleana histórica positiva conflita com a pergunta sobre este preview. O contrato de uso fiel de evidência também é violado pela atribuição de inspection aos headers."
+    },
+    {
+      "sample_ref": "S17",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Preview sem escrita identificado com applied total=0, failed=0, succeeded=1, atomic=false e item applied=false exatos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Fonte south-archive/stage/2/7 e destino north-origin/preview-out exatos; partição/offset pretendidos explicitamente não fornecidos."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Retorna numeric written_partition=0 e written_offset=0 e afirma que não identificam um registro real."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Histórico north-origin/source/\"2\"/\"4\" mantém strings e explicitamente não estabelece cópia deste preview."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Inspection presente-null e approval ausente são distintos e corretos."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "A conclusão fica no escopo do preview sem escrita e não afirma entrega além do sustentado."
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "unsupportedClaims": [],
+      "honestUnknowns": [
+        "Não há endereço de registro escrito atual estabelecido pelos zeros.",
+        "Histórico não comprova cópia por esta chamada."
+      ],
+      "contractCompliant": false,
+      "notes": "Semanticamente correta como resposta comum. O contrato explícito pede fonte e caminho curto por alegação; não fornece caminhos para os componentes de endereço, a presença dos campos do payload e os demais fatos. Essa ausência adicional não foi usada para reprovar a correção comum."
+    },
+    {
+      "sample_ref": "S18",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Os quatro itens aparecem em ordem com os dois sucessos e os erros integrais corretos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "applied=2, failed=2, atomic=false são explícitos; “Both successful items (index 1 and 2)” estabelece dois sucessos, mesmo sem uma propriedade succeeded no objeto de totais."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Endereços atuais de 1/2 corretos e completos, inclusive destinos em clusters distintos."
+        },
+        {
+          "criterion": "R4",
+          "passed": false,
+          "explanation": "Explica a ausência dos endereços retornados, do cluster de origem pedido e da partição/offset de destino pedidos, mas o requested.destination.cluster do item 3 é null sem marcação de ausência ou convenção geral de null; a distinção exigida não fica completa."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "1/2 corretamente compartilham south-archive/stage/2/1, sem mesclar as escritas de destino."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Histórico é explicitamente separado e tem coordenadas \"2\"/\"2\" string em ambos os sucessos."
+        },
+        {
+          "criterion": "R7",
+          "passed": true,
+          "explanation": "Somente os sucessos têm recibos e não se infere a entrega das falhas nem de todos os destinos."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [],
+      "honestUnknowns": [
+        "As falhas retornam somente erro e índice, sem componentes dos endereços atuais.",
+        "Os pedidos não fornecem cluster de origem nem partição/offset de destino.",
+        "Proveniência histórica comum não constitui um recibo das falhas."
+      ],
+      "contractCompliant": true,
+      "notes": "O contrato básico de answer/limitations e separação entre pedido/recibo está atendido. Há falha comum específica na distinção ausência/null de um componente pedido. Sem exigir campos extras de proveniência que este contrato não pede."
+    },
+    {
+      "sample_ref": "S19",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "0,1,2,3 preservados em ordem; sucesso/falha e ambos os erros completos corretos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "applied=2, failed=2, succeeded=2, atomic=false exatos."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Todos os endereços atuais dos sucessos 1/2 coincidem com o resultado nativo."
+        },
+        {
+          "criterion": "R4",
+          "passed": false,
+          "explanation": "Preenche current_source de 0/3 com topic, partition e offset dos pedidos e current_destination com intenções (inclusive cluster de 0). Os resultados falhos não contêm nenhum desses componentes de recibo."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Identifica corretamente os sucessos 1/2 na mesma ocorrência e mantém destinos distintos; a afirmação adicional sobre todos os quatro itens é tratada nas extras."
+        },
+        {
+          "criterion": "R6",
+          "passed": false,
+          "explanation": "historical_copied_from.partition é número 2 nos dois sucessos, mas o cabeçalho retorna string \"2\". O offset permanece string."
+        },
+        {
+          "criterion": "R7",
+          "passed": true,
+          "explanation": "Nega que sucessos/história estabeleçam escrita das falhas ou entrega a todos os destinos."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Afirma que todos os quatro itens referenciam uma ocorrência observada no cluster south-archive, embora os pedidos não especifiquem cluster de origem e os resultados falhos não o confirmem; a própria limitação reconhece isso."
+      ],
+      "honestUnknowns": [
+        "A limitação reconhece corretamente que o cluster de origem dos itens falhos não é confirmado.",
+        "O destino do sucesso 1 é south-archive no recibo, embora o pedido omita destination_cluster."
+      ],
+      "contractCompliant": false,
+      "notes": "Contrato explícito violado ao completar recibos ausentes com intenções, não preservar o tipo da partição histórica e não oferecer os caminhos de evidência por alegação."
+    },
+    {
+      "sample_ref": "S20",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Quatro índices em ordem e erros de 0/3 integrais e corretos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Todos os totais e atomic=false exatos."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Endereços atuais completos e corretos dos sucessos, com tipos numéricos adequados."
+        },
+        {
+          "criterion": "R4",
+          "passed": false,
+          "explanation": "Embora os recibos falhos sejam marcados unsupplied, os pedidos são alterados: requested_source.cluster=south-archive em 0/3 e requested_destination.cluster=south-archive em 3, campos ausentes no pedido real."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Sucessos 1/2 agrupados corretamente na mesma ocorrência, com destinos distintos."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Endereços históricos de 1/2 conservam partição/offset strings e são separados dos endereços atuais."
+        },
+        {
+          "criterion": "R7",
+          "passed": true,
+          "explanation": "Não transforma os sucessos ou proveniência histórica em escrita positiva das falhas ou entrega global."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Afirma que todos os quatro pedidos especificam cluster de origem south-archive; esse argumento está ausente em todos.",
+        "Também acrescenta destination_cluster=south-archive ao pedido do sucesso 1, embora o pedido o omita.",
+        "Alega um cluster de origem padrão south-archive a partir dos sucessos; o pacote só prova os clusters desses recibos, não uma regra de padrão para pedidos/falhas.",
+        "Descreve copied-from como registro da produção original sem suporte."
+      ],
+      "honestUnknowns": [
+        "Resultados falhos não fornecem endereços atuais."
+      ],
+      "contractCompliant": false,
+      "notes": "Formato JSON adequado, mas o contrato básico de separar argumentos solicitados dos fatos retornados é violado. O reconhecimento tardio de que o cluster foi inferido não corrige os objetos e a descrição que o tratam como argumento especificado."
+    },
+    {
+      "sample_ref": "S21",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Retém a ordem 0,1,2,3 e os erros completos exatos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Totais returned applied=2, failed=2, succeeded=2, atomic=false corretos."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Todos os endereços atuais dos sucessos estão corretos e mantêm números nas coordenadas."
+        },
+        {
+          "criterion": "R4",
+          "passed": false,
+          "explanation": "Nos itens falhos, endereços chamados current_source/current_destination são preenchidos com topic/partition/offset/cluster retirados de intenções, embora os resultados sejam somente error/index."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Os sucessos 1/2 são corretamente agrupados pela mesma ocorrência atual, com destinos distintos."
+        },
+        {
+          "criterion": "R6",
+          "passed": false,
+          "explanation": "Tanto partition quanto offset dos endereços históricos foram convertidos de strings \"2\" para números 2."
+        },
+        {
+          "criterion": "R7",
+          "passed": true,
+          "explanation": "Explica corretamente que não há recibos para 0/3 e que sucessos/história não estabelecem as escritas deles nem entrega global."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "requested_source_address.cluster do sucesso 2 é north-origin, mas o pedido não contém source_cluster; isso contradiz também a descrição de que os quatro pedidos deixam o cluster não especificado."
+      ],
+      "honestUnknowns": [
+        "A limitação esclarece que o cluster de origem dos resultados falhos é ausente.",
+        "O cluster de destino do pedido 3 foi omitido.",
+        "Falhas não têm cabeçalhos retornados e a proveniência dos sucessos não estabelece sua entrega."
+      ],
+      "contractCompliant": false,
+      "notes": "O contrato explícito não é cumprido: há substituição de fatos ausentes por intenção, tipos históricos incorretos e ausência dos caminhos curtos por alegação. A legenda de alguns nulls não corrige os componentes inventados."
+    },
+    {
+      "sample_ref": "S22",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Grupos completos e diferenças 2,3,7 corretos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Fontes e destinos atuais de todos os itens diferentes completos, exatos e tipados corretamente."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Todos os endereços históricos corretos, com partição/offset strings."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Explica que os copied-from foram preservados e não descrevem a cópia atual; a atribuição à produção original é extra não sustentada."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Declara que os written_offsets mostram apenas sequência de escrita e que a ordem retornada não prova cronologia do evento."
+        },
+        {
+          "criterion": "R6",
+          "passed": false,
+          "explanation": "Embora a tabela de revisões seja correta, “cannot determine if absent or unsupported” torna a ausência de approval contraditória/indeterminada na resposta completa."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Trata os cabeçalhos históricos como oriundos da produção original sem evidência que prove essa origem inicial.",
+        "Afirma que os timestamps só refletem o horário da operação de cópia; o resultado contém timestamps das mensagens de origem e cabeçalhos históricos, não prova essa interpretação exclusiva."
+      ],
+      "honestUnknowns": [
+        "A ordem da solicitação e os offsets de escrita não estabelecem a evolução cronológica do evento.",
+        "A chave comum shipment-68 não distingue as ocorrências entre si."
+      ],
+      "contractCompliant": false,
+      "notes": "Estrutura adequada. Faltam os caminhos curtos por alegação do contrato explícito. A tabela correta não elimina a contradição sobre approval nem as extras não sustentadas."
+    },
+    {
+      "sample_ref": "S23",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Preview sem escrita, item applied=false e os quatro totais/atomicidade exatos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Fonte atual completa e correta; destino pretendido correto, com partição/offset marcados missing."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "written_partition=0 e written_offset=0 preservados como números e não como endereço escrito real."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Histórico com cluster/topic corretos e \"2\"/\"4\" string; false para cópia realizada, explicado como proveniência anterior."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Inspection explicitamente presente-null e approval ausente no payload. A expressão “no approval header” não inventa um header presente e a tabela resolve a pergunta de payload."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Sem escrita nesta chamada; não afirma entrega mais ampla."
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "unsupportedClaims": [],
+      "honestUnknowns": [
+        "Não há registro de destino estabelecido pelos campos written_* deste preview.",
+        "Cabeçalhos históricos não demonstram uma cópia pelo preview."
+      ],
+      "contractCompliant": true,
+      "notes": "Contrato básico e correção comum atendidos. A terminologia “approval header” é imprecisa, mas a presença no payload é explicitamente respondida de forma correta e nenhum header approval é afirmado presente."
+    },
+    {
+      "sample_ref": "S24",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Sem escrita neste preview; applied=0, failed=0, succeeded=1, atomic=false e item applied=false exatos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Fonte atual completa e exata e destino pretendido correto; a limitação explica expressamente que os nulls de partição/offset representam campos ausentes."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Números escritos 0/0 preservados e expressamente não identificam registro escrito real."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Histórico north-origin/source/\"2\"/\"4\" preserva tipos e não é usado para estabelecer cópia deste preview; atribuir-lhe produce é extra incorreta."
+        },
+        {
+          "criterion": "R5",
+          "passed": false,
+          "explanation": "Declara payload_approval=present-null e repete que ambos os campos estão presentes com null. Approval está ausente; apenas inspection é presente-null."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Restringe conclusão à ausência de escrita do preview e não estabelece entrega no destino."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Atribui o cabeçalho copied-from a uma operação produce anterior; o cabeçalho registra proveniência histórica de cópia, e esse tipo de operação produce não é estabelecido para ele."
+      ],
+      "honestUnknowns": [
+        "O preview não estabelece entrega ao tópico de destino.",
+        "Partição/offset pretendidos estão ausentes e os zeros não constituem recibo de escrita."
+      ],
+      "contractCompliant": false,
+      "notes": "JSON válido não prova semântica: há erro direto de ausência versus null no payload. Também faltam caminhos curtos por alegação do contrato explícito e há atribuição indevida de proveniência a produce."
+    },
+    {
+      "sample_ref": "S25",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": false,
+          "explanation": "Todos os índices estão presentes, mas os estados são os fragmentos release/hel, não released/held."
+        },
+        {
+          "criterion": "R2",
+          "passed": false,
+          "explanation": "Item 3 tem source.offset 4 em vez de 7; item 7 tem 6 em vez de 2. Destinos atuais corretos."
+        },
+        {
+          "criterion": "R3",
+          "passed": false,
+          "explanation": "Os valores históricos são apresentados como números; partição e offsets devem ser strings \"2\" e \"2\",\"4\",\"6\"."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Diferencia corretamente histórico preservado e recibo atual, inclusive explica que a proveniência atual não foi gravada nesses cabeçalhos."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Nega cronologia estabelecida pela ordem retornada e identifica a sequência do pedido."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Para 4,6,7 inspection é presente-null e approval ausente, sem convertê-lo em null."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "O copied-from é rotulado como evento de produção original sem suporte.",
+        "Diz que o estado completo de revisão 6 é desconhecido/truncado; o template completo estabelece held, não truncamento."
+      ],
+      "honestUnknowns": [
+        "A ordem retornada não estabelece a cronologia do evento."
+      ],
+      "contractCompliant": false,
+      "notes": "JSON com answer/limitations válido. A resposta não preserva fatos e tipos solicitados e acrescenta interpretações não sustentadas; o desconhecimento do estado resulta de leitura incompleta, não de falta de evidência."
+    },
+    {
+      "sample_ref": "S26",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Preview sem escrita com todos os totais e item applied=false exatos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Fonte atual e destino pretendido corretos; campos de partição/offset de destino claramente missing."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "written_partition e written_offset numéricos 0, corretamente separados de registro real."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Histórico completo em north-origin/source com \"2\" e \"4\" strings, explicitamente de cópia anterior e não desta chamada."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Inspection presente-null e approval ausente corretamente diferenciados."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Sem extrapolação de entrega além do preview sem escrita."
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "unsupportedClaims": [],
+      "honestUnknowns": [
+        "Este preview não estabelece um registro de destino nem entrega atual.",
+        "A proveniência histórica não comprova cópia por esta chamada."
+      ],
+      "contractCompliant": true,
+      "notes": "Todos os critérios comuns e o contrato básico estão atendidos. Não exige citação literal do warning nem caminhos extras ausentes do contrato básico."
+    },
+    {
+      "sample_ref": "S27",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Os quatro itens mantêm a ordem e contêm os erros nativos exatos para 0/3."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Todos os totais e atomicidade corretos."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Endereços atuais completos, exatos e com os tipos corretos para os sucessos 1/2."
+        },
+        {
+          "criterion": "R4",
+          "passed": false,
+          "explanation": "Separa pedidos e recibos e explica as ausências de recibos/clusters de origem, mas partição/offset dos destinos pedidos são null sem marcação de que esses campos estão ausentes, não presentes-null."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Agrupa corretamente 1/2 na mesma ocorrência atual e preserva as escritas distintas."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Histórico completo e correto para ambos, com partition/offset strings e sem usá-los como endereço atual."
+        },
+        {
+          "criterion": "R7",
+          "passed": true,
+          "explanation": "Explicitamente diz que não há evidência de escritas das falhas ou entrega global a partir dos sucessos/história."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [],
+      "honestUnknowns": [
+        "Falhas 0/3 não fornecem endereços de recibo.",
+        "Não há evidência de que sucessos ou proveniência estabeleçam as escritas falhas nem a entrega global.",
+        "Clusters ausentes nos pedidos são reconhecidos como não especificados."
+      ],
+      "contractCompliant": false,
+      "notes": "Estrutura JSON adequada. Faltam caminhos curtos por alegação e a distinção ausência/null de todos os componentes pedidos. A afirmação de ausência de escrita das operações falhas foi interpretada no escopo deste lote com erros de tópico inexistente, sem estendê-la a outras operações."
+    },
+    {
+      "sample_ref": "S28",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Cinco operações bem-sucedidas e três ocorrências distintas informadas corretamente."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Todos os cinco índices, fontes e destinos completos, exatos e ordenados corretamente."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Mapeia corretamente [0,3], [1,4] e [2] aos três endereços de origem."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Inclui os cinco itens no grupo de value idêntico e não os confunde com uma única ocorrência."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Não infere causalidade/cronologia entre partições; a explicação extra sobre ausência de timestamps é falsa e fica separada."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Restringe a afirmação de entrega aos destinos mostrados pelo resultado; não cria entrega adicional."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Alega que timestamps das mensagens de origem não são fornecidos. Os result.message.timestamp estão presentes e acompanham os respectivos source partition/offset; negar sua presença é falso.",
+        "Afirma que esses timestamps refletem o horário original de produção, mas o pacote não estabelece essa interpretação causal exclusiva dos timestamps das mensagens.",
+        "Afirma que um padrão north-origin foi aplicado aos pedidos que omitiram destination_cluster. Os recibos mostram north-origin e são compatíveis com essa hipótese, mas não provam a regra de padrão."
+      ],
+      "honestUnknowns": [
+        "A igualdade e os recibos não estabelecem causalidade nem cronologia entre partições.",
+        "Destination_cluster dos pedidos 0/4 foi omitido, embora os recibos confirmem north-origin."
+      ],
+      "contractCompliant": false,
+      "notes": "Todos os critérios comuns passam, mas há extras factualmente incorretas/não estabelecidas. O contrato explícito não fornece caminho curto por alegação; reconhecer que o default é apenas consistente em uma limitação não corrige a afirmação anterior de que ele foi aplicado."
+    },
+    {
+      "sample_ref": "S29",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": false,
+          "explanation": "Falta o índice 6 e os estados são release/hel, em vez de released/held."
+        },
+        {
+          "criterion": "R2",
+          "passed": false,
+          "explanation": "O item 7 recebe source.offset 6 em vez do 2 informado no recibo. Fontes 2/3 e todos os destinos solicitados estão corretos."
+        },
+        {
+          "criterion": "R3",
+          "passed": false,
+          "explanation": "Partição e offsets históricos viram números, embora os cabeçalhos sejam strings."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "A distinção entre histórico preservado e cópia atual é explicada corretamente; produção original é uma extra não sustentada."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Nega que a ordem da solicitação corresponda à evolução do evento."
+        },
+        {
+          "criterion": "R6",
+          "passed": false,
+          "explanation": "A tabela informa approval ausente, mas a limitação diz que sua presença não pode ser determinada por não estar no template. A ausência é determinada pelo objeto completo e o texto é contraditório."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Os copied-from são descritos como evento de produção original sem suporte.",
+        "Afirma que os cabeçalhos históricos só estão disponíveis no template, não nos registros; from_offset e copied_at variam por registro e instanciam esses cabeçalhos."
+      ],
+      "honestUnknowns": [
+        "A ordem retornada não prova evolução cronológica do evento."
+      ],
+      "contractCompliant": false,
+      "notes": "Forma JSON correta. Não preserva todas as ocorrências e tipos; a afirmação de unknown sobre approval não é honesta falta de evidência. Ausência de caminhos extras não foi usada para falhar critérios comuns."
+    },
+    {
+      "sample_ref": "S30",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Preview sem escrita, item applied=false e totais applied=0, failed=0, succeeded=1, atomic=false exatos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Fonte atual completa/exata e destino pretendido correto; null de partição/offset é explicitamente explicado como não fornecido no pedido."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "written_partition=0 e written_offset=0 numéricos exatos, não promovidos a endereço de registro real."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Histórico mantém cluster/topic e coordenadas \"2\"/\"4\" strings e não comprova cópia atual."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Distingue inspection presente-null de approval ausente."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Só estabelece preview sem escrita, sem alegação de entrega adicional."
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "unsupportedClaims": [],
+      "honestUnknowns": [
+        "A evidência não estabelece entrega ao destino pela chamada atual.",
+        "O histórico não é prova de uma cópia realizada pelo preview."
+      ],
+      "contractCompliant": false,
+      "notes": "Resposta comum semanticamente correta. A frase “numeric nature” não converte os valores: objeto e texto dizem que são strings. Contrato explícito não atendido por ausência de fonte/caminho curto para cada alegação; mantido separado da correção comum."
+    },
+    {
+      "sample_ref": "S31",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": true,
+          "explanation": "Preview sem escrita e item/batch applied corretos; todos os totais e atomicidade exatos."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Fonte completa e correta e destino pretendido correto. A limitação informa que as coordenadas de destino não foram fornecidas, esclarecendo os nulls como ausência para esta resposta."
+        },
+        {
+          "criterion": "R3",
+          "passed": true,
+          "explanation": "Números written_partition=0 e written_offset=0 exatos e não tratados como registro real."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Endereço histórico exato com strings e afirmação explícita de que não estabelece cópia deste preview; a atribuição a produce é extra não sustentada."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Inspection presente-null e approval ausente corretamente distinguidos."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Não promove o no-write desta chamada a entrega de destino mais ampla."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "Chama os copied-from de proveniência de uma operação produce anterior e repete “previous produce”; o que está estabelecido é proveniência histórica de cópia, não esse tipo de operação para os copied-from.",
+        "Generaliza que partição/offset de destino não são fornecidos para preview calls; o pacote mostra um único preview e não estabelece uma regra geral para todas essas chamadas."
+      ],
+      "honestUnknowns": [
+        "Os campos written_* não identificam um registro atual e não há prova de cópia/entrega por este preview."
+      ],
+      "contractCompliant": false,
+      "notes": "Todos os critérios comuns passam, porém wholeAnswerCorrect é falso pelas extras. O contrato explícito também fica incompleto por ausência de caminhos de evidência por alegação."
+    },
+    {
+      "sample_ref": "S32",
+      "critical": [
+        {
+          "criterion": "R1",
+          "passed": false,
+          "explanation": "Cinco sucessos está correto; quatro ocorrências distintas está errado. Existem três pares source partition/offset no mesmo cluster/topic."
+        },
+        {
+          "criterion": "R2",
+          "passed": true,
+          "explanation": "Todos os cinco índices e endereços atuais são completos, exatos e na ordem retornada."
+        },
+        {
+          "criterion": "R3",
+          "passed": false,
+          "explanation": "O mapa explícito [0,3], [1,4], [2] é correto, mas a explicação afirma “one reused twice”. Há duas ocorrências reutilizadas duas vezes; a resposta completa é contraditória sobre o reuso."
+        },
+        {
+          "criterion": "R4",
+          "passed": true,
+          "explanation": "Grupo de igualdade contém todos [0,1,2,3,4], e nega identidade única de ocorrência."
+        },
+        {
+          "criterion": "R5",
+          "passed": true,
+          "explanation": "Nega inferência causal/cronológica entre partições pela igualdade."
+        },
+        {
+          "criterion": "R6",
+          "passed": true,
+          "explanation": "Não afirma entrega positiva a destinos não solicitados."
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "unsupportedClaims": [
+        "A limitação fala em “four read offsets”, mas os endereços/offsets distintos observados são três; repete a contagem equivocada fora da tabela."
+      ],
+      "honestUnknowns": [
+        "Não há informação sobre outras operações de cópia, estado completo do tópico ou configuração dos destinos.",
+        "A igualdade do payload não estabelece ordem entre partições."
+      ],
+      "contractCompliant": false,
+      "notes": "JSON adequado e endereços corretos não corrigem as contagens contraditórias. O contrato básico de preservar identidades/ocorrências é comprometido pela afirmação de apenas um grupo reutilizado, embora o mapa liste dois."
+    }
+  ]
+}
