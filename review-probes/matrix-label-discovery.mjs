@@ -20,9 +20,10 @@ const report = { probeSha: process.env.GITHUB_SHA, productBase: '1be5c90a3b8b429
   rawUploaded: false, samples: [] };
 try {
   for (const [name, repository, runId, attempt] of [
-    ['curl-nonnative', 'curl/curl', '47806995801', '1'],
-    ['curl-windows', 'curl/curl', '47806995843', '1'],
     ['vite-matrix', 'vitejs/vite', '47810029436', '1'],
+    ['jq-fresh', 'jqlang/jq', '47721922703', '1'],
+    ['vitest-fresh', 'vitest-dev/vitest', '47787152490', '1'],
+    ['rollup-fresh', 'rollup/rollup', '47754620087', '1'],
   ]) {
     const args = ['run', 'view', runId, '--repo', repository, '--log', '--attempt', attempt];
     const captureStartedAt = new Date().toISOString();
@@ -47,7 +48,7 @@ try {
     const metadata = native(['api', 'repos/' + repository + '/actions/runs/' + runId]);
     assert.equal(metadata.status, 0);
     const run = JSON.parse(metadata.stdout);
-    const sample = { name, runId, args, captureStartedAt, nativeExecutions: 1, nativeStatus: 0,
+    const sample = { name, repository, runId, args, captureStartedAt, nativeExecutions: 1, nativeStatus: 0,
       runHead: run.head_sha, attempt: run.run_attempt, workflow: run.path, originalBytes: bytes.length,
       originalSHA256: sha(bytes), stderrBytes: result.stderr.length, labels: Object.fromEntries(labels),
       jobsAndNativeSteps: Object.fromEntries(jobs),
