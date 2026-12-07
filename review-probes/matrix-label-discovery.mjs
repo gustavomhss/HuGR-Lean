@@ -19,8 +19,8 @@ const report = { probeSha: process.env.GITHUB_SHA, productBase: '1be5c90a3b8b429
   scope: 'Discovery only; unchanged product; no installed or harness qualification', version,
   rawUploaded: false, samples: [] };
 try {
-  for (const [name, runId] of [['scipy-windows', '47798023266'], ['scipy-array', '47781358842']]) {
-    const args = ['run', 'view', runId, '--repo', 'scipy/scipy', '--log', '--attempt', '1'];
+  for (const [name, runId, attempt] of [['scipy-blas', '47792217850', '2']]) {
+    const args = ['run', 'view', runId, '--repo', 'scipy/scipy', '--log', '--attempt', attempt];
     const captureStartedAt = new Date().toISOString();
     const result = native(args);
     assert.equal(result.error, undefined, name + ': gh spawn failed');
@@ -43,7 +43,8 @@ try {
     const sample = { name, runId, args, captureStartedAt, nativeExecutions: 1, nativeStatus: 0,
       runHead: run.head_sha, attempt: run.run_attempt, workflow: run.path, originalBytes: bytes.length,
       originalSHA256: sha(bytes), stderrBytes: result.stderr.length, labels: Object.fromEntries(labels),
-      jobsAndNativeSteps: Object.fromEntries(jobs), nativeTestPresent: labels.has('Test') };
+      jobsAndNativeSteps: Object.fromEntries(jobs),
+      nativeNamedSteps: [...labels.keys()].filter(label => label !== 'UNKNOWN STEP') };
     report.samples.push(sample);
     const inventory = spawnSync('python3', ['scripts/gh-actions-archive-proof.py', '--run-id', runId,
       '--output', path.join(evidence, name + '.archive-inventory.json')], { encoding: 'utf8' });
