@@ -1,0 +1,49 @@
+{
+  "schema": "hugr-lean/kubectl-pods-json-v2-k3-freeze/1",
+  "frozenCodecSha": "31ec4d88b5fcc3fda1934fd143bd13136ebda609",
+  "frozenTreeSha": "a2bb85b135f0c42f7d380f8e19294f7c17198cb0",
+  "frozenProductionTreeSha": "7741a7ed5b1de403e2ff96c58b293d407b0e1d00",
+  "sourceHashes": {
+    "src/core/structured-json.ts": "aa3e3e1e28126cf20921a2759f8e71afc44372978272e84fd1da473ff2eb7ca1",
+    "src/cli/index.ts": "3c8a2387238ad56809f43c8ed0d4fbbfe3722c433ce1d5ba69a236e3c8700862",
+    "src/cli/kubectl-pods-json-v2-recover.ts": "af6e9029792f685cfb2e144444982f7a0473bd4af0c27908e21c8d977797b6f9",
+    "scripts/kubectl-pods-json-v2-benchmark.mjs": "8fd5fea58d2e4c8c168a79bd5f74b41b66a8dfeab719c733a8e594802fc0d489",
+    "scripts/kubectl-pods-json-v2-checks.mjs": "778c4b14973e35be21ca04645703c0b48c7212e202bab00458ce446a11484611",
+    "scripts/kubectl-pods-json-benchmark.mjs": "75be13d299196d61f77bfde58dad24e6910fa569af59f4e1931eddacf45f7f39",
+    "package.json": "674b353bafbbbc641b0b883038963c8307cf557ae053eadcf9f17d2aa8d64a79",
+    "package-lock.json": "0e1c63266c4a20c929ea86260aaaf953d8317987dd7992ea29c0692e0d18f8b4",
+    "src/profiles/kubectl-pods-json-codec.ts": "615636451bb1b428fb87d57b16204cd8ca30e46a5a9f515452753d4bd682e9b1",
+    "src/profiles/kubectl-pods-json-model.ts": "fe707f29d5d876c7f8de32b537a1afbb3c32eadeccc2c67122fb6532713d1e6b",
+    "src/profiles/kubectl-pods-json-recovery.ts": "80df7212c3c1ceba634f19ce749a7b307868b7f3d3aa84fb20f06b48247093bc",
+    "src/profiles/kubectl-pods-json-v2-codec.ts": "62a5233003f4dc49d93be306a3ed27824a9c4060a2229ffd62ac84507f69d2f6",
+    "src/profiles/kubectl-pods-json-v2-layout.ts": "4ff16732a9c7dd8ab5b9550cbd65d4136cfe1210880723bc03ebc25a947699fd",
+    "src/profiles/kubectl-pods-json-v2-view.ts": "3c31e96ff07e041a0753ead8b7f594dc887fc9dd07027be1f03af957278d349d",
+    "src/profiles/kubectl-pods-json-v2.ts": "f67f389cc53a7ebd7a31691b986a9f34c6cda9a78c0945e5ec294e2adb2cbf43",
+    "src/profiles/kubectl-pods-json-view.ts": "33d2dc89a7acf4572c9fe778c30ea7f5787fd9627d2d6f0a121aaab33239433a",
+    "src/profiles/kubectl-pods-json.ts": "db6bf441dbbc78f48cd50727c5783a4218d6f2c52aae1362c3bc0801b4fc523e"
+  },
+  "recordedAt": "2026-12-07T11:22:37.130810+00:00",
+  "exposedCases": [
+    "cart",
+    "fulfillment"
+  ],
+  "holdoutDesignedAtFreeze": false,
+  "heldoutDesignRule": "One independent new workload designed only after this record; cart is the known control. No frozen source changes after exposure.",
+  "modelRequestsAtFreeze": 0,
+  "activation": false,
+  "priorVerifiedPackage": {
+    "sha256": "07ffaac43098223b15d8e23f062df4c74fb7588a9f00b0c696fdadd6f6ab59b1",
+    "bytes": 303277,
+    "runId": 47737886190,
+    "artifactId": 16025141311
+  },
+  "primaryTimedClient": "v1.37.0",
+  "tokenRecoveryClients": [
+    "v1.32.2",
+    "v1.37.0"
+  ],
+  "questionSource": "scripts/kubectl-pods-json-judge.py",
+  "settingsSource": "scripts/kubectl-pods-k3-openrouter.py",
+  "modelRequestsPlanned": 30,
+  "counterfactualRetuningAllowed": false
+}
