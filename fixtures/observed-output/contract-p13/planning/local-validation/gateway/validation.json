@@ -1,0 +1,79 @@
+{
+  "schema": "p13-gateway-local-validation-1",
+  "at": "2026-12-07T01:55:49.420248+00:00",
+  "base": "4ca959b3d8a8412f4db32ca960e7ec945eaad31c",
+  "source": "/workspace/scratch/0bf89586e39f/p13-gateway/scripts/observed-output/contract-p13/gateway.mjs",
+  "sourceSHA256": "11656d257c9c4acd348f0ef1a4e02727c7c85a91fea8d7c72a9541e60dbbcdcd",
+  "testSHA256": "7cb0f61aa9e6da6ddce3e5ad747d5c5304320907bbd840c4ee13477e096e426c",
+  "scope": "Only local HTTP loopback fixture unit tests; no provider/native/CI execution, no real credentials.",
+  "baselineTests": {
+    "argv": [
+      "/tmp/l99-node24-official-runtime-20261206-uy3cxdo6/node-v24.22.3-linux-x64/bin/node",
+      "--import",
+      "tsx",
+      "--test",
+      "tests/contract-p13-gateway.test.ts"
+    ],
+    "exitCode": 0,
+    "stdout": "✔ P13 gateway preserves both native contracts, raw bytes and header boundaries (32.498393ms)\n✔ P13 gateway blocks non-Nvidia route before dispatch (4.952851ms)\n▶ P13 gateway rejects altered payload, reasoning, tools, history and ambiguous JSON\n  ✔ fallback (2.740699ms)\n  ✔ price (2.897645ms)\n  ✔ reasoning (2.652565ms)\n  ✔ model (4.48085ms)\n  ✔ output cap (2.547608ms)\n  ✔ missing usage (2.507347ms)\n  ✔ tools (6.986895ms)\n  ✔ history (2.036568ms)\n  ✔ user (2.23096ms)\n  ✔ system (2.103539ms)\n  ✔ instructions (2.327005ms)\n  ✔ explicit leak (2.174075ms)\n  ✔ duplicate key (2.54252ms)\n  ✔ noncanonical whitespace (2.792166ms)\n  ✔ malformed (3.450107ms)\n✔ P13 gateway rejects altered payload, reasoning, tools, history and ambiguous JSON (46.246783ms)\n▶ P13 gateway rejects auth, method and route without forwarding or echoing input\n  ✔ {\"auth\":\"Bearer wrong\"} (4.403953ms)\n  ✔ {\"method\":\"GET\"} (3.076565ms)\n  ✔ {\"pathname\":\"/synthetic-secret\"} (3.038186ms)\n  ✔ {\"headers\":{\"content-type\":\"text/plain\"}} (3.313982ms)\n✔ P13 gateway rejects auth, method and route without forwarding or echoing input (14.522185ms)\n✔ P13 gateway consumes a concurrent slot once and blocks a second local attempt (5.414716ms)\n✔ P13 gateway rejects a stale token even when the next slot repeats the prompt (8.802079ms)\n✔ P13 gateway preserves retryable upstream errors and never retries them (3.729919ms)\n✔ P13 gateway preserves redirect bodies but cannot follow or expose Location (3.43893ms)\n✔ P13 gateway redacts an exact credential reflected across response chunks (4.44754ms)\n✔ P13 gateway stops an aborted in-flight transport with unknown usage and bounded cleanup (2.837394ms)\n✔ P13 gateway fails closed when its dispatch journal cannot be persisted (2.228206ms)\n✔ P13 gateway admits 32 sequential slots and rejects slot 33 (60.194602ms)\n✔ P13 gateway configuration cannot redirect a live credential or enable a nonloopback fixture (1.323534ms)\nℹ tests 32\nℹ suites 0\nℹ pass 32\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 401.928235\n",
+    "stderr": ""
+  },
+  "mutation": {
+    "operator": "Remove only provider deepEqual guard",
+    "mutantSHA256": "6046bad485683adfcaa9173a08ead31208fb242edde169a6cbe93aa6839b96e0",
+    "expectedFailedTest": "P13 gateway blocks non-Nvidia route before dispatch",
+    "result": {
+      "argv": [
+        "/tmp/l99-node24-official-runtime-20261206-uy3cxdo6/node-v24.22.3-linux-x64/bin/node",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-name-pattern=P13 gateway blocks non-Nvidia route before dispatch",
+        "tests/contract-p13-gateway.test.ts"
+      ],
+      "exitCode": 1,
+      "stdout": "✖ P13 gateway blocks non-Nvidia route before dispatch (23.22865ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 153.956218\n\n✖ failing tests:\n\ntest at tests/contract-p13-gateway.test.ts:1:6339\n✖ P13 gateway blocks non-Nvidia route before dispatch (23.22865ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 400\n  \n      at TestContext.<anonymous> (/workspace/scratch/0bf89586e39f/p13-gateway/tests/contract-p13-gateway.test.ts:101:10)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 400,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+      "stderr": ""
+    }
+  },
+  "restoredSHA256": "11656d257c9c4acd348f0ef1a4e02727c7c85a91fea8d7c72a9541e60dbbcdcd",
+  "restoredTests": {
+    "argv": [
+      "/tmp/l99-node24-official-runtime-20261206-uy3cxdo6/node-v24.22.3-linux-x64/bin/node",
+      "--import",
+      "tsx",
+      "--test",
+      "tests/contract-p13-gateway.test.ts"
+    ],
+    "exitCode": 0,
+    "stdout": "✔ P13 gateway preserves both native contracts, raw bytes and header boundaries (31.992235ms)\n✔ P13 gateway blocks non-Nvidia route before dispatch (4.37548ms)\n▶ P13 gateway rejects altered payload, reasoning, tools, history and ambiguous JSON\n  ✔ fallback (3.162554ms)\n  ✔ price (3.012237ms)\n  ✔ reasoning (2.949493ms)\n  ✔ model (3.570057ms)\n  ✔ output cap (2.844755ms)\n  ✔ missing usage (3.266129ms)\n  ✔ tools (3.208793ms)\n  ✔ history (2.486706ms)\n  ✔ user (2.679857ms)\n  ✔ system (2.433275ms)\n  ✔ instructions (2.567588ms)\n  ✔ explicit leak (3.094551ms)\n  ✔ duplicate key (3.147952ms)\n  ✔ noncanonical whitespace (2.967119ms)\n  ✔ malformed (3.357978ms)\n✔ P13 gateway rejects altered payload, reasoning, tools, history and ambiguous JSON (46.764542ms)\n▶ P13 gateway rejects auth, method and route without forwarding or echoing input\n  ✔ {\"auth\":\"Bearer wrong\"} (3.71097ms)\n  ✔ {\"method\":\"GET\"} (3.218608ms)\n  ✔ {\"pathname\":\"/synthetic-secret\"} (3.719183ms)\n  ✔ {\"headers\":{\"content-type\":\"text/plain\"}} (3.270757ms)\n✔ P13 gateway rejects auth, method and route without forwarding or echoing input (14.660254ms)\n✔ P13 gateway consumes a concurrent slot once and blocks a second local attempt (7.609763ms)\n✔ P13 gateway rejects a stale token even when the next slot repeats the prompt (4.079695ms)\n✔ P13 gateway preserves retryable upstream errors and never retries them (3.689437ms)\n✔ P13 gateway preserves redirect bodies but cannot follow or expose Location (3.523227ms)\n✔ P13 gateway redacts an exact credential reflected across response chunks (4.822133ms)\n✔ P13 gateway stops an aborted in-flight transport with unknown usage and bounded cleanup (3.085487ms)\n✔ P13 gateway fails closed when its dispatch journal cannot be persisted (2.624343ms)\n✔ P13 gateway admits 32 sequential slots and rejects slot 33 (59.604904ms)\n✔ P13 gateway configuration cannot redirect a live credential or enable a nonloopback fixture (1.431867ms)\nℹ tests 32\nℹ suites 0\nℹ pass 32\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 374.40136\n",
+    "stderr": ""
+  },
+  "typecheck": {
+    "argv": [
+      "/tmp/l99-node24-official-runtime-20261206-uy3cxdo6/node-v24.22.3-linux-x64/bin/node",
+      "--max-old-space-size=384",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "structure": {
+    "argv": [
+      "/tmp/l99-node24-official-runtime-20261206-uy3cxdo6/node-v24.22.3-linux-x64/bin/node",
+      "scripts/check-structure.mjs"
+    ],
+    "exitCode": 0,
+    "stdout": "Structure OK: 379 code files, 5 modules. Documentation presence/nonempty checked; quality needs review.\n",
+    "stderr": "Warning: src/core/structured-json.ts: 478 logical LOC allowed; target 400, allowed through 600, tolerated through 750\nWarning: tests/combined.test.ts: 440 logical LOC allowed; target 400, allowed through 600, tolerated through 750\nWarning: tests/package-smoke.test.ts: 444 logical LOC allowed; target 400, allowed through 600, tolerated through 750\nWarning: tests/perf-core-equivalence.test.ts: 522 logical LOC allowed; target 400, allowed through 600, tolerated through 750\nWarning: tests/perf-reducers-equivalence.test.ts: 623 logical LOC tolerated; target 400, allowed through 600, tolerated through 750\nWarning: tests/perf-snapshot-equivalence.test.ts: 429 logical LOC allowed; target 400, allowed through 600, tolerated through 750\nWarning: tests/perf-stream-equivalence.test.ts: 472 logical LOC allowed; target 400, allowed through 600, tolerated through 750\nWarning: tests/perf-stream-reference.ts: 472 logical LOC allowed; target 400, allowed through 600, tolerated through 750\nWarning: tests/raw.test.ts: 695 logical LOC tolerated; target 400, allowed through 600, tolerated through 750\nWarning: tests/real-evidence.test.ts: 456 logical LOC allowed; target 400, allowed through 600, tolerated through 750\nWarning: tests/real-workloads.test.ts: 572 logical LOC allowed; target 400, allowed through 600, tolerated through 750\nWarning: tests/utility-cargo.test.ts: 589 logical LOC allowed; target 400, allowed through 600, tolerated through 750\nWarning: tests/utility-go.test.ts: 446 logical LOC allowed; target 400, allowed through 600, tolerated through 750\nWarning: scripts/real-world/host.mjs: 422 logical LOC allowed; target 400, allowed through 600, tolerated through 750\nWarning: scripts/utility-corpus.mjs: 578 logical LOC allowed; target 400, allowed through 600, tolerated through 750\n"
+  },
+  "priorTypecheckAttempt": {
+    "exitCode": 137,
+    "diagnostic": null,
+    "cause": "unknown",
+    "qualification": "Not counted as pass; subsequent serial heap-capped typecheck passed."
+  },
+  "status": "PASS_LOCAL_FIXTURE_AND_MUTATION"
+}

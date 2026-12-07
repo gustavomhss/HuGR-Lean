@@ -1,0 +1,281 @@
+name: qualify and admit P13 contract replication on Linux
+
+on:
+  push:
+    branches:
+      - codex/lean-contract-p13-20261206
+      - codex/lean-contract-p13-live-20261206
+
+permissions:
+  contents: read
+
+concurrency:
+  group: P13-20261206-contract-replication-1
+  cancel-in-progress: false
+
+jobs:
+  campaign:
+    if: >-
+      github.run_attempt == 1 &&
+      (github.ref == 'refs/heads/codex/lean-contract-p13-20261206' ||
+       (github.ref == 'refs/heads/codex/lean-contract-p13-live-20261206' && github.event.created == true))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 190
+    defaults:
+      run:
+        shell: bash
+    env:
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+      INTEGRATION_EVIDENCE: /tmp/louis100-p13-evidence-${{ github.run_id }}-1
+      L99_NATIVE_DEPENDENCIES_ROOT: /tmp/louis100-p13-dependencies-${{ github.run_id }}-1
+      P13_HOST: /tmp/louis100-p13-host-${{ github.run_id }}-1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reserve fresh evidence and install the exact official Node distribution
+        run: |
+          set -euo pipefail
+          mkdir "$INTEGRATION_EVIDENCE"
+          bash scripts/observed-output/integration-runtime.sh 2>&1 | tee "$INTEGRATION_EVIDENCE/node-runtime.log"
+      - name: Install package dependencies without scripts
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tee "$INTEGRATION_EVIDENCE/npm-ci.log"
+      - name: Prepare pinned native host and complete native dependencies
+        run: |
+          set -euo pipefail
+          test -x /usr/bin/python3
+          npm install --prefix "$P13_HOST" --save-exact --ignore-scripts --no-audit --no-fund \
+            opencode-linux-x64@1.18.17 2>&1 | tee "$INTEGRATION_EVIDENCE/opencode-install.log"
+          node scripts/observed-output/codemode-native-dependencies-install.mjs \
+            --npm-cli "$(realpath "$(command -v npm)")" --out "$L99_NATIVE_DEPENDENCIES_ROOT" \
+            --evidence "$INTEGRATION_EVIDENCE/native-dependency-installation" \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/native-dependency-installation.log"
+      - name: Expand the exact retained experimental bundle
+        run: |
+          python3 -I -S -B - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path, PurePosixPath
+          import stat
+          import zipfile
+
+          source = Path('fixtures/observed-output/contract-p12/admission/source-3ca6ca31/prepared.zip')
+          assert hashlib.sha256(source.read_bytes()).hexdigest() == 'ba140c67fcf76f3111b9f8bbf45c63a6ea19166d6a964188b2df77273ff86862'
+          target = Path(os.environ['INTEGRATION_EVIDENCE']) / 'prepared'
+          target.mkdir()
+          with zipfile.ZipFile(source) as archive:
+              names = set()
+              for item in archive.infolist():
+                  name = PurePosixPath(item.filename)
+                  assert not name.is_absolute() and '..' not in name.parts and '\\' not in item.filename
+                  assert item.filename not in names and not stat.S_ISLNK(item.external_attr >> 16)
+                  names.add(item.filename)
+              archive.extractall(target)
+          PY
+      - name: Capture current public endpoint metadata without credentials or inference
+        run: |
+          python3 -I -S -B - <<'PY'
+          from datetime import datetime, timezone
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import urllib.request
+
+          url = 'https://openrouter.ai/api/v1/models/nvidia/nemotron-3-ultra-550b-a55b:free/endpoints'
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  raise RuntimeError('Public endpoint metadata must not redirect')
+          opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+          request = urllib.request.Request(url, headers={'Accept': 'application/json'}, method='GET')
+          with opener.open(request, timeout=30) as response:
+              assert response.status == 200 and response.url == url
+              raw = response.read(2 * 1024 * 1024 + 1)
+          assert len(raw) <= 2 * 1024 * 1024
+          json.loads(raw)
+          directory = Path(os.environ['INTEGRATION_EVIDENCE']) / 'public-endpoints'
+          directory.mkdir()
+          (directory / 'models.json').write_bytes(raw)
+          receipt = {'url': url, 'retrievedAt': datetime.now(timezone.utc).isoformat(),
+                     'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'modelRequests': 0,
+                     'credentialUsed': False, 'method': 'GET', 'redirectsAllowed': False}
+          (directory / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+      - name: Run focused source and boundary checks without a real secret
+        env:
+          NODE_OPTIONS: --max-old-space-size=384
+        run: |
+          set -euo pipefail
+          export L99_NATIVE_NPM_CLI="$(realpath "$(command -v npm)")"
+          npm run structure 2>&1 | tee "$INTEGRATION_EVIDENCE/structure.log"
+          npm run typecheck 2>&1 | tee "$INTEGRATION_EVIDENCE/typecheck.log"
+          python3 -I -S -B fixtures/observed-output/contract-p13/planning/test_launch.py \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/launcher-tests.log"
+          python3 -B scripts/observed-output/contract-p13/test_ci_network_bootstrap.py \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/ci-network-bootstrap-tests.log"
+          node --max-old-space-size=384 --import tsx --test --test-concurrency=1 --test-reporter=tap \
+            tests/contract-p13-*.test.ts tests/observed-output-native-stop-diagnostic.test.ts \
+            tests/observed-output-utility-client-lifecycle.test.ts \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/focused-tests.tap"
+          npm run build 2>&1 | tee "$INTEGRATION_EVIDENCE/build.log"
+          git diff --exit-code
+      - name: Verify fixture bindings without native execution
+        if: github.ref == 'refs/heads/codex/lean-contract-p13-20261206'
+        run: |
+          set -euo pipefail
+          python3 -I -S -B fixtures/observed-output/contract-p13/planning/launch.py \
+            --mode fixture --verify-only --expected-head "$GITHUB_SHA" \
+            --node "$(realpath "$(command -v node)")" \
+            --opencode "$P13_HOST/node_modules/opencode-linux-x64/bin/opencode" \
+            --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" \
+            --bundle "$INTEGRATION_EVIDENCE/prepared" \
+            --endpoint-metadata "$INTEGRATION_EVIDENCE/public-endpoints/models.json" \
+            --endpoint-receipt "$INTEGRATION_EVIDENCE/public-endpoints/receipt.json" \
+            --out "/tmp/louis100-p13-fixture-$GITHUB_RUN_ID-1" \
+            --launcher-out "/tmp/louis100-p13-fixture-launch-$GITHUB_RUN_ID-1" \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/fixture-bindings.log"
+      - name: Qualify current and explicit systems through the new gateway in loopback-only isolation
+        if: github.ref == 'refs/heads/codex/lean-contract-p13-20261206'
+        id: fixture
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          test -x /usr/bin/sudo
+          python3 -I -S -B fixtures/observed-output/contract-p13/planning/launch.py \
+            --mode fixture --expected-head "$GITHUB_SHA" --node "$(realpath "$(command -v node)")" \
+            --opencode "$P13_HOST/node_modules/opencode-linux-x64/bin/opencode" \
+            --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" \
+            --bundle "$INTEGRATION_EVIDENCE/prepared" \
+            --endpoint-metadata "$INTEGRATION_EVIDENCE/public-endpoints/models.json" \
+            --endpoint-receipt "$INTEGRATION_EVIDENCE/public-endpoints/receipt.json" \
+            --out "/tmp/louis100-p13-fixture-$GITHUB_RUN_ID-1" \
+            --launcher-out "/tmp/louis100-p13-fixture-launch-$GITHUB_RUN_ID-1" \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/fixture-launch.log"
+      - name: Recompute fixture qualification from retained raw evidence
+        if: ${{ always() && steps.fixture.outcome != 'skipped' && steps.fixture.outcome != '' }}
+        run: |
+          set -euo pipefail
+          node --import tsx scripts/observed-output/contract-p13/runner.mjs \
+            --mode verify-fixture --expected-head "$GITHUB_SHA" \
+            --bundle "$INTEGRATION_EVIDENCE/prepared" --out "/tmp/louis100-p13-fixture-$GITHUB_RUN_ID-1" \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/fixture-result-verification.log"
+      - name: Verify the published live admission before credential access
+        if: github.ref == 'refs/heads/codex/lean-contract-p13-live-20261206' && github.event.created == true
+        id: admission
+        run: |
+          set -euo pipefail
+          python3 -I -S -B fixtures/observed-output/contract-p13/planning/launch.py \
+            --mode check --expected-head "$GITHUB_SHA" \
+            --plan fixtures/observed-output/contract-p13/planning/execution-plan.json \
+            --node "$(realpath "$(command -v node)")" \
+            --opencode "$P13_HOST/node_modules/opencode-linux-x64/bin/opencode" \
+            --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" \
+            --bundle "$INTEGRATION_EVIDENCE/prepared" \
+            --endpoint-metadata "$INTEGRATION_EVIDENCE/public-endpoints/models.json" \
+            --endpoint-receipt "$INTEGRATION_EVIDENCE/public-endpoints/receipt.json" \
+            --out /tmp/louis100-p13-execution-20261206 \
+            --launcher-out "/tmp/louis100-p13-check-launch-$GITHUB_RUN_ID-1" \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/live-admission-check.log"
+      - name: Execute the single admitted live campaign without a privileged bootstrap
+        if: >-
+          github.ref == 'refs/heads/codex/lean-contract-p13-live-20261206' &&
+          github.event.created == true && github.run_attempt == 1 && steps.admission.outcome == 'success'
+        id: real
+        env:
+          P13_OPENROUTER_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          set -euo pipefail
+          python3 -I -S -B fixtures/observed-output/contract-p13/planning/launch.py \
+            --mode real --expected-head "$GITHUB_SHA" \
+            --plan fixtures/observed-output/contract-p13/planning/execution-plan.json \
+            --node "$(realpath "$(command -v node)")" \
+            --opencode "$P13_HOST/node_modules/opencode-linux-x64/bin/opencode" \
+            --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" \
+            --bundle "$INTEGRATION_EVIDENCE/prepared" \
+            --endpoint-metadata "$INTEGRATION_EVIDENCE/public-endpoints/models.json" \
+            --endpoint-receipt "$INTEGRATION_EVIDENCE/public-endpoints/receipt.json" \
+            --out /tmp/louis100-p13-execution-20261206 \
+            --launcher-out /tmp/louis100-p13-launch-20261206 \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/live-launch.log"
+      - name: Recompute live outcome and STOP preservation without a secret
+        if: ${{ always() && steps.real.outcome != 'skipped' && steps.real.outcome != '' }}
+        run: |
+          set -euo pipefail
+          python3 -I -S -B - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          plan = json.loads(Path('fixtures/observed-output/contract-p13/planning/execution-plan.json').read_bytes())
+          command = ['node', '--import', 'tsx', 'scripts/observed-output/contract-p13/runner.mjs',
+                     '--mode', 'verify-result', '--expected-head', os.environ['GITHUB_SHA'],
+                     '--bundle', str(Path(os.environ['INTEGRATION_EVIDENCE']) / 'prepared'),
+                     '--out', '/tmp/louis100-p13-execution-20261206',
+                     '--admission', plan['admissionFile'], '--admission-sha', plan['admissionSHA256']]
+          log = Path(os.environ['INTEGRATION_EVIDENCE']) / 'live-result-verification.log'
+          with log.open('xb') as output:
+              result = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT)
+          raise SystemExit(result.returncode)
+          PY
+      - name: Preserve terminal evidence with explicit runtime and sensitive-content exclusions
+        if: always()
+        run: |
+          python3 -I -S -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+
+          run_id = os.environ['GITHUB_RUN_ID']
+          target = Path(os.environ['RUNNER_TEMP']) / 'p13-upload'
+          target.mkdir()
+          roots = {'ci': Path(os.environ['INTEGRATION_EVIDENCE']),
+                   'fixture': Path(f'/tmp/louis100-p13-fixture-{run_id}-1'),
+                   'fixture-launch': Path(f'/tmp/louis100-p13-fixture-launch-{run_id}-1'),
+                   'live': Path('/tmp/louis100-p13-execution-20261206'),
+                   'live-launch': Path('/tmp/louis100-p13-launch-20261206'),
+                   'check-launch': Path(f'/tmp/louis100-p13-check-launch-{run_id}-1')}
+          blocked = {'node_modules', 'cache', 'data', 'state', 'home', 'tmp', 'native-runtime', 'prepared'}
+          rows, sensitive = [], []
+          for label, root in roots.items():
+              if not root.exists():
+                  continue
+              for current, dirs, files in os.walk(root, followlinks=False):
+                  dirs[:] = [name for name in dirs if name not in blocked and not name.startswith('.') and not (Path(current) / name).is_symlink()]
+                  for name in sorted(files):
+                      file = Path(current) / name
+                      relative = file.relative_to(root)
+                      excluded = file.is_symlink() or name.startswith('.') or '.sqlite' in name.lower() or re.search(r'\.db(?:[.-]|$)', name.lower())
+                      row = {'root': label, 'path': relative.as_posix(), 'excluded': bool(excluded)}
+                      if not excluded:
+                          raw = file.read_bytes()
+                          if re.search(rb'sk-or-v1-[0-9A-Za-z]{32,}', raw):
+                              row.update(excluded=True, reason='credential-shaped content withheld; not printed or hashed')
+                              sensitive.append(f'{label}/{relative.as_posix()}')
+                          else:
+                              dest = target / label / relative
+                              dest.parent.mkdir(parents=True, exist_ok=True)
+                              dest.write_bytes(raw)
+                              row.update(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+                      rows.append(row)
+          manifest = {'schema': 'contract-p13-upload-1', 'campaignID': 'P13-20261206-contract-replication-1',
+                      'excludedDirectoryNames': sorted(blocked), 'symlinksFollowed': False,
+                      'sensitiveFilesWithheld': sensitive, 'files': rows,
+                      'meaning': 'Preserved success or STOP evidence; no execution retry or claimed unknown usage'}
+          (target / 'upload-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+          if sensitive:
+              raise SystemExit('Sensitive-looking output was withheld; inspect the manifest, never print its content')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contract-p13-${{ github.sha }}-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/p13-upload
+          if-no-files-found: error
+          retention-days: 30

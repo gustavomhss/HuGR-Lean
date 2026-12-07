@@ -1,0 +1,27 @@
+{
+  "schema": "p13-driver-local-preservation-2",
+  "scope": "Pure/fake tests only; zero native/provider/CI executions",
+  "mutation": "Removed prospective finalization failure propagation",
+  "mutationRejected": true,
+  "restoredByteExact": true,
+  "sourceSHA256": "727cc2dc18bc1a0cd0238493b83d98522adb303daba6a74f002644fd37045875",
+  "checks": [
+    {
+      "label": "mutation",
+      "exitCode": 1
+    },
+    {
+      "label": "restored-tests",
+      "exitCode": 0
+    },
+    {
+      "label": "typecheck",
+      "exitCode": 0
+    },
+    {
+      "label": "native-driver-syntax",
+      "exitCode": 0
+    }
+  ],
+  "tests": 11
+}

@@ -1,0 +1,196 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
+// @ts-expect-error Prospective research helpers do not ship declarations.
+import { executeStudy, campaignSummary, terminalEvidence, stoppedRows, main } from "../scripts/observed-output/contract-p13/runner.mjs";
+// @ts-expect-error Prospective research helpers do not ship declarations.
+import { CAMPAIGN_ID, INPUT_BUNDLE, P13_POLICY, SOURCE_FILES, SYNTHETIC_ANSWER, hash, json, selectedSlots, gatewayConfig, nativeEnvironment, requireNeutralDirectory, prospectiveEvidence, validateEndpointFiles } from "../scripts/observed-output/contract-p13/plan.mjs";
+// @ts-expect-error Prospective research helpers do not ship declarations.
+import { validateAdmissionClaims, validateAuthorization } from "../scripts/observed-output/contract-p13/admission.mjs";
+// @ts-expect-error Research helpers do not ship declarations.
+import { observationStatus } from "../scripts/observed-output/contract-v11/accounting.mjs";
+import { observed, plan, type Data } from "./contract-v11-fixtures.js";
+
+const timestamp = "2026-12-06T21:40:00.000Z";
+function completeObservation(id: number) {
+  const result = observed(id, SYNTHETIC_ANSWER);
+  result.execution.stopRequest = result.exportReceipt.stopRequest = null;
+  result.backendReceipt.elapsedMilliseconds = 10;
+  result.backendReceipt.stopRequest = { reason: "owned-backend-close", requestedAt: timestamp, requestedElapsedMilliseconds: 5,
+    supervisorPID: result.backendReceipt.supervisor.pid, supervisorExitObserved: false, requestedSignal: "SIGTERM", killReturnValue: true, killErrorCode: null };
+  return result;
+}
+function proofInputs(result: Data, slotID = "slot") {
+  const base = { observedAtUtc: timestamp, monotonicMs: 1, observerPid: 10001 };
+  return { observed: result, scope: { created: "global", exported: "global" }, expectedAnswer: SYNTHETIC_ANSWER,
+    resources: [{ ...base, kind: "resource-environment" }, ...["resource-initial", "resource-sample", "resource-final"].map(kind => ({ ...base, kind,
+      ownedProcesses: [{ pid: result.backendReceipt.worker.pid, starttimeClockTicks: result.backendReceipt.worker.starttime }] })), { ...base, kind: "resource-environment" }],
+    processSamples: [{ observedAtUtc: timestamp, monotonicMs: 1, observerPID: 10001, processes: [{ pid: result.backendReceipt.worker.pid, starttime: result.backendReceipt.worker.starttime }] }],
+    gateway: { slotID, ordinal: 1, dispatchAttempts: 1, forwardedRequests: 1, rejectedRequests: 0, requestBodyComplete: true,
+      upstreamHeadersReceived: true, upstreamComplete: true, upstreamTransportClosed: true, violations: [],
+      response: { statusCode: 200, contentType: "text/event-stream", bytes: 1, sha256: "a".repeat(64), complete: true, rawByteExact: true, credentialRedacted: false },
+      usageUnknown: true, closed: true } };
+}
+async function fakeRun({ mode = "real", mutate, finalizationFailure = false, transportFailure = false, preflightFailure = false }: Data = {}) {
+  const setup = await plan(), saved = new Map<string, string>(), delivered: Data[] = []; let time = 0, calls = 0, finalized = 0, guards = 0;
+  const rows = await executeStudy({ manifest: setup.manifest, mode, now: () => time, sleep: async (milliseconds: number) => { time += milliseconds; },
+    save: async (file: string, bytes: Buffer | string) => { assert(!saved.has(file)); saved.set(file, bytes.toString()); },
+    loadPrompt: async (slot: Data) => setup.fixed.prompts.get(slot.prompt.file).toString(),
+    beforeSubmission: async (args: Data) => { guards++; if (preflightFailure) throw new Error("Changed source before submission"); return { original: args.config }; },
+    observe: async (args: Data) => {
+      calls++; delivered.push({ slot: args.slot, system: args.system, timeout: args.timeout, start: time }); time += 25;
+      if (transportFailure) throw new Error("Original transport failure");
+      const result = completeObservation(calls); mutate?.(result, calls); return result;
+    },
+    finalizeSlot: async ({ slot, result }: Data) => {
+      finalized++; time += 7; if (finalizationFailure) throw new Error("Resource read failed during finalization");
+      if (!result) return { problems: ["No returned native observation"] };
+      result.prospective = prospectiveEvidence(proofInputs(result, slot.id)); return { problems: result.prospective.problems };
+    },
+  });
+  return { ...setup, rows, calls, finalized, guards, saved, delivered };
+}
+test("P13 preserves all 32 frozen positions, finalization and 10s-after-finish spacing", async () => {
+  const run = await fakeRun(); assert.equal(run.calls, 32); assert.equal(run.finalized, 32); assert.equal(run.guards, 32);
+  assert(run.rows.every((row: Data) => row.observationComplete)); assert.equal(run.rows.length, 32);
+  for (const [index, entry] of run.delivered.entries()) {
+    assert.equal(entry.system, run.manifest.systems[entry.slot.contract]); assert(entry.timeout <= 290000);
+    if (index) assert(entry.start - run.delivered[index - 1]!.start >= 10000 + 25 + 7);
+  }
+  const final = { mode: "live", stopped: false, closed: true, storageFailed: false, violations: [], totals: { dispatchAttempts: 32, forwardedRequests: 32, rejectedRequests: 0 } };
+  const report = campaignSummary(run.manifest, run.rows, final);
+  assert.equal(report.protocol, 11); assert.equal(report.campaignProtocol, 13); assert.equal(report.qualificationComplete, true);
+  assert.equal(report.primaryTokens, 1568); assert.equal(report.knownPhysicalSubtotal, 1568); assert.equal(report.providerRequestCount, null);
+  const terminal = campaignSummary(run.manifest, run.rows, { ...final, closed: false });
+  assert.equal(terminal.qualificationComplete, false); assert.match(terminal.status, /^STOP/); assert.equal(terminal.knownPhysicalSubtotal, 1568);
+});
+test("P13 fixture selects only current and explicit native controls through the same runner", async () => {
+  const run = await fakeRun({ mode: "fixture" }); assert.equal(run.calls, 2); assert.equal(run.finalized, 2);
+  assert.deepEqual(run.delivered.map(item => item.slot.condition), ["native-current", "native-explicit"]);
+  assert.deepEqual(run.delivered.map(item => item.slot.id), selectedSlots(run.manifest, "fixture").map((slot: Data) => slot.id));
+  assert(run.rows.every((row: Data) => row.observationComplete));
+});
+test("P13 terminal STOP verification preserves null counts, known partial usage and final cleanup failure", async () => {
+  const { manifest } = await plan(), empty = stoppedRows(manifest);
+  const ledger = (count: number): Data => ({ mode: "live", stopped: false, closed: true, storageFailed: false, violations: [],
+    totals: { dispatchAttempts: count, forwardedRequests: count, rejectedRequests: 0 },
+    slots: manifest.workflows.map((slot: Data, index: number) => ({ slotID: slot.id, ordinal: index + 1,
+      dispatchAttempts: index < count ? 1 : 0, forwardedRequests: index < count ? 1 : 0, rejectedRequests: 0 })) });
+  const beforeGateway = terminalEvidence(manifest, empty, null).expected;
+  assert.equal(beforeGateway.qualificationComplete, false); assert.equal(beforeGateway.gatewayDispatchAttempts, null);
+  assert.equal(beforeGateway.providerRequestCount, null); assert.equal(beforeGateway.primaryTokens, null);
+  const beforeNative = terminalEvidence(manifest, empty, ledger(0)).expected;
+  assert.equal(beforeNative.gatewayDispatchAttempts, 0); assert.equal(beforeNative.primaryTokens, null);
+  const partial = structuredClone(empty); Object.assign(partial[0], completeObservation(1).analysis, { attempted: true, observationComplete: false, usage: { primaryTokens: null } });
+  const one = ledger(1); one.stopped = true;
+  const mid = terminalEvidence(manifest, partial, one).expected;
+  assert.equal(mid.knownPhysicalSubtotal, 49); assert.equal(mid.primaryTokens, null); assert.equal(mid.gatewayDispatchAttempts, 1); assert.match(mid.status, /^STOP/);
+  const complete = manifest.workflows.map((slot: Data, index: number) => ({ ...completeObservation(index + 1).analysis, id: slot.id, attempted: true,
+    observationComplete: true, finalAnswerValid: true }));
+  const tail = ledger(32); tail.closed = false;
+  const terminal = terminalEvidence(manifest, complete, tail).expected;
+  assert.equal(terminal.knownPhysicalSubtotal, 1568); assert.equal(terminal.qualificationComplete, false); assert.match(terminal.status, /^STOP/);
+  const illegalNative = structuredClone(partial); illegalNative[1].attempted = true;
+  assert.throws(() => terminalEvidence(manifest, illegalNative, one), /later native/);
+  const illegalDispatch = ledger(2); assert.throws(() => terminalEvidence(manifest, partial, illegalDispatch), /later gateway/);
+  const corrupt = ledger(1); corrupt.totals.forwardedRequests = 0; assert.throws(() => terminalEvidence(manifest, partial, corrupt));
+});
+test("P13 incomplete SDK accounting and a second native attempt stop later positions without replacing usage", async () => {
+  for (const mutate of [
+    (result: Data) => { result.analysis.usage.primaryTokens = null; },
+    (result: Data) => { result.analysis.observedModelCalls = 2; result.analysis.nativeRetries = 1; },
+    (result: Data) => { result.backendReceipt.signal = "SIGKILL"; result.backendReceipt.forced = true; },
+  ]) {
+    const run = await fakeRun({ mutate }); assert.equal(run.calls, 1); assert.equal(run.rows[0].observationComplete, false);
+    assert(run.rows.slice(1).every((row: Data) => row.attempted === false)); assert.equal(run.rows.length, 32);
+    const report = campaignSummary(run.manifest, run.rows, null);
+    assert.equal(report.primaryTokens, null); assert.equal(report.knownPhysicalSubtotal, 49); assert.equal(report.providerRequestCount, null);
+  }
+});
+test("P13 finalization failure cannot mask original transport failure or start a replacement", async () => {
+  const capture = await fakeRun({ finalizationFailure: true });
+  assert.equal(capture.calls, 1); assert.equal(capture.rows[0].observationComplete, false);
+  assert(capture.rows.slice(1).every((row: Data) => row.attempted === false));
+  assert.equal(campaignSummary(capture.manifest, capture.rows, null).knownPhysicalSubtotal, 49);
+  const run = await fakeRun({ transportFailure: true, finalizationFailure: true });
+  assert.equal(run.calls, 1); assert.equal(run.finalized, 1); assert.equal(run.rows[0].attempted, null);
+  assert.equal(run.rows[0].error, "Original transport failure"); assert.match(run.rows[0].observationProblems[0], /Resource read failed/);
+  assert(run.rows.slice(1).every((row: Data) => row.attempted === false));
+  const before = await fakeRun({ preflightFailure: true }); assert.equal(before.calls, 0); assert.equal(before.finalized, 1);
+  assert.equal(before.rows[0].error, "Changed source before submission");
+});
+test("P13 requires complete resource, gateway, neutral project and original stop timing evidence", () => {
+  const base = proofInputs(completeObservation(1)); assert.equal(prospectiveEvidence(base).valid, true);
+  const mutations = [
+    (p: Data) => { p.gateway.dispatchAttempts = 2; }, (p: Data) => { p.gateway.forwardedRequests = 0; },
+    (p: Data) => { p.gateway.usageUnknown = false; }, (p: Data) => { p.gateway.upstreamComplete = false; },
+    (p: Data) => { p.gateway.violations = [{ code: "budget", at: timestamp }]; },
+    (p: Data) => { p.scope.exported = "repository-project"; }, (p: Data) => { p.resources.splice(2, 0, { kind: "resource-sampler-error" }); },
+    (p: Data) => { p.processSamples[0].processes[0].starttime = "reused-pid"; },
+    (p: Data) => { p.processSamples[0].monotonicMs = null; }, (p: Data) => { p.processSamples[0].observerPID++; },
+    (p: Data) => { p.observed.backendReceipt.stopRequest.requestedAt = "2026-12-06T21:39:59.999Z"; },
+    (p: Data) => { p.observed.backendReceipt.stopRequest.requestedElapsedMilliseconds = 11; },
+    (p: Data) => { p.observed.backendReceipt.stopRequest.killReturnValue = false; },
+    (p: Data) => { p.observed.execution.stopRequest = { reason: "process-timeout" }; },
+  ];
+  for (const mutate of mutations) { const p = structuredClone(base); mutate(p); assert.equal(prospectiveEvidence(p).valid, false); }
+  const killed = completeObservation(1); killed.backendReceipt.signal = "SIGKILL";
+  assert.equal(observationStatus(killed).complete, false, "stop intent must never replace the original worker outcome");
+});
+test("P13 overlays only closed gateway fields and cannot forward an ambient credential through native environment", async () => {
+  const { manifest } = await plan(), original = structuredClone(manifest.configs.current);
+  const lease = { baseURL: "http://127.0.0.1:32123/api/v1", apiKey: "p13-synthetic-lease-value" };
+  const config = gatewayConfig(original, manifest.systems.current, lease); assert.deepEqual(original, manifest.configs.current);
+  const restored = structuredClone(config); delete restored.small_model; delete restored.lsp; delete restored.formatter;
+  delete restored.provider.openrouter.options.baseURL; delete restored.provider.openrouter.options.apiKey; assert.deepEqual(restored, original);
+  const env = nativeEnvironment({ runtimeRoot: "/tmp/p13-owned", contextRoot: "/tmp/p13-owned/current", cwd: "/tmp/p13-owned/cwd", config });
+  for (const key of ["OPENROUTER_API_KEY", "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "SSH_AUTH_SOCK", "NODE_OPTIONS"]) assert(!Object.hasOwn(env, key));
+  assert.equal(JSON.parse(env.OPENCODE_CONFIG_CONTENT).provider.openrouter.options.apiKey, lease.apiKey);
+  assert.throws(() => gatewayConfig(original, manifest.systems.current, { ...lease, baseURL: "https://openrouter.ai/api/v1" }));
+  assert.throws(() => gatewayConfig(original, manifest.systems.current, { ...lease, apiKey: "sk-or-forbidden" }));
+  assert.throws(() => gatewayConfig(original, manifest.systems.explicit, lease));
+});
+test("P13 rejects a runtime under a Git ancestor without starting a process", async () => {
+  const directory = await mkdtemp("/tmp/p13-neutral-guard-test-");
+  try {
+    const nested = path.join(directory, "runtime", "cwd"); await mkdir(nested, { recursive: true });
+    assert.equal((await requireNeutralDirectory(nested)).directory, nested);
+    await writeFile(path.join(directory, ".git"), "gitdir: synthetic-only\n");
+    await assert.rejects(() => requireNeutralDirectory(nested), /Git ancestry/);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+test("P13 public endpoint proof is rejected when stale, even with unchanged zero-price bytes", async () => {
+  const directory = await mkdtemp("/tmp/p13-endpoint-proof-test-");
+  try {
+    const base = new URL("../fixtures/observed-output/contract-v11/planning/", import.meta.url);
+    const bytes = await readFile(new URL("model-endpoints.json", base)), original = JSON.parse(await readFile(new URL("model-endpoints-source.json", base), "utf8"));
+    const receipt = { ...original, retrievedAt: timestamp }, metadataFile = path.join(directory, "models.json"), receiptFile = path.join(directory, "receipt.json");
+    await writeFile(metadataFile, bytes); await writeFile(receiptFile, json(receipt));
+    assert.equal((await validateEndpointFiles(metadataFile, receiptFile, Date.parse(timestamp) + 1)).modelRequests, 0);
+    await assert.rejects(() => validateEndpointFiles(metadataFile, receiptFile, Date.parse(timestamp) + 86400001), /24 hours/);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+test("P13 admission separates the unchanged historical input pins from the new executable freeze", () => {
+  const source = Object.fromEntries(SOURCE_FILES.map((file: string) => [file, "b".repeat(64)]));
+  const asset = (file: string) => ({ file, bytes: 1, sha256: "a".repeat(64) });
+  const admission = { schema: "contract-p13-admission-1", campaignID: CAMPAIGN_ID, mode: "real", decision: "admitted", freezeCommit: "c".repeat(40),
+    sourceSHA256: source, inputBundle: INPUT_BUNDLE, outputDirectory: "/tmp/p13-fixed-output", policy: P13_POLICY,
+    authorization: asset("authorization.json"), campaign: asset("campaign.json"),
+    qualification: { report: asset("qualified/qualification.json"), ciRecord: asset("ci-run.json"), ci: { id: 1, head_sha: "c".repeat(40), workflow_sha: "c".repeat(40),
+      status: "completed", conclusion: "success", run_attempt: 1, platform: "linux", workflow: "contract-p13-replication.yml" } },
+    reviews: [{ reviewer: "House", receipt: asset("house.json") }, { reviewer: "Lamport", receipt: asset("lamport.json") }] };
+  assert.equal(validateAdmissionClaims(admission, "/tmp/p13-fixed-output"), admission);
+  assert.throws(() => validateAdmissionClaims(admission, "/tmp/different-output"));
+  for (const mutate of [(x: Data) => { x.inputBundle.manifestSHA256 = "d".repeat(64); },
+    (x: Data) => { x.policy.maximumDispatchAttemptsPerSlot = 2; }, (x: Data) => { delete x.sourceSHA256[SOURCE_FILES[0]]; },
+    (x: Data) => { x.qualification.ci.workflow_sha = "e".repeat(40); }, (x: Data) => { x.reviews[1].reviewer = "House"; }]) {
+    const changed = structuredClone(admission); mutate(changed); assert.throws(() => validateAdmissionClaims(changed, "/tmp/p13-fixed-output"));
+  }
+});
+test("P13 verify modes reject credential/native arguments before opening any supplied path", async () => {
+  const common = ["--mode", "verify-fixture", "--expected-head", "a".repeat(40), "--bundle", "/nonexistent/frozen", "--out", "/nonexistent/retained"];
+  await assert.rejects(() => main([...common, "--credential-fd", "3"]), /Verification forbids/);
+  await assert.rejects(() => main([...common, "--opencode", "/nonexistent/native"]), /Verification forbids/);
+  assert.throws(() => validateAuthorization({ schema: "contract-p13-user-authorization-1", campaignID: CAMPAIGN_ID, scope: {} }));
+});

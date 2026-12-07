@@ -1,0 +1,69 @@
+{
+  "schema": "contract-p13-launcher-offline-validation-1",
+  "observedAtUtc": "2026-12-07T01:50:22.226893+00:00",
+  "sourceBase": "4ca959b3d8a8412f4db32ca960e7ec945eaad31c",
+  "nativeProcesses": 0,
+  "providerRequests": 0,
+  "sudoCalls": 0,
+  "mutation": {
+    "removed": "event.get(\"created\") is True and ",
+    "redExitCode": 1,
+    "originalSHA256": "aac8d4092ac0bae3ce30aa76f4d074abe3c2c59025d7e5e75ea74872eb57979f",
+    "mutantSHA256": "5e90cd1b883e5f83988292c692e092e4fc04d94acae68581a43f4368d8971e19",
+    "restoredSHA256": "aac8d4092ac0bae3ce30aa76f4d074abe3c2c59025d7e5e75ea74872eb57979f",
+    "restoredByteExact": true
+  },
+  "tests": {
+    "launcher-green": {
+      "command": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "fixtures/observed-output/contract-p13/planning/test_launch.py"
+      ],
+      "exitCode": 0
+    },
+    "bootstrap-green": {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/observed-output/contract-p13/test_ci_network_bootstrap.py"
+      ],
+      "exitCode": 0
+    },
+    "typecheck": {
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exitCode": 0
+    },
+    "structure-bounded": {
+      "command": [
+        "node",
+        "--max-old-space-size=384",
+        "scripts/check-structure.mjs"
+      ],
+      "exitCode": 0
+    }
+  },
+  "workflowStatic": {
+    "bashBlocks": 13,
+    "pythonBlocks": 4,
+    "secretInjectionSteps": 1
+  },
+  "priorUnboundedStructureAttempt": {
+    "exitCode": 137,
+    "output": "Killed",
+    "cause": "not established"
+  },
+  "files": {
+    "fixtures/observed-output/contract-p13/planning/launch.py": "aac8d4092ac0bae3ce30aa76f4d074abe3c2c59025d7e5e75ea74872eb57979f",
+    "fixtures/observed-output/contract-p13/planning/test_launch.py": "17512390d7a30b84f94894db436ddd6d47a0d76535aeb271583cc5c63347c1a2",
+    ".github/workflows/contract-p13-replication.yml": "b56f9c80992fd2d58a70ad5c22ecc8168331da9892eeef53e894c09face0a23a",
+    "scripts/observed-output/contract-p13/ci_network_bootstrap.py": "f6947a813d64f0d5df4d3f6ab7b7c6f8efc31258ddbea2e970c34e0c8254788c",
+    "scripts/observed-output/contract-p13/test_ci_network_bootstrap.py": "c8c3a2b5c8383d4d19d56de8430586a6789e3f2b20ae19400ec602810ecd9da1"
+  }
+}
