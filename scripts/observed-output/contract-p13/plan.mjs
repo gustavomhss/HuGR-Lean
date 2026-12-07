@@ -116,6 +116,34 @@ export async function validateEndpointFiles(metadataFile, receiptFile, now = Dat
   assert(Number.isFinite(age) && age >= -300000 && age <= 86400000, "Public endpoint metadata must be captured within 24 hours before execution");
   return { bytes, receiptBytes, receipt, metadataSHA256: hash(bytes), receiptSHA256: hash(receiptBytes), validatedAt: new Date(now).toISOString(), modelRequests: 0 };
 }
+// Prospective correction after CI47733266116: a shared sysfs mount is not an inventory of the caller's new network namespace.
+// /proc/self/net includes interfaces without addresses. The address query is complementary, never its replacement.
+export function currentNetworkReceipt({ networkNamespaceBefore, networkNamespaceAfter, networkDevices, addresses, routesIPv4, routesIPv6 }, expectedNamespace) {
+  assert.match(expectedNamespace, /^net:\[\d+\]$/);
+  assert.equal(networkNamespaceBefore, expectedNamespace, "Network inventory belongs to another namespace");
+  assert.equal(networkNamespaceAfter, networkNamespaceBefore, "Network namespace changed during inventory");
+  assert.equal(typeof networkDevices, "string");
+  const lines = networkDevices.trimEnd().split("\n");
+  assert.equal(lines[0]?.trim().replace(/\s+/g, " "), "Inter-| Receive | Transmit", "Unknown current-network inventory header");
+  assert.equal(lines[1]?.trim().replace(/\s+/g, " "), "face |bytes packets errs drop fifo frame compressed multicast|bytes packets errs drop fifo colls carrier compressed", "Unknown current-network inventory columns");
+  const interfaces = lines.slice(2).map(line => {
+    const match = /^\s*([A-Za-z0-9_.-]+):\s+(\d+(?:\s+\d+){15})\s*$/.exec(line);
+    assert(match, "Malformed current-network interface inventory"); return match[1];
+  }).sort();
+  assert.deepEqual(interfaces, ["lo"], "Current network namespace contains a non-loopback or duplicate interface");
+  assert(addresses && typeof addresses === "object" && !Array.isArray(addresses));
+  assert.deepEqual(Object.keys(addresses).sort(), ["lo"], "Current address query contains another interface");
+  assert(Array.isArray(addresses.lo) && addresses.lo.some(item => item.family === "IPv4" && item.address === "127.0.0.1"), "Current loopback IPv4 address is missing");
+  assert(addresses.lo.every(item => item.internal === true && ((item.family === "IPv4" && item.address === "127.0.0.1") ||
+    (item.family === "IPv6" && item.address === "::1"))), "Current address query does not describe loopback only");
+  assert.equal(typeof routesIPv4, "string"); assert.equal(typeof routesIPv6, "string");
+  assert(routesIPv4.split("\n").every(line => !line.trim() || line.startsWith("Iface") || line.trim().split(/\s+/)[0] === "lo"), "External IPv4 route in current network namespace");
+  assert(routesIPv6.split("\n").every(line => !line.trim() || line.trim().split(/\s+/).at(-1) === "lo"), "External IPv6 route in current network namespace");
+  return { schema: "contract-p13-current-network-1", sources: { interfaces: "/proc/self/net/dev", addresses: "node:os.networkInterfaces()",
+    routesIPv4: "/proc/self/net/route", routesIPv6: "/proc/self/net/ipv6_route", namespace: "/proc/self/ns/net before and after inventory" },
+    networkNamespaceBefore, networkNamespaceAfter, networkDevices, networkDevicesSHA256: hash(networkDevices), interfaces,
+    addresses: structuredClone(addresses), addressesSHA256: hash(json(addresses)), routesIPv4, routesIPv4SHA256: hash(routesIPv4), routesIPv6, routesIPv6SHA256: hash(routesIPv6) };
+}
 export function prospectiveEvidence({ observed, resources = [], processSamples = [], scope, gateway, expectedAnswer }) {
   const problems = [], check = (condition, message) => { if (!condition) problems.push(message); };
   const analysis = observed?.analysis, backend = observed?.backendReceipt;

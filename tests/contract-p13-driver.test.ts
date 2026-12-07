@@ -5,9 +5,11 @@ import path from "node:path";
 // @ts-expect-error Prospective research helpers do not ship declarations.
 import { executeStudy, campaignSummary, terminalEvidence, stoppedRows, main } from "../scripts/observed-output/contract-p13/runner.mjs";
 // @ts-expect-error Prospective research helpers do not ship declarations.
-import { CAMPAIGN_ID, INPUT_BUNDLE, P13_POLICY, SOURCE_FILES, SYNTHETIC_ANSWER, hash, json, selectedSlots, gatewayConfig, nativeEnvironment, requireNeutralDirectory, prospectiveEvidence, validateEndpointFiles } from "../scripts/observed-output/contract-p13/plan.mjs";
+import { CAMPAIGN_ID, INPUT_BUNDLE, P13_POLICY, SOURCE_FILES, SYNTHETIC_ANSWER, hash, json, selectedSlots, gatewayConfig, nativeEnvironment, requireNeutralDirectory, prospectiveEvidence, validateEndpointFiles, currentNetworkReceipt } from "../scripts/observed-output/contract-p13/plan.mjs";
 // @ts-expect-error Prospective research helpers do not ship declarations.
 import { validateAdmissionClaims, validateAuthorization } from "../scripts/observed-output/contract-p13/admission.mjs";
+// @ts-expect-error Prospective research helpers do not ship declarations.
+import { captureCurrentNetwork } from "../scripts/observed-output/contract-p13/native-run.mjs";
 // @ts-expect-error Research helpers do not ship declarations.
 import { observationStatus } from "../scripts/observed-output/contract-v11/accounting.mjs";
 import { observed, plan, type Data } from "./contract-v11-fixtures.js";
@@ -159,6 +161,63 @@ test("P13 rejects a runtime under a Git ancestor without starting a process", as
     await writeFile(path.join(directory, ".git"), "gitdir: synthetic-only\n");
     await assert.rejects(() => requireNeutralDirectory(nested), /Git ancestry/);
   } finally { await rm(directory, { recursive: true, force: true }); }
+});
+function currentNetworkFixture() {
+  const header = "Inter-|   Receive                                                |  Transmit\n" +
+    " face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed\n";
+  const row = (name: string) => `  ${name}: ${Array(16).fill("0").join(" ")}\n`;
+  const input = { networkNamespaceBefore: "net:[4026532311]", networkNamespaceAfter: "net:[4026532311]", networkDevices: header + row("lo"),
+    addresses: { lo: [{ address: "127.0.0.1", netmask: "255.0.0.0", family: "IPv4", mac: "00:00:00:00:00:00", internal: true, cidr: "127.0.0.1/8" }] },
+    routesIPv4: "Iface\tDestination\tGateway\tFlags\tRefCnt\tUse\tMetric\tMask\tMTU\tWindow\tIRTT\n",
+    routesIPv6: "00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000002 00000000 80200001 lo\n" };
+  const identity = { pid: 900, parentPID: 800, uid: [1001, 1001, 1001, 1001], gid: [1001, 1001, 1001, 1001], groups: [], noNewPrivs: 1,
+    capabilities: Object.fromEntries(["CapInh", "CapPrm", "CapEff", "CapBnd", "CapAmb"].map(key => [key, "0000000000000000"])),
+    namespaces: { net: input.networkNamespaceBefore, mnt: "mnt:[4026531832]", user: "user:[4026531837]", pid: "pid:[4026531836]" } };
+  return { input, identity, row };
+}
+test("P13 network gate uses current proc inventory despite a retained host sysfs mount", async () => {
+  const { input, identity, row } = currentNetworkFixture(), reads: string[] = [];
+  // CI47733266116: the shared mount listed these host interfaces, while the new network namespace contained only lo.
+  const sysfsMountView = ["docker0", "enP14596s1", "eth0", "lo"];
+  assert.notDeepEqual(sysfsMountView, ["lo"]);
+  const capture = (networkDevices: string, after = identity) => captureCurrentNetwork(identity, identity.namespaces.net, {
+    readText: async (file: string) => {
+      reads.push(file); assert(!file.startsWith("/sys/"), "Mounted sysfs must not identify the current network namespace");
+      const values: Record<string, string> = { "/proc/self/net/dev": networkDevices, "/proc/self/net/route": input.routesIPv4, "/proc/self/net/ipv6_route": input.routesIPv6 };
+      assert(Object.hasOwn(values, file), "Only current-process network proc files are allowed"); return values[file];
+    }, getAddresses: () => input.addresses, getIdentity: () => after,
+  });
+  const captured = await capture(input.networkDevices);
+  assert.deepEqual(reads, ["/proc/self/net/dev", "/proc/self/net/route", "/proc/self/net/ipv6_route"]);
+  assert.deepEqual(captured.network.interfaces, ["lo"]); assert.equal(captured.network.sources.interfaces, "/proc/self/net/dev");
+  assert.equal(captured.network.networkDevicesSHA256, hash(input.networkDevices)); assert.deepEqual(captured.identityAfter, identity);
+  assert(!Object.hasOwn(captured.network, "loopbackFlags"), "Bootstrap ioctl flags must not be relabeled as a Node measurement");
+  // An interface with no address is absent from getifaddrs output but present in /proc: it must still stop qualification.
+  await assert.rejects(() => capture(input.networkDevices + row("eth0")), /non-loopback/);
+  const switched = structuredClone(identity); switched.namespaces.net = "net:[4026531833]";
+  await assert.rejects(() => capture(input.networkDevices, switched), /changed during the network inventory/);
+  const privileged = structuredClone(identity); privileged.capabilities.CapEff = "0000000000000001";
+  await assert.rejects(() => capture(input.networkDevices, privileged), /changed during the network inventory/);
+});
+test("P13 current-network receipt rejects stale identity, outside routes, malformed inventory and altered provenance", () => {
+  const { input, row } = currentNetworkFixture(), expected = input.networkNamespaceBefore;
+  const receipt = currentNetworkReceipt(input, expected);
+  assert.deepEqual(currentNetworkReceipt(receipt, expected), receipt);
+  const mutations = [
+    (value: Data) => { value.networkNamespaceBefore = "net:[4026531833]"; },
+    (value: Data) => { value.networkNamespaceAfter = "net:[4026531833]"; },
+    (value: Data) => { value.networkDevices += row("lo"); },
+    (value: Data) => { value.networkDevices += "  eth0: broken counters\n"; },
+    (value: Data) => { value.addresses.lo[0].internal = false; },
+    (value: Data) => { value.addresses.lo = []; },
+    (value: Data) => { value.routesIPv4 += "eth0 00000000 0100007F 0003 0 0 0 00000000 0 0 0\n"; },
+    (value: Data) => { value.routesIPv6 = value.routesIPv6.replace(/lo\n$/, "eth0\n"); },
+  ];
+  for (const mutate of mutations) { const value = structuredClone(input); mutate(value); assert.throws(() => currentNetworkReceipt(value, expected)); }
+  const stale = structuredClone(receipt); stale.sources.interfaces = "/sys/class/net";
+  assert.notDeepEqual(currentNetworkReceipt(stale, expected), stale);
+  const corrupt = structuredClone(receipt); corrupt.networkDevicesSHA256 = "0".repeat(64);
+  assert.notDeepEqual(currentNetworkReceipt(corrupt, expected), corrupt);
 });
 test("P13 public endpoint proof is rejected when stale, even with unchanged zero-price bytes", async () => {
   const directory = await mkdtemp("/tmp/p13-endpoint-proof-test-");

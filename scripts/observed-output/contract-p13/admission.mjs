@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { CAMPAIGN_ID, INPUT_BUNDLE, P13_POLICY, SOURCE_FILES, WORKFLOW, hash, digest, commit, validateSources, selectedSlots, prospectiveEvidence, SYNTHETIC_ANSWER } from "./plan.mjs";
+import { CAMPAIGN_ID, INPUT_BUNDLE, P13_POLICY, SOURCE_FILES, WORKFLOW, hash, digest, commit, validateSources, selectedSlots, prospectiveEvidence, SYNTHETIC_ANSWER, currentNetworkReceipt } from "./plan.mjs";
 import { verified, safe, names, checkedPublicEndpoints } from "../contract-v11/plan.mjs";
 import { observationStatus } from "../contract-v11/accounting.mjs";
 import { validateBundle } from "../contract-v11/bundle.mjs";
@@ -109,11 +109,14 @@ async function checkQualificationEvidence(report, directory) {
   assert.deepEqual(bootstrap.pythonInitialization, { isolated: 1, noSite: 1, bytecodeDisabled: true, optimize: 0 });
   requireUnprivilegedIdentity(node.identity, bootstrap.originalIdentity); requireUnprivilegedIdentity(bootstrap.droppedIdentity, bootstrap.originalIdentity);
   assert.deepEqual(node.identity.namespaces, bootstrap.droppedIdentity.namespaces);
-  for (const network of [bootstrap.network, node]) {
-    assert.deepEqual(network.interfaces, ["lo"]); assert.equal(network.loopbackFlags & 9, 9);
-    assert(network.routesIPv4.split("\n").every(line => !line.trim() || line.startsWith("Iface") || line.trim().split(/\s+/)[0] === "lo"));
-    assert(network.routesIPv6.split("\n").every(line => !line.trim() || line.trim().split(/\s+/).at(-1) === "lo"));
-  }
+  assert.equal(node.schema, "contract-p13-node-identity-2"); assert.deepEqual(node.identityAfter, node.identity);
+  assert.equal(node.network.networkNamespaceBefore, node.identity.namespaces.net);
+  assert.equal(node.network.networkNamespaceAfter, node.identityAfter.namespaces.net);
+  assert.deepEqual(currentNetworkReceipt(node.network, bootstrap.droppedIdentity.namespaces.net), node.network, "Current namespace network receipt or provenance changed");
+  // Preserve the original bootstrap ioctl separately; Node never claims a flags measurement from the shared sysfs mount.
+  assert.deepEqual(bootstrap.network.interfaces, ["lo"]); assert.equal(bootstrap.network.loopbackFlags & 9, 9);
+  assert(bootstrap.network.routesIPv4.split("\n").every(line => !line.trim() || line.startsWith("Iface") || line.trim().split(/\s+/)[0] === "lo"));
+  assert(bootstrap.network.routesIPv6.split("\n").every(line => !line.trim() || line.trim().split(/\s+/).at(-1) === "lo"));
   for (const fds of [bootstrap.standardFDs, node.standardFDs]) {
     assert.equal(fds[0].kind, "devnull"); for (const fd of [0, 1, 2]) assert(["pipe", "regular", "devnull"].includes(fds[fd].kind));
   }

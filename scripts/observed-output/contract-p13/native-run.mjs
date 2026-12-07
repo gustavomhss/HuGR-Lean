@@ -4,12 +4,13 @@
 // No native process, credential access, server or provider request occurs on import.
 import assert from "node:assert/strict";
 import { closeSync, fstatSync, readSync } from "node:fs";
-import { mkdir, readFile, readdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { createServer } from "node:http";
+import { networkInterfaces } from "node:os";
 import path from "node:path";
 import { CLIENT, MODEL, CONTROLS, ROOT, CAMPAIGN_ID, INPUT_BUNDLE, P13_POLICY, SYNTHETIC_ANSWER, SYNTHETIC_USAGE,
   hash, json, validateSources, selectedSlots, gatewayConfig, nativeEnvironment, createRuntime, requireNeutralDirectory,
-  validateEndpointFiles, prospectiveEvidence } from "./plan.mjs";
+  validateEndpointFiles, prospectiveEvidence, currentNetworkReceipt } from "./plan.mjs";
 import { validateAdmission } from "./admission.mjs";
 import { executeStudy, stoppedRows, campaignSummary } from "./runner.mjs";
 import { validateBundle } from "../contract-v11/bundle.mjs";
@@ -42,6 +43,17 @@ function qualificationIdentity(expectedHead) {
   assert(process.env.GITHUB_WORKFLOW_REF?.startsWith("gustavomhss/HuGR-Lean/.github/workflows/contract-p13-replication.yml@"));
   return { head: expectedHead, workflowSHA: expectedHead, runId: process.env.GITHUB_RUN_ID, runAttempt: "1", platform: process.platform };
 }
+export async function captureCurrentNetwork(identity, expectedNamespace, {
+  readText = file => readFile(file, "utf8"), getAddresses = networkInterfaces, getIdentity = readProcessIdentity,
+} = {}) {
+  const networkDevices = await readText("/proc/self/net/dev"), addresses = getAddresses();
+  const routesIPv4 = await readText("/proc/self/net/route"), routesIPv6 = await readText("/proc/self/net/ipv6_route");
+  const identityAfter = getIdentity();
+  assert.deepEqual(identityAfter, identity, "Process identity or namespaces changed during the network inventory");
+  const network = currentNetworkReceipt({ networkNamespaceBefore: identity.namespaces.net, networkNamespaceAfter: identityAfter.namespaces.net,
+    networkDevices, addresses, routesIPv4, routesIPv6 }, expectedNamespace);
+  return { identityAfter, network };
+}
 async function isolatedFixture(file, sourceIdentity) {
   const bytes = await readFile(file), bootstrap = JSON.parse(bytes);
   assert.equal(bootstrap.schema, "contract-p13-ci-network-bootstrap-1"); assert.equal(bootstrap.mode, "fixture"); assert.equal(bootstrap.isolation, "ci-network-only");
@@ -51,14 +63,13 @@ async function isolatedFixture(file, sourceIdentity) {
   const identity = requireUnprivilegedIdentity(readProcessIdentity(), bootstrap.originalIdentity);
   requireUnprivilegedIdentity(bootstrap.droppedIdentity, bootstrap.originalIdentity);
   assert.deepEqual(identity.namespaces, bootstrap.droppedIdentity.namespaces);
-  const interfaces = (await readdir("/sys/class/net")).sort(), flags = Number(await readFile("/sys/class/net/lo/flags", "utf8"));
-  assert.deepEqual(interfaces, ["lo"]); assert.equal(flags & 9, 9);
+  const current = await captureCurrentNetwork(identity, bootstrap.droppedIdentity.namespaces.net);
+  // Bootstrap ioctl is retained as its own measurement. It is not copied or relabeled as a current Node flag reading.
   assert.deepEqual(bootstrap.network.interfaces, ["lo"]); assert.equal(bootstrap.network.loopbackFlags & 9, 9);
-  const routesIPv4 = await readFile("/proc/net/route", "utf8"), routesIPv6 = await readFile("/proc/net/ipv6_route", "utf8");
-  for (const routes of [routesIPv4, bootstrap.network.routesIPv4]) assert(routes.split("\n").every(line => !line.trim() || line.startsWith("Iface") || line.trim().split(/\s+/)[0] === "lo"));
-  for (const routes of [routesIPv6, bootstrap.network.routesIPv6]) assert(routes.split("\n").every(line => !line.trim() || line.trim().split(/\s+/).at(-1) === "lo"));
-  return { bytes, bootstrap, node: { schema: "contract-p13-node-identity-1", identity, standardFDs: requireStandardDescriptors(),
-    bootstrapSHA256: bootstrap.bootstrapSHA256, interfaces, loopbackFlags: flags, routesIPv4, routesIPv6 } };
+  assert(bootstrap.network.routesIPv4.split("\n").every(line => !line.trim() || line.startsWith("Iface") || line.trim().split(/\s+/)[0] === "lo"));
+  assert(bootstrap.network.routesIPv6.split("\n").every(line => !line.trim() || line.trim().split(/\s+/).at(-1) === "lo"));
+  return { bytes, bootstrap, node: { schema: "contract-p13-node-identity-2", identity, ...current, standardFDs: requireStandardDescriptors(),
+    bootstrapSHA256: bootstrap.bootstrapSHA256 } };
 }
 async function fixtureUpstream(syntheticKey, stop) {
   const requests = [], server = createServer((req, res) => {
