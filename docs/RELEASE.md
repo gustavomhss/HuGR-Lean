@@ -21,13 +21,13 @@ contains integrated changes after v0.7.0, including Docker tables, Turborepo
 warning navigation, native foreground HTTP JSON and native Kubernetes pod JSON.
 See the [unreleased changelog](../CHANGELOG.md#unreleased--integrated-delivery-source),
 [extension guide](EXTENSIONS.md), [qualification and benchmarks](benchmark/EXTENSION-RESULTS.md)
-and [research ledger](RESEARCH.md). The final integrated Kubernetes candidate
+and [research ledger](RESEARCH.md). Use the [feature ledger](FEATURES.md) to distinguish integrated routes from registered identity-only and qualified research. The final integrated Kubernetes candidate
 passed Linux and the installed matrix; this is not a new release receipt.
 
 Before assigning a new version or tag, verify the intended final tree and
 package, review documentation/status, complete the applicable release checks,
-and obtain release authorization. Do not include open PR #193 or advertise
-held Kafka/complete-request/Git experiments as active capabilities.
+and obtain release authorization. Do not include pending #193/#217 or advertise
+held Kafka/complete-request experiments or the research-only guarded Git PASS (#218) as active capabilities.
 The numbered release sections below remain unchanged.
 
 ## 0.7.0 — 2026-12-03
