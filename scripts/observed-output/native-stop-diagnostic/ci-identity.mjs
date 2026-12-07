@@ -18,10 +18,22 @@ const EXPECTED_USAGE = Object.freeze({ inputTokens: 42, outputTokens: 7, primary
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const gitRaw = (...args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8", timeout: 10000 });
 const git = (...args) => gitRaw(...args).trim();
+const CAPABILITIES = ["CapInh", "CapPrm", "CapEff", "CapBnd", "CapAmb"];
+
+function checkUnprivilegedIdentity(identity, uid, gid) {
+  assert(Number.isSafeInteger(uid) && uid > 0 && Number.isSafeInteger(gid) && gid > 0);
+  assert.deepEqual(identity.uid, [uid, uid, uid, uid]);
+  assert.deepEqual(identity.gid, [gid, gid, gid, gid]);
+  assert.deepEqual(identity.groups, []);
+  assert.deepEqual(Object.keys(identity.capabilities).sort(), [...CAPABILITIES].sort());
+  for (const name of CAPABILITIES) assert.match(identity.capabilities[name], /^0+$/, `${name} was not cleared`);
+  assert.equal(identity.noNewPrivs, 1);
+}
 
 /** Importable for a local baseline check; importing this module needs no CI environment. */
-export function checkLocalResult(directory, { expectedObserver = "diagnostic" } = {}) {
+export function checkLocalResult(directory, { expectedObserver = "diagnostic", expectedIsolation = "ci-network-only" } = {}) {
   assert(["baseline", "diagnostic"].includes(expectedObserver), "Unknown observer expectation");
+  assert(["user-net", "ci-network-only"].includes(expectedIsolation), "Unknown isolation expectation");
   const artifacts = {};
   const load = name => {
     const bytes = readFileSync(resolve(directory, name));
@@ -55,9 +67,11 @@ export function checkLocalResult(directory, { expectedObserver = "diagnostic" } 
   assert.deepEqual(report.neutralCwdAncestry, runtime.neutralCwdAncestry);
   assert.deepEqual(runtime.neutralCwdAncestry, {
     checkedAncestors: [expectedCwd, `${runtimeRoot}/native-runtime`, runtimeRoot, "/tmp", "/"], gitMarkersFound: [] });
-  const helpers = ["launch-one.py", "run-one.mjs", "owned-process-probe.mjs", "resource-sampler.mjs", "runtime_guard.py"];
+  const helpers = ["launch-one.py", "run-one.mjs", "owned-process-probe.mjs", "resource-sampler.mjs", "runtime_guard.py",
+    "ci_network_bootstrap.py", "ci-network-identity.mjs"];
   const helperSHA256 = Object.fromEntries(helpers.map(name => [name, hash(readFileSync(resolve(ROOT, "diagnostics/native-stop-repro", name)))]));
   assert.deepEqual(report.helperSHA256, helperSHA256); assert.deepEqual(runtime.helperSHA256, helperSHA256);
+  assert.deepEqual(launch.helperSHA256, helperSHA256);
   const modules = expectedObserver === "diagnostic"
     ? { observer: "native-stop-diagnostic/observer.mjs", process: "native-stop-diagnostic/process.mjs" }
     : { observer: "utility-client-lifecycle.mjs", process: "utility-client-lifecycle-process.mjs" };
@@ -125,18 +139,74 @@ export function checkLocalResult(directory, { expectedObserver = "diagnostic" } 
   assert(resources.every(row => row.observerPid === observerPID));
   assert(signals.every(row => row.observerPID === observerPID), "Resource and process probes must share the observer");
   assert.deepEqual(report.networkIsolation, isolation);
-  assert.equal(isolation.mechanism, "fresh user and network namespaces; only loopback UP; no external interface or route");
+  assert.equal(isolation.isolation, expectedIsolation); assert.equal(launch.isolation, expectedIsolation);
   assert.deepEqual(isolation.interfaces, ["lo"]); assert.deepEqual(isolation.externalInterfaces, []);
   assert.equal(isolation.loopbackFlags & 9, 9, "Loopback must be UP and marked LOOPBACK");
   assert.match(isolation.netns, /^net:\[\d+\]$/); assert.match(launch.parentNetns, /^net:\[\d+\]$/);
   assert.notEqual(isolation.netns, launch.parentNetns, "The fixture did not enter a new network namespace");
   assert.match(isolation.userns, /^user:\[\d+\]$/); assert.match(launch.parentUserns, /^user:\[\d+\]$/);
-  assert.notEqual(isolation.userns, launch.parentUserns, "The fixture did not enter a new user namespace");
+  if (expectedIsolation === "user-net") {
+    assert.equal(isolation.mechanism, "fresh user and network namespaces; only loopback UP; no external interface or route");
+    assert.notEqual(isolation.userns, launch.parentUserns, "The fixture did not enter a new user namespace");
+  } else {
+    assert.equal(isolation.mechanism, "fresh network namespace; original user, mount and PID namespaces; runner identity with zero capabilities and no_new_privs; loopback only");
+    assert.equal(isolation.userns, launch.parentUserns);
+    const bootstrap = load("ci-network-bootstrap.json"), node = load("node-identity.json");
+    assert.deepEqual(runtime.nodeIdentity, node);
+    assert.equal(bootstrap.schema, "native-stop-ci-network-bootstrap-1");
+    assert.equal(node.schema, "native-stop-ci-node-identity-1");
+    assert.equal(bootstrap.isolation, expectedIsolation); assert.equal(node.isolation, expectedIsolation);
+    assert.deepEqual(bootstrap.pythonInitialization, { isolated: 1, noSite: 1, bytecodeDisabled: true, optimize: 0 });
+    assert.equal(bootstrap.bootstrapSHA256, helperSHA256["ci_network_bootstrap.py"]);
+    assert.equal(isolation.bootstrapSHA256, bootstrap.bootstrapSHA256);
+    assert.equal(node.bootstrapSHA256, bootstrap.bootstrapSHA256);
+    assert.equal(bootstrap.mechanism, isolation.mechanism);
+    assert.deepEqual(bootstrap.originalIdentity, launch.originalIdentity);
+    const original = launch.originalIdentity, uid = runtimePreparation.identity.uid, gid = runtimePreparation.identity.gid;
+    assert.deepEqual(original.uid, [uid, uid, uid, uid]); assert.deepEqual(original.gid, [gid, gid, gid, gid]);
+    assert.equal(original.namespaces.net, launch.parentNetns); assert.equal(original.namespaces.user, launch.parentUserns);
+    assert.equal(original.namespaces.mnt, launch.parentMntns); assert.equal(original.namespaces.pid, launch.parentPidns);
+    for (const name of ["net", "user", "mnt", "pid"]) assert.match(original.namespaces[name], new RegExp(`^${name}:\\[\\d+\\]$`));
+    for (const identity of [bootstrap.droppedIdentity, isolation.launcherIdentity, node.identity]) {
+      checkUnprivilegedIdentity(identity, uid, gid);
+      assert(Number.isSafeInteger(identity.pid) && identity.pid > 0);
+      assert.equal(identity.namespaces.net, isolation.netns);
+      for (const name of ["user", "mnt", "pid"]) assert.equal(identity.namespaces[name], original.namespaces[name]);
+    }
+    assert.equal(isolation.pidns, original.namespaces.pid);
+    assert.equal(isolation.mntns, original.namespaces.mnt);
+    assert.equal(bootstrap.droppedIdentity.pid, isolation.launcherIdentity.pid);
+    assert.equal(node.identity.pid, observerPID);
+    assert.equal(bootstrap.inheritedFDsClosed, true);
+    for (const descriptors of [bootstrap.standardFDs, node.standardFDs]) {
+      assert.deepEqual(Object.keys(descriptors).sort(), ["0", "1", "2"]);
+      for (const descriptor of Object.values(descriptors))
+        assert(["pipe", "regular", "devnull"].includes(descriptor.kind), "Inherited standard descriptor is outside this isolation contract");
+      assert.equal(descriptors["0"].kind, "devnull");
+    }
+    assert.deepEqual(bootstrap.network, { interfaces: isolation.interfaces, loopbackFlags: isolation.loopbackFlags,
+      routesIPv4: isolation.routesIPv4, routesIPv6: isolation.routesIPv6 });
+    const times = [bootstrap.startedAtUtc, bootstrap.completedAtUtc, node.observedAtUtc].map(Date.parse);
+    assert(times.every(Number.isFinite) && times[0] <= times[1] && times[1] <= times[2]);
+    const available = samples.flatMap(row => row.ownedProcesses).filter(row => row.status && !Object.hasOwn(row.status, "ok"));
+    for (const row of available) {
+      const status = row.status;
+      for (const name of ["Uid", "Gid"]) assert.match(status[name], /^\d+(?:\s+\d+){3}$/);
+      assert.equal(status.Groups, "");
+      checkUnprivilegedIdentity({ uid: status.Uid.split(/\s+/).map(Number), gid: status.Gid.split(/\s+/).map(Number),
+        groups: [], capabilities: Object.fromEntries(CAPABILITIES.map(name => [name, status[name]])),
+        noNewPrivs: Number(status.NoNewPrivs) }, uid, gid);
+    }
+    assert(available.some(row => row.pid === observerPID), "No unprivileged controller sample was retained");
+    const backend = report.observed.backendReceipt.worker;
+    assert(available.some(row => row.pid === backend.pid && row.starttimeClockTicks === backend.starttime),
+      "No unprivileged native backend sample with matching process-start identity was retained");
+  }
   assert.equal(launch.providerCredentialsForwarded, false);
   assert(isolation.routesIPv4.split("\n").every(line => !line.trim() || line.startsWith("Iface") || line.trim().split(/\s+/)[0] === "lo"));
   assert(isolation.routesIPv6.split("\n").every(line => !line.trim() || line.trim().split(/\s+/).at(-1) === "lo"));
   return { status: "verified", scope: "One synthetic local workflow; no real-provider or historical-cause claim",
-    observer: expectedObserver, requests: 1, observedModelCalls: analysis.observedModelCalls,
+    observer: expectedObserver, isolation: expectedIsolation, requests: 1, observedModelCalls: analysis.observedModelCalls,
     expectedSyntheticUsage: EXPECTED_USAGE, observedSyntheticUsage: actualUsage, cleanupComplete: owner.cleanupComplete,
     capture: { resourceEnvironments: environments.length, resourceSamples: samples.length, processSamples: signals.length, observerPID }, artifacts };
 }

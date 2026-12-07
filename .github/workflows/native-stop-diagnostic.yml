@@ -57,6 +57,8 @@ jobs:
         run: |
           set -euo pipefail
           test -x /usr/bin/unshare
+          test -x /usr/bin/sudo
+          test -x /usr/bin/python3
           npm install --prefix "$RUNNER_TEMP/native-stop-host" --save-exact --ignore-scripts --no-audit --no-fund \
             opencode-linux-x64@1.18.17 2>&1 | tee "$INTEGRATION_EVIDENCE/opencode-install.log"
           node scripts/observed-output/codemode-native-dependencies-install.mjs \
@@ -71,6 +73,8 @@ jobs:
           npm run structure 2>&1 | tee "$INTEGRATION_EVIDENCE/structure.log"
           npm run typecheck 2>&1 | tee "$INTEGRATION_EVIDENCE/typecheck.log"
           python3 diagnostics/native-stop-repro/test_runtime_guard.py 2>&1 | tee "$INTEGRATION_EVIDENCE/runtime-guard-tests.log"
+          python3 diagnostics/native-stop-repro/test_ci_network_bootstrap.py 2>&1 | tee "$INTEGRATION_EVIDENCE/ci-network-bootstrap-tests.log"
+          node --test diagnostics/native-stop-repro/test-ci-network-identity.mjs 2>&1 | tee "$INTEGRATION_EVIDENCE/ci-network-identity-tests.tap"
           node --max-old-space-size=384 --import tsx --test --test-concurrency=1 --test-reporter=tap \
             tests/observed-output-native-stop-diagnostic.test.ts \
             tests/observed-output-utility-client-lifecycle.test.ts \
@@ -84,8 +88,9 @@ jobs:
             --node "$(realpath "$(command -v node)")" \
             --opencode "$RUNNER_TEMP/native-stop-host/node_modules/opencode-linux-x64/bin/opencode" \
             --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" --observer diagnostic \
+            --isolation ci-network-only \
             2>&1 | tee "$INTEGRATION_EVIDENCE/fixture-input-verification.log"
-      - name: Run one synthetic fixture in an isolated user and network namespace
+      - name: Run one synthetic fixture in an isolated network as the unprivileged runner
         id: fixture
         run: |
           set -euo pipefail
@@ -94,6 +99,7 @@ jobs:
             --node "$(realpath "$(command -v node)")" \
             --opencode "$RUNNER_TEMP/native-stop-host/node_modules/opencode-linux-x64/bin/opencode" \
             --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" --observer diagnostic \
+            --isolation ci-network-only \
             2>&1 | tee "$INTEGRATION_EVIDENCE/local-fixture.log"
       - name: Require exact local answer, SDK usage, captures and complete owned cleanup
         if: ${{ always() && steps.identity.outcome == 'success' && steps.fixture.outcome != 'skipped' }}

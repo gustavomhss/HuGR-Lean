@@ -12,6 +12,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { startResourceSampling } from "./resource-sampler.mjs";
 import { ownedProcessProbe } from "./owned-process-probe.mjs";
+import { CI_NETWORK_MECHANISM, readProcessIdentity, requireUnprivilegedIdentity, requireStandardDescriptors } from "./ci-network-identity.mjs";
 import { ENVIRONMENT, MODEL, OPENROUTER_BODY, clientConfig, validateConfiguration, validateModel } from "../../scripts/observed-output/utility-client.mjs";
 import { execute } from "../../scripts/observed-output/utility-client-lifecycle-process.mjs";
 import { prepareNativeDependencies, validatePreparedNativeDependencies } from "../../scripts/observed-output/utility-client-dependencies.mjs";
@@ -41,7 +42,7 @@ assert.equal(hash(system), "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae589
 assert.deepEqual(input.originalConfig, clientConfig(system), "Input config differs from the frozen native contract");
 assert.equal(input.provenance.qualifiedMethodCommit, "3ca6ca31fd295cd8d313da84e31062392cf8b7be");
 assert.equal(input.provenance.deliveredIntegrationCommit, "80c272530e37173669b3d5192e2d7b6d383e447d");
-const helperSHA256 = Object.fromEntries(await Promise.all(["launch-one.py", "run-one.mjs", "owned-process-probe.mjs", "resource-sampler.mjs", "runtime_guard.py"]
+const helperSHA256 = Object.fromEntries(await Promise.all(["launch-one.py", "run-one.mjs", "owned-process-probe.mjs", "resource-sampler.mjs", "runtime_guard.py", "ci_network_bootstrap.py", "ci-network-identity.mjs"]
   .map(async name => [name, hash(await readFile(path.join(HERE, name)))])));
 const effectiveProcessFile = observerChoice === "baseline"
   ? path.join(ROOT, "scripts/observed-output/utility-client-lifecycle-process.mjs")
@@ -51,11 +52,33 @@ const effectiveSources = { observer: { file: observerFile, sha256: hash(await re
 const isolation = JSON.parse(await readFile(path.join(out, "network-isolation.json")));
 assert.equal(await readlink("/proc/self/ns/net"), isolation.netns);
 assert.deepEqual(isolation.interfaces, ["lo"]); assert.deepEqual(isolation.externalInterfaces, []);
+assert(["user-net", "ci-network-only"].includes(isolation.isolation));
+let nodeIdentity = null;
+if (isolation.isolation === "ci-network-only") {
+  const launch = JSON.parse(await readFile(path.join(out, "launch-intent.json")));
+  const bootstrap = JSON.parse(await readFile(path.join(out, "ci-network-bootstrap.json")));
+  assert.equal(launch.isolation, "ci-network-only"); assert.equal(bootstrap.schema, "native-stop-ci-network-bootstrap-1");
+  assert.equal(bootstrap.isolation, "ci-network-only"); assert.equal(isolation.mechanism, CI_NETWORK_MECHANISM);
+  assert.deepEqual(bootstrap.originalIdentity, launch.originalIdentity);
+  assert.equal(bootstrap.bootstrapSHA256, helperSHA256["ci_network_bootstrap.py"]);
+  assert.equal(isolation.bootstrapSHA256, bootstrap.bootstrapSHA256); assert.equal(bootstrap.inheritedFDsClosed, true);
+  requireUnprivilegedIdentity(bootstrap.droppedIdentity, launch.originalIdentity);
+  requireUnprivilegedIdentity(isolation.launcherIdentity, launch.originalIdentity);
+  const identity = requireUnprivilegedIdentity(readProcessIdentity(), launch.originalIdentity);
+  assert.equal(identity.namespaces.net, isolation.netns);
+  const standardFDs = requireStandardDescriptors();
+  nodeIdentity = { schema: "native-stop-ci-node-identity-1", isolation: "ci-network-only", identity,
+    bootstrapSHA256: bootstrap.bootstrapSHA256, observedAtUtc: new Date().toISOString(), standardFDs };
+  await writeFile(path.join(out, "node-identity.json"), json(nodeIdentity), { flag: "wx" });
+}
 const runtimePreparation = JSON.parse(await readFile(path.join(out, "runtime-preparation.json")));
 const runtimeRoot = runtimePreparation.runtimeRoot;
 assert.equal(path.dirname(runtimeRoot), await realpath("/tmp")); assert(path.basename(runtimeRoot).startsWith("louis100-native-stop-"));
 assert.equal(await realpath(runtimeRoot), runtimeRoot); const rootStat = await lstat(runtimeRoot); assert(rootStat.isDirectory());
 assert.equal(rootStat.dev, runtimePreparation.identity.device); assert.equal(rootStat.ino, runtimePreparation.identity.inode);
+if (nodeIdentity) {
+  assert.equal(rootStat.uid, nodeIdentity.identity.uid[0]); assert.equal(rootStat.gid, nodeIdentity.identity.gid[0]);
+}
 const runtime = path.join(runtimeRoot, "native-runtime"), cwd = path.join(runtime, "cwd"), context = path.join(runtime, "current");
 const configDirectory = path.join(context, "config/opencode");
 for (const directory of [cwd, configDirectory, "data", "cache", "state", "home"].map(value => path.isAbsolute(value) ? value : path.join(context, value)))
@@ -130,13 +153,13 @@ try {
     OPENCODE_TEST_HOME: path.join(context, "home"), OPENCODE_CONFIG_CONTENT: json(config), OTEL_EXPORTER_OTLP_ENDPOINT: "" };
   await save("input.json", inputBytes); await save("prompt.txt", user); await save("system.txt", system); await save("config.json", json(config));
   await save("runtime.json", json({ observerChoice, effectiveSources, helperSHA256, qualifiedSourceHashes: pins.sourcesSHA256,
-    binary, nativeDependenciesRoot, runtimeRoot, runtimePreparation, neutralCwdAncestry: { checkedAncestors, gitMarkersFound: [] },
+    binary, nativeDependenciesRoot, runtimeRoot, runtimePreparation, nodeIdentity, neutralCwdAncestry: { checkedAncestors, gitMarkersFound: [] },
     cwd, configDirectory, environmentKeys: Object.keys(env).sort(), inheritedProviderCredentials: false,
     homeIsolation: env.OPENCODE_TEST_HOME, dataIsolation: env.XDG_DATA_HOME, inputSHA256: hash(inputBytes), promptSHA256: hash(user),
     historicalCandidateSourceTree: input.historicalCandidateSourceTree, inputProvenance: input.provenance, sdk: MODEL.sdk,
     nodeRuntime: { executable: process.execPath, version: process.version },
     limits: { workflows: 1, outerMilliseconds: 75000, workMilliseconds: 60000, cleanupReserveMilliseconds: 10000, retriesByOperator: 0 },
-    differencesFromP12: ["synthetic loopback provider in fresh user/network namespace", "no real key; fresh isolated data/cache/state/home",
+    differencesFromP12: [isolation.isolation === "ci-network-only" ? "synthetic loopback provider in fresh network namespace; original runner identity without privileges" : "synthetic loopback provider in fresh user/network namespace", "no real key; fresh isolated data/cache/state/home",
       "only current contract context is prepared", "small model fixed to same local route; LSP/formatter disabled as in qualified fixture",
       "60s diagnostic work cap within75s outer cap; same native cleanup bounds", "100ms resource/process sampling; no ptrace", "synthetic42/7 token usage is not model evidence"] }));
   prepared = await prepareNativeDependencies({ dependenciesRoot: nativeDependenciesRoot, configDirectory, env });

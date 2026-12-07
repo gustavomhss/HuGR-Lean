@@ -40,12 +40,16 @@ user/system inputs are the quantities held equal here.
    a fresh runtime directly under explicit `/tmp` (never ambient `TMPDIR`),
    rejects every `.git` ancestor and records the directory's device/inode.
    It replaces its environment with fixed PATH, locale and timezone values.
-3. `/usr/bin/unshare --user --map-root-user --net` creates new user/network
-   namespaces only. PID, process group, session and mount namespaces are not
-   deliberately changed by this launcher. The inside entry verifies a changed
-   network namespace, only interface `lo`, and no external routes. It brings
-   loopback up with a scoped `SIOCSIFFLAGS` ioctl; the host's network interfaces
-   are untouched. No new external interface or route is created.
+3. The closed `--isolation` choice selects one of two explicit preparations.
+   The default `user-net` uses `/usr/bin/unshare --user --map-root-user --net`,
+   preserving the original local baseline mechanism. CI explicitly selects
+   `ci-network-only`: a small privileged bootstrap creates only a new network
+   namespace and brings up its `lo`, then removes privileges before executing the
+   child launcher, supervisor, Node, controller or OpenCode. The CI path preserves
+   user, PID and mount namespaces, and requires the original nonzero runner
+   UID/GID, no supplementary groups, zero capabilities and `NoNewPrivs:1`.
+   Both paths require only loopback and no external interface or route.
+   No automatic fallback selects another path when preparation is denied.
 4. The existing `codemode-process-supervisor.py` runs the pinned Node worker
    under a 75,000 ms cap and retains `supervision/descendants.json`.
 5. `run-one.mjs` starts the synthetic HTTP server on `127.0.0.1` only. It builds a
@@ -102,7 +106,7 @@ Required existing runtimes:
 | Node | v24.22.3; SHA-256 `a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01` |
 | OpenCode |1.18.17; SHA-256 `2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2` |
 | Config dependency tree | `@opencode-ai/plugin`1.18.17; 3,649 files; SHA-256 `dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db` |
-| Platform | Linux with Python3, `ctypes`, `fcntl`, `/proc`, `/usr/bin/unshare`, and user/network namespace support |
+| Platform | Linux with Python3, `ctypes`, `fcntl`, `/proc` and `/usr/bin/unshare`; default mode requires user/network namespaces, explicit CI mode requires the hosted runner administrative bootstrap |
 
 The local defaults point to the already prepared official Node, pinned OpenCode,
 and pinned dependency source. CI can supply their installed paths with arguments;
@@ -164,7 +168,7 @@ network/launch/runtime records, the input, config and outer supervision.
 The fresh external runtime is retained separately and is outside the publication
 archive; `runtime-preparation.json` and `runtime.json` retain its path, identity,
 ancestry checks, and pinned dependency receipts. The runtime receipt records
-SHA-256 of all five execution helpers, including `runtime_guard.py`, and the
+SHA-256 of every execution helper, including runtime and CI isolation guards, and the
 effective observer/process modules. The earlier baseline's exclusions are
 documented separately with its immutable archive.
 
@@ -175,7 +179,7 @@ accounting and normal/forced cleanup behavior with these exact input bytes. It
 does not explain the historical P12 stop. This one run adds same-execution
 resource/process observations and reproduces the neutral-cwd/current-config
 layout. Its differences are explicit: loopback synthetic provider, fresh isolated
-data/home, only the current context, user/network namespaces,100ms sampling,
+data/home, only the current context, explicitly recorded namespace/privilege preparation,100ms sampling,
 60,000ms work budget with a10,000ms cleanup reserve inside75,000ms outer cap,
 and no real provider latency or responses. A pass would narrow the investigation;
 it would not establish the cause of P12 or authorize a new external campaign.
@@ -190,3 +194,39 @@ projectID differed from the `global` scope used by P12 and qualification. The
 explicit `/tmp` runtime guard is a prospective preparation correction, with its
 own offline regression tests; it does not change or rerun the baseline. No
 historical event parser is relaxed.
+
+## Hosted Linux CI isolation profile
+
+The hosted CI profile uses the runner's documented administrative capability
+only to prepare a private network. [GitHub documents passwordless sudo on its
+hosted Linux VMs](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
+The bootstrap does not modify AppArmor, seccomp, sysctl, sudoers or UID/GID maps.
+It creates no host interface, route, firewall rule, mount or persistent namespace.
+A denied preparation or privilege drop terminates the attempt before the fixture.
+
+Before the unprivileged launcher runs, the four real/effective/saved/filesystem
+UID and GID values must equal the original nonzero runner IDs. Supplementary
+groups must be empty, `CapInh`, `CapPrm`, `CapEff`, `CapBnd` and `CapAmb` must all
+be zero, and `NoNewPrivs` must be 1. The launcher and Node independently verify the
+resulting identity. The sampler records those same status fields for owned
+processes; the result checker verifies the available samples. Native cleanup
+ownership and all existing response/accounting gates remain required.
+
+The bootstrap closes extra inherited descriptors and rejects socket-valued
+standard descriptors before executing the worker. Environment construction never
+forwards provider credentials, proxies or agent sockets. Network namespace
+isolation does not create a filesystem or adversarial sandbox: filesystem paths
+are still shared with the CI job, and pathname-based Unix sockets are outside
+this network-only claim. This controlled fixture executes the pinned native
+client with model tools disabled and no external plugins configured, using fresh
+configuration and data. Internal native plugin initialization may still occur.
+
+[`no_new_privs` is inherited across fork and exec and cannot be unset](https://docs.kernel.org/userspace-api/no_new_privs.html).
+It supplements the explicit identity/capability drop; it does not remove
+privileges already held by a process. The result gate therefore verifies actual
+post-drop status instead of accepting intended bootstrap arguments alone.
+
+The earlier [CI preparation failure](results/ci-preparation-47725011664/README.md)
+is retained separately. It failed at `uid_map` before starting the controller or
+OpenCode. Its original artifact, test logs and failure are not replaced by the
+new profile or by a later qualification result.

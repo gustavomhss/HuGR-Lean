@@ -1,7 +1,8 @@
 import { readFileSync, readlinkSync, appendFileSync, writeFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 
-const statusKeys = new Set(['Name', 'State', 'Pid', 'PPid', 'NSpid', 'Threads', 'VmPeak', 'VmSize', 'VmHWM', 'VmRSS', 'RssAnon', 'RssFile', 'RssShmem']);
+const statusKeys = new Set(['Name', 'State', 'Pid', 'PPid', 'NSpid', 'Threads', 'VmPeak', 'VmSize', 'VmHWM', 'VmRSS', 'RssAnon', 'RssFile', 'RssShmem',
+  'Uid', 'Gid', 'Groups', 'CapInh', 'CapPrm', 'CapEff', 'CapBnd', 'CapAmb', 'NoNewPrivs']);
 const memKeys = new Set(['MemTotal', 'MemAvailable', 'MemFree', 'Cached', 'SwapTotal', 'SwapFree']);
 const cgroupFiles = ['memory.max', 'memory.high', 'memory.current', 'memory.peak', 'memory.events', 'memory.events.local', 'memory.swap.max', 'memory.swap.current', 'pids.max', 'pids.current', 'pids.peak', 'pids.events', 'cpu.max'];
 function read(path) {

@@ -84,9 +84,14 @@ reject Git-scoped runtimes and prove independence from an ambient `TMPDIR`.
 The fresh runtime records its device/inode, lives outside the checkout, and owns
 the native cwd, config, data, cache, state, test-home and temporary directories.
 The launcher forwards only fixed safe environment keys and a synthetic local
-key. The native children and local controller run in a fresh user/network
-namespace containing loopback only. No real provider route is enabled by this
-driver, and no new external campaign is authorized by a successful local test.
+key. The native children and local controller use a private network namespace
+containing loopback only. The default local profile creates a user namespace;
+the explicit hosted-CI profile preserves it and drops the short administrative
+bootstrap back to the original nonzero runner IDs before executing the fixture.
+All capability sets and supplementary groups are empty and `NoNewPrivs` is 1.
+The actual profile and identities are retained and independently checked.
+No real provider route is enabled by this driver, and no new external campaign
+is authorized by a successful local test.
 
 ## Required Linux qualification
 
@@ -106,3 +111,21 @@ The PR records the exact-candidate Linux run, independent final review and merge
 verification. Passing that gate supports this diagnostic path only. A future
 external campaign still requires its own prospective scope, source identity,
 budget and authorization; P10 HOLD, P11 STOP and P12 STOP remain intact.
+
+## Preserved CI preparation failure
+
+[CI run 47725011664](results/ci-preparation-47725011664/README.md), on candidate
+`2c135bfdb4f8f9ac19f48f37b9052c692f495ad8`, passed structure, typecheck, build,
+15 TypeScript regressions, three Python guard tests, and input/runtime verification.
+It stopped at `unshare: write failed /proc/self/uid_map: Operation not permitted`.
+The only fixture outputs were launch intention and fresh runtime preparation;
+no controller, native client or model request started. The result checker
+correctly rejected the absent report. The exact 26-member GitHub artifact is
+retained with its manifest, SHA-256 and job metadata.
+
+The prospective CI profile uses the hosted runner's documented administrative
+capability for a network-only bootstrap, then removes that authority before the
+fixture. It never repeats the denied UID mapping, changes host security policy,
+or falls back to the host network. This is an explicit change in preparation,
+not evidence about P12's original SIGKILL and not a successful qualification
+until its own exact-candidate CI and independent result checks pass.

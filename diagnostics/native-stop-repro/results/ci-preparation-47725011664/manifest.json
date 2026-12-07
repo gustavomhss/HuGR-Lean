@@ -1,0 +1,291 @@
+{
+  "schema": "native-stop-ci-preparation-failure-1",
+  "runURL": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47725011664",
+  "runID": 47725011664,
+  "attempt": 1,
+  "jobID": 146321138470,
+  "candidateSHA": "2c135bfdb4f8f9ac19f48f37b9052c692f495ad8",
+  "candidateTree": "03f6362ad15175495bf6cd3fa78f4f000a2d1d8a",
+  "status": "FAIL before controller or native process launch",
+  "observedError": "unshare: write failed /proc/self/uid_map: Operation not permitted",
+  "causeBeyondUIDMapDenial": "unknown; do not attribute to AppArmor without evidence",
+  "fixtureControllerStarted": false,
+  "nativeHostStarted": false,
+  "modelRequests": 0,
+  "realProviderCalls": 0,
+  "qualifiedLocalResult": false,
+  "passedPriorChecks": [
+    "candidate/source identity",
+    "structure",
+    "typecheck",
+    "15 TypeScript process/lifecycle tests",
+    "3 Python runtime guard tests",
+    "build",
+    "runtime/dependency/input verification"
+  ],
+  "fixtureReceipts": [
+    "home/runner/work/HuGR-Lean/HuGR-Lean/diagnostics/native-stop-repro/run-1/launch-intent.json",
+    "home/runner/work/HuGR-Lean/HuGR-Lean/diagnostics/native-stop-repro/run-1/runtime-preparation.json"
+  ],
+  "artifact": {
+    "id": 16019536726,
+    "bytes": 22029,
+    "sha256": "5ded3a09de67c6d4704048d68e520f6f9a29fb49f049d642446e9bb3ecd37851",
+    "members": [
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/fixture-input-verification.log",
+        "bytes": 1529,
+        "sha256": "97a787899a6235fc6ba855eee266020116a5a3bcb18d0074f93ffca1885b8f65"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/focused-tests.tap",
+        "bytes": 3625,
+        "sha256": "33569a13f629aea8c0d416cec8c3ba717eb91fac5f0debd26a43fcd9977fcc1f"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/candidate-identity.json",
+        "bytes": 4789,
+        "sha256": "78c6958540678e201b2c0ac30bd705c0a510da6b4292eb43accb461893b07929"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/build.log",
+        "bytes": 51,
+        "sha256": "a100bc7e8dda258eaf5b9120e8679ac68171a84a0ab29c63e0f239cf7d885037"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/identity.log",
+        "bytes": 109,
+        "sha256": "65d61c72c0833ed5357ff66e127fc71986c8878f6d34139037d2059907ded352"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/local-fixture.log",
+        "bytes": 66,
+        "sha256": "6b50086233b9e3c0f8f5ac5e8094da06d7a05f1c3be0b88baf49578943392a94"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/native-dependency-installation/command.json",
+        "bytes": 2384,
+        "sha256": "423c2d2c6220873e662b266055a816b60065cd22cc5f51e2b8760eaa1a73cffd"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/native-dependency-installation/descendants.json",
+        "bytes": 423,
+        "sha256": "72be3d7bfd6e95189e5ec198c76bf6f1a7c0d0dc405afd55557dbdf29bdc0b56"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/native-dependency-installation/npm-globalconfig",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/native-dependency-installation/npm-userconfig",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/native-dependency-installation/report.json",
+        "bytes": 8531,
+        "sha256": "2421dd4dd332959f8633d4d7d96b2ffa9348b005ab2628423e0609cf3d109e23"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/native-dependency-installation/stderr.log",
+        "bytes": 209,
+        "sha256": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/native-dependency-installation/stdout.log",
+        "bytes": 25,
+        "sha256": "004fe3e96d22125f74e06c37012dd1151492c34d8e5bb3a783b914f399cc6b67"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/native-dependency-installation.log",
+        "bytes": 208,
+        "sha256": "e022a67c739a9f6d4c885b1a97c9d9b93a5597de2939686765b4649af2179b7c"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/node-distribution.json",
+        "bytes": 457,
+        "sha256": "170634521f4126dbe628d2fa61f0de07978aab3ae82f9bf010c27cb9a0425bf8"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/node-runtime.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/npm-ci.log",
+        "bytes": 27,
+        "sha256": "770209950468106ac8734dcf94fcd69c5185bef5e90ef288ceaae8205d2593fe"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/opencode-install.log",
+        "bytes": 23,
+        "sha256": "da13ab9d025b19c91553bc7d4c450975d3e4e36dd7c5fef6f223f8008ba39547"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/result-identity.json",
+        "bytes": 5010,
+        "sha256": "f643188abd0284070d2489ade8b53ad953ab286f0a9774e5ca3222a1c371324d"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/result-verification.log",
+        "bytes": 910,
+        "sha256": "e3555873bf4425404cb4172057b7465a81d009d224ad37d000807aebd847f774"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/runtime-guard-tests.log",
+        "bytes": 499,
+        "sha256": "ad6b23c5682f3e5fb5eb3013ee830ce003fcd2157695e0dad4d83aa23b574bfa"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/structure.log",
+        "bytes": 1970,
+        "sha256": "35520bb3368b68bc6394e269e604e86aa0c06aa1e016104fbf29735f40156d81"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/typecheck.log",
+        "bytes": 45,
+        "sha256": "b7203e4957545193aa833b1852519fb3f6da517145e9678628180300e042ddd3"
+      },
+      {
+        "path": "tmp/lean-native-stop-diagnostic-47725011664-1/upload-manifest.json",
+        "bytes": 19252,
+        "sha256": "238b3a0acd288a0ea1750e9a9b0cdaf6e6758676ea93c5b3917643ebe9ae89e9"
+      },
+      {
+        "path": "home/runner/work/HuGR-Lean/HuGR-Lean/diagnostics/native-stop-repro/run-1/launch-intent.json",
+        "bytes": 2291,
+        "sha256": "9deb3e0b2432fbd2027ed28eec64c6e45c833a985ee038841110376ff7019a87"
+      },
+      {
+        "path": "home/runner/work/HuGR-Lean/HuGR-Lean/diagnostics/native-stop-repro/run-1/runtime-preparation.json",
+        "bytes": 628,
+        "sha256": "fa4e213b01a9335de356257997b97471b6dc39d1ebb650dd8a6a962b3ad9c00b"
+      }
+    ]
+  },
+  "githubAPI": {
+    "jobs": {
+      "jobs": [
+        {
+          "id": 146321138470,
+          "name": "Linux local fixture and owned process diagnostics",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 47725011664,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Prepare fresh evidence and select the official Node distribution",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify exact candidate and additions since delivered P12 closure",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Install the package dependencies without scripts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Prepare pinned host and complete native dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Check structure, types, focused lifecycle tests and build",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Verify the local fixture inputs without executing OpenCode",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run one synthetic fixture in an isolated user and network namespace",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 9
+            },
+            {
+              "name": "Require exact local answer, SDK usage, captures and complete owned cleanup",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 10
+            },
+            {
+              "name": "Inventory retained evidence and explicit upload exclusions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 24
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25
+            }
+          ]
+        }
+      ]
+    },
+    "artifacts": {
+      "artifacts": [
+        {
+          "id": 16019536726,
+          "name": "native-stop-diagnostic-2c135bfdb4f8f9ac19f48f37b9052c692f495ad8-47725011664-1",
+          "size_in_bytes": 22029,
+          "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/artifacts/16019536726",
+          "archive_download_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/artifacts/16019536726/zip",
+          "expired": false,
+          "created_at": "2026-12-07T00:50:42Z",
+          "expires_at": "2027-03-07T00:50:07Z",
+          "updated_at": "2026-12-07T00:50:42Z",
+          "digest": "sha256:5ded3a09de67c6d4704048d68e520f6f9a29fb49f049d642446e9bb3ecd37851",
+          "workflow_run": {
+            "id": 47725011664,
+            "repository_id": 1409168048,
+            "head_repository_id": 1409168048,
+            "head_branch": "codex/lean-native-stop-followup-20261206",
+            "head_sha": "2c135bfdb4f8f9ac19f48f37b9052c692f495ad8"
+          }
+        }
+      ]
+    }
+  },
+  "disposition": "Preserved exact archive; no retry of unchanged candidate; any new isolation mechanism is a prospective source change."
+}
