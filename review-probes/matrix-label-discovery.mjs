@@ -19,12 +19,19 @@ const report = { probeSha: process.env.GITHUB_SHA, productBase: '1be5c90a3b8b429
   scope: 'Discovery only; unchanged product; no installed or harness qualification', version,
   rawUploaded: false, samples: [] };
 try {
-  for (const [name, runId, attempt] of [['scipy-blas', '47792217850', '2']]) {
-    const args = ['run', 'view', runId, '--repo', 'scipy/scipy', '--log', '--attempt', attempt];
+  for (const [name, repository, runId, attempt] of [
+    ['curl-nonnative', 'curl/curl', '47806995801', '1'],
+    ['curl-windows', 'curl/curl', '47806995843', '1'],
+    ['vite-matrix', 'vitejs/vite', '47810029436', '1'],
+  ]) {
+    const args = ['run', 'view', runId, '--repo', repository, '--log', '--attempt', attempt];
     const captureStartedAt = new Date().toISOString();
     const result = native(args);
-    assert.equal(result.error, undefined, name + ': gh spawn failed');
-    assert.equal(result.status, 0, name + ': gh did not complete');
+    if (result.error || result.status !== 0) {
+      report.samples.push({ name, repository, runId, args, captureStartedAt,
+        nativeExecutions: 1, status: 'capture_failed_or_exceeded_bound', nativeStatus: result.status });
+      continue;
+    }
     const bytes = result.stdout;
     writeFileSync(path.join(capture, name + '.log'), bytes, { mode: 0o600 });
     const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
@@ -37,7 +44,7 @@ try {
       const pair = fields[0] + '\t' + fields[1];
       jobs.set(pair, (jobs.get(pair) ?? 0) + 1);
     }
-    const metadata = native(['api', 'repos/scipy/scipy/actions/runs/' + runId]);
+    const metadata = native(['api', 'repos/' + repository + '/actions/runs/' + runId]);
     assert.equal(metadata.status, 0);
     const run = JSON.parse(metadata.stdout);
     const sample = { name, runId, args, captureStartedAt, nativeExecutions: 1, nativeStatus: 0,
