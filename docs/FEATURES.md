@@ -18,7 +18,7 @@ fixture directory or decoder is not an assertion of universal compaction.
 | Surface | Owner | Admission / preservation |
 | --- | --- | --- |
 | `hugr-lean/core` | [core](../src/core/MANUAL.md) | Pure filter, automatic and structured APIs; no command execution or persistence. Source-backed evidence and strict smaller-byte acceptance. |
-| `summarize()` | [core](../src/core/MANUAL.md#summarization) | Separate lossy/recovery contract for bounded eligible text; callers must save before exposing material summaries. Not the conservative API. |
+| `summarize()` | [core](../src/core/MANUAL.md) | Separate lossy/recovery contract for bounded eligible text; callers must save before exposing material summaries. Not the conservative API. |
 | Root / `hugr-lean/server` | [OpenCode adapter](../src/opencode/MANUAL.md) | Native after-hook and bounded MCP text blocks; host owns execution and metadata; default summarize mode, configurable lossless mode and recall. |
 | `hugr-lean/raw` | [raw](../src/raw/MANUAL.md) | Local exact-string store, capacity/TTL/lock bounds, optional eviction and caller-managed access control. |
 | `hugr-lean filter` | [CLI](../src/cli/MANUAL.md) | Captured stdin, actual exit/completeness, explicit command or structured format; exact passthrough on refusal; never executes the command. |
