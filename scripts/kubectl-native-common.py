@@ -158,6 +158,13 @@ class Session:
         self.shell, self.onlcr, self.last_command = shell, onlcr, None
         self.pid, self.fd = pty.fork()
         if self.pid == 0:
+            # Match subprocess restore_signals: Python ignores these for its own
+            # I/O, but a normal launched shell must start with their defaults.
+            # Change only this child; explicit shell signal controls still apply.
+            for name in ("SIGPIPE", "SIGXFZ", "SIGXFSZ"):
+                number = getattr(signal, name, None)
+                if number is not None:
+                    signal.signal(number, signal.SIG_DFL)
             attrs = termios.tcgetattr(0)
             if onlcr:
                 attrs[1] |= termios.OPOST | termios.ONLCR

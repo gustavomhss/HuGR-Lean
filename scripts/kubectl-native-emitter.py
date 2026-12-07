@@ -6,6 +6,7 @@ installed product normally. Real bytes come from hash-verified prior captures.
 Fault variants are explicitly synthetic process/protocol controls.
 """
 import hashlib
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -27,6 +28,16 @@ def write(fd, data):
         data = data[written:]
 
 
+def descriptor_flags():
+    values = {}
+    for fd in range(3):
+        try:
+            values[str(fd)] = {"open": True, "statusFlags": fcntl.fcntl(fd, fcntl.F_GETFL)}
+        except OSError as error:
+            values[str(fd)] = {"open": False, "errno": error.errno}
+    return values
+
+
 def main():
     signal.signal(signal.SIGINT, signal.SIG_DFL)
     config = json.loads(Path(os.environ["KUBECTL_NATIVE_REPLAY_CONFIG"]).read_text())
@@ -36,6 +47,7 @@ def main():
     assert hashlib.sha256(body).hexdigest() == config["fixtureSha256"]
     mode = config.get("mode", "success")
     journal(log, {"event": "start", "pid": os.getpid(), "parent": os.getppid(), "argv": sys.argv,
+                  "descriptorFlags": descriptor_flags(),
                   "mode": mode, "fixtureSha256": config["fixtureSha256"], "executableKind": "deterministic replay"})
     status, error = 0, b""
     if mode in ("one-pod", "empty"):

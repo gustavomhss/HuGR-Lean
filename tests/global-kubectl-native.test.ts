@@ -252,3 +252,52 @@ print(json.dumps(rows))
   assert.equal(result.stderr, "");
   assert.equal(JSON.parse(result.stdout).length, 3);
 });
+
+test("native fallback keeps original blocking flags on merged and separate pipes", {
+  skip: !supported || !existsSync("/usr/bin/python3") || !existsSync("/usr/bin/cc"),
+}, async t => {
+  const box = await sandbox(t);
+  const source = join(box.work, "fd-flags.c");
+  await writeFile(source, `#include <fcntl.h>
+#include <stdio.h>
+int main(void) {
+  printf("[%d,%d,%d]\\n", fcntl(0, F_GETFL), fcntl(1, F_GETFL), fcntl(2, F_GETFL));
+  return 0;
+}
+`);
+  await exec("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", source, "-o", join(box.native, "kubectl")]);
+  await box.cli("on");
+  const directory = join(box.config, "hugr-lean/global");
+  assert.ok((await lstat(join(directory, "shell/bash"))).isFile(), "activation must still compile the optional entry");
+  assert.ok((await lstat(join(directory, "bin/kubectl"))).isFile());
+  const probe = String.raw`
+import fcntl, json, os, subprocess, sys
+directory, command = sys.argv[1:]
+entry = os.path.join(directory, 'shell/bash')
+paths = os.environ['PATH']
+rows = []
+for merged in [False, True]:
+    for nonblocking in [False, True]:
+        for route in ['configured-shell', 'bare-kubectl']:
+            pair = []
+            for active in [False, True]:
+                target = entry if route == 'configured-shell' and active else '/bin/bash'
+                env = dict(os.environ, SHELL=target)
+                env['PATH'] = (os.path.join(directory, 'bin') + ':' if route == 'bare-kubectl' and active else '') + paths
+                def setup():
+                    if nonblocking:
+                        for fd in [1, 2]:
+                            fcntl.fcntl(fd, fcntl.F_SETFL, fcntl.fcntl(fd, fcntl.F_GETFL) | os.O_NONBLOCK)
+                result = subprocess.run([target, '-c', command], env=env, stdin=subprocess.DEVNULL,
+                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT if merged else subprocess.PIPE, preexec_fn=setup)
+                pair.append([result.returncode, result.stdout.hex(), (result.stderr or b'').hex()])
+            assert pair[0] == pair[1], (route, merged, nonblocking, pair)
+            flags = json.loads(bytes.fromhex(pair[1][1]))
+            assert [bool(value & os.O_NONBLOCK) for value in flags[1:]] == [nonblocking, nonblocking], flags
+            rows.append({'route': route, 'merged': merged, 'nonblocking': nonblocking, 'flags': flags})
+print(json.dumps(rows))
+`;
+  const result = await exec("/usr/bin/python3", ["-I", "-S", "-c", probe, directory, command], { cwd: box.work, env: box.env });
+  assert.equal(result.stderr, "");
+  assert.equal(JSON.parse(result.stdout).length, 8);
+});

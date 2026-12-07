@@ -1,8 +1,10 @@
 """Pinned real client against a controlled API: process/argv/requests, not a cluster."""
+import datetime
 import importlib
 import json
 import os
 from pathlib import Path
+import re
 import shlex
 import shutil
 import threading
@@ -12,6 +14,58 @@ common = importlib.import_module("kubectl-native-common")
 cases = importlib.import_module("kubectl-native-cases")
 fixtures = importlib.import_module("kubectl-native-fixtures")
 api_module = importlib.import_module("kubectl-native-api")
+
+# The pinned client's klog header uses current local time and a seven-column
+# PID field: kubernetes/kubernetes@v1.32.2, vendor/k8s.io/klog/v2/internal/buffer/buffer.go.
+# TZ=UTC is fixed by the isolated environment. Never rewrite either raw record.
+PARTIAL_HEADER = re.compile(rb"\AE(?P<stamp>[0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{6}) "
+                            rb"(?P<pid>[ 0-9]{7}) request\.go:[0-9]+\] "
+                            rb"Unexpected error when reading response body: unexpected EOF\n")
+
+
+def partial_fields(raw, receipt):
+    match = PARTIAL_HEADER.match(raw)
+    assert match is not None, "partial error header is outside the observed native format"
+    assert len(re.findall(rb"(?m)^[IWEF][0-9]{4} ", raw)) == 1, "additional native log header"
+    pid = receipt["process"]["pid"]
+    assert type(pid) is int and 0 < pid < 10_000_000
+    assert match["pid"] == f"{pid:7d}".encode(), "partial error PID is not the observed producer"
+    window = receipt["observationWindow"]
+    start, finish = window["startedAtUnixUs"], window["finishedAtUnixUs"]
+    assert window["timezone"] == "UTC" and type(start) is int and type(finish) is int
+    assert 0 <= finish - start <= 60_000_000, "invalid native observation window"
+    utc = datetime.timezone.utc
+    years = {datetime.datetime.fromtimestamp(value // 1_000_000, utc).year for value in (start, finish)}
+    valid = []
+    for year in years:
+        try:
+            moment = datetime.datetime.strptime(str(year) + match["stamp"].decode(), "%Y%m%d %H:%M:%S.%f").replace(tzinfo=utc)
+        except ValueError:
+            continue
+        delta = moment - datetime.datetime(1970, 1, 1, tzinfo=utc)
+        micros = (delta.days * 86400 + delta.seconds) * 1_000_000 + delta.microseconds
+        if start <= micros <= finish:
+            valid.append(micros)
+    assert len(valid) == 1, "partial error timestamp is not uniquely inside its invocation"
+    fields = {name: {"start": match.start(name), "end": match.end(name), "rawHex": match[name].hex()}
+              for name in ("stamp", "pid")}
+    stable = (raw[:match.start("stamp")], raw[match.end("stamp"):match.start("pid")], raw[match.end("pid"):])
+    return stable, {"fields": fields, "pid": pid, "timestampUnixUs": valid[0], "observationWindow": window}
+
+
+def compare_native_output(old, new, original, visible):
+    assert old["mode"] == new["mode"], "native error comparison modes differ"
+    if old["mode"] != "partial" or not (PARTIAL_HEADER.match(original) or PARTIAL_HEADER.match(visible)):
+        assert original == visible, (old["id"], "native error/warning bytes changed")
+        return {"kind": "byte-exact", "rawBytesEqual": True}
+    assert new["mode"] == "partial" and old["status"] == new["status"] != 0
+    before, fields_before = partial_fields(original, old)
+    after, fields_after = partial_fields(visible, new)
+    assert before == after, "partial native output changed outside its bound timestamp/PID fields"
+    return {"kind": "native-error-with-invocation-bound-fields", "rawBytesEqual": original == visible,
+            "allOtherBytesEqual": True, "before": fields_before, "after": fields_after,
+            "beforeSha256": common.sha(original), "afterSha256": common.sha(visible),
+            "limit": "live reruns have distinct timestamp/PID fields; deterministic replay separately checks exact bytes"}
 
 
 def request_set(journal):
@@ -37,9 +91,11 @@ def observed(terminal, api, kubectl, command, case, mode, env):
 
     worker = threading.Thread(target=observer)
     worker.start()
+    started = time.time_ns() // 1000
     try:
         visible, status = terminal.command(command)
     finally:
+        finished = time.time_ns() // 1000
         api.release.set()
         worker.join(timeout=25)
     assert not worker.is_alive(), "process observation did not settle"
@@ -51,7 +107,7 @@ def observed(terminal, api, kubectl, command, case, mode, env):
     assert any(request["path"] == pod_path for request in journal["requests"])
     assert all(request["method"] == "GET" and request["path"] in ("/api", "/apis", "/api/v1", pod_path)
                for request in journal["requests"]), "unexpected controlled API query"
-    return visible, status, identity[0], journal
+    return visible, status, identity[0], journal, {"startedAtUnixUs": started, "finishedAtUnixUs": finished, "timezone": "UTC"}
 
 
 def terminal_pass(lean, env, api, kubectl, directory, active):
@@ -63,20 +119,21 @@ def terminal_pass(lean, env, api, kubectl, directory, active):
         for key, case, mode, command, reduce in matrix:
             area = directory / key
             area.mkdir(parents=True)
-            visible, status, identity, journal = observed(terminal, api, kubectl, command, case, mode, env)
+            visible, status, identity, journal, window = observed(terminal, api, kubectl, command, case, mode, env)
             receipt = {"id": key, "case": case, "mode": mode, "command": command, "status": status,
                        "active": active, "reduce": reduce, "cache": "cold", "process": identity,
-                       "visible": common.record(area / "terminal.bin", visible), "api": journal}
+                       "visible": common.record(area / "terminal.bin", visible), "api": journal, "observationWindow": window}
             common.save(area / "receipt.json", receipt)
             rows[key] = receipt
     with common.Session(env["SHELL"], env, onlcr=True) as terminal:
         area = directory / "cart-onlcr"
         area.mkdir()
         command = cases.positive("cart")[0][1]
-        visible, status, identity, journal = observed(terminal, api, kubectl, command, "cart", "success", env)
+        visible, status, identity, journal, window = observed(terminal, api, kubectl, command, "cart", "success", env)
         rows["cart-onlcr"] = {"id": "cart-onlcr", "case": "cart", "mode": "success", "command": command,
             "status": status, "active": active, "reduce": True, "cache": "cold", "process": identity,
-            "visible": common.record(area / "terminal.bin", visible), "api": journal, "transport": "OPOST+ONLCR"}
+            "visible": common.record(area / "terminal.bin", visible), "api": journal, "transport": "OPOST+ONLCR",
+            "observationWindow": window}
         common.save(area / "receipt.json", rows["cart-onlcr"])
     return rows
 
@@ -166,10 +223,9 @@ def prove(lean, kubectl, fixture_dir, shell, directory, opencode=None, dependenc
                 recovery["displayedOriginalSha256"] = common.sha(original)
                 recovery["displayedRecoverySha256"] = common.sha(restored)
                 recovery["terminalMode"] = "OPOST+ONLCR"
-            if not new["reduce"]:
-                assert original == view, (key, "native error/warning bytes changed")
+            native_comparison = compare_native_output(old, new, original, view) if not new["reduce"] else None
             rows.append({"id": key, "status": new["status"], "sameArgv": True, "sameExecutable": True,
-                         "sameCompleteRequestMultiset": True, "recovery": recovery})
+                         "sameCompleteRequestMultiset": True, "recovery": recovery, "nativeOutputComparison": native_comparison})
         for key in streams_before:
             old, new = streams_before[key], streams_after[key]
             assert old["status"] == new["status"]

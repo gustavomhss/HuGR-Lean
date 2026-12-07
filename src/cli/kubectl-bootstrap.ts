@@ -2,9 +2,8 @@ import { execFile } from "node:child_process";
 import { accessSync, constants, statSync } from "node:fs";
 import { chmod, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { promisify } from "node:util";
 
-const exec = promisify(execFile), compiler = "/usr/bin/cc";
+const compiler = "/usr/bin/cc";
 // Encode UTF-8 bytes into C literals without allowing escapes to absorb a following digit.
 const quote = (value: string) => '"' + [...Buffer.from(value)].map(byte =>
   byte >= 32 && byte <= 126 && byte !== 34 && byte !== 63 && byte !== 92 ? String.fromCharCode(byte) : "\\" + byte.toString(8).padStart(3, "0")).join("") + '"';
@@ -163,6 +162,10 @@ export async function buildPreservingEntry(output: string, directory: string, pr
   const input = output + ".c";
   await writeFile(input, declarations + "\n" + source, { mode: 0o600 });
   try {
+    // Node 22.17.1's util import opens stderr through its diagnostic color setup.
+    // This module is also loaded on native fallback; defer that I/O to activation.
+    const { promisify } = await import("node:util");
+    const exec = promisify(execFile);
     await exec(compiler, ["-std=c11", "-O2", "-static", "-Wall", "-Wextra", "-Werror", input, "-o", output], {
       env: { PATH: "/usr/bin:/bin", LC_ALL: "C", TMPDIR: dirname(output) }, timeout: 10_000, maxBuffer: 256 * 1024,
     });

@@ -145,6 +145,8 @@ jobs:
             ${{ runner.temp }}/kubectl-native-package/*.tgz
             ${{ runner.temp }}/kubectl-native-proof
             ${{ runner.temp }}/kubectl-native-proof.log
+            !${{ runner.temp }}/kubectl-native-proof/client/native/kubectl
+            !${{ runner.temp }}/kubectl-native-proof/client/native/opencode
             !${{ runner.temp }}/kubectl-native-proof/**/node_modules/**
             !${{ runner.temp }}/kubectl-native-proof/**/home/cache/**
             !${{ runner.temp }}/kubectl-native-proof/**/home/data/**

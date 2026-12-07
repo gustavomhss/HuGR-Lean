@@ -7,6 +7,7 @@ The localhost HTTP cases exercise only the controlled API and its journal.
 import argparse
 import contextlib
 import copy
+import datetime
 import errno
 import hashlib
 import http.client
@@ -16,6 +17,7 @@ import os
 from pathlib import Path
 import shutil
 import shlex
+import signal
 import subprocess
 import socket
 import struct
@@ -34,6 +36,7 @@ client = importlib.import_module("kubectl-native-client")
 replay = importlib.import_module("kubectl-native-replay")
 exchange = importlib.import_module("kubectl-native-exchange")
 faults = importlib.import_module("kubectl-native-faults")
+descriptors = importlib.import_module("kubectl-native-descriptors")
 FIXTURES = None
 REQUIRE_SOCK_DIAG = False
 
@@ -170,7 +173,90 @@ class APIControls(unittest.TestCase):
             self.assertNotEqual(client.request_set(original), client.request_set({"requests": [changed, other]}))
 
 
+class NativeClientDiagnostics(unittest.TestCase):
+    def observation(self, pid, second=1, year=2026):
+        moment = datetime.datetime(year, 12, 7, 17, 33, second, 123456, tzinfo=datetime.timezone.utc)
+        micros = int(moment.timestamp() * 1_000_000)
+        stamp = moment.strftime("%m%d %H:%M:%S.%f")
+        raw = (f"E{stamp} {pid:7d} request.go:1332] Unexpected error when reading response body: unexpected EOF\n".encode()
+               + b'{"kind":"List","items":[]}\nerror: unexpected EOF\n')
+        return raw, {"id": "partial", "mode": "partial", "status": 1, "process": {"pid": pid},
+                     "observationWindow": {"timezone": "UTC", "startedAtUnixUs": micros - 1000,
+                                           "finishedAtUnixUs": micros + 1000}}
+
+    def test_live_partial_error_binds_only_timestamp_and_padded_pid(self):
+        before, old = self.observation(4423)
+        after, new = self.observation(12345, second=5)
+        result = client.compare_native_output(old, new, before, after)
+        self.assertFalse(result["rawBytesEqual"])
+        self.assertTrue(result["allOtherBytesEqual"])
+        for raw, observed in ((before, result["before"]), (after, result["after"])):
+            for field in observed["fields"].values():
+                self.assertEqual(raw[field["start"]:field["end"]].hex(), field["rawHex"])
+        self.assertEqual(result["beforeSha256"], common.sha(before))
+        self.assertEqual(result["afterSha256"], common.sha(after))
+
+    def test_partial_error_refuses_unbound_fields_and_any_other_change(self):
+        before, old = self.observation(4423)
+        after, new = self.observation(4808, second=5)
+        changed_receipts = []
+        for field in ("pid", "window", "year", "timezone", "missing-window"):
+            altered = copy.deepcopy(new)
+            if field == "pid":
+                altered["process"]["pid"] += 1
+            elif field == "window":
+                altered["observationWindow"]["startedAtUnixUs"] += 2000
+                altered["observationWindow"]["finishedAtUnixUs"] += 2000
+            elif field == "year":
+                altered["observationWindow"]["startedAtUnixUs"] = old["observationWindow"]["startedAtUnixUs"]
+                altered["observationWindow"]["finishedAtUnixUs"] += 366 * 86400 * 1_000_000
+            elif field == "timezone":
+                altered["observationWindow"]["timezone"] = "local"
+            else:
+                del altered["observationWindow"]
+            changed_receipts.append(altered)
+        for altered in changed_receipts:
+            with self.assertRaises((AssertionError, KeyError)):
+                client.compare_native_output(old, altered, before, after)
+        variants = [after.replace(b"request.go:1332", b"request.go:1333"),
+                    after.replace(b'"List"', b'"Lost"'),
+                    after.replace(b"error: unexpected EOF", b"error: changed EOF"),
+                    after.replace(b"   4808", b"  04808"),
+                    after + after.split(b"\n", 1)[0] + b"\n",
+                    b" " + after]
+        for changed in variants:
+            with self.assertRaises(AssertionError):
+                client.compare_native_output(old, new, before, changed)
+
+    def test_other_native_errors_keep_raw_equality(self):
+        before, old = self.observation(4423)
+        after, new = self.observation(4808, second=5)
+        old["mode"] = new["mode"] = "warning"
+        with self.assertRaises(AssertionError):
+            client.compare_native_output(old, new, before, after)
+        result = client.compare_native_output(old, new, before, before)
+        self.assertEqual(result, {"kind": "byte-exact", "rawBytesEqual": True})
+
+
 class ProcessAndTransport(unittest.TestCase):
+    def test_delayed_complete_reader_preserves_supplied_blocking_and_nonblocking_flags(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            env, _ = self.replay_environment(directory, "/bin/zsh")
+            pairs = descriptors.prove("/bin/zsh", "/bin/zsh", env, FIXTURES / "cart.json", directory / "delayed")
+            self.assertEqual([pair["nonblockingSupplied"] for pair in pairs], [False, True])
+            for pair in pairs:
+                for row in pair["rows"]:
+                    self.assertEqual(bool(row["suppliedFlags"] & os.O_NONBLOCK), pair["nonblockingSupplied"])
+                    altered = copy.deepcopy(row)
+                    altered["snapshot"]["fds"]["2"]["flags"] ^= os.O_NONBLOCK
+                    with self.assertRaisesRegex(AssertionError, "descriptor flags changed"):
+                        descriptors.verify(altered)
+                    altered = copy.deepcopy(row)
+                    altered["snapshot"]["fds"]["1"]["inode"] += 1
+                    with self.assertRaisesRegex(AssertionError, "rebound"):
+                        descriptors.verify(altered)
+
     def replay_environment(self, directory, shell):
         native = directory / "native"
         native.mkdir()
@@ -438,6 +524,35 @@ class ExchangeWitness(unittest.TestCase):
         finally:
             read.close()
             write.close()
+
+
+class PTYLaunchSignals(unittest.TestCase):
+    def observe(self, deliberate_ignore=False):
+        if sys.platform != "linux" or not Path("/bin/bash").is_file():
+            self.skipTest("Linux Bash process signal dispositions")
+        signals = (signal.SIGPIPE, signal.SIGXFSZ)
+        controller = {number: signal.getsignal(number) for number in signals}
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            native = directory / "native"
+            native.mkdir()
+            env = common.environment(directory, "/bin/bash", native)
+            with contextlib.closing(common.Session("/bin/bash", env)) as terminal:
+                if deliberate_ignore:
+                    self.assertEqual(terminal.command("trap '' PIPE XFSZ"), (b"", 0))
+                output, status = terminal.command("/bin/cat /proc/self/status")
+                self.assertEqual(status, 0)
+        self.assertEqual({number: signal.getsignal(number) for number in signals}, controller,
+                         "the PTY launcher must not change controller dispositions")
+        fields = dict(line.split(b":", 1) for line in output.splitlines() if b":" in line)
+        ignored = int(fields[b"SigIgn"].strip(), 16)
+        return {number: bool(ignored & (1 << (number - 1))) for number in signals}
+
+    def test_python_runtime_ignores_are_default_only_in_the_child(self):
+        self.assertEqual(self.observe(), {signal.SIGPIPE: False, signal.SIGXFSZ: False})
+
+    def test_explicit_shell_ignores_are_still_preserved(self):
+        self.assertEqual(self.observe(deliberate_ignore=True), {signal.SIGPIPE: True, signal.SIGXFSZ: True})
 
 
 def main():

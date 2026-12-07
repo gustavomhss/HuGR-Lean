@@ -93,6 +93,7 @@ def prove(lean, native_shell, configured, env, fixture, directory):
         new = (directory / mode / "active/stdout.bin").read_bytes()
         assert old == new, (mode, "unsupported generic host changed native bytes")
         assert native["journal"][0]["argv"][1:] == active["journal"][0]["argv"][1:]
+        assert native["journal"][0]["descriptorFlags"] == active["journal"][0]["descriptorFlags"], (mode, "native descriptor flags changed")
         rows.append({"mode": mode, "reduced": False, "status": active["status"],
                      "expectedRoute": "native: unsupported generic Python host"})
     for mode in ("merged", "socket-stdin", "startup-function", "startup-alias"):
@@ -120,16 +121,26 @@ def prove(lean, native_shell, configured, env, fixture, directory):
             result = subprocess.run([str(configured), "-c", command], env=call_env,
                 stdin=input_socket or subprocess.DEVNULL, stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT if mode == "merged" else subprocess.PIPE, timeout=30)
+        except subprocess.TimeoutExpired as error:
+            common.save(area / "receipt.json", {"mode": mode, "status": "timeout",
+                "stdout": common.record(area / "stdout.bin", error.stdout or b""),
+                "stderr": common.record(area / "stderr.bin", error.stderr or b"") if mode != "merged" else None})
+            raise
         finally:
             if input_socket:
                 input_socket.close()
                 other.close()
-        assert result.returncode == 0 and result.stdout == fixture.read_bytes(), (mode, "ambiguous sink/startup was reduced")
+        item = {"mode": mode, "status": result.returncode,
+                "stdout": common.record(area / "stdout.bin", result.stdout),
+                "stderr": common.record(area / "stderr.bin", result.stderr) if result.stderr is not None else None}
+        common.save(area / "receipt.json", item)
+        assert result.returncode == 0 and result.stdout == fixture.read_bytes(), (mode, "native stream/control differed", item)
         assert result.stderr in (None, b"")
         replay.journal(area, expected_emissions)
-        common.record(area / "stdout.bin", result.stdout)
         rows.append({"mode": mode, "reduced": False, "status": result.returncode})
     late = late_close(native_shell, configured, env, fixture, directory / "late-close")
+    delayed = importlib.import_module("kubectl-native-descriptors").prove(native_shell, configured, env, fixture, directory / "delayed-reader")
     common.save(directory / "pipe-proof.json", {"rows": rows, "lateConsumerClose": late,
+        "delayedCompleteReader": delayed,
         "scope": "unsupported generic Python host; installed configured SHELL must preserve native behavior"})
     return rows

@@ -42,6 +42,17 @@ That snapshot establishes the identified live producer. It does not claim a
 kernel trace of every transient executable. Additional feature API requests
 or changed argv prevent qualification.
 
+The pinned client's partial-response error can include a klog timestamp and PID.
+Keep both complete raw outputs. Bind the seven-column PID field to that
+invocation's observed producer, and the UTC timestamp to a recorded start/end
+window at microsecond precision. Require exactly one recognized header and
+compare every remaining byte, including severity, source location, message and
+payload. Record the two field offsets and original bytes. This is scoped live
+error equivalence, not byte equality between invocations; all other native
+error/warning cases retain exact raw comparison. Earlier failed runs without
+the required time window remain failed. The deterministic replay below supplies
+the separate exact-byte check for partial output.
+
 **Deterministic producer replay.** A controlled producer emits the frozen source
 bytes and specifically induced warnings, errors, partial data and signals.
 Its invocation and writes are retained separately. These cases isolate process

@@ -10,4 +10,11 @@ npm run typecheck && npm run build
 3. For automatic command mode, add an admitted `auto-cli`/`auto-json` control and a non-exit-0 or incomplete control that must stream unchanged. Mutation-probe falsely defaulting exit/completeness to success or adding a newline to passthrough/recovered output; the CLI preservation tests must fail. Restore and rerun focused tests/typecheck/build.
 4. The filter accepts supplied execution facts. For `launch`, verify PID, descriptors and literal argv through the launched process and check both shell-selection routes from a clean-installed tarball.
 5. For native pod JSON, preserve the measured v2 view/codec and test admission separately from reduction. Exercise foreground Bash/Zsh, configured Bash `-c`, startup/function refusal, parent identity and nested pipelines. The optional native bootstrap also needs inherited signal, environment and descriptor controls, including descriptors closed before entry; interpreter startup must not silently repair or replace those states. Keep the existing Docker startup block intact and prove the additive dispatcher is idempotent. Installed checks use fixed official clients against a controlled API plus deterministic producer replay; [the protocol](../../docs/benchmark/kubectl-native-protocol-2026-12-07.md) separates those observations from model-quality experiments.
+
+Keep the activation compiler's `node:util` import inside `buildPreservingEntry`.
+In Node 22.17.1, loading it initializes stderr and can change a shared pipe's
+`O_NONBLOCK` flag before native fallback. Descriptor controls must cover separate
+and merged pipes, including deliberately nonblocking input states, and retain
+the complete output of a delayed reader. Do not clear flags to make a test pass;
+preserve the state supplied by the caller.
 File budget: target 400 LOC, allow 600, tolerate 750; above 750 split argument parsing from user I/O within this package. Reconcile [manual](MANUAL.md) with the actual implementation.
