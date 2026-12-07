@@ -1,0 +1,109 @@
+name: Execute authorized frozen guarded Git comparison once
+on:
+  push:
+    branches: [codex/lean-guarded-matched-live-e02aa33-20261207]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: guarded-matched-e02aa33-once
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: github.repository == 'gustavomhss/HuGR-Lean' && github.run_attempt == 1 && github.event.head_commit.message == 'Launch owner-authorized frozen guarded Git comparison once'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Reject duplicate launch before checkout or credential access
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs" -f branch="$GITHUB_REF_NAME" -f event=push -F per_page=100 > "$RUNNER_TEMP/launch-runs.json"
+          jq -e --argjson id "$GITHUB_RUN_ID" --arg path ".github/workflows/git-guarded-matched-live.yml" '
+            .total_count <= 100 and
+            ([.workflow_runs[] | select(.path == $path or (.path | startswith($path + "@")))] | length == 1 and .[0].id == $id)
+          ' "$RUNNER_TEMP/launch-runs.json" >/dev/null
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Fetch exact frozen artifact and bind authorized lead-review receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16099764224/zip" > "$RUNNER_TEMP/frozen.zip"
+          echo "6b716903cf999d821214a363692f5ab742ff5e234b0aa82774025dceb9cdb2bb  $RUNNER_TEMP/frozen.zip" | sha256sum -c -
+          unzip -t "$RUNNER_TEMP/frozen.zip"
+          unzip -q "$RUNNER_TEMP/frozen.zip" -d "$RUNNER_TEMP/frozen"
+          mkdir "$RUNNER_TEMP/guarded-live-evidence"
+          cat > "$RUNNER_TEMP/guarded-live-evidence/admission.json" <<'JSON'
+          {
+            "schema": "context-wire-git-guarded-live-admission-lead-exception-1",
+            "planSHA256": "e02aa33eb63a2c1fe866acf6ca059b1af678106ffa7bb53bc348477c0733a387",
+            "artifactSHA256": "6b716903cf999d821214a363692f5ab742ff5e234b0aa82774025dceb9cdb2bb",
+            "ownerAuthorization": "APPROVED",
+            "reviewMode": "OWNER_AUTHORIZED_LEAD_REVIEW",
+            "leadReview": "PASS",
+            "independentReview": "NOT_PERFORMED",
+            "route": "nvidia-only-free-no-fallback",
+            "maxAttempts": 18,
+            "ownerEvidence": "https://github.com/gustavomhss/HuGR-Lean/pull/214#issuecomment-7495645185",
+            "leadReviewEvidence": "https://github.com/gustavomhss/HuGR-Lean/pull/214#issuecomment-7496289708",
+            "qualifiedRunnerHead": "72c21b65ff64c5ac82d86969222267c221db8bf5"
+          }
+          JSON
+      - name: Qualify changed admission gate and zero-dispatch preflight without credential
+        run: |
+          set -euo pipefail
+          unset LEAN_OPENROUTER_NATIVE_TEST_KEY
+          script=scripts/observed-output/context-wire/git-guarded-matched-replay.mjs
+          audit=scripts/observed-output/context-wire/git-guarded-matched-review.py
+          plan="$RUNNER_TEMP/frozen/matched-plan"
+          out="$RUNNER_TEMP/guarded-live-evidence"
+          node --import tsx "$script" fixture "$plan" "$out/fixture"
+          python3 "$audit" "$RUNNER_TEMP/frozen.zip" "$out/fixture" fixture "$out/fixture-audit"
+          if node --import tsx "$script" live "$plan" "$out/no-admission"; then exit 1; fi
+          test ! -e "$out/no-admission"
+          if node --import tsx "$script" live "$plan" "$out/no-credential" "$out/admission.json"; then exit 1; fi
+          python3 "$audit" "$RUNNER_TEMP/frozen.zip" "$out/no-credential" live "$out/no-credential-audit"
+          python3 - "$out" <<'PY'
+          import json, pathlib, sys
+          p=pathlib.Path(sys.argv[1])
+          f=json.loads((p/"fixture"/"result.json").read_text())
+          a=json.loads((p/"no-credential"/"result.json").read_text())
+          rows=json.loads((p/"no-credential"/"ledger.json").read_text())["rows"]
+          assert f["complete"] and f["attempts"]==18 and f["totals"]["native"]["semanticPasses"]==9 and f["totals"]["pack"]["semanticPasses"]==9
+          assert a["stopReason"]=="preflight_failure" and a["attempts"]==0 and not a["complete"]
+          assert all(r["status"]=="NOT_ATTEMPTED" and r["usage"] is None for r in rows)
+          assert a["semanticAcceptance"] is None and a["completeReductionPercent"] is None
+          assert not list((p/"no-credential").glob("*-response.json"))
+          print("Lead exception gate and credential-free controls passed; no provider calls.")
+          PY
+      - name: Authorized one-attempt-per-slot live comparison
+        id: live
+        env:
+          LEAN_OPENROUTER_NATIVE_TEST_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          set -euo pipefail
+          node --import tsx scripts/observed-output/context-wire/git-guarded-matched-replay.mjs live "$RUNNER_TEMP/frozen/matched-plan" "$RUNNER_TEMP/guarded-live-evidence/live" "$RUNNER_TEMP/guarded-live-evidence/admission.json"
+      - name: Reconcile actual receipts and prepare lead review packet
+        if: always() && steps.live.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/guarded-live-evidence"
+          test -f "$out/live/result.json"
+          python3 scripts/observed-output/context-wire/git-guarded-matched-review.py "$RUNNER_TEMP/frozen.zip" "$out/live" live "$out/live-audit"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: guarded-matched-live-e02aa33-${{ github.run_id }}
+          path: ${{ runner.temp }}/guarded-live-evidence
+          if-no-files-found: error
+          retention-days: 90
