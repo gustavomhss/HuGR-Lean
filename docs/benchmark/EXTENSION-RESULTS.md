@@ -2,6 +2,8 @@
 
 Snapshot: 2026-12-07, delivery baseline [1604bab6](https://github.com/gustavomhss/HuGR-Lean/commit/1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4). This index reconciles existing evidence; it does not repeat captures, model calls, tests or publish a release. Original reports remain immutable historical records.
 
+See [evidence availability and reproduction boundaries](EVIDENCE-AVAILABILITY.md) before treating a historical measurement as an independently replayable capture.
+
 ## Reading measurements
 
 - **Bytes** means UTF-8 output bytes unless labeled wire bytes (the serialized HTTP request).
@@ -39,7 +41,7 @@ The additional six cases are native refusal/failure controls; no token, real-mod
 
 ## HTTP JSON
 
-[PR #191](https://github.com/gustavomhss/HuGR-Lean/pull/191) records eight same-payload comparisons. The original six endpoints are the benchmark set; the last two are additional holdouts. Local tokenizer: o200k_base, as specified by the [reproduction](../../scripts/http-json-benchmark.mjs). These are fixed observations, not a claim about new live endpoint contents.
+[PR #191](https://github.com/gustavomhss/HuGR-Lean/pull/191) records eight same-payload comparisons. The original six endpoints are the benchmark set; the last two are additional holdouts. Local tokenizer: o200k_base, as specified by the [reproduction](../../scripts/http-json-benchmark.mjs). These are fixed historical observations, not a claim about new live endpoint contents. The original payload/view pairs were not located in the delivered tree or cited CI artifact inventories; the script performs new live requests, not an exact historical replay.
 
 | Payload | Native tokens | Revised Lean tokens | Reduction |
 | --- | ---: | ---: | ---: |
