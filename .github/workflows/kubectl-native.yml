@@ -8,11 +8,7 @@ name: installed native kubectl qualification
         type: string
   push:
     branches: [codex/lean-kubectl-pods]
-    paths:
-      - '.github/workflows/kubectl-native.yml'
-      - 'scripts/kubectl-native-*'
-      - 'src/cli/**'
-      - 'tests/kubectl-native*'
+    # Explicit commit markers gate jobs; integration merges may change shared dependencies only.
 permissions:
   contents: read
   actions: read

@@ -2,33 +2,7 @@ name: dispatch kubectl candidate verification
 'on':
   push:
     branches: [codex/lean-kubectl-pods]
-    paths:
-      - '.github/workflows/kubectl-pods-verify.yml'
-      - '.github/workflows/ci.yml'
-      - '.github/workflows/kubectl-pods-json-prototype.yml'
-      - '.github/workflows/kubectl-pods-json-v2-k3.yml'
-      - 'docs/KUBECTL-PODS-BRIEF.md'
-      - 'src/profiles/kubectl-pods-json*.ts'
-      - 'src/cli/kubectl-pods-json*.ts'
-      - 'src/cli/index.ts'
-      - 'scripts/kubectl-pods-json-*'
-      - 'scripts/kubectl-native-*'
-      - 'src/cli/kubectl-*.ts'
-      - 'src/cli/global.ts'
-      - 'src/cli/global-run.ts'
-      - 'src/cli/runner.ts'
-      - 'src/cli/shell-relay.ts'
-      - 'tests/*kubectl-native*.test.ts'
-      - 'scripts/automatic-host-proof.mjs'
-      - 'tests/automatic-host-proof.test.ts'
-      - 'scripts/docker_ps_*.py'
-      - 'scripts/docker_strace_*'
-      - 'scripts/docker-ps-observer-test.py'
-      - 'scripts/docker-ps-trace-test.py'
-      - 'tests/docker-native-trace.test.ts'
-      - 'tests/docker-native-observer.test.ts'
-      - 'docs/benchmark/kubectl-pods-mcp-results-2026-12-06.md'
-      - 'docs/benchmark/kubectl-pods-json-v2-k3-*'
+    # Explicit commit markers gate jobs; integration merges may change shared dependencies only.
 permissions:
   contents: read
 concurrency:
