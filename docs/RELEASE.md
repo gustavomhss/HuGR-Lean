@@ -30,6 +30,36 @@ and obtain release authorization. Do not include pending #193/#217 or advertise
 held Kafka/complete-request experiments or the research-only guarded Git PASS (#218) as active capabilities.
 The numbered release sections below remain unchanged.
 
+### Final publication gate
+
+The release workflow resolves the requested tag to a single commit, runs the
+normal test partition on Linux/macOS/Windows (Node 22.17.1) and the six retained
+research test files on the exact pinned Linux x64 Node 24.22.3 distribution. The
+latter are evidence validation, not additional live-model experiments. The read-only
+pack job installs and checks the exact archive, then retains it with its digest and
+source identity. The publish job downloads that archive and verifies the digest;
+it does not rebuild the package with publication privileges. A registry lookup
+failure or moved/missing tag must stop publication. See the [release gate](../.github/workflows/release.yml)
+and [candidate checks](../.github/workflows/release-checks.yml).
+
+Before tagging a new version, reconcile all current status surfaces (README,
+feature ledger, coverage, extension/CLI manuals, skill, release and distribution
+notes, security guidance and benchmark index) with the exact selected tree. Move
+only accepted routes out of pending/research status. Keep prior release and
+benchmark identities immutable, update the manifest and lockfile together, and
+write the corresponding dated changelog and release notes. Re-run the relevant
+installed-host gates on the final candidate. A Linux-only rehearsal is not a
+three-platform release or evidence of universal host support.
+
+npm publication and GitHub release creation are separate operations. If npm
+succeeds but release creation fails, do not rerun publication or repack. Verify
+the published tarball against the retained exact artifact digest, confirm the
+original tag binding and recover the GitHub release assets/notes through a
+separately authorized recovery action. The archive is retained for 30 days by
+this workflow; maintain an independent release evidence record before it expires.
+Tag checks reduce accidental drift but cannot make two registries atomic or
+prevent a later authorized tag move.
+
 ## 0.7.0 — 2026-12-03
 
 ```sh

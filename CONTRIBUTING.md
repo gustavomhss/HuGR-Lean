@@ -23,8 +23,11 @@ OPENCODE_BIN=/path/to/opencode node scripts/opencode-raw-smoke.mjs
 ## Rules
 
 - Keep it one small TypeScript package with no runtime dependencies. Core and profiles do no I/O.
-- Unknown output, failures and truncated output must stay recoverable: never drop a failure line,
-  and never emit a lossy summary without storing the original.
+- Conservative filtering must preserve unknown, failed and truncated observations.
+  The separate summarize path preserves recognized diagnostic evidence under its
+  documented pattern-based contract; never expose a material lossy summary without
+  saving the original first. See the [core manual](src/core/MANUAL.md) and
+  [adapter manual](src/opencode/MANUAL.md) for mode and recovery limits.
 - A new profile needs real captured fixtures with their source recorded in a `SOURCES.md`,
   and tests that show the required evidence survives. Copied third-party material needs its
   path, commit, license and a modification record (see [NOTICE](NOTICE)).

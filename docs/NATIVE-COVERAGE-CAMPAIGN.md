@@ -1,5 +1,9 @@
 # Native coverage campaign: delta only
 
+> Historical execution brief. The baseline and remaining-packet status below
+> are the original campaign's record, not today's product inventory. See the
+> [feature ledger](FEATURES.md) and [coverage](COVERAGE.md) for delivered scope.
+
 Baseline: `5faec804e2d249b8119b90a1339b98fcf18ed527`, existing `utility/integration`.
 Supersedes old-main scaffold `4d10e96`; do not import its parser/CI changes over this baseline.
 User instruction: do not redo existing work. Existing parsers, authenticated corpus, goldens,
