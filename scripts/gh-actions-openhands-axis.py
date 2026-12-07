@@ -18,6 +18,7 @@ def check_axis(receipt, provenance, candidate, run, attempt, axis):
         assert receipt["nativeEvidenceVerifiedBeforeHostIntegrity"] is True
         assert receipt["distributionUnchangedAfter"] is True and receipt["harnessUnchangedAfter"] is True
         assert receipt["hostInstallationAfter"] == receipt["hostInstallationBefore"]
+        assert receipt["hostInstallationAfter"]["verified"] is True
         assert set(receipt["nativeControls"]) == {"pipe", "redirect"}
         assert all(value["stdoutStderrExitByteExact"] is True for value in receipt["nativeControls"].values())
         recovery, first = receipt["recovery"], receipt["firstView"]
@@ -28,6 +29,8 @@ def check_axis(receipt, provenance, candidate, run, attempt, axis):
     elif axis == "modelAnswer":
         assert axes[axis] == "passed", "strict model answer was not accepted"
         assert "modelAnswerFailure" not in receipt
+        diagnostic = receipt["modelRecoveryDiagnostic"]
+        assert all(diagnostic["fields"][field]["exactMatch"] is True for field in ("receipt", "original_sha256"))
     else:
         raise AssertionError("unknown qualification axis")
     return {"axis": axis, "status": "passed", "combinedStatus": receipt["status"],

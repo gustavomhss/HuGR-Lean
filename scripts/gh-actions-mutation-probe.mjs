@@ -97,6 +97,9 @@ probe('scripts/gh-actions-openhands-smoke.py',
   'if answer_error is not None:\n        receipt["proofStage"] = "model_answer"\n        raise answer_error',
   'if False:\n        receipt["proofStage"] = "model_answer"\n        raise answer_error',
   ['tests/gh-actions-openhands-proof.test.ts'], /not ok .*wrong recovery fields/u);
+probe('scripts/gh-actions-openhands-axis.py',
+  'assert candidate and receipt["candidateSha"] == provenance["source"] == candidate', 'assert True',
+  ['tests/gh-actions-openhands-axis.test.ts'], /not ok .*both independent axes reject/u);
 const report = { candidateSha: process.env.CANDIDATE_SHA, restored: true, checks };
 writeFileSync(path.join(process.env.EVIDENCE_DIR, 'mutation-preservation.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report));

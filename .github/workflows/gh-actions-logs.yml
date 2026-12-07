@@ -36,6 +36,10 @@ jobs:
           chmod 700 "$CAPTURE_DIR"
           sudo apt-get update -qq
           sudo apt-get install -y ruby zsh strace
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-pinned/archive.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-pinned/archive.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-pinned/archive.tar.gz" -C "$RUNNER_TEMP/gh-pinned"
+          echo "$RUNNER_TEMP/gh-pinned/gh_2.79.0_linux_amd64/bin" >> "$GITHUB_PATH"
           printf '%s\n' "$CANDIDATE_SHA" > "$EVIDENCE_DIR/candidate-sha.txt"
       - run: npm ci
       - run: npm run typecheck
@@ -369,7 +373,7 @@ jobs:
         run: node scripts/gh-actions-package.mjs
       - name: Verify strict delivery and answer gate separation before inference
         id: proof-tests
-        run: node --import tsx --test tests/gh-actions-openhands-proof.test.ts tests/gh-actions-openhands-runtime.test.ts tests/gh-actions-model-structure-diagnostic.test.ts
+        run: node --import tsx --test tests/gh-actions-openhands-proof.test.ts tests/gh-actions-openhands-runtime.test.ts tests/gh-actions-model-structure-diagnostic.test.ts tests/gh-actions-openhands-axis.test.ts
       - name: Prove model consumption through the native OpenHands terminal
         if: ${{ !cancelled() && steps.package.outcome == 'success' && steps.proof-tests.outcome == 'success' }}
         env:
