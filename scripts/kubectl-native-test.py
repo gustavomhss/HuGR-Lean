@@ -168,6 +168,40 @@ class APIControls(unittest.TestCase):
 
 
 class ProcessAndTransport(unittest.TestCase):
+    def test_startup_timeout_preserves_bytes_and_reaps_owned_shell(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            env = common.environment(directory, "/bin/bash", Path("/usr/bin"))
+            startup = Path(env["HOME"]) / ".bashrc"
+            startup.write_text(startup.read_text() + "PS1=$'unexpected-prompt:\\377'\n")
+            receive, pids = common.Session.receive, []
+
+            def short_receive(session, timeout=35):
+                pids.append(session.pid)
+                return receive(session, timeout=0.2)
+
+            with patch.object(common.Session, "receive", short_receive):
+                with self.assertRaisesRegex(AssertionError, "installed PTY command timed out") as caught:
+                    common.Session("/bin/bash", env)
+            reason, identity, pending = caught.exception.args[0]
+            self.assertEqual(identity["shell"], "/bin/bash")
+            self.assertEqual(identity["argv"], ["/bin/bash", "-il"])
+            self.assertEqual((identity["phase"], identity["onlcr"]), ("startup", False))
+            self.assertEqual(pending, b"unexpected-prompt:\xff")
+            self.assertEqual(pids, [identity["pid"]])
+            with self.assertRaises(ChildProcessError):
+                os.waitpid(pids[0], os.WNOHANG)
+
+    def test_bash_login_uses_owned_framing_without_line_editing(self):
+        with tempfile.TemporaryDirectory() as root:
+            env = common.environment(Path(root), "/bin/bash", Path("/usr/bin"))
+            with common.Session("/bin/bash", env) as terminal:
+                body, status = terminal.command("printf 'PS0=<%s>\\n' \"$PS0\"; set -o")
+            self.assertEqual(status, 0)
+            self.assertTrue(body.startswith(b"PS0=<>\n"))
+            options = dict(line.split() for line in body.splitlines()[1:])
+            self.assertEqual((options[b"emacs"], options[b"vi"]), (b"off", b"off"))
+
     def test_live_process_argv_identity_and_negative_controls(self):
         code = "import sys; print('ready', flush=True); sys.stdin.buffer.read(1)"
         args = ["-c", code]
@@ -329,6 +363,7 @@ def main():
     if args.receipt:
         common.save(args.receipt, {"schema": "hugr-lean/kubectl-native-offline-tests/1", "tests": result.testsRun,
             "failures": len(result.failures), "errors": len(result.errors), "skips": len(result.skipped),
+            "failureDetails": [{"test": str(test), "traceback": trace} for test, trace in result.failures + result.errors],
             "fixtureManifestSha256": common.sha((FIXTURES / "fixtures.json").read_bytes()),
             "externalModelRequests": 0, "nativeKubectlInvocations": 0, "ptrace": False,
             "sockDiagRequired": REQUIRE_SOCK_DIAG})

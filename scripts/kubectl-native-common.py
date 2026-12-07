@@ -55,7 +55,9 @@ def environment(directory, shell, native_bin):
     # Isolated startup files are fixtures. The product adds its normal activation
     # blocks once; no private admission/context variable is supplied by the proof.
     path = "export PATH=" + shlex.quote(env["PATH"]) + "\n"
-    bash = path + "PS1=$'\\036KUBECTL_PROOF:${?}\\037'\nunset PROMPT_COMMAND\n"
+    # Own the prompt framing, as the existing terminal proof fixtures do. This
+    # controls only this isolated test shell, never the producer's output.
+    bash = path + "PS1=$'\\036KUBECTL_PROOF:${?}\\037'\nunset PROMPT_COMMAND\nPS0=''\nset +o emacs\nset +o vi\n"
     zsh = path + "PROMPT=$'\\036KUBECTL_PROOF:%?\\037'\nsetopt NO_BEEP\nunsetopt PROMPT_SP PROMPT_CR ZLE\n"
     (home / ".bashrc").write_text(bash)
     (home / ".bash_profile").write_text(path + ". \"$HOME/.bashrc\"\n")
@@ -150,6 +152,7 @@ def cold_cache(env):
 class Session:
     """A real login shell receiving ordinary command lines on its own PTY."""
     def __init__(self, shell, env, onlcr=False):
+        self.shell, self.onlcr, self.last_command = shell, onlcr, None
         self.pid, self.fd = pty.fork()
         if self.pid == 0:
             attrs = termios.tcgetattr(0)
@@ -163,8 +166,17 @@ class Session:
             os.closerange(3, os.sysconf("SC_OPEN_MAX"))
             os.execve(shell, [shell, "-il"], env)
         self.pending = bytearray()
-        initial, status = self.receive()
-        assert status == 0 and initial == b"", ("unexpected login output", initial, status)
+        try:
+            initial, status = self.receive()
+            assert status == 0 and initial == b"", ("unexpected login output", self.shell, self.onlcr, initial, status)
+        except BaseException:
+            self.close()
+            raise
+
+    def failure(self, reason):
+        return AssertionError((reason, {"shell": self.shell, "argv": [self.shell, "-il"],
+            "onlcr": self.onlcr, "phase": "startup" if self.last_command is None else "command",
+            "command": self.last_command, "pid": self.pid}, bytes(self.pending)))
 
     def receive(self, timeout=35):
         deadline = time.monotonic() + timeout
@@ -181,12 +193,14 @@ class Session:
                     if error.errno != errno.EIO:
                         raise
                     part = b""
-                assert part, "shell exited before its prompt"
+                if not part:
+                    raise self.failure("shell exited before its prompt")
                 self.pending.extend(part)
-        raise AssertionError("installed PTY command timed out")
+        raise self.failure("installed PTY command timed out")
 
     def command(self, command):
         assert "\n" not in command and "\r" not in command
+        self.last_command = command
         os.write(self.fd, command.encode() + b"\n")
         return self.receive()
 
@@ -194,9 +208,19 @@ class Session:
         return self
 
     def __exit__(self, *_):
-        with contextlib.suppress(ProcessLookupError):
+        self.close()
+
+    def close(self):
+        if self.fd is None:
+            return
+        try:
             os.killpg(self.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            # The owned child may not yet have established its PTY session.
+            with contextlib.suppress(ProcessLookupError):
+                os.kill(self.pid, signal.SIGKILL)
         os.close(self.fd)
+        self.fd = None
         os.waitpid(self.pid, 0)
 
 
