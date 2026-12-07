@@ -1,0 +1,59 @@
+name: Published 0.7.0 artifact audit (read-only)
+on:
+  push:
+    branches: [audit/lean-public-evidence-20261207]
+    paths: ['.github/workflows/published-artifact-audit.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Compare independently downloaded GitHub and registry archives
+        run: |
+          set -euo pipefail
+          root=$(mktemp -d "$RUNNER_TEMP/published-audit.XXXXXX")
+          cd "$root"
+          curl --fail --silent --show-error --location --max-time 120 'https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.7.0/hugr-lean-0.7.0.tgz' -o github.tgz
+          curl --fail --silent --show-error --location --max-time 120 'https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.7.0/hugr-lean-0.7.0.tgz.sha256' -o github.sha256
+          npm view hugr-lean@0.7.0 dist --registry=https://registry.npmjs.org --json > registry.json
+          curl --fail --silent --show-error --location --max-time 120 'https://registry.npmjs.org/hugr-lean/-/hugr-lean-0.7.0.tgz' -o npm.tgz
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          import {createHash} from "node:crypto";
+          const a=readFileSync("github.tgz"), b=readFileSync("npm.tgz"), d=JSON.parse(readFileSync("registry.json","utf8"));
+          const sha="146144d8fc1890195f1c1816c3c7051747d032a6c788b4186dbab2709d1beea1";
+          assert.equal(a.length,258962);
+          assert.deepEqual(a,b);
+          assert.equal(createHash("sha256").update(a).digest("hex"),sha);
+          assert.equal(readFileSync("github.sha256","utf8"),sha+"  hugr-lean-0.7.0.tgz\n");
+          assert.equal(d.shasum,createHash("sha1").update(b).digest("hex"));
+          assert.equal(d.integrity,"sha512-"+createHash("sha512").update(b).digest("base64"));
+          assert.equal(d.tarball,"https://registry.npmjs.org/hugr-lean/-/hugr-lean-0.7.0.tgz");
+          assert.ok(d.attestations?.url && d.signatures?.length,"missing provenance or registry signatures");
+          console.log(JSON.stringify({version:"0.7.0",bytes:a.length,sha256:sha,registryAndGithubByteIdentical:true,registryIntegrityMatches:true,attestationAdvertised:true}));
+          JS
+          printf '%s\n' "$root" > "$RUNNER_TEMP/lean-published-audit-root"
+      - name: Verify registry signatures and provenance in isolated consumer
+        run: |
+          set -euo pipefail
+          root=$(cat "$RUNNER_TEMP/lean-published-audit-root")
+          mkdir "$root/consumer"
+          cd "$root/consumer"
+          printf '{"name":"lean-published-audit","private":true,"version":"1.0.0"}\n' > package.json
+          npm install hugr-lean@0.7.0 --save-exact --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+          npm audit signatures --json --registry=https://registry.npmjs.org > signatures.json
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const lock=JSON.parse(readFileSync("package-lock.json","utf8")), dist=JSON.parse(readFileSync("../registry.json","utf8"));
+          assert.equal(lock.packages["node_modules/hugr-lean"].integrity,dist.integrity);
+          const sig=JSON.parse(readFileSync("signatures.json","utf8"));
+          console.log(JSON.stringify({auditSignaturesExitZero:true,result:sig}));
+          JS
+          test "$(./node_modules/.bin/hugr-lean --version)" = "0.7.0"
