@@ -47,7 +47,7 @@ hugr-lean --version
 
 ### Candidate pod JSON recovery
 
-The separate v2 feasibility format uses `hugr-lean recover kubectl-pods-json-v2 < view.txt`.
+The integrated, unreleased v2 format uses `hugr-lean recover kubectl-pods-json-v2 < view.txt`.
 It receives only the serialized view and verifies the original plus the entire
 visible index before stdout. Existing v1 views retain the command below. Both
 format modules remain pure and are not registered as legacy profiles. Decoder
@@ -68,14 +68,14 @@ an altered display/hash or input beyond 1 MiB fails with nonzero status and no
 partial original. The decoder also accepts uniform CRLF transport of the view,
 while restoring the independently recorded original line endings.
 
-This command is included in the packed development candidate, not asserted for
-the published npm version. It does not activate kubectl comparison. The explicit
-JSON route remains gated by the [pod contract](../../docs/KUBECTL-PODS-BRIEF.md).
+Both decoders are included in the integrated development source, not asserted for
+the published v0.7.0 npm artifact. Decoder installation alone does not activate
+kubectl comparison. Only the separate v2 native route below is integrated; v1 remains research.
 
 ### Candidate pod JSON integration
 
-The development candidate adds a finite native route after the existing global
-activation. Open a new compatible terminal after running `hugr-lean on`, then
+The integrated but unreleased source adds a finite native route after the existing global
+activation. [Extension guide](../../docs/EXTENSIONS.md#kubernetes-compare-observed-pod-replicas) and [final integrated evidence](../../docs/benchmark/EXTENSION-RESULTS.md#kubernetes-pod-json). Open a new compatible terminal after running `hugr-lean on`, then
 use the original command:
 
 ```sh
@@ -246,6 +246,28 @@ block keeps its first task prefix and indents subsequent payloads. Warning
 paths, positions, messages, counts and task/cache totals remain intact. Failed
 runs, unknown stdout layouts, redirected files, and unsupported options keep
 native output.
+
+### HTTP JSON terminal view
+
+In integrated but unreleased source, after normal activation, a compatible
+foreground terminal admits exactly one native invocation:
+
+```sh
+curl -q -fsS 'https://api.github.com/orgs/denoland/repos?per_page=20'
+```
+
+The first arguments must be literally `-q` and `-fsS`, followed by one HTTPS URL.
+URL credentials, curl glob/escape syntax, additional arguments and unsupported
+descriptors are not admitted. A recognized complete successful JSON document may
+use shared lexical values, row schemas, string prefixes and exact URL recipes
+when the result is smaller. This is a display notation, not valid ordinary JSON.
+Failures, malformed/unsupported responses and unhelpful views remain native.
+
+If exact original bytes are needed, use native redirection or a pipe at capture
+time. The display itself is not a byte-exact whitespace archive, and there is no
+installed curl-specific recovery command. Re-running a request is not recovery
+of its earlier observation. See [guide](../../docs/EXTENSIONS.md#http-json-compact-repeated-values-and-row-structure)
+and [same-payload evidence](../../docs/benchmark/EXTENSION-RESULTS.md#http-json).
 
 ### Managed terminal session
 
