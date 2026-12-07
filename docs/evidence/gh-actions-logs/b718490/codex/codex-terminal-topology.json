@@ -1,0 +1,37 @@
+{
+  "backendRequested": "default_bubblewrap",
+  "before": {
+    "allStandardDescriptorsTTY": true,
+    "controllingTerminalPresent": true,
+    "devTtyOpened": true,
+    "processGroupIsForeground": true
+  },
+  "capturedBytes": 1039,
+  "codexSource": "b630ce9a4e754d35a1f33e4366ba638d18626142",
+  "codexVersion": "0.118.0",
+  "dimensionsPreserved": true,
+  "expectedCodexBinarySHA256": "64760d0b24804c4d258abc3427811305254f2199a3ddae5de7f443851a43f0bb",
+  "githubCalled": false,
+  "inside": {
+    "allStandardDescriptorsTTY": true,
+    "controllingTerminalPresent": false,
+    "devTtyError": "ENXIO",
+    "processGroupIsForeground": false,
+    "sessionLeader": false,
+    "tcgetpgrpError": "ENOTTY"
+  },
+  "modelCalled": false,
+  "pinnedBinaryVerifiedBeforeAndAfter": true,
+  "privateIdentitiesUploaded": false,
+  "probeRecords": 2,
+  "providerAndGithubCredentialKeysAbsent": true,
+  "qualification": false,
+  "rawOutputUploaded": false,
+  "sameInheritedTerminal": true,
+  "sandboxCLIExitCode": 0,
+  "sandboxPolicy": "workspace-write",
+  "schema": "codex-terminal-topology-v1",
+  "scope": "official_sandbox_cli_under_real_pty",
+  "status": "observed_default_sandbox_detachment",
+  "unifiedExecExercised": false
+}

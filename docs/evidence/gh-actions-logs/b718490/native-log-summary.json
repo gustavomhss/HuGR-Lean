@@ -1,0 +1,93 @@
+{
+  "schema": "hugr-lean/bounded-native-diagnostic-log-summary/1",
+  "candidateSha": "b718490d00e92f4bf757d31318a0938e81ec1a80",
+  "runId": 47872858929,
+  "runAttempt": 1,
+  "jobId": 146816701143,
+  "scope": "bounded pre-exec pipe preflight and failed job rows; topology facts copied from the separate bounded receipt",
+  "sourceEndpoint": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/jobs/146816701143/logs",
+  "preflight": {
+    "tests": 1,
+    "suites": 0,
+    "pass": 1,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 505.00746
+  },
+  "preflightRows": [
+    {
+      "jobLogLine": 651,
+      "text": "2026-12-07T16:58:15.9116916Z ok 1 - real Node 22.17.1 spawnSync ps exposes the privately verified libuv child pipe seed"
+    },
+    {
+      "jobLogLine": 657,
+      "text": "2026-12-07T16:58:15.9279105Z # tests 1"
+    },
+    {
+      "jobLogLine": 658,
+      "text": "2026-12-07T16:58:15.9280485Z # suites 0"
+    },
+    {
+      "jobLogLine": 659,
+      "text": "2026-12-07T16:58:15.9280990Z # pass 1"
+    },
+    {
+      "jobLogLine": 660,
+      "text": "2026-12-07T16:58:15.9281175Z # fail 0"
+    },
+    {
+      "jobLogLine": 661,
+      "text": "2026-12-07T16:58:15.9281345Z # cancelled 0"
+    },
+    {
+      "jobLogLine": 662,
+      "text": "2026-12-07T16:58:15.9281539Z # skipped 0"
+    },
+    {
+      "jobLogLine": 663,
+      "text": "2026-12-07T16:58:15.9281716Z # todo 0"
+    },
+    {
+      "jobLogLine": 664,
+      "text": "2026-12-07T16:58:15.9281910Z # duration_ms 505.00746"
+    }
+  ],
+  "failedJobRows": [
+    {
+      "jobLogLine": 717,
+      "text": "2026-12-07T16:59:30.0877603Z ##[error]Process completed with exit code 1."
+    }
+  ],
+  "topology": {
+    "file": "codex/codex-terminal-topology.json",
+    "stepNumber": 11,
+    "stepConclusion": "success",
+    "status": "observed_default_sandbox_detachment",
+    "qualification": false,
+    "modelCalled": false,
+    "githubCalled": false,
+    "unifiedExecExercised": false
+  },
+  "receiptOutcome": {
+    "status": "failed",
+    "proofStage": "native_transcript",
+    "error": "native tool failed or returned an unknown output frame",
+    "inferenceExitCode": 0,
+    "inferenceElapsedMs": 53734.8,
+    "inferenceTimedOut": false,
+    "promptSHA256": "dda7479d5ae7ee75141af922f3d950992329f8b51b1925d3fb6f8f3df9cc353a",
+    "failedCallOrdinal": 5,
+    "failedToolClass": "other",
+    "previousAcceptedCallOrdinal": 4,
+    "previousAcceptedTool": "write_stdin",
+    "previousAcceptedInputKind": "exit_lf",
+    "previousAcceptedReportedExitCodeIsZero": true
+  },
+  "fullRegressionExecuted": false,
+  "openhandsExecuted": false,
+  "publicNamedHoldoutExecuted": false,
+  "qualification": false,
+  "scopeLimit": "Neither the successful preflight/topology observation nor the previous accepted tool exit frame reaches the complete native-write or final distribution-integrity proof."
+}

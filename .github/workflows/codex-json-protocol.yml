@@ -1,4 +1,4 @@
-name: Codex native JSON protocol qualification
+name: Codex native closure and rejection observation
 on:
   push:
     branches: [codex/lean-codex-json-protocol]
@@ -23,7 +23,7 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Require unchanged product and the exact reviewed JSON protocol
+      - name: Require unchanged product and the exact reviewed closure experiment
         run: |
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           REFERENCE_SHA=5fd4876f2c1ebc279f1711f288cb74696d9dd135
@@ -44,7 +44,7 @@ jobs:
           git diff --exit-code --no-ext-diff --stat HEAD -- "${protected[@]}"
           test -z "$(git ls-files --others --exclude-standard -- "${protected[@]}")"
           python3 - <<'PYTHON'
-          import ast, subprocess
+          import ast, hashlib, subprocess
           from pathlib import Path
           reference = "5fd4876f2c1ebc279f1711f288cb74696d9dd135"
           targets = {
@@ -60,18 +60,17 @@ jobs:
           for filename, names in targets.items():
               before = subprocess.check_output(["git", "show", reference + ":" + filename])
               assert assignments(before, names) == assignments(Path(filename).read_bytes(), names), "pinned native protocol changed"
-          smoke = "scripts/gh-actions-codex-smoke.py"
           diagnostic_reference = "b30b0cc084cea43e04401ec1db3cb5fcfa111d1c"
           subprocess.run(["git", "merge-base", "--is-ancestor", diagnostic_reference, "HEAD"], check=True)
-          expected = subprocess.check_output(["git", "show", diagnostic_reference + ":" + smoke]).decode("utf-8")
-          edits = [
-              ("First call exec_command with exactly cmd=\"/bin/bash -i\", tty=true,\nyield_time_ms=1000, max_output_tokens=12000. Do not set shell, workdir, login,\npermissions or other options. Keep the returned session_id.", "First call exec_command with exactly this complete JSON argument object:\n{\"cmd\":\"/bin/bash -i\",\"tty\":true,\"yield_time_ms\":1000,\"max_output_tokens\":12000}\nDo not add any keys, including default values for shell, workdir, login,\npermissions or other options. Keep the returned session_id."),
-              ("                            \"timedOut\": timed_out, \"timeoutSeconds\": MODEL_TIMEOUT_SECONDS,\n", "                            \"timedOut\": timed_out, \"timeoutSeconds\": MODEL_TIMEOUT_SECONDS,\n                            \"promptSHA256\": SHA(PROMPT.encode()),\n"),
-          ]
-          for before, after in edits:
-              assert expected.count(before) == 1, "reviewed protocol edit is absent or repeated"
-              expected = expected.replace(before, after, 1)
-          assert Path(smoke).read_bytes() == expected.encode("utf-8"), "unexpected smoke or protocol change"
+          reviewed_inputs = {
+              "scripts/gh-actions-codex-smoke.py": "f2f1c9cee2d7357d551555efa629e5f4a6c9121ff8efcb6dba226432bb25c880",
+              "scripts/gh_actions_codex_rejection_observation.py": "27b17f064ebe200bb7abf296c9efe6493859be331df3a9e3b59339db0a77ca84",
+              "tests/gh-actions-codex-rejection-observation.test.ts": "98c2a4bcbde7a3d854e1558992120aefb605a64dfa91f7c69d1d1bcee957d438",
+              "scripts/gh-actions-codex-terminal-topology.py": "25b4610d3c3790ef721e745290c317945ff18e30a133ceea5f5d25495bfba315",
+              "tests/gh-actions-codex-terminal-topology.test.ts": "97756107aee1444179a9e9bd38b64595737db91fa1a831183866422a3f7fdb17",
+          }
+          for filename, digest in reviewed_inputs.items():
+              assert hashlib.sha256(Path(filename).read_bytes()).hexdigest() == digest, "reviewed input changed: " + filename
           helper = "scripts/gh_actions_codex_frame_diagnostic.py"
           assert Path(helper).read_bytes() == subprocess.check_output(["git", "show", diagnostic_reference + ":" + helper]), "frame diagnostic changed"
           PYTHON
@@ -98,6 +97,9 @@ jobs:
           tar -xzf "$RUNNER_TEMP/gh-codex-tools/codex.tar.gz" -C "$RUNNER_TEMP/gh-codex-tools"
       - run: npm ci
       - run: npm run typecheck
+      - name: Verify the nonqualifying rejection observation
+        id: rejection-observation
+        run: node --import tsx --test tests/gh-actions-codex-rejection-observation.test.ts
       - run: npm run build
       - name: Pack and install the exact candidate
         id: package
@@ -114,7 +116,7 @@ jobs:
             --codex-bin "$RUNNER_TEMP/gh-codex-tools/codex-x86_64-unknown-linux-musl" \
             --output "$EVIDENCE_DIR/codex-terminal-topology.json"
       - name: Verify compact delivery or the unchanged native write boundary
-        if: ${{ !cancelled() && steps.package.outcome == 'success' && steps.ps-proof.outcome == 'success' && steps.terminal-topology.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.rejection-observation.outcome == 'success' && steps.package.outcome == 'success' && steps.ps-proof.outcome == 'success' && steps.terminal-topology.outcome == 'success' }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
         run: |

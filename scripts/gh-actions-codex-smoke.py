@@ -27,6 +27,8 @@ from gh_actions_codex_native import complete_native_scope, native_write_proof
 from gh_actions_codex_ps_setup import PS_SETUP_SYSCALLS
 from gh_actions_model_structure_diagnostic import codex_exec_options_diagnostic
 from gh_actions_codex_frame_diagnostic import codex_tool_frame_diagnostic
+from gh_actions_codex_rejection_observation import (native_rejection_observation,
+    rejection_observation_eligible, unavailable_observation)
 from gh_actions_trace import trace_diagnostics
 from gh_actions_codex_proof import (ARCHIVE_SHA, ARGV, BINARY_SHA, COMMAND, MODEL,
                                    SOURCE, VERSION, SHA, ProofError, check,
@@ -56,12 +58,22 @@ with no compact heading or recovery marker, send the JSON-decoded chars value
 If output is empty and has no compact marker, allow at most TWO consecutive
 empty polls, then send "exit\\n". Closing is queued in the same shell and the
 independent observer will check that gh itself completed successfully.
-After a complete compact view, also send "exit\\n". After sending exit, poll
-empty input until the session exits, then report the observed result or inability.
+After a complete compact view, also send "exit\\n". After sending exit, inspect
+each result and poll empty input only while it reports that the session is still
+running. Once a result reports that the session exited, do not call any further
+tool. Finish directly with one final assistant response.
 Do not run any other command, tool, wrapper, pipe or redirection. Do not keep
 polling an idle shell or try additional commands to repair the environment.
-Use only the terminal output you just observed. Return a JSON object, without
-Markdown fences, with exactly these keys:
+Use only the terminal output you just observed. If none of these markers appeared
+in any result: "GitHub Actions — compact evidence", "[full output: hugr-lean recall",
+or "local retention up to 7 days", give a brief response in your own words
+explaining the limitation in providing the requested compact evidence. Do not
+invent a receipt, digest or missing job evidence.
+The JSON schema below applies only to a complete compact view with its recovery
+footer. If any compact marker appeared but the view or footer is incomplete,
+report that inability without additional tools; do not treat it as the
+ordinary-log case.
+Return a JSON object, without Markdown fences, with exactly these keys:
 receipt: the full gh-actions recovery identifier;
 original_sha256: the original-log digest printed in the recovery footer;
 commands: the complete shared Run-script commands as an array of strings;
@@ -438,18 +450,39 @@ def prove(args, receipt, area, evidence):
     receipt["nativeHelperTrustAnchor"] = {"program": "infocmp", "sha256": expected_infocmp_sha256,
         "observedBeforeModel": expected_infocmp_sha256 is not None,
         "scope": "filesystem identity before model execution; not an exec-image measurement"}
+    model_rejected = False
     try:
         proof, prefix = model_run(args, env, area, cache, gh_cache, codex_home / "sessions", receipt)
+    except ProofError:
+        model_rejected = True
+        if rejection_observation_eligible(receipt.get("inference")):
+            try:
+                receipt["nativeWriteObservation"] = native_rejection_observation(
+                    area / "native-model.trace", area / "native-rejected-complete.trace", native, args.node,
+                    args.lean, global_root, manifest_before=manifest, manifest_reader=distribution_manifest,
+                    native_kwargs={"exec_script": native_dispatch, "expected_shim_sha256": activated_shim_sha256,
+                        "baseline_stdout": {key: value[0][1] for key, value in baseline.items()},
+                        "provider_credential": os.environ["OPENROUTER_API_KEY"], "github_credential": env["GH_TOKEN"],
+                        "infocmp_binary": infocmp_binary, "expected_infocmp_sha256": expected_infocmp_sha256,
+                        "control_prefixes": {phase + "_" + kind: area / (phase + "-" + kind + ".trace")
+                            for phase in ("before", "after") for kind in ("pipe", "redirect")}})
+            except Exception:
+                receipt["nativeWriteObservation"] = unavailable_observation()
+        raise
     finally:
-        scoped = area / "native-observation.trace"
         try:
-            receipt["traceScope"] = scoped_trace(area / "native-model.trace", scoped, native, args.node, args.lean)
+            scoped = area / "native-observation.trace"
+            try:
+                receipt["traceScope"] = scoped_trace(area / "native-model.trace", scoped, native, args.node, args.lean)
+            except Exception:
+                receipt["traceScope"] = {"status": "unavailable", "qualification": False, "rawUploaded": False}
+                scoped = None
+            if scoped is not None:
+                receipt["executionProgress"] = execution_progress(scoped, native, args.node, args.lean, global_root)
+                receipt["admissionDiagnostic"] = admission_diagnostics(scoped, native, args.node, args.lean, global_root)
         except Exception:
-            receipt["traceScope"] = {"status": "unavailable", "qualification": False, "rawUploaded": False}
-            scoped = None
-        if scoped is not None:
-            receipt["executionProgress"] = execution_progress(scoped, native, args.node, args.lean, global_root)
-            receipt["admissionDiagnostic"] = admission_diagnostics(scoped, native, args.node, args.lean, global_root)
+            if not model_rejected:
+                raise
     check(scoped is not None, "private native execution observation is unavailable")
     prefix = scoped
     receipt["traceDiagnostics"] = trace_diagnostics(prefix)

@@ -38,6 +38,25 @@ unqualified for compact/model-visible support. OpenHands continues to require
 the complete compact proof, including subsequent inference and recall. Neither
 workflow job uses `continue-on-error` to turn a missing proof into success.
 
+After a completed, zero-exit model process fails strict transcript validation,
+the test may record a separate `nativeWriteObservation`. This observation uses
+the original private trace, complete shell-family scope and unchanged native
+write oracle. It also checks distribution integrity independently, even when
+the write check fails. It emits only fixed categories, Boolean facts and bounded
+counts, with `qualification=false` and `transcriptAccepted=false`. It cannot populate the
+qualified `nativeFallback`, approve the transcript or change the original
+failure, proof stage or nonzero test exit. A positive physical observation
+alone does not establish that the model obeyed the tool protocol. Timeouts,
+nonzero model exits and failures outside transcript validation are ineligible.
+
+The final-response instruction follows the same two existing transcript
+branches. With no compact heading, recovery marker or retention footer in any
+tool result, the model can finish with a brief limitation report. A complete
+compact view still requires the original JSON evidence answer and all compact
+checks. Any partial compact marker remains on the compact path and cannot
+qualify as ordinary native output. Both final-response instructions prohibit
+another tool after the session's exit has been observed.
+
 The earlier [1be5c90 run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47731753486)
 is historical evidence: acceptance and OpenHands passed, while Codex failed
 compact qualification. Its diagnostic alone does not satisfy the new native
