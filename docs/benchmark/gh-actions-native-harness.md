@@ -1,11 +1,19 @@
 # Native harness follow-up
 
-This follow-up keeps the production implementation from candidate
-`492294706b5bde7ec7f031d4bf1a41c4c03a09c0`. Its purpose is to qualify a native
-interactive terminal route and strengthen the unsupported-session boundary.
+This follow-up began with the production implementation from candidate
+`492294706b5bde7ec7f031d4bf1a41c4c03a09c0`. Later candidates changed failure
+evidence selection and native-exit acknowledgement, so that historical candidate
+does not identify the current package. The purpose is to qualify native terminal
+routes and strengthen the unsupported-session boundary.
 The [draft PR](https://github.com/gustavomhss/HuGR-Lean/pull/193) and its exact-head
 Actions receipts record execution outcomes. A prepared test is not a passing
 compatibility claim.
+
+The [qualification contract](gh-actions-qualification.md) separates complete
+compact/model-consumption proof from a verified native write boundary. The
+historical outcomes below stay attached to their original source SHA. In
+particular, a green compatibility check for native fallback does not qualify
+compact Codex support or establish that its model received the entire log.
 
 ## Routes remain distinct
 
@@ -346,7 +354,7 @@ Linux runner, the pinned official harness and the exact installed PR candidate.
 
 ## Qualification gates
 
-The hosted proof must identify the candidate SHA, complete installed package,
+The compact hosted proof must identify the candidate SHA, complete installed package,
 Codex binary and model; record one activation; observe the installed shim and
 real `gh` with unchanged arguments; retain the bounded native tool view; and
 observe a distinct subsequent model answer using the displayed evidence.
@@ -362,4 +370,7 @@ and does not by itself establish a human or statistical speedup.
 
 The final exact-head CI artifact and PR coverage table determine which gates
 passed. A missing credential, blocked command, absent compact output, missing
-model consumption or failed recall is reported as unqualified, never a pass.
+model consumption or failed recall cannot qualify compact support. A separately
+verified native write boundary has its own explicit status and limitations;
+an incomplete native proof still fails. OpenHands remains the required complete
+compact/model-consumption gate.

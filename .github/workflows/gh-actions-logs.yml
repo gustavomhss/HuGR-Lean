@@ -54,6 +54,9 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/gh-tokenizer" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
           TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-public-captures.mjs
+      - name: Require genuine native named-step evidence from the pinned public holdout
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-named-holdout.mjs
       - name: Prove installed process boundaries and collector death
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
@@ -80,9 +83,11 @@ jobs:
           name: gh-actions-holdout-${{ github.sha }}
           path: |
             ${{ runner.temp }}/gh-actions-evidence/public-measurements.json
+            ${{ runner.temp }}/gh-actions-evidence/named-holdout-measurements.json
             ${{ runner.temp }}/gh-actions-evidence/*archive-inventory.json
             ${{ runner.temp }}/gh-actions-evidence/jq-mixed.*-first-screen.txt
             ${{ runner.temp }}/gh-actions-evidence/scipy-fresh.*-first-screen.txt
+            ${{ runner.temp }}/gh-actions-evidence/public-named.*-first-screen.txt
             ${{ runner.temp }}/gh-actions-evidence/native-terminal-measurements.json
           if-no-files-found: error
       - name: Retain bounded native diagnosis before later checks
@@ -173,7 +178,7 @@ jobs:
       - name: Pack and install the exact candidate
         id: package
         run: node scripts/gh-actions-package.mjs
-      - name: Observe the compact view in the native interactive terminal
+      - name: Verify compact delivery or the unchanged native write boundary
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
@@ -181,6 +186,28 @@ jobs:
           python3 scripts/gh-actions-codex-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" \
             --codex-bin "$RUNNER_TEMP/gh-codex-tools/codex-x86_64-unknown-linux-musl" \
             --model 'nvidia/nemotron-3.5-super-vl:free'
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          receipt = json.loads((Path(os.environ["EVIDENCE_DIR"]) / "codex-native-receipt.json").read_text())
+          assert receipt["candidateSha"] == os.environ["CANDIDATE_SHA"]
+          assert receipt["distributionUnchangedAfter"] and receipt["activationCount"] == 1
+          assert set(receipt["nativeControls"]) == {"pipe", "redirect"}
+          assert all(case["stdoutStderrExitByteExact"] for case in receipt["nativeControls"].values())
+          if receipt["status"] == "passed_compact_native_harness":
+              assert receipt["compactHarnessSupport"] == "qualified_interactive_native_terminal_only"
+              assert receipt["recovery"]["byteExact"] and receipt["firstView"]["bytes"] <= 16 * 1024
+          else:
+              assert receipt["status"] == "passed_native_write_boundary", "native boundary remains unqualified"
+              assert receipt["compactHarnessSupport"] == "unqualified_foreground_group_mismatch"
+              assert receipt["compact"] is False and receipt["modelVisible"] is False
+              native = receipt["nativeFallback"]
+              assert native["qualification"] and native["reason"] == "foreground_group_mismatch"
+              assert native["nativeExecutions"] == 1 and native["brokerExecutions"] == 0
+              assert native["nativeExitCode"] == 0 and native["interactiveShellOutlivedNative"]
+              assert native["stdout"]["baselineByteExact"] and native["installedChainPreNativeOutputBytes"] == 0
+              assert native["physicalMergedPTYStreamProved"] is False
+          PY
       - name: Retain the bounded native-tool receipt
         if: always()
         uses: actions/upload-artifact@v4

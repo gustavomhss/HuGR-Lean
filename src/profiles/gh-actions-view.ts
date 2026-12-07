@@ -26,6 +26,7 @@ const command = /^(?:##\[group\])?(?:Run )?(?:go test|(?:npm|pnpm|yarn|bun) (?:t
 const packageResult = /^(?:FAIL|ok|\?)\s+(\S+)/u;
 const automakeResult = /^(?:FAIL|PASS): (\S+)$/u;
 const automakeSummary = /^FAIL (\S+) \(exit status: [1-9]\d*\)$/u;
+const testAggregate = /^(?:Tests|Test Files|Test Suites):?\s+\d+\s+(?:passed|failed|skipped|todo)\b/u;
 function range(rows: readonly GhActionsRow[], start = 0, end = rows.length): string {
   return end - start === 1 ? `L${rows[start]!.line}` : `L${rows[start]!.line}–L${rows[end - 1]!.line}`;
 }
@@ -56,7 +57,19 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
   const indexes = log.jobs.map(indexJob);
   const executionRow = (row: GhActionsRow): boolean => !indexes[row.occurrence - 1]!.headerLines.has(row.line);
   const failures = log.rows.filter(row => executionRow(row) && failure.test(visible(row)));
-  const prioritized = [...failures].sort((a, b) => failurePriority(a) - failurePriority(b) || a.line - b.line);
+  // An emitted nonzero-exit annotation helps select its own command's original
+  // diagnostic before unrelated Errors. It never establishes a job conclusion.
+  const exitAnnotatedScopes = new Set<CommandScope>();
+  for (const row of failures) {
+    if (!/^##\[error\]Process completed with exit code [1-9]\d*\.$/u.test(visible(row))) continue;
+    const scope = scopeAt(indexes[row.occurrence - 1]!.scopes, row.line);
+    if (scope) exitAnnotatedScopes.add(scope);
+  }
+  const priorities = new Map(failures.map(row => {
+    const scope = scopeAt(indexes[row.occurrence - 1]!.scopes, row.line);
+    return [row, Math.min(failurePriority(row), scope && exitAnnotatedScopes.has(scope) ? 2 : 3)];
+  }));
+  const prioritized = [...failures].sort((a, b) => priorities.get(a)! - priorities.get(b)! || a.line - b.line);
   const chunks: string[] = [], excerpts: GhActionsExcerpt[] = [];
   let bytes = 0;
   function add(text: string): boolean {
@@ -161,13 +174,18 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
       const scope = siblingScope?.rows ?? stepRows(siblingIndex, failed.step);
       const results = scope.filter(row => executionRow(row) &&
         failureSubjects.has(resultSubject(row) ?? ""));
-      // A named-step tail is context only when no recognized failed subject is
-      // known. It cannot substitute an unrelated test/package for that subject.
+      // Named-step aggregates are quoted context, not proof about an individual
+      // test. They cannot substitute for a recognized failed test/package subject.
       if (!results.length && sameStep && failureSubjects.size === 0) {
-        let end = scope.length - 1;
-        while (end >= 0 && !executionRow(scope[end]!)) end--;
-        const last = scope[end];
-        if (last) results.push(last);
+        let last: GhActionsRow | undefined, aggregate: GhActionsRow | undefined;
+        for (let end = scope.length - 1; end >= 0; end--) {
+          const row = scope[end]!, body = visible(row).trim();
+          if (!executionRow(row) || !body) continue;
+          last ??= row;
+          if (testAggregate.test(body)) { aggregate = row; break; }
+        }
+        const context = aggregate ?? last;
+        if (context) results.push(context);
       }
       if (script) {
         if (!showScript(ownScope!, "Observed Run script") || !showScript(siblingScope!, "Exact common Run script")) continue;

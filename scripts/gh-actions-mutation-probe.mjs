@@ -55,6 +55,28 @@ probe('scripts/gh-actions-render-proof.mjs',
   'heading.endsWith(` — #${first.occurrence} ${displayed(first.job)}',
   'heading.endsWith(` ${displayed(first.job)}',
   ['tests/gh-actions-proof.test.ts'], /not ok .*independently verifies occurrence numbers/u);
+probe('scripts/gh-actions-named-holdout.mjs',
+  'const named = verifyGhActionsNamedEvidence(original, view, expectation);',
+  'const named = {};', ['tests/gh-actions-named-holdout.test.ts'],
+  /not ok .*API Test labels never qualify native UNKNOWN STEP output/u);
+probe('scripts/gh_actions_codex_native.py',
+  'check(not data, "installed Lean chain emitted bytes before native exec")',
+  'check(True, "installed Lean chain emitted bytes before native exec")',
+  ['tests/gh-actions-codex-native.test.ts'],
+  /not ok .*complete scope preserves pre-exec runtime thread writes/u);
+probe('scripts/gh_actions_codex_native.py',
+  '_probe_write(event, probe_destinations)', 'pass # controlled missing probe-output qualification',
+  ['tests/gh-actions-codex-native.test.ts'],
+  /not ok .*foreground probe rejects unbound, terminal, redirected or malformed writes/u);
+probe('src/profiles/gh-actions-view.ts',
+  'scope && exitAnnotatedScopes.has(scope) ? 2 : 3', '3',
+  ['tests/gh-actions-first-view.test.ts'],
+  /not ok .*the original diagnostic in a nonzero-exit command precedes unrelated long Error output/u);
+probe('src/profiles/gh-actions-view.ts',
+  'if (testAggregate.test(body)) { aggregate = row; break; }',
+  'if (false) { aggregate = row; break; }',
+  ['tests/gh-actions-first-view.test.ts'],
+  /not ok .*named-step comparison retains a literal test aggregate before timing and blank trailing rows/u);
 const report = { candidateSha: process.env.CANDIDATE_SHA, restored: true, checks };
 writeFileSync(path.join(process.env.EVIDENCE_DIR, 'mutation-preservation.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report));

@@ -105,3 +105,32 @@ The [earlier named-step receipt](../../docs/evidence/gh-actions-logs/named-step-
 preserves its candidate, capture hash, bounded view and identical pure-profile source
 comparison with the earlier `ec035466` qualification. It does not qualify the
 changed follow-up profile by source identity. Differing captures keep separate identities.
+
+## Strict public native named-step holdout
+
+`public-named-step-expectation.json` pins the genuine Vite CI run
+[`vitejs/vite` 47810029436, attempt 1](https://github.com/vitejs/vite/actions/runs/47810029436),
+source commit `4d017ed3ff294b07718a0450f6c29e9ef3110ca8`, workflow
+[`.github/workflows/ci.yml`](https://github.com/vitejs/vite/blob/4d017ed3ff294b07718a0450f6c29e9ef3110ca8/.github/workflows/ci.yml).
+The source is [MIT, Copyright 2019-present VoidZero Inc. and Vite contributors](https://github.com/vitejs/vite/blob/4d017ed3ff294b07718a0450f6c29e9ef3110ca8/LICENSE).
+No upstream implementation or complete capture is copied.
+
+The two expected payloads were selected from public original job logs before
+inspecting the compact view: Windows Node 26 job `146597850012` reports a browser
+log timeout; Ubuntu Node 26 job `146597850061` reports 899 passed, 515 skipped and
+57 todo tests. The original ANSI bytes remain in both JSON payload strings.
+Only the timestamp and physical line ending are excluded from that payload
+expectation; the independent source oracle establishes every actual native line.
+Both jobs report native `Test serve (bundled dev)` step 13 and the complete
+one-command Run script `pnpm run test-serve-bundled`. The Ubuntu aggregate does
+not establish whether the particular Windows failure was passed or skipped there.
+
+Run, attempt, source commit, workflow, unique job labels, IDs, conclusions and
+step numbers are separately pinned API provenance. They cannot rename native
+`UNKNOWN STEP`. The required holdout fails if either original named payload or
+its displayed comparison is missing. Its pure-view and installed Bash receipts
+record byte-exact recovery, hashes, UTF-8 offsets and visibility in a 16 KiB
+native first view. Those metrics measure evidence availability, not human reading
+time. Full native captures and recovery records stay outside uploaded evidence.
+The new holdout gate tests are small original controlled MIT examples, explicitly
+distinct from this public capture.

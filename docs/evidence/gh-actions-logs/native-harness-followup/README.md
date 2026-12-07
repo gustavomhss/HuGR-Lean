@@ -45,10 +45,20 @@ A successful inference response from Nemotron does not prove that a native
 terminal command executed. Hosted interactive-PTY/model consumption is a
 separate gate described in the [follow-up procedure](../../../benchmark/gh-actions-native-harness.md).
 
-The native Codex verifier has 12 independent negative tests. They reject replay,
+The earlier native Codex verifier had 12 independent negative tests. They reject replay,
 incorrect session/call linkage, pre-supplied answers, missing model consumption,
 surrounding raw logs, incorrect original locations and a Bash process replaced
 by its collector. Three isolated mutations were rejected; their
 [receipt](codex-proof-negative-mutations.json) records temporary-copy restoration.
 These checks validate the proof machinery. They do not stand in for an actual
 hosted model/tool execution.
+
+## First-view selection regression
+
+The [red receipt](first-view-selection-red.json) records four controlled failures
+before the renderer fix, plus the native Vite counterexample that motivated them.
+The production file is pinned by its SHA-256 and published `1be5c90` base; the
+local worktree head is separately identified. The unchanged test snapshot then
+passed after the fix. This receipt proves a local regression reproduction, not
+the new public/installed outcome. That outcome must be established by the
+exact-head [qualification gates](../../../benchmark/gh-actions-qualification.md).

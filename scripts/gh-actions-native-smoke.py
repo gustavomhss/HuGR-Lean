@@ -174,6 +174,9 @@ def prove(node, lean, capture, evidence, directory):
     def publish():
         (evidence / "native-terminal-measurements.json").write_text(json.dumps(report, indent=2) + "\n")
 
+    named_expectation_file = Path(__file__).parent.parent / "fixtures/gh-actions/public-named-step-expectation.json"
+    named_expectation = json.loads(named_expectation_file.read_text())
+    assert named_expectation["name"] == "public-named"
     cases = [
         ("cli-mixed", ["run", "view", RUN, "--log", "-R", REPO], "cli-mixed.log"),
         ("lean-large", ["run", "view", "47533390872", "--log", "--repo", "gustavomhss/HuGR-Lean"], "lean-large.log"),
@@ -185,6 +188,8 @@ def prove(node, lean, capture, evidence, directory):
         ("attempt-ordering", ["run", "view", "--repo=" + REPO, "--attempt=1", "--log", RUN], None),
         ("job-equals", ["run", "view", "--job=" + JOB, "--log", "-R", REPO], None),
         ("job-separate", ["run", "view", "-j", JOB, "--log-failed", "-a", "1", "--repo", REPO], None),
+        (named_expectation["name"], ["run", "view", named_expectation["runId"], "--log", "--repo",
+            named_expectation["repository"], "--attempt", str(named_expectation["attempt"])], "public-named.log"),
     ]
     try:
         for index, (name, args, capture_file) in enumerate(cases):
@@ -239,13 +244,20 @@ def prove(node, lean, capture, evidence, directory):
             raw_file, view_file = directory / "proof-original.log", directory / "proof-view.txt"
             raw_file.write_bytes(actual_original)
             view_file.write_bytes(view)
-            qualification_case = name in ("jq-mixed", "scipy-fresh")
-            named = qualification_case and re.search(rb"^[^\t\r\n]+\tTest\t", actual_original, re.MULTILINE)
+            strict_named = name == named_expectation["name"]
+            qualification_case = name in ("jq-mixed", "scipy-fresh") or strict_named
+            expected_step = named_expectation["step"] if strict_named else "Test"
+            named = qualification_case and re.search(rb"^[^\t\r\n]+\t" + re.escape(expected_step.encode()) + rb"\t", actual_original, re.MULTILINE)
+            if strict_named and not named:
+                pending["namedStepQualification"] = "failed"
+                publish()
+                raise AssertionError("required public holdout lacks the actual native named step; API labels cannot replace UNKNOWN STEP")
             script_case = name == "jq-mixed" and not named
             verifier = Path(__file__).with_name("gh-actions-script-proof.mjs" if script_case else "gh-actions-named-proof.mjs")
             verify_args = [node, str(verifier), str(raw_file), str(view_file)]
             if named:
-                verify_args.append(str(verifier.parent.parent / ("fixtures/gh-actions/" + name + "-step-expectation.json")))
+                verify_args.append(str(named_expectation_file if strict_named else
+                    verifier.parent.parent / ("fixtures/gh-actions/" + name + "-step-expectation.json")))
             elif script_case:
                 verify_args.append(str(verifier.parent.parent / "fixtures/gh-actions/jq-mixed-script-expectation.json"))
             checked = run(verify_args, active)
@@ -259,6 +271,20 @@ def prove(node, lean, capture, evidence, directory):
             publish()
             assert checked.returncode == 0, (name, "independent rendered evidence failed", checked.stderr.decode())
             proof["renderedEvidence"] = json.loads(checked.stdout)
+            if strict_named:
+                named_proof = proof["renderedEvidence"]["named"]
+                original_lines, display_lines = actual_original.split(b"\n"), view.split(b"\n")
+                def visibility(location):
+                    index = location["line"] - 1
+                    start = sum(len(line) + 1 for line in original_lines[:index])
+                    end = start + len(original_lines[index])
+                    display = next(number for number, line in enumerate(display_lines, 1)
+                                   if line.startswith(("  L" + str(location["line"]) + " ").encode()))
+                    return {**location, "nativeByteStart": start, "nativeByteEnd": end,
+                            "nativeFirstScreenVisible": end <= 16 * 1024, "compactDisplayLine": display}
+                proof["firstViewEvidence"] = {"budgetBytes": 16 * 1024, "compactWindowBytes": len(view),
+                    "failure": visibility(named_proof["failure"]), "sibling": visibility(named_proof["comparison"]),
+                    "scope": "objective same-invocation visibility and source locations, not human reading time"}
             if qualification_case:
                 proof["namedStepQualification"] = "passed" if named else "pending-native-label"
             if script_case:

@@ -22,7 +22,8 @@ import time
 
 from docker_ps_trace import events, executable
 from gh_actions_admission_diagnostic import admission_diagnostics
-from gh_actions_openhands_trace import scoped_trace
+from gh_actions_openhands_trace import installed_document_program, scoped_trace
+from gh_actions_codex_native import complete_native_scope, native_write_proof
 from gh_actions_trace import trace_diagnostics
 from gh_actions_codex_proof import (ARCHIVE_SHA, ARGV, BINARY_SHA, COMMAND, MODEL,
                                    SOURCE, VERSION, SHA, ProofError, check,
@@ -258,7 +259,7 @@ def model_run(args, env, area, cache, gh_cache, sessions, receipt):
              "--model", args.model, PROMPT]
     prefix = area / "native-model.trace"
     trace = [shutil.which("strace"), "--kill-on-exit", "--decode-pids=pidns", "-qq", "-ff", "-ttt", "-y", "-v", "-xx",
-             "-s", "1048576", "-e", "trace=execve,read,write,writev,clone,clone3,exit_group",
+             "-s", "1048576", "-e", "trace=execve,read,write,writev,clone,clone3,exit,exit_group",
              "-o", str(prefix), "/bin/bash", "-lc", shlex.join(argv)]
     before = set(sessions.rglob("rollout-*.jsonl")) if sessions.exists() else set()
     started = time.time()
@@ -319,7 +320,7 @@ def model_run(args, env, area, cache, gh_cache, sessions, receipt):
         stamps = [datetime.fromisoformat(row["timestamp"].replace("Z", "+00:00")).timestamp() for row in rollout]
         check(stamps and all(started - 2 <= stamp <= finished + 2 for stamp in stamps), "native rollout events are stale")
         receipt["inference"]["proofStage"] = "native_transcript"
-        proof = transcript_proof(rollout, live, args.model, project, PROMPT)
+        proof = transcript_proof(rollout, live, args.model, project, PROMPT, allow_native_output=True)
         receipt["inference"].update({"liveJSONLSHA256": SHA(output), "rolloutSHA256": SHA(data),
                                     "newSessionFile": True, "eventsInsideProcessWindow": True,
                                     "promptSHA256": SHA(PROMPT.encode())})
@@ -388,6 +389,8 @@ def prove(args, receipt, area, evidence):
     gh_cache.mkdir(mode=0o700, parents=True, exist_ok=True)
     check(not any(path.resolve().is_relative_to(evidence.resolve()) for path in (cache, gh_cache, codex_home)),
           "default private runtime state overlaps published evidence")
+    native_dispatch = installed_document_program(args.node, args.lean)["execScript"]
+    activated_shim_sha256 = SHA((global_root / "bin/gh").read_bytes())
     try:
         proof, prefix = model_run(args, env, area, cache, gh_cache, codex_home / "sessions", receipt)
     finally:
@@ -403,6 +406,24 @@ def prove(args, receipt, area, evidence):
     check(scoped is not None, "private native execution observation is unavailable")
     prefix = scoped
     receipt["traceDiagnostics"] = trace_diagnostics(prefix)
+    if proof["mode"] == "native_write_boundary":
+        complete = area / "native-complete-family.trace"
+        receipt["nativeWriteTraceScope"] = complete_native_scope(area / "native-model.trace", complete,
+                                                                 native, args.node, args.lean)
+        fallback = native_write_proof(complete, native, args.node, args.lean, global_root,
+            exec_script=native_dispatch, expected_shim_sha256=activated_shim_sha256,
+            baseline_stdout={key: value[0][1] for key, value in baseline.items()},
+            provider_credential=os.environ["OPENROUTER_API_KEY"], github_credential=env["GH_TOKEN"])
+        check(distribution_manifest(args.lean) == manifest, "candidate distribution changed during native proof")
+        receipt.update({"status": "passed_native_write_boundary", "compactHarnessSupport": "unqualified_foreground_group_mismatch",
+                        "compact": False, "modelVisible": False, "distributionUnchangedAfter": True,
+                        "conversation": proof, "nativeFallback": fallback,
+                        "limitations": {"harnessOutputTruncated": proof["harnessOutputTruncated"],
+                                        "modelVisibleFullLogProved": False, "recoveryProved": False,
+                                        "compactConsumptionProved": False, "firstViewMeasured": False}})
+        receipt["inference"]["providerCredentialExcludedFromTools"] = fallback["toolEnvironment"]["providerCredentialExcludedFromTools"]
+        return None
+    check(proof["mode"] == "compact", "native transcript outcome is unsupported")
     source, observed = trace_proof(prefix, native, args.node, args.lean, global_root,
                                    provider_credential=os.environ["OPENROUTER_API_KEY"], github_credential=env["GH_TOKEN"],
                                    pidns_translation=True)
@@ -473,7 +494,7 @@ def main():
         (evidence / "codex-model-visible-first-screen.txt").write_text(view)
     print(json.dumps({"status": receipt["status"], "candidateSha": receipt["candidateSha"],
                       "receipt": "codex-native-receipt.json"}))
-    raise SystemExit(0 if receipt["status"] == "passed_compact_native_harness" else 1)
+    raise SystemExit(0 if receipt["status"] in ("passed_compact_native_harness", "passed_native_write_boundary") else 1)
 
 
 if __name__ == "__main__":

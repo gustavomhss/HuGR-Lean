@@ -112,18 +112,18 @@ def content_text(content, kind):
     return "".join(item["text"] for item in content)
 
 
-def tool_result(payload):
+def tool_result(payload, *, allow_truncation=False):
     text = content_text(payload["output"], "input_text")
     prefix, delimiter, output = text.partition("\nOutput:\n")
     check(delimiter and re.search(r"(?:^|\n)Wall time: [0-9.]+ seconds(?:\n|$)", prefix),
           "native tool failed or returned an unknown output frame")
-    check(not re.search(r"(?:tokens?|characters?) truncated|Warning: truncated output", output, re.I),
-          "native harness truncated its tool output")
+    truncated = bool(re.search(r"(?:tokens?|characters?) truncated|Warning: truncated output", output, re.I))
+    check(allow_truncation or not truncated, "native harness truncated its tool output")
     sessions = re.findall(r"(?:^|\n)Process running with session ID ([0-9]+)(?:\n|$)", prefix)
     exits = re.findall(r"(?:^|\n)Process exited with code (-?[0-9]+)(?:\n|$)", prefix)
     check(len(sessions) + len(exits) == 1, "ambiguous native tool process state")
     return {"output": output, "sessionId": int(sessions[0]) if sessions else None,
-            "exitCode": int(exits[0]) if exits else None}
+            "exitCode": int(exits[0]) if exits else None, "truncated": truncated}
 
 
 def compact_view(output):
@@ -159,7 +159,7 @@ def compact_view(output):
     return view, identifiers[0], int(footer[1]), footer[2]
 
 
-def transcript_proof(rollout, live, model, cwd, expected_prompt):
+def transcript_proof(rollout, live, model, cwd, expected_prompt, *, allow_native_output=False):
     starts = [row for row in live if row.get("type") == "thread.started"]
     done = [row for row in live if row.get("type") == "turn.completed"]
     check(len(starts) == len(done) == 1, "native model turn did not complete exactly once")
@@ -222,6 +222,8 @@ def transcript_proof(rollout, live, model, cwd, expected_prompt):
         environments += 1
     check(prompts == 1 and environments <= 1, "exact submitted user prompt is absent or repeated")
     session, sent, closed, observed, summarized = None, False, False, "", []
+    all_output = ""
+    markers = ("GitHub Actions — compact evidence", "[full output: hugr-lean recall", "local retention up to 7 days")
     previous_output = -1
     for ordinal, (index, call) in enumerate(calls):
         matches = [(i, item) for i, item in outputs if item.get("call_id") == call.get("call_id")]
@@ -231,7 +233,8 @@ def transcript_proof(rollout, live, model, cwd, expected_prompt):
         check(call.get("namespace") in (None, "functions"), "unexpected native tool namespace")
         args = json.loads(call["arguments"])
         check(isinstance(args, dict), "native tool arguments are not an object")
-        result = tool_result(output_item)
+        result = tool_result(output_item, allow_truncation=allow_native_output)
+        all_output += result["output"]
         if ordinal == 0:
             check(call.get("name") == "exec_command" and args.get("cmd") == "/bin/bash -i" and args.get("tty") is True,
                   "model did not open the native interactive Bash PTY")
@@ -248,7 +251,10 @@ def transcript_proof(rollout, live, model, cwd, expected_prompt):
                 sent = True
             elif chars == "exit\n":
                 check(sent and not closed, "model closed the terminal out of order")
-                compact_view(observed)  # Complete view must precede the next model decision.
+                if not allow_native_output or any(marker in all_output for marker in markers):
+                    compact_view(observed)  # Complete view must precede the next model decision.
+                else:
+                    check(bool(observed.strip()), "native terminal returned no command output")
                 closed = True
             else:
                 check(chars == "", "model changed the literal command or sent additional input: " + stdin_kind(chars))
@@ -259,21 +265,37 @@ def transcript_proof(rollout, live, model, cwd, expected_prompt):
                 observed += result["output"]
         summarized.append({"callId": call["call_id"], "tool": call["name"], "arguments": args,
                            "outputBytes": len(result["output"].encode()), "outputSHA256": SHA(result["output"].encode()),
-                           "sessionId": result["sessionId"], "exitCode": result["exitCode"]})
+                           "sessionId": result["sessionId"], "exitCode": result["exitCode"],
+                           "harnessOutputTruncated": result["truncated"]})
     check(sent and closed and summarized[-1]["exitCode"] == 0, "native interactive session did not complete")
-    view, identifier, size, digest = compact_view(observed)
-    before_tools = [content_text(item["content"], "output_text" if item.get("role") == "assistant" else "input_text")
-                    for index, item in items if index < calls[0][0] and item.get("type") == "message"]
-    check(not any(identifier in text or digest in text for text in before_tools),
-          "fresh recovery challenge was supplied before native tool output")
+    native_output = allow_native_output and not any(marker in all_output for marker in markers)
+    if not native_output:
+        check(not any(call["harnessOutputTruncated"] for call in summarized), "native harness truncated its tool output")
+        view, identifier, size, digest = compact_view(observed)
+        before_tools = [content_text(item["content"], "output_text" if item.get("role") == "assistant" else "input_text")
+                        for index, item in items if index < calls[0][0] and item.get("type") == "message"]
+        check(not any(identifier in text or digest in text for text in before_tools),
+              "fresh recovery challenge was supplied before native tool output")
     messages = [(i, item) for i, item in items if item.get("type") == "message" and item.get("role") == "assistant"]
     check(messages and messages[-1][0] > previous_output, "no distinct subsequent assistant response")
     answer_text = content_text(messages[-1][1]["content"], "output_text")
     live_answers = [row["item"]["text"] for row in live if row.get("type") == "item.completed"
                     and row.get("item", {}).get("type") == "agent_message"]
     check(live_answers and live_answers[-1] == answer_text, "live and persisted model answers differ")
+    if native_output:
+        # This qualifies only the conversation/command shape. A separate complete
+        # execution/write oracle is mandatory; these possibly truncated bytes do
+        # not qualify compact consumption, recovery or full model delivery.
+        check(0 < len(answer_text.encode()) <= 16 * 1024, "native fallback response is absent or oversized")
+        return {"mode": "native_write_boundary", "threadId": meta["id"], "sessionId": session, "calls": summarized,
+                "tokens": {key: usage[key] for key in ("input_tokens", "cached_input_tokens", "output_tokens") if key in usage},
+                "harnessOutputTruncated": any(call["harnessOutputTruncated"] for call in summarized),
+                "observedOutputBytes": len(observed.encode()), "observedOutputSHA256": SHA(observed.encode()),
+                "answerBytes": len(answer_text.encode()), "answerSHA256": SHA(answer_text.encode()),
+                "distinctSubsequentModelResponse": True, "liveRolloutAnswerEqual": True,
+                "compact": False, "modelVisible": False, "answerEvidenceValidated": False}
     answer = json.loads(answer_text)
-    return {"threadId": meta["id"], "sessionId": session, "calls": summarized,
+    return {"mode": "compact", "threadId": meta["id"], "sessionId": session, "calls": summarized,
             "tokens": {key: usage[key] for key in ("input_tokens", "cached_input_tokens", "output_tokens") if key in usage},
             "answer": answer, "modelView": view, "receipt": identifier, "originalBytes": size,
             "originalSHA256": digest, "terminalNewlines": "CRLF to LF for display proof only",

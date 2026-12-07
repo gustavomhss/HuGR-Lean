@@ -40,8 +40,9 @@ try:
         else:
             value = proof.json_lines(data)
     elif request["kind"] == "transcript":
-        result = proof.transcript_proof(request["rollout"], request["live"], request["model"], Path(request["cwd"]), request["expected_prompt"])
-        value = {key: result[key] for key in ("receipt", "originalSHA256", "sessionId", "modelView")}
+        result = proof.transcript_proof(request["rollout"], request["live"], request["model"], Path(request["cwd"]),
+            request["expected_prompt"], allow_native_output=request.get("allow_native_output", False))
+        value = result if request.get("allow_native_output") else {key: result[key] for key in ("receipt", "originalSHA256", "sessionId", "modelView")}
     elif request["kind"] == "answer":
         proof.validate_answer(request["answer"], request["script"], request["receipt"], request["digest"], request["expected"])
         value = None
@@ -231,6 +232,66 @@ test("truncated, incomplete or ambiguous compact tool results cannot qualify", (
   rejected(r => { r.rollout[6] = output("log", view.replace(/\[original:[^\n]+\n/u, "")); });
   rejected(r => { r.rollout[6] = output("log", view + view); });
   rejected(r => { r.rollout[6].payload.output[0].text = "tool failed\n" + view; });
+});
+
+function nativeTranscript(): Item {
+  const request = transcript();
+  request.allow_native_output = true;
+  request.rollout[6] = output("log", "job\tUNKNOWN STEP\toriginal native evidence\n50000 tokens truncated\nbash$ ");
+  const answer = "Unable to obtain a compact view from this native terminal.";
+  request.rollout[9].payload.content[0].text = answer;
+  request.live[2].item.text = answer;
+  return request;
+}
+
+test("explicit native transcript mode records truncation without claiming consumption or publishing private output", () => {
+  const request = nativeTranscript(), result = probe(request);
+  assert.equal(result.accepted, true);
+  assert.equal(result.value.mode, "native_write_boundary");
+  assert.equal(result.value.harnessOutputTruncated, true);
+  assert.equal(result.value.compact, false);
+  assert.equal(result.value.modelVisible, false);
+  assert.equal(result.value.answerEvidenceValidated, false);
+  for (const key of ["answer", "modelView", "receipt", "originalSHA256", "originalBytes", "firstView", "recovery"]) {
+    assert.equal(key in result.value, false, "native mode cannot acquire compact claims");
+  }
+  assert.ok(!JSON.stringify(result).includes("original native evidence"));
+  assert.ok(!JSON.stringify(result).includes("Unable to obtain"));
+  delete request.allow_native_output;
+  assert.match(probe(request).error, /truncated/u, "the original compact proof remains strict by default");
+});
+
+test("native opt-in cannot rescue truncated or partial compact output", () => {
+  for (const text of [view + "100 tokens truncated", view.replace(/\[original:[^\n]+\n/u, ""),
+    "job\tUNKNOWN STEP\toriginal\n[full output: hugr-lean recall missing]", "local retention up to 7 days"]) {
+    const request = nativeTranscript(); request.rollout[6] = output("log", text);
+    const result = probe(request);
+    assert.equal(result.accepted, false); assert.equal(result.errorType, "ProofError");
+  }
+  const compact = transcript(); compact.allow_native_output = true;
+  assert.equal(probe(compact).value.mode, "compact");
+});
+
+test("native write-boundary candidate preserves all common live rollout and command gates", () => {
+  const mutations: ((r: Item) => void)[] = [
+    r => { r.rollout[0].payload.id = "foreign-thread"; },
+    r => { r.live.push({ type: "error", message: "provider rejected request" }); },
+    r => { r.live[3].usage.output_tokens = 0; },
+    r => { r.rollout[1].payload.model = "wrong/model"; },
+    r => { r.rollout[2].payload.content[0].text = "different prompt"; },
+    r => { r.rollout[6].payload.call_id = "foreign-call"; },
+    r => { r.rollout[5].payload.arguments = JSON.stringify({ session_id: 72, chars: command + "\n" }); },
+    r => { r.rollout[5].payload.arguments = JSON.stringify({ session_id: 71, chars: command + " | cat\n" }); },
+    r => { r.rollout.splice(7, 0, call("write_stdin", "again", { session_id: 71, chars: command + "\n" }), output("again", "raw")); },
+    r => { r.rollout[8] = output("close", "exit\n", true); },
+    r => { r.live[2].item.text = "different final answer"; },
+    r => { r.rollout[6] = output("log", ""); },
+  ];
+  for (const mutate of mutations) {
+    const request = nativeTranscript(); mutate(request);
+    const result = probe(request);
+    assert.equal(result.accepted, false); assert.equal(result.errorType, "ProofError");
+  }
 });
 
 test("first-view proof allows command echo but rejects native logs surrounding a compact substring", () => {
