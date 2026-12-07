@@ -64,7 +64,7 @@ export function literalKubectlPodsJson(command: string): KubectlPodsJsonAdmissio
 }
 
 /** Existing v2 view and self-contained recovery, with no alternative renderer. */
-export function kubectlPodsJsonTerminalReport(argv: readonly string[]): TerminalDocumentReport | undefined {
+export function kubectlPodsJsonTerminalReport(argv: readonly string[]): (Omit<TerminalDocumentReport, "reduce"> & { reduce(output: string): string | undefined }) | undefined {
   const admission = admitKubectlPodsJson(argv);
   if (!admission) return;
   return {
