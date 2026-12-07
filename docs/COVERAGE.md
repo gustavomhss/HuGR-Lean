@@ -10,8 +10,27 @@ This inventory describes the conservative profile/automatic pipeline. Default su
 has a different admission, storage and recovery contract; see the [adapter manual](../src/opencode/MANUAL.md).
 Current publication and audit status are in [DELIVERY.md](DELIVERY.md).
 
-Historical post-implementation inventory at native integration baseline `20ce6cd`, package version 0.2.0. This is source coverage, not a new specification or fresh execution receipt. Native captures, fixture replay, installed-artifact proof and host compatibility have distinct reach.
+The original native integration inventory was established at `20ce6cd` (0.2.0). Subsequent registry and native-route additions are reflected below; this remains source coverage, not a fresh execution receipt. Native captures, fixture replay, installed-artifact proof and host compatibility have distinct reach.
 One MIT TypeScript package: root default plugin only, library `hugr-lean/core`, storage `hugr-lean/raw`, bin `hugr-lean` at `dist/cli/index.js`; [package manifest](../package.json), [plan](../PLAN.md), and [shared types](../src/core/types.ts) define the boundary.
+
+## Activation and integration routes
+
+[Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) and unreleased delivery source are different artifacts.
+The [extension guide](EXTENSIONS.md) and [results index](benchmark/EXTENSION-RESULTS.md) describe the integrated additions at 1604bab6.
+A registered profile, direct foreground shim, captured shell collector, automatic host view and explicit structured API are distinct admission points.
+
+| Route | Admitted command/tool families | Scope |
+| --- | --- | --- |
+| Published global activation / managed terminal | bash, sh, numbered rg, Bun, tsc, tsgo, npm, pnpm, Yarn, Vite, Vitest, ESLint | Exact forms and required configurations in the [terminal manual](../src/cli/MANUAL.md); shim presence alone is not compaction |
+| Integrated Docker | literal docker ps / -a / --all | Registered profile and bounded foreground/captured shell routes |
+| Integrated Turbo | supported successful lint/build reports | Captured Bash/sh; interactive process remains native |
+| Integrated curl | literal curl -q -fsS with one HTTPS URL | Foreground JSON display only; pipe/file bytes native; outside legacy/automatic registry |
+| Integrated kubectl | get pod/pods/po with explicit namespace, equality selector and JSON output | Linux native Bash/Zsh foreground and narrow real OpenCode/Bash; separate v2 codec, not a registry profile |
+| Standalone filter / pure core | Registered profile and eligible automatic observations | Actual success/completeness facts required; see [core manual](../src/core/MANUAL.md) |
+| Optional OpenCode adapter | Native tool and bounded MCP observations | Conservative and summarize modes have different preservation/recall contracts |
+| Explicit structured API | Declared format and schema | [Structured tool reference](STRUCTURED-TOOLS.md); not automatic capture |
+
+[Pending GitHub Actions and held research](RESEARCH.md) are not enabled product coverage. In particular, generic JSON handling does not imply the native curl or Kubernetes codecs, and CDP snapshots do not imply continuous event capture.
 
 ## Profile coverage
 The [default registry](../src/profiles/index.ts) contains 22 IDs below. Complete shell exit 0, supported identity, full admitted grammar, intact required evidence, and smaller UTF-8 bytes are necessary. Registration is not full-family support; Jest/Vitest plain streams preserve identity. [Manual](../src/profiles/MANUAL.md) records launchers, layout and version bounds.
