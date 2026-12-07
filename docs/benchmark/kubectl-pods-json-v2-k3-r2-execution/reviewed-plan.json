@@ -1,0 +1,690 @@
+{
+  "schema": "hugr-lean/kubectl-pods-json-v2-k3-r2-plan/1",
+  "candidateSha": "a79d75608d3a4906b4dfadc7e620946e2541bbec",
+  "campaignId": "kubectl-pods-json-v2-k3-r2-20261207",
+  "budget": {
+    "additionalMaximumRequests": 30,
+    "priorCampaignReservedRequests": 30,
+    "namedCampaignAggregateMaximum": 60,
+    "priorCampaignRerunAllowed": false
+  },
+  "previousCampaign": {
+    "campaignId": "kubectl-v2-k3-20261207",
+    "liveBranch": "ci/kubectl-v2-k3-live-20261207",
+    "workflow": ".github/workflows/kubectl-pods-json-v2-k3-model.yml",
+    "runId": 47823492860,
+    "runAttempt": 1,
+    "candidateSha": "bfa65718f7a30047c264bf709cd31b332244e909",
+    "admissionCommit": "a00f29ae296cf722123e985d74112bce34ffaa6e",
+    "planSha256": "7d23e59f7c7b86e36c728d046598defff957e8436474233d9e29216f07fea294",
+    "resultsSha256": "ce50d5a264b18e31cdbce71e01d171b611d16e8ea0de78697a1e2a26d32dbdaf",
+    "artifact": {
+      "id": 16061551931,
+      "bytes": 2230083,
+      "sha256": "639a0c36c75a54e14d96a981728d1b8a849bfc38c54d220d1ecab588b1b5da21"
+    },
+    "maximumRequests": 30,
+    "requestsReserved": 30,
+    "responsesCompleted": 30,
+    "K3": "NOT_PASSED",
+    "summaryPath": "docs/benchmark/kubectl-pods-json-v2-k3-summary-2026-12-07.json",
+    "summarySha256": "7ccdf6ae5b7f23994c541bf1ef8791a9f21a0ca1c07f763a07abeb293b50c618"
+  },
+  "campaignRecord": {
+    "path": "docs/benchmark/kubectl-pods-json-v2-k3-r2-campaign.json",
+    "sha256": "28a87c5896010409735a401e89d60b0e03770a6fe0cb5be78c72a08a44ba669f"
+  },
+  "questionProtocol": {
+    "path": "docs/benchmark/kubectl-pods-json-v2-k3-r2-question.json",
+    "sha256": "4f2a5008165f6ad0e11fdef3443fb323901ca26f48bfdc40485b9369c534314d"
+  },
+  "candidateTree": "3432ce5d69aeaa89ed54cdbb9442206352250e3d",
+  "frozenCodecSha": "31ec4d88b5fcc3fda1934fd143bd13136ebda609",
+  "unchangedFromFreeze": true,
+  "sourceHashes": {
+    "docs/benchmark/kubectl-pods-json-v2-k3-freeze.json": "f0ef2e90e80822192869ef8d3ccd09f8e8b2c3df399ed20aa81118c93a9d15bd",
+    "docs/benchmark/kubectl-pods-json-v2-k3-protocol.md": "0038392a374c02a8d250288af1dbec100cd3098c28ad035e4f8654badebcfec7",
+    "scripts/kubectl-pods-json-judge.py": "dbacf5d55d5d1d1a0524671a4c6b3ae086507873e573c154adaf49945b61ffa8",
+    "scripts/kubectl-pods-json-k3.py": "9ab06340a7174323cf23c28b67abae9ba69ef62b66aff3cf356d9994ecadfe53",
+    "scripts/kubectl-pods-json-v2-k3-benchmark.mjs": "59ebaac2ccb20d64471710d9e0bc786a6b61f41689998e420c18c0a7ede5e474",
+    "scripts/kubectl-pods-json-v2-k3-evidence.py": "85a2659238ae4e1aa049ebf63abfb8eef3edccaffdd39158e9aa076c3119cc83",
+    "scripts/kubectl-pods-json-v2-k3-test.py": "9d28e26e7667f94c86c2915c89f1a9a0b80f609fb56aab03bee24dc1dcfa9ce3",
+    "scripts/kubectl-pods-json-v2-k3.py": "77a02291c80cb2975ec3e90fc5d6c806a7520d94a3ee72d501497aaba8315c3d",
+    "scripts/kubectl-pods-k3-evidence.py": "edc3eff47a09022b8ecd8a2a33bb2d0bcfb1ab28b9da8048a8a3f36d597dd049",
+    "scripts/kubectl-pods-k3-openrouter.py": "a22d58c799d301cfe8dca44505350bba29ab658e4d9fdcd49d3d1172a901458a",
+    "scripts/kubectl-pods-k3-run.py": "bccd491515643569930480ec2c2f1b32d21605e9c2c179d5c7d1f9345c5968ae",
+    ".github/workflows/kubectl-pods-json-v2-k3-model.yml": "3c4482b95c41f1f1f06621d13afe37145a1ade5a828c4fb1d6abc09d9e07ee49",
+    ".github/workflows/kubectl-pods-json-v2-k3-r2-model.yml": "834e4bc97c0170040276d2d34ab2d4a427e39046e507c138c430cd43b4a98c99",
+    ".github/workflows/kubectl-pods-json-v2-k3-r2.yml": "52fc1953092bf46120e5f22ceb486dada9762511b7b10fde07b45922a1d4a0da",
+    ".github/workflows/kubectl-pods-json-v2-k3.yml": "6a1993bbf8b91ef56e120ba1fa0987f371082e2bc5e08a5632a56b92962d02e3",
+    "docs/benchmark/kubectl-pods-json-v2-k3-r2-campaign.json": "28a87c5896010409735a401e89d60b0e03770a6fe0cb5be78c72a08a44ba669f",
+    "docs/benchmark/kubectl-pods-json-v2-k3-r2-holdout-proposal.json": "1fdc6065cfc92078c9fd7de8d00f5bd12c5ae5efb6a17d1ae4460b1ebcb72c51",
+    "docs/benchmark/kubectl-pods-json-v2-k3-r2-holdout.json": "dcf803d60b07b8a161f1d26522b5f73f8233d4ef86e8801df3d80cb1c7394db6",
+    "docs/benchmark/kubectl-pods-json-v2-k3-r2-protocol.md": "70f27c08b41d7a2a2c14cbd5ef0bad8236b4fa4ee2bbc70c5bc5a10747add8d7",
+    "docs/benchmark/kubectl-pods-json-v2-k3-r2-question.json": "4f2a5008165f6ad0e11fdef3443fb323901ca26f48bfdc40485b9369c534314d",
+    "docs/benchmark/kubectl-pods-json-v2-k3-summary-2026-12-07.json": "7ccdf6ae5b7f23994c541bf1ef8791a9f21a0ca1c07f763a07abeb293b50c618",
+    "scripts/kubectl-pods-json-v2-k3-ci-test.py": "ff9b18bbe0ddd4a3eadc24f3497331ab40c057f7fc5b051b04679eee899a0ab2",
+    "scripts/kubectl-pods-json-v2-k3-ci.py": "af8e5e08f77f93729b65ba7a4f9d1a68cc2ec8301c9968aaa48837a28a5c1792",
+    "scripts/kubectl-pods-json-v2-k3-r2-benchmark-test.mjs": "9f21d90834219836bfe4cda28e43b564dbf9cc7a764ed12f141a8e5bf85d5bc4",
+    "scripts/kubectl-pods-json-v2-k3-r2-benchmark.mjs": "91b48895c98ff29c0bd27a1dfa7d4d87b92ea27d8d4ed7c03b206a68647350db",
+    "scripts/kubectl-pods-json-v2-k3-r2-capture.py": "4d1e739544a2f0ec0ef0d6b6161ee39ddf4966bfce7ec18f8600aa654caa3298",
+    "scripts/kubectl-pods-json-v2-k3-r2-ci-test.py": "6412218e8ee16962f0bd0f0fc91acefa71285a52f6d81eb3052fcae0474ae773",
+    "scripts/kubectl-pods-json-v2-k3-r2-ci.py": "978d377bf49b9a8d403deac79a35bcb71829ad35036821668706d11634b86b4c",
+    "scripts/kubectl-pods-json-v2-k3-r2-evidence.py": "445d87ecf4a9ea1a2f6c0662e9b8aa69d9eee0fe9d4404b74f0cff276cd75605",
+    "scripts/kubectl-pods-json-v2-k3-r2-test.py": "80e77cf36924b31a1b7da0d124cacd0d4c3f49102fcf5c468b0f27dcd44db998",
+    "scripts/kubectl-pods-json-v2-k3-r2-transport.py": "8930be3047999e4360143e0ed03f1b4326f22fdae21b96fd3562f761a2dee6b3",
+    "scripts/kubectl-pods-json-v2-k3-r2.py": "3adf66d59489c82fe7db2f78fb0c859c444dc7de06c8398f0f00f8326a8c47b4"
+  },
+  "question": "Which observed pods are unready now, which regular or init containers are unready in each, and what current state and literal evidence support that answer? Use only the observation. Running is not readiness; historical warnings do not prove a current failure. Events are unavailable in a PodList JSON observation, even if pod status describes a problem. Do not use tools or recall: this measures the complete first view. Reply with JSON only, exactly these top-level keys: currentReadiness, events, unready. currentReadiness is 'known' or 'unavailable'; events is 'available' or 'unavailable'. unready is an array, each item with exactly namespace, pod, containers, evidence. Use literal namespace and pod names. Each containers item has exactly name, kind, state, reason, evidence. kind is 'containers' or 'initContainers'. state is the present state key: 'waiting', 'running', 'terminated', or 'unknown'. reason is its literal current reason, or null when absent. Every evidence value is an array of objects with exactly path and value. path is an absolute RFC6901 JSON pointer in the ORIGINAL PodList, beginning /items/N/. value is the exact JSON value at that path; JSON whitespace and object key order may differ. Pod evidence MUST include its Ready condition's status path and value 'False'. Each container evidence MUST include its ready path with value false AND one current-state witness: waiting.reason for a waiting container, running.startedAt for a running container, or terminated.reason for a terminated container. If that scalar is absent, include the entire state object at its state path instead. These references must belong to the named pod and container; display IDs or generated summaries are not original evidence. Include every observed unready pod and every currently unready regular or init container in it. Do not turn a completed init container into a failure or infer a reason that is absent. For a warning-events-only listing, current readiness cannot be established: return exactly {\"currentReadiness\":\"unavailable\",\"events\":\"available\",\"unready\":[]}. Evidence ownership is strict. Put the pod Ready-condition reference only in that pod's evidence array. Every reference inside a container's evidence array must descend from that exact named container's original status object: every path must begin with its full prefix including the trailing slash (/items/N/status/containerStatuses/M/ or /items/N/status/initContainerStatuses/M/). Do not put pod conditions, another container's fields, or another pod's fields in that container's evidence array. Keep the exact original PodList item and container-status indices; do not infer indices from display or row order. Extra references must satisfy the same original-literal and ownership rules even when the required readiness and state witnesses are present. These instructions clarify evidence placement and do not change the required answer, literal values, or scoring criteria.",
+  "questionSha256": "8f1f5d215c0d81550578ca36d8e9f9c4e031af7bfa66df6b961062ef8d621b68",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "settings": {
+    "transport": "official OpenRouter HTTPS, non-streaming",
+    "temperature": 0,
+    "max_tokens": 4096,
+    "reasoning": {
+      "enabled": false,
+      "effort": "none"
+    },
+    "provider": {
+      "only": [
+        "nvidia"
+      ],
+      "order": [
+        "nvidia"
+      ],
+      "allow_fallbacks": false,
+      "max_price": {
+        "prompt": 0,
+        "completion": 0,
+        "request": 0
+      }
+    },
+    "deadlineSeconds": 60,
+    "minimumRequestSpacingSeconds": 3.1,
+    "clientRetries": 0,
+    "tools": "not supplied",
+    "recall": "not used"
+  },
+  "seed": 69819,
+  "primaryClient": "v1.37.0",
+  "compatibilityClient": "v1.32.2",
+  "tokenizer": {
+    "package": "@dqbd/tiktoken",
+    "version": "1.0.22",
+    "encoding": "o200k_base"
+  },
+  "metrics": {
+    "primary": {
+      "sha256": "4bdaf3adac45f1cfa37b5461e4d57eff3daeb2987f74b17d3e75c2ff9f814b6f",
+      "client": "v1.37.0",
+      "verification": {
+        "schema": "hugr-lean/kubectl-pods-json-v2-k3-r2-input-verification/1",
+        "candidateSha": "a79d75608d3a4906b4dfadc7e620946e2541bbec",
+        "campaignId": "kubectl-pods-json-v2-k3-r2-20261207",
+        "questionProtocolSha256": "4f2a5008165f6ad0e11fdef3443fb323901ca26f48bfdc40485b9369c534314d",
+        "campaignRecordSha256": "28a87c5896010409735a401e89d60b0e03770a6fe0cb5be78c72a08a44ba669f",
+        "metricsSha256": "4bdaf3adac45f1cfa37b5461e4d57eff3daeb2987f74b17d3e75c2ff9f814b6f",
+        "sourceHashes": {
+          "docs/benchmark/kubectl-pods-json-v2-k3-freeze.json": "f0ef2e90e80822192869ef8d3ccd09f8e8b2c3df399ed20aa81118c93a9d15bd",
+          "docs/benchmark/kubectl-pods-json-v2-k3-r2-campaign.json": "28a87c5896010409735a401e89d60b0e03770a6fe0cb5be78c72a08a44ba669f",
+          "docs/benchmark/kubectl-pods-json-v2-k3-r2-design.md": "ca6ad75b0e332cef55357ef7bf956ec78862d7c41b6c018a4326180ca424c65d",
+          "docs/benchmark/kubectl-pods-json-v2-k3-r2-holdout-proposal.json": "1fdc6065cfc92078c9fd7de8d00f5bd12c5ae5efb6a17d1ae4460b1ebcb72c51",
+          "docs/benchmark/kubectl-pods-json-v2-k3-r2-holdout.json": "dcf803d60b07b8a161f1d26522b5f73f8233d4ef86e8801df3d80cb1c7394db6",
+          "docs/benchmark/kubectl-pods-json-v2-k3-r2-protocol.md": "70f27c08b41d7a2a2c14cbd5ef0bad8236b4fa4ee2bbc70c5bc5a10747add8d7",
+          "docs/benchmark/kubectl-pods-json-v2-k3-r2-question.json": "4f2a5008165f6ad0e11fdef3443fb323901ca26f48bfdc40485b9369c534314d",
+          "package-lock.json": "0e1c63266c4a20c929ea86260aaaf953d8317987dd7992ea29c0692e0d18f8b4",
+          "package.json": "674b353bafbbbc641b0b883038963c8307cf557ae053eadcf9f17d2aa8d64a79",
+          "scripts/kubectl-pods-capture.py": "20546e1e20d964b87180417b7d53e1ed62b19616e678b9096592782dd4200d21",
+          "scripts/kubectl-pods-json-benchmark.mjs": "75be13d299196d61f77bfde58dad24e6910fa569af59f4e1931eddacf45f7f39",
+          "scripts/kubectl-pods-json-capture.py": "4bdbdb9ea288874219dfeae6bf8cbe6f79bca4d86769f0a08b9ac86aab714e2d",
+          "scripts/kubectl-pods-json-v2-benchmark.mjs": "8fd5fea58d2e4c8c168a79bd5f74b41b66a8dfeab719c733a8e594802fc0d489",
+          "scripts/kubectl-pods-json-v2-checks.mjs": "778c4b14973e35be21ca04645703c0b48c7212e202bab00458ce446a11484611",
+          "scripts/kubectl-pods-json-v2-k3-r2-benchmark-test.mjs": "9f21d90834219836bfe4cda28e43b564dbf9cc7a764ed12f141a8e5bf85d5bc4",
+          "scripts/kubectl-pods-json-v2-k3-r2-benchmark.mjs": "91b48895c98ff29c0bd27a1dfa7d4d87b92ea27d8d4ed7c03b206a68647350db",
+          "scripts/kubectl-pods-json-v2-k3-r2-capture-test.py": "cea2c061a6ee84ec1bc80f1c873708ee1d1c12548622dd9578e6b45742c0436d",
+          "scripts/kubectl-pods-json-v2-k3-r2-capture.py": "4d1e739544a2f0ec0ef0d6b6161ee39ddf4966bfce7ec18f8600aa654caa3298",
+          "scripts/kubectl-pods-json-v2-k3-r2-native.mjs": "9c258695fcd1b867c5ff6679e0f7a2cfbc93fcd1e85a4a836c7e49e6d321cbb5",
+          "scripts/kubectl-pods-json-v2-k3-r2-native.py": "cbcddfc46716601b6733f09dfead40398a85a3daaeb3e65cffb8f0b12ef5e44f",
+          "src/cli/index.ts": "3c8a2387238ad56809f43c8ed0d4fbbfe3722c433ce1d5ba69a236e3c8700862",
+          "src/cli/kubectl-pods-json-v2-recover.ts": "af6e9029792f685cfb2e144444982f7a0473bd4af0c27908e21c8d977797b6f9",
+          "src/core/structured-json.ts": "aa3e3e1e28126cf20921a2759f8e71afc44372978272e84fd1da473ff2eb7ca1",
+          "src/profiles/kubectl-pods-json-codec.ts": "615636451bb1b428fb87d57b16204cd8ca30e46a5a9f515452753d4bd682e9b1",
+          "src/profiles/kubectl-pods-json-model.ts": "fe707f29d5d876c7f8de32b537a1afbb3c32eadeccc2c67122fb6532713d1e6b",
+          "src/profiles/kubectl-pods-json-recovery.ts": "80df7212c3c1ceba634f19ce749a7b307868b7f3d3aa84fb20f06b48247093bc",
+          "src/profiles/kubectl-pods-json-v2-codec.ts": "62a5233003f4dc49d93be306a3ed27824a9c4060a2229ffd62ac84507f69d2f6",
+          "src/profiles/kubectl-pods-json-v2-layout.ts": "4ff16732a9c7dd8ab5b9550cbd65d4136cfe1210880723bc03ebc25a947699fd",
+          "src/profiles/kubectl-pods-json-v2-view.ts": "3c31e96ff07e041a0753ead8b7f594dc887fc9dd07027be1f03af957278d349d",
+          "src/profiles/kubectl-pods-json-v2.ts": "f67f389cc53a7ebd7a31691b986a9f34c6cda9a78c0945e5ec294e2adb2cbf43",
+          "src/profiles/kubectl-pods-json-view.ts": "33d2dc89a7acf4572c9fe778c30ea7f5787fd9627d2d6f0a121aaab33239433a",
+          "src/profiles/kubectl-pods-json.ts": "db6bf441dbbc78f48cd50727c5783a4218d6f2c52aae1362c3bc0801b4fc523e"
+        },
+        "inputs": [
+          {
+            "id": "cart",
+            "originalSha256": "88af5319f802f3e6e32cc8758ecd3ed515125f3da1f8073b88d7ff8dc86d19da",
+            "viewSha256": "c9bd3fcd0afe227595d12a4068645f19b868c10f0b3f33bf29118b5907f96bcb",
+            "warningsSha256": "3b0285e9b01f0c758bec530d98dcfd2f505fb4a5feb91bf5fe2807752cf2a5e2",
+            "freshReplay": true,
+            "independentRecovery": true,
+            "sourceEvidenceVerified": true,
+            "sameDeploymentRolloutVerified": true
+          },
+          {
+            "id": "dispatch",
+            "originalSha256": "d65e8d5ef99243031ce838269238f6b6d780798c7689164e9d9572e8e458f1cb",
+            "viewSha256": "4ffa30143d99ff29c4f38b71c6f973e3583b5e142293a2e66694b17c16c5444f",
+            "warningsSha256": "fa1971bf9040f9f30666df3161b6f69be59f35686579102d55315b708c83d6d0",
+            "freshReplay": true,
+            "independentRecovery": true,
+            "sourceEvidenceVerified": true,
+            "sameDeploymentRolloutVerified": true
+          }
+        ]
+      }
+    },
+    "compatibility": {
+      "sha256": "9fd09145ad24283da3a38b900999ccf8b3949e87e26149d811a7873f3f34b490",
+      "client": "v1.32.2",
+      "verification": {
+        "schema": "hugr-lean/kubectl-pods-json-v2-k3-r2-input-verification/1",
+        "candidateSha": "a79d75608d3a4906b4dfadc7e620946e2541bbec",
+        "campaignId": "kubectl-pods-json-v2-k3-r2-20261207",
+        "questionProtocolSha256": "4f2a5008165f6ad0e11fdef3443fb323901ca26f48bfdc40485b9369c534314d",
+        "campaignRecordSha256": "28a87c5896010409735a401e89d60b0e03770a6fe0cb5be78c72a08a44ba669f",
+        "metricsSha256": "9fd09145ad24283da3a38b900999ccf8b3949e87e26149d811a7873f3f34b490",
+        "sourceHashes": {
+          "docs/benchmark/kubectl-pods-json-v2-k3-freeze.json": "f0ef2e90e80822192869ef8d3ccd09f8e8b2c3df399ed20aa81118c93a9d15bd",
+          "docs/benchmark/kubectl-pods-json-v2-k3-r2-campaign.json": "28a87c5896010409735a401e89d60b0e03770a6fe0cb5be78c72a08a44ba669f",
+          "docs/benchmark/kubectl-pods-json-v2-k3-r2-design.md": "ca6ad75b0e332cef55357ef7bf956ec78862d7c41b6c018a4326180ca424c65d",
+          "docs/benchmark/kubectl-pods-json-v2-k3-r2-holdout-proposal.json": "1fdc6065cfc92078c9fd7de8d00f5bd12c5ae5efb6a17d1ae4460b1ebcb72c51",
+          "docs/benchmark/kubectl-pods-json-v2-k3-r2-holdout.json": "dcf803d60b07b8a161f1d26522b5f73f8233d4ef86e8801df3d80cb1c7394db6",
+          "docs/benchmark/kubectl-pods-json-v2-k3-r2-protocol.md": "70f27c08b41d7a2a2c14cbd5ef0bad8236b4fa4ee2bbc70c5bc5a10747add8d7",
+          "docs/benchmark/kubectl-pods-json-v2-k3-r2-question.json": "4f2a5008165f6ad0e11fdef3443fb323901ca26f48bfdc40485b9369c534314d",
+          "package-lock.json": "0e1c63266c4a20c929ea86260aaaf953d8317987dd7992ea29c0692e0d18f8b4",
+          "package.json": "674b353bafbbbc641b0b883038963c8307cf557ae053eadcf9f17d2aa8d64a79",
+          "scripts/kubectl-pods-capture.py": "20546e1e20d964b87180417b7d53e1ed62b19616e678b9096592782dd4200d21",
+          "scripts/kubectl-pods-json-benchmark.mjs": "75be13d299196d61f77bfde58dad24e6910fa569af59f4e1931eddacf45f7f39",
+          "scripts/kubectl-pods-json-capture.py": "4bdbdb9ea288874219dfeae6bf8cbe6f79bca4d86769f0a08b9ac86aab714e2d",
+          "scripts/kubectl-pods-json-v2-benchmark.mjs": "8fd5fea58d2e4c8c168a79bd5f74b41b66a8dfeab719c733a8e594802fc0d489",
+          "scripts/kubectl-pods-json-v2-checks.mjs": "778c4b14973e35be21ca04645703c0b48c7212e202bab00458ce446a11484611",
+          "scripts/kubectl-pods-json-v2-k3-r2-benchmark-test.mjs": "9f21d90834219836bfe4cda28e43b564dbf9cc7a764ed12f141a8e5bf85d5bc4",
+          "scripts/kubectl-pods-json-v2-k3-r2-benchmark.mjs": "91b48895c98ff29c0bd27a1dfa7d4d87b92ea27d8d4ed7c03b206a68647350db",
+          "scripts/kubectl-pods-json-v2-k3-r2-capture-test.py": "cea2c061a6ee84ec1bc80f1c873708ee1d1c12548622dd9578e6b45742c0436d",
+          "scripts/kubectl-pods-json-v2-k3-r2-capture.py": "4d1e739544a2f0ec0ef0d6b6161ee39ddf4966bfce7ec18f8600aa654caa3298",
+          "scripts/kubectl-pods-json-v2-k3-r2-native.mjs": "9c258695fcd1b867c5ff6679e0f7a2cfbc93fcd1e85a4a836c7e49e6d321cbb5",
+          "scripts/kubectl-pods-json-v2-k3-r2-native.py": "cbcddfc46716601b6733f09dfead40398a85a3daaeb3e65cffb8f0b12ef5e44f",
+          "src/cli/index.ts": "3c8a2387238ad56809f43c8ed0d4fbbfe3722c433ce1d5ba69a236e3c8700862",
+          "src/cli/kubectl-pods-json-v2-recover.ts": "af6e9029792f685cfb2e144444982f7a0473bd4af0c27908e21c8d977797b6f9",
+          "src/core/structured-json.ts": "aa3e3e1e28126cf20921a2759f8e71afc44372978272e84fd1da473ff2eb7ca1",
+          "src/profiles/kubectl-pods-json-codec.ts": "615636451bb1b428fb87d57b16204cd8ca30e46a5a9f515452753d4bd682e9b1",
+          "src/profiles/kubectl-pods-json-model.ts": "fe707f29d5d876c7f8de32b537a1afbb3c32eadeccc2c67122fb6532713d1e6b",
+          "src/profiles/kubectl-pods-json-recovery.ts": "80df7212c3c1ceba634f19ce749a7b307868b7f3d3aa84fb20f06b48247093bc",
+          "src/profiles/kubectl-pods-json-v2-codec.ts": "62a5233003f4dc49d93be306a3ed27824a9c4060a2229ffd62ac84507f69d2f6",
+          "src/profiles/kubectl-pods-json-v2-layout.ts": "4ff16732a9c7dd8ab5b9550cbd65d4136cfe1210880723bc03ebc25a947699fd",
+          "src/profiles/kubectl-pods-json-v2-view.ts": "3c31e96ff07e041a0753ead8b7f594dc887fc9dd07027be1f03af957278d349d",
+          "src/profiles/kubectl-pods-json-v2.ts": "f67f389cc53a7ebd7a31691b986a9f34c6cda9a78c0945e5ec294e2adb2cbf43",
+          "src/profiles/kubectl-pods-json-view.ts": "33d2dc89a7acf4572c9fe778c30ea7f5787fd9627d2d6f0a121aaab33239433a",
+          "src/profiles/kubectl-pods-json.ts": "db6bf441dbbc78f48cd50727c5783a4218d6f2c52aae1362c3bc0801b4fc523e"
+        },
+        "inputs": [
+          {
+            "id": "cart",
+            "originalSha256": "118be04ef4ee60540689fb3966d34447076e4efc70fec9db89a7b5634e53090c",
+            "viewSha256": "bf85126f98d0fb6d1acf69b23ce9bf7bb7ee42438a24f2a7f7fde4d777e2a0b4",
+            "warningsSha256": "7f1c6ce7ed3f331d701cc323d6e3613e0b1ffa8ae230339ebdd5dce593c0133e",
+            "freshReplay": true,
+            "independentRecovery": true,
+            "sourceEvidenceVerified": true,
+            "sameDeploymentRolloutVerified": true
+          },
+          {
+            "id": "dispatch",
+            "originalSha256": "8ed62b46d6ebe8ea6c4970065715bd7e3caec749648a9579c3bb0914525acae3",
+            "viewSha256": "d99c7d45c6f75dc6129a86ac822f9f723eb28e5f63d623522b264279ecae5405",
+            "warningsSha256": "d237d42a708bcde848299495f2b3842388648ab2bdf871882f2313d160084ffc",
+            "freshReplay": true,
+            "independentRecovery": true,
+            "sourceEvidenceVerified": true,
+            "sameDeploymentRolloutVerified": true
+          }
+        ]
+      }
+    }
+  },
+  "modelCatalog": {
+    "sha256": "6e4c609044f6cbaae7d16b16b52bc4eb746bc20838fdc01cbe56f6bfba7f7157"
+  },
+  "captureDesignSha256": "dcf803d60b07b8a161f1d26522b5f73f8233d4ef86e8801df3d80cb1c7394db6",
+  "captureCases": [
+    "cart",
+    "dispatch"
+  ],
+  "freezeRecord": {
+    "path": "docs/benchmark/kubectl-pods-json-v2-k3-freeze.json",
+    "sha256": "f0ef2e90e80822192869ef8d3ccd09f8e8b2c3df399ed20aa81118c93a9d15bd"
+  },
+  "cases": {
+    "cart": {
+      "records": {
+        "native": {
+          "path": "../captures/cart/pods.json",
+          "bytes": 222926,
+          "sha256": "88af5319f802f3e6e32cc8758ecd3ed515125f3da1f8073b88d7ff8dc86d19da",
+          "tokens": 39161
+        },
+        "candidate": {
+          "path": "cart.view.txt",
+          "bytes": 23069,
+          "sha256": "c9bd3fcd0afe227595d12a4068645f19b868c10f0b3f33bf29118b5907f96bcb",
+          "tokens": 9269
+        },
+        "warnings": {
+          "path": "../captures/cart/warnings.txt",
+          "bytes": 890,
+          "sha256": "3b0285e9b01f0c758bec530d98dcfd2f505fb4a5feb91bf5fe2807752cf2a5e2",
+          "tokens": 248
+        }
+      },
+      "tokenGate": true,
+      "target70Passed": true,
+      "target90Passed": false,
+      "reductionTokens": 0.7633104364035648,
+      "renderBudgetMs": 287.815427,
+      "renderLatencyMs": {
+        "samples": [
+          287.815427,
+          197.53317600000003,
+          173.82558300000005,
+          182.5847060000001,
+          183.9761239999998,
+          196.95130900000004,
+          183.4724950000002,
+          171.333752,
+          164.68487800000003,
+          209.72899700000016,
+          170.03114200000027
+        ],
+        "cold": 287.815427,
+        "warmSamples": [
+          197.53317600000003,
+          173.82558300000005,
+          182.5847060000001,
+          183.9761239999998,
+          196.95130900000004,
+          183.4724950000002,
+          171.333752,
+          164.68487800000003,
+          209.72899700000016,
+          170.03114200000027
+        ],
+        "warmMedian": 183.02860050000015,
+        "gateBudget": 287.815427,
+        "worstObserved": 287.815427,
+        "scope": "Pure renderer and internal recovery; excludes native command, module/process startup and external decoder"
+      },
+      "sameDeploymentRolloutVerified": true,
+      "oracle": {
+        "sha256": "98da89432eb6a5509e6fe711483ffbe0fd8c931d9660d4050c4a5f4115080402",
+        "pods": 13,
+        "unreadyPods": 2,
+        "unreadyContainers": 2
+      }
+    },
+    "dispatch": {
+      "records": {
+        "native": {
+          "path": "../captures/dispatch/pods.json",
+          "bytes": 228840,
+          "sha256": "d65e8d5ef99243031ce838269238f6b6d780798c7689164e9d9572e8e458f1cb",
+          "tokens": 39942
+        },
+        "candidate": {
+          "path": "dispatch.view.txt",
+          "bytes": 31973,
+          "sha256": "4ffa30143d99ff29c4f38b71c6f973e3583b5e142293a2e66694b17c16c5444f",
+          "tokens": 12126
+        },
+        "warnings": {
+          "path": "../captures/dispatch/warnings.txt",
+          "bytes": 994,
+          "sha256": "fa1971bf9040f9f30666df3161b6f69be59f35686579102d55315b708c83d6d0",
+          "tokens": 278
+        }
+      },
+      "tokenGate": true,
+      "target70Passed": false,
+      "target90Passed": false,
+      "reductionTokens": 0.6964097942015923,
+      "renderBudgetMs": 218.45070000000032,
+      "renderLatencyMs": {
+        "samples": [
+          179.0873200000001,
+          194.72510999999986,
+          166.32634600000029,
+          215.03277300000082,
+          174.39083800000026,
+          211.56343000000015,
+          182.34502200000043,
+          218.45070000000032,
+          166.88264400000025,
+          176.6160149999996,
+          206.04828299999917
+        ],
+        "cold": 179.0873200000001,
+        "warmSamples": [
+          194.72510999999986,
+          166.32634600000029,
+          215.03277300000082,
+          174.39083800000026,
+          211.56343000000015,
+          182.34502200000043,
+          218.45070000000032,
+          166.88264400000025,
+          176.6160149999996,
+          206.04828299999917
+        ],
+        "warmMedian": 188.53506600000014,
+        "gateBudget": 218.45070000000032,
+        "worstObserved": 218.45070000000032,
+        "scope": "Pure renderer and internal recovery; excludes native command, module/process startup and external decoder"
+      },
+      "sameDeploymentRolloutVerified": true,
+      "oracle": {
+        "sha256": "d7184a9e0a97bf49730661858844cfc3bdaac347b9d7c7ec02d6ff119c978d50",
+        "pods": 11,
+        "unreadyPods": 2,
+        "unreadyContainers": 2
+      }
+    }
+  },
+  "compatibilityCases": {
+    "cart": {
+      "records": {
+        "native": {
+          "path": "../captures/cart/pods.json",
+          "bytes": 193712,
+          "sha256": "118be04ef4ee60540689fb3966d34447076e4efc70fec9db89a7b5634e53090c",
+          "tokens": 35327
+        },
+        "candidate": {
+          "path": "cart.view.txt",
+          "bytes": 22297,
+          "sha256": "bf85126f98d0fb6d1acf69b23ce9bf7bb7ee42438a24f2a7f7fde4d777e2a0b4",
+          "tokens": 9080
+        },
+        "warnings": {
+          "path": "../captures/cart/warnings.txt",
+          "bytes": 902,
+          "sha256": "7f1c6ce7ed3f331d701cc323d6e3613e0b1ffa8ae230339ebdd5dce593c0133e",
+          "tokens": 256
+        }
+      },
+      "tokenGate": true,
+      "target70Passed": true,
+      "target90Passed": false,
+      "reductionTokens": 0.7429727970107849,
+      "renderBudgetMs": 215.76478499999996,
+      "renderLatencyMs": {
+        "samples": [
+          215.76478499999996,
+          162.70059700000002,
+          130.54959999999994,
+          129.41388800000004,
+          133.55529300000012,
+          158.4044429999999,
+          121.08436200000006,
+          121.51537899999994,
+          114.29518200000007,
+          162.4302049999999,
+          119.80423299999984
+        ],
+        "cold": 215.76478499999996,
+        "warmSamples": [
+          162.70059700000002,
+          130.54959999999994,
+          129.41388800000004,
+          133.55529300000012,
+          158.4044429999999,
+          121.08436200000006,
+          121.51537899999994,
+          114.29518200000007,
+          162.4302049999999,
+          119.80423299999984
+        ],
+        "warmMedian": 129.981744,
+        "gateBudget": 215.76478499999996,
+        "worstObserved": 215.76478499999996,
+        "scope": "Pure renderer and internal recovery; excludes native command, module/process startup and external decoder"
+      },
+      "sameDeploymentRolloutVerified": true
+    },
+    "dispatch": {
+      "records": {
+        "native": {
+          "path": "../captures/dispatch/pods.json",
+          "bytes": 199231,
+          "sha256": "8ed62b46d6ebe8ea6c4970065715bd7e3caec749648a9579c3bb0914525acae3",
+          "tokens": 35987
+        },
+        "candidate": {
+          "path": "dispatch.view.txt",
+          "bytes": 31051,
+          "sha256": "d99c7d45c6f75dc6129a86ac822f9f723eb28e5f63d623522b264279ecae5405",
+          "tokens": 11833
+        },
+        "warnings": {
+          "path": "../captures/dispatch/warnings.txt",
+          "bytes": 994,
+          "sha256": "d237d42a708bcde848299495f2b3842388648ab2bdf871882f2313d160084ffc",
+          "tokens": 282
+        }
+      },
+      "tokenGate": true,
+      "target70Passed": false,
+      "target90Passed": false,
+      "reductionTokens": 0.6711868174618612,
+      "renderBudgetMs": 156.6367580000001,
+      "renderLatencyMs": {
+        "samples": [
+          125.60233100000005,
+          115.77705100000003,
+          156.6367580000001,
+          130.16087800000014,
+          118.42129599999998,
+          123.05257599999959,
+          148.0696539999999,
+          120.6323339999999,
+          112.20568400000002,
+          142.21183399999973,
+          117.70005500000025
+        ],
+        "cold": 125.60233100000005,
+        "warmSamples": [
+          115.77705100000003,
+          156.6367580000001,
+          130.16087800000014,
+          118.42129599999998,
+          123.05257599999959,
+          148.0696539999999,
+          120.6323339999999,
+          112.20568400000002,
+          142.21183399999973,
+          117.70005500000025
+        ],
+        "warmMedian": 121.84245499999975,
+        "gateBudget": 156.6367580000001,
+        "worstObserved": 156.6367580000001,
+        "scope": "Pure renderer and internal recovery; excludes native command, module/process startup and external decoder"
+      },
+      "sameDeploymentRolloutVerified": true
+    }
+  },
+  "trials": [
+    {
+      "case": "dispatch",
+      "renderer": "candidate",
+      "repetition": 4
+    },
+    {
+      "case": "cart",
+      "renderer": "candidate",
+      "repetition": 5
+    },
+    {
+      "case": "dispatch",
+      "renderer": "candidate",
+      "repetition": 3
+    },
+    {
+      "case": "cart",
+      "renderer": "warnings",
+      "repetition": 5
+    },
+    {
+      "case": "dispatch",
+      "renderer": "native",
+      "repetition": 5
+    },
+    {
+      "case": "cart",
+      "renderer": "native",
+      "repetition": 5
+    },
+    {
+      "case": "dispatch",
+      "renderer": "candidate",
+      "repetition": 5
+    },
+    {
+      "case": "dispatch",
+      "renderer": "warnings",
+      "repetition": 3
+    },
+    {
+      "case": "cart",
+      "renderer": "native",
+      "repetition": 2
+    },
+    {
+      "case": "cart",
+      "renderer": "native",
+      "repetition": 3
+    },
+    {
+      "case": "cart",
+      "renderer": "warnings",
+      "repetition": 4
+    },
+    {
+      "case": "cart",
+      "renderer": "candidate",
+      "repetition": 2
+    },
+    {
+      "case": "dispatch",
+      "renderer": "candidate",
+      "repetition": 2
+    },
+    {
+      "case": "cart",
+      "renderer": "candidate",
+      "repetition": 1
+    },
+    {
+      "case": "cart",
+      "renderer": "native",
+      "repetition": 1
+    },
+    {
+      "case": "cart",
+      "renderer": "candidate",
+      "repetition": 4
+    },
+    {
+      "case": "dispatch",
+      "renderer": "native",
+      "repetition": 1
+    },
+    {
+      "case": "dispatch",
+      "renderer": "native",
+      "repetition": 2
+    },
+    {
+      "case": "cart",
+      "renderer": "warnings",
+      "repetition": 2
+    },
+    {
+      "case": "cart",
+      "renderer": "candidate",
+      "repetition": 3
+    },
+    {
+      "case": "cart",
+      "renderer": "warnings",
+      "repetition": 1
+    },
+    {
+      "case": "dispatch",
+      "renderer": "warnings",
+      "repetition": 5
+    },
+    {
+      "case": "dispatch",
+      "renderer": "warnings",
+      "repetition": 4
+    },
+    {
+      "case": "dispatch",
+      "renderer": "candidate",
+      "repetition": 1
+    },
+    {
+      "case": "dispatch",
+      "renderer": "warnings",
+      "repetition": 1
+    },
+    {
+      "case": "cart",
+      "renderer": "native",
+      "repetition": 4
+    },
+    {
+      "case": "dispatch",
+      "renderer": "warnings",
+      "repetition": 2
+    },
+    {
+      "case": "dispatch",
+      "renderer": "native",
+      "repetition": 3
+    },
+    {
+      "case": "cart",
+      "renderer": "warnings",
+      "repetition": 3
+    },
+    {
+      "case": "dispatch",
+      "renderer": "native",
+      "repetition": 4
+    }
+  ],
+  "maximumRequests": 30,
+  "activationAllowed": false,
+  "timeMetric": "Five planned slots per arm; wrong/error/timeout/unattempted=60000ms. Candidate median adds worst observed cold/warm render. Native command and process startup excluded.",
+  "criteria": {
+    "minimumTokenReductionPerCaseBothClients": 0.4,
+    "productTarget": [
+      0.7,
+      0.9
+    ],
+    "freshSessionsPerArmCase": 5,
+    "correctness": "candidate >= native and at least three correct candidate answers",
+    "time": "candidate median HTTP time-to-correct + worst observed render < native median HTTP time-to-correct",
+    "warningAlternate": "five independently graded current-readiness abstentions per case"
+  }
+}
