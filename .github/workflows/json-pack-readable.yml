@@ -1,0 +1,262 @@
+# Donor: gustavomhss/HuGR-Lean (MIT), 54b317de6e4137e100a25add570a3b53f364dd00,
+# .github/workflows/json-pack-candidate.yml.
+# Changes: isolated defaultFull study, exact additive baseline, new identities and entrypoints.
+name: qualify readable defaultFull JSON packing on Linux
+
+on:
+  push:
+    branches: [codex/lean-json-pack-readable-20261207, codex/lean-json-pack-readable-live-20261207]
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact selected commit; must match checkout and workflow SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+concurrency:
+  group: json-pack-readable-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
+
+env:
+  CANDIDATE_SHA: ${{ inputs.candidate_sha || github.sha }}
+  PYTHONDONTWRITEBYTECODE: '1'
+  GITHUB_WORKFLOW_SHA: ${{ github.workflow_sha }}
+
+jobs:
+  linux_offline:
+    name: Linux exact reconstruction, mutations and complete-prompt token counts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    defaults:
+      run:
+        shell: bash
+    env:
+      OUT: /tmp/lean-json-pack-readable-${{ github.run_id }}-${{ github.run_attempt }}
+      INTEGRATION_EVIDENCE: /tmp/lean-json-pack-readable-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, same pin as release.yml
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact source and complete preservation of the delivered baseline
+        id: identity
+        run: |
+          set -euo pipefail
+          mkdir "$OUT"
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          base = '54b317de6e4137e100a25add570a3b53f364dd00'
+          def git(*args):
+              return subprocess.run(['git', *args], check=True, stdout=subprocess.PIPE).stdout
+          head = git('rev-parse', 'HEAD').decode().strip()
+          identities = [head, os.environ['GITHUB_SHA'], os.environ['GITHUB_WORKFLOW_SHA'], os.environ['CANDIDATE_SHA']]
+          assert all(re.fullmatch('[0-9a-f]{40}', value) for value in identities)
+          assert len(set(identities)) == 1, 'Checkout, event, workflow and requested candidate must be identical'
+          assert os.environ['GITHUB_EVENT_NAME'] in ('push', 'workflow_dispatch')
+          live = os.environ['GITHUB_REF'] == 'refs/heads/codex/lean-json-pack-readable-live-20261207'
+          event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+          if live:
+              assert os.environ['GITHUB_EVENT_NAME'] == 'push' and event.get('created') is True
+              assert os.environ['GITHUB_RUN_ATTEMPT'] == '1', 'No live retry or replacement campaign'
+          assert sys.version_info[:2] == (3, 12), 'Qualification requires Python 3.12'
+          git('merge-base', '--is-ancestor', base, head)
+          assert git('status', '--porcelain', '--untracked-files=no') == b'', 'Tracked candidate must start clean'
+          def tree(ref):
+              result = {}
+              for entry in git('ls-tree', '-r', '-z', ref).split(b'\0'):
+                  if entry:
+                      metadata, name = entry.split(b'\t', 1)
+                      result[name.decode()] = metadata.decode()
+              return result
+          assert git('rev-parse', f'{base}^{{tree}}').decode().strip() == 'd5eb40f91efc1447fae7ca11042091de7b163263'
+          original, candidate = tree(base), tree(head)
+          assert len(original) == 4828, 'Closed baseline inventory changed'
+          assert all(candidate.get(name) == value for name, value in original.items()), 'A preexisting delivered file changed'
+          additions = sorted(set(candidate) - set(original))
+          allowed_exact = {
+              '.github/workflows/json-pack-readable.yml',
+              'docs/plans/observed-output/JSON-PACK-READABLE-FOLLOWUP.md',
+              'fixtures/observed-output/json-pack-readable/SOURCES.md',
+              'fixtures/observed-output/json-pack-readable/pool-probe.zip',
+              'scripts/observed-output/json-pack/readable-plan.py',
+              'scripts/observed-output/json-pack/readable-runner.mjs',
+              'scripts/observed-output/json-pack/readable-selection.mjs',
+              'scripts/observed-output/json-pack/readable-qualify.mjs',
+              'scripts/observed-output/json-pack/readable-reconcile.py',
+              'tests/observed-json-pack-readable.test.ts',
+          }
+          assert set(additions) == allowed_exact, 'Only the ten selected additive files are permitted'
+          assert all(candidate[name].startswith('100644 blob ') for name in additions), 'New evidence/source must be regular files'
+          preservation = {name: git('rev-parse', f'{head}:{name}').decode().strip()
+                          for name in ('src', 'package.json', 'package-lock.json')}
+          for name, identity in preservation.items():
+              assert identity == git('rev-parse', f'{base}:{name}').decode().strip()
+          record = {
+              'schema': 'json-pack-candidate-identity-1', 'candidateSHA': head,
+              'campaignID': 'JSON-PACK-20261207-readable-defaultfull-1', 'selection': 'defaultFull',
+              'workflowSHA': os.environ['GITHUB_WORKFLOW_SHA'], 'baseCommit': base,
+              'candidateTree': git('rev-parse', f'{head}^{{tree}}').decode().strip(),
+              'event': os.environ['GITHUB_EVENT_NAME'], 'runID': os.environ['GITHUB_RUN_ID'],
+              'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'], 'ref': os.environ['GITHUB_REF'],
+              'baselineFilesPreserved': len(original), 'allBaselineFilesUnchanged': True,
+              'preservedProductionIdentities': preservation, 'addedPaths': additions,
+              'scope': 'Exact-source qualification; optional direct API replay only on the dedicated branch-creation event at attempt 1',
+              'liveRequested': live, 'newProducerExecution': False, 'newNativeHostExecution': False,
+              'installedIntegrationProof': False, 'productionActivation': False,
+          }
+          (Path(os.environ['OUT']) / 'candidate-identity.json').write_text(json.dumps(record, indent=2) + '\n')
+          PY
+      - name: Reuse the exact official Node 24.22.3 distribution and digest checks
+        run: |
+          set -euo pipefail
+          bash scripts/observed-output/integration-runtime.sh 2>&1 | tee "$OUT/node-runtime.log"
+      - name: Install the locked development dependencies without lifecycle scripts
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = v24.22.3
+          npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tee "$OUT/npm-ci.log"
+      - name: Verify structure, types and focused preservation tests
+        run: |
+          set -euo pipefail
+          npm run structure 2>&1 | tee "$OUT/structure.log"
+          npm run typecheck 2>&1 | tee "$OUT/typecheck.log"
+          node --max-old-space-size=384 --import tsx --test --test-concurrency=1 --test-reporter=tap \
+            tests/observed-json-pack.test.ts tests/observed-named-fields.test.ts tests/auto-kafka-copy.test.ts \
+            tests/observed-json-pack-replay.test.ts tests/observed-json-pack-replay-sse.test.ts \
+            tests/observed-json-pack-readable.test.ts \
+            tests/auto-kafka-search.test.ts tests/automatic-core.test.ts \
+            tests/observed-output-default-isolation.test.ts tests/structured-json.test.ts \
+            2>&1 | tee "$OUT/focused-tests.tap"
+      - name: Require independent reconstruction to reject five independent lexical, provenance and occurrence mutations
+        run: |
+          set -euo pipefail
+          node scripts/observed-output/json-pack/mutation.mjs "$OUT/mutations" \
+            2>&1 | tee "$OUT/mutation.log"
+      - name: Measure all twelve frozen captures with all eight fixed feature combinations
+        run: |
+          set -euo pipefail
+          node --import tsx scripts/observed-output/json-pack/benchmark.mjs --out "$OUT/benchmark" \
+            2>&1 | tee "$OUT/benchmark.log"
+      - name: Install pinned local tokenizer libraries in a separate environment
+        run: |
+          set -euo pipefail
+          python3 -m venv "$OUT/venv"
+          "$OUT/venv/bin/python" -m pip install --disable-pip-version-check --no-deps --only-binary=:all: \
+            -r scripts/observed-output/named-fields/requirements.txt 2>&1 | tee "$OUT/tokenizer-install.log"
+      - name: Calibrate official tokenizer assets and measure candidate inputs without inference
+        run: |
+          set -euo pipefail
+          "$OUT/venv/bin/python" scripts/observed-output/json-pack/tokens.py \
+            --prepare --tokenizer-dir "$OUT/tokenizer" \
+            --report "$OUT/benchmark/report.json" --out "$OUT/tokens.json" \
+            2>&1 | tee "$OUT/tokens.log"
+          git diff --exit-code
+          git diff --cached --exit-code
+      - name: Freeze the separate defaultFull 32-slot plan without inference or credentials
+        run: |
+          set -euo pipefail
+          "$OUT/venv/bin/python" scripts/observed-output/json-pack/readable-plan.py \
+            --tokenizer-dir "$OUT/tokenizer" --report "$OUT/benchmark/report.json" \
+            --out "$OUT/replay-plan" 2>&1 | tee "$OUT/replay-plan.log"
+      - name: Qualify the exact planned bodies and STOP behavior against owned loopback fixtures
+        run: |
+          set -euo pipefail
+          node scripts/observed-output/json-pack/readable-qualify.mjs \
+            --plan "$OUT/replay-plan" --out "$OUT/replay-qualification" \
+            2>&1 | tee "$OUT/replay-qualification.log"
+      - name: Check current public zero-price NVIDIA routing before the selected live campaign
+        if: github.ref == 'refs/heads/codex/lean-json-pack-readable-live-20261207' && github.event_name == 'push' && github.event.created == true && github.run_attempt == 1
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          root = Path(os.environ['OUT'])
+          url = 'https://openrouter.ai/api/v1/models/nvidia/nemotron-3-ultra-550b-a55b:free/endpoints'
+          with urllib.request.urlopen(url, timeout=45) as response:
+              raw = response.read(1024 * 1024 + 1)
+          assert len(raw) <= 1024 * 1024
+          (root / 'public-endpoints.json').write_bytes(raw)
+          receipt = {'url': url, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(),
+                     'retrievedAt': datetime.now(timezone.utc).isoformat(), 'modelRequests': 0}
+          (root / 'public-endpoints-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { checkedPublicEndpoints } from './scripts/observed-output/contract-v11/plan.mjs';
+          const raw = readFileSync(process.env.OUT + '/public-endpoints.json');
+          const endpoints = JSON.parse(raw).data.endpoints.filter(item => item.provider_name === 'Nvidia' && item.tag === 'nvidia');
+          assert.equal(endpoints.length, 1);
+          const pricing = endpoints[0].pricing;
+          for (const name of ['prompt', 'completion', ...(Object.hasOwn(pricing, 'request') ? ['request'] : [])]) {
+            const value = pricing[name];
+            assert(typeof value === 'number' || typeof value === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(value), 'Explicit numeric price required');
+            assert(Number.isFinite(Number(value)) && Number(value) === 0, 'Selected public price must be exactly zero');
+          }
+          checkedPublicEndpoints(raw,
+            readFileSync(process.env.OUT + '/public-endpoints-receipt.json'));
+          console.log('Public route identity and zero-price parameters verified; no model request made.');
+          JS
+      - name: Execute the separately selected fresh Native and defaultFull API comparison once
+        if: github.ref == 'refs/heads/codex/lean-json-pack-readable-live-20261207' && github.event_name == 'push' && github.event.created == true && github.run_attempt == 1
+        env:
+          LEAN_OPENROUTER_NATIVE_TEST_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          set -euo pipefail
+          PLAN_SHA=$(python3 -c 'import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$OUT/replay-plan/plan.json")
+          node scripts/observed-output/json-pack/readable-runner.mjs \
+            --plan "$OUT/replay-plan" --plan-sha "$PLAN_SHA" --expected-head "$CANDIDATE_SHA" \
+            --out "$OUT/replay-live" --mode live 2>&1 | tee "$OUT/replay-live.log"
+      - name: Inventory only reviewable reports, views and qualification logs
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path(os.environ['OUT'])
+          root.mkdir(exist_ok=True)
+          rows = []
+          for file in sorted(root.rglob('*')):
+              relative = file.relative_to(root)
+              if file.is_symlink() or not file.is_file() or relative.parts[0] in ('tokenizer', 'venv'):
+                  continue
+              if relative.as_posix() == 'evidence-manifest.json':
+                  continue
+              raw = file.read_bytes()
+              rows.append({'file': relative.as_posix(), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})
+          record = {'schema': 'json-pack-qualification-artifacts-1', 'files': rows,
+                    'excludedDirectories': ['tokenizer', 'venv'],
+                    'meaning': 'Success or failure evidence; fixtures are not provider usage, and semantic acceptance is reviewed separately'}
+          (root / 'evidence-manifest.json').write_text(json.dumps(record, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: json-pack-readable-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/lean-json-pack-readable-${{ github.run_id }}-${{ github.run_attempt }}
+            !/tmp/lean-json-pack-readable-${{ github.run_id }}-${{ github.run_attempt }}/tokenizer/**
+            !/tmp/lean-json-pack-readable-${{ github.run_id }}-${{ github.run_attempt }}/venv/**
+          if-no-files-found: error
+          retention-days: 30
