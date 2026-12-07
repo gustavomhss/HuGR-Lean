@@ -7,7 +7,6 @@ import { dirname, join } from "node:path";
 import { after, before, test, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { decodeKubectlPodsJsonV2 } from "../src/profiles/kubectl-pods-json-v2.js";
 import { kubectlNativeArgv, kubectlNativeSource } from "./kubectl-native-fixture.js";
 
 const exec = promisify(execFile), project = fileURLToPath(new URL("..", import.meta.url));
@@ -28,7 +27,8 @@ type Call = { argv: string[]; cwd: string; environment: Record<string, string> }
 async function sandbox(t: TestContext) {
   const work = await realpath(await mkdtemp(join(tmpdir(), "lean-kubectl-route '")));
   t.after(() => rm(work, { recursive: true, force: true }));
-  const home = join(work, "home"), native = join(work, "native"), config = join(work, "config"), callsFile = join(work, "calls.jsonl");
+  // A literal ??/ across the directory separator must not become a C trigraph.
+  const home = join(work, "home"), native = join(work, "native"), config = join(work, "config??"), callsFile = join(work, "calls.jsonl");
   await Promise.all([mkdir(home), mkdir(native)]);
   await writeFile(join(native, "kubectl"), `#!${process.execPath}
 const { appendFileSync, writeSync } = require('node:fs');
@@ -81,7 +81,7 @@ function sameOutcome(actual: Outcome, expected: Outcome, message: string) {
     { stdout: expected.stdoutBytes, stderr: expected.stderrBytes, status: expected.status, signal: expected.signal }, message);
 }
 
-test("one activation routes the configured Bash tool with exact argv, environment and complete recovery", { skip: !supported }, async t => {
+test("one activation keeps generic Bash-tool hosts native with exact argv and environment", { skip: !supported }, async t => {
   const box = await sandbox(t);
   assert.equal(box.call().stdout, original);
   await box.cli("on");
@@ -96,9 +96,7 @@ test("one activation routes the configured Bash tool with exact argv, environmen
     const count = (await box.calls()).length, result = box.call(text);
     assert.equal(result.status, 0); assert.equal(result.stderr, "");
     assert.equal(result.shell, join(box.config, "hugr-lean/global/shell/bash"));
-    assert.notEqual(result.stdout, original);
-    assert.equal(decodeKubectlPodsJsonV2(result.stdout), original);
-    assert.equal(decodeKubectlPodsJsonV2(result.stdout.replaceAll("\n", "\r\n")), original);
+    assert.equal(result.stdout, original, "a generic Node host is not the qualified OpenCode caller");
     const calls = await box.calls(); assert.equal(calls.length, count + 1);
     const call = calls.at(-1)!;
     assert.deepEqual(call.argv, argv);
@@ -213,7 +211,8 @@ test("an unavailable or failing optional compiler removes only the new route and
   assert.ok(source.includes('compiler = "/usr/bin/cc"'));
   for (const unavailable of ["/nonexistent/hugr-lean-test-cc", "/bin/false"]) {
     await box.cli("on");
-    assert.notEqual(box.call().stdout, original, "the old entry exists and works before compiler failure");
+    assert.ok((await lstat(join(box.config, "hugr-lean/global/shell/bash"))).isFile());
+    assert.deepEqual((await readFile(join(box.config, "hugr-lean/global/bin/kubectl"))).subarray(0, 4), Buffer.from([127, 69, 76, 70]));
     await writeFile(helper, source.replace('compiler = "/usr/bin/cc"', "compiler = " + JSON.stringify(unavailable)));
     await box.cli("on", copy);
     await assert.rejects(lstat(join(box.config, "hugr-lean/global/bin/kubectl")), { code: "ENOENT" });
@@ -229,4 +228,27 @@ test("custom dynamic-loader settings reach only the native executable", { skip: 
   const box = await sandbox(t); await box.cli("on");
   sameOutcome(box.call("printf native; exit 23", false, { LD_PRELOAD: "/nonexistent/hugr-lean-loader-sentinel.so" }),
     box.call("printf native; exit 23", true, { LD_PRELOAD: "/nonexistent/hugr-lean-loader-sentinel.so" }), "no extra loader warning before native Bash");
+});
+
+test("unknown argv0 and login argv0 bypass Node before the native shell starts", {
+  skip: !supported || !existsSync("/usr/bin/python3"),
+}, async t => {
+  const box = await sandbox(t); await box.cli("on");
+  const entry = join(box.config, "hugr-lean/global/shell/bash");
+  const probe = String.raw`
+import json, os, subprocess, sys
+rows = []
+for name in ['synthetic-bash-name', '-bash', '']:
+    pair = []
+    for target in ['/bin/bash', sys.argv[1]]:
+        # fork/exec permits the empty argv0 that Python's posix_spawn rejects.
+        result = subprocess.run([name, '-c', 'printf "%s\\n" "$0"'], executable=target, env=dict(os.environ, SHELL=target), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, preexec_fn=lambda: None)
+        pair.append([result.returncode, result.stdout.hex(), result.stderr.hex()])
+    assert pair[0] == pair[1], (name, pair)
+    rows.append(pair[1])
+print(json.dumps(rows))
+`;
+  const result = await exec("/usr/bin/python3", ["-I", "-S", "-c", probe, entry], { cwd: box.work, env: box.env });
+  assert.equal(result.stderr, "");
+  assert.equal(JSON.parse(result.stdout).length, 3);
 });

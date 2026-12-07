@@ -195,6 +195,7 @@ def prove(lean, kubectl, fixture_dir, shell, directory, opencode=None, dependenc
         result = {"schema": "hugr-lean/kubectl-native-client/1", "status": "passed",
                   "scope": "real pinned client against controlled local API; not a real cluster or new holdout",
                   "clientVersion": manifest["clientVersion"], "clientSha256": client_sha, "shell": shell,
+                  "activationSha256": common.verify_activation(directory),
                   "onActivations": 1, "terminal": rows, "streamCases": len(streams_after), "host": host,
                   "processObservationLimit": "live /proc snapshot at blocked Pod request; not a complete exec trace",
                   "api": "all requests journaled, cold/cold compared including discovery and query, auth values omitted"}

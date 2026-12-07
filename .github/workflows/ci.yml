@@ -169,7 +169,7 @@ jobs:
             sudo apt-get install -y zsh
           fi
           python3 scripts/kubectl-native-test.py --fixtures "$RUNNER_TEMP/kubectl-native-fixtures" \
-            --receipt "$RUNNER_TEMP/kubectl-native-offline.json"
+            --require-sock-diag --receipt "$RUNNER_TEMP/kubectl-native-offline.json"
           python3 scripts/kubectl-native-proof.py \
             --lean "$RUNNER_TEMP/lean-package/consumer/node_modules/.bin/hugr-lean" \
             --client-version v1.37.0 --shell bash --replay-only \

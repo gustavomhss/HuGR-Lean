@@ -7,7 +7,7 @@ import { promisify } from "node:util";
 const exec = promisify(execFile), compiler = "/usr/bin/cc";
 // Encode UTF-8 bytes into C literals without allowing escapes to absorb a following digit.
 const quote = (value: string) => '"' + [...Buffer.from(value)].map(byte =>
-  byte >= 32 && byte <= 126 && byte !== 34 && byte !== 92 ? String.fromCharCode(byte) : "\\" + byte.toString(8).padStart(3, "0")).join("") + '"';
+  byte >= 32 && byte <= 126 && byte !== 34 && byte !== 63 && byte !== 92 ? String.fromCharCode(byte) : "\\" + byte.toString(8).padStart(3, "0")).join("") + '"';
 
 function available(): boolean {
   if (process.platform !== "linux") return false;
@@ -103,6 +103,7 @@ static int ascii(const char *text) {
 }
 
 int main(int argc, char **argv) {
+  int ordinary_argv0 = argc > 0 && !strcmp(argv[0], native_shell ? installed : program);
   char *context = NULL;
   if (!native_shell) {
     char prefix[64];
@@ -123,7 +124,7 @@ int main(int argc, char **argv) {
   int literal = ascii(target);
   for (int i = 1; i < argc; ++i) if (!ascii(argv[i])) literal = 0;
   struct stat enabled;
-  if (literal && !unsafe_environment() && ordinary_signals() && ordinary_descriptors() &&
+  if (ordinary_argv0 && literal && !unsafe_environment() && ordinary_signals() && ordinary_descriptors() &&
       stat(state, &enabled) == 0 && S_ISREG(enabled.st_mode) && access(launcher, X_OK) == 0 && access(script, R_OK) == 0) {
     char **next = calloc((size_t)argc + 10, sizeof(char *));
     if (next) {

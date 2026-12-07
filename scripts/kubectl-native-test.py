@@ -15,11 +15,14 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import socket
+import struct
 import sys
 import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 common = importlib.import_module("kubectl-native-common")
@@ -27,7 +30,9 @@ fixture_module = importlib.import_module("kubectl-native-fixtures")
 api_module = importlib.import_module("kubectl-native-api")
 client = importlib.import_module("kubectl-native-client")
 replay = importlib.import_module("kubectl-native-replay")
+exchange = importlib.import_module("kubectl-native-exchange")
 FIXTURES = None
+REQUIRE_SOCK_DIAG = False
 
 
 class Fixtures(unittest.TestCase):
@@ -213,21 +218,120 @@ class ProcessAndTransport(unittest.TestCase):
                 replay.journal(area, 1)
 
 
+def diagnostic_reply(inode=77, sequence=11, port=9, peer=78, queued=0, cookie=(10, 20), extra=b""):
+    payload = struct.pack("=BBBBIII", socket.AF_UNIX, socket.SOCK_STREAM, 1, 0, inode, *cookie)
+    if peer is not None:
+        payload += struct.pack("=HHI", 8, 2, peer)
+    payload += struct.pack("=HHII", 12, 4, queued, 0) + extra
+    return struct.pack("=IHHII", 16 + len(payload), 20, 0, sequence, port) + payload
+
+
+class ExchangeWitness(unittest.TestCase):
+    def test_pending_queue_does_not_qualify_after_exchange_deadline(self):
+        good = {"releaseMonotonicNs": 1_000_000_000, "killCallBeforeNs": 1_900_000_000,
+                "killCallAfterNs": 2_000_000_000, "terminalStillEmpty": True, "queuedBytes": 16384}
+        exchange.assert_deadline(good)
+        for bad in ({**good, "killCallAfterNs": 2_500_000_000},
+                    {**good, "killCallAfterNs": 3_100_000_000},
+                    {**good, "terminalStillEmpty": False},
+                    {**good, "killCallBeforeNs": 999_999_999}):
+            with self.assertRaises(AssertionError):
+                exchange.assert_deadline(bad)
+
+    def test_raw_diagnostic_identity_and_empty_queue(self):
+        raw = diagnostic_reply()
+        value = exchange.decode(raw, 77, 11, 9)
+        self.assertEqual((value["peerInode"], value["queuedBytes"], value["cookie"]), (78, 0, [10, 20]))
+        full = exchange.decode(diagnostic_reply(queued=16384), 77, 11, 9)
+        self.assertEqual(full["queuedBytes"], 16384)
+
+    def test_partial_duplicate_or_wrong_identity_reply_declined(self):
+        raw = diagnostic_reply()
+        for changed, inode, seq, port in ((raw[:-1], 77, 11, 9), (raw + b"\0", 77, 11, 9),
+                                         (raw, 79, 11, 9), (raw, 77, 12, 9), (raw, 77, 11, 10),
+                                         (diagnostic_reply(extra=struct.pack("=HHI", 8, 2, 99)), 77, 11, 9)):
+            with self.assertRaises(AssertionError):
+                exchange.decode(changed, inode, seq, port)
+
+    def test_kernel_cookie_mismatch_is_declined(self):
+        class Diagnostic:
+            def __enter__(self): return self
+            def __exit__(self, *_): pass
+            def bind(self, _): pass
+            def settimeout(self, _): pass
+            def getsockname(self): return (9, 0)
+            def sendto(self, data, _):
+                self.seq = struct.unpack_from("=I", data, 8)[0]
+                return len(data)
+            def recvmsg(self, _): return diagnostic_reply(sequence=self.seq, cookie=(10, 21)), [], 0, (0, 0)
+        with patch.object(exchange.socket, "socket", return_value=Diagnostic()):
+            with self.assertRaisesRegex(AssertionError, "cookie changed"):
+                exchange.query(77, [10, 20])
+
+    def test_peer_generation_and_fd_substitution_declined(self):
+        collector = {"pid": 1, "parent": 0, "startTimeTicks": "4", "tasks": {1: "4"}}
+        broker = {"pid": 2, "parent": 1, "startTimeTicks": "5", "tasks": {2: "5"}}
+        reader = {"pid": 1, "fd": 20, "device": 9, "inode": 77}
+        binding = {"collector": collector, "broker": broker, "reader": reader,
+                   "writer": {"pid": 2, "fd": 1, "device": 9, "inode": 78},
+                   "initialReader": {"cookie": [10, 20]}, "initialWriter": {"cookie": [11, 21]}}
+        value = exchange.decode(diagnostic_reply(peer=None, queued=32), 77, 11, 9)
+        identities = lambda pid, **_: collector if pid == 1 else broker
+        with patch.object(exchange, "process", side_effect=identities), patch.object(exchange, "endpoint", return_value=reader), \
+                patch.object(exchange, "query", return_value=value):
+            self.assertTrue(exchange.observe(binding)["exchangeStarted"])
+            with patch.object(exchange, "query", return_value={**value, "queuedBytes": 0}):
+                self.assertFalse(exchange.observe(binding)["exchangeStarted"])
+            with patch.object(exchange, "query", return_value={**value, "peerInode": 99}):
+                with self.assertRaisesRegex(AssertionError, "peer changed"):
+                    exchange.observe(binding)
+            with patch.object(exchange, "endpoint", return_value={**reader, "inode": 88}):
+                with self.assertRaisesRegex(AssertionError, "FD was rebound"):
+                    exchange.observe(binding)
+            with patch.object(exchange, "process", return_value={**collector, "startTimeTicks": "999"}):
+                with self.assertRaisesRegex(AssertionError, "generation"):
+                    exchange.observe(binding)
+
+    def test_live_socketpair_queue_is_not_consumed(self):
+        if not REQUIRE_SOCK_DIAG:
+            self.skipTest("live SOCK_DIAG is mandatory in Linux CI via --require-sock-diag; unavailable in local sandbox")
+        read, write = socket.socketpair()
+        try:
+            inode, peer = os.fstat(read.fileno()).st_ino, os.fstat(write.fileno()).st_ino
+            first = exchange.query(inode)
+            self.assertEqual((first["peerInode"], first["queuedBytes"]), (peer, 0))
+            original = b"queued native proof bytes\0\xff"
+            write.sendall(original)
+            queued = exchange.query(inode, first["cookie"])
+            self.assertEqual(queued["queuedBytes"], len(original))
+            write.close()
+            closed = exchange.query(inode, first["cookie"])
+            self.assertEqual(closed["queuedBytes"], len(original))
+            self.assertEqual(read.recv(len(original) + 1), original)
+            self.assertEqual(exchange.query(inode, first["cookie"])["queuedBytes"], 0)
+        finally:
+            read.close()
+            write.close()
+
+
 def main():
-    global FIXTURES
+    global FIXTURES, REQUIRE_SOCK_DIAG
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fixtures", type=Path, required=True)
     parser.add_argument("--receipt", type=Path)
     parser.add_argument("--only")
+    parser.add_argument("--require-sock-diag", action="store_true")
     args = parser.parse_args()
     FIXTURES = args.fixtures.resolve()
+    REQUIRE_SOCK_DIAG = args.require_sock_diag
     suite = unittest.defaultTestLoader.loadTestsFromName(args.only, sys.modules[__name__]) if args.only else unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     if args.receipt:
         common.save(args.receipt, {"schema": "hugr-lean/kubectl-native-offline-tests/1", "tests": result.testsRun,
             "failures": len(result.failures), "errors": len(result.errors), "skips": len(result.skipped),
             "fixtureManifestSha256": common.sha((FIXTURES / "fixtures.json").read_bytes()),
-            "externalModelRequests": 0, "nativeKubectlInvocations": 0, "ptrace": False})
+            "externalModelRequests": 0, "nativeKubectlInvocations": 0, "ptrace": False,
+            "sockDiagRequired": REQUIRE_SOCK_DIAG})
     return 0 if result.wasSuccessful() else 1
 
 

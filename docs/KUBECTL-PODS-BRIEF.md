@@ -29,6 +29,18 @@ process preservation and installed evidence are still required. This decision
 does not reopen either completed model campaign or authorize merge, tagging or
 publication. See the [decision record](benchmark/kubectl-pods-native-acceptance-2026-12-07.json).
 
+**Native qualification scope:** the implementation now stages the unchanged
+view through finite Linux Bash/Zsh foreground admission and a narrower normal
+tool route for the identified real OpenCode executable with configured Bash.
+Generic interpreter parents, unknown boundaries and ordinary pipelines stay
+native. The [installed protocol](benchmark/kubectl-native-protocol-2026-12-07.md)
+records the earlier generic-host EPIPE/status divergence, the resulting refusal
+scope and the remaining limit on arbitrary consumer closure. Neither that
+negative control nor the historical timing result is converted into a pass.
+Exact-candidate installed and Linux results must be recorded separately before
+the candidate is described as qualified; no new external model campaign is
+allocated by this work.
+
 | ID | Evidence required |
 | --- | --- |
 | K1 · Identity and admission | Run the same literal `get ... -o json` argv once through global activation. Cover supported short/long flags, quoting, the resource aliases `pod`, `pods` and `po` and supported value/order forms in Bash and Zsh. Route ambiguous flags, name/prefix and manifest inputs, mixed kinds, all namespaces, unknown boundaries and one-pod/empty results to native output initially. Preserve unrecognized options, describe, watch/mutating commands and all other kubectl forms. Preserve aliases, functions, custom executable identity and pipe/redirect/binary behavior. Test the candidate against real kubectl client versions and the minimum and maximum versions claimed. |

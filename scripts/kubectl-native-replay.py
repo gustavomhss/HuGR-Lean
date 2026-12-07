@@ -122,6 +122,7 @@ def prove(lean, fixture_dir, shell, directory):
     faults = importlib.import_module("kubectl-native-faults").prove(lean, activated, target, fixture, directory / "faults")
     result = {"schema": "hugr-lean/kubectl-native-replay/1", "scope": "deterministic installed replay; not native kubectl",
               "fixtureClient": manifest["clientVersion"], "shell": shell, "onActivations": 1,
+              "activationSha256": common.verify_activation(directory),
               "terminal": rows, "streamCases": len(after_streams), "streamResults": after_streams,
               "shellTool": pipes, "faults": faults, "configuredShell": str(entry), "emitterSha256": common.sha(target.read_bytes())}
     common.save(directory / "replay-proof.json", result)

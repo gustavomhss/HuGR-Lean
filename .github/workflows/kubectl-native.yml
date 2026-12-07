@@ -81,7 +81,7 @@ jobs:
       - name: Check proof refusal and byte boundaries offline
         run: |
           python3 scripts/kubectl-native-test.py --fixtures "$RUNNER_TEMP/kubectl-native-fixtures" \
-            --receipt "$RUNNER_TEMP/kubectl-native-offline.json"
+            --require-sock-diag --receipt "$RUNNER_TEMP/kubectl-native-offline.json"
       - run: npm run build
       - name: Pack and install this candidate
         run: |

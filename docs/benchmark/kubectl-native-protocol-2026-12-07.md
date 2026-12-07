@@ -76,9 +76,20 @@ idle limits remain unchanged.
 
 The normal-tool route is initially narrower: Linux, the configured Bash shell
 entry, a literal `-c` command, no startup/function ambiguity, separate captured
-output streams and a verified direct host parent. Login shells, noninteractive
-Zsh, unknown parents and ordinary nested shell pipelines stay native. This
-restriction does not broaden the existing Docker or other command routes.
+output streams and the resolved real OpenCode binary as the verified direct
+parent. Generic Node/Python callers, wrapper layouts, login shells,
+noninteractive Zsh, unknown parents and ordinary nested shell pipelines stay
+native. This restriction does not broaden existing Docker or other routes.
+
+The first compiling implementation admitted generic interpreter parents. One
+retained control closed the consumer after admission and before the producer's
+first write: native execution returned EPIPE/status 1, while buffering returned
+status 0. Removing generic-host admission makes that caller use native execution;
+the corresponding control must then witness no relay and matching native bytes
+and status. This is a refusal proof, not a repair or pass of arbitrary downstream
+closure in the relay. The OpenCode proof qualifies complete normal delivery;
+status preservation under arbitrary consumer closure remains outside its tested
+scope and must not be reported as a passed K5 control.
 
 ## Real harness, local model transport
 

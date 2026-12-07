@@ -12,6 +12,7 @@ import select
 import shlex
 import shutil
 import signal
+import stat
 import struct
 import subprocess
 import sys
@@ -63,16 +64,68 @@ def environment(directory, shell, native_bin):
 
 
 def activate(lean, env, directory):
+    compiler = Path("/usr/bin/cc")
+    compiler_stat = compiler.stat()
+    compiler_hash = sha(compiler.resolve().read_bytes())
+    version = run([str(compiler), "--version"], {"PATH": "/usr/bin:/bin", "LC_ALL": "C", "HOME": env["HOME"]})
+    assert version.returncode == 0 and version.stdout and not version.stderr
+    compiler_identity = {"path": str(compiler), "resolved": str(compiler.resolve()),
+        "sha256": compiler_hash, "bytes": compiler_stat.st_size, "device": compiler_stat.st_dev,
+        "inode": compiler_stat.st_ino, "version": record(directory / "cc-version.txt", version.stdout)}
     activated = run([str(lean), "on"], env)
-    save(directory / "activation.json", {"calls": 1, "argv": [str(lean), "on"],
+    receipt = {"calls": 1, "argv": [str(lean), "on"], "compiler": compiler_identity,
         "status": activated.returncode, "stdout": record(directory / "activation.stdout", activated.stdout),
-        "stderr": record(directory / "activation.stderr", activated.stderr)})
+        "stderr": record(directory / "activation.stderr", activated.stderr)}
+    save(directory / "activation.json", receipt)
     assert activated.returncode == 0, activated.stderr
+    assert (compiler.stat().st_dev, compiler.stat().st_ino, sha(compiler.resolve().read_bytes())) == (
+        compiler_stat.st_dev, compiler_stat.st_ino, compiler_hash), "compiler identity changed during activation"
     shell_root = Path(env["XDG_CONFIG_HOME"]) / "hugr-lean/global"
     assert (shell_root / "enabled").is_file()
     route = json.loads((shell_root / "shell.json").read_text())
     assert route["native"] == env["SHELL"]
+    startup = directory / "startup-files"
+    startup.mkdir()
+    receipt["startupFiles"] = []
+    for name in (".bashrc", ".bash_profile", ".bash_login", ".profile", ".zshrc", ".zprofile", ".zlogin", ".zshenv"):
+        path = Path(env["HOME"]) / name
+        if path.exists():
+            assert path.is_file() and not path.is_symlink(), "unexpected startup fixture type"
+            copy = startup / (name[1:] + ".txt")
+            item = record(copy, path.read_bytes())
+            item.update(source=str(path), path=str(copy.relative_to(directory)))
+            receipt["startupFiles"].append(item)
+    receipt["entries"] = {name: entry_identity(shell_root / name) for name in ("bin/kubectl", "shell/" + route["program"])}
+    receipt["qualifiedNativeEntries"] = True
+    save(directory / "activation.json", receipt)
     return shell_root / "shell" / route["program"]
+
+
+def entry_identity(path):
+    info = path.lstat()
+    assert stat.S_ISREG(info.st_mode) and not path.is_symlink(), "positive qualification requires generated native entries"
+    assert os.access(path, os.X_OK), "generated native entry is not executable"
+    body = path.read_bytes()
+    assert body[:6] == b"\x7fELF\x02\x01" and len(body) >= 64, "expected Linux ELF64 little endian entry"
+    kind, machine = struct.unpack_from("<HH", body, 16)
+    offset = struct.unpack_from("<Q", body, 32)[0]
+    size, count = struct.unpack_from("<HH", body, 54)
+    assert machine == 62 and kind in (2, 3) and size >= 56 and offset + size * count <= len(body)
+    headers = [struct.unpack_from("<I", body, offset + index * size)[0] for index in range(count)]
+    assert 3 not in headers, "qualification requires static entry without PT_INTERP"
+    return {"path": str(path), "sha256": sha(body), "bytes": len(body), "type": "ELF64-LSB-x86-64-static",
+            "elfType": kind, "device": info.st_dev, "inode": info.st_ino, "mode": oct(stat.S_IMODE(info.st_mode)),
+            "symlink": False, "interpreterSegment": False}
+
+
+def verify_activation(directory):
+    receipt = json.loads((directory / "activation.json").read_text())
+    assert receipt["calls"] == 1 and receipt["qualifiedNativeEntries"]
+    for entry in receipt["entries"].values():
+        assert entry_identity(Path(entry["path"])) == entry, "generated native entry changed during qualification"
+    for file in receipt["startupFiles"]:
+        assert sha(Path(file["source"]).read_bytes()) == sha((directory / file["path"]).read_bytes()) == file["sha256"]
+    return sha((directory / "activation.json").read_bytes())
 
 
 def loaded_environment(shell, env):

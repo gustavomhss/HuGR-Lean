@@ -43,17 +43,15 @@ def late_close(native_shell, configured, env, fixture, directory):
                 except (OSError, ValueError, IndexError):
                     continue
             common.save(area / "pre-close.json", {"rootPid": child.pid, "relayPids": relays, "beforeProducerWrite": True})
-            if name == "active" and Path(native_shell).name == "bash":
-                assert len(relays) == 1, "late-close control did not enter the installed admitted relay"
-            else:
-                assert relays == [], "native/unsupported route unexpectedly entered a relay"
+            assert relays == [], "unsupported generic Python host unexpectedly entered a relay"
             child.stdout.close()
             child.stdout = None
             (area / "release").write_text("release\n")
             _, error = child.communicate(timeout=15)
             receipt = {"mode": name, "status": child.returncode, "readerClosedAfterProducerStart": True,
                        "readerClosedBeforeAnyProducerWrite": True, "stderr": common.record(area / "stderr.bin", error),
-                       "relayPids": relays, "journal": replay.journal(area, 1)}
+                       "relayPids": relays, "expectedRoute": "native: unsupported generic Python host",
+                       "journal": replay.journal(area, 1)}
             common.save(area / "receipt.json", receipt)
             results.append(receipt)
         finally:
@@ -70,8 +68,9 @@ def late_close(native_shell, configured, env, fixture, directory):
 def prove(lean, native_shell, configured, env, fixture, directory):
     command = cases.positive("cart")[0][1]
     rows = []
-    # The caller honors the product's advertised SHELL exactly. No private
-    # command context, wrapper prefix, or admission override is supplied.
+    # This Python caller honors the advertised SHELL, but has no demonstrated
+    # complete-reader contract. It is intentionally unsupported and must remain
+    # native. The only positive shell-tool proof is the real OpenCode helper.
     for mode in ("success", "warning", "partial-failure", "invalid-utf8", "control", "oversize", "signal-int", "signal-term"):
         receipts = []
         for name, shell in (("native", native_shell), ("active", configured)):
@@ -92,12 +91,10 @@ def prove(lean, native_shell, configured, env, fixture, directory):
         assert native["stderr"]["sha256"] == active["stderr"]["sha256"], (mode, "shell-tool stderr changed")
         old = (directory / mode / "native/stdout.bin").read_bytes()
         new = (directory / mode / "active/stdout.bin").read_bytes()
-        reduced = mode == "success" and Path(native_shell).name == "bash"
-        recovery = common.recover(lean, env, old, new, directory / mode / "active") if reduced else None
-        if not reduced:
-            assert old == new, (mode, "shell-tool native bytes changed")
+        assert old == new, (mode, "unsupported generic host changed native bytes")
         assert native["journal"][0]["argv"][1:] == active["journal"][0]["argv"][1:]
-        rows.append({"mode": mode, "reduced": reduced, "status": active["status"], "recovery": recovery})
+        rows.append({"mode": mode, "reduced": False, "status": active["status"],
+                     "expectedRoute": "native: unsupported generic Python host"})
     for mode in ("merged", "socket-stdin", "startup-function", "startup-alias"):
         area = directory / mode
         replay.configure(Path(env["KUBECTL_NATIVE_REPLAY_CONFIG"]), area, fixture, "success")
@@ -134,5 +131,5 @@ def prove(lean, native_shell, configured, env, fixture, directory):
         rows.append({"mode": mode, "reduced": False, "status": result.returncode})
     late = late_close(native_shell, configured, env, fixture, directory / "late-close")
     common.save(directory / "pipe-proof.json", {"rows": rows, "lateConsumerClose": late,
-        "scope": "installed configured SHELL from non-shell caller; separate pipes"})
+        "scope": "unsupported generic Python host; installed configured SHELL must preserve native behavior"})
     return rows

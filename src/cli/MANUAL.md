@@ -109,11 +109,14 @@ foreign hooks and missing context remain native. Existing Docker startup bytes
 are preserved; running `on` again stages the candidate's additional shim/block.
 
 For normal noninteractive tools, the initial route is Linux with the configured
-Bash shell entry, a literal `-c` command, separate captured stdout/stderr and a
-confirmed direct host parent. Login shells, noninteractive Zsh, custom or unknown
-shell/parent identities, startup files, inherited shell functions and ambiguous
-descriptors remain native. A Bash command nested inside an ordinary pipeline
-does not gain admission merely because both outputs are pipes.
+Bash shell entry, a literal `-c` command, separate captured stdout/stderr and the
+resolved real OpenCode binary as its direct parent. Generic Node/Python callers,
+login shells, noninteractive Zsh, wrapper layouts, custom or unknown shell/parent
+identities, startup files, inherited shell functions and ambiguous descriptors
+remain native. A Bash command nested inside an ordinary pipeline does not gain
+admission merely because both outputs are pipes. The installed host proof covers
+complete normal delivery; arbitrary consumer closure during capture is outside
+that qualified behavior.
 
 `kubectl describe`, watch, mutating commands, resource names, mixed kinds,
 all-namespace and manifest inputs remain native. The existing generic `filter`,

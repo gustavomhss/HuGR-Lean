@@ -23,7 +23,7 @@ function parentGeneration(pid: number): string | undefined {
   return start && /^[0-9]+$/u.test(start) ? start : undefined;
 }
 
-/** Confirm a direct host, not another shell whose outer pipeline is invisible here. */
+/** Qualify the real native OpenCode host; generic interpreters do not identify its I/O contract. */
 function directHost(): boolean {
   if (process.platform !== "linux") return false;
   const parent = process.ppid;
@@ -31,8 +31,12 @@ function directHost(): boolean {
     const before = parentGeneration(parent), executable = real(`/proc/${parent}/exe`);
     if (!before || !executable || nativeShells.some(shell => real(shell) === executable)) return false;
     const directories = (process.env.PATH ?? "/usr/bin:/bin").split(":");
-    const hosts = [process.execPath, ...["node", "nodejs", "python3", "opencode"].map(name => resolveProgram(name, directories))];
-    if (!hosts.some(host => host !== undefined && real(host) === executable)) return false;
+    const host = resolveProgram("opencode", directories);
+    if (!host || real(host) !== executable || real(process.execPath) === executable) return false;
+    if (["node", "nodejs", "python", "python3"].some(name => {
+      const interpreter = resolveProgram(name, directories);
+      return interpreter !== undefined && real(interpreter) === executable;
+    })) return false;
     return process.ppid === parent && parentGeneration(parent) === before && real(`/proc/${parent}/exe`) === executable;
   } catch { return false; }
 }

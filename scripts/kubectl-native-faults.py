@@ -22,6 +22,7 @@ import time
 common = importlib.import_module("kubectl-native-common")
 replay = importlib.import_module("kubectl-native-replay")
 legacy = importlib.import_module("curl-terminal-sigkill-smoke")
+exchange = importlib.import_module("kubectl-native-exchange")
 ARGS = ["get", "pods", "-n", "cart", "-l", "app=cart", "-o", "json"]
 
 
@@ -40,11 +41,16 @@ def killed(env, shell, fixture, directory, phase):
     original = fixture.read_bytes()
     with common.Session(shell, env) as terminal:
         stopped = False
+        collector = None
+        collector_generation = None
+        completed = False
+        transfer = None
         try:
             os.write(terminal.fd, ("kubectl " + shlex.join(ARGS) + "\n").encode())
             legacy.until(lambda: (directory / "ready").is_file())
             producer = int((directory / "ready").read_text())
             collector, = legacy.children(terminal.pid)
+            collector_generation = exchange.process(collector)["startTimeTicks"]
             command = Path(f"/proc/{collector}/cmdline").read_bytes().split(b"\0")
             assert any(part.endswith(b"/global-run.js") for part in command), "ordinary command did not enter installed collector"
             broker, = legacy.children(collector)
@@ -57,9 +63,37 @@ def killed(env, shell, fixture, directory, phase):
             assert not select.select([terminal.fd], [], [], 0.02)[0], "original was already released before fault boundary"
             if phase == "kill-after":
                 os.kill(collector, signal.SIGSTOP)
+                exchange.wait_stopped(collector)
+                binding = exchange.bind(collector, broker)
+                common.save(directory / "exchange-binding.json", binding)
+                released_ns = time.monotonic_ns()
                 (directory / "release").write_text("release\n")
-                legacy.until(lambda: producer not in legacy.processes())
+                legacy.until(lambda: producer not in legacy.processes(), timeout=1)
+                def began():
+                    observation = exchange.observe(binding)
+                    return observation if observation["exchangeStarted"] else None
+                remaining = 1.25 - (time.monotonic_ns() - released_ns) / 1_000_000_000
+                assert remaining > 0, "exchange observation exceeded its phase budget"
+                first = legacy.until(began, timeout=remaining)
+                final = exchange.observe(binding)
+                assert final["exchangeStarted"] and final["receiver"]["queuedBytes"] >= first["receiver"]["queuedBytes"]
+                assert not select.select([terminal.fd], [], [], 0)[0], "broker already released original to terminal before kill"
+                assert (time.monotonic_ns() - released_ns) < 1_500_000_000, "exchange witness is too late"
+                transfer = {"binding": binding, "first": first, "immediatelyBeforeKill": final,
+                            "releaseMonotonicNs": released_ns, "terminalStillEmpty": True,
+                            "meaning": "original transfer begun, no channel bytes consumed; kill before broker reply deadline"}
+            before_kill_ns = time.monotonic_ns()
             os.kill(collector, signal.SIGKILL)
+            after_kill_ns = time.monotonic_ns()
+            if transfer is not None:
+                transfer["killCallBeforeNs"], transfer["killCallAfterNs"] = before_kill_ns, after_kill_ns
+                transfer["elapsedReleaseToKillNs"] = after_kill_ns - transfer["releaseMonotonicNs"]
+                transfer["maximumElapsedNs"], transfer["brokerReplyDeadlineSeconds"] = 1_500_000_000, 2
+                transfer["clock"] = time.get_clock_info("monotonic").implementation
+                common.save(directory / "exchange-witness.json", transfer)
+                # finish's two-second deadline starts only after this producer's
+                # gated final bytes and exit, hence strictly after release.
+                exchange.assert_deadline(transfer)
             if phase == "kill-during":
                 (directory / "release").write_text("release\n")
             observed = collect(terminal.fd, len(original))
@@ -77,11 +111,20 @@ def killed(env, shell, fixture, directory, phase):
             result = {"phase": phase, "collectorPid": collector, "brokerPid": broker, "producerPid": producer,
                       "collectorShellStatus": status, "producerStatus": 0, "bytes": len(original),
                       "originalSha256": common.sha(original), "terminalSha256": common.sha(observed),
-                      "exactlyOnce": True, "shellPausedDuringByteWindow": True}
+                      "exactlyOnce": True, "shellPausedDuringByteWindow": True, "exchangeWitness": transfer}
             common.save(directory / "receipt.json", result)
+            completed = True
             return result
         finally:
             (directory / "release").write_text("release\n")
+            if not completed and collector is not None:
+                with contextlib.suppress(ProcessLookupError, FileNotFoundError):
+                    if exchange.process(collector)["startTimeTicks"] == collector_generation:
+                        group = os.getpgid(collector)
+                        if group == collector:
+                            os.killpg(group, signal.SIGKILL)
+                        else:
+                            os.kill(collector, signal.SIGKILL)
             if stopped:
                 with contextlib.suppress(ProcessLookupError):
                     os.kill(terminal.pid, signal.SIGCONT)
