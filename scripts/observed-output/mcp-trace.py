@@ -15,7 +15,7 @@ from docker_ps_trace import HEX, TraceIncomplete, decode, events, executable, ou
 
 
 def prove(prefix, binary, endpoint, report_file, destination):
-    observed = events(pathlib.Path(prefix))
+    observed = events(pathlib.Path(prefix), legacy_mcp_nonreturning_exit=True)
     binary = pathlib.Path(binary).resolve()
     launches = [(event, executable(event)) for event in observed if executable(event)]
     assert len(launches) == 1, "Expected exactly one producer exec"
@@ -25,14 +25,17 @@ def prove(prefix, binary, endpoint, report_file, destination):
     assert argv == [str(binary), "--endpoint", endpoint], ("Producer argv changed", argv)
     members = {begin["pid"]}
     streams = {0: [], 1: [], 2: []}
-    terminal = {}
+    terminal, nonreturning_exits = {}, []
     for event in observed:
         if event["pid"] not in members or event["time"] < begin["time"]:
             continue
         body = event["body"]
         ended = re.fullmatch(r"\+\+\+ (?:exited with (\d+)|killed by (SIG[A-Z0-9]+)(?: \(core dumped\))?) \+\+\+", body)
         if ended:
+            assert event["pid"] not in terminal, "Duplicate producer terminal record"
             terminal[event["pid"]] = {"code": int(ended[1]) if ended[1] else None, "signal": ended[2]}
+            if "nonreturningExit" in event:
+                nonreturning_exits.append({"pid": event["pid"], **event["nonreturningExit"]})
             continue
         if body.startswith(("clone(", "clone3(")):
             child = re.fullmatch(r"clone3?\(.*\)\s+= (\d+|-1 [A-Z0-9_]+ \(.*\))", body)
@@ -83,7 +86,8 @@ def prove(prefix, binary, endpoint, report_file, destination):
         (area / name).write_bytes(raw[fd])
     text = responses[0]["result"]["content"][0]["text"].encode()
     result = {"argv": argv, "producerPID": begin["pid"], "threads": sorted(members),
-              "terminalBoundaries": terminal, "completeObservedLifetime": True,
+              "terminalBoundaries": terminal, "nonreturningExitBoundaries": nonreturning_exits,
+              "completeObservedLifetime": True,
               "producerExecs": 1, "nativeToolCalls": 1, "method": method,
               "transportMetadata": transport_metadata,
               "argumentsUnchanged": True, "producerPacketEqualsBeforeHook": True,
