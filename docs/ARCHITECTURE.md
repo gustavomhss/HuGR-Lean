@@ -133,14 +133,20 @@ shell or native helper LOC.
 
 ## Ongoing architecture gate
 
-Run `node scripts/check-architecture.mjs` and
-`node --import tsx --test tests/architecture-ledger.test.ts` after installing
-locked development dependencies. The new guard checks production source AST
-imports/reexports, local resolution, allowed module edges, specific core
-composition seams, runtime cycles and the pure-layer import boundary
-(named deterministic hash/IP functions only). Fixture mutation tests exercise
-the violations. The feature test checks registry/format/activation/corpus
-identity and ordering against [FEATURES.md](FEATURES.md). The existing
+Run `node scripts/check-architecture.mjs`, `node scripts/check-documentation.mjs`
+and `node --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts`
+after installing locked development dependencies. The normal root test suite runs both guards.
+The architecture guard checks static imports/reexports (including import-equals), literal
+dynamic imports, local resolution, allowed module edges, full-path core composition seams,
+profile runtime imports into the named pure core helpers, runtime cycles and the pure-layer
+import boundary (named deterministic hash/IP functions only). External runtime imports must
+be explicit Node builtins; package aliases and absolute file imports are not alternate layer routes.
+Fixture mutation tests exercise these violations. This is source analysis, not a sandbox or
+proof about arbitrary runtime code. The feature test checks registry/format/activation identities
+and all 43 native corpus IDs against [FEATURES.md](FEATURES.md), including strict table rows.
+The documentation test checks the named current documents and module manuals, tracked local
+and delivery-branch inline targets, ATX heading anchors and fenced examples without fetching
+external URLs or treating historical Markdown as a live status page. The existing
 `npm run structure` retains its 400/600/750 logical LOC and module-document
 checks. A lead should review doc truth, semantic coupling, release status and
 host proof in addition to these mechanical tests. No source or published API

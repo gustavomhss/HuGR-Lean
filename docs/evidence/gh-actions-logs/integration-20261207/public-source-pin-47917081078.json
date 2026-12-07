@@ -1,0 +1,76 @@
+{
+  "schema": "hugr-lean/integration-public-pin/1",
+  "selectedFrom": "completed public mixed BLAS run; complete API job/step metadata and original independent job logs; no native gh run-log or candidate render observed",
+  "previousManifestCommit": "508b1e8e2ba33386518c5f2af1d7010f53711ccc",
+  "previousCandidates": [
+    "public-named-step-expectation.jq-47893461811.json",
+    "public-named-step-expectation.scipy-47879438984.json",
+    "public-named-step-expectation.pandas-47889273593.json",
+    "public-named-step-expectation.rollup-47890452760.json"
+  ],
+  "addedCandidate": "public-named-step-expectation.scipy-47917081078.json",
+  "runCompletedAt": "2026-12-07T21:55:07Z",
+  "expectation": {
+    "name": "public-named",
+    "repository": "scipy/scipy",
+    "runId": "47917081078",
+    "attempt": 1,
+    "headSha": "7c6f15613e2f1a18e0005108b076c7b144c5dae1",
+    "workflowPath": ".github/workflows/linux_blas.yml",
+    "totalJobs": 5,
+    "jobs": [
+      {
+        "id": 146977879703,
+        "label": "MKL ILP64 (cython-blas ILP64)",
+        "conclusion": "failure",
+        "stepNumber": 8
+      },
+      {
+        "id": 146977879837,
+        "label": "scipy-openblas ILP64",
+        "conclusion": "success",
+        "stepNumber": 7
+      }
+    ],
+    "step": "Test linalg ILP64 downstream test package",
+    "failedJobs": [
+      "MKL ILP64 (cython-blas ILP64)"
+    ],
+    "siblingJobs": [
+      "scipy-openblas ILP64"
+    ],
+    "failureBody": "FAILED ilp64_tests/test_direct.py::TestBLASLevel1::test_dnrm2_large_vector - numpy._core._exceptions._ArrayMemoryError: Unable to allocate 16.0 GiB for an array with shape (2147483648,) and data type float64",
+    "siblingBody": "============================== 17 passed in 1.77s ==============================",
+    "siblingMeaning": "Literal successful downstream test aggregate from the same named step under a different BLAS configuration; not an individual test equivalence claim.",
+    "sourceLicense": "BSD 3-Clause and component notices",
+    "sourceLicenseUrl": "https://github.com/scipy/scipy/blob/7c6f15613e2f1a18e0005108b076c7b144c5dae1/LICENSE.txt"
+  },
+  "sourceRows": [
+    {
+      "job": {
+        "id": 146977879703,
+        "label": "MKL ILP64 (cython-blas ILP64)",
+        "conclusion": "failure",
+        "stepNumber": 8
+      },
+      "originalJobLog": "https://github.com/scipy/scipy/actions/runs/47917081078/job/146977879703",
+      "timestamp": "2026-12-07T21:37:55.0827299Z",
+      "body": "FAILED ilp64_tests/test_direct.py::TestBLASLevel1::test_dnrm2_large_vector - numpy._core._exceptions._ArrayMemoryError: Unable to allocate 16.0 GiB for an array with shape (2147483648,) and data type float64",
+      "physicalJobLogLine": 4641
+    },
+    {
+      "job": {
+        "id": 146977879837,
+        "label": "scipy-openblas ILP64",
+        "conclusion": "success",
+        "stepNumber": 7
+      },
+      "originalJobLog": "https://github.com/scipy/scipy/actions/runs/47917081078/job/146977879837",
+      "timestamp": "2026-12-07T21:55:05.1835619Z",
+      "body": "============================== 17 passed in 1.77s ==============================",
+      "physicalJobLogLine": 4607
+    }
+  ],
+  "rawLogRetained": false,
+  "qualification": "pending"
+}

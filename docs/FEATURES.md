@@ -57,7 +57,7 @@ profile needs complete exit-zero observations; the ordinary core does not run a 
 | `pyright` | Closed versioned JSON schema, lexical layout only. |
 | `pylint` | Separate admitted JSON/JSON2 schemas, lexical layout only. |
 | `docker-ps` | Integrated after v0.7.0; default tables, alignment padding only. |
-| `turbo` | Integrated after v0.7.0; task-prefix folding and validated inventory; warning index belongs to captured shell renderer. |
+| `turbo` | Integrated after v0.7.0; direct profile reducer folds task prefixes and validated inventory. Built-in core filter and captured-shell route may also use the source-backed warning index. |
 
 ## Default automatic registry
 
@@ -121,6 +121,34 @@ is the executable/argv/configuration contract, not this inventory.
 Configured Zsh shell selection and managed terminal are separate entry paths, not extra
 `globalPrograms` IDs. Installed native proof is route-specific; do not extrapolate hosts.
 
+## Native corpus remaining families
+
+These 18 families are enrolled without the identity-only classification. This is a
+corpus classification, not a separate default registry: even an admitted family may
+have exact-only cases (including plaintext Jest/Vitest). See [coverage](COVERAGE.md)
+for the finite grammar, captures and witnesses.
+
+| ID | Corpus status |
+| --- | --- |
+| `biome` | Enrolled, not marked identity-only |
+| `cargo-build` | Enrolled, not marked identity-only |
+| `cargo-clippy` | Enrolled, not marked identity-only |
+| `cargo-test` | Enrolled, not marked identity-only |
+| `docker-ps` | Enrolled, not marked identity-only |
+| `eslint` | Enrolled, not marked identity-only |
+| `go-mod` | Enrolled, not marked identity-only |
+| `go-test-json` | Enrolled, not marked identity-only |
+| `go-test-text` | Enrolled, not marked identity-only |
+| `jest` | Enrolled, not marked identity-only |
+| `pnpm-install` | Enrolled, not marked identity-only |
+| `pylint` | Enrolled, not marked identity-only |
+| `pyright` | Enrolled, not marked identity-only |
+| `pytest` | Enrolled, not marked identity-only |
+| `ruff` | Enrolled, not marked identity-only |
+| `tsc` | Enrolled, not marked identity-only |
+| `turbo` | Enrolled, not marked identity-only |
+| `vitest` | Enrolled, not marked identity-only |
+
 ## Native corpus identity-only families
 
 The [native corpus index](../fixtures/profiles/index.json) contains 43 families:
@@ -171,5 +199,5 @@ Corpus classification is not the same as separately qualified native Bun/Vite/et
 
 Update the ledger in the same change that modifies a registry, activation program, corpus
 classification, delivery/release boundary or research decision. The inventory regression test
-checks exact source order and identity against all five mechanical tables above. Semantic
+checks exact source order and identity against all six mechanical tables above, including every native corpus family. Semantic
 admission, quality and benchmark claims still require the underlying witnesses.
