@@ -1,0 +1,104 @@
+name: Public evidence exposure screen (read-only)
+on:
+  push:
+    branches: [audit/lean-public-evidence-20261207]
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: af309f03ecb9a9b549a0d7edbdaf05b13bd99fb7
+          persist-credentials: false
+      - name: Scan tracked snapshot and supported nested archives (aggregate only)
+        run: |
+          python3 - <<'PY'
+          import bz2, gzip, io, json, lzma, os, pathlib, re, subprocess, tarfile, zipfile
+          from collections import Counter
+          # Deliberately report aggregate categories only; never paths, snippets, values or hashes of values.
+          patterns = {
+              "openrouter": rb"(?<![A-Za-z0-9])sk-or-v1-[a-fA-F0-9]{64}(?![A-Fa-f0-9])",
+              "github_classic": rb"(?<![A-Za-z0-9])gh[pousr]_[A-Za-z0-9]{36,255}(?![A-Za-z0-9])",
+              "github_fine_grained": rb"(?<![A-Za-z0-9])github_pat_[A-Za-z0-9_]{60,255}(?![A-Za-z0-9_])",
+              "openai_project_service": rb"(?<![A-Za-z0-9])sk-(?:proj|svcacct)-[A-Za-z0-9_-]{40,255}(?![A-Za-z0-9_-])",
+              "aws_access_key_id": rb"(?<![A-Z0-9])(?:AKIA|ASIA)[A-Z0-9]{16}(?![A-Z0-9])",
+              "npm_token": rb"(?<![A-Za-z0-9])npm_[A-Za-z0-9]{36}(?![A-Za-z0-9])",
+              "slack_token": rb"(?<![A-Za-z0-9])xox[baprs]-[A-Za-z0-9-]{25,255}(?![A-Za-z0-9-])",
+              "pem_private_key": rb"-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----",
+          }
+          patterns = {k: re.compile(v) for k,v in patterns.items()}
+          counts = Counter()
+          matches = Counter()
+          limits = Counter()
+          MAX_ITEM = 64 * 1024 * 1024
+          MAX_TOTAL = 2 * 1024 * 1024 * 1024
+          MAX_RECORDS = 200000
+          MAX_DEPTH = 5
+          expanded = 0
+          def scan(data, depth=0):
+              global expanded
+              if len(data) > MAX_ITEM or expanded + len(data) > MAX_TOTAL or counts["records"] >= MAX_RECORDS:
+                  limits["item_or_total_bound"] += 1
+                  return
+              expanded += len(data)
+              counts["records"] += 1
+              for label, p in patterns.items():
+                  if p.search(data): matches[label] += 1
+              try:
+                  is_zip = data[:4] in (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")
+                  is_gzip = data.startswith(b"\x1f\x8b")
+                  is_xz = data.startswith(b"\xfd7zXZ\x00")
+                  is_bz = data.startswith(b"BZh")
+                  is_tar = data[257:262] == b"ustar"
+                  if not any((is_zip,is_gzip,is_xz,is_bz,is_tar)): return
+                  if depth >= MAX_DEPTH:
+                      limits["archive_depth"] += 1
+                      return
+                  counts["archives"] += 1
+                  if is_zip:
+                      with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                          for member in archive.infolist():
+                              if member.is_dir(): continue
+                              if member.file_size > MAX_ITEM or member.flag_bits & 1:
+                                  limits["large_or_encrypted_member"] += 1
+                                  continue
+                              with archive.open(member) as stream: scan(stream.read(MAX_ITEM+1), depth+1)
+                  elif is_tar:
+                      with tarfile.open(fileobj=io.BytesIO(data),mode="r:") as archive:
+                          for member in archive:
+                              if not member.isfile(): continue
+                              if member.size > MAX_ITEM:
+                                  limits["large_member"] += 1
+                                  continue
+                              with archive.extractfile(member) as stream: scan(stream.read(MAX_ITEM+1),depth+1)
+                  else:
+                      opener = gzip.GzipFile if is_gzip else lzma.LZMAFile if is_xz else bz2.BZ2File
+                      if is_gzip:
+                          stream = opener(fileobj=io.BytesIO(data),mode="rb")
+                      else:
+                          stream = opener(io.BytesIO(data),mode="rb")
+                      with stream: scan(stream.read(MAX_ITEM+1),depth+1)
+              except Exception:
+                  limits["archive_read_error"] += 1
+          for raw in subprocess.check_output(["git","ls-files","-z"]).split(b"\0"):
+              if not raw: continue
+              counts["tracked_paths"] += 1
+              path = pathlib.Path(os.fsdecode(raw))
+              try:
+                  if path.is_symlink(): scan(os.fsencode(os.readlink(path))); continue
+                  if not path.is_file():
+                      limits["non_file"] += 1
+                      continue
+                  with path.open("rb") as stream: scan(stream.read(MAX_ITEM+1))
+              except Exception:
+                  limits["file_read_error"] += 1
+          print(json.dumps({"candidate": subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+                            "counts": dict(counts), "bytes_scanned_including_archive_layers": expanded,
+                            "matching_records_by_pattern": dict(matches), "coverage_limits":dict(limits)},sort_keys=True))
+          # A hit is a review signal, not a credential validation. Unscanned content is not a pass.
+          raise SystemExit(2 if matches or limits else 0)
+          
+          PY
