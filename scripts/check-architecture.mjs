@@ -2,13 +2,16 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
+import { isBuiltin } from "node:module";
 import ts from "typescript";
 
 const cross = Object.freeze({
   core: ["profiles"], profiles: ["core", "entry"], raw: [],
   opencode: ["core", "raw"], cli: ["core", "profiles", "raw"], entry: ["core", "opencode"],
 });
-const composition = new Set(["automatic-registry.ts", "automatic.ts", "engine.ts", "profile-selection.ts", "structured-registry.ts"]);
+const composition = new Set(["automatic-registry.ts", "automatic.ts", "engine.ts", "profile-selection.ts", "structured-registry.ts"].map(name => "src/core/" + name));
+// Parsers may use pure core helpers, not public orchestration or registries.
+const profileHelpers = new Set(["automatic-command.ts", "command.ts", "lines.ts", "normalize.ts", "structured-json.ts", "structured-render.ts"].map(name => "src/core/" + name));
 const pureImports = new Map([["node:crypto", "createHash"], ["node:net", "isIP"]]);
 const moduleOf = file => file.split("/").length === 2 ? "entry" : file.split("/")[1];
 const pure = file => ["core", "profiles"].includes(moduleOf(file));
@@ -54,6 +57,7 @@ export function inspectArchitecture(root) {
       const name = spec.text;
       if (!name.startsWith(".")) {
         external.push({ from: file, name, typeOnly: !!isTypeOnly, kind });
+        if (!isTypeOnly && (!name.startsWith("node:") || !isBuiltin(name))) errors.push("Unexpected external runtime dependency " + name + " at " + at);
         if (pure(file) && !isTypeOnly && !pureBuiltin(node, name)) errors.push("Pure-layer external runtime dependency " + name + " at " + at);
         return;
       }
@@ -63,18 +67,21 @@ export function inspectArchitecture(root) {
       const target = moduleOf(to);
       edges.push({ from: file, to, typeOnly: !!isTypeOnly, kind });
       if (m !== target && !cross[m]?.includes(target)) errors.push("Forbidden module edge " + file + " -> " + to);
-      if (m === "core" && target === "profiles" && !composition.has(file.split("/").at(-1))) errors.push("Profile import outside core composition seam: " + at);
+      if (m === "core" && target === "profiles" && !composition.has(file)) errors.push("Profile import outside core composition seam: " + at);
+      if (m === "profiles" && target === "core" && !isTypeOnly && !profileHelpers.has(to)) errors.push("Profile runtime import outside pure core helpers: " + at + " -> " + to);
       if (m === "profiles" && target === "entry" && (!isTypeOnly || to !== "src/types.ts")) errors.push("Profile entrypoint dependency: " + at);
       if (!isTypeOnly) graph.get(file).add(to);
     }
     function visit(node) {
       if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node) && node.moduleSpecifier) inspect(node, node.moduleSpecifier, typeOnly(node), "static");
+      else if (ts.isImportEqualsDeclaration(node) && ts.isExternalModuleReference(node.moduleReference)) inspect(node, node.moduleReference.expression, node.isTypeOnly, "import-equals");
       else if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument)) inspect(node, node.argument.literal, true, "import-type");
       else if (ts.isCallExpression(node)) {
         const e = node.expression;
         if (e.kind === ts.SyntaxKind.ImportKeyword || ts.isIdentifier(e) && e.text === "require") inspect(node, node.arguments[0], false, "dynamic");
+        const member = ts.isPropertyAccessExpression(e) ? e.name.text : ts.isElementAccessExpression(e) && ts.isStringLiteralLike(e.argumentExpression) ? e.argumentExpression.text : undefined;
         if (pure(file) && (ts.isIdentifier(e) && ["fetch", "eval"].includes(e.text) ||
-          ts.isPropertyAccessExpression(e) && ["fetch", "sendBeacon", "getBuiltinModule"].includes(e.name.text))) errors.push("Pure-layer dynamic I/O/code-loading call in " + file);
+          member !== undefined && ["fetch", "sendBeacon", "getBuiltinModule"].includes(member))) errors.push("Pure-layer dynamic I/O/code-loading call in " + file);
       }
       ts.forEachChild(node, visit);
     }

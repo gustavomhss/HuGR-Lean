@@ -20,8 +20,14 @@ function tableIDs(heading: string, source = ledger): string[] {
   const part = source.split("\n## " + heading + "\n");
   assert.equal(part.length, 2, "missing/duplicate section: " + heading);
   const section = part[1]!.split("\n## ")[0]!;
-  const ids = [...section.matchAll(/^\| `([a-z0-9-]+)` \|/gm)].map(x => x[1]!);
-  assert.ok(ids.length > 0);
+  const rows = section.split("\n").filter(line => /^\s*\|/.test(line));
+  assert.ok(rows.length > 2, "missing inventory table: " + heading);
+  assert.match(rows[1]!, /^\|(?:\s*---\s*\|)+$/, "invalid table delimiter: " + heading);
+  const ids = rows.slice(2).map(row => {
+    const m = /^\| `([a-z0-9-]+)` \|/.exec(row);
+    assert.ok(m, "malformed inventory row: " + row);
+    return m[1]!;
+  });
   assert.equal(new Set(ids).size, ids.length);
   return ids;
 }
@@ -33,12 +39,26 @@ test("canonical feature ledger exactly matches delivery registries, activation a
   assert.deepEqual(tableIDs("Explicit structured registry"), [...structuredFormats]);
   assert.deepEqual(Object.keys(structuredReducers), [...structuredFormats]);
   assert.deepEqual(tableIDs("Native activation programs"), [...globalPrograms]);
-  assert.deepEqual(tableIDs("Native corpus identity-only families"), index.exactFamilies);
+  const exact = tableIDs("Native corpus identity-only families");
+  const remaining = tableIDs("Native corpus remaining families");
+  assert.deepEqual(exact, index.exactFamilies);
+  assert.deepEqual(remaining, index.families.filter((id: string) => !index.exactFamilies.includes(id)));
+  assert.equal(new Set([...exact, ...remaining]).size, index.families.length);
+  assert.deepEqual([...exact, ...remaining].sort(), [...index.families].sort());
   assert.equal(new Set(index.families).size, index.families.length);
   assert.ok(index.exactFamilies.every((id: string) => index.families.includes(id)));
   assert.ok(ledger.includes("(" + profiles.length + " IDs)"));
   assert.ok(ledger.includes("contains " + index.families.length + " families"));
   assert.ok(ledger.includes("these " + index.exactFamilies.length + " identity-only entries"));
+});
+test("ledger rejects extra or malformed inventory rows", () => {
+  const heading = "Default profile registry";
+  const original = "| `cargo-test` |";
+  assert.ok(ledger.includes(original));
+  assert.throws(() => tableIDs(heading, ledger.replace(original, "| `bad_id` |")), /malformed inventory row/);
+  const ids = tableIDs(heading);
+  assert.throws(() => assert.deepEqual(tableIDs(heading, ledger.replace(original, "| `unknown` |")), ids));
+  assert.throws(() => tableIDs(heading, ledger.replace(original, "| `cargo-build` |")), /./);
 });
 test("feature ledger local link targets exist", () => {
   const refs = [...ledger.matchAll(/\]\(([^)\s]+)\)/g)].map(m => m[1]!);
@@ -81,6 +101,13 @@ test("architecture guard catches cycles, hidden imports and boundary mutations",
     { files: { "src/profiles/p.ts": 'void import("./missing.js");' }, error: /Unresolved\/out-of-source/ },
     { files: { "src/cli/index.ts": 'const name = "./other.js"; void import(name);' }, error: /Nonliteral dynamic/ },
     { files: { "src/core/p.ts": 'globalThis.fetch("https://example.invalid");' }, error: /Pure-layer dynamic/ },
+    { files: { "src/profiles/p.ts": 'import fs = require("node:fs"); void fs;' }, error: /Pure-layer external runtime dependency/ },
+    { files: { "src/profiles/p.ts": 'import "../core/automatic-registry.js";', "src/core/automatic-registry.ts": "export {};" }, error: /outside pure core helpers/ },
+    { files: { "src/core/nested/engine.ts": 'import "../../profiles/p.js";', "src/profiles/p.ts": "export {};" }, error: /outside core composition seam/ },
+    { files: { "src/cli/index.ts": 'import "hugr-lean/core";' }, error: /Unexpected external runtime dependency/ },
+    { files: { "src/cli/index.ts": 'import "/tmp/unknown.js";' }, error: /Unexpected external runtime dependency/ },
+    { files: { "src/cli/index.ts": 'import "node:invented";' }, error: /Unexpected external runtime dependency/ },
+    { files: { "src/core/p.ts": 'globalThis["fetch"]("https://example.invalid");' }, error: /Pure-layer dynamic/ },
   ];
   for (const { files, error } of examples) assert.throws(() => checkArchitecture(fixture(t, files)), error);
 });
