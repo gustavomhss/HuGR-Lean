@@ -51,15 +51,24 @@ jobs:
         run: node scripts/gh-actions-package.mjs
       - name: Test controlled transport resilience and bounded OpenHands diagnostics
         id: focused
-        run: node --import tsx --test tests/gh-actions-public-resilience.test.ts tests/gh-actions-model-structure-diagnostic.test.ts tests/gh-actions-named-capture.test.ts tests/gh-actions-named-holdout.test.ts
+        run: node --import tsx --test tests/gh-actions-public-resilience.test.ts tests/gh-actions-model-structure-diagnostic.test.ts tests/gh-actions-named-capture.test.ts tests/gh-actions-named-holdout.test.ts tests/gh-actions-named-source-set.test.ts tests/gh-actions-named-selection-binding.test.ts
       - name: Capture the pinned public native baselines and measure the feature
         if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.focused.outcome == 'success' }}
         run: |
           npm install --prefix "$RUNNER_TEMP/gh-tokenizer" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
           TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-public-captures.mjs
-      - name: Require genuine native named-step evidence from the pinned public holdout
+      - name: Select a native named source before rendering and verify its unchanged capture
         if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.focused.outcome == 'success' }}
+        env:
+          LEAN_NAMED_SOURCE_SET: '1'
         run: TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-named-holdout.mjs
+      - name: Prove installed native commands against the frozen selection
+        if: ${{ !cancelled() && steps.package.outcome == 'success' && steps.focused.outcome == 'success' }}
+        env:
+          LEAN_NAMED_SOURCE_SET: '1'
+        run: |
+          python3 scripts/gh_actions_trace.py
+          python3 scripts/gh-actions-native-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js"
       - name: Retain bounded public evidence, including failed gates
         if: always()
         uses: actions/upload-artifact@v4

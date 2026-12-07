@@ -19,6 +19,7 @@ import time
 
 from gh_actions_terminal import Terminal
 from gh_actions_trace import inspect_trace, trace_diagnostics
+from gh_actions_named_selection import load_named_selection
 
 SHA = lambda data: hashlib.sha256(data).hexdigest()
 RUN, JOB, REPO = "47482515888", "145556516920", "cli/cli"
@@ -174,8 +175,15 @@ def prove(node, lean, capture, evidence, directory):
     def publish():
         (evidence / "native-terminal-measurements.json").write_text(json.dumps(report, indent=2) + "\n")
 
-    named_expectation_file = Path(__file__).parent.parent / "fixtures/gh-actions/public-named-step-expectation.json"
+    fixtures = Path(__file__).parent.parent / "fixtures/gh-actions"
+    named_expectation_file = fixtures / "public-named-step-expectation.json"
     named_expectation = json.loads(named_expectation_file.read_text())
+    source_set_mode = os.environ.get("LEAN_NAMED_SOURCE_SET") == "1"
+    selection = load_named_selection(capture, evidence, fixtures, os.environ.get("CANDIDATE_SHA")) if source_set_mode else None
+    if selection is not None:
+        named_expectation_file, named_expectation, report["namedSourceSelection"] = selection
+    elif source_set_mode:
+        report["namedSourceSelection"] = {"status": "unavailable", "qualification": False}
     assert named_expectation["name"] == "public-named"
     cases = [
         ("cli-mixed", ["run", "view", RUN, "--log", "-R", REPO], "cli-mixed.log"),
@@ -192,7 +200,8 @@ def prove(node, lean, capture, evidence, directory):
             named_expectation["repository"], "--attempt", str(named_expectation["attempt"])], "public-named.log"),
     ]
     report["missingBaselineCases"] = [name for name, _, capture_file in cases
-                                      if capture_file and not (capture / capture_file).is_file()]
+                                      if capture_file and (not (capture / capture_file).is_file() or
+                                          (source_set_mode and name == "public-named" and selection is None))]
     try:
         publish()
         for index, (name, args, capture_file) in enumerate(cases):

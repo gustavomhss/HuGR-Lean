@@ -38,7 +38,7 @@ async function captureHoldout() {
   const version = gh(["--version"]).stdout.toString("utf8").split("\n")[0];
   assert.match(version, /^gh version 2\.79\.0(?: |$)/u, "holdout requires pinned gh 2.79.0");
   const candidateSha = process.env.CANDIDATE_SHA ?? execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-  let selected;
+  let selected, selectionReceipt;
   const sourceSetMode = process.env.LEAN_NAMED_SOURCE_SET === "1";
   // The input set is frozen before any native capture and before importing the product.
   // The selected capture is never re-fetched for the pure-view oracle.
@@ -59,14 +59,11 @@ async function captureHoldout() {
     }, receipt => writeFileSync(join(evidence, "named-source-selection.json"),
       JSON.stringify({ candidateSha, ...receipt }, null, 2) + "\n"));
     selected = observation.selected;
+    selectionReceipt = observation.receipt;
     assert.ok(selected, "no independently pinned source has both native named-step results");
     expectationBytes = selected.expectationBytes;
     expectation = selected.expectation;
-    // Bind the exact selection to this checkout and private same-capture bytes.
-    writeFileSync(join(capture, "selected-public-named-expectation.json"), expectationBytes, { mode: 0o600, flag: "wx" });
-    writeFileSync(join(capture, "selected-public-named-source.json"),
-      JSON.stringify({ candidateSha, ...observation.receipt.selected }, null, 2) + "\n",
-      { mode: 0o600, flag: "wx" });
+
   }
   const report = { candidateSha,
     name: expectation.name, repository: expectation.repository, runId: expectation.runId, attempt: expectation.attempt,
@@ -98,6 +95,15 @@ async function captureHoldout() {
     const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
     assert.ok(Buffer.from(text).equals(bytes), "native stdout is not exact UTF-8");
     writeFileSync(join(capture, expectation.name + ".log"), bytes, { mode: 0o600 });
+    if (selected) {
+      // Bind the exact selection to this checkout and the persisted source,
+      // before loading or invoking the renderer.
+      assert.ok(readFileSync(join(capture, expectation.name + ".log")).equals(bytes));
+      writeFileSync(join(capture, "selected-public-named-expectation.json"), expectationBytes, { mode: 0o600, flag: "wx" });
+      writeFileSync(join(capture, "selected-public-named-source.json"),
+        JSON.stringify({ candidateSha, ...selectionReceipt.selected }, null, 2) + "\n",
+        { mode: 0o600, flag: "wx" });
+    }
     writeFileSync(join(evidence, expectation.name + ".native-first-screen.txt"), bytes.subarray(0, 16 * 1024));
     const stepCounts = {};
     for (const line of text.split("\n")) {

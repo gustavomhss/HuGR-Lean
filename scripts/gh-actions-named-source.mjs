@@ -148,7 +148,7 @@ export async function selectNamedSource(sourceSet, observe, publish = () => {}) 
       publish(receipt);
       continue;
     }
-    if (!Buffer.isBuffer(capture.bytes)) {
+    if (!capture || capture.nativeStatus !== 0 || !Buffer.isBuffer(capture.bytes)) {
       observation.status = "transport-unavailable";
       publish(receipt);
       continue;
@@ -185,7 +185,7 @@ export async function selectNamedSource(sourceSet, observe, publish = () => {}) 
     observation.status = failures.size && siblings.size ? "eligible" : "named-source-unavailable";
     if (!selected && observation.status === "eligible") {
       // Own the exact bytes so a subsequent observation cannot mutate them.
-      selected = { ...candidate, ...capture, bytes: Buffer.from(capture.bytes), original,
+      selected = { ...capture, ...candidate, bytes: Buffer.from(capture.bytes), original,
         originalSha256: observation.originalSha256 };
     }
     publish(receipt);
