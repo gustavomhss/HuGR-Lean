@@ -133,3 +133,24 @@ Version 1 is eligible for offline measurement only. Passing code review, CI and
 exact reconstruction does not promote it to production or satisfy the user's
 40% complete-workflow minimum. Results and any subsequent variant must be
 identified separately; historical evidence and earlier variant receipts are kept.
+
+### Completed offline qualification, 2026-12-07
+
+The Linux qualification of `003d0027f8e21cebae7301b4dde92398a0a20e70` passed in
+[run 47815185647](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47815185647).
+The original archive, exact reports and closure decision are retained under
+`fixtures/observed-output/named-fields/results-20261207/`.
+
+V1 local complete-prompt input is **15,554 / 16,434 tokens** for current/explicit,
+reductions of **38.05% / 36.76%** versus the retained Native inputs. The unchanged
+historical-output counterfactual is only **29.64% / 28.31% complete reduction**.
+Actual new output and semantic acceptance remain unknown. The candidate therefore
+stays **HOLD**, with no production promotion and no claim of meeting 40%.
+
+The same receipts show that 70% and 90% cannot fit these candidate inputs against
+the fixed Native references even with zero output. A separate fixed typed-pool
+diagnostic improves input but leaves the historical-output counterfactual at
+**32.97% / 31.51%**. It is retained as a rejected direction for reaching 40% on its
+own, not implemented as a generic extension. Another campaign should follow a
+different representation hypothesis with sufficient preflight margin; it should
+not repeat this candidate expecting an unsupported 46–50% output reduction.

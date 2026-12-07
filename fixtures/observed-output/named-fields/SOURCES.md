@@ -69,3 +69,25 @@ singleton. It preserves P13's historical 20% gate as historical and never treats
 new view bytes as a passing token result. A changed future contract, task or answer
 schema needs a comparable Native baseline. Semantic preservation remains a separate
 requirement.
+
+## New implementation and tokenizer provenance
+
+The new codec imports `src/core/structured-json.ts` unchanged from input base
+`aba5fee051248bf19d2fa72e22bdbf65e5d25888` (this repository, MIT). The constant-field
+factoring idea is adapted from `src/profiles/json-reference-rows.ts` at that same
+revision, with named differences and a separate explicit lexical schema instead
+of positional rows. The independent oracle is newly written and imports neither.
+
+The official tokenizer assets come from
+[`nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4`](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/tree/02462641f13d3af838b904f48195b9bb8a1e4ebc),
+revision `02462641f13d3af838b904f48195b9bb8a1e4ebc`, under the model's OpenMDW-1.1
+license. They are not bundled or relicensed here. Exact URLs, lengths and SHA-256
+digests are in `scripts/observed-output/named-fields/tokenizer.json`; the downloader
+does not modify them. The original P13 gateway requests and input receipts supply
+the independent 32-request calibration. No model inference is performed.
+
+`results-20261207/` retains the original qualified Linux artifact and a separately
+labeled, rejected typed-pool feasibility probe. Its README distinguishes the
+qualified candidate, the temporary diagnostic, local token counts and unknown
+complete provider usage. The temporary probe is preserved as originally executed;
+its absolute paths describe that execution, not a portable production API.
