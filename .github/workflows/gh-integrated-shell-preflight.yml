@@ -1,0 +1,57 @@
+name: GH configured shell diagnosis (no models)
+on:
+  push:
+    branches: [codex/lean-gh-shell-preflight-20261207]
+permissions:
+  contents: read
+jobs:
+  shell-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CANDIDATE_SHA: 709dcc8adba6046730379f5699e97c7a7294a453
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: diagnostic
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 709dcc8adba6046730379f5699e97c7a7294a453
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Verify exact source and provision normal native tools
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "47da30b798f0a986e8e574f900127b336ab615de"
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-shell-preflight"
+          mkdir -p "$EVIDENCE_DIR"
+          printf '%s\n' "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+          sudo apt-get update -qq
+          sudo apt-get install -y tmux strace build-essential ruby
+      - run: npm ci
+      - run: npm run build
+      - name: Pack and install exact source
+        run: node scripts/gh-actions-package.mjs
+      - name: Observe trusted activation and the actual tmux shell entry without inference
+        run: python3 -B "$GITHUB_WORKSPACE/diagnostic/scripts/gh-integrated-shell-preflight.py"
+      - name: Retain bounded shell diagnosis
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-shell-preflight-709dcc8adba6046730379f5699e97c7a7294a453
+          path: ${{ runner.temp }}/gh-shell-preflight
+          if-no-files-found: error
