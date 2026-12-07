@@ -92,7 +92,7 @@ class JsonCapture(base.Capture):
             "imagePullPod": pull, "readinessPod": probe, "container": container,
             "nowReadyWithOldWarning": recovered, "expectedUnreadyPods": sorted([pull, probe]),
             "observedPods": 14, "expectedReplicaSets": 2,
-            "cohort": "withheld workload; first codec commit must be frozen before revealing captures"})
+            "cohort": "withheld from first codec development; later captures are regression observations, not new holdouts"})
 
     def capture_case(self, namespace, version):
         pods = self.pods(namespace, capture=namespace + "/pods.json")

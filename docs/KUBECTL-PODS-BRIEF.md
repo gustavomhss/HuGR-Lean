@@ -27,6 +27,8 @@ Start with a finite, literal `get pod|pods|po` selector in one explicit namespac
 
 Capture K1–K6 outcomes before and after code. Product-view checks start red, existing process invariants should already pass. Repeat cleanly as each piece lands. Report judged readability separately from mechanically checked correctness.
 
+The [first JSON evaluation](benchmark/kubectl-pods-json-results-2026-12-06.md) did not meet K3: complete-view token reductions were 28.2384–38.7455% across the two cases and two clients. Exact recovery passed; model trials and process activation did not proceed. The [JSON protocol](benchmark/kubectl-pods-json-protocol.md) records the frozen view, scoring and remaining gate.
+
 ## Integration seams
 
 - Start with a pure parser/view and native JSON captures from clients v1.32.2 and v1.37.0. Use UTF-16 source spans and UTF-8 admission/output sizes. Validate the complete JSON grammar, unique object keys, Pod identities and container/status ownership. Preserve original token spelling, whitespace and line endings through the self-contained decoder. Require explicit source ownership and safe emitted display text. The historical describe renderer is not an admission shortcut for this route.

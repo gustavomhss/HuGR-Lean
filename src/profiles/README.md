@@ -11,8 +11,9 @@ The self-contained view factors repeated JSON values and an exactly reversible
 layout; the decoder checks complete original bytes, SHA-256 and the regenerated
 display. The candidate CLI exposes `hugr-lean recover kubectl-pods-json` for this
 format, but the comparison is not a `Profile`, public package export, automatic
-reducer or `hugr-lean on` route. New token and timed-answer measurements are required
-by the [current K1–K6 contract](../../docs/KUBECTL-PODS-BRIEF.md) before activation.
+reducer or `hugr-lean on` route. The [first JSON measurements](../../docs/benchmark/kubectl-pods-json-results-2026-12-06.md)
+missed the 40% token threshold in both cases and both client versions. No model
+trial or activation followed, as required by the [K1–K6 contract](../../docs/KUBECTL-PODS-BRIEF.md).
 
 The other `kubectl-pods*.ts` files retain the historical describe-text research.
 Its measured views and separate recovery codec do not establish arbitrary source

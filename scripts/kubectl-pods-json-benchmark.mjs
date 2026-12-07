@@ -147,6 +147,12 @@ try {
     assert.equal(report.workingTreeDirty, false);
     assert.equal(dirty, false, "Timed input verification requires clean runtime sources");
     assert.deepEqual(report.sourceHashes, sourceHashes());
+    assert.ok(/^[a-f0-9]{40}$/u.test(report.frozenCodecSha));
+    const frozen = Object.fromEntries(sourcePaths().map(path => [path,
+      hash(execFileSync("git", ["-C", root, "show", `${report.frozenCodecSha}:${path}`], { maxBuffer: 8 * 1024 * 1024 }))]));
+    assert.deepEqual(report.frozenSourceHashes, frozen);
+    assert.equal(report.unchangedFromFreeze, sourcePaths().every(path => frozen[path] === hash(readFileSync(join(root, path)))));
+    assert.equal(report.allTokenGatesPassed, report.inputs.every(row => row.tokenGate));
     for (const row of report.inputs) {
       assert.equal(row.admitted, true);
       const original = checkedFile(row.original), viewBytes = checkedFile(row.view), warnings = checkedFile(row.warnings);
@@ -157,6 +163,16 @@ try {
       assert.equal(tokens(decodeUtf8(original)), row.original.tokens);
       assert.equal(tokens(view.text), row.view.tokens);
       assert.equal(tokens(decodeUtf8(warnings)), row.warnings.tokens);
+      assert.equal(row.tokenGate, row.view.tokens <= row.original.tokens * 0.6);
+      assert.equal(row.reductionTokens, 1 - row.view.tokens / row.original.tokens);
+      const render = row.renderLatencyMs;
+      assert.equal(render.samples.length, 11);
+      assert.ok(render.samples.every(value => Number.isFinite(value) && value >= 0));
+      assert.equal(render.cold, render.samples[0]);
+      assert.deepEqual(render.warmSamples, render.samples.slice(1));
+      assert.equal(render.gateBudget, Math.max(...render.samples));
+      const sorted = render.warmSamples.toSorted((a, b) => a - b);
+      assert.equal(render.warmMedian, (sorted[4] + sorted[5]) / 2);
     }
     console.log(JSON.stringify({ schema: "hugr-lean/kubectl-pods-json-input-verification/1", candidateSha,
       metricsSha256: hash(bytes), sourceHashes: sourceHashes(), inputs: report.inputs.map(row => ({ id: row.id,

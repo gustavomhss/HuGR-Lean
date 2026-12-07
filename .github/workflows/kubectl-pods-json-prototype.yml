@@ -38,6 +38,7 @@ jobs:
         shell: bash
     env:
       CANDIDATE_SHA: ${{ github.sha }}
+      FROZEN_CODEC_SHA: 28c000efeb7c57dce44fe43e14ba00eca92c7fd2
     steps:
       - name: Prepare artifact paths on this runner
         env:
@@ -50,6 +51,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -92,11 +94,71 @@ jobs:
           shopt -s nullglob
           focused=(tests/profile-selection.test.ts tests/kubectl-pods*.test.ts tests/cli-kubectl-pods-json*.test.ts)
           node --import tsx --test "${focused[@]}" 2>&1 | tee "$TOOL_ROOT/focused-tests.txt"
+      - name: Validate scoring and source witnesses without model requests
+        run: |
+          python3 scripts/kubectl-pods-json-judge-test.py
+          python3 scripts/kubectl-pods-json-k3-test.py
+          node --import tsx --test scripts/kubectl-pods-json-benchmark-test.mjs
       - run: npm run build
       - name: Generate native JSON mixed rollouts and warning alternate
         run: |
           python3 scripts/kubectl-pods-json-capture.py --output "$PROOF_ROOT/captures" \
             --kubectl "$TOOL_ROOT/kubectl" --kind "$TOOL_ROOT/kind"
+      - name: Measure the unchanged frozen view including exact recovery
+        run: |
+          npm install --prefix "$TOKENIZER_DEPS" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
+          node --import tsx scripts/kubectl-pods-json-benchmark.mjs \
+            "$PROOF_ROOT/captures" "$PROOF_ROOT/measurements" "$TOKENIZER_DEPS" "$FROZEN_CODEC_SHA"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ['PROOF_ROOT']) / 'measurements/metrics.json').read_text())
+          assert report['candidateSha'] == os.environ['CANDIDATE_SHA']
+          assert report['frozenCodecSha'] == os.environ['FROZEN_CODEC_SHA']
+          assert report['unchangedFromFreeze'] and not report['workingTreeDirty']
+          assert len(report['inputs']) == 2
+          assert all(row['admitted'] and row['recovery']['independentCli'] for row in report['inputs'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('### Complete pod JSON view, including recovery\n\n')
+              summary.write('| Case | Native tokens | View tokens | Reduction | At least 40% |\n')
+              summary.write('| --- | ---: | ---: | ---: | --- |\n')
+              for row in report['inputs']:
+                  summary.write(f"| {row['id']} | {row['original']['tokens']} | {row['view']['tokens']} | "
+                                f"{row['reductionTokens']:.4%} | {row['tokenGate']} |\n")
+              summary.write('\nToken misses are retained as measured results. This job verifies evidence and recovery; '
+                            'a green job is not K3 approval. No inference or activation occurs.\n')
+          PY
+      - name: Recover each view through a clean installed candidate
+        run: |
+          mkdir -p "$PROOF_ROOT/package" "$PROOF_ROOT/consumer"
+          npm pack --json --pack-destination "$PROOF_ROOT/package" > "$PROOF_ROOT/package/npm-pack.json"
+          package_path=$(node -e 'const fs=require("fs"); const p=process.argv[1]; process.stdout.write(p+"/"+JSON.parse(fs.readFileSync(p+"/npm-pack.json","utf8"))[0].filename)' "$PROOF_ROOT/package")
+          npm install --prefix "$PROOF_ROOT/consumer" --omit=dev --ignore-scripts --no-audit --no-fund "$package_path"
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          root = Path(os.environ['PROOF_ROOT'])
+          installed = root / 'consumer/node_modules/.bin/hugr-lean'
+          report = json.loads((root / 'measurements/metrics.json').read_text())
+          package = next((root / 'package').glob('*.tgz'))
+          observations = []
+          for row in report['inputs']:
+              original = Path(row['original']['path']).read_bytes()
+              view = Path(row['view']['path']).read_bytes()
+              for transport, data in [('lf', view), ('crlf', view.replace(b'\n', b'\r\n'))]:
+                  result = subprocess.run([str(installed), 'recover', 'kubectl-pods-json'], input=data,
+                                          capture_output=True, cwd=root / 'consumer', timeout=30)
+                  assert result.returncode == 0 and result.stderr == b'' and result.stdout == original
+                  observations.append({'case': row['id'], 'viewTransport': transport, 'byteExact': True,
+                                       'originalSha256': hashlib.sha256(original).hexdigest()})
+          receipt = {'schema': 'hugr-lean/kubectl-pods-json-packed-recovery/1',
+                     'candidateSha': os.environ['CANDIDATE_SHA'], 'node': subprocess.check_output(['node', '--version'], text=True).strip(),
+                     'packageSha256': hashlib.sha256(package.read_bytes()).hexdigest(), 'packageBytes': package.stat().st_size,
+                     'observations': observations, 'decoderInput': 'serialized view stdin only',
+                     'activation': False, 'modelRequests': 0}
+          (root / 'package/packed-recovery.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+          rm -r "$PROOF_ROOT/consumer"
       - name: Preserve native captures and identity even on failure
         if: always()
         uses: actions/upload-artifact@v4
