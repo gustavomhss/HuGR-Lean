@@ -1,0 +1,105 @@
+name: Qualify frozen guarded matched replay runner (offline)
+on:
+  push:
+    branches: [codex/lean-guarded-matched-runner-20261207]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Fetch exact previously qualified artifact (not new capture)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16099764224/zip" > "$RUNNER_TEMP/frozen.zip"
+          echo "6b716903cf999d821214a363692f5ab742ff5e234b0aa82774025dceb9cdb2bb  $RUNNER_TEMP/frozen.zip" | sha256sum -c -
+          unzip -t "$RUNNER_TEMP/frozen.zip"
+          unzip -q "$RUNNER_TEMP/frozen.zip" -d "$RUNNER_TEMP/frozen"
+      - name: Qualify exact plan with isolated fixture; reject live without admission
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/replay-fixtures"
+          script=scripts/observed-output/context-wire/git-guarded-matched-replay.mjs
+          plan="$RUNNER_TEMP/frozen/matched-plan"
+          out="$RUNNER_TEMP/replay-fixtures"
+          node --import tsx "$script" fixture "$plan" "$out/baseline"
+          if node --import tsx "$script" live "$plan" "$out/unauthorized"; then exit 1; fi
+          test ! -e "$out/unauthorized"
+          for fault in wrong-provider duplicate-id missing-usage; do
+            if HUGR_MATCHED_FIXTURE_FAULT="$fault" node --import tsx "$script" fixture "$plan" "$out/$fault"; then exit 1; fi
+          done
+          HUGR_MATCHED_FIXTURE_FAULT=bad-contract node --import tsx "$script" fixture "$plan" "$out/bad-contract"
+          python3 - "$out" <<'PY'
+          import json, pathlib, sys
+          out=pathlib.Path(sys.argv[1])
+          def get(name, file):
+              return json.loads((out/name/file).read_text())
+          r=get("baseline","result.json")
+          assert r["complete"] and r["attempts"]==18
+          assert r["totals"]["pack"]["semanticPasses"]==9
+          assert r["totals"]["native"]["semanticPasses"]==9
+          assert r["semanticAcceptance"] is None and r["completeReductionPercent"] is None
+          assert r["fixtureCountersNotProviderUsage"] and not r["productionActivation"]
+          for f in ("wrong-provider","duplicate-id","missing-usage"):
+              r=get(f,"result.json")
+              rows=get(f,"ledger.json")["rows"]
+              assert not r["complete"] and r["attempts"]==2
+              assert [x["status"] for x in rows]==["COMPLETE","STOP"]+["NOT_ATTEMPTED"]*16
+              assert r["semanticAcceptance"] is None and r["completeReductionPercent"] is None
+          r=get("bad-contract","result.json")
+          assert r["complete"] and r["totals"]["native"]["strictJSONPasses"]==8
+          assert r["totals"]["native"]["semanticPasses"]==8
+          assert r["semanticAcceptance"] is None
+          print("Fixture acceptance and fail-closed controls verified; zero external inference.")
+          PY
+      - name: Independently reconcile raw receipts and prepare blinded fixture packets
+        run: |
+          set -euo pipefail
+          audit=scripts/observed-output/context-wire/git-guarded-matched-review.py
+          out="$RUNNER_TEMP/replay-fixtures"
+          for mode in baseline wrong-provider duplicate-id missing-usage bad-contract; do
+            python3 "$audit" "$RUNNER_TEMP/frozen.zip" "$out/$mode" fixture "$out/audit-$mode"
+          done
+          python3 - "$out" <<'PY'
+          import json, pathlib, sys
+          p=pathlib.Path(sys.argv[1])
+          def load(mode, name):
+              return json.loads((p/("audit-"+mode)/name).read_text())
+          for mode in ("baseline","bad-contract","wrong-provider","duplicate-id","missing-usage"):
+              a=load(mode,"audit.json")
+              packet=load(mode,"review-packet.json")
+              private=load(mode,"private-map.json")
+              expected=18 if mode in ("baseline","bad-contract") else 1
+              assert len(packet["items"]) == len(private) == expected
+              assert {x["blindID"] for x in packet["items"]} == {x["blindID"] for x in private}
+              assert all(set(x)=={"blindID","expected","answer"} for x in packet["items"])
+              assert a["semanticAcceptance"] is None and a["completeReductionPercent"] is None
+              assert a["complete"] == (expected==18)
+              assert a["incompleteAttemptUsageUnknown"] == (expected==1)
+          assert load("baseline","audit.json")["verifiedCompletedSubtotals"]["pack"]["strictPasses"] == 9
+          assert load("bad-contract","audit.json")["verifiedCompletedSubtotals"]["native"]["strictPasses"] == 8
+          print("Independent raw receipt audit and blind packet controls passed.")
+          PY
+          cp -r "$out/baseline" "$out/tampered"
+          printf ' ' >> "$out/tampered/3-pack-response.json"
+          if python3 "$audit" "$RUNNER_TEMP/frozen.zip" "$out/tampered" fixture "$out/rejected"; then exit 1; fi
+          test ! -e "$out/rejected"
+          rm -r "$out/tampered"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: guarded-matched-runner-fixtures-${{ github.sha }}
+          path: ${{ runner.temp }}/replay-fixtures
+          if-no-files-found: error
