@@ -49,6 +49,7 @@ test("failed independent samples cannot stop later samples or make the aggregate
   const report: any = {}, receipts: any[] = [], visited: string[] = [];
   const samples = [["first"], ["bad"], ["last"]];
   await assert.rejects(collectPublicSamples(samples, report, async ([name]: string[], record: any) => {
+    assert.ok(name);
     visited.push(name);
     record.stage = "source-provenance";
     if (name === "bad") throw new Error("private capture canary");
