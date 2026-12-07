@@ -17,7 +17,7 @@ The package root and `hugr-lean/server` expose the default OpenCode plugin.
 - Default `mode: "summarize"` runs that pipeline first, then summarizes eligible `bash`, `read`
   and `webfetch` text. It can process failed/unknown and host-truncated shell observations; this
   is not the conservative filter contract. Explicit structured-tool bindings are not summarized.
-- Current unreleased source checks `maxInputBytes` before every native string path, including
+- Current delivery source checks `maxInputBytes` before every native string path, including
   summarization and raw saves. Oversized text stays exact; MCP retains its aggregate text cap.
   Summarizer automatic fallback is disabled after the adapter's own pipeline.
 - Summarize mode stores originals before emitting lossy summaries and registers `lean_recall`.
@@ -26,8 +26,11 @@ The package root and `hugr-lean/server` expose the default OpenCode plugin.
 - Automatic native/MCP views and explicit `structuredTools` bindings have their own producer and
   metadata requirements. See [manual](MANUAL.md) and [structured schemas](../../docs/STRUCTURED-TOOLS.md).
 
-Recorded real-host evidence is OpenCode 1.18.17 on macOS, not every host/version/platform.
-Package CI tests the package and mock harness, not installed OpenCode. See
+The original generic adapter real-host proof is OpenCode 1.18.17 on macOS. Subsequent
+Linux installed-host proofs are route-specific (including Docker, Kubernetes and
+experimental MCP boundaries); they do not establish universal adapter compatibility.
+See [coverage](../../docs/COVERAGE.md) and [extension evidence](../../docs/benchmark/EXTENSION-RESULTS.md).
+Ordinary package CI is separate from actual installed-host qualification. See
 [boundary proof](../../docs/OPENCODE.md), [plugin tests](../../tests/plugin.test.ts) and
 [boundary tests](../../tests/opencode-boundary.test.ts).
 

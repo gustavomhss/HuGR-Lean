@@ -23,7 +23,7 @@ nor registers recovery tools; integrations own those steps.
   host-truncated shell output; it cannot recover data already omitted by the host.
 - Results distinguish `unchanged`, `rewritten` and `summarized`. A `summarized` replacement must
   not be exposed until the caller stores the original and appends `recoveryLine(id)`.
-- Current unreleased source preserves recognized failure continuations across boundaries and
+- Current delivery source preserves recognized failure continuations across boundaries and
   requires recovery for CR overwrite collapse. Read replacement caps include the host wrapper,
   not recall; an unfit whole row leaves the original unchanged. Direct inputs remain caller-bounded.
 - `SummarizeObservation.automatic: false` disables automatic fallback, not summarization.
@@ -32,4 +32,5 @@ nor registers recovery tools; integrations own those steps.
   from a smaller result or the status name `rewritten`.
 
 Evidence: [summarize tests](../../tests/summarize.test.ts), [core tests](../../tests/core.test.ts), [command tests](../../tests/command.test.ts), [normalization tests](../../tests/normalize.test.ts), [line tests](../../tests/lines.test.ts).
+See the [architecture map](../../docs/ARCHITECTURE.md) for the explicit composition seams and pure-layer guard.
 Read [ownership](OWNERSHIP.md), [maintenance](MAINTENANCE.md), [manual](MANUAL.md), [blast radius](BLAST_RADIUS.md), and [coverage](../../docs/COVERAGE.md).

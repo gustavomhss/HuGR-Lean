@@ -1,0 +1,175 @@
+# Feature ledger
+
+**Delivery-source inventory, 7 December 2026.** This is the canonical map of registered
+features, execution routes, evidence-only families and research dispositions.
+Published package: **v0.7.0**; later integrated changes are not a new release.
+See [delivery](DELIVERY.md), [release preparation](RELEASE.md), [coverage contracts](COVERAGE.md),
+[extension examples](EXTENSIONS.md), [benchmark evidence](benchmark/EXTENSION-RESULTS.md)
+and [research history](RESEARCH.md).
+
+**Status vocabulary:** published = versioned release evidence; integrated = committed source,
+not necessarily published; registered = actual default runtime registration in delivery source;
+identity = recognized grammar with no approved plaintext reduction; research PASS = qualified
+named experiment only; HOLD/STOP = not promoted; pending = not integrated. A command name,
+fixture directory or decoder is not an assertion of universal compaction.
+
+## Product surfaces
+
+| Surface | Owner | Admission / preservation |
+| --- | --- | --- |
+| `hugr-lean/core` | [core](../src/core/MANUAL.md) | Pure filter, automatic and structured APIs; no command execution or persistence. Source-backed evidence and strict smaller-byte acceptance. |
+| `summarize()` | [core](../src/core/MANUAL.md) | Separate lossy/recovery contract for bounded eligible text; callers must save before exposing material summaries. Not the conservative API. |
+| Root / `hugr-lean/server` | [OpenCode adapter](../src/opencode/MANUAL.md) | Native after-hook and bounded MCP text blocks; host owns execution and metadata; default summarize mode, configurable lossless mode and recall. |
+| `hugr-lean/raw` | [raw](../src/raw/MANUAL.md) | Local exact-string store, capacity/TTL/lock bounds, optional eviction and caller-managed access control. |
+| `hugr-lean filter` | [CLI](../src/cli/MANUAL.md) | Captured stdin, actual exit/completeness, explicit command or structured format; exact passthrough on refusal; never executes the command. |
+| `raw list/get/purge`, `recall` | [CLI and raw](../src/cli/MANUAL.md) | Record ID or line-range recovery, explicit missing/expired status; not an archive service. |
+| `doctor`, `version` | [CLI](../src/cli/MANUAL.md) | Installed package facts and version; not a real-host compatibility test. |
+| `on/off/status`, `launch`, `terminal`, `hugr-lean-shell` | [activation and execution](../src/cli/MANUAL.md#global-activation) | Managed shell/terminal boundaries; literal executable/argv, native fallback, descriptor and process checks. |
+| `recover kubectl-pods-json[-v2]` | [CLI recovery](../src/cli/MANUAL.md#candidate-pod-json-recovery) | Integrated standalone decoders; only v2 native compaction enabled, v1 decoder is retained compatibility/research. |
+
+## Default profile registry
+
+Exact order in [profiles/index.ts](../src/profiles/index.ts) (22 IDs).
+The [profile manual](../src/profiles/MANUAL.md) and [coverage witnesses](COVERAGE.md#profile-coverage)
+are authoritative for literal flags, versions, schemas and refusals. Every conservative
+profile needs complete exit-zero observations; the ordinary core does not run a producer.
+
+| ID | Delivery behavior |
+| --- | --- |
+| `cargo-test` | Bounded Cargo test grammar; preserve suites, executables, skips, metrics. |
+| `cargo-build` | Bounded build grammar; only admitted leading progress. |
+| `cargo-check` | Bounded check grammar; diagnostic suffix exact. |
+| `pytest` | Recognized wrapped passing progress; preserve skips/warnings/summary. |
+| `go-test-verbose` | Bounded Go text test grammar; retain nested/parallel evidence. |
+| `jest` | Identity for admitted plaintext; safe presentation normalization separate. |
+| `vitest` | Identity for admitted plaintext; separate terminal route is not this profile. |
+| `git-status` | English human status, enumerated advice only; conflicts and associations remain. |
+| `rg` | Unambiguous numbered matches, consecutive same-path grouping. |
+| `tsc` | Bounded verbose reference builds, repeated timestamp prefixes. |
+| `node-test` | Admitted Node/tsx TAP, only silent passing leaf blocks removable. |
+| `go-test-json` | Closed event lifecycle, preserve every Output and relevant metrics. |
+| `pnpm-install` | Closed flags, validated install progress only. |
+| `cargo-clippy` | Leading compile/check progress only; diagnostic suffix intact. |
+| `eslint` | Admitted stylish warnings, two outer LF bytes only. |
+| `biome` | Admitted check/lint decorative bars only. |
+| `ruff` | Closed exit-zero JSON grammar, lexical layout only. |
+| `go-mod` | Admitted default get, exact paired same-version download/addition. |
+| `pyright` | Closed versioned JSON schema, lexical layout only. |
+| `pylint` | Separate admitted JSON/JSON2 schemas, lexical layout only. |
+| `docker-ps` | Integrated after v0.7.0; default tables, alignment padding only. |
+| `turbo` | Integrated after v0.7.0; task-prefix folding and validated inventory; warning index belongs to captured shell renderer. |
+
+## Default automatic registry
+
+The five entries below are in [automatic-registry.ts](../src/core/automatic-registry.ts).
+Legacy bash profile precedence and matched refusals are preserved. All admission rules,
+producer bindings and exact evidence are in [automatic coverage](COVERAGE.md#automatic-native-views).
+
+| ID | Delivery behavior |
+| --- | --- |
+| `auto-cli` | Bounded ps, ls and ffmpeg observations. |
+| `auto-files` | Metadata-bound native glob, grep and directory read. |
+| `auto-snapshot` | Admitted Playwright/DevTools ref-leading accessibility snapshots. |
+| `auto-cdp` | Bounded CDP accessibility-node JSON; not live event streaming. |
+| `auto-json` | Generic lexical JSON/NDJSON last; not arbitrary cross-call deduplication. |
+
+## Explicit structured registry
+
+Ten opt-in formats in [structured-types.ts](../src/core/structured-types.ts) and
+[structured-registry.ts](../src/core/structured-registry.ts). Actual producer schemas
+and selection semantics: [structured tools](STRUCTURED-TOOLS.md).
+
+| ID | Model-visible representation |
+| --- | --- |
+| `json` | Lexical whitespace compaction; no numeric reserialization. |
+| `table` | JSON-lexeme TSV; retain all rows. |
+| `progress` | Last completed progress and every result/warning/diagnostic. |
+| `processes` | Retain every process row in admitted record layout. |
+| `files` | Retain paths, metadata and symlink targets. |
+| `windows` | Retain IDs, titles, focus, state and geometry. |
+| `events` | Explicit completed event array; exact repeat markers preserve multiplicity. |
+| `accessibility` | All admitted nodes and relationships. |
+| `accessibility-properties` | Only specified empty optional properties omitted. |
+| `accessibility-scope` | Explicit scoped selection; retain protected modal trees, focus and ancestry. |
+
+## Native activation programs
+
+Exact [globalPrograms](../src/cli/global.ts) list in source order (17) for this integration candidate.
+A shim can delegate natively. The [CLI manual](../src/cli/MANUAL.md#global-activation)
+is the executable/argv/configuration contract, not this inventory.
+
+| ID | Qualified route / status |
+| --- | --- |
+| `bash` | Captured literal shell commands; managed shell selection. |
+| `sh` | Captured literal shell commands; native fallback. |
+| `rg` | Narrow numbered foreground search; original descriptors/session checked. |
+| `bun` | Bounded install/build/test captures and admitted foreground run scripts. |
+| `tsc` | Admitted verbose compiler reports. |
+| `tsgo` | Admitted native compiler forced-build reports. |
+| `npm` | Admitted local run scripts and producer-aware framing; not arbitrary install compaction. |
+| `pnpm` | Admitted local run scripts; configuration restrictions. |
+| `yarn` | Admitted local run scripts; configuration restrictions. |
+| `vite` | Narrow producer-aware foreground reports; fixture exact-only status is separate. |
+| `vitest` | Narrow foreground report route, not plain profile reduction. |
+| `eslint` | Admitted foreground diagnostic reports. |
+| `docker` | Integrated, unreleased: literal default ps tables, prompt/descriptor guards. |
+| `turbo` | Integrated, unreleased: complete captured stdout; direct interactive stays native. |
+| `curl` | Integrated, unreleased: literal foreground HTTPS JSON; ordinary pipes/files native. |
+| `kubectl` | Integrated, unreleased: bounded Linux Pod JSON v2 and exact self-contained recovery. |
+| `gh` | Registered in this unmerged candidate only: bounded foreground matrix-log view, verified raw receipt and exact recovery; full qualification pending. |
+
+Configured Zsh shell selection and managed terminal are separate entry paths, not extra
+`globalPrograms` IDs. Installed native proof is route-specific; do not extrapolate hosts.
+
+## Native corpus identity-only families
+
+The [native corpus index](../fixtures/profiles/index.json) contains 43 families:
+18 not marked exact-only and these 25 identity-only entries. They are not 43 active
+reducers. The [exact evidence table](COVERAGE.md#native-exact-evidence-inventory)
+links each finite case, producer pin and limitation.
+
+| ID | Corpus status |
+| --- | --- |
+| `bun-install` | Identity-only corpus |
+| `bun-test` | Identity-only corpus |
+| `cargo-bench` | Identity-only corpus |
+| `cargo-doc` | Identity-only corpus |
+| `cargo-fetch` | Identity-only corpus |
+| `cargo-fmt` | Identity-only corpus |
+| `cargo-nextest` | Identity-only corpus |
+| `esbuild` | Identity-only corpus |
+| `go-bench` | Identity-only corpus |
+| `go-build` | Identity-only corpus |
+| `golangci-lint` | Identity-only corpus |
+| `markdownlint` | Identity-only corpus |
+| `mypy` | Identity-only corpus |
+| `next` | Identity-only corpus |
+| `npm-install` | Identity-only corpus |
+| `pip-install` | Identity-only corpus |
+| `playwright` | Identity-only corpus |
+| `prettier` | Identity-only corpus |
+| `rollup` | Identity-only corpus |
+| `shellcheck` | Identity-only corpus |
+| `stylelint` | Identity-only corpus |
+| `uv-install` | Identity-only corpus |
+| `vite` | Identity-only corpus |
+| `webpack` | Identity-only corpus |
+| `yarn-install` | Identity-only corpus |
+
+Corpus classification is not the same as separately qualified native Bun/Vite/etc. routes.
+
+## Research and pending integration
+
+| Capability | Current disposition | Evidence |
+| --- | --- | --- |
+| GitHub Actions matrix logs | Unmerged candidate #217 (successor to #193); registered route is not shipped or fully qualified | [research](RESEARCH.md#github-actions-matrix-logs) |
+| Kafka search and multi-hop copy | HOLD, absent from default automatic registry | [research](RESEARCH.md#kafka-and-multi-hop) |
+| Named-field and JSON packing | HOLD / incomplete; historical negative utility evidence preserved | [research](RESEARCH.md#kafka-and-multi-hop) |
+| Guarded request transport / Git context | Research PASS: #218, 18 real receipts, 71.89% complete tokens, all 288 facts and nine answer pairs exact; not enabled | [terminal report](plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md) |
+| CDP continuous events / WebSocket / SSE | Unqualified and inactive | [research](RESEARCH.md#cdp-websocket-and-sse-events) |
+| Kubernetes describe and v1 JSON | Historical research; v1 decoder retained; no native compaction | [research](RESEARCH.md#historical-kubernetes-alternatives) |
+
+Update the ledger in the same change that modifies a registry, activation program, corpus
+classification, delivery/release boundary or research decision. The inventory regression test
+checks exact source order and identity against all five mechanical tables above. Semantic
+admission, quality and benchmark claims still require the underlying witnesses.

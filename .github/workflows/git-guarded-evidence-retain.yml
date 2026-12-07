@@ -1,0 +1,87 @@
+name: Verify retained guarded Git evidence (offline)
+on:
+  push:
+    branches: [codex/lean-guarded-evidence-retain-20261207]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify additive research-only integration against delivery baseline
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4
+          git diff --name-status FETCH_HEAD HEAD > "$RUNNER_TEMP/delta.tsv"
+          test "$(wc -l < "$RUNNER_TEMP/delta.tsv")" -eq 19
+          python3 - "$RUNNER_TEMP/delta.tsv" <<'PY'
+          import pathlib,sys
+          root="fixtures/observed-output/git-guarded-matched/20261207/"
+          names={
+              ".github/workflows/git-guarded-evidence-retain.yml",
+              ".github/workflows/git-guarded-matched-offline.yml",
+              ".github/workflows/git-guarded-matched-runner-offline.yml",
+              "docs/plans/observed-output/GIT-GUARDED-MATCHED-GATE.md",
+              "docs/plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md",
+          }
+          for f in ("git-guarded-matched-plan.mjs","git-guarded-matched-plan.test.mjs","git-guarded-matched-replay.mjs","git-guarded-matched-review.py"):
+              names.add("scripts/observed-output/context-wire/"+f)
+          for f in ("actual-live.zip","archive-manifest.tsv","corrected-plan.zip","executed-live-review.py.txt","executed-live-runner.mjs.txt","executed-live-workflow.yml.txt","executed-source.sha256","initial-fixture.zip","initial-plan.zip","qualified-fixture.zip"):
+              names.add(root+f)
+          rows=[line.split("\t") for line in pathlib.Path(sys.argv[1]).read_text().splitlines()]
+          assert all(r[0]=="A" for r in rows) and {r[1] for r in rows}==names
+          PY
+          test "$(git rev-parse HEAD:src)" = "$(git rev-parse FETCH_HEAD:src)"
+          test "$(git rev-parse HEAD:package-lock.json)" = "$(git rev-parse FETCH_HEAD:package-lock.json)"
+          test ! -e .github/workflows/git-guarded-matched-live.yml
+      - name: Verify retained immutable archives and executed source snapshots
+        run: |
+          set -euo pipefail
+          cd fixtures/observed-output/git-guarded-matched/20261207
+          cat <<'EOF' | sha256sum -c -
+          671dc7f32a998686717db55878b50f4614636d33373998f6f5bb3c7a9d2b2ff9  initial-plan.zip
+          6b716903cf999d821214a363692f5ab742ff5e234b0aa82774025dceb9cdb2bb  corrected-plan.zip
+          0359e0bd31cdbf593be2937355f1336d127c6d5c38e08eb7d03e6acf48fbe571  initial-fixture.zip
+          b1371e09cdcf8dae1e4209d10526fca9cd4a77b265d377a468979884b3ec9c85  qualified-fixture.zip
+          f0ac1fc67b503262cc148f4cf79eb2f71386ee0c1817dde85f494cbbe0d8c38f  actual-live.zip
+          EOF
+          sha256sum -c executed-source.sha256
+          for f in *.zip; do unzip -tq "$f"; done
+          unzip -q actual-live.zip -d "$RUNNER_TEMP/retained-live"
+          unzip -q corrected-plan.zip -d "$RUNNER_TEMP/frozen"
+      - name: Reconcile retained provider receipts without network inference
+        run: |
+          set -euo pipefail
+          python3 scripts/observed-output/context-wire/git-guarded-matched-review.py fixtures/observed-output/git-guarded-matched/20261207/corrected-plan.zip "$RUNNER_TEMP/retained-live/live" live "$RUNNER_TEMP/retained-audit"
+          python3 - "$RUNNER_TEMP/retained-audit/audit.json" "$RUNNER_TEMP/retained-live/live" <<'PY'
+          import json,pathlib,sys
+          a=json.loads(pathlib.Path(sys.argv[1]).read_bytes())
+          assert a["complete"] and a["attempts"]==18 and not a["productionActivation"]
+          assert a["semanticAcceptance"] is None
+          assert abs(a["completeReductionPercent"]-71.89413468582069)<1e-10
+          for arm, total in (("native",357662),("pack",100524)):
+              t=a["verifiedCompletedSubtotals"][arm]
+              assert t["total"]==total and t["strictPasses"]==9
+          p=pathlib.Path(sys.argv[2])
+          for n in range(1,10):
+              def answer(arm):
+                  return json.loads((p/f"{n}-{arm}-response.json").read_bytes())["choices"][0]["message"]["content"]
+              assert answer("native")==answer("pack")
+          print("Retained actual receipts and all nine paired answers verified.")
+          PY
+      - name: Typecheck and focused research regression
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run structure
+          node --import tsx --test tests/observed-request-context.test.ts
+          node --import tsx --test scripts/observed-output/context-wire/codec.test.mjs scripts/observed-output/context-wire/git-plan.test.mjs scripts/observed-output/context-wire/git-visible-plan.test.mjs scripts/observed-output/context-wire/git-anchor-rows.test.mjs scripts/observed-output/context-wire/git-guarded.test.mjs scripts/observed-output/context-wire/git-guarded-matched-plan.test.mjs
+          node --import tsx scripts/observed-output/context-wire/git-guarded-matched-replay.mjs fixture "$RUNNER_TEMP/frozen/matched-plan" "$RUNNER_TEMP/replay"
+          python3 scripts/observed-output/context-wire/git-guarded-matched-review.py fixtures/observed-output/git-guarded-matched/20261207/corrected-plan.zip "$RUNNER_TEMP/replay" fixture "$RUNNER_TEMP/replay-audit"

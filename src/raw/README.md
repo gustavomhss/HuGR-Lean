@@ -7,7 +7,7 @@ Local exact-string recovery, exposed through `hugr-lean/raw`; [index.ts](index.t
 - Defaults: `~/.cache/hugr-lean/raw`, 64 MiB aggregate serialized UTF-8 record bytes, seven-day TTL, bounded separate lock metadata.
 - Expiry cleanup is lazy. By default, full byte/count capacity rejects new writes after expired
   cleanup. `evict: true` permits removal of the oldest unexpired records to admit new ones.
-- In current unreleased source, cooperative writers publish complete JSON atomically before
+- In current delivery source, cooperative writers publish complete JSON atomically before
   evicting unexpired originals. Prepublication failures keep those originals; postpublication
   crash/deletion failures may retain an extra record above normal limits. This is not a disk quota.
 - Cleanup keeps ambiguous artifacts and preserves verified ownership on persistent temporary

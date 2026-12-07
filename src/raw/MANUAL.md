@@ -1,7 +1,7 @@
 # Raw manual
 
-The failure-handling/eviction details below describe the current **unreleased source**, not
-the published 0.4.0 implementation. The public options and record format remain unchanged.
+The failure-handling/eviction details below describe the current delivery source, not
+the historical published 0.4.0 implementation. See [delivery status](../../docs/DELIVERY.md) for versioned evidence. The public options and record format remain unchanged.
 
 ```ts
 import { RawStore, defaultRawDirectory } from "hugr-lean/raw";

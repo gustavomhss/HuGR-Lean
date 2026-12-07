@@ -3,8 +3,7 @@
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.
 Default summarize mode has a separate lossy/recovery contract in the [core manual](src/core/MANUAL.md)
-and [adapter manual](src/opencode/MANUAL.md). [Delivery status](docs/DELIVERY.md) records the
-published 0.4.0 artifact and its limitations; this plan is not a release receipt.
+and [adapter manual](src/opencode/MANUAL.md). [Delivery status](docs/DELIVERY.md) distinguishes the current publication, integrated source and historical artifacts (including 0.4.0 and its limitations); this plan is not a release receipt.
 
 ## Intent
 One local MIT TypeScript package. Deterministic post-execution filtering, no extra model call.
@@ -44,4 +43,4 @@ meets declared budgets; lifecycle is documented and reproducible. Compatibility 
 One package, five modules: core, profiles, raw, opencode, cli. Every module has README, OWNERSHIP,
 MAINTENANCE, MANUAL and BLAST_RADIUS. Source/test/script files target 400 logical LOC; 401–600
 allowed, 601–750 tolerated, 751+ must split. `npm run structure` checks code size and document presence.
-Review judges document truth and quality. Production modules fit the target; deep raw tests use tolerance.
+Review judges document truth and quality. The 400-line target is guidance, not a reason to split cohesive code unnecessarily; hard limit 750 remains. See the [architecture map](docs/ARCHITECTURE.md) for explicit composition seams and the static dependency guard, and [feature ledger](docs/FEATURES.md) for inventory parity. Run the architecture/ledger regression test alongside structure and typecheck.
