@@ -8,6 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { performance } from "node:perf_hooks";
+import { loadResearchFilter } from "./research-injection.mjs";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const hash = value => createHash("sha256").update(value).digest("hex");
@@ -17,10 +18,9 @@ const percentile = values => [...values].sort((a, b) => a - b)[Math.ceil(values.
 if (process.argv[2] === "--worker") {
   const [, , , file, enabled, configuredLimit] = process.argv;
   const observation = JSON.parse(await readFile(file, "utf8"));
-  const { filterAutomatic } = await import("../../dist/core/automatic.js");
-  const { automaticReducers } = await import("../../dist/core/automatic-registry.js");
-  const reducers = enabled === "yes" ? automaticReducers : automaticReducers.filter(entry => !entry.id.startsWith("auto-kafka-"));
-  const options = { reducers, maxInputBytes: Number(configuredLimit) };
+  assert(["yes", "no"].includes(enabled));
+  const { filterAutomatic, reducerIds } = await loadResearchFilter(path.join(ROOT, "dist"), enabled === "yes");
+  const options = { maxInputBytes: Number(configuredLimit) };
   const run = () => {
     const start = performance.now(), result = filterAutomatic(observation, options);
     return { milliseconds: performance.now() - start, result };
@@ -29,7 +29,7 @@ if (process.argv[2] === "--worker") {
   for (let index = 0; index < 5; index++) run();
   const times = []; let last;
   for (let index = 0; index < 30; index++) { last = run(); times.push(last.milliseconds); }
-  process.stdout.write(JSON.stringify({ enabled: enabled === "yes", coldMilliseconds: cold.milliseconds,
+  process.stdout.write(JSON.stringify({ enabled: enabled === "yes", reducerIds, scope: enabled === "yes" ? "explicit research injection" : "product defaults", coldMilliseconds: cold.milliseconds,
     warmMilliseconds: times, p95Milliseconds: percentile(times), peakRSSKiB: process.resourceUsage().maxRSS,
     status: last.result.status, reason: last.result.reason, profile: last.result.profile,
     inputBytes: last.result.inputBytes, outputBytes: last.result.outputBytes }) + "\n");
@@ -130,7 +130,7 @@ if (process.argv[2] === "--worker") {
   const report = { candidateSHA: process.env.CANDIDATE_SHA ?? null, node: process.version, platform: os.platform(),
     release: os.release(), architecture: os.arch(), cpu: os.cpus()[0]?.model,
     method: "Paired separate processes, same built runner and input; 5 warmups + 30 timed calls. Absolute process peak RSS includes input loading and cold call equally in both conditions. Cold filter time reported separately; no claim about service/host startup.",
-    synthetic: true, cases, overLimit: { bytes: bytes(over.output), reason: refused.reason, unchanged: true },
+    synthetic: true, productionActivation: false, scope: "research injection versus unchanged product defaults", cases, overLimit: { bytes: bytes(over.output), reason: refused.reason, unchanged: true },
     pass: cases.every(entry => entry.acceptance) };
   await writeFile(path.join(directory, "report.json"), JSON.stringify(report, null, 2) + "\n");
   if (!report.pass) process.exitCode = 1;

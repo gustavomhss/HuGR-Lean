@@ -1,0 +1,434 @@
+{
+  "schema": "hugr-lean/kubectl-native-installed-public-summary/1",
+  "date": "2026-12-07",
+  "conclusion": "QUALIFIED_WITH_DOCUMENTED_SCOPE",
+  "candidateSha": "0a2c4eb5e5d9be69389097a0a51b3cec33666ea9",
+  "candidateTree": "7f6602c5bab3aae85b4990a68ff42217f9ae50c0",
+  "branch": "codex/lean-kubectl-pods",
+  "baseSha": "0639699d0db929d31ba139e3785dfdab2b0237bf",
+  "pr": 195,
+  "mergeTagOrReleaseAuthorized": false,
+  "package": {
+    "source": "0a2c4eb5e5d9be69389097a0a51b3cec33666ea9",
+    "filename": "hugr-lean-0.7.0.tgz",
+    "bytes": 310566,
+    "sha256": "a5db31be72c1f3870417dbc80da75c154c4afea65a471b3862a5d947284b02d7",
+    "integrity": "sha512-2Vurk5rV6VWc27G8ZBG4AbkwmKAcQ0fO1ao4gowtOXo91H5eoTiM6btZeSnNenDCAEenkWKIHfM+f8BA6yJRzA=="
+  },
+  "freeze": {
+    "recordSha256": "f0ef2e90e80822192869ef8d3ccd09f8e8b2c3df399ed20aa81118c93a9d15bd",
+    "frozenCodecSha": "31ec4d88b5fcc3fda1934fd143bd13136ebda609",
+    "sourceHashes": {
+      "src/core/structured-json.ts": "aa3e3e1e28126cf20921a2759f8e71afc44372978272e84fd1da473ff2eb7ca1",
+      "src/cli/index.ts": "3c8a2387238ad56809f43c8ed0d4fbbfe3722c433ce1d5ba69a236e3c8700862",
+      "src/cli/kubectl-pods-json-v2-recover.ts": "af6e9029792f685cfb2e144444982f7a0473bd4af0c27908e21c8d977797b6f9",
+      "scripts/kubectl-pods-json-v2-benchmark.mjs": "8fd5fea58d2e4c8c168a79bd5f74b41b66a8dfeab719c733a8e594802fc0d489",
+      "scripts/kubectl-pods-json-v2-checks.mjs": "778c4b14973e35be21ca04645703c0b48c7212e202bab00458ce446a11484611",
+      "scripts/kubectl-pods-json-benchmark.mjs": "75be13d299196d61f77bfde58dad24e6910fa569af59f4e1931eddacf45f7f39",
+      "package.json": "674b353bafbbbc641b0b883038963c8307cf557ae053eadcf9f17d2aa8d64a79",
+      "package-lock.json": "0e1c63266c4a20c929ea86260aaaf953d8317987dd7992ea29c0692e0d18f8b4",
+      "src/profiles/kubectl-pods-json-codec.ts": "615636451bb1b428fb87d57b16204cd8ca30e46a5a9f515452753d4bd682e9b1",
+      "src/profiles/kubectl-pods-json-model.ts": "fe707f29d5d876c7f8de32b537a1afbb3c32eadeccc2c67122fb6532713d1e6b",
+      "src/profiles/kubectl-pods-json-recovery.ts": "80df7212c3c1ceba634f19ce749a7b307868b7f3d3aa84fb20f06b48247093bc",
+      "src/profiles/kubectl-pods-json-v2-codec.ts": "62a5233003f4dc49d93be306a3ed27824a9c4060a2229ffd62ac84507f69d2f6",
+      "src/profiles/kubectl-pods-json-v2-layout.ts": "4ff16732a9c7dd8ab5b9550cbd65d4136cfe1210880723bc03ebc25a947699fd",
+      "src/profiles/kubectl-pods-json-v2-view.ts": "3c31e96ff07e041a0753ead8b7f594dc887fc9dd07027be1f03af957278d349d",
+      "src/profiles/kubectl-pods-json-v2.ts": "f67f389cc53a7ebd7a31691b986a9f34c6cda9a78c0945e5ec294e2adb2cbf43",
+      "src/profiles/kubectl-pods-json-view.ts": "33d2dc89a7acf4572c9fe778c30ea7f5787fd9627d2d6f0a121aaab33239433a",
+      "src/profiles/kubectl-pods-json.ts": "db6bf441dbbc78f48cd50727c5783a4218d6f2c52aae1362c3bc0801b4fc523e"
+    },
+    "matched": 17,
+    "changed": 0
+  },
+  "nativeMatrix": {
+    "run": 47886581837,
+    "attempt": 1,
+    "status": "success",
+    "uniqueOfflineControls": 32,
+    "environments": [
+      {
+        "artifactId": 16090690432,
+        "shell": "/bin/bash",
+        "client": "v1.32.2",
+        "status": "passed",
+        "offlineControls": 32,
+        "activationCountPerHome": 1,
+        "isolatedHomes": [
+          "replay",
+          "realClient"
+        ],
+        "replay": {
+          "terminalCases": 27,
+          "recovered": 6,
+          "preserved": 21,
+          "streamCases": 26,
+          "collectorSigkillCases": 2,
+          "ctrlC": {
+            "status": 130,
+            "bytes": 32769,
+            "nativeEqualsActivated": true
+          },
+          "incompleteOrInvalidProtocolCases": 4
+        },
+        "realClient": {
+          "terminalCases": 11,
+          "recoveries": 8,
+          "streamCases": 6,
+          "equalRequestMultisets": true,
+          "requestOrderClaim": "observed order retained; identical order not claimed",
+          "getsPerSide": 4
+        },
+        "host": {
+          "status": "passed",
+          "sessions": 2,
+          "configuredShell": "bash",
+          "externalModelRequests": 0
+        }
+      },
+      {
+        "artifactId": 16090400918,
+        "shell": "/bin/zsh",
+        "client": "v1.32.2",
+        "status": "passed",
+        "offlineControls": 32,
+        "activationCountPerHome": 1,
+        "isolatedHomes": [
+          "replay",
+          "realClient"
+        ],
+        "replay": {
+          "terminalCases": 27,
+          "recovered": 6,
+          "preserved": 21,
+          "streamCases": 26,
+          "collectorSigkillCases": 2,
+          "ctrlC": {
+            "status": 130,
+            "bytes": 32769,
+            "nativeEqualsActivated": true
+          },
+          "incompleteOrInvalidProtocolCases": 4
+        },
+        "realClient": {
+          "terminalCases": 11,
+          "recoveries": 8,
+          "streamCases": 6,
+          "equalRequestMultisets": true,
+          "requestOrderClaim": "observed order retained; identical order not claimed",
+          "getsPerSide": 4
+        },
+        "host": {
+          "status": "not-run",
+          "sessions": 0,
+          "configuredShell": null,
+          "externalModelRequests": 0
+        }
+      },
+      {
+        "artifactId": 16090352022,
+        "shell": "/bin/bash",
+        "client": "v1.37.0",
+        "status": "passed",
+        "offlineControls": 32,
+        "activationCountPerHome": 1,
+        "isolatedHomes": [
+          "replay",
+          "realClient"
+        ],
+        "replay": {
+          "terminalCases": 27,
+          "recovered": 6,
+          "preserved": 21,
+          "streamCases": 26,
+          "collectorSigkillCases": 2,
+          "ctrlC": {
+            "status": 130,
+            "bytes": 32769,
+            "nativeEqualsActivated": true
+          },
+          "incompleteOrInvalidProtocolCases": 4
+        },
+        "realClient": {
+          "terminalCases": 11,
+          "recoveries": 8,
+          "streamCases": 6,
+          "equalRequestMultisets": true,
+          "requestOrderClaim": "observed order retained; identical order not claimed",
+          "getsPerSide": 4
+        },
+        "host": {
+          "status": "passed",
+          "sessions": 2,
+          "configuredShell": "bash",
+          "externalModelRequests": 0
+        }
+      },
+      {
+        "artifactId": 16089863177,
+        "shell": "/bin/zsh",
+        "client": "v1.37.0",
+        "status": "passed",
+        "offlineControls": 32,
+        "activationCountPerHome": 1,
+        "isolatedHomes": [
+          "replay",
+          "realClient"
+        ],
+        "replay": {
+          "terminalCases": 27,
+          "recovered": 6,
+          "preserved": 21,
+          "streamCases": 26,
+          "collectorSigkillCases": 2,
+          "ctrlC": {
+            "status": 130,
+            "bytes": 32769,
+            "nativeEqualsActivated": true
+          },
+          "incompleteOrInvalidProtocolCases": 4
+        },
+        "realClient": {
+          "terminalCases": 11,
+          "recoveries": 8,
+          "streamCases": 6,
+          "equalRequestMultisets": true,
+          "requestOrderClaim": "observed order retained; identical order not claimed",
+          "getsPerSide": 4
+        },
+        "host": {
+          "status": "not-run",
+          "sessions": 0,
+          "configuredShell": null,
+          "externalModelRequests": 0
+        }
+      }
+    ],
+    "audit": {
+      "bytes": 34963,
+      "sha256": "6a3a49af1a320191329024749befab7adb5b93adb7fc3c863bd6360453ec7ad0",
+      "verifiedFileEntries": 2014
+    }
+  },
+  "linux": {
+    "runId": 47886602804,
+    "jobId": 146865249763,
+    "outcome": "success",
+    "attempt": 1,
+    "preflight": {
+      "tests": 32,
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 2.476
+    },
+    "suite": {
+      "tests": 2264,
+      "passed": 2264,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 350546.1255
+    },
+    "offlineBenchmarkSuites": [
+      {
+        "tests": 61,
+        "durationSeconds": 0.71
+      },
+      {
+        "tests": 10,
+        "durationSeconds": 0.001
+      },
+      {
+        "tests": 18,
+        "durationSeconds": 0.034
+      }
+    ],
+    "otherJobs": [
+      {
+        "id": 146865252410,
+        "name": "native OpenCode Docker proof",
+        "status": "completed",
+        "conclusion": "skipped"
+      }
+    ],
+    "installedKubectl": {
+      "clientVersion": "v1.37.0",
+      "shell": "bash",
+      "phases": [
+        "deterministicReplay"
+      ],
+      "logStatus": "passed",
+      "externalModelRequests": 0
+    },
+    "auditSha256": "eae90e95921f06eac49265aea0100e33413dcd6aea59311c51e65ecc56bf6ece",
+    "logSha256": "0f2b3a50df86384f8cd6cfea06071ff591fecdcafcf6a18aebb84ed3bf23d3c1"
+  },
+  "acceptance": {
+    "acceptedReductionPercent": {
+      "minimum": 67.1186817462,
+      "maximum": 76.3310436404
+    },
+    "r2Correctness": {
+      "reduced": {
+        "correct": 10,
+        "total": 10
+      },
+      "native": {
+        "correct": 10,
+        "total": 10
+      },
+      "warningOnlyAbstentions": {
+        "correct": 10,
+        "total": 10
+      }
+    },
+    "historicalK3": "NOT_PASSED",
+    "cartAdjustedLatencyChangePercent": 6.090249984,
+    "dispatchAdjustedLatencyChangePercent": -22.910606477,
+    "historicalReportsUnchanged": true,
+    "newExternalModelRequests": 0
+  },
+  "K1": "PASS_WITHIN_TESTED_NATIVE_ADMISSION_SCOPE",
+  "K2": "UNCHANGED_FROZEN_REPRESENTATION_AND_PRIOR_BOUNDED_EVIDENCE",
+  "K3": "HISTORICAL_NOT_PASSED_WITH_SEPARATE_PROSPECTIVE_USER_ACCEPTANCE",
+  "K4": "PASS_SELF_CONTAINED_INSTALLED_RECOVERY",
+  "K5": "PASS_DEFINED_CONTROLS_WITH_DOCUMENTED_CONSUMER_CLOSURE_LIMIT",
+  "K6": "PASS_INSTALLED_LINUX_TERMINAL_AND_OPENCODE_BASH_TRANSPORT",
+  "host": {
+    "version": "1.18.17",
+    "sourceSha": "02546dfc2e4515a4f90aaf9ceb3890df2ac2b479",
+    "archiveSha256": "3f14a4c61c7f6b0d3b6d933d1d212e64e19683eba6fa453ad98e46303afe144a",
+    "binarySha256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+    "sessions": 4,
+    "normalToolCalls": 4,
+    "localProviderRequests": 8,
+    "externalModelRequests": 0,
+    "cases": [
+      {
+        "client": "v1.32.2",
+        "case": "cart",
+        "originalBytes": 193712,
+        "viewBytes": 22297
+      },
+      {
+        "client": "v1.32.2",
+        "case": "dispatch",
+        "originalBytes": 199231,
+        "viewBytes": 31051
+      },
+      {
+        "client": "v1.37.0",
+        "case": "cart",
+        "originalBytes": 222926,
+        "viewBytes": 23069
+      },
+      {
+        "client": "v1.37.0",
+        "case": "dispatch",
+        "originalBytes": 228840,
+        "viewBytes": 31973
+      }
+    ],
+    "modelBoundEqualsLiveOutput": true,
+    "allInstalledRecoveriesExact": true
+  },
+  "limits": [
+    "Real kubectl against a controlled local API serving prior objects; no new cluster or holdout.",
+    "One activation per HOME; replay and real-client HOMEs are distinct; OpenCode reuses the latter.",
+    "Only configured Bash normal-tool transport under the identified real OpenCode binary is positively qualified.",
+    "Arbitrary downstream consumer closure inside the OpenCode relay is not qualified; generic-host late-close is a native-refusal proof.",
+    "Live partial errors bind timestamp and PID to each invocation; every other byte is exact.",
+    "The early-reader baseline status was asserted in CI but lacks a separate retained status receipt.",
+    "host/{case}/opencode.json contains the closure receipt; initial configuration claims bind to the pinned helper source and observed execution.",
+    "RawStore persistence/TTL, other platforms and other harnesses gain no new coverage.",
+    "Existing R1/R2 results and all failed runs remain unchanged; no general speed or accuracy guarantee."
+  ],
+  "artifacts": [
+    {
+      "run": 47886581837,
+      "id": 16089863177,
+      "name": "kubectl-native-v1.37.0-zsh-0a2c4eb5e5d9be69389097a0a51b3cec33666ea9-47886581837",
+      "bytes": 23410051,
+      "sha256": "d09fb469b0cba92173d113412584a280d7db50530b769d28ad2ced61b8e9954f",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47886581837/artifacts/16089863177"
+    },
+    {
+      "run": 47886581837,
+      "id": 16090352022,
+      "name": "kubectl-native-v1.37.0-bash-0a2c4eb5e5d9be69389097a0a51b3cec33666ea9-47886581837",
+      "bytes": 27131849,
+      "sha256": "454096016ae9e49b6092845ac2b29c598ce817a4e855518b89f7796de41292a4",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47886581837/artifacts/16090352022"
+    },
+    {
+      "run": 47886581837,
+      "id": 16090400918,
+      "name": "kubectl-native-v1.32.2-zsh-0a2c4eb5e5d9be69389097a0a51b3cec33666ea9-47886581837",
+      "bytes": 21822968,
+      "sha256": "6f7c48db2d75aeff7972e69be7f10a6dd2c536b6fd6c91c7b722ca88c40d1279",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47886581837/artifacts/16090400918"
+    },
+    {
+      "run": 47886581837,
+      "id": 16090690432,
+      "name": "kubectl-native-v1.32.2-bash-0a2c4eb5e5d9be69389097a0a51b3cec33666ea9-47886581837",
+      "bytes": 25535293,
+      "sha256": "eabf8bd14937130ccb67a549313dd7d958801f031c6c6e7c462ce46514f2c1c9",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47886581837/artifacts/16090690432"
+    },
+    {
+      "run": 47886602804,
+      "id": 16089407775,
+      "name": "kubectl-native-replay-0a2c4eb5e5d9be69389097a0a51b3cec33666ea9",
+      "bytes": 2763808,
+      "sha256": "da42aa3cfe6035292b174d58f83c59a9b137e5e8f4566c7a5c91198160014417",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47886602804/artifacts/16089407775"
+    },
+    {
+      "run": 47886602804,
+      "id": 16089877151,
+      "name": "docker-preservation-ubuntu-latest-0a2c4eb5e5d9be69389097a0a51b3cec33666ea9",
+      "bytes": 1876,
+      "sha256": "0afd1ec5d65dd60d8863fb6711c8d60d15dca22d0161d70080c4b5e0b4376a6a",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47886602804/artifacts/16089877151"
+    },
+    {
+      "run": 47886602804,
+      "id": 16090882572,
+      "name": "docker-observer-0a2c4eb5e5d9be69389097a0a51b3cec33666ea9",
+      "bytes": 21077,
+      "sha256": "8bb8496e6d2a7ac954b44d96566165fa678915f111f2a19021068d521e12cbc2",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47886602804/artifacts/16090882572"
+    },
+    {
+      "run": 47886602804,
+      "id": 16091700004,
+      "name": "docker-installed-0a2c4eb5e5d9be69389097a0a51b3cec33666ea9",
+      "bytes": 8767798,
+      "sha256": "ff5c04b342b2da94b5a4ccbac1208f13756c344fc1101511d071c42f7243873c",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47886602804/artifacts/16091700004"
+    },
+    {
+      "run": 47886602804,
+      "id": 16092011647,
+      "name": "lean-package-0a2c4eb5e5d9be69389097a0a51b3cec33666ea9",
+      "bytes": 445762,
+      "sha256": "73be1ec438bb6033589d49e9c79d842983e0ddd2d79a9891c6982870ede8fe60",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47886602804/artifacts/16092011647"
+    },
+    {
+      "run": 47886602804,
+      "id": 16092171265,
+      "name": "ci-candidate-ubuntu-latest-47886602804-1",
+      "bytes": 515,
+      "sha256": "f54533088deb064b2dc91a5453f7ef3a0a298522b63b2b838e55246b21e66ece",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47886602804/artifacts/16092171265"
+    }
+  ],
+  "references": {
+    "protocol": "kubectl-native-protocol-2026-12-07.md",
+    "report": "kubectl-native-results-2026-12-07.md",
+    "r2Report": "kubectl-pods-json-v2-k3-r2-results-2026-12-07.md",
+    "decision": "kubectl-pods-native-acceptance-2026-12-07.json"
+  }
+}

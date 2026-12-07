@@ -1,0 +1,141 @@
+name: kubectl pods prototype
+on:
+  push:
+    branches: [codex/lean-kubectl-pods]
+    paths:
+      - '.github/workflows/kubectl-pods-prototype.yml'
+      - 'src/profiles/kubectl-pods*.ts'
+      - 'tests/kubectl-pods*.test.ts'
+      - 'scripts/kubectl-pods-*'
+      - 'package-lock.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kubectl-pods-prototype-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  capture:
+    name: native captures kubectl ${{ matrix.client }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - client: v1.32.2
+            sha256: 4f6a959dcc5b702135f8354cc7109b542a2933c46b808b248a214c1f69f817ea
+            kind: v0.30.0
+            kind_sha256: 517ab7fc89ddeed5fa65abf71530d90648d9638ef0c4cde22c2c11f8097b8889
+          - client: v1.37.0
+            sha256: 6129359f4e1f3848a5572ccb0b26cf28b8ca08cef38c95a765b2f64a2c961a2f
+            kind: v0.33.0
+            kind_sha256: aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
+    defaults:
+      run:
+        shell: bash
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+    steps:
+      - name: Prepare artifact paths on this runner
+        env:
+          CLIENT: ${{ matrix.client }}
+        run: |
+          printf '%s\n' \
+            "PROOF_ROOT=$RUNNER_TEMP/kubectl-pods-$CLIENT" \
+            "TOOL_ROOT=$RUNNER_TEMP/kubectl-pods-bin" \
+            "TOKENIZER_DEPS=$RUNNER_TEMP/kubectl-pods-tokenizer" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Record exact candidate and workflow identity
+        env:
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          mkdir -p "$TOOL_ROOT"
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert head == os.environ['CANDIDATE_SHA'] == os.environ['WORKFLOW_SHA']
+          pathlib.Path(os.environ['TOOL_ROOT'], 'candidate-identity.json').write_text(json.dumps({
+            'candidateSha': head, 'workflowSha': os.environ['WORKFLOW_SHA'],
+            'runId': os.environ['GITHUB_RUN_ID'], 'event': os.environ['GITHUB_EVENT_NAME'],
+            'scope': 'prototype capture only; not K1/K3/K6 activation acceptance'
+          }, indent=2) + '\n')
+          PY
+      - name: Install pinned clients with verified checksums
+        env:
+          CLIENT: ${{ matrix.client }}
+          CLIENT_SHA256: ${{ matrix.sha256 }}
+          KIND_VERSION: ${{ matrix.kind }}
+          KIND_SHA256: ${{ matrix.kind_sha256 }}
+        run: |
+          curl --fail --location --retry 2 --max-time 180 \
+            "https://dl.k8s.io/release/$CLIENT/bin/linux/amd64/kubectl" -o "$TOOL_ROOT/kubectl"
+          curl --fail --location --retry 2 --max-time 180 \
+            "https://github.com/kubernetes-sigs/kind/releases/download/$KIND_VERSION/kind-linux-amd64" -o "$TOOL_ROOT/kind"
+          printf '%s  %s\n' "$CLIENT_SHA256" "$TOOL_ROOT/kubectl" "$KIND_SHA256" "$TOOL_ROOT/kind" | sha256sum --check
+          chmod 755 "$TOOL_ROOT/kubectl" "$TOOL_ROOT/kind"
+          sha256sum "$TOOL_ROOT/kubectl" "$TOOL_ROOT/kind" > "$TOOL_ROOT/binary-hashes.txt"
+      - run: npm ci
+      - run: npm run structure
+      - run: npm run typecheck
+      - name: Run profile preservation and available prototype tests
+        run: |
+          shopt -s nullglob
+          focused=(tests/profile-selection.test.ts tests/kubectl-pods*.test.ts)
+          node --import tsx --test "${focused[@]}" 2>&1 | tee "$TOOL_ROOT/focused-tests.txt"
+      - name: Check K3 scoring without model calls
+        run: |
+          python3 scripts/kubectl-pods-k3-judge-test.py
+          python3 scripts/kubectl-pods-k3-four-arm-test.py
+      - run: npm run build
+      - name: Generate original outputs, truth, variants and warning alternate
+        run: |
+          bash scripts/kubectl-pods-capture.sh --output "$PROOF_ROOT/captures" \
+            --kubectl "$TOOL_ROOT/kubectl" --kind "$TOOL_ROOT/kind"
+      - name: Measure the candidate prototype
+        run: |
+          npm install --prefix "$TOKENIZER_DEPS" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
+          node --import tsx scripts/kubectl-pods-benchmark.mjs "$PROOF_ROOT/captures" "$PROOF_ROOT/measurements" "$TOKENIZER_DEPS"
+      - name: Measure self-contained recovery through the standalone decoder
+        run: |
+          node --import tsx scripts/kubectl-pods-recovery-benchmark.mjs \
+            "$PROOF_ROOT/measurements/metrics.json" "$PROOF_ROOT/recovery" "$TOKENIZER_DEPS"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          result = json.loads((Path(os.environ['PROOF_ROOT']) / 'recovery' / 'metrics.json').read_text())
+          assert result['schema'] == 'hugr-lean/kubectl-self-contained-metrics/1'
+          assert result['candidateSha'] == os.environ['CANDIDATE_SHA']
+          assert result['workingTreeDirty'] is False and result['activation'] is False
+          assert len(result['inputs']) == 6
+          assert all(row['admitted'] and row['roundTripVerified'] and row['independentCliRecovery']
+                     and row['originalAccessByDecoder'] is False for row in result['inputs'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('### Self-contained prototype recovery\n\n')
+              summary.write('| Capture | Native tokens | Complete view tokens | Reduction | At least 40% |\n')
+              summary.write('| --- | ---: | ---: | ---: | --- |\n')
+              for row in result['inputs']:
+                  summary.write(f"| {row['id']} | {row['nativeTokens']} | {row['viewTokens']} | "
+                                f"{row['reductionTokens']:.4%} | {row['tokenGate']} |\n")
+              summary.write('\nEvery recovery used only the serialized view in a separate decoder process. '
+                            'The complete recovery instruction is included in token counts. '
+                            'This is a codec proof, not native admission, a new model trial or activation acceptance.\n')
+          PY
+      - name: Preserve native captures and identity even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubectl-pods-${{ matrix.client }}-${{ github.sha }}-${{ github.run_id }}
+          retention-days: 90
+          if-no-files-found: error
+          path: |
+            ${{ env.PROOF_ROOT }}
+            ${{ env.TOOL_ROOT }}/*.json
+            ${{ env.TOOL_ROOT }}/*.txt

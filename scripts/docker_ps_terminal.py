@@ -16,7 +16,8 @@ import tempfile
 import termios
 import time
 
-from docker_ps_trace import TraceIncomplete, docker_executions
+from docker_ps_trace import TraceIncomplete, docker_executions, trace_arguments
+from docker_strace_capture import bind_owner, checkpoint, finish as finish_observer, launch as launch_observer
 
 PROMPT = re.compile(rb"\x1eLEAN_DOCKER_PROMPT:(\d+)\x1f ")
 
@@ -26,18 +27,17 @@ class Terminal:
         self.output, self.label, self.docker = output, label, pathlib.Path(docker)
         self.trace = output / (label + ".strace") if trace else None
         self.raw, self.sent, self.pending = bytearray(), [], bytearray()
+        trace_argv, trace_env = launch_observer(self.trace, env, docker, trace_arguments(self.trace)) if trace else (None, env)
         pid, fd = pty.fork()
         if pid == 0:
             os.closerange(3, os.sysconf("SC_OPEN_MAX"))
             fcntl.ioctl(0, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 400, 0, 0))
             if self.trace:
-                tracer = shutil.which("strace")
-                assert tracer, "The native proof requires strace; do not infer the producer's bytes"
-                os.execve(tracer, [tracer, "-qq", "-ff", "-ttt", "-s", "1048576", "-xx", "-e",
-                          "trace=execve,write,writev,exit_group,clone,clone3", "-o", str(self.trace),
-                          "/bin/bash", "-il"], env)
+                os.execve(trace_argv[0], [*trace_argv, "/bin/bash", "-il"], trace_env)
             os.execve("/bin/bash", ["bash", "-il"], env)
         self.pid, self.fd = pid, fd
+        if self.trace:
+            bind_owner(self.trace, pid)
         try:
             self.read_prompt()
         except BaseException:
@@ -86,6 +86,7 @@ class Terminal:
         source = after[-1]
         assert source["argv"] == argv, ("Native argv changed", source["argv"], argv)
         assert source["status"] == status, ("Native exit status changed", source, status)
+        checkpoint(self.trace, source.get("observerCheckpoint"))
         source["terminalTransportBytes"] = self.last_transport_bytes
         source["terminalTranscript"] = self.label + ".transcript"
         return visible, source
@@ -109,6 +110,7 @@ class Terminal:
 
     def close(self):
         self.save()
+        observer_status, forced = None, False
         try:
             try:
                 os.write(self.fd, b"exit 0\n")
@@ -117,8 +119,9 @@ class Terminal:
                     raise
             deadline = time.monotonic() + 5
             while time.monotonic() < deadline:
-                completed, _ = os.waitpid(self.pid, os.WNOHANG)
+                completed, status = os.waitpid(self.pid, os.WNOHANG)
                 if completed:
+                    observer_status = status
                     return
                 if select.select([self.fd], [], [], 0.1)[0]:
                     try:
@@ -126,11 +129,14 @@ class Terminal:
                     except OSError:
                         chunk = b""
                     self.raw.extend(chunk)
+            forced = True
             os.kill(self.pid, signal.SIGKILL)
-            os.waitpid(self.pid, 0)
+            _, observer_status = os.waitpid(self.pid, 0)
         finally:
             os.close(self.fd)
             self.save()
+            if self.trace:
+                finish_observer(self.trace, observer_status, forced)
 
 
 def record(output, key, command, visible, source, reduced, activations=1):

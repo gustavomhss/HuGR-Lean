@@ -12,7 +12,7 @@ import shutil
 import subprocess
 import tempfile
 
-from docker_ps_trace import docker_executions, events, executable
+from docker_ps_trace import docker_executions, events, executable, retain_native_trace, trace_arguments
 
 VERSION = "1.18.17"
 SOURCE = "02546dfc2e4515a4f90aaf9ceb3890df2ac2b479"
@@ -78,10 +78,9 @@ def retain_native(prefix, docker, area):
     for number, source in enumerate(native):
         for stream in ("stdout", "stderr"):
             (area / ("native-" + str(number) + "." + stream)).write_bytes(source[stream])
-        for pid in source["threads"]:
-            shutil.copyfile(pathlib.Path(str(prefix) + "." + str(pid)), area / ("native.strace." + str(pid)))
+    retain_native_trace(prefix, area / "native.strace", native)
     write_json(area / "native-processes.json", [
-        {key: value for key, value in source.items() if key not in ("stdout", "stderr")}
+        {key: value for key, value in source.items() if key not in ("stdout", "stderr", "traceBoundary")}
         for source in native
     ])
     return native
@@ -108,8 +107,7 @@ def run(opencode, model, command, cwd, env, output, label, docker, oracle, field
     prefix = trace_root / "host"
     tracer = shutil.which("strace")
     assert tracer, "The native proof requires strace"
-    trace_argv = [tracer, "--kill-on-exit", "-qq", "-ff", "-ttt", "-s", "1048576", "-xx", "-e",
-                 "trace=execve,write,writev,exit_group,clone,clone3", "-o", str(prefix),
+    trace_argv = [tracer, "--kill-on-exit", *trace_arguments(prefix),
                  "/bin/bash", "-lc", shlex.join(argv)]
     try:
         with (area / "run.jsonl").open("wb") as stdout, (area / "run.stderr").open("wb") as stderr:

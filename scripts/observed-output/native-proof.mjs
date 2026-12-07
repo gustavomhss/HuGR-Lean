@@ -7,6 +7,7 @@ import { mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { installCandidate, runHostCase } from "../automatic-host-proof.mjs";
+import { loadResearchFilter, writeResearchPlugin } from "./research-injection.mjs";
 import { assertKafkaSearchExact } from "../../tests/helpers/kafka-search-oracle.ts";
 import { assertCopyEquivalent } from "../../tests/helpers/kafka-copy-oracle.ts";
 
@@ -22,6 +23,13 @@ assert.equal(hash(await readFile(env.HUGR_OPENCODE_BINARY)), "2fee0aef0b324aee38
 const sha = execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim();
 if (env.CANDIDATE_SHA) assert.equal(sha, env.CANDIDATE_SHA);
 const plugin = await installCandidate();
+const installedDist = path.dirname(plugin);
+const production = await loadResearchFilter(installedDist, false);
+const research = await loadResearchFilter(installedDist, true);
+const researchPlugin = await writeResearchPlugin(installedDist, path.join(directory, "research-only-plugin.mjs"));
+const researchEvidence = { scope: "explicit research injection only; product remains HOLD",
+  defaultReducerIds: production.reducerIds, researchReducerIds: research.reducerIds,
+  wrapperSHA256: hash(await readFile(researchPlugin)), helperSHA256: hash(await readFile(new URL("./research-injection.mjs", import.meta.url))) };
 const install = JSON.parse(await readFile(path.resolve(path.dirname(plugin), "../../../../install.json"), "utf8"));
 const tarballSHA256 = hash(await readFile(install.tarball));
 const options = { mode: "lossless", automatic: true, raw: false };
@@ -39,6 +47,8 @@ const cases = [
   { id: "copy-partial", family: "copy", file: "case-2-partial-fanout", compact: true },
   { id: "copy-no-gain", family: "copy", file: "case-4-no-gain", compact: false },
   { id: "copy-disabled", family: "copy", file: "case-1-versions", disabled: true },
+  { id: "search-product-hold", family: "search", file: "difference", product: true },
+  { id: "copy-product-hold", family: "copy", file: "case-1-versions", product: true },
 ];
 const reports = [];
 for (const item of cases) {
@@ -56,7 +66,7 @@ for (const item of cases) {
     "trace=execve,read,write,writev,clone,clone3,exit_group", "-o", trace, "--", binary, "--endpoint", endpoint]
     : [binary, "--endpoint", endpoint];
   const report = await runHostCase({ binary: env.HUGR_OPENCODE_BINARY, dependencies: env.HUGR_SMOKE_DEPS,
-    plugin, pluginOptions: options, disabled: item.disabled ?? false, kind: "mcp-observed-output", toolName, toolArgs,
+    plugin: item.product ? plugin : researchPlugin, pluginOptions: options, disabled: item.disabled ?? false, kind: "mcp-observed-output", toolName, toolArgs,
     verifyView: item.compact ? search ? assertKafkaSearchExact : assertCopyEquivalent : undefined,
     timeout: 120000, mcp: { kafka: { type: "local", command, enabled: true, timeout: 60000,
       environment: { CONFIG_FILE: search ? searchConfig : copyConfig, LOG_LEVEL: "debug", LOG_PRETTY: "false" } } } });
@@ -70,6 +80,7 @@ for (const item of cases) {
   await writeFile(path.join(area, "next-model.txt"), report.result.content);
   await writeFile(path.join(area, "host-report.json"), JSON.stringify(report, null, 2) + "\n");
   const result = { case: item.id, candidateSHA: sha, tarballSHA256, tool: toolName, arguments: toolArgs,
+    scope: item.product ? "installed product default HOLD" : "research-only explicitly injected installed code",
     configuration: { ...options, ...(item.disabled ? { automatic: false } : {}) },
     inputBytes: Buffer.byteLength(before), outputBytes: Buffer.byteLength(after), modelBytes: Buffer.byteLength(report.result.content),
     inputSHA256: hash(before), outputSHA256: hash(after), modelSHA256: hash(report.result.content),
@@ -85,4 +96,5 @@ await writeFile(path.join(directory, "report.json"), JSON.stringify({ candidateS
     ? "Complete observed native producer lifetime: syscall stdin/stdout, before/after existing plugin hook, actual next-model HTTP result. One tools/call per case; parameters/argv unchanged. This does not enumerate all broker traffic from the host."
     : "Transport-only local check: before/after existing plugin hook and actual next-model HTTP result. Native syscall execution/argv proof is NOT established by this run; full CI mode is required.",
   limitation: "Existing MCP plugin integration, not global shell activation. Fixture model controller establishes byte passage, not real-model diagnostic utility.",
-  otherOutputProcessors: "Before/after observers only", reports }, null, 2) + "\n");
+  researchEvidence, otherOutputProcessors: "Before/after observers only; explicit research wrapper replaces the product plugin only in research arms",
+  productionActivation: false, externalModelRequests: 0, reports }, null, 2) + "\n");

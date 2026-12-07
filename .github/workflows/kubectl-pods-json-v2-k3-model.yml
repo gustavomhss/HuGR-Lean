@@ -1,0 +1,88 @@
+name: kubectl pods JSON v2 K3 model qualification
+'on':
+  push:
+    branches: [ci/kubectl-v2-k3-live-20261207]
+    paths:
+      - 'docs/benchmark/kubectl-pods-json-v2-k3-execution/admission.json'
+      - 'docs/benchmark/kubectl-pods-json-v2-k3-execution/reviewed-plan.json'
+      - 'docs/benchmark/kubectl-pods-json-v2-k3-execution/endpoint-catalog.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: kubectl-pods-json-v2-k3-model-20261207
+  cancel-in-progress: false
+jobs:
+  qualification:
+    if: >-
+      github.event.created == true && github.run_attempt == 1 &&
+      contains(github.event.head_commit.message, '[kubectl-v2-k3-model]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Initialize evidence paths on the allocated runner
+        run: |
+          printf '%s\n' \
+            "K3_ROOT=$RUNNER_TEMP/kubectl-pods-json-v2-k3-model-$GITHUB_RUN_ID" \
+            "K3_TOKENIZER=$RUNNER_TEMP/kubectl-pods-json-v2-k3-model-tokenizer" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Admit only the reviewed request added to the captured candidate
+        env:
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: python3 scripts/kubectl-pods-json-v2-k3-ci.py stage --root "$K3_ROOT"
+      - name: Select the exact captured candidate without changing the admission
+        run: |
+          git checkout --detach "$K3_CANDIDATE_SHA"
+          test "$(git rev-parse HEAD)" = "$K3_CANDIDATE_SHA"
+          test -z "$(git status --porcelain)"
+      - name: Install and build the pinned candidate without a model credential
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          npm install --prefix "$K3_TOKENIZER" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
+      - name: Verify first execution and obtain both exact capture artifacts
+        env:
+          K3_GITHUB_READ_TOKEN: ${{ github.token }}
+        run: python3 scripts/kubectl-pods-json-v2-k3-ci.py acquire --root "$K3_ROOT"
+      - name: Rebuild the complete portable plan without a model credential
+        run: |
+          python3 scripts/kubectl-pods-json-v2-k3.py \
+            --metrics "$K3_PRIMARY_METRICS" --compatibility-metrics "$K3_COMPATIBILITY_METRICS" \
+            --tokenizer-deps "$K3_TOKENIZER" --model-endpoints "$K3_ROOT/request/endpoint-catalog.json" \
+            --output "$K3_ROOT/prepared" --prepare-only \
+            2>&1 | tee "$K3_ROOT/prepare.log"
+      - name: Require byte-identical reviewed plan before credential access
+        id: admission
+        run: python3 scripts/kubectl-pods-json-v2-k3-ci.py verify-plan --root "$K3_ROOT"
+      - name: Execute the single reviewed 30-request campaign
+        if: steps.admission.outcome == 'success' && github.run_attempt == 1
+        timeout-minutes: 33
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          python3 scripts/kubectl-pods-json-v2-k3.py \
+            --metrics "$K3_PRIMARY_METRICS" --compatibility-metrics "$K3_COMPATIBILITY_METRICS" \
+            --tokenizer-deps "$K3_TOKENIZER" --model-endpoints "$K3_ROOT/request/endpoint-catalog.json" \
+            --output "$K3_ROOT/execution" --approved-plan-sha "$K3_APPROVED_PLAN_SHA" \
+            2>&1 | env -u OPENROUTER_API_KEY tee "$K3_ROOT/execution.log"
+      - name: Preserve admission and all completed or interrupted evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubectl-pods-json-v2-k3-model-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.K3_ROOT }}
+          if-no-files-found: error
+          retention-days: 90

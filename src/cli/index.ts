@@ -139,6 +139,8 @@ async function main(): Promise<void> {
       profiles: profiles.map((profile) => profile.id), defaultRawDirectory: defaultRawDirectory(), pluginURL: new URL("../index.js", import.meta.url).href })}\n`);
     else await write(`${current}\n`);
   } else if (command === "filter") await filterStdin(filterArguments(args));
+  else if (command === "recover" && args[0] === "kubectl-pods-json-v2") await (await import("./kubectl-pods-json-v2-recover.js")).recoverKubectlPodsJsonV2(args);
+  else if (command === "recover") await (await import("./kubectl-pods-json-recover.js")).recoverKubectlPodsJson(args);
   else if (command === "raw") await raw(args);
   else if (command === "recall") await recall(args);
   else if (command === "launch") (await import("./launch.js")).launch(args);
@@ -153,7 +155,7 @@ async function main(): Promise<void> {
     const { globalActivation } = await import("./global.js");
     await write(`${await globalActivation(command, args)}\n`);
   }
-  else throw new Error("Usage: hugr-lean --version|version|doctor|on [--terminal]|off|status|terminal|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|raw list|get ID|purge [--directory path]|recall ID [--lines A-B] [--directory path]");
+  else throw new Error("Usage: hugr-lean --version|version|doctor|on [--terminal]|off|status|terminal|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B] [--directory path]");
 }
 
 main().catch((error: unknown) => {
