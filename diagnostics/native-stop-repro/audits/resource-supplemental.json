@@ -1,0 +1,269 @@
+{
+  "observedAtUtc": "2026-12-07T00:23:25.390542+00:00",
+  "pid": 5,
+  "ppid": 2,
+  "files": {
+    "/proc/self/limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             39792                39792                processes \nMax open files            16384                16384                files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         unlimited            unlimited            bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       39792                39792                signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+    "/proc/self/oom_score": "666\n",
+    "/proc/self/oom_score_adj": "0\n",
+    "/proc/pressure/memory": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/proc/pressure/cpu": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/proc/pressure/io": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/proc/sys/kernel/pid_max": "4194304\n",
+    "/proc/sys/kernel/threads-max": "79585\n",
+    "/proc/uptime": "33575.53 294970.68\n",
+    "/proc/version": "Linux version 6.18.64 (root@ed252a2ce4cc) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 SMP Fri Nov 20 00:21:14 UTC 2026\n"
+  },
+  "namespaces": {
+    "pid": "pid:[4026532759]",
+    "pid_for_children": "pid:[4026532759]",
+    "mnt": "mnt:[4026532397]",
+    "cgroup": "cgroup:[4026532298]",
+    "user": "user:[4026533105]"
+  },
+  "mounts": [
+    {
+      "root": "/newroot",
+      "mountpoint": "/",
+      "mountOptions": "rw,nosuid,nodev,relatime",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/usr",
+      "mountpoint": "/usr",
+      "mountOptions": "ro,nosuid,nodev,relatime",
+      "fsType": "overlay"
+    },
+    {
+      "root": "/opt",
+      "mountpoint": "/opt",
+      "mountOptions": "ro,nosuid,nodev,relatime",
+      "fsType": "overlay"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/opt/codex/browsers",
+      "mountOptions": "ro,nosuid,nodev,relatime",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/etc",
+      "mountpoint": "/etc",
+      "mountOptions": "ro,nosuid,nodev,relatime",
+      "fsType": "overlay"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/proc",
+      "mountOptions": "rw,nosuid,nodev,noexec,relatime",
+      "fsType": "proc"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/dev",
+      "mountOptions": "rw,nosuid,nodev,relatime",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/null",
+      "mountpoint": "/dev/null",
+      "mountOptions": "rw,nosuid,nodev",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/zero",
+      "mountpoint": "/dev/zero",
+      "mountOptions": "rw,nosuid,nodev",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/full",
+      "mountpoint": "/dev/full",
+      "mountOptions": "rw,nosuid,nodev",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/random",
+      "mountpoint": "/dev/random",
+      "mountOptions": "rw,nosuid,nodev",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/urandom",
+      "mountpoint": "/dev/urandom",
+      "mountOptions": "rw,nosuid,nodev",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/tty",
+      "mountpoint": "/dev/tty",
+      "mountOptions": "rw,nosuid,nodev",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/dev/pts",
+      "mountOptions": "rw,nosuid,nodev,noexec,relatime",
+      "fsType": "devpts"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/dev/shm",
+      "mountOptions": "rw,nosuid,nodev,relatime",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/tmp",
+      "mountOptions": "rw,nosuid,nodev,relatime",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/tmp/sites-preview-relay",
+      "mountpoint": "/tmp/sites-preview-relay",
+      "mountOptions": "ro,nosuid,nodev,relatime",
+      "fsType": "overlay"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/run",
+      "mountOptions": "rw,nosuid,nodev,relatime",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/home/agent",
+      "mountOptions": "rw,nosuid,nodev,relatime",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/home/agent/.codex",
+      "mountOptions": "ro,nosuid,nodev,relatime",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/config.toml",
+      "mountpoint": "/home/agent/.codex/config.toml",
+      "mountOptions": "ro,nosuid,nodev,relatime",
+      "fsType": "ext4"
+    },
+    {
+      "root": "/skills",
+      "mountpoint": "/home/agent/.codex/skills",
+      "mountOptions": "ro,nosuid,nodev,relatime",
+      "fsType": "ext4"
+    },
+    {
+      "root": "/skills/remote-skills",
+      "mountpoint": "/home/agent/.codex/skills/remote-skills",
+      "mountOptions": "rw,nosuid,nodev,relatime",
+      "fsType": "ext4"
+    },
+    {
+      "root": "/plugins",
+      "mountpoint": "/home/agent/.codex/plugins",
+      "mountOptions": "ro,nosuid,nodev,relatime",
+      "fsType": "ext4"
+    },
+    {
+      "root": "/auth.json",
+      "mountpoint": "/home/agent/.codex/auth.json",
+      "mountOptions": "ro,nosuid,nodev,relatime",
+      "fsType": "ext4"
+    },
+    {
+      "root": "/.arcade-git/aggregate-skills",
+      "mountpoint": "/home/agent/.codex/.arcade-git/aggregate-skills",
+      "mountOptions": "rw,nosuid,nodev,relatime",
+      "fsType": "ext4"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/home/agent/.codex/tmp",
+      "mountOptions": "rw,nosuid,nodev,relatime",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/workspace",
+      "mountOptions": "rw,nosuid,nodev,relatime",
+      "fsType": "ext4"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/workspace/library-files",
+      "mountOptions": "rw,nosuid,nodev,relatime",
+      "fsType": "ext4"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/dev",
+      "mountOptions": "rw,nosuid,nodev,relatime",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/null",
+      "mountpoint": "/dev/null",
+      "mountOptions": "rw,nosuid",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/zero",
+      "mountpoint": "/dev/zero",
+      "mountOptions": "rw,nosuid",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/full",
+      "mountpoint": "/dev/full",
+      "mountOptions": "rw,nosuid",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/random",
+      "mountpoint": "/dev/random",
+      "mountOptions": "rw,nosuid",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/urandom",
+      "mountpoint": "/dev/urandom",
+      "mountOptions": "rw,nosuid",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/tty",
+      "mountpoint": "/dev/tty",
+      "mountOptions": "rw,nosuid",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/dev/pts",
+      "mountOptions": "rw,nosuid,noexec,relatime",
+      "fsType": "devpts"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/dev/shm",
+      "mountOptions": "rw,nosuid,nodev,relatime",
+      "fsType": "tmpfs"
+    },
+    {
+      "root": "/",
+      "mountpoint": "/proc",
+      "mountOptions": "rw,nosuid,nodev,noexec,relatime",
+      "fsType": "proc"
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "eventCounts": {
+    "server.connected": 1,
+    "session.created": 1,
+    "session.updated": 4,
+    "message.updated": 4,
+    "message.part.updated": 5,
+    "session.status": 4,
+    "session.diff": 2,
+    "plugin.added": 45,
+    "catalog.updated": 2,
+    "reference.updated": 1,
+    "integration.updated": 1,
+    "message.part.delta": 1,
+    "session.idle": 1,
+    "project.directories.updated": 1
+  },
+  "unknownEvents": [
+    {
+      "sequence": 72,
+      "receivedAt": 1796603623683,
+      "event": {
+        "id": "evt_24debb902001OFsJNWzIfk53Hv",
+        "type": "project.directories.updated",
+        "properties": {
+          "projectID": "bc0d505f17b55e557d2235c3f5cc2cbf6601289d"
+        }
+      }
+    }
+  ],
+  "resourceRecords": 119,
+  "samplerMaxMilliseconds": 10.340398999998797,
+  "peakSummedOwnedRSSKiB": 993596,
+  "memAvailableKiBRange": [
+    1336508,
+    2210988
+  ],
+  "processPeaks": [
+    {
+      "pid": 7,
+      "name": "MainThread",
+      "maxVmRSSKiB": 281440,
+      "maxThreads": 11
+    },
+    {
+      "pid": 19,
+      "name": "python3",
+      "maxVmRSSKiB": 10392,
+      "maxThreads": 1
+    },
+    {
+      "pid": 20,
+      "name": "opencode",
+      "maxVmRSSKiB": 192068,
+      "maxThreads": 15
+    },
+    {
+      "pid": 35,
+      "name": "python3",
+      "maxVmRSSKiB": 10392,
+      "maxThreads": 1
+    },
+    {
+      "pid": 36,
+      "name": "opencode",
+      "maxVmRSSKiB": 396160,
+      "maxThreads": 15
+    },
+    {
+      "pid": 59,
+      "name": "python3",
+      "maxVmRSSKiB": 10392,
+      "maxThreads": 1
+    },
+    {
+      "pid": 60,
+      "name": "opencode",
+      "maxVmRSSKiB": 283620,
+      "maxThreads": 15
+    },
+    {
+      "pid": 79,
+      "name": "python3",
+      "maxVmRSSKiB": 10384,
+      "maxThreads": 1
+    },
+    {
+      "pid": 80,
+      "name": "opencode",
+      "maxVmRSSKiB": 300432,
+      "maxThreads": 14
+    },
+    {
+      "pid": 100,
+      "name": "python3",
+      "maxVmRSSKiB": 10392,
+      "maxThreads": 1
+    },
+    {
+      "pid": 101,
+      "name": "opencode",
+      "maxVmRSSKiB": 572076,
+      "maxThreads": 25
+    },
+    {
+      "pid": 125,
+      "name": "python3",
+      "maxVmRSSKiB": 10404,
+      "maxThreads": 1
+    },
+    {
+      "pid": 127,
+      "name": "opencode",
+      "maxVmRSSKiB": 286664,
+      "maxThreads": 15
+    },
+    {
+      "pid": 168,
+      "name": "python3",
+      "maxVmRSSKiB": 10388,
+      "maxThreads": 1
+    },
+    {
+      "pid": 169,
+      "name": "opencode",
+      "maxVmRSSKiB": 290292,
+      "maxThreads": 15
+    }
+  ],
+  "observerEnvironment": {
+    "kind": "resource-environment",
+    "observedAtUtc": "2026-12-07T00:33:32.994Z",
+    "monotonicMs": 513.778026,
+    "observerPid": 7,
+    "scope": "Current exec; /proc host totals may not equal the effective container limit. Counters are cumulative without historical attribution.",
+    "cgroup": {
+      "ok": true,
+      "value": "0::/"
+    },
+    "cgroupMounts": [],
+    "cgroupRootFiles": {
+      "memory.max": {
+        "ok": false,
+        "code": "ENOENT"
+      },
+      "memory.high": {
+        "ok": false,
+        "code": "ENOENT"
+      },
+      "memory.current": {
+        "ok": false,
+        "code": "ENOENT"
+      },
+      "memory.peak": {
+        "ok": false,
+        "code": "ENOENT"
+      },
+      "memory.events": {
+        "ok": false,
+        "code": "ENOENT"
+      },
+      "memory.events.local": {
+        "ok": false,
+        "code": "ENOENT"
+      },
+      "memory.swap.max": {
+        "ok": false,
+        "code": "ENOENT"
+      },
+      "memory.swap.current": {
+        "ok": false,
+        "code": "ENOENT"
+      },
+      "pids.max": {
+        "ok": false,
+        "code": "ENOENT"
+      },
+      "pids.current": {
+        "ok": false,
+        "code": "ENOENT"
+      },
+      "pids.peak": {
+        "ok": false,
+        "code": "ENOENT"
+      },
+      "pids.events": {
+        "ok": false,
+        "code": "ENOENT"
+      },
+      "cpu.max": {
+        "ok": false,
+        "code": "ENOENT"
+      }
+    },
+    "namespaces": {
+      "pid": {
+        "ok": true,
+        "value": "pid:[4026532602]"
+      },
+      "mnt": {
+        "ok": true,
+        "value": "mnt:[4026532600]"
+      },
+      "cgroup": {
+        "ok": true,
+        "value": "cgroup:[4026532298]"
+      },
+      "user": {
+        "ok": true,
+        "value": "user:[4026532373]"
+      }
+    },
+    "observerLimits": {
+      "ok": true,
+      "value": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             39792                39792                processes \nMax open files            16384                16384                files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         unlimited            unlimited            bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       39792                39792                signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us"
+    },
+    "pressureMemory": {
+      "ok": false,
+      "code": "ENOENT"
+    },
+    "meminfo": {
+      "MemTotal": "10206448 kB",
+      "MemFree": "1455476 kB",
+      "MemAvailable": "2063620 kB",
+      "Cached": "6897180 kB",
+      "SwapTotal": "0 kB",
+      "SwapFree": "0 kB"
+    }
+  },
+  "analysisProblems": [
+    "Native/export transcript inventory is incomplete\n+ actual - expected\n\n+ [\n+   'Unidentified or unsupported native event: project.directories.updated'\n+ ]\n- []\n",
+    "native evidence barrier incomplete",
+    "Unidentified or unsupported native event: project.directories.updated"
+  ],
+  "accountingProblems": [
+    "Native/export transcript inventory is incomplete\n+ actual - expected\n\n+ [\n+   'Unidentified or unsupported native event: project.directories.updated'\n+ ]\n- []\n",
+    "native evidence barrier incomplete",
+    "Unidentified or unsupported native event: project.directories.updated"
+  ],
+  "observedModelCalls": 1,
+  "providerRequestCount": null,
+  "attemptCount": 1,
+  "exportReceipt": {
+    "mechanism": "linux-prctl-child-subreaper",
+    "subreaper": true,
+    "supervisorPID": 168,
+    "worker": {
+      "pid": 169,
+      "state": "R",
+      "ppid": 168,
+      "pgid": 169,
+      "starttime": "3419383"
+    },
+    "spawned": true,
+    "pid": 169,
+    "exitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "forced": false,
+    "shutdownGraceMilliseconds": 1500,
+    "terminationRequestedAt": null,
+    "terminationRequestedElapsedMilliseconds": null,
+    "forceRequestedAt": null,
+    "requestedSignal": null,
+    "elapsedMilliseconds": 891.0049029999991,
+    "descendantsBeforeCleanup": [],
+    "killedPids": [],
+    "reapedPids": [],
+    "remainingChildren": [],
+    "remainingProcessGroupObserved": false,
+    "cleanupComplete": true,
+    "descendantDrainMilliseconds": 500,
+    "truncated": false,
+    "supervisor": {
+      "exitCode": 0,
+      "signal": null,
+      "pid": 168,
+      "inheritedPipesForced": false
+    }
+  },
+  "httpReceipts": [
+    {
+      "receivedAtUtc": "2026-12-07T00:33:43.594Z",
+      "monotonicMs": 11113.071253,
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "remoteAddress": "127.0.0.1",
+      "remotePort": 55602,
+      "bodyBytes": 27017,
+      "bodySHA256": "a4cbf9d099e87b21fc0a7b37fe5b2860dafed338fb44f2c5420b58da7d940d01",
+      "delivery": {
+        "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+        "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+        "deliveredSystemStrings": [
+          {
+            "bytes": 805,
+            "sha256": "f35939cc8e7f1ab023c9482019a0c157c4cacbc70f4b3e8b5fc34da762b2e9b1"
+          }
+        ]
+      },
+      "responseWrittenAtUtc": "2026-12-07T00:33:43.595Z"
+    }
+  ]
+}
