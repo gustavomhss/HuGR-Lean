@@ -12,9 +12,7 @@ The last versioned publication recorded in the repository is [v0.7.0](https://gi
 - GitHub release tarball: 258,962 bytes; asset metadata SHA-256 `146144d8fc1890195f1c1816c3c7051747d032a6c788b4186dbab2709d1beea1`.
 - GitHub release also provides `hugr-lean-0.7.0.tgz.sha256`.
 
-These are the versioned release identities, not a fresh archive download or npm
-provenance verification in this documentation pass. Later delivery builds have
-separate source pins and digests. The [operational skill](../skills/hugr-lean/SKILL.md)
+An independently downloaded archive audit on 2026-12-07 ([run 47947578463](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47947578463)) compared the npm and GitHub tarballs byte-for-byte, verified the release checksum and registry SHA-1/SHA-512 integrity, checked the advertised attestation and registry signature metadata, and installed the exact published version in an isolated consumer. `npm audit signatures --json` exited zero with empty `invalid` and `missing` lists; the installed CLI reported 0.7.0. This verifies the recorded published artifact, not the safety or qualification of later builds. Later delivery builds have separate source pins and digests. The [operational skill](../skills/hugr-lean/SKILL.md)
 is repository documentation and is not automatically registered by npm install.
 
 ## Published 0.4.0 (historical artifact)
