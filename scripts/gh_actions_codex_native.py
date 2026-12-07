@@ -199,6 +199,29 @@ def _probe_write(event, destinations):
         raise ProofError("foreground probe write is incomplete or malformed") from None
 
 
+def _unexpected_exec_error(unexpected, native_members, native_begin, observed):
+    """Only fixed categories/counts leave a rejected trace; this authorizes no exec."""
+    names = (b"git", b"bash", b"sh", b"dash", b"env", b"ps", b"stty", b"tty", b"sed", b"grep",
+             b"dircolors", b"tput", b"dirname", b"basename", b"uname", b"date", b"id", b"hostname", b"readlink", b"clear_console")
+    system = {directory + name: name.decode() for directory in (b"/bin/", b"/usr/bin/") for name in names}
+    counts = {}
+    for _, (path, argv) in unexpected:
+        if path in (b"/bin/cat", b"/usr/bin/cat"):
+            kind = "cat_no_args" if argv in ([b"cat"], [path]) else "cat_with_args"
+        else:
+            kind = system.get(path, "other")
+        counts[kind] = counts.get(kind, 0) + 1
+    native = sum(event["pid"] in native_members for event, _ in unexpected)
+    before = sum(event["time"] < native_begin["time"] for event, _ in unexpected)
+    ends = [event for event in observed if event["pid"] in native_members and event["time"] > native_begin["time"] and
+            re.fullmatch(r"exit_group\(0\)\s+= \?", event["body"])]
+    after = sum(event["time"] > ends[0]["time"] for event, _ in unexpected) if len(ends) == 1 else "unverified"
+    return ("native fallback shell family executed an unexpected program; "
+            f"successfulExecs={len(unexpected)}; classes=" + ",".join(f"{key}:{counts[key]}" for key in sorted(counts)) +
+            f"; nativeFamily={native}; shellFamilyOnly={len(unexpected) - native}; beforeNativeExec={before}"
+            f"; afterSoleNativeZeroExitRecord={after}")
+
+
 def native_write_proof(prefix, native, node, lean, global_root, *, exec_script, expected_shim_sha256, baseline_stdout,
                        provider_credential, github_credential):
     """Qualify only one observed unsupported foreground route, never a failure catch."""
@@ -263,8 +286,10 @@ def native_write_proof(prefix, native, node, lean, global_root, *, exec_script, 
           "native fallback lacks the supported bound foreground rejection")
     shell_family = _family(observed, shell, incoming)
     permitted = [event for event, _ in chain] + [ps]
-    check(not any(event["pid"] in shell_family and event["time"] >= shim["time"] and event not in permitted
-                  for event, _ in launches), "native fallback shell family executed an unexpected program")
+    unexpected = [(event, launch) for event, launch in launches if event["pid"] in shell_family and
+                  event["time"] >= shim["time"] and event not in permitted]
+    if unexpected:
+        raise ProofError(_unexpected_exec_error(unexpected, native_members, begin, observed))
     check(not any(event["pid"] == shell["pid"] and event["time"] > shell["time"] for event, _ in launches),
           "native fallback interactive shell replaced itself")
     for pid, started in members.items():

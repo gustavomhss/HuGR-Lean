@@ -104,6 +104,12 @@ async function captureHoldout() {
       sourceInputLimitBytes: 16 * 1024 * 1024,
       originalSha256: sha(bytes), captureStartedAt, fetchMs, nativeStderrBytes: result.stderr.length, nativeStepCounts: stepCounts });
     publish();
+    // Preserve bounded cache metadata even when native labels cannot qualify the named pair.
+    // This diagnoses archive shape only; it cannot supply labels or satisfy the source oracle.
+    const archive = spawnSync("python3", [join(dirname(fileURLToPath(import.meta.url)), "gh-actions-archive-proof.py"),
+      "--run-id", expectation.runId, "--output", join(evidence, expectation.name + ".archive-inventory.json")],
+    { encoding: "utf8", timeout: 30_000, maxBuffer: 128 * 1024 });
+    assert.equal(archive.status, 0, "named holdout archive diagnostic failed");
     assert.ok(bytes.length <= report.sourceInputLimitBytes, "named holdout exceeds the collector's 16 MiB source limit");
     const endpoint = `repos/${expectation.repository}/actions/runs/${expectation.runId}/attempts/${expectation.attempt}`;
     const run = JSON.parse(gh(["api", endpoint]).stdout), jobs = JSON.parse(gh(["api", endpoint + "/jobs?per_page=100"]).stdout);
@@ -144,10 +150,6 @@ async function captureHoldout() {
       byteExact: true, viewLatencyMs: times, saveAndReadbackMs: performance.now() - saveStart,
       rssDeltaBytes: process.memoryUsage().rss - beforeRss, peakRssKiB: process.resourceUsage().maxRSS,
       rawDirectoryMode: "0700", rawFileMode: "0600" });
-    const archive = spawnSync("python3", [join(dirname(fileURLToPath(import.meta.url)), "gh-actions-archive-proof.py"),
-      "--run-id", expectation.runId, "--output", join(evidence, expectation.name + ".archive-inventory.json")],
-    { encoding: "utf8", timeout: 30_000, maxBuffer: 128 * 1024 });
-    assert.equal(archive.status, 0, "named holdout archive diagnostic failed");
     report.status = "passed";
   } catch (error) {
     report.status = "failed";

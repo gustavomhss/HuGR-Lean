@@ -65,6 +65,10 @@ windows: an array of the three Windows matrix members emitting failure evidence;
 siblings: an array of the three corresponding macOS/Linux members emitting PASS evidence.
 Every member has exactly job, step, line, body: the literal job label, literal
 step label, integer original physical line number, and exact result body.
+Each evidence heading ends with "— #N JOB | STEP | L...". "#N" identifies an
+observed block and is not part of JOB. Copy only JOB into the job field,
+preserving its exact case, spaces, punctuation and architecture spelling.
+Do not normalize or rename labels.
 Use the displayed test result for each member. Preserve every emitted label,
 including an unknown-step label if one is present. Do not guess or invent
 missing evidence; report an inability if the native command or view fails.

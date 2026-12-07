@@ -295,3 +295,25 @@ test("foreground probe keeps complete stdout and stderr pipe diagnostics private
     assert.ok(readFileSync(r.prefix + "-scoped.4002", "utf8").includes(q(text)), "private trace retains the diagnostic");
   }
 });
+
+test("unexpected shell-family exec remains failed with bounded private-safe role diagnostics", t => {
+  const cases = [
+    { parent: 4000, born: "2.000015", stamp: "2.000016", path: "/usr/bin/git", args: ["git", provider], kind: "git", native: 0 },
+    { parent: 4001, born: "1.000023", stamp: "1.000024", path: "/usr/bin/cat", args: ["cat"], kind: "cat_no_args", native: 1 },
+    { parent: 4001, born: "1.000023", stamp: "1.000024", path: "/usr/bin/cat", args: ["cat", provider], kind: "cat_with_args", native: 1 },
+    { parent: 4001, born: "1.000023", stamp: "1.000024", path: "/private/" + provider, args: [provider], kind: "other", native: 1 },
+  ];
+  for (const sample of cases) {
+    const r = fixture(t); r.scope = true;
+    insert(r, sample.parent, sample.born + " clone(child_stack=NULL, flags=SIGCHLD) = 14 /* 4005 in strace's PID NS */");
+    writeFileSync(r.prefix + ".4005", sample.stamp + " " + exec(sample.path, sample.args) + "\n");
+    const result = probe(r);
+    assert.equal(result.accepted, false); assert.equal(result.errorType, "ProofError");
+    assert.match(result.error, /native fallback shell family executed an unexpected program/u);
+    assert.ok(result.error.includes(`classes=${sample.kind}:1`), result.error);
+    assert.ok(result.error.includes(`nativeFamily=${sample.native}`), result.error);
+    assert.ok(result.error.includes(`afterSoleNativeZeroExitRecord=${sample.native ? 0 : 1}`), result.error);
+    assert.ok(!result.error.includes(sample.path), "private executable path must not leave the trace");
+    assert.ok(result.error.length < 512, "diagnosis must remain bounded");
+  }
+});

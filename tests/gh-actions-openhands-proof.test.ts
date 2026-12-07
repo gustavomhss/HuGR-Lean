@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -103,7 +104,7 @@ try:
                 try: smoke.main()
                 except SystemExit as error: exit_code = error.code
             saved = json.loads((evidence / "openhands-native-receipt.json").read_text())
-            value = {"exitCode": exit_code, "receipt": saved, "checks": counters,
+            value = {"exitCode": exit_code, "receipt": saved, "checks": counters, "promptText": smoke.PROMPT,
                      "viewPublished": (evidence / "openhands-model-visible-first-screen.txt").exists()}
             assert "synthetic-private-label-canary" not in json.dumps(value)
             assert original.decode().strip() not in json.dumps(value)
@@ -174,7 +175,8 @@ test("a wrong model label retains verified source facts with bounded counts and 
     assert.equal(saved.firstView.bytes, Buffer.byteLength(view));
     assert.deepEqual(saved.modelAnswerDiagnostic, { qualification: false, rawAnswerUploaded: false,
       group, expectedJobs: 3, returnedRows: 3, missingExpectedJobs: 1, unexpectedUniqueLabels: label === null ? 0 : 1,
-      duplicateLabelRows: 0, invalidLabelRows: label === null ? 1 : 0 });
+      duplicateLabelRows: 0, invalidLabelRows: label === null ? 1 : 0,
+      markerOnlySourceRows: 0, caseOnlySourceRows: 0, sourceRowsMatchedWithoutLabel: 3, distinctSourceJobsMatchedWithoutLabel: 3 });
     for (const key of ["conversation", "trace", "distributionUnchangedAfter", "hostInstallationAfter", "harnessUnchangedAfter",
       "nativeEvidenceVerifiedBeforeHostIntegrity"]) assert.equal(saved[key], undefined, key);
     assert.deepEqual(checks, { distribution: 1, host: 2 });
@@ -189,7 +191,8 @@ test("duplicate model labels remain rejected and diagnostics never replace later
   assert.equal(result.value.exitCode, 1);
   assert.deepEqual(result.value.receipt.modelAnswerDiagnostic, { qualification: false, rawAnswerUploaded: false,
     group: "siblings", expectedJobs: 3, returnedRows: 3, missingExpectedJobs: 1, unexpectedUniqueLabels: 0,
-    duplicateLabelRows: 1, invalidLabelRows: 0 });
+    duplicateLabelRows: 1, invalidLabelRows: 0,
+    markerOnlySourceRows: 0, caseOnlySourceRows: 0, sourceRowsMatchedWithoutLabel: 3, distinctSourceJobsMatchedWithoutLabel: 2 });
   for (const failure of ["oracleFailure", "integrityFailure"]) {
     const failed = probe({ kind: "answer-receipt", view, ...answerFixture(), [failure]: true });
     assert.equal(failed.accepted, true);
@@ -211,6 +214,61 @@ test("duplicate model labels remain rejected and diagnostics never replace later
   assert.equal(passed.value.receipt.harnessUnchangedAfter, true);
   assert.equal(passed.value.receipt.modelAnswerDiagnostic, undefined);
   assert.deepEqual(passed.value.checks, { distribution: 2, host: 3 });
+});
+
+test("marker-only and case-only diagnostics classify source-bound rows without accepting changed job labels", () => {
+  for (const group of ["windows", "siblings"]) for (const mode of ["marker", "case", "combined"]) {
+    const request: Row = { kind: "answer-receipt", view, ...answerFixture() };
+    for (const [index, row] of request.answer[group].entries()) {
+      row.job = mode === "case" ? row.job.toUpperCase() : `#${index + 1} ${mode === "combined" ? row.job.toUpperCase() : row.job}`;
+    }
+    const result = probe(request);
+    assert.equal(result.accepted, true);
+    assert.equal(result.value.exitCode, 1);
+    const saved = result.value.receipt;
+    assert.equal(saved.status, "failed");
+    assert.equal(saved.error, "model job attribution differs");
+    assert.deepEqual(saved.modelAnswerDiagnostic, { qualification: false, rawAnswerUploaded: false,
+      group, expectedJobs: 3, returnedRows: 3, missingExpectedJobs: 3, unexpectedUniqueLabels: 3,
+      duplicateLabelRows: 0, invalidLabelRows: 0,
+      markerOnlySourceRows: mode === "marker" ? 3 : 0, caseOnlySourceRows: mode === "case" ? 3 : 0,
+      sourceRowsMatchedWithoutLabel: 3, distinctSourceJobsMatchedWithoutLabel: 3 });
+    assert.equal(saved.conversation, undefined);
+    assert.equal(saved.harnessUnchangedAfter, undefined);
+  }
+});
+
+test("label diagnostics require exact source bodies, steps and physical lines and cannot swap evidence between jobs", () => {
+  for (const change of ["body", "step", "line", "line-type", "another-job"]) {
+    const request: Row = { kind: "answer-receipt", view, ...answerFixture() };
+    for (const [index, row] of request.answer.windows.entries()) row.job = `#${index + 1} ${row.job}`;
+    const first = request.answer.windows[0];
+    if (change === "body") first.body = "synthetic-private-label-canary";
+    if (change === "step") first.step = "synthetic-private-label-canary";
+    if (change === "line") first.line = 99999;
+    if (change === "line-type") first.line = String(first.line);
+    if (change === "another-job") first.line = request.answer.windows[1].line;
+    const result = probe(request);
+    assert.equal(result.accepted, true);
+    assert.equal(result.value.exitCode, 1);
+    const diagnostic = result.value.receipt.modelAnswerDiagnostic;
+    assert.equal(diagnostic.markerOnlySourceRows, 2);
+    assert.equal(diagnostic.caseOnlySourceRows, 0);
+    assert.equal(diagnostic.sourceRowsMatchedWithoutLabel, change === "another-job" ? 3 : 2);
+    assert.equal(diagnostic.distinctSourceJobsMatchedWithoutLabel, 2);
+    assert.equal(JSON.stringify(result.value.receipt).includes("synthetic-private-label-canary"), false);
+  }
+});
+
+test("the receipt pins a generic heading-reading prompt without supplying the expected public job labels", () => {
+  const result = probe({ kind: "answer-receipt", view, ...answerFixture() });
+  assert.equal(result.accepted, true);
+  const promptText = result.value.promptText;
+  assert.equal(result.value.receipt.promptSHA256, createHash("sha256").update(promptText).digest("hex"));
+  assert.ok(promptText.includes("— #N JOB | STEP | L..."));
+  assert.ok(promptText.includes("is not part of JOB"));
+  const expected = JSON.parse(readFileSync(new URL("../fixtures/gh-actions/jq-mixed-script-expectation.json", import.meta.url), "utf8"));
+  for (const label of [...expected.failedJobs, ...expected.siblingJobs]) assert.equal(promptText.includes(label), false);
 });
 
 function fixture(options: { poll?: boolean; finish?: boolean; started?: number; context?: boolean; stringContext?: boolean } = {}): Row {

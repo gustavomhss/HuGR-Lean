@@ -200,3 +200,51 @@ child command, closes after original output without compact markers, and
 bounds empty polling before sending exit. The complete transcript, attributable
 native exit, independent write buffers and package-integrity gates remain
 mandatory; prompt completion by itself cannot qualify the route.
+
+## Second hosted continuation: regression green, live gates still rejected
+
+Candidate `325dbfbb93fea9cbf4cf849b3a2ea351e5f318c7`, tree
+`24fe7851356b27877f43639b4053ed57bfcb66fa`, ran in
+[47820876444, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47820876444/attempts/1).
+All 2,425 regression tests passed with zero skips, including the repaired
+capture-readiness fixture. Structure and installed-package smoke checks passed.
+All 14 preservation mutants were rejected and their source files restored
+exactly. Process, session ownership, handled-signal, curl and native OpenCode
+boundary checks passed. These results do not override the failed live gates.
+
+The native Vite source changed before rendering. This capture was 1,236,246
+bytes with SHA-256
+`708faf47c530f398e1881cece60c2ad5a1c5e1ffa1554318b4eb55a41ddd068e`;
+all 4,485 native records were `UNKNOWN STEP`. The public and installed gates
+correctly rejected it with `capture lacks the expected native named-step
+failure`. The installed script verified its first ten cases, then stopped at
+the named case; its later ordinary controls were not executed by this attempt.
+The view now reaches all five sibling command anchors, but command anchors
+cannot establish native named-step correspondence.
+
+A bounded independent discovery on unchanged product `1be5c90` reproduced
+the same Vite bytes in [47822478315](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47822478315),
+probe commit `b3154bd52e78d7ebf9503f5b3b251dfd3b424124`. The current Vite ZIP
+contained nine job-shaped entries and zero step-shaped entries. Additional
+completed public runs from jq (`47721922703`), Vitest (`47787152490`) and Rollup
+(`47754620087`) also emitted only `UNKNOWN STEP`; their ZIP inventories likewise
+contained no step-shaped entries. The inventory describes the observed archives
+and does not establish why the external source changed. No API labels were
+substituted, and the pinned named-step expectation remains unchanged. The
+inventory helper now runs before qualification so failed captures retain this
+bounded diagnosis too. Native raw logs remain outside uploaded artifacts.
+
+OpenHands verified the same-invocation source, six-job oracle and exact recovery
+of 5,079,406 bytes before its answer failed. It returned three distinct textual
+Windows labels, none equal to the three expected literal labels. This does not
+identify the transformation or prove that their remaining evidence fields were
+correct. The follow-up instruction explains the generic `#N JOB | STEP | L...`
+heading syntax without supplying answers. Normalized labels remain rejected.
+
+Codex completed in 35,288.3 ms with one native command, one empty poll and one
+shell-exit input. Transcript verification passed, then the native-write oracle
+rejected an unexpected program in the shell family. The failed receipt does not
+identify that program; no successful write-boundary result is inferred. The
+follow-up preserves the same rejection predicate and adds only finite
+executable-role categories and lifecycle counts. It does not permit another
+executable, alter the product, or relax the foreground guard.

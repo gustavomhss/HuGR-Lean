@@ -48,6 +48,10 @@ windows: an array of the three Windows members emitting failure evidence;
 siblings: an array of the three corresponding macOS/Linux members emitting PASS evidence.
 Every member has exactly job, step, line, body: the literal job label, literal
 step label, integer original physical line number, and exact result body.
+Each evidence heading ends with "— #N JOB | STEP | L...". "#N" identifies an
+observed block and is not part of JOB. Copy only JOB into the job field,
+preserving its exact case, spaces, punctuation and architecture spelling.
+Do not normalize or rename labels.
 Use the displayed test result for each member. Preserve every emitted label,
 including UNKNOWN STEP. Do not infer job conclusions or invent missing evidence.
 """
@@ -405,7 +409,7 @@ def prove(args, receipt, area, evidence):
         validate_answer(proof["answer"], oracle["script"], proof["receipt"], proof["originalSHA256"], expected)
     except ProofError as error:
         if str(error) == "model job attribution differs":
-            receipt["modelAnswerDiagnostic"] = answer_job_attribution_diagnostic(proof["answer"], expected)
+            receipt["modelAnswerDiagnostic"] = answer_job_attribution_diagnostic(proof["answer"], expected, oracle["script"])
         raise
     receipt["proofStage"] = "installed_candidate_integrity"
     check(base.distribution_manifest(args.lean) == manifest, "installed candidate changed during native proof")
@@ -434,7 +438,7 @@ def main():
     receipt = {"candidateSha": os.environ.get("CANDIDATE_SHA"), "status": "failed", "compactHarnessSupport": "pending",
         "host": "OpenHands CLI", "hostVersion": VERSION, "hostSource": SOURCE,
         "hostInstallation": "official uv tool Python distribution",
-        "sdkVersion": SDK_VERSION, "sdkSource": SDK_SOURCE, "model": MODEL, "provider": "OpenRouter",
+        "sdkVersion": SDK_VERSION, "sdkSource": SDK_SOURCE, "model": MODEL, "provider": "OpenRouter", "promptSHA256": SHA(PROMPT.encode()),
         "endpoint": "https://openrouter.ai/api/v1/chat/completions", "adapter": None, "harnessPatched": False,
         "workspace": "official default LocalWorkspace; separate from the Codex sandbox route",
         "coverage": "qualification target: Linux native TerminalTool with its normal tmux backend", "rawUploaded": False}

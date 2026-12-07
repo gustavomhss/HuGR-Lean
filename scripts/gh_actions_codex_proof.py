@@ -305,22 +305,41 @@ def transcript_proof(rollout, live, model, cwd, expected_prompt, *, allow_native
             "distinctSubsequentModelResponse": True, "liveRolloutAnswerEqual": True}
 
 
-def answer_job_attribution_diagnostic(answer, expected):
+def answer_job_attribution_diagnostic(answer, expected, script):
     """Fixed group names and counts only; never an answer, label or qualification."""
     unavailable = {"qualification": False, "rawAnswerUploaded": False, "status": "unavailable"}
     if not isinstance(answer, dict):
         return unavailable
-    for group, field in (("windows", "failedJobs"), ("siblings", "siblingJobs")):
+    for group, field, role, body_field in (("windows", "failedJobs", "failure", "failureBody"),
+                                          ("siblings", "siblingJobs", "sibling", "siblingBody")):
         rows = answer.get(group)
         if not isinstance(rows, list) or len(rows) != 3 or not all(isinstance(row, dict) for row in rows):
             return unavailable
         labels = [row.get("job") for row in rows if isinstance(row.get("job"), str)]
         observed, wanted = set(labels), set(expected[field])
         if observed != wanted or len(labels) != len(rows):
+            matched_jobs, marker_rows, case_rows = [], 0, 0
+            for row in rows:
+                # Diagnose against the oracle's physical row, without using the
+                # returned job label to select a source. Never change acceptance.
+                locations = [item for item in script["locations"] if item["role"] == role and item["job"] in wanted and
+                             row.get("step") == expected["step"] == item["step"] and
+                             row.get("body") == expected[body_field] and type(row.get("line")) is int and
+                             row["line"] in item["resultLines"]]
+                if len(locations) != 1:
+                    continue
+                job, label = locations[0]["job"], row.get("job")
+                matched_jobs.append(job)
+                if isinstance(label, str):
+                    marker = re.fullmatch(r"#[1-9][0-9]* (.+)", label)
+                    marker_rows += int(marker is not None and marker[1] == job)
+                    case_rows += int(label != job and label.casefold() == job.casefold())
             return {"qualification": False, "rawAnswerUploaded": False, "group": group,
                     "expectedJobs": len(wanted), "returnedRows": len(rows),
                     "missingExpectedJobs": len(wanted - observed), "unexpectedUniqueLabels": len(observed - wanted),
-                    "duplicateLabelRows": len(labels) - len(observed), "invalidLabelRows": len(rows) - len(labels)}
+                    "duplicateLabelRows": len(labels) - len(observed), "invalidLabelRows": len(rows) - len(labels),
+                    "markerOnlySourceRows": marker_rows, "caseOnlySourceRows": case_rows,
+                    "sourceRowsMatchedWithoutLabel": len(matched_jobs), "distinctSourceJobsMatchedWithoutLabel": len(set(matched_jobs))}
     return unavailable
 
 
