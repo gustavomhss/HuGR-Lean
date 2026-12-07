@@ -34,13 +34,18 @@ _spec.loader.exec_module(base)
 MODEL_TIMEOUT_SECONDS = 720
 PROMPT = """Perform this read-only GitHub Actions diagnosis using your existing native terminal tool.
 Call terminal once with command exactly """ + json.dumps(COMMAND) + """ and timeout 180 seconds.
+Make that terminal call your first response, without a separate assistant message.
 Use the default working directory and native terminal. Do not run setup, probes,
 repair commands, scripts, wrappers, pipes or redirections. Do not use other tools
 except your ordinary finish tool for the final answer. If that terminal command
 is still running, only use the native empty continuation for the same command.
 Use only the command output you just observed. If it returns an error or an
 original log without the compact recovery footer, report inability immediately.
-Return a JSON object, without Markdown fences, with exactly these keys:
+After observing successful completion and the complete compact footer, call
+finish exactly once. Its message argument must be a string whose contents are
+the requested JSON object, without Markdown fences. Send the answer through
+that finish call, without intermediate assistant messages or a separate final
+message. The JSON object must have exactly these keys:
 receipt: the full gh-actions recovery identifier;
 original_sha256: the original-log digest printed in the recovery footer;
 commands: the complete shared Run-script commands as an array of strings;
