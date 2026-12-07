@@ -1,0 +1,51 @@
+name: Prepare guarded Git matched replay offline
+on:
+  push:
+    branches: [codex/lean-git-matched-*]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked development dependencies and verify package unchanged
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run structure
+          git fetch --no-tags --depth=1 origin 8af1a6208864c02bd2164378139cb5128a8269f0
+          test "$(git rev-parse HEAD:src)" = "$(git rev-parse FETCH_HEAD:src)"
+      - name: Existing boundary and codec tests plus receipt and transport adversarial controls
+        run: |
+          node --import tsx --test tests/observed-request-context.test.ts
+          node --import tsx --test scripts/observed-output/context-wire/codec.test.mjs scripts/observed-output/context-wire/git-plan.test.mjs scripts/observed-output/context-wire/git-visible-plan.test.mjs scripts/observed-output/context-wire/git-anchor-rows.test.mjs scripts/observed-output/context-wire/git-guarded.test.mjs
+      - name: Install pinned host and SDK before isolation
+        run: npm install --prefix "$RUNNER_TEMP/host" --save-exact --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.18.17 @opencode-ai/plugin@1.18.17
+      - name: Real OpenCode provider-fetch composition, loopback-only and no inherited credentials
+        run: |
+          sudo -n unshare --net -- bash -c '
+            set -euo pipefail
+            ip link set lo up
+            exec setpriv --reuid="$1" --regid="$2" --clear-groups --no-new-privs --inh-caps=-all --ambient-caps=-all env -i PATH="$(dirname "$3"):/usr/bin:/bin" HUGR_OPENCODE_BINARY="$5" HUGR_SMOKE_DEPS="$6" "$3" --import "$4/node_modules/tsx/dist/loader.mjs" "$4/scripts/observed-output/context-wire/git-guarded-host.mjs" "$7"
+          ' bash "$(id -u)" "$(id -g)" "$(realpath "$(command -v node)")" "$PWD" "$RUNNER_TEMP/host/node_modules/opencode-linux-x64/bin/opencode" "$RUNNER_TEMP/host" "$RUNNER_TEMP/guarded-git"
+      - name: Independent exact reconstruction of actual receiver bodies
+        run: python3 scripts/observed-output/context-wire/git-guarded-audit.py "$RUNNER_TEMP/guarded-git"
+      - name: Freeze matched bodies and test offline admission
+        run: |
+          node --import tsx --test scripts/observed-output/context-wire/git-guarded-matched-plan.test.mjs
+          node --import tsx scripts/observed-output/context-wire/git-guarded-matched-plan.mjs "$RUNNER_TEMP/guarded-git" "$RUNNER_TEMP/matched-plan"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: guarded-matched-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/guarded-git
+            ${{ runner.temp }}/matched-plan
+          if-no-files-found: warn
