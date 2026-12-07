@@ -4,13 +4,22 @@ Issues and pull requests are welcome at <https://github.com/gustavomhss/HuGR-Lea
 
 ## Setup
 
-Node 22+ and npm.
+Node 22+ and npm for the general product suite; CI uses Node 22.17.1.
 
 ```sh
 npm ci
-npm run check   # structure, typecheck, tests, build
+npm run check   # structure, typecheck, product tests, build
 npm run smoke   # pack, install and inspect the actual tarball
 ```
+
+`npm test` executes the general product partition. Run a focused test with
+`node --import tsx --test tests/<name>.test.ts`. Six retained research test files
+are a separate partition because they reproduce an exact historical Linux x64
+Node 24.22.3 executable. In that verified runtime, run `npm ci` and
+`npm run test:research`. The official distribution and executable hashes are in
+[scripts/observed-output/integration-runtime.sh](scripts/observed-output/integration-runtime.sh).
+The partition script rejects the wrong runtime; neither partition is waived by
+release CI. This does not execute additional live model experiments.
 
 For a real-host check, point `OPENCODE_BIN` at an OpenCode binary. The scripts use an isolated
 temporary HOME/XDG and a local model mock; they never read your OpenCode configuration.
