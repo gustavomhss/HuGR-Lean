@@ -8,6 +8,7 @@ test ! -e "$OBSERVED_NATIVE_ROOT"
 mkdir -p "$OBSERVED_NATIVE_ROOT"
 observed_root=$(cd "$OBSERVED_NATIVE_ROOT" && pwd)
 if [[ ${OBSERVED_TRANSPORT_ONLY:-0} != 1 ]]; then
+  python3 scripts/observed-output/mcp-trace-test.py
   strace -o "$observed_root/ptrace-check.txt" /bin/true
 fi
 bash scripts/observed-output/kafka-broker.sh "$KAFKA_DIST" "$observed_root/broker" &
