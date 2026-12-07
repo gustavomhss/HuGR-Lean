@@ -1,0 +1,41 @@
+{
+  "schema": "hugr-lean/kubectl-native-product-decision/1",
+  "date": "2026-12-07",
+  "decisionSource": "User continuation followed by explicit acceptance of the measured 67–76% range, conditional on accuracy, after receiving the r2 correctness, recovery and latency results.",
+  "userCondition": "Se tiver assertivo, ta bom",
+  "decisionScope": "Advance candidate native integration and installed qualification of the unchanged v2 view; do not retune solely to reach the earlier 70% target.",
+  "baselineCommit": "4e0e8755857bfd28c5ff0d43704a90ff0cc1c14f",
+  "measuredRuntimeCommit": "a79d75608d3a4906b4dfadc7e620946e2541bbec",
+  "acceptedObservedReductionPercent": {
+    "minimum": 67.1186817462,
+    "maximum": 76.3310436404
+  },
+  "r2ObservedCorrectness": {
+    "currentStateAnswers": { "correct": 20, "total": 20 },
+    "warningOnlyAbstentions": { "correct": 10, "total": 10 },
+    "installedExactRecoveryChecks": { "passed": 8, "total": 8 },
+    "scope": "Fixed r2 observations and five fresh responses per case and arm; not a universal accuracy claim."
+  },
+  "historicalK3": {
+    "conclusion": "NOT_PASSED",
+    "unchanged": true,
+    "cartAdjustedLatencyChangePercent": 6.090249984,
+    "dispatchAdjustedLatencyChangePercent": -22.910606477,
+    "reason": "The original criterion required a faster adjusted median in both cases."
+  },
+  "integrationConditions": [
+    "Reuse the exact measured renderer and self-contained codec.",
+    "Keep original executable, argv, context, credentials, permissions and Kubernetes API traffic.",
+    "Preserve unknown, incomplete, failed or unsupported output and ambiguous process boundaries.",
+    "Qualify complete byte-exact recovery and original output ownership through the installed process route.",
+    "Record actual terminal and harness coverage and all exclusions.",
+    "Retain both completed campaigns and their original scores."
+  ],
+  "allocatesModelRequests": false,
+  "mergeTagOrReleaseAuthorized": false,
+  "references": {
+    "r2Report": "kubectl-pods-json-v2-k3-r2-results-2026-12-07.md",
+    "r2Summary": "kubectl-pods-json-v2-k3-r2-summary-2026-12-07.json",
+    "priorLinuxAndDockerReport": "docker-strace-observer-results-2026-12-07.md"
+  }
+}

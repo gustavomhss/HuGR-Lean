@@ -1,0 +1,170 @@
+{
+  "schema": "hugr-lean/kubectl-pods-json-v2-k3-r2-holdout/1",
+  "campaignId": "kubectl-pods-json-v2-k3-r2-20261207",
+  "designedAt": "2026-12-07T13:47:21Z",
+  "baseCommit": "8579d242094a38892a64b6530d74515472cb8b50",
+  "frozenCodecSha": "31ec4d88b5fcc3fda1934fd143bd13136ebda609",
+  "frozenJudgeSha256": "dbacf5d55d5d1d1a0524671a4c6b3ae086507873e573c154adaf49945b61ffa8",
+  "freezeRecord": "docs/benchmark/kubectl-pods-json-v2-k3-freeze.json",
+  "questionProtocol": "docs/benchmark/kubectl-pods-json-v2-k3-r2-question.json",
+  "campaignRecord": "docs/benchmark/kubectl-pods-json-v2-k3-r2-campaign.json",
+  "cases": [
+    "cart",
+    "dispatch"
+  ],
+  "control": {
+    "id": "cart",
+    "recipe": "scripts/kubectl-pods-json-capture.py:JsonCapture.mixed",
+    "cohort": "exposed control; repeated native recipe under the revised common question"
+  },
+  "holdout": {
+    "id": "dispatch",
+    "cohort": "independent post-freeze workload for r2; no native capture, renderer output, token count or model answer observed at design",
+    "topology": "two independently created Deployments, one ReplicaSet each; no rolling-update or surge recipe",
+    "creationOrder": [
+      "dispatch-workers",
+      "dispatch-gateway"
+    ],
+    "groups": [
+      {
+        "id": "workers",
+        "deployment": "dispatch-workers",
+        "replicas": 5,
+        "containerOrder": [
+          "journal",
+          "metrics",
+          "scheduler"
+        ],
+        "initContainer": "seed-worker",
+        "readinessContainer": "scheduler",
+        "readyFile": "/run/dispatch/worker-live",
+        "environment": [
+          {
+            "name": "ZONE",
+            "value": "east"
+          },
+          {
+            "name": "PIPELINE",
+            "value": "claim\nack"
+          },
+          {
+            "name": "QUEUE",
+            "value": "outbound"
+          }
+        ],
+        "terminationGracePeriodSeconds": 7,
+        "memoryRequest": "5Mi",
+        "memoryLimit": "40Mi"
+      },
+      {
+        "id": "gateway",
+        "deployment": "dispatch-gateway",
+        "replicas": 5,
+        "containerOrder": [
+          "metrics",
+          "router",
+          "journal"
+        ],
+        "initContainer": "seed-gateway",
+        "readinessContainer": "router",
+        "readyFile": "/run/dispatch/gateway-live",
+        "environment": [
+          {
+            "name": "ZONE",
+            "value": "central"
+          },
+          {
+            "name": "PIPELINE",
+            "value": "validate\nroute"
+          },
+          {
+            "name": "ROUTE_MODE",
+            "value": "priority"
+          }
+        ],
+        "terminationGracePeriodSeconds": 11,
+        "memoryRequest": "6Mi",
+        "memoryLimit": "48Mi"
+      }
+    ],
+    "commonLabel": {
+      "app": "dispatch"
+    },
+    "groupLabelKey": "dispatch.example/group",
+    "sharedVolume": {
+      "name": "dispatch-state",
+      "type": "emptyDir",
+      "mount": "/run/dispatch"
+    },
+    "initAction": "each successful nonrestartable init creates its group's readyFile and writes a group marker; no init fault is introduced",
+    "healthyCommand": [
+      "sleep",
+      "3600"
+    ],
+    "probe": {
+      "kind": "exec",
+      "commandTemplate": [
+        "test",
+        "-f",
+        "GROUP_READY_FILE"
+      ],
+      "periodSeconds": 2,
+      "failureThreshold": 1
+    },
+    "sequence": [
+      "Create workers, await rollout; create gateway, await rollout; require all ten baseline pods Ready.",
+      "Fix pod selections from each group's lexically sorted native baseline names before any fault.",
+      "Change journal image in the penultimate workers pod to the fixed nonexistent image; await its current waiting image-pull state.",
+      "Remove worker-live from the last workers pod; await its readiness failure and Warning; restore the marker and await that pod Ready while retaining the Warning.",
+      "Remove gateway-live from the second gateway pod; await its current running-but-unready router state and Warning.",
+      "Capture native Deployment/ReplicaSet ownership records, then exactly one fixed PodList; preserve warnings and after-snapshot separately without relabeling the fixed observation."
+    ],
+    "imagePullFault": {
+      "group": "workers",
+      "selection": "penultimate baseline pod in lexical order",
+      "container": "journal",
+      "image": "registry.invalid/lean-test/dispatch-journal:missing"
+    },
+    "retainedWarning": {
+      "group": "workers",
+      "selection": "last baseline pod in lexical order",
+      "container": "scheduler",
+      "action": "remove worker-live, await Warning and unready, restore worker-live, await Ready"
+    },
+    "readinessFault": {
+      "group": "gateway",
+      "selection": "second baseline pod in lexical order",
+      "container": "router",
+      "action": "remove gateway-live after the independent image-pull and recovered-warning sequence"
+    },
+    "expectedObservedPods": 10,
+    "expectedDeployments": 2,
+    "expectedReplicaSets": 2,
+    "expectedPodsPerGroup": 5,
+    "expectedUnreadyPods": 2,
+    "expectedUnreadyRegularContainers": 2,
+    "ownershipRule": "Each pod's controller ReplicaSet name and UID must bind to the native ReplicaSet record, which must bind by name and UID to that group's native Deployment. Distinct groups require distinct owners.",
+    "literalStatusRule": "Read pod names, ordering, original /items indices, container status ordering, timestamps and current reasons only from the fixed pods.json. The affected journal must be waiting with native ErrImagePull or ImagePullBackOff; the affected router must be running and ready=false. All other regular containers must be ready=true.",
+    "initScoringRule": "Preserve natural successful init status. If an unready pod has a completed nonrestartable init with ready=false, the frozen judge cannot score it safely: preserve the capture and stop before inference. Never edit native bytes or recapture to improve scorer compatibility."
+  },
+  "designInputs": [
+    "Published negative first campaign and diagnostic failure categories",
+    "Frozen judge contract and renderer/recovery freeze",
+    "Existing native lifecycle and pinned binaries/images",
+    "Prior workload exposure inventory",
+    "Revised common-question hypothesis: evidence scope and original indices"
+  ],
+  "designExcludedInputs": [
+    "dispatch native capture bytes",
+    "dispatch renderer output",
+    "dispatch token reduction",
+    "dispatch model answers",
+    "any answer-derived fixture or generated oracle"
+  ],
+  "modelRequestsForThisCampaignAtDesign": 0,
+  "nativeCaptureRequestsForDispatchAtDesign": 0,
+  "retuningAfterObservationAllowed": false,
+  "rendererOrJudgeChangeAllowed": false,
+  "fixedObservationRecaptureAllowed": false,
+  "activation": false
+}

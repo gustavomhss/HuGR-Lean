@@ -1,0 +1,95 @@
+name: dispatch kubectl candidate verification
+'on':
+  push:
+    branches: [codex/lean-kubectl-pods]
+    # Explicit commit markers gate jobs; integration merges may change shared dependencies only.
+permissions:
+  contents: read
+concurrency:
+  group: kubectl-verify-dispatch-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    if: contains(github.event.head_commit.message, '[kubectl-verify]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Dispatch the unchanged verify workflow for this exact candidate
+        env:
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+          DISPATCH_TOKEN: ${{ github.token }}
+          DISPATCH_RECEIPT: ${{ runner.temp }}/kubectl-verify-dispatch.json
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, subprocess, time, urllib.error, urllib.request
+          from pathlib import Path
+          repository, branch = 'gustavomhss/HuGR-Lean', 'codex/lean-kubectl-pods'
+          sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert re.fullmatch('[a-f0-9]{40}', sha)
+          assert sha == os.environ['GITHUB_SHA'] == os.environ['WORKFLOW_SHA']
+          assert os.environ['GITHUB_REPOSITORY'] == repository
+          assert os.environ['GITHUB_EVENT_NAME'] == 'push' and os.environ['GITHUB_REF'] == 'refs/heads/' + branch
+          body = {'ref': branch, 'inputs': {'candidate_sha': sha, 'linux_only': True, 'native_harness_only': False},
+                  'return_run_details': True}
+          raw = json.dumps(body, separators=(',', ':')).encode()
+          receipt = {'schema': 'hugr-lean/kubectl-verify-dispatch/1', 'candidateSha': sha,
+                     'launcherWorkflowSha': os.environ['WORKFLOW_SHA'], 'launcherRunId': os.environ['GITHUB_RUN_ID'],
+                     'launcherRunAttempt': os.environ['GITHUB_RUN_ATTEMPT'], 'request': body,
+                     'requestSha256': hashlib.sha256(raw).hexdigest(), 'status': 'not_attempted',
+                     'startedAtUnixMs': int(time.time() * 1000), 'attempts': 0}
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+          endpoint = 'https://api.github.com/repos/' + repository + '/actions/workflows/ci.yml/dispatches'
+          request = urllib.request.Request(endpoint, data=raw, method='POST', headers={
+              'Authorization': 'Bearer ' + os.environ['DISPATCH_TOKEN'], 'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json', 'X-GitHub-Api-Version': '2026-03-10',
+              'User-Agent': 'hugr-lean-candidate-verify'})
+          try:
+              receipt.update(status='outcome_unknown', attempts=1)
+              with urllib.request.build_opener(NoRedirect()).open(request, timeout=30) as response:
+                  receipt['httpStatus'] = response.status
+                  assert response.status in (200, 204), 'Unexpected dispatch response'
+                  data = response.read(16_385)
+              assert len(data) <= 16_384, 'Dispatch response exceeds limit'
+              receipt['responseSha256'] = hashlib.sha256(data).hexdigest()
+              if receipt['httpStatus'] == 200:
+                  result = json.loads(data)
+                  run_id = result.get('workflow_run_id')
+                  assert type(run_id) is int and run_id > 0
+                  assert result.get('run_url') == 'https://api.github.com/repos/' + repository + '/actions/runs/' + str(run_id)
+                  assert result.get('html_url') == 'https://github.com/' + repository + '/actions/runs/' + str(run_id)
+                  receipt['createdRun'] = result
+              else:
+                  assert data == b'', 'Unexpected body for HTTP 204'
+              receipt['status'] = 'accepted'
+          except urllib.error.HTTPError as error:
+              status = 'outcome_unknown' if error.code >= 500 else 'rejected'
+              receipt.update(status=status, httpStatus=error.code, error='HTTP dispatch error; no retry')
+              raise SystemExit('Workflow dispatch ' + status + ' with HTTP ' + str(error.code)) from None
+          except BaseException as error:
+              receipt['errorType'] = type(error).__name__
+              raise SystemExit('Workflow dispatch outcome retained without retry: ' + type(error).__name__) from None
+          finally:
+              receipt['finishedAtUnixMs'] = int(time.time() * 1000)
+              with Path(os.environ['DISPATCH_RECEIPT']).open('x') as output:
+                  json.dump(receipt, output, indent=2)
+                  output.write('\n')
+              print(json.dumps(receipt, indent=2))
+          PY
+      - name: Preserve the dispatch receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubectl-verify-dispatch-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/kubectl-verify-dispatch.json
+          if-no-files-found: error
+          retention-days: 90

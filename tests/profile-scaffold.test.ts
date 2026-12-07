@@ -69,7 +69,7 @@ test("routing closure: Go mod reaches nonempty native goldens", async () => {
 });
 test("S00 delta keeps exact-candidate manual workflow with no push or PR trigger", () => {
   const source = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
-  const expected = "on:\n  workflow_dispatch:\n    inputs:\n      candidate_sha:\n        description: Exact candidate commit (40 lowercase hexadecimal characters)\n        required: true\n        type: string\n      native_harness_only:\n        description: Run only the real native OpenCode Docker acceptance proof\n        required: false\n        default: false\n        type: boolean\n";
+  const expected = "on:\n  workflow_dispatch:\n    inputs:\n      candidate_sha:\n        description: Exact candidate commit (40 lowercase hexadecimal characters)\n        required: true\n        type: string\n      native_harness_only:\n        description: Run only the real native OpenCode Docker acceptance proof\n        required: false\n        default: false\n        type: boolean\n      linux_only:\n        description: Run the complete check job on Linux only\n        required: false\n        default: false\n        type: boolean\n";
   for (const ending of ["\n", "\r\n"]) {
     const rendered = source.replace(/\r?\n/g, ending);
     const workflow = rendered.replaceAll("\r\n", "\n");
@@ -79,6 +79,7 @@ test("S00 delta keeps exact-candidate manual workflow with no push or PR trigger
     assert.notEqual(pushed.slice(pushed.indexOf("on:\n"), pushed.indexOf("concurrency:\n")), expected);
     assert.ok(workflow.includes("ref: ${{ inputs.candidate_sha }}"));
     assert.ok(workflow.includes("run: node scripts/ci-candidate.mjs"));
+    assert.ok(workflow.includes("os: ${{ fromJSON(inputs.linux_only && '[\"ubuntu-latest\"]' || '[\"ubuntu-latest\",\"macos-latest\",\"windows-latest\"]') }}"));
   }
 });
 test("routing closure: Pyright reaches nonempty native goldens", async () => {

@@ -15,13 +15,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install locked development dependencies and verify package unchanged
+      - name: Install locked dependencies and verify isolated research delta
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npm run typecheck
           npm run structure
-          git fetch --no-tags --depth=1 origin 8af1a6208864c02bd2164378139cb5128a8269f0
+          git fetch --no-tags --depth=1 origin 1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4
           test "$(git rev-parse HEAD:src)" = "$(git rev-parse FETCH_HEAD:src)"
+          diff -u <(printf '%s\n' '.github/workflows/git-guarded-matched-offline.yml' 'docs/plans/observed-output/GIT-GUARDED-MATCHED-GATE.md' 'scripts/observed-output/context-wire/git-guarded-matched-plan.mjs' 'scripts/observed-output/context-wire/git-guarded-matched-plan.test.mjs') <(git diff --name-only FETCH_HEAD HEAD)
+          test "$(git rev-parse HEAD:package-lock.json)" = "$(git rev-parse FETCH_HEAD:package-lock.json)"
       - name: Existing boundary and codec tests plus receipt and transport adversarial controls
         run: |
           node --import tsx --test tests/observed-request-context.test.ts

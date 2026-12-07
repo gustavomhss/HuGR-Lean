@@ -1,0 +1,46 @@
+// Every root test runs in exactly one required Linux job. Preserve historical runtime admission.
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+export const pinnedResearch = Object.freeze([
+  "tests/contract-p13-driver.test.ts",
+  "tests/contract-v11-admission.test.ts",
+  "tests/contract-v11-study.test.ts",
+  "tests/observed-json-pack-nominal.test.ts",
+  "tests/observed-json-pack-readable.test.ts",
+  "tests/observed-output-codemode-v10-study.test.ts",
+]);
+export function partitionTests(files) {
+  assert.equal(new Set(files).size, files.length, "Duplicate test path");
+  const research = [...pinnedResearch];
+  for (const file of research) assert(files.includes(file), "Missing pinned research test: " + file);
+  const general = files.filter(file => !research.includes(file));
+  assert(general.length > 0);
+  assert.deepEqual([...general, ...research].sort(), [...files].sort(), "Incomplete test inventory");
+  return { general, research };
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const files = readdirSync(new URL("../tests/", import.meta.url), { withFileTypes: true })
+    .filter(entry => entry.isFile() && entry.name.endsWith(".test.ts")).map(entry => "tests/" + entry.name).sort();
+  const groups = partitionTests(files), mode = process.argv[2];
+  assert(mode === "general" || mode === "research", "Expected general or research");
+  if (mode === "research") {
+    assert.equal(process.platform, "linux"); assert.equal(process.arch, "x64");
+    assert.equal(process.version, "v24.22.3");
+    assert.equal(createHash("sha256").update(readFileSync(process.execPath)).digest("hex"),
+      "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01");
+  }
+  console.log(JSON.stringify({ mode, node: process.version, totalFiles: files.length, generalFiles: groups.general.length,
+    researchFiles: groups.research, selectedFiles: groups[mode] }));
+  const args = [...(mode === "research" ? ["--max-old-space-size=384"] : []), "--import", "tsx", "--test",
+    "--test-concurrency=" + (mode === "research" ? "1" : "2"), ...groups[mode]];
+  const result = spawnSync(process.execPath, args, { cwd: root, stdio: "inherit" });
+  if (result.error) throw result.error;
+  assert.equal(result.signal, null, "Test process terminated by signal");
+  process.exitCode = result.status ?? 1;
+}

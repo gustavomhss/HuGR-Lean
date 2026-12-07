@@ -12,6 +12,7 @@ Compiled-entry tests and clean-installed package/bin smoke are separate evidence
 - Core owns filtering and RawStore owns persistence. The `hugr-lean` command consumes supplied observations.
 - `hugr-lean launch -- PROGRAM [ARGS...]` activates the collector through inherited `SHELL` and `PATH` shell lookup. See [native shell selection](MANUAL.md#native-shell-selection).
 - `hugr-lean-shell` delegates to the real shell and collects eligible command output outside the command's process group. See [native shell selection](MANUAL.md#native-shell-selection).
+- The development candidate routes explicitly scoped native pod JSON through `kubectl-native.ts`, `kubectl-context.ts` and `kubectl-shell.ts`. The CLI owns command/process admission; the unchanged pure v2 representation owns evidence and self-contained recovery. See [candidate pod JSON](MANUAL.md#candidate-pod-json-integration) and the [qualification protocol](../../docs/benchmark/kubectl-native-protocol-2026-12-07.md).
 - [package.json](../../package.json) declares both bins. `tests/cli.test.ts` and `tests/cli-shell.test.ts` exercise their compiled entry points.
 
 Read [ownership](OWNERSHIP.md), [maintenance](MAINTENANCE.md), [manual](MANUAL.md), [blast radius](BLAST_RADIUS.md), and [coverage](../../docs/COVERAGE.md).

@@ -5,6 +5,7 @@ import { filter } from "../core/index.js";
 import { tokenizeCommand } from "../core/command.js";
 import { filterBunSession, knownBunSessionLine, matchBunSession } from "../profiles/bun-session.js";
 import { matchTurboCommand, turboLineGate, turboMaxLineLength } from "../profiles/turbo.js";
+import { admitKubectlPodsJson, kubectlPodsJsonTerminalReport } from "./kubectl-native.js";
 
 const limit = 4 * 1024 * 1024;
 
@@ -26,6 +27,8 @@ function decode(chunks: readonly Buffer[], size: number): string {
 function reduced(command: string, chunks: readonly Buffer[], size: number): string | undefined {
   try {
     const output = decode(chunks, size);
+    const argv = tokenizeCommand(command);
+    if (argv && admitKubectlPodsJson(argv)) return kubectlPodsJsonTerminalReport(argv)?.reduce(output);
     const result = filter({ source: "shell", command, output, termination: { kind: "exited", code: 0 },
       completeness: "complete", presentation: "unknown" });
     if ("replacement" in result) return result.replacement;
@@ -51,6 +54,7 @@ function liveReport(knownLine: (line: string) => boolean, maxLineLength = 4096) 
 async function relay(command: string) {
   const argv = tokenizeCommand(command);
   const turbo = argv && matchTurboCommand(argv);
+  const kubectl = argv && admitKubectlPodsJson(argv);
   const stdout = new Socket({ fd: 0, readable: true, writable: false });
   const stderr = turbo ? undefined : new Socket({ fd: 3, readable: true, writable: false });
   const status = new Promise<unknown>((resolve) => {
@@ -114,6 +118,7 @@ async function relay(command: string) {
           bytes += chunk.length;
           if (liveOut) inspectReportChunk(liveOut(chunk), !immediateOut);
           if (liveTurbo) inspectReportChunk(liveTurbo(chunk), true, chunk.at(-1) === 10 ? 5000 : 500);
+          if (kubectl) inspectReportChunk(true, true);
           if (immediateOut) await forward(stdout, process.stdout, chunk);
         } else {
           enablePassthrough();

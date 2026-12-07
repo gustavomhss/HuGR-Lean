@@ -1,0 +1,301 @@
+{
+  "schema": "hugr-lean/kubectl-pods-json-v2-k3-r2-holdout/1",
+  "campaignId": "kubectl-pods-json-v2-k3-r2-20261207",
+  "designedAt": "2026-12-07T13:59:38Z",
+  "baseCommit": "8579d242094a38892a64b6530d74515472cb8b50",
+  "frozenCodecSha": "31ec4d88b5fcc3fda1934fd143bd13136ebda609",
+  "frozenJudgeSha256": "dbacf5d55d5d1d1a0524671a4c6b3ae086507873e573c154adaf49945b61ffa8",
+  "freezeRecord": "docs/benchmark/kubectl-pods-json-v2-k3-freeze.json",
+  "questionProtocol": "docs/benchmark/kubectl-pods-json-v2-k3-r2-question.json",
+  "campaignRecord": "docs/benchmark/kubectl-pods-json-v2-k3-r2-campaign.json",
+  "cases": [
+    "cart",
+    "dispatch"
+  ],
+  "control": {
+    "topology": "blocked real rolling update: maxSurge=1 and maxUnavailable=0; old and new ReplicaSets of the same Deployment remain observed",
+    "rolloutStrategy": {
+      "type": "RollingUpdate",
+      "maxSurge": 1,
+      "maxUnavailable": 0
+    },
+    "probe": {
+      "kind": "exec",
+      "commandTemplate": [
+        "test",
+        "-f",
+        "GROUP_READY_FILE"
+      ],
+      "periodSeconds": 2,
+      "failureThreshold": 1
+    },
+    "healthyCommand": [
+      "sleep",
+      "3600"
+    ],
+    "ownershipRule": "Bind baseline pods to baseline ReplicaSet UID. Bind old/new current pods to two distinct native ReplicaSet UIDs with the same native Deployment controller UID; both generations must have at least one observed pod. Require distinct numeric deployment.kubernetes.io/revision, distinct pod-template-hash labels, different spec.template and the declared old/new image transition. Validate native before/after owner snapshots and exact command receipts. Distinct Deployments remain separate.",
+    "initAction": "each successful nonrestartable init creates its group's readyFile and writes a group marker; no init fault is introduced",
+    "initScoringRule": "Preserve natural successful init status. If an unready pod has a completed nonrestartable init with ready=false, the frozen judge cannot score it safely: preserve the capture and stop before inference. Never edit native bytes or recapture to improve scorer compatibility.",
+    "literalStatusRule": "Read names, ordering, original /items indices, container status ordering, timestamps and current reasons only from the fixed pods.json. Exactly one new rollout pod has the declared waiting image-pull container; one distinct baseline pod has the declared running-but-unready readiness container. All other regular containers are ready=true. Never infer status from warnings or relabel the fixed observation.",
+    "id": "cart",
+    "cohort": "exposed cart control family revised before r2 to include a real blocked rollout; not an independent holdout",
+    "recipe": "r2 pre-observation cart rollout design; earlier JsonCapture.mixed had one ReplicaSet and remains historical only",
+    "creationOrder": [
+      "cart"
+    ],
+    "groups": [
+      {
+        "id": "service",
+        "deployment": "cart",
+        "replicas": 12,
+        "containerOrder": [
+          "api",
+          "log-agent"
+        ],
+        "initContainer": "seed-cart",
+        "readinessContainer": "api",
+        "readyFile": "/run/cart/live",
+        "environment": [],
+        "terminationGracePeriodSeconds": 9,
+        "memoryRequest": "4Mi",
+        "memoryLimit": "32Mi"
+      }
+    ],
+    "commonLabel": {
+      "app": "cart"
+    },
+    "groupLabelKey": "cart.example/group",
+    "sharedVolume": {
+      "name": "cart-state",
+      "type": "emptyDir",
+      "mount": "/run/cart"
+    },
+    "rolloutDeployment": "cart",
+    "rolloutGroup": "service",
+    "rolloutAnnotation": {
+      "cart.example/revision": "r2-pull"
+    },
+    "imagePullFault": {
+      "selection": "the unique new pod after the blocked rollout",
+      "container": "api",
+      "image": "registry.invalid/lean-test/cart-api:missing"
+    },
+    "retainedWarning": {
+      "group": "service",
+      "selection": "last baseline pod in lexical order",
+      "container": "api",
+      "action": "remove live, await Warning and unready, restore live and await Ready before the rollout"
+    },
+    "readinessFault": {
+      "group": "service",
+      "selection": "second baseline pod in lexical order",
+      "container": "api",
+      "action": "remove live after the new rollout image-pull failure is present"
+    },
+    "sequence": [
+      "Create cart with twelve replicas and await all Ready; preserve the baseline PodList and native ownership records.",
+      "Fix baseline pod selections before any fault.",
+      "Generate and recover a Warning on the last baseline pod.",
+      "Change the cart Deployment template api image to the fixed nonexistent image and add the fixed rollout annotation; await one new pod under a distinct ReplicaSet with a waiting image-pull container while all twelve baseline pods remain.",
+      "Remove the ready marker from the second baseline pod and await running-but-unready api plus Warning.",
+      "Capture updated native owners and exactly one fixed PodList; preserve warnings and after-snapshot separately."
+    ],
+    "expectedBaselinePods": 12,
+    "expectedObservedPods": 13,
+    "expectedDeployments": 1,
+    "expectedBaselineReplicaSets": 1,
+    "expectedReplicaSets": 2,
+    "expectedNewRolloutPods": 1,
+    "expectedUnreadyPods": 2,
+    "expectedUnreadyRegularContainers": 2
+  },
+  "holdout": {
+    "id": "dispatch",
+    "cohort": "independent post-freeze workload for r2; no native capture, renderer output, token count or model answer observed at design",
+    "topology": "two independent Deployments with different configurations; workers undergo a blocked real rolling update and gateway remains stable",
+    "creationOrder": [
+      "dispatch-workers",
+      "dispatch-gateway"
+    ],
+    "groups": [
+      {
+        "id": "workers",
+        "deployment": "dispatch-workers",
+        "replicas": 5,
+        "containerOrder": [
+          "journal",
+          "metrics",
+          "scheduler"
+        ],
+        "initContainer": "seed-worker",
+        "readinessContainer": "scheduler",
+        "readyFile": "/run/dispatch/worker-live",
+        "environment": [
+          {
+            "name": "ZONE",
+            "value": "east"
+          },
+          {
+            "name": "PIPELINE",
+            "value": "claim\nack"
+          },
+          {
+            "name": "QUEUE",
+            "value": "outbound"
+          }
+        ],
+        "terminationGracePeriodSeconds": 7,
+        "memoryRequest": "5Mi",
+        "memoryLimit": "40Mi"
+      },
+      {
+        "id": "gateway",
+        "deployment": "dispatch-gateway",
+        "replicas": 5,
+        "containerOrder": [
+          "metrics",
+          "router",
+          "journal"
+        ],
+        "initContainer": "seed-gateway",
+        "readinessContainer": "router",
+        "readyFile": "/run/dispatch/gateway-live",
+        "environment": [
+          {
+            "name": "ZONE",
+            "value": "central"
+          },
+          {
+            "name": "PIPELINE",
+            "value": "validate\nroute"
+          },
+          {
+            "name": "ROUTE_MODE",
+            "value": "priority"
+          }
+        ],
+        "terminationGracePeriodSeconds": 11,
+        "memoryRequest": "6Mi",
+        "memoryLimit": "48Mi"
+      }
+    ],
+    "commonLabel": {
+      "app": "dispatch"
+    },
+    "groupLabelKey": "dispatch.example/group",
+    "sharedVolume": {
+      "name": "dispatch-state",
+      "type": "emptyDir",
+      "mount": "/run/dispatch"
+    },
+    "initAction": "each successful nonrestartable init creates its group's readyFile and writes a group marker; no init fault is introduced",
+    "healthyCommand": [
+      "sleep",
+      "3600"
+    ],
+    "probe": {
+      "kind": "exec",
+      "commandTemplate": [
+        "test",
+        "-f",
+        "GROUP_READY_FILE"
+      ],
+      "periodSeconds": 2,
+      "failureThreshold": 1
+    },
+    "sequence": [
+      "Create workers, await rollout; create gateway, await rollout; require ten baseline pods Ready and preserve baseline PodList/owner records.",
+      "Fix selections from each group's lexically sorted baseline names before any fault.",
+      "Change only workers Deployment template journal image to the fixed nonexistent image and add the fixed rollout annotation; await exactly one new pod under a distinct ReplicaSet while all ten baseline pods remain.",
+      "Remove worker-live from the last baseline workers pod; await Warning and unready; restore the marker and await Ready.",
+      "Remove gateway-live from the second baseline gateway pod; await running-but-unready router plus Warning.",
+      "Capture updated native owners and exactly one fixed PodList; preserve warnings and after-snapshot separately without relabeling."
+    ],
+    "imagePullFault": {
+      "group": "workers",
+      "selection": "the unique new workers pod after the blocked rollout",
+      "container": "journal",
+      "image": "registry.invalid/lean-test/dispatch-journal:missing"
+    },
+    "retainedWarning": {
+      "group": "workers",
+      "selection": "last baseline workers pod in lexical order",
+      "container": "scheduler",
+      "action": "remove worker-live, await Warning and unready, restore worker-live, await Ready"
+    },
+    "readinessFault": {
+      "group": "gateway",
+      "selection": "second baseline gateway pod in lexical order",
+      "container": "router",
+      "action": "remove gateway-live after the independent image-pull and recovered-warning sequence"
+    },
+    "expectedObservedPods": 11,
+    "expectedDeployments": 2,
+    "expectedReplicaSets": 3,
+    "expectedPodsPerGroup": {
+      "workers": 6,
+      "gateway": 5
+    },
+    "expectedUnreadyPods": 2,
+    "expectedUnreadyRegularContainers": 2,
+    "ownershipRule": "Bind baseline pods to baseline ReplicaSet UID. Bind old/new current pods to two distinct native ReplicaSet UIDs with the same native Deployment controller UID; both generations must have at least one observed pod. Require distinct numeric deployment.kubernetes.io/revision, distinct pod-template-hash labels, different spec.template and the declared old/new image transition. Validate native before/after owner snapshots and exact command receipts. Distinct Deployments remain separate.",
+    "literalStatusRule": "Read names, ordering, original /items indices, container status ordering, timestamps and current reasons only from the fixed pods.json. Exactly one new rollout pod has the declared waiting image-pull container; one distinct baseline pod has the declared running-but-unready readiness container. All other regular containers are ready=true. Never infer status from warnings or relabel the fixed observation.",
+    "initScoringRule": "Preserve natural successful init status. If an unready pod has a completed nonrestartable init with ready=false, the frozen judge cannot score it safely: preserve the capture and stop before inference. Never edit native bytes or recapture to improve scorer compatibility.",
+    "rolloutStrategy": {
+      "type": "RollingUpdate",
+      "maxSurge": 1,
+      "maxUnavailable": 0
+    },
+    "rolloutDeployment": "dispatch-workers",
+    "rolloutGroup": "workers",
+    "rolloutAnnotation": {
+      "dispatch.example/revision": "r2-pull"
+    },
+    "expectedBaselinePods": 10,
+    "expectedBaselineReplicaSets": 2,
+    "expectedNewRolloutPods": 1
+  },
+  "designInputs": [
+    "Published negative first campaign and diagnostic failure categories",
+    "Frozen judge contract and renderer/recovery freeze",
+    "Existing native lifecycle and pinned binaries/images",
+    "Prior workload exposure inventory",
+    "Revised common-question hypothesis: evidence scope and original indices",
+    "Pre-observation review of the brief's same-Deployment old/new ReplicaSet requirement"
+  ],
+  "designExcludedInputs": [
+    "dispatch native capture bytes",
+    "dispatch renderer output",
+    "dispatch token reduction",
+    "dispatch model answers",
+    "any answer-derived fixture or generated oracle"
+  ],
+  "modelRequestsForThisCampaignAtDesign": 0,
+  "nativeCaptureRequestsForDispatchAtDesign": 0,
+  "retuningAfterObservationAllowed": false,
+  "rendererOrJudgeChangeAllowed": false,
+  "fixedObservationRecaptureAllowed": false,
+  "activation": false,
+  "designRevision": 2,
+  "supersedes": {
+    "commit": "8500cb718d54bdd76e5bb9cc6baa5678e0c5f1cc",
+    "record": "docs/benchmark/kubectl-pods-json-v2-k3-r2-holdout-proposal.json",
+    "sha256": "1fdc6065cfc92078c9fd7de8d00f5bd12c5ae5efb6a17d1ae4460b1ebcb72c51",
+    "designedAt": "2026-12-07T13:47:21Z",
+    "reason": "Pre-observation review found that neither the prior cart recipe nor the proposed dispatch topology exercised old/new ReplicaSets of the same Deployment, as required by the brief. Revise scope before capture or inference; do not reinterpret earlier evidence.",
+    "nativeCapturesAtRevision": 0,
+    "modelRequestsAtRevision": 0,
+    "rendererMeasurementsAtRevision": 0
+  },
+  "scope": {
+    "sameDeploymentRolloutRequiredForBothCases": true,
+    "measuredValueGateCannotWaiveRolloutEvidence": true,
+    "broaderK2StillSeparate": [
+      "missing/conflicting controller identities",
+      "varied node and image digest coverage",
+      "missing/conflicting status identity coverage",
+      "all unknown-field and hostile-input preservation cases"
+    ],
+    "noRetrospectiveRolloutClaimForOldCaptures": true
+  }
+}

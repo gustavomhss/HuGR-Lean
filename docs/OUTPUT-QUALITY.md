@@ -9,7 +9,7 @@ the right issue and next action with fewer follow-up calls.
   competes with diagnostics. Include a successful run with warnings, a failure,
   an unfamiliar output and a quiet control. Pin commands, tool versions, inputs,
   Git state and environments. Record stdout, stderr, exit status and completeness.
-- Compare native output, Lean and the equivalent supported RTK and LeanCTX paths.
+- Compare native output, Lean and equivalent supported external comparison paths.
   Reuse the same captured execution where the filters accept it. If a product
   runs a different command or reporter, record that difference and report that
   result separately. Include the default behavior and pin product versions.

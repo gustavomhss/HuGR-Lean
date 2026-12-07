@@ -2,6 +2,37 @@
 
 Internal, pure full-stream parsers for narrow native success grammars and explicit structured interchange formats; the core owns final size acceptance.
 
+The v1 `kubectl-pods-json.ts` and its view/codec files are a **pure, unregistered prototype** for the
+explicit native `kubectl get pods ... -o json` command. They validate a complete
+supported JSON List, identify values by actual member paths and UTF-16 spans,
+and associate each status with its named container. Shared configuration requires
+literal equality across every observed group member. Events are unavailable.
+The self-contained view factors repeated JSON values and an exactly reversible
+layout; the decoder checks complete original bytes, SHA-256 and the regenerated
+display. The candidate CLI exposes `hugr-lean recover kubectl-pods-json` for this
+format, but the comparison is not a `Profile`, public package export, automatic
+reducer or `hugr-lean on` route. The [first JSON measurements](../../docs/benchmark/kubectl-pods-json-results-2026-12-06.md)
+missed the 40% token threshold in both cases and both client versions. No model
+trial or activation followed, as required by the [K1–K6 contract](../../docs/KUBECTL-PODS-BRIEF.md).
+
+The versioned `kubectl-pods-json-v2*.ts` representation uses shared structures and
+exact deltas plus a compact evidence index. Its recovery command is
+`hugr-lean recover kubectl-pods-json-v2`. V1 decoding remains unchanged. Counts on
+the already exposed workload designs are feasibility/regression evidence, not
+fresh K3 qualification. The completed r2 campaign recorded 30/30 correct
+responses; its original timing criterion remained negative. The user subsequently
+accepted the observed 67–76% complete-view token reduction and authorized native
+qualification of this unchanged representation. The development candidate's
+[CLI route](../cli/MANUAL.md#candidate-pod-json-integration) owns activation,
+command grammar, identity and process checks. These modules remain pure, outside
+the profile and automatic registries; v1 and describe routes stay unactivated.
+
+The other `kubectl-pods*.ts` files retain the historical describe-text research.
+Its measured views and separate recovery codec do not establish arbitrary source
+ownership in describe text. `kubectl describe pods` remains native. The
+[historical evaluation](../../docs/benchmark/kubectl-pods-native-gate-2026-12-06.md)
+applies only to its recorded inputs, not to the new JSON representation.
+
 ## Scope
 - [runners.ts](runners.ts) is a compatibility collection; defaults delegate existing Cargo/Go behavior through [cargo-test.ts](cargo-test.ts), [cargo-build.ts](cargo-build.ts) and [go-test-text.ts](go-test-text.ts), and reuse [pytest.ts](pytest.ts) plus [node-test.ts](node-test.ts) TAP.
 - [formats.ts](formats.ts): `jest`, `vitest`, `git-status`, `rg`; its compatibility `tsc` stub is excluded from defaults. [tsc.ts](tsc.ts) supplies actual T01 timestamp-only reduction.

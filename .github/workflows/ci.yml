@@ -11,6 +11,11 @@ on:
         required: false
         default: false
         type: boolean
+      linux_only:
+        description: Run the complete check job on Linux only
+        required: false
+        default: false
+        type: boolean
 concurrency:
   group: verify-${{ github.run_id }}-${{ github.run_attempt }}
   cancel-in-progress: false
@@ -74,8 +79,10 @@ jobs:
         env:
           CANDIDATE_SHA: ${{ inputs.candidate_sha }}
         run: node scripts/observed-output/resources.mjs "$RUNNER_TEMP/observed-resources"
-      - name: Freeze complete utility requests without provider calls
-        run: node scripts/observed-output/utility.mjs --out "$RUNNER_TEMP/observed-utility"
+      - name: Freeze complete research utility requests without provider calls
+        run: |
+          research_module=$(node scripts/observed-output/research-injection.mjs --prepare-utility "$RUNNER_TEMP/observed-research-dist")
+          node scripts/observed-output/utility.mjs --candidate-module "$research_module" --out "$RUNNER_TEMP/observed-utility"
       - name: Upload exact candidate evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -88,18 +95,17 @@ jobs:
             ${{ runner.temp }}/observed-resources/*measurement.json
             ${{ runner.temp }}/observed-resources/report.json
             ${{ runner.temp }}/observed-utility
+            ${{ runner.temp }}/observed-research-dist/core/research-injection.js
+            ${{ runner.temp }}/observed-research-dist/core/automatic-research.js
             !${{ runner.temp }}/observed-native/broker/data/**
             !${{ runner.temp }}/observed-native/**/node_modules/**
             !${{ runner.temp }}/observed-native/**/cache/**
           if-no-files-found: error
-  check:
+  retained_research:
+    name: retained research contracts (pinned Node 24)
     if: ${{ !inputs.native_harness_only }}
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     defaults:
       run:
         shell: bash
@@ -107,6 +113,50 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.candidate_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the previously qualified Node distribution
+        env:
+          INTEGRATION_EVIDENCE: ${{ runner.temp }}/retained-research-tests
+        run: bash scripts/observed-output/integration-runtime.sh
+      - name: Verify candidate identity
+        env:
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_WORKFLOW_SHA: ${{ github.workflow_sha }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          CI_PROVENANCE_PATH: ${{ runner.temp }}/retained-research-tests/candidate.json
+        run: node scripts/ci-candidate.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run the complete pinned research partition without provider calls
+        run: node scripts/ci-test-partition.mjs research 2>&1 | tee "$RUNNER_TEMP/retained-research-tests/tests.tap"
+      - name: Retain runtime, candidate and test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: retained-research-${{ inputs.candidate_sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/retained-research-tests
+          if-no-files-found: error
+  check:
+    if: ${{ !inputs.native_harness_only }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.linux_only && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest","windows-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      actions: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -131,8 +181,31 @@ jobs:
       - run: npm ci
       - run: npm run structure
       - run: npm run typecheck
-      - name: Test with bounded file concurrency
-        run: node --import tsx --test --test-concurrency=2 tests/*.test.ts
+      - name: Read pinned inputs for deterministic installed kubectl proof
+        if: matrix.os == 'ubuntu-latest'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/kubectl-native-fixtures.py --client-version v1.37.0 \
+            --output "$RUNNER_TEMP/kubectl-native-fixtures"
+      - name: Check offline kubectl native proof prerequisites
+        id: kubectl_preflight
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          if ! test -x /bin/zsh; then
+            sudo apt-get update -qq
+            sudo apt-get install -y zsh
+          fi
+          python3 scripts/kubectl-native-test.py --fixtures "$RUNNER_TEMP/kubectl-native-fixtures" \
+            --require-sock-diag --receipt "$RUNNER_TEMP/kubectl-native-offline.json"
+      - name: Test with bounded file concurrency (general partition)
+        run: node scripts/ci-test-partition.mjs general
+      - name: Check offline kubectl benchmark evidence
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python3 scripts/kubectl-pods-k3-judge-test.py
+          python3 scripts/kubectl-pods-k3-openrouter-test.py
+          python3 scripts/kubectl-pods-k3-four-arm-test.py
       - run: npm run build
       - run: npm run smoke
       - run: npm pack --dry-run
@@ -214,12 +287,49 @@ jobs:
             materials: materials.map(file => ({ path: file, sha256: createHash('sha256').update(readFileSync(file)).digest('hex') })) }, null, 2) + '\n');
           cpSync(process.env.IDENTITY_PATH, path.join(dir, 'candidate-identity.json'));
           NODE
+      - name: Check deterministic installed kubectl process and recovery contracts
+        id: kubectl_replay
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python3 scripts/kubectl-native-proof.py \
+            --lean "$RUNNER_TEMP/lean-package/consumer/node_modules/.bin/hugr-lean" \
+            --client-version v1.37.0 --shell bash --replay-only \
+            --fixtures "$RUNNER_TEMP/kubectl-native-fixtures" --output "$RUNNER_TEMP/kubectl-native-replay" \
+            --candidate-sha '${{ inputs.candidate_sha }}' --package-provenance "$RUNNER_TEMP/lean-package/package-provenance.json"
+      - name: Preserve deterministic installed kubectl proof
+        if: always() && matrix.os == 'ubuntu-latest' && steps.kubectl_preflight.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubectl-native-replay-${{ inputs.candidate_sha }}
+          path: |
+            ${{ runner.temp }}/kubectl-native-offline.json
+            ${{ runner.temp }}/kubectl-native-replay
+            ${{ runner.temp }}/kubectl-native-fixtures/fixtures.json
+            !${{ runner.temp }}/kubectl-native-replay/**/node_modules/**
+            !${{ runner.temp }}/kubectl-native-replay/**/home/cache/**
+            !${{ runner.temp }}/kubectl-native-replay/**/home/data/**
+            !${{ runner.temp }}/kubectl-native-replay/**/home/state/**
+          if-no-files-found: error
+      - name: Build the pinned observer for the native Docker terminal proof
+        id: docker_observer
+        if: matrix.os == 'ubuntu-latest'
+        run: python3 scripts/docker_strace_build.py "$RUNNER_TEMP/docker-strace-observer"
+      - name: Preserve the Docker observer build receipt
+        if: always() && matrix.os == 'ubuntu-latest' && steps.docker_observer.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-observer-${{ inputs.candidate_sha }}
+          path: |
+            ${{ runner.temp }}/docker-strace-observer/build.log
+            ${{ runner.temp }}/docker-strace-observer/observer-build.json
+          if-no-files-found: warn
       - name: Verify native Docker tables and terminal with the installed candidate
         id: docker_native
         if: matrix.os == 'ubuntu-latest'
         env:
           INSTALLED_LEAN: ${{ runner.temp }}/lean-package/consumer/node_modules/.bin/hugr-lean
           CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          LEAN_DOCKER_OBSERVER_MANIFEST: ${{ runner.temp }}/docker-strace-observer/observer-build.json
         run: python3 scripts/docker-ps-native-smoke.py "$INSTALLED_LEAN" --output "$RUNNER_TEMP/docker-installed"
       - name: Upload installed native Docker proof
         if: always() && matrix.os == 'ubuntu-latest' && steps.docker_native.outcome != 'skipped'
