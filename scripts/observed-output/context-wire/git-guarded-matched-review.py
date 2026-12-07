@@ -109,6 +109,15 @@ def audit(archive, run, mode):
     require(result["fixtureCountersNotProviderUsage"] == (mode == "fixture"), "fixture identity")
     rows = ledger["rows"]
     require(len(rows) == 18, "ledger size")
+    preflight_stop = result.get("stopReason") == "preflight_failure"
+    if mode == "live":
+        require(result.get("reviewMode") == "OWNER_AUTHORIZED_LEAD_REVIEW" and
+                result.get("independentReview") == "NOT_PERFORMED", "review mode mismatch")
+    if preflight_stop:
+        require(mode == "live" and result["attempts"] == 0 and
+                all(r["status"] == "NOT_ATTEMPTED" for r in rows), "preflight dispatch violation")
+        marker = strict_json((run / "preflight-stop.json").read_bytes())
+        require(marker["dispatches"] == 0, "preflight receipt mismatch")
     seen_ids = set()
     expected_files = set()
     stopped = False
@@ -124,7 +133,7 @@ def audit(archive, run, mode):
         if stopped:
             require(status == "NOT_ATTEMPTED", "dispatch after stop")
         if status == "NOT_ATTEMPTED":
-            require(stopped and row["usage"] is None and row["grade"] is None,
+            require((stopped or preflight_stop) and row["usage"] is None and row["grade"] is None,
                     "unexpected unattempted position")
             continue
         attempts += 1
@@ -191,7 +200,9 @@ def audit(archive, run, mode):
     report = dict(planSHA256=PLAN, mode=mode, attempts=attempts, complete=complete,
                   verifiedCompletedSubtotals=totals, completeReductionPercent=reduction,
                   incompleteAttemptUsageUnknown=stopped, semanticAcceptance=None,
-                  productionActivation=False, independentBlindedReviewRequired=True)
+                  productionActivation=False, reviewMode="OWNER_AUTHORIZED_LEAD_REVIEW" if mode == "live" else None,
+                  independentReview="NOT_PERFORMED", postExecutionLeadReviewRequired=True,
+                  preflightStoppedWithoutDispatch=preflight_stop)
     return report, completed
 
 
