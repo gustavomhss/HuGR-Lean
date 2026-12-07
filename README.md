@@ -65,7 +65,7 @@ src/search/index.ts:
 ```
 
 The model gets one path and every matching line with its line number. Overall token savings depend
-on the workload, tokenizer, and follow-up tool calls. See the [benchmark notes](docs/BENCHMARK_REAL.md).
+on the workload, tokenizer, and follow-up tool calls. See the [measured extension results](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/EXTENSION-RESULTS.md) and [historical benchmark notes](docs/BENCHMARK_REAL.md).
 
 ## What Lean covers
 
@@ -80,6 +80,37 @@ coverage with supported Bun installs, builds and tests, verbose `tsc` and `tsgo`
 Vite builds, Vitest runs, and ESLint reports. It also covers supported scripts run through Bun,
 npm, pnpm, and Yarn, including qualified React + TypeScript builds and tests. See the
 [terminal coverage guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#other-terminal-tools) for exact forms.
+
+### New extensions in the delivery branch (not yet published)
+
+The published version above is **v0.7.0**. The following source integrations were
+merged after that release; installing v0.7.0 from npm does not install them.
+
+| Extension | Supported workflow | Measured result |
+| --- | --- | --- |
+| Docker | Default `docker ps`, `-a`, `--all` tables | 26–29% fewer stdout bytes in three fixed captures |
+| Turborepo | Captured successful build/lint reports; warnings by package | 40.27% fewer bytes in one 32-task replay |
+| HTTP JSON | Literal `curl -q -fsS` HTTPS foreground requests | 75.65% fewer local tokens across six fixed payloads |
+| Kubernetes | Explicit namespace, equality selector and Pod JSON | 67–76% fewer first-view tokens in four fixed cases; exact original-byte recovery |
+
+These measurements use different workloads, units and capture boundaries; they
+are not a universal savings or speed claim. In particular, the Kubernetes
+end-to-end timing gate did not pass both cases. The
+[extension guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/EXTENSIONS.md)
+gives the exact commands, compatible shells/hosts, real before-and-after evidence
+and recovery limits. See the
+[results and qualification index](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/EXTENSION-RESULTS.md)
+for denominators, source pins and negative controls.
+
+GitHub Actions matrix-log support is still pending (#193/#217). Kafka/multi-hop,
+complete-request and Git context compression, and continuous event-stream
+reducers are not active product capabilities. The guarded Git matched study (#218)
+passed 71.89% actual complete-token reduction with all 288 facts correct on its
+controlled synthetic replay; it is not shipped functionality. The
+[research ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/RESEARCH.md)
+records the individual dispositions without promoting experimental results. See the
+[complete feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)
+and [architecture map](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/ARCHITECTURE.md).
 
 ## Standalone use
 

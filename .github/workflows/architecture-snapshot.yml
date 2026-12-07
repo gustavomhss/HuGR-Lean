@@ -1,0 +1,129 @@
+name: Verify Lean architecture and feature ledger
+on:
+  push:
+    branches: [codex/lean-architecture-audit-20261207]
+permissions:
+  contents: read
+jobs:
+  architecture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.17.1'
+      - name: Check exact scope and preserve historical release bodies
+        run: |
+          set -euo pipefail
+          base=e89aa0802033b036be73824b89c139dc35fe47c0
+          git merge-base --is-ancestor "$base" HEAD
+          git merge-base --is-ancestor 0a19786a8ab0dd57fa3d7f09d0394b816eea9c7d HEAD
+          python3 - "$base" <<'PY'
+          import pathlib,re,subprocess,sys
+          base=sys.argv[1]
+          def git(*a):return subprocess.check_output(["git",*a])
+          allowed={".github/workflows/architecture-snapshot.yml","scripts/check-architecture.mjs","tests/architecture-ledger.test.ts"}
+          changed=git("diff","--name-only",base,"HEAD").decode().splitlines()
+          assert changed and all(p.endswith(".md") or p in allowed for p in changed),changed
+          for p in ("CHANGELOG.md","docs/RELEASE.md"):
+              original=git("show",base+":"+p)
+              current=pathlib.Path(p).read_bytes()
+              pattern=rb"(?m)^## \d+\.\d+\.\d+ "
+              a=re.search(pattern,original);b=re.search(pattern,current)
+              assert a and b and original[a.start():]==current[b.start():],p
+          print(f"{len(changed)} scoped docs/developer verification paths; numbered release bodies unchanged")
+          PY
+          git diff --exit-code "$base" HEAD -- package.json package-lock.json fixtures ':!fixtures/**/*.md'
+          git diff --exit-code "$base" HEAD -- src ':!src/**/*.md'
+      - name: Verify current documentation relative file and heading links
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import collections,pathlib,posixpath,re,subprocess,urllib.parse
+          paths=set(subprocess.check_output(["git","ls-files","-z"]).decode().split("\0"))
+          dirs={str(a) for p in paths for a in pathlib.PurePosixPath(p).parents}
+          active=["README.md","PLAN.md","CHANGELOG.md","AGENTS.md","CONTRIBUTING.md","SECURITY.md",
+            "docs/COVERAGE.md","docs/DELIVERY.md","docs/DISTRIBUTION.md","docs/EXTENSIONS.md",
+            "docs/KUBECTL-PODS-BRIEF.md","docs/OUTPUT-QUALITY.md","docs/RELEASE.md","docs/RESEARCH.md",
+            "docs/benchmark/EXTENSION-RESULTS.md","docs/STRUCTURED-TOOLS.md","docs/OPENCODE.md",
+            "docs/PLUG-AND-PLAY-PLAN.md","docs/FEATURES.md","docs/ARCHITECTURE.md",
+            "docs/plans/observed-output/GIT-GUARDED-MATCHED-GATE.md",
+            "docs/plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md"]
+          active+=sorted(str(p) for p in pathlib.Path("src").glob("*/*.md"))
+          def outside_fences(text):
+              fence=None
+              for line in text.splitlines():
+                  m=re.match(r"^\s{0,3}(`{3,}|~{3,})",line)
+                  if m:
+                      if fence is None:fence=m.group(1)[0]
+                      elif m.group(1)[0]==fence:fence=None
+                      continue
+                  if fence is None:yield line
+              assert fence is None,"unclosed Markdown fence"
+          def anchors(file):
+              seen=collections.Counter()
+              result=set()
+              for line in outside_fences(pathlib.Path(file).read_text()):
+                  m=re.match(r"^#{1,6}\s+(.+?)(?:\s+#+)?$",line)
+                  if not m:continue
+                  slug=re.sub(r"[^\w\- ]","",re.sub(r"[`*_~]","",m.group(1)).lower().strip()).replace(" ","-")
+                  result.add(slug if not seen[slug] else slug+"-"+str(seen[slug]));seen[slug]+=1
+              return result
+          count=0; errors=[]
+          branch_prefix="https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/"
+          for file in active:
+              assert file in paths,file
+              for line in outside_fences(pathlib.Path(file).read_text()):
+                  for match in re.finditer(r"\]\(([^)\s]+)\)",line):
+                      ref=urllib.parse.unquote(match.group(1))
+                      absolute=ref.startswith(branch_prefix)
+                      if absolute:ref=ref[len(branch_prefix):]
+                      elif ref.startswith(("https:","http:","mailto:")):continue
+                      name,_,anchor=ref.partition("#")
+                      target=posixpath.normpath(name if absolute else posixpath.join(posixpath.dirname(file),name)) if name else file
+                      count+=1
+                      if target not in paths and target not in dirs:errors.append((file,ref,"missing target"));continue
+                      if anchor and target.endswith(".md") and anchor not in anchors(target):
+                          errors.append((file,ref,"missing heading"))
+          assert not errors,errors
+          print(f"{len(active)} current docs; {count} local/current-branch inline targets verified. Historical external URLs not re-fetched.")
+          PY
+      - name: Install locked dependencies and verify structure and boundaries
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run structure
+          npm run typecheck
+          node scripts/check-architecture.mjs > "$RUNNER_TEMP/architecture.json"
+          node --import tsx --test tests/architecture-ledger.test.ts tests/structure.test.ts
+      - name: Run complete general Linux partition
+        run: node scripts/ci-test-partition.mjs general
+      - name: Build and verify installed package
+        run: |
+          npm run build
+          npm run smoke
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lean-architecture-${{ github.sha }}
+          path: ${{ runner.temp }}/architecture.json
+          if-no-files-found: warn
+  retained-research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install exact qualified Node distribution
+        env:
+          INTEGRATION_EVIDENCE: ${{ runner.temp }}/retained-research
+        run: bash scripts/observed-output/integration-runtime.sh
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Complete retained research partition (offline inference)
+        run: node scripts/ci-test-partition.mjs research

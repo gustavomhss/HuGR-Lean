@@ -14,6 +14,22 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
+## Next release preparation (unversioned, not published)
+
+The [delivery branch](https://github.com/gustavomhss/HuGR-Lean/tree/delivery/github-ready)
+contains integrated changes after v0.7.0, including Docker tables, Turborepo
+warning navigation, native foreground HTTP JSON and native Kubernetes pod JSON.
+See the [unreleased changelog](../CHANGELOG.md#unreleased--integrated-delivery-source),
+[extension guide](EXTENSIONS.md), [qualification and benchmarks](benchmark/EXTENSION-RESULTS.md)
+and [research ledger](RESEARCH.md). Use the [feature ledger](FEATURES.md) to distinguish integrated routes from registered identity-only and qualified research. The final integrated Kubernetes candidate
+passed Linux and the installed matrix; this is not a new release receipt.
+
+Before assigning a new version or tag, verify the intended final tree and
+package, review documentation/status, complete the applicable release checks,
+and obtain release authorization. Do not include pending #193/#217 or advertise
+held Kafka/complete-request experiments or the research-only guarded Git PASS (#218) as active capabilities.
+The numbered release sections below remain unchanged.
+
 ## 0.7.0 — 2026-12-03
 
 ```sh

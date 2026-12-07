@@ -1,5 +1,9 @@
 # Distribution status
 
+## Current version and delivery source
+
+The last versioned publication recorded in the repository is [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0), with [release notes](RELEASE.md#070--2026-12-03). The December delivery tree contains newer integrated features but still declares version 0.7.0. See [current delivery status](DELIVERY.md), [extension guide](EXTENSIONS.md), and [exact candidate package receipts](benchmark/EXTENSION-RESULTS.md). Do not identify any rebuilt delivery tarball with the published artifact solely by its filename or manifest version. The historical v0.4.0 hashes below identify that artifact only.
+
 ## Published 0.4.0
 
 - npm package: [`hugr-lean@0.4.0`](https://www.npmjs.com/package/hugr-lean/v/0.4.0).

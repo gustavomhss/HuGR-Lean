@@ -1,5 +1,7 @@
 # Tool-output quality evaluation
 
+**Current results index (2026-12-07):** the [extension results](benchmark/EXTENSION-RESULTS.md) consolidate the Docker and Turborepo byte measurements, HTTP JSON lexical/token comparison and Kubernetes model-quality and latency outcomes. The [research ledger](RESEARCH.md) retains negative and incomplete utility evaluations. The planned same-workload study below is not a claim that those separate studies have been run.
+
 ## Comparison on the same workload
 
 Status is planned. The primary question is whether a person or agent can identify

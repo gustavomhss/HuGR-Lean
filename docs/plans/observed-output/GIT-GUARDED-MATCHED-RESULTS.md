@@ -57,5 +57,4 @@ Qualified fixture/audit source: `72c21b65ff64c5ac82d86969222267c221db8bf5`.
 Single live launch source: `44d1cf8b7fbbafa636e3d846978934404f42142b`.
 
 No previous STOP/HOLD result was rewritten. No further inference or optimization
-is requested for this campaign. Research evidence may be integrated without
-changing default behavior, production registry, dependencies or release.
+is requested for this campaign. Research evidence was integrated in [PR #218](https://github.com/gustavomhss/HuGR-Lean/pull/218), merge `e89aa0802033b036be73824b89c139dc35fe47c0` on `delivery/github-ready`, after [exact-head offline CI](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47924208077). Delivered-tree comparison found zero differences from the tested candidate. Default behavior, production registry, dependencies and release remain unchanged. See the [feature ledger](../../FEATURES.md) for current product/research status.
