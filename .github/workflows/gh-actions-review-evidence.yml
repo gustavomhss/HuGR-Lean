@@ -1,0 +1,46 @@
+name: Matrix-log evidence review (proposal only)
+on:
+  push:
+    branches: [codex/lean-gh-review-evidence]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      GH_PROMPT_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Prepare isolated bounded receipt directory
+        run: |
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-review-evidence"
+          mkdir -p "$EVIDENCE_DIR"
+          printf '%s\n' "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Rebuild and install the exact delivery-equivalent package
+        run: node scripts/gh-actions-package.mjs
+      - name: Verify historical run provenance, archives, independent predicates and negative controls
+        run: python3 -B docs/evidence/gh-actions-logs/review-admission/verify.py
+      - name: Retain bounded reconciliation only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-review-reconciliation-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/gh-review-evidence/package-provenance.json
+            ${{ runner.temp }}/gh-review-evidence/review-reconciliation.json
+          if-no-files-found: error

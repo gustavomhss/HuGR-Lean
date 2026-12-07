@@ -1,0 +1,18 @@
+# Proposed review admission for matrix-log qualification
+
+The original required exact-head aggregate remains unchanged and failed at 3a52f67. This branch supplies an independently checkable handoff, **not a green replacement acceptance check**. No change in merge authority is proposed as an automatic consequence.
+
+## Evidence rules
+
+1. Deterministic product regression, typecheck/build, mutation restoration, exact recovery and process safety must pass on the delivery SHA. At 3a52f67, the complete 2,524-test suite passed without skips, and 19/19 preservation mutations were killed and restored.
+2. Native delivery is deterministic evidence. OpenHands delivery, Codex native preservation and OpenCode native preservation passed at the delivery SHA. Do not claim compact support for the two fallback routes.
+3. A successful empirical answer or named-source observation is evidence of an actual capability, not a success-rate guarantee. Permit separately attributed historical observations for lead review only if the production, tests, verification scripts, build configuration and dependency objects are unchanged, the installed executable distribution is identical, the original proof and archive provenance are verified, and all later failures remain visible. The prior named and strict-answer observations used the same prior package. The current archive differs in source attribution; executable identity does not imply byte-identical tarballs.
+4. An unavailable external source is distinct from a bad rendered view. Only the explicitly recorded no-eligible-source result with no renderer invocation and no unrelated missing cases is eligible for this reconciliation. A bad model answer remains rejected. A deterministic delivery, package, recovery, source-oracle or integrity failure cannot be admitted through an earlier passing observation.
+5. No archive can be replaced by a typed summary: verify the original run/attempt/job, artifact ID, advertised size/digest, downloaded bytes and bound receipts. Regrade the archived strict answer with the unchanged original grader. Rebuild and install the candidate and verify the exact distribution manifest. Missing/expired artifact, changed source or altered receipt fails closed. Full raw logs are not available in retained archives, so this is a verification of historical hosted receipts, not raw-log replay.
+6. Separate test reliability/coverage from product acceptance. A single positive observation does not establish general reliability, universal harness compatibility, or statistical accuracy. A future policy that permits this evidence instead of simultaneous external success must be expressly adopted by the lead. Until then the strict integrated gate remains mandatory and the PR stays draft.
+
+The manifest and script are limited to this campaign and pinned artifact set. No model call or fresh external log capture is necessary for this proposed review check. Eight destructive receipt counterexamples must fail, without modifying the original evidence. The current delivery package is rebuilt and installed, but the new review branch does not rerun the already completed delivery regression suite. It is not a replacement for exact-head tests after any product change.
+
+## Handoff decision
+
+Recommend accepting the deterministic product proof and independently authenticated empirical observations for lead review, retaining the exact-head live matrix as an explicit historical failed observation. If the lead adopts the proposed policy, integrate a separately named evidence-admission gate with a mandatory deterministic exact-head lane and explicit empirical status; do not relabel a failed original check. No merge, tag or publication is authorized here.

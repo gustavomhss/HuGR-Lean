@@ -1,0 +1,129 @@
+{
+  "schema": "hugr-lean/review-evidence-admission/1",
+  "repository": "gustavomhss/HuGR-Lean",
+  "delivery": "3a52f67aec44a631487a3a0b8b814c6e0f953fbb",
+  "policy": "proposal-only; no change to strict aggregate or merge authority",
+  "origins": {
+    "current": {
+      "sha": "3a52f67aec44a631487a3a0b8b814c6e0f953fbb",
+      "tree": "01b0b7163e78dc07b468476e4a1ea5e2ffad10c9",
+      "run": 47907258706,
+      "attempt": 1,
+      "conclusion": "failure",
+      "workflow": ".github/workflows/gh-actions-logs.yml",
+      "workflowBlob": "bfc634960e91d33f57e814341755b5d68dd40fa2",
+      "packageSha": "96c705066637fd42f1533eb0ea357d78daeea77900849bfd44f79f5157186909",
+      "packageBytes": 295456
+    },
+    "answer": {
+      "sha": "45aa4450f38bd6abd772caa85df75e53f08c5c74",
+      "tree": "fc74994f9ee618e0d7e7a550401be7386a2b4f7f",
+      "run": 47896703513,
+      "attempt": 1,
+      "conclusion": "failure",
+      "workflow": ".github/workflows/gh-actions-logs.yml",
+      "workflowBlob": "b411bec380cea7899b3f12784945acd2c457b6ab",
+      "packageSha": "9acad7fd76a64f84ba0e6987798d8e1f83efb9faf282f5bcae2158670dcf6af2",
+      "packageBytes": 294631
+    },
+    "source": {
+      "sha": "80d4865086d429c6b8d2672b0a0803402a6ff22d",
+      "tree": "f662c6fdf7ae4a8dd618c2d115472bd328267a65",
+      "run": 47902867159,
+      "attempt": 1,
+      "conclusion": "success",
+      "workflow": ".github/workflows/gh-actions-fresh-named-source.yml",
+      "workflowBlob": "437d500b457d70f2a1eb23352245a4d53cd9041b",
+      "packageSha": "9acad7fd76a64f84ba0e6987798d8e1f83efb9faf282f5bcae2158670dcf6af2",
+      "packageBytes": 294631
+    }
+  },
+  "objects": {
+    "src": "17876edfd554e8ec2481abb44f0de4c5c628799a",
+    "scripts": "48715140c08f0ef0c7cacd3bc32fe4c0a0487c08",
+    "tests": "6001393d8d7be64ac43a18ee9a663b7282b758ab",
+    "package.json": "6681e692f0b8a1a835b75890e7eed7e1ecf88154",
+    "package-lock.json": "637909ed9795759f427a0587eab62de2ac72c554",
+    "tsconfig.build.json": "778f71d360afbf5b8091177fc781126a3c602150",
+    "tsconfig.json": "8101615ca939674f32b7c8e4aeb4a1dc9c59d032"
+  },
+  "distribution": {
+    "files": 223,
+    "sha256": "2e31ef3d854b8b8a1d7a1e72c67335a371ff8ec7ef134342bc38834c84264f6a"
+  },
+  "activeManifestSha256": "241bc08f9c29ba2bae06672dc2a4b8d75eca1bd731dc740dde971cfa413657b4",
+  "answerExpectationBlob": "5e38cc6df4257fc5fa27440e0c68733f945b0ab3",
+  "promptSha256": "d644bdbd56cd70af2b795b1eedc7a991d13264da494151b8a5ffb337fb61c19d",
+  "artifacts": [
+    {
+      "role": "deterministic",
+      "origin": "current",
+      "job": 146934970982,
+      "lane": "deterministic",
+      "conclusion": "success",
+      "id": 16099068670,
+      "bytes": 19192,
+      "sha256": "b6ffb59ad0b211e8f53a06a01f1989252ac374cb453d0e1e091da5be8d8981d5"
+    },
+    {
+      "role": "codex",
+      "origin": "current",
+      "job": 146934971053,
+      "lane": "codex-native",
+      "conclusion": "success",
+      "id": 16100115260,
+      "bytes": 6004,
+      "sha256": "162797f8a8d11b73bf07611c5c50bc332eeb6da8989c87ef68839389392c152f"
+    },
+    {
+      "role": "opencode",
+      "origin": "current",
+      "job": 146934970552,
+      "lane": "opencode-native",
+      "conclusion": "success",
+      "id": 16099760673,
+      "bytes": 2287,
+      "sha256": "a6fce630ca518261bb786f3e14e2946a94c9d81f0d33fe09b4648eb019ab402b"
+    },
+    {
+      "role": "native-delivery",
+      "origin": "current",
+      "job": 146934971069,
+      "lane": "openhands-native",
+      "conclusion": "failure",
+      "id": 16098782813,
+      "bytes": 8451,
+      "sha256": "10608db8450d3bc05a5a9c29ba3a916247e5bc26b8bb9bdc2e82fee91c80e72e"
+    },
+    {
+      "role": "public-unavailable",
+      "origin": "current",
+      "job": 146934970972,
+      "lane": "public-source",
+      "conclusion": "failure",
+      "id": 16099527923,
+      "bytes": 89561,
+      "sha256": "ee0f8c68984c8f43f60800272c8ccbe078065f623cb8c334bc9d5d3961e79d87"
+    },
+    {
+      "role": "strict-answer",
+      "origin": "answer",
+      "job": 146901106970,
+      "lane": "openhands-native",
+      "conclusion": "success",
+      "id": 16093688645,
+      "bytes": 11911,
+      "sha256": "6e89cdda8fa07b09b5565ca7b4562d1094dc99245a636a7eecc5a651671e7061"
+    },
+    {
+      "role": "named-source",
+      "origin": "source",
+      "job": 146920113469,
+      "lane": "public-source",
+      "conclusion": "success",
+      "id": 16097756064,
+      "bytes": 103920,
+      "sha256": "904df36b6b93b1c3433bdcc1a74d69c39e865d6f74c71f9d3ba7420aae4c90d8"
+    }
+  ]
+}
