@@ -1,0 +1,35 @@
+{
+  "name": "public-named",
+  "repository": "rollup/rollup",
+  "runId": "47890452760",
+  "attempt": 1,
+  "headSha": "87df9f66477ae9d11cb250eeccf5b422e1262068",
+  "workflowPath": ".github/workflows/build-and-tests.yml",
+  "totalJobs": 43,
+  "jobs": [
+    {
+      "id": 146884597023,
+      "label": "Test Node 22.22.0 (x86_64-unknown-linux-gnu)",
+      "conclusion": "failure",
+      "stepNumber": 7
+    },
+    {
+      "id": 146884597070,
+      "label": "Test Node 22.22.0 (x86_64-pc-windows-msvc)",
+      "conclusion": "success",
+      "stepNumber": 7
+    }
+  ],
+  "step": "Test Rollup",
+  "failedJobs": [
+    "Test Node 22.22.0 (x86_64-unknown-linux-gnu)"
+  ],
+  "siblingJobs": [
+    "Test Node 22.22.0 (x86_64-pc-windows-msvc)"
+  ],
+  "failureBody": "##[error]Reported events: update,update,delete",
+  "siblingBody": "  5931 passing (2m)",
+  "siblingMeaning": "Windows Node 22.22.0 step aggregate, not proof of the individual Linux case passing.",
+  "sourceLicense": "MIT for Rollup core and component notices",
+  "sourceLicenseUrl": "https://github.com/rollup/rollup/blob/87df9f66477ae9d11cb250eeccf5b422e1262068/LICENSE.md"
+}
