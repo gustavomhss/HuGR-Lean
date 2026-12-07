@@ -38,6 +38,14 @@ def main():
             assert hashlib.sha256(raw).hexdigest() == record[key]
             b = json.loads(raw)
             messages = b["messages"]
+            # OpenAI wire arguments are JSON strings; the official template expects a mapping.
+            # This normalization is restricted to the local rendering adapter, not the wire.
+            for message in messages:
+                for call in message.get("tool_calls", []):
+                    f = call["function"]
+                    if isinstance(f["arguments"], str):
+                        f["arguments"] = json.loads(f["arguments"])
+                    assert isinstance(f["arguments"], dict)
             tools = b["tools"]
             assert len(tools) > 0 and all(isinstance(m["content"], str) for m in messages)
             rendered = template.render(messages=messages, tools=tools, add_generation_prompt=True, enable_thinking=False)
@@ -54,7 +62,7 @@ def main():
     for key in ["renderedInputTokens","toolResultTextTokens","wireJsonTextTokens"]:
         a,b = (sum(x[arm][key] for x in rows) for arm in ["native","pack"])
         totals[key]={"native":a,"pack":b,"reductionPercent":100*(a-b)/a}
-    result={"schema":"context-wire-local-token-measurement-1","hostVersion":report["hostVersion"],"sourceRequests":len(rows),"modelAssets":manifest["revision"],"historicalCalibration":{k:v for k,v in calibration.items() if k!="rows"},"syntheticWorkload":True,"toolSchemasIncluded":True,"rows":rows,"totals":totals,"newInferenceCalls":0,"providerInputTokens":None,"actualOutputTokens":None,"completeTokenReduction":None,"semanticAcceptance":None,"productionActivation":False}
+    result={"schema":"context-wire-local-token-measurement-1","hostVersion":report["hostVersion"],"sourceRequests":len(rows),"modelAssets":manifest["revision"],"historicalCalibration":{k:v for k,v in calibration.items() if k!="rows"},"syntheticWorkload":True,"toolSchemasIncluded":True,"renderingAdapter":"Parse JSON-string tool call arguments into mappings for official template; original wire bodies unchanged","rows":rows,"totals":totals,"newInferenceCalls":0,"providerInputTokens":None,"actualOutputTokens":None,"completeTokenReduction":None,"semanticAcceptance":None,"productionActivation":False}
     (evidence / "tokens.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result,separators=(",",":")))
 if __name__=="__main__":
