@@ -150,12 +150,26 @@ jobs:
             materials: materials.map(file => ({ path: file, sha256: createHash('sha256').update(readFileSync(file)).digest('hex') })) }, null, 2) + '\n');
           cpSync(process.env.IDENTITY_PATH, path.join(dir, 'candidate-identity.json'));
           NODE
+      - name: Build the pinned observer for the native Docker terminal proof
+        id: docker_observer
+        if: matrix.os == 'ubuntu-latest'
+        run: python3 scripts/docker_strace_build.py "$RUNNER_TEMP/docker-strace-observer"
+      - name: Preserve the Docker observer build receipt
+        if: always() && matrix.os == 'ubuntu-latest' && steps.docker_observer.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-observer-${{ inputs.candidate_sha }}
+          path: |
+            ${{ runner.temp }}/docker-strace-observer/build.log
+            ${{ runner.temp }}/docker-strace-observer/observer-build.json
+          if-no-files-found: warn
       - name: Verify native Docker tables and terminal with the installed candidate
         id: docker_native
         if: matrix.os == 'ubuntu-latest'
         env:
           INSTALLED_LEAN: ${{ runner.temp }}/lean-package/consumer/node_modules/.bin/hugr-lean
           CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          LEAN_DOCKER_OBSERVER_MANIFEST: ${{ runner.temp }}/docker-strace-observer/observer-build.json
         run: python3 scripts/docker-ps-native-smoke.py "$INSTALLED_LEAN" --output "$RUNNER_TEMP/docker-installed"
       - name: Upload installed native Docker proof
         if: always() && matrix.os == 'ubuntu-latest' && steps.docker_native.outcome != 'skipped'

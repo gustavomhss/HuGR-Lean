@@ -9,6 +9,9 @@ Legacy -ff captures still require one writer per stream.
 import pathlib
 import re
 
+from docker_strace_capture import certificates
+from docker_strace_proof import ObserverIncomplete
+
 HEX = r"(?:\\x[0-9a-fA-F]{2})*"
 STRING = re.compile('"(' + HEX + ')"')
 SYSCALLS = "execve,execveat,write,writev,exit,exit_group,clone,clone3,fork,vfork,close,close_range,dup,dup2,dup3,fcntl,unshare"
@@ -24,6 +27,12 @@ class TraceIncomplete(Exception):
     """The live tracer has not yet flushed the command boundary."""
 
 
+class ObservedEvents(list):
+    def __init__(self, rows, checkpoint):
+        super().__init__(rows)
+        self.observer_checkpoint = checkpoint
+
+
 def decode(value):
     assert re.fullmatch(HEX, value), "Unknown strace string encoding"
     return bytes.fromhex(value.replace("\\x", ""))
@@ -35,9 +44,10 @@ def trace_records(prefix):
     assert not (shared and separate), "Mixed shared and per-thread traces"
     result = []
     for file in [prefix] if shared else separate:
-        content = file.read_text()
+        content = file.read_bytes().decode("utf-8")
         if content and not content.endswith("\n"):
             raise TraceIncomplete(file.name)
+        offset = 0
         for index, raw in enumerate(content.splitlines(keepends=True)):
             line = raw[:-1]
             if shared:
@@ -49,16 +59,27 @@ def trace_records(prefix):
             match = re.fullmatch(r"(\d+)\.(\d{1,9}) (.*)", line)
             assert match and pid > 0, ("Unknown trace line", file.name, index + 1)
             timestamp = int(match[1]) * 1_000_000_000 + int(match[2].ljust(9, "0"))
-            result.append({"pid": pid, "time": timestamp, "index": index, "body": match[3], "raw": raw})
+            result.append({"pid": pid, "time": timestamp, "index": index, "body": match[3], "raw": raw, "offset": offset})
+            offset += len(raw.encode("utf-8"))
     return shared, result
 
 
 def events(prefix):
     shared, records = trace_records(prefix)
+    try:
+        approved = certificates(prefix, b"".join(r["raw"].encode("utf-8") for r in records)) if shared else {}
+    except ObserverIncomplete as error:
+        raise TraceIncomplete(str(error)) from error
     result, unfinished = [], {}
     for record in records:
         pid, body, index = record["pid"], record["body"], record["index"]
         start, timestamp = index, record["time"]
+        if record["offset"] in approved:
+            assert pid not in unfinished, "Certified entry cannot hide an unfinished syscall"
+            assert body == "???( <unfinished ...>"
+            result.append({"pid": pid, "time": timestamp, "index": index, "start": index, "finish": index,
+                           "body": body, "shared": shared, "cancelledEntry": approved[record["offset"]]})
+            continue
         if body.endswith("<unfinished ...>"):
             assert pid not in unfinished, "Overlapping unfinished syscalls in one thread"
             unfinished[pid] = (timestamp, index, body.removesuffix("<unfinished ...>"))
@@ -76,7 +97,7 @@ def events(prefix):
     if unfinished:
         raise TraceIncomplete("Unfinished syscall in threads " + str(sorted(unfinished)))
     key = (lambda event: event["start"]) if shared else (lambda event: (event["time"], event["pid"], event["index"]))
-    return sorted(result, key=key)
+    return ObservedEvents(sorted(result, key=key), getattr(approved, "checkpoint", None))
 
 
 def executable(event):
@@ -199,6 +220,8 @@ def docker_executions(prefix, docker):
                 continue
             native_records.update(((event["pid"], event["start"]), (event["pid"], event["finish"])))
             body = event["body"]
+            if "cancelledEntry" in event:
+                continue
             current_exec = executable(event)
             if current_exec is not None:
                 assert event is begin, "Docker member replaced its executable; output attribution declined"
@@ -239,6 +262,8 @@ def docker_executions(prefix, docker):
                      "stdout": ordered_output(writes[1], begin["shared"], boundary["start"], 1),
                      "stderr": ordered_output(writes[2], begin["shared"], boundary["start"], 2), "status": exit_code,
                      "traceBoundary": {"shared": begin["shared"], "records": sorted(native_records)}})
+        if observed.observer_checkpoint is not None:
+            runs[-1]["observerCheckpoint"] = observed.observer_checkpoint
     return runs
 
 
