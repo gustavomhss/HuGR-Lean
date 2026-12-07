@@ -4,6 +4,7 @@ name: dispatch kubectl candidate verification
     branches: [codex/lean-kubectl-pods]
     paths:
       - '.github/workflows/kubectl-pods-verify.yml'
+      - '.github/workflows/kubectl-pods-json-prototype.yml'
       - 'docs/KUBECTL-PODS-BRIEF.md'
       - 'src/profiles/kubectl-pods-json*.ts'
       - 'src/cli/kubectl-pods-json*.ts'
