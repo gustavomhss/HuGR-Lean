@@ -21,7 +21,7 @@ export interface GhActionsView {
   readonly jobs: number;
   readonly failureLines: readonly number[];
 }
-const failure = /^(?:--- FAIL:|panic:|fatal error:|FAIL(?:: \S+$|\s|$)|##\[error\]|Error:|error(?:\[|:)|npm ERR!|not ok \d|FAILED(?:\s|$)|E\s{3,})/u;
+const failure = /^(?:--- FAIL:|panic:|fatal error:|FAIL(?:: \S+$|\s|$)|##\[error\]|Error:|error(?:\[|:)|npm ERR!|[ \t]*not ok \d|FAILED(?:\s|$)|E\s{3,})/u;
 const command = /^(?:##\[group\])?(?:Run )?(?:go test|(?:npm|pnpm|yarn|bun) (?:test|run|build)|cargo (?:test|build)|pytest|python[0-9.]* -m pytest|dotnet (?:test|build)|make|cmake --build|ctest)(?:\s|$)/u;
 const packageResult = /^(?:FAIL|ok|\?)\s+(\S+)/u;
 const automakeResult = /^(?:FAIL|PASS): (\S+)$/u;
@@ -53,7 +53,9 @@ function displayedRow(row: GhActionsRow): string {
 export function createGhActionsView(output: string, options: GhActionsViewOptions = {}): GhActionsView | undefined {
   const log = parseGhActionsLog(output), budget = options.maxViewBytes ?? 12 * 1024;
   if (!log || !Number.isSafeInteger(budget) || budget < 512 || budget > 16 * 1024) return;
-  const failures = log.rows.filter(row => failure.test(visible(row)));
+  const indexes = log.jobs.map(indexJob);
+  const executionRow = (row: GhActionsRow): boolean => !indexes[row.occurrence - 1]!.headerLines.has(row.line);
+  const failures = log.rows.filter(row => executionRow(row) && failure.test(visible(row)));
   const prioritized = [...failures].sort((a, b) => failurePriority(a) - failurePriority(b) || a.line - b.line);
   const chunks: string[] = [], excerpts: GhActionsExcerpt[] = [];
   let bytes = 0;
@@ -111,7 +113,6 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
 
   // Explicitly align recognized result subjects, preserving each native result.
   // With UNKNOWN STEP, an exact preceding command anchor is required.
-  const indexes = log.jobs.map(indexJob);
   const failureCounts = new Map<number, number>();
   for (const row of failures) failureCounts.set(row.occurrence, (failureCounts.get(row.occurrence) ?? 0) + 1);
   const emitted = new Set<number>(), missing = new Set<string>(), shownScripts = new Set<number>();
@@ -130,7 +131,7 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
     if (ownScope?.run && failed.line <= ownScope.run.headerEnd) continue;
     const prior = ownScope?.anchor;
     const failureSubjects = new Set((ownScope?.rows ?? stepRows(ownIndex, failed.step))
-      .filter(row => (!ownScope?.run || row.line > ownScope.run.headerEnd) && failure.test(visible(row)))
+      .filter(row => executionRow(row) && failure.test(visible(row)))
       .map(resultSubject).filter((x): x is string => x !== undefined));
     const named = failed.step !== "UNKNOWN STEP";
     const ownStepUnique = named && uniqueStep(ownIndex, failed.step);
@@ -158,12 +159,14 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
       const sameStep = ownStepUnique && uniqueStep(siblingIndex, failed.step);
       if (!anchor && !sameStep) continue;
       const scope = siblingScope?.rows ?? stepRows(siblingIndex, failed.step);
-      const results = scope.filter(row => (!siblingScope?.run || row.line > siblingScope.run.headerEnd) &&
+      const results = scope.filter(row => executionRow(row) &&
         failureSubjects.has(resultSubject(row) ?? ""));
       // A named-step tail is context only when no recognized failed subject is
       // known. It cannot substitute an unrelated test/package for that subject.
       if (!results.length && sameStep && failureSubjects.size === 0) {
-        const last = scope.at(-1);
+        let end = scope.length - 1;
+        while (end >= 0 && !executionRow(scope[end]!)) end--;
+        const last = scope[end];
         if (last) results.push(last);
       }
       if (script) {
@@ -221,13 +224,14 @@ export function createGhActionsView(output: string, options: GhActionsViewOption
 interface JobIndex {
   job: GhActionsJob;
   scopes: CommandScope[];
+  headerLines: ReadonlySet<number>;
   anchors: ReadonlyMap<string, CommandScope[]>;
   /** Absent for the common one-contiguous-step case, including one-row blocks. */
   stepRuns?: Map<string, number>;
 }
 const noAnchors: ReadonlyMap<string, CommandScope[]> = new Map();
 function indexJob(job: GhActionsJob): JobIndex {
-  const scopes = ghActionsCommandScopes(job, body => command.test(body));
+  const { scopes, headerLines } = ghActionsCommandScopes(job, body => command.test(body));
   const anchors = scopes.length ? new Map<string, CommandScope[]>() : undefined;
   for (const scope of scopes) {
     const same = anchors!.get(scope.key);
@@ -241,7 +245,7 @@ function indexJob(job: GhActionsJob): JobIndex {
       previous = row.step;
     }
   }
-  return { job, scopes, anchors: anchors ?? noAnchors, ...(stepRuns ? { stepRuns } : {}) };
+  return { job, scopes, headerLines, anchors: anchors ?? noAnchors, ...(stepRuns ? { stepRuns } : {}) };
 }
 function uniqueStep(index: JobIndex, step: string): boolean {
   return index.stepRuns ? index.stepRuns.get(step) === 1 : index.job.rows[0]!.step === step;
@@ -261,7 +265,7 @@ function scopeAt(scopes: readonly CommandScope[], line: number): CommandScope | 
 }
 function failurePriority(row: GhActionsRow): number {
   const body = visible(row);
-  if (/^(?:--- FAIL:|panic:|fatal error:|not ok \d|FAILED(?:\s|$))/u.test(body)) return 0;
+  if (/^(?:--- FAIL:|panic:|fatal error:|[ \t]*not ok \d|FAILED(?:\s|$))/u.test(body)) return 0;
   if (/^FAIL(?:: \S+$|\s+\S)/u.test(body)) return 1;
   if (/^##\[error\]/u.test(body)) return 2;
   return 3;

@@ -15,6 +15,11 @@ export interface GhActionsCommandScope {
   key: string;
   run?: RunScript;
 }
+export interface GhActionsScopeIndex {
+  readonly scopes: GhActionsCommandScope[];
+  /** Complete verified Run headers are script source, not execution evidence. */
+  readonly headerLines: ReadonlySet<number>;
+}
 const nativeEcho = /^\x1b\[36;1m([^\x00-\x08\x0b-\x1f\x7f-\x9f]*)\x1b\[0m$/u;
 const controls = /[\x00-\x08\x0b-\x1f\x7f-\x9f]/u;
 
@@ -69,12 +74,11 @@ function runScript(rows: readonly GhActionsRow[], start: number): RunScript | un
   return undefined;
 }
 
-/** Non-overlapping scopes: a verified Run script owns its internal command output. */
-export function ghActionsCommandScopes(job: GhActionsJob, isCommand: (body: string) => boolean): GhActionsCommandScope[] {
-  const result: GhActionsCommandScope[] = [];
-  let current: GhActionsCommandScope | undefined, blocked = false, previousStep = job.rows[0]!.step;
-  const start = (row: GhActionsRow, header: boolean, index: number) => {
-    const run = header ? runScript(job.rows, index) : undefined;
+/** Index source headers and non-overlapping scopes in one traversal. */
+export function ghActionsCommandScopes(job: GhActionsJob, isCommand: (body: string) => boolean): GhActionsScopeIndex {
+  const result: GhActionsCommandScope[] = [], headerLines = new Set<number>();
+  let current: GhActionsCommandScope | undefined, blocked = false, previousStep = job.rows[0]!.step, headerEnd = 0;
+  const start = (row: GhActionsRow, header: boolean, index: number, run?: RunScript) => {
     current = { anchor: row, rows: [row], key: JSON.stringify([row.step, row.body]), ...(run ? { run } : {}) };
     result.push(current);
     const next = job.rows[index + 1];
@@ -88,13 +92,18 @@ export function ghActionsCommandScopes(job: GhActionsJob, isCommand: (body: stri
   for (let index = 0; index < job.rows.length; index++) {
     const row = job.rows[index]!, body = visible(row);
     if (row.step !== previousStep) { current = undefined; blocked = false; previousStep = row.step; }
-    if (current?.run && row.line <= current.run.headerEnd) {
-      current.rows.push(row);
+    if (row.line <= headerEnd) {
+      headerLines.add(row.line);
+      current?.rows.push(row);
       continue;
     }
     if (body.startsWith("##[group]")) {
       current = undefined; blocked = false;
-      if (isCommand(body)) start(row, body.startsWith("##[group]Run "), index);
+      const header = body.startsWith("##[group]Run "), run = header ? runScript(job.rows, index) : undefined;
+      // Structural header validation is independent of command admission. Even
+      // an unsupported first command can contain failure/result-shaped literals.
+      if (run) { headerEnd = run.headerEnd; headerLines.add(row.line); }
+      if (isCommand(body)) start(row, header, index, run);
       continue;
     }
     // An explicit later Run is a boundary even if its command is unsupported.
@@ -125,5 +134,5 @@ export function ghActionsCommandScopes(job: GhActionsJob, isCommand: (body: stri
     }
     current?.rows.push(row);
   }
-  return result;
+  return { scopes: result, headerLines };
 }

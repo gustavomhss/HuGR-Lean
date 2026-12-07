@@ -18,11 +18,12 @@ export function ghActionsFailureContext(job: GhActionsJob, position: number,
   if (processEnd.test(firstBody) || automakeResult.test(firstBody) || automakeSummary.test(firstBody)) return [first];
   let end = position + 1;
 
-  if (/^not ok \d/u.test(firstBody)) {
+  // Native Node TAP indents nested failures; only marker detection ignores it.
+  if (/^[ \t]*not ok \d/u.test(firstBody)) {
     const yaml = /^([ \t]+)---\s*$/u.exec(visible(job.rows[end] ?? first));
     while (end < job.rows.length) {
       const row = job.rows[end]!, body = visible(row);
-      if (boundary(row) || (!yaml && /^(?:(?:not )?ok \d|\d+\.\.\d+)/u.test(body))) break;
+      if (boundary(row) || (!yaml && /^[ \t]*(?:(?:not )?ok \d|\d+\.\.\d+)/u.test(body))) break;
       end++;
       if (yaml && body === `${yaml[1]}...`) break;
       if (!yaml && processEnd.test(body)) break;
@@ -48,7 +49,7 @@ export function ghActionsFailureContext(job: GhActionsJob, position: number,
   // Retain their command-local range; a display cut must name the exact rest.
   while (end < job.rows.length) {
     const row = job.rows[end]!, body = visible(row);
-    if (boundary(row) || /^(?:--- FAIL:|not ok \d|FAILED(?:\s|$))/u.test(body)) break;
+    if (boundary(row) || /^(?:--- FAIL:|[ \t]*not ok \d|FAILED(?:\s|$))/u.test(body)) break;
     end++;
     if (packageResult.test(body) || processEnd.test(body)) break;
   }

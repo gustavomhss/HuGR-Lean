@@ -304,6 +304,10 @@ be the terminal session leader. A persistent interactive shell provides that
 separate session owner; a one-shot tool can instead exec the command as the
 session leader, in which case the output stays native. This preserves the
 native session lifetime and signals received by descendants.
+When a native handler catches a forwarded signal and exits successfully, the
+collector preserves that native result. A signal received after acknowledgement
+of native exit can still interrupt pending output processing or receipt readback.
+Every received signal prevents publication of a compact replacement.
 
 Pipes, redirections,
 non-PTY shell tools, interactive selection without an ID, summaries, JSON, help

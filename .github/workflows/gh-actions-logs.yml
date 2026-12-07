@@ -63,6 +63,10 @@ jobs:
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
           python3 scripts/gh-actions-session-boundary-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/session-boundary-proof.json"
+      - name: Preserve successful native handlers on document and line collectors
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          python3 scripts/gh-actions-handled-signal-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/handled-signal-proof.json"
       - name: Prove the unchanged native gh invocation through installed Bash and Zsh
         id: native
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}

@@ -11,6 +11,11 @@ both full script excerpts and an exact result subject; they preserve `UNKNOWN
 STEP`. Headers, steps, observed job occurrences and process completion bound the
 scope. The independent proof scripts reconstruct native frames without importing
 production parsers or spans, and the public jq gate requires all six expected jobs.
+Verified Run headers are script source: their echoed literals cannot become
+execution failures, result subjects or sibling results, including when the first
+command is unsupported. Unverified headers retain their evidence. Native nested
+TAP failures keep their original indentation, assertion body and exact diagnostic
+continuation range instead of showing only the later parent-suite failure.
 
 `profiles`, `runnerProfiles`, and `formatProfiles` are internal readonly arrays, not package subpath exports. Consumers use `filter` from `hugr-lean/core`.
 Each entry implements `match(argv): boolean` and `reduce(output, observation): Reduction | undefined`; core resolves identity and validates/renders the result.

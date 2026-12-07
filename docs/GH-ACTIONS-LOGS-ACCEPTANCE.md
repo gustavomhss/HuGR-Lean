@@ -15,8 +15,18 @@ the original and the terminal writer if the Node process dies.
 The [native-harness follow-up](benchmark/gh-actions-native-harness.md) adds a
 separate interactive-PTY qualification gate and stronger session-leading
 passthrough checks. Its exact-head CI receipts determine coverage. The
-production collector and foreground admission remain unchanged; a replacement
+production collector and foreground admission were unchanged in that follow-up; a replacement
 session-owner experiment was rejected after a descendant-SIGHUP regression.
+
+The [adversarial review of bb8](benchmark/gh-actions-matrix-review.md) subsequently
+found three reproducible defects: Run-script source literals counted as failures,
+indented child TAP assertions omitted from the first view, and successful native
+signal handlers converted into interrupted exits. The corrections preserve header
+source classification, nested assertion context and the native/processing phase
+distinction. Foreground admission and session ownership remain unchanged. Older
+package and harness receipts below do not qualify the revised production files.
+New exact-head CI, package hashes and coverage require the revised candidate's
+own execution and artifact verification; the PR records those results separately.
 
 The measurements below are retained snapshots bound to their named commits.
 The current PR and exact-head artifacts report the latest results. Later native
@@ -156,13 +166,14 @@ proof. The draft PR links the latest exact-head CI and artifact; each retained
 receipt qualifies its own SHA. The earlier named-step holdout does not qualify
 the changed profile through its former source-identity argument. Public captures
 in that snapshot preserved `UNKNOWN STEP`; its named-step regression coverage was
-controlled. The current SciPy qualification is recorded above.
+controlled. The retained e5d2a47 SciPy qualification is recorded above.
 
 ## Earlier completed qualification
 
 The measurements and tables in the remainder of this original implementation
-record use the earlier snapshot explicitly identified below. Use the follow-up
-snapshot and readability section above for the corrected product measurements.
+record use the earlier snapshot explicitly identified below. The follow-up
+snapshots and readability section above are also historical measurements bound
+to their named commits, not qualification of the revised production files.
 
 **The earlier terminal path and native harness boundary passed hosted qualification.**
 The recorded snapshot is candidate `ec035466e5047a3d54887b37f78d001b7b186159`,
@@ -220,7 +231,10 @@ GitHub CLI version or every terminal-output shape.
 
 ## Acceptance ledger
 
-The governing contract is [A1–A6 in the brief](GH-ACTIONS-LOGS-BRIEF.md).
+The governing contract is [A1–A6 in the brief](GH-ACTIONS-LOGS-BRIEF.md). The counts
+and results in this ledger, including the 44 process checks, belong to the
+`ec035466` snapshot identified above. The current PR reports new execution of the
+changed collector and profile separately.
 
 | ID | Implemented evidence | Qualification and limits |
 | --- | --- | --- |

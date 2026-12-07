@@ -27,8 +27,8 @@ const broker = "/usr/bin/ruby";
 const limit = 4 * 1024 * 1024;
 const forwarded = ["SIGHUP", "SIGINT", "SIGQUIT", "SIGTERM"] as const;
 const present = (value: string | undefined) => value === undefined ? "" : "=" + value;
-const observedExit = (exit: Exit, pending: NodeJS.Signals | undefined): Exit =>
-  pending && (exit.code === null || exit.code === 0) && !exit.signal ? { code: null, signal: pending } : exit;
+const observedExit = (exit: Exit, afterNativeExit: NodeJS.Signals | undefined): Exit =>
+  afterNativeExit && (exit.code === null || exit.code === 0) && !exit.signal ? { code: null, signal: afterNativeExit } : exit;
 
 function foreground(document: boolean): boolean {
   if (![0, 1, 2].every(isatty)) return false;
@@ -151,7 +151,7 @@ function relayOutput(report: TerminalReport) {
 }
 
 async function replyToDocument(reply: Duplex, chunks: readonly Buffer[], report: TerminalDocumentReport,
-  complete: () => boolean, replyMs: number, interrupted: AbortSignal): Promise<boolean> {
+  nativeCompletion: Promise<boolean>, complete: () => boolean, replyMs: number, interrupted: AbortSignal): Promise<boolean> {
   let frame: Buffer | undefined;
   const deadline = Symbol("document reply deadline");
   let abandoned = false;
@@ -159,22 +159,27 @@ async function replyToDocument(reply: Duplex, chunks: readonly Buffer[], report:
   let cancel: (() => void) | undefined;
   if (complete() && chunks.length > 0) {
     try {
-      const original = Buffer.concat(chunks);
-      const decoded = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original);
-      if (!Buffer.from(decoded, "utf8").equals(original)) { reply.end(); return false; }
       const expired = new Promise<typeof deadline>(resolve => { timer = setTimeout(() => resolve(deadline), Math.max(1, replyMs - 1000)).unref(); });
       const cancelled = new Promise<undefined>(resolve => {
         cancel = () => resolve(undefined);
         interrupted.addEventListener("abort", cancel, { once: true });
         if (interrupted.aborted) cancel();
       });
-      const view = await Promise.race([Promise.resolve(report.reduce(decoded)), expired, cancelled]);
-      abandoned = view === deadline;
-      const bytes = view === undefined || view === deadline ? undefined : Buffer.from(view);
-      if (bytes?.length && bytes.length < original.length) {
-        const header = Buffer.alloc(4);
-        header.writeUInt32BE(bytes.length);
-        frame = Buffer.concat([header, bytes]);
+      // stdout EOF and fd3 callbacks are independent. Establish native success
+      // before entering readback; acknowledgement and reduction share one budget.
+      const acknowledged = await Promise.race([nativeCompletion, expired, cancelled]);
+      if (acknowledged === true && complete()) {
+        const original = Buffer.concat(chunks);
+        const decoded = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original);
+        if (!Buffer.from(decoded, "utf8").equals(original)) { reply.end(); return false; }
+        const view = await Promise.race([Promise.resolve(report.reduce(decoded)), expired, cancelled]);
+        abandoned = view === deadline;
+        const bytes = view === undefined || view === deadline ? undefined : Buffer.from(view);
+        if (bytes?.length && bytes.length < original.length) {
+          const header = Buffer.alloc(4);
+          header.writeUInt32BE(bytes.length);
+          frame = Buffer.concat([header, bytes]);
+        }
       }
     } catch {
       // No complete reply means the independent broker prints the original.
@@ -211,6 +216,10 @@ export async function runForegroundTerminal(executable: string, args: string[], 
     return;
   }
   let result: Exit | undefined, began = false, pending: NodeJS.Signals | undefined, drained = true, abandoned = false;
+  let nativeExited = false, afterNativeExit: NodeJS.Signals | undefined;
+  let acknowledgeNativeExit: (success: boolean) => void = () => {};
+  const nativeCompletion = new Promise<boolean>(resolve => { acknowledgeNativeExit = resolve; });
+  let controlOpen = true;
   const interrupted = new AbortController();
   let handedOff: (() => void) | undefined;
   const lateOutput = new Promise<void>(resolve => { handedOff = resolve; });
@@ -218,10 +227,13 @@ export async function runForegroundTerminal(executable: string, args: string[], 
   const reply = (child.stdio as readonly unknown[])[5] as Duplex | undefined;
   reply?.on("error", () => {});
   const messages = createInterface({ input: control });
-  control.on("error", () => {});
+  const lostControl = () => { controlOpen = false; acknowledgeNativeExit(false); };
+  control.on("error", lostControl);
+  control.on("close", lostControl);
+  messages.on("close", lostControl);
   // readline re-emits input errors on its own Interface. The broker can close
   // this channel while an interrupt cancels readback; retain the native result.
-  messages.on("error", () => { drained = false; });
+  messages.on("error", () => { drained = false; lostControl(); });
   const resize = () => {
     const { rows, columns } = process.stdout;
     if (began && !control.destroyed && rows && columns) control.write(rows + " " + columns + "\n");
@@ -236,16 +248,31 @@ export async function runForegroundTerminal(executable: string, args: string[], 
       resize();
       return;
     }
-    const exit = /^(done|late) (-|[0-9]{1,3}) (-|[0-9]{1,3})$/u.exec(line);
+    const exit = /^(exited|done|late) (-|[0-9]{1,3}) (-|[0-9]{1,3})$/u.exec(line);
     if (!exit) return;
     const signal = signals.find(([name, number]) => number === Number(exit[3]) && name.startsWith("SIG"))?.[0];
-    if (exit[2] === "-" && signal) result = { code: null, signal: signal as NodeJS.Signals };
-    else if (exit[2] !== "-" && exit[3] === "-" && Number(exit[2]) <= 255) result = { code: Number(exit[2]), signal: null };
+    let observed: Exit | undefined;
+    if (exit[2] === "-" && signal) observed = { code: null, signal: signal as NodeJS.Signals };
+    else if (exit[2] !== "-" && exit[3] === "-" && Number(exit[2]) <= 255) observed = { code: Number(exit[2]), signal: null };
+    if (!observed) return;
+    if (exit[1] === "exited") {
+      if (began && controlOpen) {
+        nativeExited = true;
+        acknowledgeNativeExit(observed.code === 0 && !observed.signal);
+      }
+      return;
+    }
+    acknowledgeNativeExit(false);
+    result = observed;
     if (exit[1] === "late" && result) handedOff?.();
   });
   const handlers = forwarded.map(signal => {
     const handle = () => {
       pending ??= signal;
+      // A native handler may intentionally exit 0. Preserve that result when
+      // the signal preceded its acknowledged exit; later processing can still
+      // be interrupted without authorizing a replacement.
+      if (nativeExited) afterNativeExit ??= signal;
       interrupted.abort();
       void terminal?.flush();
       if (began && !control.destroyed) control.write("signal " + signal.slice(3) + "\n");
@@ -255,8 +282,8 @@ export async function runForegroundTerminal(executable: string, args: string[], 
   });
   process.stdout.on("resize", resize);
   const closed = new Promise<Exit>(resolve => {
-    child.on("error", () => {});
-    child.once("close", (code, signal) => resolve({ code, signal }));
+    child.on("error", lostControl);
+    child.once("close", (code, signal) => { lostControl(); resolve({ code, signal }); });
   });
   const startDeadline = setTimeout(() => { if (!began) child.kill("SIGKILL"); }, 3000).unref();
   try {
@@ -268,17 +295,18 @@ export async function runForegroundTerminal(executable: string, args: string[], 
       }
     } catch { drained = false; }
     if (reply && !reply.destroyed && report.knownLine === undefined) {
-      abandoned = await replyToDocument(reply, chunks, report, () => drained && !pending, replyMs, interrupted.signal);
+      abandoned = await replyToDocument(reply, chunks, report, nativeCompletion,
+        () => drained && !pending && controlOpen, replyMs, interrupted.signal);
     }
     const outcome = await Promise.race([closed, lateOutput]);
     if (!outcome && result) {
       await terminal?.finish(result, false);
       if (!control.destroyed) await new Promise<void>(resolve => control.write("handoff\n", () => resolve()));
       child.unref();
-      return observedExit(result, pending);
+      return observedExit(result, afterNativeExit);
     }
     if (!began && !pending) return;
-    const exit = observedExit(result ?? { code: !pending ? outcome?.code || 125 : null, signal: pending ?? outcome?.signal ?? null }, pending);
+    const exit = observedExit(result ?? { code: !pending ? outcome?.code || 125 : null, signal: pending ?? outcome?.signal ?? null }, afterNativeExit);
     await terminal?.finish(exit, drained && result?.code === 0 && outcome?.code === 0 && !pending);
     // The broker has finished writing the original before we return this flag.
     // A stalled asynchronous reducer must not keep the invoking shell waiting.

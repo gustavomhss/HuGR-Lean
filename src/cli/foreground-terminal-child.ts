@@ -55,6 +55,9 @@ begin
       target = nil
       status = reaped[1]
       exited_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      # This marks native completion, not terminal delivery. The wrapper must
+      # still wait for done/late before finishing or handing off the command.
+      notify_wrapper(control, "exited #{status.exitstatus || "-"} #{status.termsig || "-"}") if connected
       slave.close
     end
     inputs = []
