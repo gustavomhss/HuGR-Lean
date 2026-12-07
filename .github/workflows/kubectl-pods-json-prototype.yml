@@ -1,0 +1,110 @@
+name: kubectl pods JSON prototype
+on:
+  push:
+    branches: [codex/lean-kubectl-pods]
+    paths:
+      - '.github/workflows/kubectl-pods-json-prototype.yml'
+      - 'src/profiles/kubectl-pods-json*.ts'
+      - 'src/cli/kubectl-pods-json*.ts'
+      - 'tests/kubectl-pods-json*.test.ts'
+      - 'tests/cli-kubectl-pods-json*.test.ts'
+      - 'scripts/kubectl-pods-json-*'
+      - 'package-lock.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kubectl-pods-json-prototype-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  capture:
+    name: native JSON captures kubectl ${{ matrix.client }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - client: v1.32.2
+            sha256: 4f6a959dcc5b702135f8354cc7109b542a2933c46b808b248a214c1f69f817ea
+            kind: v0.30.0
+            kind_sha256: 517ab7fc89ddeed5fa65abf71530d90648d9638ef0c4cde22c2c11f8097b8889
+          - client: v1.37.0
+            sha256: 6129359f4e1f3848a5572ccb0b26cf28b8ca08cef38c95a765b2f64a2c961a2f
+            kind: v0.33.0
+            kind_sha256: aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
+    defaults:
+      run:
+        shell: bash
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+    steps:
+      - name: Prepare artifact paths on this runner
+        env:
+          CLIENT: ${{ matrix.client }}
+        run: |
+          printf '%s\n' \
+            "PROOF_ROOT=$RUNNER_TEMP/kubectl-pods-json-$CLIENT" \
+            "TOOL_ROOT=$RUNNER_TEMP/kubectl-pods-json-bin" \
+            "TOKENIZER_DEPS=$RUNNER_TEMP/kubectl-pods-json-tokenizer" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Record exact candidate and workflow identity
+        env:
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          mkdir -p "$TOOL_ROOT"
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert head == os.environ['CANDIDATE_SHA'] == os.environ['WORKFLOW_SHA']
+          pathlib.Path(os.environ['TOOL_ROOT'], 'candidate-identity.json').write_text(json.dumps({
+            'candidateSha': head, 'workflowSha': os.environ['WORKFLOW_SHA'],
+            'runId': os.environ['GITHUB_RUN_ID'], 'event': os.environ['GITHUB_EVENT_NAME'],
+            'scope': 'explicit native JSON capture only; not K1/K3/K6 activation acceptance'
+          }, indent=2) + '\n')
+          PY
+      - name: Install pinned clients with verified checksums
+        env:
+          CLIENT: ${{ matrix.client }}
+          CLIENT_SHA256: ${{ matrix.sha256 }}
+          KIND_VERSION: ${{ matrix.kind }}
+          KIND_SHA256: ${{ matrix.kind_sha256 }}
+        run: |
+          curl --fail --location --retry 2 --max-time 180 \
+            "https://dl.k8s.io/release/$CLIENT/bin/linux/amd64/kubectl" -o "$TOOL_ROOT/kubectl"
+          curl --fail --location --retry 2 --max-time 180 \
+            "https://github.com/kubernetes-sigs/kind/releases/download/$KIND_VERSION/kind-linux-amd64" -o "$TOOL_ROOT/kind"
+          printf '%s  %s\n' "$CLIENT_SHA256" "$TOOL_ROOT/kubectl" "$KIND_SHA256" "$TOOL_ROOT/kind" | sha256sum --check
+          chmod 755 "$TOOL_ROOT/kubectl" "$TOOL_ROOT/kind"
+          sha256sum "$TOOL_ROOT/kubectl" "$TOOL_ROOT/kind" > "$TOOL_ROOT/binary-hashes.txt"
+      - run: npm ci
+      - run: npm run structure
+      - run: npm run typecheck
+      - name: Run profile preservation and available prototype tests
+        run: |
+          shopt -s nullglob
+          focused=(tests/profile-selection.test.ts tests/kubectl-pods*.test.ts tests/cli-kubectl-pods-json*.test.ts)
+          node --import tsx --test "${focused[@]}" 2>&1 | tee "$TOOL_ROOT/focused-tests.txt"
+      - run: npm run build
+      - name: Generate native JSON mixed rollouts and warning alternate
+        run: |
+          python3 scripts/kubectl-pods-json-capture.py --output "$PROOF_ROOT/captures" \
+            --kubectl "$TOOL_ROOT/kubectl" --kind "$TOOL_ROOT/kind"
+      - name: Preserve native captures and identity even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubectl-pods-json-${{ matrix.client }}-${{ github.sha }}-${{ github.run_id }}
+          retention-days: 90
+          if-no-files-found: error
+          path: |
+            ${{ env.PROOF_ROOT }}
+            ${{ env.TOOL_ROOT }}/*.json
+            ${{ env.TOOL_ROOT }}/*.txt

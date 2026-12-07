@@ -4,6 +4,7 @@ name: dispatch kubectl candidate verification
     branches: [codex/lean-kubectl-pods]
     paths:
       - '.github/workflows/kubectl-pods-verify.yml'
+      - 'docs/KUBECTL-PODS-BRIEF.md'
       - 'docs/benchmark/kubectl-pods-mcp-results-2026-12-06.md'
 permissions:
   contents: read
