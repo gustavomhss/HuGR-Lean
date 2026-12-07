@@ -52,7 +52,11 @@ jobs:
         id: frozen
         run: |
           test "$(git rev-parse HEAD:src)" = '17876edfd554e8ec2481abb44f0de4c5c628799a'
-          git diff --exit-code 45aa4450f38bd6abd772caa85df75e53f08c5c74 HEAD -- src package.json package-lock.json scripts tests fixtures/gh-actions/SOURCES.md
+          test "$(git rev-parse HEAD:scripts)" = '48715140c08f0ef0c7cacd3bc32fe4c0a0487c08'
+          test "$(git rev-parse HEAD:tests)" = '6001393d8d7be64ac43a18ee9a663b7282b758ab'
+          test "$(git rev-parse HEAD:package.json)" = '6681e692f0b8a1a835b75890e7eed7e1ecf88154'
+          test "$(git rev-parse HEAD:package-lock.json)" = '637909ed9795759f427a0587eab62de2ac72c554'
+          test "$(git rev-parse HEAD:fixtures/gh-actions/SOURCES.md)" = 'c131b2dcfe1ca8924464725bebcafce72e2134c9'
           python3 - <<'PY'
           import json, os
           from pathlib import Path
