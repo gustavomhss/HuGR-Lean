@@ -1,0 +1,92 @@
+name: Retain verified guarded Git campaign artifacts
+on:
+  push:
+    branches: [codex/lean-guarded-evidence-retain-20261207]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: guarded-evidence-retention-20261207
+  cancel-in-progress: false
+jobs:
+  retain:
+    if: github.repository == 'gustavomhss/HuGR-Lean' && github.run_attempt == 1 && github.event.head_commit.message == 'Retain exact guarded Git campaign artifacts once'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: true
+      - name: Download exact original artifacts and archive executed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dst=fixtures/observed-output/git-guarded-matched/20261207
+          mkdir -p "$dst"
+          test -z "$(ls -A "$dst")"
+          cat > "$RUNNER_TEMP/archive-manifest.tsv" <<'EOF'
+          initial-plan.zip 16098293485 918760 671dc7f32a998686717db55878b50f4614636d33373998f6f5bb3c7a9d2b2ff9
+          corrected-plan.zip 16099764224 919809 6b716903cf999d821214a363692f5ab742ff5e234b0aa82774025dceb9cdb2bb
+          initial-fixture.zip 16102947514 35344 0359e0bd31cdbf593be2937355f1336d127c6d5c38e08eb7d03e6acf48fbe571
+          qualified-fixture.zip 16103523218 46490 b1371e09cdcf8dae1e4209d10526fca9cd4a77b265d377a468979884b3ec9c85
+          actual-live.zip 16106215162 43691 f0ac1fc67b503262cc148f4cf79eb2f71386ee0c1817dde85f494cbbe0d8c38f
+          EOF
+          while read -r name id bytes hash; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$dst/$name"
+            test "$(wc -c < "$dst/$name")" -eq "$bytes"
+            echo "$hash  $dst/$name" | sha256sum -c -
+            unzip -tq "$dst/$name"
+          done < "$RUNNER_TEMP/archive-manifest.tsv"
+          cp "$RUNNER_TEMP/archive-manifest.tsv" "$dst/archive-manifest.tsv"
+          git fetch --no-tags --depth=1 origin 44d1cf8b7fbbafa636e3d846978934404f42142b
+          test "$(git rev-parse FETCH_HEAD)" = 44d1cf8b7fbbafa636e3d846978934404f42142b
+          git show FETCH_HEAD:.github/workflows/git-guarded-matched-live.yml > "$dst/executed-live-workflow.yml.txt"
+          git show FETCH_HEAD:scripts/observed-output/context-wire/git-guarded-matched-replay.mjs > "$dst/executed-live-runner.mjs.txt"
+          git show FETCH_HEAD:scripts/observed-output/context-wire/git-guarded-matched-review.py > "$dst/executed-live-review.py.txt"
+          (cd "$dst"; sha256sum *.txt > executed-source.sha256)
+      - name: Reconcile retained actual receipts independently and verify strict paired outcome
+        run: |
+          set -euo pipefail
+          dst=fixtures/observed-output/git-guarded-matched/20261207
+          unzip -q "$dst/actual-live.zip" -d "$RUNNER_TEMP/retained-live"
+          python3 scripts/observed-output/context-wire/git-guarded-matched-review.py "$dst/corrected-plan.zip" "$RUNNER_TEMP/retained-live/live" live "$RUNNER_TEMP/retained-audit"
+          python3 - "$dst" "$RUNNER_TEMP/retained-audit/audit.json" <<'PY'
+          import hashlib, json, pathlib, sys, zipfile
+          p=pathlib.Path(sys.argv[1])
+          audit=json.loads(pathlib.Path(sys.argv[2]).read_bytes())
+          with zipfile.ZipFile(p/"actual-live.zip") as z:
+              a=json.loads(z.read("live/result.json"))
+              ledger=json.loads(z.read("live/ledger.json"))
+              assert a["attempts"]==18 and a["complete"] and a["semanticAcceptance"] is None
+              assert a["reviewMode"]=="OWNER_AUTHORIZED_LEAD_REVIEW" and a["independentReview"]=="NOT_PERFORMED"
+              assert a["productionActivation"] is False
+              assert audit["complete"] and audit["attempts"]==18
+              assert audit["verifiedCompletedSubtotals"]["native"]["total"]==357662
+              assert audit["verifiedCompletedSubtotals"]["pack"]["total"]==100524
+              assert abs(audit["completeReductionPercent"]-71.89413468582069)<1e-10
+              ids=set(); answers={}
+              for row in ledger["rows"]:
+                  raw=z.read("live/"+row["id"]+"-response.json")
+                  assert hashlib.sha256(raw).hexdigest()==row["responseSHA256"]
+                  r=json.loads(raw)
+                  assert r["id"] not in ids and r["usage"]["cost"]==0
+                  ids.add(r["id"])
+                  answers[row["n"],row["arm"]]=r["choices"][0]["message"]["content"]
+              assert len(ids)==18 and all(answers[n,"native"]==answers[n,"pack"] for n in range(1,10))
+              assert all(a["totals"][arm]["factsCorrect"]==144 and a["totals"][arm]["strictJSONPasses"]==9 for arm in ("native","pack"))
+          print("Five original archives retained; actual 18 receipts, 288 facts and nine identical pairs verified. No external inference.")
+          PY
+          git diff --exit-code -- src package.json package-lock.json
+      - name: Commit only the verified evidence on the isolated retention branch
+        run: |
+          set -euo pipefail
+          dst=fixtures/observed-output/git-guarded-matched/20261207
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f -- "$dst"
+          test "$(git diff --cached --name-only | wc -l)" -eq 10
+          test -z "$(git diff --cached --name-only | grep -v "^$dst/")"
+          git commit -m "Retain original guarded matched archives and executed source"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          printf 'Retained commit: %s\n' "$(git rev-parse HEAD)"
