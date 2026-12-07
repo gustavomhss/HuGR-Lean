@@ -108,3 +108,49 @@ def openhands_commands_diagnostic(answer, expected, script):
         result["answerEqualsExpected"] = returned == expected_items
         result["sameItemsDifferentOrder"] = returned != expected_items and Counter(returned) == Counter(expected_items)
     return _bounded(result)
+
+
+def openhands_result_diagnostic(answer, expected, script):
+    """Classify the first row rejected by the unchanged source-result equality.
+    No returned labels, line numbers, bodies, raw values or fingerprints leave this function.
+    """
+    kind = "openhands_source_result"
+    unavailable = _base(kind)
+    if not all(isinstance(value, dict) for value in (answer, expected, script)):
+        return unavailable
+    locations = script.get("locations")
+    if not isinstance(locations, list) or len(locations) > MAX_ITEMS or not all(isinstance(row, dict) for row in locations):
+        return unavailable
+    for group, role, body_key, jobs_key in (("windows", "failure", "failureBody", "failedJobs"),
+                                           ("siblings", "sibling", "siblingBody", "siblingJobs")):
+        rows, jobs = answer.get(group), expected.get(jobs_key)
+        if not isinstance(rows, list) or len(rows) != 3 or not isinstance(jobs, list) or len(jobs) != 3:
+            return unavailable
+        if not all(isinstance(job, str) and len(job) <= MAX_COMMAND_CHARACTERS for job in jobs):
+            return unavailable
+        if not all(isinstance(row, dict) and set(row) == {"job", "step", "line", "body"} and
+                   isinstance(row["job"], str) and len(row["job"]) <= MAX_COMMAND_CHARACTERS for row in rows):
+            return unavailable
+        if {row["job"] for row in rows} != set(jobs):
+            return unavailable
+        for ordinal, row in enumerate(rows):
+            matches = [item for item in locations if item.get("job") == row["job"]]
+            if len(matches) != 1:
+                return unavailable
+            loc = matches[0]
+            lines = loc.get("resultLines")
+            if not isinstance(lines, list) or len(lines) > MAX_RECORDS or not all(type(line) is int for line in lines):
+                return unavailable
+            fields = (row["step"], row["body"], loc.get("step"), expected.get("step"), expected.get(body_key), loc.get("role"))
+            if not all(isinstance(value, str) and len(value) <= MAX_COMMAND_CHARACTERS for value in fields):
+                return unavailable
+            flags = {"roleMatches": loc["role"] == role,
+                     "stepMatches": row["step"] == expected["step"] == loc["step"],
+                     "bodyMatches": row["body"] == expected[body_key],
+                     "lineIsInteger": type(row["line"]) is int,
+                     "lineMatches": type(row["line"]) is int and row["line"] in lines}
+            if not all(flags.values()):
+                result = _base(kind, "observed")
+                result.update(group=group, rowOrdinal=ordinal, lineType=_json_type(row["line"], True), **flags)
+                return _bounded(result)
+    return unavailable

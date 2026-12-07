@@ -11,6 +11,7 @@ import { RawStore } from '../dist/raw/index.js';
 import { verifyGhActionsRenderedEvidence } from './gh-actions-render-proof.mjs';
 import { verifyGhActionsNamedEvidence } from './gh-actions-named-proof.mjs';
 import { verifyGhActionsScriptEvidence } from './gh-actions-script-proof.mjs';
+import { capturePublicBaseline, collectPublicSamples } from './gh-actions-public-resilience.mjs';
 
 const capture = path.resolve(process.env.CAPTURE_DIR ?? '.gh-actions-captures');
 const evidence = path.resolve(process.env.EVIDENCE_DIR ?? '.gh-actions-evidence');
@@ -49,29 +50,36 @@ const report = { candidateSha: process.env.CANDIDATE_SHA ?? execFileSync('git', 
   scope: 'native public captures, pure view and exact RawStore round trip; installed terminal measured separately',
   featureAvailable: !!profile, samples: [] };
 try {
-  for (const [name, repository, runId, flag, expectedHash] of samples) {
+  await collectPublicSamples(samples, report, async ([name, repository, runId, flag, expectedHash], attempt) => {
     const args = ['run', 'view', runId, '-R', repository, flag];
     if (name.endsWith('-attempt1') || name === 'jq-mixed' || name === 'scipy-fresh') args.push('--attempt', '1');
     const captureStartedAt = new Date().toISOString();
-    const started = performance.now(), result = native(args), fetchMs = performance.now() - started;
+    const started = performance.now();
+    const result = await capturePublicBaseline(native, args, repository, runId, attempt.nativeAttempts);
+    const fetchMs = performance.now() - started;
     assert.equal(result.error, undefined, name + ': native spawn failed');
     assert.equal(result.status, 0, name + ': ' + result.stderr.toString());
+    attempt.stage = 'native-utf8';
     const bytes = result.stdout, text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
     assert.deepEqual(Buffer.from(text), bytes);
     writeFileSync(path.join(capture, name + '.log'), bytes, { mode: 0o600 });
     // Readability sessions receive the actual first 16 KiB and the same task prompt.
     writeFileSync(path.join(evidence, name + '.native-first-screen.txt'), bytes.subarray(0, 16 * 1024));
+    attempt.stage = 'source-metadata';
     const metadata = native(['api', `repos/${repository}/actions/runs/${runId}`]);
     assert.equal(metadata.status, 0);
     const run = JSON.parse(metadata.stdout);
-    const item = { name, repository, runId, flag, args, nativeExecutions: 1, nativeStatus: result.status,
+    const item = { name, repository, runId, flag, args, nativeExecutions: attempt.nativeAttempts.length, nativeStatus: result.status,
+      baselineNativeAttempts: attempt.nativeAttempts,
       runHeadSha: run.head_sha, runAttempt: run.run_attempt, workflowPath: run.path,
       originalSha256: sha(bytes), expectedHash, pinnedHashMatches: expectedHash === null ? null : sha(bytes) === expectedHash,
       original: metric(text), fetchMs, captureStartedAt, nativeStderrBytes: result.stderr.length };
     report.samples.push(item);
+    attempt.stage = 'archive-inventory';
     const archive = spawnSync('python3', [new URL('./gh-actions-archive-proof.py', import.meta.url).pathname,
       '--run-id', runId, '--output', path.join(evidence, name + '.archive-inventory.json')], { encoding: 'utf8' });
     assert.equal(archive.status, 0, archive.stderr);
+    attempt.stage = 'source-provenance';
     if (name === 'scipy-fresh') {
       assert.equal(run.head_sha, 'b10959c5dc32c5f3f00d248a43cea2cb47dd71c8');
       assert.equal(run.run_attempt, 1);
@@ -121,6 +129,7 @@ try {
         conclusionCounts: jobs.jobs.reduce((counts, job) => ({ ...counts, [job.conclusion]: (counts[job.conclusion] ?? 0) + 1 }), {}),
         scope: 'separate API provenance; never used to rewrite native labels or product conclusions' };
     }
+    attempt.stage = 'render-and-recovery';
     if (profile) {
       const times = [], beforeRss = process.memoryUsage().rss;
       let view;
@@ -174,9 +183,8 @@ try {
         saveAndReadbackMs, rssDeltaBytes: process.memoryUsage().rss - beforeRss,
         peakRssKiB: process.resourceUsage().maxRSS, rawDirectoryMode: '0700', rawFileMode: '0600' });
     }
-    json('public-measurements.json', report);
     console.log(JSON.stringify(item));
-  }
+  }, () => json('public-measurements.json', report));
 } finally {
   tokenize?.free();
   json('public-measurements.json', report);

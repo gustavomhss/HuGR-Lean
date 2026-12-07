@@ -1,35 +1,35 @@
 {
   "name": "public-named",
-  "repository": "vitejs/vite",
-  "runId": "47846054340",
+  "repository": "scipy/scipy",
+  "runId": "47866922283",
   "attempt": 1,
-  "headSha": "2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702",
-  "workflowPath": ".github/workflows/ci.yml",
-  "totalJobs": 10,
+  "headSha": "8cfff863f12bf8a1e78ac0ef63c87c6e20a3e7a4",
+  "workflowPath": ".github/workflows/windows.yml",
+  "totalJobs": 4,
   "jobs": [
     {
-      "id": 146722171993,
-      "label": "Build&Test: node-26, windows-latest",
+      "id": 146823585698,
+      "label": "fast, py3.12/npAny, spin",
       "conclusion": "failure",
-      "stepNumber": 13
+      "stepNumber": 5
     },
     {
-      "id": 146722172104,
-      "label": "Build&Test: node-26, ubuntu-latest",
+      "id": 146823585503,
+      "label": "fast, py3.12/npAny, spin (Win-ARM64), no pythran",
       "conclusion": "success",
-      "stepNumber": 13
+      "stepNumber": 6
     }
   ],
-  "step": "Test serve (bundled dev)",
+  "step": "Test",
   "failedJobs": [
-    "Build&Test: node-26, windows-latest"
+    "fast, py3.12/npAny, spin"
   ],
   "siblingJobs": [
-    "Build&Test: node-26, ubuntu-latest"
+    "fast, py3.12/npAny, spin (Win-ARM64), no pythran"
   ],
-  "failureBody": "\u001b[31m\u001b[1mError\u001b[22m: Timeout waiting for browser logs. Waiting for: /hot updated/\u001b[39m",
-  "siblingBody": "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m899 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m515 skipped\u001b[39m\u001b[2m | \u001b[22m\u001b[90m57 todo\u001b[39m\u001b[90m (1471)\u001b[39m",
-  "siblingMeaning": "Ubuntu Node 26 aggregate under the same native named step and pnpm run test-serve-bundled command. This does not identify which skipped or passing test corresponds to the Windows failure.",
-  "sourceLicense": "MIT",
-  "sourceLicenseUrl": "https://github.com/vitejs/vite/blob/2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702/LICENSE"
+  "failureBody": "FAILED scipy\\cluster\\vq\\tests\\test_vq.py::TestKMeans::test_large_features[numpy] - worker 'gw0' crashed while running 'build-install/Lib/site-packages/scipy/cluster/vq/tests/test_vq.py::TestKMeans::test_large_features[numpy]'",
+  "siblingBody": "== 90128 passed, 8981 skipped, 219 xfailed, 23 xpassed in 427.97s (0:07:07) ===",
+  "siblingMeaning": "Win-ARM64 aggregate under the native Test step, not proof that the specific failed x86-64 test passed on ARM64.",
+  "sourceLicense": "BSD 3-Clause and component notices",
+  "sourceLicenseUrl": "https://github.com/scipy/scipy/blob/8cfff863f12bf8a1e78ac0ef63c87c6e20a3e7a4/LICENSE.txt"
 }

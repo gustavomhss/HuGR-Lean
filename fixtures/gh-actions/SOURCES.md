@@ -108,7 +108,7 @@ changed follow-up profile by source identity. Differing captures keep separate i
 
 ## Strict public native named-step holdout
 
-`public-named-step-expectation.json` pins the genuine Vite CI run
+`public-named-step-expectation.vite-47846054340.json` preserves the earlier genuine Vite CI run
 [`vitejs/vite` 47846054340, attempt 1](https://github.com/vitejs/vite/actions/runs/47846054340/attempts/1),
 source commit `2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702`, workflow
 [`.github/workflows/ci.yml`](https://github.com/vitejs/vite/blob/2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702/.github/workflows/ci.yml).
@@ -145,3 +145,7 @@ native first view. Those metrics measure evidence availability, not human readin
 time. Full native captures and recovery records stay outside uploaded evidence.
 The new holdout gate tests are small original controlled MIT examples, explicitly
 distinct from this public capture.
+
+### New independently pinned SciPy Windows holdout
+
+The current `public-named-step-expectation.json` selects [SciPy run 47866922283, attempt 1](https://github.com/scipy/scipy/actions/runs/47866922283/attempts/1), source `8cfff863f12bf8a1e78ac0ef63c87c6e20a3e7a4`, `.github/workflows/windows.yml`, [BSD 3-Clause and component notices](https://github.com/scipy/scipy/blob/8cfff863f12bf8a1e78ac0ef63c87c6e20a3e7a4/LICENSE.txt). It was selected before rendering by recent completed mixed-run metadata: the newer SciPy Linux failure had no successful sibling with the same failed step. The Windows pair has a shared named `Test` step, metadata job IDs 146823585698 and 146823585503, and four jobs total. Independently fetched job logs reported the first `FAILED` result in the failed job's short test summary at 17:40:50.9374372 UTC and the successful ARM64 aggregate at 17:25:01.8938793 UTC on 2026-12-07. The exact bodies are pinned in the JSON; only timestamp and CRLF framing were excluded. This is a named-step comparison, not a claim that the individual failed test passed in the sibling job. The Vite failure history remains unchanged. Native `gh` must still emit the genuine names and bodies and the independent oracle must pass; metadata is not substituted for missing native labels.

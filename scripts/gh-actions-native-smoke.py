@@ -191,8 +191,15 @@ def prove(node, lean, capture, evidence, directory):
         (named_expectation["name"], ["run", "view", named_expectation["runId"], "--log", "--repo",
             named_expectation["repository"], "--attempt", str(named_expectation["attempt"])], "public-named.log"),
     ]
+    report["missingBaselineCases"] = [name for name, _, capture_file in cases
+                                      if capture_file and not (capture / capture_file).is_file()]
     try:
+        publish()
         for index, (name, args, capture_file) in enumerate(cases):
+            # Do not start a case whose independent baseline is absent. The gate
+            # still fails below; other independent comparisons remain observable.
+            if name in report["missingBaselineCases"]:
+                continue
             shell = "/bin/bash" if index % 2 == 0 else shutil.which("zsh")
             command = "gh " + shlex.join(args)
             original, _, native_status, native_ms, native_source = observed(shell, command, args, baseline, native, directory)
@@ -347,6 +354,7 @@ def prove(node, lean, capture, evidence, directory):
             publish()
         report["interactivePicker"] = {"coverage": "strict no-ID passthrough is covered by controlled process and admission tests; live selection not automated"}
         publish()
+        assert not report["missingBaselineCases"], "required independent public baselines missing: " + ", ".join(report["missingBaselineCases"])
     finally:
         publish()
     return report

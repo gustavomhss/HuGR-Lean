@@ -1,0 +1,69 @@
+name: Public capture resilience and new named holdout
+on:
+  push:
+    branches: [codex/lean-gh-public-resilience]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gh-public-resilience-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      GH_TOKEN: ${{ github.token }}
+      GH_PROMPT_DISABLED: '1'
+      GH_PAGER: cat
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Verify the exact checkout and provision native tools
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          CAPTURE_DIR="$RUNNER_TEMP/gh-actions-private-captures"
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-actions-evidence"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$RUNNER_TEMP/gh-pinned"
+          chmod 700 "$CAPTURE_DIR"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby zsh strace
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-pinned/archive.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-pinned/archive.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-pinned/archive.tar.gz" -C "$RUNNER_TEMP/gh-pinned"
+          echo "$RUNNER_TEMP/gh-pinned/gh_2.79.0_linux_amd64/bin" >> "$GITHUB_PATH"
+          printf '%s\n' "$CANDIDATE_SHA" > "$EVIDENCE_DIR/candidate-sha.txt"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+        id: build
+      - name: Pack and install the exact candidate
+        id: package
+        run: node scripts/gh-actions-package.mjs
+      - name: Test controlled transport resilience and bounded OpenHands diagnostics
+        id: focused
+        run: node --import tsx --test tests/gh-actions-public-resilience.test.ts tests/gh-actions-model-structure-diagnostic.test.ts tests/gh-actions-named-capture.test.ts tests/gh-actions-named-holdout.test.ts
+      - name: Capture the pinned public native baselines and measure the feature
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.focused.outcome == 'success' }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gh-tokenizer" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
+          TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-public-captures.mjs
+      - name: Require genuine native named-step evidence from the pinned public holdout
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.focused.outcome == 'success' }}
+        run: TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-named-holdout.mjs
+      - name: Retain bounded public evidence, including failed gates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-public-resilience-${{ github.sha }}
+          path: ${{ runner.temp }}/gh-actions-evidence
+          if-no-files-found: error

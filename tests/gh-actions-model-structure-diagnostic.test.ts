@@ -11,13 +11,15 @@ from pathlib import Path
 from types import SimpleNamespace
 sys.path.insert(0, str(Path.cwd() / "scripts"))
 from gh_actions_codex_proof import ProofError
-from gh_actions_model_structure_diagnostic import codex_exec_options_diagnostic, openhands_commands_diagnostic
+from gh_actions_model_structure_diagnostic import codex_exec_options_diagnostic, openhands_commands_diagnostic, openhands_result_diagnostic
 r = json.load(sys.stdin)
 before = copy.deepcopy(r)
 if r["kind"] == "codex":
     result = codex_exec_options_diagnostic(r.get("rollout"))
 elif r["kind"] == "openhands":
     result = openhands_commands_diagnostic(r.get("answer"), r.get("expected"), r.get("script"))
+elif r["kind"] == "result":
+    result = openhands_result_diagnostic(r.get("answer"), r.get("expected"), r.get("script"))
 elif r["kind"] == "wiring":
     host = r["host"]
     file = Path("scripts/gh-actions-" + host + "-smoke.py")
@@ -36,6 +38,7 @@ elif r["kind"] == "wiring":
     namespace = {"ProofError": ProofError, "receipt": {}, target: boundary,
         "codex_exec_options_diagnostic": codex_exec_options_diagnostic,
         "openhands_commands_diagnostic": openhands_commands_diagnostic,
+        "openhands_result_diagnostic": openhands_result_diagnostic,
         "answer_job_attribution_diagnostic": lambda *args: {"qualification": False},
         "rollout": r.get("rollout"), "live": [], "args": SimpleNamespace(model="synthetic"),
         "project": Path("/synthetic"), "PROMPT": "synthetic",
@@ -175,4 +178,47 @@ test("OpenHands smoke catch retains a failed command anchor and never promotes s
     const result = probe(request); assert.deepEqual(result.receipt, {});
     assert.equal(result.sameErrorReraised, !("passed" in request && request.passed));
   }
+});
+
+
+function sourceResultFixture() {
+  const jobs = Array.from({length: 6}, (_, i) => canary + "-job-" + i);
+  const expected = { failedJobs: jobs.slice(0, 3), siblingJobs: jobs.slice(3), step: canary + "-step",
+    failureBody: canary + "-FAIL", siblingBody: canary + "-PASS" };
+  const locations = jobs.map((job, i) => ({ job, role: i < 3 ? "failure" : "sibling", step: expected.step, resultLines: [100 + i] }));
+  const rows = locations.map((loc, i) => ({ job: loc.job, step: loc.step, line: 100 + i,
+    body: i < 3 ? expected.failureBody : expected.siblingBody }));
+  return { answer: { windows: rows.slice(0, 3), siblings: rows.slice(3) }, expected, script: { locations } };
+}
+test("OpenHands rejected result diagnosis separates source-line, type, body, role and step without exposing values", () => {
+  for (const [field, value, flag] of [["line", 999, "lineMatches"], ["line", "102", "lineIsInteger"],
+    ["line", true, "lineIsInteger"], ["body", canary + "-changed", "bodyMatches"],
+    ["step", canary + "-changed", "stepMatches"]] as const) {
+    const f = sourceResultFixture();
+    (f.answer.windows[2] as any)[field] = value;
+    const d = probe({kind: "result", ...f}); bounded(d);
+    assert.equal(d.status, "observed"); assert.equal(d.group, "windows"); assert.equal(d.rowOrdinal, 2);
+    assert.equal(d[flag], false);
+    assert.equal("line" in d, false); assert.equal("job" in d, false);
+  }
+  const f = sourceResultFixture(); f.script.locations[4].role = "failure";
+  const d = probe({kind: "result", ...f}); bounded(d);
+  assert.equal(d.group, "siblings"); assert.equal(d.rowOrdinal, 1); assert.equal(d.roleMatches, false);
+});
+test("OpenHands result diagnostic does not infer a mismatch for exact, malformed, or ambiguous evidence", () => {
+  const exact = sourceResultFixture(); const d = probe({kind: "result", ...exact}); bounded(d); assert.equal(d.status, "unavailable");
+  const duplicate = sourceResultFixture(); duplicate.script.locations.push(duplicate.script.locations[0]);
+  assert.equal(probe({kind: "result", ...duplicate}).status, "unavailable");
+  const malformed = sourceResultFixture(); (malformed.answer.windows[0] as any).body = { secret: canary };
+  assert.equal(probe({kind: "result", ...malformed}).status, "unavailable");
+});
+test("OpenHands source-result observer is restricted to the existing rejection and preserves the original error", () => {
+  const f = sourceResultFixture(); f.answer.siblings[2].line = 999;
+  const base = {kind: "wiring", host: "openhands", ...f};
+  const failed = probe({...base, error: "model result does not match independently verified source evidence"});
+  assert.equal(failed.sameErrorReraised, true); bounded(failed.receipt.modelResultDiagnostic);
+  assert.equal(failed.receipt.modelResultDiagnostic.group, "siblings");
+  assert.equal(failed.receipt.modelResultDiagnostic.lineMatches, false);
+  assert.deepEqual(probe({...base, error: "different proof failure"}).receipt, {});
+  assert.deepEqual(probe({...base, error: "unused", passed: true}).receipt, {});
 });
