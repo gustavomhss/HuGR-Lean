@@ -29,9 +29,9 @@ jobs:
       run:
         shell: bash
     env:
-      INTEGRATION_EVIDENCE: ${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
-      NATIVE_STOP_IDENTITY_PATH: ${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/candidate-identity.json
-      L99_NATIVE_DEPENDENCIES_ROOT: ${{ runner.temp }}/native-stop-dependencies
+      INTEGRATION_EVIDENCE: /tmp/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+      NATIVE_STOP_IDENTITY_PATH: /tmp/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/candidate-identity.json
+      L99_NATIVE_DEPENDENCIES_ROOT: /tmp/native-stop-dependencies-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -98,7 +98,7 @@ jobs:
       - name: Require exact local answer, SDK usage, captures and complete owned cleanup
         if: ${{ always() && steps.identity.outcome == 'success' && steps.fixture.outcome != 'skipped' }}
         env:
-          NATIVE_STOP_IDENTITY_PATH: ${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/result-identity.json
+          NATIVE_STOP_IDENTITY_PATH: /tmp/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/result-identity.json
         run: |
           set -euo pipefail
           node scripts/observed-output/native-stop-diagnostic/ci-identity.mjs \
@@ -149,16 +149,16 @@ jobs:
         with:
           name: native-stop-diagnostic-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            ${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+            /tmp/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
             diagnostics/native-stop-repro/run-1
-            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/node_modules/**
-            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/cache/**
-            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/data/**
-            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/state/**
-            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/home/**
-            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/tmp/**
-            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/*.db*
-            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/*.sqlite*
+            !/tmp/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/node_modules/**
+            !/tmp/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/cache/**
+            !/tmp/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/data/**
+            !/tmp/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/state/**
+            !/tmp/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/home/**
+            !/tmp/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/tmp/**
+            !/tmp/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/*.db*
+            !/tmp/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/*.sqlite*
             !diagnostics/native-stop-repro/run-1/native-runtime/**
             !diagnostics/native-stop-repro/run-1/tmp/**
             !diagnostics/native-stop-repro/run-1/**/node_modules/**

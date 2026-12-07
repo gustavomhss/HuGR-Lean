@@ -1,0 +1,19 @@
+{
+  "scope": "Failed workflow definition attempt; no runner job or native fixture was started",
+  "repository": "gustavomhss/HuGR-Lean",
+  "runId": 47724743101,
+  "runAttempt": 1,
+  "headSHA": "0c72f71de34bd1e8db2bf7456836da67ace79d8a",
+  "tree": "084fb8e3aafd116e3e3cba8a65818df497f6632e",
+  "status": "completed",
+  "conclusion": "failure",
+  "createdAt": "2026-12-07T00:47:30Z",
+  "updatedAt": "2026-12-07T00:47:30Z",
+  "jobs": [],
+  "nativeFixtureExecutions": 0,
+  "runURL": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47724743101",
+  "sourceDefect": "The job-level env contained runner.temp references. GitHub's context availability table does not allow the runner context at jobs.<job_id>.env.",
+  "diagnosisBasis": "Direct source inspection and official context documentation, consistent with the run terminating before any jobs; the server's validation annotation was not retrieved.",
+  "officialDocumentation": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#context-availability",
+  "prospectiveCorrection": "Use absolute Linux /tmp paths bound to github.run_id and github.run_attempt, consistently in job environment, result environment and artifact paths. No fixture, observer or acceptance gate changes."
+}
