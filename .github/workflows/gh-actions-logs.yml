@@ -10,7 +10,70 @@ concurrency:
   group: gh-actions-logs-${{ github.sha }}
   cancel-in-progress: false
 jobs:
-  acceptance:
+  deterministic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      GH_PROMPT_DISABLED: '1'
+      GH_PAGER: cat
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Verify the exact checkout and provision native tools
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          CAPTURE_DIR="$RUNNER_TEMP/gh-actions-private-captures"
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-actions-evidence"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$RUNNER_TEMP/gh-pinned"
+          chmod 700 "$CAPTURE_DIR"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby zsh strace
+          printf '%s\n' "$CANDIDATE_SHA" > "$EVIDENCE_DIR/candidate-sha.txt"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+        id: build
+      - name: Pack and install the exact candidate
+        id: package
+        run: node scripts/gh-actions-package.mjs
+      - name: Prove installed process boundaries and collector death
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          python3 scripts/gh-actions-terminal-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/process-proof.json"
+          python3 scripts/curl-terminal-sigkill-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/curl-regression.txt"
+      - name: Preserve one-shot session ownership and descendant hangup
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          python3 scripts/gh-actions-session-boundary-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/session-boundary-proof.json"
+      - name: Preserve successful native handlers on document and line collectors
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          python3 scripts/gh-actions-handled-signal-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/handled-signal-proof.json"
+      - name: Run the full regression suite and installed package checks
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          node --import tsx --test --test-concurrency=2 tests/*.test.ts
+          npm run structure
+          npm run smoke
+      - name: Kill evidence-preservation mutants and restore exact source
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/gh-actions-mutation-probe.mjs
+      - name: Retain bounded deterministic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-actions-deterministic-${{ github.sha }}
+          path: ${{ runner.temp }}/gh-actions-evidence
+          if-no-files-found: error
+  public-source:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -54,25 +117,16 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/gh-tokenizer" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
           TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-public-captures.mjs
-      - name: Require genuine native named-step evidence from the pinned public holdout
+      - name: Select a frozen genuine native named-step source and verify its view
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          LEAN_NAMED_SOURCE_SET: '1'
         run: TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-named-holdout.mjs
-      - name: Prove installed process boundaries and collector death
-        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
-        run: |
-          python3 scripts/gh-actions-terminal-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/process-proof.json"
-          python3 scripts/curl-terminal-sigkill-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/curl-regression.txt"
-      - name: Preserve one-shot session ownership and descendant hangup
-        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
-        run: |
-          python3 scripts/gh-actions-session-boundary-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/session-boundary-proof.json"
-      - name: Preserve successful native handlers on document and line collectors
-        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
-        run: |
-          python3 scripts/gh-actions-handled-signal-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/handled-signal-proof.json"
       - name: Prove the unchanged native gh invocation through installed Bash and Zsh
         id: native
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        env:
+          LEAN_NAMED_SOURCE_SET: '1'
         run: |
           python3 scripts/gh_actions_trace.py
           python3 scripts/gh-actions-native-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js"
@@ -83,6 +137,7 @@ jobs:
           name: gh-actions-holdout-${{ github.sha }}
           path: |
             ${{ runner.temp }}/gh-actions-evidence/public-measurements.json
+            ${{ runner.temp }}/gh-actions-evidence/named-source-selection.json
             ${{ runner.temp }}/gh-actions-evidence/named-holdout-measurements.json
             ${{ runner.temp }}/gh-actions-evidence/*archive-inventory.json
             ${{ runner.temp }}/gh-actions-evidence/jq-mixed.*-first-screen.txt
@@ -106,6 +161,52 @@ jobs:
           echo '921a32433f9de15c09d08e378c41bdc45da305cf4494808ca9022b246087da21  '"$RUNNER_TEMP/gh-bench" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/gh-bench"
           GH_BENCH_BIN="$RUNNER_TEMP/gh-bench" TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-competitor.mjs
+      - name: Retain bounded public-source evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-actions-public-source-${{ github.sha }}
+          path: ${{ runner.temp }}/gh-actions-evidence
+          if-no-files-found: error
+  opencode-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      GH_TOKEN: ${{ github.token }}
+      GH_PROMPT_DISABLED: '1'
+      GH_PAGER: cat
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Verify the exact checkout and provision native tools
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          CAPTURE_DIR="$RUNNER_TEMP/gh-actions-private-captures"
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-actions-evidence"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$RUNNER_TEMP/gh-pinned"
+          chmod 700 "$CAPTURE_DIR"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby zsh strace
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-pinned/archive.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-pinned/archive.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-pinned/archive.tar.gz" -C "$RUNNER_TEMP/gh-pinned"
+          echo "$RUNNER_TEMP/gh-pinned/gh_2.79.0_linux_amd64/bin" >> "$GITHUB_PATH"
+          printf '%s\n' "$CANDIDATE_SHA" > "$EVIDENCE_DIR/candidate-sha.txt"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+        id: build
+      - name: Pack and install the exact candidate
+        id: package
+        run: node scripts/gh-actions-package.mjs
       - name: Exercise the existing native OpenCode shell tool without an adapter
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
@@ -122,20 +223,11 @@ jobs:
           assert receipt["status"] == "passed_native_boundary", "native harness consumption remains unqualified"
           assert receipt["sameProcessActivationChain"] and receipt["installedGhCliExecutions"] == receipt["shimExecutions"] == 1
           PY
-      - name: Run the full regression suite and installed package checks
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: |
-          node --import tsx --test --test-concurrency=2 tests/*.test.ts
-          npm run structure
-          npm run smoke
-      - name: Kill evidence-preservation mutants and restore exact source
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: node scripts/gh-actions-mutation-probe.mjs
-      - name: Retain bounded views and measurement receipts only
+      - name: Retain bounded opencode evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gh-actions-acceptance-${{ github.sha }}
+          name: gh-actions-opencode-${{ github.sha }}
           path: ${{ runner.temp }}/gh-actions-evidence
           if-no-files-found: error
   codex-native:
@@ -275,13 +367,22 @@ jobs:
       - name: Pack and install the exact candidate
         id: package
         run: node scripts/gh-actions-package.mjs
+      - name: Verify strict delivery and answer gate separation before inference
+        id: proof-tests
+        run: node --import tsx --test tests/gh-actions-openhands-proof.test.ts tests/gh-actions-openhands-runtime.test.ts tests/gh-actions-model-structure-diagnostic.test.ts
       - name: Prove model consumption through the native OpenHands terminal
-        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.package.outcome == 'success' && steps.proof-tests.outcome == 'success' }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
         run: |
           python3 scripts/gh-actions-openhands-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" \
             --openhands-bin "$OPENHANDS_BIN"
+      - name: Verify independent native compact delivery and final integrity
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: python3 scripts/gh-actions-openhands-axis.py nativeDelivery
+      - name: Verify exact model answer independently
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: python3 scripts/gh-actions-openhands-axis.py modelAnswer
       - name: Retain the bounded OpenHands native-tool receipt
         if: always()
         uses: actions/upload-artifact@v4
@@ -289,3 +390,28 @@ jobs:
           name: gh-actions-openhands-${{ github.sha }}
           path: ${{ runner.temp }}/gh-openhands-evidence
           if-no-files-found: error
+  acceptance:
+    # Preserve the existing acceptance check as a strict conjunction, not a
+    # green deterministic substitute for an unavailable source or failed model.
+    needs: [deterministic, public-source, opencode-native, codex-native, openhands-native]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    env:
+      DETERMINISTIC: ${{ needs.deterministic.result }}
+      PUBLIC_SOURCE: ${{ needs.public-source.result }}
+      OPENCODE: ${{ needs.opencode-native.result }}
+      CODEX: ${{ needs.codex-native.result }}
+      OPENHANDS: ${{ needs.openhands-native.result }}
+    steps:
+      - name: Require every independent qualification lane
+        run: |
+          printf '%s\n' "## Independent qualification results" "" "| Lane | Result |" "| --- | --- |" \
+            "| Deterministic | $DETERMINISTIC |" "| Public-source acceptance | $PUBLIC_SOURCE |" \
+            "| OpenCode native | $OPENCODE |" "| Codex native | $CODEX |" "| OpenHands native and model answer | $OPENHANDS |" >> "$GITHUB_STEP_SUMMARY"
+          test "$DETERMINISTIC" = success
+          test "$PUBLIC_SOURCE" = success
+          test "$OPENCODE" = success
+          test "$CODEX" = success
+          test "$OPENHANDS" = success

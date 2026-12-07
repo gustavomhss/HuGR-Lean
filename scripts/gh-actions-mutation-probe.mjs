@@ -82,6 +82,21 @@ probe('src/profiles/gh-actions-view.ts',
   'showFailures(prioritized.slice(0, 8), budget, true);',
   ['tests/gh-actions-sibling-budget.test.ts'],
   /not ok .*a late named-step sibling retains its aggregate despite earlier large unrelated diagnostics/u);
+probe('scripts/gh-actions-named-source.mjs',
+  'if (!selected && observation.status === "eligible")', 'if (observation.status === "eligible")',
+  ['tests/gh-actions-named-source-set.test.ts'], /not ok .*first eligible source is selected/u);
+probe('scripts/gh-actions-named-source.mjs',
+  '!capture || capture.nativeStatus !== 0 || !Buffer.isBuffer(capture.bytes)',
+  '!capture || !Buffer.isBuffer(capture.bytes)',
+  ['tests/gh-actions-named-source-set.test.ts'], /not ok .*nonzero native status/u);
+probe('scripts/gh_actions_named_selection.py',
+  'assert len(raw) == selected["originalBytes"] and sha(raw) == selected["originalSha256"], "frozen source bytes changed"',
+  'assert True, "frozen source bytes changed"',
+  ['tests/gh-actions-named-selection-binding.test.ts'], /not ok .*consumes only the frozen exact bytes/u);
+probe('scripts/gh-actions-openhands-smoke.py',
+  'if answer_error is not None:\n        receipt["proofStage"] = "model_answer"\n        raise answer_error',
+  'if False:\n        receipt["proofStage"] = "model_answer"\n        raise answer_error',
+  ['tests/gh-actions-openhands-proof.test.ts'], /not ok .*wrong recovery fields/u);
 const report = { candidateSha: process.env.CANDIDATE_SHA, restored: true, checks };
 writeFileSync(path.join(process.env.EVIDENCE_DIR, 'mutation-preservation.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report));
