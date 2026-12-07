@@ -82,7 +82,10 @@ def events(prefix):
             continue
         if body.endswith("<unfinished ...>"):
             assert pid not in unfinished, "Overlapping unfinished syscalls in one thread"
-            unfinished[pid] = (timestamp, index, body.removesuffix("<unfinished ...>"))
+            # strace's formatter adds this one space with the marker. Remove
+            # only that exact delimiter; raw records and offsets stay intact.
+            assert body.endswith(" <unfinished ...>"), "Malformed unfinished syscall marker"
+            unfinished[pid] = (timestamp, index, body.removesuffix(" <unfinished ...>"))
             continue
         resumed = re.fullmatch(r"<\.\.\. ([a-z_0-9]+) resumed>(.*)", body)
         if resumed:

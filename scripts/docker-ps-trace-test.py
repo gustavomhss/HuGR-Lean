@@ -2,6 +2,7 @@
 """Offline ordering/provenance controls; optional replay of the failed CI ZIP."""
 import argparse
 import hashlib
+import json
 import pathlib
 import shutil
 import subprocess
@@ -14,7 +15,9 @@ from docker_ps_trace import TraceIncomplete, docker_executions, retain_native_tr
 
 DOCKER = pathlib.Path("/usr/bin/docker")
 ARTIFACT = None
+OBSERVER_ARTIFACT = None
 FAILED_ZIP_SHA256 = "95b030f959c5afa240aa38f7c218de5f1616d84a5a90dca3f523e4412215ac02"
+OBSERVER_ZIP_SHA256 = "0554673a208b6c1ce5d2e294c4eab128f281a856d2b04e9d1fa4c41f71c8d5c4"
 
 
 def string(value):
@@ -81,6 +84,50 @@ class NativeTraceTest(unittest.TestCase):
                             (12, "--- SIGURG {si_signo=SIGURG, si_code=SI_TKILL} ---"),
                             (11, "<... write resumed>) = 1"), (12, write(b"B"))]))
         self.assertEqual(self.source()["stdout"], b"AB")
+
+    def test_resumed_group_exit_preserves_status_and_raw_record_boundaries(self):
+        self.shared([(10, launch()), (10, write(b"A")),
+                     (10, "exit_group(7 <unfinished ...>"), (10, "<... exit_group resumed>) = ?")])
+        original = self.prefix.read_bytes()
+        source = self.source()
+        self.assertEqual((source["stdout"], source["status"]), (b"A", 7))
+        self.assertEqual(source["traceBoundary"]["records"], [(10, 0), (10, 1), (10, 2), (10, 3)])
+        retained = self.area / "retained.strace"
+        retain_native_trace(self.prefix, retained, [source])
+        self.assertEqual(retained.read_bytes(), original)
+        self.assertEqual(self.prefix.read_bytes(), original)
+
+    def test_resumed_thread_exit_closes_its_writer_generation(self):
+        rows = [(11, write(b"A")), (11, "exit(0 <unfinished ...>"), (11, "<... exit resumed>) = ?")]
+        self.shared(native([*rows, (12, write(b"B"))]))
+        self.assertEqual(self.source()["stdout"], b"AB")
+        self.shared(native([*rows, (11, write(b"late"))]))
+        with self.assertRaisesRegex(AssertionError, "lacks observed process/thread origin"):
+            self.source()
+
+    def test_resumed_output_descriptor_closes_cannot_escape_identity_checks(self):
+        for fd in (1, 2):
+            with self.subTest(fd=fd):
+                self.shared(native([(11, f"close({fd} <unfinished ...>"),
+                                    (11, "<... close resumed>) = 0"), (12, write(b"A"))]))
+                with self.assertRaisesRegex(AssertionError, "Native output descriptor closed"):
+                    self.source()
+
+    def test_unfinished_delimiter_is_exact_without_whitespace_normalization(self):
+        for entry, resumed, message in [
+            ("exit_group(0<unfinished ...>", "<... exit_group resumed>) = ?", "Malformed unfinished"),
+            ("exit_group(0  <unfinished ...>", "<... exit_group resumed>) = ?", "Unknown event"),
+            ("exit_group(0 <unfinished ...>", "<... exit resumed>) = ?", "Unmatched resumed"),
+        ]:
+            with self.subTest(entry=entry, resumed=resumed):
+                self.shared([(10, launch()), (10, entry), (10, resumed)])
+                with self.assertRaisesRegex(AssertionError, message):
+                    self.source()
+
+    def test_unknown_unfinished_entry_without_own_observer_receipt_stays_incomplete(self):
+        self.shared(native([(11, "???( <unfinished ...>")]))
+        with self.assertRaises(TraceIncomplete):
+            self.source()
 
     def test_overlapping_writes_are_rejected_in_both_return_orders(self):
         for first_return in (11, 12):
@@ -285,10 +332,39 @@ class NativeTraceTest(unittest.TestCase):
             docker_executions(self.area / "terminal-on.strace", DOCKER)
         self.assertEqual(ARTIFACT.read_bytes(), before)
 
+    def test_observer_ci_zip_replays_without_relabeling_the_failed_run(self):
+        if OBSERVER_ARTIFACT is None:
+            self.skipTest("Supply --observer-artifact-zip to replay run 47846547138 without editing it")
+        before = OBSERVER_ARTIFACT.read_bytes()
+        self.assertEqual(hashlib.sha256(before).hexdigest(), OBSERVER_ZIP_SHA256)
+        with zipfile.ZipFile(OBSERVER_ARTIFACT) as archive:
+            for name in archive.namelist():
+                self.assertEqual(pathlib.PurePosixPath(name).name, name)
+                (self.area / name).write_bytes(archive.read(name))
+        receipt = (self.area / "receipt.json").read_bytes()
+        self.assertEqual(json.loads(receipt)["captureState"], "incomplete")
+        for label in ("terminal-off", "terminal-on"):
+            sources = docker_executions(self.area / (label + ".strace"), DOCKER)
+            self.assertEqual([source["argv"] for source in sources],
+                             [["docker", "ps"], ["docker", "ps", "-a"], ["docker", "ps", "--all"]])
+            for name, source in zip(("ps", "ps-a", "ps-all"), sources):
+                self.assertEqual(source["status"], 0)
+                self.assertEqual(source["stderr"], b"")
+                saved = self.area / (label + "-" + name + ".native.stdout")
+                if saved.exists():
+                    self.assertEqual(source["stdout"], saved.read_bytes())
+            if label == "terminal-on":
+                certificates = sources[-1]["observerCheckpoint"]["cancelledEntries"]
+                self.assertEqual([(item["pid"], item["method"]) for item in certificates], [(39023, "fresh-entry")])
+        self.assertEqual((self.area / "receipt.json").read_bytes(), receipt)
+        self.assertEqual(OBSERVER_ARTIFACT.read_bytes(), before)
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--preserved-artifact-zip", type=pathlib.Path)
+    parser.add_argument("--observer-artifact-zip", type=pathlib.Path)
     args, remaining = parser.parse_known_args()
     ARTIFACT = args.preserved_artifact_zip
+    OBSERVER_ARTIFACT = args.observer_artifact_zip
     unittest.main(argv=[sys.argv[0], *remaining])

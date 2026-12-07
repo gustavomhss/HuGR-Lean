@@ -132,3 +132,16 @@ preserved historical trace using `--failed-trace PATH`; that trace must remain
 incomplete. Synthetic controls validate rejection rules, not installed/native
 acceptance. A new exact Linux CI execution is required to qualify the new
 observer with the original installed candidate flow.
+
+Run [47846547138](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47846547138)
+compiled that pinned observer and retained a valid fresh-ENTRY receipt for a
+real unavailable syscall. The run still failed: the decoder joined a paired
+`exit_group` entry/return while retaining the formatter's separator space.
+Upstream `src/strace.c` emits `tprint_space()` immediately before
+`tprints_string("<unfinished ...>")` in both `printleader` and
+`print_event_exit`. Reassembly removes exactly the complete literal delimiter
+` <unfinished ...>` from the derived entry text. It does not trim other
+whitespace or change raw records, byte offsets, prefixes, syscall grammars or
+descriptor checks. This also keeps resumed `close(1)` and `close(2)` subject to
+the existing output-descriptor rejection. The original CI receipt remains
+incomplete; an offline replay is not a replacement for a successful new CI run.
