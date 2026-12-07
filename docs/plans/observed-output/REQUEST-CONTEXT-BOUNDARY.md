@@ -50,6 +50,10 @@ and must reproduce the original complete body byte for byte. Already present
 prefixes remain literal evidence after removing the new layer. All selected
 slots are transformed together, or the original entire body is retained.
 
+The disabled control has no boundary recorder. Its received bodies and native
+result bindings are checked, but original-body and independent-reversal fields
+are null. Only the identity and probe controls supply independently captured B0.
+
 ## Evidence and falsification
 
 For each request, retain the immutable body captured at the custom-fetch boundary,

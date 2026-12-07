@@ -40,7 +40,15 @@ def main():
         records_path = directory / 'boundary-records.jsonl'
         if mode == 'disabled':
             assert not records_path.exists() and report['boundaryRecords'] == 0
+            assert report['fullBodyByteReconstruction'] is None
+            assert len(report['requests']) == 3
+            for request in report['requests']:
+                assert request['boundaryOriginalObserved'] is False
+                assert all(request[key] is None for key in ['originalBytes', 'originalSHA256',
+                  'changed', 'exactIndependentReconstruction'])
             continue  # No boundary observer exists in this control; do not invent an observed B0.
+        assert report['fullBodyByteReconstruction'] is True
+        assert all(request['boundaryOriginalObserved'] is True for request in report['requests'])
         records = [decode(line) for line in records_path.read_bytes().splitlines()]
         assert len(records) == 3
         for index, record in enumerate(records, 1):

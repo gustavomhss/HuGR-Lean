@@ -157,13 +157,14 @@ async function verifySession({ directory, mode, provider, execution, config, sou
         if (position) assert(slot.start >= record.slots[position - 1].end);
       }
     }
-    requests.push({ ordinal: index + 1, toolResults: index, originalBytes: Buffer.byteLength(original), originalSHA256: hash(original),
-      receivedBytes: received.raw.length, receivedSHA256: hash(received.raw), changed: wire !== original,
-      exactIndependentReconstruction: true, modelRequestBuiltBy: "native OpenCode and its SDK" });
+    requests.push({ ordinal: index + 1, toolResults: index, boundaryOriginalObserved: Boolean(record),
+      originalBytes: record ? Buffer.byteLength(original) : null, originalSHA256: record ? hash(original) : null,
+      receivedBytes: received.raw.length, receivedSHA256: hash(received.raw), changed: record ? wire !== original : null,
+      exactIndependentReconstruction: record ? true : null, modelRequestBuiltBy: "native OpenCode and its SDK" });
   }
   const report = { schema: "request-context-native-session-1", mode, pass: true, sessionID, providerID: config.model.split("/")[0],
     scriptedLocalModelResponses: 3, nativeToolCompletions: 2, sourceSHA256, boundaryRecords: records.length,
-    requests, argumentAndOutputBindings: true, fullBodyByteReconstruction: true,
+    requests, argumentAndOutputBindings: true, fullBodyByteReconstruction: mode === "disabled" ? null : true,
     productionCorpus: false, modelComprehensionProof: false, compressionClaim: false,
     providerUsage: null, providerBilling: null, control: mode === "disabled" ? "boundary plugin omitted" : "custom fetch installed and observed" };
   await save(directory, "report.json", report); return report;
