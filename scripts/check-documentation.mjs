@@ -75,7 +75,7 @@ export function checkDocumentation(root, inventory = tracked(root), active) {
         else if (/^(?:https?:|mailto:)/i.test(ref)) continue;
         const hash = ref.indexOf("#"), name = hash === -1 ? ref : ref.slice(0, hash);
         const anchor = hash === -1 ? "" : ref.slice(hash + 1);
-        const target = name ? posix.normalize(absolute ? name : posix.join(posix.dirname(file), name)) : file;
+        const target = name ? posix.normalize(absolute ? name : posix.join(posix.dirname(file), name)).replace(/\/$/, "") : file;
         links++;
         if (!(paths.has(target) || dirs.has(target))) { errors.push(file + ": missing tracked link target " + ref); continue; }
         try {
