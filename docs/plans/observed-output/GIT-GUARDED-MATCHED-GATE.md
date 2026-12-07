@@ -1,5 +1,7 @@
 # Guarded Git matched replay — prospective offline admission
 
+> Historical prospective contract. The corrected campaign completed in #218; see the [terminal results](GIT-GUARDED-MATCHED-RESULTS.md) for actual receipts, owner-authorized lead-review exception and current research-only disposition. The original admission requirements below remain unchanged.
+
 Continuation of merged #213, original base 21bce9df6ab66fc12d60dfcabd579a135eb07688.
 Integrated delivery base 1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4 includes concurrent #195;
 its 176 changed paths are disjoint from these four research additions. The user accepted the existing
