@@ -1,0 +1,105 @@
+name: Qualify Lean cold-review corrections
+on:
+  push:
+    branches: [codex/lean-final-cold-review-20261207]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.17.1'
+      - name: Verify exact scope and unchanged runtime and evidence
+        run: |
+          set -euo pipefail
+          base=2b3bdc26d1263b2d8e176aacaf274f84f8089696
+          git merge-base --is-ancestor "$base" HEAD
+          python3 - "$base" <<'PY'
+          import subprocess,sys
+          expected={
+              ".github/workflows/architecture-cold-review.yml",
+              "CONTRIBUTING.md","docs/ARCHITECTURE.md","docs/COVERAGE.md","docs/FEATURES.md",
+              "scripts/check-architecture.mjs","scripts/check-documentation.mjs","src/profiles/MANUAL.md",
+              "tests/architecture-ledger.test.ts","tests/documentation-current.test.ts",
+          }
+          changed=set(subprocess.check_output(["git","diff","--name-only",sys.argv[1],"HEAD"]).decode().splitlines())
+          assert changed==expected, (changed-expected,expected-changed)
+          print("Ten named documentation/developer-verification paths; no production changes.")
+          PY
+          git diff --exit-code "$base" HEAD -- package.json package-lock.json fixtures
+          git diff --exit-code "$base" HEAD -- src ':!src/**/*.md'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Prove former graph guard accepted invalid paths now rejected
+        run: |
+          set -euo pipefail
+          trap 'rm -f scripts/.architecture-before.mjs' EXIT
+          git show 2b3bdc26d1263b2d8e176aacaf274f84f8089696:scripts/check-architecture.mjs > scripts/.architecture-before.mjs
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+          import { dirname, join } from "node:path";
+          import { tmpdir } from "node:os";
+          import { inspectArchitecture as before } from "./scripts/.architecture-before.mjs";
+          import { inspectArchitecture as after } from "./scripts/check-architecture.mjs";
+          const cases = [
+            {"src/profiles/p.ts": 'import fs = require("node:fs"); void fs;'},
+            {"src/profiles/p.ts": 'import "../core/automatic-registry.js";', "src/core/automatic-registry.ts": "export {};"},
+            {"src/core/nested/engine.ts": 'import "../../profiles/p.js";', "src/profiles/p.ts": "export {};"},
+            {"src/cli/index.ts": 'import "hugr-lean/core";'},
+            {"src/cli/index.ts": 'import "/tmp/unknown.js";'},
+            {"src/cli/index.ts": 'import "node:invented";'},
+            {"src/core/p.ts": 'globalThis["fetch"]("https://example.invalid");'},
+          ];
+          for (const files of cases) {
+            const root = mkdtempSync(join(tmpdir(), "lean-cold-probe-"));
+            try {
+              for (const [name, text] of Object.entries({"package.json": '{"type":"module"}', ...files})) {
+                const path = join(root, name); mkdirSync(dirname(path), {recursive:true}); writeFileSync(path,text);
+              }
+              assert.deepEqual(before(root).errors, [], "baseline must exhibit the missed boundary");
+              assert.ok(after(root).errors.length > 0, "fixed guard must reject the mutation");
+            } finally { rmSync(root, {recursive:true,force:true}); }
+          }
+          console.log("Seven previously missed static boundary probes now rejected.");
+          JS
+      - name: Structure, typecheck, focused architecture and documentation
+        run: |
+          set -euo pipefail
+          npm run structure
+          npm run typecheck
+          node scripts/check-architecture.mjs > "$RUNNER_TEMP/architecture.json"
+          node scripts/check-documentation.mjs
+          node --import tsx --test tests/structure.test.ts tests/architecture-ledger.test.ts tests/documentation-current.test.ts
+      - name: General Linux suite
+        run: node scripts/ci-test-partition.mjs general
+      - name: Build and installed package smoke
+        run: |
+          npm run build
+          npm run smoke
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lean-cold-architecture-${{ github.sha }}
+          path: ${{ runner.temp }}/architecture.json
+          if-no-files-found: warn
+  retained-research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install exact qualified Node distribution
+        env:
+          INTEGRATION_EVIDENCE: ${{ runner.temp }}/retained-research
+        run: bash scripts/observed-output/integration-runtime.sh
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/ci-test-partition.mjs research
