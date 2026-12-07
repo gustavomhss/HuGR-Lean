@@ -41,8 +41,12 @@ test("held Kafka defaults remain native while explicitly injected research recon
     const observation = { source: "mcp", tool, args: input.arguments ?? input, output, metadata: {},
       status: "success", completeness: "complete" } as const;
     const product = filterAutomatic(observation);
-    assert(!product.profile?.startsWith("auto-kafka-"));
-    assert.equal(product.replacement ?? output, output);
+    // Narrow the discriminated result before inspecting reduction-only fields.
+    assert.equal(product.status, "passthrough");
+    assert.equal(product.inputBytes, Buffer.byteLength(output, "utf8"));
+    assert.equal(product.outputBytes, product.inputBytes);
+    assert(!("replacement" in product));
+    assert(!("profile" in product));
     const research = filterAutomatic(observation, { reducers });
     assert.equal(research.status, "reduced"); assert.equal(research.profile, profile);
     assert(typeof research.replacement === "string");
