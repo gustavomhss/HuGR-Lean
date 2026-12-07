@@ -330,3 +330,49 @@ test("deep repeated schemas complete within a bounded process without recursivel
   assert.equal(execution.status, 0, execution.stderr);
   assert.equal(execution.stdout, "deep-preservation-pass");
 });
+
+function encodeUnderResourceCap(original: string, checkAliases: boolean): void {
+  assert.ok(Buffer.byteLength(original) < 16 * 1024 * 1024);
+  const program = `import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
+    const { encodeJsonPack } = await import(${JSON.stringify(new URL("../scripts/observed-output/json-pack/codec.ts", import.meta.url).href)});
+    const { assertJsonPackEquivalent } = await import(${JSON.stringify(new URL("./helpers/json-pack-oracle.ts", import.meta.url).href)});
+    const original = readFileSync(0, 'utf8'), compact = encodeJsonPack(original);
+    if (compact !== undefined) {
+      assertJsonPackEquivalent(original, compact);
+      assert.ok(Buffer.byteLength(compact) < Buffer.byteLength(original));
+      if (${checkAliases}) {
+        const view = JSON.parse(compact);
+        for (const path of view.arrays) {
+          let selected = view.data; for (const key of path) selected = selected[key];
+          for (const segment of selected.segments ?? []) for (const record of segment.records ?? [])
+            for (const name of Object.keys(record)) assert.ok(name.length <= 96, 'Alias exceeds its metadata bound');
+        }
+      }
+    }
+    process.stdout.write('bounded-preservation-pass');`;
+  const execution = spawnSync(process.execPath, ["--max-old-space-size=96", "--import", "tsx", "--input-type=module", "-e", program],
+    { input: original, encoding: "utf8", timeout: 5000, maxBuffer: 64 * 1024 });
+  assert.equal(execution.error, undefined, "Encoding must finish before the deadline");
+  assert.equal(execution.signal, null, "Metadata must remain within the process memory bound");
+  assert.equal(execution.status, 0, execution.stderr);
+  assert.equal(execution.stdout, "bounded-preservation-pass");
+}
+
+test("colliding leaf names do not multiply long ancestral keys into unbounded aliases", () => {
+  // 24,011 key/value nodes, depth five, and less than 0.3 MiB of source. The
+  // distinct vectors prevent equal-value sharing from hiding the collision.
+  const ancestor = "K".repeat(65_536);
+  const original = JSON.stringify([0, 1].map(id => ({ id,
+    [ancestor]: Object.fromEntries(Array.from({ length: 3000 }, (_, index) => [`branch_${index}`, { x: index + id }])),
+  })));
+  encodeUnderResourceCap(original, true);
+});
+
+test("disjoint array paths are budgeted before repeating a long ancestor into metadata", () => {
+  // The source has 16,003 nodes and ~5 MiB, while naively serializing the
+  // 2,000 selected paths would repeat this 1 MiB name about 2,000 times.
+  const ancestor = "P".repeat(1024 * 1024), payload = "x".repeat(1000);
+  const original = JSON.stringify({ [ancestor]: Object.fromEntries(Array.from({ length: 2000 }, (_, index) =>
+    [`k${index}`, [{ payload }, { payload }]])) });
+  encodeUnderResourceCap(original, false);
+});

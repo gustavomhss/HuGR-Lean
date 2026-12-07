@@ -17,14 +17,14 @@ const FILES = [...SOURCES, "scripts/observed-output/json-pack/syntax.ts", "src/c
   "tests/helpers/json-pack-oracle.ts", TEST];
 const hash = value => createHash("sha256").update(value).digest("hex");
 const MUTATIONS = [
-  { id: "wrong-occurrence-provenance", file: CODEC, needle: "${slot.values[index]!}",
-    replacement: "${slot.values[(index + 1) % slot.values.length]!}" },
+  { id: "wrong-occurrence-provenance", file: CODEC, needle: "yield slot.values[index]!;",
+    replacement: "yield slot.values[(index + 1) % slot.values.length]!;" },
   { id: "corrupt-shared-fragment", file: LEXICAL, needle: "prefix: quote(first.slice(1, prefix + 1)),",
     replacement: "prefix: quote('CORRUPTED:' + first.slice(1, prefix + 1))," },
-  { id: "present-null-becomes-string", file: CODEC, needle: "return raw(source);",
-    replacement: 'return raw(source) === "null" ? \'"null"\' : raw(source);' },
-  { id: "drop-ordered-occurrence", file: CODEC, needle: "${nodes.map((_, index) =>",
-    replacement: "${nodes.slice(1).map((_, index) =>" },
+  { id: "present-null-becomes-string", file: CODEC, needle: "else yield raw(source);",
+    replacement: 'else yield raw(source) === "null" ? \'"null"\' : raw(source);' },
+  { id: "drop-ordered-occurrence", file: CODEC, needle: "for (let index = 0; index < nodes.length; index++) {",
+    replacement: "for (let index = 0; index < nodes.length - 1; index++) {" },
   { id: "normalize-string-lexemes", file: LEXICAL,
     needle: 'export const raw = ({ node, text }: SourceRef): string => text.slice(...node.span);',
     replacement: 'export const raw = ({ node, text }: SourceRef): string => node.kind === "scalar" && typeof node.value === "string" ? JSON.stringify(node.value) : text.slice(...node.span);' },

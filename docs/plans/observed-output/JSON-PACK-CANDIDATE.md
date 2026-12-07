@@ -44,7 +44,11 @@ whose apparent suffixes have different lexical boundaries. Large/ambiguous or
 unprofitable inputs decline and retain their original representation.
 
 Nested shape signatures use interned child IDs so source depth does not cause
-exponential escaping/allocation. A deep-object regression guards this bound.
+exponential escaping/allocation. Aliases are bounded at 96 UTF-16 units; original
+field names remain in the template. Path metadata and all output concatenation
+are budgeted before large serialization. Three isolated regressions exercise
+deep objects, long colliding aliases and repeated long path components under a
+96 MiB heap and five-second deadline.
 
 The full envelope and its exact operation-specific instructions count toward
 size and token totals. The encoder requires a smaller complete byte
@@ -134,6 +138,62 @@ PYTHONDONTWRITEBYTECODE=1 /tmp/pack-tokenizer-runtime-new/bin/python \
 
 The dedicated Linux workflow binds checkout, event, workflow and requested
 commit identities, checks every baseline file unchanged, runs focused gates and
-retains reviewable artifacts. It performs no new inference or native execution.
+retains reviewable artifacts. Ordinary candidate pushes perform no inference.
 Promotion requires fresh complete accounting and independent semantic review;
 exact decoding alone cannot establish model comprehension.
+
+## Prospective direct-API comparison
+
+The separate campaign `JSON-PACK-20261207-api-replay-1` plans four known cases ×
+two answer contracts × Native/Pack × two repetitions: 32 fresh responses. It
+reuses the historical balanced slot order, with new IDs and output paths.
+The sixteen Native request bodies are retained byte for byte from the pinned
+P13 transport archive. Each Pack body derives from its paired Native body and
+changes only the completed-result text to the frozen smallest-byte view.
+System wrappers, content-block shape, questions, actual-call display, model and
+sampling controls remain identical within each pair. All complete request
+bodies and expected official input counts are pinned before inference.
+
+This is a direct API experiment on inspected development cases. It does not
+execute OpenCode, invoke a native producer, demonstrate installed integration
+or establish held-out generalization. P13 remains an immutable source of input
+bodies and task rubrics, not the denominator for the new observed comparison.
+
+The unchanged P13 gateway supplies 32 one-dispatch leases. A new client checks
+the entire body before dispatch, reconciles gateway hashes, and reads complete
+raw SSE through a separate parser. Input/output/total usage comes from provider
+receipts. Known usage survives answer defects; unknown or contradictory usage,
+transport failure, identity drift or duplicated response IDs stop later
+dispatches. Every planned position remains in the ledger. No retry, replacement,
+repair, availability model probe, paid route or provider fallback is allowed.
+Reported zero cost is distinct from independently verified billing, which stays
+unknown; remote internal request/retry counts also remain unknown.
+
+The route is the previously selected Nemotron 3 Ultra free model through
+OpenRouter, NVIDIA only, with prompt/completion/request price ceilings of zero.
+The cap is one POST per slot, 4,096 output tokens and five minutes per attempt,
+with ten seconds between completed attempts. Current public endpoint metadata
+must pass the existing zero-price NVIDIA check before the live step reads the
+existing Actions credential. No credential value is used during planning or
+stored in the evidence.
+
+The live step can run only on a **branch-creation push event** for
+`codex/lean-json-pack-live-20261207`, at run attempt 1. The lead creates that branch once
+at a concrete reviewed commit after its ordinary candidate CI passes. Updates,
+workflow dispatch and reruns cannot start additional live requests. This event
+guard is not a repository-wide lifetime lock if someone deletes and recreates
+the branch; this campaign does neither. The prior P13 live reference is not changed.
+
+Before live execution, the exact 32 planned bodies are exercised against owned
+loopback fixtures. Normal completion, unknown usage, duplicated response
+identity and invalid final JSON are distinct controls. Fixture token counters
+are explicitly synthetic and are never counted as provider usage or semantic
+success.
+
+The observed denominator is fresh Native input plus output for the same eight
+positions in each contract; Pack totals include its full instructions and
+answers. All counters must be qualified. The acceptance floor remains 40%, the
+target remains 70–90%, and neither can pass without independent semantic review
+of all critical facts, unsupported assertions and whole-answer quality. Output
+syntax, exact reconstruction and a favorable percentage cannot substitute for
+that review.

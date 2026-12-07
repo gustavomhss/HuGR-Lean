@@ -32,6 +32,77 @@ const bytes = (value: string): number => Buffer.byteLength(value, "utf8");
 const ref = (node: JsonNode, text: string): SourceRef => ({ node, text });
 const nonemptyObject = (node: JsonNode): node is ObjectNode => node.kind === "object" && node.entries.length > 0;
 const isString = (source: SourceRef): boolean => source.node.kind === "scalar" && typeof source.node.value === "string";
+const MAX_ALIAS_UNITS = 96;
+
+/** Check the complete allocation before joining any generated output pieces. */
+function boundedJoin(parts: Iterable<string>, limit: number): string {
+  const pieces: string[] = [];
+  let size = 0;
+  for (const part of parts) {
+    if (part.length > limit - size || (size += bytes(part)) > limit) throw new Error("JSON pack output budget");
+    pieces.push(part);
+  }
+  return pieces.join("");
+}
+
+/** Equivalent to the last two name components, without splitting a huge key. */
+function nominalAlias(name: string): string {
+  const last = Math.max(name.lastIndexOf("-"), name.lastIndexOf("_"));
+  const prior = last > 0 ? Math.max(name.lastIndexOf("-", last - 1), name.lastIndexOf("_", last - 1)) : -1;
+  if (name.length - prior - 1 > MAX_ALIAS_UNITS) return "field";
+  return name.slice(prior + 1).replace(/[-_]/g, "_") || "field";
+}
+
+/** Never concatenate unbounded ancestors merely to resolve an alias collision. */
+function boundedNamePath(names: readonly string[]): string | undefined {
+  let size = Math.max(0, names.length - 1);
+  for (const name of names) if ((size += name.length) > MAX_ALIAS_UNITS) return;
+  return names.join("_");
+}
+
+/** Exact UTF-8 JSON-quoted size, checked before allocating a path component. */
+function quotePathName(value: string, limit: number): string {
+  let size = 2;
+  for (let index = 0; index < value.length; index++) {
+    const code = value.charCodeAt(index);
+    if (code === 34 || code === 92 || [8, 9, 10, 12, 13].includes(code)) size += 2;
+    else if (code < 32) size += 6;
+    else if (code < 128) size++;
+    else if (code < 2048) size += 2;
+    else if (code >= 0xd800 && code <= 0xdbff) {
+      const low = value.charCodeAt(index + 1);
+      if (low >= 0xdc00 && low <= 0xdfff) { size += 4; index++; } else size += 6;
+    } else size += code >= 0xdc00 && code <= 0xdfff ? 6 : 3;
+    if (size > limit) throw new Error("JSON pack path component budget");
+  }
+  if (size > limit) throw new Error("JSON pack path component budget");
+  return JSON.stringify(value);
+}
+
+function arrayPaths(changes: readonly Selected[], limit: number): string {
+  const quoted = new Map<string, string>();
+  function* parts(): Generator<string> {
+    yield "[";
+    for (let index = 0; index < changes.length; index++) {
+      if (index) yield ",";
+      yield "[";
+      const path = changes[index]!.path;
+      for (let part = 0; part < path.length; part++) {
+        if (part) yield ",";
+        const key = path[part]!;
+        if (typeof key === "number") yield String(key);
+        else {
+          let token = quoted.get(key);
+          if (token === undefined) { token = quotePathName(key, limit); quoted.set(key, token); }
+          yield token;
+        }
+      }
+      yield "]";
+    }
+    yield "]";
+  }
+  return boundedJoin(parts(), limit);
+}
 
 /**
  * Complete bounded JSON -> smaller self-contained research view, or undefined.
@@ -40,7 +111,9 @@ const isString = (source: SourceRef): boolean => source.node.kind === "scalar" &
  */
 export function encodeJsonPack(input: string, options: JsonPackOptions = {}): string | undefined {
   try {
-    if (typeof input !== "string" || !input.length || bytes(input) > JSON_PACK_MAX_BYTES) return;
+    if (typeof input !== "string" || !input.length) return;
+    const inputBytes = bytes(input);
+    if (inputBytes > JSON_PACK_MAX_BYTES) return;
     const root = parseJson(input);
     if (!root || root.kind === "scalar") return;
     const admittedBudget = createBudget(ref(root, input));
@@ -65,17 +138,23 @@ export function encodeJsonPack(input: string, options: JsonPackOptions = {}): st
       return id;
     }
 
-    function constant(source: SourceRef, operators: Set<JsonPackOperator>): string {
+    function* constant(source: SourceRef, operators: Set<JsonPackOperator>): Generator<string> {
       const { node, text } = source;
       if (node.kind === "array") {
         const joined = factorStrings ? stringArray(source, budget) : undefined;
-        if (joined !== undefined) { operators.add("strings"); return joined; }
+        if (joined !== undefined) { operators.add("strings"); yield joined; return; }
         operators.add("literal");
-        return `["literal",${raw(source)}]`;
-      }
-      if (node.kind === "object") return `{${node.entries.map(entry =>
-        `${text.slice(...entry.key.span)}:${constant(ref(entry.value, text), operators)}`).join(",")}}`;
-      return raw(source);
+        yield '["literal",'; yield raw(source); yield "]";
+      } else if (node.kind === "object") {
+        yield "{";
+        for (let index = 0; index < node.entries.length; index++) {
+          if (index) yield ",";
+          const entry = node.entries[index]!;
+          yield text.slice(...entry.key.span); yield ":";
+          yield* constant(ref(entry.value, text), operators);
+        }
+        yield "}";
+      } else yield raw(source);
     }
 
     function group(nodes: readonly ObjectNode[]): View {
@@ -129,30 +208,55 @@ export function encodeJsonPack(input: string, options: JsonPackOptions = {}): st
         if (previous === undefined) { unique.push(slot); signatures.set(signature, slot); }
       }
       const aliases = new Map<Slot, string>(), used = new Set<string>();
+      let ordinal = 1;
       for (const slot of unique) {
-        let alias = slot.names.at(-1)!.split(/[-_]/).slice(-2).join("_") || "field";
+        let alias = nominalAlias(slot.names.at(-1)!);
         if (used.has(alias)) {
-          const full = slot.names.join("_") || "field";
-          alias = full;
-          for (let suffix = 2; used.has(alias); suffix++) alias = `${full}_${suffix}`;
+          const full = boundedNamePath(slot.names);
+          if (full !== undefined && !used.has(full)) alias = full;
+          else do { alias = `field_${ordinal++}`; } while (used.has(alias));
         }
         used.add(alias);
         aliases.set(slot, alias);
       }
       const operators = new Set<JsonPackOperator>();
-      function render(node: Template): string {
-        if (node.kind === "constant") return constant(node.value, operators);
-        if (node.kind === "object") return `{${node.entries.map(entry => `${entry.key}:${render(entry.child)}`).join(",")}}`;
-        if (node.kind === "json") { operators.add("json-string"); return `["json-string",${render(node.child)}]`; }
+      function* render(node: Template): Generator<string> {
+        if (node.kind === "constant") { yield* constant(node.value, operators); return; }
+        if (node.kind === "object") {
+          yield "{";
+          for (let index = 0; index < node.entries.length; index++) {
+            if (index) yield ",";
+            const entry = node.entries[index]!;
+            yield entry.key; yield ":"; yield* render(entry.child);
+          }
+          yield "}"; return;
+        }
+        if (node.kind === "json") {
+          operators.add("json-string"); yield '["json-string",'; yield* render(node.child); yield "]"; return;
+        }
         operators.add("field");
         const field = `["field",${JSON.stringify(aliases.get(canonical.get(node.slot)!)!)}]`;
-        if (!node.slot.join) return field;
+        if (!node.slot.join) { yield field; return; }
         operators.add("join");
         // Each leaf retains its own prefix/suffix even when its slot vector is shared.
-        return `["join",${node.slot.join.prefix},${field},${node.slot.join.suffix}]`;
+        yield '["join",'; yield node.slot.join.prefix; yield ","; yield field;
+        yield ","; yield node.slot.join.suffix; yield "]";
       }
-      const text = `{"template":${render(template)},"records":[${nodes.map((_, index) =>
-        `{${unique.map(slot => `${JSON.stringify(aliases.get(slot)!)}:${slot.values[index]!}`).join(",")}}`).join(",")}]}`;
+      function* groupParts(): Generator<string> {
+        yield '{"template":'; yield* render(template); yield ',"records":[';
+        for (let index = 0; index < nodes.length; index++) {
+          if (index) yield ",";
+          yield "{";
+          for (let field = 0; field < unique.length; field++) {
+            if (field) yield ",";
+            const slot = unique[field]!;
+            yield JSON.stringify(aliases.get(slot)!); yield ":"; yield slot.values[index]!;
+          }
+          yield "}";
+        }
+        yield "]}";
+      }
+      const text = boundedJoin(groupParts(), inputBytes);
       return { text, operators, hasGroups: true };
     }
 
@@ -197,17 +301,28 @@ export function encodeJsonPack(input: string, options: JsonPackOptions = {}): st
     }
     visit(root, []);
     if (!selected.length) return;
-    let data = "", cursor = 0;
+    let dataBytes = inputBytes;
     const operators = new Set<JsonPackOperator>();
     for (const change of selected) {
-      data += input.slice(cursor, change.node.span[0]) + change.text;
-      cursor = change.node.span[1];
+      dataBytes += bytes(change.text) - bytes(input.slice(...change.node.span));
       for (const operator of change.operators) operators.add(operator);
     }
-    data += input.slice(cursor);
     const rule = jsonPackRule(operators, selected.some(change => change.hasGroups));
-    const arrays = JSON.stringify(selected.map(change => change.path));
-    const output = `{"format":"${JSON_PACK_FORMAT}","rule":${JSON.stringify(rule)},"arrays":${arrays},"data":${data}}`;
+    const prefix = `{"format":"${JSON_PACK_FORMAT}","rule":${JSON.stringify(rule)},"arrays":`, middle = ',"data":';
+    const maximum = Math.min(inputBytes - 1, JSON_PACK_MAX_BYTES);
+    const pathBudget = maximum - dataBytes - bytes(prefix) - bytes(middle) - 1;
+    if (pathBudget < 2) return;
+    const arrays = arrayPaths(selected, pathBudget);
+    function* dataParts(): Generator<string> {
+      let cursor = 0;
+      for (const change of selected) {
+        yield input.slice(cursor, change.node.span[0]); yield change.text;
+        cursor = change.node.span[1];
+      }
+      yield input.slice(cursor);
+    }
+    const data = boundedJoin(dataParts(), dataBytes);
+    const output = boundedJoin([prefix, arrays, middle, data, "}"], maximum);
     // Paths and template metadata are admitted under the same parser bounds.
     return bytes(output) < bytes(input) && bytes(output) <= JSON_PACK_MAX_BYTES && parseJson(output) ? output : undefined;
   } catch {
