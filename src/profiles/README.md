@@ -9,7 +9,7 @@ and associate each status with its named container. Shared configuration require
 literal equality across every observed group member. Events are unavailable.
 The self-contained view factors repeated JSON values and an exactly reversible
 layout; the decoder checks complete original bytes, SHA-256 and the regenerated
-display. The candidate CLI exposes `hugr-lean recover kubectl-pods-json` for this
+display. The integrated, unreleased CLI exposes `hugr-lean recover kubectl-pods-json` for this
 format, but the comparison is not a `Profile`, public package export, automatic
 reducer or `hugr-lean on` route. The [first JSON measurements](../../docs/benchmark/kubectl-pods-json-results-2026-12-06.md)
 missed the 40% token threshold in both cases and both client versions. No model
@@ -45,7 +45,8 @@ The foreground HTTP JSON view uses the pure [json-references.ts](json-references
 - `structured-*.ts` implements ten opt-in views via the separate core structured registry. Record views retain all rows; the event `=` marker preserves every exact repeated occurrence. [Structured tools](../../docs/STRUCTURED-TOOLS.md) defines producer schemas, native Darwin ps scope and accessibility semantics.
 - [json-layout.ts](json-layout.ts) removes canonical JSON layout only after tool-specific closed schema admission; [go-mode.ts](go-mode.ts) owns text/JSON/bench routing and [runner-utils.ts](runner-utils.ts) shares span/metadata helpers.
 - Default automatic reducers (`AutomaticReducer`) are registered in the core [automatic registry](../core/automatic-registry.ts), not in [index.ts](index.ts): [auto-cli.ts](auto-cli.ts) (ps/ls/ffmpeg), [auto-files.ts](auto-files.ts) (glob/grep/directory read), [auto-snapshot.ts](auto-snapshot.ts) (Playwright/DevTools snapshots), [auto-cdp.ts](auto-cdp.ts) (CDP AX nodes), then [auto-json.ts](auto-json.ts) (lexical JSON/NDJSON). The retained [Kafka search](auto-kafka-search.ts) and [copy receipt](auto-kafka-copy.ts) experiments remain HOLD and require explicit research injection; normal plugin/core calls do not select them. They change presentation with reconstructible evidence; no record, ref, key or value is dropped. Scope and refusals: [automatic native views](../../docs/COVERAGE.md#automatic-native-views).
-- Native corpus enrolls 41 bounded families; 25 explicit exact-ledger families add evidence without runtime stubs. Missing/unimplemented/ambiguous variants remain explicit; the current publication/CI evidence is in [delivery status](../../docs/DELIVERY.md), and historical performance does not measure later changes.
+- Native corpus enrolls 43 bounded families; 25 explicit exact-ledger families add evidence without runtime stubs. Missing/unimplemented/ambiguous variants remain explicit; the current publication/CI evidence is in [delivery status](../../docs/DELIVERY.md), and historical performance does not measure later changes.
 
 [Coverage](../../docs/COVERAGE.md), [runner provenance](../../fixtures/runners/SOURCES.md), and [format provenance](../../fixtures/formats/SOURCES.md) record the exact admitted scope and captures.
+See the [canonical feature ledger](../../docs/FEATURES.md) for exact registered IDs and distinct activation routes.
 Read [ownership](OWNERSHIP.md), [maintenance](MAINTENANCE.md), [manual](MANUAL.md), and [blast radius](BLAST_RADIUS.md).
