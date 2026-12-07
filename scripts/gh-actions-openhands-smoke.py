@@ -23,7 +23,7 @@ import time
 
 from gh_actions_codex_proof import COMMAND, MODEL, SHA, ProofError, check, validate_answer
 from gh_actions_admission_diagnostic import openhands_admission_diagnostics
-from gh_actions_openhands_trace import installed_document_program, native_trace_proof, scoped_trace
+from gh_actions_openhands_trace import installed_document_program, installed_shell_expectation, native_trace_proof, scoped_trace
 from gh_actions_openhands_proof import (VERSION, SOURCE, SDK_VERSION, SDK_SOURCE,
                                       load_native_evidence, transcript_proof)
 
@@ -283,6 +283,8 @@ def prove(args, receipt, area, evidence):
     activation = base.execute([args.node, str(args.lean), "on"], env, area)
     check((activation.returncode, activation.stdout, activation.stderr) == (0, b"on\n", b""), "normal Lean activation failed")
     receipt["activationCount"] = 1
+    expected_shell = installed_shell_expectation(global_root, args.node, args.lean)
+    receipt["activationShellBefore"] = dict(expected_shell)
     after = base.controls(env, area, native, "after", (args.node, args.lean, global_root))
     check(all(after[key][0] == baseline[key][0] for key in baseline), "activation changed native pipe or redirection")
     receipt["nativeControls"] = {key: {"before": baseline[key][1], "after": after[key][1], "stdoutStderrExitByteExact": True} for key in baseline}
@@ -301,7 +303,8 @@ def prove(args, receipt, area, evidence):
     check(scoped is not None, "private native execution observation is unavailable")
     receipt["proofStage"] = "independent_original"
     original, observed = native_trace_proof(scoped, native, args.node, args.lean, global_root,
-        os.environ["OPENROUTER_API_KEY"], env["GH_TOKEN"], args.openhands_bin, shutil.which("tmux"), PROMPT, expected_program)
+        os.environ["OPENROUTER_API_KEY"], env["GH_TOKEN"], args.openhands_bin, shutil.which("tmux"), PROMPT, expected_program,
+        expected_shell=expected_shell)
     check(len(original) == proof["originalBytes"] and SHA(original) == proof["originalSHA256"], "model receipt differs from same-invocation original")
     recovered = base.execute([args.node, str(args.lean), "recall", proof["receipt"]], env, area)
     check((recovered.returncode, recovered.stdout, recovered.stderr) == (0, original, b""), "native harness recall is not byte exact")

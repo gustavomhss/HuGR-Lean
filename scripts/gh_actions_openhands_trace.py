@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import stat
 import subprocess
 
 from docker_ps_trace import events, executable
@@ -222,6 +223,97 @@ def installed_shim_dispatch(shim):
         raise ProofError("installed gh shim dispatch could not be decoded") from None
 
 
+def _installed_shell_bytes(path, limit):
+    with open(path, "rb", opener=lambda name, flags: os.open(name, flags | os.O_NOFOLLOW | os.O_NONBLOCK)) as source:
+        before = os.fstat(source.fileno())
+        check(stat.S_ISREG(before.st_mode) and before.st_uid == os.getuid() and before.st_size <= limit,
+              "installed configured shell file is unsafe")
+        data, after = source.read(limit + 1), os.fstat(source.fileno())
+    fields = lambda value: (value.st_dev, value.st_ino, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+    check(len(data) <= limit and len(data) == before.st_size and fields(before) == fields(after) == fields(path.lstat()),
+          "installed configured shell file changed while observed")
+    return data
+
+
+def _configured_bash_route(global_root, node, lean):
+    """The exact existing global activation record and its generated dash shim."""
+    record = _installed_shell_bytes(global_root / "shell.json", 4096)
+    route = json.loads(record)
+    check(isinstance(route, dict) and set(route) == {"version", "native", "program"} and
+          type(route["version"]) is int and route["version"] == 1 and route["program"] == "bash" and
+          isinstance(route["native"], str), "installed configured Bash record differs")
+    native = Path(route["native"])
+    check(native.is_absolute() and native.name == "bash" and native.resolve() == Path("/bin/bash").resolve() and
+          record == (json.dumps({"version": 1, "native": str(native), "program": "bash"},
+                                separators=(",", ":"), ensure_ascii=False) + "\n").encode(),
+          "installed configured Bash record is not canonical")
+    shim = global_root / "shell/bash"
+    data = _installed_shell_bytes(shim, 128 * 1024)
+    check(data.startswith(b"#!/bin/dash\n") and b"\x00" not in data,
+          "installed configured Bash shim framing differs")
+    source = data.decode()
+    parts = shlex.split(source[len("#!/bin/dash\n"):], comments=False, posix=True)
+    check(len(parts) == 6 and parts[:3] == ["exec", "/bin/dash", "-c"] and
+          parts[4:] == [str(native), "$@"], "installed configured Bash shim dispatch differs")
+    quote = lambda value: "'" + str(value).replace("'", "'\\''") + "'"
+    check(source == '#!/bin/dash\nexec /bin/dash -c ' + quote(parts[3]) + ' ' + quote(native) + ' "$@"\n' and
+          parts[3].startswith("target=" + quote(native) + "\n") and
+          "  exec " + quote(node) + " " + quote(lean.with_name("global-run.js")) + " --shell-entry " +
+          quote(global_root / "enabled") + ' bash "$target" "$@"\n' in parts[3],
+          "installed configured Bash shim does not bind its installed entry")
+    return shim, str(native).encode(), parts[3].encode(), record, data
+
+
+def installed_shell_expectation(global_root, node, lean):
+    """Capture generated files immediately after trusted activation, before the harness.
+
+    Hold these two hashes in memory. The observation verifier must not reconstruct
+    its trust anchor from the same post-harness files it is asked to check.
+    """
+    try:
+        _, _, _, record, data = _configured_bash_route(*map(Path, (global_root, node, lean)))
+        return {"shellRecordSHA256": SHA(record), "shellShimSHA256": SHA(data)}
+    except ProofError:
+        raise
+    except Exception:
+        raise ProofError("installed configured shell expectation could not be read") from None
+
+
+def _tmux_bash_ancestry(tmux, shell, launches, graph, global_root, node, lean, exec_script, expected_shell):
+    direct = [event for event, launch in launches if launch == (b"/bin/bash", [b"bash", b"-c", b"/bin/bash"])]
+    if graph.descends(tmux, shell, direct):
+        return [], {"kind": "direct_native_bash", "installedShellEntryExecutions": 0}
+    check(isinstance(expected_shell, dict) and set(expected_shell) == {"shellRecordSHA256", "shellShimSHA256"} and
+          all(isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value) for value in expected_shell.values()),
+          "trusted configured shell expectation is unavailable")
+    shim, native, dispatch, record, data = _configured_bash_route(global_root, node, lean)
+    check(expected_shell == {"shellRecordSHA256": SHA(record), "shellShimSHA256": SHA(data)},
+          "installed configured shell changed after trusted activation")
+    arguments = [b"-c", b"/bin/bash"]
+    node_path, entry = str(node).encode(), str(lean.with_name("global-run.js")).encode()
+    expected = [
+        (str(shim).encode(), [b"bash", *arguments]),
+        (b"/bin/dash", [b"/bin/dash", b"-c", dispatch, native, *arguments]),
+        (node_path, [node_path, entry, b"--shell-entry", str(global_root / "enabled").encode(), b"bash", native, *arguments]),
+        (b"/bin/bash", [b"/bin/bash", b"-p", b"-c", exec_script.encode(), native, native, *arguments]),
+        (native, [native, *arguments]),
+        (b"/bin/bash", [b"/bin/bash"]),
+    ]
+    starts = [event for event, launch in launches if event["pid"] == shell["pid"] and
+              tmux["time"] < event["time"] < shell["time"] and launch == expected[0]]
+    check(len(starts) == 1, "native configured Bash activation is missing or ambiguous")
+    sequence = [(event, launch) for event, launch in launches if event["pid"] == shell["pid"] and
+                starts[0]["time"] <= event["time"] <= shell["time"]]
+    epochs = [event for event, _ in sequence]
+    check([launch for _, launch in sequence] == expected and graph.descends(tmux, epochs[0]) and
+          graph.descends(epochs[0], shell, epochs), "native configured Bash execution sequence differs")
+    check(all(exec_environment(event).get(b"SHELL") == (str(shim).encode() if index < 2 else native)
+              for index, event in enumerate(epochs)), "native configured Bash shell environment differs")
+    roles = ("configuredShellShim", "configuredShellDash", "configuredShellCli", "configuredShellDispatcher", "configuredShellHandoff")
+    return list(zip(roles, epochs[:-1])), {"kind": "installed_configured_bash", "installedShellEntryExecutions": 1,
+        "shellRecordSHA256": SHA(record), "shellShimSHA256": SHA(data)}
+
+
 def installed_cli_calls(launches, node, lean):
     return [(event, launch) for event, launch in launches if Path(launch[0].decode()).resolve() == Path(node).resolve() and
             len(launch[1]) > 1 and launch[1][1] == str(Path(lean).with_name("global-run.js")).encode()]
@@ -314,7 +406,7 @@ def native_backend_counts(observed, launches, graph, tmux_binary):
 
 
 def _native_trace_proof(prefix, native, node, lean, global_root, provider, github,
-                        host_binary, tmux_binary, expected_prompt, expected_program):
+                        host_binary, tmux_binary, expected_prompt, expected_program, expected_shell):
     observed = _events(prefix)
     graph = ProcessGraph(observed)
     launches = [(event, executable(event)) for event in observed]
@@ -382,8 +474,8 @@ def _native_trace_proof(prefix, native, node, lean, global_root, provider, githu
     shell = shells[0][0]
     check(graph.unchanged_until(shell, cutoff), "native terminal owner did not outlive collection")
     tmux, _ = matching(lambda path, argv: _tmux_session(path, argv, tmux_binary))
-    shell_handoffs = [event for event, launch in launches if launch == (b"/bin/bash", [b"bash", b"-c", b"/bin/bash"])]
-    check(graph.descends(tmux, shell, shell_handoffs), "native Bash is not descended from its OpenHands tmux session")
+    shell_epochs, shell_ancestry = _tmux_bash_ancestry(tmux, shell, launches, graph, global_root, node, lean,
+                                                    program["execScript"], expected_shell)
     host_argv = [str(host_binary).encode(), b"--headless", b"--json", b"-t", expected_prompt.encode()]
     hosts = [(event, launch) for event, launch in launches if Path(launch[0].decode()).resolve() == host_binary.resolve()]
     check(hosts and all(launch[1] == host_argv for _, launch in hosts), "official native harness invocation differs")
@@ -391,25 +483,26 @@ def _native_trace_proof(prefix, native, node, lean, global_root, provider, githu
     host_restarts = [event for event, _ in hosts]
     check(all(graph.descends(first, event, host_restarts) for event, _ in hosts[1:]) and graph.descends(first, tmux, host_restarts),
           "native tmux is not descended from the exact official harness invocation")
-    environment = tool_environment_proof([("nativeBash", shell), ("activatedShim", shim_event),
+    environment = tool_environment_proof([*shell_epochs, ("nativeBash", shell), ("activatedShim", shim_event),
         ("activatedDispatcher", shim_dispatch[0][0]),
         ("installedCli", collector), ("documentBroker", broker), ("nativeGh", gh)], provider, github)
     return source["brokerStream"], {"nativeExecutions": 1, "nativeArgv": ARGV, "shimExecutions": 1,
         "installedGhCliExecutions": 1, "sameProcessShimToCli": True, "nativeAndBrokerDescendFromActivation": True,
         "nativeGhDescendsFromExactBroker": True, "activationDescendsFromNativeTmuxBash": True,
         "nativeTmuxDescendsFromOfficialHarness": True, "officialHarnessExecs": len(hosts),
+        "nativeShellAncestry": shell_ancestry,
         "nativeShellOutlivedCapture": True, "nativeGhExitCode": 0, "brokerReadCalls": source["brokerReadCalls"],
         "brokerEOF": True, "brokerProgramSHA256": SHA(program["program"].encode()),
         "toolEnvironment": environment, "shimSHA256": SHA(shim.read_bytes()), "installedGlobalRunSHA256": SHA(entry.read_bytes())}
 
 
 def native_trace_proof(prefix, native, node, lean, global_root, provider, github,
-                       host_binary, tmux_binary, expected_prompt, expected_program=None):
+                       host_binary, tmux_binary, expected_prompt, expected_program=None, expected_shell=None):
     try:
         prefix, native, node, lean, global_root, host_binary, tmux_binary = map(
             Path, (prefix, native, node, lean, global_root, host_binary, tmux_binary))
         return _native_trace_proof(prefix, native, node, lean, global_root, provider, github,
-                                   host_binary, tmux_binary, expected_prompt, expected_program)
+                                   host_binary, tmux_binary, expected_prompt, expected_program, expected_shell)
     except ProofError:
         raise
     except Exception:

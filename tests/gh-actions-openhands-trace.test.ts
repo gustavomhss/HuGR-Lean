@@ -1,15 +1,19 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
+import { runInNewContext } from "node:vm";
+import { ScriptTarget, transpileModule } from "typescript";
+import { nativeBashExec } from "../src/cli/global.js";
 
 const python = process.platform === "win32" ? "python" : "python3";
 const provider = "private-provider-canary", github = "private-github-canary";
 const argv = ["run", "view", "46908238911", "--log", "--attempt", "1", "--repo", "jqlang/jq"];
 const prompt = "Read the unchanged native GitHub command and report its evidence.";
-const program = { program: "LEAN_DOCUMENT_LIMIT = 16777216\nclass LeanTerminalDocument; PTY.open\n", execScript: 'set +p; exec "$@"' };
+const program = { program: "LEAN_DOCUMENT_LIMIT = 16777216\nclass LeanTerminalDocument; PTY.open\n", execScript: nativeBashExec };
 const quoted = (value: string) => '"' + [...Buffer.from(value)].map(byte => "\\x" + byte.toString(16).padStart(2, "0")).join("") + '"';
 const environment = ["PATH=/usr/bin:/bin", "GH_TOKEN=" + github];
 const exec = (file: string, args: string[], env = environment) =>
@@ -28,12 +32,16 @@ try:
             *(Path(request[k]) for k in ("native", "node", "lean")))
         assert Path(str(scoped) + ".500").read_bytes() == Path(request["prefix"] + ".500").read_bytes()
         request["prefix"] = str(scoped)
-    if request.get("scopeOnly"):
+    if request.get("snapshotOnly"):
+        value = proof.installed_shell_expectation(*(Path(request[k]) for k in ("global_root", "node", "lean")))
+        result = {"accepted": True, "snapshot": value}
+    elif request.get("scopeOnly"):
         result = {"accepted": True}
     else:
         original, value = proof.native_trace_proof(*(Path(request[k]) for k in
             ("prefix", "native", "node", "lean", "global_root")), request["provider"], request["github"],
-            Path(request["host"]), Path(request["tmux"]), request["prompt"], request["program"])
+            Path(request["host"]), Path(request["tmux"]), request["prompt"], request["program"],
+            expected_shell=request.get("expectedShell"))
         result = {"accepted": True, "originalBytes": len(original), "value": value}
     if request.get("scope"):
         result["scope"] = scope
@@ -101,6 +109,47 @@ function reject(request: Fixture): void {
   assert.equal(result.errorType, "ProofError");
 }
 
+function configuredFixture(t: { after(fn: () => void): void }, nativeAlias = false): Fixture {
+  const r = fixture(t), shellShim = join(r.global_root, "shell", "bash"), record = join(r.global_root, "shell.json");
+  const entry = join(r.lean, "..", "global-run.js"), enabled = join(r.global_root, "enabled");
+  let nativeShell = "/bin/bash";
+  if (nativeAlias) {
+    nativeShell = join(r.global_root, "native", "bash");
+    mkdirSync(dirname(nativeShell), { recursive: true });
+    symlinkSync("/bin/bash", nativeShell);
+  }
+  const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
+  // Generate this fixture with the actual activation function, without activating
+  // the user's shell or editing/importing a patched product module.
+  const source = readFileSync(new URL("../src/cli/global.ts", import.meta.url), "utf8");
+  const declaration = source.slice(source.indexOf("function shim("), source.indexOf("\nasync function exists("));
+  const compiled = transpileModule(declaration, { compilerOptions: { target: ScriptTarget.ES2022 } }).outputText;
+  const generate = runInNewContext(compiled + "\nshim", {
+    process: { execPath: r.node }, entry, quote, nativeBashExec, dirname, join,
+    existsSync: (path: string) => path === "/bin/dash",
+  }, { timeout: 1000 });
+  const shellSource = generate(dirname(shellShim), "bash", nativeShell) as string;
+  const encoded = shellSource.slice('#!/bin/dash\nexec /bin/dash -c '.length, -(' ' + quote(nativeShell) + ' "$@"\n').length);
+  const shellDispatch = encoded.slice(1, -1).replaceAll("'\\''", "'");
+  mkdirSync(dirname(shellShim), { recursive: true });
+  writeFileSync(shellShim, shellSource, { mode: 0o700 });
+  writeFileSync(record, JSON.stringify({ version: 1, native: nativeShell, program: "bash" }) + "\n", { mode: 0o600 });
+  const beforeEnv = [...environment, "SHELL=" + shellShim], afterEnv = [...environment, "SHELL=" + nativeShell];
+  const epochs = [
+    exec(shellShim, ["bash", "-c", "/bin/bash"], beforeEnv),
+    exec("/bin/dash", ["/bin/dash", "-c", shellDispatch, nativeShell, "-c", "/bin/bash"], beforeEnv),
+    exec(r.node, [r.node, entry, "--shell-entry", enabled, "bash", nativeShell, "-c", "/bin/bash"], afterEnv),
+    exec("/bin/bash", ["/bin/bash", "-p", "-c", program.execScript, nativeShell, nativeShell, "-c", "/bin/bash"], afterEnv),
+    exec(nativeShell, [nativeShell, "-c", "/bin/bash"], afterEnv),
+    exec("/bin/bash", ["/bin/bash"], afterEnv),
+  ];
+  const lines = epochs.map((value, index) => (index < 5 ? "1.000010" + index : "1.000011") + " " + value);
+  change(r, 300, "1.000010 " + exec("/bin/bash", ["bash", "-c", "/bin/bash"]) + "\n1.000011 " + exec("/bin/bash", ["/bin/bash"]), lines.join("\n"));
+  const digest = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
+  return Object.assign(r, { shellShim, record, nativeShell, shellDispatch, shellSource, shellEpochs: epochs, shellLines: lines,
+    expectedShell: { shellRecordSHA256: digest(record), shellShimSHA256: digest(shellShim) } });
+}
+
 test("native graph accepts exact PyInstaller restart, Python vfork, daemonized tmux and persistent Bash", t => {
   const result = probe(fixture(t));
   assert.equal(result.accepted, true, result.error);
@@ -108,6 +157,102 @@ test("native graph accepts exact PyInstaller restart, Python vfork, daemonized t
   assert.equal(result.value.officialHarnessExecs, 2);
   assert.equal(result.value.nativeGhDescendsFromExactBroker, true);
   assert.equal(result.value.nativeTmuxDescendsFromOfficialHarness, true);
+  assert.deepEqual(result.value.nativeShellAncestry, { kind: "direct_native_bash", installedShellEntryExecutions: 0 });
+});
+
+test("configured tmux Bash follows the exact source-generated shell entry and preserves native path spelling", t => {
+  for (const alias of [false, true]) {
+    const r = configuredFixture(t, alias);
+    // The pool's separate initial session can also enter the installed shell;
+    // it supplies no ancestry edge to this command pane.
+    writeFileSync(r.prefix + ".900", "1.000000 " + exec(r.node, [r.node, join(r.lean, "..", "global-run.js"),
+      "--shell-entry", join(r.global_root, "enabled"), "bash", r.nativeShell]) + "\n");
+    const result = probe(r);
+    assert.equal(result.accepted, true, result.error);
+    assert.equal(result.value.nativeShellAncestry.kind, "installed_configured_bash");
+    assert.equal(result.value.nativeShellAncestry.installedShellEntryExecutions, 1);
+    for (const field of ["shellRecordSHA256", "shellShimSHA256"]) assert.match(result.value.nativeShellAncestry[field], /^[a-f0-9]{64}$/);
+    assert.deepEqual(result.value.toolEnvironment.processes.slice(0, 5).map((value: Fixture) => value.role),
+      ["configuredShellShim", "configuredShellDash", "configuredShellCli", "configuredShellDispatcher", "configuredShellHandoff"]);
+    assert.equal(result.value.nativeGhDescendsFromExactBroker, true);
+  }
+});
+
+test("configured shell expectation is a read-only bounded hash snapshot with fixed failures", t => {
+  const r = configuredFixture(t);
+  r.snapshotOnly = true;
+  const before = [readFileSync(r.record), readFileSync(r.shellShim)];
+  assert.deepEqual(probe(r).snapshot, r.expectedShell);
+  assert.deepEqual([readFileSync(r.record), readFileSync(r.shellShim)], before);
+  for (const path of [r.record, r.shellShim]) {
+    const original = readFileSync(path);
+    writeFileSync(path, "private-provider-canary".repeat(8192));
+    reject(r);
+    writeFileSync(path, original);
+  }
+});
+
+test("configured shell record and shim bytes must bind the native path and installed Node entry exactly", t => {
+  for (const mutate of [
+    (r: Fixture) => { delete r.expectedShell; },
+    (r: Fixture) => { r.expectedShell.shellShimSHA256 = "0".repeat(64); },
+    (r: Fixture) => writeFileSync(r.record, JSON.stringify({ version: 1, native: "/bin/sh", program: "bash" }) + "\n"),
+    (r: Fixture) => writeFileSync(r.record, JSON.stringify({ version: true, native: r.nativeShell, program: "bash" }) + "\n"),
+    (r: Fixture) => writeFileSync(r.record, JSON.stringify({ version: 1, native: r.nativeShell, program: "bash", extra: true }) + "\n"),
+    (r: Fixture) => writeFileSync(r.record, readFileSync(r.record, "utf8") + "\n"),
+    (r: Fixture) => { const bytes = readFileSync(r.record); rmSync(r.record); writeFileSync(r.record + "-copy", bytes); symlinkSync(r.record + "-copy", r.record); },
+    (r: Fixture) => writeFileSync(r.shellShim, r.shellSource.replace("--shell-entry", "--other-entry")),
+    (r: Fixture) => writeFileSync(r.shellShim, r.shellSource.replace("#!/bin/dash", "#!/bin/sh")),
+    (r: Fixture) => writeFileSync(r.shellShim, '#!/bin/dash\nexec /bin/dash -c $VALUE /bin/bash "$@"\n'),
+  ]) { const r = configuredFixture(t); mutate(r); reject(r); }
+});
+
+test("configured shell trust anchor rejects matching shim and trace mutations after activation", t => {
+  const r = configuredFixture(t);
+  const replacement = r.shellDispatch.replace("extra_descriptors=\n", "extra_descriptors=\n: inserted-builtin\n");
+  assert.notEqual(replacement, r.shellDispatch);
+  const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
+  writeFileSync(r.shellShim, r.shellSource.replace(quote(r.shellDispatch), quote(replacement)));
+  change(r, 300, quoted(r.shellDispatch), quoted(replacement));
+  reject(r);
+});
+
+test("configured shell ancestry rejects missing, changed, sibling and unrecognized execution epochs", t => {
+  for (let index = 0; index < 6; index++) {
+    const missing = configuredFixture(t);
+    change(missing, 300, missing.shellLines[index] + "\n", "");
+    reject(missing);
+    const altered = configuredFixture(t);
+    change(altered, 300, altered.shellEpochs[index], exec("/unrelated/shell", ["shell"]));
+    reject(altered);
+  }
+  for (const mutate of [
+    (r: Fixture) => change(r, 300, quoted(r.shellDispatch), quoted(r.shellDispatch + "false\n")),
+    (r: Fixture) => change(r, 300, quoted(program.execScript), quoted('exec "$@"')),
+    (r: Fixture) => change(r, 300, r.shellLines[2], r.shellLines[2] + "\n1.00001025 " + exec("/unrelated/runtime", ["runtime"])),
+    (r: Fixture) => { change(r, 300, r.shellLines[2] + "\n", ""); writeFileSync(r.prefix + ".700", r.shellLines[2] + "\n"); },
+    (r: Fixture) => change(r, 201, "1.000009 clone(child_stack=NULL, flags=SIGCHLD) = 300\n", ""),
+    (r: Fixture) => change(r, 201, "1.000009 clone", "1.00001035 clone"),
+    (r: Fixture) => change(r, 300, r.shellLines[3], "1.00001025 exit(0) = ?\n" + r.shellLines[3]),
+    (r: Fixture) => change(r, 201, "flags=SIGCHLD", "flags=CLONE_NEWPID|SIGCHLD"),
+    (r: Fixture) => change(r, 100, "1.000002 fork() = 101\n", ""),
+  ]) { const r = configuredFixture(t); mutate(r); reject(r); }
+});
+
+test("every configured shell epoch retains complete private environment and exact SHELL transition", t => {
+  for (let index = 0; index < 6; index++) {
+    for (const mutate of [
+      (line: string, _r: Fixture) => line.replace(quoted("PATH=/usr/bin:/bin"), quoted("OPENROUTER_API_KEY=" + provider)),
+      (line: string, _r: Fixture) => line.replace(quoted("GH_TOKEN=" + github), quoted("GH_TOKEN=changed")),
+      (line: string, _r: Fixture) => line.replace(quoted("PATH=/usr/bin:/bin"), "..."),
+      (line: string, r: Fixture) => line.replace(quoted("SHELL=" + (index < 2 ? r.shellShim : r.nativeShell)), quoted("SHELL=wrong")),
+    ]) {
+      const r = configuredFixture(t);
+      const line = r.shellLines[index] as string;
+      change(r, 300, line, mutate(line, r));
+      reject(r);
+    }
+  }
 });
 
 test("activation requires the exact quoted dash handoff from the installed shim bytes", t => {

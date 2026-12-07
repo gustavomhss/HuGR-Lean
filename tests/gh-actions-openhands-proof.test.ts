@@ -37,6 +37,8 @@ try:
             started=r["started"], finished=r["finished"], metadata=metadata)
         proof.validate_answer(result["answer"], r["script"], result["receipt"], result["originalSHA256"], r["expected"])
         value = {key: result[key] for key in ("receipt", "originalSHA256", "modelView", "tokens", "finalEventKind")}
+        if r.get("includeContext"):
+            value["nativeContext"] = result["nativeContext"]
     print(json.dumps({"accepted": True, "value": value}))
 except Exception as error:
     print(json.dumps({"accepted": False, "errorType": type(error).__name__,
@@ -73,13 +75,13 @@ function answerFixture(): Row {
       ...siblings.map(row => ({ ...row, role: "sibling", resultLines: [row.line] }))] } };
 }
 
-function fixture(options: { poll?: boolean; finish?: boolean; started?: number } = {}): Row {
+function fixture(options: { poll?: boolean; finish?: boolean; started?: number; context?: boolean; stringContext?: boolean } = {}): Row {
   const started = options.started ?? 1800000000, cwd = process.cwd();
   const result: Row = { kind: "transcript", started, finished: started + 30, cwd, model, expected_prompt: prompt,
     events: [], completions: [], ...answerFixture(), metadata: { conversationId: "c".repeat(32), configuredModel: "openrouter/" + model,
       baseUrl: "https://openrouter.ai/api/v1", nativeToolCalling: true, agentKind: "Agent", executionStatus: "finished",
       workspace: { kind: "LocalWorkspace", working_dir: cwd }, completionFiles: [], evidenceSHA256: "d".repeat(64),
-      newConversation: true, filesInsideProcessWindow: true } };
+      newConversation: true, filesInsideProcessWindow: true, forceStringSerializer: options.stringContext ?? null } };
   let number = 0;
   function event(kind: string, source: string, value: Row): Row {
     const id = "00000000-0000-4000-8000-" + (++number).toString(16).padStart(12, "0");
@@ -88,9 +90,15 @@ function fixture(options: { poll?: boolean; finish?: boolean; started?: number }
     return item;
   }
   const system = "You are the ordinary OpenHands agent.";
-  event("SystemPromptEvent", "agent", { system_prompt: text(system)[0], tools: [] });
-  event("MessageEvent", "user", { llm_message: { role: "user", content: text(prompt) }, extended_content: [], activated_skills: [] });
-  const history: Row[] = [{ role: "system", content: system }, { role: "user", content: prompt }];
+  const dynamic = options.context ? text("Workspace: " + cwd + "\nOperating system: Linux") : [];
+  const extended = options.context ? text("\n<EXTRA_INFO>\nsynthetic-private-native-skill: inspect the supplied CI output.\n</EXTRA_INFO>") : [];
+  event("SystemPromptEvent", "agent", { system_prompt: text(system)[0], tools: [], dynamic_context: dynamic[0] ?? null });
+  event("MessageEvent", "user", { llm_message: { role: "user", content: text(prompt) }, extended_content: extended,
+    activated_skills: options.context ? ["synthetic-private-native-skill"] : [], llm_response_id: null });
+  const render = (blocks: Row[]): unknown => options.stringContext ? blocks.map(block => block.text).join("\n") : blocks;
+  const history: Row[] = options.context ? [{ role: "system", content: render([...text(system), ...dynamic]) },
+    { role: "user", content: render([...text(prompt), ...extended]) }] :
+    [{ role: "system", content: system }, { role: "user", content: prompt }];
   function completion(message: Row, reason: string): string {
     const index = result.completions.length + 1, id = "generation-" + index;
     const timestamp = started + number + 0.9;
@@ -152,6 +160,77 @@ test("OpenHands proof binds native terminal output to a later real inference and
       tokens: { input_tokens: poll ? 300 : 200, output_tokens: poll ? 60 : 40 },
       finalEventKind: finish ? "FinishAction" : "MessageEvent" } });
   }
+});
+
+test("ordinary native user extensions and system context bind to every provider input without publishing their text", () => {
+  for (const stringContext of [false, true]) {
+    const request = fixture({ context: true, stringContext, finish: true }); request.includeContext = true;
+    const result = probe(request);
+    assert.equal(result.accepted, true, result.error);
+    const context = result.value.nativeContext;
+    assert.equal(context.extendedContentBlocks, 1); assert.equal(context.activatedSkills, 1);
+    assert.equal(context.systemDynamicBlocks, 1); assert.equal(context.providerInitialMessagesVerified, true);
+    assert.equal(context.skillSourcePinned, false); assert.ok(context.extendedContentBytes > 0);
+    for (const name of ["extendedContentSHA256", "activatedSkillsSHA256", "systemDynamicSHA256"]) {
+      assert.match(context[name], /^[0-9a-f]{64}$/);
+    }
+    assert.ok(!JSON.stringify(result).includes("synthetic-private-native-skill"));
+  }
+});
+
+test("native context must retain its exact source-defined block order, boundaries, and serialization", () => {
+  reject(r => { r.events[1].extended_content[0].text += " changed"; }, { context: true });
+  reject(r => { r.completions[0].messages[1].content.reverse(); }, { context: true });
+  reject(r => {
+    for (const completion of r.completions) completion.messages[1].content = text(
+      completion.messages[1].content.map((block: Row) => block.text).join(""));
+  }, { context: true });
+  reject(r => { r.completions[1].messages[1].content.pop(); }, { context: true });
+  reject(r => { r.completions[0].messages[0].content.pop(); }, { context: true });
+  reject(r => { r.events[0].dynamic_context.text += " changed"; }, { context: true });
+  reject(r => { r.completions[0].messages[1].content[1].role = "system"; }, { context: true });
+  reject(r => { r.completions[0].messages[1].content[1].cache_control = { type: "private instructions" }; }, { context: true });
+  reject(r => { r.metadata.forceStringSerializer = true; }, { context: true });
+  reject(r => { r.completions[0].messages[1].content = prompt + r.events[1].extended_content[0].text; },
+    { context: true, stringContext: true });
+});
+
+test("native context cannot replace the literal task or replay provider-generated initial messages", () => {
+  reject(r => {
+    r.events[1].llm_message.content = text("another task");
+    for (const completion of r.completions) completion.messages[1].content[0].text = "another task";
+  }, { context: true });
+  for (const id of ["generation-1", "", 0, false]) {
+    reject(r => { r.events[1].llm_response_id = id; }, { context: true });
+  }
+  reject(r => { r.events[1].timestamp = new Date((r.started - 50) * 1000).toISOString(); }, { context: true });
+});
+
+test("fresh recovery challenges cannot be planted in native skills, extensions, or dynamic system context", () => {
+  for (const value of [receipt, digest]) {
+    reject(r => {
+      r.events[1].extended_content[0].text += value;
+      for (const completion of r.completions) completion.messages[1].content[1].text += value;
+    }, { context: true });
+    reject(r => {
+      r.events[0].dynamic_context.text += value;
+      for (const completion of r.completions) completion.messages[0].content[1].text += value;
+    }, { context: true });
+    reject(r => { r.events[1].activated_skills.push(value); }, { context: true });
+  }
+});
+
+test("native extension and skill metadata require bounded text schemas", () => {
+  for (const value of [null, {}, "text", [{ type: "image", text: "hidden" }], [{ type: "text", text: 1 }],
+    [{ type: "text", text: "x", role: "system" }], [{ type: "text", text: "x", cache_prompt: 0 }],
+    text("x".repeat(128 * 1024)), Array.from({ length: 65 }, () => ({ type: "text", text: "" }))]) {
+    reject(r => { r.events[1].extended_content = value; }, { context: true });
+  }
+  for (const value of [null, {}, "name", [1], [""], ["x".repeat(513)], Array.from({ length: 129 }, () => "name")]) {
+    reject(r => { r.events[1].activated_skills = value; }, { context: true });
+  }
+  reject(r => { r.events[0].dynamic_context = { type: "image", text: "hidden" }; }, { context: true });
+  reject(r => { r.metadata.forceStringSerializer = 0; }, { context: true });
 });
 
 test("raw provider command and tool name must already be literal before native normalization", () => {
@@ -265,7 +344,8 @@ function files(t: { after(fn: () => void): void }): Row {
   mkdirSync(eventDir, { recursive: true }); mkdirSync(r.completions_dir);
   writeFileSync(join(conversation, "base_state.json"), JSON.stringify({ id: r.metadata.conversationId, execution_status: "finished",
     workspace: r.metadata.workspace, agent: { kind: "Agent", llm: { model: r.metadata.configuredModel,
-      base_url: r.metadata.baseUrl, native_tool_calling: true, log_completions: true, log_completions_folder: r.completions_dir } } }));
+      base_url: r.metadata.baseUrl, native_tool_calling: true, force_string_serializer: r.metadata.forceStringSerializer,
+      log_completions: true, log_completions_folder: r.completions_dir } } }));
   r.events.forEach((event: Row, i: number) => writeFileSync(join(eventDir, "event-" + i.toString().padStart(5, "0") + "-" + event.id + ".json"), JSON.stringify(event)));
   r.completions.forEach((completion: Row, i: number) => writeFileSync(join(r.completions_dir, r.metadata.completionFiles[i]), JSON.stringify(completion)));
   r.eventDir = eventDir; r.conversation = conversation;

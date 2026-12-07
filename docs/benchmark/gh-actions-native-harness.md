@@ -208,6 +208,35 @@ unrelated responses fail the proof. The final display newline removed by the
 native terminal is restored only for display parsing; raw recovery comparisons
 use the independent broker byte stream.
 
+The [955ecf5 Python-installation run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47719956422)
+passed official wheel/install verification and observed one exact terminal
+command, one compact heading and recovery footer, and two successful native
+completion records in 20,130.2 ms. Its six events remained within proof bounds.
+The ordinary tmux backend created one session and window; the installed
+foreground guard passed, and one independent broker and native `gh` ran.
+Strict verification stopped at `native task includes additional instructions`.
+That initial gate required empty native task extensions and skill names, and an
+absent response ID; its receipt does not distinguish the failing predicate.
+It stopped before checking subsequent provider input. These counts are not complete native
+model-consumption or recovery qualification. The retained ZIP is 6,478 bytes,
+SHA-256 `7ce5fd77687e85b17e72337090d68a60e7d63491d11f53e9c9f3bbf03d410e45`.
+
+The native-context proof follows the pinned SDK's
+[MessageEvent conversion](https://github.com/OpenHands/software-agent-sdk/blob/4110929b788604d50d83ec693bc445ef8e0a3d38/openhands-sdk/openhands/sdk/event/llm_convertible/message.py):
+the submitted task remains exact, and native text extensions are appended in
+their original order. System dynamic context follows its native conversion as
+well. Both are matched against the actual provider input; they are not ignored
+or silently removed. Context metadata is limited to counts and hashes, and the
+fresh receipt/digest must still be absent before the terminal result. Activated
+skill names alone do not prove a pinned origin: the ordinary CLI can load public
+skills independently of the pinned SDK. No native skill or context feature is
+disabled to make the proof pass.
+
+Codex's separate 955ecf5 attempt failed literal-input verification at
+`command_without_newline`. No compact result or complete trace was available,
+so that attempt establishes no installed admission cause. Its 2,722-byte ZIP
+has SHA-256 `bbf7307e2f9fded044aa3f36bb555389de0eb59b49f96f32785fa7205563ce66`.
+
 After the harness exits, the private observer omits unrelated startup reads and
 writes before decoding the trace. It preserves execution and process-creation
 events and the
@@ -215,6 +244,13 @@ complete IO of the installed CLI, admission probe, document broker and native
 `gh`. No model-visible output is transformed. The proof requires the actual
 official CLI, native tmux session, persistent Bash, activated shim, installed
 CLI, broker and native producer to belong to the same observed invocation.
+When tmux selects the configured Lean shell entry, the observer requires the
+complete same-process shim, dash, installed Node, native dispatcher and Bash
+sequence. It fingerprints the generated shell record and shim immediately
+after activation, keeps those hashes in memory before launching the harness,
+and requires unchanged bytes during the proof. Matching edits to a later shim
+and its trace cannot redefine that baseline. Every added execution epoch keeps
+the existing ancestry, lifetime and credential-containment requirements.
 
 Reproduce the hosted test with the exact installed candidate and verified
 OpenHands tool environment created by the workflow:

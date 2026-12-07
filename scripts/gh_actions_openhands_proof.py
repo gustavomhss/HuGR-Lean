@@ -3,8 +3,9 @@
 Protocol sources inspected, not copied (MIT): OpenHands/OpenHands-CLI at
 2963442dacc7cea44e39b7c4e73724295c853465, locations.py, stores/agent_store.py,
 utils.py; OpenHands/software-agent-sdk at 4110929b788604d50d83ec693bc445ef8e0a3d38,
-conversation/{state,event_store}.py, event/llm_convertible/{action,observation}.py,
-llm/{llm,utils/telemetry}.py, and openhands-tools/openhands/tools/terminal/
+conversation/{state,event_store}.py, event/llm_convertible/{action,message,observation,system}.py,
+context/agent_context.py, llm/{llm,message,utils/telemetry,utils/model_features}.py,
+and openhands-tools/openhands/tools/terminal/
 {definition.py,terminal/terminal_session.py}.
 Synthetic protocol tests do not qualify the harness. All input records stay private.
 """
@@ -23,6 +24,7 @@ SDK_VERSION = "1.21.0"
 SDK_SOURCE = "4110929b788604d50d83ec693bc445ef8e0a3d38"
 BINARY_SHA = "cb04ee2da91c698733d5201c55cbc08d81dccc9d64b666275abf68a4e0c590e3"
 LIMIT = 32 * 1024 * 1024
+CONTEXT_LIMIT = 128 * 1024
 EVENT_NAME = re.compile(r"event-([0-9]{5})-([a-f0-9-]{36})\.json")
 TIMEOUT_MESSAGE = ("You may wait longer to see additional output by sending empty command '', "
                    "send other commands to interact with the current process, send keys "
@@ -136,6 +138,7 @@ def load_native_evidence(conversations_dir, completions_dir, before_conversation
           Path(llm["log_completions_folder"]).resolve() == roots[1].resolve(), "native completion logging configuration differs")
     return rows, logs, {"conversationId": directory.name, "configuredModel": llm.get("model"),
                         "baseUrl": llm.get("base_url"), "nativeToolCalling": llm.get("native_tool_calling"),
+                        "forceStringSerializer": llm.get("force_string_serializer"),
                         "agentKind": agent.get("kind"), "workspace": workspace,
                         "executionStatus": state.get("execution_status"),
                         "completionFiles": [path.name for path in log_files],
@@ -190,6 +193,68 @@ def _message(value):
         check(value.get("name") in (None, "terminal"), "native inference result has an unexpected tool name")
         result["name"] = "terminal"
     return result
+
+
+def _context_bytes(value):
+    try:
+        return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8", "strict")
+    except (TypeError, ValueError, UnicodeError, RecursionError):
+        raise ProofError("native initial context is not bounded UTF8 text") from None
+
+
+def _context_blocks(value):
+    check(isinstance(value, list) and len(value) <= 64 and all(
+        isinstance(item, dict) and set(item) <= {"type", "text", "cache_prompt"} and
+        item.get("type") == "text" and isinstance(item.get("text"), str) and
+        type(item.get("cache_prompt", False)) is bool for item in value),
+        "native initial context has an unsupported text schema")
+    check(len(_context_bytes(value)) <= CONTEXT_LIMIT, "native initial context exceeds its byte bound")
+    return [item["text"] for item in value]
+
+
+def _initial_context(system, user, expected_prompt, force_string):
+    check(force_string is None or type(force_string) is bool, "native text serialization setting is invalid")
+    check(user.get("llm_response_id") is None, "native initial task reuses a model response")
+    user_message = _message(user.get("llm_message"))
+    check(user_message == {"role": "user", "text": expected_prompt}, "exact submitted native task is absent")
+    original = _context_blocks(user["llm_message"].get("content"))
+    check(original == [expected_prompt], "native submitted task is not its original single text block")
+    extended, skills = user.get("extended_content", []), user.get("activated_skills", [])
+    extensions = _context_blocks(extended)
+    check(isinstance(skills, list) and len(skills) <= 128 and all(
+        isinstance(name, str) and 0 < len(name) <= 512 and "\x00" not in name for name in skills) and
+        len(_context_bytes(skills)) <= 16 * 1024, "native activated skill metadata is invalid or oversized")
+    dynamic = [] if system.get("dynamic_context") is None else [system["dynamic_context"]]
+    system_blocks = _context_blocks([system.get("system_prompt"), *dynamic])
+    blocks = [system_blocks, original + extensions]
+    # Native Nemotron features do not force string content. An explicit native
+    # setting selects the SDK's LF-joined string serializer; otherwise native
+    # tool calling uses lists. Skill names are metadata, never extra messages.
+    separator = "\n" if force_string is True else ""
+    history = [{"role": role, "text": separator.join(parts)}
+               for role, parts in zip(("system", "user"), blocks)]
+    context = {"extendedContentBlocks": len(extended), "extendedContentBytes": len(_context_bytes(extended)),
+               "extendedContentSHA256": SHA(_context_bytes(extended)), "activatedSkills": len(skills),
+               "activatedSkillsSHA256": SHA(_context_bytes(skills)), "systemDynamicBlocks": len(dynamic),
+               "systemDynamicSHA256": SHA(_context_bytes(dynamic)), "skillSourcePinned": False,
+               "providerInitialMessagesVerified": True}
+    return history, blocks, context
+
+
+def _initial_rendering(messages, blocks, force_string):
+    check(isinstance(messages, list) and len(messages) >= 2, "native initial provider input is absent")
+    for message, expected in zip(messages[:2], blocks):
+        check(isinstance(message, dict), "native initial provider input is malformed")
+        content = message.get("content")
+        if isinstance(content, str):
+            check((force_string is True or len(expected) == 1) and content == "\n".join(expected),
+                  "native initial context rendering differs")
+        else:
+            check(force_string is not True and isinstance(content, list) and len(content) == len(expected) and all(
+                isinstance(item, dict) and set(item) <= {"type", "text", "cache_control"} and
+                item.get("type") == "text" and item.get("text") == text and
+                ("cache_control" not in item or item["cache_control"] == {"type": "ephemeral"})
+                for item, text in zip(content, expected)), "native initial context rendering differs")
 
 
 def _terminal_args(raw, action, first):
@@ -279,11 +344,8 @@ def transcript_proof(events, completions, model, cwd, expected_prompt, *, starte
     system, user = events[:2]
     check(system.get("kind") == "SystemPromptEvent" and system.get("source") == "agent" and
           user.get("kind") == "MessageEvent" and user.get("source") == "user", "native initial conversation sequence differs")
-    check(not user.get("extended_content") and not user.get("activated_skills") and not user.get("llm_response_id"),
-          "native task includes additional instructions")
-    user_message = _message(user.get("llm_message"))
-    check(user_message == {"role": "user", "text": expected_prompt}, "exact submitted native task is absent")
-    history = [{"role": "system", "text": _text([system.get("system_prompt")])}, user_message]
+    force_string = metadata.get("forceStringSerializer")
+    history, initial_blocks, native_context = _initial_context(system, user, expected_prompt, force_string)
     filenames = metadata.get("completionFiles", [])
     check(len(filenames) == len(completions), "native completion files and records differ")
     logs, token_totals = {}, {"input_tokens": 0, "output_tokens": 0}
@@ -320,6 +382,7 @@ def transcript_proof(events, completions, model, cwd, expected_prompt, *, starte
         used.add(response_id)
         check(previous <= record["timestamp"] <= stamps[position], "native inference and event ordering differs")
         messages = record.get("messages")
+        _initial_rendering(messages, initial_blocks, force_string)
         check(isinstance(messages, list) and [_message(message) for message in messages] == history,
               "native inference did not consume the exact preceding conversation and tool results")
         reply = _message(choice.get("message"))
@@ -381,5 +444,6 @@ def transcript_proof(events, completions, model, cwd, expected_prompt, *, starte
             "answer": answer, "modelView": view, "receipt": identifier, "originalBytes": size,
             "originalSHA256": digest, "finalEventKind": final_kind, "literalProviderCommandVerified": True,
             "distinctSubsequentModelResponse": True, "nativeRequestToolResultEqual": True,
+            "nativeContext": native_context,
             "nativeEvidenceSHA256": metadata.get("evidenceSHA256"), "freshConversation": True,
             "terminalDisplayNormalization": "native screen rstrip; final LF restored for display framing only"}
