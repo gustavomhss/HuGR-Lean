@@ -16,6 +16,16 @@ def body():
         for job in ("linux", "windows", "macos") for i in range(80))
 
 
+def publish_ready(area):
+    ready = area / "ready.json"
+    pending = area / "ready.json.pending"
+    # Existence is the observer's signal gate. Publish only a closed, complete
+    # record; opening ready.json directly would expose an empty/partial file.
+    with pending.open("x", encoding="utf-8") as stream:
+        json.dump({"pid": os.getpid(), "timeNS": time.monotonic_ns()}, stream)
+    pending.replace(ready)
+
+
 def main():
     area = Path(os.environ["LAMPORT_SIGNAL_AREA"])
     signum = int(os.environ["LAMPORT_SIGNAL_NUMBER"])
@@ -33,7 +43,7 @@ def main():
     raw = body()
     split = raw.index(b"\n") + 1
     os.write(1, raw[:split])
-    (area / "ready.json").write_text(json.dumps({"pid": os.getpid(), "timeNS": time.monotonic_ns()}))
+    publish_ready(area)
     deadline = time.monotonic() + 8
     while received is None and time.monotonic() < deadline:
         time.sleep(.005)

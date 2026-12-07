@@ -1,0 +1,572 @@
+{
+  "schema": "hugr-lean/github-actions-evidence-provenance/1",
+  "repository": "gustavomhss/HuGR-Lean",
+  "sourceEndpoints": {
+    "run": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47848849332/attempts/1",
+    "jobs": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47848849332/attempts/1/jobs?per_page=100&page=1",
+    "artifacts": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47848849332/artifacts?per_page=100&page=1"
+  },
+  "run": {
+    "id": 47848849332,
+    "attempt": 1,
+    "headSha": "d8754ae452f54aa29b1a4db4570fa9d71c596d1c",
+    "status": "completed",
+    "conclusion": "failure",
+    "path": ".github/workflows/gh-actions-logs.yml",
+    "createdAt": "2026-12-07T15:01:15Z",
+    "startedAt": "2026-12-07T15:01:15Z",
+    "updatedAt": "2026-12-07T15:11:51Z",
+    "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47848849332"
+  },
+  "jobs": [
+    {
+      "id": 146731835328,
+      "name": "openhands-native",
+      "status": "completed",
+      "conclusion": "failure",
+      "headSha": "d8754ae452f54aa29b1a4db4570fa9d71c596d1c",
+      "runAttempt": 1,
+      "startedAt": "2026-12-07T15:01:18Z",
+      "completedAt": "2026-12-07T15:03:14Z",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47848849332/job/146731835328",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:19Z",
+          "completedAt": "2026-12-07T15:01:23Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:23Z",
+          "completedAt": "2026-12-07T15:01:28Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:28Z",
+          "completedAt": "2026-12-07T15:01:35Z"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:35Z",
+          "completedAt": "2026-12-07T15:01:35Z"
+        },
+        {
+          "number": 5,
+          "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:35Z",
+          "completedAt": "2026-12-07T15:01:38Z"
+        },
+        {
+          "number": 6,
+          "name": "Provision the official OpenHands CLI and its native terminal",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:38Z",
+          "completedAt": "2026-12-07T15:02:10Z"
+        },
+        {
+          "number": 7,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:02:10Z",
+          "completedAt": "2026-12-07T15:02:10Z"
+        },
+        {
+          "number": 8,
+          "name": "Run npm run typecheck",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:02:10Z",
+          "completedAt": "2026-12-07T15:02:16Z"
+        },
+        {
+          "number": 9,
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:02:16Z",
+          "completedAt": "2026-12-07T15:02:18Z"
+        },
+        {
+          "number": 10,
+          "name": "Pack and install the exact candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:02:18Z",
+          "completedAt": "2026-12-07T15:02:20Z"
+        },
+        {
+          "number": 11,
+          "name": "Prove model consumption through the native OpenHands terminal",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-12-07T15:02:20Z",
+          "completedAt": "2026-12-07T15:03:10Z"
+        },
+        {
+          "number": 12,
+          "name": "Retain the bounded OpenHands native-tool receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:03:10Z",
+          "completedAt": "2026-12-07T15:03:11Z"
+        },
+        {
+          "number": 21,
+          "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+          "status": "completed",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-07T15:03:11Z",
+          "completedAt": "2026-12-07T15:03:11Z"
+        },
+        {
+          "number": 22,
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-07T15:03:11Z",
+          "completedAt": "2026-12-07T15:03:11Z"
+        },
+        {
+          "number": 23,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-07T15:03:11Z",
+          "completedAt": "2026-12-07T15:03:11Z"
+        },
+        {
+          "number": 24,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:03:11Z",
+          "completedAt": "2026-12-07T15:03:11Z"
+        },
+        {
+          "number": 25,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:03:11Z",
+          "completedAt": "2026-12-07T15:03:11Z"
+        }
+      ]
+    },
+    {
+      "id": 146731835951,
+      "name": "acceptance",
+      "status": "completed",
+      "conclusion": "failure",
+      "headSha": "d8754ae452f54aa29b1a4db4570fa9d71c596d1c",
+      "runAttempt": 1,
+      "startedAt": "2026-12-07T15:01:17Z",
+      "completedAt": "2026-12-07T15:11:50Z",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47848849332/job/146731835951",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:18Z",
+          "completedAt": "2026-12-07T15:01:18Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:18Z",
+          "completedAt": "2026-12-07T15:01:20Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:20Z",
+          "completedAt": "2026-12-07T15:01:24Z"
+        },
+        {
+          "number": 4,
+          "name": "Verify the exact checkout and provision native tools",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:24Z",
+          "completedAt": "2026-12-07T15:01:35Z"
+        },
+        {
+          "number": 5,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:35Z",
+          "completedAt": "2026-12-07T15:01:36Z"
+        },
+        {
+          "number": 6,
+          "name": "Run npm run typecheck",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:36Z",
+          "completedAt": "2026-12-07T15:01:41Z"
+        },
+        {
+          "number": 7,
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:41Z",
+          "completedAt": "2026-12-07T15:01:44Z"
+        },
+        {
+          "number": 8,
+          "name": "Pack and install the exact candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:44Z",
+          "completedAt": "2026-12-07T15:01:46Z"
+        },
+        {
+          "number": 9,
+          "name": "Capture the pinned public native baselines and measure the feature",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:46Z",
+          "completedAt": "2026-12-07T15:02:29Z"
+        },
+        {
+          "number": 10,
+          "name": "Require genuine native named-step evidence from the pinned public holdout",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:02:29Z",
+          "completedAt": "2026-12-07T15:02:35Z"
+        },
+        {
+          "number": 11,
+          "name": "Prove installed process boundaries and collector death",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:02:35Z",
+          "completedAt": "2026-12-07T15:03:09Z"
+        },
+        {
+          "number": 12,
+          "name": "Preserve one-shot session ownership and descendant hangup",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:03:09Z",
+          "completedAt": "2026-12-07T15:03:13Z"
+        },
+        {
+          "number": 13,
+          "name": "Preserve successful native handlers on document and line collectors",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:03:13Z",
+          "completedAt": "2026-12-07T15:03:17Z"
+        },
+        {
+          "number": 14,
+          "name": "Prove the unchanged native gh invocation through installed Bash and Zsh",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:03:17Z",
+          "completedAt": "2026-12-07T15:04:46Z"
+        },
+        {
+          "number": 15,
+          "name": "Retain bounded public holdout evidence before the full regression suite",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:04:46Z",
+          "completedAt": "2026-12-07T15:04:46Z"
+        },
+        {
+          "number": 16,
+          "name": "Retain bounded native diagnosis before later checks",
+          "status": "completed",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-07T15:04:46Z",
+          "completedAt": "2026-12-07T15:04:46Z"
+        },
+        {
+          "number": 17,
+          "name": "Compare the available native gh-bench baseline",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:04:46Z",
+          "completedAt": "2026-12-07T15:04:49Z"
+        },
+        {
+          "number": 18,
+          "name": "Exercise the existing native OpenCode shell tool without an adapter",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:04:49Z",
+          "completedAt": "2026-12-07T15:05:07Z"
+        },
+        {
+          "number": 19,
+          "name": "Run the full regression suite and installed package checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-12-07T15:05:07Z",
+          "completedAt": "2026-12-07T15:11:09Z"
+        },
+        {
+          "number": 20,
+          "name": "Kill evidence-preservation mutants and restore exact source",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:11:09Z",
+          "completedAt": "2026-12-07T15:11:48Z"
+        },
+        {
+          "number": 21,
+          "name": "Retain bounded views and measurement receipts only",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:11:48Z",
+          "completedAt": "2026-12-07T15:11:49Z"
+        },
+        {
+          "number": 41,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-07T15:11:49Z",
+          "completedAt": "2026-12-07T15:11:49Z"
+        },
+        {
+          "number": 42,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:11:49Z",
+          "completedAt": "2026-12-07T15:11:49Z"
+        },
+        {
+          "number": 43,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:11:49Z",
+          "completedAt": "2026-12-07T15:11:49Z"
+        }
+      ]
+    },
+    {
+      "id": 146731836151,
+      "name": "codex-native",
+      "status": "completed",
+      "conclusion": "failure",
+      "headSha": "d8754ae452f54aa29b1a4db4570fa9d71c596d1c",
+      "runAttempt": 1,
+      "startedAt": "2026-12-07T15:01:18Z",
+      "completedAt": "2026-12-07T15:03:02Z",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47848849332/job/146731836151",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:18Z",
+          "completedAt": "2026-12-07T15:01:20Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:20Z",
+          "completedAt": "2026-12-07T15:01:23Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:23Z",
+          "completedAt": "2026-12-07T15:01:27Z"
+        },
+        {
+          "number": 4,
+          "name": "Provision the pinned native harness and command",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:27Z",
+          "completedAt": "2026-12-07T15:01:50Z"
+        },
+        {
+          "number": 5,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:50Z",
+          "completedAt": "2026-12-07T15:01:50Z"
+        },
+        {
+          "number": 6,
+          "name": "Run npm run typecheck",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:50Z",
+          "completedAt": "2026-12-07T15:01:55Z"
+        },
+        {
+          "number": 7,
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:55Z",
+          "completedAt": "2026-12-07T15:01:58Z"
+        },
+        {
+          "number": 8,
+          "name": "Pack and install the exact candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:58Z",
+          "completedAt": "2026-12-07T15:01:59Z"
+        },
+        {
+          "number": 9,
+          "name": "Verify the real Linux pre-exec pipe lifecycle",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:01:59Z",
+          "completedAt": "2026-12-07T15:02:00Z"
+        },
+        {
+          "number": 10,
+          "name": "Verify compact delivery or the unchanged native write boundary",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-12-07T15:02:00Z",
+          "completedAt": "2026-12-07T15:02:59Z"
+        },
+        {
+          "number": 11,
+          "name": "Retain the bounded native-tool receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:02:59Z",
+          "completedAt": "2026-12-07T15:03:00Z"
+        },
+        {
+          "number": 21,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-07T15:03:00Z",
+          "completedAt": "2026-12-07T15:03:00Z"
+        },
+        {
+          "number": 22,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:03:00Z",
+          "completedAt": "2026-12-07T15:03:00Z"
+        },
+        {
+          "number": 23,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T15:03:00Z",
+          "completedAt": "2026-12-07T15:03:00Z"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16073615419,
+      "name": "gh-actions-codex-d8754ae452f54aa29b1a4db4570fa9d71c596d1c",
+      "bytes": 3327,
+      "digest": "sha256:17873d0e6d38e021272c58e38199e6795a5a7a63de144ff692af5aaa2ea86772",
+      "createdAt": "2026-12-07T15:03:00Z",
+      "expiresAt": "2027-03-07T15:01:15Z",
+      "expiredAtMetadataRead": false,
+      "sourceRun": {
+        "id": 47848849332,
+        "repository_id": 1409168048,
+        "head_repository_id": 1409168048,
+        "head_branch": "codex/lean-ci-matrix-logs",
+        "head_sha": "d8754ae452f54aa29b1a4db4570fa9d71c596d1c"
+      },
+      "localArchiveVerification": "size_and_sha256_equal_GitHub_metadata"
+    },
+    {
+      "id": 16073264780,
+      "name": "gh-actions-acceptance-d8754ae452f54aa29b1a4db4570fa9d71c596d1c",
+      "bytes": 122560,
+      "digest": "sha256:a17b43a6ed1881f94ef3b7bbdc67705d168f33e05fb6ed1365308aa315639b24",
+      "createdAt": "2026-12-07T15:11:48Z",
+      "expiresAt": "2027-03-07T15:01:15Z",
+      "expiredAtMetadataRead": false,
+      "sourceRun": {
+        "id": 47848849332,
+        "repository_id": 1409168048,
+        "head_repository_id": 1409168048,
+        "head_branch": "codex/lean-ci-matrix-logs",
+        "head_sha": "d8754ae452f54aa29b1a4db4570fa9d71c596d1c"
+      },
+      "localArchiveVerification": "size_and_sha256_equal_GitHub_metadata"
+    },
+    {
+      "id": 16073173100,
+      "name": "gh-actions-holdout-d8754ae452f54aa29b1a4db4570fa9d71c596d1c",
+      "bytes": 52657,
+      "digest": "sha256:abe2ab088f149cf6ee111c2df58717f7166f891a60de6919c8e11c873c03c6b0",
+      "createdAt": "2026-12-07T15:04:46Z",
+      "expiresAt": "2027-03-07T15:01:15Z",
+      "expiredAtMetadataRead": false,
+      "sourceRun": {
+        "id": 47848849332,
+        "repository_id": 1409168048,
+        "head_repository_id": 1409168048,
+        "head_branch": "codex/lean-ci-matrix-logs",
+        "head_sha": "d8754ae452f54aa29b1a4db4570fa9d71c596d1c"
+      },
+      "localArchiveVerification": "size_and_sha256_equal_GitHub_metadata"
+    },
+    {
+      "id": 16073140895,
+      "name": "gh-actions-openhands-d8754ae452f54aa29b1a4db4570fa9d71c596d1c",
+      "bytes": 8221,
+      "digest": "sha256:54e7ad0ac114bd9c7a53645480f9c4377b2d7297badac4fb3f8d94c3d34931e3",
+      "createdAt": "2026-12-07T15:03:11Z",
+      "expiresAt": "2027-03-07T15:01:15Z",
+      "expiredAtMetadataRead": false,
+      "sourceRun": {
+        "id": 47848849332,
+        "repository_id": 1409168048,
+        "head_repository_id": 1409168048,
+        "head_branch": "codex/lean-ci-matrix-logs",
+        "head_sha": "d8754ae452f54aa29b1a4db4570fa9d71c596d1c"
+      },
+      "localArchiveVerification": "size_and_sha256_equal_GitHub_metadata"
+    }
+  ]
+}

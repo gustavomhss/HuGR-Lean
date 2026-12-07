@@ -25,6 +25,7 @@ from gh_actions_admission_diagnostic import admission_diagnostics
 from gh_actions_openhands_trace import installed_document_program, scoped_trace
 from gh_actions_codex_native import complete_native_scope, native_write_proof
 from gh_actions_codex_ps_setup import PS_SETUP_SYSCALLS
+from gh_actions_model_structure_diagnostic import codex_exec_options_diagnostic
 from gh_actions_trace import trace_diagnostics
 from gh_actions_codex_proof import (ARCHIVE_SHA, ARGV, BINARY_SHA, COMMAND, MODEL,
                                    SOURCE, VERSION, SHA, ProofError, check,
@@ -351,7 +352,12 @@ def model_run(args, env, area, cache, gh_cache, sessions, receipt):
         stamps = [datetime.fromisoformat(row["timestamp"].replace("Z", "+00:00")).timestamp() for row in rollout]
         check(stamps and all(started - 2 <= stamp <= finished + 2 for stamp in stamps), "native rollout events are stale")
         receipt["inference"]["proofStage"] = "native_transcript"
-        proof = transcript_proof(rollout, live, args.model, project, PROMPT, allow_native_output=True)
+        try:
+            proof = transcript_proof(rollout, live, args.model, project, PROMPT, allow_native_output=True)
+        except ProofError as error:
+            if str(error) == "model changed native shell options":
+                receipt["nativeTranscriptDiagnostic"] = codex_exec_options_diagnostic(rollout)
+            raise
         receipt["inference"].update({"liveJSONLSHA256": SHA(output), "rolloutSHA256": SHA(data),
                                     "newSessionFile": True, "eventsInsideProcessWindow": True,
                                     "promptSHA256": SHA(PROMPT.encode())})

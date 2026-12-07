@@ -26,6 +26,7 @@ from gh_actions_admission_diagnostic import openhands_admission_diagnostics
 from gh_actions_openhands_trace import installed_document_program, installed_shell_expectation, native_trace_proof, scoped_trace
 from gh_actions_openhands_proof import (VERSION, SOURCE, SDK_VERSION, SDK_SOURCE,
                                       load_native_evidence, strict_json, transcript_proof)
+from gh_actions_model_structure_diagnostic import openhands_commands_diagnostic
 
 ROOT = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location("matrix_codex_smoke", ROOT / "scripts/gh-actions-codex-smoke.py")
@@ -536,6 +537,8 @@ def prove(args, receipt, area, evidence):
     except ProofError as error:
         if str(error) == "model job attribution differs":
             receipt["modelAnswerDiagnostic"] = answer_job_attribution_diagnostic(proof["answer"], expected, oracle["script"])
+        elif str(error) == "model changed the common command anchor":
+            receipt["modelCommandDiagnostic"] = openhands_commands_diagnostic(proof["answer"], expected, oracle["script"])
         raise
     receipt["proofStage"] = "installed_candidate_integrity"
     check(base.distribution_manifest(args.lean) == manifest, "installed candidate changed during native proof")

@@ -62,6 +62,108 @@ function replaceOnce(source: string, before: string, after: string): string {
   return source.replace(before, after);
 }
 
+const publicationBridge = String.raw`
+import importlib.util, json, os, select, signal, sys, tempfile, time
+from pathlib import Path
+spec = importlib.util.spec_from_file_location('producer', Path.cwd() / 'scripts/gh_actions_handled_signal_fixture.py')
+producer = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(producer)
+with tempfile.TemporaryDirectory(prefix='lean-ready-publication-') as folder:
+    area = Path(folder)
+    phase_read, phase_write = os.pipe()
+    release_read, release_write = os.pipe()
+    pid = os.fork()
+    if pid == 0:
+        os.close(phase_read); os.close(release_write)
+        sink = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(sink, 1); os.close(sink)
+        os.environ.update(LAMPORT_SIGNAL_AREA=folder, LAMPORT_SIGNAL_NUMBER=str(signal.SIGTERM))
+        sys.argv = ['controlled-producer', 'run', 'view', '123']
+        original_open, original_clock = Path.open, time.monotonic
+        gated, published = False, False
+        def gated_open(path, mode='r', *args, **kwargs):
+            global gated
+            stream = original_open(path, mode, *args, **kwargs)
+            if not gated and path.parent == area and any(flag in mode for flag in ('w', 'x')):
+                gated = True
+                os.write(phase_write, b'O')
+                if os.read(release_read, 1) != b'G':
+                    os._exit(92)
+            return stream
+        def after_publication():
+            global published
+            if gated and not published:
+                published = True
+                os.write(phase_write, b'P')
+            return original_clock()
+        Path.open, time.monotonic = gated_open, after_publication
+        try:
+            os._exit(producer.main())
+        except BaseException:
+            os._exit(93)
+    os.close(phase_write); os.close(release_read)
+    released, reaped = False, False
+    try:
+        def phase(expected):
+            assert select.select([phase_read], [], [], 8)[0], 'producer did not reach observable publication barrier'
+            assert os.read(phase_read, 1) == expected, 'producer publication phase differs'
+        phase(b'O')
+        ready_path = area / 'ready.json'
+        visible_while_open = ready_path.exists()
+        premature_error = None
+        if visible_while_open:
+            try:
+                json.loads(ready_path.read_text())
+            except json.JSONDecodeError:
+                premature_error = 'JSONDecodeError'
+        os.write(release_write, b'G'); released = True
+        phase(b'P')
+        ready = json.loads(ready_path.read_text())
+        assert ready['pid'] == pid
+        assert not (area / 'handled.json').exists() and not (area / 'exiting.json').exists()
+        sent = time.monotonic_ns()
+        os.kill(pid, signal.SIGTERM)
+        waited, status = os.waitpid(pid, 0); reaped = True
+        assert waited == pid
+        handled = json.loads((area / 'handled.json').read_text())
+        exiting = json.loads((area / 'exiting.json').read_text())
+        calls = [json.loads(line) for line in (area / 'calls.jsonl').read_text().splitlines()]
+        result = {'visibleWhileWriterOpen': visible_while_open, 'prematureReadError': premature_error,
+                  'completeAfterPublication': set(ready) == {'pid', 'timeNS'},
+                  'oneOriginalCall': len(calls) == 1 and calls[0]['pid'] == pid and calls[0]['argv'] == sys.argv[1:],
+                  'handlerReadyAtPublication': handled['pid'] == pid and handled['signal'] == signal.SIGTERM,
+                  'signalPhasePreserved': ready['timeNS'] < sent <= handled['timeNS'] < exiting['timeNS'],
+                  'nativeExit': os.waitstatus_to_exitcode(status), 'recordedExit': exiting['code']}
+    finally:
+        if not released:
+            try: os.write(release_write, b'G')
+            except OSError: pass
+        if not reaped:
+            try: os.kill(pid, signal.SIGKILL)
+            except ProcessLookupError: pass
+            os.waitpid(pid, 0)
+        os.close(phase_read); os.close(release_write)
+print(json.dumps(result))
+`;
+
+test("handled-signal readiness is invisible until complete JSON publication", { skip: process.platform !== "linux" }, () => {
+  const run = spawnSync("python3", ["-B", "-c", publicationBridge, "run", "view", "123"], {
+    encoding: "utf8", cwd: root, timeout: 25_000,
+  });
+  assert.ifError(run.error);
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(run.stderr, "");
+  const result = JSON.parse(run.stdout);
+  assert.deepEqual({ visible: result.visibleWhileWriterOpen, readError: result.prematureReadError },
+    { visible: false, readError: null }, "ready.json became visible while its producer stream was still empty");
+  assert.equal(result.completeAfterPublication, true);
+  assert.equal(result.oneOriginalCall, true);
+  assert.equal(result.handlerReadyAtPublication, true);
+  assert.equal(result.signalPhasePreserved, true);
+  assert.equal(result.nativeExit, 0);
+  assert.equal(result.recordedExit, 0);
+});
+
 test("foreground collectors preserve successful native signal handlers and reject the status mutant",
   { skip: !supported, timeout: 120_000 }, async t => {
     const build = await mkdtemp(join(tmpdir(), "lean-handled-signals-"));

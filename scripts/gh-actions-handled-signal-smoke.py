@@ -75,6 +75,8 @@ def observe(native, args, mode, env, area, signum, activated, group):
             if select.select([terminal.fd], [], [], .02)[0]:
                 terminal.output.extend(os.read(terminal.fd, 65536))
         assert (area / "ready.json").exists(), "native producer did not reach signal gate"
+        # The fixture atomically publishes this complete record after installing
+        # its handler. A malformed published record must still fail immediately.
         ready = json.loads((area / "ready.json").read_text())
         collector = until(lambda: collector_under(terminal.job)) if activated else None
         collector_mode = None
