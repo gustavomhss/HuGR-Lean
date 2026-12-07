@@ -16,7 +16,7 @@ jobs:
       - name: Scan tracked snapshot and supported nested archives (aggregate only)
         run: |
           python3 - <<'PY'
-          import bz2, gzip, io, json, lzma, os, pathlib, re, subprocess, tarfile, zipfile
+          import base64, bz2, gzip, io, json, lzma, os, pathlib, re, subprocess, tarfile, zipfile
           from collections import Counter
           # Deliberately report aggregate categories only; never paths, snippets, values or hashes of values.
           patterns = {
@@ -32,13 +32,14 @@ jobs:
           patterns = {k: re.compile(v) for k,v in patterns.items()}
           counts = Counter()
           matches = Counter()
+          pem_detail = Counter()
           limits = Counter()
           MAX_ITEM = 64 * 1024 * 1024
           MAX_TOTAL = 2 * 1024 * 1024 * 1024
           MAX_RECORDS = 200000
           MAX_DEPTH = 5
           expanded = 0
-          def scan(data, depth=0):
+          def scan(data, depth=0, scope="other"):
               global expanded
               if len(data) > MAX_ITEM or expanded + len(data) > MAX_TOTAL or counts["records"] >= MAX_RECORDS:
                   limits["item_or_total_bound"] += 1
@@ -47,6 +48,29 @@ jobs:
               counts["records"] += 1
               for label, p in patterns.items():
                   if p.search(data): matches[label] += 1
+              # Check bounded matching armor, including escaped line breaks in JSON/logs.
+              # Do not output path, key data, fingerprints, or openssl diagnostics.
+              for hit in patterns["pem_private_key"].finditer(data):
+                  pem_detail[scope + ":markers"] += 1
+                  ending = hit.group().replace(b"BEGIN", b"END", 1)
+                  tail = data[hit.end():hit.end()+131072].replace(b"\\r\\n",b"\n").replace(b"\\n",b"\n")
+                  end = tail.find(ending)
+                  if end < 0:
+                      pem_detail[scope + ":marker_only"] += 1
+                      continue
+                  body = tail[:end]
+                  try:
+                      decoded = base64.b64decode(re.sub(rb"\s+",b"",body),validate=True)
+                  except Exception:
+                      pem_detail[scope + ":non_base64_armor"] += 1
+                      continue
+                  if len(decoded) < 32:
+                      pem_detail[scope + ":short_armor"] += 1
+                      continue
+                  pem_detail[scope + ":complete_base64_armor"] += 1
+                  armor = hit.group()+b"\n"+body.strip()+b"\n"+ending+b"\n"
+                  parsed = subprocess.run(["openssl","pkey","-noout","-passin","pass:"],input=armor,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=5)
+                  pem_detail[scope + (":parseable" if parsed.returncode == 0 else ":not_parsed_or_encrypted")] += 1
               try:
                   is_zip = data[:4] in (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")
                   is_gzip = data.startswith(b"\x1f\x8b")
@@ -65,7 +89,7 @@ jobs:
                               if member.file_size > MAX_ITEM or member.flag_bits & 1:
                                   limits["large_or_encrypted_member"] += 1
                                   continue
-                              with archive.open(member) as stream: scan(stream.read(MAX_ITEM+1), depth+1)
+                              with archive.open(member) as stream: scan(stream.read(MAX_ITEM+1), depth+1,scope)
                   elif is_tar:
                       with tarfile.open(fileobj=io.BytesIO(data),mode="r:") as archive:
                           for member in archive:
@@ -73,31 +97,32 @@ jobs:
                               if member.size > MAX_ITEM:
                                   limits["large_member"] += 1
                                   continue
-                              with archive.extractfile(member) as stream: scan(stream.read(MAX_ITEM+1),depth+1)
+                              with archive.extractfile(member) as stream: scan(stream.read(MAX_ITEM+1),depth+1,scope)
                   else:
                       opener = gzip.GzipFile if is_gzip else lzma.LZMAFile if is_xz else bz2.BZ2File
                       if is_gzip:
                           stream = opener(fileobj=io.BytesIO(data),mode="rb")
                       else:
                           stream = opener(io.BytesIO(data),mode="rb")
-                      with stream: scan(stream.read(MAX_ITEM+1),depth+1)
+                      with stream: scan(stream.read(MAX_ITEM+1),depth+1,scope)
               except Exception:
                   limits["archive_read_error"] += 1
           for raw in subprocess.check_output(["git","ls-files","-z"]).split(b"\0"):
               if not raw: continue
               counts["tracked_paths"] += 1
               path = pathlib.Path(os.fsdecode(raw))
+              scope = path.parts[0] if len(path.parts)>1 and path.parts[0] in {"fixtures","diagnostics","docs","scripts","src","tests",".github"} else "other"
               try:
-                  if path.is_symlink(): scan(os.fsencode(os.readlink(path))); continue
+                  if path.is_symlink(): scan(os.fsencode(os.readlink(path)),scope=scope); continue
                   if not path.is_file():
                       limits["non_file"] += 1
                       continue
-                  with path.open("rb") as stream: scan(stream.read(MAX_ITEM+1))
+                  with path.open("rb") as stream: scan(stream.read(MAX_ITEM+1),scope=scope)
               except Exception:
                   limits["file_read_error"] += 1
           print(json.dumps({"candidate": subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
                             "counts": dict(counts), "bytes_scanned_including_archive_layers": expanded,
-                            "matching_records_by_pattern": dict(matches), "coverage_limits":dict(limits)},sort_keys=True))
+                            "matching_records_by_pattern": dict(matches), "pem_classification":dict(pem_detail), "coverage_limits":dict(limits)},sort_keys=True))
           # A hit is a review signal, not a credential validation. Unscanned content is not a pass.
           raise SystemExit(2 if matches or limits else 0)
           
