@@ -1,0 +1,105 @@
+{
+  "schema": "git-wire-research-delivery-receipt-1",
+  "disposition": "HOLD_INCOMPLETE",
+  "productionActivation": false,
+  "basePreserved": "724606a6449c32136598c2aad56178efd8d3203f",
+  "sourceCommits": {
+    "first": "4afdc15f5687c7a06a8b22204c9660b438277560",
+    "visible": "76838515003f96f70a4b5e36537df341dbf88d1a",
+    "anchor": "7c157809c4b8c84f832b3ec61554e1e440211f59"
+  },
+  "artifacts": [
+    {
+      "run": 47887933507,
+      "id": 16089772177,
+      "bytes": 652089,
+      "sha256": "79552ef735c5f310889264e4a04e6d0d2423f43e0cf4dfdea2e2eb3fa1d6ce60",
+      "kind": "first qualification"
+    },
+    {
+      "run": 47888293687,
+      "id": 16090342714,
+      "bytes": 657536,
+      "sha256": "3ac5ee53d418d2a96ec23b85178ffa7a00937beda5e01e463330aa9226985878",
+      "kind": "first STOP"
+    },
+    {
+      "run": 47892767088,
+      "id": 16090809117,
+      "bytes": 655010,
+      "sha256": "b728a181902b48ae76de6935279f1ace769d4b5fb9d11c06d0e25b6587025511",
+      "kind": "visible qualification"
+    },
+    {
+      "run": 47893166755,
+      "id": 16091284594,
+      "bytes": 658772,
+      "sha256": "19f0cddd0ec1cef8a3c33cd8ecefa93a2e8c23323c1f08a7627532f9d8b07f7b",
+      "kind": "visible STOP"
+    },
+    {
+      "run": 47894494246,
+      "id": 16092709914,
+      "bytes": 790335,
+      "sha256": "8e78a1dfa4cba24fbdcb2651ed77f080aa7bd995293c00360ecb09818293ac2c",
+      "kind": "anchor qualification"
+    }
+  ],
+  "localMeasurement": {
+    "native": 393530,
+    "prior": 146480,
+    "anchor": 136392,
+    "extraSavings": 10088,
+    "priorPercent": 62.77793306736462,
+    "anchorPercent": 65.34139709806114,
+    "exactRequests": 9,
+    "anchorOccurrences": 8,
+    "crossResultOccurrences": 27,
+    "focusedTests": 19,
+    "tokenizerCalibrationMatches": 32,
+    "providerCalibrationForToolEnabledRequests": false,
+    "controlledSyntheticGitRepo": true
+  },
+  "visibleLive": {
+    "planned": 18,
+    "attempted": 2,
+    "complete": 1,
+    "unattempted": 16,
+    "completedSlot": "3-pack",
+    "input": 11953,
+    "output": 296,
+    "total": 12249,
+    "costReported": 0,
+    "correctFacts": 8,
+    "evaluatedFacts": 8,
+    "plannedPackFacts": 144,
+    "failedSlot": "3-native",
+    "providerError": 504,
+    "elapsedMs": 198534,
+    "failedUsage": null,
+    "completeReduction": null,
+    "semanticAcceptance": null
+  },
+  "firstLive": {
+    "planned": 18,
+    "attempted": 4,
+    "complete": 3,
+    "unattempted": 14,
+    "knownTotal": 18491,
+    "compressedDispatched": 0,
+    "failedSlot": "2-native",
+    "providerError": 504,
+    "failedUsage": null
+  },
+  "audit": {
+    "downloadedArchives": 5,
+    "crcVerified": true,
+    "hostAndPlanRestorationAcrossThreeSelectedArchives": true,
+    "composedRestorationAcrossNineSnapshots": true,
+    "rawVisibleAnswerMatchesFrozenTruth": true,
+    "unknownUsageNeverZero": true,
+    "rawArchivesStoredInActionsNotCommitted": true,
+    "artifactExpiration": "2027-03-07"
+  },
+  "next": "Qualify composition at guarded provider-fetch boundary with strict complete request admission and exact native receipts; use a fresh equivalent matched real-model experiment when reliable, preserving both STOPs."
+}

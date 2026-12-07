@@ -1,0 +1,44 @@
+name: Qualify lossless Git anchor composition on Linux
+on:
+  push:
+    branches: [codex/lean-git-anchor-*]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Adversarial anchor and existing wire tests
+        run: node --test scripts/observed-output/context-wire/codec.test.mjs scripts/observed-output/context-wire/git-plan.test.mjs scripts/observed-output/context-wire/git-visible-plan.test.mjs scripts/observed-output/context-wire/git-anchor-rows.test.mjs
+      - name: Install pinned OpenCode and SDK
+        run: npm install --prefix "$RUNNER_TEMP/host" --save-exact --ignore-scripts --no-audit --no-fund opencode-linux-x64@1.18.17 @opencode-ai/plugin@1.18.17
+      - name: Capture original and prior packed requests
+        env:
+          HUGR_OPENCODE_BINARY: ${{ runner.temp }}/host/node_modules/opencode-linux-x64/bin/opencode
+          HUGR_SMOKE_DEPS: ${{ runner.temp }}/host
+        run: |
+          mkdir "$RUNNER_TEMP/git-anchor"
+          node scripts/observed-output/context-wire/git-host.mjs "$RUNNER_TEMP/git-anchor/host"
+          node scripts/observed-output/context-wire/git-visible-plan.mjs "$RUNNER_TEMP/git-anchor/host" "$RUNNER_TEMP/git-anchor/plan"
+          node scripts/observed-output/context-wire/git-anchor-bench.mjs "$RUNNER_TEMP/git-anchor/plan" "$RUNNER_TEMP/git-anchor/anchor"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Independent byte-exact inverse and calibrated local token measurement
+        run: |
+          python3 -m venv "$RUNNER_TEMP/token-venv"
+          "$RUNNER_TEMP/token-venv/bin/pip" install --disable-pip-version-check --no-deps --only-binary=:all: -r scripts/observed-output/named-fields/requirements.txt
+          "$RUNNER_TEMP/token-venv/bin/python" scripts/observed-output/context-wire/git-anchor-audit.py "$RUNNER_TEMP/git-anchor/plan" "$RUNNER_TEMP/git-anchor/anchor" "$RUNNER_TEMP/tokenizer"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: git-anchor-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/git-anchor
+          if-no-files-found: error
