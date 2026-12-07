@@ -1,10 +1,10 @@
 # Research and pending capabilities
 
-Status at delivery baseline [1604bab6](https://github.com/gustavomhss/HuGR-Lean/commit/1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4), 2026-12-07. **Merged research is not enabled product functionality.** This index is a status overlay over preserved historical reports. It neither changes admission policy nor opens a new model campaign.
+Status at delivery baseline [e89aa080](https://github.com/gustavomhss/HuGR-Lean/commit/e89aa0802033b036be73824b89c139dc35fe47c0), 2026-12-07. **Merged research is not enabled product functionality.** This index is a status overlay over preserved historical reports. It neither changes admission policy nor opens a new model campaign.
 
 ## GitHub Actions matrix logs
 
-[PR #193](https://github.com/gustavomhss/HuGR-Lean/pull/193) is open and independent of the merged Kubernetes extension. Proposed use after global activation:
+[PR #193](https://github.com/gustavomhss/HuGR-Lean/pull/193) and its integration successor [#217](https://github.com/gustavomhss/HuGR-Lean/pull/217) remain pending at this snapshot, independent of the merged Kubernetes extension. Proposed use after global activation:
 
 ```sh
 gh run view RUN_ID --log
@@ -45,9 +45,10 @@ These experiments target the complete serialized request rather than only one to
 | [#212](https://github.com/gustavomhss/HuGR-Lean/pull/212) | Guarded provider-fetch boundary; exact native OpenCode receipts, 25 focused tests and independent audit. Marker itself adds bytes, no compression claim. HOLD. |
 | [#211](https://github.com/gustavomhss/HuGR-Lean/pull/211) | Layered Git anchor composition: 393,503 → 136,365 local input tokens (65.3459%), 9/9 exact restorations; prior STOP/model evidence separate. New anchor syntax not sent to model. HOLD_INCOMPLETE. |
 | [#213](https://github.com/gustavomhss/HuGR-Lean/pull/213) | Guarded composition with eight real Git executions, nine actual local requests, 1,056,678 → 378,143 wire bytes (64.214%), nine exact independent reconstructions; no external inference. Research only. |
-| [#214](https://github.com/gustavomhss/HuGR-Lean/pull/214) | Open PR: prospective matched Native/Pack freeze; no fresh external model campaign or production changes. |
+| [#214](https://github.com/gustavomhss/HuGR-Lean/pull/214), [#216](https://github.com/gustavomhss/HuGR-Lean/pull/216) | Completed offline matched freeze and runner/audit preparation; integrated and superseded by #218. |
+| [#218](https://github.com/gustavomhss/HuGR-Lean/pull/218) | **Research PASS**: 18/18 actual receipts, 357,662 → 100,524 input+output tokens (71.8941% saved), 288/288 facts, nine textually identical paired answers. No production activation. |
 
-[Guarded Git integration design](plans/observed-output/GIT-GUARDED-INTEGRATION.md) links the actual scope, receipt/lease checks and proof. The complete original versus receiver files and hashes are in [#213's exact-head CI](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47905397615) and its retained artifact [16097554576](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47905397615/artifacts/16097554576). The user accepted roughly 65% local input reduction as sufficient to stop optimizing marginal gains; that does not settle model comprehension or complete input+actual-output acceptance.
+[Guarded Git integration design](plans/observed-output/GIT-GUARDED-INTEGRATION.md) links the actual scope, receipt/lease checks and proof. The complete original versus receiver files and hashes are in [#213's exact-head CI](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47905397615) and its retained artifact [16097554576](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47905397615/artifacts/16097554576). The earlier 65.35% local input and 64.214% wire-byte figures remain historical measurements. The subsequent actual [terminal study](plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md) passed the 40% floor and 70–90% target for its frozen synthetic fixed-history Git replay on Nemotron 3 Ultra. Lead review was owner-authorized, not independent agents. All original ZIPs and executed source snapshots are [retained](../fixtures/observed-output/git-guarded-matched/20261207/). This closes that bounded campaign, not production activation, an autonomous agent loop or a universal quality claim. The earlier Kafka and event HOLD/STOP decisions remain unchanged.
 
 ## CDP, WebSocket and SSE events
 
