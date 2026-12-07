@@ -20,6 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -60,10 +61,11 @@ jobs:
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
           python3 scripts/gh-actions-handled-signal-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/handled-signal-proof.json"
-      - name: Run the full regression suite and installed package checks
+      - name: Run the complete general partition and installed package checks
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        shell: bash
         run: |
-          node --import tsx --test --test-concurrency=2 tests/*.test.ts
+          node scripts/ci-test-partition.mjs general | tee "$EVIDENCE_DIR/general-tests.tap"
           npm run structure
           npm run smoke
       - name: Kill evidence-preservation mutants and restore exact source
@@ -76,3 +78,46 @@ jobs:
           name: gh-actions-deterministic-${{ github.sha }}
           path: ${{ runner.temp }}/gh-actions-evidence
           if-no-files-found: error
+  retained-research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify checkout and install the previously qualified Node distribution
+        env:
+          INTEGRATION_EVIDENCE: ${{ runner.temp }}/retained-research-tests
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          bash scripts/observed-output/integration-runtime.sh
+          printf '%s\n' "$CANDIDATE_SHA" > "$INTEGRATION_EVIDENCE/candidate-sha.txt"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run the complete pinned research partition without provider calls
+        shell: bash
+        run: node scripts/ci-test-partition.mjs research 2>&1 | tee "$RUNNER_TEMP/retained-research-tests/tests.tap"
+      - name: Retain runtime and test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-integration-research-${{ github.sha }}
+          path: ${{ runner.temp }}/retained-research-tests
+          if-no-files-found: error
+  deterministic-integration:
+    needs: [deterministic, retained-research]
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      GENERAL: ${{ needs.deterministic.result }}
+      RESEARCH: ${{ needs.retained-research.result }}
+    steps:
+      - name: Require both test partitions and all native deterministic gates
+        shell: bash
+        run: |
+          test "$GENERAL" = success
+          test "$RESEARCH" = success
