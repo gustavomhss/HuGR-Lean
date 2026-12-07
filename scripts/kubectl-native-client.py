@@ -20,7 +20,8 @@ api_module = importlib.import_module("kubectl-native-api")
 # TZ=UTC is fixed by the isolated environment. Never rewrite either raw record.
 PARTIAL_HEADER = re.compile(rb"\AE(?P<stamp>[0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{6}) "
                             rb"(?P<pid>[ 0-9]{7}) request\.go:[0-9]+\] "
-                            rb"Unexpected error when reading response body: unexpected EOF\n")
+                            rb'(?:Unexpected error when reading response body: unexpected EOF|'
+                            rb'"Unexpected error when reading response body" err="unexpected EOF")\n')
 
 
 def partial_fields(raw, receipt):

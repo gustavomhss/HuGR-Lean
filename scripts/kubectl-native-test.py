@@ -174,11 +174,13 @@ class APIControls(unittest.TestCase):
 
 
 class NativeClientDiagnostics(unittest.TestCase):
-    def observation(self, pid, second=1, year=2026):
+    def observation(self, pid, second=1, year=2026, structured=False):
         moment = datetime.datetime(year, 12, 7, 17, 33, second, 123456, tzinfo=datetime.timezone.utc)
         micros = int(moment.timestamp() * 1_000_000)
         stamp = moment.strftime("%m%d %H:%M:%S.%f")
-        raw = (f"E{stamp} {pid:7d} request.go:1332] Unexpected error when reading response body: unexpected EOF\n".encode()
+        message = ('request.go:1198] "Unexpected error when reading response body" err="unexpected EOF"' if structured
+                   else "request.go:1332] Unexpected error when reading response body: unexpected EOF")
+        raw = (f"E{stamp} {pid:7d} {message}\n".encode()
                + b'{"kind":"List","items":[]}\nerror: unexpected EOF\n')
         return raw, {"id": "partial", "mode": "partial", "status": 1, "process": {"pid": pid},
                      "observationWindow": {"timezone": "UTC", "startedAtUnixUs": micros - 1000,
@@ -236,6 +238,19 @@ class NativeClientDiagnostics(unittest.TestCase):
             client.compare_native_output(old, new, before, after)
         result = client.compare_native_output(old, new, before, before)
         self.assertEqual(result, {"kind": "byte-exact", "rawBytesEqual": True})
+
+    def test_structured_native_error_keeps_the_same_field_boundary(self):
+        before, old = self.observation(4715, structured=True)
+        after, new = self.observation(5094, second=5, structured=True)
+        result = client.compare_native_output(old, new, before, after)
+        self.assertTrue(result["allOtherBytesEqual"])
+        self.assertFalse(result["rawBytesEqual"])
+        changed = after.replace(b'err="unexpected EOF"', b'err="changed EOF"')
+        with self.assertRaises(AssertionError):
+            client.compare_native_output(old, new, before, changed)
+        legacy, legacy_receipt = self.observation(5094, second=5)
+        with self.assertRaises(AssertionError):
+            client.compare_native_output(old, legacy_receipt, before, legacy)
 
 
 class ProcessAndTransport(unittest.TestCase):
