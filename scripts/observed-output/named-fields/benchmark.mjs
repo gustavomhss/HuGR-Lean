@@ -72,7 +72,7 @@ async function dependencies(root) {
 
 async function sourceClosure(root, corpus) {
   const files = new Set(corpus.sourceFiles.map(pin => pin.file));
-  for (const file of [CORPUS, `${HERE}/benchmark.mjs`, `${HERE}/budget.mjs`, "tests/helpers/named-fields-oracle.ts"])
+  for (const file of [CORPUS, "package.json", "package-lock.json", `${HERE}/benchmark.mjs`, `${HERE}/budget.mjs`, "tests/helpers/named-fields-oracle.ts"])
     files.add(file);
   async function collect(directory, accepts) {
     for (const entry of await readdir(inside(root, directory), { withFileTypes: true })) {
