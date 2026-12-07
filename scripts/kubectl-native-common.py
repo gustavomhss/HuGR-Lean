@@ -61,6 +61,9 @@ def environment(directory, shell, native_bin):
     zsh = path + "PROMPT=$'\\036KUBECTL_PROOF:%?\\037'\nsetopt NO_BEEP\nunsetopt PROMPT_SP PROMPT_CR ZLE\n"
     (home / ".bashrc").write_text(bash)
     (home / ".bash_profile").write_text(path + ". \"$HOME/.bashrc\"\n")
+    # Match the Docker/Bun proof fixtures: completion is not part of this test.
+    # Ubuntu reads this before global zshrc would start its compinit audit.
+    (home / ".zshenv").write_text("skip_global_compinit=1\n")
     (home / ".zshrc").write_text(zsh)
     return env
 

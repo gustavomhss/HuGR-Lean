@@ -168,6 +168,17 @@ class APIControls(unittest.TestCase):
 
 
 class ProcessAndTransport(unittest.TestCase):
+    def test_zsh_login_declines_global_completion_before_interactive_startup(self):
+        with tempfile.TemporaryDirectory() as root:
+            env = common.environment(Path(root), "/bin/zsh", Path("/usr/bin"))
+            # zprofile runs before global zshrc; a late zshrc assignment would
+            # still permit the interactive compinit question observed in CI.
+            (Path(env["HOME"]) / ".zprofile").write_text(
+                "[[ $skip_global_compinit == 1 ]] || { print -r -- 'completion fixture was too late'; exit 73; }\n")
+            with common.Session("/bin/zsh", env) as terminal:
+                body, status = terminal.command("printf '%s:%s\\n' \"$skip_global_compinit\" \"${+functions[compdef]}\"")
+            self.assertEqual((body, status), (b"1:0\n", 0))
+
     def test_startup_timeout_preserves_bytes_and_reaps_owned_shell(self):
         with tempfile.TemporaryDirectory() as root:
             directory = Path(root)
