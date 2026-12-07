@@ -1,6 +1,6 @@
 # Extension guide
 
-**Delivery snapshot: 7 December 2026.** [Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) is distinct from the [integrated source baseline](https://github.com/gustavomhss/HuGR-Lean/commit/1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4). The extensions marked **Integrated** are in that delivery tree, not a claim that the npm artifact contains them. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), and [research ledger](RESEARCH.md).
+**Delivery snapshot: 7 December 2026.** [Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) is distinct from the [integrated source baseline](https://github.com/gustavomhss/HuGR-Lean/commit/1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4). The extensions marked **Integrated** are in that delivery tree, not a claim that the npm artifact contains them. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), and [research ledger](RESEARCH.md), and [feature ledger](FEATURES.md).
 
 ## Start here
 
