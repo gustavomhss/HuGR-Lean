@@ -8,7 +8,7 @@ import { expected, request, MODEL } from "./git-plan.mjs";
 import { label, unlabel, question, ORDER } from "./git-visible-plan.mjs";
 import { restoreGuarded } from "./git-guarded-fetch.mjs";
 
-const extra = " A HUGR_GIT_ROWS_V1 anchor contains SHA and literal subject, or SHA, @N and literal word. Reconstruct the subject from templates[N][0], the word, and templates[N][1], in that order. HUGR_CONTEXT_WIRE_V1 references expand earlier occurrences using one-based inclusive original row ranges. Use expanded subjects when checking job-0120. Do not treat metadata as rows.";
+const extra = " Return a single valid JSON array containing those objects (or [] for zero results), with no Markdown fences or prose. A HUGR_GIT_ROWS_V1 anchor contains SHA and literal subject, or SHA, @N and literal word. Reconstruct the subject from templates[N][0], the word, and templates[N][1], in that order. HUGR_CONTEXT_WIRE_V1 references expand earlier occurrences using one-based inclusive original row ranges. Use expanded subjects when checking job-0120. Do not treat metadata as rows.";
 const bytes = s => Buffer.byteLength(s, "utf8");
 export function preparePair(native, pack, n) {
   assert.ok(Number.isSafeInteger(n) && n >= 1 && n <= 9);
