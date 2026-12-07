@@ -12,6 +12,23 @@ Start with a finite, literal `get pod|pods|po` selector in one explicit namespac
 
 ## Acceptance and work order
 
+**Current work-order decision, 2026-12-07, after r2:** the user accepted the
+observed 67.12–76.33% reduction, conditional on accurate answers. Continue with
+the unchanged v2 representation and qualify its native integration; further
+compression solely to reach 70% is not required for this candidate. R2 recorded
+20/20 correct current-state answers with complete evidence and 10/10 correct
+Warning-only abstentions. These are measured results for the fixed inputs,
+not a guarantee for every future workload.
+
+The K3 protocols and their historical scores below remain unchanged. In r2,
+cart's adjusted median was 6.09% slower and dispatch's was 22.91% faster; the
+original all-cases speed criterion remains `NOT_PASSED`. Prospective integration
+work follows the user's accuracy-and-preservation priority without relabeling
+that outcome or claiming a general speedup. Native identity, exact recovery,
+process preservation and installed evidence are still required. This decision
+does not reopen either completed model campaign or authorize merge, tagging or
+publication. See the [decision record](benchmark/kubectl-pods-native-acceptance-2026-12-07.json).
+
 | ID | Evidence required |
 | --- | --- |
 | K1 · Identity and admission | Run the same literal `get ... -o json` argv once through global activation. Cover supported short/long flags, quoting, the resource aliases `pod`, `pods` and `po` and supported value/order forms in Bash and Zsh. Route ambiguous flags, name/prefix and manifest inputs, mixed kinds, all namespaces, unknown boundaries and one-pod/empty results to native output initially. Preserve unrecognized options, describe, watch/mutating commands and all other kubectl forms. Preserve aliases, functions, custom executable identity and pipe/redirect/binary behavior. Test the candidate against real kubectl client versions and the minimum and maximum versions claimed. |
