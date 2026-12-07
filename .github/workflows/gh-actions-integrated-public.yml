@@ -1,0 +1,116 @@
+name: GH integrated public-source requalification
+on:
+  push:
+    branches: [codex/lean-gh-integration-public-20261207]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gh-integrated-public-24561f42addfb4c7842d5c1fc107e5ad52d43f51
+  cancel-in-progress: false
+jobs:
+  public-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CANDIDATE_SHA: 24561f42addfb4c7842d5c1fc107e5ad52d43f51
+      GH_TOKEN: ${{ github.token }}
+      GH_PROMPT_DISABLED: '1'
+      GH_PAGER: cat
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 24561f42addfb4c7842d5c1fc107e5ad52d43f51
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Verify the exact checkout and provision native tools
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD:.github/workflows/gh-actions-logs.yml)" = bfc634960e91d33f57e814341755b5d68dd40fa2
+          CAPTURE_DIR="$RUNNER_TEMP/gh-actions-private-captures"
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-actions-evidence"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$RUNNER_TEMP/gh-pinned"
+          chmod 700 "$CAPTURE_DIR"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby zsh strace
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-pinned/archive.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-pinned/archive.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-pinned/archive.tar.gz" -C "$RUNNER_TEMP/gh-pinned"
+          echo "$RUNNER_TEMP/gh-pinned/gh_2.79.0_linux_amd64/bin" >> "$GITHUB_PATH"
+          printf '%s\n' "$CANDIDATE_SHA" > "$EVIDENCE_DIR/candidate-sha.txt"
+          python3 - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path(os.environ["RUNNER_TEMP"]) / "gh-actions-evidence" / "integration-public-provenance.json"
+          keys = ["CANDIDATE_SHA","GITHUB_SHA","GITHUB_WORKFLOW_SHA","GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT","GITHUB_REPOSITORY"]
+          p.write_text(json.dumps({k:os.environ[k] for k in keys}, indent=2)+"\n")
+          PY
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+        id: build
+      - name: Pack and install the exact candidate
+        id: package
+        run: node scripts/gh-actions-package.mjs
+      - name: Select a frozen genuine native named-step source and verify its view
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          LEAN_NAMED_SOURCE_SET: '1'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gh-tokenizer" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
+          TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-named-holdout.mjs
+      - name: Capture the pinned public native baselines and measure the feature
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-public-captures.mjs
+      - name: Prove the unchanged native gh invocation through installed Bash and Zsh
+        id: native
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        env:
+          LEAN_NAMED_SOURCE_SET: '1'
+        run: |
+          python3 scripts/gh_actions_trace.py
+          python3 scripts/gh-actions-native-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js"
+      - name: Retain bounded public holdout evidence before the full regression suite
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-actions-holdout-24561f42addfb4c7842d5c1fc107e5ad52d43f51
+          path: |
+            ${{ runner.temp }}/gh-actions-evidence/public-measurements.json
+            ${{ runner.temp }}/gh-actions-evidence/named-source-selection.json
+            ${{ runner.temp }}/gh-actions-evidence/named-holdout-measurements.json
+            ${{ runner.temp }}/gh-actions-evidence/*archive-inventory.json
+            ${{ runner.temp }}/gh-actions-evidence/jq-mixed.*-first-screen.txt
+            ${{ runner.temp }}/gh-actions-evidence/scipy-fresh.*-first-screen.txt
+            ${{ runner.temp }}/gh-actions-evidence/public-named.*-first-screen.txt
+            ${{ runner.temp }}/gh-actions-evidence/native-terminal-measurements.json
+          if-no-files-found: error
+      - name: Retain bounded native diagnosis before later checks
+        if: ${{ !cancelled() && steps.native.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-actions-native-diagnostic-24561f42addfb4c7842d5c1fc107e5ad52d43f51
+          path: |
+            ${{ runner.temp }}/gh-actions-evidence/native-trace-failure.json
+            ${{ runner.temp }}/gh-actions-evidence/native-terminal-measurements.json
+          if-no-files-found: warn
+      - name: Compare the available native gh-bench baseline
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          curl -fsSL --retry 2 https://github.com/undont/gh-bench/releases/download/v0.1.14/gh-bench-linux-amd64 -o "$RUNNER_TEMP/gh-bench"
+          echo '921a32433f9de15c09d08e378c41bdc45da305cf4494808ca9022b246087da21  '"$RUNNER_TEMP/gh-bench" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/gh-bench"
+          GH_BENCH_BIN="$RUNNER_TEMP/gh-bench" TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-competitor.mjs
+      - name: Retain bounded public-source evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-actions-public-source-24561f42addfb4c7842d5c1fc107e5ad52d43f51
+          path: ${{ runner.temp }}/gh-actions-evidence
+          if-no-files-found: error
