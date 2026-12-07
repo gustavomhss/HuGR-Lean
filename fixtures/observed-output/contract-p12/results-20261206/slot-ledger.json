@@ -1,0 +1,1139 @@
+{
+  "schema": "contract-p12-terminal-slot-ledger-1",
+  "campaignID": "P12-20261206-contract-replication-1",
+  "campaignProtocol": 12,
+  "engineProtocol": 11,
+  "freezeCommit": "e30acdf156d61edcac777dff785b1699f5566bce",
+  "derivedAt": "2026-12-06T23:41:20.511394+00:00",
+  "source": "All 32 real terminal result.json records; no replacement projection and no invented results",
+  "archiveRoot": "raw.zip",
+  "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+  "terminalReportSHA256": "a2b7845b865fe6f6e904fdf3a57835cb38645d685ae161969731740e47c566f4",
+  "matrixSize": 32,
+  "attemptedNativeWorkflows": 1,
+  "notAttemptedWorkflows": 31,
+  "qualifiedWorkflows": 0,
+  "recordedNonemptyAnswerTexts": 0,
+  "actualProviderRequestCount": null,
+  "actualSDKAttemptInventory": null,
+  "actualNativeRetryCount": null,
+  "actualPrimaryTokens": null,
+  "actualMonetaryCost": null,
+  "interpretation": "Raw zero observed spans/retries and zero known subtotals are retained as observations over an incomplete inventory; they are not evidence of zero actual requests, usage or cost. Native attempted/submitted flags do not independently prove provider HTTP or server-side acceptance.",
+  "slots": [
+    {
+      "ordinal": 1,
+      "id": "case-1-versions-native-current-1",
+      "case": "case-1-versions",
+      "condition": "native-current",
+      "trial": 1,
+      "resultFile": "run/case-1-versions-native-current-1/result.json",
+      "resultSHA256": "ea59e265f9c68eeb83a62edb55252cef597fdc591163dcf2ade46ea3a4337ef8",
+      "attempted": true,
+      "nativeSubmissionFlagRecorded": true,
+      "nativeHostAcceptance": "Not established by the submission flag alone; see independent audit",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": true,
+      "recordedAnswerType": "str",
+      "recordedAnswerTextBytes": 0,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null,
+          "reason": "unknown/incomplete SDK accounting; see attempts and problems"
+        },
+        "observedModelCalls": 0,
+        "nativeRetries": 0,
+        "providerRequestCount": null,
+        "attempts": [],
+        "accountingProblems": [
+          "terminated",
+          "Native attached client did not finish normally",
+          "native session interrupted",
+          "native evidence barrier incomplete",
+          "native backend cleanup failed or exceeded its bound",
+          "native SSE cleanup incomplete",
+          "missing native session export identity",
+          "native client did not finish normally",
+          "no complete SDK model span inventory",
+          "transcript lacks session identity",
+          "unexpected exported message inventory/order",
+          "Native stream lacks complete session lifecycle"
+        ]
+      },
+      "rawAccountingFieldsPresent": [
+        "usage",
+        "observedModelCalls",
+        "nativeRetries",
+        "providerRequestCount",
+        "attempts",
+        "accountingProblems"
+      ],
+      "error": "Native attached client did not finish normally",
+      "elapsedMilliseconds": 6000.750903999999,
+      "hostAcceptanceKnown": null,
+      "providerAcceptanceKnown": null
+    },
+    {
+      "ordinal": 2,
+      "id": "case-1-versions-lean-current-1",
+      "case": "case-1-versions",
+      "condition": "lean-current",
+      "trial": 1,
+      "resultFile": "run/case-1-versions-lean-current-1/result.json",
+      "resultSHA256": "8d535e4af3269598bcb23c792f7f504ad7c4e44e1b75eef1370ec2f116b7bd6f",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.013069000000541564
+    },
+    {
+      "ordinal": 3,
+      "id": "case-1-versions-native-explicit-1",
+      "case": "case-1-versions",
+      "condition": "native-explicit",
+      "trial": 1,
+      "resultFile": "run/case-1-versions-native-explicit-1/result.json",
+      "resultSHA256": "f2a13e8245fdb24488406bdeb1613fa90721341e639350fc34120695d2e6a877",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.002523999999539228
+    },
+    {
+      "ordinal": 4,
+      "id": "case-1-versions-lean-explicit-1",
+      "case": "case-1-versions",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "resultFile": "run/case-1-versions-lean-explicit-1/result.json",
+      "resultSHA256": "8cef84b03ab9a3bdbc60ad333b094d733e7113fab594d179df9a9652e7d0f203",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0014530000007653143
+    },
+    {
+      "ordinal": 5,
+      "id": "case-2-partial-fanout-lean-current-1",
+      "case": "case-2-partial-fanout",
+      "condition": "lean-current",
+      "trial": 1,
+      "resultFile": "run/case-2-partial-fanout-lean-current-1/result.json",
+      "resultSHA256": "5733b07958025a7106b650f95b30e27ad4f9dc955a37d71f39ad49c59a6e0ff4",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0012620000015886035
+    },
+    {
+      "ordinal": 6,
+      "id": "case-2-partial-fanout-native-explicit-1",
+      "case": "case-2-partial-fanout",
+      "condition": "native-explicit",
+      "trial": 1,
+      "resultFile": "run/case-2-partial-fanout-native-explicit-1/result.json",
+      "resultSHA256": "ffbbaf6c6a427e14a1caf85e532acfe3eaa041dde5c74fbafcb37a50c5ec3042",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0011509999967529438
+    },
+    {
+      "ordinal": 7,
+      "id": "case-2-partial-fanout-lean-explicit-1",
+      "case": "case-2-partial-fanout",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "resultFile": "run/case-2-partial-fanout-lean-explicit-1/result.json",
+      "resultSHA256": "f3a531423981dc30c82788cdd37ee22b1f03360187fbbe1301ea3e5518e8f4ca",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0009820000013860408
+    },
+    {
+      "ordinal": 8,
+      "id": "case-2-partial-fanout-native-current-1",
+      "case": "case-2-partial-fanout",
+      "condition": "native-current",
+      "trial": 1,
+      "resultFile": "run/case-2-partial-fanout-native-current-1/result.json",
+      "resultSHA256": "d9d4c0588aa20890f2b2dcb517e08eb3c952651da979e0c1109f8de831ddd061",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0009219999992637895
+    },
+    {
+      "ordinal": 9,
+      "id": "case-3-unrelated-equal-native-explicit-1",
+      "case": "case-3-unrelated-equal",
+      "condition": "native-explicit",
+      "trial": 1,
+      "resultFile": "run/case-3-unrelated-equal-native-explicit-1/result.json",
+      "resultSHA256": "dd3b31e3839b4e58f11ecaa5d679460a07ddcaa22660947fed9bf476afa5bd89",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0009009999994304962
+    },
+    {
+      "ordinal": 10,
+      "id": "case-3-unrelated-equal-lean-explicit-1",
+      "case": "case-3-unrelated-equal",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "resultFile": "run/case-3-unrelated-equal-lean-explicit-1/result.json",
+      "resultSHA256": "5ccc2de8ca3198b95def1ad41a32c18c470da5512eb2fb6a7ddc1adb52922f7a",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0009820000013860408
+    },
+    {
+      "ordinal": 11,
+      "id": "case-3-unrelated-equal-native-current-1",
+      "case": "case-3-unrelated-equal",
+      "condition": "native-current",
+      "trial": 1,
+      "resultFile": "run/case-3-unrelated-equal-native-current-1/result.json",
+      "resultSHA256": "19eb5ba6c59e5b5684c12a7b8442c6ae42e6eb6c2303fc291a2103841946930a",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0012219999989611097
+    },
+    {
+      "ordinal": 12,
+      "id": "case-3-unrelated-equal-lean-current-1",
+      "case": "case-3-unrelated-equal",
+      "condition": "lean-current",
+      "trial": 1,
+      "resultFile": "run/case-3-unrelated-equal-lean-current-1/result.json",
+      "resultSHA256": "a53d41f56b0d69bbfca0374b4c62be9810c937e423818850a3dffdf2bedec776",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.004557000000204425
+    },
+    {
+      "ordinal": 13,
+      "id": "case-4-no-gain-lean-explicit-1",
+      "case": "case-4-no-gain",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "resultFile": "run/case-4-no-gain-lean-explicit-1/result.json",
+      "resultSHA256": "44efb854256733472ca687e61962b2255b079d6a2a7e6576ac7df33e058406df",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.00246300000071642
+    },
+    {
+      "ordinal": 14,
+      "id": "case-4-no-gain-native-current-1",
+      "case": "case-4-no-gain",
+      "condition": "native-current",
+      "trial": 1,
+      "resultFile": "run/case-4-no-gain-native-current-1/result.json",
+      "resultSHA256": "a7c1c7abfd099c4165e871d90af8a9be7397884def12c1518740f4f0ad3c9828",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0014819999996689148
+    },
+    {
+      "ordinal": 15,
+      "id": "case-4-no-gain-lean-current-1",
+      "case": "case-4-no-gain",
+      "condition": "lean-current",
+      "trial": 1,
+      "resultFile": "run/case-4-no-gain-lean-current-1/result.json",
+      "resultSHA256": "b67cb7bd5a9af164e91099ad2874592972ec93db0e84969fdd851db8a5e4a21f",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.00037000000156695023
+    },
+    {
+      "ordinal": 16,
+      "id": "case-4-no-gain-native-explicit-1",
+      "case": "case-4-no-gain",
+      "condition": "native-explicit",
+      "trial": 1,
+      "resultFile": "run/case-4-no-gain-native-explicit-1/result.json",
+      "resultSHA256": "14d502cc0b48b1dcb618cfbdf40080d6ef4c1bea4ff10b0b6f5f9f5b1851ed31",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.000371000001905486
+    },
+    {
+      "ordinal": 17,
+      "id": "case-1-versions-lean-explicit-2",
+      "case": "case-1-versions",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "resultFile": "run/case-1-versions-lean-explicit-2/result.json",
+      "resultSHA256": "d5c1a24ab646b379c52555d9aefe09a83645e817e1c1560e667bf07cf9ad093f",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0002700000004551839
+    },
+    {
+      "ordinal": 18,
+      "id": "case-1-versions-native-explicit-2",
+      "case": "case-1-versions",
+      "condition": "native-explicit",
+      "trial": 2,
+      "resultFile": "run/case-1-versions-native-explicit-2/result.json",
+      "resultSHA256": "920e67bf5ca2ab59dad76edf5cf189054209759fe40c28d8ce8cff7d6f8d0033",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0003010000000358559
+    },
+    {
+      "ordinal": 19,
+      "id": "case-1-versions-lean-current-2",
+      "case": "case-1-versions",
+      "condition": "lean-current",
+      "trial": 2,
+      "resultFile": "run/case-1-versions-lean-current-2/result.json",
+      "resultSHA256": "ffb792fdc1c93de1a3abdaa1c4c6bc7a55dc0aea69c1bed2d48b0b1c21b52791",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.00027100000079371966
+    },
+    {
+      "ordinal": 20,
+      "id": "case-1-versions-native-current-2",
+      "case": "case-1-versions",
+      "condition": "native-current",
+      "trial": 2,
+      "resultFile": "run/case-1-versions-native-current-2/result.json",
+      "resultSHA256": "f4f522a97adcb4df6ade1e5ab442721b0f8e41efa6599fce844b84d1bdf30b2a",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0002700000004551839
+    },
+    {
+      "ordinal": 21,
+      "id": "case-2-partial-fanout-native-current-2",
+      "case": "case-2-partial-fanout",
+      "condition": "native-current",
+      "trial": 2,
+      "resultFile": "run/case-2-partial-fanout-native-current-2/result.json",
+      "resultSHA256": "e6a7ca8422b64be31c8369cb5ada8c989b19566bfb4ecd4b19578588da6a70d0",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0002700000004551839
+    },
+    {
+      "ordinal": 22,
+      "id": "case-2-partial-fanout-lean-explicit-2",
+      "case": "case-2-partial-fanout",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "resultFile": "run/case-2-partial-fanout-lean-explicit-2/result.json",
+      "resultSHA256": "8d16b162990d4b4feedd8cca2220e0d045d0296b4b678195e3144bc91e0dc810",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0002810000005410984
+    },
+    {
+      "ordinal": 23,
+      "id": "case-2-partial-fanout-native-explicit-2",
+      "case": "case-2-partial-fanout",
+      "condition": "native-explicit",
+      "trial": 2,
+      "resultFile": "run/case-2-partial-fanout-native-explicit-2/result.json",
+      "resultSHA256": "49a3c00a8b0db9771d97099873911c33d31d01bc7b252ec4f47aeeb7a5e400d3",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.00027100000079371966
+    },
+    {
+      "ordinal": 24,
+      "id": "case-2-partial-fanout-lean-current-2",
+      "case": "case-2-partial-fanout",
+      "condition": "lean-current",
+      "trial": 2,
+      "resultFile": "run/case-2-partial-fanout-lean-current-2/result.json",
+      "resultSHA256": "c42de87e0dbd1b87a7143fcbb9ca8aee64269a069c54aa9aee4f2c400fba3682",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.00019100000281468965
+    },
+    {
+      "ordinal": 25,
+      "id": "case-3-unrelated-equal-lean-current-2",
+      "case": "case-3-unrelated-equal",
+      "condition": "lean-current",
+      "trial": 2,
+      "resultFile": "run/case-3-unrelated-equal-lean-current-2/result.json",
+      "resultSHA256": "0f49be9d6f647845136ac0d25dd93765e030dbc6b36a358a37adac8b7ebeb3b7",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0002500000009604264
+    },
+    {
+      "ordinal": 26,
+      "id": "case-3-unrelated-equal-native-current-2",
+      "case": "case-3-unrelated-equal",
+      "condition": "native-current",
+      "trial": 2,
+      "resultFile": "run/case-3-unrelated-equal-native-current-2/result.json",
+      "resultSHA256": "34d244eddff60f5b5c59ebb2fa4380e030c82f265c6c495ccd48eec0e39d143e",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.00023100000180420466
+    },
+    {
+      "ordinal": 27,
+      "id": "case-3-unrelated-equal-lean-explicit-2",
+      "case": "case-3-unrelated-equal",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "resultFile": "run/case-3-unrelated-equal-lean-explicit-2/result.json",
+      "resultSHA256": "bdb99bd0d141f5d81339345cfa14f989b82a6f28dcbd107fdefbc498ba8deaa2",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.00024000000121304765
+    },
+    {
+      "ordinal": 28,
+      "id": "case-3-unrelated-equal-native-explicit-2",
+      "case": "case-3-unrelated-equal",
+      "condition": "native-explicit",
+      "trial": 2,
+      "resultFile": "run/case-3-unrelated-equal-native-explicit-2/result.json",
+      "resultSHA256": "88a0f276d3e0c264ce4251efb5a070c993f985e5b5937dc28f5426654f2c8b8d",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.00034100000266334973
+    },
+    {
+      "ordinal": 29,
+      "id": "case-4-no-gain-native-explicit-2",
+      "case": "case-4-no-gain",
+      "condition": "native-explicit",
+      "trial": 2,
+      "resultFile": "run/case-4-no-gain-native-explicit-2/result.json",
+      "resultSHA256": "31334b4c3fa1d259ebd0b4411cf831c5aaf05fbf2ccfc58f434ba17853bd588c",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0002500000009604264
+    },
+    {
+      "ordinal": 30,
+      "id": "case-4-no-gain-lean-current-2",
+      "case": "case-4-no-gain",
+      "condition": "lean-current",
+      "trial": 2,
+      "resultFile": "run/case-4-no-gain-lean-current-2/result.json",
+      "resultSHA256": "3515412480a8ef6ea953071f5ebd7882a30164c4916cf020e99d7dad76c7210b",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.00024000000121304765
+    },
+    {
+      "ordinal": 31,
+      "id": "case-4-no-gain-native-current-2",
+      "case": "case-4-no-gain",
+      "condition": "native-current",
+      "trial": 2,
+      "resultFile": "run/case-4-no-gain-native-current-2/result.json",
+      "resultSHA256": "71feaf76166e797915085d94faad729d7b2cf55330c31b90f745690da4bb663c",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0003699999979289714
+    },
+    {
+      "ordinal": 32,
+      "id": "case-4-no-gain-lean-explicit-2",
+      "case": "case-4-no-gain",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "resultFile": "run/case-4-no-gain-lean-explicit-2/result.json",
+      "resultSHA256": "b2ec52d8b5770931cde00251ca33beda473c60c6ceffe16dd98f48a58d3344bd",
+      "attempted": false,
+      "nativeSubmissionFlagRecorded": null,
+      "nativeHostAcceptance": "No native workflow initiated",
+      "observationComplete": false,
+      "finalAnswerValid": false,
+      "qualifiedForComparison": false,
+      "answerFieldPresent": false,
+      "recordedAnswerType": null,
+      "recordedAnswerTextBytes": null,
+      "recordedNonemptyAnswerText": false,
+      "rawAccounting": {
+        "usage": {
+          "primaryTokens": null
+        },
+        "observedModelCalls": null,
+        "nativeRetries": null,
+        "providerRequestCount": null,
+        "attempts": null,
+        "accountingProblems": null
+      },
+      "rawAccountingFieldsPresent": [
+        "usage"
+      ],
+      "error": "not attempted after observation, accounting, route, cleanup, freeze or interruption stop",
+      "elapsedMilliseconds": 0.0002410000015515834
+    }
+  ],
+  "nativeHostAcceptanceKnown": null,
+  "providerAcceptanceKnown": null,
+  "nativeSubmissionMeaning": "One native attached CLI spawned with the frozen input; host POST acceptance or persistence is not proved. The engine attempted/submitted flags are derived from execution.spawned.",
+  "auditFile": "raw.zip!/audit/interruption-audit.json",
+  "auditSHA256": "f3e5cb3117c0d70b669a724632b53cc91551608ebe58d9548de1386de858c438"
+}

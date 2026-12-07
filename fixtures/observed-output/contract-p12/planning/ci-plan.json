@@ -1,0 +1,29 @@
+{
+  "schema": "contract-p12-ci-plan-1",
+  "methodQualification": {
+    "sourceSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+    "linuxRunID": 47709155193,
+    "reusedAs": "Exact proof of byte-identical method only"
+  },
+  "newLauncherQualification": {
+    "kind": "Offline local guards and synthetic Python-child stop controls",
+    "report": "launcher-validation.json",
+    "oldMethodCIClaimedToCoverLauncher": false
+  },
+  "beforeFirstInference": [
+    "Publish all concrete new campaign records, archive identities, both new receipts, new admission, resolved execution plan and launcher on codex/lean-contract-p12-20261206",
+    "Run launch.py --check with the actual published HEAD and resolved-plan SHA; no credential is read in this path",
+    "Launch exactly once through the ordinary visible tool approval flow using the explicit user authorization"
+  ],
+  "afterTerminalOutcome": {
+    "proposedCIRef": "codex/lean-observed-integration-p12-final-20261206",
+    "target": "Exact final result/review commit, after P12 termination and publication",
+    "workflow": "Existing Linux observed-output integration workflow",
+    "reason": "Qualify actual final delivery candidate without pretending historical method CI covered new integration",
+    "changeExistingWorkflow": false
+  },
+  "newMethodCIRequiredIf": [
+    "Any frozen method/source/runtime/dependency changes; stop and review before changing these"
+  ],
+  "providerCallsFromCIPlan": 0
+}

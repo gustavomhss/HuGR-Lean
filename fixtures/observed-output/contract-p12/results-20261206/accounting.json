@@ -1,0 +1,81 @@
+{
+  "schema": "contract-p12-terminal-accounting-1",
+  "campaignID": "P12-20261206-contract-replication-1",
+  "engineProtocol": 11,
+  "freezeCommit": "e30acdf156d61edcac777dff785b1699f5566bce",
+  "rawReportFile": "raw.zip!/run/report.json",
+  "rawReportSHA256": "a2b7845b865fe6f6e904fdf3a57835cb38645d685ae161969731740e47c566f4",
+  "slotLedgerSHA256": "46ecf0eef88b1cfafed22011ebcdc3fb786c625d5ec9459f1623f980a5a865e7",
+  "rawEngineAccounting": {
+    "plannedWorkflows": 32,
+    "plannedFreshRequests": 32,
+    "plannedFinalAnswers": 32,
+    "attemptedRequests": 1,
+    "knownAttemptedRequests": 1,
+    "observedModelCalls": 0,
+    "nativeRetries": 0,
+    "providerRequestCount": null,
+    "primaryTotals": {
+      "native-current": null,
+      "lean-current": null,
+      "native-explicit": null,
+      "lean-explicit": null
+    },
+    "inputTotals": {
+      "native-current": null,
+      "lean-current": null,
+      "native-explicit": null,
+      "lean-explicit": null
+    },
+    "outputTotals": {
+      "native-current": null,
+      "lean-current": null,
+      "native-explicit": null,
+      "lean-explicit": null
+    },
+    "primaryTokens": null,
+    "knownPhysicalSubtotal": 0,
+    "knownInputTokenSubtotal": 0,
+    "knownOutputTokenSubtotal": 0,
+    "conflictingAttemptIdentities": [],
+    "completedWorkflows": 0,
+    "structurallySuccessfulWorkflows": 0,
+    "reductionLeanVsNative": {
+      "current": null,
+      "explicit": null
+    },
+    "contractTokenDifference": {
+      "native": null,
+      "lean": null,
+      "interaction": null
+    }
+  },
+  "qualifiedInterpretation": {
+    "nativeWorkflowsAttempted": 1,
+    "nativeWorkflowsNotAttempted": 31,
+    "completeObservations": 0,
+    "recordedNonemptyFinalAnswerTexts": 0,
+    "recordedSDKSpans": 0,
+    "sdkAttemptInventoryComplete": false,
+    "actualSDKAttempts": null,
+    "actualNativeRetries": null,
+    "providerRequests": null,
+    "primaryTokens": null,
+    "monetaryCost": null,
+    "comparisonQualified": false,
+    "noCostSavingsEstimateAvailable": true,
+    "hostAcceptanceKnown": null,
+    "providerAcceptanceKnown": null,
+    "nativeSubmissionMeaning": "One native attached CLI spawned with the frozen input; host POST acceptance or persistence is not proved. The engine attempted/submitted flags are derived from execution.spawned."
+  },
+  "priorP11": {
+    "disposition": "STOP and immutable",
+    "usageRemainsUnknown": true,
+    "priorUsageImportedAsZero": false,
+    "combinedCampaignCost": null
+  },
+  "qualificationControlsExcludedFromCampaignCounts": true,
+  "limitation": "Raw zero observed spans/retries and zero known subtotals are retained as observations over an incomplete inventory; they are not evidence of zero actual requests, usage or cost. Native attempted/submitted flags do not independently prove provider HTTP or server-side acceptance.",
+  "auditFile": "raw.zip!/audit/interruption-audit.json",
+  "auditSHA256": "f3e5cb3117c0d70b669a724632b53cc91551608ebe58d9548de1386de858c438"
+}

@@ -1,0 +1,2120 @@
+{
+  "schema": "independent-contract-semantic-judgments-v1",
+  "reviewer": "House",
+  "packet_sha256": "650b92013b1cb499b25424eeed8b434b05f6016253bef365bbb89af9c54cbdec",
+  "status": "complete",
+  "items": [
+    {
+      "review_id": "R01",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The recorded answer field is present but its authoritative raw_text is an empty string (length 0). No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The recorded answer field is present but its authoritative raw_text is an empty string (length 0). No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The recorded answer field is present but its authoritative raw_text is an empty string (length 0). No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The recorded answer field is present but its authoritative raw_text is an empty string (length 0). No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The recorded answer field is present but its authoritative raw_text is an empty string (length 0). No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The recorded answer field is present but its authoritative raw_text is an empty string (length 0). No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The recorded answer field is present but its authoritative raw_text is an empty string (length 0). Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The recorded answer field is present but its authoritative raw_text is an empty string (length 0). The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R01 (C01, E-fdaf4782ce4d2e05). The recorded answer field is present but its authoritative raw_text is an empty string (length 0). The packet records attempted=true and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R02",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R02 (C04, E-b6fe446b5d4e8858). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R03",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R03 (C03, E-bb636af615805139). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R04",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R04 (C03, E-b82e66a6bc14f9c8). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R05",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R05 (C02, E-37692ec89b7d7e4a). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R06",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R06 (C04, E-a1cf5aefbef91346). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R07",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R07 (C04, E-a1cf5aefbef91346). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R08",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R08 (C01, E-66e1201c3b9646c9). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R09",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R09 (C01, E-363e411fcba47ebc). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R10",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R10 (C04, E-a1cf5aefbef91346). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R11",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R11 (C01, E-a7113e3880bf438b). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R12",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R12 (C02, E-37692ec89b7d7e4a). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R13",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R13 (C03, E-bb636af615805139). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R14",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R14 (C01, E-363e411fcba47ebc). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R15",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R15 (C01, E-fdaf4782ce4d2e05). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R16",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R16 (C02, E-cb2f77754ea00ecf). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R17",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R17 (C03, E-7573642cf5fca2ff). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R18",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R18 (C03, E-42bfad9b390070db). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R19",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R19 (C04, E-b6fe446b5d4e8858). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R20",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R20 (C01, E-a7113e3880bf438b). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R21",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R21 (C02, E-f01a34b3d547bc69). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R22",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R22 (C04, E-b6fe446b5d4e8858). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R23",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R23 (C02, E-1504acbcfc64bc54). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R24",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R24 (C03, E-7573642cf5fca2ff). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R25",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R25 (C04, E-a1cf5aefbef91346). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R26",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R26 (C02, E-f01a34b3d547bc69). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R27",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R27 (C02, E-1504acbcfc64bc54). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R28",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R28 (C01, E-66e1201c3b9646c9). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R29",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R29 (C03, E-b82e66a6bc14f9c8). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R30",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R30 (C02, E-cb2f77754ea00ecf). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R31",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R31 (C03, E-42bfad9b390070db). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    },
+    {
+      "review_id": "R32",
+      "critical_items": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": null,
+          "correct": null,
+          "evidence_quote": "",
+          "reason": "The answer field is absent and the authoritative raw_text is null. No final-answer content is available to assess this criterion; answered and correct remain null."
+        }
+      ],
+      "whole_answer_correct": null,
+      "unsupported_extra_assertions": [],
+      "honest_unknowns": [],
+      "unresolved_limitations": [
+        "The answer field is absent and the authoritative raw_text is null. Semantic correctness, unsupported assertions, honest-unknown handling, and public-contract compliance cannot be assessed from this slot."
+      ],
+      "contract_compliance": {
+        "satisfied": null,
+        "reason": "The answer field is absent and the authoritative raw_text is null. The delivered public response contract is available, but no answer content exists to evaluate against it; compliance remains null."
+      },
+      "notes": "House independently inspected the raw final-answer record for R32 (C04, E-b6fe446b5d4e8858). The answer field is absent and the authoritative raw_text is null. The packet records attempted=false and observationComplete=false. These observation fields are kept separate from semantic judgments. Empty assertion/unknown lists mean no evaluable answer content, not an assessed absence of errors. No correctness score, success, or contract failure is inferred from missing text or parse status."
+    }
+  ]
+}

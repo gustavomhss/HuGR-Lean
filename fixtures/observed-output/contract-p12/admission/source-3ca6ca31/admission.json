@@ -1,0 +1,86 @@
+{
+  "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+  "pinsSHA256": "7c8c0b87740d7d015d0818c1101e2aa4ae7ecf0494393476295f27d5cc117ba9",
+  "candidateSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+  "qualificationSHA256": "343826f43f4b11fe08b83baa3cada2862cb66b30658840df1e8c5f1905ee6d5e",
+  "artifactSHA256": "35ce1672392fb76dbac0248ec8dfff2e06433aa99c18280e191f6c83982e9300",
+  "taskRevisionSHA256": "156bfdd4360adc2afd8d869912a89e20587360d66469cebd72493f5a959e8173",
+  "ci": {
+    "id": 47709155193,
+    "head_sha": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+    "workflow_sha": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+    "platform": "linux",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "run_attempt": 1,
+    "workflow": "response-contract-study.yml"
+  },
+  "evidence": {
+    "archive": {
+      "file": "ci-proof.zip",
+      "bytes": 664790,
+      "sha256": "35ce1672392fb76dbac0248ec8dfff2e06433aa99c18280e191f6c83982e9300"
+    },
+    "artifactMetadata": {
+      "file": "artifact.json",
+      "bytes": 807,
+      "sha256": "de96d501898f6ead05ecfb35263ca29ea770159df0d5a22ae0371e98ee4c0b98"
+    },
+    "ciRun": {
+      "file": "ci-run.json",
+      "bytes": 13562,
+      "sha256": "728c3128a050708c834023a67985ea13ff5bf1e3a74c3bf3c87869d927f38a28"
+    },
+    "index": {
+      "file": "ci-index.json",
+      "bytes": 68131,
+      "sha256": "059c9f53dc893af2d0eba2a10cc2087920013f54a5736e2ae27c44b0872fc8b6"
+    },
+    "unpackedDirectory": "ci-unpacked"
+  },
+  "protocol": 11,
+  "campaignProtocol": 12,
+  "engineProtocol": 11,
+  "campaignID": "P12-20261206-contract-replication-1",
+  "campaignPlanSHA256": "65ac27d0d829a4ef36dc52c79a5ef6e8556455cfa2e712fd4a0809f6639d1353",
+  "authorizationSHA256": "fba6f2c00280318fa612e0b7eb322c5b60b23a0e3ac17da3c24c5416b1296a30",
+  "protocolDocumentSHA256": "b308c724d71b9a98393bf94f3cc8d3c7655de24278f013eb9cb8ed4c167c69b2",
+  "priorP11LedgerSHA256": "68fb4af0273e0d4336a35392e7e2f2a3db1f0b806106750ebfea6f30b07f21f2",
+  "outputDirectory": "/tmp/louis100-p12-execution-20261206",
+  "launcherDirectory": "/tmp/louis100-p12-launch-20261206",
+  "launcherSHA256": "ae5451a8dc47413872cd2c05bc55468c1d0101558fa22cb35efed701c3221b45",
+  "decision": "admitted",
+  "reviews": [
+    {
+      "reviewer": "House",
+      "decision": "approved",
+      "receiptSHA256": "a454d21d21efdfaa1a69f34d25fc7905517b35cb146605dbb130a566814ffd72",
+      "receipt": {
+        "file": "reviews/house.json",
+        "bytes": 5669,
+        "sha256": "a454d21d21efdfaa1a69f34d25fc7905517b35cb146605dbb130a566814ffd72"
+      },
+      "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+      "pinsSHA256": "7c8c0b87740d7d015d0818c1101e2aa4ae7ecf0494393476295f27d5cc117ba9",
+      "candidateSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be"
+    },
+    {
+      "reviewer": "Lamport",
+      "decision": "approved",
+      "receiptSHA256": "ec0dc050be5c5a9d297ab009e8a8b59fcd554ff8c8299b9ca5e52dc3d2a3f0f6",
+      "receipt": {
+        "file": "reviews/lamport.json",
+        "bytes": 4592,
+        "sha256": "ec0dc050be5c5a9d297ab009e8a8b59fcd554ff8c8299b9ca5e52dc3d2a3f0f6"
+      },
+      "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+      "pinsSHA256": "7c8c0b87740d7d015d0818c1101e2aa4ae7ecf0494393476295f27d5cc117ba9",
+      "candidateSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be"
+    }
+  ],
+  "admittedAt": "2026-12-06T23:34:09.827154+00:00",
+  "reviewInputSHA256": "42a4ce99a8b72628126484b02c2cb04bd50823d51a65cb3a769c1dcabf39f198",
+  "p12InferenceInitiated": false,
+  "priorP11UsageRemainsUnknown": true
+}

@@ -1,0 +1,124 @@
+{
+  "schema": "contract-p12-independent-method-validation-1",
+  "reviewer": "Lamport",
+  "validatedAt": "2026-12-06T23:32:01.878Z",
+  "campaignID": "P12-20261206-contract-replication-1",
+  "campaignProtocol": 12,
+  "engineProtocol": 11,
+  "campaignPlanSHA256": "65ac27d0d829a4ef36dc52c79a5ef6e8556455cfa2e712fd4a0809f6639d1353",
+  "authorizationSHA256": "fba6f2c00280318fa612e0b7eb322c5b60b23a0e3ac17da3c24c5416b1296a30",
+  "protocolDocumentSHA256": "b308c724d71b9a98393bf94f3cc8d3c7655de24278f013eb9cb8ed4c167c69b2",
+  "launcherSHA256": "ae5451a8dc47413872cd2c05bc55468c1d0101558fa22cb35efed701c3221b45",
+  "reviewInputSHA256": "42a4ce99a8b72628126484b02c2cb04bd50823d51a65cb3a769c1dcabf39f198",
+  "commandsProposalSHA256": "f2cc53414f0d5079e07d1d6b8f7fce4f8621de7a2eccd6f39475057aa9415799",
+  "candidateSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+  "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+  "pinsSHA256": "7c8c0b87740d7d015d0818c1101e2aa4ae7ecf0494393476295f27d5cc117ba9",
+  "qualificationSHA256": "343826f43f4b11fe08b83baa3cada2862cb66b30658840df1e8c5f1905ee6d5e",
+  "artifactSHA256": "35ce1672392fb76dbac0248ec8dfff2e06433aa99c18280e191f6c83982e9300",
+  "taskRevisionSHA256": "156bfdd4360adc2afd8d869912a89e20587360d66469cebd72493f5a959e8173",
+  "outputDirectory": "/tmp/louis100-p12-execution-20261206",
+  "launcherDirectory": "/tmp/louis100-p12-launch-20261206",
+  "priorP11LedgerSHA256": "68fb4af0273e0d4336a35392e7e2f2a3db1f0b806106750ebfea6f30b07f21f2",
+  "priorP11OriginalEvidenceFilesUnchanged": 29,
+  "ciRunID": 47709155193,
+  "runAttempt": 1,
+  "runtime": {
+    "version": "v24.22.3",
+    "executableSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+  },
+  "opencodeExecutableSHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+  "sourceFilesComparedToQualifiedCommit": 70,
+  "builtJavaScriptFiles": 97,
+  "frozenAssets": 248,
+  "workflows": 32,
+  "ciArchive": {
+    "members": 386,
+    "unpackedBytes": 4531820,
+    "archiveSHA256": "35ce1672392fb76dbac0248ec8dfff2e06433aa99c18280e191f6c83982e9300"
+  },
+  "preparedArchive": {
+    "members": 251,
+    "unpackedBytes": 2843262,
+    "archiveSHA256": "ba140c67fcf76f3111b9f8bbf45c63a6ea19166d6a964188b2df77273ff86862"
+  },
+  "rawControlReanalysis": [
+    {
+      "id": "normal-current",
+      "knownTokens": 49,
+      "sdkCalls": 1,
+      "nativeEvents": 72,
+      "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+      "reanalysisSHA256": "dbadf4e9199b058bc318ded2de2d81dbb0eb129df0a4a9f7eee7d37d605c55e0"
+    },
+    {
+      "id": "normal-explicit",
+      "knownTokens": 49,
+      "sdkCalls": 1,
+      "nativeEvents": 72,
+      "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+      "reanalysisSHA256": "f470f23083967956bbebba04f5a43c9645e2e5eb43c8270a3c21dbe8656aaa84"
+    },
+    {
+      "id": "malformed-explicit",
+      "knownTokens": 49,
+      "sdkCalls": 1,
+      "nativeEvents": 72,
+      "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+      "reanalysisSHA256": "3be840c4f11313897cc6600528c5e0f96d07d9f5e8d289165f2977e471998c98"
+    },
+    {
+      "id": "forced-current",
+      "knownTokens": 49,
+      "sdkCalls": 1,
+      "nativeEvents": 72,
+      "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+      "reanalysisSHA256": "c6cb790107cf1eead219ef2bb2e9d1f2d3a1e6124f82a2539729b0231e6cf2f4"
+    }
+  ],
+  "dependencies": {
+    "treeSHA256": "dcfee6d3907ff6ca8737997b0b11fddbe4fec498b86bdafe86f74eed668882db",
+    "treeFiles": 3649,
+    "treeDirectories": 270,
+    "treeLinks": 7
+  },
+  "freshPaths": {
+    "/tmp/louis100-p12-execution-20261206": true,
+    "/tmp/louis100-p12-launch-20261206": true,
+    "/workspace/scratch/0bf89586e39f/p12-plan/fixtures/observed-output/contract-p12/admission/source-3ca6ca31/admission.json": true
+  },
+  "launcherChecks": {
+    "sourceSHA256": "ae5451a8dc47413872cd2c05bc55468c1d0101558fa22cb35efed701c3221b45",
+    "testSourceSHA256": "b13c55abcf9c7b0a5c74f0444206bde0f82f0aab51efad60860bfbc3642a6dec",
+    "testLogPath": "/tmp/louis100-p12-lamport-launcher-tests.log",
+    "testLogSHA256": "dc629eb98c92c8337eddc63801c6bdade7dfdac1780df999d6787d7596e4a3c1",
+    "command": [
+      "python3",
+      "-I",
+      "-B",
+      "fixtures/observed-output/contract-p12/planning/test_launch.py"
+    ],
+    "tests": 6,
+    "passed": 6,
+    "syntheticPythonChildrenOnly": true,
+    "realOpenCodeStarted": false,
+    "realCredentialRead": false,
+    "fullPublishedPlanCheckDeferred": "Requires both actual independent receipts, new admission and published resolved plan; mandated before execution."
+  },
+  "validationScript": {
+    "file": "/tmp/louis100-p12-lamport-validation-final.mjs",
+    "sha256": "436452a11ee6573ab7625d64d2ef14206a2f6ce450e90626c4fe1845dcbaf688"
+  },
+  "externalRequestsDuringReview": 0,
+  "providerCallsDuringReview": 0,
+  "sourceModified": false,
+  "otherFinalReviewRead": false,
+  "qualificationInterpretation": "Existing exact-source CI and local reanalysis qualify the unchanged engine; six local synthetic tests address the new launcher. No new native model execution or new method CI is claimed.",
+  "remainingExecutionGates": [
+    "Two real independent fresh P12 receipts",
+    "Construct and validate the new admission using actual receipts",
+    "Publish the exact campaign freeze and resolved execution plan",
+    "Run the guarded launcher --check against the published HEAD and resolved-plan digest",
+    "Single authorized campaign only; any platform rejection stops, without retry or bypass"
+  ]
+}
