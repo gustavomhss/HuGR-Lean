@@ -1,0 +1,144 @@
+{
+  "schema": "named-fields-candidate-decision-1",
+  "candidateSHA": "003d0027f8e21cebae7301b4dde92398a0a20e70",
+  "candidateTree": "e5ecf13d6dbbcef008deae0270dd1c113004a3c7",
+  "ci": {
+    "runID": 47815185647,
+    "jobID": 146615434253,
+    "artifactID": 16058025703,
+    "conclusion": "success",
+    "archive": {
+      "file": "qualification-003d0027.zip",
+      "bytes": 84365,
+      "sha256": "118a2dfe4b6523e95c219a5368820a289cc09d52da9f836b10640f4daf28f46e"
+    },
+    "manifestFilesVerified": 59,
+    "sourceFilesVerified": 122,
+    "viewFilesVerified": 36,
+    "baselineFilesUnchanged": 4729
+  },
+  "validation": {
+    "focusedTestsPassed": 65,
+    "focusedTestsFailed": 0,
+    "namedFieldsTestsPassed": 17,
+    "mutationsDetected": 2,
+    "mutantPreservationFailuresEach": 12,
+    "restoredTestsPassed": 17,
+    "sourceUnchanged": true,
+    "exactLocalTokenCalibration": {
+      "matched": 32,
+      "mismatched": 0,
+      "inputTokens": 86928
+    }
+  },
+  "thresholds": {
+    "completeWorkflowMinimumReductionPercent": 40,
+    "completeWorkflowTargetReductionPercent": [
+      70,
+      90
+    ]
+  },
+  "contracts": {
+    "current": {
+      "workflows": 8,
+      "singletonIncluded": true,
+      "historicalNativeCompleteTokens": 32601,
+      "historicalNativeInputTokens": 25106,
+      "candidateLocalInputTokens": 15554,
+      "localInputReductionPercent": 38.046682068031544,
+      "newProviderInputTokens": null,
+      "newProviderOutputTokens": null,
+      "newCompleteProviderTokens": null,
+      "newSemanticAcceptance": null,
+      "meetsCompleteMinimum": null,
+      "meetsCompleteTarget": null,
+      "budgets": [
+        {
+          "reductionPercent": 40,
+          "maxCompleteTokensAgainstHistoricalNative": 19560,
+          "remainingOutputTokenBudget": 4006,
+          "possibleWithNonnegativeOutputAgainstThisBaseline": true
+        },
+        {
+          "reductionPercent": 70,
+          "maxCompleteTokensAgainstHistoricalNative": 9780,
+          "remainingOutputTokenBudget": -5774,
+          "possibleWithNonnegativeOutputAgainstThisBaseline": false
+        },
+        {
+          "reductionPercent": 90,
+          "maxCompleteTokensAgainstHistoricalNative": 3260,
+          "remainingOutputTokenBudget": -12294,
+          "possibleWithNonnegativeOutputAgainstThisBaseline": false
+        }
+      ],
+      "counterfactualOnly": {
+        "assumption": "Candidate output equals historical Lean output; unobserved, not a result",
+        "historicalLeanOutputTokens": 7383,
+        "hypotheticalCompleteTokens": 22937,
+        "hypotheticalReductionPercent": 29.643262476611145
+      }
+    },
+    "explicit": {
+      "workflows": 8,
+      "singletonIncluded": true,
+      "historicalNativeCompleteTokens": 33905,
+      "historicalNativeInputTokens": 25986,
+      "candidateLocalInputTokens": 16434,
+      "localInputReductionPercent": 36.758254444700995,
+      "newProviderInputTokens": null,
+      "newProviderOutputTokens": null,
+      "newCompleteProviderTokens": null,
+      "newSemanticAcceptance": null,
+      "meetsCompleteMinimum": null,
+      "meetsCompleteTarget": null,
+      "budgets": [
+        {
+          "reductionPercent": 40,
+          "maxCompleteTokensAgainstHistoricalNative": 20343,
+          "remainingOutputTokenBudget": 3909,
+          "possibleWithNonnegativeOutputAgainstThisBaseline": true
+        },
+        {
+          "reductionPercent": 70,
+          "maxCompleteTokensAgainstHistoricalNative": 10171,
+          "remainingOutputTokenBudget": -6263,
+          "possibleWithNonnegativeOutputAgainstThisBaseline": false
+        },
+        {
+          "reductionPercent": 90,
+          "maxCompleteTokensAgainstHistoricalNative": 3390,
+          "remainingOutputTokenBudget": -13044,
+          "possibleWithNonnegativeOutputAgainstThisBaseline": false
+        }
+      ],
+      "counterfactualOnly": {
+        "assumption": "Candidate output equals historical Lean output; unobserved, not a result",
+        "historicalLeanOutputTokens": 7873,
+        "hypotheticalCompleteTokens": 24307,
+        "hypotheticalReductionPercent": 28.308509069458783
+      }
+    }
+  },
+  "newInferenceCalls": 0,
+  "newProviderInputTokens": null,
+  "newProviderOutputTokens": null,
+  "newSemanticAcceptance": null,
+  "decision": "HOLD",
+  "productionPromotion": false,
+  "eligibleToClaimCompleteMinimum": false,
+  "eligibleToClaimCompleteTarget": false,
+  "reason": "V1 preserves the full evidence but does not establish 40% complete-workflow reduction. Its measured local inputs already exceed the complete 70% and 90% budgets against the fixed historical Native references. Output and model comprehension remain unobserved.",
+  "typedPoolDiagnostic": {
+    "archive": "typed-pool-diagnostic.zip",
+    "qualifiedGenericCodec": false,
+    "providerInferenceCalls": 0,
+    "localInputTokens": {
+      "current": 14468,
+      "explicit": 15348
+    },
+    "selection": "Fixed proposal selected by complete byte size; original captured views reconstruct exactly to V1.",
+    "decision": "Do not implement this extension alone as the path to the 40% complete-workflow floor.",
+    "limitations": "Previously inspected corpus; no independent generic preservation qualification or semantic result. Token counts are local. Whole-flow projection assumes unchanged historical Lean output."
+  }
+}

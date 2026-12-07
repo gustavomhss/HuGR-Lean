@@ -1,0 +1,1564 @@
+{
+  "schema": "named-fields-offline-byte-benchmark-1",
+  "inputBaseCommit": "aba5fee051248bf19d2fa72e22bdbf65e5d25888",
+  "corpus": {
+    "file": "fixtures/observed-output/named-fields/corpus.json",
+    "bytes": 14574,
+    "sha256": "72b68494e0bc7ce02b1a0a76e3a98ebb055175913477f844c186b3f7023b6725"
+  },
+  "runtime": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "sourceFiles": [
+    {
+      "file": "fixtures/observed-output/contract-p12/admission/source-3ca6ca31/manifest.json",
+      "bytes": 170020,
+      "sha256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5"
+    },
+    {
+      "file": "fixtures/observed-output/contract-v11/corpus/SOURCES.md",
+      "bytes": 6618,
+      "sha256": "c6ba26717c22e293b05bef11b571553e913e50641d0f3ae9abd906d0056464c2"
+    },
+    {
+      "file": "fixtures/observed-output/kafka/SOURCES.md",
+      "bytes": 5339,
+      "sha256": "94a4d1ff2ace9db0c0dcc1fa29f82bac979d3332a3d8983c4654d41505ab0b80"
+    },
+    {
+      "file": "fixtures/observed-output/kafka/corpus.json",
+      "bytes": 5490,
+      "sha256": "ff7d078a7fa190dad0532690414a48e841ae40440094fd73098d753dfe479c1f"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/SOURCES.md",
+      "bytes": 5698,
+      "sha256": "412028f1d262c25b83aad7d026efe72d1e203d9f8b01343e6169ae454b98b653"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/oracle.json",
+      "bytes": 4836,
+      "sha256": "81c7483848da5e24ebe4ab7059b0f895c2c6e7c1dfe591a708c34ebf6611b25c"
+    },
+    {
+      "file": "fixtures/observed-output/named-fields/corpus.json",
+      "bytes": 14574,
+      "sha256": "72b68494e0bc7ce02b1a0a76e3a98ebb055175913477f844c186b3f7023b6725"
+    },
+    {
+      "file": "package-lock.json",
+      "bytes": 16866,
+      "sha256": "0e1c63266c4a20c929ea86260aaaf953d8317987dd7992ea29c0692e0d18f8b4"
+    },
+    {
+      "file": "package.json",
+      "bytes": 2061,
+      "sha256": "674b353bafbbbc641b0b883038963c8307cf557ae053eadcf9f17d2aa8d64a79"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/benchmark.mjs",
+      "bytes": 13567,
+      "sha256": "d86c84a2e69a17a6ad9b62aa0a909b35b16660782b407421a550aab48d72f95c"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/budget.mjs",
+      "bytes": 8174,
+      "sha256": "28bc942bdfd508a327a054d53a4f200df211f5262fe65abac75299a8696035a0"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/codec.ts",
+      "bytes": 7000,
+      "sha256": "1d2f63f0113ae11d48b57b051511cf4a1909dfbf54bbd3f4ff45243da3112dd7"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/mutation.mjs",
+      "bytes": 5052,
+      "sha256": "e591e866842087e67052e52cee96c97d29815e5e76cc9f8cfd410d998c453e50"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/requirements.txt",
+      "bytes": 152,
+      "sha256": "59587d70f1a5652df2d8f2f282499d7056bd59e31a036e72b36fe30879147014"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/syntax.ts",
+      "bytes": 2507,
+      "sha256": "0ca5042b882a2fca006dbcc44a2373efa0608c90b2e18cfc0a6d9ac484f911d3"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/tokenizer.json",
+      "bytes": 1776,
+      "sha256": "c4029d98348c3776950369f8f96396968f3438774727d2c003caba1c1b63c94a"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/tokens.py",
+      "bytes": 13975,
+      "sha256": "8977ee411fa74c361b042c15d3d426e5d76b403ecdefbf4adc2501d819fd8bf3"
+    },
+    {
+      "file": "src/cli/bun-run.ts",
+      "bytes": 459,
+      "sha256": "09ec09f70b90dde8c781e8bca7abdd3d4ab45ef54f44bf5db5f20f2b39ed8d8d"
+    },
+    {
+      "file": "src/cli/curl-json.ts",
+      "bytes": 667,
+      "sha256": "2c70c811ffad5182c8b4d35dd31dadd76b8208bfdb3a8b8b568dd20796ed0a80"
+    },
+    {
+      "file": "src/cli/docker-context.ts",
+      "bytes": 5535,
+      "sha256": "e96bb1f825ea716ce104e6efa6a648fca44e9c3f9dee092f631053985167b1ab"
+    },
+    {
+      "file": "src/cli/docker-ps.ts",
+      "bytes": 1081,
+      "sha256": "a53e58a544f9ff55feb9380cef9b2aaef84d7289dcbe0d6a8f22aad1f65bd3e6"
+    },
+    {
+      "file": "src/cli/eslint-terminal.ts",
+      "bytes": 5260,
+      "sha256": "696d7f986c769e3a2dfa2464cd176778dccd0fe7da9823b800dc1531c16b0482"
+    },
+    {
+      "file": "src/cli/foreground-document-child.ts",
+      "bytes": 2455,
+      "sha256": "cb172c087b51da67b46d6fa42c8737f88c00a733a0a1353d06be6a8c557a31bd"
+    },
+    {
+      "file": "src/cli/foreground-terminal-child.ts",
+      "bytes": 5309,
+      "sha256": "75e59e5f54438032be424648551c090ba107b19e27c75c33cc4d0b71d13d303c"
+    },
+    {
+      "file": "src/cli/foreground-terminal.ts",
+      "bytes": 10613,
+      "sha256": "2ae793e72105146ac85b54b7175b1c0826ff69f828715ab4c6740b9e78798eb0"
+    },
+    {
+      "file": "src/cli/global-run.ts",
+      "bytes": 6622,
+      "sha256": "ff02cc712f0364dce2921c5015cc5160a641304ed795c6de93a553f4837c1962"
+    },
+    {
+      "file": "src/cli/global.ts",
+      "bytes": 13244,
+      "sha256": "f982f5dc742171a490f1958ec6c9e7deefb36b56d0cdbb6c703eff1ac65114b5"
+    },
+    {
+      "file": "src/cli/index.ts",
+      "bytes": 9399,
+      "sha256": "57f9f53bd5af40b824370c61fa6f2e08807586bc4f8d79f135e9e483f3583f07"
+    },
+    {
+      "file": "src/cli/launch.ts",
+      "bytes": 7326,
+      "sha256": "bbaea4108e28d737c7802a6d91b7398cea7d6d83b2c9b86d7214537877debe9e"
+    },
+    {
+      "file": "src/cli/npm-run.ts",
+      "bytes": 4886,
+      "sha256": "541f2edbff46944881fde9de1148df991a6ea815bf418650ce432a4176695659"
+    },
+    {
+      "file": "src/cli/package-script-config.ts",
+      "bytes": 1977,
+      "sha256": "10c77c6057e525b24c70296f4554c3fb22570cc6050ac1bca701decdc661f29f"
+    },
+    {
+      "file": "src/cli/package-script.ts",
+      "bytes": 5083,
+      "sha256": "15d707da6cf4a0e35f7dad42e981c7f40b8142b33697a39d2ece2f54ae3f646d"
+    },
+    {
+      "file": "src/cli/pnpm-run.ts",
+      "bytes": 4738,
+      "sha256": "9703ec24c6118afe932ef88dd5ad7fb8c305f09e5e73c39c06bb42bff0026e1d"
+    },
+    {
+      "file": "src/cli/pnpm-script-launcher.ts",
+      "bytes": 2592,
+      "sha256": "3b1e6a94008e40e791da4760f592523e568578230f0a41e0c871b0137cb026df"
+    },
+    {
+      "file": "src/cli/runner.ts",
+      "bytes": 6522,
+      "sha256": "1ae26079a7285a9d3c44e793482ed09f45fa94ebf25bb2ccf14fb70c249425f6"
+    },
+    {
+      "file": "src/cli/session-hooks.ts",
+      "bytes": 4564,
+      "sha256": "67ca04f0bac778a0ed5bf3397e644b30dfdcdeff3851d08cfa81655958838d7c"
+    },
+    {
+      "file": "src/cli/session-output.ts",
+      "bytes": 6064,
+      "sha256": "c7b536d473b8a37828d3379e462c89e287b50cc99cee1bfa57f20c87312232de"
+    },
+    {
+      "file": "src/cli/session-pty.ts",
+      "bytes": 3316,
+      "sha256": "4a2cde7d1c4fc5f584a89534d2c838d1c951dfb2ccb73d2b2760085fc5f1df0c"
+    },
+    {
+      "file": "src/cli/session.ts",
+      "bytes": 3594,
+      "sha256": "4903362fe57ba2a06ca1f718206840dce78b9908584985591d66439fd2e214bd"
+    },
+    {
+      "file": "src/cli/shell-relay.ts",
+      "bytes": 8000,
+      "sha256": "c94c8be627a0c3d9715b39b4692854d8a07e4405b0f14c7bcd1f574048f669df"
+    },
+    {
+      "file": "src/cli/shell.ts",
+      "bytes": 1275,
+      "sha256": "f47ac276448ace9c6fd791b261454576a5c52c0171e024a01931d03cba9c6e2f"
+    },
+    {
+      "file": "src/cli/vite-react-config.ts",
+      "bytes": 2277,
+      "sha256": "d2771b163a49ec4190092443003299a332894027d5c58d728cbcb087a95fc43c"
+    },
+    {
+      "file": "src/cli/vite-vitest.ts",
+      "bytes": 9719,
+      "sha256": "62d933910786c4842ea78efab198fc8f39cd8000da0dc4d01b5dc4df609bf771"
+    },
+    {
+      "file": "src/cli/yarn-run.ts",
+      "bytes": 7505,
+      "sha256": "ccd29a38a3048d77469463f13cc021fb70be3ac7dbb0a241e8d225cbe54a47b9"
+    },
+    {
+      "file": "src/core/automatic-command.ts",
+      "bytes": 1474,
+      "sha256": "18c31b4cd968c4fea51d9c0516c9ff50ea2ca76788b207b359e809b60e2faa31"
+    },
+    {
+      "file": "src/core/automatic-registry.ts",
+      "bytes": 935,
+      "sha256": "85672907e288b5654f0e4437635229282e4e16670c1c3d3dfc08b6ef21eb84a2"
+    },
+    {
+      "file": "src/core/automatic-types.ts",
+      "bytes": 934,
+      "sha256": "c5303a577d03f4250f8f90a0c02383deb63bf5c830904f41d640ab4ee2c4f178"
+    },
+    {
+      "file": "src/core/automatic.ts",
+      "bytes": 3965,
+      "sha256": "456f965c8eb2fc4aa660a3639747856daf5fb8c468f6628ea82bb7ed35f09fdb"
+    },
+    {
+      "file": "src/core/command.ts",
+      "bytes": 1537,
+      "sha256": "631e031bc666e5b2e6897fee5b97e9a1770feb7ec1abefd4fc31480383cbf351"
+    },
+    {
+      "file": "src/core/engine.ts",
+      "bytes": 7320,
+      "sha256": "9e5cc32e879d1abc82fe5d5f149f8217a08a557f324e84b15ed3fab963431e57"
+    },
+    {
+      "file": "src/core/index.ts",
+      "bytes": 760,
+      "sha256": "260ed89c597879714ddf8aa579176b14d2d695dbf6f2dfd93ca8fd913a588862"
+    },
+    {
+      "file": "src/core/lines.ts",
+      "bytes": 562,
+      "sha256": "5397d346dd82b25143164e9516d63c72f1d305c4ebda3703c5714c3993b8a9dc"
+    },
+    {
+      "file": "src/core/normalize.ts",
+      "bytes": 1477,
+      "sha256": "fb58590a07667761d83048648e11e97d8aa5c979633e3d341a735fc028d6e3fd"
+    },
+    {
+      "file": "src/core/profile-selection.ts",
+      "bytes": 343,
+      "sha256": "b9fef65eaa579aab99a6b68f96a66d7dda989de14199263356fe31253c6d6707"
+    },
+    {
+      "file": "src/core/structured-json.ts",
+      "bytes": 33257,
+      "sha256": "aa3e3e1e28126cf20921a2759f8e71afc44372978272e84fd1da473ff2eb7ca1"
+    },
+    {
+      "file": "src/core/structured-registry.ts",
+      "bytes": 1307,
+      "sha256": "c41822df014c7dc402cfc590dfd3e367854e689c318e10cdd877be40c87f2573"
+    },
+    {
+      "file": "src/core/structured-render.ts",
+      "bytes": 7265,
+      "sha256": "1daa7f7383fe686240bf32a9663ef685fb3729bfac31f0fd9de50f272bd08368"
+    },
+    {
+      "file": "src/core/structured-types.ts",
+      "bytes": 916,
+      "sha256": "16afddf5d0124ac7d3e6d5edbff8d8227898266c1c34f1ce2c3b46c792fe9b82"
+    },
+    {
+      "file": "src/core/structured.ts",
+      "bytes": 3664,
+      "sha256": "510bc0f0f0a8bd124ca9f2b8b76d7a7a9b4d22145c4ae1c89bca34814eca6581"
+    },
+    {
+      "file": "src/core/summarize.ts",
+      "bytes": 13583,
+      "sha256": "94b04e7d6e74eead9d538527bd7743e1464be38a34b3f2d274e26141cb3b6a19"
+    },
+    {
+      "file": "src/core/types.ts",
+      "bytes": 1397,
+      "sha256": "a3237e4e4a5e528bc7d1dc29f125846094284c68c3acda99eef4c25e281abced"
+    },
+    {
+      "file": "src/index.ts",
+      "bytes": 47,
+      "sha256": "f01dc08c5f73d3212f89b31d640d9ecda8d371574a0b200cf6eafd870024f35f"
+    },
+    {
+      "file": "src/opencode/automatic-mcp.ts",
+      "bytes": 10611,
+      "sha256": "15ec17320210b8e4df85deea6bf4a193791f2696c9ce0ba48f2d5b8b26c657cc"
+    },
+    {
+      "file": "src/opencode/config.ts",
+      "bytes": 4375,
+      "sha256": "1829d60a4c231abde0da2cf44a8c77bc2330dc2e9c1a5828d47ca44f3395a9ce"
+    },
+    {
+      "file": "src/opencode/index.ts",
+      "bytes": 9176,
+      "sha256": "585be24551f7c479f7c7ffad3ac9b38561623a642c1f09f3cc966459a0129596"
+    },
+    {
+      "file": "src/profiles/auto-cdp.ts",
+      "bytes": 9336,
+      "sha256": "f1a1e2236266b99e4827c5707df6d261dcc2922b5e1a14522ffa88ed132b4c21"
+    },
+    {
+      "file": "src/profiles/auto-cli.ts",
+      "bytes": 11006,
+      "sha256": "522789c30fb6997dd0f293cc0296b68f68066a65e3066859aca262722afd94b2"
+    },
+    {
+      "file": "src/profiles/auto-files.ts",
+      "bytes": 7168,
+      "sha256": "0469f1022a3d20cb538c2deed3c9e6336060d1568aa2059bb718b5f6ed833423"
+    },
+    {
+      "file": "src/profiles/auto-json.ts",
+      "bytes": 14167,
+      "sha256": "76a97e16c823ae91849a451ae3ae43166a0bf3b4bf01725fd6777d248976c2c6"
+    },
+    {
+      "file": "src/profiles/auto-kafka-copy.ts",
+      "bytes": 11673,
+      "sha256": "305e6080665dfd11d7d9c3ae7e55253558d64987ab805899f327bc8efbd2c00a"
+    },
+    {
+      "file": "src/profiles/auto-kafka-search.ts",
+      "bytes": 12378,
+      "sha256": "f246604c335b962e1d952dbb814d7e222c9b4f251a460804d086a230561680a9"
+    },
+    {
+      "file": "src/profiles/auto-snapshot.ts",
+      "bytes": 14959,
+      "sha256": "463aed145c5211adde087c1d235797ee6d2c7c5f0e1fd3628a96a990e27e644f"
+    },
+    {
+      "file": "src/profiles/biome.ts",
+      "bytes": 5430,
+      "sha256": "477555aacd32de22296ae3cdd37717aa044a690ac23b757f4068a619e14740ee"
+    },
+    {
+      "file": "src/profiles/bun-session.ts",
+      "bytes": 8353,
+      "sha256": "9c8728364f67d4a7ae17745bc6baa1978f5793bba5260ee65683c94d1e4d017a"
+    },
+    {
+      "file": "src/profiles/bun-terminal.ts",
+      "bytes": 5444,
+      "sha256": "39f7fdf9691846b9e8b6d0048c694eaae6cfa9a5bec380a612cabab2e34aa9b2"
+    },
+    {
+      "file": "src/profiles/cargo-build.ts",
+      "bytes": 8834,
+      "sha256": "c9de40acf43d77919011b82073c1ccd94233543f4b4a2ab45986b3ddae71ffed"
+    },
+    {
+      "file": "src/profiles/cargo-clippy.ts",
+      "bytes": 8127,
+      "sha256": "b8fb242cb79799d4a3278b1d451284487a3c2b75b1e2362c40ad97301f450478"
+    },
+    {
+      "file": "src/profiles/cargo-test.ts",
+      "bytes": 13541,
+      "sha256": "d4ac2db253b2e72ea771154a4544b6242d44e837406480930a9a0257a8477bb5"
+    },
+    {
+      "file": "src/profiles/cargo.ts",
+      "bytes": 9089,
+      "sha256": "d070a013e4cb4362e1bb5a1b48505333bf0f6c0369a98bbe8534cd436eeb5ee0"
+    },
+    {
+      "file": "src/profiles/docker-ps.ts",
+      "bytes": 5274,
+      "sha256": "c1f6cfe7e4e71e1a48e83ed0dd6560b97dff904a908f6e3ca8efc9afe68f4e28"
+    },
+    {
+      "file": "src/profiles/eslint.ts",
+      "bytes": 6668,
+      "sha256": "6220f0274e8b29b82234dfd9047608c10e3e04c74ee9d590c9c4e52ad6a45555"
+    },
+    {
+      "file": "src/profiles/formats.ts",
+      "bytes": 14836,
+      "sha256": "bb4bc828f2bdecafc73b64a2d61b0f6eaecd730c031db0141f687ede438fa2bb"
+    },
+    {
+      "file": "src/profiles/go-mod.ts",
+      "bytes": 5611,
+      "sha256": "90df3a47a445450f4012b56532d910b7c701d709df12b9b504483f3af5919fb7"
+    },
+    {
+      "file": "src/profiles/go-mode.ts",
+      "bytes": 1248,
+      "sha256": "4333c7bbad701b225cd7bf78e9d960b65b4b7dec618191ac533a85419728769a"
+    },
+    {
+      "file": "src/profiles/go-test-json.ts",
+      "bytes": 12114,
+      "sha256": "52936e6a1584e5802e841b7c1b71d1eafbec0e97a268e901b7f2230d5f1dc00a"
+    },
+    {
+      "file": "src/profiles/go-test-text.ts",
+      "bytes": 10719,
+      "sha256": "933002703edc8bdee18bb822b98a226039f223e491d4e3ad429eec2d445aa342"
+    },
+    {
+      "file": "src/profiles/go.ts",
+      "bytes": 2802,
+      "sha256": "cee0efb3e877f94ee6b3cb176c74657f4428b164372e16f2afde4a9d07182788"
+    },
+    {
+      "file": "src/profiles/index.ts",
+      "bytes": 1410,
+      "sha256": "25753dc31b36a53047ffa6c76f596ec503d4309721de414d3d31e6496c3ac552"
+    },
+    {
+      "file": "src/profiles/json-layout.ts",
+      "bytes": 1422,
+      "sha256": "1851728195359b2c7d6a70204f4d3380382464a0c69931564a2001cb86f01e3b"
+    },
+    {
+      "file": "src/profiles/json-reference-layout.ts",
+      "bytes": 4081,
+      "sha256": "3de8f9d3ddbd6ab81b7e69d2b920ff9691527296b2d6657c8d9e72a67ee40e5a"
+    },
+    {
+      "file": "src/profiles/json-reference-rows.ts",
+      "bytes": 2810,
+      "sha256": "e856c620fa11b07f4a4787ea7ea8d2ff7eca7b153c3b1d04b8e2fa59b9e6e7e0"
+    },
+    {
+      "file": "src/profiles/json-references.ts",
+      "bytes": 5826,
+      "sha256": "3d5224ad15dfad61b405dbe067a6049fbb2dda64d47ed9674e0fa57c33edfa34"
+    },
+    {
+      "file": "src/profiles/node-test.ts",
+      "bytes": 6316,
+      "sha256": "bbabdc81fe1db8bb9200928cc4f659c0cb7e254e6dcb3aed6021ec6c3029338c"
+    },
+    {
+      "file": "src/profiles/pnpm-install.ts",
+      "bytes": 5866,
+      "sha256": "91a71715bf7c2b16ec81fe1eb60917c6cc08c0431e855e848574f8cfb3b49d20"
+    },
+    {
+      "file": "src/profiles/pylint.ts",
+      "bytes": 8373,
+      "sha256": "c47411edf7c836b5d4c527cd7e362625226993b61b7c256345a2a873428b7bb4"
+    },
+    {
+      "file": "src/profiles/pyright.ts",
+      "bytes": 4757,
+      "sha256": "610bb93a843061f777304cdc2a9177733d624e2f012d07281ad1d14e0cd0ba50"
+    },
+    {
+      "file": "src/profiles/pytest.ts",
+      "bytes": 8754,
+      "sha256": "f57567693ca090374a52bb6595655d528603b27b80a95a1cc81385ebed639ee1"
+    },
+    {
+      "file": "src/profiles/ruff.ts",
+      "bytes": 4128,
+      "sha256": "714ebdaa70d8f3b5279450d40676840b52c8c02d72710134d47ced97d2c04437"
+    },
+    {
+      "file": "src/profiles/runner-utils.ts",
+      "bytes": 1212,
+      "sha256": "a1b3c5a39b6302db348bd3b71498280c9485e01d4c8d6e117898a1fdac148a2c"
+    },
+    {
+      "file": "src/profiles/runners.ts",
+      "bytes": 346,
+      "sha256": "eda219c8f972ba1a080a6068aa0edd2283c0daeaed37b39dc66688322b70a662"
+    },
+    {
+      "file": "src/profiles/structured-accessibility-properties.ts",
+      "bytes": 4086,
+      "sha256": "dd3edc94a5724a47fb1758cbffbc69902a933f83cc266e17dc69f2762b65e455"
+    },
+    {
+      "file": "src/profiles/structured-accessibility-scope.ts",
+      "bytes": 5247,
+      "sha256": "7a4e7d8f352e0b1ee5d0c30eb6f1f59286f1e37ef456730c85f47ca90a916ed7"
+    },
+    {
+      "file": "src/profiles/structured-accessibility.ts",
+      "bytes": 4360,
+      "sha256": "b8092df5ea5ba18a70ef36dc6c82482d8099a76d978dc0d0d10789e201fdcfcb"
+    },
+    {
+      "file": "src/profiles/structured-events.ts",
+      "bytes": 2205,
+      "sha256": "4fd11647acec3653afc0de8408a3f2dd3341913dc0c0e769d102916e58e7d30f"
+    },
+    {
+      "file": "src/profiles/structured-files.ts",
+      "bytes": 3168,
+      "sha256": "6947ff776691edee13a621b24ddfd00e0efaab7c2e32f03e58c5a613fd38a3a9"
+    },
+    {
+      "file": "src/profiles/structured-json.ts",
+      "bytes": 1395,
+      "sha256": "788b080bb7f3c9438bea84d493b912251d2f6b48bfb46d53cd5e083a0fd54af3"
+    },
+    {
+      "file": "src/profiles/structured-processes.ts",
+      "bytes": 3488,
+      "sha256": "e8612040ad55cbab01e8aed2db2fc82fee4ffb12bd849c920288ddc33e97df21"
+    },
+    {
+      "file": "src/profiles/structured-progress.ts",
+      "bytes": 2590,
+      "sha256": "4fe3f1593a121e5158b2b20b5c5056db3e22fcf6f688745276876b8da3928da6"
+    },
+    {
+      "file": "src/profiles/structured-table.ts",
+      "bytes": 1466,
+      "sha256": "8d5ef2caaaed2e91ea5885f1e850ac338f1975877624261f2dd7bc588698881d"
+    },
+    {
+      "file": "src/profiles/structured-windows.ts",
+      "bytes": 2205,
+      "sha256": "5a172a7f9aadc539c81c6a6d321122e3fa11ff99fcc7526b2491a10aedc1b062"
+    },
+    {
+      "file": "src/profiles/tool-terminal-layout.ts",
+      "bytes": 823,
+      "sha256": "a439d81d61c816531323c0daab3db7db3a09def24a979cb5a40f1bbdaa8529ce"
+    },
+    {
+      "file": "src/profiles/tsc.ts",
+      "bytes": 9349,
+      "sha256": "53909ba1398b2611b5f5e2aa07cb2817adfd7cbc032b42d5c6e46b70a7b128b6"
+    },
+    {
+      "file": "src/profiles/turbo-preamble.ts",
+      "bytes": 2145,
+      "sha256": "2d5e36d22716376bda54b06430098f3f7f211d353366fd357dfd770f256d3778"
+    },
+    {
+      "file": "src/profiles/turbo-warnings.ts",
+      "bytes": 6972,
+      "sha256": "dcea56cb616b47fd06eee9e9ec8ca38496cbfa2f004e26ba3a7b14791ff3cb62"
+    },
+    {
+      "file": "src/profiles/turbo.ts",
+      "bytes": 11292,
+      "sha256": "0d411a2190d3da00934703d45a5caacf3f87d6852e8726301104a2a73cfe6393"
+    },
+    {
+      "file": "src/profiles/vite-terminal.ts",
+      "bytes": 3487,
+      "sha256": "51cc3e3bbbacd53e18b872c2786038ec09e42df124bd5ac995badbd9b35479ef"
+    },
+    {
+      "file": "src/profiles/vitest-terminal.ts",
+      "bytes": 4074,
+      "sha256": "ebdb7d78c41ef532728c4f2b8d79403c62bac3abc210eb5815aaa391f393b42b"
+    },
+    {
+      "file": "src/raw/index.ts",
+      "bytes": 23022,
+      "sha256": "004fb156aba8fa6030d7f6a23eb071167c19dc66f0fbd8d54b40a6f85964f55c"
+    },
+    {
+      "file": "src/types.ts",
+      "bytes": 38,
+      "sha256": "9a1c06245251648fe567e6733a88f327cf88ad5af8429fe578c533dde709dfa5"
+    },
+    {
+      "file": "tests/helpers/kafka-copy-oracle.ts",
+      "bytes": 6864,
+      "sha256": "3deda5af10a434646b7c1a6bfe595984677e47ac3864bbb9780a0a68c644ba46"
+    },
+    {
+      "file": "tests/helpers/kafka-search-oracle.ts",
+      "bytes": 6017,
+      "sha256": "4642dfe9fe21002d534c28f95d4bf1542e2ec6153ca70a0ade2e49171fb2927a"
+    },
+    {
+      "file": "tests/helpers/named-fields-oracle.ts",
+      "bytes": 10777,
+      "sha256": "1091c9ecadae5564442a266a8e0bb9bce179b50e160bf603860b5155e40111a9"
+    }
+  ],
+  "scope": "Fixed native evidence only. Three families are reported separately; no new cases or synthetic repetitions are generated.",
+  "conditions": {
+    "native": "Original native producer text",
+    "current": "The retained experimental Kafka reducer explicitly injected for offline comparison. Production default Kafka activation remains disabled.",
+    "namedFields": "Offline named-field representation including its entire format rule and envelope"
+  },
+  "tokenScope": "This report measures UTF-8 bytes only. Separately calibrated official local input counts, if available, remain distinct from unobserved new provider input, output and semantic quality.",
+  "newModelCalls": 0,
+  "newNativeExecutions": 0,
+  "defaultActivation": false,
+  "families": [
+    {
+      "family": "p13-copy",
+      "cases": 4,
+      "controlsIncluded": true,
+      "totals": {
+        "native": 37365,
+        "current": 21903,
+        "namedFields": 19554
+      },
+      "currentVsNativeByteReductionPercent": 41.380971497390604,
+      "namedFieldsVsNativeByteReductionPercent": 47.6676033721397,
+      "namedFieldsVsCurrentByteReductionPercent": 10.724558279687715
+    },
+    {
+      "family": "multihop-copy",
+      "cases": 4,
+      "controlsIncluded": true,
+      "totals": {
+        "native": 43412,
+        "current": 23793,
+        "namedFields": 20542
+      },
+      "currentVsNativeByteReductionPercent": 45.19257348198655,
+      "namedFieldsVsNativeByteReductionPercent": 52.68128628029116,
+      "namedFieldsVsCurrentByteReductionPercent": 13.663682595721431
+    },
+    {
+      "family": "kafka-search",
+      "cases": 4,
+      "controlsIncluded": true,
+      "totals": {
+        "native": 9356,
+        "current": 6456,
+        "namedFields": 7445
+      },
+      "currentVsNativeByteReductionPercent": 30.99615220179564,
+      "namedFieldsVsNativeByteReductionPercent": 20.425395468148782,
+      "namedFieldsVsCurrentByteReductionPercent": -15.31908302354399
+    }
+  ],
+  "cases": [
+    {
+      "id": "p13-copy/case-1-versions",
+      "family": "p13-copy",
+      "caseID": "case-1-versions",
+      "kind": "copy",
+      "source": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-1-versions.txt",
+        "bytes": 21519,
+        "sha256": "cd472c56aa104a09859d4e1140594e8ff660a7091bc10c9c89cba0f41949b182"
+      },
+      "request": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-1-versions.request.json",
+        "bytes": 1932,
+        "sha256": "b305ab175484a385d9272d8db7b891104926fbd3e77323bf6570ded5e18e69ab"
+      },
+      "tool": "kafka_copy_message",
+      "singletonControl": false,
+      "emptyControl": false,
+      "occurrenceCount": 8,
+      "originalInventory": {
+        "objects": 33,
+        "arrays": 9,
+        "namedMembers": 301,
+        "strings": 248,
+        "numbers": 67,
+        "booleans": 17,
+        "nulls": 0
+      },
+      "defaultDelivery": {
+        "status": "passthrough",
+        "originalPreserved": true,
+        "installedHostProof": false
+      },
+      "preservation": {
+        "independentOracle": true,
+        "method": "independent-lexical-reconstruction",
+        "allFieldLexemesTypesOrderAndOccurrences": true,
+        "nativeBytesRecoveredExactly": true,
+        "reconstructedSHA256": "cd472c56aa104a09859d4e1140594e8ff660a7091bc10c9c89cba0f41949b182",
+        "meaning": "Complete lexical reconstruction is checked independently; only presentation whitespace may differ. This does not measure model comprehension."
+      },
+      "views": {
+        "native": {
+          "file": "views/p13-copy/case-1-versions/native.txt",
+          "bytes": 21519,
+          "sha256": "cd472c56aa104a09859d4e1140594e8ff660a7091bc10c9c89cba0f41949b182",
+          "status": "unchanged"
+        },
+        "current": {
+          "file": "views/p13-copy/case-1-versions/current.txt",
+          "bytes": 11810,
+          "sha256": "00bbbe41a0386e99d6873de0da608580074f11c78ac64262899316ec9d0dbb7d",
+          "status": "reduced"
+        },
+        "namedFields": {
+          "file": "views/p13-copy/case-1-versions/named-fields.txt",
+          "bytes": 8884,
+          "sha256": "061a66371a4e2e76e86c71c3a1142ea5aaefe73d39a6bcce2b411b4bcab5d3c7",
+          "status": "reduced"
+        }
+      },
+      "byteReduction": {
+        "currentVsNativePercent": 45.11826757748966,
+        "namedFieldsVsNativePercent": 58.71555369673312,
+        "namedFieldsVsCurrentPercent": 24.775613886536835
+      },
+      "newProviderUsage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "completeTokens": null
+      },
+      "newSemanticAcceptance": null
+    },
+    {
+      "id": "p13-copy/case-2-partial-fanout",
+      "family": "p13-copy",
+      "caseID": "case-2-partial-fanout",
+      "kind": "copy",
+      "source": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-2-partial-fanout.txt",
+        "bytes": 5799,
+        "sha256": "992d545a09184a342ee396a2bfe0ddcfe2ab79375726525c904a0f54c8efbac6"
+      },
+      "request": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-2-partial-fanout.request.json",
+        "bytes": 921,
+        "sha256": "a544cd76b8236019239cce750684e5027033c5247ad65b96011fd24c6bef088e"
+      },
+      "tool": "kafka_copy_message",
+      "singletonControl": false,
+      "emptyControl": false,
+      "occurrenceCount": 4,
+      "originalInventory": {
+        "objects": 11,
+        "arrays": 3,
+        "namedMembers": 83,
+        "strings": 64,
+        "numbers": 21,
+        "booleans": 5,
+        "nulls": 0
+      },
+      "defaultDelivery": {
+        "status": "passthrough",
+        "originalPreserved": true,
+        "installedHostProof": false
+      },
+      "preservation": {
+        "independentOracle": true,
+        "method": "independent-lexical-reconstruction",
+        "allFieldLexemesTypesOrderAndOccurrences": true,
+        "nativeBytesRecoveredExactly": true,
+        "reconstructedSHA256": "992d545a09184a342ee396a2bfe0ddcfe2ab79375726525c904a0f54c8efbac6",
+        "meaning": "Complete lexical reconstruction is checked independently; only presentation whitespace may differ. This does not measure model comprehension."
+      },
+      "views": {
+        "native": {
+          "file": "views/p13-copy/case-2-partial-fanout/native.txt",
+          "bytes": 5799,
+          "sha256": "992d545a09184a342ee396a2bfe0ddcfe2ab79375726525c904a0f54c8efbac6",
+          "status": "unchanged"
+        },
+        "current": {
+          "file": "views/p13-copy/case-2-partial-fanout/current.txt",
+          "bytes": 3603,
+          "sha256": "1cad4ff804c6e1b07c130d18a2ad78dc15432474781c1457b8c49d71db683427",
+          "status": "reduced"
+        },
+        "namedFields": {
+          "file": "views/p13-copy/case-2-partial-fanout/named-fields.txt",
+          "bytes": 4320,
+          "sha256": "6fb7c94162406e055b6f89ca56207ce8654afd9cc5d9322fd3b5ad66527fa750",
+          "status": "reduced"
+        }
+      },
+      "byteReduction": {
+        "currentVsNativePercent": 37.868598034143815,
+        "namedFieldsVsNativePercent": 25.504397309881014,
+        "namedFieldsVsCurrentPercent": -19.900083263946712
+      },
+      "newProviderUsage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "completeTokens": null
+      },
+      "newSemanticAcceptance": null
+    },
+    {
+      "id": "p13-copy/case-3-unrelated-equal",
+      "family": "p13-copy",
+      "caseID": "case-3-unrelated-equal",
+      "kind": "copy",
+      "source": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-3-unrelated-equal.txt",
+        "bytes": 7319,
+        "sha256": "b5fa6658e2e92c29c13702582f38cb69290c94ce0f1728c908c3fabf729bf5c8"
+      },
+      "request": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-3-unrelated-equal.request.json",
+        "bytes": 1150,
+        "sha256": "80940c7a6f1d14a7ffc3b895d3180de067315a501d51dbc986ffc0bfa106fd9d"
+      },
+      "tool": "kafka_copy_message",
+      "singletonControl": false,
+      "emptyControl": false,
+      "occurrenceCount": 5,
+      "originalInventory": {
+        "objects": 21,
+        "arrays": 6,
+        "namedMembers": 150,
+        "strings": 115,
+        "numbers": 43,
+        "booleans": 11,
+        "nulls": 0
+      },
+      "defaultDelivery": {
+        "status": "passthrough",
+        "originalPreserved": true,
+        "installedHostProof": false
+      },
+      "preservation": {
+        "independentOracle": true,
+        "method": "independent-lexical-reconstruction",
+        "allFieldLexemesTypesOrderAndOccurrences": true,
+        "nativeBytesRecoveredExactly": true,
+        "reconstructedSHA256": "b5fa6658e2e92c29c13702582f38cb69290c94ce0f1728c908c3fabf729bf5c8",
+        "meaning": "Complete lexical reconstruction is checked independently; only presentation whitespace may differ. This does not measure model comprehension."
+      },
+      "views": {
+        "native": {
+          "file": "views/p13-copy/case-3-unrelated-equal/native.txt",
+          "bytes": 7319,
+          "sha256": "b5fa6658e2e92c29c13702582f38cb69290c94ce0f1728c908c3fabf729bf5c8",
+          "status": "unchanged"
+        },
+        "current": {
+          "file": "views/p13-copy/case-3-unrelated-equal/current.txt",
+          "bytes": 3762,
+          "sha256": "a8a24ad43b2f0e383e8cbbed2f339d7e9a1f4ab6904ee070751008ea0d764a39",
+          "status": "reduced"
+        },
+        "namedFields": {
+          "file": "views/p13-copy/case-3-unrelated-equal/named-fields.txt",
+          "bytes": 3622,
+          "sha256": "9259e8a37980c311722794d7a27648aaa444481acf9fc1046d7338c3981344d8",
+          "status": "reduced"
+        }
+      },
+      "byteReduction": {
+        "currentVsNativePercent": 48.59953545566334,
+        "namedFieldsVsNativePercent": 50.512365077196336,
+        "namedFieldsVsCurrentPercent": 3.721424774056353
+      },
+      "newProviderUsage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "completeTokens": null
+      },
+      "newSemanticAcceptance": null
+    },
+    {
+      "id": "p13-copy/case-4-no-gain",
+      "family": "p13-copy",
+      "caseID": "case-4-no-gain",
+      "kind": "copy",
+      "source": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-4-no-gain.txt",
+        "bytes": 2728,
+        "sha256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60"
+      },
+      "request": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-4-no-gain.request.json",
+        "bytes": 322,
+        "sha256": "3e3aa6d61e9670b52fcb521a356ba67c86b62739bbabda0ef50818c8e773eceb"
+      },
+      "tool": "kafka_copy_message",
+      "singletonControl": true,
+      "emptyControl": false,
+      "occurrenceCount": 1,
+      "originalInventory": {
+        "objects": 5,
+        "arrays": 2,
+        "namedMembers": 42,
+        "strings": 31,
+        "numbers": 11,
+        "booleans": 3,
+        "nulls": 0
+      },
+      "defaultDelivery": {
+        "status": "passthrough",
+        "originalPreserved": true,
+        "installedHostProof": false
+      },
+      "preservation": {
+        "independentOracle": false,
+        "method": "unchanged-byte-identity",
+        "allFieldLexemesTypesOrderAndOccurrences": true,
+        "nativeBytesRecoveredExactly": true,
+        "reconstructedSHA256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60",
+        "meaning": "The exact original bytes are retained; no reconstruction oracle is invoked. This does not measure model comprehension."
+      },
+      "views": {
+        "native": {
+          "file": "views/p13-copy/case-4-no-gain/native.txt",
+          "bytes": 2728,
+          "sha256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60",
+          "status": "unchanged"
+        },
+        "current": {
+          "file": "views/p13-copy/case-4-no-gain/current.txt",
+          "bytes": 2728,
+          "sha256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60",
+          "status": "passthrough"
+        },
+        "namedFields": {
+          "file": "views/p13-copy/case-4-no-gain/named-fields.txt",
+          "bytes": 2728,
+          "sha256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60",
+          "status": "passthrough"
+        }
+      },
+      "byteReduction": {
+        "currentVsNativePercent": 0,
+        "namedFieldsVsNativePercent": 0,
+        "namedFieldsVsCurrentPercent": 0
+      },
+      "newProviderUsage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "completeTokens": null
+      },
+      "newSemanticAcceptance": null
+    },
+    {
+      "id": "multihop-copy/case-1-versions",
+      "family": "multihop-copy",
+      "caseID": "case-1-versions",
+      "kind": "copy",
+      "source": {
+        "file": "fixtures/observed-output/multihop/native/case-1-versions.txt",
+        "bytes": 31098,
+        "sha256": "ccfe832e40809734d50ad301cbf4420b22be28cd6ee4ac45787a4f9e8285f9bd"
+      },
+      "request": {
+        "file": "fixtures/observed-output/multihop/native/case-1-versions.request.json",
+        "bytes": 2410,
+        "sha256": "0ea646de8be407e59c6030e4981560418ddcabc2bb9f9fca18f8f93dc23485fc"
+      },
+      "tool": "kafka_copy_message",
+      "singletonControl": false,
+      "emptyControl": false,
+      "occurrenceCount": 12,
+      "originalInventory": {
+        "objects": 49,
+        "arrays": 13,
+        "namedMembers": 449,
+        "strings": 372,
+        "numbers": 99,
+        "booleans": 25,
+        "nulls": 0
+      },
+      "defaultDelivery": {
+        "status": "passthrough",
+        "originalPreserved": true,
+        "installedHostProof": false
+      },
+      "preservation": {
+        "independentOracle": true,
+        "method": "independent-lexical-reconstruction",
+        "allFieldLexemesTypesOrderAndOccurrences": true,
+        "nativeBytesRecoveredExactly": true,
+        "reconstructedSHA256": "ccfe832e40809734d50ad301cbf4420b22be28cd6ee4ac45787a4f9e8285f9bd",
+        "meaning": "Complete lexical reconstruction is checked independently; only presentation whitespace may differ. This does not measure model comprehension."
+      },
+      "views": {
+        "native": {
+          "file": "views/multihop-copy/case-1-versions/native.txt",
+          "bytes": 31098,
+          "sha256": "ccfe832e40809734d50ad301cbf4420b22be28cd6ee4ac45787a4f9e8285f9bd",
+          "status": "unchanged"
+        },
+        "current": {
+          "file": "views/multihop-copy/case-1-versions/current.txt",
+          "bytes": 15800,
+          "sha256": "aa2053f145a128540d177a186033131feac2eac90aec2c5367024853243ebba4",
+          "status": "reduced"
+        },
+        "namedFields": {
+          "file": "views/multihop-copy/case-1-versions/named-fields.txt",
+          "bytes": 10587,
+          "sha256": "e878fa50dd487a5754556d473abbb4759bb8502ca6bd1c61c87edfb07187c4bd",
+          "status": "reduced"
+        }
+      },
+      "byteReduction": {
+        "currentVsNativePercent": 49.19287413981606,
+        "namedFieldsVsNativePercent": 65.95601003279954,
+        "namedFieldsVsCurrentPercent": 32.99367088607595
+      },
+      "newProviderUsage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "completeTokens": null
+      },
+      "newSemanticAcceptance": null
+    },
+    {
+      "id": "multihop-copy/case-2-partial-fanout",
+      "family": "multihop-copy",
+      "caseID": "case-2-partial-fanout",
+      "kind": "copy",
+      "source": {
+        "file": "fixtures/observed-output/multihop/native/case-2-partial-fanout.txt",
+        "bytes": 5431,
+        "sha256": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695"
+      },
+      "request": {
+        "file": "fixtures/observed-output/multihop/native/case-2-partial-fanout.request.json",
+        "bytes": 682,
+        "sha256": "0c06813e121771080ead6eac820db1cf6a11e51b162f951b5f2bc9e59afb17b6"
+      },
+      "tool": "kafka_copy_message",
+      "singletonControl": false,
+      "emptyControl": false,
+      "occurrenceCount": 3,
+      "originalInventory": {
+        "objects": 10,
+        "arrays": 3,
+        "namedMembers": 81,
+        "strings": 63,
+        "numbers": 20,
+        "booleans": 5,
+        "nulls": 0
+      },
+      "defaultDelivery": {
+        "status": "passthrough",
+        "originalPreserved": true,
+        "installedHostProof": false
+      },
+      "preservation": {
+        "independentOracle": false,
+        "method": "unchanged-byte-identity",
+        "allFieldLexemesTypesOrderAndOccurrences": true,
+        "nativeBytesRecoveredExactly": true,
+        "reconstructedSHA256": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695",
+        "meaning": "The exact original bytes are retained; no reconstruction oracle is invoked. This does not measure model comprehension."
+      },
+      "views": {
+        "native": {
+          "file": "views/multihop-copy/case-2-partial-fanout/native.txt",
+          "bytes": 5431,
+          "sha256": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695",
+          "status": "unchanged"
+        },
+        "current": {
+          "file": "views/multihop-copy/case-2-partial-fanout/current.txt",
+          "bytes": 3332,
+          "sha256": "f4ef03efe50708274fc8da4794da934a5a5f2360566c8dc7e0f6d87997a34158",
+          "status": "reduced"
+        },
+        "namedFields": {
+          "file": "views/multihop-copy/case-2-partial-fanout/named-fields.txt",
+          "bytes": 5431,
+          "sha256": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695",
+          "status": "passthrough"
+        }
+      },
+      "byteReduction": {
+        "currentVsNativePercent": 38.648499355551465,
+        "namedFieldsVsNativePercent": 0,
+        "namedFieldsVsCurrentPercent": -62.99519807923169
+      },
+      "newProviderUsage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "completeTokens": null
+      },
+      "newSemanticAcceptance": null
+    },
+    {
+      "id": "multihop-copy/case-3-unrelated-equal",
+      "family": "multihop-copy",
+      "caseID": "case-3-unrelated-equal",
+      "kind": "copy",
+      "source": {
+        "file": "fixtures/observed-output/multihop/native/case-3-unrelated-equal.txt",
+        "bytes": 5477,
+        "sha256": "0d11bf2c9dd1c7230da5345fd83cab7a58d32c92757f556557194b130df9511d"
+      },
+      "request": {
+        "file": "fixtures/observed-output/multihop/native/case-3-unrelated-equal.request.json",
+        "bytes": 872,
+        "sha256": "4d8f9abbe7d1497ac9dad2d1f14dd58622826dd386bf6645b578ee6cb0ce99ea"
+      },
+      "tool": "kafka_copy_message",
+      "singletonControl": false,
+      "emptyControl": false,
+      "occurrenceCount": 4,
+      "originalInventory": {
+        "objects": 17,
+        "arrays": 5,
+        "namedMembers": 121,
+        "strings": 92,
+        "numbers": 35,
+        "booleans": 9,
+        "nulls": 0
+      },
+      "defaultDelivery": {
+        "status": "passthrough",
+        "originalPreserved": true,
+        "installedHostProof": false
+      },
+      "preservation": {
+        "independentOracle": true,
+        "method": "independent-lexical-reconstruction",
+        "allFieldLexemesTypesOrderAndOccurrences": true,
+        "nativeBytesRecoveredExactly": true,
+        "reconstructedSHA256": "0d11bf2c9dd1c7230da5345fd83cab7a58d32c92757f556557194b130df9511d",
+        "meaning": "Complete lexical reconstruction is checked independently; only presentation whitespace may differ. This does not measure model comprehension."
+      },
+      "views": {
+        "native": {
+          "file": "views/multihop-copy/case-3-unrelated-equal/native.txt",
+          "bytes": 5477,
+          "sha256": "0d11bf2c9dd1c7230da5345fd83cab7a58d32c92757f556557194b130df9511d",
+          "status": "unchanged"
+        },
+        "current": {
+          "file": "views/multihop-copy/case-3-unrelated-equal/current.txt",
+          "bytes": 3255,
+          "sha256": "154e8a5442bbf3c1e1dc605d7552860fb06c1501434c2f7cfcd0e38d53a774e5",
+          "status": "reduced"
+        },
+        "namedFields": {
+          "file": "views/multihop-copy/case-3-unrelated-equal/named-fields.txt",
+          "bytes": 3118,
+          "sha256": "b27cde71249efb9559f928e664c2dbbba88d8555bf93c711c3e9a1dc05f3abf8",
+          "status": "reduced"
+        }
+      },
+      "byteReduction": {
+        "currentVsNativePercent": 40.56965492057696,
+        "namedFieldsVsNativePercent": 43.0710242833668,
+        "namedFieldsVsCurrentPercent": 4.2089093701996925
+      },
+      "newProviderUsage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "completeTokens": null
+      },
+      "newSemanticAcceptance": null
+    },
+    {
+      "id": "multihop-copy/case-4-no-gain",
+      "family": "multihop-copy",
+      "caseID": "case-4-no-gain",
+      "kind": "copy",
+      "source": {
+        "file": "fixtures/observed-output/multihop/native/case-4-no-gain.txt",
+        "bytes": 1406,
+        "sha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725"
+      },
+      "request": {
+        "file": "fixtures/observed-output/multihop/native/case-4-no-gain.request.json",
+        "bytes": 288,
+        "sha256": "abfbd5b992e4bd5933d59059ab844e830f3e71b2f16fb0139c711493605610a1"
+      },
+      "tool": "kafka_copy_message",
+      "singletonControl": true,
+      "emptyControl": false,
+      "occurrenceCount": 1,
+      "originalInventory": {
+        "objects": 5,
+        "arrays": 2,
+        "namedMembers": 34,
+        "strings": 23,
+        "numbers": 11,
+        "booleans": 3,
+        "nulls": 0
+      },
+      "defaultDelivery": {
+        "status": "passthrough",
+        "originalPreserved": true,
+        "installedHostProof": false
+      },
+      "preservation": {
+        "independentOracle": false,
+        "method": "unchanged-byte-identity",
+        "allFieldLexemesTypesOrderAndOccurrences": true,
+        "nativeBytesRecoveredExactly": true,
+        "reconstructedSHA256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+        "meaning": "The exact original bytes are retained; no reconstruction oracle is invoked. This does not measure model comprehension."
+      },
+      "views": {
+        "native": {
+          "file": "views/multihop-copy/case-4-no-gain/native.txt",
+          "bytes": 1406,
+          "sha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+          "status": "unchanged"
+        },
+        "current": {
+          "file": "views/multihop-copy/case-4-no-gain/current.txt",
+          "bytes": 1406,
+          "sha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+          "status": "passthrough"
+        },
+        "namedFields": {
+          "file": "views/multihop-copy/case-4-no-gain/named-fields.txt",
+          "bytes": 1406,
+          "sha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725",
+          "status": "passthrough"
+        }
+      },
+      "byteReduction": {
+        "currentVsNativePercent": 0,
+        "namedFieldsVsNativePercent": 0,
+        "namedFieldsVsCurrentPercent": 0
+      },
+      "newProviderUsage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "completeTokens": null
+      },
+      "newSemanticAcceptance": null
+    },
+    {
+      "id": "kafka-search/difference",
+      "family": "kafka-search",
+      "caseID": "difference",
+      "kind": "search",
+      "source": {
+        "file": "fixtures/observed-output/kafka/native/difference.text.json",
+        "bytes": 5684,
+        "sha256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03"
+      },
+      "request": {
+        "file": "fixtures/observed-output/kafka/native/difference.arguments.json",
+        "bytes": 178,
+        "sha256": "823f44b22c7e5ee0f867c3404080a11e75b1bd6425f0f909ca39ad739ac316f6"
+      },
+      "tool": "kafka_search_messages",
+      "singletonControl": false,
+      "emptyControl": false,
+      "occurrenceCount": 9,
+      "originalInventory": {
+        "objects": 25,
+        "arrays": 3,
+        "namedMembers": 149,
+        "strings": 83,
+        "numbers": 44,
+        "booleans": 10,
+        "nulls": 0
+      },
+      "defaultDelivery": {
+        "status": "passthrough",
+        "originalPreserved": true,
+        "installedHostProof": false
+      },
+      "preservation": {
+        "independentOracle": true,
+        "method": "independent-lexical-reconstruction",
+        "allFieldLexemesTypesOrderAndOccurrences": true,
+        "nativeBytesRecoveredExactly": true,
+        "reconstructedSHA256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03",
+        "meaning": "Complete lexical reconstruction is checked independently; only presentation whitespace may differ. This does not measure model comprehension."
+      },
+      "views": {
+        "native": {
+          "file": "views/kafka-search/difference/native.txt",
+          "bytes": 5684,
+          "sha256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03",
+          "status": "unchanged"
+        },
+        "current": {
+          "file": "views/kafka-search/difference/current.txt",
+          "bytes": 3392,
+          "sha256": "3eb419c89aec0f38b201de34d10ce0b793e15bb904f4ca6b34b8ce35042df34a",
+          "status": "reduced"
+        },
+        "namedFields": {
+          "file": "views/kafka-search/difference/named-fields.txt",
+          "bytes": 4359,
+          "sha256": "71ca5e14f2b9ebd79a2f5652c83c4185eb493f437482149b2b7e328777a6ff65",
+          "status": "reduced"
+        }
+      },
+      "byteReduction": {
+        "currentVsNativePercent": 40.323715693173824,
+        "namedFieldsVsNativePercent": 23.311048557353978,
+        "namedFieldsVsCurrentPercent": -28.50825471698113
+      },
+      "newProviderUsage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "completeTokens": null
+      },
+      "newSemanticAcceptance": null
+    },
+    {
+      "id": "kafka-search/identities",
+      "family": "kafka-search",
+      "caseID": "identities",
+      "kind": "search",
+      "source": {
+        "file": "fixtures/observed-output/kafka/native/identities.text.json",
+        "bytes": 1976,
+        "sha256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6"
+      },
+      "request": {
+        "file": "fixtures/observed-output/kafka/native/identities.arguments.json",
+        "bytes": 178,
+        "sha256": "20ee16e25d802f9a6c5ff7fc1d33617be862fadbebac9e94bd5031abeba9d349"
+      },
+      "tool": "kafka_search_messages",
+      "singletonControl": false,
+      "emptyControl": false,
+      "occurrenceCount": 4,
+      "originalInventory": {
+        "objects": 13,
+        "arrays": 3,
+        "namedMembers": 74,
+        "strings": 38,
+        "numbers": 24,
+        "booleans": 5,
+        "nulls": 0
+      },
+      "defaultDelivery": {
+        "status": "passthrough",
+        "originalPreserved": true,
+        "installedHostProof": false
+      },
+      "preservation": {
+        "independentOracle": true,
+        "method": "independent-lexical-reconstruction",
+        "allFieldLexemesTypesOrderAndOccurrences": true,
+        "nativeBytesRecoveredExactly": true,
+        "reconstructedSHA256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6",
+        "meaning": "Complete lexical reconstruction is checked independently; only presentation whitespace may differ. This does not measure model comprehension."
+      },
+      "views": {
+        "native": {
+          "file": "views/kafka-search/identities/native.txt",
+          "bytes": 1976,
+          "sha256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6",
+          "status": "unchanged"
+        },
+        "current": {
+          "file": "views/kafka-search/identities/current.txt",
+          "bytes": 1584,
+          "sha256": "0fbd6c6ca2ae9665fb2ad25fdfb10c19f39386286e39c1cd30ac64a49bb50278",
+          "status": "reduced"
+        },
+        "namedFields": {
+          "file": "views/kafka-search/identities/named-fields.txt",
+          "bytes": 1423,
+          "sha256": "2f74ad2e3542e3e6057e47bef48b04e65048b4edbd207631fcad4fa757719ff0",
+          "status": "reduced"
+        }
+      },
+      "byteReduction": {
+        "currentVsNativePercent": 19.838056680161944,
+        "namedFieldsVsNativePercent": 27.98582995951417,
+        "namedFieldsVsCurrentPercent": 10.164141414141413
+      },
+      "newProviderUsage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "completeTokens": null
+      },
+      "newSemanticAcceptance": null
+    },
+    {
+      "id": "kafka-search/limited",
+      "family": "kafka-search",
+      "caseID": "limited",
+      "kind": "search",
+      "source": {
+        "file": "fixtures/observed-output/kafka/native/limited.text.json",
+        "bytes": 1542,
+        "sha256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67"
+      },
+      "request": {
+        "file": "fixtures/observed-output/kafka/native/limited.arguments.json",
+        "bytes": 173,
+        "sha256": "d1a775f0d0d6b8c978ababd104e717cb33613e8e9d136a0c90007c2917040c9d"
+      },
+      "tool": "kafka_search_messages",
+      "singletonControl": false,
+      "emptyControl": false,
+      "occurrenceCount": 2,
+      "originalInventory": {
+        "objects": 11,
+        "arrays": 3,
+        "namedMembers": 51,
+        "strings": 20,
+        "numbers": 23,
+        "booleans": 3,
+        "nulls": 0
+      },
+      "defaultDelivery": {
+        "status": "passthrough",
+        "originalPreserved": true,
+        "installedHostProof": false
+      },
+      "preservation": {
+        "independentOracle": true,
+        "method": "independent-lexical-reconstruction",
+        "allFieldLexemesTypesOrderAndOccurrences": true,
+        "nativeBytesRecoveredExactly": true,
+        "reconstructedSHA256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67",
+        "meaning": "Complete lexical reconstruction is checked independently; only presentation whitespace may differ. This does not measure model comprehension."
+      },
+      "views": {
+        "native": {
+          "file": "views/kafka-search/limited/native.txt",
+          "bytes": 1542,
+          "sha256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67",
+          "status": "unchanged"
+        },
+        "current": {
+          "file": "views/kafka-search/limited/current.txt",
+          "bytes": 1326,
+          "sha256": "2b03709d9a2ebc8ee977cd676b2f9ab4ae3d7e8f2274109eefddc1d5cfabffba",
+          "status": "reduced"
+        },
+        "namedFields": {
+          "file": "views/kafka-search/limited/named-fields.txt",
+          "bytes": 1509,
+          "sha256": "a56d2ebb3fc654bca988736909359b88ec61f7c0a7b8e1d9e94784c9e3779a44",
+          "status": "reduced"
+        }
+      },
+      "byteReduction": {
+        "currentVsNativePercent": 14.007782101167315,
+        "namedFieldsVsNativePercent": 2.140077821011673,
+        "namedFieldsVsCurrentPercent": -13.800904977375566
+      },
+      "newProviderUsage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "completeTokens": null
+      },
+      "newSemanticAcceptance": null
+    },
+    {
+      "id": "kafka-search/no-gain",
+      "family": "kafka-search",
+      "caseID": "no-gain",
+      "kind": "search",
+      "source": {
+        "file": "fixtures/observed-output/kafka/native/no-gain.text.json",
+        "bytes": 154,
+        "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+      },
+      "request": {
+        "file": "fixtures/observed-output/kafka/native/no-gain.arguments.json",
+        "bytes": 175,
+        "sha256": "9aa7753eeeed5641554e9ea051749effdcff80f352af391243993d6fc51a420e"
+      },
+      "tool": "kafka_search_messages",
+      "singletonControl": false,
+      "emptyControl": true,
+      "occurrenceCount": 0,
+      "originalInventory": {
+        "objects": 1,
+        "arrays": 2,
+        "namedMembers": 7,
+        "strings": 2,
+        "numbers": 2,
+        "booleans": 1,
+        "nulls": 0
+      },
+      "defaultDelivery": {
+        "status": "passthrough",
+        "originalPreserved": true,
+        "installedHostProof": false
+      },
+      "preservation": {
+        "independentOracle": false,
+        "method": "unchanged-byte-identity",
+        "allFieldLexemesTypesOrderAndOccurrences": true,
+        "nativeBytesRecoveredExactly": true,
+        "reconstructedSHA256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+        "meaning": "The exact original bytes are retained; no reconstruction oracle is invoked. This does not measure model comprehension."
+      },
+      "views": {
+        "native": {
+          "file": "views/kafka-search/no-gain/native.txt",
+          "bytes": 154,
+          "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+          "status": "unchanged"
+        },
+        "current": {
+          "file": "views/kafka-search/no-gain/current.txt",
+          "bytes": 154,
+          "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+          "status": "passthrough"
+        },
+        "namedFields": {
+          "file": "views/kafka-search/no-gain/named-fields.txt",
+          "bytes": 154,
+          "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f",
+          "status": "passthrough"
+        }
+      },
+      "byteReduction": {
+        "currentVsNativePercent": 0,
+        "namedFieldsVsNativePercent": 0,
+        "namedFieldsVsCurrentPercent": 0
+      },
+      "newProviderUsage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "completeTokens": null
+      },
+      "newSemanticAcceptance": null
+    }
+  ],
+  "candidateMeetsCompleteTokenMinimum": null,
+  "candidateMeetsCompleteTokenTarget": null,
+  "limitations": [
+    "These controlled cases were previously inspected and are not a holdout or production distribution.",
+    "No family, failure, partial result or no-gain control is discarded from its aggregate.",
+    "Exact reconstruction is a preservation check, not evidence that a model reads the representation correctly.",
+    "No scalar bytes-to-token ratio or substitute tokenizer is applied.",
+    "The historical P13 token budget is a separate diagnostic; no new complete-workflow token result is claimed."
+  ]
+}

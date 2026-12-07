@@ -1,0 +1,408 @@
+{
+  "schema": "named-fields-frozen-corpus-1",
+  "inputBaseCommit": "aba5fee051248bf19d2fa72e22bdbf65e5d25888",
+  "scope": "Twelve existing controlled native captures; no new samples, rewritten payloads or synthetic size inflation",
+  "families": [
+    {
+      "id": "p13-copy",
+      "kind": "copy",
+      "definition": "fixtures/observed-output/contract-p12/admission/source-3ca6ca31/manifest.json",
+      "cases": 4
+    },
+    {
+      "id": "multihop-copy",
+      "kind": "copy",
+      "definition": "fixtures/observed-output/multihop/oracle.json",
+      "cases": 4
+    },
+    {
+      "id": "kafka-search",
+      "kind": "search",
+      "definition": "fixtures/observed-output/kafka/corpus.json",
+      "cases": 4
+    }
+  ],
+  "currentMeaning": "The retained experimental Kafka reducer explicitly injected for offline comparison. Production default Kafka activation remains disabled.",
+  "p13HistoricalManifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+  "sourceFiles": [
+    {
+      "file": "fixtures/observed-output/contract-p12/admission/source-3ca6ca31/manifest.json",
+      "bytes": 170020,
+      "sha256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/oracle.json",
+      "bytes": 4836,
+      "sha256": "81c7483848da5e24ebe4ab7059b0f895c2c6e7c1dfe591a708c34ebf6611b25c"
+    },
+    {
+      "file": "fixtures/observed-output/kafka/corpus.json",
+      "bytes": 5490,
+      "sha256": "ff7d078a7fa190dad0532690414a48e841ae40440094fd73098d753dfe479c1f"
+    },
+    {
+      "file": "fixtures/observed-output/contract-v11/corpus/SOURCES.md",
+      "bytes": 6618,
+      "sha256": "c6ba26717c22e293b05bef11b571553e913e50641d0f3ae9abd906d0056464c2"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/SOURCES.md",
+      "bytes": 5698,
+      "sha256": "412028f1d262c25b83aad7d026efe72d1e203d9f8b01343e6169ae454b98b653"
+    },
+    {
+      "file": "fixtures/observed-output/kafka/SOURCES.md",
+      "bytes": 5339,
+      "sha256": "94a4d1ff2ace9db0c0dcc1fa29f82bac979d3332a3d8983c4654d41505ab0b80"
+    },
+    {
+      "file": "src/core/automatic.ts",
+      "bytes": 3965,
+      "sha256": "456f965c8eb2fc4aa660a3639747856daf5fb8c468f6628ea82bb7ed35f09fdb"
+    },
+    {
+      "file": "src/core/structured-json.ts",
+      "bytes": 33257,
+      "sha256": "aa3e3e1e28126cf20921a2759f8e71afc44372978272e84fd1da473ff2eb7ca1"
+    },
+    {
+      "file": "src/core/structured-render.ts",
+      "bytes": 7265,
+      "sha256": "1daa7f7383fe686240bf32a9663ef685fb3729bfac31f0fd9de50f272bd08368"
+    },
+    {
+      "file": "src/profiles/auto-kafka-copy.ts",
+      "bytes": 11673,
+      "sha256": "305e6080665dfd11d7d9c3ae7e55253558d64987ab805899f327bc8efbd2c00a"
+    },
+    {
+      "file": "src/profiles/auto-kafka-search.ts",
+      "bytes": 12378,
+      "sha256": "f246604c335b962e1d952dbb814d7e222c9b4f251a460804d086a230561680a9"
+    },
+    {
+      "file": "tests/helpers/kafka-copy-oracle.ts",
+      "bytes": 6864,
+      "sha256": "3deda5af10a434646b7c1a6bfe595984677e47ac3864bbb9780a0a68c644ba46"
+    },
+    {
+      "file": "tests/helpers/kafka-search-oracle.ts",
+      "bytes": 6017,
+      "sha256": "4642dfe9fe21002d534c28f95d4bf1542e2ec6153ca70a0ade2e49171fb2927a"
+    }
+  ],
+  "cases": [
+    {
+      "id": "p13-copy/case-1-versions",
+      "family": "p13-copy",
+      "kind": "copy",
+      "caseID": "case-1-versions",
+      "tool": "kafka_copy_message",
+      "source": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-1-versions.txt",
+        "bytes": 21519,
+        "sha256": "cd472c56aa104a09859d4e1140594e8ff660a7091bc10c9c89cba0f41949b182"
+      },
+      "request": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-1-versions.request.json",
+        "bytes": 1932,
+        "sha256": "b305ab175484a385d9272d8db7b891104926fbd3e77323bf6570ded5e18e69ab"
+      },
+      "requestShape": "named-method-with-arguments",
+      "singletonControl": false,
+      "emptyControl": false,
+      "current": {
+        "profile": "auto-kafka-copy",
+        "status": "reduced",
+        "bytes": 11810,
+        "sha256": "00bbbe41a0386e99d6873de0da608580074f11c78ac64262899316ec9d0dbb7d"
+      }
+    },
+    {
+      "id": "p13-copy/case-2-partial-fanout",
+      "family": "p13-copy",
+      "kind": "copy",
+      "caseID": "case-2-partial-fanout",
+      "tool": "kafka_copy_message",
+      "source": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-2-partial-fanout.txt",
+        "bytes": 5799,
+        "sha256": "992d545a09184a342ee396a2bfe0ddcfe2ab79375726525c904a0f54c8efbac6"
+      },
+      "request": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-2-partial-fanout.request.json",
+        "bytes": 921,
+        "sha256": "a544cd76b8236019239cce750684e5027033c5247ad65b96011fd24c6bef088e"
+      },
+      "requestShape": "named-method-with-arguments",
+      "singletonControl": false,
+      "emptyControl": false,
+      "current": {
+        "profile": "auto-kafka-copy",
+        "status": "reduced",
+        "bytes": 3603,
+        "sha256": "1cad4ff804c6e1b07c130d18a2ad78dc15432474781c1457b8c49d71db683427"
+      }
+    },
+    {
+      "id": "p13-copy/case-3-unrelated-equal",
+      "family": "p13-copy",
+      "kind": "copy",
+      "caseID": "case-3-unrelated-equal",
+      "tool": "kafka_copy_message",
+      "source": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-3-unrelated-equal.txt",
+        "bytes": 7319,
+        "sha256": "b5fa6658e2e92c29c13702582f38cb69290c94ce0f1728c908c3fabf729bf5c8"
+      },
+      "request": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-3-unrelated-equal.request.json",
+        "bytes": 1150,
+        "sha256": "80940c7a6f1d14a7ffc3b895d3180de067315a501d51dbc986ffc0bfa106fd9d"
+      },
+      "requestShape": "named-method-with-arguments",
+      "singletonControl": false,
+      "emptyControl": false,
+      "current": {
+        "profile": "auto-kafka-copy",
+        "status": "reduced",
+        "bytes": 3762,
+        "sha256": "a8a24ad43b2f0e383e8cbbed2f339d7e9a1f4ab6904ee070751008ea0d764a39"
+      }
+    },
+    {
+      "id": "p13-copy/case-4-no-gain",
+      "family": "p13-copy",
+      "kind": "copy",
+      "caseID": "case-4-no-gain",
+      "tool": "kafka_copy_message",
+      "source": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-4-no-gain.txt",
+        "bytes": 2728,
+        "sha256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60"
+      },
+      "request": {
+        "file": "fixtures/observed-output/contract-v11/corpus/native/case-4-no-gain.request.json",
+        "bytes": 322,
+        "sha256": "3e3aa6d61e9670b52fcb521a356ba67c86b62739bbabda0ef50818c8e773eceb"
+      },
+      "requestShape": "named-method-with-arguments",
+      "singletonControl": true,
+      "emptyControl": false,
+      "current": {
+        "profile": null,
+        "status": "passthrough",
+        "bytes": 2728,
+        "sha256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60"
+      }
+    },
+    {
+      "id": "multihop-copy/case-1-versions",
+      "family": "multihop-copy",
+      "kind": "copy",
+      "caseID": "case-1-versions",
+      "tool": "kafka_copy_message",
+      "source": {
+        "file": "fixtures/observed-output/multihop/native/case-1-versions.txt",
+        "bytes": 31098,
+        "sha256": "ccfe832e40809734d50ad301cbf4420b22be28cd6ee4ac45787a4f9e8285f9bd"
+      },
+      "request": {
+        "file": "fixtures/observed-output/multihop/native/case-1-versions.request.json",
+        "bytes": 2410,
+        "sha256": "0ea646de8be407e59c6030e4981560418ddcabc2bb9f9fca18f8f93dc23485fc"
+      },
+      "requestShape": "named-method-with-arguments",
+      "singletonControl": false,
+      "emptyControl": false,
+      "current": {
+        "profile": "auto-kafka-copy",
+        "status": "reduced",
+        "bytes": 15800,
+        "sha256": "aa2053f145a128540d177a186033131feac2eac90aec2c5367024853243ebba4"
+      }
+    },
+    {
+      "id": "multihop-copy/case-2-partial-fanout",
+      "family": "multihop-copy",
+      "kind": "copy",
+      "caseID": "case-2-partial-fanout",
+      "tool": "kafka_copy_message",
+      "source": {
+        "file": "fixtures/observed-output/multihop/native/case-2-partial-fanout.txt",
+        "bytes": 5431,
+        "sha256": "945bbf66e67ed4567edeb4aef18932f984383ce8b3b61b2fc94d431ce6760695"
+      },
+      "request": {
+        "file": "fixtures/observed-output/multihop/native/case-2-partial-fanout.request.json",
+        "bytes": 682,
+        "sha256": "0c06813e121771080ead6eac820db1cf6a11e51b162f951b5f2bc9e59afb17b6"
+      },
+      "requestShape": "named-method-with-arguments",
+      "singletonControl": false,
+      "emptyControl": false,
+      "current": {
+        "profile": "auto-kafka-copy",
+        "status": "reduced",
+        "bytes": 3332,
+        "sha256": "f4ef03efe50708274fc8da4794da934a5a5f2360566c8dc7e0f6d87997a34158"
+      }
+    },
+    {
+      "id": "multihop-copy/case-3-unrelated-equal",
+      "family": "multihop-copy",
+      "kind": "copy",
+      "caseID": "case-3-unrelated-equal",
+      "tool": "kafka_copy_message",
+      "source": {
+        "file": "fixtures/observed-output/multihop/native/case-3-unrelated-equal.txt",
+        "bytes": 5477,
+        "sha256": "0d11bf2c9dd1c7230da5345fd83cab7a58d32c92757f556557194b130df9511d"
+      },
+      "request": {
+        "file": "fixtures/observed-output/multihop/native/case-3-unrelated-equal.request.json",
+        "bytes": 872,
+        "sha256": "4d8f9abbe7d1497ac9dad2d1f14dd58622826dd386bf6645b578ee6cb0ce99ea"
+      },
+      "requestShape": "named-method-with-arguments",
+      "singletonControl": false,
+      "emptyControl": false,
+      "current": {
+        "profile": "auto-kafka-copy",
+        "status": "reduced",
+        "bytes": 3255,
+        "sha256": "154e8a5442bbf3c1e1dc605d7552860fb06c1501434c2f7cfcd0e38d53a774e5"
+      }
+    },
+    {
+      "id": "multihop-copy/case-4-no-gain",
+      "family": "multihop-copy",
+      "kind": "copy",
+      "caseID": "case-4-no-gain",
+      "tool": "kafka_copy_message",
+      "source": {
+        "file": "fixtures/observed-output/multihop/native/case-4-no-gain.txt",
+        "bytes": 1406,
+        "sha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725"
+      },
+      "request": {
+        "file": "fixtures/observed-output/multihop/native/case-4-no-gain.request.json",
+        "bytes": 288,
+        "sha256": "abfbd5b992e4bd5933d59059ab844e830f3e71b2f16fb0139c711493605610a1"
+      },
+      "requestShape": "named-method-with-arguments",
+      "singletonControl": true,
+      "emptyControl": false,
+      "current": {
+        "profile": null,
+        "status": "passthrough",
+        "bytes": 1406,
+        "sha256": "b2c4553cde30a053f0f5fe3d747478ec84bfae51716b30000ff6b5cffb6c8725"
+      }
+    },
+    {
+      "id": "kafka-search/difference",
+      "family": "kafka-search",
+      "kind": "search",
+      "caseID": "difference",
+      "tool": "kafka_search_messages",
+      "source": {
+        "file": "fixtures/observed-output/kafka/native/difference.text.json",
+        "bytes": 5684,
+        "sha256": "7377e0f2b8accd8b6e8d094991d7721c7f4ec60656dfc58b5eed58f14bc25b03"
+      },
+      "request": {
+        "file": "fixtures/observed-output/kafka/native/difference.arguments.json",
+        "bytes": 178,
+        "sha256": "823f44b22c7e5ee0f867c3404080a11e75b1bd6425f0f909ca39ad739ac316f6"
+      },
+      "requestShape": "arguments-only",
+      "singletonControl": false,
+      "emptyControl": false,
+      "current": {
+        "profile": "auto-kafka-search",
+        "status": "reduced",
+        "bytes": 3392,
+        "sha256": "3eb419c89aec0f38b201de34d10ce0b793e15bb904f4ca6b34b8ce35042df34a"
+      }
+    },
+    {
+      "id": "kafka-search/identities",
+      "family": "kafka-search",
+      "kind": "search",
+      "caseID": "identities",
+      "tool": "kafka_search_messages",
+      "source": {
+        "file": "fixtures/observed-output/kafka/native/identities.text.json",
+        "bytes": 1976,
+        "sha256": "181f3fe5133ab974887020181a304ae74ee816cfaca250e0717c3497b40089d6"
+      },
+      "request": {
+        "file": "fixtures/observed-output/kafka/native/identities.arguments.json",
+        "bytes": 178,
+        "sha256": "20ee16e25d802f9a6c5ff7fc1d33617be862fadbebac9e94bd5031abeba9d349"
+      },
+      "requestShape": "arguments-only",
+      "singletonControl": false,
+      "emptyControl": false,
+      "current": {
+        "profile": "auto-kafka-search",
+        "status": "reduced",
+        "bytes": 1584,
+        "sha256": "0fbd6c6ca2ae9665fb2ad25fdfb10c19f39386286e39c1cd30ac64a49bb50278"
+      }
+    },
+    {
+      "id": "kafka-search/limited",
+      "family": "kafka-search",
+      "kind": "search",
+      "caseID": "limited",
+      "tool": "kafka_search_messages",
+      "source": {
+        "file": "fixtures/observed-output/kafka/native/limited.text.json",
+        "bytes": 1542,
+        "sha256": "5efebd7c82ea57396b5d43bbd4a0e07b4ad9cd3de2c9249a9c37854b3a72ec67"
+      },
+      "request": {
+        "file": "fixtures/observed-output/kafka/native/limited.arguments.json",
+        "bytes": 173,
+        "sha256": "d1a775f0d0d6b8c978ababd104e717cb33613e8e9d136a0c90007c2917040c9d"
+      },
+      "requestShape": "arguments-only",
+      "singletonControl": false,
+      "emptyControl": false,
+      "current": {
+        "profile": "auto-kafka-search",
+        "status": "reduced",
+        "bytes": 1326,
+        "sha256": "2b03709d9a2ebc8ee977cd676b2f9ab4ae3d7e8f2274109eefddc1d5cfabffba"
+      }
+    },
+    {
+      "id": "kafka-search/no-gain",
+      "family": "kafka-search",
+      "kind": "search",
+      "caseID": "no-gain",
+      "tool": "kafka_search_messages",
+      "source": {
+        "file": "fixtures/observed-output/kafka/native/no-gain.text.json",
+        "bytes": 154,
+        "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+      },
+      "request": {
+        "file": "fixtures/observed-output/kafka/native/no-gain.arguments.json",
+        "bytes": 175,
+        "sha256": "9aa7753eeeed5641554e9ea051749effdcff80f352af391243993d6fc51a420e"
+      },
+      "requestShape": "arguments-only",
+      "singletonControl": false,
+      "emptyControl": true,
+      "current": {
+        "profile": null,
+        "status": "passthrough",
+        "bytes": 154,
+        "sha256": "a581f0dce0820495069c8b6955d1d81a4ae42d0aa51f83d8c0fb60d0c5c2538f"
+      }
+    }
+  ]
+}
