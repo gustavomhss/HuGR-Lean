@@ -104,10 +104,15 @@ class JsonCapture(base.Capture):
         assert len(pods["items"]) == expected["observedPods"], "wrong observed pod count"
         assert unready == expected["expectedUnreadyPods"], "wrong observed readiness"
         assert len(owners) == expected["expectedReplicaSets"], "wrong observed ReplicaSet count"
-        states = [status for pod in pods["items"] for status in pod.get("status", {}).get("containerStatuses", [])]
-        assert any(s.get("state", {}).get("waiting", {}).get("reason") in ("ErrImagePull", "ImagePullBackOff")
-                   and s.get("ready") is False for s in states), "image pull condition not present in observed JSON"
-        assert any("running" in s.get("state", {}) and s.get("ready") is False for s in states), "readiness condition absent"
+        by_name = {pod["metadata"]["name"]: pod for pod in pods["items"]}
+        def implicated(pod_name):
+            return next(status for status in by_name[pod_name]["status"]["containerStatuses"]
+                        if status["name"] == expected["container"])
+        pull, readiness = implicated(expected["imagePullPod"]), implicated(expected["readinessPod"])
+        assert pull.get("state", {}).get("waiting", {}).get("reason") in ("ErrImagePull", "ImagePullBackOff") \
+            and pull.get("ready") is False, "expected pod/container image-pull condition absent from observed JSON"
+        assert "running" in readiness.get("state", {}) and readiness.get("ready") is False, \
+            "expected pod/container readiness condition absent from observed JSON"
         self.kube("events", "-n", namespace, "--types=Warning", capture=namespace + "/warnings.txt")
         self.kube("get", "events", "-n", namespace, "-o", "json", capture=namespace + "/events-truth.json")
         after = self.pods(namespace, capture=namespace + "/after.json")

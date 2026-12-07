@@ -2,21 +2,23 @@
 
 Internal, pure full-stream parsers for narrow native success grammars and explicit structured interchange formats; the core owns final size acceptance.
 
-The `kubectl-pods*.ts` files are an **unregistered research prototype** for known-complete
-benchmark captures. They are not a `Profile`, public package export, automatic reducer,
-or `hugr-lean on` route. The user-amended K3 native comparison passes for the
-historically measured view. The recovery wrapper and decoder now prove a pure
-self-contained roundtrip on controlled captures; that changed view has no new
-answer timings. Arbitrary native source ownership and installed/default process
-acceptance remain unproved. See the
-[current K1–K6 boundary](../../docs/benchmark/kubectl-pods-native-gate-2026-12-06.md).
-The research view indexes literal pod identities and every exact observation occurrence.
-Only complete equal fields across the entire group are called shared configuration;
-partial cohorts and whole-line fragments retain all source references. Reconstruction
-of these parsed observations does not authenticate pod boundaries or reconstruct the
-entire native document. The complete original still requires the separate benchmark file.
-Equal regular-container blocks may share one literal copy only when the same field
-is preserved with every pod, container and original line range explicitly named.
+The `kubectl-pods-json*.ts` files are a **pure, unregistered prototype** for the
+explicit native `kubectl get pods ... -o json` command. They validate a complete
+supported JSON List, identify values by actual member paths and UTF-16 spans,
+and associate each status with its named container. Shared configuration requires
+literal equality across every observed group member. Events are unavailable.
+The self-contained view factors repeated JSON values and an exactly reversible
+layout; the decoder checks complete original bytes, SHA-256 and the regenerated
+display. The candidate CLI exposes `hugr-lean recover kubectl-pods-json` for this
+format, but the comparison is not a `Profile`, public package export, automatic
+reducer or `hugr-lean on` route. New token and timed-answer measurements are required
+by the [current K1–K6 contract](../../docs/KUBECTL-PODS-BRIEF.md) before activation.
+
+The other `kubectl-pods*.ts` files retain the historical describe-text research.
+Its measured views and separate recovery codec do not establish arbitrary source
+ownership in describe text. `kubectl describe pods` remains native. The
+[historical evaluation](../../docs/benchmark/kubectl-pods-native-gate-2026-12-06.md)
+applies only to its recorded inputs, not to the new JSON representation.
 
 ## Scope
 - [runners.ts](runners.ts) is a compatibility collection; defaults delegate existing Cargo/Go behavior through [cargo-test.ts](cargo-test.ts), [cargo-build.ts](cargo-build.ts) and [go-test-text.ts](go-test-text.ts), and reuse [pytest.ts](pytest.ts) plus [node-test.ts](node-test.ts) TAP.

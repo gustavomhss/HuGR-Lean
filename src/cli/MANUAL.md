@@ -45,6 +45,26 @@ hugr-lean --version
 
 ## Native shell selection
 
+### Candidate pod JSON recovery
+
+The pod-JSON research candidate includes a self-contained decoder:
+
+```sh
+hugr-lean recover kubectl-pods-json < view.txt > original.json
+```
+
+It reads only the serialized view from stdin. It does not open a source file or
+RawStore record. Original JSON tokens, order, whitespace and line endings are
+restored and verified before stdout receives any original bytes. Valid output
+has no added newline. Invalid UTF-8, incomplete data, inconsistent references,
+an altered display/hash or input beyond 1 MiB fails with nonzero status and no
+partial original. The decoder also accepts uniform CRLF transport of the view,
+while restoring the independently recorded original line endings.
+
+This command is included in the packed development candidate, not asserted for
+the published npm version. It does not activate kubectl comparison. The explicit
+JSON route remains gated by the [pod contract](../../docs/KUBECTL-PODS-BRIEF.md).
+
 ### Global activation
 
 Install Lean and enable filtering for your user:
