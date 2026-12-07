@@ -53,6 +53,22 @@ The seven columns (ID, image, command, created, status, ports, names), every dis
 
 **Real example:** [native capture](../fixtures/profiles/docker-ps/ps.stdout.txt) → [independently generated expected output](../fixtures/profiles/docker-ps/ps.expected.txt). The real two-container fixture includes both a published port and an empty PORTS field. Its stdout changes from 472 to 348 bytes; the complete three-command comparison is in [results](benchmark/EXTENSION-RESULTS.md).
 
+Here is the captured header and first row (the linked pair retains both rows):
+
+Native:
+
+```text
+CONTAINER ID   IMAGE            COMMAND               CREATED         STATUS                  PORTS                       NAMES
+272e9f3e1971   busybox:1.37.0   "sh -c 'sleep 600'"   1 second ago    Up Less than a second   127.0.0.1:32768->8080/tcp   lean-proof-2319-1796432110840279057-running-ports
+```
+
+Lean (literal tab separators):
+
+```text
+CONTAINER ID	IMAGE	COMMAND	CREATED	STATUS	PORTS	NAMES
+272e9f3e1971	busybox:1.37.0	"sh -c 'sleep 600'"	1 second ago	Up Less than a second	127.0.0.1:32768->8080/tcp	lean-proof-2319-1796432110840279057-running-ports
+```
+
 Admission is restricted to those literal invocations, successful complete default seven-column ASCII tables and compatible descriptors. Header-only, Unicode, malformed or unfamiliar tables, `--format`, `--filter`, `-q`, `--no-trunc`, wrappers, compounds, redirections and failures do not use this reducer. Foreground capture requires system Ruby and compatible shell context/hooks; Bash 3.2 declines the foreground hook. Separate-stream OpenCode 1.18.17 was exercised; the OpenCode 2.4.5 merged-descriptor daemon is deliberately native. See the [manual](../src/cli/MANUAL.md#global-activation), [implementation](RTK-COVERAGE-IMPLEMENTATION.md), and [observer evidence](benchmark/docker-strace-observer-results-2026-12-07.md).
 
 ### Turborepo: find warnings in a multi-package build
@@ -64,6 +80,31 @@ turbo run lint build
 In an admitted captured shell result, Lean keeps original task identities, messages, file locations, diagnostic context and task/cache totals. Repeated task prefixes fold; validated generated-file inventory rows can be summarized. A warning index copies representative original diagnostics by package without removing their source task diagnostics.
 
 **Real example:** [Hexclave replay](benchmark/turbo-warnings.md), with the [original workflow](https://github.com/hexclave/hexclave/actions/runs/47321529831). In the original 12,113-line report, the first indexed example for a package appeared at median line 9,301; in Lean's 7,426-line view it appeared at median line 49. All 522 warning-signal lines were retained. Reproduce the two views using the linked replay script, which extracts the same complete report and records its hash.
+
+An excerpt of the actual [three-package native fixture](../fixtures/profiles/turbo/cases.json) (`turbo-stream`):
+
+Native task lines:
+
+```text
+@lean/web:lint: /project/packages/web/index.js
+@lean/web:lint:   1:7  warning  'unused_web' is assigned a value but never used  no-unused-vars
+```
+
+Lean places the warning navigation index before the task output:
+
+```text
+Warnings by package (examples)
+@lean/api:lint:   1:7  warning  'unused_api' is assigned a value but never used  no-unused-vars
+@lean/web:lint:   1:7  warning  'unused_web' is assigned a value but never used  no-unused-vars
+```
+
+The warning still appears in its original task block (excerpt):
+
+```text
+@lean/web:lint: 
+ /project/packages/web/index.js
+   1:7  warning  'unused_web' is assigned a value but never used  no-unused-vars
+```
 
 Direct interactive Turbo remains native to preserve its foreground process. The captured Bash/sh route requires separate stdout/stderr pipes and preserves the producer's actual stderr. Unsupported layouts, failed or incomplete results and file redirection remain native. The index is not a lossless archive of generated inventory rows. [Terminal manual](../src/cli/MANUAL.md#turborepo-task-reports) · [PR #190](https://github.com/gustavomhss/HuGR-Lean/pull/190).
 
