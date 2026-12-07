@@ -1,0 +1,79 @@
+{
+  "schema": "request-context-qualified-native-boundary-1",
+  "status": "BOUNDARY_QUALIFIED_RESEARCH_ONLY",
+  "sourceCommit": "fbfda0683f77af81b9d660b5a736bb91e228a1b6",
+  "sourceTree": "9df46f6c54f07780468aa6af69a3174bbdbbda34",
+  "baseline": "d601013bb60d91df4c55fa443cfea22566b458e5",
+  "baselineFilesPreserved": 4925,
+  "firstSourceRun": {
+    "sourceCommit": "709ceec5ce68e3560e940d53e82cb56056812e1a",
+    "sourceTree": "61fc3186c8c091c7fef9dd992c4278959abf71cf",
+    "runID": 47889635264,
+    "jobID": 146876061276,
+    "artifactID": 16090662452,
+    "attempt": 1,
+    "archiveBytes": 166524,
+    "archiveSHA256": "b8c759177704025fa1d0b1f070d6e8c5df12f8d15f5a135305c20b3ed97861b4"
+  },
+  "correctedSourceRun": {
+    "sourceCommit": "fbfda0683f77af81b9d660b5a736bb91e228a1b6",
+    "sourceTree": "9df46f6c54f07780468aa6af69a3174bbdbbda34",
+    "runID": 47890712901,
+    "jobID": 146879878116,
+    "artifactID": 16091713279,
+    "attempt": 1,
+    "archiveBytes": 166552,
+    "archiveSHA256": "de8f2cf9f879818f0506d34d3d7f3d274d9721bdc974b9e001a018d08788e726"
+  },
+  "archive": {
+    "file": "native-proof.zip",
+    "bytes": 808247,
+    "sha256": "6c8f9468c38c4903860c2696bc8945651a5e3a744fef35e985815233cd954a09",
+    "members": 54
+  },
+  "nativeReceiverBodiesPerRun": 9,
+  "nativeToolCompletionsPerRun": 6,
+  "independentlyObservedOriginalBodiesPerRun": 6,
+  "identityExactBodiesPerRun": 3,
+  "probeExactReversalsPerRun": 3,
+  "disabledReceiverControlsPerRun": 3,
+  "disabledBodiesHaveOriginalObserver": false,
+  "probeAddedBytesPerToolResult": 17,
+  "focusedTestsPassed": 25,
+  "mutantFailures": [
+    1,
+    2,
+    1,
+    3
+  ],
+  "correctedReport": "Disabled original/changed/reversal fields are null, not independent B0 comparisons.",
+  "historicalErratumRetained": true,
+  "onlyLoopback": true,
+  "externalModelCallsDuringThisStudy": 0,
+  "productionActivation": false,
+  "compressionClaim": false,
+  "semanticAcceptance": null,
+  "completeInputOutputReduction": null,
+  "separatePR210Audit": {
+    "originalRequests": 7,
+    "packedOccurrences": 15,
+    "localRenderedInputNative": 138054,
+    "localRenderedInputPack": 76464,
+    "localRenderedInputReductionPercent": 44.61297753053153,
+    "providerUsage": null,
+    "actualOutputUsage": null,
+    "completeReduction": null,
+    "naturalCorpus": false,
+    "productionActivation": false,
+    "calibrationScope": "32 historical system/user requests with tools=[]; no empirical calibration for the new tool-enabled shape.",
+    "unsupportedAdmissionExamples": 6,
+    "lastRequestPercentageErratum": "32622 to 12092 is 62.9329900%, not the PR body 62.9324%."
+  },
+  "limitations": [
+    "Scripted fixture is not model comprehension or a natural workload.",
+    "Native request/hooks/events checked; no persisted host database inspection.",
+    "The marker expands output and does not compress.",
+    "A future codec composition needs strict admission plus exact per-session call receipts.",
+    "The 40% floor and 70-90% complete-cost target remain unqualified."
+  ]
+}

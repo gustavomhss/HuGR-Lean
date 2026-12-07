@@ -60,3 +60,18 @@ are added to claim compression. A fresh network namespace exposes only loopback.
 Native requests, receiver bytes, hook observations, safe process/configuration
 metadata and independent reconstruction receipts are retained. SDK installations,
 host caches/databases and full request headers are excluded from published proof.
+
+## Retained native results and subsequent reviews
+
+`native-proof.zip` and `retained-result.json` retain the original and corrected
+native CI archives, independent audits, source reviews, frozen campaign ref
+checks and the disabled-report erratum. The first report and review are preserved
+alongside their explicit correction. Six captured B0 comparisons and three
+disabled receiver controls remain distinct. See
+`docs/plans/observed-output/REQUEST-CONTEXT-BOUNDARY-RESULTS.md` for exact source,
+run/artifact identities and limitations.
+
+The archive additionally retains a separate independent audit of unchanged
+PR #210 source and artifacts, including its earlier tokenizer failure. Its MIT
+source/license/provenance and local-token calibration limitations are included.
+That compression candidate is not activated or composed with the marker proof.
