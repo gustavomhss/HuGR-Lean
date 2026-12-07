@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { cp, mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -479,4 +480,22 @@ test("synthetic Cargo workloads have exact UTF-8 size, unique cases and native s
   for (const size of [0, -1, NaN, 1.5, 100]) assert.throws(() => benchmark.cargoWorkload(size), /Cargo workload size/);
   assert.throws(() => benchmark.assertCoverage(profiles, []), /Workload corpus is empty/);
   assert.throws(() => smoke.assertPack([{ filename: "empty.tgz", files: [] }]), /file list is missing or empty/);
+});
+
+test("exact archive smoke consumes supplied tarball and rejects digest or integrity substitution", async () => {
+  await fixture(async directory => {
+    const pack = JSON.parse((await npm(["pack", "--json", "--ignore-scripts", "--pack-destination", directory], directory)).stdout);
+    const archivePath = path.join(directory, pack[0].filename);
+    const bytes = await readFile(archivePath);
+    const sha256 = createHash("sha256").update(bytes).digest("hex");
+    const archive = { path: archivePath, sha256, metadata: pack };
+    const proof = await smoke.runPackageSmoke({ root: directory, archive });
+    assert.equal(proof.archiveSha256, sha256);
+    assert.match(proof.pack, /no repack/);
+    assert.ok(proof.raw.exact && proof.cli.shimVerified);
+    await assert.rejects(smoke.runPackageSmoke({ root: directory, archive: {...archive, sha256: "0".repeat(64)} }), /Exact archive digest differs/);
+    const bad = structuredClone(pack); bad[0].integrity = "sha512-invalid";
+    await assert.rejects(smoke.runPackageSmoke({ root: directory, archive: {...archive, metadata: bad} }), /Exact archive npm integrity differs/);
+    assert.deepEqual(await readFile(archivePath), bytes);
+  });
 });

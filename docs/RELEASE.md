@@ -39,8 +39,12 @@ with a tag string as input. It runs the
 normal test partition on Linux/macOS/Windows (Node 22.17.1) and the six retained
 research test files on the exact pinned Linux x64 Node 24.22.3 distribution. The
 latter are evidence validation, not additional live-model experiments. The read-only
-pack job installs and checks the exact archive, then retains it with its digest and
-source identity. The publish job downloads that archive and verifies the digest;
+pack job independently inspects the archive inventory, compares every member
+to the checked source/build, checks package and npm integrity metadata, and runs
+the existing installed corpus/API/plugin/raw/CLI smoke against a byte-identical
+copy of that exact archive. It retains the tarball, npm pack metadata, checksum
+and source identity. The publish job downloads that archive and independently
+validates the same closed handoff before publishing it without lifecycle scripts;
 it does not rebuild the package with publication privileges. A registry lookup
 failure or moved/missing tag must stop publication. See the [release gate](../.github/workflows/release.yml)
 and [candidate checks](../.github/workflows/release-checks.yml).

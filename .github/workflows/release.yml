@@ -84,14 +84,7 @@ jobs:
           name: ${{ needs.check.outputs.archive_name }}
           path: ${{ runner.temp }}/release-package
       - name: Verify the exact checked package
-        working-directory: ${{ runner.temp }}/release-package
-        run: |
-          set -euo pipefail
-          [[ "$ARCHIVE_DIGEST" =~ ^[a-f0-9]{64}$ ]]
-          test "$(cat source-commit.txt)" = "$CANDIDATE"
-          artifact="hugr-lean-$VERSION.tgz"
-          printf '%s  %s\n' "$ARCHIVE_DIGEST" "$artifact" | sha256sum -c -
-          sha256sum -c "$artifact.sha256"
+        run: python3 scripts/verify-release-archive.py "$RUNNER_TEMP/release-package" "$CANDIDATE" "$VERSION" "$ARCHIVE_DIGEST"
       - name: Install npm CLI with trusted publishing support
         run: npm install --global --ignore-scripts npm@11.21.0
       - name: Verify version is absent (registry errors fail closed)
@@ -112,7 +105,7 @@ jobs:
           cd "$RUNNER_TEMP/release-package"
           artifact="hugr-lean-$VERSION.tgz"
           printf '%s  %s\n' "$ARCHIVE_DIGEST" "$artifact" | sha256sum -c -
-          npm publish "./$artifact" --provenance --access public
+          npm publish "./$artifact" --ignore-scripts --provenance --access public
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
