@@ -1,0 +1,103 @@
+{
+  "schema": "hugr-lean/public-named-expectation-source/1",
+  "qualification": false,
+  "productBase": "a56247e1d105063e1610dc0c579f16b6267206c0",
+  "selectionBase": "bd714ed07f3bad5398e322717681906bdd1dd98f",
+  "provenanceCheckedAt": "2026-12-07T14:57:45Z",
+  "selection": "Newest completed failed Vite CI run among five failed-run metadata candidates, with failed Windows and successful Ubuntu Node 26 jobs under the same named step and command. The run and jobs were chosen from metadata before reading original logs or any compact view.",
+  "boundedRepositories": [
+    "vitejs/vite"
+  ],
+  "failedRunMetadataLimit": 5,
+  "generalRunMetadataLimit": 5,
+  "inspectedRunIds": [
+    47846054340,
+    47844377847,
+    47843766731,
+    47829389137,
+    47829375195
+  ],
+  "run": {
+    "id": 47846054340,
+    "attempt": 1,
+    "headSha": "2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702",
+    "workflowPath": ".github/workflows/ci.yml",
+    "totalJobs": 10,
+    "createdAt": "2026-12-07T14:47:17Z",
+    "attemptStartedAt": "2026-12-07T14:47:17Z",
+    "attemptUpdatedAt": "2026-12-07T14:52:25Z",
+    "lastJobCompletedAt": "2026-12-07T14:52:25Z",
+    "url": "https://github.com/vitejs/vite/actions/runs/47846054340/attempts/1",
+    "jobsEndpoint": "https://api.github.com/repos/vitejs/vite/actions/runs/47846054340/attempts/1/jobs?per_page=100&page=1"
+  },
+  "evidenceSource": "Decoded public original job log endpoints via GitHub connector; no product parser or compact view.",
+  "originalLogsReadBeforeAnyView": true,
+  "expectationPinnedBeforeCompactView": true,
+  "nativeNamedLabelsQualified": false,
+  "nativeCapturePerformed": false,
+  "compactViewInspected": false,
+  "sourceLogs": [
+    {
+      "jobId": 146722171993,
+      "role": "failure",
+      "jobLabel": "Build&Test: node-26, windows-latest",
+      "conclusion": "failure",
+      "apiRunAttempt": 1,
+      "jobStartedAt": "2026-12-07T14:47:36Z",
+      "jobCompletedAt": "2026-12-07T14:50:16Z",
+      "apiStepNumber": 13,
+      "apiStepLabel": "Test serve (bundled dev)",
+      "stepStartedAt": "2026-12-07T14:49:31Z",
+      "stepCompletedAt": "2026-12-07T14:50:12Z",
+      "jobLocalLine": 575,
+      "sourceRow": "2026-12-07T14:50:12.2570151Z \u001b[31m\u001b[1mError\u001b[22m: Timeout waiting for browser logs. Waiting for: /hot updated/\u001b[39m",
+      "commandAnchorJobLocalLine": 540,
+      "commandAnchorSourceRow": "2026-12-07T14:49:31.1345976Z ##[group]Run pnpm run test-serve-bundled",
+      "logEndpoint": "https://api.github.com/repos/vitejs/vite/actions/jobs/146722171993/logs",
+      "expectedBodyBytes": 86,
+      "expectedBodySHA256": "203ec929e64e30dbcfaf108de8d1421d012df4a03206ce3bd0693a61ed1ea658"
+    },
+    {
+      "jobId": 146722172104,
+      "role": "sibling",
+      "jobLabel": "Build&Test: node-26, ubuntu-latest",
+      "conclusion": "success",
+      "apiRunAttempt": 1,
+      "jobStartedAt": "2026-12-07T14:47:36Z",
+      "jobCompletedAt": "2026-12-07T14:49:46Z",
+      "apiStepNumber": 13,
+      "apiStepLabel": "Test serve (bundled dev)",
+      "stepStartedAt": "2026-12-07T14:48:45Z",
+      "stepCompletedAt": "2026-12-07T14:49:17Z",
+      "jobLocalLine": 598,
+      "sourceRow": "2026-12-07T14:49:17.7893108Z \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m899 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m515 skipped\u001b[39m\u001b[2m | \u001b[22m\u001b[90m57 todo\u001b[39m\u001b[90m (1471)\u001b[39m",
+      "commandAnchorJobLocalLine": 545,
+      "commandAnchorSourceRow": "2026-12-07T14:48:45.6453901Z ##[group]Run pnpm run test-serve-bundled",
+      "logEndpoint": "https://api.github.com/repos/vitejs/vite/actions/jobs/146722172104/logs",
+      "expectedBodyBytes": 130,
+      "expectedBodySHA256": "20e547cf2f1c8f9035d6350680b44175d0dd16b61e5eed45ceee5ad8f5edc5b1"
+    }
+  ],
+  "commandAnchor": "pnpm run test-serve-bundled",
+  "limitations": [
+    "Both jobs belong to attempt 1 with the same source head; neither is a reused earlier-attempt sibling.",
+    "API step metadata establishes provenance only; the unchanged strict gate must independently observe actual named steps in native tab-framed gh output.",
+    "jobLocalLine and commandAnchorJobLocalLine are job-log coordinates, not global lines in native whole-run output.",
+    "The successful sibling aggregate does not prove that the individually failing Windows test passed.",
+    "No precise step-log availability lifetime is assumed; this selection does not qualify a native capture or compact view."
+  ],
+  "historicalExpectation": "fixtures/gh-actions/public-named-step-expectation.vite-47829389137.json",
+  "historicalSourceRecord": "public-named-selection-47829389137.json",
+  "previousSelection": {
+    "commit": "7e971765feb619f3b9cf6621c2ba5d1d909c1239",
+    "runId": 47829389137,
+    "attempt": 2,
+    "status": "preselected_never_executed",
+    "reason": "Publication was delayed while the native harness diagnostics were corrected; a newer completed comparable run became available before final capture.",
+    "qualification": false,
+    "expirationObserved": false
+  },
+  "rawLogsUploaded": false,
+  "historicalExpectationBytes": 1395,
+  "historicalExpectationSHA256": "75902aa544df9e46a5bdee7e96b45424c2390961148bf962ef11c3ef6426fceb"
+}

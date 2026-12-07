@@ -1,0 +1,71 @@
+{
+  "schema": "hugr-lean/gh-actions-native-harness/1",
+  "candidateSha": "c87c89ffb16d915337653575becadae1c1be6187",
+  "status": "passed_native_boundary",
+  "command": "gh run view --job 145738785274 --repo cli/cli --log",
+  "model": "opencode/big-pickle",
+  "hostSource": "02546dfc2e4515a4f90aaf9ceb3890df2ac2b479",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "activationCount": 1,
+  "shellOverride": false,
+  "adapterOrPlugin": false,
+  "providerConfigurationChanged": false,
+  "rawUploaded": false,
+  "installedCliSHA256": "4ffb700cfd01865b602fb80c835745b8fc914c8497f9eccd29a6c81048d3635a",
+  "compactHarnessSupport": "pending: the ordinary non-PTY tool route intentionally stays native",
+  "hostVersion": "1.18.17",
+  "hostBinarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+  "ghVersion": "gh version 2.79.0 (2025-09-09)",
+  "nodeVersion": "v22.17.1",
+  "stage": "distinct subsequent model consumption",
+  "nativeBytes": 19565,
+  "nativeSHA256": "64afdce89d70c4f90bb7052ba0d33c5ad2ed9cfa95405ea5abe8c2c9d3f7aaff",
+  "ordinaryPipeAndRedirect": {
+    "byteExact": true,
+    "stdoutSHA256": "64afdce89d70c4f90bb7052ba0d33c5ad2ed9cfa95405ea5abe8c2c9d3f7aaff",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": 0
+  },
+  "elapsedMs": 101574.59490599998,
+  "nativeExecutions": 1,
+  "shimExecutions": 1,
+  "installedGhCliExecutions": 1,
+  "sameProcessActivationChain": true,
+  "shimSHA256": "5672d2cf233b15ebd3e40dddae096cce2adfec4b5e297b4de0c96d8515d3a4be",
+  "installedGlobalRunSHA256": "697be7d758800364da579e7f07f4885887282f251ec36a4f691f0485436beab6",
+  "toolOutputBytes": 19565,
+  "toolOutputSHA256": "64afdce89d70c4f90bb7052ba0d33c5ad2ed9cfa95405ea5abe8c2c9d3f7aaff",
+  "sessionID": "ses_daf3a35f1ffeKOoaqNcW7yeI1i",
+  "toolCallID": "f2b39e3f-f06d-45ee-afc2-e740db03928f",
+  "toolMessageID": "msg_250c5cc5f001XAyh9btOWXvpWN",
+  "finalMessageID": "msg_250c74163001O8wVvFgH4mcZ2s",
+  "tokens": {
+    "input": 7566,
+    "output": 32,
+    "reasoning": 99,
+    "cache": {
+      "read": 6144,
+      "write": 0
+    }
+  },
+  "answer": {
+    "job_label": "dispatch",
+    "step_label": "UNKNOWN STEP",
+    "runner_version": "2.338.2"
+  },
+  "modelVisibleProof": "distinct subsequent real assistant reproduced job, step and runner version from native output",
+  "liveExportEqual": true,
+  "providerWireCaptured": false,
+  "nativeArgv": [
+    "gh",
+    "run",
+    "view",
+    "--job",
+    "145738785274",
+    "--repo",
+    "cli/cli",
+    "--log"
+  ],
+  "nativeToolByteExact": true,
+  "first512BytesUTF8": "dispatch\tUNKNOWN STEP\t\ufeff2026-12-05T16:15:22.9033631Z Current runner version: '2.338.2'\ndispatch\tUNKNOWN STEP\t2026-12-05T16:15:22.9049260Z ##[group]Runner Image Provisioner\ndispatch\tUNKNOWN STEP\t2026-12-05T16:15:22.9049749Z Hosted Compute Agent\ndispatch\tUNKNOWN STEP\t2026-12-05T16:15:22.9050151Z Version: 20261111.635\ndispatch\tUNKNOWN STEP\t2026-12-05T16:15:22.9050568Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed\ndispatch\tUNKNOWN STEP\t2026-12-05T16:15:22.9050971Z Build Date: 2026-11-11T01:49:01Z\ndispatch\tU"
+}

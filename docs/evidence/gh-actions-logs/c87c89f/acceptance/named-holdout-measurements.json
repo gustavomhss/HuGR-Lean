@@ -1,0 +1,169 @@
+{
+  "candidateSha": "c87c89ffb16d915337653575becadae1c1be6187",
+  "name": "public-named",
+  "repository": "vitejs/vite",
+  "runId": "47825827263",
+  "attempt": 1,
+  "runHeadSha": "2b88f0c5c82699e8d600a6b39d5cd8bebe49d2d8",
+  "workflowPath": ".github/workflows/ci.yml",
+  "nativeVersion": "gh version 2.79.0 (2025-09-09)",
+  "platform": "linux",
+  "arch": "x64",
+  "node": "v22.17.1",
+  "sourceKind": "genuine-public-external-run",
+  "scope": "native public stdout, pure view, named-pair source oracle and byte-exact RawStore; installed PTY measured separately",
+  "sourceLicense": "MIT",
+  "sourceLicenseUrl": "https://github.com/vitejs/vite/blob/2b88f0c5c82699e8d600a6b39d5cd8bebe49d2d8/LICENSE",
+  "expectationSha256": "ef6b9c225d06ee0c146c9b8e67748b744cdf37df4c46da35debdab16d48fc2ed",
+  "rawUploaded": false,
+  "status": "passed",
+  "tokenizer": "@dqbd/tiktoken@1.0.22 o200k_base",
+  "args": [
+    "run",
+    "view",
+    "47825827263",
+    "--log",
+    "--repo",
+    "vitejs/vite",
+    "--attempt",
+    "1"
+  ],
+  "nativeLogInvocations": 1,
+  "nativeStatus": 0,
+  "original": {
+    "bytes": 1248217,
+    "tokens": 740221
+  },
+  "sourceInputLimitBytes": 16777216,
+  "originalSha256": "bf865ea21917b0346704df66ac7e1695395b800899ce29741dcffb6a7c6fbe6f",
+  "captureStartedAt": "2026-12-07T13:48:58.582Z",
+  "fetchMs": 2865.5891690000003,
+  "nativeStderrBytes": 0,
+  "nativeStepCounts": {
+    "Set up job": 281,
+    "Checkout": 814,
+    "Get changed files": 75,
+    "Post Checkout": 107,
+    "Complete job": 11,
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 118,
+    "Install pnpm and node 26": 326,
+    "Build": 474,
+    "Lint": 13,
+    "Check formatting": 12,
+    "Typecheck": 20,
+    "Test docs": 80,
+    "Post Install pnpm and node 26": 36,
+    "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": 15,
+    "(windows) Set Playwright path and Get playwright version": 12,
+    "Cache Playwright's binary": 164,
+    "Install Playwright": 72,
+    "Test unit": 873,
+    "Test serve": 244,
+    "Test serve (bundled dev)": 224,
+    "(non-windows) Set Playwright path and Get playwright version": 60,
+    "Test build": 150,
+    "Post Cache Playwright's binary": 10,
+    "Install pnpm and node 22": 73,
+    "Post Install pnpm and node 22": 2,
+    "Install pnpm and node 26 for builds": 81,
+    "Set node version to 20": 17,
+    "Post Install pnpm and node 26 for builds": 14,
+    "Install pnpm and node 24": 73,
+    "Post Install pnpm and node 24": 2,
+    "Run echo \"Build & Test Failed\"": 9
+  },
+  "qualification": {
+    "status": "passed",
+    "renderedRows": 49,
+    "renderedExcerpts": 25,
+    "named": {
+      "step": "Test serve (bundled dev)",
+      "nativeFailureRows": 1,
+      "nativeSiblingRows": 1,
+      "displayedFailureRows": 1,
+      "displayedComparisonRows": 1,
+      "failure": {
+        "job": "Build&Test: node-26, windows-latest",
+        "step": "Test serve (bundled dev)",
+        "line": 1265
+      },
+      "comparison": {
+        "job": "Build&Test: node-26, ubuntu-latest",
+        "step": "Test serve (bundled dev)",
+        "line": 4364
+      }
+    },
+    "sourceMetadata": {
+      "totalJobs": 10,
+      "relevantJobs": [
+        {
+          "id": 146651910284,
+          "label": "Build&Test: node-26, windows-latest",
+          "conclusion": "failure",
+          "completedAt": "2026-12-07T13:02:56Z",
+          "step": {
+            "name": "Test serve (bundled dev)",
+            "number": 13,
+            "conclusion": "failure"
+          }
+        },
+        {
+          "id": 146651917360,
+          "label": "Build&Test: node-26, ubuntu-latest",
+          "conclusion": "success",
+          "completedAt": "2026-12-07T13:02:31Z",
+          "step": {
+            "name": "Test serve (bundled dev)",
+            "number": 13,
+            "conclusion": "success"
+          }
+        }
+      ],
+      "completedAt": "2026-12-07T13:05:47Z",
+      "scope": "API provenance is separate; only the displayed pair is qualified from native rows",
+      "siblingMeaning": "Ubuntu Node 26 aggregate under the same native named step and pnpm run test-serve-bundled command. This does not identify which skipped or passing test corresponds to the Windows failure."
+    }
+  },
+  "firstViewEvidence": {
+    "budgetBytes": 16384,
+    "nativeWindowBytes": 16384,
+    "compactWindowBytes": 11239,
+    "failure": {
+      "job": "Build&Test: node-26, windows-latest",
+      "step": "Test serve (bundled dev)",
+      "line": 1265,
+      "nativeByteStart": 250375,
+      "nativeByteEnd": 250551,
+      "nativeFirstScreenVisible": false,
+      "compactDisplayLine": 72
+    },
+    "sibling": {
+      "job": "Build&Test: node-26, ubuntu-latest",
+      "step": "Test serve (bundled dev)",
+      "line": 4364,
+      "nativeByteStart": 1201617,
+      "nativeByteEnd": 1201836,
+      "nativeFirstScreenVisible": false,
+      "compactDisplayLine": 46
+    },
+    "scope": "objective evidence visibility and source locations; no human reading-time or statistical speedup claim"
+  },
+  "captureAgeAfterCompletionMs": 2591582,
+  "view": {
+    "bytes": 11239,
+    "tokens": 4902
+  },
+  "viewSha256": "464322a1f765ec5b3ca6262781231d6be70a8d42f848f71ccb26e870f6d90aa1",
+  "recoveredSha256": "bf865ea21917b0346704df66ac7e1695395b800899ce29741dcffb6a7c6fbe6f",
+  "byteExact": true,
+  "viewLatencyMs": [
+    45.028425000000425,
+    42.30002400000012,
+    36.15752800000064
+  ],
+  "saveAndReadbackMs": 35.438390000000254,
+  "rssDeltaBytes": 27860992,
+  "peakRssKiB": 188052,
+  "rawDirectoryMode": "0700",
+  "rawFileMode": "0600"
+}

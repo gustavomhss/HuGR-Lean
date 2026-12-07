@@ -1,0 +1,82 @@
+{
+  "scope": "Bounded OpenHands failure evidence; sibling answer validation was not reached",
+  "qualification": false,
+  "rawLogsIncluded": false,
+  "rawModelAnswerIncluded": false,
+  "candidateSha": "1ee7a3862dc12cbd5af451d4923ddf083045919e",
+  "treeSha": "5736d7315666061cdd8d6f74bef1485e892031b7",
+  "runId": 47845443780,
+  "attempt": 1,
+  "runURL": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47845443780",
+  "job": {
+    "id": 146719896377,
+    "name": "openhands-native",
+    "conclusion": "failure",
+    "proofStage": "model_answer",
+    "error": "model job attribution differs"
+  },
+  "artifact": {
+    "id": 16071941964,
+    "name": "openhands",
+    "bytes": 8322,
+    "sha256": "3bce86591aaa27832b6ae9119e6f5747ec595586e13bb2eb4949f98ac2f09db5",
+    "downloadVerified": true,
+    "membersByteExact": true,
+    "members": [
+      {
+        "name": "openhands-native-receipt.json",
+        "file": "openhands/openhands-native-receipt.json",
+        "bytes": 15044,
+        "sha256": "21b6fb25f9d5864a77b35805679ca4cdefe86d6e964f0a87ee56c23abc9334e6"
+      },
+      {
+        "name": "openhands-package-provenance.json",
+        "file": "openhands/openhands-package-provenance.json",
+        "bytes": 11097,
+        "sha256": "99057a68c54bf970b3b3918ea4e83c4a045cb632fd7553b948688d6da6f3690f"
+      },
+      {
+        "name": "package-provenance.json",
+        "file": "openhands/package-provenance.json",
+        "bytes": 408,
+        "sha256": "66de0175953263485d3f1d8b4bc7354a809ffbcc476b8e4080b5802b2292ebcf"
+      }
+    ],
+    "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47845443780/artifacts/16071941964"
+  },
+  "observations": {
+    "nativeProtocol": {
+      "status": "passed",
+      "eventFiles": 6,
+      "completionFiles": 2,
+      "successfulCompletions": 2,
+      "failedCompletions": 0,
+      "scope": "Protocol validation only; not model answer qualification"
+    },
+    "modelRecoveryFields": {
+      "receiptExactMatch": true,
+      "originalSHA256ExactMatch": true,
+      "rawValuesIncluded": false
+    },
+    "windows": {
+      "qualification": false,
+      "rawAnswerUploaded": false,
+      "group": "windows",
+      "expectedJobs": 3,
+      "returnedRows": 3,
+      "missingExpectedJobs": 3,
+      "unexpectedUniqueLabels": 3,
+      "duplicateLabelRows": 0,
+      "invalidLabelRows": 0,
+      "markerOnlySourceRows": 3,
+      "caseOnlySourceRows": 0,
+      "sourceRowsMatchedWithoutLabel": 3,
+      "distinctSourceJobsMatchedWithoutLabel": 3
+    },
+    "siblings": {
+      "status": "not_validated",
+      "reason": "First answer group failed job attribution before sibling validation"
+    }
+  },
+  "packageSHA256": "bf4ac4f0931d59650321c9f1f4da882371904e4e28010f82e5d8fbf4938eb93f"
+}

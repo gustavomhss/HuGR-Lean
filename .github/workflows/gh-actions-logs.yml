@@ -178,8 +178,13 @@ jobs:
       - name: Pack and install the exact candidate
         id: package
         run: node scripts/gh-actions-package.mjs
+      - name: Verify the real Linux pre-exec pipe lifecycle
+        id: ps-proof
+        env:
+          LEAN_REQUIRE_NATIVE_PS_SETUP: '1'
+        run: node --import tsx --test tests/gh-actions-codex-ps-setup-live.test.ts
       - name: Verify compact delivery or the unchanged native write boundary
-        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.package.outcome == 'success' && steps.ps-proof.outcome == 'success' }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
         run: |

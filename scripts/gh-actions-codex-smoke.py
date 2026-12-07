@@ -24,6 +24,7 @@ from docker_ps_trace import events, executable
 from gh_actions_admission_diagnostic import admission_diagnostics
 from gh_actions_openhands_trace import installed_document_program, scoped_trace
 from gh_actions_codex_native import complete_native_scope, native_write_proof
+from gh_actions_codex_ps_setup import PS_SETUP_SYSCALLS
 from gh_actions_trace import trace_diagnostics
 from gh_actions_codex_proof import (ARCHIVE_SHA, ARGV, BINARY_SHA, COMMAND, MODEL,
                                    SOURCE, VERSION, SHA, ProofError, check,
@@ -287,8 +288,9 @@ def model_run(args, env, area, cache, gh_cache, sessions, receipt):
              "--skip-git-repo-check", "--cd", str(project), "--add-dir", str(cache), "--add-dir", str(gh_cache),
              "--model", args.model, PROMPT]
     prefix = area / "native-model.trace"
+    syscalls = ("execve", "read", "write", "writev", "clone", "clone3", "exit", "exit_group", *PS_SETUP_SYSCALLS)
     trace = [shutil.which("strace"), "--kill-on-exit", "--decode-pids=pidns", "-qq", "-ff", "-ttt", "-y", "-v", "-xx",
-             "-s", "1048576", "-e", "trace=execve,read,write,writev,clone,clone3,exit,exit_group",
+             "-s", "1048576", "-e", "trace=" + ",".join(syscalls),
              "-o", str(prefix), "/bin/bash", "-lc", shlex.join(argv)]
     before = set(sessions.rglob("rollout-*.jsonl")) if sessions.exists() else set()
     started = time.time()

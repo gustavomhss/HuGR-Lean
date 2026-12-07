@@ -109,21 +109,32 @@ changed follow-up profile by source identity. Differing captures keep separate i
 ## Strict public native named-step holdout
 
 `public-named-step-expectation.json` pins the genuine Vite CI run
-[`vitejs/vite` 47810029436, attempt 1](https://github.com/vitejs/vite/actions/runs/47810029436),
-source commit `4d017ed3ff294b07718a0450f6c29e9ef3110ca8`, workflow
-[`.github/workflows/ci.yml`](https://github.com/vitejs/vite/blob/4d017ed3ff294b07718a0450f6c29e9ef3110ca8/.github/workflows/ci.yml).
-The source is [MIT, Copyright 2019-present VoidZero Inc. and Vite contributors](https://github.com/vitejs/vite/blob/4d017ed3ff294b07718a0450f6c29e9ef3110ca8/LICENSE).
+[`vitejs/vite` 47846054340, attempt 1](https://github.com/vitejs/vite/actions/runs/47846054340/attempts/1),
+source commit `2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702`, workflow
+[`.github/workflows/ci.yml`](https://github.com/vitejs/vite/blob/2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702/.github/workflows/ci.yml).
+The source is [MIT, Copyright 2019-present VoidZero Inc. and Vite contributors](https://github.com/vitejs/vite/blob/2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702/LICENSE).
 No upstream implementation or complete capture is copied.
 
 The two expected payloads were selected from public original job logs before
-inspecting the compact view: Windows Node 26 job `146597850012` reports a browser
-log timeout; Ubuntu Node 26 job `146597850061` reports 899 passed, 515 skipped and
-57 todo tests. The original ANSI bytes remain in both JSON payload strings.
-Only the timestamp and physical line ending are excluded from that payload
-expectation; the independent source oracle establishes every actual native line.
-Both jobs report native `Test serve (bundled dev)` step 13 and the complete
+inspecting any compact view: Windows Node 26 job `146722171993` reports a browser
+log timeout waiting for `/hot updated/`; Ubuntu Node 26 job `146722172104` reports
+899 passed, 515 skipped and 57 todo tests. The original ANSI bytes remain in both
+JSON payload strings. Only the timestamp and physical line ending are excluded
+from that payload expectation; the independent source oracle establishes every
+actual native line. Both jobs belong to attempt 1 and report API
+`Test serve (bundled dev)` step 13. Their original logs contain the complete
 one-command Run script `pnpm run test-serve-bundled`. The Ubuntu aggregate does
 not establish whether the particular Windows failure was passed or skipped there.
+
+The [selection record](../../docs/evidence/gh-actions-logs/native-harness-followup/public-named-selection-47846054340.json)
+preserves both original rows, command anchors and per-job timestamps. This new
+source remains unqualified until the strict native capture and view gates pass.
+The prior `7e971` selection of run `47829389137`, attempt 2, was preselected but
+never executed: publication was delayed while native harness diagnostics were
+corrected. Its expectation remains byte-exact in
+`public-named-step-expectation.vite-47829389137.json`; this is not an expiration
+claim. The earlier `47825827263` and `47810029436` expectations and all historical
+source receipts remain unchanged.
 
 Run, attempt, source commit, workflow, unique job labels, IDs, conclusions and
 step numbers are separately pinned API provenance. They cannot rename native

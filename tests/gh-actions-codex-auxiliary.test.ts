@@ -11,7 +11,7 @@ const probeBirth = "1.000023 clone(child_stack=NULL, flags=CLONE_VM|CLONE_VFORK|
 const helperBirth = "1.000025 clone(child_stack=NULL, flags=CLONE_VM|CLONE_VFORK|CLONE_PIDFD|SIGCHLD, parent_tid=[12]) = 15 /* 4005 in strace's PID NS */";
 const termenv = [...env, "TERM=dumb"];
 
-function auxiliary(t: { after(fn: () => void): void }): Request {
+function auxiliary(t: { after(fn: () => void): void }, terminfo = privateTerminfo): Request {
   const r = fixture(t); r.scope = true;
   r.infocmp_binary = join(r.native, "..", "infocmp");
   writeFileSync(r.infocmp_binary, "synthetic immutable infocmp executable"); chmodSync(r.infocmp_binary, 0o755);
@@ -23,10 +23,10 @@ function auxiliary(t: { after(fn: () => void): void }): Request {
   writeFileSync(r.prefix + ".4007", "1.000024 exit_group(0) = ?\n");
   insert(r, 4001, helperBirth);
   writeFileSync(r.prefix + ".4005", ["1.000026 " + exec(r.infocmp_binary, ["infocmp", "-1", "dumb"], termenv),
-    `1.000027 read(3<${q("/usr/share/terminfo/d/dumb").slice(1, -1)}>, ${q(privateTerminfo)}, 4096) = ${privateTerminfo.length}`,
-    "1.000028 " + write(1, privateTerminfo, "pipe:[9901]"), "1.000030 exit_group(0) = ?"].join("\n") + "\n");
+    `1.000027 read(3<${q("/usr/share/terminfo/d/dumb").slice(1, -1)}>, ${q(terminfo)}, 4096) = ${terminfo.length}`,
+    "1.000028 " + write(1, terminfo, "pipe:[9901]"), "1.000030 exit_group(0) = ?"].join("\n") + "\n");
   insert(r, 4004, "1.0000275 read(6<pipe:[9901]>, 0x7ff000, 512) = -1 EAGAIN (Resource temporarily unavailable)");
-  insert(r, 4004, `1.000029 read(6<pipe:[9901]>, ${q(privateTerminfo)}, 512) = ${privateTerminfo.length}`);
+  insert(r, 4004, `1.000029 read(6<pipe:[9901]>, ${q(terminfo)}, 512) = ${terminfo.length}`);
   insert(r, 4004, `1.000031 read(6<pipe:[9901]>, "", 512) = 0`);
   return r;
 }
@@ -136,4 +136,33 @@ test("auxiliary exit success never substitutes for a missing or failed native gr
     (r: Request) => replace(r, 4005, q("TERM=dumb"), q("TERM=dumb") + ", " + q("OPENROUTER_API_KEY=" + provider)),
     (r: Request) => replace(r, 4005, q("GH_TOKEN=" + github), q("GH_TOKEN=changed")),
   ]) { const r = auxiliary(t); mutate(r); declined(r); }
+});
+
+test("a later rejected ps write preserves prior auxiliary observations without publishing a qualification", t => {
+  const r = auxiliary(t);
+  insert(r, 4002, "1.0000085 " + write(17, provider, "pipe:[9917]"));
+  const result = probe(r); assert.equal(result.accepted, false);
+  assert.equal(result.error, "foreground probe write has no supported bound descriptor");
+  const d = result.nativeDiagnostic, a = d.verifiedAuxiliaryObservations;
+  assert.equal(d.kind, "foreground_probe_write_rejection"); assert.equal(d.qualification, false);
+  assert.equal(a.qualification, false); assert.equal(a.dispatcherZeroIoChildren, 1);
+  assert.equal(a.nativeZeroIoVforkChildren, 1); assert.equal(a.infocmp.qualification, false);
+  assert.equal(a.infocmp.nativeReadByteExact, true); assert.equal(a.infocmp.nativeReadEOF, true);
+  assert.equal(a.infocmp.executableBeforeAfterEqual, true); assert.equal(a.infocmp.executableSHA256, r.infocmp_sha256);
+  assert.equal(a.infocmp.stdoutSHA256, hash(privateTerminfo));
+  assert.ok(!JSON.stringify(d).includes(privateTerminfo)); assert.ok(!JSON.stringify(d).includes(r.infocmp_binary));
+});
+
+test("diagnostic copies of short auxiliary stdout omit its hash while retaining the completed subproof counts", t => {
+  for (const size of [1, 31, 32]) {
+    const payload = "x".repeat(size), r = auxiliary(t, payload);
+    insert(r, 4002, "1.0000085 " + write(17, provider, "pipe:[9917]"));
+    const result = probe(r); assert.equal(result.accepted, false);
+    const helper = result.nativeDiagnostic.verifiedAuxiliaryObservations.infocmp;
+    assert.equal(helper.qualification, false); assert.equal(helper.stdoutBytes, size);
+    assert.equal(helper.nativeReadByteExact, true); assert.equal(helper.nativeReadEOF, true);
+    assert.equal(helper.stdoutSHA256, size < 32 ? undefined : hash(payload));
+    assert.equal(helper.stdoutHashOmitted, size < 32 ? true : undefined);
+    assert.equal(helper.executableSHA256, r.infocmp_sha256);
+  }
 });

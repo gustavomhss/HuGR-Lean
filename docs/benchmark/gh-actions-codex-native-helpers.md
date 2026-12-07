@@ -87,6 +87,60 @@ Filesystem pins before/after observation are not an exec-image measurement.
 These exceptions must not authorize other helpers, changed terminal bytes,
 uncertain process exits or an answer that fails the independent model oracle.
 
+## Later bounded diagnosis: before the `ps` exec
+
+[Run 47838397279, attempt 1][psrun] tested diagnostic candidate
+`9acb6b6cb220a9a5d7ce7d15dafc22c447b3520a`, tree
+`57b8f64c056ba1d25e16c29142a36b3d6237b3bc`. Both model jobs failed.
+The Codex receipt rejected `foreground probe write has no supported bound descriptor`.
+The model completed its native transcript; this is a write-proof rejection,
+not evidence of a provider authentication, rate-limit or credit failure.
+
+The retained diagnostic contains all two writes of PID 4092, with no omitted
+write records. The rejected write happened **1.893 ms before the `ps` exec** and
+6.842 ms after the observed birth: one byte accepted on fd 6, bound to a pipe.
+The later write happened 17.001 ms after exec: 19 bytes accepted on fd 1,
+bound to a socket. Neither write occurred after the observed `ps` exit.
+The first record therefore cannot be attributed to the `ps` executable merely
+because the same PID eventually executed it.
+
+The receipt also retains prior auxiliary observations: one dispatcher child,
+one native vfork child, and a zero-exit `infocmp` that wrote 142 bytes on one
+pipe. Its native reader consumed the exact buffers through EOF; the executable
+matched the pre-model anchor and the later filesystem checks. These are
+intermediate facts. Every auxiliary diagnostic and the overall receipt remains
+unqualified; native stdout equivalence and final distribution checks were not reached.
+
+The receipt reports Node **v22.17.1**. Its annotated release tag resolves to
+commit `1073ab06c8f80b6d7c995a1362502767cf498c0b`, which includes libuv **1.51.0**.
+In that pinned [signal implementation][uvsignal], the child callback registered
+with `pthread_atfork` recreates the signal lock pipe and calls the unlock
+function. That function writes one byte with numeric value 42. The digest of
+that source-defined byte equals the observed one-byte digest. The pinned
+[Linux pipe implementation][uvpipe] creates the pipe with `pipe2(O_CLOEXEC)`;
+the [spawn implementation][uvprocess] uses `fork` before initializing and
+executing the child.
+
+These source facts explain a compatible pre-exec path, but the diagnostic did
+not capture `pipe2`, fd duplication, close or descriptor-flag operations. It
+does **not** yet establish that this particular observed pipe was newly created
+in that child, retained close-on-exec, or stayed private. No call stack or exact
+dynamic function identity was captured. A verifier correction must obtain and
+check that missing descriptor lifecycle; excluding every pre-exec write would
+discard evidence and is not an acceptable correction.
+
+The same diagnostic run's OpenHands job stopped at `native_transcript` because
+the conversation included an `AgentErrorEvent`: eight events, three successful
+provider completions, one exact terminal command and one terminal observation.
+It never reached the recovery-field diagnostic. This result neither explains
+nor supersedes the earlier recovery-field mismatch on candidate `c87c89f`.
+
+The bounded receipts and their artifact metadata are retained under
+`docs/evidence/gh-actions-logs/native-probe-9acb6b6/`. Hashes are evidence
+fingerprints, not encryption; in particular a one-byte payload hash does not
+hide its byte. This run's source-defined signal byte was compared with the
+public pinned source, without treating it as a recovery challenge or credential.
+
 [run]: https://github.com/gustavomhss/HuGR-Lean/actions/runs/47829862322
 [ghmod]: https://github.com/cli/cli/blob/6b19a854710ff2c81070f109f35434cd20e40115/go.mod
 [tview]: https://github.com/rivo/tview/blob/a4a78f1e05cbdedca1e2a5f2a1120fea713674db/util.go#L31-L38
@@ -98,3 +152,7 @@ uncertain process exits or an answer that fails the independent model oracle.
 [pidfd]: https://github.com/golang/go/blob/7f36edc26d4e3becb6d9c9008ff00f260bb19055/src/os/pidfd_linux.go#L132-L192
 [clone]: https://github.com/golang/go/blob/7f36edc26d4e3becb6d9c9008ff00f260bb19055/src/syscall/exec_linux.go#L764-L846
 [dispatcher]: https://github.com/gustavomhss/HuGR-Lean/blob/44d40821add3538c310d8cc5c926cfc7dd951968/src/cli/global.ts#L83-L94
+[psrun]: https://github.com/gustavomhss/HuGR-Lean/actions/runs/47838397279
+[uvsignal]: https://github.com/nodejs/node/blob/1073ab06c8f80b6d7c995a1362502767cf498c0b/deps/uv/src/unix/signal.c
+[uvpipe]: https://github.com/nodejs/node/blob/1073ab06c8f80b6d7c995a1362502767cf498c0b/deps/uv/src/unix/pipe.c
+[uvprocess]: https://github.com/nodejs/node/blob/1073ab06c8f80b6d7c995a1362502767cf498c0b/deps/uv/src/unix/process.c

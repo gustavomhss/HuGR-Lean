@@ -1,0 +1,519 @@
+{
+  "candidateSha": "1ee7a3862dc12cbd5af451d4923ddf083045919e",
+  "status": "failed",
+  "compactHarnessSupport": "pending",
+  "host": "OpenHands CLI",
+  "hostVersion": "1.16.0",
+  "hostSource": "2963442dacc7cea44e39b7c4e73724295c853465",
+  "hostInstallation": "official uv tool Python distribution",
+  "sdkVersion": "1.21.0",
+  "sdkSource": "4110929b788604d50d83ec693bc445ef8e0a3d38",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "provider": "OpenRouter",
+  "promptSHA256": "1fee63ae2a4f4a42d805839cb1eb1d83a82be846b7c0e3d34f23d873a47fac38",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "adapter": null,
+  "harnessPatched": false,
+  "workspace": "official default LocalWorkspace; separate from the Codex sandbox route",
+  "coverage": "qualification target: Linux native TerminalTool with its normal tmux backend",
+  "rawUploaded": false,
+  "pythonBytecodeWrites": "disabled_by_standard_PYTHONDONTWRITEBYTECODE",
+  "proofStage": "model_answer",
+  "hostInstallationBefore": {
+    "verified": true,
+    "manifestDigest": "e30ba85ffe86aaeb96ad10845347406a476155753ecaef3746c9485a0aec6988",
+    "files": 28857
+  },
+  "hostConsoleSHA256": "6c74479ad78983e5aeb08d4c6bba6ca638f9d6e56c5b9ec90b1c889413847ac6",
+  "hostInstallationAfterVersionVerified": true,
+  "package": {
+    "source": "1ee7a3862dc12cbd5af451d4923ddf083045919e",
+    "tree": "5736d7315666061cdd8d6f74bef1485e892031b7",
+    "run": "47845443780",
+    "runAttempt": "1",
+    "filename": "hugr-lean-0.7.0.tgz",
+    "bytes": 293142,
+    "sha256": "bf4ac4f0931d59650321c9f1f4da882371904e4e28010f82e5d8fbf4938eb93f",
+    "integrity": "sha512-yB3Ct3XyQgh6UBB/ImfuLz5RlvuarmTGZNdiRJSQXPeGeZnToYjhTgskXTy+TS/6a4h9bMof9/lvCk+qmt4/cw=="
+  },
+  "distributionBefore": {
+    "files": 223,
+    "sha256": "2e31ef3d854b8b8a1d7a1e72c67335a371ff8ec7ef134342bc38834c84264f6a",
+    "scope": "all dist files and package.json; identical source and installed package"
+  },
+  "ghVersion": "gh version 2.79.0 (2025-09-09)",
+  "nodeVersion": "v22.17.1",
+  "rubyVersion": "ruby 3.2.3 (2024-01-18 revision 52bb2ac0a6) [x86_64-linux-gnu]",
+  "tmuxVersion": "tmux 3.4",
+  "activationCount": 1,
+  "activationShellBefore": {
+    "shellRecordSHA256": "77eef45ff914aee860ac136d81293cbe07bc8d960f8c97ed96905aeccc531227",
+    "shellShimSHA256": "8005b9ff80a711f5f397ea5208e12a6ce8945fa2365e16ea572d9505e8c10c96"
+  },
+  "nativeControls": {
+    "pipe": {
+      "before": {
+        "exitCode": 0,
+        "stdoutBytes": 5079086,
+        "stdoutSHA256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+        "stderrBytes": 0,
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "nativeExecutions": 1,
+        "nativeArgv": [
+          "gh",
+          "run",
+          "view",
+          "46908238911",
+          "--log",
+          "--attempt",
+          "1",
+          "--repo",
+          "jqlang/jq"
+        ],
+        "activatedInstalledShimObserved": false
+      },
+      "after": {
+        "exitCode": 0,
+        "stdoutBytes": 5079086,
+        "stdoutSHA256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+        "stderrBytes": 0,
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "nativeExecutions": 1,
+        "nativeArgv": [
+          "gh",
+          "run",
+          "view",
+          "46908238911",
+          "--log",
+          "--attempt",
+          "1",
+          "--repo",
+          "jqlang/jq"
+        ],
+        "activatedInstalledShimObserved": true
+      },
+      "stdoutStderrExitByteExact": true
+    },
+    "redirect": {
+      "before": {
+        "exitCode": 0,
+        "stdoutBytes": 5079086,
+        "stdoutSHA256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+        "stderrBytes": 0,
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "nativeExecutions": 1,
+        "nativeArgv": [
+          "gh",
+          "run",
+          "view",
+          "46908238911",
+          "--log",
+          "--attempt",
+          "1",
+          "--repo",
+          "jqlang/jq"
+        ],
+        "activatedInstalledShimObserved": false
+      },
+      "after": {
+        "exitCode": 0,
+        "stdoutBytes": 5079086,
+        "stdoutSHA256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+        "stderrBytes": 0,
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "nativeExecutions": 1,
+        "nativeArgv": [
+          "gh",
+          "run",
+          "view",
+          "46908238911",
+          "--log",
+          "--attempt",
+          "1",
+          "--repo",
+          "jqlang/jq"
+        ],
+        "activatedInstalledShimObserved": true
+      },
+      "stdoutStderrExitByteExact": true
+    }
+  },
+  "inference": {
+    "exitCode": 0,
+    "elapsedMs": 34154.1,
+    "timedOut": false,
+    "timeoutSeconds": 720,
+    "hardDeadlineUTC": "2026-12-07T14:57:55.776870+00:00",
+    "stdoutBytes": 34953,
+    "stderrBytes": 946,
+    "providerWireCaptured": false,
+    "requestedReasoningEnabled": false,
+    "nativeCompletionLogging": true,
+    "rawDiagnosticUploaded": false
+  },
+  "nativeProgress": {
+    "qualification": false,
+    "rawUploaded": false,
+    "status": "observed",
+    "newConversations": 1,
+    "eventFiles": 6,
+    "completionFiles": 2,
+    "eventCountWithinProofBounds": true,
+    "completionCountWithinProofBounds": true,
+    "eventKinds": {
+      "ActionEvent": 2,
+      "ObservationEvent": 2,
+      "MessageEvent": 1,
+      "SystemPromptEvent": 1,
+      "AgentErrorEvent": 0,
+      "other": 0
+    },
+    "exactCommand": 1,
+    "emptyCommand": 0,
+    "otherCommand": 0,
+    "terminalObservations": 1,
+    "compactHeadings": 1,
+    "recoveryFooters": 1,
+    "successfulCompletions": 2,
+    "failedCompletions": 0,
+    "exactResponseModel": 2,
+    "responseModelWithoutFreeSuffix": 0,
+    "otherResponseModel": 0,
+    "recordsRead": 8,
+    "nativeEvents": {
+      "qualification": false,
+      "rawUploaded": false,
+      "sdkSource": "4110929b788604d50d83ec693bc445ef8e0a3d38",
+      "classification": "sdkErrorEnvelopesNotExceptionTypes",
+      "eventRecords": 6,
+      "actionKinds": {
+        "TerminalAction": 1,
+        "FinishAction": 1,
+        "null": 0,
+        "other": 0
+      },
+      "actionTools": {
+        "terminal": 1,
+        "finish": 1,
+        "other": 0
+      },
+      "agentErrorEnvelopes": {
+        "toolValidation": 0,
+        "toolExecution": 0,
+        "toolUnavailable": 0,
+        "other": 0,
+        "nonString": 0
+      },
+      "agentErrorTools": {
+        "terminal": 0,
+        "finish": 0,
+        "other": 0
+      },
+      "errors": [],
+      "errorDetailsOmitted": 0
+    }
+  },
+  "nativeState": {
+    "qualification": false,
+    "localWorkspace": true,
+    "workingDirectoryMatches": true,
+    "executionFinished": true
+  },
+  "traceScope": {
+    "traceFiles": 495,
+    "privateCapturedBytes": 508776267,
+    "completeIOProcessFiles": 6,
+    "scope": "lifecycle_and_complete_oracle_process_files",
+    "otherProcessIOOmittedAfterCapture": true,
+    "rawUploaded": false
+  },
+  "executionProgress": {
+    "qualification": false,
+    "status": "observed",
+    "successfulExecs": 280,
+    "signalsOnInteractiveBashPids": {
+      "SIGTTIN": 0,
+      "SIGTTOU": 0,
+      "SIGSTOP": 0,
+      "SIGCONT": 0,
+      "SIGINT": 0,
+      "SIGTERM": 0
+    },
+    "interactiveBash": 0,
+    "activatedShim": 1,
+    "installedCli": 3,
+    "documentBroker": 1,
+    "nativeGh": 1,
+    "exactNativeGhArgv": 1,
+    "rawDiagnosticUploaded": false
+  },
+  "admissionDiagnostic": {
+    "qualification": false,
+    "rawDiagnosticUploaded": false,
+    "traceStatus": "complete",
+    "installedChain": "observed",
+    "psBinding": "namespace_free_process_graph",
+    "installedAdmission": "foreground_guard_passed",
+    "installedCli": {
+      "allInstalledCli": 3,
+      "ghCliCandidates": 1,
+      "shellEntryCli": 2,
+      "otherCommandCli": 0,
+      "unknownCli": 0
+    },
+    "localLineage": "observed",
+    "nativeBackend": {
+      "tmuxAvailabilityProbes": 1,
+      "tmuxProbeExits": {
+        "zero": 1,
+        "nonzero": 0,
+        "unverified": 0
+      },
+      "tmuxProbeEnvironment": {
+        "status": "observed",
+        "completeExecEnvironments": 1,
+        "ldLibraryPathPresent": true,
+        "ldLibraryPathNonempty": true,
+        "ldLibraryPathOrigPresent": false,
+        "ldLibraryPathOrigNonempty": false
+      },
+      "tmuxNewSessions": 1,
+      "tmuxNewWindows": 1,
+      "plainBash": 2,
+      "bashCommand": 1,
+      "tmuxBashHandoffs": 0
+    },
+    "psCandidates": 1,
+    "installedEnvironment": {
+      "status": "observed",
+      "lifecycleEventNonempty": false,
+      "classicArgvNonempty": false,
+      "classicArgvWithinLimit": true,
+      "classicRunRecordMatches": false,
+      "packageJsonPresent": false,
+      "lifecycleScriptPresent": false,
+      "berryBinNonempty": false,
+      "projectCwdNonempty": false,
+      "inPackageScript": false
+    },
+    "collectorWindow": "observed",
+    "standardFds": {
+      "stdin": {
+        "tcgetsCalls": 8,
+        "tcgetsStatus": "success",
+        "winsizeCalls": 0,
+        "winsizeStatus": "unobserved"
+      },
+      "stdout": {
+        "tcgetsCalls": 11,
+        "tcgetsStatus": "success",
+        "winsizeCalls": 0,
+        "winsizeStatus": "unobserved"
+      },
+      "stderr": {
+        "tcgetsCalls": 11,
+        "tcgetsStatus": "success",
+        "winsizeCalls": 0,
+        "winsizeStatus": "unobserved"
+      }
+    },
+    "boundPsCandidates": 1,
+    "psObservation": {
+      "status": "observed",
+      "procStatus": "consistent",
+      "exitCode": 0,
+      "processGroup": 4290,
+      "terminalGroup": 4290,
+      "processState": "S",
+      "sessionLeader": false,
+      "foregroundGroupMatches": true,
+      "observedGuard": "foreground_guard_passed",
+      "proc": {
+        "pid": 4290,
+        "parentPid": 4242,
+        "processGroup": 4290,
+        "session": 4242,
+        "ttyNumber": 34817,
+        "terminalGroup": 4290,
+        "processState": "S"
+      }
+    }
+  },
+  "independentOracle": {
+    "renderedRows": 38,
+    "renderedExcerpts": 26,
+    "script": {
+      "step": "UNKNOWN STEP",
+      "commands": [
+        "make check VERBOSE=yes",
+        "git diff --exit-code"
+      ],
+      "identitySha256": "191e27c3baa448589b9ec434eccc85d8ef49af1a517601f8692c6cc3eabe35fd",
+      "expectedJobs": 6,
+      "displayedJobs": 6,
+      "displayedFailureJobs": 3,
+      "displayedSiblingJobs": 3,
+      "locations": [
+        {
+          "job": "windows (arm64)",
+          "role": "failure",
+          "occurrence": 2,
+          "step": "UNKNOWN STEP",
+          "runLine": 2367,
+          "echoStartLine": 2368,
+          "echoEndLine": 2369,
+          "headerEndLine": 2375,
+          "scopeEndLine": 5423,
+          "nativeResultRows": 2,
+          "displayedResultRows": 2,
+          "resultLines": [
+            2597,
+            2626
+          ]
+        },
+        {
+          "job": "windows (i386)",
+          "role": "failure",
+          "occurrence": 3,
+          "step": "UNKNOWN STEP",
+          "runLine": 6631,
+          "echoStartLine": 6632,
+          "echoEndLine": 6633,
+          "headerEndLine": 6639,
+          "scopeEndLine": 9670,
+          "nativeResultRows": 2,
+          "displayedResultRows": 2,
+          "resultLines": [
+            6844,
+            6873
+          ]
+        },
+        {
+          "job": "windows (amd64)",
+          "role": "failure",
+          "occurrence": 18,
+          "step": "UNKNOWN STEP",
+          "runLine": 27521,
+          "echoStartLine": 27522,
+          "echoEndLine": 27523,
+          "headerEndLine": 27529,
+          "scopeEndLine": 30560,
+          "nativeResultRows": 2,
+          "displayedResultRows": 2,
+          "resultLines": [
+            27734,
+            27763
+          ]
+        },
+        {
+          "job": "macos (arm64)",
+          "role": "sibling",
+          "occurrence": 1,
+          "step": "UNKNOWN STEP",
+          "runLine": 862,
+          "echoStartLine": 863,
+          "echoEndLine": 864,
+          "headerEndLine": 870,
+          "scopeEndLine": 1031,
+          "nativeResultRows": 1,
+          "displayedResultRows": 1,
+          "resultLines": [
+            1014
+          ]
+        },
+        {
+          "job": "macos (amd64)",
+          "role": "sibling",
+          "occurrence": 21,
+          "step": "UNKNOWN STEP",
+          "runLine": 33748,
+          "echoStartLine": 33749,
+          "echoEndLine": 33750,
+          "headerEndLine": 33756,
+          "scopeEndLine": 33917,
+          "nativeResultRows": 1,
+          "displayedResultRows": 1,
+          "resultLines": [
+            33900
+          ]
+        },
+        {
+          "job": "linux (amd64)",
+          "role": "sibling",
+          "occurrence": 9,
+          "step": "UNKNOWN STEP",
+          "runLine": 17128,
+          "echoStartLine": 17129,
+          "echoEndLine": 17130,
+          "headerEndLine": 17139,
+          "scopeEndLine": 17331,
+          "nativeResultRows": 1,
+          "displayedResultRows": 1,
+          "resultLines": [
+            17310
+          ]
+        }
+      ]
+    }
+  },
+  "recovery": {
+    "originalBytes": 5079389,
+    "originalSHA256": "b6b59bd18dc4b26387e755a906adb41119d05612d2639ad06b0384c74a1f3d7c",
+    "recoveredSHA256": "b6b59bd18dc4b26387e755a906adb41119d05612d2639ad06b0384c74a1f3d7c",
+    "byteExact": true,
+    "rawDirectoryMode": "0700",
+    "rawFileMode": "0600",
+    "rawUploaded": false
+  },
+  "firstView": {
+    "bytes": 8703,
+    "lines": 116,
+    "sha256": "aa2d107b76aac2bd74773ea7332a824b689b62896ea283ccf29a8ee65d51d1be"
+  },
+  "modelRecoveryDiagnostic": {
+    "qualification": false,
+    "rawAnswerUploaded": false,
+    "status": "observed",
+    "fields": {
+      "receipt": {
+        "present": true,
+        "jsonType": "string",
+        "characters": 43,
+        "charactersCapped": false,
+        "exactMatch": true,
+        "canonicalShape": true,
+        "asciiWhitespaceOnlyDifference": false,
+        "asciiCaseOnlyDifference": false,
+        "identifierOnlyMatch": false,
+        "recallCommandOnlyMatch": false,
+        "fullOutputFooterOnlyMatch": false
+      },
+      "original_sha256": {
+        "present": true,
+        "jsonType": "string",
+        "characters": 64,
+        "charactersCapped": false,
+        "exactMatch": true,
+        "canonicalShape": true,
+        "asciiWhitespaceOnlyDifference": false,
+        "asciiCaseOnlyDifference": false
+      }
+    }
+  },
+  "modelAnswerDiagnostic": {
+    "qualification": false,
+    "rawAnswerUploaded": false,
+    "group": "windows",
+    "expectedJobs": 3,
+    "returnedRows": 3,
+    "missingExpectedJobs": 3,
+    "unexpectedUniqueLabels": 3,
+    "duplicateLabelRows": 0,
+    "invalidLabelRows": 0,
+    "markerOnlySourceRows": 3,
+    "caseOnlySourceRows": 0,
+    "sourceRowsMatchedWithoutLabel": 3,
+    "distinctSourceJobsMatchedWithoutLabel": 3
+  },
+  "error": "model job attribution differs"
+}

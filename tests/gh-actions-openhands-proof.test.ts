@@ -43,17 +43,19 @@ try:
             console, lean, node = root / "openhands", root / "lean.js", root / "node"
             console.write_text("synthetic official entrypoint")
             candidate, original = "c" * 40, b"private original source must not be published\n"
+            identifier = "gh-actions:" + "a" * 32
             digest = smoke.SHA(original)
             answer = r["answer"]
             answer["original_sha256"] = digest
-            observed = {"answer": answer, "receipt": answer["receipt"], "originalSHA256": digest,
+            answer.update(r.get("recoveryAnswerOverrides", {}))
+            observed = {"answer": answer, "receipt": identifier, "originalSHA256": digest,
                         "originalBytes": len(original), "modelView": r["view"]}
             oracle = {"script": r["script"], "renderedRows": 6, "renderedExcerpts": 6}
             (source / "fixtures/gh-actions/jq-mixed-script-expectation.json").write_text(json.dumps(r["expected"]))
             (evidence / "package-provenance.json").write_text(json.dumps({"source": candidate, "run": "1", "runAttempt": "1"}))
             raw = home / ".cache/hugr-lean/gh-actions"
             raw.mkdir(parents=True, mode=0o700)
-            raw_file = raw / (answer["receipt"].removeprefix("gh-actions:") + ".json")
+            raw_file = raw / (identifier.removeprefix("gh-actions:") + ".json")
             raw_file.write_text("private recovery record"); raw_file.chmod(0o600)
             counters = {"distribution": 0, "host": 0}
             def distribution(_lean):
@@ -72,7 +74,7 @@ try:
                 elif argv == [str(root / "tmux"), "-L", "openhands", "list-sessions"]: result.returncode = 1
                 elif argv == ["git", "rev-parse", "HEAD"]: result.stdout = (candidate + "\n").encode()
                 elif argv == [str(node), str(lean), "on"]: result.stdout = b"on\n"
-                elif argv == [str(node), str(lean), "recall", answer["receipt"]]: result.stdout = original
+                elif argv == [str(node), str(lean), "recall", identifier]: result.stdout = original
                 elif len(argv) > 1 and argv[1] == str(source / "scripts/gh-actions-script-proof.mjs"):
                     result.stdout = json.dumps(oracle).encode()
                     if r.get("oracleFailure"): result.returncode = 1
@@ -156,6 +158,107 @@ function answerFixture(): Row {
       ...siblings.map(row => ({ ...row, role: "sibling", resultLines: [row.line] }))] } };
 }
 
+test("wrong recovery fields retain bounded diagnostics and remain failed before integrity gates", () => {
+  const originalDigest = createHash("sha256").update("private original source must not be published\n").digest("hex");
+  for (const field of ["receipt", "original_sha256"]) {
+    const wrong = field === "receipt" ? "gh-actions:" + "d".repeat(32) : "d".repeat(64);
+    const request: Row = { kind: "answer-receipt", view, ...answerFixture(), recoveryAnswerOverrides: { [field]: wrong } };
+    const result = probe(request);
+    assert.equal(result.accepted, true);
+    const { receipt: saved, checks } = result.value;
+    assert.equal(result.value.exitCode, 1);
+    assert.equal(result.value.viewPublished, false);
+    assert.equal(saved.status, "failed");
+    assert.equal(saved.compactHarnessSupport, "pending");
+    assert.equal(saved.proofStage, "model_answer");
+    assert.equal(saved.error, "model did not reproduce the fresh observed receipt and digest");
+    assert.equal(saved.independentOracle.renderedRows, 6);
+    assert.equal(saved.recovery.byteExact, true);
+    assert.equal(saved.recovery.originalSHA256, originalDigest);
+    assert.equal(saved.firstView.bytes, Buffer.byteLength(view));
+    assert.equal(saved.modelRecoveryDiagnostic.qualification, false);
+    assert.equal(saved.modelRecoveryDiagnostic.rawAnswerUploaded, false);
+    assert.equal(saved.modelRecoveryDiagnostic.status, "observed");
+    for (const key of ["receipt", "original_sha256"]) {
+      const shape = saved.modelRecoveryDiagnostic.fields[key];
+      assert.equal(shape.present, true);
+      assert.equal(shape.jsonType, "string");
+      assert.equal(shape.characters, key === "receipt" ? receipt.length : 64);
+      assert.equal(shape.charactersCapped, false);
+      assert.equal(shape.canonicalShape, true);
+      assert.equal(shape.exactMatch, key !== field);
+      assert.equal(shape.asciiWhitespaceOnlyDifference, false);
+      assert.equal(shape.asciiCaseOnlyDifference, false);
+    }
+    assert.equal(JSON.stringify(saved.modelRecoveryDiagnostic).includes(wrong), false);
+    for (const key of ["conversation", "trace", "distributionUnchangedAfter", "hostInstallationAfter", "harnessUnchangedAfter",
+      "nativeEvidenceVerifiedBeforeHostIntegrity"]) assert.equal(saved[key], undefined, key);
+    assert.deepEqual(checks, { distribution: 1, host: 2 });
+  }
+});
+
+test("recovery shape classification never accepts trimmed, case-changed or wrapped values", () => {
+  const originalDigest = createHash("sha256").update("private original source must not be published\n").digest("hex");
+  const variants: [string, string, string][] = [
+    ["receipt", ` ${receipt}\n`, "asciiWhitespaceOnlyDifference"],
+    ["original_sha256", `\t${originalDigest} `, "asciiWhitespaceOnlyDifference"],
+    ["receipt", receipt.toUpperCase(), "asciiCaseOnlyDifference"],
+    ["original_sha256", originalDigest.toUpperCase(), "asciiCaseOnlyDifference"],
+    ["receipt", receipt.slice("gh-actions:".length), "identifierOnlyMatch"],
+    ["receipt", `hugr-lean recall ${receipt}`, "recallCommandOnlyMatch"],
+    ["receipt", `[full output: hugr-lean recall ${receipt}]`, "fullOutputFooterOnlyMatch"],
+  ];
+  for (const [field, value, classification] of variants) {
+    const result = probe({ kind: "answer-receipt", view, ...answerFixture(), recoveryAnswerOverrides: { [field]: value } });
+    assert.equal(result.accepted, true);
+    assert.equal(result.value.exitCode, 1);
+    const saved = result.value.receipt;
+    assert.equal(saved.status, "failed");
+    assert.equal(saved.error, "model did not reproduce the fresh observed receipt and digest");
+    assert.equal(saved.modelRecoveryDiagnostic.fields[field].exactMatch, false);
+    assert.equal(saved.modelRecoveryDiagnostic.fields[field][classification], true);
+    assert.equal(saved.distributionUnchangedAfter, undefined);
+    assert.equal(saved.harnessUnchangedAfter, undefined);
+  }
+});
+
+test("recovery diagnostics expose only bounded shapes even for private text and non-string fields", () => {
+  const canary = "synthetic-private-label-canary";
+  const variants: [unknown, string, number | null, boolean][] = [
+    [canary, "string", canary.length, false], [canary.repeat(700), "string", 16 * 1024, true],
+    [null, "null", null, false], [true, "boolean", null, false], [123, "number", null, false],
+    [[canary], "array", null, false], [{ [canary]: canary }, "object", null, false],
+  ];
+  for (const [value, kind, characters, capped] of variants) {
+    const result = probe({ kind: "answer-receipt", view, ...answerFixture(),
+      recoveryAnswerOverrides: { receipt: value, original_sha256: value } });
+    assert.equal(result.accepted, true);
+    assert.equal(result.value.exitCode, 1);
+    assert.equal(result.value.receipt.status, "failed");
+    const diagnostic = result.value.receipt.modelRecoveryDiagnostic;
+    for (const field of ["receipt", "original_sha256"]) {
+      assert.equal(diagnostic.fields[field].jsonType, kind);
+      assert.equal(diagnostic.fields[field].characters, characters);
+      assert.equal(diagnostic.fields[field].charactersCapped, capped);
+      assert.equal(diagnostic.fields[field].exactMatch, false);
+      assert.equal(diagnostic.fields[field].canonicalShape, false);
+      assert.equal(diagnostic.fields[field].asciiWhitespaceOnlyDifference, false);
+      assert.equal(diagnostic.fields[field].asciiCaseOnlyDifference, false);
+    }
+    assert.ok(JSON.stringify(diagnostic).length < 1500);
+    assert.equal(JSON.stringify(result.value.receipt).includes(canary), false);
+    assert.equal(JSON.stringify(diagnostic).includes(createHash("sha256").update(canary).digest("hex")), false);
+    assert.deepEqual(result.value.checks, { distribution: 1, host: 2 });
+  }
+  const missing: Row = { kind: "answer-receipt", view, ...answerFixture() };
+  delete missing.answer.receipt;
+  const result = probe(missing);
+  assert.equal(result.accepted, true);
+  assert.equal(result.value.exitCode, 1);
+  assert.equal(result.value.receipt.error, "model answer schema differs");
+  assert.equal(result.value.receipt.modelRecoveryDiagnostic.fields.receipt.present, false);
+});
+
 test("a wrong model label retains verified source facts with bounded counts and remains failed before integrity gates", () => {
   for (const group of ["windows", "siblings"]) for (const label of ["synthetic-private-label-canary", null]) {
     const request: Row = { kind: "answer-receipt", view, ...answerFixture() };
@@ -201,6 +304,7 @@ test("duplicate model labels remain rejected and diagnostics never replace later
     assert.equal(failed.value.receipt.distributionUnchangedAfter, undefined);
     assert.equal(failed.value.receipt.harnessUnchangedAfter, undefined);
     assert.equal(failed.value.receipt.modelAnswerDiagnostic, undefined);
+    assert.equal(Boolean(failed.value.receipt.modelRecoveryDiagnostic), failure === "integrityFailure");
     assert.equal(failed.value.receipt.proofStage, failure === "oracleFailure" ? "source_oracle" : "installed_candidate_integrity");
     assert.equal(Boolean(failed.value.receipt.independentOracle), failure === "integrityFailure");
     assert.deepEqual(failed.value.checks, { distribution: failure === "integrityFailure" ? 2 : 1, host: 2 });
@@ -213,6 +317,8 @@ test("duplicate model labels remain rejected and diagnostics never replace later
   assert.equal(passed.value.receipt.distributionUnchangedAfter, true);
   assert.equal(passed.value.receipt.harnessUnchangedAfter, true);
   assert.equal(passed.value.receipt.modelAnswerDiagnostic, undefined);
+  assert.equal(passed.value.receipt.modelRecoveryDiagnostic.fields.receipt.exactMatch, true);
+  assert.equal(passed.value.receipt.modelRecoveryDiagnostic.fields.original_sha256.exactMatch, true);
   assert.deepEqual(passed.value.checks, { distribution: 2, host: 3 });
 });
 
@@ -267,8 +373,16 @@ test("the receipt pins a generic heading-reading prompt without supplying the ex
   assert.equal(result.value.receipt.promptSHA256, createHash("sha256").update(promptText).digest("hex"));
   assert.ok(promptText.includes("— #N JOB | STEP | L..."));
   assert.ok(promptText.includes("is not part of JOB"));
+  const exampleJob = "EXAMPLE_JOB (example_arch)", exampleStep = "EXAMPLE_STEP";
+  assert.ok(promptText.includes(`Fictional grammar example: "— #7 ${exampleJob} | ${exampleStep} | L20"`));
+  assert.ok(promptText.includes(`gives job: "${exampleJob}"`));
+  assert.ok(promptText.includes('Discard only the one leading block\nmarker "#N " before JOB; preserve JOB itself verbatim.'));
+  assert.ok(promptText.includes("placeholders, not evidence for the answer"));
   const expected = JSON.parse(readFileSync(new URL("../fixtures/gh-actions/jq-mixed-script-expectation.json", import.meta.url), "utf8"));
-  for (const label of [...expected.failedJobs, ...expected.siblingJobs]) assert.equal(promptText.includes(label), false);
+  const sourceValues = [...expected.failedJobs, ...expected.siblingJobs, ...expected.commands,
+    expected.failureBody, expected.siblingBody];
+  for (const value of sourceValues) assert.equal(promptText.includes(value), false);
+  for (const placeholder of [exampleJob, exampleStep]) assert.equal(JSON.stringify(expected).includes(placeholder), false);
 });
 
 function fixture(options: { poll?: boolean; finish?: boolean; started?: number; context?: boolean; stringContext?: boolean } = {}): Row {

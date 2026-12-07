@@ -13,6 +13,8 @@ from docker_ps_trace import HEX, decode, events, executable
 from gh_actions_admission_diagnostic import _binding, _chain, _descriptor, _ps_observation, _ps_target
 from gh_actions_codex_proof import ARGV, SHA, ProofError, check, clone_pid_mapping, tool_environment_proof
 from gh_actions_codex_diagnostic import unexpected_exec_diagnostic
+from gh_actions_codex_probe_diagnostic import foreground_probe_write_diagnostic
+from gh_actions_codex_ps_setup import foreground_pipe_setup_proof, original_auxiliary_events
 from gh_actions_codex_auxiliary import auxiliary_proof, infocmp_candidate, native_threads
 from gh_actions_openhands_trace import installed_cli_calls, scoped_trace
 from gh_actions_trace import _descriptor_path, _terminal_write
@@ -64,7 +66,7 @@ def complete_native_scope(raw, target, native, node, lean):
         check(source.is_file() and not source.is_symlink(), "native scope is missing an activated family file")
         with source.open() as lines:
             for line in lines:
-                write = re.match(r"[0-9]+\.[0-9]+ writev?\([12]<([^>]+)>", line)
+                write = re.match(r"[0-9]+\.[0-9]+ writev?\([0-9]+<([^>]+)>", line)
                 sink = _descriptor(write[1]) if write else None
                 if sink is not None and re.fullmatch(rb"pipe:\[[0-9]+\]", sink):
                     pipe_sinks.add(sink)
@@ -72,19 +74,19 @@ def complete_native_scope(raw, target, native, node, lean):
     # A missing birth edge must not silently discard an orphan terminal writer.
     # Retain its whole file too; the proof will reject any writer at the chosen
     # sink outside the bound family (except the shell's surrounding prompts).
-    terminal_writers, pipe_writers = set(), set()
+    terminal_writers, pipe_writers, pipe_readers = set(), set(), set()
     for file in raw.parent.glob(raw.name + ".[0-9]*"):
         with file.open() as lines:
             for line in lines:
-                write = re.match(r"[0-9]+\.[0-9]+ writev?\([0-9]+<([^>]+)>", line)
-                if not write:
+                io = re.match(r"[0-9]+\.[0-9]+ (read|writev?)\([0-9]+<([^>]+)>", line)
+                if not io:
                     continue
                 pid = int(file.name.rsplit(".", 1)[1])
-                if re.fullmatch(r"/dev/pts/[0-9]+", _descriptor_path(write[1])):
+                if io[1] != "read" and re.fullmatch(r"/dev/pts/[0-9]+", _descriptor_path(io[2])):
                     terminal_writers.add(pid)
-                if _descriptor(write[1]) in pipe_sinks:
-                    pipe_writers.add(pid)
-    selected.update(terminal_writers | pipe_writers)
+                if _descriptor(io[2]) in pipe_sinks:
+                    (pipe_readers if io[1] == "read" else pipe_writers).add(pid)
+    selected.update(terminal_writers | pipe_writers | pipe_readers)
     for pid in selected:
         source, destination = Path(str(raw) + "." + str(pid)), Path(str(target) + "." + str(pid))
         check(source.is_file() and destination.is_file() and not source.is_symlink() and not destination.is_symlink(),
@@ -92,7 +94,8 @@ def complete_native_scope(raw, target, native, node, lean):
         shutil.copyfile(source, destination)
     result.update({"scope": "lifecycle_complete_cli_native_family_and_terminal_writer_io",
                    "completeFamilyFiles": len(family), "completeTerminalWriterFiles": len(terminal_writers - family),
-                   "completeAuxiliaryPipeWriterFiles": len(pipe_writers - family)})
+                   "completeAuxiliaryPipeWriterFiles": len(pipe_writers - family),
+                   "completeAuxiliaryPipeReaderFiles": len(pipe_readers - family)})
     return result
 
 
@@ -297,13 +300,23 @@ def native_write_proof(prefix, native, node, lean, global_root, *, exec_script, 
         raise error
     try:
         native_end = _exit(observed, native_members, begin["time"], "native gh")
-        auxiliary_pids, auxiliary = auxiliary_proof(prefix, observed, incoming, members, native_members, begin, chain,
+        auxiliary_pids, auxiliary = auxiliary_proof(prefix, original_auxiliary_events(observed), incoming, members, native_members, begin, chain,
             ps, native_end, helpers, infocmp_binary, expected_infocmp_sha256)
     except ProofError as error:
         error.nativeDiagnostic = unexpected_exec_diagnostic(unexpected, native_family, begin, observed, incoming,
                                                            shell_family, control_prefixes)
         raise
+    auxiliary["syscallSubset"] = ["execve", "read", "write", "writev", "clone", "clone3", "exit", "exit_group"]
+    auxiliary["additionalDataOperationsRejected"] = ["sendmsg", "sendmmsg"]
     permitted += [event for event, _ in helpers]
+    try:
+        setup_writes, setup = foreground_pipe_setup_proof(observed, ps, incoming[ps["pid"]], collector)
+    except ProofError as error:
+        rejected = next((event for event in observed if event["pid"] == ps["pid"] and event["time"] < ps["time"] and
+                         event["body"].startswith(("write(", "writev("))), ps)
+        error.nativeDiagnostic = foreground_probe_write_diagnostic(observed, ps, incoming[ps["pid"]],
+                                                                   ps_end, auxiliary, rejected)
+        raise
     check(not any(event["pid"] == shell["pid"] and event["time"] > shell["time"] for event, _ in launches),
           "native fallback interactive shell replaced itself")
     for pid, started in members.items():
@@ -353,7 +366,14 @@ def native_write_proof(prefix, native, node, lean, global_root, *, exec_script, 
             check(mapping[1] not in exited, "native fallback cloned a previously exited process identity")
         # ps stdout/stderr stay in the complete private trace, never the receipt.
         if pid == ps["pid"]:
-            _probe_write(event, probe_destinations)
+            if event in setup_writes:
+                continue  # Individually proved fresh CLOEXEC pipe seed, never arbitrary pre-exec output.
+            try:
+                _probe_write(event, probe_destinations)
+            except ProofError as error:
+                error.nativeDiagnostic = foreground_probe_write_diagnostic(observed, ps, incoming[ps["pid"]],
+                                                                           ps_end, auxiliary, event)
+                raise
             continue
         write = _write(event)
         if write is None:
@@ -394,6 +414,7 @@ def native_write_proof(prefix, native, node, lean, global_root, *, exec_script, 
             "installedShimSHA256": expected_shim_sha256, "installedShimUnchangedAfter": True,
             "explicitPIDNamespaceEdges": True, "completeNativeFamilyFiles": len(native_family),
             "nativeThreadGroupMembers": sorted(native_members), "auxiliaryProcesses": auxiliary,
+            "foregroundRuntimeSetup": setup,
             "admission": facts, "terminalSink": next(iter(sinks)), "toolEnvironment": environment,
             "bufferOrder": "per fd, accepted buffers concatenated in strace syscall-entry record order",
             "baselineInvocation": "separate ordinary pipe/redirection controls", "interruptedZeroByteWrites": interrupted,
