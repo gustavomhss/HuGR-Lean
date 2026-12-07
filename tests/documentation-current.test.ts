@@ -78,7 +78,11 @@ test("public benchmark table uses original units, evidence counts and consistent
   const get = (name: string) => {
     const matches = rows.filter(row => row[0] === name);
     assert.equal(matches.length, 1, "ambiguous measurement row: " + name);
-    return matches[0];
+    const row = matches[0];
+    assert.ok(row && row.length === 4);
+    const [label, native, compact, percentage] = row;
+    assert.ok(label && native && compact && percentage);
+    return [label, native, compact, percentage] as const;
   };
   const dockerRoot = "fixtures/profiles/docker-ps/";
   const receipt = JSON.parse(read(dockerRoot + "receipt.json"));
@@ -94,7 +98,9 @@ test("public benchmark table uses original units, evidence counts and consistent
   }
   const turbo = read("docs/benchmark/turbo-warnings.md").match(/\| UTF-8 bytes \| ([\d,]+) \| ([\d,]+) \|/);
   assert.ok(turbo);
-  const [a,b] = [number(turbo[1]),number(turbo[2])];
+  const [, turboNative, turboCompact] = turbo;
+  assert.ok(turboNative && turboCompact);
+  const [a,b] = [number(turboNative),number(turboCompact)] as const;
   assert.ok(index.includes(`Native ${turbo[1]} → Lean ${turbo[2]} bytes (${reduction(a,b,2)}%)`));
   const httpNames = ["GitHub repositories","GitHub issues","World Bank population","Pokémon","World Bank countries","npm registry","Codeberg projects (holdout)","GitLab projects (holdout)"];
   const http = httpNames.map(name => get(name));
