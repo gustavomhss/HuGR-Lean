@@ -1,0 +1,171 @@
+name: qualify prospective native stop diagnostics on Linux
+
+on:
+  push:
+    branches: [codex/lean-native-stop-followup-*]
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact commit selected by the workflow ref; must equal checkout and workflow SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+concurrency:
+  group: native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
+
+env:
+  CANDIDATE_SHA: ${{ inputs.candidate_sha || github.sha }}
+  GITHUB_WORKFLOW_SHA: ${{ github.workflow_sha }}
+
+jobs:
+  linux_local_fixture:
+    name: Linux local fixture and owned process diagnostics
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      INTEGRATION_EVIDENCE: ${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+      NATIVE_STOP_IDENTITY_PATH: ${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/candidate-identity.json
+      L99_NATIVE_DEPENDENCIES_ROOT: ${{ runner.temp }}/native-stop-dependencies
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare fresh evidence and select the official Node distribution
+        run: |
+          set -euo pipefail
+          mkdir -p "$INTEGRATION_EVIDENCE"
+          test ! -e diagnostics/native-stop-repro/run-1
+          bash scripts/observed-output/integration-runtime.sh 2>&1 | tee "$INTEGRATION_EVIDENCE/node-runtime.log"
+      - name: Verify exact candidate and additions since delivered P12 closure
+        id: identity
+        run: |
+          set -euo pipefail
+          node scripts/observed-output/native-stop-diagnostic/ci-identity.mjs 2>&1 | tee "$INTEGRATION_EVIDENCE/identity.log"
+      - name: Install the package dependencies without scripts
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tee "$INTEGRATION_EVIDENCE/npm-ci.log"
+      - name: Prepare pinned host and complete native dependencies
+        run: |
+          set -euo pipefail
+          test -x /usr/bin/unshare
+          npm install --prefix "$RUNNER_TEMP/native-stop-host" --save-exact --ignore-scripts --no-audit --no-fund \
+            opencode-linux-x64@1.18.17 2>&1 | tee "$INTEGRATION_EVIDENCE/opencode-install.log"
+          node scripts/observed-output/codemode-native-dependencies-install.mjs \
+            --npm-cli "$(realpath "$(command -v npm)")" \
+            --out "$L99_NATIVE_DEPENDENCIES_ROOT" \
+            --evidence "$INTEGRATION_EVIDENCE/native-dependency-installation" \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/native-dependency-installation.log"
+      - name: Check structure, types, focused lifecycle tests and build
+        run: |
+          set -euo pipefail
+          export L99_NATIVE_NPM_CLI="$(realpath "$(command -v npm)")"
+          npm run structure 2>&1 | tee "$INTEGRATION_EVIDENCE/structure.log"
+          npm run typecheck 2>&1 | tee "$INTEGRATION_EVIDENCE/typecheck.log"
+          python3 diagnostics/native-stop-repro/test_runtime_guard.py 2>&1 | tee "$INTEGRATION_EVIDENCE/runtime-guard-tests.log"
+          node --max-old-space-size=384 --import tsx --test --test-concurrency=1 --test-reporter=tap \
+            tests/observed-output-native-stop-diagnostic.test.ts \
+            tests/observed-output-utility-client-lifecycle.test.ts \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/focused-tests.tap"
+          npm run build 2>&1 | tee "$INTEGRATION_EVIDENCE/build.log"
+          git diff --exit-code
+      - name: Verify the local fixture inputs without executing OpenCode
+        run: |
+          set -euo pipefail
+          python3 diagnostics/native-stop-repro/launch-one.py --verify-only \
+            --node "$(realpath "$(command -v node)")" \
+            --opencode "$RUNNER_TEMP/native-stop-host/node_modules/opencode-linux-x64/bin/opencode" \
+            --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" --observer diagnostic \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/fixture-input-verification.log"
+      - name: Run one synthetic fixture in an isolated user and network namespace
+        id: fixture
+        run: |
+          set -euo pipefail
+          test ! -e diagnostics/native-stop-repro/run-1
+          python3 diagnostics/native-stop-repro/launch-one.py --run-one-local-fixture \
+            --node "$(realpath "$(command -v node)")" \
+            --opencode "$RUNNER_TEMP/native-stop-host/node_modules/opencode-linux-x64/bin/opencode" \
+            --native-dependencies-root "$L99_NATIVE_DEPENDENCIES_ROOT" --observer diagnostic \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/local-fixture.log"
+      - name: Require exact local answer, SDK usage, captures and complete owned cleanup
+        if: ${{ always() && steps.identity.outcome == 'success' && steps.fixture.outcome != 'skipped' }}
+        env:
+          NATIVE_STOP_IDENTITY_PATH: ${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/result-identity.json
+        run: |
+          set -euo pipefail
+          node scripts/observed-output/native-stop-diagnostic/ci-identity.mjs \
+            --check-local-result diagnostics/native-stop-repro/run-1 \
+            2>&1 | tee "$INTEGRATION_EVIDENCE/result-verification.log"
+      - name: Inventory retained evidence and explicit upload exclusions
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import fnmatch
+          import hashlib
+          import json
+          import os
+          import pathlib
+
+          evidence = pathlib.Path(os.environ['INTEGRATION_EVIDENCE'])
+          evidence.mkdir(parents=True, exist_ok=True)
+          roots = {'ci': evidence, 'fixture': pathlib.Path('diagnostics/native-stop-repro/run-1')}
+          entries = []
+          for label, root in roots.items():
+              if not root.exists():
+                  continue
+              for file in sorted(root.rglob('*')):
+                  if file.is_dir():
+                      continue
+                  relative = file.relative_to(root)
+                  if label == 'ci' and str(relative) == 'upload-manifest.json':
+                      continue
+                  excluded = any(part in {'node_modules', 'cache', 'data', 'state', 'home', 'tmp'} for part in relative.parts)
+                  excluded |= label == 'fixture' and relative.parts[0] == 'native-runtime'
+                  excluded |= any(part.startswith('.') for part in relative.parts)
+                  excluded |= any(fnmatch.fnmatch(file.name.lower(), pattern) for pattern in ('*.db*', '*.sqlite*'))
+                  row = {'root': label, 'path': relative.as_posix(), 'excluded': excluded}
+                  if file.is_symlink():
+                      row.update({'excluded': True, 'reason': 'symbolic link; not read'})
+                  else:
+                      row['bytes'] = file.stat().st_size
+                      if not excluded:
+                          with file.open('rb') as content:
+                              row['sha256'] = hashlib.file_digest(content, 'sha256').hexdigest()
+                  entries.append(row)
+          record = {'scope': 'Local-fixture evidence only; excluded runtimes, caches and databases are not uploaded',
+                    'excludedFileContentsRead': False, 'files': entries}
+          (evidence / 'upload-manifest.json').write_text(json.dumps(record, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-stop-diagnostic-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+            diagnostics/native-stop-repro/run-1
+            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/node_modules/**
+            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/cache/**
+            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/data/**
+            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/state/**
+            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/home/**
+            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/tmp/**
+            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/*.db*
+            !${{ runner.temp }}/lean-native-stop-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}/**/*.sqlite*
+            !diagnostics/native-stop-repro/run-1/native-runtime/**
+            !diagnostics/native-stop-repro/run-1/tmp/**
+            !diagnostics/native-stop-repro/run-1/**/node_modules/**
+            !diagnostics/native-stop-repro/run-1/**/cache/**
+            !diagnostics/native-stop-repro/run-1/**/data/**
+            !diagnostics/native-stop-repro/run-1/**/state/**
+            !diagnostics/native-stop-repro/run-1/**/home/**
+            !diagnostics/native-stop-repro/run-1/**/*.db*
+            !diagnostics/native-stop-repro/run-1/**/*.sqlite*
+          if-no-files-found: error

@@ -1,0 +1,163 @@
+{
+  "observedAtUtc": "2026-12-07T00:22:30.068997+00:00",
+  "pid": 5,
+  "ppid": 2,
+  "scope": "current exec observer only; historical P12 membership unknown",
+  "files": {
+    "/proc/self/cgroup": "0::/\n",
+    "/sys/fs/cgroup/cgroup.controllers": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/cgroup.events": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/cgroup.type": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/memory.max": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/memory.high": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/memory.current": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/memory.peak": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/memory.events": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/memory.events.local": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/memory.swap.max": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/memory.swap.current": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/memory.swap.peak": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/memory.swap.events": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/pids.max": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/pids.current": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/pids.peak": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/pids.events": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/cpu.max": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/cpu.stat": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/memory.pressure": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/cpu.pressure": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    },
+    "/sys/fs/cgroup/io.pressure": {
+      "error": "FileNotFoundError",
+      "errno": 2
+    }
+  },
+  "cgroupMounts": [],
+  "meminfo": {
+    "MemTotal": "10206448 kB",
+    "MemAvailable": "1614560 kB",
+    "SwapTotal": "0 kB",
+    "SwapFree": "0 kB"
+  },
+  "ownAncestry": [
+    {
+      "pid": 5,
+      "status": {
+        "Name": "python3",
+        "State": "R (running)",
+        "Pid": "5",
+        "PPid": "2",
+        "NSpid": "5",
+        "VmPeak": "36440 kB",
+        "VmSize": "36440 kB",
+        "VmHWM": "9692 kB",
+        "VmRSS": "9692 kB",
+        "RssAnon": "5352 kB",
+        "RssFile": "4340 kB",
+        "RssShmem": "0 kB",
+        "Threads": "1"
+      },
+      "cgroup": "0::/\n"
+    },
+    {
+      "pid": 2,
+      "status": {
+        "Name": "bash",
+        "State": "S (sleeping)",
+        "Pid": "2",
+        "PPid": "1",
+        "NSpid": "2",
+        "VmPeak": "4636 kB",
+        "VmSize": "4636 kB",
+        "VmHWM": "1988 kB",
+        "VmRSS": "1988 kB",
+        "RssAnon": "364 kB",
+        "RssFile": "1624 kB",
+        "RssShmem": "0 kB",
+        "Threads": "1"
+      },
+      "cgroup": "0::/\n"
+    },
+    {
+      "pid": 1,
+      "status": {
+        "Name": "codex",
+        "State": "S (sleeping)",
+        "Pid": "1",
+        "PPid": "0",
+        "NSpid": "1",
+        "VmPeak": "317400 kB",
+        "VmSize": "317400 kB",
+        "VmHWM": "5984 kB",
+        "VmRSS": "5984 kB",
+        "RssAnon": "4460 kB",
+        "RssFile": "1524 kB",
+        "RssShmem": "0 kB",
+        "Threads": "1"
+      },
+      "cgroup": "0::/\n"
+    }
+  ]
+}

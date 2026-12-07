@@ -1,0 +1,83 @@
+{
+  "scope": "read-only baseline event audit; no parser extension and no reinterpretation of baseline result",
+  "baselineSource": "468dcaacf9ad843f865cf69501f89dff78d8478c",
+  "events": [
+    {
+      "sequence": 72,
+      "receivedAt": 1796603623683,
+      "event": {
+        "id": "evt_24debb902001OFsJNWzIfk53Hv",
+        "type": "project.directories.updated",
+        "properties": {
+          "projectID": "bc0d505f17b55e557d2235c3f5cc2cbf6601289d"
+        }
+      }
+    }
+  ],
+  "sdk": {
+    "name": "@opencode-ai/sdk",
+    "version": "1.18.17",
+    "typePath": "/tmp/l99-native-dependency-installer-source-20261206-r2/node_modules/@opencode-ai/sdk/dist/v2/gen/types.gen.d.ts",
+    "declaration": "export type EventProjectDirectoriesUpdated = {\n    id: string;\n    type: \"project.directories.updated\";\n    properties: {\n        projectID: string;\n    };\n};"
+  },
+  "baseline": {
+    "projectID": "bc0d505f17b55e557d2235c3f5cc2cbf6601289d",
+    "cwd": "/workspace/scratch/0bf89586e39f/native-repro/diagnostics/native-stop-repro/run-1/native-runtime/cwd",
+    "path": "diagnostics/native-stop-repro/run-1/native-runtime/cwd",
+    "exportProjectID": "bc0d505f17b55e557d2235c3f5cc2cbf6601289d",
+    "observationComplete": false,
+    "error": "Native/export transcript inventory is incomplete\n+ actual - expected\n\n+ [\n+   'Unidentified or unsupported native event: project.directories.updated'\n+ ]\n- []\n"
+  },
+  "p12": {
+    "projectID": "global",
+    "cwd": "/tmp/louis100-p12-execution-20261206/native-runtime/cwd",
+    "path": "tmp/louis100-p12-execution-20261206/native-runtime/cwd"
+  },
+  "parserDecision": "Historical nativeTranscript does not recognize this type as metadata; it has no sessionID and is rejected as unidentified/unsupported. This also enters accountingProblems. Unknown-event gate correctly stayed closed.",
+  "interpretationLimit": "The SDK proves event envelope and projectID payload type only; it does not by itself prove semantic harmlessness, a provider cause or reason to relax observation gates.",
+  "decision": "No SSE adapter. Future separate preparation should use a fresh runtime outside Git and verify created projectID=global. Preserve run-1 FAIL and original records.",
+  "sourceFiles": [
+    {
+      "path": "/workspace/scratch/0bf89586e39f/native-repro/diagnostics/native-stop-repro/run-1/native-events.ndjson",
+      "sha256": "fb37138c9423978bc60e4d4075d4a245ed392f0e14491c02bf06b020f9bb4650"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/native-repro/diagnostics/native-stop-repro/run-1/native-session.json",
+      "sha256": "dbdbd1784faa0c7820fa13d666c5c983d464548f41557efe70782bf2a4e72fbf"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/native-repro/diagnostics/native-stop-repro/run-1/session.json",
+      "sha256": "1b5ab7811de9265019965b3e0f4b38ea0c07b8cb5a1b128f588a153ec394f4ad"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/native-repro/diagnostics/native-stop-repro/run-1/report.json",
+      "sha256": "66d9a25ecd3c78195567336a8c4ce3f15f51507503f33340df2d66a7854b8a08"
+    },
+    {
+      "path": "/workspace/scratch/0bf89586e39f/native-repro/diagnostics/native-stop-repro/run-1/preflight/version.stdout",
+      "sha256": "7000788a5cee8a441905da2b118d5f0c19e398e669345a276eae298b2dc87991"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-native-current-1/native-session.json",
+      "sha256": "db0d5bd6f448766d4ab40bf00a735f250bc918c3039251a7079f43ff0a5cece1"
+    },
+    {
+      "path": "/tmp/l99-native-dependency-installer-source-20261206-r2/node_modules/@opencode-ai/sdk/package.json",
+      "sha256": "b7554b1a7a1a82111357b4d10cfb3cd31d356f367d631c85799e54493a0b5736"
+    },
+    {
+      "path": "/tmp/l99-native-dependency-installer-source-20261206-r2/node_modules/@opencode-ai/sdk/dist/v2/gen/types.gen.d.ts",
+      "sha256": "37f5a58fce9ffbfef404ff92d4c5a81226d077309c707939054b38f7e8b537dd"
+    }
+  ],
+  "hostExecuted": false,
+  "providerRequests": false,
+  "codeModified": false,
+  "historicalEvidenceModified": false,
+  "nativeHostPin": {
+    "version": "1.18.17",
+    "sourceCommit": "02546dfc2e4515a4f90aaf9ceb3890df2ac2b479",
+    "binarySHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+    "basis": "CLIENT constants and retained preflight/version.stdout; no host execution in this audit"
+  }
+}

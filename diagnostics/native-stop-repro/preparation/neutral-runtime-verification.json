@@ -1,0 +1,45 @@
+{
+  "schema": "native-stop-prospective-neutral-runtime-preparation-1",
+  "preparedAtUtc": "2026-12-07T00:41:05.676722+00:00",
+  "scope": "prepare only; no additional OpenCode launch",
+  "baselineExecutionSourceCommit": "468dcaacf9ad843f865cf69501f89dff78d8478c",
+  "baselineEvidenceCommit": "0bcc82493b94d5dfcb73140dbaaf8f1c63abb9b9",
+  "newNativeExecutions": 0,
+  "guardTests": {
+    "count": 3,
+    "passed": true,
+    "file": "test_runtime_guard.py",
+    "sha256": "4e25b41ad1bae1b492eaf73308828818a3506ce837c821fa1f42aed9e127994b"
+  },
+  "syntaxChecks": "passed",
+  "verification": {
+    "status": "verified only; no OpenCode executed",
+    "sourceFilesVerified": 70,
+    "historicalCandidateSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1",
+    "inputSHA256": "fc99708b67dd7fe362487d31bd795f6f10b6a3c24568f50e7f0d93e3ceea5623",
+    "nodeSHA256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01",
+    "openCodeSHA256": "2fee0aef0b324aee38da52198a39bc344737996a4f0a9fc7926daafe9a0a28c2",
+    "observer": "baseline",
+    "observerFile": "/workspace/scratch/0bf89586e39f/native-repro/scripts/observed-output/utility-client-lifecycle.mjs",
+    "observerSHA256": "c36f817d1c04c23910529f79743aed1ac98ef41da004f0cc918f75d6e42b2087",
+    "processFile": "/workspace/scratch/0bf89586e39f/native-repro/scripts/observed-output/utility-client-lifecycle-process.mjs",
+    "processSHA256": "0e36cdcbb8679feff921037309edcb5b7dcfdb57cb5abd3c43b69db03370a61b",
+    "helperSHA256": {
+      "launch-one.py": "ca31992f104c03a8e0d0124906b50e2fcd1f8f999892aff2e73bdf50ec450ca9",
+      "run-one.mjs": "85faf50639ffe0ae26ca12aefaa94dabca7aa90d55860de208c6944b4915f85c",
+      "owned-process-probe.mjs": "c1f674297a0406b6cda5b1e80bc26e8edf1daba42239215f679d92945457d4c3",
+      "resource-sampler.mjs": "81b3bf21108f567f1afd1ba8845d46b62e746e620cd020a9cdcc79aa40947e06",
+      "runtime_guard.py": "4a4139dd868adfd4733baff2bde84611f6b164427e2375f98a15f0f78be42843"
+    },
+    "inputConfigMatchesFrozenManifest": true,
+    "explicitTmpAncestry": {
+      "directory": "/tmp",
+      "checkedAncestors": [
+        "/tmp",
+        "/"
+      ],
+      "gitMarkersFound": []
+    }
+  },
+  "baselineReportUnchanged": true
+}

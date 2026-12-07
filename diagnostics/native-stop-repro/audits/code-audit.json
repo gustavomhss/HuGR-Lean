@@ -1,0 +1,71 @@
+{
+  "kind": "read-only-native-stop-source-audit",
+  "repository": "/workspace/scratch/0bf89586e39f/p12-results",
+  "head": "80c272530e37173669b3d5192e2d7b6d383e447d",
+  "sourceVerification": [
+    {
+      "path": "scripts/observed-output/utility-client-lifecycle-process.mjs",
+      "sha256": "0e36cdcbb8679feff921037309edcb5b7dcfdb57cb5abd3c43b69db03370a61b",
+      "matchesFrozen": true,
+      "matchesPinnedEngine": true
+    },
+    {
+      "path": "scripts/observed-output/utility-client-lifecycle-process.py",
+      "sha256": "f836f35d7881bcbee1039501f99aef082550c362651cadf19fbd56f04bdc2e48",
+      "matchesFrozen": true,
+      "matchesPinnedEngine": true
+    },
+    {
+      "path": "scripts/observed-output/utility-client-lifecycle.mjs",
+      "sha256": "c36f817d1c04c23910529f79743aed1ac98ef41da004f0cc918f75d6e42b2087",
+      "matchesFrozen": true,
+      "matchesPinnedEngine": true
+    },
+    {
+      "path": "scripts/observed-output/utility-client-native-events.mjs",
+      "sha256": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1",
+      "matchesFrozen": true,
+      "matchesPinnedEngine": true
+    },
+    {
+      "path": "scripts/observed-output/contract-v11/native-run.mjs",
+      "sha256": "d9b8fb7c15bf059293e7c5636a87547883fdded2ceb3ab0f789f56dab240e5e3",
+      "matchesFrozen": true,
+      "matchesPinnedEngine": true
+    },
+    {
+      "path": "scripts/observed-output/contract-v11/runner.mjs",
+      "sha256": "7f742b8342f3e1c2b461df0e63b935ba9e238af4d6b26931adf36646c5ebe2d6",
+      "matchesFrozen": true,
+      "matchesPinnedEngine": true
+    }
+  ],
+  "receipts": [
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-native-current-1/backend-process.json",
+      "sha256": "7a1f721479adc3364c71f4d9fdbcd435c33ddd31634b09a212021fbca8734d77"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-native-current-1/process.json",
+      "sha256": "4392c46d12fe2a90874a89b865a6b4b9a61aee28d20bab50113c2b989b88f328"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-native-current-1/native-events-status.json",
+      "sha256": "dbb33cea00e549b31d3f56efb13a6d407f9110c9f2cc78f721a2cbc5bb35838e"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-native-current-1/native-lifecycle.json",
+      "sha256": "e28a1cdd0a235d2b8de09baef18ce49781c58b4abe8a489d0c68229004e36612"
+    },
+    {
+      "path": "/tmp/louis100-p12-execution-20261206/case-1-versions-native-current-1/telemetry-status.json",
+      "sha256": "377ade9ec5ca9fc07b7b0f46468a4e01eadd0ec9d755c1015b01cc331f6bd80e"
+    }
+  ],
+  "executedNativeHost": false,
+  "providerRequests": false,
+  "readCredentialsOrEnvironment": false,
+  "modifiedHistoricalEvidence": false,
+  "testsExecuted": false,
+  "conclusion": "No audited primary SIGKILL path matches the retained complete backend receipt. JS SIGTERM on SSE failure is a secondary-path candidate, not proof of initial causality. Stop-request provenance and parent-death containment are explicit gaps."
+}
