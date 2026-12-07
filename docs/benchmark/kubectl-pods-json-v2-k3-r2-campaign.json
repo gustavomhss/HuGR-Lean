@@ -1,0 +1,58 @@
+{
+  "schema": "hugr-lean/kubectl-pods-json-v2-k3-r2-campaign/1",
+  "campaignId": "kubectl-pods-json-v2-k3-r2-20261207",
+  "baselineCommit": "8579d242094a38892a64b6530d74515472cb8b50",
+  "frozenCodecSha": "31ec4d88b5fcc3fda1934fd143bd13136ebda609",
+  "recordedAt": "2026-12-07T14:01:07.581869+00:00",
+  "caseIds": [
+    "cart",
+    "dispatch"
+  ],
+  "questionSource": "docs/benchmark/kubectl-pods-json-v2-k3-r2-question.json",
+  "holdoutDesign": {
+    "path": "docs/benchmark/kubectl-pods-json-v2-k3-r2-holdout.json",
+    "sha256": "dcf803d60b07b8a161f1d26522b5f73f8233d4ef86e8801df3d80cb1c7394db6",
+    "designedAt": "2026-12-07T13:59:38Z"
+  },
+  "budget": {
+    "additionalMaximumRequests": 30,
+    "priorCampaignReservedRequests": 30,
+    "namedCampaignAggregateMaximum": 60,
+    "priorCampaignRerunAllowed": false
+  },
+  "authorizationScope": "A separate additional thirty-request campaign after review of the previous NOT_PASSED result. This record does not authorize retries, activation, merge, tagging or release.",
+  "previousCampaign": {
+    "campaignId": "kubectl-v2-k3-20261207",
+    "liveBranch": "ci/kubectl-v2-k3-live-20261207",
+    "workflow": ".github/workflows/kubectl-pods-json-v2-k3-model.yml",
+    "runId": 47823492860,
+    "runAttempt": 1,
+    "candidateSha": "bfa65718f7a30047c264bf709cd31b332244e909",
+    "admissionCommit": "a00f29ae296cf722123e985d74112bce34ffaa6e",
+    "planSha256": "7d23e59f7c7b86e36c728d046598defff957e8436474233d9e29216f07fea294",
+    "resultsSha256": "ce50d5a264b18e31cdbce71e01d171b611d16e8ea0de78697a1e2a26d32dbdaf",
+    "artifact": {
+      "id": 16061551931,
+      "bytes": 2230083,
+      "sha256": "639a0c36c75a54e14d96a981728d1b8a849bfc38c54d220d1ecab588b1b5da21"
+    },
+    "maximumRequests": 30,
+    "requestsReserved": 30,
+    "responsesCompleted": 30,
+    "K3": "NOT_PASSED",
+    "summaryPath": "docs/benchmark/kubectl-pods-json-v2-k3-summary-2026-12-07.json",
+    "summarySha256": "7ccdf6ae5b7f23994c541bf1ef8791a9f21a0ca1c07f763a07abeb293b50c618"
+  },
+  "newCampaignRequestsAtRecord": 0,
+  "newCampaignLiveBranch": "ci/kubectl-v2-k3-live-20261207-r2",
+  "activationAllowed": false,
+  "independenceScope": "Cart remains an exposed control; dispatch is the new design frozen before its native observation. Previous cart/inventory outputs remain regression evidence and are never relabeled unseen.",
+  "supersededDesignProposal": {
+    "path": "docs/benchmark/kubectl-pods-json-v2-k3-r2-holdout-proposal.json",
+    "sha256": "1fdc6065cfc92078c9fd7de8d00f5bd12c5ae5efb6a17d1ae4460b1ebcb72c51",
+    "nativeCaptures": 0,
+    "measurements": 0,
+    "modelRequests": 0,
+    "reason": "Pre-observation review found that the first proposal did not prove old/new ReplicaSets owned by the same Deployment. Its bytes remain preserved; the new design addresses that required scope before observation."
+  }
+}
