@@ -91,4 +91,4 @@ All 17 frozen renderer/codec/parser/recovery blobs remained identical. The final
 
 ## Research measurements
 
-See [research ledger](../RESEARCH.md) for Actions, Kafka, JSON packing, request boundaries and Git context. Research/HOLD figures are not included in the product capability table. Historical [real-world](../BENCHMARK_REAL.md) and [fixture](../BENCHMARK.md) evaluations remain separate from this extension snapshot.
+The [guarded Git matched replay terminal result](../plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md) (merged #218) recorded 18 real receipts: 357,662 → 100,524 total input+output tokens, 71.8941% reduction, 288/288 facts and nine identical answer pairs. This was a controlled synthetic fixed-history replay on one model, with owner-authorized lead review; not an enabled product capability. See [research ledger](../RESEARCH.md) for Actions, Kafka, JSON packing, request boundaries and Git context. Research/HOLD figures are not included in the product capability table. Historical [real-world](../BENCHMARK_REAL.md) and [fixture](../BENCHMARK.md) evaluations remain separate from this extension snapshot.
