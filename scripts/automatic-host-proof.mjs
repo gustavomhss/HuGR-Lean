@@ -18,53 +18,92 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 // Proof artifacts live under the OS temporary directory unless an operator selects another root.
 const TEMP = process.env.HUGR_PROOF_TEMP || tmpdir();
 let stopping = false;
+const ownedHosts = new WeakMap();
 export async function caseDeadline(root, timeout, action) {
   assert.ok(Number.isSafeInteger(timeout) && timeout > 0, "Finite positive case deadline required");
   const controller = new AbortController(); let rejectDeadline;
+  const hosts = new Set(); ownedHosts.set(controller.signal, hosts);
   const deadline = new Promise((_, reject) => { rejectDeadline = reject; });
   const abort = (reason) => { controller.abort(reason); rejectDeadline(reason); };
   const terminate = (signal) => {
     stopping = true; const code = signal === "SIGTERM" ? 143 : 130; process.exitCode = code;
     abort(new Error(`Harness received ${signal}`));
-    setTimeout(() => process.exit(code), 2000).unref();
   };
   const term = () => terminate("SIGTERM"), interrupt = () => terminate("SIGINT");
   process.once("SIGTERM", term); process.once("SIGINT", interrupt);
   const timer = setTimeout(() => abort(new Error(`Case deadline ${timeout} ms`)), timeout);
   try { return await Promise.race([action(controller.signal), deadline]); }
   catch (error) {
+    controller.abort(error);
+    // Deadline delivery requests termination; child close acknowledges reaping
+    // and stream closure. Do not let the harness exit between those events.
+    await Promise.allSettled([...hosts]);
     await writeFile(path.join(root, "deadline.json"), JSON.stringify({ at: new Date().toISOString(), message: error.message }));
     throw new Error(`${error.message}\nArtifacts retained: ${root}`, { cause: error });
-  } finally { clearTimeout(timer); process.removeListener("SIGTERM", term); process.removeListener("SIGINT", interrupt); }
+  } finally { clearTimeout(timer); process.removeListener("SIGTERM", term); process.removeListener("SIGINT", interrupt); ownedHosts.delete(controller.signal); }
 }
 export async function hostProcess(binary, args, options, root) {
   options.signal?.throwIfAborted();
-  return await new Promise((resolve, reject) => {
-    const child = spawn(binary, args, { cwd: options.cwd, env: options.env, detached: true, stdio: ["ignore", "pipe", "pipe"] });
+  const execution = new Promise((resolve, reject) => {
+    const child = spawn(binary, args, { cwd: options.cwd, env: options.env, detached: process.platform !== "win32", stdio: ["ignore", "pipe", "pipe"] });
     const label = options.label ?? "process";
     const outputFile = createWriteStream(path.join(root, `${label}-stdout`)), errorFile = createWriteStream(path.join(root, `${label}-stderr`));
-    void writeFile(path.join(root, `${label}-start.json`), JSON.stringify({ pid: child.pid, group: child.pid, binary, args, cwd: options.cwd, at: new Date().toISOString() })).catch((error) => void finish(error));
-    const stdout = [], stderr = []; let settled = false;
-    const finish = async (error, code, signal) => {
-      if (settled) return; settled = true; clearTimeout(timer); options.signal?.removeEventListener("abort", aborted);
-      if (child.pid) { try { process.kill(-child.pid, "SIGKILL"); } catch (e) { if (e.code !== "ESRCH") error ??= e; } }
-      child.stdout.destroy(); child.stderr.destroy(); child.unref();
-      const result = { code, signal, stdoutBytes: Buffer.concat(stdout), stderrBytes: Buffer.concat(stderr) };
+    const stdout = [], stderr = [];
+    let settled = false, terminationRequested = false, exitObserved = false, streamsComplete = true, groupSignalSent = false;
+    let error, drainTimer;
+    const drain = () => {
+      if (drainTimer) return;
+      // An escaped descendant can retain a pipe after our child was reaped.
+      // Bound failed cleanup without signaling another group or claiming full data.
+      drainTimer = setTimeout(() => {
+        streamsComplete = false; error ??= new Error("Host stdio remained open after child exit");
+        child.stdout.destroy(); child.stderr.destroy();
+      }, 2000);
+    };
+    const stop = (reason) => {
+      error ??= reason instanceof Error ? reason : new Error(String(reason));
+      if (terminationRequested || settled) return;
+      terminationRequested = true; clearTimeout(timer);
+      // A reaped leader's PID can be reused. Signal only our still-live child
+      // (and its detached group); never issue a late negative-PID kill on close.
+      if (child.pid && !exitObserved && child.exitCode === null && child.signalCode === null) {
+        try {
+          if (process.platform === "win32") child.kill("SIGKILL");
+          else { process.kill(-child.pid, "SIGKILL"); groupSignalSent = true; }
+        } catch (cause) { if (cause.code !== "ESRCH") error = new AggregateError([error, cause], "Owned host termination failed"); }
+      }
+      if (exitObserved) drain();
+    };
+    const started = writeFile(path.join(root, `${label}-start.json`), JSON.stringify({ pid: child.pid, group: child.pid, binary, args, cwd: options.cwd, at: new Date().toISOString() })).catch(stop);
+    const finish = async (code, signal) => {
+      if (settled) return; settled = true; clearTimeout(timer); clearTimeout(drainTimer); options.signal?.removeEventListener("abort", aborted);
+      const result = { code, signal, exitObserved, closed: true, streamsComplete, terminationRequested, groupSignalSent,
+        stdoutBytes: Buffer.concat(stdout), stderrBytes: Buffer.concat(stderr) };
       result.stdout = result.stdoutBytes.toString("utf8"); result.stderr = result.stderrBytes.toString("utf8");
       try {
-        outputFile.end(); errorFile.end(); await Promise.all([finished(outputFile), finished(errorFile)]);
-        await writeFile(path.join(root, `${label}.json`), JSON.stringify({ pid: child.pid, code, signal, at: new Date().toISOString() }));
+        outputFile.end(); errorFile.end(); await Promise.all([started, finished(outputFile), finished(errorFile)]);
+        await writeFile(path.join(root, `${label}.json`), JSON.stringify({ pid: child.pid, code, signal, exitObserved, closed: true,
+          streamsComplete, terminationRequested, groupSignalSent, at: new Date().toISOString() }));
         await writeFile(path.join(root, `${label}-stdout`), result.stdoutBytes); await writeFile(path.join(root, `${label}-stderr`), result.stderrBytes);
       } catch (e) { error ??= e; }
       if (error) reject(Object.assign(error, { diagnostics: result })); else resolve(result);
     };
-    const timer = setTimeout(() => void finish(new Error(`Host deadline ${options.timeout} ms`)), options.timeout);
-    const aborted = () => void finish(options.signal.reason);
+    const timer = setTimeout(() => stop(new Error(`Host deadline ${options.timeout} ms`)), options.timeout);
+    const aborted = () => stop(options.signal.reason);
     options.signal?.addEventListener("abort", aborted, { once: true });
     child.stdout.on("data", (data) => { stdout.push(Buffer.from(data)); outputFile.write(data); }); child.stderr.on("data", (data) => { stderr.push(Buffer.from(data)); errorFile.write(data); });
-    outputFile.on("error", (error) => void finish(error)); errorFile.on("error", (error) => void finish(error));
-    child.once("error", (error) => void finish(error)); child.once("close", (code, signal) => void finish(undefined, code, signal));
+    outputFile.on("error", stop); errorFile.on("error", stop); child.once("error", stop);
+    child.once("exit", () => {
+      exitObserved = true;
+      if (terminationRequested) drain();
+    });
+    child.once("close", (code, signal) => void finish(code, signal));
+    if (options.signal?.aborted) aborted();
   });
+  const hosts = options.signal && ownedHosts.get(options.signal);
+  hosts?.add(execution);
+  void execution.then(() => hosts?.delete(execution), () => hosts?.delete(execution));
+  return await execution;
 }
 export function assertNextRequest(body, call) {
   const calls = body.messages.flatMap((m) => m.role === "assistant" ? m.tool_calls ?? [] : []);

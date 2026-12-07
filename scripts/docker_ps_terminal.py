@@ -16,7 +16,7 @@ import tempfile
 import termios
 import time
 
-from docker_ps_trace import TraceIncomplete, docker_executions
+from docker_ps_trace import TraceIncomplete, docker_executions, trace_arguments
 
 PROMPT = re.compile(rb"\x1eLEAN_DOCKER_PROMPT:(\d+)\x1f ")
 
@@ -33,9 +33,7 @@ class Terminal:
             if self.trace:
                 tracer = shutil.which("strace")
                 assert tracer, "The native proof requires strace; do not infer the producer's bytes"
-                os.execve(tracer, [tracer, "-qq", "-ff", "-ttt", "-s", "1048576", "-xx", "-e",
-                          "trace=execve,write,writev,exit_group,clone,clone3", "-o", str(self.trace),
-                          "/bin/bash", "-il"], env)
+                os.execve(tracer, [tracer, *trace_arguments(self.trace), "/bin/bash", "-il"], env)
             os.execve("/bin/bash", ["bash", "-il"], env)
         self.pid, self.fd = pid, fd
         try:

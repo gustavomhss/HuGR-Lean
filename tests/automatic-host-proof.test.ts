@@ -31,11 +31,14 @@ test("whole-case deadline bounds setup and refuses late process launch", async (
 
 test("SIGTERM records failure streams and kills only owned live host group",
   { skip: process.platform === "win32" ? "POSIX signal handlers and process groups; host proof runs on macOS/Linux" : false }, async () => {
-  const root = await mkdtemp(path.join(temporary, "automatic-signal-test-")); let success = false, pid = 0;
+  const root = await mkdtemp(path.join(temporary, "automatic-signal-test-")); let success = false, reaped = false, pid = 0;
   const moduleURL = new URL("../scripts/automatic-host-proof.mjs", import.meta.url).href;
   const childCode = 'console.log("OWNED_STDOUT"); console.error("OWNED_STDERR"); setInterval(()=>{},1000);';
-  const script = `import {caseDeadline,hostProcess} from ${JSON.stringify(moduleURL)}; try { await caseDeadline(${JSON.stringify(root)}, 30000, signal => hostProcess(process.execPath, ["-e", ${JSON.stringify(childCode)}], {cwd:${JSON.stringify(root)},timeout:30000,signal}, ${JSON.stringify(root)})); } catch(e) { console.error(e.message); }`;
+  // A caller may exit as soon as caseDeadline settles; cleanup must already be complete.
+  const script = `import {caseDeadline,hostProcess} from ${JSON.stringify(moduleURL)}; try { await caseDeadline(${JSON.stringify(root)}, 30000, signal => hostProcess(process.execPath, ["-e", ${JSON.stringify(childCode)}], {cwd:${JSON.stringify(root)},timeout:30000,signal}, ${JSON.stringify(root)})); } catch(e) { console.error(e.message); process.exit(process.exitCode); }`;
   const runner = spawn(process.execPath, ["--input-type=module", "-e", script], { detached: true, env: boundary.isolatedEnvironment(root), stdio: ["ignore", "pipe", "pipe"] });
+  const unrelated = spawn(process.execPath, ["-e", "setInterval(()=>{},1000)"], { detached: true, env: boundary.isolatedEnvironment(root), stdio: "ignore" });
+  const unrelatedClosed = new Promise<void>((resolve, reject) => { unrelated.once("close", () => resolve()); unrelated.once("error", reject); });
   let stderr = ""; runner.stderr.on("data", (chunk: Buffer) => { stderr += chunk; }); runner.stdout.resume();
   const exited = new Promise<number | null>((resolve, reject) => { runner.once("close", resolve); runner.once("error", reject); });
   const watchdog = setTimeout(() => runner.kill("SIGKILL"), 20000);
@@ -47,14 +50,40 @@ test("SIGTERM records failure streams and kills only owned live host group",
     assert.deepEqual(record.args, ["-e", childCode]); assert.equal(record.binary, process.execPath); process.kill(pid, 0);
     runner.kill("SIGTERM"); assert.equal(await exited, 143, stderr);
     assert.match(stderr, /Harness received SIGTERM/);
-    assert.throws(() => process.kill(pid, 0), { code: "ESRCH" });
+    assert.throws(() => process.kill(pid, 0), { code: "ESRCH" }); reaped = true;
+    process.kill(unrelated.pid!, 0); // The separately owned live group was not signaled.
+    const completion = JSON.parse(await readFile(path.join(root, "process.json"), "utf8"));
+    assert.deepEqual({ pid: completion.pid, code: completion.code, signal: completion.signal,
+      exitObserved: completion.exitObserved, closed: completion.closed, streamsComplete: completion.streamsComplete,
+      terminationRequested: completion.terminationRequested, groupSignalSent: completion.groupSignalSent },
+    { pid, code: null, signal: "SIGKILL", exitObserved: true, closed: true, streamsComplete: true,
+      terminationRequested: true, groupSignalSent: true });
     assert.equal(await readFile(path.join(root, "process-stdout"), "utf8"), "OWNED_STDOUT\n");
     assert.equal(await readFile(path.join(root, "process-stderr"), "utf8"), "OWNED_STDERR\n"); success = true;
   } finally {
-    clearTimeout(watchdog); if (pid) { try { process.kill(-pid, "SIGKILL"); } catch (e) { if ((e as NodeJS.ErrnoException).code !== "ESRCH") throw e; } }
-    if (runner.pid) { try { process.kill(-runner.pid, "SIGKILL"); } catch (e) { if ((e as NodeJS.ErrnoException).code !== "ESRCH") throw e; } }
+    clearTimeout(watchdog); if (pid && !reaped) { try { process.kill(-pid, "SIGKILL"); } catch (e) { if ((e as NodeJS.ErrnoException).code !== "ESRCH") throw e; } }
+    if (runner.pid && runner.exitCode === null && runner.signalCode === null) { try { process.kill(-runner.pid, "SIGKILL"); } catch (e) { if ((e as NodeJS.ErrnoException).code !== "ESRCH") throw e; } }
+    unrelated.kill("SIGKILL"); await unrelatedClosed;
     if (success) await rm(root, { recursive: true, force: true }); else console.error(`Signal test artifacts: ${root}`);
   }
+});
+
+test("failed spawn closes its handles without inventing an observed child exit", async () => {
+  const root = await mkdtemp(path.join(temporary, "automatic-spawn-error-test-"));
+  try {
+    await assert.rejects(proof.hostProcess(path.join(root, "does-not-exist"), [], { cwd: root, timeout: 5000 }, root),
+      (error: unknown) => {
+        assert.ok(error instanceof Error && "code" in error && error.code === "ENOENT");
+        assert.ok("diagnostics" in error);
+        const diagnostics = error.diagnostics as { closed: boolean; exitObserved: boolean; groupSignalSent: boolean };
+        assert.equal(diagnostics.closed, true); assert.equal(diagnostics.exitObserved, false); assert.equal(diagnostics.groupSignalSent, false);
+        return true;
+      });
+    const completion = JSON.parse(await readFile(path.join(root, "process.json"), "utf8"));
+    assert.equal(completion.closed, true); assert.equal(completion.exitObserved, false);
+    assert.equal(await readFile(path.join(root, "process-stdout"), "utf8"), "");
+    assert.equal(await readFile(path.join(root, "process-stderr"), "utf8"), "");
+  } finally { await rm(root, { recursive: true, force: true }); }
 });
 
 test("native view oracle reconstructs full paths and rejects changed prefix/order", () => {
