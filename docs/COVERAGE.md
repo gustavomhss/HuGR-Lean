@@ -8,7 +8,7 @@ directly can use the [core API](../src/core/MANUAL.md) or the [OpenCode adapter]
 
 This inventory describes the conservative profile/automatic pipeline. Default summarize mode
 has a different admission, storage and recovery contract; see the [adapter manual](../src/opencode/MANUAL.md).
-Current publication and audit status are in [DELIVERY.md](DELIVERY.md).
+Current publication and audit status are in [DELIVERY.md](DELIVERY.md). The [canonical feature ledger](FEATURES.md) tracks exact registry IDs, activation programs, corpus classifications and research dispositions.
 
 The original native integration inventory was established at `20ce6cd` (0.2.0). Subsequent registry and native-route additions are reflected below; this remains source coverage, not a fresh execution receipt. Native captures, fixture replay, installed-artifact proof and host compatibility have distinct reach.
 One MIT TypeScript package: root default plugin only, library `hugr-lean/core`, storage `hugr-lean/raw`, bin `hugr-lean` at `dist/cli/index.js`; [package manifest](../package.json), [plan](../PLAN.md), and [shared types](../src/core/types.ts) define the boundary.
