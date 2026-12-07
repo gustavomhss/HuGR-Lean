@@ -27,6 +27,17 @@ modified files are LGPL-2.1-or-later; the source archive retains upstream
 copyright and license files, including separate test and Linux UAPI notices.
 The observer is not added to the published TypeScript package.
 
+The build explicitly selects upstream's `--enable-bundled=yes` option, using
+the Linux UAPI headers already inside that same pinned archive. In run
+[47843186616](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47843186616),
+candidate `085000a8589ff05aa5dc2ccc1fcfdfce2d55d8de` stopped before any observer
+capture: upstream's default header selection chose the runner's system
+headers, whose `io_uring` structures differ from the v6.19 decoder. The preserved
+build log records the incompatible fields and size assertion. Pinning the
+bundled headers fixes that build input without changing the observer, decoding
+rules or failure checks; compiler warnings remain errors. That failed run has
+no observer binary receipt or new native Docker proof.
+
 The modifications wrap actual `ptrace` requests, record raw waits and dispatch
 identities, track TID allocation/drop/rekey, and identify the exact byte offset
 at which upstream prints an unavailable syscall name. A private, zero-initialized

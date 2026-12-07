@@ -106,7 +106,7 @@ def main():
         package.extractall(args.output, filter="data")
     source = args.output / "strace-6.19"
     receipt = instrument(source)
-    configure = ["./configure", "--enable-mpers=no", "--with-libdw=no", "--with-libunwind=no", "--with-libiberty=no", "--with-libselinux=no"]
+    configure = ["./configure", "--enable-bundled=yes", "--enable-mpers=no", "--with-libdw=no", "--with-libunwind=no", "--with-libiberty=no", "--with-libselinux=no"]
     receipt["configure"] = configure
     receipt["compiler"] = subprocess.check_output(["cc", "--version"], text=True)
     with (args.output / "build.log").open("wb") as log:
