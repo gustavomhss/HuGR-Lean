@@ -1,18 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { capturePublicBaseline, collectPublicSamples } from "../scripts/gh-actions-public-resilience.mjs";
+const { capturePublicBaseline, collectPublicSamples } = await import(new URL("../scripts/gh-actions-public-resilience.mjs", import.meta.url).href);
 
 const repo = "fixture/project", runId = "123";
 const args = ["run", "view", runId, "-R", repo, "--log"];
 const errorText = "failed to get jobs: HTTP 502: Server Error (https://api.github.com/repos/fixture/project/actions/runs/123/jobs?per_page=100)\n";
 const failure = { status: 1, signal: null, stdout: Buffer.alloc(0), stderr: Buffer.from(errorText) };
 const success = { status: 0, signal: null, stdout: Buffer.from("native source"), stderr: Buffer.alloc(0) };
-type NativeResult = typeof failure & { error?: Error, signal: string | null };
+type NativeResult = { status: number; signal: string | null; stdout: Buffer; stderr: Buffer; error?: Error };
 async function run(items: NativeResult[]) {
   const calls: string[][] = [], attempts: any[] = [];
   let delays = 0;
   const result = await capturePublicBaseline((actual: string[]) => {
-    calls.push([...actual]); return items[calls.length - 1];
+    calls.push([...actual]); return items[calls.length - 1]!;
   }, args, repo, runId, attempts, async () => { delays++; });
   return { calls, attempts, delays, result };
 }

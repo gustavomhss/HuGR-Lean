@@ -201,19 +201,19 @@ test("OpenHands rejected result diagnosis separates source-line, type, body, rol
     assert.equal(d[flag], false);
     assert.equal("line" in d, false); assert.equal("job" in d, false);
   }
-  const f = sourceResultFixture(); f.script.locations[4].role = "failure";
+  const f = sourceResultFixture(); f.script.locations[4]!.role = "failure";
   const d = probe({kind: "result", ...f}); bounded(d);
   assert.equal(d.group, "siblings"); assert.equal(d.rowOrdinal, 1); assert.equal(d.roleMatches, false);
 });
 test("OpenHands result diagnostic does not infer a mismatch for exact, malformed, or ambiguous evidence", () => {
   const exact = sourceResultFixture(); const d = probe({kind: "result", ...exact}); bounded(d); assert.equal(d.status, "unavailable");
-  const duplicate = sourceResultFixture(); duplicate.script.locations.push(duplicate.script.locations[0]);
+  const duplicate = sourceResultFixture(); duplicate.script.locations.push(duplicate.script.locations[0]!);
   assert.equal(probe({kind: "result", ...duplicate}).status, "unavailable");
   const malformed = sourceResultFixture(); (malformed.answer.windows[0] as any).body = { secret: canary };
   assert.equal(probe({kind: "result", ...malformed}).status, "unavailable");
 });
 test("OpenHands source-result observer is restricted to the existing rejection and preserves the original error", () => {
-  const f = sourceResultFixture(); f.answer.siblings[2].line = 999;
+  const f = sourceResultFixture(); f.answer.siblings[2]!.line = 999;
   const base = {kind: "wiring", host: "openhands", ...f};
   const failed = probe({...base, error: "model result does not match independently verified source evidence"});
   assert.equal(failed.sameErrorReraised, true); bounded(failed.receipt.modelResultDiagnostic);
