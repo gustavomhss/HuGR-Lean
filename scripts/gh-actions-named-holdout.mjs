@@ -8,54 +8,20 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { performance } from "node:perf_hooks";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { verifyGhActionsNamedEvidence } from "./gh-actions-named-proof.mjs";
+import { loadNamedSourceSet, selectNamedSource, verifyNamedMetadata } from "./gh-actions-named-source.mjs";
 
 /** API metadata fixes provenance only; actual native frames must establish the named pair. */
 export function verifyNamedHoldout(original, view, run, jobs, expectation) {
-  assert.equal(String(run.id), expectation.runId, "holdout run ID changed");
-  assert.equal(run.head_sha, expectation.headSha, "holdout source head changed");
-  assert.equal(run.run_attempt, expectation.attempt, "holdout attempt changed");
-  assert.equal(run.path, expectation.workflowPath, "holdout workflow changed");
-  assert.equal(run.repository?.full_name, expectation.repository, "holdout repository changed");
-  assert.equal(run.repository?.private, false, "holdout source must be public");
-  assert.equal(run.status, "completed", "holdout run must be complete");
-  assert.equal(jobs.total_count, expectation.totalJobs, "holdout job count changed");
-  assert.equal(jobs.jobs.length, expectation.totalJobs, "holdout job page is incomplete");
-  assert.equal(expectation.failedJobs.length, 1, "holdout must select one explicit failed job");
-  assert.equal(expectation.siblingJobs.length, 1, "holdout must select one explicit sibling job");
-  const relevantJobs = expectation.jobs.map(expected => {
-    const found = jobs.jobs.filter(job => job.id === expected.id);
-    assert.equal(found.length, 1, "pinned holdout job is missing or repeated");
-    const job = found[0];
-    assert.equal(String(job.run_id), expectation.runId, "holdout job belongs to another run");
-    assert.equal(job.name, expected.label, "holdout job label changed");
-    assert.equal(jobs.jobs.filter(other => other.name === expected.label).length, 1,
-      "native job label is ambiguous across API job IDs");
-    assert.equal(job.status, "completed", "holdout job must be complete");
-    assert.equal(job.conclusion, expected.conclusion, "holdout job conclusion changed");
-    const steps = job.steps.filter(step => step.name === expectation.step);
-    assert.equal(steps.length, 1, "pinned holdout step is missing or ambiguous");
-    assert.equal(steps[0].number, expected.stepNumber, "holdout step number changed");
-    assert.equal(steps[0].conclusion, expected.conclusion, "holdout step conclusion changed");
-    return { id: job.id, label: job.name, conclusion: job.conclusion, completedAt: job.completed_at,
-      step: { name: steps[0].name, number: steps[0].number, conclusion: steps[0].conclusion } };
-  });
-  for (const [field, conclusion] of [["failedJobs", "failure"], ["siblingJobs", "success"]]) {
-    assert.ok(relevantJobs.some(job => job.label === expectation[field][0] && job.conclusion === conclusion),
-      "selected named pair contradicts pinned metadata");
-  }
-  const completedAt = jobs.jobs.map(job => job.completed_at).sort().at(-1);
-  assert.ok(Number.isFinite(Date.parse(completedAt)), "holdout completion time is missing");
+  const sourceMetadata = verifyNamedMetadata(run, jobs, expectation);
   const named = verifyGhActionsNamedEvidence(original, view, expectation);
-  return { status: "passed", ...named, sourceMetadata: { totalJobs: jobs.total_count, relevantJobs, completedAt,
-    scope: "API provenance is separate; only the displayed pair is qualified from native rows",
-    siblingMeaning: expectation.siblingMeaning } };
+  return { status: "passed", ...named, sourceMetadata };
 }
 
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const defaultExpectation = new URL("../fixtures/gh-actions/public-named-step-expectation.json", import.meta.url);
 
 async function captureHoldout() {
-  const expectationBytes = readFileSync(defaultExpectation), expectation = JSON.parse(expectationBytes);
+  let expectationBytes = readFileSync(defaultExpectation), expectation = JSON.parse(expectationBytes);
   const capture = resolve(process.env.CAPTURE_DIR ?? ".gh-actions-captures");
   const evidence = resolve(process.env.EVIDENCE_DIR ?? ".gh-actions-evidence");
   const inside = (parent, child) => { const path = relative(parent, child); return path === "" || (!path.startsWith(".." + sep) && path !== ".." && !path.startsWith(sep)); };
@@ -71,7 +37,38 @@ async function captureHoldout() {
   };
   const version = gh(["--version"]).stdout.toString("utf8").split("\n")[0];
   assert.match(version, /^gh version 2\.79\.0(?: |$)/u, "holdout requires pinned gh 2.79.0");
-  const report = { candidateSha: process.env.CANDIDATE_SHA ?? execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
+  const candidateSha = process.env.CANDIDATE_SHA ?? execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  let selected;
+  const sourceSetMode = process.env.LEAN_NAMED_SOURCE_SET === "1";
+  // The input set is frozen before any native capture and before importing the product.
+  // The selected capture is never re-fetched for the pure-view oracle.
+  if (sourceSetMode) {
+    const manifest = new URL("../fixtures/gh-actions/public-named-source-set.json", import.meta.url);
+    const sourceSet = loadNamedSourceSet(readFileSync(manifest),
+      filename => readFileSync(new URL(filename, manifest)));
+    const observation = await selectNamedSource(sourceSet, candidate => {
+      const pin = candidate.expectation;
+      const args = ["run", "view", pin.runId, "--log", "--repo", pin.repository, "--attempt", String(pin.attempt)];
+      const endpoint = `repos/${pin.repository}/actions/runs/${pin.runId}/attempts/${pin.attempt}`;
+      const captureStartedAt = new Date().toISOString(), fetchStart = performance.now(), result = gh(args);
+      const fetchMs = performance.now() - fetchStart;
+      const run = JSON.parse(gh(["api", endpoint]).stdout);
+      const jobs = JSON.parse(gh(["api", endpoint + "/jobs?per_page=100"]).stdout);
+      return { bytes: result.stdout, args, captureStartedAt, fetchMs,
+        nativeStatus: result.status, nativeStderrBytes: result.stderr.length, run, jobs };
+    }, receipt => writeFileSync(join(evidence, "named-source-selection.json"),
+      JSON.stringify({ candidateSha, ...receipt }, null, 2) + "\n"));
+    selected = observation.selected;
+    assert.ok(selected, "no independently pinned source has both native named-step results");
+    expectationBytes = selected.expectationBytes;
+    expectation = selected.expectation;
+    // Bind the exact selection to this checkout and private same-capture bytes.
+    writeFileSync(join(capture, "selected-public-named-expectation.json"), expectationBytes, { mode: 0o600, flag: "wx" });
+    writeFileSync(join(capture, "selected-public-named-source.json"),
+      JSON.stringify({ candidateSha, ...observation.receipt.selected }, null, 2) + "\n",
+      { mode: 0o600, flag: "wx" });
+  }
+  const report = { candidateSha,
     name: expectation.name, repository: expectation.repository, runId: expectation.runId, attempt: expectation.attempt,
     runHeadSha: expectation.headSha, workflowPath: expectation.workflowPath, nativeVersion: version,
     platform: process.platform, arch: process.arch, node: process.version, sourceKind: "genuine-public-external-run",
@@ -89,8 +86,15 @@ async function captureHoldout() {
     const metric = text => ({ bytes: Buffer.byteLength(text), tokens: tokenizer ? tokenizer.encode(text, [], []).length : null });
     report.tokenizer = tokenizer ? "@dqbd/tiktoken@1.0.22 o200k_base" : null;
     const args = ["run", "view", expectation.runId, "--log", "--repo", expectation.repository, "--attempt", String(expectation.attempt)];
-    const captureStartedAt = new Date().toISOString(), fetchStart = performance.now(), result = gh(args);
-    const fetchMs = performance.now() - fetchStart, bytes = result.stdout;
+    const captureStartedAt = selected?.captureStartedAt ?? new Date().toISOString(), fetchStart = performance.now();
+    const result = selected ? { stdout: selected.bytes, stderr: { length: selected.nativeStderrBytes }, status: selected.nativeStatus } : gh(args);
+    const fetchMs = selected?.fetchMs ?? performance.now() - fetchStart, bytes = result.stdout;
+    if (selected) {
+      assert.deepEqual(args, selected.args, "frozen selection command changed");
+      assert.equal(sha(bytes), selected.originalSha256, "frozen selection bytes changed");
+      report.sourceSetSelection = { filename: selected.filename, originalSha256: selected.originalSha256,
+        expectationSha256: selected.expectationSha256, sourceSelectedBeforeRender: true };
+    }
     const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
     assert.ok(Buffer.from(text).equals(bytes), "native stdout is not exact UTF-8");
     writeFileSync(join(capture, expectation.name + ".log"), bytes, { mode: 0o600 });
@@ -112,7 +116,8 @@ async function captureHoldout() {
     assert.equal(archive.status, 0, "named holdout archive diagnostic failed");
     assert.ok(bytes.length <= report.sourceInputLimitBytes, "named holdout exceeds the collector's 16 MiB source limit");
     const endpoint = `repos/${expectation.repository}/actions/runs/${expectation.runId}/attempts/${expectation.attempt}`;
-    const run = JSON.parse(gh(["api", endpoint]).stdout), jobs = JSON.parse(gh(["api", endpoint + "/jobs?per_page=100"]).stdout);
+    const run = selected?.run ?? JSON.parse(gh(["api", endpoint]).stdout);
+    const jobs = selected?.jobs ?? JSON.parse(gh(["api", endpoint + "/jobs?per_page=100"]).stdout);
     const { createGhActionsView } = await import("../dist/profiles/gh-actions.js");
     const { RawStore } = await import("../dist/raw/index.js");
     const beforeRss = process.memoryUsage().rss, times = [];

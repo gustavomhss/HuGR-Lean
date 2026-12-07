@@ -37,7 +37,7 @@ function fixture(unknown: boolean) {
     mkdirSync(join(directory, name), { recursive: true });
   }
   writeFileSync(join(directory, "package.json"), '{"type":"module"}\n');
-  for (const script of ["gh-actions-named-holdout.mjs", "gh-actions-named-proof.mjs", "gh-actions-render-proof.mjs", "gh-actions-archive-proof.py"]) {
+  for (const script of ["gh-actions-named-holdout.mjs", "gh-actions-named-proof.mjs", "gh-actions-named-source.mjs", "gh-actions-render-proof.mjs", "gh-actions-archive-proof.py"]) {
     copyFileSync(join(root, "scripts", script), join(directory, "scripts", script));
   }
   writeFileSync(join(directory, "fixtures/gh-actions/public-named-step-expectation.json"), JSON.stringify(expectation));
