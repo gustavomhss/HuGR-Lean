@@ -116,16 +116,17 @@ jobs:
       - name: Pack and install the exact candidate
         id: package
         run: node scripts/gh-actions-package.mjs
-      - name: Capture the pinned public native baselines and measure the feature
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: |
-          npm install --prefix "$RUNNER_TEMP/gh-tokenizer" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
-          TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-public-captures.mjs
       - name: Select a frozen genuine native named-step source and verify its view
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         env:
           LEAN_NAMED_SOURCE_SET: '1'
-        run: TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-named-holdout.mjs
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gh-tokenizer" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
+          TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-named-holdout.mjs
+      - name: Capture the pinned public native baselines and measure the feature
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          TOKENIZER_ROOT="$RUNNER_TEMP/gh-tokenizer" node scripts/gh-actions-public-captures.mjs
       - name: Prove the unchanged native gh invocation through installed Bash and Zsh
         id: native
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
