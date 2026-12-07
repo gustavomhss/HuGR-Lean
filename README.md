@@ -102,11 +102,15 @@ and recovery limits. See the
 [results and qualification index](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/EXTENSION-RESULTS.md)
 for denominators, source pins and negative controls.
 
-GitHub Actions matrix-log support is still an open PR. Kafka/multi-hop,
+GitHub Actions matrix-log support is still pending (#193/#217). Kafka/multi-hop,
 complete-request and Git context compression, and continuous event-stream
-reducers are not active product capabilities. Their
+reducers are not active product capabilities. The guarded Git matched study (#218)
+passed 71.89% actual complete-token reduction with all 288 facts correct on its
+controlled synthetic replay; it is not shipped functionality. The
 [research ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/RESEARCH.md)
-records the remaining gates without promoting experimental results.
+records the individual dispositions without promoting experimental results. See the
+[complete feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)
+and [architecture map](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/ARCHITECTURE.md).
 
 ## Standalone use
 
