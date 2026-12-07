@@ -85,9 +85,12 @@ node --import tsx scripts/kubectl-pods-json-benchmark.mjs \
 
 The tokenizer is `@dqbd/tiktoken` 1.0.22 with `o200k_base`. Count the complete
 first view, including the real recovery instruction and all reconstruction
-material. Keep byte counts separate from token counts. Both cases must use at
-least 40% fewer tokens before inference or process integration is considered.
-A missed threshold remains in the report.
+material. Keep byte counts separate from token counts. The product target is
+70–90% fewer tokens in each complete view. Both cases must use at least 40%
+fewer tokens before inference or process integration is considered; that is
+only the admission floor. Report both floor and target attainment. Crossing
+the floor is not achievement of the product target. A missed threshold remains
+in the report.
 
 The decoder is a separate process receiving only serialized view bytes on
 stdin through the real CLI entry point:

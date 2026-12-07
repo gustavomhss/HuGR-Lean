@@ -3,8 +3,9 @@
 **K3 did not pass. No inference or activation followed.** The explicit structured
 input resolves the earlier source-boundary issue in the supported JSON grammar,
 and all four originals were recovered byte for byte. The complete first views
-still miss the required 40% token reduction. Byte savings do not substitute for
-that criterion.
+still miss the 40% minimum token-reduction floor. The user clarified that the
+product target is 70–90%; the floor is not the target. Byte savings do not
+substitute for either token criterion.
 
 The user approved switching to `kubectl get pods ... -o json` after reviewing the
 limitations of describe text. `kubectl describe pods` remains native. No command
@@ -186,3 +187,32 @@ First capture artifacts, independently downloaded and rehashed:
 The original [describe benchmark](kubectl-pod-describe.md), including omitted,
 explicit-true and explicit-false Events modes on both clients, remains historical
 research and regression coverage. It does not qualify this new JSON first view.
+
+## Product target: 70–90%, with 40% as the floor
+
+The user's target clarification does not change any measured input or result.
+The complete first view still includes evidence, the real recovery instruction
+and all original-data reconstruction material. The current prototype reaches
+neither the 40% admission floor nor the 70–90% product target.
+
+The following is arithmetic on the already observed first-exposure counts,
+not a redesigned view or a new experiment. Token ceilings use integer floors
+of native tokens multiplied by 30/100 and 10/100.
+
+| kubectl | Case | Complete view | Ceiling for 70% | Ceiling for 90% | Current reconstruction alone | Maximum reduction with reconstruction unchanged and no index |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| v1.32.2 | cart | 15,882 | 7,284 | 2,428 | 9,978 | 58.9095% |
+| v1.32.2 | fulfillment | 35,982 | 15,042 | 5,014 | 19,109 | 61.8895% |
+| v1.37.0 | cart | 16,777 | 8,216 | 2,738 | 10,781 | 60.6375% |
+| v1.37.0 | fulfillment | 37,716 | 16,947 | 5,649 | 20,828 | 63.1304% |
+
+Even removing the entire evidence index would not reach 70% in any case while
+keeping the current reconstruction representation. An index-free output would
+also fail the required comparison experience. Therefore, reducing repeated
+witness text alone cannot meet the product target: a future design must also
+reduce the reversible representation, while retaining exact source ownership
+and byte recovery. The [machine-readable budget](kubectl-pods-json-target-budget-2026-12-06.json)
+records the original/view hashes, the measured section counts and the integer
+ceilings. These inputs are now regression data. Any redesign needs its own
+measurements, answer-quality/time proof and a new reserved workload before it
+can support a new K3 claim. No activation or model call follows this arithmetic.

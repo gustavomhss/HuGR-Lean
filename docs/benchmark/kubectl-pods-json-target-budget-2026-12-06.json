@@ -1,0 +1,99 @@
+{
+  "schema": "hugr-lean/kubectl-json-target-budget/1",
+  "scope": "Arithmetic on preserved first-exposure observations; no redesign, new view, inference or activation",
+  "frozenSourceCommit": "28c000efeb7c57dce44fe43e14ba00eca92c7fd2",
+  "tokenizer": {
+    "package": "@dqbd/tiktoken",
+    "version": "1.0.22",
+    "encoding": "o200k_base"
+  },
+  "admissionFloorReduction": 0.4,
+  "productTargetReduction": [
+    0.7,
+    0.9
+  ],
+  "modelRequests": 0,
+  "activation": false,
+  "observations": [
+    {
+      "client": "v1.32.2",
+      "case": "cart",
+      "sourceSha256": "f9264b72364b3f5eb95a9629537cf782460552cfe71babe36d1410a1d7e93ab6",
+      "viewSha256": "6148bf9bb24525afcebd4cfcb7d7e56c1d200890468a8c7c52f1d5822ac27a57",
+      "nativeTokens": 24283,
+      "completeViewTokens": 15882,
+      "indexTokens": 5904,
+      "reconstructionTokens": 9978,
+      "ceilings": {
+        "floor40": 14569,
+        "target70": 7284,
+        "target90": 2428
+      },
+      "tokensToRemoveFor70": 8598,
+      "tokensToRemoveFor90": 13454,
+      "maximumReductionWithUnchangedReconstructionAndNoIndex": 0.5890952518222625,
+      "unchangedReconstructionAloneMeets70": false,
+      "reconstructionTokensAbove70Ceiling": 2694
+    },
+    {
+      "client": "v1.32.2",
+      "case": "fulfillment",
+      "sourceSha256": "c5ca8f7cc69b309aa781a94c1ee5c10b3e4f016dfa6c8e6170703ef6023237bc",
+      "viewSha256": "4552a918e4499d9e00f4e3a33811ff81f195ac1fc028a9e655704e49420f2119",
+      "nativeTokens": 50141,
+      "completeViewTokens": 35982,
+      "indexTokens": 16873,
+      "reconstructionTokens": 19109,
+      "ceilings": {
+        "floor40": 30084,
+        "target70": 15042,
+        "target90": 5014
+      },
+      "tokensToRemoveFor70": 20940,
+      "tokensToRemoveFor90": 30968,
+      "maximumReductionWithUnchangedReconstructionAndNoIndex": 0.6188947168983467,
+      "unchangedReconstructionAloneMeets70": false,
+      "reconstructionTokensAbove70Ceiling": 4067
+    },
+    {
+      "client": "v1.37.0",
+      "case": "cart",
+      "sourceSha256": "f9b880bcf6a0e1588a7f3d751802565cf8601992bf00f7117a7460429bfdb7a6",
+      "viewSha256": "a76b4ff05715e73428b69896c3b7aeaadaf39924db7b098ef96e34c3f31ffcd8",
+      "nativeTokens": 27389,
+      "completeViewTokens": 16777,
+      "indexTokens": 5996,
+      "reconstructionTokens": 10781,
+      "ceilings": {
+        "floor40": 16433,
+        "target70": 8216,
+        "target90": 2738
+      },
+      "tokensToRemoveFor70": 8561,
+      "tokensToRemoveFor90": 14039,
+      "maximumReductionWithUnchangedReconstructionAndNoIndex": 0.6063748220088356,
+      "unchangedReconstructionAloneMeets70": false,
+      "reconstructionTokensAbove70Ceiling": 2565
+    },
+    {
+      "client": "v1.37.0",
+      "case": "fulfillment",
+      "sourceSha256": "c23dcfe5c4281069fb4473cabfcc62e684522e0959c575d488bf38865bf85c9f",
+      "viewSha256": "17dee789f3bdba0f5e6254c93d8aa4d586380ca3dc961fe3a989d35dd8fedf82",
+      "nativeTokens": 56491,
+      "completeViewTokens": 37716,
+      "indexTokens": 16888,
+      "reconstructionTokens": 20828,
+      "ceilings": {
+        "floor40": 33894,
+        "target70": 16947,
+        "target90": 5649
+      },
+      "tokensToRemoveFor70": 20769,
+      "tokensToRemoveFor90": 32067,
+      "maximumReductionWithUnchangedReconstructionAndNoIndex": 0.6313041015382981,
+      "unchangedReconstructionAloneMeets70": false,
+      "reconstructionTokensAbove70Ceiling": 3881
+    }
+  ]
+}
