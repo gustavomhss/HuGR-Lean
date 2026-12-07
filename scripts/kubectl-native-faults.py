@@ -6,6 +6,7 @@ inside the installed foreground collector. The protocol controls execute the
 installed Ruby class with deliberately incomplete replies and are labelled as such.
 """
 import contextlib
+import errno
 import fcntl
 import importlib
 import json
@@ -130,18 +131,51 @@ def killed(env, shell, fixture, directory, phase):
                     os.kill(terminal.pid, signal.SIGCONT)
 
 
+def wait_ready(terminal, ready, timeout=5):
+    """Drain the PTY while the native producer reaches its pre-signal gate.
+
+    The producer writes its prefix before publishing ready. Waiting without
+    reading can fill the PTY and prevent that gate. Keep every observed byte in
+    receive's original pending buffer, including any shell diagnostics.
+    """
+    before, deadline = len(terminal.pending), time.monotonic() + timeout
+    while True:
+        gated = ready.is_file()
+        if not select.select([terminal.fd], [], [], 0 if gated else 0.02)[0]:
+            if gated:
+                return len(terminal.pending) - before
+        else:
+            try:
+                part = os.read(terminal.fd, 65536)
+            except OSError as error:
+                if error.errno != errno.EIO:
+                    raise
+                part = b""
+            if not part:
+                raise terminal.failure("shell exited before the producer's signal gate")
+            terminal.pending.extend(part)
+        if time.monotonic() >= deadline:
+            raise terminal.failure("timed out waiting for the producer's signal gate")
+
+
 def interrupt(env, shell, native, fixture, directory):
     receipts = []
     for name, executable in (("native", str(native)), ("active", "kubectl")):
         area = directory / name
         replay.configure(Path(env["KUBECTL_NATIVE_REPLAY_CONFIG"]), area, fixture, "kill-during")
         with common.Session(shell, env) as terminal:
-            os.write(terminal.fd, (shlex.quote(executable) + " " + shlex.join(ARGS) + "\n").encode())
-            legacy.until(lambda: (area / "ready").is_file())
+            terminal.last_command = shlex.quote(executable) + " " + shlex.join(ARGS)
+            os.write(terminal.fd, (terminal.last_command + "\n").encode())
+            drained = wait_ready(terminal, area / "ready")
+            boundary = {"producerPid": int((area / "ready").read_text()), "drainedBytes": drained,
+                        "pending": common.record(area / "before-interrupt.bin", bytes(terminal.pending)),
+                        "samePendingBufferRetained": True}
+            common.save(area / "before-interrupt.json", boundary)
             os.write(terminal.fd, b"\x03")
             original, status = terminal.receive()
             assert status == 130, ("Ctrl-C status changed", name, status)
-            receipt = {"kind": name, "status": status, "terminal": common.record(area / "terminal.bin", original)}
+            receipt = {"kind": name, "status": status, "terminal": common.record(area / "terminal.bin", original),
+                       "beforeInterrupt": boundary}
             common.save(area / "receipt.json", receipt)
             receipts.append(receipt)
     assert receipts[0]["terminal"]["sha256"] == receipts[1]["terminal"]["sha256"], "Ctrl-C terminal bytes differ"

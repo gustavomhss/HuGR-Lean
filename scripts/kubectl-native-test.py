@@ -7,6 +7,7 @@ The localhost HTTP cases exercise only the controlled API and its journal.
 import argparse
 import contextlib
 import copy
+import errno
 import hashlib
 import http.client
 import importlib
@@ -14,6 +15,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import shlex
 import subprocess
 import socket
 import struct
@@ -31,6 +33,7 @@ api_module = importlib.import_module("kubectl-native-api")
 client = importlib.import_module("kubectl-native-client")
 replay = importlib.import_module("kubectl-native-replay")
 exchange = importlib.import_module("kubectl-native-exchange")
+faults = importlib.import_module("kubectl-native-faults")
 FIXTURES = None
 REQUIRE_SOCK_DIAG = False
 
@@ -168,6 +171,84 @@ class APIControls(unittest.TestCase):
 
 
 class ProcessAndTransport(unittest.TestCase):
+    def replay_environment(self, directory, shell):
+        native = directory / "native"
+        native.mkdir()
+        executable = native / "kubectl"
+        executable.write_text(Path(__file__).with_name("kubectl-native-emitter.py").read_text().replace(
+            "#!/usr/bin/env python3", "#!" + sys.executable, 1))
+        executable.chmod(0o755)
+        env = common.environment(directory, shell, native)
+        env["KUBECTL_NATIVE_REPLAY_CONFIG"] = str(directory / "config.json")
+        return env, executable
+
+    def test_redirect_comparison_keeps_identical_command_and_raw_streams(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            env, _ = self.replay_environment(directory, "/bin/bash")
+            fixture = FIXTURES / "cart.json"
+            rows = [replay.stream_case(env, "/bin/bash", directory / phase, fixture, "signal-term", "redirect", False)
+                    for phase in ("before", "after")]
+            replay.compare_streams({"signal-term-redirect": rows[0]}, {"signal-term-redirect": rows[1]})
+            self.assertEqual(rows[0]["command"], rows[1]["command"])
+            self.assertIn(str(directory / "stream-redirect.stdout"), rows[0]["command"])
+            for phase in ("before", "after"):
+                self.assertEqual((directory / phase / "signal-term-redirect/stdout.bin").read_bytes(), fixture.read_bytes()[:4096])
+            for field in ("command", "stderr", "status"):
+                altered = copy.deepcopy(rows[1])
+                if field == "stderr":
+                    altered[field]["sha256"] = common.sha(b"changed shell diagnostic")
+                elif field == "command":
+                    altered[field] += " changed-redirection"
+                else:
+                    altered[field] += 1
+                with self.assertRaises(AssertionError):
+                    replay.compare_streams({"signal-term-redirect": rows[0]}, {"signal-term-redirect": altered})
+
+    def test_ctrl_c_gate_drains_full_native_prefix_into_same_pending_buffer(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            env, executable = self.replay_environment(directory, "/bin/zsh")
+            area, fixture = directory / "case", FIXTURES / "cart.json"
+            replay.configure(Path(env["KUBECTL_NATIVE_REPLAY_CONFIG"]), area, fixture, "kill-during")
+            with common.Session("/bin/zsh", env) as terminal:
+                pending = terminal.pending
+                terminal.last_command = shlex.quote(str(executable)) + " " + shlex.join(faults.ARGS)
+                os.write(terminal.fd, (terminal.last_command + "\n").encode())
+                drained = faults.wait_ready(terminal, area / "ready")
+                same_buffer, observed = terminal.pending is pending, bytes(pending)
+                os.write(terminal.fd, b"\x03")
+                body, status = terminal.receive()
+            self.assertTrue(same_buffer)
+            self.assertEqual(drained, 32768)
+            self.assertEqual(observed, fixture.read_bytes()[:32768])
+            self.assertEqual(status, 130)
+            self.assertEqual(body[:32768], fixture.read_bytes()[:32768])
+
+    def test_signal_gate_eof_eio_and_timeout_preserve_pending(self):
+        with tempfile.TemporaryDirectory() as root:
+            for failure in ("eof", "eio", "timeout"):
+                read, write = os.pipe()
+                terminal = common.Session.__new__(common.Session)
+                terminal.fd, terminal.pid, terminal.shell = read, os.getpid(), "/bin/zsh"
+                terminal.onlcr, terminal.last_command = False, "controlled-gate"
+                terminal.pending = bytearray(b"already observed\x00\xff")
+                try:
+                    if failure == "eof":
+                        os.close(write)
+                        write = None
+                    with contextlib.ExitStack() as stack:
+                        if failure == "eio":
+                            stack.enter_context(patch.object(faults.select, "select", return_value=([read], [], [])))
+                            stack.enter_context(patch.object(faults.os, "read", side_effect=OSError(errno.EIO, "closed PTY")))
+                        with self.assertRaises(AssertionError) as caught:
+                            faults.wait_ready(terminal, Path(root) / "missing-ready", timeout=0.04)
+                    self.assertEqual(caught.exception.args[0][2], b"already observed\x00\xff")
+                finally:
+                    os.close(read)
+                    if write is not None:
+                        os.close(write)
+
     def test_zsh_login_declines_global_completion_before_interactive_startup(self):
         with tempfile.TemporaryDirectory() as root:
             env = common.environment(Path(root), "/bin/zsh", Path("/usr/bin"))

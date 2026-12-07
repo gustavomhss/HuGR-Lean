@@ -47,31 +47,40 @@ def terminal_pass(lean, env, matrix, directory, fixture, active):
     return rows
 
 
+def stream_case(env, shell, directory, fixture, mode, kind, active):
+    ordinary = cases.positive("cart")[0][1]
+    # The shell may include this literal path in its signal diagnostic. Use the
+    # same command in both phases; preserve each result in its own case area.
+    redirect = directory.parent / "stream-redirect.stdout"
+    area = directory / f"{mode}-{kind}"
+    configure(Path(env["KUBECTL_NATIVE_REPLAY_CONFIG"]), area, fixture, mode)
+    target = shlex.quote(str(redirect))
+    command = {"pipe": "set -o pipefail; " + ordinary + " | cat",
+               "redirect": ordinary + " > " + target,
+               "nested-bash-pipe": "set -o pipefail; bash -c " + shlex.quote(ordinary) + " | cat",
+               "stdout-closed": ordinary + " 1>&-",
+               "stderr-closed": ordinary + " 2>&-"}[kind]
+    result = common.run([shell, "-lc", command], env)
+    out = redirect.read_bytes() if kind == "redirect" else result.stdout
+    row = {"command": command, "status": result.returncode, "active": active,
+           "stdout": common.record(area / "stdout.bin", out),
+           "stderr": common.record(area / "stderr.bin", result.stderr),
+           "journal": journal(area, 1)}
+    common.save(area / "receipt.json", row)
+    return row
+
+
 def streams(lean, env, shell, directory, fixture, active):
     rows = {}
-    ordinary = cases.positive("cart")[0][1]
     for mode in ("success", "warning", "partial-failure", "signal-int", "signal-term"):
         for kind in ("pipe", "redirect", "nested-bash-pipe", "stdout-closed", "stderr-closed"):
-            key, area = f"{mode}-{kind}", directory / f"{mode}-{kind}"
-            configure(Path(env["KUBECTL_NATIVE_REPLAY_CONFIG"]), area, fixture, mode)
-            target = shlex.quote(str(area / "redirect.stdout"))
-            command = {"pipe": "set -o pipefail; " + ordinary + " | cat",
-                       "redirect": ordinary + " > " + target,
-                       "nested-bash-pipe": "set -o pipefail; bash -c " + shlex.quote(ordinary) + " | cat",
-                       "stdout-closed": ordinary + " 1>&-",
-                       "stderr-closed": ordinary + " 2>&-"}[kind]
-            result = common.run([shell, "-lc", command], env)
-            out = (area / "redirect.stdout").read_bytes() if kind == "redirect" else result.stdout
-            rows[key] = {"command": command, "status": result.returncode, "active": active,
-                         "stdout": common.record(area / "stdout.bin", out),
-                         "stderr": common.record(area / "stderr.bin", result.stderr),
-                         "journal": journal(area, 1)}
-            common.save(area / "receipt.json", rows[key])
+            rows[f"{mode}-{kind}"] = stream_case(env, shell, directory, fixture, mode, kind, active)
     # A downstream that closes early is compared with native pipefail semantics.
     area = directory / "early-reader"
     configure(Path(env["KUBECTL_NATIVE_REPLAY_CONFIG"]), area, fixture, "success")
-    result = common.run([shell, "-lc", "set -o pipefail; " + ordinary + " | head -c 0"], env)
-    rows["early-reader"] = {"status": result.returncode, "stdout": common.record(area / "stdout.bin", result.stdout),
+    command = "set -o pipefail; " + cases.positive("cart")[0][1] + " | head -c 0"
+    result = common.run([shell, "-lc", command], env)
+    rows["early-reader"] = {"command": command, "status": result.returncode, "stdout": common.record(area / "stdout.bin", result.stdout),
                             "stderr": common.record(area / "stderr.bin", result.stderr), "journal": journal(area, 1)}
     return rows
 
@@ -79,6 +88,7 @@ def streams(lean, env, shell, directory, fixture, active):
 def compare_streams(before, after):
     assert before.keys() == after.keys()
     for key in before:
+        assert before[key]["command"] == after[key]["command"], (key, "comparison command changed")
         assert before[key]["status"] == after[key]["status"], (key, "native exit changed", before[key], after[key])
         for stream in ("stdout", "stderr"):
             assert before[key][stream]["sha256"] == after[key][stream]["sha256"], (key, stream, "bytes changed")
