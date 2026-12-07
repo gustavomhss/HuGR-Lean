@@ -37,9 +37,13 @@ native. The [installed protocol](benchmark/kubectl-native-protocol-2026-12-07.md
 records the earlier generic-host EPIPE/status divergence, the resulting refusal
 scope and the remaining limit on arbitrary consumer closure. Neither that
 negative control nor the historical timing result is converted into a pass.
-Exact-candidate installed and Linux results must be recorded separately before
-the candidate is described as qualified; no new external model campaign is
-allocated by this work.
+The exact candidate `0a2c4eb5e5d9be69389097a0a51b3cec33666ea9` passed the
+four-job native matrix and complete Linux verification. The
+[installed results](benchmark/kubectl-native-results-2026-12-07.md) and
+[machine-readable summary](benchmark/kubectl-native-summary-2026-12-07.json)
+record the bounded K1/K2/K4/K5/K6 outcomes, actual host coverage and retained
+limits. The historical K3 result remains unchanged. No new external model
+campaign was allocated or executed, and this remains a draft for lead review.
 
 | ID | Evidence required |
 | --- | --- |
