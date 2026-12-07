@@ -64,16 +64,18 @@ def trace_records(prefix):
     return shared, result
 
 
-def events(prefix):
+def events(prefix, *, legacy_mcp_nonreturning_exit=False):
     shared, records = trace_records(prefix)
     try:
         approved = certificates(prefix, b"".join(r["raw"].encode("utf-8") for r in records)) if shared else {}
     except ObserverIncomplete as error:
         raise TraceIncomplete(str(error)) from error
-    result, unfinished = [], {}
+    result, unfinished, closed_nonreturning = [], {}, set()
     for record in records:
         pid, body, index = record["pid"], record["body"], record["index"]
+        assert pid not in closed_nonreturning, "Record after nonreturning terminal boundary"
         start, timestamp = index, record["time"]
+        nonreturning = None
         if record["offset"] in approved:
             assert pid not in unfinished, "Certified entry cannot hide an unfinished syscall"
             assert body == "???( <unfinished ...>"
@@ -94,9 +96,26 @@ def events(prefix):
             timestamp, start, before = pending
             body = before + resumed[2]
         else:
-            assert pid not in unfinished or body.startswith("--- SIG"), "New syscall before pending return"
-        result.append({"pid": pid, "time": timestamp, "index": start, "body": body,
-                       "start": start, "finish": index, "shared": shared})
+            pending = unfinished.get(pid)
+            # Legacy MCP -ff captures can end a nonreturning exit_group(0)
+            # directly with the same TID's terminal wait record. Admit only the
+            # observed adjacent zero-exit pair; no syscall return is invented.
+            # Shared Docker traces and default callers retain their old gate.
+            if (legacy_mcp_nonreturning_exit and not shared and pending
+                    and pending[2] == "exit_group(0" and index == pending[1] + 1
+                    and body == "+++ exited with 0 +++"):
+                assert timestamp >= pending[0], "Reversed nonreturning terminal boundary"
+                unfinished.pop(pid)
+                closed_nonreturning.add(pid)
+                nonreturning = {"entryIndex": pending[1], "terminalIndex": index,
+                                "entry": pending[2] + " <unfinished ...>", "terminal": body}
+            else:
+                assert pid not in unfinished or body.startswith("--- SIG"), "New syscall before pending return"
+        event = {"pid": pid, "time": timestamp, "index": start, "body": body,
+                 "start": start, "finish": index, "shared": shared}
+        if nonreturning is not None:
+            event["nonreturningExit"] = nonreturning
+        result.append(event)
     if unfinished:
         raise TraceIncomplete("Unfinished syscall in threads " + str(sorted(unfinished)))
     key = (lambda event: event["start"]) if shared else (lambda event: (event["time"], event["pid"], event["index"]))
