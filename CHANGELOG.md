@@ -32,7 +32,11 @@ and [evidence index](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gith
 - Integrate research evidence and conservative MCP argument-snapshot handling
   while keeping Kafka reducers absent from the default automatic registry (PR #202).
   Subsequent packing, request-boundary and Git research is retained without
-  production activation. GitHub Actions matrix logs remain pending in PR #193.
+  production activation. Guarded Git matched replay (#218) passed 18/18 real
+  receipts, 71.89% complete-token reduction, 288/288 facts and nine identical
+  answer pairs on its controlled workload. GitHub Actions matrix logs remain
+  pending in #193/#217. The canonical [feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)
+  separates active routes, exact-only corpus and research decisions.
   See the [research ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/RESEARCH.md).
 
 
