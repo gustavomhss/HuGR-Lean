@@ -7,7 +7,7 @@ setup below. Use `filter` when your integration already captures the output and 
 
 Requires Node 22+. Install with `npm install -g hugr-lean@0.7.0`, or build the
 checkout and run `node dist/cli/index.js`. `tests/cli.test.ts` exercises the compiled entry;
-clean-installed package/bin smoke is separate.
+clean-installed package/bin smoke is separate. This manual also describes delivery-branch routes not present in the published v0.7.0 package: Docker, Turborepo, HTTP JSON and Kubernetes pod JSON. See the [extension guide](../../docs/EXTENSIONS.md) for an isolated preview setup and [delivery status](../../docs/DELIVERY.md) for the release boundary.
 
 ```text
 hugr-lean filter --command 'cargo build' [--exit-code 0] [--complete] [--terminal-rendered]
@@ -52,7 +52,7 @@ It receives only the serialized view and verifies the original plus the entire
 visible index before stdout. Existing v1 views retain the command below. Both
 format modules remain pure and are not registered as legacy profiles. Decoder
 installation alone is not evidence of native terminal/harness behavior. The
-development candidate's separate v2 integration is described below.
+integrated, unreleased v2 route is described below.
 
 The pod-JSON research candidate includes a self-contained decoder:
 
@@ -169,7 +169,7 @@ and no `RIPGREP_CONFIG_PATH`. Terminal session leaders, redirections, other dire
 and missing or extra standard descriptors take the native path. Failures and unknown output
 are passed through. Terminal filtering requires `ps` to verify the terminal session.
 
-The same activation admits the literal commands `docker ps`, `docker ps -a`,
+In integrated but unreleased source, the same activation admits the literal commands `docker ps`, `docker ps -a`,
 and `docker ps --all`. The original Docker command runs once with its original
 arguments. Successful default ASCII tables keep all seven headers and fields,
 empty ports and row order; Lean replaces only alignment padding with tabs.
@@ -232,7 +232,7 @@ See the [pipe capture notes](../../fixtures/bun-session/SOURCES.md) for producer
 
 ### Turborepo task reports
 
-With global activation, Turbo runs directly on its inherited terminal with its
+In integrated but unreleased source, with global activation, Turbo runs directly on its inherited terminal with its
 original arguments and shell-visible process ID. Output goes straight to the
 terminal, so bytes already written remain visible even if Turbo receives
 SIGKILL.
