@@ -1,0 +1,160 @@
+{
+  "schema": "contract-p13-lamport-raw-replay-1",
+  "status": "passed",
+  "reviewer": "Lamport",
+  "reviewedAtUTC": "2026-12-07T02:44:53.007Z",
+  "sourceCommit": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+  "reviewRequestSHA256": "22cd0875a14e6c07df1dc6fefa4724f75ca45e95fc6417d6bd158f8ed2612483",
+  "qualificationSHA256": "ece68d25c49303ff0d86f0d1e9451301e854f26bc3907314fe09cad31d241374",
+  "canonicalQualificationReplay": {
+    "status": "qualified evidence independently verified",
+    "passed": true,
+    "campaignID": "P13-20261206-contract-replication-1",
+    "syntheticDispatchAttempts": 2,
+    "realProviderDispatchAttempts": 0
+  },
+  "currentInstallation": {
+    "schema": "contract-p13-current-native-installation-1",
+    "sourceFile": "/tmp/louis100-p13-evidence-47736516807-1/native-dependency-installation/report.json",
+    "directory": "/tmp/louis100-p13-dependencies-47736516807-1",
+    "installation": {
+      "file": "native-dependencies/current-installation.json",
+      "bytes": 8485,
+      "sha256": "72df890bb7caaf26f47ea3199663161146e4dab009fd7ae81801e178387e01bf"
+    },
+    "validationSHA256": "8c485251f44e04d60ad85044650622854fe880e2fdc670be9e2ac18598a39e71"
+  },
+  "currentInstallationByteExactToCI": true,
+  "historicalInstallationSubstitutionRejected": true,
+  "addresslessExternalInterfaceRejected": true,
+  "originalFilesModified": false,
+  "providerRequests": 0,
+  "nativeClientExecutions": 0,
+  "credentialAccess": false,
+  "gatewayJournalEntries": 13,
+  "gatewayTotals": {
+    "dispatchAttempts": 2,
+    "forwardedRequests": 2,
+    "rejectedRequests": 0
+  },
+  "realProviderDispatchAttemptsInFixture": 0,
+  "isolation": {
+    "originalNetwork": "net:[4026531833]",
+    "qualifiedNetwork": "net:[4026532750]",
+    "uid": 1001,
+    "groups": [],
+    "capabilities": {
+      "CapInh": "0000000000000000",
+      "CapPrm": "0000000000000000",
+      "CapEff": "0000000000000000",
+      "CapBnd": "0000000000000000",
+      "CapAmb": "0000000000000000"
+    },
+    "noNewPrivs": 1,
+    "currentInterfaces": [
+      "lo"
+    ],
+    "bootstrapLoopbackFlags": 73
+  },
+  "controls": [
+    {
+      "slotID": "case-1-versions-native-current-1",
+      "contract": "current",
+      "sessionID": "ses_db1a4f769ffe9uE1lIHdboSOEF",
+      "sdkCalls": 1,
+      "nativeRetries": 0,
+      "sdkSpans": 2,
+      "nativeEvents": 72,
+      "nativeSSEBytes": 40272,
+      "analysisByteEquivalentAfterJSONNormalization": true,
+      "syntheticAnswerExact": true,
+      "syntheticUsage": {
+        "inputTokens": 42,
+        "outputTokens": 7,
+        "primaryTokens": 49,
+        "reportedCost": 0
+      },
+      "resourceRecords": 116,
+      "ownedProcessRecords": 114,
+      "resourceDurationMilliseconds": 11566.749249,
+      "intervalAfterPreviousResourceFinishMilliseconds": null,
+      "resourceProofRecomputed": true,
+      "backend": {
+        "pid": 2814,
+        "starttime": "79236",
+        "signal": "SIGTERM",
+        "forced": false,
+        "cleanupComplete": true,
+        "stopReason": "owned-backend-close",
+        "evidenceReadyAt": "2026-12-07T02:35:20.964Z",
+        "requestedAt": "2026-12-07T02:35:20.972Z",
+        "closedAt": "2026-12-07T02:35:21.014Z"
+      },
+      "gateway": {
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestSHA256": "fa743f39d758d12c3d422295a8ed9816c51e4e23da17dc4994b88d725a84e22d",
+        "responseSHA256": "7bb050d063faa467690393f4ceee0cced978f2c13a8b839835d388f112c1d187",
+        "usageUnknown": true
+      },
+      "currentDependenciesReconciled": true,
+      "negativeInMemoryControls": {
+        "contradictorySDKUsageRejected": true,
+        "tamperedExportTextRejected": true
+      }
+    },
+    {
+      "slotID": "case-1-versions-native-explicit-1",
+      "contract": "explicit",
+      "sessionID": "ses_db1a4a3b0ffekUzbCSlitkpRf2",
+      "sdkCalls": 1,
+      "nativeRetries": 0,
+      "sdkSpans": 2,
+      "nativeEvents": 72,
+      "nativeSSEBytes": 40272,
+      "analysisByteEquivalentAfterJSONNormalization": true,
+      "syntheticAnswerExact": true,
+      "syntheticUsage": {
+        "inputTokens": 42,
+        "outputTokens": 7,
+        "primaryTokens": 49,
+        "reportedCost": 0
+      },
+      "resourceRecords": 114,
+      "ownedProcessRecords": 112,
+      "resourceDurationMilliseconds": 11370.367704,
+      "intervalAfterPreviousResourceFinishMilliseconds": 10011.492578,
+      "resourceProofRecomputed": true,
+      "backend": {
+        "pid": 2951,
+        "starttime": "81368",
+        "signal": "SIGTERM",
+        "forced": false,
+        "cleanupComplete": true,
+        "stopReason": "owned-backend-close",
+        "evidenceReadyAt": "2026-12-07T02:35:42.337Z",
+        "requestedAt": "2026-12-07T02:35:42.339Z",
+        "closedAt": "2026-12-07T02:35:42.395Z"
+      },
+      "gateway": {
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestSHA256": "3913fa4efe83fa8d6b017b620f6c07df96c401407bf636b1c1cfadf17aa4799a",
+        "responseSHA256": "ad98e1db46e48f7a78e7f692976a1e47933cb50208a4736aaf2c3fd835247398",
+        "usageUnknown": true
+      },
+      "currentDependenciesReconciled": true,
+      "negativeInMemoryControls": {
+        "contradictorySDKUsageRejected": true,
+        "tamperedExportTextRejected": true
+      }
+    }
+  ],
+  "limits": [
+    "Synthetic qualification does not establish live provider availability, provider acceptance, billing, or semantic benchmark success.",
+    "SDK and gateway observations retain their distinct meanings; gateway usage stays unknown.",
+    "The published first-creation branch and attempt checks are not a durable lock against manual branch deletion and recreation."
+  ]
+}

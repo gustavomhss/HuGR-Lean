@@ -1,0 +1,69 @@
+{
+  "mechanism": "linux-prctl-child-subreaper",
+  "subreaper": true,
+  "supervisorPID": 2813,
+  "worker": {
+    "pid": 2814,
+    "state": "R",
+    "ppid": 2813,
+    "pgid": 2814,
+    "starttime": "79236"
+  },
+  "spawned": true,
+  "pid": 2814,
+  "exitCode": null,
+  "signal": "SIGTERM",
+  "timedOut": false,
+  "forced": false,
+  "shutdownGraceMilliseconds": 5000,
+  "terminationRequestedAt": "2026-12-07T02:35:20.979Z",
+  "terminationRequestedElapsedMilliseconds": 3529.6544880000056,
+  "forceRequestedAt": null,
+  "requestedSignal": 15,
+  "elapsedMilliseconds": 3587.7858180000003,
+  "descendantsBeforeCleanup": [
+    {
+      "pid": 2814,
+      "state": "S",
+      "ppid": 2813,
+      "pgid": 2814,
+      "starttime": "79236"
+    }
+  ],
+  "killedPids": [],
+  "reapedPids": [],
+  "remainingChildren": [],
+  "remainingProcessGroupObserved": false,
+  "cleanupComplete": true,
+  "descendantDrainMilliseconds": 500,
+  "truncated": false,
+  "supervisor": {
+    "exitCode": 0,
+    "signal": null,
+    "pid": 2813,
+    "inheritedPipesForced": false
+  },
+  "stopRequest": {
+    "reason": "owned-backend-close",
+    "requestedAt": "2026-12-07T02:35:20.972Z",
+    "requestedElapsedMilliseconds": 3546.339806,
+    "supervisorPID": 2813,
+    "supervisorExitObserved": false,
+    "requestedSignal": "SIGTERM",
+    "killReturnValue": true,
+    "killErrorCode": null
+  },
+  "argv": [
+    "serve",
+    "--hostname",
+    "127.0.0.1",
+    "--port",
+    "0",
+    "--no-mdns"
+  ],
+  "url": "http://127.0.0.1:4096",
+  "readyAt": "2026-12-07T02:35:18.458Z",
+  "closedAt": "2026-12-07T02:35:21.014Z",
+  "cleanupRequested": true,
+  "evidenceReadyAt": "2026-12-07T02:35:20.964Z"
+}

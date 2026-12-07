@@ -1,0 +1,330 @@
+{
+  "attempted": true,
+  "execution": {
+    "mechanism": "linux-prctl-child-subreaper",
+    "subreaper": true,
+    "supervisorPID": 2826,
+    "worker": {
+      "pid": 2827,
+      "state": "R",
+      "ppid": 2826,
+      "pgid": 2827,
+      "starttime": "79351"
+    },
+    "spawned": true,
+    "pid": 2827,
+    "exitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "forced": false,
+    "shutdownGraceMilliseconds": 1500,
+    "terminationRequestedAt": null,
+    "terminationRequestedElapsedMilliseconds": null,
+    "forceRequestedAt": null,
+    "requestedSignal": null,
+    "elapsedMilliseconds": 1525.5923870000006,
+    "descendantsBeforeCleanup": [],
+    "killedPids": [],
+    "reapedPids": [],
+    "remainingChildren": [],
+    "remainingProcessGroupObserved": false,
+    "cleanupComplete": true,
+    "descendantDrainMilliseconds": 500,
+    "stdout": "",
+    "stderr": "",
+    "truncated": false,
+    "supervisor": {
+      "exitCode": 0,
+      "signal": null,
+      "pid": 2826,
+      "inheritedPipesForced": false
+    },
+    "stopRequest": null
+  },
+  "backendReceipt": {
+    "mechanism": "linux-prctl-child-subreaper",
+    "subreaper": true,
+    "supervisorPID": 2813,
+    "worker": {
+      "pid": 2814,
+      "state": "R",
+      "ppid": 2813,
+      "pgid": 2814,
+      "starttime": "79236"
+    },
+    "spawned": true,
+    "pid": 2814,
+    "exitCode": null,
+    "signal": "SIGTERM",
+    "timedOut": false,
+    "forced": false,
+    "shutdownGraceMilliseconds": 5000,
+    "terminationRequestedAt": "2026-12-07T02:35:20.979Z",
+    "terminationRequestedElapsedMilliseconds": 3529.6544880000056,
+    "forceRequestedAt": null,
+    "requestedSignal": 15,
+    "elapsedMilliseconds": 3587.7858180000003,
+    "descendantsBeforeCleanup": [
+      {
+        "pid": 2814,
+        "state": "S",
+        "ppid": 2813,
+        "pgid": 2814,
+        "starttime": "79236"
+      }
+    ],
+    "killedPids": [],
+    "reapedPids": [],
+    "remainingChildren": [],
+    "remainingProcessGroupObserved": false,
+    "cleanupComplete": true,
+    "descendantDrainMilliseconds": 500,
+    "stdout": "Warning: OPENCODE_SERVER_PASSWORD is not set; server is unsecured.\nopencode server listening on http://127.0.0.1:4096\n",
+    "stderr": "",
+    "truncated": false,
+    "supervisor": {
+      "exitCode": 0,
+      "signal": null,
+      "pid": 2813,
+      "inheritedPipesForced": false
+    },
+    "stopRequest": {
+      "reason": "owned-backend-close",
+      "requestedAt": "2026-12-07T02:35:20.972Z",
+      "requestedElapsedMilliseconds": 3546.339806,
+      "supervisorPID": 2813,
+      "supervisorExitObserved": false,
+      "requestedSignal": "SIGTERM",
+      "killReturnValue": true,
+      "killErrorCode": null
+    },
+    "argv": [
+      "serve",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--no-mdns"
+    ],
+    "url": "http://127.0.0.1:4096",
+    "readyAt": "2026-12-07T02:35:18.458Z",
+    "closedAt": "2026-12-07T02:35:21.014Z",
+    "cleanupRequested": true
+  },
+  "nativeSessionID": "ses_db1a4f769ffe9uE1lIHdboSOEF",
+  "exportReceipt": {
+    "mechanism": "linux-prctl-child-subreaper",
+    "subreaper": true,
+    "supervisorPID": 2847,
+    "worker": {
+      "pid": 2848,
+      "state": "R",
+      "ppid": 2847,
+      "pgid": 2848,
+      "starttime": "79504"
+    },
+    "spawned": true,
+    "pid": 2848,
+    "exitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "forced": false,
+    "shutdownGraceMilliseconds": 1500,
+    "terminationRequestedAt": null,
+    "terminationRequestedElapsedMilliseconds": null,
+    "forceRequestedAt": null,
+    "requestedSignal": null,
+    "elapsedMilliseconds": 858.5347559999991,
+    "descendantsBeforeCleanup": [],
+    "killedPids": [],
+    "reapedPids": [],
+    "remainingChildren": [],
+    "remainingProcessGroupObserved": false,
+    "cleanupComplete": true,
+    "descendantDrainMilliseconds": 500,
+    "truncated": false,
+    "supervisor": {
+      "exitCode": 0,
+      "signal": null,
+      "pid": 2847,
+      "inheritedPipesForced": false
+    },
+    "stopRequest": null
+  },
+  "nativeEventsStatus": {
+    "ready": true,
+    "intentionalClose": true,
+    "intentionalCloseAt": 1796610920964,
+    "ended": true,
+    "bytes": 40272,
+    "records": 72,
+    "errors": [],
+    "reconnects": 0,
+    "termination": {
+      "kind": "error",
+      "receivedAt": 1796610920972,
+      "afterIntentionalClose": true,
+      "name": "AbortError",
+      "message": "This operation was aborted",
+      "frameComplete": true,
+      "expected": true
+    }
+  },
+  "lifecycle": {
+    "version": "owned-native-events-first-v1",
+    "errors": [],
+    "eventsCloseRequestedAt": "2026-12-07T02:35:20.964Z",
+    "eventsWaitFinishedAt": "2026-12-07T02:35:20.972Z",
+    "eventsClosedAt": "2026-12-07T02:35:20.972Z",
+    "backendCloseRequestedAt": "2026-12-07T02:35:20.972Z",
+    "backendClosedAt": "2026-12-07T02:35:21.014Z",
+    "receiverCloseRequestedAt": "2026-12-07T02:35:21.014Z",
+    "receiver": {
+      "drainMilliseconds": 1000,
+      "closeRequestedAt": "2026-12-07T02:35:21.014Z",
+      "forced": false,
+      "destroyedConnections": 0,
+      "closedAt": "2026-12-07T02:35:21.014Z"
+    },
+    "receiverClosedAt": "2026-12-07T02:35:21.014Z",
+    "elapsedMilliseconds": 49.831185000000914
+  },
+  "analysis": {
+    "sessionID": "ses_db1a4f769ffe9uE1lIHdboSOEF",
+    "structuralSuccess": true,
+    "policyViolation": false,
+    "problems": [],
+    "accountingProblems": [],
+    "attempts": [
+      {
+        "traceId": "116e84d8d1828b4e4bf71f28678535e6",
+        "spanId": "ef4ca5c1870cf304",
+        "parentSpanId": "1f56ab734aa636ba",
+        "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "responseProvider": "Nvidia",
+        "reportedCost": 0,
+        "responseID": "chatcmpl-p13-fixture-1",
+        "finishReason": "stop",
+        "text": "{\"answer\":{\"synthetic\":true},\"limitations\":[]}",
+        "usage": {
+          "primaryTokens": 49,
+          "inputTokens": 42,
+          "outputTokens": 7,
+          "reported": {
+            "ai.usage.inputTokens": 42,
+            "ai.usage.inputTokenDetails.noCacheTokens": 42,
+            "ai.usage.inputTokenDetails.cacheReadTokens": 0,
+            "ai.usage.outputTokens": 7,
+            "ai.usage.outputTokenDetails.textTokens": 7,
+            "ai.usage.outputTokenDetails.reasoningTokens": 0,
+            "ai.usage.totalTokens": 49,
+            "ai.usage.reasoningTokens": 0,
+            "ai.usage.cachedInputTokens": 0,
+            "gen_ai.usage.input_tokens": 42,
+            "gen_ai.usage.output_tokens": 7
+          },
+          "providerMetadata": {
+            "usage": {
+              "promptTokens": 42,
+              "promptTokensDetails": {
+                "cachedTokens": 0
+              },
+              "completionTokens": 7,
+              "completionTokensDetails": {
+                "reasoningTokens": 0
+              },
+              "cost": 0,
+              "totalTokens": 49
+            },
+            "provider": "Nvidia",
+            "reasoning_details": []
+          },
+          "convention": "positive SDK input/output inclusive totals; provider metadata crosschecked when required; details not added twice"
+        },
+        "failed": false
+      }
+    ],
+    "transcriptMatches": [
+      {
+        "traceId": "116e84d8d1828b4e4bf71f28678535e6",
+        "spanId": "ef4ca5c1870cf304",
+        "messageID": "msg_24e5b0d3e001ycDZXYHTwDAk5Y",
+        "startPartID": "prt_24e5b0e55001O85XCXpfvKJRZ7",
+        "finishPartID": "prt_24e5b0e62001DyK63DsgLerThy"
+      }
+    ],
+    "observedModelCalls": 1,
+    "nativeRetries": 0,
+    "providerRequestCount": null,
+    "usage": {
+      "primaryTokens": 49
+    },
+    "answer": "{\"answer\":{\"synthetic\":true},\"limitations\":[]}"
+  },
+  "evidenceReadyAt": "2026-12-07T02:35:20.964Z",
+  "elapsedMilliseconds": 3593.604471999999,
+  "prospectiveProblems": [],
+  "prospective": {
+    "schema": "contract-p13-prospective-evidence-1",
+    "valid": true,
+    "problems": [],
+    "scope": {
+      "created": "global",
+      "exported": "global"
+    },
+    "gateway": {
+      "slotID": "case-1-versions-native-current-1",
+      "ordinal": 1,
+      "reservedAt": "2026-12-07T02:35:09.913Z",
+      "closed": true,
+      "dispatchAttempts": 1,
+      "forwardedRequests": 1,
+      "rejectedRequests": 0,
+      "requestBodyComplete": true,
+      "upstreamHeadersReceived": true,
+      "upstreamComplete": true,
+      "upstreamTransportClosed": true,
+      "usageUnknown": true,
+      "violations": [],
+      "response": {
+        "statusCode": 200,
+        "contentType": "text/event-stream",
+        "bytes": 708,
+        "receivedBytes": 708,
+        "sha256": "7bb050d063faa467690393f4ceee0cced978f2c13a8b839835d388f112c1d187",
+        "complete": true,
+        "rawByteExact": true,
+        "credentialRedacted": false
+      },
+      "request": {
+        "bytes": 26902,
+        "sha256": "fa743f39d758d12c3d422295a8ed9816c51e4e23da17dc4994b88d725a84e22d",
+        "delivery": {
+          "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+          "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+          "deliveredSystemStrings": [
+            {
+              "bytes": 690,
+              "sha256": "6604bb38da6ab3d7a138e1074aabeceaa120d7bae82f783e8e00a802095e123f"
+            }
+          ]
+        }
+      }
+    },
+    "observerPID": 2662,
+    "resourceSamples": 114,
+    "processSamples": 114,
+    "observedSyntheticUsage": {
+      "inputTokens": 42,
+      "outputTokens": 7,
+      "primaryTokens": 49,
+      "reportedCost": 0
+    },
+    "expectedSyntheticUsage": {
+      "inputTokens": 42,
+      "outputTokens": 7,
+      "primaryTokens": 49,
+      "reportedCost": 0
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "argv": [
+    "serve",
+    "--hostname",
+    "127.0.0.1",
+    "--port",
+    "0",
+    "--no-mdns"
+  ],
+  "url": "http://127.0.0.1:4096",
+  "readyAt": "2026-12-07T02:35:18.458Z",
+  "lifecycle": {
+    "serverArgv": [
+      "serve",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--no-mdns"
+    ],
+    "server": "one owned native backend per session; URL from child readiness only",
+    "transcript": "native /event stream ready before fresh empty session creation; one attached CLI submission; no reconstructed CLI events",
+    "deadline": "one monotonic five-minute cap includes startup, attached client, export and evidence collection",
+    "cleanup": "after evidence barrier or failure, cancel owned SSE locally and await up to 1000ms; then backend SIGTERM grace 5000ms; other child grace 1500ms; descendant and inherited-pipe drains each at most 500ms; retain OTLP until backend closes, drain up to 1000ms then destroy owned active sockets and fail; reserve 10000ms within phase/workflow caps; reject every forced/abnormal cleanup; reanalyze final evidence",
+    "version": "owned-native-events-first-v1",
+    "bounds": {
+      "eventsCloseMilliseconds": 1000,
+      "backendShutdownMilliseconds": 5000,
+      "otherChildShutdownMilliseconds": 1500,
+      "receiverDrainMilliseconds": 1000,
+      "reserveMilliseconds": 10000
+    },
+    "processOwnership": "each actual native child runs under its own Linux child subreaper; retain actual worker/supervisor identities, reap detached descendants, bound inherited-pipe closure and reject every forced/unproven cleanup"
+  },
+  "pid": 2814,
+  "ownership": {
+    "mechanism": "linux-prctl-child-subreaper",
+    "subreaper": true,
+    "supervisorPID": 2813,
+    "worker": {
+      "pid": 2814,
+      "state": "R",
+      "ppid": 2813,
+      "pgid": 2814,
+      "starttime": "79236"
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "original": {
+    "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "enabled_providers": [
+      "openrouter"
+    ],
+    "default_agent": "utility-replay",
+    "provider": {
+      "openrouter": {
+        "options": {
+          "extraBody": {
+            "provider": {
+              "only": [
+                "nvidia"
+              ],
+              "allow_fallbacks": false,
+              "require_parameters": true,
+              "max_price": {
+                "prompt": 0,
+                "completion": 0,
+                "request": 0
+              }
+            },
+            "reasoning": {
+              "enabled": false
+            }
+          }
+        }
+      }
+    },
+    "agent": {
+      "utility-replay": {
+        "mode": "primary",
+        "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+        "prompt": "Answer the question using only the supplied native call and completed result. Distinguish requested arguments from facts reported by the result. Preserve occurrence identities and returned order. Treat unsupported conclusions as unknown. Return a concise JSON object with `answer` and `limitations`.",
+        "temperature": 0,
+        "permission": {
+          "*": "deny"
+        }
+      }
+    },
+    "permission": {
+      "*": "deny"
+    },
+    "mcp": {},
+    "plugin": [],
+    "instructions": [],
+    "share": "disabled",
+    "autoupdate": false,
+    "snapshot": false,
+    "compaction": {
+      "auto": false,
+      "prune": false
+    },
+    "experimental": {
+      "openTelemetry": true
+    }
+  },
+  "originalSHA256": "2bada20a58ce2149cad15b2eecc9d6db80a4ea797e1c4afbcbf7967349746b02",
+  "effective": {
+    "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "enabled_providers": [
+      "openrouter"
+    ],
+    "default_agent": "utility-replay",
+    "provider": {
+      "openrouter": {
+        "options": {
+          "extraBody": {
+            "provider": {
+              "only": [
+                "nvidia"
+              ],
+              "allow_fallbacks": false,
+              "require_parameters": true,
+              "max_price": {
+                "prompt": 0,
+                "completion": 0,
+                "request": 0
+              }
+            },
+            "reasoning": {
+              "enabled": false
+            }
+          },
+          "baseURL": "http://127.0.0.1:42943/api/v1",
+          "apiKey": "p13-local-917e6aefdd48c93c80a71e78f6191a98168e647eae96ba38"
+        }
+      }
+    },
+    "agent": {
+      "utility-replay": {
+        "mode": "primary",
+        "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+        "prompt": "Answer the question using only the supplied native call and completed result. Distinguish requested arguments from facts reported by the result. Preserve occurrence identities and returned order. Treat unsupported conclusions as unknown. Return a concise JSON object with `answer` and `limitations`.",
+        "temperature": 0,
+        "permission": {
+          "*": "deny"
+        }
+      }
+    },
+    "permission": {
+      "*": "deny"
+    },
+    "mcp": {},
+    "plugin": [],
+    "instructions": [],
+    "share": "disabled",
+    "autoupdate": false,
+    "snapshot": false,
+    "compaction": {
+      "auto": false,
+      "prune": false
+    },
+    "experimental": {
+      "openTelemetry": true
+    },
+    "small_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "lsp": false,
+    "formatter": false
+  },
+  "effectiveSHA256": "d8553199561bee84bebd07066179e6e0dfe0948f3f1ac2ca0318f659c873aa15",
+  "overlay": {
+    "baseURL": "per-slot owned loopback gateway",
+    "apiKey": "per-slot synthetic credential",
+    "small_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "lsp": false,
+    "formatter": false
+  },
+  "environmentKeys": [
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "OPENCODE_AUTO_SHARE",
+    "OPENCODE_CONFIG_CONTENT",
+    "OPENCODE_CONFIG_DIR",
+    "OPENCODE_DISABLE_AUTOCOMPACT",
+    "OPENCODE_DISABLE_AUTOUPDATE",
+    "OPENCODE_DISABLE_CLAUDE_CODE",
+    "OPENCODE_DISABLE_CLAUDE_CODE_PROMPT",
+    "OPENCODE_DISABLE_DEFAULT_PLUGINS",
+    "OPENCODE_DISABLE_EXTERNAL_SKILLS",
+    "OPENCODE_DISABLE_MODELS_FETCH",
+    "OPENCODE_DISABLE_PROJECT_CONFIG",
+    "OPENCODE_DISABLE_PRUNE",
+    "OPENCODE_EXPERIMENTAL",
+    "OPENCODE_EXPERIMENTAL_NATIVE_LLM",
+    "OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX",
+    "OPENCODE_PERMISSION",
+    "OPENCODE_TEST_HOME",
+    "OTEL_ATTRIBUTE_COUNT_LIMIT",
+    "OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT",
+    "OTEL_BSP_EXPORT_TIMEOUT",
+    "OTEL_BSP_MAX_EXPORT_BATCH_SIZE",
+    "OTEL_BSP_MAX_QUEUE_SIZE",
+    "OTEL_BSP_SCHEDULE_DELAY",
+    "OTEL_EXPORTER_OTLP_ENDPOINT",
+    "OTEL_EXPORTER_OTLP_HEADERS",
+    "OTEL_RESOURCE_ATTRIBUTES",
+    "OTEL_SPAN_ATTRIBUTE_COUNT_LIMIT",
+    "OTEL_SPAN_ATTRIBUTE_VALUE_LENGTH_LIMIT",
+    "OTEL_TRACES_SAMPLER",
+    "PATH",
+    "PWD",
+    "TMPDIR",
+    "TZ",
+    "XDG_CACHE_HOME",
+    "XDG_CONFIG_HOME",
+    "XDG_DATA_HOME",
+    "XDG_STATE_HOME"
+  ],
+  "inheritedProviderCredentials": false
+}
