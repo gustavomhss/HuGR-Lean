@@ -4,6 +4,10 @@
 
 ## Start here
 
+For coding agents, the [operational skill](../skills/hugr-lean/SKILL.md) provides
+route selection, safe activation, evidence interpretation and recovery instructions.
+It is repository documentation, not an automatically installed host plugin.
+
 For the published release, install on Linux or macOS with Node.js 22.15+ and a compatible Bash or Zsh:
 
 ```sh

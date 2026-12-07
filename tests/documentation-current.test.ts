@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +13,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 
 test("current documentation links and headings remain valid in the normal root suite", () => {
   const report = checkDocumentation(root);
-  assert.ok(report.documents >= 47);
+  assert.ok(report.documents >= 48);
   assert.ok(report.links > 0);
 });
 function fixture(t: TestContext, files: Record<string, string>) {
@@ -54,4 +54,16 @@ test("document guard rejects broken or untracked targets, anchors and missing cu
 test("document guard rejects unclosed fenced examples", t => {
   const { dir, inventory } = fixture(t, { "README.md": "# Home\n~~~text\nnot closed\n" });
   assert.throws(() => checkDocumentation(dir, inventory, ["README.md"]), /unclosed Markdown fence/);
+});
+
+test("agent usage skill is discoverable and separates the execution and recovery routes", () => {
+  const skill = readFileSync(join(root, "skills/hugr-lean/SKILL.md"), "utf8");
+  const extension = readFileSync(join(root, "docs/EXTENSIONS.md"), "utf8");
+  assert.match(extension, /\]\(\.\.\/skills\/hugr-lean\/SKILL\.md\)/);
+  assert.match(skill, /^---\nname: hugr-lean\ndescription: [^\n]+\n---\n/);
+  for (const marker of [
+    "hugr-lean --version", "hugr-lean status", "hugr-lean filter",
+    "hugr-lean/core", "lean_recall", "hugr-lean recover kubectl-pods-json-v2",
+    "not ordinary JSON", "does not register it",
+  ]) assert.ok(skill.includes(marker), "missing operational boundary: " + marker);
 });
