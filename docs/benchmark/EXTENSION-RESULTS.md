@@ -14,7 +14,7 @@ Snapshot: 2026-12-07, delivery baseline [1604bab6](https://github.com/gustavomhs
 | --- | --- | --- |
 | Docker tables | 26.27–29.30% stdout bytes | Three captured default tables; every field preserved |
 | Turborepo | 40.27% stdout bytes | One 32-task hosted report, all warning-signal lines retained |
-| HTTP JSON | 35.40% local tokens versus the prior Lean view across the original six endpoints | Independent lexical comparison; per-payload native comparisons below |
+| HTTP JSON | 75.65% local tokens versus native across the original six endpoints; 35.40% incremental versus the previous Lean view | Independent lexical comparison; per-payload native comparisons below |
 | Kubernetes Pod JSON v2 | 67.12–76.33% local first-view tokens | Four fixed capture/client combinations, full recovery material included |
 
 ## Docker tables
