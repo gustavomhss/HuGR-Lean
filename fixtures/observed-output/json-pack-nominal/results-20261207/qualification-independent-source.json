@@ -1,0 +1,356 @@
+{
+  "schema": "json-pack-nominal-independent-source-review-1",
+  "status": "PASS_OFFLINE_EXACT_HEAD_QUALIFICATION",
+  "pass": true,
+  "baseline": "425e7d850ff18c7b027a8e9dd0a750a651561649",
+  "sourceCommit": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60",
+  "localCommitReviewed": "55895e82cc87c39554389f28018fc7cde224d6be",
+  "sourceTree": "e9d134c5d78c7e931e85c09d5359a9fc11ba1d58",
+  "reviewStartedBeforeCommit": true,
+  "allReviewedFilesCommittedAtClose": true,
+  "reviewedAdditions": [
+    {
+      "file": ".github/workflows/json-pack-nominal.yml",
+      "bytes": 15385,
+      "sha256": "4207e219f94118dba641bb30266d3d96d3a2688778385650ef17df7c17c4db91",
+      "matchesCommit": true
+    },
+    {
+      "file": "docs/plans/observed-output/JSON-PACK-NOMINAL-PROSPECTUS.md",
+      "bytes": 13409,
+      "sha256": "6f4a23b7d77830437ff095f1b690cb8328cc159bc043ade0af5c0e1eee341f73",
+      "matchesCommit": true
+    },
+    {
+      "file": "fixtures/observed-output/json-pack-nominal/SOURCES.md",
+      "bytes": 4163,
+      "sha256": "8503aaa1b56f7520c2addd8cad2a5b251c186f5bd1b9b833f5b582d782c2b161",
+      "matchesCommit": true
+    },
+    {
+      "file": "fixtures/observed-output/json-pack-nominal/context-audit.zip",
+      "bytes": 68083,
+      "sha256": "02ea1da0a2c3ada539cc08e9bc127cdea0f614d4ab1b4bd3ea2d022b9eb622cf",
+      "matchesCommit": true
+    },
+    {
+      "file": "fixtures/observed-output/json-pack-nominal/contract-review-receipt.json",
+      "bytes": 8390,
+      "sha256": "5c6020c8f8b806f1d0727caed996b12f84f845832c8733ee829268fff8d5eeb1",
+      "matchesCommit": true
+    },
+    {
+      "file": "fixtures/observed-output/json-pack-nominal/contract-review.md",
+      "bytes": 11508,
+      "sha256": "2968f5859b64613a049c53b1f78d68dc3168e6bd1fb2f3bb2b2e5da93f235088",
+      "matchesCommit": true
+    },
+    {
+      "file": "fixtures/observed-output/json-pack-nominal/offline-proposals.zip",
+      "bytes": 630297,
+      "sha256": "e423f268d38b30f07577a9eba8a1d75dfdc1a012b8ef692a945dbe84aa44f0fe",
+      "matchesCommit": true
+    },
+    {
+      "file": "scripts/observed-output/json-pack/nominal-plan.py",
+      "bytes": 17299,
+      "sha256": "8321779810fc8adca1fff0ca29e09561e46306de06cdd0bc6cba0f2e53caceef",
+      "matchesCommit": true
+    },
+    {
+      "file": "scripts/observed-output/json-pack/nominal-protocol.json",
+      "bytes": 11834,
+      "sha256": "c3b4c6671e62a2d595e1feda83e5484bc3832c2aeae8c01545f2be80deacd657",
+      "matchesCommit": true
+    },
+    {
+      "file": "scripts/observed-output/json-pack/nominal-qualify.mjs",
+      "bytes": 6946,
+      "sha256": "f6765cbac0e1e2ece739c7fdd500ef46d3420daab8f65b24667b67cb9a06d55f",
+      "matchesCommit": true
+    },
+    {
+      "file": "scripts/observed-output/json-pack/nominal-reconcile.py",
+      "bytes": 27037,
+      "sha256": "486f160e972c57345128cda0027999ea0d2196ed5ea7a1f73d3e6b6b8c9c7320",
+      "matchesCommit": true
+    },
+    {
+      "file": "scripts/observed-output/json-pack/nominal-review.py",
+      "bytes": 15059,
+      "sha256": "3d1297fbb3bc2604fb52efc7187f605eb725f7f4f635654763b878cc4d8e1ca9",
+      "matchesCommit": true
+    },
+    {
+      "file": "scripts/observed-output/json-pack/nominal-runner.mjs",
+      "bytes": 24203,
+      "sha256": "2e0f64610a34e3b1c4ef1935ad2dda3b69890e47e632b3f47168a97bcc2c1fc3",
+      "matchesCommit": true
+    },
+    {
+      "file": "scripts/observed-output/json-pack/nominal-selection.mjs",
+      "bytes": 5214,
+      "sha256": "82f54c7c14974701bd80e9ef450d19da32732fc0d2d3caec88ae2effcbbafcc4",
+      "matchesCommit": true
+    },
+    {
+      "file": "tests/observed-json-pack-nominal.test.ts",
+      "bytes": 11588,
+      "sha256": "a549d145982bb3dee578b499425ed4028820053167091f985fc9cb58dad1d331",
+      "matchesCommit": true
+    }
+  ],
+  "baselineFilesPreserved": 4871,
+  "newModelCalls": 0,
+  "networkCalls": 0,
+  "credentialsRead": false,
+  "worktreeEdits": false,
+  "preflightExecuted": true,
+  "preflightDispatches": 0,
+  "ciReviewed": true,
+  "workflowReviewed": true,
+  "functionalBlockers": [],
+  "documentationFinding": {
+    "file": "scripts/observed-output/json-pack/nominal-plan.py",
+    "finding": "Initial donor path named nominal-plan.py absent at base; corrected to readable-plan.py before commit.",
+    "fixed": true
+  },
+  "independentBodyVerification": {
+    "uniqueBodies": 16,
+    "positions": 32,
+    "calibration": 32,
+    "protocolMatchesResearchProposal": true,
+    "fullInputTotals": {
+      "native-current": 25386,
+      "pack-current": 11964,
+      "native-explicit": 25914,
+      "pack-explicit": 12492
+    },
+    "freshNativePairingDistinctFromHistory": true
+  },
+  "sourceClosure": {
+    "literalFiles": 25,
+    "jsonMembers": [
+      "scripts/observed-output/json-pack/nominal-protocol.json"
+    ],
+    "missing": [],
+    "preexistingNonliteralImports": 13
+  },
+  "ciEvidence": {
+    "file": "ci-receipt.json",
+    "sha256": "b2cd774b3b55d73be3fafc5556b605d088f9e561b0f3d2e86b3b7b41b7554e90",
+    "archive": {
+      "file": "/tmp/lean-json-pack-nominal-qualified-ci.zip",
+      "bytes": 851075,
+      "sha256": "d69e404237a614fb8471ee08041523e9efc2ece0a37887c7048245080e3ba547"
+    },
+    "planSHA256": "40cfac55fc9dc546d96b2053703e84b5bac1dfc5ab0e0c6cc644068a2aa22162",
+    "manifestEntries": 606,
+    "sourcePins": 180,
+    "tests": {
+      "tests": 158,
+      "pass": 158,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "baselineAndRestoredTests": 27,
+    "mutationFailures": [
+      15,
+      4,
+      1,
+      16,
+      3
+    ],
+    "loopbackScenarios": 4,
+    "preflight": {
+      "campaignID": "JSON-PACK-20261207-nominal-contract-v2-1",
+      "slots": 32,
+      "sourceCommit": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60",
+      "dispatches": 0,
+      "planSHA256": "40cfac55fc9dc546d96b2053703e84b5bac1dfc5ab0e0c6cc644068a2aa22162",
+      "outputCreated": false,
+      "networkListenerStarted": false,
+      "credentialRead": false
+    }
+  },
+  "retainedSourceArchives": [
+    {
+      "file": "fixtures/observed-output/json-pack-nominal/offline-proposals.zip",
+      "bytes": 630297,
+      "sha256": "e423f268d38b30f07577a9eba8a1d75dfdc1a012b8ef692a945dbe84aa44f0fe",
+      "manifest": "artifact-manifest.json",
+      "pinnedMembersVerified": 252,
+      "totalMembers": 253,
+      "exactCoverage": true,
+      "selectedProtocol": {
+        "file": "protocol-v2.json",
+        "sha256": "c3b4c6671e62a2d595e1feda83e5484bc3832c2aeae8c01545f2be80deacd657"
+      },
+      "priorDraftRetained": {
+        "file": "draft-v2-before-review/protocol-v2.json",
+        "sha256": "55c4546bf1a9626c4cb580da2910fd878a06fabd214ad8b743edccce3fbb8615"
+      },
+      "originalContextArtifactsMatch": null
+    },
+    {
+      "file": "fixtures/observed-output/json-pack-nominal/context-audit.zip",
+      "bytes": 68083,
+      "sha256": "02ea1da0a2c3ada539cc08e9bc127cdea0f614d4ab1b4bd3ea2d022b9eb622cf",
+      "manifest": "evidence-manifest.json",
+      "pinnedMembersVerified": 8,
+      "totalMembers": 9,
+      "exactCoverage": true,
+      "selectedProtocol": null,
+      "priorDraftRetained": null,
+      "originalContextArtifactsMatch": true
+    }
+  ],
+  "semanticAlgorithmUnchangedExceptNominalHelperAndCampaign": true,
+  "semanticAcceptance": null,
+  "completeSaving": null,
+  "liveExecuted": false,
+  "artifacts": [
+    {
+      "file": "archive-verification.json",
+      "bytes": 1105,
+      "sha256": "a8bf8d5b7229c5d40c08cf9ebb9ac66e4599fed2b25a438c7ea00cec8b3a8061"
+    },
+    {
+      "file": "audit-ci.py",
+      "bytes": 18793,
+      "sha256": "900b79a1849aeb0029cab00dd4d08cc4113e66e23cc8e4bfca217c5454275607"
+    },
+    {
+      "file": "bodies/case-1-versions-native-current.json",
+      "bytes": 27123,
+      "sha256": "9cbafff2ad94b05ef95298916b514c52bf0f79d8f01dd9897ab2cdc162600a06"
+    },
+    {
+      "file": "bodies/case-1-versions-native-explicit.json",
+      "bytes": 27505,
+      "sha256": "c7628bc6a955c2827239b3b6f547d8e89fa90c74fd7ebababf1861c01abf4e9a"
+    },
+    {
+      "file": "bodies/case-1-versions-pack-current.json",
+      "bytes": 8194,
+      "sha256": "96e4cd7efda9106dd0903a690c17f94a734bbe928f27a36154a345e833a0a1bc"
+    },
+    {
+      "file": "bodies/case-1-versions-pack-explicit.json",
+      "bytes": 8576,
+      "sha256": "fb9741b1cbd9408b7854a36871eb0fe177d1a586b289c6a01c99223ad20c4699"
+    },
+    {
+      "file": "bodies/case-2-partial-fanout-native-current.json",
+      "bytes": 9298,
+      "sha256": "96cb5ea2ad4d7e0229fe132182824049c60d2724c3363f89d961394df5280764"
+    },
+    {
+      "file": "bodies/case-2-partial-fanout-native-explicit.json",
+      "bytes": 9680,
+      "sha256": "c457e92e2efa5f0bacddd90faeef6c0edca47dd39ca5ba706e06f6da4cc3eb98"
+    },
+    {
+      "file": "bodies/case-2-partial-fanout-pack-current.json",
+      "bytes": 6441,
+      "sha256": "4d9b38ec119337f0aa6b3ec0fc8b3c03a2c403e919a2cf7657bcafd11507ee0c"
+    },
+    {
+      "file": "bodies/case-2-partial-fanout-pack-explicit.json",
+      "bytes": 6823,
+      "sha256": "7982fcce4861365bf6ec8c64cb55dd665a77f3a5d07b30731ad37dafcd2c021a"
+    },
+    {
+      "file": "bodies/case-3-unrelated-equal-native-current.json",
+      "bytes": 11122,
+      "sha256": "b1ce7fbbf84f98d6f7229aa84588c4b3529a7ffc20a0239edde599b41bd524fa"
+    },
+    {
+      "file": "bodies/case-3-unrelated-equal-native-explicit.json",
+      "bytes": 11504,
+      "sha256": "197abcc9001f5b101ec2731c0e7e7a5b966b2c4bcef4812e43f98f1ce30fde24"
+    },
+    {
+      "file": "bodies/case-3-unrelated-equal-pack-current.json",
+      "bytes": 6582,
+      "sha256": "a057a47a9a99325f3719dacfe54b92f9b9135635db2f324750b0add0551015e8"
+    },
+    {
+      "file": "bodies/case-3-unrelated-equal-pack-explicit.json",
+      "bytes": 6964,
+      "sha256": "b2b864485885f7af43e572a74c5f651ea787079bc7e15a2e14303223cbe87b2e"
+    },
+    {
+      "file": "bodies/case-4-no-gain-native-current.json",
+      "bytes": 5323,
+      "sha256": "917c95a99c6fa7e3791158797919d9d03e8d80fb50f735f2b4b9895e68049e51"
+    },
+    {
+      "file": "bodies/case-4-no-gain-native-explicit.json",
+      "bytes": 5705,
+      "sha256": "02d823db168f3c49e65b52cf763ba345e1d4a2b89f47ff6edaa1d750c01223fe"
+    },
+    {
+      "file": "bodies/case-4-no-gain-pack-current.json",
+      "bytes": 4692,
+      "sha256": "679e56061a938514d4bb96e6407740f278bb00481a704c8b1eca733d75c5903b"
+    },
+    {
+      "file": "bodies/case-4-no-gain-pack-explicit.json",
+      "bytes": 5074,
+      "sha256": "da0428d2396e086b0fe45932c44458b4e976d2282d9995c160f09bfff81a1664"
+    },
+    {
+      "file": "body-input-receipt.json",
+      "bytes": 51837,
+      "sha256": "7498a26e00bd8fee2bd45408002a75af20b08a7392f88add0fbbf517ea22c9cd"
+    },
+    {
+      "file": "ci-preflight.json",
+      "bytes": 331,
+      "sha256": "5c008a27b7caad01c389203beb406f98cd0d8460782e902e7432a49e93697070"
+    },
+    {
+      "file": "ci-receipt.json",
+      "bytes": 5273,
+      "sha256": "b2cd774b3b55d73be3fafc5556b605d088f9e561b0f3d2e86b3b7b41b7554e90"
+    },
+    {
+      "file": "derive-bodies.py",
+      "bytes": 8103,
+      "sha256": "5e1097d96b6c259ad9c7e052047a90287429e22d12994570f5f82aeab0f221c7"
+    },
+    {
+      "file": "preflight.json",
+      "bytes": 331,
+      "sha256": "126f9821303573f4937ec837c5b9caf9c356fca96160bde1943969a152771ee5"
+    },
+    {
+      "file": "preservation.json",
+      "bytes": 2441,
+      "sha256": "920dda6dbc18600aa7276cbdaca7298ecfdedc4242f25a4672e5de30ad62aead"
+    },
+    {
+      "file": "report.md",
+      "bytes": 15069,
+      "sha256": "78088bce87e4ea595dc7c4908bbe21f767b4a91d09a6c74606d29d20d2c6561d"
+    },
+    {
+      "file": "retained-loopback-summary.json",
+      "bytes": 2098,
+      "sha256": "c2bc913f1ca86d9fc1826b37e0a8da2b7760f4962b08f8fbde11eced10bd5bdf"
+    },
+    {
+      "file": "source-closure.json",
+      "bytes": 16145,
+      "sha256": "51667d12df1b622ad4eb029a1dc2c500efff28379b43bae990dac7d4fdf2dd8b"
+    }
+  ],
+  "limitations": [
+    "No independent GitHub API lookup; artifact bytes and checked-out commit were independently verified.",
+    "The 68 retained loopback responses use synthetic counters and establish no provider usage or semantic quality.",
+    "The new model campaign has not been executed by this audit; actual Native and Pack outputs remain unknown."
+  ]
+}

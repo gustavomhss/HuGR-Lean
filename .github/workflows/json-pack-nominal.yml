@@ -1,3 +1,6 @@
+# Retention donor: HuGR-Lean (MIT), 425e7d850ff18c7b027a8e9dd0a750a651561649,
+# .github/workflows/json-pack-readable.yml. Changes: exact nominal evidence retention,
+# immutable executed files and fixed-source live guards; no semantic grading in this guard.
 # Direct donor: gustavomhss/HuGR-Lean (MIT), 2be297bd9a3f798b27a12ccae068671f21a13949,
 # .github/workflows/json-pack-readable.yml.
 # Changes: symmetric nominal contract, fresh Native pairing and closed additive inventory.
@@ -50,29 +53,80 @@ jobs:
           set -euo pipefail
           mkdir "$OUT"
           python3 - <<'PY'
+          #!/usr/bin/env python3
+          """Inline identity/retention guard for the final nominal workflow; no network.
+
+          MIT donor: gustavomhss/HuGR-Lean 425e7d850ff18c7b027a8e9dd0a750a651561649,
+          .github/workflows/json-pack-readable.yml, identity Python block. Adaptation:
+          nominal inventories, immutable archive/plan pins, partial STOP accounting and
+          an index-bound evidence allowlist. No semantic judgment is interpreted here.
+          """
+          import hashlib
           import json
           import os
           import re
           import subprocess
           import sys
-          from pathlib import Path
+          import zipfile
+          from pathlib import Path, PurePosixPath
 
-          base = '425e7d850ff18c7b027a8e9dd0a750a651561649'
+          BASE = '425e7d850ff18c7b027a8e9dd0a750a651561649'
+          BASE_TREE = '65cfb3011c958c8f230876c7b09c796ceba0d312'
+          EXECUTION = 'bf3d24d3294f7aea7dcb475fb6c2f52201524d60'
+          EXECUTION_TREE = 'e9d134c5d78c7e931e85c09d5359a9fc11ba1d58'
+          CAMPAIGN = 'JSON-PACK-20261207-nominal-contract-v2-1'
+          WORKFLOW = '.github/workflows/json-pack-nominal.yml'
+          LIVE_REF = 'refs/heads/codex/lean-json-pack-nominal-live-20261207'
+          EVIDENCE = Path('fixtures/observed-output/json-pack-nominal/results-20261207')
+          INDEX_NAME = 'evidence-index.json'
+          # REQUIRED: replace this exact marker in the committed workflow after review.
+          # There is deliberately no environment/CLI/default-from-file override.
+          INDEX_SHA256 = '75ca9bbddcdea93f9e02053823646972d821a88b57fb077e047d101fb4bccb35'
+          PLAN_SHA256 = '40cfac55fc9dc546d96b2053703e84b5bac1dfc5ab0e0c6cc644068a2aa22162'
+          RESULTS_DOC = 'docs/plans/observed-output/JSON-PACK-NOMINAL-RESULTS.md'
+          ORIGINAL_ADDITIONS = {
+              WORKFLOW,
+              'docs/plans/observed-output/JSON-PACK-NOMINAL-PROSPECTUS.md',
+              'fixtures/observed-output/json-pack-nominal/SOURCES.md',
+              'fixtures/observed-output/json-pack-nominal/context-audit.zip',
+              'fixtures/observed-output/json-pack-nominal/contract-review-receipt.json',
+              'fixtures/observed-output/json-pack-nominal/contract-review.md',
+              'fixtures/observed-output/json-pack-nominal/offline-proposals.zip',
+              'scripts/observed-output/json-pack/nominal-plan.py',
+              'scripts/observed-output/json-pack/nominal-protocol.json',
+              'scripts/observed-output/json-pack/nominal-qualify.mjs',
+              'scripts/observed-output/json-pack/nominal-reconcile.py',
+              'scripts/observed-output/json-pack/nominal-review.py',
+              'scripts/observed-output/json-pack/nominal-runner.mjs',
+              'scripts/observed-output/json-pack/nominal-selection.mjs',
+              'tests/observed-json-pack-nominal.test.ts',
+          }
+          ARCHIVES = {
+              'qualification-ci.zip': (851075, 'd69e404237a614fb8471ee08041523e9efc2ece0a37887c7048245080e3ba547', 606, False),
+              'live-ci.zip': (1046733, '9dc76c471e1bf75744a5a06fb0c93ac29e64a91a58f3755afe5362da82acdd35', 691, True),
+          }
+
+
+          def sha(raw):
+              return hashlib.sha256(raw).hexdigest()
+
+
+          def decode(raw):
+              def unique(pairs):
+                  result = {}
+                  for key, value in pairs:
+                      assert key not in result, 'Duplicate JSON metadata key: ' + key
+                      result[key] = value
+                  return result
+              def invalid(value):
+                  raise ValueError('Nonstandard JSON metadata constant: ' + value)
+              return json.loads(raw, object_pairs_hook=unique, parse_constant=invalid)
+
+
           def git(*args):
               return subprocess.run(['git', *args], check=True, stdout=subprocess.PIPE).stdout
-          head = git('rev-parse', 'HEAD').decode().strip()
-          identities = [head, os.environ['GITHUB_SHA'], os.environ['GITHUB_WORKFLOW_SHA'], os.environ['CANDIDATE_SHA']]
-          assert all(re.fullmatch('[0-9a-f]{40}', value) for value in identities)
-          assert len(set(identities)) == 1, 'Checkout, event, workflow and requested candidate must be identical'
-          assert os.environ['GITHUB_EVENT_NAME'] in ('push', 'workflow_dispatch')
-          live = os.environ['GITHUB_REF'] == 'refs/heads/codex/lean-json-pack-nominal-live-20261207'
-          event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
-          if live:
-              assert os.environ['GITHUB_EVENT_NAME'] == 'push' and event.get('created') is True
-              assert os.environ['GITHUB_RUN_ATTEMPT'] == '1', 'No live retry or replacement campaign'
-          assert sys.version_info[:2] == (3, 12), 'Qualification requires Python 3.12'
-          git('merge-base', '--is-ancestor', base, head)
-          assert git('status', '--porcelain', '--untracked-files=no') == b'', 'Tracked candidate must start clean'
+
+
           def tree(ref):
               result = {}
               for entry in git('ls-tree', '-r', '-z', ref).split(b'\0'):
@@ -80,48 +134,214 @@ jobs:
                       metadata, name = entry.split(b'\t', 1)
                       result[name.decode()] = metadata.decode()
               return result
-          assert git('rev-parse', f'{base}^{{tree}}').decode().strip() == '65cfb3011c958c8f230876c7b09c796ceba0d312'
-          original, candidate = tree(base), tree(head)
-          assert len(original) == 4871, 'Closed baseline inventory changed'
-          assert all(candidate.get(name) == value for name, value in original.items()), 'A preexisting delivered file changed'
-          additions = sorted(set(candidate) - set(original))
-          allowed_exact = {
-              '.github/workflows/json-pack-nominal.yml',
-              'docs/plans/observed-output/JSON-PACK-NOMINAL-PROSPECTUS.md',
-              'fixtures/observed-output/json-pack-nominal/SOURCES.md',
-              'fixtures/observed-output/json-pack-nominal/offline-proposals.zip',
-              'fixtures/observed-output/json-pack-nominal/context-audit.zip',
-              'fixtures/observed-output/json-pack-nominal/contract-review.md',
-              'fixtures/observed-output/json-pack-nominal/contract-review-receipt.json',
-              'scripts/observed-output/json-pack/nominal-protocol.json',
-              'scripts/observed-output/json-pack/nominal-review.py',
-              'scripts/observed-output/json-pack/nominal-plan.py',
-              'scripts/observed-output/json-pack/nominal-runner.mjs',
-              'scripts/observed-output/json-pack/nominal-selection.mjs',
-              'scripts/observed-output/json-pack/nominal-qualify.mjs',
-              'scripts/observed-output/json-pack/nominal-reconcile.py',
-              'tests/observed-json-pack-nominal.test.ts',
-          }
-          assert set(additions) == allowed_exact, 'Only the fifteen selected additive files are permitted'
-          assert all(candidate[name].startswith('100644 blob ') for name in additions), 'New evidence/source must be regular files'
-          preservation = {name: git('rev-parse', f'{head}:{name}').decode().strip()
-                          for name in ('src', 'package.json', 'package-lock.json')}
-          for name, identity in preservation.items():
-              assert identity == git('rev-parse', f'{base}:{name}').decode().strip()
-          record = {
-              'schema': 'json-pack-candidate-identity-1', 'candidateSHA': head,
-              'campaignID': 'JSON-PACK-20261207-nominal-contract-v2-1', 'selection': 'defaultFull',
-              'workflowSHA': os.environ['GITHUB_WORKFLOW_SHA'], 'baseCommit': base,
-              'candidateTree': git('rev-parse', f'{head}^{{tree}}').decode().strip(),
-              'event': os.environ['GITHUB_EVENT_NAME'], 'runID': os.environ['GITHUB_RUN_ID'],
-              'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'], 'ref': os.environ['GITHUB_REF'],
-              'baselineFilesPreserved': len(original), 'allBaselineFilesUnchanged': True,
-              'preservedProductionIdentities': preservation, 'addedPaths': additions,
-              'scope': 'Exact-source qualification; optional direct API replay only on the dedicated branch-creation event at attempt 1',
-              'liveRequested': live, 'newProducerExecution': False, 'newNativeHostExecution': False,
-              'installedIntegrationProof': False, 'productionActivation': False,
-          }
-          (Path(os.environ['OUT']) / 'candidate-identity.json').write_text(json.dumps(record, indent=2) + '\n')
+
+
+          def relative(name):
+              assert isinstance(name, str) and name and '\\' not in name
+              path = PurePosixPath(name)
+              assert not path.is_absolute() and '..' not in path.parts and path.parts
+              assert path.as_posix() == name and name != '.', 'Noncanonical retained path'
+              return name
+
+
+          def check_pin(raw, pin):
+              assert type(pin['bytes']) is int and pin['bytes'] >= 0
+              assert re.fullmatch('[0-9a-f]{64}', pin['sha256'])
+              assert len(raw) == pin['bytes'] and sha(raw) == pin['sha256'], 'Retained file digest/length changed'
+
+
+          def verify_stop(result, plan):
+              assert result['schema'] == 'json-pack-api-replay-result-1' and result['mode'] == 'live'
+              assert result['campaignID'] == CAMPAIGN and result['sourceCommit'] == EXECUTION
+              assert result['planSHA256'] == PLAN_SHA256 and result['plannedSlots'] == 32
+              assert result['sourceIdentityPreserved'] is True
+              assert all(result[key] is False for key in ['productionActivation', 'installedIntegrationProof', 'nativeHostExecution', 'producerExecution'])
+              rows = result['rows']
+              assert len(rows) == len(plan['slots']) == 32
+              labels = ['id', 'ordinal', 'caseID', 'condition', 'representation', 'contract', 'trial', 'expectedInputTokens']
+              for ordinal, (row, slot) in enumerate(zip(rows, plan['slots']), 1):
+                  assert row['ordinal'] == ordinal and all(row[key] == slot[key] for key in labels)
+                  assert row['attempted'] is (ordinal <= 15)
+                  assert row['qualified'] is (ordinal <= 14) and row['usageKnown'] is (ordinal <= 14)
+                  assert row['usageBoundToGateway'] is (ordinal <= 15)
+                  if ordinal <= 15:
+                      assert row['requestSHA256'] == slot['request']['sha256']
+                  if ordinal <= 14:
+                      usage = row['usage']
+                      assert all(type(usage[key]) is int and usage[key] >= 0 for key in ['inputTokens', 'outputTokens', 'totalTokens'])
+                      assert usage['inputTokens'] == slot['expectedInputTokens']
+                      assert usage['inputTokens'] + usage['outputTokens'] == usage['totalTokens']
+                      assert type(usage['reportedCost']) in (int, float) and usage['reportedCost'] == 0
+                  else:
+                      assert all(row['usage'][key] is None for key in ['inputTokens', 'outputTokens', 'totalTokens', 'reportedCost', 'reasoningTokens'])
+              assert 'API error in SSE event' in rows[14]['problems']
+              assert len({row['responseID'] for row in rows[:14]}) == 14
+              assert all(isinstance(row['responseID'], str) and row['responseID'] for row in rows[:14])
+              known = {key: sum(row['usage'][key] for row in rows[:14]) for key in ['inputTokens', 'outputTokens', 'totalTokens', 'reportedCost']}
+              assert known == {'inputTokens': 35585, 'outputTokens': 18792, 'totalTokens': 54377, 'reportedCost': 0}
+              totals = result['totals']
+              assert totals['dispatchAttempts'] == totals['forwardedRequests'] == 15
+              assert totals['rejectedRequests'] == 0 and totals['qualifiedSlots'] == totals['knownUniqueProviderReceipts'] == 14
+              assert totals['knownUniqueProviderUsage'] == known and totals['conflictingResponseIDs'] == []
+              assert totals['knownUsageWithoutStableResponseID'] == totals['knownUsageWithoutGatewayBinding'] == 0
+              assert all(totals[key] is None for key in ['completeProviderTokens', 'remoteRequestCount', 'independentBilling'])
+              gateway = result['gateway']
+              assert gateway['closed'] is True and gateway['storageFailed'] is False and gateway['violations'] == []
+              assert gateway['totals'] == {'dispatchAttempts': 15, 'forwardedRequests': 15, 'rejectedRequests': 0}
+              assert gateway['usageUnknown'] is True and len(gateway['slots']) == 32
+              for ordinal, (slot, row) in enumerate(zip(gateway['slots'], rows), 1):
+                  assert slot['slotID'] == row['id'] and slot['ordinal'] == ordinal
+                  assert slot['dispatchAttempts'] == slot['forwardedRequests'] == int(ordinal <= 15)
+                  assert slot['rejectedRequests'] == 0
+                  if ordinal <= 15:
+                      assert slot == row['gateway']
+              summary = result['summary']
+              assert summary['stopped'] is True and summary['complete'] is False
+              assert summary['stopReason'] == 'API error in SSE event'
+              assert set(summary['contracts']) == {'current', 'explicit'}
+              for contract in summary['contracts'].values():
+                  assert contract['observedCompleteReductionPercent'] is None
+                  for representation in ['native', 'pack']:
+                      arm = contract[representation]
+                      assert arm['slots'] == 8 and arm['complete'] is False
+                      assert all(arm[key] is None for key in ['inputTokens', 'outputTokens', 'totalTokens'])
+              # No assertion on semantic judgments, contract compliance or answer content.
+              return known
+
+
+          def verify_archives(evidence):
+              plans, archives, source_cache = [], {}, {}
+              for name, (byte_count, expected_sha, expected_members, is_live) in ARCHIVES.items():
+                  file = evidence / name
+                  check_pin(file.read_bytes(), {'bytes': byte_count, 'sha256': expected_sha})
+                  with zipfile.ZipFile(file) as archive:
+                      members = archive.namelist()
+                      assert len(members) == len(set(members))
+                      assert all(relative(member) == member for member in members)
+                      manifest = decode(archive.read('evidence-manifest.json'))['files']
+                      pins = {relative(pin['file']): pin for pin in manifest}
+                      assert len(pins) == len(manifest) == expected_members
+                      assert set(members) == set(pins) | {'evidence-manifest.json'}
+                      assert 'evidence-manifest.json' not in pins
+                      for member, pin in pins.items():
+                          check_pin(archive.read(member), pin)
+                      identity = decode(archive.read('candidate-identity.json'))
+                      assert identity['candidateSHA'] == identity['workflowSHA'] == EXECUTION
+                      assert identity['candidateTree'] == EXECUTION_TREE and identity['baseCommit'] == BASE
+                      assert identity['campaignID'] == CAMPAIGN and identity['liveRequested'] is is_live
+                      assert set(identity['addedPaths']) == ORIGINAL_ADDITIONS
+                      assert identity['productionActivation'] is False
+                      copies = {'candidate-identity.json': 'live-identity.json' if is_live else 'qualification-identity.json'}
+                      plan_raw = archive.read('replay-plan/plan.json')
+                      assert sha(plan_raw) == PLAN_SHA256
+                      plan = decode(plan_raw)
+                      assert plan['sourceCommit'] == EXECUTION and plan['sourceTree'] == EXECUTION_TREE
+                      assert plan['campaignID'] == CAMPAIGN and plan['productionActivation'] is False
+                      assert len(plan['sourceFiles']) == len({pin['file'] for pin in plan['sourceFiles']}) == 180
+                      for pin in plan['sourceFiles']:
+                          path = relative(pin['file'])
+                          if path not in source_cache:
+                              source_cache[path] = git('show', EXECUTION + ':' + path)
+                          check_pin(source_cache[path], pin)
+                      assert len(plan['slots']) == len({slot['id'] for slot in plan['slots']}) == 32
+                      for slot in plan['slots']:
+                          check_pin(archive.read('replay-plan/' + relative(slot['request']['file'])), slot['request'])
+                      plans.append(plan_raw)
+                      if is_live:
+                          assert archive.read('replay-live/plan.json') == plan_raw
+                          result = decode(archive.read('replay-live/result.json'))
+                          known = verify_stop(result, plan)
+                          ledger = decode(archive.read('replay-live/slot-ledger.json'))
+                          assert ledger['campaignID'] == CAMPAIGN and ledger['plannedSlots'] == 32 and ledger['rows'] == result['rows']
+                          terminal = decode(archive.read('replay-live/terminal.json'))
+                          assert terminal['campaignID'] == CAMPAIGN and terminal['mode'] == 'live' and terminal['gatewayClosed'] is True
+                          assert all(terminal[key] == result['summary'][key] for key in ['complete', 'stopped', 'stopReason', 'contracts'])
+                          assert terminal['totals'] == result['totals']
+                          copies.update({'replay-plan/plan.json': 'live-plan.json', 'replay-live/result.json': 'live-result.json',
+                                         'replay-live/slot-ledger.json': 'live-ledger.json', 'replay-live/terminal.json': 'live-terminal.json',
+                                         'public-endpoints.json': 'public-endpoints.json', 'public-endpoints-receipt.json': 'public-endpoints-receipt.json'})
+                      else:
+                          assert not any(member.startswith('replay-live/') for member in members)
+                          assert archive.read('replay-qualification/normal/plan.json') == plan_raw
+                      for member, loose in copies.items():
+                          assert archive.read(member) == (evidence / loose).read_bytes(), 'Loose evidence differs from its archive: ' + loose
+                      archives[name] = {'bytes': byte_count, 'sha256': expected_sha, 'manifestFiles': expected_members}
+              assert plans[0] == plans[1], 'Qualified and executed plans must stay byte-identical'
+              return {'archives': archives, 'sourcePinsAgainstExecution': len(source_cache), 'knownUsageSubtotal': known}
+
+
+          def main():
+              assert re.fullmatch('[0-9a-f]{64}', INDEX_SHA256), 'Pin the reviewed evidence-index SHA in the workflow source first'
+              assert sys.version_info[:2] == (3, 12), 'Qualification requires Python 3.12'
+              head = git('rev-parse', 'HEAD').decode().strip()
+              identities = [head, os.environ['GITHUB_SHA'], os.environ['GITHUB_WORKFLOW_SHA'], os.environ['CANDIDATE_SHA']]
+              assert all(re.fullmatch('[0-9a-f]{40}', value) for value in identities) and len(set(identities)) == 1
+              assert os.environ['GITHUB_EVENT_NAME'] in ('push', 'workflow_dispatch')
+              live = os.environ['GITHUB_REF'] == LIVE_REF
+              event = decode(Path(os.environ['GITHUB_EVENT_PATH']).read_bytes())
+              if live:
+                  assert head == EXECUTION, 'Only the originally qualified source may ever dispatch live'
+                  assert os.environ['GITHUB_EVENT_NAME'] == 'push' and event.get('created') is True
+                  assert os.environ['GITHUB_RUN_ATTEMPT'] == '1', 'No live retry or replacement campaign'
+              assert git('status', '--porcelain', '--untracked-files=no') == b'', 'Tracked candidate must start clean'
+              for ref, expected_tree in [(BASE, BASE_TREE), (EXECUTION, EXECUTION_TREE)]:
+                  git('merge-base', '--is-ancestor', ref, head)
+                  assert git('rev-parse', ref + '^{tree}').decode().strip() == expected_tree
+              original, executed, candidate = tree(BASE), tree(EXECUTION), tree(head)
+              assert len(original) == 4871 and len(executed) == 4886
+              assert len(ORIGINAL_ADDITIONS) == 15 and set(executed) - set(original) == ORIGINAL_ADDITIONS
+              assert all(candidate.get(path) == value for path, value in original.items()), 'Delivered baseline changed'
+              assert all(candidate.get(path) == value for path, value in executed.items() if path != WORKFLOW), 'Executed file changed'
+              index_file = EVIDENCE / INDEX_NAME
+              assert index_file.is_file() and not index_file.is_symlink()
+              index_raw = index_file.read_bytes()
+              assert sha(index_raw) == INDEX_SHA256, 'Reviewed retained-evidence index changed'
+              index = decode(index_raw)
+              assert index['executionSourceCommit'] == EXECUTION and index['planSHA256'] == PLAN_SHA256
+              assert index['productionActivation'] is False
+              names = {relative(pin['file']) for pin in index['files']}
+              assert INDEX_NAME not in names and len(names) == len(index['files']) == index['fileCountExcludingIndex']
+              actual = set()
+              for file in EVIDENCE.rglob('*'):
+                  assert not file.is_symlink(), 'Retained evidence cannot contain symlinks'
+                  if file.is_file():
+                      actual.add(file.relative_to(EVIDENCE).as_posix())
+              assert actual == names | {INDEX_NAME}, 'Retained evidence inventory differs from index'
+              for pin in index['files']:
+                  check_pin((EVIDENCE / pin['file']).read_bytes(), pin)
+              assert sum(pin['bytes'] for pin in index['files']) == index['totalBytesExcludingIndex']
+              additions = sorted(set(candidate) - set(original))
+              allowed = ORIGINAL_ADDITIONS | {RESULTS_DOC, index_file.as_posix()} | {(EVIDENCE / name).as_posix() for name in names}
+              assert set(additions) == allowed, 'Only original source, Results doc and fixed-index evidence may be added'
+              assert all(candidate[path].startswith('100644 blob ') for path in additions), 'Added paths must be regular files'
+              retained = verify_archives(EVIDENCE)
+              production = {name: git('rev-parse', head + ':' + name).decode().strip() for name in ['src', 'package.json', 'package-lock.json']}
+              assert all(value == git('rev-parse', BASE + ':' + name).decode().strip() for name, value in production.items())
+              record = {
+                  'schema': 'json-pack-candidate-identity-1', 'candidateSHA': head, 'campaignID': CAMPAIGN, 'selection': 'defaultFull',
+                  'workflowSHA': os.environ['GITHUB_WORKFLOW_SHA'], 'baseCommit': BASE,
+                  'candidateTree': git('rev-parse', 'HEAD^{tree}').decode().strip(), 'event': os.environ['GITHUB_EVENT_NAME'],
+                  'runID': os.environ['GITHUB_RUN_ID'], 'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'], 'ref': os.environ['GITHUB_REF'],
+                  'baselineFilesPreserved': len(original), 'allBaselineFilesUnchanged': True,
+                  'executionSourceCommit': EXECUTION, 'executedFilesPreservedExceptWorkflow': 4885,
+                  'executedSourcesPreservedExceptWorkflow': True, 'retainedEvidenceIndexSHA256': INDEX_SHA256,
+                  'retainedEvidenceFilesExcludingIndex': len(names), 'retainedEvidenceBytesExcludingIndex': index['totalBytesExcludingIndex'],
+                  'retainedEvidenceDisposition': index.get('disposition'), 'retainedPlanSHA256': PLAN_SHA256,
+                  'retainedStop': {'attempts': 15, 'forwards': 15, 'qualifiedObservations': 14, 'knownUsageReceipts': 14,
+                                   'apiErrorWithoutUsage': 1, 'unattempted': 17, 'completeUsage': None,
+                                   'completeCost': None, 'completeReduction': None},
+                  **retained, 'preservedProductionIdentities': production, 'addedPaths': additions,
+                  'scope': 'Retain the exact incomplete campaign; future delivery qualification is offline',
+                  'liveRequested': live, 'newProducerExecution': False, 'newNativeHostExecution': False,
+                  'installedIntegrationProof': False, 'productionActivation': False,
+                  'semanticJudgmentsEvaluatedByThisGuard': False, 'additionalDiagnosticsAreCampaignTreatment': False,
+              }
+              with (Path(os.environ['OUT']) / 'candidate-identity.json').open('x') as stream:
+                  stream.write(json.dumps(record, indent=2) + '\n')
+
+
+          if __name__ == '__main__':
+              main()
           PY
       - name: Reuse the exact official Node 24.22.3 distribution and digest checks
         run: |
@@ -182,7 +402,7 @@ jobs:
             --plan "$OUT/replay-plan" --out "$OUT/replay-qualification" \
             2>&1 | tee "$OUT/replay-qualification.log"
       - name: Check current public zero-price NVIDIA routing before the selected live campaign
-        if: github.ref == 'refs/heads/codex/lean-json-pack-nominal-live-20261207' && github.event_name == 'push' && github.event.created == true && github.run_attempt == 1
+        if: github.sha == 'bf3d24d3294f7aea7dcb475fb6c2f52201524d60' && github.workflow_sha == 'bf3d24d3294f7aea7dcb475fb6c2f52201524d60' && github.ref == 'refs/heads/codex/lean-json-pack-nominal-live-20261207' && github.event_name == 'push' && github.event.created == true && github.run_attempt == 1
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -221,7 +441,7 @@ jobs:
           console.log('Public route identity and zero-price parameters verified; no model request made.');
           JS
       - name: Execute the selected fresh Native and Pack nominal-contract comparison once
-        if: github.ref == 'refs/heads/codex/lean-json-pack-nominal-live-20261207' && github.event_name == 'push' && github.event.created == true && github.run_attempt == 1
+        if: github.sha == 'bf3d24d3294f7aea7dcb475fb6c2f52201524d60' && github.workflow_sha == 'bf3d24d3294f7aea7dcb475fb6c2f52201524d60' && github.ref == 'refs/heads/codex/lean-json-pack-nominal-live-20261207' && github.event_name == 'push' && github.event.created == true && github.run_attempt == 1
         env:
           LEAN_OPENROUTER_NATIVE_TEST_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
         run: |

@@ -1,0 +1,2052 @@
+{
+  "schema": "json-pack-api-replay-plan-1",
+  "campaignID": "JSON-PACK-20261207-nominal-contract-v2-1",
+  "sourceCommit": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60",
+  "sourceTree": "e9d134c5d78c7e931e85c09d5359a9fc11ba1d58",
+  "policy": {
+    "plannedSlots": 32,
+    "maximumDispatchAttempts": 32,
+    "maximumDispatchAttemptsPerSlot": 1,
+    "operatorRetries": 0,
+    "replacementSlots": 0,
+    "modelRepairs": 0,
+    "availabilityModelProbes": 0,
+    "timeoutMilliseconds": 300000,
+    "minimumIntervalMilliseconds": 10000,
+    "maxOutputTokens": 4096,
+    "temperature": 0,
+    "reasoning": {
+      "enabled": false
+    },
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": {
+      "only": [
+        "nvidia"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": true,
+      "max_price": {
+        "prompt": 0,
+        "completion": 0,
+        "request": 0
+      }
+    },
+    "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+    "selection": "defaultFull",
+    "scope": "symmetric-contract-plus-result",
+    "unknownUsage": "STOP; preserve unknown totals and all known unique provider usage",
+    "denominator": "Fresh Native provider input plus output in the same contract, all eight slots",
+    "minimumCompleteReductionPercent": 40,
+    "targetCompleteReductionPercent": [
+      70,
+      90
+    ],
+    "semanticGate": "Independent review; all critical facts correct, no unsupported factual extras, whole quality at least fresh Native"
+  },
+  "sourceFiles": [
+    {
+      "file": ".github/workflows/json-pack-nominal.yml",
+      "bytes": 15385,
+      "sha256": "4207e219f94118dba641bb30266d3d96d3a2688778385650ef17df7c17c4db91"
+    },
+    {
+      "file": "docs/plans/observed-output/JSON-PACK-NOMINAL-PROSPECTUS.md",
+      "bytes": 13409,
+      "sha256": "6f4a23b7d77830437ff095f1b690cb8328cc159bc043ade0af5c0e1eee341f73"
+    },
+    {
+      "file": "fixtures/observed-output/contract-p12/admission/source-3ca6ca31/manifest.json",
+      "bytes": 170020,
+      "sha256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5"
+    },
+    {
+      "file": "fixtures/observed-output/contract-v11/corpus/SOURCES.md",
+      "bytes": 6618,
+      "sha256": "c6ba26717c22e293b05bef11b571553e913e50641d0f3ae9abd906d0056464c2"
+    },
+    {
+      "file": "fixtures/observed-output/json-pack-nominal/SOURCES.md",
+      "bytes": 4163,
+      "sha256": "8503aaa1b56f7520c2addd8cad2a5b251c186f5bd1b9b833f5b582d782c2b161"
+    },
+    {
+      "file": "fixtures/observed-output/json-pack-nominal/context-audit.zip",
+      "bytes": 68083,
+      "sha256": "02ea1da0a2c3ada539cc08e9bc127cdea0f614d4ab1b4bd3ea2d022b9eb622cf"
+    },
+    {
+      "file": "fixtures/observed-output/json-pack-nominal/contract-review-receipt.json",
+      "bytes": 8390,
+      "sha256": "5c6020c8f8b806f1d0727caed996b12f84f845832c8733ee829268fff8d5eeb1"
+    },
+    {
+      "file": "fixtures/observed-output/json-pack-nominal/contract-review.md",
+      "bytes": 11508,
+      "sha256": "2968f5859b64613a049c53b1f78d68dc3168e6bd1fb2f3bb2b2e5da93f235088"
+    },
+    {
+      "file": "fixtures/observed-output/json-pack-nominal/offline-proposals.zip",
+      "bytes": 630297,
+      "sha256": "e423f268d38b30f07577a9eba8a1d75dfdc1a012b8ef692a945dbe84aa44f0fe"
+    },
+    {
+      "file": "fixtures/observed-output/json-pack/corpus.json",
+      "bytes": 569,
+      "sha256": "404fcc109771cf8c96c69bd5aa140cbf7f40691f378f2c6ee12b7e1ad3ac75a5"
+    },
+    {
+      "file": "fixtures/observed-output/kafka/SOURCES.md",
+      "bytes": 5339,
+      "sha256": "94a4d1ff2ace9db0c0dcc1fa29f82bac979d3332a3d8983c4654d41505ab0b80"
+    },
+    {
+      "file": "fixtures/observed-output/kafka/corpus.json",
+      "bytes": 5490,
+      "sha256": "ff7d078a7fa190dad0532690414a48e841ae40440094fd73098d753dfe479c1f"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/SOURCES.md",
+      "bytes": 5698,
+      "sha256": "412028f1d262c25b83aad7d026efe72d1e203d9f8b01343e6169ae454b98b653"
+    },
+    {
+      "file": "fixtures/observed-output/multihop/oracle.json",
+      "bytes": 4836,
+      "sha256": "81c7483848da5e24ebe4ab7059b0f895c2c6e7c1dfe591a708c34ebf6611b25c"
+    },
+    {
+      "file": "fixtures/observed-output/named-fields/corpus.json",
+      "bytes": 14574,
+      "sha256": "72b68494e0bc7ce02b1a0a76e3a98ebb055175913477f844c186b3f7023b6725"
+    },
+    {
+      "file": "package-lock.json",
+      "bytes": 16866,
+      "sha256": "0e1c63266c4a20c929ea86260aaaf953d8317987dd7992ea29c0692e0d18f8b4"
+    },
+    {
+      "file": "package.json",
+      "bytes": 2061,
+      "sha256": "674b353bafbbbc641b0b883038963c8307cf557ae053eadcf9f17d2aa8d64a79"
+    },
+    {
+      "file": "scripts/observed-output/codemode-native-dependencies-install.mjs",
+      "bytes": 18745,
+      "sha256": "d8f7519465abcd2c069a79f4f7dd13ac7c94cae95116890cae7a7d8f484f7eb5"
+    },
+    {
+      "file": "scripts/observed-output/contract-p13/gateway.mjs",
+      "bytes": 19593,
+      "sha256": "11656d257c9c4acd348f0ef1a4e02727c7c85a91fea8d7c72a9541e60dbbcdcd"
+    },
+    {
+      "file": "scripts/observed-output/contract-v11/accounting.mjs",
+      "bytes": 6290,
+      "sha256": "7d22a1ed9b58024cf81e18ad3ab559f57672fc7a6edc3e0161c91d4b3c2de56c"
+    },
+    {
+      "file": "scripts/observed-output/contract-v11/corpus-admission.mjs",
+      "bytes": 6664,
+      "sha256": "5d1c022bfd5b0995d7816cce308e90a927a5c93a3e00b25638aec76fb2f42515"
+    },
+    {
+      "file": "scripts/observed-output/contract-v11/plan.mjs",
+      "bytes": 10108,
+      "sha256": "7f1a43a584ac2870646b4a6b704d6ce5504f7726c5985c8d1465bf1d5bfc16aa"
+    },
+    {
+      "file": "scripts/observed-output/contract-v11/qualification-checks.mjs",
+      "bytes": 6739,
+      "sha256": "a58974f37f51b4dfced769df66bc3b12d29cf47d45aee58a551c5fa519693cb5"
+    },
+    {
+      "file": "scripts/observed-output/contract-v11/task-revision.mjs",
+      "bytes": 3357,
+      "sha256": "493b37b8c12c81c9164f8ced4b8a14af9a63276f595e522a7a5e16828b7ad04b"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/benchmark.mjs",
+      "bytes": 9960,
+      "sha256": "0210ce67abf4c3255905c0e8a958c661d242e3130de74ee2db35b9ac832d0421"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/budget.py",
+      "bytes": 9591,
+      "sha256": "7fc166740af5a383dda6aa673b6758f8507d2c3ec89ea15a43ca23df0ff72d85"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/codec.ts",
+      "bytes": 16031,
+      "sha256": "67fe4fb49f2920b456f1d37d9670c001b0fbf1f6b9035b54fd8faaf44fcf44ed"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/key-prefix-probe.mjs",
+      "bytes": 5714,
+      "sha256": "76aa6822cbbcf486fd720076673d468fb11d16d0b86c1d8d3e7b68ed7d91d570"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/lexical.ts",
+      "bytes": 8765,
+      "sha256": "ca6b08532ba0bab5b9117c1f137db301ed0cc91203eb9c7af1b68d60b7725145"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/mutation.mjs",
+      "bytes": 6180,
+      "sha256": "0446e0453b45fbfa19cbd78b6461ee28272e159686658eaa143aee2bd5e736e8"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/nominal-plan.py",
+      "bytes": 17299,
+      "sha256": "8321779810fc8adca1fff0ca29e09561e46306de06cdd0bc6cba0f2e53caceef"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/nominal-protocol.json",
+      "bytes": 11834,
+      "sha256": "c3b4c6671e62a2d595e1feda83e5484bc3832c2aeae8c01545f2be80deacd657"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/nominal-qualify.mjs",
+      "bytes": 6946,
+      "sha256": "f6765cbac0e1e2ece739c7fdd500ef46d3420daab8f65b24667b67cb9a06d55f"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/nominal-reconcile.py",
+      "bytes": 27037,
+      "sha256": "486f160e972c57345128cda0027999ea0d2196ed5ea7a1f73d3e6b6b8c9c7320"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/nominal-review.py",
+      "bytes": 15059,
+      "sha256": "3d1297fbb3bc2604fb52efc7187f605eb725f7f4f635654763b878cc4d8e1ca9"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/nominal-runner.mjs",
+      "bytes": 24203,
+      "sha256": "2e0f64610a34e3b1c4ef1935ad2dda3b69890e47e632b3f47168a97bcc2c1fc3"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/nominal-selection.mjs",
+      "bytes": 5214,
+      "sha256": "82f54c7c14974701bd80e9ef450d19da32732fc0d2d3caec88ae2effcbbafcc4"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/readable-plan.py",
+      "bytes": 15390,
+      "sha256": "8bb6e618f384d6c832764143787aafb5245aff61112c48b1545972a9946464c6"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/readable-qualify.mjs",
+      "bytes": 6946,
+      "sha256": "b5967277bce3096db78e08eb55be3991d2bdb738a2c6f2ac1b2c87c7f8bf90fd"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/readable-reconcile.py",
+      "bytes": 27013,
+      "sha256": "a0d48d6cc6132d0e561c647ced27a19a8fed851cce2094773d599cbda4913800"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/readable-runner.mjs",
+      "bytes": 23926,
+      "sha256": "d2dfe2639222558aef408e9f664a2da053574884246c4bc2e8552d5cf0de4f0e"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/readable-selection.mjs",
+      "bytes": 6673,
+      "sha256": "db6aec85e90be27407568485e93b3f15d0f4fa6da8f688c750614e388025b1d1"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/reconcile-review.py",
+      "bytes": 26783,
+      "sha256": "f6a1d4067c78e46fae9fd91c13a1c7b3d6ddcb537e96f78799fdccc4d1b009ec"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/replay-plan.py",
+      "bytes": 12289,
+      "sha256": "c59bc659a842b6a0fdf756481ba15b591ce8f7feeaee6996a40df250997a8fac"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/replay-qualify.mjs",
+      "bytes": 6823,
+      "sha256": "7074d1338d9c74a703cbf1957626452a529b45da5ca62df8b66517916e71c71a"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/replay-runner.mjs",
+      "bytes": 23079,
+      "sha256": "c560f85160396d3d22fc4ae0e643f60120b13169aca7259f81f4f410b39b4a64"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/replay-sse.mjs",
+      "bytes": 15561,
+      "sha256": "f8f5e18d5f07d27e55701303e3336101c2d4d4c595c33de8d110b90f97c40d33"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/review.py",
+      "bytes": 13480,
+      "sha256": "3c49c733168b3cdc65804c72c26b7eaf7b0bddd7b8b6c95e6fefd7fb1194ced5"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/syntax.ts",
+      "bytes": 3910,
+      "sha256": "499e17b5be9ffad2637c032c3622dc902c922561552eff7868e1cfa07a3fbbff"
+    },
+    {
+      "file": "scripts/observed-output/json-pack/tokens.py",
+      "bytes": 14388,
+      "sha256": "7dc20368a94a1f4d284ef59bef99bbe4e654081d46e365a611b9e6fa566a6e11"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/benchmark.mjs",
+      "bytes": 13567,
+      "sha256": "d86c84a2e69a17a6ad9b62aa0a909b35b16660782b407421a550aab48d72f95c"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/budget.mjs",
+      "bytes": 8174,
+      "sha256": "28bc942bdfd508a327a054d53a4f200df211f5262fe65abac75299a8696035a0"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/codec.ts",
+      "bytes": 7000,
+      "sha256": "1d2f63f0113ae11d48b57b051511cf4a1909dfbf54bbd3f4ff45243da3112dd7"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/mutation.mjs",
+      "bytes": 5052,
+      "sha256": "e591e866842087e67052e52cee96c97d29815e5e76cc9f8cfd410d998c453e50"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/requirements.txt",
+      "bytes": 152,
+      "sha256": "59587d70f1a5652df2d8f2f282499d7056bd59e31a036e72b36fe30879147014"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/syntax.ts",
+      "bytes": 2507,
+      "sha256": "0ca5042b882a2fca006dbcc44a2373efa0608c90b2e18cfc0a6d9ac484f911d3"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/tokenizer.json",
+      "bytes": 1776,
+      "sha256": "c4029d98348c3776950369f8f96396968f3438774727d2c003caba1c1b63c94a"
+    },
+    {
+      "file": "scripts/observed-output/named-fields/tokens.py",
+      "bytes": 13975,
+      "sha256": "8977ee411fa74c361b042c15d3d426e5d76b403ecdefbf4adc2501d819fd8bf3"
+    },
+    {
+      "file": "scripts/observed-output/utility-client-dependencies.mjs",
+      "bytes": 11902,
+      "sha256": "ebf08ebbdd3e05c5b2ad7b6451e5da81e3b3fd0217e6cc0638e629ce14ef300b"
+    },
+    {
+      "file": "scripts/observed-output/utility-client-evidence.mjs",
+      "bytes": 26036,
+      "sha256": "bebe72862faf62e181289bc2d3b8bf465fa6ee0a22b043f2c3b5ed8d452f79cf"
+    },
+    {
+      "file": "scripts/observed-output/utility-client-lifecycle-process.mjs",
+      "bytes": 6852,
+      "sha256": "0e36cdcbb8679feff921037309edcb5b7dcfdb57cb5abd3c43b69db03370a61b"
+    },
+    {
+      "file": "scripts/observed-output/utility-client-lifecycle-receiver.mjs",
+      "bytes": 4987,
+      "sha256": "19a0cb19611f1ff333b9181687e9ba6edad4625976621a0bdc861a04d68e5969"
+    },
+    {
+      "file": "scripts/observed-output/utility-client-lifecycle.mjs",
+      "bytes": 15146,
+      "sha256": "c36f817d1c04c23910529f79743aed1ac98ef41da004f0cc918f75d6e42b2087"
+    },
+    {
+      "file": "scripts/observed-output/utility-client-native-events.mjs",
+      "bytes": 17751,
+      "sha256": "be4798bcd6150967bb4346f1008cfef759cecf6cf805ba542ece270b64f94ed1"
+    },
+    {
+      "file": "scripts/observed-output/utility-client.mjs",
+      "bytes": 36469,
+      "sha256": "d63e307a0b6b93e330e35337f34bf7a18bf6f7a9d247cff0534cefdb10fdf68f"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode-generation-contract.mjs",
+      "bytes": 3619,
+      "sha256": "90957f079919dada30eaa888119e000e5b144c7c9d56e45dee20442733a782e5"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode-plan.mjs",
+      "bytes": 24419,
+      "sha256": "17958383a79d0c8387007c85bc08c1205e8a389f03c80357285a3d65c4d75ace"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode-v10-plan.mjs",
+      "bytes": 35745,
+      "sha256": "c693488c833040bd387216957688513e3668b1c49be697dec41386814f4ab0d4"
+    },
+    {
+      "file": "scripts/observed-output/utility-codemode.mjs",
+      "bytes": 26834,
+      "sha256": "217d632d272a90611e78cd89e3bf5b65b230cc0a38b6aafd2ac4694f63ad4a2a"
+    },
+    {
+      "file": "scripts/observed-output/utility.mjs",
+      "bytes": 21845,
+      "sha256": "e7783a6eb5cf826cbd4a5672a6ba0a2af09ef4fe0d0b60260f4adb02d6b5ef27"
+    },
+    {
+      "file": "src/cli/bun-run.ts",
+      "bytes": 459,
+      "sha256": "09ec09f70b90dde8c781e8bca7abdd3d4ab45ef54f44bf5db5f20f2b39ed8d8d"
+    },
+    {
+      "file": "src/cli/curl-json.ts",
+      "bytes": 667,
+      "sha256": "2c70c811ffad5182c8b4d35dd31dadd76b8208bfdb3a8b8b568dd20796ed0a80"
+    },
+    {
+      "file": "src/cli/docker-context.ts",
+      "bytes": 5535,
+      "sha256": "e96bb1f825ea716ce104e6efa6a648fca44e9c3f9dee092f631053985167b1ab"
+    },
+    {
+      "file": "src/cli/docker-ps.ts",
+      "bytes": 1081,
+      "sha256": "a53e58a544f9ff55feb9380cef9b2aaef84d7289dcbe0d6a8f22aad1f65bd3e6"
+    },
+    {
+      "file": "src/cli/eslint-terminal.ts",
+      "bytes": 5260,
+      "sha256": "696d7f986c769e3a2dfa2464cd176778dccd0fe7da9823b800dc1531c16b0482"
+    },
+    {
+      "file": "src/cli/foreground-document-child.ts",
+      "bytes": 2455,
+      "sha256": "cb172c087b51da67b46d6fa42c8737f88c00a733a0a1353d06be6a8c557a31bd"
+    },
+    {
+      "file": "src/cli/foreground-terminal-child.ts",
+      "bytes": 5309,
+      "sha256": "75e59e5f54438032be424648551c090ba107b19e27c75c33cc4d0b71d13d303c"
+    },
+    {
+      "file": "src/cli/foreground-terminal.ts",
+      "bytes": 10613,
+      "sha256": "2ae793e72105146ac85b54b7175b1c0826ff69f828715ab4c6740b9e78798eb0"
+    },
+    {
+      "file": "src/cli/global-run.ts",
+      "bytes": 6622,
+      "sha256": "ff02cc712f0364dce2921c5015cc5160a641304ed795c6de93a553f4837c1962"
+    },
+    {
+      "file": "src/cli/global.ts",
+      "bytes": 13244,
+      "sha256": "f982f5dc742171a490f1958ec6c9e7deefb36b56d0cdbb6c703eff1ac65114b5"
+    },
+    {
+      "file": "src/cli/index.ts",
+      "bytes": 9399,
+      "sha256": "57f9f53bd5af40b824370c61fa6f2e08807586bc4f8d79f135e9e483f3583f07"
+    },
+    {
+      "file": "src/cli/launch.ts",
+      "bytes": 7326,
+      "sha256": "bbaea4108e28d737c7802a6d91b7398cea7d6d83b2c9b86d7214537877debe9e"
+    },
+    {
+      "file": "src/cli/npm-run.ts",
+      "bytes": 4886,
+      "sha256": "541f2edbff46944881fde9de1148df991a6ea815bf418650ce432a4176695659"
+    },
+    {
+      "file": "src/cli/package-script-config.ts",
+      "bytes": 1977,
+      "sha256": "10c77c6057e525b24c70296f4554c3fb22570cc6050ac1bca701decdc661f29f"
+    },
+    {
+      "file": "src/cli/package-script.ts",
+      "bytes": 5083,
+      "sha256": "15d707da6cf4a0e35f7dad42e981c7f40b8142b33697a39d2ece2f54ae3f646d"
+    },
+    {
+      "file": "src/cli/pnpm-run.ts",
+      "bytes": 4738,
+      "sha256": "9703ec24c6118afe932ef88dd5ad7fb8c305f09e5e73c39c06bb42bff0026e1d"
+    },
+    {
+      "file": "src/cli/pnpm-script-launcher.ts",
+      "bytes": 2592,
+      "sha256": "3b1e6a94008e40e791da4760f592523e568578230f0a41e0c871b0137cb026df"
+    },
+    {
+      "file": "src/cli/runner.ts",
+      "bytes": 6522,
+      "sha256": "1ae26079a7285a9d3c44e793482ed09f45fa94ebf25bb2ccf14fb70c249425f6"
+    },
+    {
+      "file": "src/cli/session-hooks.ts",
+      "bytes": 4564,
+      "sha256": "67ca04f0bac778a0ed5bf3397e644b30dfdcdeff3851d08cfa81655958838d7c"
+    },
+    {
+      "file": "src/cli/session-output.ts",
+      "bytes": 6064,
+      "sha256": "c7b536d473b8a37828d3379e462c89e287b50cc99cee1bfa57f20c87312232de"
+    },
+    {
+      "file": "src/cli/session-pty.ts",
+      "bytes": 3316,
+      "sha256": "4a2cde7d1c4fc5f584a89534d2c838d1c951dfb2ccb73d2b2760085fc5f1df0c"
+    },
+    {
+      "file": "src/cli/session.ts",
+      "bytes": 3594,
+      "sha256": "4903362fe57ba2a06ca1f718206840dce78b9908584985591d66439fd2e214bd"
+    },
+    {
+      "file": "src/cli/shell-relay.ts",
+      "bytes": 8000,
+      "sha256": "c94c8be627a0c3d9715b39b4692854d8a07e4405b0f14c7bcd1f574048f669df"
+    },
+    {
+      "file": "src/cli/shell.ts",
+      "bytes": 1275,
+      "sha256": "f47ac276448ace9c6fd791b261454576a5c52c0171e024a01931d03cba9c6e2f"
+    },
+    {
+      "file": "src/cli/vite-react-config.ts",
+      "bytes": 2277,
+      "sha256": "d2771b163a49ec4190092443003299a332894027d5c58d728cbcb087a95fc43c"
+    },
+    {
+      "file": "src/cli/vite-vitest.ts",
+      "bytes": 9719,
+      "sha256": "62d933910786c4842ea78efab198fc8f39cd8000da0dc4d01b5dc4df609bf771"
+    },
+    {
+      "file": "src/cli/yarn-run.ts",
+      "bytes": 7505,
+      "sha256": "ccd29a38a3048d77469463f13cc021fb70be3ac7dbb0a241e8d225cbe54a47b9"
+    },
+    {
+      "file": "src/core/automatic-command.ts",
+      "bytes": 1474,
+      "sha256": "18c31b4cd968c4fea51d9c0516c9ff50ea2ca76788b207b359e809b60e2faa31"
+    },
+    {
+      "file": "src/core/automatic-registry.ts",
+      "bytes": 935,
+      "sha256": "85672907e288b5654f0e4437635229282e4e16670c1c3d3dfc08b6ef21eb84a2"
+    },
+    {
+      "file": "src/core/automatic-types.ts",
+      "bytes": 934,
+      "sha256": "c5303a577d03f4250f8f90a0c02383deb63bf5c830904f41d640ab4ee2c4f178"
+    },
+    {
+      "file": "src/core/automatic.ts",
+      "bytes": 3965,
+      "sha256": "456f965c8eb2fc4aa660a3639747856daf5fb8c468f6628ea82bb7ed35f09fdb"
+    },
+    {
+      "file": "src/core/command.ts",
+      "bytes": 1537,
+      "sha256": "631e031bc666e5b2e6897fee5b97e9a1770feb7ec1abefd4fc31480383cbf351"
+    },
+    {
+      "file": "src/core/engine.ts",
+      "bytes": 7320,
+      "sha256": "9e5cc32e879d1abc82fe5d5f149f8217a08a557f324e84b15ed3fab963431e57"
+    },
+    {
+      "file": "src/core/index.ts",
+      "bytes": 760,
+      "sha256": "260ed89c597879714ddf8aa579176b14d2d695dbf6f2dfd93ca8fd913a588862"
+    },
+    {
+      "file": "src/core/lines.ts",
+      "bytes": 562,
+      "sha256": "5397d346dd82b25143164e9516d63c72f1d305c4ebda3703c5714c3993b8a9dc"
+    },
+    {
+      "file": "src/core/normalize.ts",
+      "bytes": 1477,
+      "sha256": "fb58590a07667761d83048648e11e97d8aa5c979633e3d341a735fc028d6e3fd"
+    },
+    {
+      "file": "src/core/profile-selection.ts",
+      "bytes": 343,
+      "sha256": "b9fef65eaa579aab99a6b68f96a66d7dda989de14199263356fe31253c6d6707"
+    },
+    {
+      "file": "src/core/structured-json.ts",
+      "bytes": 33257,
+      "sha256": "aa3e3e1e28126cf20921a2759f8e71afc44372978272e84fd1da473ff2eb7ca1"
+    },
+    {
+      "file": "src/core/structured-registry.ts",
+      "bytes": 1307,
+      "sha256": "c41822df014c7dc402cfc590dfd3e367854e689c318e10cdd877be40c87f2573"
+    },
+    {
+      "file": "src/core/structured-render.ts",
+      "bytes": 7265,
+      "sha256": "1daa7f7383fe686240bf32a9663ef685fb3729bfac31f0fd9de50f272bd08368"
+    },
+    {
+      "file": "src/core/structured-types.ts",
+      "bytes": 916,
+      "sha256": "16afddf5d0124ac7d3e6d5edbff8d8227898266c1c34f1ce2c3b46c792fe9b82"
+    },
+    {
+      "file": "src/core/structured.ts",
+      "bytes": 3664,
+      "sha256": "510bc0f0f0a8bd124ca9f2b8b76d7a7a9b4d22145c4ae1c89bca34814eca6581"
+    },
+    {
+      "file": "src/core/summarize.ts",
+      "bytes": 13583,
+      "sha256": "94b04e7d6e74eead9d538527bd7743e1464be38a34b3f2d274e26141cb3b6a19"
+    },
+    {
+      "file": "src/core/types.ts",
+      "bytes": 1397,
+      "sha256": "a3237e4e4a5e528bc7d1dc29f125846094284c68c3acda99eef4c25e281abced"
+    },
+    {
+      "file": "src/index.ts",
+      "bytes": 47,
+      "sha256": "f01dc08c5f73d3212f89b31d640d9ecda8d371574a0b200cf6eafd870024f35f"
+    },
+    {
+      "file": "src/opencode/automatic-mcp.ts",
+      "bytes": 10611,
+      "sha256": "15ec17320210b8e4df85deea6bf4a193791f2696c9ce0ba48f2d5b8b26c657cc"
+    },
+    {
+      "file": "src/opencode/config.ts",
+      "bytes": 4375,
+      "sha256": "1829d60a4c231abde0da2cf44a8c77bc2330dc2e9c1a5828d47ca44f3395a9ce"
+    },
+    {
+      "file": "src/opencode/index.ts",
+      "bytes": 9176,
+      "sha256": "585be24551f7c479f7c7ffad3ac9b38561623a642c1f09f3cc966459a0129596"
+    },
+    {
+      "file": "src/profiles/auto-cdp.ts",
+      "bytes": 9336,
+      "sha256": "f1a1e2236266b99e4827c5707df6d261dcc2922b5e1a14522ffa88ed132b4c21"
+    },
+    {
+      "file": "src/profiles/auto-cli.ts",
+      "bytes": 11006,
+      "sha256": "522789c30fb6997dd0f293cc0296b68f68066a65e3066859aca262722afd94b2"
+    },
+    {
+      "file": "src/profiles/auto-files.ts",
+      "bytes": 7168,
+      "sha256": "0469f1022a3d20cb538c2deed3c9e6336060d1568aa2059bb718b5f6ed833423"
+    },
+    {
+      "file": "src/profiles/auto-json.ts",
+      "bytes": 14167,
+      "sha256": "76a97e16c823ae91849a451ae3ae43166a0bf3b4bf01725fd6777d248976c2c6"
+    },
+    {
+      "file": "src/profiles/auto-kafka-copy.ts",
+      "bytes": 11673,
+      "sha256": "305e6080665dfd11d7d9c3ae7e55253558d64987ab805899f327bc8efbd2c00a"
+    },
+    {
+      "file": "src/profiles/auto-kafka-search.ts",
+      "bytes": 12378,
+      "sha256": "f246604c335b962e1d952dbb814d7e222c9b4f251a460804d086a230561680a9"
+    },
+    {
+      "file": "src/profiles/auto-snapshot.ts",
+      "bytes": 14959,
+      "sha256": "463aed145c5211adde087c1d235797ee6d2c7c5f0e1fd3628a96a990e27e644f"
+    },
+    {
+      "file": "src/profiles/biome.ts",
+      "bytes": 5430,
+      "sha256": "477555aacd32de22296ae3cdd37717aa044a690ac23b757f4068a619e14740ee"
+    },
+    {
+      "file": "src/profiles/bun-session.ts",
+      "bytes": 8353,
+      "sha256": "9c8728364f67d4a7ae17745bc6baa1978f5793bba5260ee65683c94d1e4d017a"
+    },
+    {
+      "file": "src/profiles/bun-terminal.ts",
+      "bytes": 5444,
+      "sha256": "39f7fdf9691846b9e8b6d0048c694eaae6cfa9a5bec380a612cabab2e34aa9b2"
+    },
+    {
+      "file": "src/profiles/cargo-build.ts",
+      "bytes": 8834,
+      "sha256": "c9de40acf43d77919011b82073c1ccd94233543f4b4a2ab45986b3ddae71ffed"
+    },
+    {
+      "file": "src/profiles/cargo-clippy.ts",
+      "bytes": 8127,
+      "sha256": "b8fb242cb79799d4a3278b1d451284487a3c2b75b1e2362c40ad97301f450478"
+    },
+    {
+      "file": "src/profiles/cargo-test.ts",
+      "bytes": 13541,
+      "sha256": "d4ac2db253b2e72ea771154a4544b6242d44e837406480930a9a0257a8477bb5"
+    },
+    {
+      "file": "src/profiles/cargo.ts",
+      "bytes": 9089,
+      "sha256": "d070a013e4cb4362e1bb5a1b48505333bf0f6c0369a98bbe8534cd436eeb5ee0"
+    },
+    {
+      "file": "src/profiles/docker-ps.ts",
+      "bytes": 5274,
+      "sha256": "c1f6cfe7e4e71e1a48e83ed0dd6560b97dff904a908f6e3ca8efc9afe68f4e28"
+    },
+    {
+      "file": "src/profiles/eslint.ts",
+      "bytes": 6668,
+      "sha256": "6220f0274e8b29b82234dfd9047608c10e3e04c74ee9d590c9c4e52ad6a45555"
+    },
+    {
+      "file": "src/profiles/formats.ts",
+      "bytes": 14836,
+      "sha256": "bb4bc828f2bdecafc73b64a2d61b0f6eaecd730c031db0141f687ede438fa2bb"
+    },
+    {
+      "file": "src/profiles/go-mod.ts",
+      "bytes": 5611,
+      "sha256": "90df3a47a445450f4012b56532d910b7c701d709df12b9b504483f3af5919fb7"
+    },
+    {
+      "file": "src/profiles/go-mode.ts",
+      "bytes": 1248,
+      "sha256": "4333c7bbad701b225cd7bf78e9d960b65b4b7dec618191ac533a85419728769a"
+    },
+    {
+      "file": "src/profiles/go-test-json.ts",
+      "bytes": 12114,
+      "sha256": "52936e6a1584e5802e841b7c1b71d1eafbec0e97a268e901b7f2230d5f1dc00a"
+    },
+    {
+      "file": "src/profiles/go-test-text.ts",
+      "bytes": 10719,
+      "sha256": "933002703edc8bdee18bb822b98a226039f223e491d4e3ad429eec2d445aa342"
+    },
+    {
+      "file": "src/profiles/go.ts",
+      "bytes": 2802,
+      "sha256": "cee0efb3e877f94ee6b3cb176c74657f4428b164372e16f2afde4a9d07182788"
+    },
+    {
+      "file": "src/profiles/index.ts",
+      "bytes": 1410,
+      "sha256": "25753dc31b36a53047ffa6c76f596ec503d4309721de414d3d31e6496c3ac552"
+    },
+    {
+      "file": "src/profiles/json-layout.ts",
+      "bytes": 1422,
+      "sha256": "1851728195359b2c7d6a70204f4d3380382464a0c69931564a2001cb86f01e3b"
+    },
+    {
+      "file": "src/profiles/json-reference-layout.ts",
+      "bytes": 4081,
+      "sha256": "3de8f9d3ddbd6ab81b7e69d2b920ff9691527296b2d6657c8d9e72a67ee40e5a"
+    },
+    {
+      "file": "src/profiles/json-reference-rows.ts",
+      "bytes": 2810,
+      "sha256": "e856c620fa11b07f4a4787ea7ea8d2ff7eca7b153c3b1d04b8e2fa59b9e6e7e0"
+    },
+    {
+      "file": "src/profiles/json-references.ts",
+      "bytes": 5826,
+      "sha256": "3d5224ad15dfad61b405dbe067a6049fbb2dda64d47ed9674e0fa57c33edfa34"
+    },
+    {
+      "file": "src/profiles/node-test.ts",
+      "bytes": 6316,
+      "sha256": "bbabdc81fe1db8bb9200928cc4f659c0cb7e254e6dcb3aed6021ec6c3029338c"
+    },
+    {
+      "file": "src/profiles/pnpm-install.ts",
+      "bytes": 5866,
+      "sha256": "91a71715bf7c2b16ec81fe1eb60917c6cc08c0431e855e848574f8cfb3b49d20"
+    },
+    {
+      "file": "src/profiles/pylint.ts",
+      "bytes": 8373,
+      "sha256": "c47411edf7c836b5d4c527cd7e362625226993b61b7c256345a2a873428b7bb4"
+    },
+    {
+      "file": "src/profiles/pyright.ts",
+      "bytes": 4757,
+      "sha256": "610bb93a843061f777304cdc2a9177733d624e2f012d07281ad1d14e0cd0ba50"
+    },
+    {
+      "file": "src/profiles/pytest.ts",
+      "bytes": 8754,
+      "sha256": "f57567693ca090374a52bb6595655d528603b27b80a95a1cc81385ebed639ee1"
+    },
+    {
+      "file": "src/profiles/ruff.ts",
+      "bytes": 4128,
+      "sha256": "714ebdaa70d8f3b5279450d40676840b52c8c02d72710134d47ced97d2c04437"
+    },
+    {
+      "file": "src/profiles/runner-utils.ts",
+      "bytes": 1212,
+      "sha256": "a1b3c5a39b6302db348bd3b71498280c9485e01d4c8d6e117898a1fdac148a2c"
+    },
+    {
+      "file": "src/profiles/runners.ts",
+      "bytes": 346,
+      "sha256": "eda219c8f972ba1a080a6068aa0edd2283c0daeaed37b39dc66688322b70a662"
+    },
+    {
+      "file": "src/profiles/structured-accessibility-properties.ts",
+      "bytes": 4086,
+      "sha256": "dd3edc94a5724a47fb1758cbffbc69902a933f83cc266e17dc69f2762b65e455"
+    },
+    {
+      "file": "src/profiles/structured-accessibility-scope.ts",
+      "bytes": 5247,
+      "sha256": "7a4e7d8f352e0b1ee5d0c30eb6f1f59286f1e37ef456730c85f47ca90a916ed7"
+    },
+    {
+      "file": "src/profiles/structured-accessibility.ts",
+      "bytes": 4360,
+      "sha256": "b8092df5ea5ba18a70ef36dc6c82482d8099a76d978dc0d0d10789e201fdcfcb"
+    },
+    {
+      "file": "src/profiles/structured-events.ts",
+      "bytes": 2205,
+      "sha256": "4fd11647acec3653afc0de8408a3f2dd3341913dc0c0e769d102916e58e7d30f"
+    },
+    {
+      "file": "src/profiles/structured-files.ts",
+      "bytes": 3168,
+      "sha256": "6947ff776691edee13a621b24ddfd00e0efaab7c2e32f03e58c5a613fd38a3a9"
+    },
+    {
+      "file": "src/profiles/structured-json.ts",
+      "bytes": 1395,
+      "sha256": "788b080bb7f3c9438bea84d493b912251d2f6b48bfb46d53cd5e083a0fd54af3"
+    },
+    {
+      "file": "src/profiles/structured-processes.ts",
+      "bytes": 3488,
+      "sha256": "e8612040ad55cbab01e8aed2db2fc82fee4ffb12bd849c920288ddc33e97df21"
+    },
+    {
+      "file": "src/profiles/structured-progress.ts",
+      "bytes": 2590,
+      "sha256": "4fe3f1593a121e5158b2b20b5c5056db3e22fcf6f688745276876b8da3928da6"
+    },
+    {
+      "file": "src/profiles/structured-table.ts",
+      "bytes": 1466,
+      "sha256": "8d5ef2caaaed2e91ea5885f1e850ac338f1975877624261f2dd7bc588698881d"
+    },
+    {
+      "file": "src/profiles/structured-windows.ts",
+      "bytes": 2205,
+      "sha256": "5a172a7f9aadc539c81c6a6d321122e3fa11ff99fcc7526b2491a10aedc1b062"
+    },
+    {
+      "file": "src/profiles/tool-terminal-layout.ts",
+      "bytes": 823,
+      "sha256": "a439d81d61c816531323c0daab3db7db3a09def24a979cb5a40f1bbdaa8529ce"
+    },
+    {
+      "file": "src/profiles/tsc.ts",
+      "bytes": 9349,
+      "sha256": "53909ba1398b2611b5f5e2aa07cb2817adfd7cbc032b42d5c6e46b70a7b128b6"
+    },
+    {
+      "file": "src/profiles/turbo-preamble.ts",
+      "bytes": 2145,
+      "sha256": "2d5e36d22716376bda54b06430098f3f7f211d353366fd357dfd770f256d3778"
+    },
+    {
+      "file": "src/profiles/turbo-warnings.ts",
+      "bytes": 6972,
+      "sha256": "dcea56cb616b47fd06eee9e9ec8ca38496cbfa2f004e26ba3a7b14791ff3cb62"
+    },
+    {
+      "file": "src/profiles/turbo.ts",
+      "bytes": 11292,
+      "sha256": "0d411a2190d3da00934703d45a5caacf3f87d6852e8726301104a2a73cfe6393"
+    },
+    {
+      "file": "src/profiles/vite-terminal.ts",
+      "bytes": 3487,
+      "sha256": "51cc3e3bbbacd53e18b872c2786038ec09e42df124bd5ac995badbd9b35479ef"
+    },
+    {
+      "file": "src/profiles/vitest-terminal.ts",
+      "bytes": 4074,
+      "sha256": "ebdb7d78c41ef532728c4f2b8d79403c62bac3abc210eb5815aaa391f393b42b"
+    },
+    {
+      "file": "src/raw/index.ts",
+      "bytes": 23022,
+      "sha256": "004fb156aba8fa6030d7f6a23eb071167c19dc66f0fbd8d54b40a6f85964f55c"
+    },
+    {
+      "file": "src/types.ts",
+      "bytes": 38,
+      "sha256": "9a1c06245251648fe567e6733a88f327cf88ad5af8429fe578c533dde709dfa5"
+    },
+    {
+      "file": "tests/helpers/json-pack-oracle.ts",
+      "bytes": 15691,
+      "sha256": "fb42a2df09b1108bdee231ab5d798f6eaa373c5cbe4e2378b3598dc3d1b4a5aa"
+    },
+    {
+      "file": "tests/helpers/kafka-copy-oracle.ts",
+      "bytes": 6864,
+      "sha256": "3deda5af10a434646b7c1a6bfe595984677e47ac3864bbb9780a0a68c644ba46"
+    },
+    {
+      "file": "tests/helpers/kafka-search-oracle.ts",
+      "bytes": 6017,
+      "sha256": "4642dfe9fe21002d534c28f95d4bf1542e2ec6153ca70a0ade2e49171fb2927a"
+    },
+    {
+      "file": "tests/helpers/named-fields-oracle.ts",
+      "bytes": 10777,
+      "sha256": "1091c9ecadae5564442a266a8e0bb9bce179b50e160bf603860b5155e40111a9"
+    },
+    {
+      "file": "tests/observed-json-pack-nominal.test.ts",
+      "bytes": 11588,
+      "sha256": "a549d145982bb3dee578b499425ed4028820053167091f985fc9cb58dad1d331"
+    },
+    {
+      "file": "tests/observed-json-pack-replay-sse.test.ts",
+      "bytes": 16925,
+      "sha256": "66313237545e270a63167e88e9841e408a66cbca7e81623b0b39b60b7f915fd5"
+    },
+    {
+      "file": "tests/observed-json-pack-replay.test.ts",
+      "bytes": 16746,
+      "sha256": "0bc4bdcc5e74d63c43bb1be5e1bbee5c93b1b511b30d3002c4531b9347be5333"
+    },
+    {
+      "file": "tests/observed-json-pack.test.ts",
+      "bytes": 26786,
+      "sha256": "e5b8ae7c0a723e1f9cef710df39346aef900ffc7d4b38777ccc7747369085d07"
+    }
+  ],
+  "historicalInputs": {
+    "ci-artifact.zip": {
+      "file": "fixtures/observed-output/contract-p13/results-20261206/ci-artifact.zip",
+      "bytes": 3602187,
+      "sha256": "d589b69913ad7c5675d51415894c2014a0986f8196ff7448e3ff9960e2cec33d"
+    },
+    "slot-ledger.json": {
+      "file": "fixtures/observed-output/contract-p13/results-20261206/slot-ledger.json",
+      "bytes": 50122,
+      "sha256": "ec805a06cbb89557455b31992449d51112bce191f715be0912c534cf86120141"
+    }
+  },
+  "benchmark": {
+    "file": "benchmark-report.json",
+    "bytes": 145092,
+    "sha256": "a589d0b0f277f766c33417011cad56d3f6a392f4d05ad26b53fd0baeb262a04a"
+  },
+  "calibration": {
+    "slots": 32,
+    "exactMatches": 32,
+    "mismatches": 0,
+    "localInputTokens": 86928,
+    "recordedProviderInputTokens": 86928,
+    "rows": [
+      {
+        "workflowID": "case-1-versions-native-current-1",
+        "requestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+        "localInputTokens": 6569,
+        "recordedProviderInputTokens": 6569,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-1-versions-lean-current-1",
+        "requestSHA256": "0963fb6d61412ad043b68022fb77630a2fc1b35f56f2e188a29d3d2896597d42",
+        "localInputTokens": 4373,
+        "recordedProviderInputTokens": 4373,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-1-versions-native-explicit-1",
+        "requestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+        "localInputTokens": 6679,
+        "recordedProviderInputTokens": 6679,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-1-versions-lean-explicit-1",
+        "requestSHA256": "b9c50aa9b15a6783c3d2d9fc1c666216f832ef7d42be1a5a1d4953a3c3ff46a8",
+        "localInputTokens": 4483,
+        "recordedProviderInputTokens": 4483,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-2-partial-fanout-lean-current-1",
+        "requestSHA256": "9be413c4183cf8e3926628547071214ccea89711807fa9b05662f290dba297e2",
+        "localInputTokens": 1532,
+        "recordedProviderInputTokens": 1532,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-2-partial-fanout-native-explicit-1",
+        "requestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+        "localInputTokens": 2239,
+        "recordedProviderInputTokens": 2239,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-2-partial-fanout-lean-explicit-1",
+        "requestSHA256": "24a50a2c186a2557896e649d5bde0d7eb6c232934cb6d897f87d07aa72d58400",
+        "localInputTokens": 1642,
+        "recordedProviderInputTokens": 1642,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-2-partial-fanout-native-current-1",
+        "requestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+        "localInputTokens": 2129,
+        "recordedProviderInputTokens": 2129,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-3-unrelated-equal-native-explicit-1",
+        "requestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+        "localInputTokens": 2825,
+        "recordedProviderInputTokens": 2825,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-3-unrelated-equal-lean-explicit-1",
+        "requestSHA256": "fee88904d9ab32263653537210a5a746a1bd0a7724734f36ca0476aa30569ea1",
+        "localInputTokens": 1804,
+        "recordedProviderInputTokens": 1804,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-3-unrelated-equal-native-current-1",
+        "requestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+        "localInputTokens": 2715,
+        "recordedProviderInputTokens": 2715,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-3-unrelated-equal-lean-current-1",
+        "requestSHA256": "07d2cb5d2ad74233d82c159f8804d1e5c92212a95af8a48dcfc59a32b72a2770",
+        "localInputTokens": 1694,
+        "recordedProviderInputTokens": 1694,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-4-no-gain-lean-explicit-1",
+        "requestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+        "localInputTokens": 1250,
+        "recordedProviderInputTokens": 1250,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-4-no-gain-native-current-1",
+        "requestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+        "localInputTokens": 1140,
+        "recordedProviderInputTokens": 1140,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-4-no-gain-lean-current-1",
+        "requestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+        "localInputTokens": 1140,
+        "recordedProviderInputTokens": 1140,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-4-no-gain-native-explicit-1",
+        "requestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+        "localInputTokens": 1250,
+        "recordedProviderInputTokens": 1250,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-1-versions-lean-explicit-2",
+        "requestSHA256": "b9c50aa9b15a6783c3d2d9fc1c666216f832ef7d42be1a5a1d4953a3c3ff46a8",
+        "localInputTokens": 4483,
+        "recordedProviderInputTokens": 4483,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-1-versions-native-explicit-2",
+        "requestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+        "localInputTokens": 6679,
+        "recordedProviderInputTokens": 6679,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-1-versions-lean-current-2",
+        "requestSHA256": "0963fb6d61412ad043b68022fb77630a2fc1b35f56f2e188a29d3d2896597d42",
+        "localInputTokens": 4373,
+        "recordedProviderInputTokens": 4373,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-1-versions-native-current-2",
+        "requestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+        "localInputTokens": 6569,
+        "recordedProviderInputTokens": 6569,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-2-partial-fanout-native-current-2",
+        "requestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+        "localInputTokens": 2129,
+        "recordedProviderInputTokens": 2129,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-2-partial-fanout-lean-explicit-2",
+        "requestSHA256": "24a50a2c186a2557896e649d5bde0d7eb6c232934cb6d897f87d07aa72d58400",
+        "localInputTokens": 1642,
+        "recordedProviderInputTokens": 1642,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-2-partial-fanout-native-explicit-2",
+        "requestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+        "localInputTokens": 2239,
+        "recordedProviderInputTokens": 2239,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-2-partial-fanout-lean-current-2",
+        "requestSHA256": "9be413c4183cf8e3926628547071214ccea89711807fa9b05662f290dba297e2",
+        "localInputTokens": 1532,
+        "recordedProviderInputTokens": 1532,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-3-unrelated-equal-lean-current-2",
+        "requestSHA256": "07d2cb5d2ad74233d82c159f8804d1e5c92212a95af8a48dcfc59a32b72a2770",
+        "localInputTokens": 1694,
+        "recordedProviderInputTokens": 1694,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-3-unrelated-equal-native-current-2",
+        "requestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+        "localInputTokens": 2715,
+        "recordedProviderInputTokens": 2715,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-3-unrelated-equal-lean-explicit-2",
+        "requestSHA256": "fee88904d9ab32263653537210a5a746a1bd0a7724734f36ca0476aa30569ea1",
+        "localInputTokens": 1804,
+        "recordedProviderInputTokens": 1804,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-3-unrelated-equal-native-explicit-2",
+        "requestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+        "localInputTokens": 2825,
+        "recordedProviderInputTokens": 2825,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-4-no-gain-native-explicit-2",
+        "requestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+        "localInputTokens": 1250,
+        "recordedProviderInputTokens": 1250,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-4-no-gain-lean-current-2",
+        "requestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+        "localInputTokens": 1140,
+        "recordedProviderInputTokens": 1140,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-4-no-gain-native-current-2",
+        "requestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+        "localInputTokens": 1140,
+        "recordedProviderInputTokens": 1140,
+        "exactMatch": true
+      },
+      {
+        "workflowID": "case-4-no-gain-lean-explicit-2",
+        "requestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+        "localInputTokens": 1250,
+        "recordedProviderInputTokens": 1250,
+        "exactMatch": true
+      }
+    ]
+  },
+  "historicalCurrentReproduced": 16,
+  "slots": [
+    {
+      "ordinal": 1,
+      "id": "jpn1-case-1-versions-native-current-1",
+      "caseID": "case-1-versions",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 1,
+      "request": {
+        "file": "requests/01-jpn1-case-1-versions-native-current-1.json",
+        "bytes": 27123,
+        "sha256": "9cbafff2ad94b05ef95298916b514c52bf0f79d8f01dd9897ab2cdc162600a06"
+      },
+      "promptSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-1-versions-native-current-1",
+      "historicalNativeRequestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+      "pairedNativeRequestSHA256": "9cbafff2ad94b05ef95298916b514c52bf0f79d8f01dd9897ab2cdc162600a06",
+      "resultVariant": "native",
+      "resultSHA256": "cd472c56aa104a09859d4e1140594e8ff660a7091bc10c9c89cba0f41949b182",
+      "expectedInputTokens": 6604
+    },
+    {
+      "ordinal": 2,
+      "id": "jpn1-case-1-versions-pack-current-1",
+      "caseID": "case-1-versions",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 1,
+      "request": {
+        "file": "requests/02-jpn1-case-1-versions-pack-current-1.json",
+        "bytes": 8194,
+        "sha256": "96e4cd7efda9106dd0903a690c17f94a734bbe928f27a36154a345e833a0a1bc"
+      },
+      "promptSHA256": "751bdb03b034ee97473b34d8efd11610f98338cf1f763cf9b52a3c5db94215b2",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-1-versions-native-current-1",
+      "historicalNativeRequestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+      "pairedNativeRequestSHA256": "9cbafff2ad94b05ef95298916b514c52bf0f79d8f01dd9897ab2cdc162600a06",
+      "resultVariant": "pack-7",
+      "resultSHA256": "cb9c05b17d1ef8906ad14be30bee07f7247929f249589ddb70a9caba875207c5",
+      "expectedInputTokens": 1974
+    },
+    {
+      "ordinal": 3,
+      "id": "jpn1-case-1-versions-native-explicit-1",
+      "caseID": "case-1-versions",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 1,
+      "request": {
+        "file": "requests/03-jpn1-case-1-versions-native-explicit-1.json",
+        "bytes": 27505,
+        "sha256": "c7628bc6a955c2827239b3b6f547d8e89fa90c74fd7ebababf1861c01abf4e9a"
+      },
+      "promptSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-1-versions-native-explicit-1",
+      "historicalNativeRequestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+      "pairedNativeRequestSHA256": "c7628bc6a955c2827239b3b6f547d8e89fa90c74fd7ebababf1861c01abf4e9a",
+      "resultVariant": "native",
+      "resultSHA256": "cd472c56aa104a09859d4e1140594e8ff660a7091bc10c9c89cba0f41949b182",
+      "expectedInputTokens": 6670
+    },
+    {
+      "ordinal": 4,
+      "id": "jpn1-case-1-versions-pack-explicit-1",
+      "caseID": "case-1-versions",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 1,
+      "request": {
+        "file": "requests/04-jpn1-case-1-versions-pack-explicit-1.json",
+        "bytes": 8576,
+        "sha256": "fb9741b1cbd9408b7854a36871eb0fe177d1a586b289c6a01c99223ad20c4699"
+      },
+      "promptSHA256": "751bdb03b034ee97473b34d8efd11610f98338cf1f763cf9b52a3c5db94215b2",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-1-versions-native-explicit-1",
+      "historicalNativeRequestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+      "pairedNativeRequestSHA256": "c7628bc6a955c2827239b3b6f547d8e89fa90c74fd7ebababf1861c01abf4e9a",
+      "resultVariant": "pack-7",
+      "resultSHA256": "cb9c05b17d1ef8906ad14be30bee07f7247929f249589ddb70a9caba875207c5",
+      "expectedInputTokens": 2040
+    },
+    {
+      "ordinal": 5,
+      "id": "jpn1-case-2-partial-fanout-pack-current-1",
+      "caseID": "case-2-partial-fanout",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 1,
+      "request": {
+        "file": "requests/05-jpn1-case-2-partial-fanout-pack-current-1.json",
+        "bytes": 6441,
+        "sha256": "4d9b38ec119337f0aa6b3ec0fc8b3c03a2c403e919a2cf7657bcafd11507ee0c"
+      },
+      "promptSHA256": "568994458072a0753051a81dc63047a6e47809c6b4db4e31eb9a9b4f6cab2be6",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-current-1",
+      "historicalNativeRequestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+      "pairedNativeRequestSHA256": "96cb5ea2ad4d7e0229fe132182824049c60d2724c3363f89d961394df5280764",
+      "resultVariant": "pack-7",
+      "resultSHA256": "cd33a8aa97fb820d49c7d624a4d47cf0375d213fa3d317fa48b194ed3a7535c1",
+      "expectedInputTokens": 1459
+    },
+    {
+      "ordinal": 6,
+      "id": "jpn1-case-2-partial-fanout-native-explicit-1",
+      "caseID": "case-2-partial-fanout",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 1,
+      "request": {
+        "file": "requests/06-jpn1-case-2-partial-fanout-native-explicit-1.json",
+        "bytes": 9680,
+        "sha256": "c457e92e2efa5f0bacddd90faeef6c0edca47dd39ca5ba706e06f6da4cc3eb98"
+      },
+      "promptSHA256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-explicit-1",
+      "historicalNativeRequestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+      "pairedNativeRequestSHA256": "c457e92e2efa5f0bacddd90faeef6c0edca47dd39ca5ba706e06f6da4cc3eb98",
+      "resultVariant": "native",
+      "resultSHA256": "992d545a09184a342ee396a2bfe0ddcfe2ab79375726525c904a0f54c8efbac6",
+      "expectedInputTokens": 2230
+    },
+    {
+      "ordinal": 7,
+      "id": "jpn1-case-2-partial-fanout-pack-explicit-1",
+      "caseID": "case-2-partial-fanout",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 1,
+      "request": {
+        "file": "requests/07-jpn1-case-2-partial-fanout-pack-explicit-1.json",
+        "bytes": 6823,
+        "sha256": "7982fcce4861365bf6ec8c64cb55dd665a77f3a5d07b30731ad37dafcd2c021a"
+      },
+      "promptSHA256": "568994458072a0753051a81dc63047a6e47809c6b4db4e31eb9a9b4f6cab2be6",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-explicit-1",
+      "historicalNativeRequestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+      "pairedNativeRequestSHA256": "c457e92e2efa5f0bacddd90faeef6c0edca47dd39ca5ba706e06f6da4cc3eb98",
+      "resultVariant": "pack-7",
+      "resultSHA256": "cd33a8aa97fb820d49c7d624a4d47cf0375d213fa3d317fa48b194ed3a7535c1",
+      "expectedInputTokens": 1525
+    },
+    {
+      "ordinal": 8,
+      "id": "jpn1-case-2-partial-fanout-native-current-1",
+      "caseID": "case-2-partial-fanout",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 1,
+      "request": {
+        "file": "requests/08-jpn1-case-2-partial-fanout-native-current-1.json",
+        "bytes": 9298,
+        "sha256": "96cb5ea2ad4d7e0229fe132182824049c60d2724c3363f89d961394df5280764"
+      },
+      "promptSHA256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-current-1",
+      "historicalNativeRequestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+      "pairedNativeRequestSHA256": "96cb5ea2ad4d7e0229fe132182824049c60d2724c3363f89d961394df5280764",
+      "resultVariant": "native",
+      "resultSHA256": "992d545a09184a342ee396a2bfe0ddcfe2ab79375726525c904a0f54c8efbac6",
+      "expectedInputTokens": 2164
+    },
+    {
+      "ordinal": 9,
+      "id": "jpn1-case-3-unrelated-equal-native-explicit-1",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 1,
+      "request": {
+        "file": "requests/09-jpn1-case-3-unrelated-equal-native-explicit-1.json",
+        "bytes": 11504,
+        "sha256": "197abcc9001f5b101ec2731c0e7e7a5b966b2c4bcef4812e43f98f1ce30fde24"
+      },
+      "promptSHA256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-explicit-1",
+      "historicalNativeRequestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+      "pairedNativeRequestSHA256": "197abcc9001f5b101ec2731c0e7e7a5b966b2c4bcef4812e43f98f1ce30fde24",
+      "resultVariant": "native",
+      "resultSHA256": "b5fa6658e2e92c29c13702582f38cb69290c94ce0f1728c908c3fabf729bf5c8",
+      "expectedInputTokens": 2816
+    },
+    {
+      "ordinal": 10,
+      "id": "jpn1-case-3-unrelated-equal-pack-explicit-1",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 1,
+      "request": {
+        "file": "requests/10-jpn1-case-3-unrelated-equal-pack-explicit-1.json",
+        "bytes": 6964,
+        "sha256": "b2b864485885f7af43e572a74c5f651ea787079bc7e15a2e14303223cbe87b2e"
+      },
+      "promptSHA256": "32b9382a7887a966cdbab3f31115d74dd04cb72f1872e15264d710b08daf2e9c",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-explicit-1",
+      "historicalNativeRequestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+      "pairedNativeRequestSHA256": "197abcc9001f5b101ec2731c0e7e7a5b966b2c4bcef4812e43f98f1ce30fde24",
+      "resultVariant": "pack-7",
+      "resultSHA256": "cba828ef70ebf34b099fea5764bd489541036a60930bc09c227182aa77d59be0",
+      "expectedInputTokens": 1563
+    },
+    {
+      "ordinal": 11,
+      "id": "jpn1-case-3-unrelated-equal-native-current-1",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 1,
+      "request": {
+        "file": "requests/11-jpn1-case-3-unrelated-equal-native-current-1.json",
+        "bytes": 11122,
+        "sha256": "b1ce7fbbf84f98d6f7229aa84588c4b3529a7ffc20a0239edde599b41bd524fa"
+      },
+      "promptSHA256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-current-1",
+      "historicalNativeRequestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+      "pairedNativeRequestSHA256": "b1ce7fbbf84f98d6f7229aa84588c4b3529a7ffc20a0239edde599b41bd524fa",
+      "resultVariant": "native",
+      "resultSHA256": "b5fa6658e2e92c29c13702582f38cb69290c94ce0f1728c908c3fabf729bf5c8",
+      "expectedInputTokens": 2750
+    },
+    {
+      "ordinal": 12,
+      "id": "jpn1-case-3-unrelated-equal-pack-current-1",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 1,
+      "request": {
+        "file": "requests/12-jpn1-case-3-unrelated-equal-pack-current-1.json",
+        "bytes": 6582,
+        "sha256": "a057a47a9a99325f3719dacfe54b92f9b9135635db2f324750b0add0551015e8"
+      },
+      "promptSHA256": "32b9382a7887a966cdbab3f31115d74dd04cb72f1872e15264d710b08daf2e9c",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-current-1",
+      "historicalNativeRequestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+      "pairedNativeRequestSHA256": "b1ce7fbbf84f98d6f7229aa84588c4b3529a7ffc20a0239edde599b41bd524fa",
+      "resultVariant": "pack-7",
+      "resultSHA256": "cba828ef70ebf34b099fea5764bd489541036a60930bc09c227182aa77d59be0",
+      "expectedInputTokens": 1497
+    },
+    {
+      "ordinal": 13,
+      "id": "jpn1-case-4-no-gain-pack-explicit-1",
+      "caseID": "case-4-no-gain",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 1,
+      "request": {
+        "file": "requests/13-jpn1-case-4-no-gain-pack-explicit-1.json",
+        "bytes": 5074,
+        "sha256": "da0428d2396e086b0fe45932c44458b4e976d2282d9995c160f09bfff81a1664"
+      },
+      "promptSHA256": "468d2e960a9d18bcfd487d4fd7066b2ab2074a441f186d179c0600699522725c",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-4-no-gain-native-explicit-1",
+      "historicalNativeRequestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+      "pairedNativeRequestSHA256": "02d823db168f3c49e65b52cf763ba345e1d4a2b89f47ff6edaa1d750c01223fe",
+      "resultVariant": "pack-7",
+      "resultSHA256": "b358c4ce8db955b90c3986198d88c2d6317f81515170e5592a4c5d79c6f1197d",
+      "expectedInputTokens": 1118
+    },
+    {
+      "ordinal": 14,
+      "id": "jpn1-case-4-no-gain-native-current-1",
+      "caseID": "case-4-no-gain",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 1,
+      "request": {
+        "file": "requests/14-jpn1-case-4-no-gain-native-current-1.json",
+        "bytes": 5323,
+        "sha256": "917c95a99c6fa7e3791158797919d9d03e8d80fb50f735f2b4b9895e68049e51"
+      },
+      "promptSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-4-no-gain-native-current-1",
+      "historicalNativeRequestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+      "pairedNativeRequestSHA256": "917c95a99c6fa7e3791158797919d9d03e8d80fb50f735f2b4b9895e68049e51",
+      "resultVariant": "native",
+      "resultSHA256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60",
+      "expectedInputTokens": 1175
+    },
+    {
+      "ordinal": 15,
+      "id": "jpn1-case-4-no-gain-pack-current-1",
+      "caseID": "case-4-no-gain",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 1,
+      "request": {
+        "file": "requests/15-jpn1-case-4-no-gain-pack-current-1.json",
+        "bytes": 4692,
+        "sha256": "679e56061a938514d4bb96e6407740f278bb00481a704c8b1eca733d75c5903b"
+      },
+      "promptSHA256": "468d2e960a9d18bcfd487d4fd7066b2ab2074a441f186d179c0600699522725c",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-4-no-gain-native-current-1",
+      "historicalNativeRequestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+      "pairedNativeRequestSHA256": "917c95a99c6fa7e3791158797919d9d03e8d80fb50f735f2b4b9895e68049e51",
+      "resultVariant": "pack-7",
+      "resultSHA256": "b358c4ce8db955b90c3986198d88c2d6317f81515170e5592a4c5d79c6f1197d",
+      "expectedInputTokens": 1052
+    },
+    {
+      "ordinal": 16,
+      "id": "jpn1-case-4-no-gain-native-explicit-1",
+      "caseID": "case-4-no-gain",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 1,
+      "request": {
+        "file": "requests/16-jpn1-case-4-no-gain-native-explicit-1.json",
+        "bytes": 5705,
+        "sha256": "02d823db168f3c49e65b52cf763ba345e1d4a2b89f47ff6edaa1d750c01223fe"
+      },
+      "promptSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-4-no-gain-native-explicit-1",
+      "historicalNativeRequestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+      "pairedNativeRequestSHA256": "02d823db168f3c49e65b52cf763ba345e1d4a2b89f47ff6edaa1d750c01223fe",
+      "resultVariant": "native",
+      "resultSHA256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60",
+      "expectedInputTokens": 1241
+    },
+    {
+      "ordinal": 17,
+      "id": "jpn1-case-1-versions-pack-explicit-2",
+      "caseID": "case-1-versions",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 2,
+      "request": {
+        "file": "requests/17-jpn1-case-1-versions-pack-explicit-2.json",
+        "bytes": 8576,
+        "sha256": "fb9741b1cbd9408b7854a36871eb0fe177d1a586b289c6a01c99223ad20c4699"
+      },
+      "promptSHA256": "751bdb03b034ee97473b34d8efd11610f98338cf1f763cf9b52a3c5db94215b2",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-1-versions-native-explicit-2",
+      "historicalNativeRequestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+      "pairedNativeRequestSHA256": "c7628bc6a955c2827239b3b6f547d8e89fa90c74fd7ebababf1861c01abf4e9a",
+      "resultVariant": "pack-7",
+      "resultSHA256": "cb9c05b17d1ef8906ad14be30bee07f7247929f249589ddb70a9caba875207c5",
+      "expectedInputTokens": 2040
+    },
+    {
+      "ordinal": 18,
+      "id": "jpn1-case-1-versions-native-explicit-2",
+      "caseID": "case-1-versions",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 2,
+      "request": {
+        "file": "requests/18-jpn1-case-1-versions-native-explicit-2.json",
+        "bytes": 27505,
+        "sha256": "c7628bc6a955c2827239b3b6f547d8e89fa90c74fd7ebababf1861c01abf4e9a"
+      },
+      "promptSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-1-versions-native-explicit-2",
+      "historicalNativeRequestSHA256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+      "pairedNativeRequestSHA256": "c7628bc6a955c2827239b3b6f547d8e89fa90c74fd7ebababf1861c01abf4e9a",
+      "resultVariant": "native",
+      "resultSHA256": "cd472c56aa104a09859d4e1140594e8ff660a7091bc10c9c89cba0f41949b182",
+      "expectedInputTokens": 6670
+    },
+    {
+      "ordinal": 19,
+      "id": "jpn1-case-1-versions-pack-current-2",
+      "caseID": "case-1-versions",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 2,
+      "request": {
+        "file": "requests/19-jpn1-case-1-versions-pack-current-2.json",
+        "bytes": 8194,
+        "sha256": "96e4cd7efda9106dd0903a690c17f94a734bbe928f27a36154a345e833a0a1bc"
+      },
+      "promptSHA256": "751bdb03b034ee97473b34d8efd11610f98338cf1f763cf9b52a3c5db94215b2",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-1-versions-native-current-2",
+      "historicalNativeRequestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+      "pairedNativeRequestSHA256": "9cbafff2ad94b05ef95298916b514c52bf0f79d8f01dd9897ab2cdc162600a06",
+      "resultVariant": "pack-7",
+      "resultSHA256": "cb9c05b17d1ef8906ad14be30bee07f7247929f249589ddb70a9caba875207c5",
+      "expectedInputTokens": 1974
+    },
+    {
+      "ordinal": 20,
+      "id": "jpn1-case-1-versions-native-current-2",
+      "caseID": "case-1-versions",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 2,
+      "request": {
+        "file": "requests/20-jpn1-case-1-versions-native-current-2.json",
+        "bytes": 27123,
+        "sha256": "9cbafff2ad94b05ef95298916b514c52bf0f79d8f01dd9897ab2cdc162600a06"
+      },
+      "promptSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-1-versions-native-current-2",
+      "historicalNativeRequestSHA256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+      "pairedNativeRequestSHA256": "9cbafff2ad94b05ef95298916b514c52bf0f79d8f01dd9897ab2cdc162600a06",
+      "resultVariant": "native",
+      "resultSHA256": "cd472c56aa104a09859d4e1140594e8ff660a7091bc10c9c89cba0f41949b182",
+      "expectedInputTokens": 6604
+    },
+    {
+      "ordinal": 21,
+      "id": "jpn1-case-2-partial-fanout-native-current-2",
+      "caseID": "case-2-partial-fanout",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 2,
+      "request": {
+        "file": "requests/21-jpn1-case-2-partial-fanout-native-current-2.json",
+        "bytes": 9298,
+        "sha256": "96cb5ea2ad4d7e0229fe132182824049c60d2724c3363f89d961394df5280764"
+      },
+      "promptSHA256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-current-2",
+      "historicalNativeRequestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+      "pairedNativeRequestSHA256": "96cb5ea2ad4d7e0229fe132182824049c60d2724c3363f89d961394df5280764",
+      "resultVariant": "native",
+      "resultSHA256": "992d545a09184a342ee396a2bfe0ddcfe2ab79375726525c904a0f54c8efbac6",
+      "expectedInputTokens": 2164
+    },
+    {
+      "ordinal": 22,
+      "id": "jpn1-case-2-partial-fanout-pack-explicit-2",
+      "caseID": "case-2-partial-fanout",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 2,
+      "request": {
+        "file": "requests/22-jpn1-case-2-partial-fanout-pack-explicit-2.json",
+        "bytes": 6823,
+        "sha256": "7982fcce4861365bf6ec8c64cb55dd665a77f3a5d07b30731ad37dafcd2c021a"
+      },
+      "promptSHA256": "568994458072a0753051a81dc63047a6e47809c6b4db4e31eb9a9b4f6cab2be6",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-explicit-2",
+      "historicalNativeRequestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+      "pairedNativeRequestSHA256": "c457e92e2efa5f0bacddd90faeef6c0edca47dd39ca5ba706e06f6da4cc3eb98",
+      "resultVariant": "pack-7",
+      "resultSHA256": "cd33a8aa97fb820d49c7d624a4d47cf0375d213fa3d317fa48b194ed3a7535c1",
+      "expectedInputTokens": 1525
+    },
+    {
+      "ordinal": 23,
+      "id": "jpn1-case-2-partial-fanout-native-explicit-2",
+      "caseID": "case-2-partial-fanout",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 2,
+      "request": {
+        "file": "requests/23-jpn1-case-2-partial-fanout-native-explicit-2.json",
+        "bytes": 9680,
+        "sha256": "c457e92e2efa5f0bacddd90faeef6c0edca47dd39ca5ba706e06f6da4cc3eb98"
+      },
+      "promptSHA256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-explicit-2",
+      "historicalNativeRequestSHA256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+      "pairedNativeRequestSHA256": "c457e92e2efa5f0bacddd90faeef6c0edca47dd39ca5ba706e06f6da4cc3eb98",
+      "resultVariant": "native",
+      "resultSHA256": "992d545a09184a342ee396a2bfe0ddcfe2ab79375726525c904a0f54c8efbac6",
+      "expectedInputTokens": 2230
+    },
+    {
+      "ordinal": 24,
+      "id": "jpn1-case-2-partial-fanout-pack-current-2",
+      "caseID": "case-2-partial-fanout",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 2,
+      "request": {
+        "file": "requests/24-jpn1-case-2-partial-fanout-pack-current-2.json",
+        "bytes": 6441,
+        "sha256": "4d9b38ec119337f0aa6b3ec0fc8b3c03a2c403e919a2cf7657bcafd11507ee0c"
+      },
+      "promptSHA256": "568994458072a0753051a81dc63047a6e47809c6b4db4e31eb9a9b4f6cab2be6",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-2-partial-fanout-native-current-2",
+      "historicalNativeRequestSHA256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+      "pairedNativeRequestSHA256": "96cb5ea2ad4d7e0229fe132182824049c60d2724c3363f89d961394df5280764",
+      "resultVariant": "pack-7",
+      "resultSHA256": "cd33a8aa97fb820d49c7d624a4d47cf0375d213fa3d317fa48b194ed3a7535c1",
+      "expectedInputTokens": 1459
+    },
+    {
+      "ordinal": 25,
+      "id": "jpn1-case-3-unrelated-equal-pack-current-2",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 2,
+      "request": {
+        "file": "requests/25-jpn1-case-3-unrelated-equal-pack-current-2.json",
+        "bytes": 6582,
+        "sha256": "a057a47a9a99325f3719dacfe54b92f9b9135635db2f324750b0add0551015e8"
+      },
+      "promptSHA256": "32b9382a7887a966cdbab3f31115d74dd04cb72f1872e15264d710b08daf2e9c",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-current-2",
+      "historicalNativeRequestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+      "pairedNativeRequestSHA256": "b1ce7fbbf84f98d6f7229aa84588c4b3529a7ffc20a0239edde599b41bd524fa",
+      "resultVariant": "pack-7",
+      "resultSHA256": "cba828ef70ebf34b099fea5764bd489541036a60930bc09c227182aa77d59be0",
+      "expectedInputTokens": 1497
+    },
+    {
+      "ordinal": 26,
+      "id": "jpn1-case-3-unrelated-equal-native-current-2",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 2,
+      "request": {
+        "file": "requests/26-jpn1-case-3-unrelated-equal-native-current-2.json",
+        "bytes": 11122,
+        "sha256": "b1ce7fbbf84f98d6f7229aa84588c4b3529a7ffc20a0239edde599b41bd524fa"
+      },
+      "promptSHA256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-current-2",
+      "historicalNativeRequestSHA256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+      "pairedNativeRequestSHA256": "b1ce7fbbf84f98d6f7229aa84588c4b3529a7ffc20a0239edde599b41bd524fa",
+      "resultVariant": "native",
+      "resultSHA256": "b5fa6658e2e92c29c13702582f38cb69290c94ce0f1728c908c3fabf729bf5c8",
+      "expectedInputTokens": 2750
+    },
+    {
+      "ordinal": 27,
+      "id": "jpn1-case-3-unrelated-equal-pack-explicit-2",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 2,
+      "request": {
+        "file": "requests/27-jpn1-case-3-unrelated-equal-pack-explicit-2.json",
+        "bytes": 6964,
+        "sha256": "b2b864485885f7af43e572a74c5f651ea787079bc7e15a2e14303223cbe87b2e"
+      },
+      "promptSHA256": "32b9382a7887a966cdbab3f31115d74dd04cb72f1872e15264d710b08daf2e9c",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-explicit-2",
+      "historicalNativeRequestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+      "pairedNativeRequestSHA256": "197abcc9001f5b101ec2731c0e7e7a5b966b2c4bcef4812e43f98f1ce30fde24",
+      "resultVariant": "pack-7",
+      "resultSHA256": "cba828ef70ebf34b099fea5764bd489541036a60930bc09c227182aa77d59be0",
+      "expectedInputTokens": 1563
+    },
+    {
+      "ordinal": 28,
+      "id": "jpn1-case-3-unrelated-equal-native-explicit-2",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 2,
+      "request": {
+        "file": "requests/28-jpn1-case-3-unrelated-equal-native-explicit-2.json",
+        "bytes": 11504,
+        "sha256": "197abcc9001f5b101ec2731c0e7e7a5b966b2c4bcef4812e43f98f1ce30fde24"
+      },
+      "promptSHA256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-3-unrelated-equal-native-explicit-2",
+      "historicalNativeRequestSHA256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+      "pairedNativeRequestSHA256": "197abcc9001f5b101ec2731c0e7e7a5b966b2c4bcef4812e43f98f1ce30fde24",
+      "resultVariant": "native",
+      "resultSHA256": "b5fa6658e2e92c29c13702582f38cb69290c94ce0f1728c908c3fabf729bf5c8",
+      "expectedInputTokens": 2816
+    },
+    {
+      "ordinal": 29,
+      "id": "jpn1-case-4-no-gain-native-explicit-2",
+      "caseID": "case-4-no-gain",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 2,
+      "request": {
+        "file": "requests/29-jpn1-case-4-no-gain-native-explicit-2.json",
+        "bytes": 5705,
+        "sha256": "02d823db168f3c49e65b52cf763ba345e1d4a2b89f47ff6edaa1d750c01223fe"
+      },
+      "promptSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-4-no-gain-native-explicit-2",
+      "historicalNativeRequestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+      "pairedNativeRequestSHA256": "02d823db168f3c49e65b52cf763ba345e1d4a2b89f47ff6edaa1d750c01223fe",
+      "resultVariant": "native",
+      "resultSHA256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60",
+      "expectedInputTokens": 1241
+    },
+    {
+      "ordinal": 30,
+      "id": "jpn1-case-4-no-gain-pack-current-2",
+      "caseID": "case-4-no-gain",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 2,
+      "request": {
+        "file": "requests/30-jpn1-case-4-no-gain-pack-current-2.json",
+        "bytes": 4692,
+        "sha256": "679e56061a938514d4bb96e6407740f278bb00481a704c8b1eca733d75c5903b"
+      },
+      "promptSHA256": "468d2e960a9d18bcfd487d4fd7066b2ab2074a441f186d179c0600699522725c",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-4-no-gain-native-current-2",
+      "historicalNativeRequestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+      "pairedNativeRequestSHA256": "917c95a99c6fa7e3791158797919d9d03e8d80fb50f735f2b4b9895e68049e51",
+      "resultVariant": "pack-7",
+      "resultSHA256": "b358c4ce8db955b90c3986198d88c2d6317f81515170e5592a4c5d79c6f1197d",
+      "expectedInputTokens": 1052
+    },
+    {
+      "ordinal": 31,
+      "id": "jpn1-case-4-no-gain-native-current-2",
+      "caseID": "case-4-no-gain",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 2,
+      "request": {
+        "file": "requests/31-jpn1-case-4-no-gain-native-current-2.json",
+        "bytes": 5323,
+        "sha256": "917c95a99c6fa7e3791158797919d9d03e8d80fb50f735f2b4b9895e68049e51"
+      },
+      "promptSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+      "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-4-no-gain-native-current-2",
+      "historicalNativeRequestSHA256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+      "pairedNativeRequestSHA256": "917c95a99c6fa7e3791158797919d9d03e8d80fb50f735f2b4b9895e68049e51",
+      "resultVariant": "native",
+      "resultSHA256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60",
+      "expectedInputTokens": 1175
+    },
+    {
+      "ordinal": 32,
+      "id": "jpn1-case-4-no-gain-pack-explicit-2",
+      "caseID": "case-4-no-gain",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 2,
+      "request": {
+        "file": "requests/32-jpn1-case-4-no-gain-pack-explicit-2.json",
+        "bytes": 5074,
+        "sha256": "da0428d2396e086b0fe45932c44458b4e976d2282d9995c160f09bfff81a1664"
+      },
+      "promptSHA256": "468d2e960a9d18bcfd487d4fd7066b2ab2074a441f186d179c0600699522725c",
+      "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+      "systemVariants": {
+        "current": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026.",
+        "explicit": "Use only the supplied native call and completed result. Keep request intentions, current receipts and history distinct; preserve occurrence identities and returned order. Unsupported conclusions are unknown. Return minified JSON: answer holds ordered items (named objects with index), groups (complete index lists), and scoped conclusions; limitations is an array. Emit every requested fact once, except indices needed in both items and groups; do not repeat facts in prose. Retain exact errors and complete values. Address objects have values (provided fields) and absent (missing field names); preserve value types and null versus absence. Keep unapplied written numbers separate from destination addresses.\nFor every requested address, give cluster/topic/partition/offset from the requested evidence source, preserving value types; mark missing components. For every requested factual claim, identify request arguments, current receipt or historical metadata and cite a short field path. Distinguish present null from absent. Never fill missing returned facts from intentions or history.\nModel: nvidia/nemotron-3-ultra-550b-a55b:free; exact ID: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free.\nEnvironment: cwd=/tmp/louis100-p13-TUEZot/cwd; root=/; git=no; platform=linux; date=Mon Dec 07 2026."
+      },
+      "historicalNativeWorkflowID": "case-4-no-gain-native-explicit-2",
+      "historicalNativeRequestSHA256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+      "pairedNativeRequestSHA256": "02d823db168f3c49e65b52cf763ba345e1d4a2b89f47ff6edaa1d750c01223fe",
+      "resultVariant": "pack-7",
+      "resultSHA256": "b358c4ce8db955b90c3986198d88c2d6317f81515170e5592a4c5d79c6f1197d",
+      "expectedInputTokens": 1118
+    }
+  ],
+  "selectionFrozenBeforeInference": true,
+  "newInferenceCallsDuringPlanning": 0,
+  "nativeBodiesByteExact": 0,
+  "nativeBodiesChangeOnlySystem": 16,
+  "candidateChangesOnlyResult": 16,
+  "symmetricContractRevision": "nominal-v2",
+  "questionsByteExact": 32,
+  "nativeCallsByteExact": 32,
+  "nativeResultsByteExact": 16,
+  "nativeHostExecution": false,
+  "producerExecution": false,
+  "installedIntegrationProof": false,
+  "productionActivation": false,
+  "corpusStatus": "Four previously inspected development cases; no held-out/generalization claim",
+  "credentialValueReadDuringPlanning": false,
+  "independentBilledCost": null,
+  "semanticAcceptance": null,
+  "completeMinimumAchieved": null,
+  "completeTargetAchieved": null
+}

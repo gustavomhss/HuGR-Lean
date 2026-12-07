@@ -1,0 +1,1694 @@
+{
+  "campaignID": "JSON-PACK-20261207-nominal-contract-v2-1",
+  "plannedSlots": 32,
+  "rows": [
+    {
+      "ordinal": 1,
+      "id": "jpn1-case-1-versions-native-current-1",
+      "caseID": "case-1-versions",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 1,
+      "expectedInputTokens": 6604,
+      "attempted": true,
+      "qualified": true,
+      "status": "qualified",
+      "problems": [],
+      "usageKnown": true,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": 6604,
+        "outputTokens": 2761,
+        "totalTokens": 9365,
+        "reportedCost": 0,
+        "reasoningTokens": 0
+      },
+      "responseID": "gen-1796659364-dsGm3l1DtjPLz043jnm0",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": true,
+      "requestSHA256": "9cbafff2ad94b05ef95298916b514c52bf0f79d8f01dd9897ab2cdc162600a06",
+      "responseSHA256": "199042afcd9a49fdb5a6ea490fd6d072f5eba73e6999fedcd62b32136024fabc",
+      "gateway": {
+        "slotID": "jpn1-case-1-versions-native-current-1",
+        "ordinal": 1,
+        "reservedAt": "2026-12-07T16:02:44.627Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 155242,
+          "receivedBytes": 155242,
+          "sha256": "199042afcd9a49fdb5a6ea490fd6d072f5eba73e6999fedcd62b32136024fabc",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 27123,
+          "sha256": "9cbafff2ad94b05ef95298916b514c52bf0f79d8f01dd9897ab2cdc162600a06",
+          "delivery": {
+            "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+            "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 918,
+                "sha256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:02:44.626Z",
+      "finishReason": "stop",
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "199042afcd9a49fdb5a6ea490fd6d072f5eba73e6999fedcd62b32136024fabc",
+      "artifacts": {
+        "sse": "responses/01-jpn1-case-1-versions-native-current-1.sse",
+        "analysis": "responses/01-jpn1-case-1-versions-native-current-1.json",
+        "text": "responses/01-jpn1-case-1-versions-native-current-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:02:51.873Z"
+    },
+    {
+      "ordinal": 2,
+      "id": "jpn1-case-1-versions-pack-current-1",
+      "caseID": "case-1-versions",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 1,
+      "expectedInputTokens": 1974,
+      "attempted": true,
+      "qualified": true,
+      "status": "qualified",
+      "problems": [],
+      "usageKnown": true,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": 1974,
+        "outputTokens": 2926,
+        "totalTokens": 4900,
+        "reportedCost": 0,
+        "reasoningTokens": 0
+      },
+      "responseID": "gen-1796659382-j05Lwg6TpCDqYu4yaGwp",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": true,
+      "requestSHA256": "96e4cd7efda9106dd0903a690c17f94a734bbe928f27a36154a345e833a0a1bc",
+      "responseSHA256": "ffc9dda2d2bbe656e9808177163a5c920b81c4f270c1c6e67a54e73a5ef40b5b",
+      "gateway": {
+        "slotID": "jpn1-case-1-versions-pack-current-1",
+        "ordinal": 2,
+        "reservedAt": "2026-12-07T16:03:01.881Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 164863,
+          "receivedBytes": 164863,
+          "sha256": "ffc9dda2d2bbe656e9808177163a5c920b81c4f270c1c6e67a54e73a5ef40b5b",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 8194,
+          "sha256": "96e4cd7efda9106dd0903a690c17f94a734bbe928f27a36154a345e833a0a1bc",
+          "delivery": {
+            "userSHA256": "751bdb03b034ee97473b34d8efd11610f98338cf1f763cf9b52a3c5db94215b2",
+            "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 918,
+                "sha256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:03:01.879Z",
+      "finishReason": "stop",
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "ffc9dda2d2bbe656e9808177163a5c920b81c4f270c1c6e67a54e73a5ef40b5b",
+      "artifacts": {
+        "sse": "responses/02-jpn1-case-1-versions-pack-current-1.sse",
+        "analysis": "responses/02-jpn1-case-1-versions-pack-current-1.json",
+        "text": "responses/02-jpn1-case-1-versions-pack-current-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:03:09.071Z"
+    },
+    {
+      "ordinal": 3,
+      "id": "jpn1-case-1-versions-native-explicit-1",
+      "caseID": "case-1-versions",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 1,
+      "expectedInputTokens": 6670,
+      "attempted": true,
+      "qualified": true,
+      "status": "qualified",
+      "problems": [],
+      "usageKnown": true,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": 6670,
+        "outputTokens": 2876,
+        "totalTokens": 9546,
+        "reportedCost": 0,
+        "reasoningTokens": 0
+      },
+      "responseID": "gen-1796659399-xHwF7vLT0kod42asl64q",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": true,
+      "requestSHA256": "c7628bc6a955c2827239b3b6f547d8e89fa90c74fd7ebababf1861c01abf4e9a",
+      "responseSHA256": "0d07f2e69a266d2095774fcee5c2a6fe5c60258e120700ea5310a0990e1c429a",
+      "gateway": {
+        "slotID": "jpn1-case-1-versions-native-explicit-1",
+        "ordinal": 3,
+        "reservedAt": "2026-12-07T16:03:19.080Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 165427,
+          "receivedBytes": 165427,
+          "sha256": "0d07f2e69a266d2095774fcee5c2a6fe5c60258e120700ea5310a0990e1c429a",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 27505,
+          "sha256": "c7628bc6a955c2827239b3b6f547d8e89fa90c74fd7ebababf1861c01abf4e9a",
+          "delivery": {
+            "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+            "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1299,
+                "sha256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:03:19.078Z",
+      "finishReason": "stop",
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "0d07f2e69a266d2095774fcee5c2a6fe5c60258e120700ea5310a0990e1c429a",
+      "artifacts": {
+        "sse": "responses/03-jpn1-case-1-versions-native-explicit-1.sse",
+        "analysis": "responses/03-jpn1-case-1-versions-native-explicit-1.json",
+        "text": "responses/03-jpn1-case-1-versions-native-explicit-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:03:27.727Z"
+    },
+    {
+      "ordinal": 4,
+      "id": "jpn1-case-1-versions-pack-explicit-1",
+      "caseID": "case-1-versions",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 1,
+      "expectedInputTokens": 2040,
+      "attempted": true,
+      "qualified": true,
+      "status": "qualified",
+      "problems": [],
+      "usageKnown": true,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": 2040,
+        "outputTokens": 1126,
+        "totalTokens": 3166,
+        "reportedCost": 0,
+        "reasoningTokens": 0
+      },
+      "responseID": "gen-1796659417-IlAtIoZKDVYvIrnIYVhV",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": true,
+      "requestSHA256": "fb9741b1cbd9408b7854a36871eb0fe177d1a586b289c6a01c99223ad20c4699",
+      "responseSHA256": "97fc2aa9869b0aa35f1f947c3615bffcc05e58ce6364d1d2ac0e65100071e3f3",
+      "gateway": {
+        "slotID": "jpn1-case-1-versions-pack-explicit-1",
+        "ordinal": 4,
+        "reservedAt": "2026-12-07T16:03:37.738Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 68333,
+          "receivedBytes": 68333,
+          "sha256": "97fc2aa9869b0aa35f1f947c3615bffcc05e58ce6364d1d2ac0e65100071e3f3",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 8576,
+          "sha256": "fb9741b1cbd9408b7854a36871eb0fe177d1a586b289c6a01c99223ad20c4699",
+          "delivery": {
+            "userSHA256": "751bdb03b034ee97473b34d8efd11610f98338cf1f763cf9b52a3c5db94215b2",
+            "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1299,
+                "sha256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:03:37.736Z",
+      "finishReason": "stop",
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "97fc2aa9869b0aa35f1f947c3615bffcc05e58ce6364d1d2ac0e65100071e3f3",
+      "artifacts": {
+        "sse": "responses/04-jpn1-case-1-versions-pack-explicit-1.sse",
+        "analysis": "responses/04-jpn1-case-1-versions-pack-explicit-1.json",
+        "text": "responses/04-jpn1-case-1-versions-pack-explicit-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:03:41.103Z"
+    },
+    {
+      "ordinal": 5,
+      "id": "jpn1-case-2-partial-fanout-pack-current-1",
+      "caseID": "case-2-partial-fanout",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 1,
+      "expectedInputTokens": 1459,
+      "attempted": true,
+      "qualified": true,
+      "status": "qualified",
+      "problems": [],
+      "usageKnown": true,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": 1459,
+        "outputTokens": 1359,
+        "totalTokens": 2818,
+        "reportedCost": 0,
+        "reasoningTokens": 0
+      },
+      "responseID": "gen-1796659431-8i6eEshotuVLHaeCktUP",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": true,
+      "requestSHA256": "4d9b38ec119337f0aa6b3ec0fc8b3c03a2c403e919a2cf7657bcafd11507ee0c",
+      "responseSHA256": "218bcb69f84464823f99762243096fc5756d9e34777926996b9665cf1474e96f",
+      "gateway": {
+        "slotID": "jpn1-case-2-partial-fanout-pack-current-1",
+        "ordinal": 5,
+        "reservedAt": "2026-12-07T16:03:51.111Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 80428,
+          "receivedBytes": 80428,
+          "sha256": "218bcb69f84464823f99762243096fc5756d9e34777926996b9665cf1474e96f",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 6441,
+          "sha256": "4d9b38ec119337f0aa6b3ec0fc8b3c03a2c403e919a2cf7657bcafd11507ee0c",
+          "delivery": {
+            "userSHA256": "568994458072a0753051a81dc63047a6e47809c6b4db4e31eb9a9b4f6cab2be6",
+            "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 918,
+                "sha256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:03:51.110Z",
+      "finishReason": "stop",
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "218bcb69f84464823f99762243096fc5756d9e34777926996b9665cf1474e96f",
+      "artifacts": {
+        "sse": "responses/05-jpn1-case-2-partial-fanout-pack-current-1.sse",
+        "analysis": "responses/05-jpn1-case-2-partial-fanout-pack-current-1.json",
+        "text": "responses/05-jpn1-case-2-partial-fanout-pack-current-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:03:54.872Z"
+    },
+    {
+      "ordinal": 6,
+      "id": "jpn1-case-2-partial-fanout-native-explicit-1",
+      "caseID": "case-2-partial-fanout",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 1,
+      "expectedInputTokens": 2230,
+      "attempted": true,
+      "qualified": true,
+      "status": "qualified",
+      "problems": [],
+      "usageKnown": true,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": 2230,
+        "outputTokens": 1068,
+        "totalTokens": 3298,
+        "reportedCost": 0,
+        "reasoningTokens": 0
+      },
+      "responseID": "gen-1796659444-NWSvW04Qyajh90ZDXZTe",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": true,
+      "requestSHA256": "c457e92e2efa5f0bacddd90faeef6c0edca47dd39ca5ba706e06f6da4cc3eb98",
+      "responseSHA256": "f96b144ce6b671dd9c5171c1bad9840e4d79f502b42e725cb4d39bef95a75158",
+      "gateway": {
+        "slotID": "jpn1-case-2-partial-fanout-native-explicit-1",
+        "ordinal": 6,
+        "reservedAt": "2026-12-07T16:04:04.884Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 58755,
+          "receivedBytes": 58755,
+          "sha256": "f96b144ce6b671dd9c5171c1bad9840e4d79f502b42e725cb4d39bef95a75158",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 9680,
+          "sha256": "c457e92e2efa5f0bacddd90faeef6c0edca47dd39ca5ba706e06f6da4cc3eb98",
+          "delivery": {
+            "userSHA256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee",
+            "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1299,
+                "sha256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:04:04.882Z",
+      "finishReason": "stop",
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "f96b144ce6b671dd9c5171c1bad9840e4d79f502b42e725cb4d39bef95a75158",
+      "artifacts": {
+        "sse": "responses/06-jpn1-case-2-partial-fanout-native-explicit-1.sse",
+        "analysis": "responses/06-jpn1-case-2-partial-fanout-native-explicit-1.json",
+        "text": "responses/06-jpn1-case-2-partial-fanout-native-explicit-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:04:08.502Z"
+    },
+    {
+      "ordinal": 7,
+      "id": "jpn1-case-2-partial-fanout-pack-explicit-1",
+      "caseID": "case-2-partial-fanout",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 1,
+      "expectedInputTokens": 1525,
+      "attempted": true,
+      "qualified": true,
+      "status": "qualified",
+      "problems": [],
+      "usageKnown": true,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": 1525,
+        "outputTokens": 1372,
+        "totalTokens": 2897,
+        "reportedCost": 0,
+        "reasoningTokens": 0
+      },
+      "responseID": "gen-1796659458-us2Fh4QrjNwrrGUneWZQ",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": true,
+      "requestSHA256": "7982fcce4861365bf6ec8c64cb55dd665a77f3a5d07b30731ad37dafcd2c021a",
+      "responseSHA256": "c97319be657aacc2b09c95c05f67b1d0e9a153fee03f294afab6b1e1c51d250c",
+      "gateway": {
+        "slotID": "jpn1-case-2-partial-fanout-pack-explicit-1",
+        "ordinal": 7,
+        "reservedAt": "2026-12-07T16:04:18.512Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 81502,
+          "receivedBytes": 81502,
+          "sha256": "c97319be657aacc2b09c95c05f67b1d0e9a153fee03f294afab6b1e1c51d250c",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 6823,
+          "sha256": "7982fcce4861365bf6ec8c64cb55dd665a77f3a5d07b30731ad37dafcd2c021a",
+          "delivery": {
+            "userSHA256": "568994458072a0753051a81dc63047a6e47809c6b4db4e31eb9a9b4f6cab2be6",
+            "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1299,
+                "sha256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:04:18.511Z",
+      "finishReason": "stop",
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "c97319be657aacc2b09c95c05f67b1d0e9a153fee03f294afab6b1e1c51d250c",
+      "artifacts": {
+        "sse": "responses/07-jpn1-case-2-partial-fanout-pack-explicit-1.sse",
+        "analysis": "responses/07-jpn1-case-2-partial-fanout-pack-explicit-1.json",
+        "text": "responses/07-jpn1-case-2-partial-fanout-pack-explicit-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:04:22.198Z"
+    },
+    {
+      "ordinal": 8,
+      "id": "jpn1-case-2-partial-fanout-native-current-1",
+      "caseID": "case-2-partial-fanout",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 1,
+      "expectedInputTokens": 2164,
+      "attempted": true,
+      "qualified": true,
+      "status": "qualified",
+      "problems": [],
+      "usageKnown": true,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": 2164,
+        "outputTokens": 1547,
+        "totalTokens": 3711,
+        "reportedCost": 0,
+        "reasoningTokens": 0
+      },
+      "responseID": "gen-1796659472-sXPIWA04laqj7Otc5Y4F",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": true,
+      "requestSHA256": "96cb5ea2ad4d7e0229fe132182824049c60d2724c3363f89d961394df5280764",
+      "responseSHA256": "b5d639d7ba85380d2d8272c6aaba09595166aba780950315f43d74c3e1616ec8",
+      "gateway": {
+        "slotID": "jpn1-case-2-partial-fanout-native-current-1",
+        "ordinal": 8,
+        "reservedAt": "2026-12-07T16:04:32.207Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 95750,
+          "receivedBytes": 95750,
+          "sha256": "b5d639d7ba85380d2d8272c6aaba09595166aba780950315f43d74c3e1616ec8",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 9298,
+          "sha256": "96cb5ea2ad4d7e0229fe132182824049c60d2724c3363f89d961394df5280764",
+          "delivery": {
+            "userSHA256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee",
+            "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 918,
+                "sha256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:04:32.206Z",
+      "finishReason": "stop",
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "b5d639d7ba85380d2d8272c6aaba09595166aba780950315f43d74c3e1616ec8",
+      "artifacts": {
+        "sse": "responses/08-jpn1-case-2-partial-fanout-native-current-1.sse",
+        "analysis": "responses/08-jpn1-case-2-partial-fanout-native-current-1.json",
+        "text": "responses/08-jpn1-case-2-partial-fanout-native-current-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:04:36.281Z"
+    },
+    {
+      "ordinal": 9,
+      "id": "jpn1-case-3-unrelated-equal-native-explicit-1",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 1,
+      "expectedInputTokens": 2816,
+      "attempted": true,
+      "qualified": true,
+      "status": "qualified",
+      "problems": [],
+      "usageKnown": true,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": 2816,
+        "outputTokens": 681,
+        "totalTokens": 3497,
+        "reportedCost": 0,
+        "reasoningTokens": 0
+      },
+      "responseID": "gen-1796659486-VKanWwYQch1fDWemQauD",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": true,
+      "requestSHA256": "197abcc9001f5b101ec2731c0e7e7a5b966b2c4bcef4812e43f98f1ce30fde24",
+      "responseSHA256": "64bf683a37eaae780b9c712ad3c66d23402ad6eea68758e1b964323caa5d63d0",
+      "gateway": {
+        "slotID": "jpn1-case-3-unrelated-equal-native-explicit-1",
+        "ordinal": 9,
+        "reservedAt": "2026-12-07T16:04:46.288Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 37906,
+          "receivedBytes": 37906,
+          "sha256": "64bf683a37eaae780b9c712ad3c66d23402ad6eea68758e1b964323caa5d63d0",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 11504,
+          "sha256": "197abcc9001f5b101ec2731c0e7e7a5b966b2c4bcef4812e43f98f1ce30fde24",
+          "delivery": {
+            "userSHA256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2",
+            "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1299,
+                "sha256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:04:46.287Z",
+      "finishReason": "stop",
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "64bf683a37eaae780b9c712ad3c66d23402ad6eea68758e1b964323caa5d63d0",
+      "artifacts": {
+        "sse": "responses/09-jpn1-case-3-unrelated-equal-native-explicit-1.sse",
+        "analysis": "responses/09-jpn1-case-3-unrelated-equal-native-explicit-1.json",
+        "text": "responses/09-jpn1-case-3-unrelated-equal-native-explicit-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:04:48.288Z"
+    },
+    {
+      "ordinal": 10,
+      "id": "jpn1-case-3-unrelated-equal-pack-explicit-1",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 1,
+      "expectedInputTokens": 1563,
+      "attempted": true,
+      "qualified": true,
+      "status": "qualified",
+      "problems": [],
+      "usageKnown": true,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": 1563,
+        "outputTokens": 734,
+        "totalTokens": 2297,
+        "reportedCost": 0,
+        "reasoningTokens": 0
+      },
+      "responseID": "gen-1796659498-gSmnYupUA4uWqsIhU9UJ",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": true,
+      "requestSHA256": "b2b864485885f7af43e572a74c5f651ea787079bc7e15a2e14303223cbe87b2e",
+      "responseSHA256": "01a3d418b053a9d30106aed5ed965e81132e8dc5c3d0d7e8d36d2cb459011a7b",
+      "gateway": {
+        "slotID": "jpn1-case-3-unrelated-equal-pack-explicit-1",
+        "ordinal": 10,
+        "reservedAt": "2026-12-07T16:04:58.298Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 44880,
+          "receivedBytes": 44880,
+          "sha256": "01a3d418b053a9d30106aed5ed965e81132e8dc5c3d0d7e8d36d2cb459011a7b",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 6964,
+          "sha256": "b2b864485885f7af43e572a74c5f651ea787079bc7e15a2e14303223cbe87b2e",
+          "delivery": {
+            "userSHA256": "32b9382a7887a966cdbab3f31115d74dd04cb72f1872e15264d710b08daf2e9c",
+            "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1299,
+                "sha256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:04:58.297Z",
+      "finishReason": "stop",
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "01a3d418b053a9d30106aed5ed965e81132e8dc5c3d0d7e8d36d2cb459011a7b",
+      "artifacts": {
+        "sse": "responses/10-jpn1-case-3-unrelated-equal-pack-explicit-1.sse",
+        "analysis": "responses/10-jpn1-case-3-unrelated-equal-pack-explicit-1.json",
+        "text": "responses/10-jpn1-case-3-unrelated-equal-pack-explicit-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:05:00.547Z"
+    },
+    {
+      "ordinal": 11,
+      "id": "jpn1-case-3-unrelated-equal-native-current-1",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 1,
+      "expectedInputTokens": 2750,
+      "attempted": true,
+      "qualified": true,
+      "status": "qualified",
+      "problems": [],
+      "usageKnown": true,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": 2750,
+        "outputTokens": 577,
+        "totalTokens": 3327,
+        "reportedCost": 0,
+        "reasoningTokens": 0
+      },
+      "responseID": "gen-1796659510-ecjNE7of35n40QDZ17b7",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": true,
+      "requestSHA256": "b1ce7fbbf84f98d6f7229aa84588c4b3529a7ffc20a0239edde599b41bd524fa",
+      "responseSHA256": "c78e1227ec02f573a8988b39abfb86ebce30bd801debc98dfd56e7bde34e6cb0",
+      "gateway": {
+        "slotID": "jpn1-case-3-unrelated-equal-native-current-1",
+        "ordinal": 11,
+        "reservedAt": "2026-12-07T16:05:10.554Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 32228,
+          "receivedBytes": 32228,
+          "sha256": "c78e1227ec02f573a8988b39abfb86ebce30bd801debc98dfd56e7bde34e6cb0",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 11122,
+          "sha256": "b1ce7fbbf84f98d6f7229aa84588c4b3529a7ffc20a0239edde599b41bd524fa",
+          "delivery": {
+            "userSHA256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2",
+            "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 918,
+                "sha256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:05:10.553Z",
+      "finishReason": "stop",
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "c78e1227ec02f573a8988b39abfb86ebce30bd801debc98dfd56e7bde34e6cb0",
+      "artifacts": {
+        "sse": "responses/11-jpn1-case-3-unrelated-equal-native-current-1.sse",
+        "analysis": "responses/11-jpn1-case-3-unrelated-equal-native-current-1.json",
+        "text": "responses/11-jpn1-case-3-unrelated-equal-native-current-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:05:12.431Z"
+    },
+    {
+      "ordinal": 12,
+      "id": "jpn1-case-3-unrelated-equal-pack-current-1",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 1,
+      "expectedInputTokens": 1497,
+      "attempted": true,
+      "qualified": true,
+      "status": "qualified",
+      "problems": [],
+      "usageKnown": true,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": 1497,
+        "outputTokens": 735,
+        "totalTokens": 2232,
+        "reportedCost": 0,
+        "reasoningTokens": 0
+      },
+      "responseID": "gen-1796659522-RzJpjk0dRaVz9R5C62fx",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": true,
+      "requestSHA256": "a057a47a9a99325f3719dacfe54b92f9b9135635db2f324750b0add0551015e8",
+      "responseSHA256": "01f71780d3f6d2421e0e7a9f6699b112f490ca7ff539e1580157c710ba94eb51",
+      "gateway": {
+        "slotID": "jpn1-case-3-unrelated-equal-pack-current-1",
+        "ordinal": 12,
+        "reservedAt": "2026-12-07T16:05:22.442Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 44941,
+          "receivedBytes": 44941,
+          "sha256": "01f71780d3f6d2421e0e7a9f6699b112f490ca7ff539e1580157c710ba94eb51",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 6582,
+          "sha256": "a057a47a9a99325f3719dacfe54b92f9b9135635db2f324750b0add0551015e8",
+          "delivery": {
+            "userSHA256": "32b9382a7887a966cdbab3f31115d74dd04cb72f1872e15264d710b08daf2e9c",
+            "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 918,
+                "sha256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:05:22.440Z",
+      "finishReason": "stop",
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "01f71780d3f6d2421e0e7a9f6699b112f490ca7ff539e1580157c710ba94eb51",
+      "artifacts": {
+        "sse": "responses/12-jpn1-case-3-unrelated-equal-pack-current-1.sse",
+        "analysis": "responses/12-jpn1-case-3-unrelated-equal-pack-current-1.json",
+        "text": "responses/12-jpn1-case-3-unrelated-equal-pack-current-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:05:24.670Z"
+    },
+    {
+      "ordinal": 13,
+      "id": "jpn1-case-4-no-gain-pack-explicit-1",
+      "caseID": "case-4-no-gain",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 1,
+      "expectedInputTokens": 1118,
+      "attempted": true,
+      "qualified": true,
+      "status": "qualified",
+      "problems": [],
+      "usageKnown": true,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": 1118,
+        "outputTokens": 562,
+        "totalTokens": 1680,
+        "reportedCost": 0,
+        "reasoningTokens": 0
+      },
+      "responseID": "gen-1796659534-jQUBg1kpBVYA0iQBVkay",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": true,
+      "requestSHA256": "da0428d2396e086b0fe45932c44458b4e976d2282d9995c160f09bfff81a1664",
+      "responseSHA256": "51fae5552cffee22eb68fbe72f79a88d12776ae54fb353c3c8db61eb312bdc28",
+      "gateway": {
+        "slotID": "jpn1-case-4-no-gain-pack-explicit-1",
+        "ordinal": 13,
+        "reservedAt": "2026-12-07T16:05:34.685Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 45954,
+          "receivedBytes": 45954,
+          "sha256": "51fae5552cffee22eb68fbe72f79a88d12776ae54fb353c3c8db61eb312bdc28",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 5074,
+          "sha256": "da0428d2396e086b0fe45932c44458b4e976d2282d9995c160f09bfff81a1664",
+          "delivery": {
+            "userSHA256": "468d2e960a9d18bcfd487d4fd7066b2ab2074a441f186d179c0600699522725c",
+            "systemSHA256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 1299,
+                "sha256": "f2793b414d0ab7a774f33dad0681070e8f5a63618fc53a18ab7794bd76be4b1d"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:05:34.683Z",
+      "finishReason": "stop",
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "51fae5552cffee22eb68fbe72f79a88d12776ae54fb353c3c8db61eb312bdc28",
+      "artifacts": {
+        "sse": "responses/13-jpn1-case-4-no-gain-pack-explicit-1.sse",
+        "analysis": "responses/13-jpn1-case-4-no-gain-pack-explicit-1.json",
+        "text": "responses/13-jpn1-case-4-no-gain-pack-explicit-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:07:47.479Z"
+    },
+    {
+      "ordinal": 14,
+      "id": "jpn1-case-4-no-gain-native-current-1",
+      "caseID": "case-4-no-gain",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 1,
+      "expectedInputTokens": 1175,
+      "attempted": true,
+      "qualified": true,
+      "status": "qualified",
+      "problems": [],
+      "usageKnown": true,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": 1175,
+        "outputTokens": 468,
+        "totalTokens": 1643,
+        "reportedCost": 0,
+        "reasoningTokens": 0
+      },
+      "responseID": "gen-1796659677-GqWIztMEWYvJASvWTYQf",
+      "responseModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": true,
+      "requestSHA256": "917c95a99c6fa7e3791158797919d9d03e8d80fb50f735f2b4b9895e68049e51",
+      "responseSHA256": "e27109ee608431e2d59510b9b46f7cbd89568a6f2b37f6de21cf6b5ed797b403",
+      "gateway": {
+        "slotID": "jpn1-case-4-no-gain-native-current-1",
+        "ordinal": 14,
+        "reservedAt": "2026-12-07T16:07:57.495Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 33028,
+          "receivedBytes": 33028,
+          "sha256": "e27109ee608431e2d59510b9b46f7cbd89568a6f2b37f6de21cf6b5ed797b403",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 5323,
+          "sha256": "917c95a99c6fa7e3791158797919d9d03e8d80fb50f735f2b4b9895e68049e51",
+          "delivery": {
+            "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+            "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 918,
+                "sha256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:07:57.493Z",
+      "finishReason": "stop",
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "e27109ee608431e2d59510b9b46f7cbd89568a6f2b37f6de21cf6b5ed797b403",
+      "artifacts": {
+        "sse": "responses/14-jpn1-case-4-no-gain-native-current-1.sse",
+        "analysis": "responses/14-jpn1-case-4-no-gain-native-current-1.json",
+        "text": "responses/14-jpn1-case-4-no-gain-native-current-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:08:38.371Z"
+    },
+    {
+      "ordinal": 15,
+      "id": "jpn1-case-4-no-gain-pack-current-1",
+      "caseID": "case-4-no-gain",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 1,
+      "expectedInputTokens": 1052,
+      "attempted": true,
+      "qualified": false,
+      "status": "stopped",
+      "problems": [
+        "API error in SSE event",
+        "Response model is outside the frozen policy",
+        "Expected one choice or a usage-only event",
+        "Expected exactly one terminal DONE event",
+        "Missing completion chunks",
+        "Expected exactly one finish event",
+        "Usage is unknown or incomplete"
+      ],
+      "usageKnown": false,
+      "usageBoundToGateway": true,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": "gen-1796659728-MdX8irb4X2G4T7OBBs2t",
+      "responseModel": "unknown",
+      "responseProvider": "Nvidia",
+      "finalAnswerStructurallyValid": false,
+      "requestSHA256": "679e56061a938514d4bb96e6407740f278bb00481a704c8b1eca733d75c5903b",
+      "responseSHA256": "d6243f3b71caa8ce59d724904a0c40acd7c5c1fb2b2224414acf1febd1c70866",
+      "gateway": {
+        "slotID": "jpn1-case-4-no-gain-pack-current-1",
+        "ordinal": 15,
+        "reservedAt": "2026-12-07T16:08:48.381Z",
+        "closed": true,
+        "dispatchAttempts": 1,
+        "forwardedRequests": 1,
+        "rejectedRequests": 0,
+        "requestBodyComplete": true,
+        "upstreamHeadersReceived": true,
+        "upstreamComplete": true,
+        "upstreamTransportClosed": true,
+        "usageUnknown": true,
+        "violations": [],
+        "response": {
+          "statusCode": 200,
+          "contentType": "text/event-stream",
+          "bytes": 10427,
+          "receivedBytes": 10427,
+          "sha256": "d6243f3b71caa8ce59d724904a0c40acd7c5c1fb2b2224414acf1febd1c70866",
+          "complete": true,
+          "rawByteExact": true,
+          "credentialRedacted": false
+        },
+        "request": {
+          "bytes": 4692,
+          "sha256": "679e56061a938514d4bb96e6407740f278bb00481a704c8b1eca733d75c5903b",
+          "delivery": {
+            "userSHA256": "468d2e960a9d18bcfd487d4fd7066b2ab2074a441f186d179c0600699522725c",
+            "systemSHA256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474",
+            "deliveredSystemStrings": [
+              {
+                "bytes": 918,
+                "sha256": "0eadb32af14537744b133df8fadb41614b838aca4c40b4946332c0bd07ddb474"
+              }
+            ]
+          }
+        }
+      },
+      "startedAt": "2026-12-07T16:08:48.380Z",
+      "finishReason": null,
+      "analysisSource": "verified-gateway-capture",
+      "localMirrorSHA256": "d6243f3b71caa8ce59d724904a0c40acd7c5c1fb2b2224414acf1febd1c70866",
+      "artifacts": {
+        "sse": "responses/15-jpn1-case-4-no-gain-pack-current-1.sse",
+        "analysis": "responses/15-jpn1-case-4-no-gain-pack-current-1.json",
+        "text": "responses/15-jpn1-case-4-no-gain-pack-current-1.txt"
+      },
+      "finishedAt": "2026-12-07T16:11:49.456Z"
+    },
+    {
+      "ordinal": 16,
+      "id": "jpn1-case-4-no-gain-native-explicit-1",
+      "caseID": "case-4-no-gain",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 1,
+      "expectedInputTokens": 1241,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "02d823db168f3c49e65b52cf763ba345e1d4a2b89f47ff6edaa1d750c01223fe",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 17,
+      "id": "jpn1-case-1-versions-pack-explicit-2",
+      "caseID": "case-1-versions",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 2,
+      "expectedInputTokens": 2040,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "fb9741b1cbd9408b7854a36871eb0fe177d1a586b289c6a01c99223ad20c4699",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 18,
+      "id": "jpn1-case-1-versions-native-explicit-2",
+      "caseID": "case-1-versions",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 2,
+      "expectedInputTokens": 6670,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "c7628bc6a955c2827239b3b6f547d8e89fa90c74fd7ebababf1861c01abf4e9a",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 19,
+      "id": "jpn1-case-1-versions-pack-current-2",
+      "caseID": "case-1-versions",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 2,
+      "expectedInputTokens": 1974,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "96e4cd7efda9106dd0903a690c17f94a734bbe928f27a36154a345e833a0a1bc",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 20,
+      "id": "jpn1-case-1-versions-native-current-2",
+      "caseID": "case-1-versions",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 2,
+      "expectedInputTokens": 6604,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "9cbafff2ad94b05ef95298916b514c52bf0f79d8f01dd9897ab2cdc162600a06",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 21,
+      "id": "jpn1-case-2-partial-fanout-native-current-2",
+      "caseID": "case-2-partial-fanout",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 2,
+      "expectedInputTokens": 2164,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "96cb5ea2ad4d7e0229fe132182824049c60d2724c3363f89d961394df5280764",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 22,
+      "id": "jpn1-case-2-partial-fanout-pack-explicit-2",
+      "caseID": "case-2-partial-fanout",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 2,
+      "expectedInputTokens": 1525,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "7982fcce4861365bf6ec8c64cb55dd665a77f3a5d07b30731ad37dafcd2c021a",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 23,
+      "id": "jpn1-case-2-partial-fanout-native-explicit-2",
+      "caseID": "case-2-partial-fanout",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 2,
+      "expectedInputTokens": 2230,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "c457e92e2efa5f0bacddd90faeef6c0edca47dd39ca5ba706e06f6da4cc3eb98",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 24,
+      "id": "jpn1-case-2-partial-fanout-pack-current-2",
+      "caseID": "case-2-partial-fanout",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 2,
+      "expectedInputTokens": 1459,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "4d9b38ec119337f0aa6b3ec0fc8b3c03a2c403e919a2cf7657bcafd11507ee0c",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 25,
+      "id": "jpn1-case-3-unrelated-equal-pack-current-2",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 2,
+      "expectedInputTokens": 1497,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "a057a47a9a99325f3719dacfe54b92f9b9135635db2f324750b0add0551015e8",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 26,
+      "id": "jpn1-case-3-unrelated-equal-native-current-2",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 2,
+      "expectedInputTokens": 2750,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "b1ce7fbbf84f98d6f7229aa84588c4b3529a7ffc20a0239edde599b41bd524fa",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 27,
+      "id": "jpn1-case-3-unrelated-equal-pack-explicit-2",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 2,
+      "expectedInputTokens": 1563,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "b2b864485885f7af43e572a74c5f651ea787079bc7e15a2e14303223cbe87b2e",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 28,
+      "id": "jpn1-case-3-unrelated-equal-native-explicit-2",
+      "caseID": "case-3-unrelated-equal",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 2,
+      "expectedInputTokens": 2816,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "197abcc9001f5b101ec2731c0e7e7a5b966b2c4bcef4812e43f98f1ce30fde24",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 29,
+      "id": "jpn1-case-4-no-gain-native-explicit-2",
+      "caseID": "case-4-no-gain",
+      "condition": "native-explicit",
+      "contract": "explicit",
+      "representation": "native",
+      "trial": 2,
+      "expectedInputTokens": 1241,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "02d823db168f3c49e65b52cf763ba345e1d4a2b89f47ff6edaa1d750c01223fe",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 30,
+      "id": "jpn1-case-4-no-gain-pack-current-2",
+      "caseID": "case-4-no-gain",
+      "condition": "pack-current",
+      "contract": "current",
+      "representation": "pack",
+      "trial": 2,
+      "expectedInputTokens": 1052,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "679e56061a938514d4bb96e6407740f278bb00481a704c8b1eca733d75c5903b",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 31,
+      "id": "jpn1-case-4-no-gain-native-current-2",
+      "caseID": "case-4-no-gain",
+      "condition": "native-current",
+      "contract": "current",
+      "representation": "native",
+      "trial": 2,
+      "expectedInputTokens": 1175,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "917c95a99c6fa7e3791158797919d9d03e8d80fb50f735f2b4b9895e68049e51",
+      "responseSHA256": null,
+      "gateway": null
+    },
+    {
+      "ordinal": 32,
+      "id": "jpn1-case-4-no-gain-pack-explicit-2",
+      "caseID": "case-4-no-gain",
+      "condition": "pack-explicit",
+      "contract": "explicit",
+      "representation": "pack",
+      "trial": 2,
+      "expectedInputTokens": 1118,
+      "attempted": false,
+      "qualified": false,
+      "status": "unattempted",
+      "problems": [],
+      "usageKnown": false,
+      "usageBoundToGateway": false,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reportedCost": null,
+        "reasoningTokens": null
+      },
+      "responseID": null,
+      "responseModel": null,
+      "responseProvider": null,
+      "finalAnswerStructurallyValid": null,
+      "requestSHA256": "da0428d2396e086b0fe45932c44458b4e976d2282d9995c160f09bfff81a1664",
+      "responseSHA256": null,
+      "gateway": null
+    }
+  ]
+}

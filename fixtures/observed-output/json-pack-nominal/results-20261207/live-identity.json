@@ -1,0 +1,43 @@
+{
+  "schema": "json-pack-candidate-identity-1",
+  "candidateSHA": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60",
+  "campaignID": "JSON-PACK-20261207-nominal-contract-v2-1",
+  "selection": "defaultFull",
+  "workflowSHA": "bf3d24d3294f7aea7dcb475fb6c2f52201524d60",
+  "baseCommit": "425e7d850ff18c7b027a8e9dd0a750a651561649",
+  "candidateTree": "e9d134c5d78c7e931e85c09d5359a9fc11ba1d58",
+  "event": "push",
+  "runID": "47861301538",
+  "runAttempt": "1",
+  "ref": "refs/heads/codex/lean-json-pack-nominal-live-20261207",
+  "baselineFilesPreserved": 4871,
+  "allBaselineFilesUnchanged": true,
+  "preservedProductionIdentities": {
+    "src": "af7d9732e7d5cc8890c848cff57591f463bd7b37",
+    "package.json": "6681e692f0b8a1a835b75890e7eed7e1ecf88154",
+    "package-lock.json": "637909ed9795759f427a0587eab62de2ac72c554"
+  },
+  "addedPaths": [
+    ".github/workflows/json-pack-nominal.yml",
+    "docs/plans/observed-output/JSON-PACK-NOMINAL-PROSPECTUS.md",
+    "fixtures/observed-output/json-pack-nominal/SOURCES.md",
+    "fixtures/observed-output/json-pack-nominal/context-audit.zip",
+    "fixtures/observed-output/json-pack-nominal/contract-review-receipt.json",
+    "fixtures/observed-output/json-pack-nominal/contract-review.md",
+    "fixtures/observed-output/json-pack-nominal/offline-proposals.zip",
+    "scripts/observed-output/json-pack/nominal-plan.py",
+    "scripts/observed-output/json-pack/nominal-protocol.json",
+    "scripts/observed-output/json-pack/nominal-qualify.mjs",
+    "scripts/observed-output/json-pack/nominal-reconcile.py",
+    "scripts/observed-output/json-pack/nominal-review.py",
+    "scripts/observed-output/json-pack/nominal-runner.mjs",
+    "scripts/observed-output/json-pack/nominal-selection.mjs",
+    "tests/observed-json-pack-nominal.test.ts"
+  ],
+  "scope": "Exact-source qualification; optional direct API replay only on the dedicated branch-creation event at attempt 1",
+  "liveRequested": true,
+  "newProducerExecution": false,
+  "newNativeHostExecution": false,
+  "installedIntegrationProof": false,
+  "productionActivation": false
+}
