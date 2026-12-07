@@ -5,12 +5,14 @@ name: dispatch kubectl candidate verification
     paths:
       - '.github/workflows/kubectl-pods-verify.yml'
       - '.github/workflows/kubectl-pods-json-prototype.yml'
+      - '.github/workflows/kubectl-pods-json-v2-k3.yml'
       - 'docs/KUBECTL-PODS-BRIEF.md'
       - 'src/profiles/kubectl-pods-json*.ts'
       - 'src/cli/kubectl-pods-json*.ts'
       - 'src/cli/index.ts'
       - 'scripts/kubectl-pods-json-*'
       - 'docs/benchmark/kubectl-pods-mcp-results-2026-12-06.md'
+      - 'docs/benchmark/kubectl-pods-json-v2-k3-*'
 permissions:
   contents: read
 concurrency:

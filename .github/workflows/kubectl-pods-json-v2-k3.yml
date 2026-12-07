@@ -1,0 +1,239 @@
+name: kubectl pods JSON v2 K3 captures
+'on':
+  push:
+    branches: [codex/lean-kubectl-pods]
+    paths:
+      - '.github/workflows/kubectl-pods-json-v2-k3.yml'
+      - 'scripts/kubectl-pods-json-v2-*'
+      - 'docs/benchmark/kubectl-pods-json-v2-k3-*'
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact candidate commit (40 lowercase hexadecimal characters)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: kubectl-pods-json-v2-k3-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[kubectl-v2-k3]')
+    name: v2 K3 native captures kubectl ${{ matrix.client }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - client: v1.32.2
+            sha256: 4f6a959dcc5b702135f8354cc7109b542a2933c46b808b248a214c1f69f817ea
+            kind: v0.30.0
+            kind_sha256: 517ab7fc89ddeed5fa65abf71530d90648d9638ef0c4cde22c2c11f8097b8889
+          - client: v1.37.0
+            sha256: 6129359f4e1f3848a5572ccb0b26cf28b8ca08cef38c95a765b2f64a2c961a2f
+            kind: v0.33.0
+            kind_sha256: aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      CANDIDATE_SHA: ${{ inputs.candidate_sha || github.sha }}
+      FROZEN_CODEC_SHA: 31ec4d88b5fcc3fda1934fd143bd13136ebda609
+      FREEZE_RECORD_SHA: 504f910fae62af8df7916756a1c3d3d1682b8005
+    steps:
+      - name: Prepare separate evidence and consumer paths
+        env:
+          CLIENT: ${{ matrix.client }}
+        run: |
+          printf '%s\n' \
+            "PROOF_ROOT=$RUNNER_TEMP/kubectl-pods-json-v2-k3-$CLIENT" \
+            "TOOL_ROOT=$RUNNER_TEMP/kubectl-pods-json-v2-k3-bin" \
+            "CONSUMER_ROOT=$RUNNER_TEMP/kubectl-pods-json-v2-k3-consumer-$CLIENT" \
+            "TOKENIZER_DEPS=$RUNNER_TEMP/kubectl-pods-json-v2-k3-tokenizer" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Verify exact candidate and unchanged frozen production
+        env:
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+          REQUESTED_SHA: ${{ inputs.candidate_sha }}
+          CLIENT: ${{ matrix.client }}
+        run: |
+          mkdir -p "$PROOF_ROOT" "$TOOL_ROOT"
+          python3 - <<'PY'
+          import hashlib, json, os, re, shutil, subprocess
+          from pathlib import Path
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True).strip()
+          head = git('rev-parse', 'HEAD')
+          assert re.fullmatch('[a-f0-9]{40}', os.environ['CANDIDATE_SHA'])
+          assert head == os.environ['CANDIDATE_SHA'] == os.environ['GITHUB_SHA'] == os.environ['WORKFLOW_SHA']
+          assert os.environ['GITHUB_REPOSITORY'] == 'gustavomhss/HuGR-Lean'
+          assert os.environ['GITHUB_REF'] == 'refs/heads/codex/lean-kubectl-pods'
+          assert os.environ['GITHUB_EVENT_NAME'] in ('push', 'workflow_dispatch')
+          if os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch':
+              assert os.environ['REQUESTED_SHA'] == head, 'Manual dispatch must name this exact candidate'
+          assert not git('status', '--porcelain'), 'Candidate checkout is not clean'
+          freeze_path = 'docs/benchmark/kubectl-pods-json-v2-k3-freeze.json'
+          freeze_bytes = Path(freeze_path).read_bytes()
+          assert freeze_bytes == subprocess.check_output([
+              'git', 'show', os.environ['FREEZE_RECORD_SHA'] + ':' + freeze_path]), 'Freeze record changed'
+          freeze = json.loads(freeze_bytes)
+          design_path = Path('docs/benchmark/kubectl-pods-json-v2-k3-holdout.json')
+          design_bytes = design_path.read_bytes()
+          assert freeze['frozenCodecSha'] == os.environ['FROZEN_CODEC_SHA']
+          assert git('rev-parse', head + ':src') == freeze['frozenProductionTreeSha']
+          checked = {}
+          for path, expected in freeze['sourceHashes'].items():
+              actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+              assert actual == expected, 'Frozen source changed: ' + path
+              checked[path] = actual
+          subprocess.run(['git', 'diff', '--exit-code', os.environ['FROZEN_CODEC_SHA'], head, '--',
+                          'src', 'package.json', 'package-lock.json', 'tsconfig.json', 'tsconfig.build.json'],
+                         check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+          receipt = {
+              'schema': 'hugr-lean/kubectl-pods-json-v2-k3-ci-identity/1',
+              'candidateSha': head, 'candidateTree': git('rev-parse', 'HEAD^{tree}'),
+              'githubSha': os.environ['GITHUB_SHA'], 'workflowSha': os.environ['WORKFLOW_SHA'],
+              'repository': os.environ['GITHUB_REPOSITORY'], 'ref': os.environ['GITHUB_REF'],
+              'event': os.environ['GITHUB_EVENT_NAME'], 'runId': os.environ['GITHUB_RUN_ID'],
+              'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'], 'client': os.environ['CLIENT'],
+              'frozenCodecSha': freeze['frozenCodecSha'], 'freezeRecordCommit': os.environ['FREEZE_RECORD_SHA'],
+              'freezeRecordSha256': hashlib.sha256(freeze_bytes).hexdigest(),
+              'holdoutDesignSha256': hashlib.sha256(design_bytes).hexdigest(),
+              'frozenSourceHashesChecked': checked, 'productionUnchanged': True,
+              'modelRequests': 0, 'activation': False,
+              'scope': 'Native capture, full-view tokens and installed recovery; no model qualification',
+          }
+          (Path(os.environ['PROOF_ROOT']) / 'candidate-identity.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          shutil.copyfile(freeze_path, Path(os.environ['PROOF_ROOT']) / 'freeze.json')
+          shutil.copyfile(design_path, Path(os.environ['PROOF_ROOT']) / 'holdout-design.json')
+          PY
+      - name: Install pinned native clients with verified checksums
+        env:
+          CLIENT: ${{ matrix.client }}
+          CLIENT_SHA256: ${{ matrix.sha256 }}
+          KIND_VERSION: ${{ matrix.kind }}
+          KIND_SHA256: ${{ matrix.kind_sha256 }}
+        run: |
+          curl --fail --location --retry 2 --max-time 180 \
+            "https://dl.k8s.io/release/$CLIENT/bin/linux/amd64/kubectl" -o "$TOOL_ROOT/kubectl"
+          curl --fail --location --retry 2 --max-time 180 \
+            "https://github.com/kubernetes-sigs/kind/releases/download/$KIND_VERSION/kind-linux-amd64" -o "$TOOL_ROOT/kind"
+          printf '%s  %s\n' "$CLIENT_SHA256" "$TOOL_ROOT/kubectl" "$KIND_SHA256" "$TOOL_ROOT/kind" | sha256sum --check
+          chmod 755 "$TOOL_ROOT/kubectl" "$TOOL_ROOT/kind"
+          sha256sum "$TOOL_ROOT/kubectl" "$TOOL_ROOT/kind" > "$TOOL_ROOT/binary-hashes.txt"
+      - run: npm ci
+      - run: npm run structure
+      - run: npm run typecheck
+      - name: Check frozen profile preservation and offline qualification controls
+        run: |
+          shopt -s nullglob
+          focused=(tests/profile-selection.test.ts tests/kubectl-pods*.test.ts tests/cli-kubectl-pods-json*.test.ts)
+          node --import tsx --test "${focused[@]}" 2>&1 | tee "$PROOF_ROOT/focused-tests.txt"
+          python3 scripts/kubectl-pods-json-judge-test.py 2>&1 | tee "$PROOF_ROOT/offline-tests.txt"
+          python3 scripts/kubectl-pods-json-v2-k3-test.py 2>&1 | tee -a "$PROOF_ROOT/offline-tests.txt"
+          python3 scripts/kubectl-pods-json-v2-k3-ci-test.py 2>&1 | tee -a "$PROOF_ROOT/offline-tests.txt"
+          node --import tsx --test scripts/kubectl-pods-json-v2-checks-test.mjs \
+            scripts/kubectl-pods-json-v2-k3-benchmark-test.mjs 2>&1 | tee -a "$PROOF_ROOT/offline-tests.txt"
+      - run: npm run build
+      - name: Capture cart and the recorded new workload through native kubectl
+        run: |
+          python3 scripts/kubectl-pods-json-v2-capture.py --output "$PROOF_ROOT/captures" \
+            --kubectl "$TOOL_ROOT/kubectl" --kind "$TOOL_ROOT/kind"
+      - name: Measure the frozen v2 representation and independently verify it
+        run: |
+          npm install --prefix "$TOKENIZER_DEPS" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
+          node --import tsx scripts/kubectl-pods-json-v2-k3-benchmark.mjs \
+            "$PROOF_ROOT/captures" "$PROOF_ROOT/measurements" "$TOKENIZER_DEPS"
+          node --import tsx scripts/kubectl-pods-json-v2-k3-benchmark.mjs \
+            --verify "$PROOF_ROOT/measurements/metrics.json" "$TOKENIZER_DEPS" \
+            > "$PROOF_ROOT/measurement-verification.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ['PROOF_ROOT']) / 'measurements/metrics.json').read_text())
+          assert report['schema'] == 'hugr-lean/kubectl-pods-json-v2-k3-metrics/1'
+          assert report['candidateSha'] == os.environ['CANDIDATE_SHA'] and not report['workingTreeDirty']
+          assert report['modelRequests'] == 0 and not report['activation']
+          assert report['K3'] == 'NOT_QUALIFIED'
+          assert sorted(row['id'] for row in report['inputs']) == ['cart', 'inventory']
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('### Frozen v2: native cart control and new inventory workload\n\n')
+              summary.write('| Case | Native tokens | Complete v2 tokens | Reduction | 40% floor | 70% target |\n')
+              summary.write('| --- | ---: | ---: | ---: | --- | --- |\n')
+              for row in report['inputs']:
+                  if not row['admitted']:
+                      summary.write(f"| {row['id']} | {row['original']['tokens']} | Not admitted | — | False | False |\n")
+                      continue
+                  native, view = row['original']['tokens'], row['view']['tokens']
+                  summary.write(f"| {row['id']} | {native} | {view} | {1 - view / native:.4%} | "
+                                f"{view <= native * .6} | {view <= native * .3} |\n")
+              summary.write('\nNo model calls or activation occur in this workflow. A successful run proves capture, '
+                            'evidence and recovery; correctness and time-to-correct remain unqualified. '
+                            'Missed token thresholds remain recorded and prohibit inference when the 40% floor fails.\n')
+          PY
+      - name: Recover complete views through an independently installed package
+        run: |
+          mkdir -p "$PROOF_ROOT/package" "$CONSUMER_ROOT"
+          npm pack --ignore-scripts --json --pack-destination "$PROOF_ROOT/package" > "$PROOF_ROOT/package/npm-pack.json"
+          package_path=$(node -e 'const fs=require("fs"); const p=process.argv[1]; process.stdout.write(p+"/"+JSON.parse(fs.readFileSync(p+"/npm-pack.json","utf8"))[0].filename)' "$PROOF_ROOT/package")
+          npm install --prefix "$CONSUMER_ROOT" --omit=dev --ignore-scripts --no-audit --no-fund --package-lock=false "$package_path"
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          root = Path(os.environ['PROOF_ROOT'])
+          consumer = Path(os.environ['CONSUMER_ROOT'])
+          installed = consumer / 'node_modules/.bin/hugr-lean'
+          metrics_path = root / 'measurements/metrics.json'
+          metrics_bytes = metrics_path.read_bytes()
+          report = json.loads(metrics_bytes)
+          package = next((root / 'package').glob('*.tgz'))
+          observations = []
+          for row in report['inputs']:
+              assert row['admitted'], 'Native observation not admitted by the frozen renderer'
+              original = (metrics_path.parent / row['original']['path']).read_bytes()
+              view = (metrics_path.parent / row['view']['path']).read_bytes()
+              assert hashlib.sha256(original).hexdigest() == row['original']['sha256']
+              assert hashlib.sha256(view).hexdigest() == row['view']['sha256']
+              for transport, data in [('lf', view), ('crlf', view.replace(b'\n', b'\r\n'))]:
+                  result = subprocess.run([str(installed), 'recover', 'kubectl-pods-json-v2'], input=data,
+                                          capture_output=True, cwd=consumer, timeout=30)
+                  assert result.returncode == 0 and result.stderr == b'' and result.stdout == original
+                  observations.append({'case': row['id'], 'viewTransport': transport, 'byteExact': True,
+                                       'originalSha256': hashlib.sha256(original).hexdigest(),
+                                       'recoveredSha256': hashlib.sha256(result.stdout).hexdigest(),
+                                       'recoveredBytes': len(result.stdout)})
+          assert len(observations) == 4
+          assert not subprocess.check_output(['git', 'status', '--porcelain'], text=True).strip()
+          receipt = {
+              'schema': 'hugr-lean/kubectl-pods-json-v2-k3-packed-recovery/1',
+              'candidateSha': os.environ['CANDIDATE_SHA'], 'frozenCodecSha': os.environ['FROZEN_CODEC_SHA'],
+              'node': subprocess.check_output(['node', '--version'], text=True).strip(),
+              'packageSha256': hashlib.sha256(package.read_bytes()).hexdigest(), 'packageBytes': package.stat().st_size,
+              'metricsSha256': hashlib.sha256(metrics_bytes).hexdigest(), 'observations': observations,
+              'decoderInput': 'serialized complete view on stdin only', 'workingTreeDirty': False,
+              'activation': False, 'modelRequests': 0, 'K3': 'NOT_QUALIFIED',
+          }
+          (root / 'package/packed-recovery.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+      - name: Preserve controlled captures and proof even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubectl-pods-json-v2-k3-${{ matrix.client }}-${{ inputs.candidate_sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 90
+          if-no-files-found: error
+          path: |
+            ${{ env.PROOF_ROOT }}
+            ${{ env.TOOL_ROOT }}/*.json
+            ${{ env.TOOL_ROOT }}/*.txt
