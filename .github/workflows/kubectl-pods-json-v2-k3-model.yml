@@ -24,9 +24,12 @@ jobs:
         shell: bash
     env:
       PYTHONDONTWRITEBYTECODE: '1'
-      K3_ROOT: ${{ runner.temp }}/kubectl-pods-json-v2-k3-model-${{ github.run_id }}
-      K3_TOKENIZER: ${{ runner.temp }}/kubectl-pods-json-v2-k3-model-tokenizer
     steps:
+      - name: Initialize evidence paths on the allocated runner
+        run: |
+          printf '%s\n' \
+            "K3_ROOT=$RUNNER_TEMP/kubectl-pods-json-v2-k3-model-$GITHUB_RUN_ID" \
+            "K3_TOKENIZER=$RUNNER_TEMP/kubectl-pods-json-v2-k3-model-tokenizer" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}

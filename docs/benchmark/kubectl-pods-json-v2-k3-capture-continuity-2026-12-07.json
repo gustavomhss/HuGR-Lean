@@ -1,0 +1,86 @@
+{
+  "schema": "hugr-lean/kubectl-pods-json-v2-k3-capture-continuity/1",
+  "recordedAt": "2026-12-07T12:31:58.513749+00:00",
+  "firstCaptureCandidateSha": "7da74338cf3f26bfad08965a310b6e4409df939e",
+  "firstCaptureRunId": 47820092320,
+  "firstCaptureRunAttempt": 1,
+  "captureConclusion": "success",
+  "frozenCodecSha": "31ec4d88b5fcc3fda1934fd143bd13136ebda609",
+  "holdoutDesignSha256": "db62ffdd095542498e656c603619fadd684e346dad4dd736292e014b92994151",
+  "artifacts": [
+    {
+      "client": "v1.32.2",
+      "artifactId": 16060186144,
+      "archiveBytes": 497754,
+      "archiveSha256": "966727340040024eb2d5e662e01c4b6d6ea37737aca9d078e5dad50b74b2c86a",
+      "metricsSha256": "f20028394f519e9f0122e294aa3dc0458c0c38b41b3d5cb8b82d685eeaec2ed3",
+      "observations": [
+        {
+          "case": "cart",
+          "nativeTokens": 24228,
+          "completeViewTokens": 5956,
+          "reductionTokens": 0.7541687303945848,
+          "originalSha256": "9fafdba4afa76f0ac1325188f7093ca330a68993da7d7d320566d276b388fc14",
+          "viewSha256": "988f3b230df9d8ff78d398eccc2fc66823aec2cdcf7eb0ab3d8a424d2281f1c5",
+          "independentRecovery": true
+        },
+        {
+          "case": "inventory",
+          "nativeTokens": 32256,
+          "completeViewTokens": 9312,
+          "reductionTokens": 0.7113095238095238,
+          "originalSha256": "e2a33562e261de0888dafe03ad5072d55d1967e9816a64a6d97df9468af9a517",
+          "viewSha256": "094af29f556a62a47bf6848570a9b67e4e38bb33cbf6a0ba48d47db90108b056",
+          "independentRecovery": true
+        }
+      ]
+    },
+    {
+      "client": "v1.37.0",
+      "artifactId": 16059228615,
+      "archiveBytes": 500219,
+      "archiveSha256": "54262e248e142e25ee77252b359f7792424dfc592a3eea3f202b84d9009e451b",
+      "metricsSha256": "d1b6fadc8b5d9f3ecf2a8794516c18a4abde91b30dfff41a114b8abf97d88c99",
+      "observations": [
+        {
+          "case": "cart",
+          "nativeTokens": 27306,
+          "completeViewTokens": 6107,
+          "reductionTokens": 0.7763495202519592,
+          "originalSha256": "6661a281fbd869edac534831cc9b2f785a138fa1f2f25ef845fadd7b08158097",
+          "viewSha256": "cca46e0d9fd9692eb4ab3a2766ebb8478684d2fa6ef69e6e384e2fda917493d6",
+          "independentRecovery": true
+        },
+        {
+          "case": "inventory",
+          "nativeTokens": 36207,
+          "completeViewTokens": 9449,
+          "reductionTokens": 0.7390283646808629,
+          "originalSha256": "20de12f6a6af33c96b229e738fd9d5d0d6f5076b6cf8f6d6d5d146283dc86fe9",
+          "viewSha256": "86bc397288bf8e0d6090e797331f8b309e15e42c5d3e2c0a7e7b4e5de26e3a10",
+          "independentRecovery": true
+        }
+      ]
+    }
+  ],
+  "firstPreparedPlanSha256": "c25875d737658c079dc0ef2c9e3fd540f8dba4dc08b85d7f264e69cefa3b10b9",
+  "inferenceRequestsAtThisRecord": 0,
+  "activation": false,
+  "workflowValidationFailure": {
+    "runId": 47820089461,
+    "candidateSha": "7da74338cf3f26bfad08965a310b6e4409df939e",
+    "jobs": 0,
+    "artifacts": 0,
+    "reason": "GitHub rejects runner.temp expressions in job-level env before any job runs."
+  },
+  "continuation": {
+    "reason": "Repeat exact-candidate evidence after correcting only the model CI orchestration and its narrowly verified zero-job history guard.",
+    "rendererChanged": false,
+    "questionChanged": false,
+    "judgeChanged": false,
+    "workloadChanged": false,
+    "modelSettingsChanged": false,
+    "priorCapturesRetained": true,
+    "holdoutExposure": "Inventory was first observed on the initial candidate above. Follow-up captures use this same unchanged post-freeze design; they are not a newly invented unseen design. No token or answer outcome is used for retuning or selecting a favorable capture."
+  }
+}

@@ -34,6 +34,11 @@ FILES = ("admission.json", "reviewed-plan.json", "endpoint-catalog.json")
 CLIENTS = ("v1.32.2", "v1.37.0")
 MAX_ZIP = 32 * 1024 * 1024
 MAX_EXPANDED = 256 * 1024 * 1024
+# GitHub rejected this file before job creation: runner.temp was incorrectly
+# referenced in job-level env. Preserve the failure and recheck its zero-job,
+# zero-artifact evidence; this is not an exception for an attempted campaign.
+VALIDATION_FAILURE = {"id": 47820089461, "head_sha": "7da74338cf3f26bfad08965a310b6e4409df939e",
+                      "head_branch": "codex/lean-kubectl-pods", "check_suite_id": 129281247661}
 
 
 def require(condition, reason):
@@ -224,9 +229,28 @@ def extract_archive(raw, output, expected_digest):
         archive.extractall(output)
 
 
-def no_prior_runs(runs, current):
+def validation_failure_receipt(run, jobs, artifacts):
+    require(all(run.get(key) == value for key, value in VALIDATION_FAILURE.items()), "Unrecognized validation failure")
+    require(run.get("path") == WORKFLOW and run.get("name") == WORKFLOW and run.get("event") == "push"
+            and run.get("status") == "completed" and run.get("conclusion") == "failure" and run.get("run_attempt") == 1,
+            "Pinned validation run identity or failure changed")
+    require(jobs.get("total_count") == 0 and jobs.get("jobs") == [], "Validation exception requires zero jobs")
+    require(artifacts.get("total_count") == 0 and artifacts.get("artifacts") == [], "Validation exception requires zero artifacts")
+    return {**VALIDATION_FAILURE, "conclusion": "failure", "runAttempt": 1, "jobs": 0, "artifacts": 0,
+            "modelRequests": 0, "reason": "Rejected before any job: runner context unavailable in job-level env"}
+
+
+def no_prior_runs(runs, current, validation_receipts=()):
     require(any(run.get("id") == current for run in runs), "Current model run missing from workflow history")
-    require(all(run.get("id") == current and run.get("run_attempt") == 1 for run in runs), "Prior or repeated model workflow run exists")
+    require(len(validation_receipts) <= 1 and all(
+        all(row.get(key) == value for key, value in VALIDATION_FAILURE.items())
+        and row.get("jobs") == row.get("artifacts") == 0 and row.get("runAttempt") == 1
+        for row in validation_receipts), "Invalid validation-exclusion receipt")
+    excluded = {row["id"] for row in validation_receipts}
+    require(all((run.get("id") == current and run.get("run_attempt") == 1)
+                or (run.get("id") in excluded and all(run.get(key) == value for key, value in VALIDATION_FAILURE.items())
+                    and run.get("status") == "completed" and run.get("conclusion") == "failure" and run.get("run_attempt") == 1)
+                for run in runs), "Prior or repeated model workflow run exists")
 
 
 def candidate_request(root):
@@ -251,7 +275,15 @@ def acquire(root):
             and current.get("path") == WORKFLOW and current.get("run_attempt") == 1 and current.get("event") == "push", "Current model run identity differs")
     history = api(f"/actions/workflows/{current['workflow_id']}/runs?per_page=100", token)
     require(history.get("total_count") == len(history.get("workflow_runs", [])), "Workflow history exceeds inspected page")
-    no_prior_runs(history["workflow_runs"], current_id)
+    excluded_validation = []
+    for prior in history["workflow_runs"]:
+        if prior.get("id") == VALIDATION_FAILURE["id"]:
+            prior_id = VALIDATION_FAILURE["id"]
+            verified_prior = api(f"/actions/runs/{prior_id}", token)
+            jobs = api(f"/actions/runs/{prior_id}/attempts/1/jobs?per_page=100", token)
+            artifacts = api(f"/actions/runs/{prior_id}/artifacts?per_page=100", token)
+            excluded_validation.append(validation_failure_receipt(verified_prior, jobs, artifacts))
+    no_prior_runs(history["workflow_runs"], current_id, excluded_validation)
     run = api(f"/actions/runs/{admission['captureRunId']}", token)
     require(run.get("head_sha") == admission["candidateSha"] and run.get("head_branch") == "codex/lean-kubectl-pods"
             and run.get("path") == CAPTURE_WORKFLOW and run.get("status") == "completed" and run.get("conclusion") == "success"
@@ -281,7 +313,8 @@ def acquire(root):
         receipts.append({**item, "metricsSha256": digest(metrics_path.read_bytes()), "downloadVerified": True})
     token = None
     save(root / "artifact-verification.json", {"candidateSha": admission["candidateSha"], "captureRunId": admission["captureRunId"],
-        "currentRunId": current_id, "priorRuns": 0, "artifacts": receipts, "modelRequests": 0, "credentialPersisted": False})
+        "currentRunId": current_id, "priorExecutionRuns": 0, "excludedValidationFailures": excluded_validation,
+        "artifacts": receipts, "modelRequests": 0, "credentialPersisted": False})
 
 
 def check_plan(admission, reviewed, prepared):

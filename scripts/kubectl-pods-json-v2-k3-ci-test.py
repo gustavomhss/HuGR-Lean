@@ -96,6 +96,32 @@ class AdmissionControls(unittest.TestCase):
             with self.subTest(runs=runs), self.assertRaises(ValueError):
                 ci.no_prior_runs(runs, 22)
 
+    def test_only_pinned_zero_job_validation_failure_can_be_recorded(self):
+        failed = {**ci.VALIDATION_FAILURE, "path": ci.WORKFLOW, "name": ci.WORKFLOW, "event": "push",
+                  "status": "completed", "conclusion": "failure", "run_attempt": 1}
+        empty_jobs, empty_artifacts = {"total_count": 0, "jobs": []}, {"total_count": 0, "artifacts": []}
+        receipt = ci.validation_failure_receipt(failed, empty_jobs, empty_artifacts)
+        current = {"id": 22, "run_attempt": 1}
+        ci.no_prior_runs([current, failed], 22, [receipt])
+        self.assertEqual(receipt["modelRequests"], 0)
+        for field, value in [("id", 7), ("head_sha", "0" * 40), ("head_branch", ci.BRANCH),
+                             ("check_suite_id", 7), ("status", "in_progress"), ("conclusion", "success"),
+                             ("run_attempt", 2), ("name", "A real executed workflow")]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                ci.validation_failure_receipt({**failed, field: value}, empty_jobs, empty_artifacts)
+        for jobs in [{"total_count": 1, "jobs": [{"id": 5}]}, {"total_count": 0, "jobs": [{"id": 5}]}]:
+            with self.subTest(jobs=jobs), self.assertRaisesRegex(ValueError, "zero jobs"):
+                ci.validation_failure_receipt(failed, jobs, empty_artifacts)
+        for artifacts in [{"total_count": 1, "artifacts": [{"id": 6}]}, {"total_count": 0, "artifacts": [{"id": 6}]}]:
+            with self.subTest(artifacts=artifacts), self.assertRaisesRegex(ValueError, "zero artifacts"):
+                ci.validation_failure_receipt(failed, empty_jobs, artifacts)
+        with self.assertRaisesRegex(ValueError, "Prior"):
+            ci.no_prior_runs([current, failed, {"id": 21, "run_attempt": 1}], 22, [receipt])
+        with self.assertRaisesRegex(ValueError, "Prior"):
+            ci.no_prior_runs([current, failed], 22)
+        with self.assertRaisesRegex(ValueError, "receipt"):
+            ci.no_prior_runs([current, failed], 22, [{**receipt, "jobs": 1}])
+
     def test_duplicate_json_fields_rejected(self):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             ci.decode(b'{"maximumRequests":30,"maximumRequests":31}')
