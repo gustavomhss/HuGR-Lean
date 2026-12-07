@@ -1,0 +1,124 @@
+name: Fresh native named-step validation
+on:
+  push:
+    branches: [codex/lean-named-step-validation]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: matrix-named-validation-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  named-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      PRODUCT_BASELINE_SHA: a56247e1d105063e1610dc0c579f16b6267206c0
+      GH_TOKEN: ${{ github.token }}
+      GH_PROMPT_DISABLED: '1'
+      GH_PAGER: cat
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Verify the exact checkout and unchanged product inputs
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          CAPTURE_DIR="$RUNNER_TEMP/gh-named-private-captures"
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-named-evidence"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR"
+          chmod 700 "$CAPTURE_DIR"
+          export EVIDENCE_DIR
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          baseline, candidate = os.environ["PRODUCT_BASELINE_SHA"], os.environ["CANDIDATE_SHA"]
+          paths = ["src", "package.json", "package-lock.json", "scripts/build.mjs", "licenses", "LICENSE", "NOTICE",
+                   "README.md", "CHANGELOG.md", "SECURITY.md", "docs/BENCHMARK_REAL.md", ":(glob)fixtures/**/SOURCES.md"]
+          subprocess.run(["git", "diff", "--exit-code", "--quiet", baseline, candidate, "--", *paths], check=True)
+          def tree(ref):
+              return subprocess.check_output(["git", "rev-parse", ref + ":src"], text=True).strip()
+          receipt = {"candidateSha": candidate, "baselineSha": baseline, "paths": paths,
+                     "candidateSourceTree": tree(candidate), "baselineSourceTree": tree(baseline),
+                     "unchanged": True, "scope": "product source, package metadata, build script and packaged documentation inputs"}
+          (Path(os.environ["EVIDENCE_DIR"]) / "source-equivalence.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+      - name: Provision the pinned native gh and terminal tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/gh-named-tools"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby zsh strace
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-named-tools/gh.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-named-tools/gh.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-named-tools/gh.tar.gz" -C "$RUNNER_TEMP/gh-named-tools"
+          echo "$RUNNER_TEMP/gh-named-tools/gh_2.79.0_linux_amd64/bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+        id: build
+      - name: Pack and install the exact candidate
+        id: package
+        run: node scripts/gh-actions-package.mjs
+      - name: Install the pinned tokenizer
+        run: npm install --prefix "$RUNNER_TEMP/gh-named-tokenizer" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
+      - name: Require the fresh public native named-step pair
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        env:
+          TOKENIZER_ROOT: ${{ runner.temp }}/gh-named-tokenizer
+        run: |
+          umask 077
+          if node scripts/gh-actions-named-holdout.mjs > "$CAPTURE_DIR/named-collector.stdout" 2> "$CAPTURE_DIR/named-collector.stderr"; then
+            printf '%s\n' 'Strict public named-step qualification passed.'
+          else
+            collector_status=$?
+            printf '%s\n' 'Strict public named-step qualification failed; inspect bounded measurement and archive receipts.'
+            exit "$collector_status"
+          fi
+      - name: Capture all public baselines required by the installed proof
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        env:
+          TOKENIZER_ROOT: ${{ runner.temp }}/gh-named-tokenizer
+        run: |
+          umask 077
+          if node scripts/gh-actions-public-captures.mjs > "$CAPTURE_DIR/public-collector.stdout" 2> "$CAPTURE_DIR/public-collector.stderr"; then
+            printf '%s\n' 'Pinned public baselines captured.'
+          else
+            collector_status=$?
+            printf '%s\n' 'Public baseline capture failed; inspect bounded measurement receipts.'
+            exit "$collector_status"
+          fi
+      - name: Prove the full installed Bash and Zsh native boundary
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          python3 scripts/gh_actions_trace.py
+          umask 077
+          if python3 scripts/gh-actions-native-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$CAPTURE_DIR/native-smoke.stdout" 2> "$CAPTURE_DIR/native-smoke.stderr"; then
+            printf '%s\n' 'Full installed native proof passed, including separate stdout/stderr and failure paths.'
+          else
+            native_status=$?
+            printf '%s\n' 'Installed native proof failed; raw stderr remains private. Inspect bounded native receipts.'
+            exit "$native_status"
+          fi
+      - name: Retain bounded evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-actions-named-validation-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/gh-named-evidence/source-equivalence.json
+            ${{ runner.temp }}/gh-named-evidence/package-provenance.json
+            ${{ runner.temp }}/gh-named-evidence/named-holdout-measurements.json
+            ${{ runner.temp }}/gh-named-evidence/public-measurements.json
+            ${{ runner.temp }}/gh-named-evidence/native-terminal-measurements.json
+            ${{ runner.temp }}/gh-named-evidence/native-trace-failure.json
+            ${{ runner.temp }}/gh-named-evidence/*archive-inventory.json
+            ${{ runner.temp }}/gh-named-evidence/*-first-screen.txt
+          if-no-files-found: error

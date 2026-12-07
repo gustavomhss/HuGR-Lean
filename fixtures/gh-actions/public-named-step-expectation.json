@@ -1,20 +1,20 @@
 {
   "name": "public-named",
   "repository": "vitejs/vite",
-  "runId": "47810029436",
+  "runId": "47825827263",
   "attempt": 1,
-  "headSha": "4d017ed3ff294b07718a0450f6c29e9ef3110ca8",
+  "headSha": "2b88f0c5c82699e8d600a6b39d5cd8bebe49d2d8",
   "workflowPath": ".github/workflows/ci.yml",
   "totalJobs": 10,
   "jobs": [
     {
-      "id": 146597850012,
+      "id": 146651910284,
       "label": "Build&Test: node-26, windows-latest",
       "conclusion": "failure",
       "stepNumber": 13
     },
     {
-      "id": 146597850061,
+      "id": 146651917360,
       "label": "Build&Test: node-26, ubuntu-latest",
       "conclusion": "success",
       "stepNumber": 13
@@ -31,5 +31,5 @@
   "siblingBody": "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m899 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m515 skipped\u001b[39m\u001b[2m | \u001b[22m\u001b[90m57 todo\u001b[39m\u001b[90m (1471)\u001b[39m",
   "siblingMeaning": "Ubuntu Node 26 aggregate under the same native named step and pnpm run test-serve-bundled command. This does not identify which skipped or passing test corresponds to the Windows failure.",
   "sourceLicense": "MIT",
-  "sourceLicenseUrl": "https://github.com/vitejs/vite/blob/4d017ed3ff294b07718a0450f6c29e9ef3110ca8/LICENSE"
+  "sourceLicenseUrl": "https://github.com/vitejs/vite/blob/2b88f0c5c82699e8d600a6b39d5cd8bebe49d2d8/LICENSE"
 }
