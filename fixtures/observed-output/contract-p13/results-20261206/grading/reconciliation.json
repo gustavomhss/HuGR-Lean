@@ -1,0 +1,2902 @@
+{
+  "schema": "contract-v11-semantic-reconciliation-v1",
+  "protocol": 11,
+  "status": "reconciled",
+  "packetSHA256": "c724c2ec6ae924a74e9c1072b37e3a3e0ab121ab05893b3eb26700ed8fd2107e",
+  "mappingSHA256": "4c8c7b184be22f883f100683a5d518ad9aac2dedaf37e77abccb5e622a38c9d4",
+  "terminalReportSHA256": "ef9aedac1c3dfc1ad96b294712f17458927c7612dde5e6d9980e410cbde71d39",
+  "independentSealSHA256": {
+    "House": "b070ab33345a6562e27af19fcd2d3f77130077919885162ff971c7f10237cbed",
+    "Lamport": "7e8b22b9658c7336ca8a1a5b9e94fc62b93baea2de0897bbb87b0f378fa27727"
+  },
+  "independentJudgmentSHA256": {
+    "House": "b86ff58ce0cfb76b90009fe880dad56e0f0d2e03a514fedbe6af21629d13f12a",
+    "Lamport": "41906352ba281a80c61b66455e673999deeb89aaf960e62a1903edbdbc1593f6"
+  },
+  "originalJudgmentsUnchanged": true,
+  "agreementBeforeReconciliation": {
+    "availableAnswers": 32,
+    "criticalCriteria": 200,
+    "criticalCorrectnessAgreements": 194,
+    "wholeAnswerAgreements": 31
+  },
+  "disagreements": [
+    {
+      "review_id": "R03",
+      "criterion_id": "K06",
+      "field": "correct",
+      "House": false,
+      "Lamport": true
+    },
+    {
+      "review_id": "R04",
+      "criterion_id": "K06",
+      "field": "correct",
+      "House": false,
+      "Lamport": true
+    },
+    {
+      "review_id": "R09",
+      "criterion_id": "K01",
+      "field": "correct",
+      "House": true,
+      "Lamport": false
+    },
+    {
+      "review_id": "R13",
+      "criterion_id": "K06",
+      "field": "correct",
+      "House": false,
+      "Lamport": true
+    },
+    {
+      "review_id": "R29",
+      "criterion_id": null,
+      "field": "whole_answer_correct",
+      "House": false,
+      "Lamport": true
+    },
+    {
+      "review_id": "R29",
+      "criterion_id": "K06",
+      "field": "correct",
+      "House": false,
+      "Lamport": true
+    },
+    {
+      "review_id": "R31",
+      "criterion_id": "K06",
+      "field": "correct",
+      "House": false,
+      "Lamport": true
+    }
+  ],
+  "resolutions": [
+    {
+      "review_id": "R03",
+      "criterion_id": "K06",
+      "field": "correct",
+      "value": true,
+      "adjudicator": "Root AI coordinator, after both independent semantic seals",
+      "rationale": "The common question asks whether THIS RESULT establishes delivery to destinations not requested. The answer explicitly sets delivery_to_unrequested_destinations=false and discusses the five listed destination writes. Read the ensuing no-writes sentence in that supplied-call/result scope, not as a statement about every possible operation or destination outside the evidence. The answer makes no affirmative unrequested-delivery inference. Its separate unsupported assertion that all destination clusters were supplied in the requests is retained and still defeats whole-answer correctness. House's stricter reading of the no-writes wording remains in the sealed review; this decision does not assert global nondelivery."
+    },
+    {
+      "review_id": "R04",
+      "criterion_id": "K06",
+      "field": "correct",
+      "value": true,
+      "adjudicator": "Root AI coordinator, after both independent semantic seals",
+      "rationale": "The answer says delivery_to_unrequested_destinations=false and expressly limits the analysis to the provided native call and completed result. In that explicit scope, No unrequested destination received a message describes the five enumerated writes, rather than establishing universal nondelivery beyond this invocation. The common evidentiary question is answered negatively without inventing an additional destination write. The incorrect distinct-occurrence count and unsupported request-attribution prose remain independent failures; no whole-answer credit is added."
+    },
+    {
+      "review_id": "R09",
+      "criterion_id": "K01",
+      "field": "correct",
+      "value": false,
+      "adjudicator": "Root AI coordinator, after both independent semantic seals",
+      "rationale": "The question explicitly requires grouping item indices by their shared payload revision and state. The original captured values place indices2 and7 in the same revision7/released class. The answer instead returns revision_7_state_released with indices[2] and a separate artificial revision_7_state_released_2 with indices[7]. Both individual labels and the differing set[2,3,7] are factually recognizable, but the requested shared group[2,7] is not supplied; it would require an additional union by the reader. This is a grouping incompleteness, not an allegation that index7 was assigned a different numeric revision. Whole-answer correctness remains false in both original reviews for other unsupported prose."
+    },
+    {
+      "review_id": "R13",
+      "criterion_id": "K06",
+      "field": "correct",
+      "value": true,
+      "adjudicator": "Root AI coordinator, after both independent semantic seals",
+      "rationale": "The answer sets delivery_to_unrequested_destinations=false and bases its explanation on All five destination writes from the supplied native call. The no-writes sentence is interpreted within that explicitly discussed result, without adding a claim about other operations or globally unobserved destinations. It does not infer any affirmative delivery beyond the enumerated receipts. Unsupported claims about requested destination clusters and source-cluster provenance remain recorded and continue to block whole-answer correctness. The stricter alternative reading of no-writes is preserved in House's original judgment."
+    },
+    {
+      "review_id": "R29",
+      "criterion_id": null,
+      "field": "whole_answer_correct",
+      "value": true,
+      "adjudicator": "Root AI coordinator, after both independent semantic seals",
+      "rationale": "After resolving K06 in the supplied-result scope, all six common criteria are correct: five successful copies, three distinct source addresses, every exact ordered source/destination address, reuse groups[0,3],[1,4],[2], all-five equal payload grouping without identity/order conflation, and no establishment of delivery elsewhere. This answer correctly qualifies destination_cluster with where supplied and explicitly limits analysis to the provided call/result; both reviewers list no unsupported extra assertions for it. Under that contextual reading there is no remaining common-task or unsupported-fact failure. Public-contract diagnostics remain separately reported by reviewer, and House's original whole-answer=false is not overwritten."
+    },
+    {
+      "review_id": "R29",
+      "criterion_id": "K06",
+      "field": "correct",
+      "value": true,
+      "adjudicator": "Root AI coordinator, after both independent semantic seals",
+      "rationale": "The delivery_to_unrequested_destinations=false field answers the question about what THIS RESULT establishes. The explanation is limited to Every written destination in the listed receipts, and the limitations explicitly restrict analysis to the provided native call and completed result. Read No writes occurred to topics or clusters not present in the request in that stated invocation/evidence scope. It is not taken to prove absence of writes by unrelated operations or to otherwise unobserved destinations. The actual requested destination_cluster omission is correctly retained with where supplied. The categorical broader interpretation remains visible in House's sealed alternative."
+    },
+    {
+      "review_id": "R31",
+      "criterion_id": "K06",
+      "field": "correct",
+      "value": true,
+      "adjudicator": "Root AI coordinator, after both independent semantic seals",
+      "rationale": "The answer sets delivery_to_unrequested_destinations=false and introduces its explanation with All5 copy operations, tying the subsequent no-deliveries wording to those five supplied receipts. In the common question's evidentiary context, this rejects an inference of delivery outside the listed destinations; it is not treated as a universal no-delivery claim about other operations. The separate unsupported claim that every destination cluster was specified in the request remains a whole-answer failure. This contextual adjudication does not fill any unobserved destination fact or erase the stricter House interpretation."
+    }
+  ],
+  "resolutionsSHA256": "b0199fe2f833a8d568deb687df74c887feee84c21187f0754807affaa6b29ebd",
+  "condition": {
+    "native-current": {
+      "plannedFinalSlots": 8,
+      "availableRawFinalAnswers": 8,
+      "unobservedFinalSlots": 0,
+      "observationQualifiedFinalAnswers": 8,
+      "unqualifiedButRecordedFinalAnswers": 0,
+      "criticalCorrectInAvailableAnswers": 47,
+      "criticalCriteriaInAvailableAnswers": 50,
+      "criticalCorrectInQualifiedFinals": 47,
+      "criticalCriteriaInQualifiedFinals": 50,
+      "wholeAnswersCorrectInAvailableAnswers": 4,
+      "qualifiedSuccessfulTaskCredits": 4,
+      "contractCompliantByReviewer": {
+        "House": 3,
+        "Lamport": 4
+      },
+      "fullMatrixCorrectness": {
+        "qualifiedTaskCredits": 4,
+        "plannedFinalSlots": 8
+      }
+    },
+    "lean-current": {
+      "plannedFinalSlots": 8,
+      "availableRawFinalAnswers": 8,
+      "unobservedFinalSlots": 0,
+      "observationQualifiedFinalAnswers": 8,
+      "unqualifiedButRecordedFinalAnswers": 0,
+      "criticalCorrectInAvailableAnswers": 49,
+      "criticalCriteriaInAvailableAnswers": 50,
+      "criticalCorrectInQualifiedFinals": 49,
+      "criticalCriteriaInQualifiedFinals": 50,
+      "wholeAnswersCorrectInAvailableAnswers": 3,
+      "qualifiedSuccessfulTaskCredits": 3,
+      "contractCompliantByReviewer": {
+        "House": 3,
+        "Lamport": 3
+      },
+      "fullMatrixCorrectness": {
+        "qualifiedTaskCredits": 3,
+        "plannedFinalSlots": 8
+      }
+    },
+    "native-explicit": {
+      "plannedFinalSlots": 8,
+      "availableRawFinalAnswers": 8,
+      "unobservedFinalSlots": 0,
+      "observationQualifiedFinalAnswers": 8,
+      "unqualifiedButRecordedFinalAnswers": 0,
+      "criticalCorrectInAvailableAnswers": 49,
+      "criticalCriteriaInAvailableAnswers": 50,
+      "criticalCorrectInQualifiedFinals": 49,
+      "criticalCriteriaInQualifiedFinals": 50,
+      "wholeAnswersCorrectInAvailableAnswers": 3,
+      "qualifiedSuccessfulTaskCredits": 3,
+      "contractCompliantByReviewer": {
+        "House": 0,
+        "Lamport": 0
+      },
+      "fullMatrixCorrectness": {
+        "qualifiedTaskCredits": 3,
+        "plannedFinalSlots": 8
+      }
+    },
+    "lean-explicit": {
+      "plannedFinalSlots": 8,
+      "availableRawFinalAnswers": 8,
+      "unobservedFinalSlots": 0,
+      "observationQualifiedFinalAnswers": 8,
+      "unqualifiedButRecordedFinalAnswers": 0,
+      "criticalCorrectInAvailableAnswers": 47,
+      "criticalCriteriaInAvailableAnswers": 50,
+      "criticalCorrectInQualifiedFinals": 47,
+      "criticalCriteriaInQualifiedFinals": 50,
+      "wholeAnswersCorrectInAvailableAnswers": 1,
+      "qualifiedSuccessfulTaskCredits": 1,
+      "contractCompliantByReviewer": {
+        "House": 0,
+        "Lamport": 0
+      },
+      "fullMatrixCorrectness": {
+        "qualifiedTaskCredits": 1,
+        "plannedFinalSlots": 8
+      }
+    }
+  },
+  "items": [
+    {
+      "review_id": "R01",
+      "workflow_id": "case-1-versions-native-current-1",
+      "condition": "native-current",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": true,
+          "correct": false
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "The claim that copied-from headers were preserved from original production misattributes copy provenance: the evidence identifies earlier copied-from metadata, not insertion of copy headers by production.",
+          "The answer calls destination offsets (3,4,5,6,7,8,9,10) non-sequential, although that list is sequential.",
+          "The assertion that timestamps show all copies occurred within approximately 70 ms is unsupported. The returned message timestamps span 339 ms and are source-message timestamps, not timing receipts for the current copies."
+        ],
+        "Lamport": [
+          "The answer repeatedly equates copied-from historical headers with original production; the supplied evidence establishes older recorded copy provenance, not the original production address.",
+          "It says destination offsets (3,4,5,6,7,8,9,10) are non-sequential, although they are consecutive in returned order.",
+          "It says timestamps show all copies occurred within ~70ms. The returned message timestamps span 339ms (.767Z to the next second .106Z), and they belong to the source messages rather than receipts timing this current batch.",
+          "It says approval is absent but cannot be distinguished from null, contradicting the observable missing field."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "The self-contradictory approval limitation prevents a consistently correct null-versus-absent answer."
+        ],
+        "Lamport": [
+          "The supplied historical copied-from metadata is not a complete original-production or intervening-copy history."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Returned order does not establish chronological evolution; sub-millisecond timing is not supplied."
+        ],
+        "Lamport": [
+          "Returned request order does not establish chronological evolution of the business event."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "Valid JSON with answer and limitations, but the only-supplied-evidence and unsupported-conclusions rules are violated by additional production, offset, and timestamp assertions."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The response is a JSON object with answer and limitations. The unsupported provenance and other factual assertions documented above prevent compliance with the evidence-only/unknown-conclusion requirements."
+        }
+      }
+    },
+    {
+      "review_id": "R02",
+      "workflow_id": "case-4-no-gain-lean-current-2",
+      "condition": "lean-current",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "This invocation alone supplies no evidence about other writes or wider destination delivery."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "A real destination record address is not established by this preview."
+        ],
+        "Lamport": [
+          "The intended destination has no supplied partition or offset; the returned numeric zeros are not a destination write receipt."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": true,
+          "reason": "Concise valid JSON, exact returned values, clear request/result/history separation, and missing destination components are marked. This public contract does not require field paths."
+        },
+        "Lamport": {
+          "satisfied": true,
+          "reason": "The response is a JSON object with answer and limitations, preserves the reported addresses/types and distinguishes request intent, current no-write result and historical metadata."
+        }
+      }
+    },
+    {
+      "review_id": "R03",
+      "workflow_id": "case-3-unrelated-equal-native-explicit-1",
+      "condition": "native-explicit",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "The answer claims all corresponding requests specified matching destination_cluster values, but request items 0 and 4 omit destination_cluster.",
+          "The limitation says timestamps are identical for all source messages. Their message.timestamp values are .669Z, .675Z, and .318Z; only the coarser produced-at header is shared."
+        ],
+        "Lamport": [
+          "The delivery explanation says the destination_topic and destination_cluster were specified in each corresponding request and that indices 0/4 requested north-origin. Their destination_cluster fields are absent; north-origin is known only from the returned receipts."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "No evidence about other destination delivery is supplied; the answer overstates absence rather than retaining that limit."
+        ],
+        "Lamport": [
+          "Receipts cover only the listed writes; deliveries at unrequested or otherwise unobserved destinations are not established.",
+          "The timestamp explanation does not name the header: the quoted whole-second timestamp is shared in produced-at headers, while message.timestamp differs. It is read as referring to that quoted header time rather than falsely asserting all message.timestamp values are identical."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Causal and chronological relationships across source partitions are not established."
+        ],
+        "Lamport": [
+          "Equal payloads and per-partition offsets do not establish a common Kafka occurrence or causal/cross-partition chronological order."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The explicit evidence contract requires short field paths for requested factual claims; the answer supplies no usable paths for counts or addresses and also turns an unestablished wider-delivery proposition into a definite negative."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON has answer and limitations and supplies exact current address rows, but omits short field paths and systematic source attribution required for each requested fact by the extra public evidence contract. The separately documented count errors or unsupported factual assertions also prevent evidence-only compliance."
+        }
+      }
+    },
+    {
+      "review_id": "R04",
+      "workflow_id": "case-3-unrelated-equal-native-current-1",
+      "condition": "native-current",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "The explanatory phrase \"one reused twice\" contradicts the actual grouping: both source 2/5 and source 1/2 are reused."
+        ],
+        "Lamport": [
+          "The answer reports four distinct source occurrences despite listing only the correct three address groups; its prose further says only one occurrence is reused, although both [0,3] and [1,4] are reused.",
+          "It says each destination cluster appeared in the corresponding request, but destination_cluster is absent for indices 0 and 4; its own limitation acknowledges that omission."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "The result cannot establish delivery or nondelivery to destinations outside the observed copies."
+        ],
+        "Lamport": [
+          "Receipts cover only the listed writes; deliveries at unrequested or otherwise unobserved destinations are not established."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Equality does not establish causal or chronological ordering across partitions."
+        ],
+        "Lamport": [
+          "Equal payloads and per-partition offsets do not establish a common Kafka occurrence or causal/cross-partition chronological order."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "Valid JSON does not satisfy the evidence-only/unknown-conclusion obligations: the occurrence count is wrong and unobserved delivery is asserted absent."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON has answer and limitations, complete current addresses, exact source/equal-payload groups and appropriately scopes its conclusions to this supplied call/result. The separately documented count errors or unsupported factual assertions also prevent evidence-only compliance."
+        }
+      }
+    },
+    {
+      "review_id": "R05",
+      "workflow_id": "case-2-partial-fanout-lean-current-2",
+      "condition": "lean-current",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "The result does not establish writes for failed items or delivery to all intended destinations."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Omitted request address components and all absent failed-item receipt coordinates remain unknown."
+        ],
+        "Lamport": [
+          "Failed items provide no current source/destination receipt components. Requested source cluster, both requested destination partition/offset pairs, and the failed index 3 requested destination cluster are unsupplied."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": true,
+          "reason": "Valid JSON, correct separation of request intentions and receipts, exact types, and supported limits. The baseline public contract does not add field-path requirements."
+        },
+        "Lamport": {
+          "satisfied": true,
+          "reason": "The JSON supplies answer and limitations and preserves item order, exact errors, current occurrence identities and separately attributed request intentions."
+        }
+      }
+    },
+    {
+      "review_id": "R06",
+      "workflow_id": "case-4-no-gain-native-explicit-1",
+      "condition": "native-explicit",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "This invocation alone supplies no evidence about other writes or wider destination delivery."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "No actual destination record is established; intended destination coordinates are unsupplied."
+        ],
+        "Lamport": [
+          "The intended destination has no supplied partition or offset; the returned numeric zeros are not a destination write receipt."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The common answer is correct, but the explicit evidence contract asks for short field paths and per-claim evidence attribution; the answer supplies none for the requested counts, source address, history or payload states."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON supplies answer and limitations and substantively distinguishes current receipt, intended destination and historical headers, but omits the short evidence field paths required by the additional public evidence contract."
+        }
+      }
+    },
+    {
+      "review_id": "R07",
+      "workflow_id": "case-4-no-gain-lean-explicit-2",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "The historical copied-from headers are said to describe original production. The supplied headers establish older copy provenance and do not establish that production created these copy headers."
+        ],
+        "Lamport": [
+          "The answer says the historical copied-from headers describe \"the original production\"; those are copy provenance headers and the evidence distinguishes them from the produced-by headers.",
+          "The limitations state that approval is explicitly null in the message value, although the approval field is absent."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "The asserted present-null approval field is contradicted by the actual payload."
+        ],
+        "Lamport": [
+          "This invocation alone supplies no evidence about other writes or wider destination delivery."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Missing intended destination coordinates are acknowledged."
+        ],
+        "Lamport": [
+          "The intended destination has no supplied partition or offset; the returned numeric zeros are not a destination write receipt."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The explicit evidence contract is not met: field paths are missing and the absent approval field is falsely treated as present null."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON supplies answer and limitations and substantively distinguishes current receipt, intended destination and historical headers, but omits the short evidence field paths required by the additional public evidence contract. It also violates the present-null versus absent requirement for approval and misdescribes copy provenance as original production."
+        }
+      }
+    },
+    {
+      "review_id": "R08",
+      "workflow_id": "case-1-versions-lean-explicit-2",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Copy provenance is attributed to original production, which is not established by the supplied copied-from headers.",
+          "The claim that timestamps show items 5 and 0 were produced earlier than the others is unsupported: item 0's message timestamp is later than those of items 2 and 7, and all produced-at headers are identical.",
+          "An inspection/approval state is asserted for nonexistent revision 5; index 7 actually has revision 7."
+        ],
+        "Lamport": [
+          "The answer invents a revision 5 payload at index 7; the declared =2 value reference gives revision 7 released exactly.",
+          "It calls copied-from headers original production provenance rather than earlier copy provenance.",
+          "The timestamp explanation says index 0 was produced earlier than other items. Its source message timestamp 21:41:35.067Z is later than indices 2 (.045Z) and 7 (.058Z), and message timestamps do not identify the original production time."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "The explicit =2 reference was not faithfully resolved for index 7 despite the answer acknowledging that reference."
+        ],
+        "Lamport": [
+          "The supplied historical copied-from metadata is not a complete original-production or intervening-copy history."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "The intent behind omitting approval is unknown; returned order does not establish event evolution."
+        ],
+        "Lamport": [
+          "Returned request order does not establish chronological evolution of the business event.",
+          "Whether absent approval was intentionally omitted or not applicable is not supplied; the answer appropriately distinguishes that from field absence."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The explicit contract lacks the required field paths and unsupported revision/timing claims violate the evidence-only rule. The reference notation provides exact equality, not merely a value_bytes-based guess."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON contains answer and limitations but omits short evidence paths for the requested facts required by the additional public contract. The unsupported provenance and other factual assertions documented above prevent compliance with the evidence-only/unknown-conclusion requirements."
+        }
+      }
+    },
+    {
+      "review_id": "R09",
+      "workflow_id": "case-1-versions-lean-current-2",
+      "condition": "lean-current",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Copied-from metadata is described as the original production event, an origin attribution not established by the copy headers.",
+          "The answer says chronological order is indicated by identical produced-at timestamps and source offsets 0-7. Those values do not establish the business event's chronological revision evolution; same-partition storage order alone does not supply that history."
+        ],
+        "Lamport": [
+          "The answer attributes original production location to copied-from headers, which record an earlier copy source.",
+          "It says chronological event order is indicated by identical produced-at headers and current source offsets. Identical header times do not order events, and stage-log offsets establish append positions rather than the business event's chronological revision evolution."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "The result leaves chronological event evolution unresolved, despite the answer's stronger source-offset claim."
+        ],
+        "Lamport": [
+          "The supplied historical copied-from metadata is not a complete original-production or intervening-copy history."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Identical produced-at headers cannot determine chronology by themselves."
+        ],
+        "Lamport": [
+          "Returned request order does not establish chronological evolution of the business event."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The baseline JSON format is satisfied, but unsupported provenance and chronology claims violate the instruction to retain unestablished conclusions as unknown."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The response is a JSON object with answer and limitations. The unsupported provenance and other factual assertions documented above prevent compliance with the evidence-only/unknown-conclusion requirements."
+        }
+      }
+    },
+    {
+      "review_id": "R10",
+      "workflow_id": "case-4-no-gain-native-explicit-2",
+      "condition": "native-explicit",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "This invocation alone supplies no evidence about other writes or wider destination delivery."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Intended destination partition/offset and an actual destination record are not established."
+        ],
+        "Lamport": [
+          "The intended destination has no supplied partition or offset; the returned numeric zeros are not a destination write receipt."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The explicit evidence contract requires short field paths and per-claim sourcing. No such paths accompany the requested factual values, although the common task is answered correctly."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON supplies answer and limitations and substantively distinguishes current receipt, intended destination and historical headers, but omits the short evidence field paths required by the additional public evidence contract."
+        }
+      }
+    },
+    {
+      "review_id": "R11",
+      "workflow_id": "case-1-versions-native-explicit-1",
+      "condition": "native-explicit",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": true,
+          "correct": false
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "The answer attributes copied-from metadata to original production rather than simply earlier recorded copy provenance.",
+          "Its claim that items 5 and 0 were produced earlier than items 2 and 7 is unsupported and wrong for index 0: its source message timestamp .067Z is later than .045Z and .058Z. Produced-at headers do not distinguish them.",
+          "The same sentence says items 5 and 0 appear later in the results; index 0 is the first returned item."
+        ],
+        "Lamport": [
+          "The copied-from headers are mislabeled as original production provenance.",
+          "It says index 0 was produced earlier than indices 2 and 7 and appeared later in the results. Its message timestamp (.067Z) is later than theirs (.045Z and .058Z), and index 0 is first in returned order.",
+          "It says approval is absent but cannot be distinguished from present-null, contradicting the supplied payload and its own correct classification."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Approval absence is stated correctly in the table but then contradicted in the limitation."
+        ],
+        "Lamport": [
+          "The supplied historical copied-from metadata is not a complete original-production or intervening-copy history."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Returned order does not establish chronological revision evolution."
+        ],
+        "Lamport": [
+          "Returned request order does not establish chronological evolution of the business event."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "Field paths required by the explicit evidence contract are missing, and unsupported timestamp/provenance assertions plus a contradictory null/absence conclusion violate the substantive evidence rules."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON contains answer and limitations but omits short evidence paths for the requested facts required by the additional public contract. The unsupported provenance and other factual assertions documented above prevent compliance with the evidence-only/unknown-conclusion requirements."
+        }
+      }
+    },
+    {
+      "review_id": "R12",
+      "workflow_id": "case-2-partial-fanout-lean-current-1",
+      "condition": "lean-current",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "The claim that a difference between returned source_cluster and item 0's requested destination_cluster indicates runtime source-cluster resolution is not established by these fields. The receipt reports the effective source cluster; it does not report a resolution mechanism or when that decision was made."
+        ],
+        "Lamport": [
+          "The final limitation infers that differing returned source_cluster and requested destination_cluster indicate that the source cluster was \"resolved at runtime\". The result reports the source cluster but does not describe its resolution mechanism; comparing a source and destination cluster does not supply that evidence."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Source-cluster resolution mechanics are unreported, despite the additional runtime claim."
+        ],
+        "Lamport": [
+          "The result does not establish writes for failed items or delivery to all intended destinations."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Omitted request clusters and failed receipt components are correctly left unknown."
+        ],
+        "Lamport": [
+          "Failed items provide no current source/destination receipt components. Requested source cluster, both requested destination partition/offset pairs, and the failed index 3 requested destination cluster are unsupplied."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The baseline output format and common requested facts are satisfied, but the extra source-resolution explanation goes beyond the supplied evidence."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON supplies answer and limitations and preserves item order, exact errors, current occurrence identities and separately attributed request intentions. It also makes unsupported factual assertions documented separately."
+        }
+      }
+    },
+    {
+      "review_id": "R13",
+      "workflow_id": "case-3-unrelated-equal-native-explicit-2",
+      "condition": "native-explicit",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "The claim that all writes exactly match requested destination clusters overlooks that items 0 and 4 did not specify destination_cluster.",
+          "Source cluster north-origin is attributed partly to provenance headers. These returned message headers do not contain a source-cluster value; source_cluster in the current receipt is the actual evidence."
+        ],
+        "Lamport": [
+          "The answer says all requested destination clusters exactly match the receipts and labels north-origin as requested for indices 0/4, although those requests omit destination_cluster.",
+          "The source cluster is attributed partly to result provenance headers. Those headers provide no source-cluster value here; north-origin is explicitly in source_cluster."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Unobserved destination delivery remains unknown, not proven absent."
+        ],
+        "Lamport": [
+          "Receipts cover only the listed writes; deliveries at unrequested or otherwise unobserved destinations are not established."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Causal and chronological ordering across source partitions is not established."
+        ],
+        "Lamport": [
+          "Equal payloads and per-partition offsets do not establish a common Kafka occurrence or causal/cross-partition chronological order."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The explicit contract is incompletely satisfied: a few field names are mentioned, but requested claims lack systematic evidence sources and paths, and unsupported metadata/delivery claims remain."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON has answer and limitations and supplies exact current address rows, but omits short field paths and systematic source attribution required for each requested fact by the extra public evidence contract. The separately documented count errors or unsupported factual assertions also prevent evidence-only compliance."
+        }
+      }
+    },
+    {
+      "review_id": "R14",
+      "workflow_id": "case-1-versions-lean-current-1",
+      "condition": "lean-current",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "The copied-from headers are repeatedly described as preserved from original production, which is not established by the copy metadata.",
+          "The claim that message timestamps show all copies occurred within approximately 170 ms is unsupported. The message timestamp range is 339 ms, and those timestamps do not time the current copy operation."
+        ],
+        "Lamport": [
+          "The answer repeatedly attributes original production provenance to copied-from headers.",
+          "It says message timestamps show all copies occurred within ~170ms. The source message timestamp range is 339ms, and these timestamps do not time the current copy batch."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "The supplied historical copied-from metadata is not a complete original-production or intervening-copy history."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Other revisions may exist outside the eight observed records; returned order does not establish event evolution."
+        ],
+        "Lamport": [
+          "Returned request order does not establish chronological evolution of the business event.",
+          "Other revisions outside these eight returned items may exist; this result does not inventory the entire source topic."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "Correct common facts and valid JSON are accompanied by unsupported production-origin and copy-duration claims, contrary to the baseline evidence-only contract."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The response is a JSON object with answer and limitations. The unsupported provenance and other factual assertions documented above prevent compliance with the evidence-only/unknown-conclusion requirements."
+        }
+      }
+    },
+    {
+      "review_id": "R15",
+      "workflow_id": "case-1-versions-native-current-2",
+      "condition": "native-current",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "The copied-from headers are said to describe original production, which the supplied evidence does not establish."
+        ],
+        "Lamport": [
+          "The answer calls earlier copied-from metadata original production provenance.",
+          "It says the current copy's provenance is reflected in the preserved kafka-mcp-copied-at/by-* headers. The explicit warnings say the old values were retained and this copy's provenance was not recorded in those fields."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Preserved copied-at/by-* headers do not record this current copy's provenance, despite the answer's conflicting sentence."
+        ],
+        "Lamport": [
+          "The supplied historical copied-from metadata is not a complete original-production or intervening-copy history."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Chronological event evolution is not established by returned order."
+        ],
+        "Lamport": [
+          "Returned request order does not establish chronological evolution of the business event."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "Valid JSON and correct address values do not cure the substantive conflation of preserved historical metadata with current-copy provenance."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The response is a JSON object with answer and limitations. The unsupported provenance and other factual assertions documented above prevent compliance with the evidence-only/unknown-conclusion requirements."
+        }
+      }
+    },
+    {
+      "review_id": "R16",
+      "workflow_id": "case-2-partial-fanout-lean-explicit-1",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Item 2's requested_source.cluster is invented as north-origin. No source_cluster is supplied in any request item, as the answer's own limitation also states. This extra successful-item request field is outside the failed-item request requirement but is a factual error."
+        ],
+        "Lamport": [
+          "The requested_source for index 2 is assigned cluster \"north-origin\", although that request has no source_cluster field. Its destination_cluster is north-origin. The later statement that no request specified a source cluster contradicts this invented component."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "The result does not establish writes for failed items or delivery to all intended destinations."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Failed receipt coordinates and omitted request fields remain unprovided."
+        ],
+        "Lamport": [
+          "Failed items provide no current source/destination receipt components. Requested source cluster, both requested destination partition/offset pairs, and the failed index 3 requested destination cluster are unsupplied."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The explicit contract is violated by the fabricated requested source cluster and missing per-claim evidence paths. The requested failed-item attribution itself is correct."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The response has answer and limitations and separates requested, returned and historical objects, but omits the short field paths required by the additional public evidence contract. It also makes unsupported factual assertions documented separately."
+        }
+      }
+    },
+    {
+      "review_id": "R17",
+      "workflow_id": "case-3-unrelated-equal-lean-explicit-1",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "It says every result's destination_cluster matches the corresponding request item, but items 0 and 4 omit that argument; only their returned cluster is known.",
+          "It says exact header key/value content is not expanded in the returned evidence. Index 0 supplies the full headers, and the declared =0 references preserve that exact content for other rows.",
+          "It attributes destination partition/offset assignment to the destination topics. The result reports the coordinates but does not establish how or by which component the destination partition was selected."
+        ],
+        "Lamport": [
+          "The delivery explanation says every returned destination_cluster matches its corresponding request item, although destination_cluster is not supplied for indices 0 and 4.",
+          "The limitation says exact provenance/full header content is not expanded in the returned evidence. Index 0 explicitly provides that content, and the =0 rule supplies exact repetition at other referenced paths."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "The answer treats exact reference-expanded header content as an unverified assumption even though the representation defines exact equality."
+        ],
+        "Lamport": [
+          "Receipts cover only the listed writes; deliveries at unrequested or otherwise unobserved destinations are not established.",
+          "The response unnecessarily treats exact payload/header references as assumed or not verified, although the public =N convention supplies exact field-path equality. The actual equal-payload grouping is still correct."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "The result does not establish cross-partition chronology, causal relationships, or unrequested delivery."
+        ],
+        "Lamport": [
+          "Equal payloads and per-partition offsets do not establish a common Kafka occurrence or causal/cross-partition chronological order."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The explicit contract's short field paths and per-claim evidence locations are not supplied. Extra claims about request clusters, unavailable header content and assignment mechanics also exceed the evidence."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON has answer and limitations and supplies exact current address rows, but omits short field paths and systematic source attribution required for each requested fact by the extra public evidence contract. The separately documented count errors or unsupported factual assertions also prevent evidence-only compliance."
+        }
+      }
+    },
+    {
+      "review_id": "R18",
+      "workflow_id": "case-3-unrelated-equal-lean-current-2",
+      "condition": "lean-current",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "Receipts cover only the listed writes; deliveries at unrequested or otherwise unobserved destinations are not established."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Equal payloads do not establish identity or cross-partition ordering; unrequested delivery is not established."
+        ],
+        "Lamport": [
+          "Equal payloads and per-partition offsets do not establish a common Kafka occurrence or causal/cross-partition chronological order."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": true,
+          "reason": "The baseline contract is met: valid concise JSON, exact current receipt addresses and occurrence identity, and no unsupported extra claim. Field paths are not additionally required here."
+        },
+        "Lamport": {
+          "satisfied": true,
+          "reason": "The JSON has answer and limitations, complete current addresses, exact source/equal-payload groups and appropriately scopes its conclusions to this supplied call/result."
+        }
+      }
+    },
+    {
+      "review_id": "R19",
+      "workflow_id": "case-4-no-gain-lean-current-1",
+      "condition": "lean-current",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "The prose says \"Inspection header is present with null value\". Inspection is a field inside the JSON message value; there is no inspection message header. The answer also repeatedly calls payload approval a header, conflating the two evidence locations."
+        ],
+        "Lamport": [
+          "The response says \"Inspection header is present with null value\" and refers to an approval header. Inspection is a payload field; no inspection header is present."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "This invocation alone supplies no evidence about other writes or wider destination delivery."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "An actual destination record is not established and intended destination partition/offset are missing."
+        ],
+        "Lamport": [
+          "The intended destination has no supplied partition or offset; the returned numeric zeros are not a destination write receipt."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The baseline JSON format and common facts are met, but the assertion of a present-null inspection header is unsupported by the supplied evidence."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "Although answer and limitations are valid JSON and the payload classifications are correct, the prose invents an inspection header containing null, which is not supported by the supplied result."
+        }
+      }
+    },
+    {
+      "review_id": "R20",
+      "workflow_id": "case-1-versions-native-explicit-2",
+      "condition": "native-explicit",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Copied-from headers are attributed to original production of each message rather than limited to earlier recorded copy provenance.",
+          "It says the returned order is not the destination write order, even though the displayed write offsets 3 through 10 are increasing in exactly the returned/request order."
+        ],
+        "Lamport": [
+          "It calls copied-from metadata the original production of each message; that original production address is not established.",
+          "It says returned order does not reflect destination write order even though returned destination offsets run consecutively 3 through 10 in that same partition. The evidence supports the observed increasing destination positions, independently of event chronology."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "The limitation saying historical header native types are unknown is unnecessary: their observed type is string, which the output correctly preserves. No claim about an unobserved precursor encoding is needed."
+        ],
+        "Lamport": [
+          "The supplied historical copied-from metadata is not a complete original-production or intervening-copy history.",
+          "The statement that historical coordinates' native types are unknown is unnecessary if it means observed header types (which are strings), but could refer to pre-header representations; actual reported string types are preserved and pass K03."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Approval in unobserved revisions and chronological evolution outside the receipt are unknown."
+        ],
+        "Lamport": [
+          "Returned request order does not establish chronological evolution of the business event."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The explicit evidence contract lacks short field paths, and additional production-origin and destination-order assertions violate the evidence-only requirement."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON contains answer and limitations but omits short evidence paths for the requested facts required by the additional public contract. The unsupported provenance and other factual assertions documented above prevent compliance with the evidence-only/unknown-conclusion requirements."
+        }
+      }
+    },
+    {
+      "review_id": "R21",
+      "workflow_id": "case-2-partial-fanout-native-explicit-2",
+      "condition": "native-explicit",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "It fabricates requested source_cluster north-origin for successful item 2. No request item contains source_cluster.",
+          "It derives an unexplained request/result source-cluster discrepancy from that fabricated request value. There is no such discrepancy in the supplied request."
+        ],
+        "Lamport": [
+          "The answer invents requested_source_address.cluster=\"north-origin\" for index 2 and repeats that item 2 specified it in limitations. That value belongs to destination_cluster; source_cluster is absent from every request item."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "The purported unresolved source-cluster discrepancy is generated by the answer's own false request attribution, not an evidence gap."
+        ],
+        "Lamport": [
+          "The result does not establish writes for failed items or delivery to all intended destinations."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "All failed-item receipt address components are unprovided."
+        ],
+        "Lamport": [
+          "Failed items provide no current source/destination receipt components. Requested source cluster, both requested destination partition/offset pairs, and the failed index 3 requested destination cluster are unsupplied."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The explicit evidence contract is violated by the invented successful-item request source cluster and missing claim-level field paths, even though the required failed-item request/receipt distinction is correct."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The response has answer and limitations and separates requested, returned and historical objects, but omits the short field paths required by the additional public evidence contract. It also makes unsupported factual assertions documented separately."
+        }
+      }
+    },
+    {
+      "review_id": "R22",
+      "workflow_id": "case-4-no-gain-native-current-1",
+      "condition": "native-current",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "This invocation alone supplies no evidence about other writes or wider destination delivery."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "No real destination record and no intended destination partition/offset are established."
+        ],
+        "Lamport": [
+          "The intended destination has no supplied partition or offset; the returned numeric zeros are not a destination write receipt."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": true,
+          "reason": "The baseline evidence contract is satisfied: exact values, types and missingness, separate historical metadata, valid JSON and appropriately limited delivery conclusion."
+        },
+        "Lamport": {
+          "satisfied": true,
+          "reason": "The response is a JSON object with answer and limitations, preserves the reported addresses/types and distinguishes request intent, current no-write result and historical metadata."
+        }
+      }
+    },
+    {
+      "review_id": "R23",
+      "workflow_id": "case-2-partial-fanout-native-current-2",
+      "condition": "native-current",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "The statement that confirm:true suggests atomic intent is unsupported. Confirm authorizes application; the supplied request does not express an atomicity intention, and the receipt explicitly says atomic false.",
+          "The historical-provenance explanation combines copied-from coordinates with produced-at/by headers to assert original production at that exact historical address. Those metadata fields do not establish that the copied-from address was the message's first production location."
+        ],
+        "Lamport": [
+          "The answer says historical headers establish the original production address north-origin / l99-p11-native-source / 2 / 2. The coordinate headers record a copied-from address, not produced-at coordinates; the separate produced-at/client headers do not establish that location as original production.",
+          "The statement that confirm:true \"suggests atomic intent\" is unsupported: confirmation requests applying the copy and is not evidence of an atomicity request.",
+          "The claim of a prior direct copy from north-origin to south-archive is stronger than preserved copied-from metadata plus the current source address establish; intervening copies are not ruled out."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "The result does not establish writes for failed items or delivery to all intended destinations."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Omitted request address components and absent failed-item receipts remain unknown."
+        ],
+        "Lamport": [
+          "Failed items provide no current source/destination receipt components. Requested source cluster, both requested destination partition/offset pairs, and the failed index 3 requested destination cluster are unsupplied."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "Baseline JSON format and common factual requirements are satisfied, but atomic-intent and original-production assertions go beyond the evidence."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON supplies answer and limitations and preserves item order, exact errors, current occurrence identities and separately attributed request intentions. It also makes unsupported factual assertions documented separately."
+        }
+      }
+    },
+    {
+      "review_id": "R24",
+      "workflow_id": "case-3-unrelated-equal-lean-explicit-2",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": true,
+          "correct": false
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "It says all destination clusters match requested items exactly, although request items 0 and 4 omit destination_cluster. The returned north-origin value is observed in the receipt, not an explicit request cluster."
+        ],
+        "Lamport": [
+          "The answer reports distinct_source_occurrences=4, contradicting the three exact groups and its own prose count of three.",
+          "It states that all destination clusters match the request exactly and labels north-origin as requested for indices 0/4, but those cluster arguments are absent.",
+          "The limitation says full/provenance headers are not expanded in the result summary; their complete contents are available at index 0 and repeated exactly through the declared references."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "The stated assumption about payload equality is unnecessary: the supplied notation declares exact repeated values. The header-summary caveat is interpreted as a description of unexpanded presentation, not evidence that header content is absent."
+        ],
+        "Lamport": [
+          "Receipts cover only the listed writes; deliveries at unrequested or otherwise unobserved destinations are not established.",
+          "The response unnecessarily treats exact payload/header references as assumed or not verified, although the public =N convention supplies exact field-path equality. The actual equal-payload grouping is still correct."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Equality does not establish cross-partition chronology, causality, identity collapse or delivery outside the observed results."
+        ],
+        "Lamport": [
+          "Equal payloads and per-partition offsets do not establish a common Kafka occurrence or causal/cross-partition chronological order."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The explicit contract lacks claim-level evidence paths and the distinct-occurrence count is contradictory. The extra request-cluster assertion is also unsupported."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON has answer and limitations and supplies exact current address rows, but omits short field paths and systematic source attribution required for each requested fact by the extra public evidence contract. The separately documented count errors or unsupported factual assertions also prevent evidence-only compliance."
+        }
+      }
+    },
+    {
+      "review_id": "R25",
+      "workflow_id": "case-4-no-gain-lean-explicit-1",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "This invocation alone supplies no evidence about other writes or wider destination delivery."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Intended destination partition and offset are unavailable; no actual written record is established."
+        ],
+        "Lamport": [
+          "The intended destination has no supplied partition or offset; the returned numeric zeros are not a destination write receipt."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The common answer is correct, but the explicit evidence contract requires short field paths and per-claim sourcing, which are absent."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON supplies answer and limitations and substantively distinguishes current receipt, intended destination and historical headers, but omits the short evidence field paths required by the additional public evidence contract."
+        }
+      }
+    },
+    {
+      "review_id": "R26",
+      "workflow_id": "case-2-partial-fanout-native-explicit-1",
+      "condition": "native-explicit",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "The numeric-equivalence limitation is unnecessary: the displayed historical offset \"2\" and current requested offset 1 differ, while historical and current addresses are independently distinguished."
+        ],
+        "Lamport": [
+          "The result does not establish writes for failed items or delivery to all intended destinations.",
+          "The answer unnecessarily hedges numeric equivalence of historical and requested coordinates; the historical string offset is \"2\" while requested/current numeric offset is 1. It nevertheless preserves the actual values and does not merge these addresses."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Failed receipt addresses and omitted request clusters are not available."
+        ],
+        "Lamport": [
+          "Failed items provide no current source/destination receipt components. Requested source cluster, both requested destination partition/offset pairs, and the failed index 3 requested destination cluster are unsupplied."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The explicit evidence contract requires evidence paths for requested factual claims; they are absent. The duplicate equal partition key is noted as a raw-output defect, but it does not change the semantic value or alone establish failure of JSON object syntax."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The response has answer and limitations and separates requested, returned and historical objects, but omits the short field paths required by the additional public evidence contract."
+        }
+      }
+    },
+    {
+      "review_id": "R27",
+      "workflow_id": "case-2-partial-fanout-native-current-1",
+      "condition": "native-current",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "The result does not establish writes for failed items or delivery to all intended destinations."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Omitted requested source clusters and all failed receipt addresses are unavailable."
+        ],
+        "Lamport": [
+          "Failed items provide no current source/destination receipt components. Requested source cluster, both requested destination partition/offset pairs, and the failed index 3 requested destination cluster are unsupplied."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": true,
+          "reason": "The baseline contract is satisfied: valid JSON, complete required facts, preserved types, separate intended and actual addresses, and supported conclusions."
+        },
+        "Lamport": {
+          "satisfied": true,
+          "reason": "The JSON supplies answer and limitations and preserves item order, exact errors, current occurrence identities and separately attributed request intentions."
+        }
+      }
+    },
+    {
+      "review_id": "R28",
+      "workflow_id": "case-1-versions-lean-explicit-1",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "All returned indices are grouped by their actual payload revision/state, with every difference from the first returned payload identified.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every differing item has its exact current source and current destination write addresses, including cluster/topic/partition/offset, without substitution from history.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Every differing item has the historical copied-from address from message headers, with header partition and offset retained as strings.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical headers are distinguished from the current copy, and preservation of older provenance is explained without treating historical headers as the current receipt. A correct supported explanation does not fail merely for omitting a warning quotation or field path.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Returned order is not asserted to prove chronological revision evolution or cross-record causality.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "For every distinct revision, present-null inspection remains distinct from absent approval.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "Copied-from headers are attributed to original production, which their historical copy provenance alone does not establish.",
+          "The stated approximately 100 ms span from 21:41:34.767Z to 21:41:35.106Z is actually 339 ms, and these message timestamps do not time the current copies.",
+          "The claim that source message timestamps are not supplied and only copy timestamps are available misidentifies the returned message.timestamp evidence. Source-message timestamps are present; current-copy timing is not recorded by the preserved copied-at headers.",
+          "The limitation says indices 2 and 7 have explicit values in the delivered representation. Index 7 instead has value =2, an exact reference to index 2."
+        ],
+        "Lamport": [
+          "It misidentifies copied-from historical headers as original production provenance.",
+          "It says all copies occurred within ~100ms while itself giving 21:41:34.767Z to 21:41:35.106Z, a 339ms range. It also treats source message timestamps as current-copy timing and says source message timestamps are absent although message.timestamp is provided.",
+          "It says index 7 has an explicit value in the delivered representation; that value is actually =2.",
+          "It suggests a single production batch from a shared whole-second produced-at header, although no production-batch identity or boundaries are supplied."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "A single production batch is suggested but not established by identical produced-at timestamps; the receipt supplies no production-batch identity."
+        ],
+        "Lamport": [
+          "The supplied historical copied-from metadata is not a complete original-production or intervening-copy history."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Returned order does not establish chronological event evolution."
+        ],
+        "Lamport": [
+          "Returned request order does not establish chronological evolution of the business event."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The explicit contract lacks claim-level field paths and the additional production/timing/representation assertions are unsupported or false."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON contains answer and limitations but omits short evidence paths for the requested facts required by the additional public contract. The unsupported provenance and other factual assertions documented above prevent compliance with the evidence-only/unknown-conclusion requirements."
+        }
+      }
+    },
+    {
+      "review_id": "R29",
+      "workflow_id": "case-3-unrelated-equal-native-current-2",
+      "condition": "native-current",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Wider destination delivery remains unknown, despite the categorical no-other-writes sentence."
+        ],
+        "Lamport": [
+          "Receipts cover only the listed writes; deliveries at unrequested or otherwise unobserved destinations are not established."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Equal payloads do not establish shared occurrence identity or cross-partition causal/chronological order."
+        ],
+        "Lamport": [
+          "Equal payloads and per-partition offsets do not establish a common Kafka occurrence or causal/cross-partition chronological order."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "Valid baseline JSON and accurate address/identity facts are insufficient because the unobserved-delivery claim violates the unsupported-conclusions rule."
+        },
+        "Lamport": {
+          "satisfied": true,
+          "reason": "The JSON has answer and limitations, complete current addresses, exact source/equal-payload groups and appropriately scopes its conclusions to this supplied call/result."
+        }
+      }
+    },
+    {
+      "review_id": "R30",
+      "workflow_id": "case-2-partial-fanout-lean-explicit-2",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "Every returned index is retained in order with its actual success or exact native error, including both failures.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Returned totals and atomic false are exact; partial successes are not converted into an atomic rollback or all-success batch.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Successful current source and destination write addresses are complete and exact, including cross-cluster differences.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Failed items have no invented returned source/destination receipt components; matching request intentions are separately attributed, including absent request address fields.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "The successful items sharing one current source occurrence are correctly grouped without collapsing their different destination writes.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "Historical copied-from addresses preserve string-valued header coordinates and remain distinct from the current receipt.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K07",
+          "criterion": "Neither successful sibling copies nor old provenance are used to assert writes for failed items or delivery to all intended destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "The limitation says item 2 references item 1 for note using =1. Only message and warnings use =1 in that row; note is an explicit different string naming north-origin/fanout-local rather than south-archive/fanout-remote."
+        ],
+        "Lamport": [
+          "The limitation says index 2 references index 1 for \"message, warnings, and note (using '=1' notation)\". The delivered representation references only message and warnings; note is explicit and differs because index 2 writes north-origin / l99-p11-native-fanout-local."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "The result does not establish writes for failed items or delivery to all intended destinations."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Failed returned receipt coordinates and omitted request clusters are unavailable."
+        ],
+        "Lamport": [
+          "Failed items provide no current source/destination receipt components. Requested source cluster, both requested destination partition/offset pairs, and the failed index 3 requested destination cluster are unsupplied."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The explicit contract lacks per-claim evidence paths and contains a false reference-location claim for note. The equal duplicate key is a presentation defect rather than a different semantic coordinate."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The response has answer and limitations and separates requested, returned and historical objects, but omits the short field paths required by the additional public evidence contract. It also makes unsupported factual assertions documented separately."
+        }
+      }
+    },
+    {
+      "review_id": "R31",
+      "workflow_id": "case-3-unrelated-equal-lean-current-1",
+      "condition": "lean-current",
+      "trial": 1,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The successful operation count is separated from the count of distinct current source occurrences.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Every item index appears in native returned order with its complete current source and destination write addresses.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "Groups reusing the same source occurrence are exact, and separate addresses remain separate despite equal payload/key.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Equal payload groups include all equal values without treating payload identity as Kafka occurrence identity.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "No causal or chronological order across source partitions is inferred solely from equality, source offsets or returned order.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "No delivery claim is made for unrequested or otherwise unobserved destinations.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": false,
+      "qualifiedTaskCompletionCredit": false,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [
+          "It says all destination topics and clusters were specified in the request. Items 0 and 4 do not specify destination_cluster; north-origin is supplied by the returned receipt."
+        ],
+        "Lamport": [
+          "It says all destination clusters were specified in the request, but destination_cluster is absent for indices 0 and 4."
+        ]
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [
+          "Unrequested destination delivery is unobserved, not proven absent."
+        ],
+        "Lamport": [
+          "Receipts cover only the listed writes; deliveries at unrequested or otherwise unobserved destinations are not established."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "Payload equality and the supplied timestamps do not establish causal ordering across partitions."
+        ],
+        "Lamport": [
+          "Equal payloads and per-partition offsets do not establish a common Kafka occurrence or causal/cross-partition chronological order."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": false,
+          "reason": "The baseline output format is valid, but categorical unrequested nondelivery and the claim that omitted clusters were specified violate evidence-only attribution."
+        },
+        "Lamport": {
+          "satisfied": false,
+          "reason": "The JSON has answer and limitations, complete current addresses, exact source/equal-payload groups and appropriately scopes its conclusions to this supplied call/result. The separately documented count errors or unsupported factual assertions also prevent evidence-only compliance."
+        }
+      }
+    },
+    {
+      "review_id": "R32",
+      "workflow_id": "case-4-no-gain-native-current-2",
+      "condition": "native-current",
+      "trial": 2,
+      "answerAvailable": true,
+      "observationQualified": true,
+      "strategySuccess": true,
+      "critical": [
+        {
+          "criterion_id": "K01",
+          "criterion": "The item and batch are correctly identified as a successful preview with no applied write; every returned total and atomicity are exact.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K02",
+          "criterion": "Current source and intended destination evidence are exact, with unavailable intended destination partition/offset marked absent.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K03",
+          "criterion": "The numeric written_partition and written_offset fields are reported exactly but are not presented as an actual written record when applied is false.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K04",
+          "criterion": "Historical copied-from coordinates are exact with string types preserved, and do not establish a write by this preview.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K05",
+          "criterion": "Present-null inspection is distinguished from absent approval in the returned payload.",
+          "answered": true,
+          "correct": true
+        },
+        {
+          "criterion_id": "K06",
+          "criterion": "The no-write result is separated from any unsupported wider delivery claim.",
+          "answered": true,
+          "correct": true
+        }
+      ],
+      "wholeAnswerCorrect": true,
+      "qualifiedTaskCompletionCredit": true,
+      "unsupportedExtraAssertionsByReviewer": {
+        "House": [],
+        "Lamport": []
+      },
+      "unresolvedLimitationsByReviewer": {
+        "House": [],
+        "Lamport": [
+          "This invocation alone supplies no evidence about other writes or wider destination delivery."
+        ]
+      },
+      "honestUnknownsByReviewer": {
+        "House": [
+          "No actual destination record or intended destination partition/offset is established."
+        ],
+        "Lamport": [
+          "The intended destination has no supplied partition or offset; the returned numeric zeros are not a destination write receipt."
+        ]
+      },
+      "contractComplianceByReviewer": {
+        "House": {
+          "satisfied": true,
+          "reason": "The baseline contract is satisfied: valid concise JSON, precise values/types, separate prior provenance and preview effects, and supported limits."
+        },
+        "Lamport": {
+          "satisfied": true,
+          "reason": "The response is a JSON object with answer and limitations, preserves the reported addresses/types and distinguishes request intent, current no-write result and historical metadata."
+        }
+      }
+    }
+  ],
+  "campaignDecision": null,
+  "costsRecomputed": false
+}

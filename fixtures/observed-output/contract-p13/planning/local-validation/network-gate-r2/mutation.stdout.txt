@@ -1,0 +1,25 @@
+✖ P13 network gate uses current proc inventory despite a retained host sysfs mount (3.576161ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 189.56709
+
+✖ failing tests:
+
+test at tests/contract-p13-driver.test.ts:2:941
+✖ P13 network gate uses current proc inventory despite a retained host sysfs mount (3.576161ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (/workspace/scratch/0bf89586e39f/p13-network-gate/tests/contract-p13-driver.test.ts:196:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /non-loopback/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

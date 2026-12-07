@@ -1,0 +1,51 @@
+{
+  "schema": "p13-current-network-gate-preservation-1",
+  "baseCommit": "756a31acc59dd102f13332149b1ab4994ba685ea",
+  "scope": "Pure/fake tests only; no privilege changes, native client, provider, key or CI execution",
+  "mutation": "Replace exact loopback-only inventory with lo membership, allowing an addressless eth0",
+  "mutationRejected": true,
+  "restoredByteExact": true,
+  "checks": [
+    {
+      "label": "mutation",
+      "exitCode": 1
+    },
+    {
+      "label": "restored-tests",
+      "exitCode": 0
+    },
+    {
+      "label": "typecheck",
+      "exitCode": 0
+    },
+    {
+      "label": "structure",
+      "exitCode": 0
+    }
+  ],
+  "tests": 13,
+  "historicalPinsUnchanged": 70,
+  "originalArtifactSHA256": "267308e555d87134fb67835ad940ebb19655046637e82bf07359842015851bef",
+  "files": [
+    {
+      "file": "scripts/observed-output/contract-p13/plan.mjs",
+      "bytes": 18372,
+      "sha256": "45550bbcf54d03d8ed94ce2dd113647014ab8b29169c99e0d1ca9f4bee91f8e3"
+    },
+    {
+      "file": "scripts/observed-output/contract-p13/native-run.mjs",
+      "bytes": 24052,
+      "sha256": "9a669520e86d9ca70c2461edbe272f24a1e7be2c27458ba4a10385bbaba70700"
+    },
+    {
+      "file": "scripts/observed-output/contract-p13/admission.mjs",
+      "bytes": 20919,
+      "sha256": "9fe51520d2b11b95e787e535284864deebbf5981f5b60e2a6631c0ebe6c9b2e0"
+    },
+    {
+      "file": "tests/contract-p13-driver.test.ts",
+      "bytes": 23055,
+      "sha256": "1c0c8ee4515b623c9983519a7055301d78ad73ee3b813c185e4154b547e9529f"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "contract-p13-frozen-view-sizes-1",
+  "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+  "cases": [
+    {
+      "caseID": "case-1-versions",
+      "nativeBytes": 21519,
+      "leanBytes": 11810,
+      "byteReduction": 0.45118267577489657,
+      "singletonByteIdentical": false
+    },
+    {
+      "caseID": "case-2-partial-fanout",
+      "nativeBytes": 5799,
+      "leanBytes": 3603,
+      "byteReduction": 0.3786859803414382,
+      "singletonByteIdentical": false
+    },
+    {
+      "caseID": "case-3-unrelated-equal",
+      "nativeBytes": 7319,
+      "leanBytes": 3762,
+      "byteReduction": 0.48599535455663345,
+      "singletonByteIdentical": false
+    },
+    {
+      "caseID": "case-4-no-gain",
+      "nativeBytes": 2728,
+      "leanBytes": 2728,
+      "byteReduction": 0.0,
+      "singletonByteIdentical": true
+    }
+  ],
+  "meaning": "UTF-8 evidence-view byte sizes, not full SDK token usage, not a semantic score. Each original/candidate reused unchanged across both contracts and both trials."
+}

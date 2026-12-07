@@ -1,0 +1,103 @@
+{
+  "schema": "contract-p13-ci-network-bootstrap-1",
+  "mode": "fixture",
+  "isolation": "ci-network-only",
+  "mechanism": "fresh network namespace; original user, mount and PID namespaces; runner identity with zero capabilities and no_new_privs; loopback only",
+  "startedAtUtc": "2026-12-07T02:35:07.672832+00:00",
+  "completedAtUtc": "2026-12-07T02:35:07.674330+00:00",
+  "originalIdentity": {
+    "uid": [
+      1001,
+      1001,
+      1001,
+      1001
+    ],
+    "gid": [
+      1001,
+      1001,
+      1001,
+      1001
+    ],
+    "groups": [
+      4,
+      100,
+      116,
+      999,
+      1001
+    ],
+    "capabilities": {
+      "CapInh": "0000000000000000",
+      "CapPrm": "0000000000000000",
+      "CapEff": "0000000000000000",
+      "CapBnd": "000001ffffffffff",
+      "CapAmb": "0000000000000000"
+    },
+    "noNewPrivs": 0,
+    "pid": 2604,
+    "parentPID": 2603,
+    "namespaces": {
+      "net": "net:[4026531833]",
+      "user": "user:[4026531837]",
+      "mnt": "mnt:[4026531832]",
+      "pid": "pid:[4026531836]"
+    }
+  },
+  "droppedIdentity": {
+    "uid": [
+      1001,
+      1001,
+      1001,
+      1001
+    ],
+    "gid": [
+      1001,
+      1001,
+      1001,
+      1001
+    ],
+    "groups": [],
+    "capabilities": {
+      "CapInh": "0000000000000000",
+      "CapPrm": "0000000000000000",
+      "CapEff": "0000000000000000",
+      "CapBnd": "0000000000000000",
+      "CapAmb": "0000000000000000"
+    },
+    "noNewPrivs": 1,
+    "pid": 2635,
+    "parentPID": 2634,
+    "namespaces": {
+      "net": "net:[4026532750]",
+      "user": "user:[4026531837]",
+      "mnt": "mnt:[4026531832]",
+      "pid": "pid:[4026531836]"
+    }
+  },
+  "network": {
+    "interfaces": [
+      "lo"
+    ],
+    "loopbackFlags": 73,
+    "routesIPv4": "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT                                                       \n",
+    "routesIPv6": "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo\n00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000002 00000000 80200001       lo\n00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo\n"
+  },
+  "pythonInitialization": {
+    "isolated": 1,
+    "noSite": 1,
+    "bytecodeDisabled": true,
+    "optimize": 0
+  },
+  "inheritedFDsClosed": true,
+  "standardFDs": {
+    "0": {
+      "kind": "devnull"
+    },
+    "1": {
+      "kind": "pipe"
+    },
+    "2": {
+      "kind": "pipe"
+    }
+  },
+  "bootstrapSHA256": "2aae2b182c7f1419bc909c9cf87881b8dd9e53c7ea3b84223659859bffb514b9"
+}

@@ -1,0 +1,66 @@
+{
+  "agent": {
+    "utility-replay": {
+      "mode": "primary",
+      "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "prompt": "Answer the question using only the supplied native call and completed result. Distinguish requested arguments from facts reported by the result. Preserve occurrence identities and returned order. Treat unsupported conclusions as unknown. Return a concise JSON object with `answer` and `limitations`.",
+      "temperature": 0,
+      "permission": {
+        "*": "deny"
+      },
+      "options": {}
+    }
+  },
+  "mode": {},
+  "plugin": [],
+  "command": {},
+  "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "enabled_providers": [
+    "openrouter"
+  ],
+  "default_agent": "utility-replay",
+  "provider": {
+    "openrouter": {
+      "options": {
+        "extraBody": {
+          "provider": {
+            "only": [
+              "nvidia"
+            ],
+            "allow_fallbacks": false,
+            "require_parameters": true,
+            "max_price": {
+              "prompt": 0,
+              "completion": 0,
+              "request": 0
+            }
+          },
+          "reasoning": {
+            "enabled": false
+          }
+        },
+        "baseURL": "http://127.0.0.1:42943/api/v1",
+        "apiKey": "p13-local-917e6aefdd48c93c80a71e78f6191a98168e647eae96ba38"
+      }
+    }
+  },
+  "permission": {
+    "*": "deny"
+  },
+  "mcp": {},
+  "instructions": [],
+  "share": "disabled",
+  "autoupdate": false,
+  "snapshot": false,
+  "compaction": {
+    "auto": false,
+    "prune": false
+  },
+  "experimental": {
+    "openTelemetry": true
+  },
+  "small_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "lsp": false,
+  "formatter": false,
+  "username": "unknown"
+}

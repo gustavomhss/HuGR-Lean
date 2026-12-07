@@ -1,0 +1,4 @@
+Answer the question using only the supplied native call and completed result. Distinguish requested arguments from facts reported by the result. Preserve occurrence identities and returned order. Treat unsupported conclusions as unknown. Return a concise JSON object with `answer` and `limitations`.
+
+Explicit evidence contract:
+For each requested address, report its cluster, topic, partition and offset from the requested evidence source, preserving the observed value types. Mark components that the source does not provide. For each requested factual claim, identify whether its evidence comes from request arguments, the current returned receipt or historical metadata, and give a short field path. Keep a present null value distinct from an absent field. If the supplied evidence does not establish a proposition, record that conclusion as unknown. Do not fill missing returned facts from intended arguments or historical metadata.

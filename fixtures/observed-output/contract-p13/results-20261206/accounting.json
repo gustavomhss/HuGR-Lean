@@ -1,0 +1,329 @@
+{
+  "schema": "contract-p13-terminal-accounting-1",
+  "campaignID": "P13-20261206-contract-replication-1",
+  "recordedAt": "2026-12-07T03:23:38.335825+00:00",
+  "executionCommit": "42484dabc7c7411603714bc763e97bf464e21bbf",
+  "qualificationCommit": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+  "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+  "originalReportSHA256": "ef9aedac1c3dfc1ad96b294712f17458927c7612dde5e6d9980e410cbde71d39",
+  "slotLedgerSHA256": "ec805a06cbb89557455b31992449d51112bce191f715be0912c534cf86120141",
+  "completeSDKObservationForAllPlannedSlots": true,
+  "plannedSlots": 32,
+  "nativeWorkflowsAttempted": 32,
+  "recordedFinalAnswers": 32,
+  "qualifiedObservations": 32,
+  "observedSDKCalls": 32,
+  "nativeRetries": 0,
+  "uniqueSDKAttemptIdentities": 32,
+  "completeSDKUsage": {
+    "slots": 32,
+    "inputTokens": 86928,
+    "outputTokens": 30670,
+    "primaryTokens": 117598,
+    "reportedCost": 0
+  },
+  "transport": {
+    "gatewayDispatchAttempts": 32,
+    "gatewayForwardedRequests": 32,
+    "gatewayRejectedRequests": 0,
+    "completeHTTP200Responses": 32,
+    "gatewayViolationCount": 0,
+    "providerInternalRequestCount": null,
+    "independentBilledCost": null,
+    "gatewayUsageUnknownFlag": true
+  },
+  "reportedCostMeaning": "32 SDK/provider-metadata observations report zero cost; this is not an independent billing receipt.",
+  "condition": {
+    "native-current": {
+      "slots": 8,
+      "inputTokens": 25106,
+      "outputTokens": 7495,
+      "primaryTokens": 32601,
+      "reportedCost": 0
+    },
+    "lean-current": {
+      "slots": 8,
+      "inputTokens": 17478,
+      "outputTokens": 7383,
+      "primaryTokens": 24861,
+      "reportedCost": 0
+    },
+    "native-explicit": {
+      "slots": 8,
+      "inputTokens": 25986,
+      "outputTokens": 7919,
+      "primaryTokens": 33905,
+      "reportedCost": 0
+    },
+    "lean-explicit": {
+      "slots": 8,
+      "inputTokens": 18358,
+      "outputTokens": 7873,
+      "primaryTokens": 26231,
+      "reportedCost": 0
+    }
+  },
+  "withinContractComparisons": {
+    "current": {
+      "nativePrimaryTokens": 32601,
+      "leanPrimaryTokens": 24861,
+      "tokensSaved": 7740,
+      "fractionalReduction": 0.2374160301831232,
+      "completeTokenReductionAtLeast20Percent": true,
+      "semanticDecision": null,
+      "singletonIncluded": true
+    },
+    "explicit": {
+      "nativePrimaryTokens": 33905,
+      "leanPrimaryTokens": 26231,
+      "tokensSaved": 7674,
+      "fractionalReduction": 0.22633829818610823,
+      "completeTokenReductionAtLeast20Percent": true,
+      "semanticDecision": null,
+      "singletonIncluded": true
+    }
+  },
+  "byCaseWithinContract": [
+    {
+      "caseID": "case-1-versions",
+      "contract": "current",
+      "native": {
+        "slots": 2,
+        "inputTokens": 13138,
+        "outputTokens": 1969,
+        "primaryTokens": 15107,
+        "reportedCost": 0
+      },
+      "lean": {
+        "slots": 2,
+        "inputTokens": 8746,
+        "outputTokens": 2082,
+        "primaryTokens": 10828,
+        "reportedCost": 0
+      },
+      "tokensSaved": 4279,
+      "fractionalReduction": 0.28324617726881574
+    },
+    {
+      "caseID": "case-1-versions",
+      "contract": "explicit",
+      "native": {
+        "slots": 2,
+        "inputTokens": 13358,
+        "outputTokens": 2111,
+        "primaryTokens": 15469,
+        "reportedCost": 0
+      },
+      "lean": {
+        "slots": 2,
+        "inputTokens": 8966,
+        "outputTokens": 2091,
+        "primaryTokens": 11057,
+        "reportedCost": 0
+      },
+      "tokensSaved": 4412,
+      "fractionalReduction": 0.28521559247527317
+    },
+    {
+      "caseID": "case-2-partial-fanout",
+      "contract": "current",
+      "native": {
+        "slots": 2,
+        "inputTokens": 4258,
+        "outputTokens": 2810,
+        "primaryTokens": 7068,
+        "reportedCost": 0
+      },
+      "lean": {
+        "slots": 2,
+        "inputTokens": 3064,
+        "outputTokens": 2639,
+        "primaryTokens": 5703,
+        "reportedCost": 0
+      },
+      "tokensSaved": 1365,
+      "fractionalReduction": 0.19312393887945667
+    },
+    {
+      "caseID": "case-2-partial-fanout",
+      "contract": "explicit",
+      "native": {
+        "slots": 2,
+        "inputTokens": 4478,
+        "outputTokens": 2735,
+        "primaryTokens": 7213,
+        "reportedCost": 0
+      },
+      "lean": {
+        "slots": 2,
+        "inputTokens": 3284,
+        "outputTokens": 2829,
+        "primaryTokens": 6113,
+        "reportedCost": 0
+      },
+      "tokensSaved": 1100,
+      "fractionalReduction": 0.1525024261749619
+    },
+    {
+      "caseID": "case-3-unrelated-equal",
+      "contract": "current",
+      "native": {
+        "slots": 2,
+        "inputTokens": 5430,
+        "outputTokens": 1850,
+        "primaryTokens": 7280,
+        "reportedCost": 0
+      },
+      "lean": {
+        "slots": 2,
+        "inputTokens": 3388,
+        "outputTokens": 1798,
+        "primaryTokens": 5186,
+        "reportedCost": 0
+      },
+      "tokensSaved": 2094,
+      "fractionalReduction": 0.2876373626373626
+    },
+    {
+      "caseID": "case-3-unrelated-equal",
+      "contract": "explicit",
+      "native": {
+        "slots": 2,
+        "inputTokens": 5650,
+        "outputTokens": 2157,
+        "primaryTokens": 7807,
+        "reportedCost": 0
+      },
+      "lean": {
+        "slots": 2,
+        "inputTokens": 3608,
+        "outputTokens": 2114,
+        "primaryTokens": 5722,
+        "reportedCost": 0
+      },
+      "tokensSaved": 2085,
+      "fractionalReduction": 0.26706801588318174
+    },
+    {
+      "caseID": "case-4-no-gain",
+      "contract": "current",
+      "native": {
+        "slots": 2,
+        "inputTokens": 2280,
+        "outputTokens": 866,
+        "primaryTokens": 3146,
+        "reportedCost": 0
+      },
+      "lean": {
+        "slots": 2,
+        "inputTokens": 2280,
+        "outputTokens": 864,
+        "primaryTokens": 3144,
+        "reportedCost": 0
+      },
+      "tokensSaved": 2,
+      "fractionalReduction": 0.0006357279084552303
+    },
+    {
+      "caseID": "case-4-no-gain",
+      "contract": "explicit",
+      "native": {
+        "slots": 2,
+        "inputTokens": 2500,
+        "outputTokens": 916,
+        "primaryTokens": 3416,
+        "reportedCost": 0
+      },
+      "lean": {
+        "slots": 2,
+        "inputTokens": 2500,
+        "outputTokens": 839,
+        "primaryTokens": 3339,
+        "reportedCost": 0
+      },
+      "tokensSaved": 77,
+      "fractionalReduction": 0.02254098360655743
+    }
+  ],
+  "trialTotals": {
+    "1": {
+      "native-current": {
+        "slots": 4,
+        "inputTokens": 12553,
+        "outputTokens": 3766,
+        "primaryTokens": 16319,
+        "reportedCost": 0
+      },
+      "lean-current": {
+        "slots": 4,
+        "inputTokens": 8739,
+        "outputTokens": 3969,
+        "primaryTokens": 12708,
+        "reportedCost": 0
+      },
+      "native-explicit": {
+        "slots": 4,
+        "inputTokens": 12993,
+        "outputTokens": 3949,
+        "primaryTokens": 16942,
+        "reportedCost": 0
+      },
+      "lean-explicit": {
+        "slots": 4,
+        "inputTokens": 9179,
+        "outputTokens": 3984,
+        "primaryTokens": 13163,
+        "reportedCost": 0
+      }
+    },
+    "2": {
+      "native-current": {
+        "slots": 4,
+        "inputTokens": 12553,
+        "outputTokens": 3729,
+        "primaryTokens": 16282,
+        "reportedCost": 0
+      },
+      "lean-current": {
+        "slots": 4,
+        "inputTokens": 8739,
+        "outputTokens": 3414,
+        "primaryTokens": 12153,
+        "reportedCost": 0
+      },
+      "native-explicit": {
+        "slots": 4,
+        "inputTokens": 12993,
+        "outputTokens": 3970,
+        "primaryTokens": 16963,
+        "reportedCost": 0
+      },
+      "lean-explicit": {
+        "slots": 4,
+        "inputTokens": 9179,
+        "outputTokens": 3889,
+        "primaryTokens": 13068,
+        "reportedCost": 0
+      }
+    }
+  },
+  "contractTokenDifference": {
+    "native": 1304,
+    "lean": 1370,
+    "interaction": 66
+  },
+  "semanticQualityAndPromotionDecision": null,
+  "qualificationControlsExcluded": true,
+  "priorCampaigns": {
+    "P11": "terminal STOP; usage unknown, unchanged",
+    "P12": "terminal STOP; usage unknown, unchanged",
+    "combinedP11P12P13Usage": null
+  },
+  "limitations": [
+    "Four previously inspected controlled cases, not a holdout or production sample.",
+    "Repeated trials and criteria are dependent;32 positions do not constitute32 independent cases.",
+    "Complete SDK token observation includes input systems, delivered evidence and full final answers; inclusive token details are not added twice.",
+    "Gateway counts describe local outbound transport. Internal provider work and independent billing remain unobserved.",
+    "Token reduction alone does not establish preservation or semantic correctness."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "contract-p13-preparation-failure-1",
+  "campaignID": "P13-20261206-contract-replication-1",
+  "sourceCommit": "750289175ab6dbd6218ef8f1bde46566575e0458",
+  "ciRunID": 47734866251,
+  "ciAttempt": 1,
+  "ciConclusion": "failure",
+  "artifactID": 16022473702,
+  "archiveSHA256": "a9313aefe8fa7b38fc7d533da5230fd3b7d70127f19a4bd320a28c5ad6c45a0d",
+  "archiveBytes": 17407,
+  "archiveMembers": 29,
+  "verifiedManifestFiles": 28,
+  "failureStage": "Historical installation receipt was incorrectly associated with the current CI dependency root, before fixture output reservation",
+  "observedStderr": "Native installation and qualified source directories differ\n+ actual - expected\n\n+ '/tmp/l99-native-dependency-installer-source-20261206-r2'\n- '/tmp/louis100-p13-dependencies-47734866251-1'\n\n",
+  "secondaryFailure": "qualification.json absent because the driver stopped before native execution",
+  "qualificationComplete": false,
+  "realCampaignAdmitted": false,
+  "realCampaignStarted": false,
+  "realProviderInferenceRequests": 0,
+  "credentialTransport": "none",
+  "nativeWorkflowStarted": false,
+  "disposition": "Preserve this preparation failure. Pass the actual current installation receipt to the unchanged strict validator; retain and replay current provenance separately from the unchanged historical bundle. Require new exact-source qualification before any real admission.",
+  "rawJobLog": {
+    "archive": "job.zip",
+    "member": "job.txt",
+    "bytes": 92856,
+    "sha256": "6965573889580dfd021ef5a4e12be0bf79bcf0539e4cc6916f6f1d05446e772f",
+    "rewritten": false
+  },
+  "files": [
+    {
+      "file": "actions-artifacts.json",
+      "bytes": 899,
+      "sha256": "923c5d3c473b50e6f8b24e5058ab5e2f06ab2a007100b8c19f604359b5fc06eb"
+    },
+    {
+      "file": "actions-jobs.json",
+      "bytes": 3546,
+      "sha256": "86ef859197a53496ec227c62931de9bea117b829bdaf2a60809e6493233a58c0"
+    },
+    {
+      "file": "actions-run.json",
+      "bytes": 14776,
+      "sha256": "9f2f33e07ec35b76ce002d57201fb9cf80bebfdb822b59248277c04fc3bc99f5"
+    },
+    {
+      "file": "artifact.zip",
+      "bytes": 17407,
+      "sha256": "a9313aefe8fa7b38fc7d533da5230fd3b7d70127f19a4bd320a28c5ad6c45a0d"
+    },
+    {
+      "file": "job.zip",
+      "bytes": 19461,
+      "sha256": "fe78c83fb04ea3a6740d7847b28af87c0cef81f5c6347c22eadddce3118876d6"
+    }
+  ]
+}

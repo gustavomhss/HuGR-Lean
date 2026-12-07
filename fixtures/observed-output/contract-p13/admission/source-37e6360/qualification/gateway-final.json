@@ -1,0 +1,95 @@
+{
+  "schema": "contract-p13-gateway-1",
+  "mode": "fixture",
+  "stopped": false,
+  "closed": true,
+  "storageFailed": false,
+  "violations": [],
+  "totals": {
+    "dispatchAttempts": 2,
+    "forwardedRequests": 2,
+    "rejectedRequests": 0
+  },
+  "usageUnknown": true,
+  "forwardingMeaning": "ClientRequest finish is local transport completion, not remote acceptance or usage",
+  "slots": [
+    {
+      "slotID": "case-1-versions-native-current-1",
+      "ordinal": 1,
+      "reservedAt": "2026-12-07T02:35:09.913Z",
+      "closed": true,
+      "dispatchAttempts": 1,
+      "forwardedRequests": 1,
+      "rejectedRequests": 0,
+      "requestBodyComplete": true,
+      "upstreamHeadersReceived": true,
+      "upstreamComplete": true,
+      "upstreamTransportClosed": true,
+      "usageUnknown": true,
+      "violations": [],
+      "response": {
+        "statusCode": 200,
+        "contentType": "text/event-stream",
+        "bytes": 708,
+        "receivedBytes": 708,
+        "sha256": "7bb050d063faa467690393f4ceee0cced978f2c13a8b839835d388f112c1d187",
+        "complete": true,
+        "rawByteExact": true,
+        "credentialRedacted": false
+      },
+      "request": {
+        "bytes": 26902,
+        "sha256": "fa743f39d758d12c3d422295a8ed9816c51e4e23da17dc4994b88d725a84e22d",
+        "delivery": {
+          "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+          "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+          "deliveredSystemStrings": [
+            {
+              "bytes": 690,
+              "sha256": "6604bb38da6ab3d7a138e1074aabeceaa120d7bae82f783e8e00a802095e123f"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slotID": "case-1-versions-native-explicit-1",
+      "ordinal": 2,
+      "reservedAt": "2026-12-07T02:35:31.484Z",
+      "closed": true,
+      "dispatchAttempts": 1,
+      "forwardedRequests": 1,
+      "rejectedRequests": 0,
+      "requestBodyComplete": true,
+      "upstreamHeadersReceived": true,
+      "upstreamComplete": true,
+      "upstreamTransportClosed": true,
+      "usageUnknown": true,
+      "violations": [],
+      "response": {
+        "statusCode": 200,
+        "contentType": "text/event-stream",
+        "bytes": 708,
+        "receivedBytes": 708,
+        "sha256": "ad98e1db46e48f7a78e7f692976a1e47933cb50208a4736aaf2c3fd835247398",
+        "complete": true,
+        "rawByteExact": true,
+        "credentialRedacted": false
+      },
+      "request": {
+        "bytes": 27543,
+        "sha256": "3913fa4efe83fa8d6b017b620f6c07df96c401407bf636b1c1cfadf17aa4799a",
+        "delivery": {
+          "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+          "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+          "deliveredSystemStrings": [
+            {
+              "bytes": 1328,
+              "sha256": "43c29124091bfef124e3b4319ed16eb1bcd61043bca605f7f9679944936974db"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
