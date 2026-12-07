@@ -294,8 +294,16 @@ def verify_native_installation(console, evidence, env, area, diagnostic_sink=Non
     return result
 
 
-def prove(args, receipt, area, evidence):
+def native_environment():
+    """Use Python's ordinary no-write bytecode option; keep every integrity gate."""
     env = base.private_environment()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    return env
+
+
+def prove(args, receipt, area, evidence):
+    env = native_environment()
+    receipt["pythonBytecodeWrites"] = "disabled_by_standard_PYTHONDONTWRITEBYTECODE"
     check(os.environ.get("GITHUB_ACTIONS") == "true" and platform.system() == "Linux" and platform.machine() == "x86_64",
           "this qualification requires the declared hosted Linux runner")
     check(Path(env.get("HOME", "")).resolve() == Path.home().resolve(), "runner default HOME is required")

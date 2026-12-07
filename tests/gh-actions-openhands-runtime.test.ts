@@ -86,6 +86,24 @@ with tempfile.TemporaryDirectory(prefix='lean-openhands-lifecycle-') as folder:
             except smoke.ProofError:
                 rejected += 1
             result = {'rejected': rejected}
+        elif request['case'] == 'bytecode-setting':
+            before = os.environ.get('PYTHONDONTWRITEBYTECODE')
+            env = smoke.native_environment()
+            assert env['PYTHONDONTWRITEBYTECODE'] == '1' and 'OPENROUTER_API_KEY' not in env
+            assert os.environ.get('PYTHONDONTWRITEBYTECODE') == before
+            module = area / 'native_cache_probe.py'
+            module.write_text('answer = 42\n')
+            command = [sys.executable, '-c', 'import sys,native_cache_probe; assert sys.dont_write_bytecode and native_cache_probe.answer == 42']
+            checked = subprocess.run(command, env=env, cwd=area, capture_output=True, timeout=10)
+            assert (checked.returncode, checked.stdout, checked.stderr) == (0, b'', b'')
+            assert not (area / '__pycache__').exists()
+            import py_compile
+            cache = Path(py_compile.compile(str(module), doraise=True))
+            existing = cache.read_bytes()
+            checked = subprocess.run(command, env=env, cwd=area, capture_output=True, timeout=10)
+            assert (checked.returncode, checked.stdout, checked.stderr) == (0, b'', b'') and cache.read_bytes() == existing
+            assert module.read_text() == 'answer = 42\n'
+            result = {'coldImportWroteNoCache': True, 'existingCacheUnchanged': True, 'parentEnvironmentUnchanged': True}
         elif request['case'] == 'progress-privacy':
             conversations, completions = root / 'conversations', root / 'completions'
             session = conversations / ('a' * 32)
@@ -244,6 +262,11 @@ test("private settings are owner-only and never replace or delete another owner'
 
 test("artifacts cannot contain or be contained by native private state", () => {
   assert.deepEqual(probe("artifact-overlap"), { rejected: 13 });
+});
+
+test("ordinary Python no-write configuration prevents new import caches and preserves existing bytes", () => {
+  assert.deepEqual(probe("bytecode-setting"), { coldImportWroteNoCache: true,
+    existingCacheUnchanged: true, parentEnvironmentUnchanged: true });
 });
 
 test("a late proof failure cannot publish a passing native receipt", () => {

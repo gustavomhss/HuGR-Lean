@@ -260,6 +260,25 @@ initialization change before model inference. Verified native evidence is
 retained before the final host check, while any late failure still leaves the
 overall receipt failed and prevents publication of a qualified first view.
 
+The [ac3b199 diagnostic run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47724159106)
+failed at that post-version checkpoint, before activation or inference. Its
+snapshot comparison identifies only the `bytecode` category as changed: entries
+rose from 12,546 to 12,576 and bytes from 130,163,868 to 130,332,399. The other
+six category summaries, including Python source and distribution metadata,
+remained equal. These aggregate facts do not identify individual changed files
+or establish their harmlessness. The 5,553-byte ZIP has SHA-256
+`efd94e1d623f23a06864f12854044f2d0377f9599fd24227e35f3df62b85302b`.
+
+The ordinary console now receives Python's standard
+[`PYTHONDONTWRITEBYTECODE=1` setting](https://docs.python.org/3.12/using/cmdline.html#envvar-PYTHONDONTWRITEBYTECODE)
+for the version query and native harness invocation. This prevents automatic
+import-cache writes; it does not exclude bytecode from the manifest, remove
+existing files or establish a new baseline after execution. The official
+console bytes, native tool, model command and provider remain unchanged. This
+is an explicitly configured Python environment, not an untouched-default
+environment claim. Full before/after installation equality still determines
+whether the hosted native proof passes.
+
 After the harness exits, the private observer omits unrelated startup reads and
 writes before decoding the trace. It preserves execution and process-creation
 events and the
