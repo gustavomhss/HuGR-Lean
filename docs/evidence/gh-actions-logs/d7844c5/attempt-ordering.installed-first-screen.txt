@@ -1,0 +1,90 @@
+GitHub Actions — compact evidence
+3412 original lines; 6 observed job blocks. Job IDs and conclusions: unknown.
+235 bytes of native progress controls retained in original source line 1.
+UNKNOWN STEP is the native label; matching commands below are anchors, not inferred steps.
+L numbers refer to the original returned by the recovery receipt. Controls are escaped for safe display.
+
+Emitted failure — #6 build (windows-latest) | UNKNOWN STEP | L3034–L3076
+  L3034 2026-12-05T05:13:50.1827838Z --- FAIL: TestPrepareFeatureFlagWorkerEnv (0.00s)
+  L3035 2026-12-05T05:13:50.1829054Z     --- FAIL: TestPrepareFeatureFlagWorkerEnv/strips_raw_auth_tokens,_sets_presence_marker,_and_absolutizes_relative_paths (0.00s)
+  L3036 2026-12-05T05:13:50.1844282Z         feature_flags_test.go:507: 
+  L3037 2026-12-05T05:13:50.1885608Z             	Error Trace:	D:/a/cli/cli/internal/ghcmd/feature_flags_test.go:507
+  L3038 2026-12-05T05:13:50.1902554Z             	Error:      	Not equal: 
+  L3039 2026-12-05T05:13:50.1904159Z             	            	expected: "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\TestPrepareFeatureFlagWorkerEnv2478346470\\001\\rel-config"
+  L3040 2026-12-05T05:13:50.1908308Z             	            	actual  : "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPrepareFeatureFlagWorkerEnv2478346470\\001\\rel-config"
+  L3041 2026-12-05T05:13:50.1909276Z             	            	
+  L3042 2026-12-05T05:13:50.1909767Z             	            	Diff:
+  L3043 2026-12-05T05:13:50.1910322Z             	            	--- Expected
+  L3044 2026-12-05T05:13:50.1910860Z             	            	+++ Actual
+  L3045 2026-12-05T05:13:50.1911383Z             	            	@@ -1 +1 @@
+  L3046 2026-12-05T05:13:50.1912789Z             	            	-C:\Users\runneradmin\AppData\Local\Temp\TestPrepareFeatureFlagWorkerEnv2478346470\001\rel-config
+  L3047 2026-12-05T05:13:50.1914457Z             	            	+C:\Users\RUNNER~1\AppData\Local\Temp\TestPrepareFeatureFlagWorkerEnv2478346470\001\rel-config
+  L3048 2026-12-05T05:13:50.1915962Z             	Test:       	TestPrepareFeatureFlagWorkerEnv/strips_raw_auth_tokens,_sets_presence_marker,_and_absolutizes_relative_paths
+  L3049 2026-12-05T05:13:50.1916956Z         feature_flags_test.go:508: 
+  L3050 2026-12-05T05:13:50.1917790Z             	Error Trace:	D:/a/cli/cli/internal/ghcmd/feature_flags_test.go:508
+  L3051 2026-12-05T05:13:50.1918648Z             	Error:      	Not equal: 
+  L3052 2026-12-05T05:13:50.1920255Z             	            	expected: "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\TestPrepareFeatureFlagWorkerEnv2478346470\\001\\rel-xdg-cfg"
+  L3053 2026-12-05T05:13:50.1922159Z             	            	actual  : "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPrepareFeatureFlagWorkerEnv2478346470\\001\\rel-xdg-cfg"
+  L3054 2026-12-05T05:13:50.1922996Z             	            	
+  L3055 2026-12-05T05:13:50.1923430Z             	            	Diff:
+  L3056 2026-12-05T05:13:50.1923929Z             	            	--- Expected
+  L3057 2026-12-05T05:13:50.1924504Z             	            	+++ Actual
+  L3058 2026-12-05T05:13:50.1924976Z             	            	@@ -1 +1 @@
+  L3059 2026-12-05T05:13:50.1926226Z             	            	-C:\Users\runneradmin\AppData\Local\Temp\TestPrepareFeatureFlagWorkerEnv2478346470\001\rel-xdg-cfg
+  L3060 2026-12-05T05:13:50.1927795Z             	            	+C:\Users\RUNNER~1\AppData\Local\Temp\TestPrepareFeatureFlagWorkerEnv2478346470\001\rel-xdg-cfg
+  L3061 2026-12-05T05:13:50.1929296Z             	Test:       	TestPrepareFeatureFlagWorkerEnv/strips_raw_auth_tokens,_sets_presence_marker,_and_absolutizes_relative_paths
+  L3062 2026-12-05T05:13:50.1930196Z         feature_flags_test.go:509: 
+  L3063 2026-12-05T05:13:50.1930961Z             	Error Trace:	D:/a/cli/cli/internal/ghcmd/feature_flags_test.go:509
+  L3064 2026-12-05T05:13:50.1931658Z             	Error:      	Not equal: 
+  L3065 2026-12-05T05:13:50.1933161Z             	            	expected: "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\TestPrepareFeatureFlagWorkerEnv2478346470\\001\\rel-cache"
+  L3066 2026-12-05T05:13:50.1935256Z             	            	actual  : "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\TestPrepareFeatureFlagWorkerEnv2478346470\\001\\rel-cache"
+  L3067 2026-12-05T05:13:50.1936161Z             	            	
+  L3068 2026-12-05T05:13:50.1936618Z             	            	Diff:
+  L3069 2026-12-05T05:13:50.1937241Z             	            	--- Expected
+  L3070 2026-12-05T05:13:50.1937784Z             	            	+++ Actual
+  L3071 2026-12-05T05:13:50.1938631Z             	            	@@ -1 +1 @@
+  L3072 2026-12-05T05:13:50.1939936Z             	            	-C:\Users\runneradmin\AppData\Local\Temp\TestPrepareFeatureFlagWorkerEnv2478346470\001\rel-cache
+  L3073 2026-12-05T05:13:50.1941552Z             	            	+C:\Users\RUNNER~1\AppData\Local\Temp\TestPrepareFeatureFlagWorkerEnv2478346470\001\rel-cache
+  L3074 2026-12-05T05:13:50.1943049Z             	Test:       	TestPrepareFeatureFlagWorkerEnv/strips_raw_auth_tokens,_sets_presence_marker,_and_absolutizes_relative_paths
+  L3075 2026-12-05T05:13:50.1943858Z FAIL
+  L3076 2026-12-05T05:13:50.1944215Z FAIL	github.com/cli/cli/v2/internal/ghcmd	0.883s
+Emitted failure — #6 build (windows-latest) | UNKNOWN STEP | L3376
+  L3376 2026-12-05T05:17:44.2727109Z ##[error]Process completed with exit code 1.
+Observed command anchor — #6 build (windows-latest) | UNKNOWN STEP | L2993
+  L2993 2026-12-05T05:12:25.8437843Z ##[group]Run go test -count=1 -race -tags=integration ./...
+Exact common command anchor — #2 build (ubuntu-latest) | UNKNOWN STEP | L565
+  L565 2026-12-05T05:11:30.2295578Z ##[group]Run go test -count=1 -race -tags=integration ./...
+Same command anchor; observed package result — #2 build (ubuntu-latest) | UNKNOWN STEP | L606
+  L606 2026-12-05T05:12:11.3515206Z ok  	github.com/cli/cli/v2/internal/ghcmd	2.454s
+Exact common command anchor — #5 build (macos-latest) | UNKNOWN STEP | L2108
+  L2108 2026-12-05T05:12:01.9777240Z ##[group]Run go test -count=1 -race -tags=integration ./...
+Same command anchor; observed package result — #5 build (macos-latest) | UNKNOWN STEP | L2149
+  L2149 2026-12-05T05:12:53.6635150Z ok  	github.com/cli/cli/v2/internal/ghcmd	2.951s
+
+Other emitted failure markers (original locations): #1 L267, #3 L1512, #4 L1819, #6 L3375
+
+Observed blocks (labels may repeat; each occurrence stays separate)
+#1 integration-tests (windows-latest) — L1–L313; 1 emitted failure marker(s); conclusion unknown
+#2 build (ubuntu-latest) — L314–L1233; 0 emitted failure marker(s); conclusion unknown
+#3 integration-tests (ubuntu-latest) — L1234–L1556; 1 emitted failure marker(s); conclusion unknown
+#4 integration-tests (macos-latest) — L1557–L1864; 1 emitted failure marker(s); conclusion unknown
+#5 build (macos-latest) — L1865–L2755; 0 emitted failure marker(s); conclusion unknown
+#6 build (windows-latest) — L2756–L3412; 5 emitted failure marker(s); conclusion unknown
+
+Shared payloads (exact text; source occurrences below)
+UNKNOWN STEP: ##[group]Run make
+  #1 L240, #3 L1485, #4 L1792
+UNKNOWN STEP: \x1b[36;1mmake\x1b[0m
+  #1 L241, #3 L1486, #4 L1793
+UNKNOWN STEP: ##[group]Run go test -count=1 -race -tags=integration ./...
+  #2 L565, #5 L2108, #6 L2993
+UNKNOWN STEP: \x1b[36;1mgo test -count=1 -race -tags=integration ./...\x1b[0m
+  #2 L566, #5 L2109, #6 L2994
+UNKNOWN STEP: ##[endgroup]
+  #1 L10, #1 L15, #1 L21, #1 L25, #1 L51, #1 L57, #1 L63, #1 L68, #1 L71, #1 L87, #1 L92, #1 L94, #1 L117, #1 L129, #1 L139; 114 additional occurrences retained in original
+UNKNOWN STEP:   GOTOOLCHAIN: local
+  #1 L209, #1 L229, #1 L245, #1 L254, #2 L528, #2 L547, #2 L563, #2 L569, #2 L909, #2 L1179, #3 L1455, #3 L1475, #3 L1490, #3 L1499, #4 L1762; 12 additional occurrences retained in original
+
+All omitted text, original ordering and line endings remain in the verified recovery entry.
+[full output: hugr-lean recall gh-actions:364f7a7a053f70e7359c0062adf5e691]
+[original: 435084 bytes; SHA-256 1bb16d2237a608bdbfedfbe0522770d46737e1d85136997153766069e52ba4e0; local retention up to 7 days]

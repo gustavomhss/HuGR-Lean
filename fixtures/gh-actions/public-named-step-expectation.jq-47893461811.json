@@ -1,0 +1,35 @@
+{
+  "name": "public-named",
+  "repository": "jqlang/jq",
+  "runId": "47893461811",
+  "attempt": 1,
+  "headSha": "e841559904428f7e5d2e7679eb3bfa2cca2c94e3",
+  "workflowPath": ".github/workflows/ci.yml",
+  "totalJobs": 25,
+  "jobs": [
+    {
+      "id": 146889602959,
+      "label": "macos (amd64)",
+      "conclusion": "failure",
+      "stepNumber": 6
+    },
+    {
+      "id": 146889602388,
+      "label": "windows (arm64)",
+      "conclusion": "success",
+      "stepNumber": 6
+    }
+  ],
+  "step": "Test",
+  "failedJobs": [
+    "macos (amd64)"
+  ],
+  "siblingJobs": [
+    "windows (arm64)"
+  ],
+  "failureBody": "FAIL: tests/commenttest",
+  "siblingBody": "PASS: tests/commenttest",
+  "siblingMeaning": "Literal PASS for the same emitted Automake test subject, not a fabricated job conclusion.",
+  "sourceLicense": "MIT for jq and component notices",
+  "sourceLicenseUrl": "https://github.com/jqlang/jq/blob/e841559904428f7e5d2e7679eb3bfa2cca2c94e3/COPYING"
+}

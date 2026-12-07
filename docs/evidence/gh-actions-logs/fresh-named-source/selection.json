@@ -1,0 +1,153 @@
+{
+  "schema": "hugr-lean/fresh-named-source-selection/1",
+  "deliverySha": "45aa4450f38bd6abd772caa85df75e53f08c5c74",
+  "scope": "External qualification only; no production, oracle, packaged attribution, model or main workflow changes.",
+  "selectionRule": "Inspect recent completed public runs, complete job page <=100, one failed and one successful unique job label not containing slash/colon and <=90 UTF-16 units, same exact named step. Freeze four pairs before rendering. Literal same-test PASS/FAIL first, then increasing job count for aggregate comparisons. First eligible raw capture only. Preserve all negative observations.",
+  "inspectedButNoEligibleMetadataPair": [
+    {
+      "repository": "scipy/scipy",
+      "runId": "47880928220"
+    },
+    {
+      "repository": "scipy/scipy",
+      "runId": "47879438819"
+    },
+    {
+      "repository": "astral-sh/uv",
+      "runId": "47897766102"
+    }
+  ],
+  "previousSourceSet": "fixtures/gh-actions/public-named-source-set.original-45aa445.json",
+  "sources": [
+    {
+      "repository": "jqlang/jq",
+      "runId": "47893461811",
+      "attempt": 1,
+      "headSha": "e841559904428f7e5d2e7679eb3bfa2cca2c94e3",
+      "workflowPath": ".github/workflows/ci.yml",
+      "step": "Test",
+      "totalJobs": 25,
+      "sourceLicense": "MIT for jq and component notices",
+      "licensePath": "COPYING",
+      "rows": [
+        {
+          "role": "failure",
+          "jobLabel": "macos (amd64)",
+          "jobId": 146889602959,
+          "stepNumber": 6,
+          "jobLogLine": 1035,
+          "timestamp": "2026-12-07T18:42:54.5728580Z",
+          "body": "FAIL: tests/commenttest"
+        },
+        {
+          "role": "success",
+          "jobLabel": "windows (arm64)",
+          "jobId": 146889602388,
+          "stepNumber": 6,
+          "jobLogLine": 1440,
+          "timestamp": "2026-12-07T18:51:24.9606861Z",
+          "body": "PASS: tests/commenttest"
+        }
+      ],
+      "modification": "Remove native timestamp and trailing CRLF framing only; preserve all payload characters including whitespace. Job-log line numbers are provenance, not full native-run coordinates."
+    },
+    {
+      "repository": "scipy/scipy",
+      "runId": "47879438984",
+      "attempt": 1,
+      "headSha": "0a891ddcf54d6674232fea2649bba67a50da03a3",
+      "workflowPath": ".github/workflows/array_api.yml",
+      "step": "Test",
+      "totalJobs": 3,
+      "sourceLicense": "BSD 3-Clause and component notices",
+      "licensePath": "LICENSE.txt",
+      "rows": [
+        {
+          "role": "failure",
+          "jobLabel": "test-strict test-torch test-torch-float32 test-torch-meta test-dask test-mparray",
+          "jobId": 146870528672,
+          "stepNumber": 6,
+          "jobLogLine": 4492,
+          "timestamp": "2026-12-07T19:02:19.9298780Z",
+          "body": "FAILED scipy/linalg/tests/test_special_matrices.py::TestHelmert::test_orthogonality[torch] - AssertionError: "
+        },
+        {
+          "role": "success",
+          "jobLabel": "test-jax",
+          "jobId": 146870528708,
+          "stepNumber": 6,
+          "jobLogLine": 3102,
+          "timestamp": "2026-12-07T19:03:11.6346907Z",
+          "body": "== 19410 passed, 11495 skipped, 335 xfailed, 2 xpassed in 1167.72s (0:19:27) ==="
+        }
+      ],
+      "modification": "Remove native timestamp and trailing CRLF framing only; preserve all payload characters including whitespace. Job-log line numbers are provenance, not full native-run coordinates."
+    },
+    {
+      "repository": "pandas-dev/pandas",
+      "runId": "47889273593",
+      "attempt": 1,
+      "headSha": "1b2472d486e0a60cf36cc0adee2e19dc5db6029b",
+      "workflowPath": ".github/workflows/unit-tests.yml",
+      "step": "Test",
+      "totalJobs": 37,
+      "sourceLicense": "BSD 3-Clause",
+      "licensePath": "LICENSE",
+      "rows": [
+        {
+          "role": "failure",
+          "jobLabel": "windows-2025 py313",
+          "jobId": 146874762317,
+          "stepNumber": 6,
+          "jobLogLine": 7790,
+          "timestamp": "2026-12-07T18:48:37.3661121Z",
+          "body": "FAILED pandas/tests/tseries/offsets/test_custom_business_day.py::TestCustomBusinessDay::test_add_datetimeindex_matches_scalar[s-tzlocal()-cbd_offset0-Mon Tue Wed Thu Fri--3] - OSError: [Errno 22] Invalid argument"
+        },
+        {
+          "role": "success",
+          "jobLabel": "macos-15 py313",
+          "jobId": 146874761888,
+          "stepNumber": 6,
+          "jobLogLine": 1398,
+          "timestamp": "2026-12-07T18:57:03.7202690Z",
+          "body": "======= 258537 passed, 7833 skipped, 1283 xfailed in 1954.41s (0:32:34) ========"
+        }
+      ],
+      "modification": "Remove native timestamp and trailing CRLF framing only; preserve all payload characters including whitespace. Job-log line numbers are provenance, not full native-run coordinates."
+    },
+    {
+      "repository": "rollup/rollup",
+      "runId": "47890452760",
+      "attempt": 1,
+      "headSha": "87df9f66477ae9d11cb250eeccf5b422e1262068",
+      "workflowPath": ".github/workflows/build-and-tests.yml",
+      "step": "Test Rollup",
+      "totalJobs": 43,
+      "sourceLicense": "MIT for Rollup core and component notices",
+      "licensePath": "LICENSE.md",
+      "rows": [
+        {
+          "role": "failure",
+          "jobLabel": "Test Node 22.22.0 (x86_64-unknown-linux-gnu)",
+          "jobId": 146884597023,
+          "stepNumber": 7,
+          "jobLogLine": 8229,
+          "timestamp": "2026-12-07T18:37:11.7956282Z",
+          "body": "##[error]Reported events: update,update,delete"
+        },
+        {
+          "role": "success",
+          "jobLabel": "Test Node 22.22.0 (x86_64-pc-windows-msvc)",
+          "jobId": 146884597070,
+          "stepNumber": 7,
+          "jobLogLine": 8085,
+          "timestamp": "2026-12-07T18:37:48.9129131Z",
+          "body": "  5931 passing (2m)"
+        }
+      ],
+      "modification": "Remove native timestamp and trailing CRLF framing only; preserve all payload characters including whitespace. Job-log line numbers are provenance, not full native-run coordinates."
+    }
+  ],
+  "rawUploaded": false,
+  "rendererInspected": false
+}

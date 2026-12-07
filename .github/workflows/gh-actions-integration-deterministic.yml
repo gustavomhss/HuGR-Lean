@@ -1,0 +1,78 @@
+name: GH matrix integration - deterministic only
+on:
+  push:
+    branches: [codex/lean-gh-integration-20261207]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gh-matrix-integration-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  deterministic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      GH_PROMPT_DISABLED: '1'
+      GH_PAGER: cat
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Verify the exact checkout and provision native tools
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          CAPTURE_DIR="$RUNNER_TEMP/gh-actions-private-captures"
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-actions-evidence"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$RUNNER_TEMP/gh-pinned"
+          chmod 700 "$CAPTURE_DIR"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby zsh strace
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-pinned/archive.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-pinned/archive.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-pinned/archive.tar.gz" -C "$RUNNER_TEMP/gh-pinned"
+          echo "$RUNNER_TEMP/gh-pinned/gh_2.79.0_linux_amd64/bin" >> "$GITHUB_PATH"
+          printf '%s\n' "$CANDIDATE_SHA" > "$EVIDENCE_DIR/candidate-sha.txt"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+        id: build
+      - name: Pack and install the exact candidate
+        id: package
+        run: node scripts/gh-actions-package.mjs
+      - name: Prove installed process boundaries and collector death
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          python3 scripts/gh-actions-terminal-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/process-proof.json"
+          python3 scripts/curl-terminal-sigkill-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/curl-regression.txt"
+      - name: Preserve one-shot session ownership and descendant hangup
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          python3 scripts/gh-actions-session-boundary-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/session-boundary-proof.json"
+      - name: Preserve successful native handlers on document and line collectors
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          python3 scripts/gh-actions-handled-signal-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/handled-signal-proof.json"
+      - name: Run the full regression suite and installed package checks
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          node --import tsx --test --test-concurrency=2 tests/*.test.ts
+          npm run structure
+          npm run smoke
+      - name: Kill evidence-preservation mutants and restore exact source
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/gh-actions-mutation-probe.mjs
+      - name: Retain bounded deterministic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-actions-deterministic-${{ github.sha }}
+          path: ${{ runner.temp }}/gh-actions-evidence
+          if-no-files-found: error

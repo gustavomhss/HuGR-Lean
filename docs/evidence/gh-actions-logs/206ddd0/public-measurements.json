@@ -1,0 +1,463 @@
+{
+  "candidateSha": "206ddd0f9c865fcb4449de849483b06f7267ac08",
+  "nativeVersion": "gh version 2.79.0 (2025-09-09)",
+  "platform": "linux",
+  "arch": "x64",
+  "node": "v22.17.1",
+  "tokenizer": "@dqbd/tiktoken@1.0.22 o200k_base",
+  "scope": "native public captures, pure view and exact RawStore round trip; installed terminal measured separately",
+  "featureAvailable": true,
+  "samples": [
+    {
+      "name": "lean-large",
+      "repository": "gustavomhss/HuGR-Lean",
+      "runId": "47533390872",
+      "flag": "--log",
+      "args": [
+        "run",
+        "view",
+        "47533390872",
+        "-R",
+        "gustavomhss/HuGR-Lean",
+        "--log"
+      ],
+      "nativeExecutions": 1,
+      "nativeStatus": 0,
+      "runHeadSha": "39eee518d18a17a0d25833d79fac64482fb2058f",
+      "runAttempt": 1,
+      "workflowPath": ".github/workflows/ci.yml",
+      "originalSha256": "79f882f535b1de4534e85b9c94a8d475fd3c82b7da80261c89a99c080093e545",
+      "expectedHash": "b8d5e477b2cd42b5135556f1a6d52e2646f0aed47348cc0c052ac8bbd4b56803",
+      "pinnedHashMatches": false,
+      "original": {
+        "bytes": 6143797,
+        "tokens": 2326189
+      },
+      "fetchMs": 1675.27432,
+      "nativeStderrBytes": 0,
+      "view": {
+        "bytes": 6579,
+        "tokens": 2687
+      },
+      "viewSha256": "8998aee63079c0ddf9d9cc43420220ca98f5de80ae3e8c5aa5ceaefcd1d37d7c",
+      "recoveredSha256": "79f882f535b1de4534e85b9c94a8d475fd3c82b7da80261c89a99c080093e545",
+      "sourceRows": 64286,
+      "observedBlocks": 3,
+      "stepLabels": [
+        "UNKNOWN STEP"
+      ],
+      "byteExact": true,
+      "sourceRangesVerified": 3,
+      "viewLatencyMs": [
+        360.0446470000006,
+        283.20595800000046,
+        262.78656799999953
+      ],
+      "renderedRowsVerified": 69,
+      "renderedExcerptsVerified": 3,
+      "saveAndReadbackMs": 105.43219299999964,
+      "rssDeltaBytes": 153698304,
+      "peakRssKiB": 357300,
+      "rawDirectoryMode": "0700",
+      "rawFileMode": "0600"
+    },
+    {
+      "name": "lean-large-attempt1",
+      "repository": "gustavomhss/HuGR-Lean",
+      "runId": "47533390872",
+      "flag": "--log",
+      "args": [
+        "run",
+        "view",
+        "47533390872",
+        "-R",
+        "gustavomhss/HuGR-Lean",
+        "--log",
+        "--attempt",
+        "1"
+      ],
+      "nativeExecutions": 1,
+      "nativeStatus": 0,
+      "runHeadSha": "39eee518d18a17a0d25833d79fac64482fb2058f",
+      "runAttempt": 1,
+      "workflowPath": ".github/workflows/ci.yml",
+      "originalSha256": "79f882f535b1de4534e85b9c94a8d475fd3c82b7da80261c89a99c080093e545",
+      "expectedHash": "b8d5e477b2cd42b5135556f1a6d52e2646f0aed47348cc0c052ac8bbd4b56803",
+      "pinnedHashMatches": false,
+      "original": {
+        "bytes": 6143797,
+        "tokens": 2326189
+      },
+      "fetchMs": 952.4146019999998,
+      "nativeStderrBytes": 0,
+      "view": {
+        "bytes": 6579,
+        "tokens": 2687
+      },
+      "viewSha256": "8998aee63079c0ddf9d9cc43420220ca98f5de80ae3e8c5aa5ceaefcd1d37d7c",
+      "recoveredSha256": "79f882f535b1de4534e85b9c94a8d475fd3c82b7da80261c89a99c080093e545",
+      "sourceRows": 64286,
+      "observedBlocks": 3,
+      "stepLabels": [
+        "UNKNOWN STEP"
+      ],
+      "byteExact": true,
+      "sourceRangesVerified": 3,
+      "viewLatencyMs": [
+        271.21318900000006,
+        261.7633410000017,
+        257.0392430000011
+      ],
+      "renderedRowsVerified": 69,
+      "renderedExcerptsVerified": 3,
+      "saveAndReadbackMs": 87.93872300000112,
+      "rssDeltaBytes": 14630912,
+      "peakRssKiB": 419860,
+      "rawDirectoryMode": "0700",
+      "rawFileMode": "0600"
+    },
+    {
+      "name": "cli-pass",
+      "repository": "cli/cli",
+      "runId": "47521766050",
+      "flag": "--log",
+      "args": [
+        "run",
+        "view",
+        "47521766050",
+        "-R",
+        "cli/cli",
+        "--log"
+      ],
+      "nativeExecutions": 1,
+      "nativeStatus": 0,
+      "runHeadSha": "8ad84d7f9ac0362e5f64e56925d229028e0d5bc8",
+      "runAttempt": 1,
+      "workflowPath": ".github/workflows/go.yml",
+      "originalSha256": "ca23653c3f335a4c44c4ef7ab528771c3d418dbc72f9f8f32a0e8698c15e1063",
+      "expectedHash": "ca23653c3f335a4c44c4ef7ab528771c3d418dbc72f9f8f32a0e8698c15e1063",
+      "pinnedHashMatches": true,
+      "original": {
+        "bytes": 464232,
+        "tokens": 186994
+      },
+      "fetchMs": 1754.835588,
+      "nativeStderrBytes": 0,
+      "view": {
+        "bytes": 4523,
+        "tokens": 1669
+      },
+      "viewSha256": "b68381a7db740c47bf0ed9f47388e01fab007f0fdc77515ae31d1f083508c31b",
+      "recoveredSha256": "ca23653c3f335a4c44c4ef7ab528771c3d418dbc72f9f8f32a0e8698c15e1063",
+      "sourceRows": 3695,
+      "observedBlocks": 6,
+      "stepLabels": [
+        "UNKNOWN STEP"
+      ],
+      "byteExact": true,
+      "sourceRangesVerified": 3,
+      "viewLatencyMs": [
+        20.11855199999991,
+        18.656240000000253,
+        16.055875000000015
+      ],
+      "renderedRowsVerified": 23,
+      "renderedExcerptsVerified": 3,
+      "saveAndReadbackMs": 12.378319999999803,
+      "rssDeltaBytes": 2433024,
+      "peakRssKiB": 419860,
+      "rawDirectoryMode": "0700",
+      "rawFileMode": "0600"
+    },
+    {
+      "name": "cli-mixed",
+      "repository": "cli/cli",
+      "runId": "47482515888",
+      "flag": "--log",
+      "args": [
+        "run",
+        "view",
+        "47482515888",
+        "-R",
+        "cli/cli",
+        "--log"
+      ],
+      "nativeExecutions": 1,
+      "nativeStatus": 0,
+      "runHeadSha": "f9d394efff6aa48ea198dfeae5369cdcac6b248e",
+      "runAttempt": 1,
+      "workflowPath": ".github/workflows/go.yml",
+      "originalSha256": "f977f0b7c154544179b8a9d702e59d6ede470995e1d5d8adfcabcd3b02e4fe6e",
+      "expectedHash": "f977f0b7c154544179b8a9d702e59d6ede470995e1d5d8adfcabcd3b02e4fe6e",
+      "pinnedHashMatches": true,
+      "original": {
+        "bytes": 434849,
+        "tokens": 175322
+      },
+      "fetchMs": 1718.758605000001,
+      "nativeStderrBytes": 0,
+      "view": {
+        "bytes": 8836,
+        "tokens": 3159
+      },
+      "viewSha256": "e9a717328398b4dd346e930d2776b6f065f951535628aac7449b3424d5abd777",
+      "recoveredSha256": "f977f0b7c154544179b8a9d702e59d6ede470995e1d5d8adfcabcd3b02e4fe6e",
+      "sourceRows": 3412,
+      "observedBlocks": 6,
+      "stepLabels": [
+        "UNKNOWN STEP"
+      ],
+      "byteExact": true,
+      "sourceRangesVerified": 8,
+      "viewLatencyMs": [
+        20.74011099999916,
+        16.26889999999912,
+        17.648456999999325
+      ],
+      "renderedRowsVerified": 58,
+      "renderedExcerptsVerified": 8,
+      "saveAndReadbackMs": 10.146015000000261,
+      "rssDeltaBytes": 811008,
+      "peakRssKiB": 419860,
+      "rawDirectoryMode": "0700",
+      "rawFileMode": "0600"
+    },
+    {
+      "name": "cli-failed-only",
+      "repository": "cli/cli",
+      "runId": "47482515888",
+      "flag": "--log-failed",
+      "args": [
+        "run",
+        "view",
+        "47482515888",
+        "-R",
+        "cli/cli",
+        "--log-failed"
+      ],
+      "nativeExecutions": 1,
+      "nativeStatus": 0,
+      "runHeadSha": "f9d394efff6aa48ea198dfeae5369cdcac6b248e",
+      "runAttempt": 1,
+      "workflowPath": ".github/workflows/go.yml",
+      "originalSha256": "23010aa45f1f2fedcf35b710e83691cf5b077a37f22a2264016f3dc23568a3d6",
+      "expectedHash": "23010aa45f1f2fedcf35b710e83691cf5b077a37f22a2264016f3dc23568a3d6",
+      "pinnedHashMatches": true,
+      "original": {
+        "bytes": 79377,
+        "tokens": 31072
+      },
+      "fetchMs": 881.9909110000008,
+      "nativeStderrBytes": 0,
+      "view": {
+        "bytes": 5990,
+        "tokens": 2038
+      },
+      "viewSha256": "3a5aaa4195d81e060b311e86336a04ee8acb5cdf847579241a54c0bbfff015a7",
+      "recoveredSha256": "23010aa45f1f2fedcf35b710e83691cf5b077a37f22a2264016f3dc23568a3d6",
+      "sourceRows": 657,
+      "observedBlocks": 1,
+      "stepLabels": [
+        "UNKNOWN STEP"
+      ],
+      "byteExact": true,
+      "sourceRangesVerified": 4,
+      "viewLatencyMs": [
+        5.39296800000011,
+        3.071435999998357,
+        3.1644999999989523
+      ],
+      "renderedRowsVerified": 47,
+      "renderedExcerptsVerified": 4,
+      "saveAndReadbackMs": 5.855555000001914,
+      "rssDeltaBytes": -1159168,
+      "peakRssKiB": 419860,
+      "rawDirectoryMode": "0700",
+      "rawFileMode": "0600"
+    },
+    {
+      "name": "jq-holdout",
+      "repository": "jqlang/jq",
+      "runId": "47538711099",
+      "flag": "--log",
+      "args": [
+        "run",
+        "view",
+        "47538711099",
+        "-R",
+        "jqlang/jq",
+        "--log"
+      ],
+      "nativeExecutions": 1,
+      "nativeStatus": 0,
+      "runHeadSha": "2d7a0a36d6198ddc9968a2d88cbc3e3dc00dd7a4",
+      "runAttempt": 1,
+      "workflowPath": ".github/workflows/ci.yml",
+      "originalSha256": "1cf4e4deb7959804b626dd0c3d592f3f3f1c3c7c2b175b9afd74f6b2155452ae",
+      "expectedHash": null,
+      "pinnedHashMatches": null,
+      "original": {
+        "bytes": 4302668,
+        "tokens": 1687237
+      },
+      "fetchMs": 3181.5172550000025,
+      "nativeStderrBytes": 0,
+      "view": {
+        "bytes": 5563,
+        "tokens": 1994
+      },
+      "viewSha256": "868642f10b9278c690600c497bc927c904a23955a27ea2ea1d0c43927a155b9a",
+      "recoveredSha256": "1cf4e4deb7959804b626dd0c3d592f3f3f1c3c7c2b175b9afd74f6b2155452ae",
+      "sourceRows": 34009,
+      "observedBlocks": 24,
+      "stepLabels": [
+        "UNKNOWN STEP"
+      ],
+      "byteExact": true,
+      "sourceRangesVerified": 12,
+      "viewLatencyMs": [
+        163.40382600000157,
+        175.48443699999916,
+        149.32365800000116
+      ],
+      "renderedRowsVerified": 12,
+      "renderedExcerptsVerified": 12,
+      "saveAndReadbackMs": 64.70919700000013,
+      "rssDeltaBytes": -29728768,
+      "peakRssKiB": 419860,
+      "rawDirectoryMode": "0700",
+      "rawFileMode": "0600"
+    },
+    {
+      "name": "jq-mixed",
+      "repository": "jqlang/jq",
+      "runId": "46908238911",
+      "flag": "--log",
+      "args": [
+        "run",
+        "view",
+        "46908238911",
+        "-R",
+        "jqlang/jq",
+        "--log",
+        "--attempt",
+        "1"
+      ],
+      "nativeExecutions": 1,
+      "nativeStatus": 0,
+      "runHeadSha": "824d180c66e7ed77d90a57979529fc59ca42ef66",
+      "runAttempt": 1,
+      "workflowPath": ".github/workflows/ci.yml",
+      "originalSha256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+      "expectedHash": null,
+      "pinnedHashMatches": null,
+      "original": {
+        "bytes": 5079086,
+        "tokens": 2034193
+      },
+      "fetchMs": 4052.844953,
+      "nativeStderrBytes": 0,
+      "sourceMetadata": {
+        "totalJobs": 25,
+        "relevantJobs": [
+          {
+            "label": "macos (arm64)",
+            "id": 143556238235,
+            "conclusion": "success",
+            "step": {
+              "name": "Test",
+              "number": 6,
+              "conclusion": "success"
+            }
+          },
+          {
+            "label": "windows (arm64)",
+            "id": 143556238688,
+            "conclusion": "failure",
+            "step": {
+              "name": "Test",
+              "number": 6,
+              "conclusion": "failure"
+            }
+          },
+          {
+            "label": "windows (i386)",
+            "id": 143556238785,
+            "conclusion": "failure",
+            "step": {
+              "name": "Test",
+              "number": 6,
+              "conclusion": "failure"
+            }
+          },
+          {
+            "label": "linux (amd64)",
+            "id": 143556238914,
+            "conclusion": "success",
+            "step": {
+              "name": "Test",
+              "number": 5,
+              "conclusion": "success"
+            }
+          },
+          {
+            "label": "windows (amd64)",
+            "id": 143556239075,
+            "conclusion": "failure",
+            "step": {
+              "name": "Test",
+              "number": 6,
+              "conclusion": "failure"
+            }
+          },
+          {
+            "label": "macos (amd64)",
+            "id": 143556239163,
+            "conclusion": "success",
+            "step": {
+              "name": "Test",
+              "number": 6,
+              "conclusion": "success"
+            }
+          }
+        ],
+        "conclusionCounts": {
+          "success": 21,
+          "failure": 3,
+          "skipped": 1
+        },
+        "scope": "separate API provenance; never used to rewrite native labels or product conclusions"
+      },
+      "namedStepQualification": {
+        "status": "pending-native-label",
+        "expectedStep": "Test",
+        "reason": "native gh did not emit Test; metadata names are not substituted"
+      },
+      "view": {
+        "bytes": 9540,
+        "tokens": 3659
+      },
+      "viewSha256": "98ef6dba7abbd99697d367a4279ba8ce139ad41263e2470e9aa06547ae6182df",
+      "recoveredSha256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+      "sourceRows": 42661,
+      "observedBlocks": 24,
+      "stepLabels": [
+        "UNKNOWN STEP"
+      ],
+      "byteExact": true,
+      "sourceRangesVerified": 12,
+      "viewLatencyMs": [
+        202.28664099999878,
+        209.13460599999962,
+        196.6088950000012
+      ],
+      "renderedRowsVerified": 66,
+      "renderedExcerptsVerified": 12,
+      "saveAndReadbackMs": 71.02350899999874,
+      "rssDeltaBytes": 20455424,
+      "peakRssKiB": 419860,
+      "rawDirectoryMode": "0700",
+      "rawFileMode": "0600"
+    }
+  ]
+}

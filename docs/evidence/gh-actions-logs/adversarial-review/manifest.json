@@ -1,0 +1,64 @@
+{
+  "schema": "hugr-lean/gh-actions-local-review-evidence/1",
+  "baseCandidate": "3afec0ada0e6bd585c1c9a40526a8fc620f9f1ce",
+  "compiledPublishedCandidate": "d7844c5a610cbee981953a0d89e87298a819f7bc",
+  "scope": "Local Node24.22.3 pure-profile, proof and recovery tests. Full native Ruby/PTY and model execution require hosted CI. Local six-mutants receipt uses the 837170c integration plus the root probe script later committed at 21502a1; changed product sources are identical to d7844c5. Original .log receipts retained byte-for-byte as .txt.",
+  "files": [
+    {
+      "path": "lamport-three-mutants.json",
+      "bytes": 2558,
+      "sha256": "a0d126870b66f4c50865beaaa2c7152853950cfa249a3728a16678fe246d2458"
+    },
+    {
+      "path": "local-six-mutants.json",
+      "bytes": 3944,
+      "sha256": "d069d3fcf4625cb74f8bd750c97f61ec188636162dd69682a5b8749d00363b13"
+    },
+    {
+      "path": "review-house-oracle-deletion-green.txt",
+      "bytes": 215,
+      "sha256": "4456a346a2d5f10025a8e3fef0bf2313b7150bbcc257684554e2b5a184e4dd8a"
+    },
+    {
+      "path": "review-house-oracle-deletion-red.txt",
+      "bytes": 789,
+      "sha256": "9e806c6809d5572edd610373d97d9910230039f696289f69cfb7c7ba40b6a1af"
+    },
+    {
+      "path": "review-house-oracle-receipt.json",
+      "bytes": 1723,
+      "sha256": "7d6e7afaa10048085312929e74f59c3c8a05d2caef4e8e91318044375e14e524"
+    },
+    {
+      "path": "review-house-performance-green.txt",
+      "bytes": 221,
+      "sha256": "3162fb57e79ab902f8392782443a2b9d65c370a166f5a139ae3948f876b1bbe0"
+    },
+    {
+      "path": "review-house-performance-red.txt",
+      "bytes": 94,
+      "sha256": "ebcb59edeb5be1243317394f98ae52bad3ef3852d07d26179d425edcb1eee2dd"
+    },
+    {
+      "path": "review-house-receipt.json",
+      "bytes": 2610,
+      "sha256": "c787d0f66eec19c67d6f81dbe756649ba40c17b63c93013b0651d06cc558d663"
+    },
+    {
+      "path": "review-house-recovery-check.txt",
+      "bytes": 993,
+      "sha256": "73d29e79665de2892ad16c419da49d693cbb80f3f9b8357754bb330c5e0e17a6"
+    },
+    {
+      "path": "review-house-scale-green.txt",
+      "bytes": 290,
+      "sha256": "3dc773d979bd14ce9981d6537244a61c99150ac409507d89d12efe8663d3f112"
+    },
+    {
+      "path": "review-house-scale-red.txt",
+      "bytes": 4476,
+      "sha256": "f484fe880b54e262cb0bdb435b97aa0cd57814921dd066d2c702740c39cba43c"
+    }
+  ],
+  "oracleCorrectionPublishedCandidate": "5deb92a60818e26a50c2f3a31b3a93baf4933ccb"
+}

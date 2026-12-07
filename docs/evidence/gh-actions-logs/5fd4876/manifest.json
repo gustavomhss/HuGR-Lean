@@ -1,0 +1,270 @@
+{
+  "schema": "hugr-lean/bounded-evidence-manifest/1",
+  "candidateSha": "5fd4876f2c1ebc279f1711f288cb74696d9dd135",
+  "sourceTree": "3e013d8301af06e72a6e527fcbe70d7a42cd04de",
+  "productSrcTree": "17876edfd554e8ec2481abb44f0de4c5c628799a",
+  "repository": "gustavomhss/HuGR-Lean",
+  "runId": 47854253166,
+  "runAttempt": 1,
+  "workflowConclusion": "failure",
+  "qualification": false,
+  "jobs": {
+    "acceptance": "success",
+    "openhands-native": "success",
+    "codex-native": "failure"
+  },
+  "regression": {
+    "tests": 2479,
+    "pass": 2479,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 375718.174962
+  },
+  "structureAndSmokeExecuted": true,
+  "releaseComplete": false,
+  "preservationMutations": {
+    "checks": 14,
+    "allKilled": true,
+    "restored": true,
+    "allRestoredGreen": true
+  },
+  "installedNative": {
+    "cases": 19,
+    "compactRecovery": 11,
+    "passthrough": 8,
+    "allObservableStatusesZero": true,
+    "nativeWaitStatusAttributed": false
+  },
+  "namedHoldout": {
+    "status": "passed",
+    "sourceRun": 47846054340,
+    "sourceAttempt": 1,
+    "sourceHead": "2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702",
+    "pureBytes": 1259000,
+    "pureViewBytes": 11281,
+    "installedBytes": 1259235,
+    "installedViewBytes": 11523,
+    "failureLine": 1279,
+    "comparisonLine": 1914
+  },
+  "modelHarnesses": {
+    "opencode": "passed_native_boundary",
+    "openhands": "passed_compact_native_harness",
+    "codex": "failed_native_transcript",
+    "codexCompleteNativeWriteProofReached": false
+  },
+  "package": {
+    "source": "5fd4876f2c1ebc279f1711f288cb74696d9dd135",
+    "tree": "3e013d8301af06e72a6e527fcbe70d7a42cd04de",
+    "run": "47854253166",
+    "runAttempt": "1",
+    "filename": "hugr-lean-0.7.0.tgz",
+    "bytes": 293434,
+    "sha256": "4c572d068fc4de221d149e2161e4703cc4d8036d14cbea109962e22943269ce9",
+    "integrity": "sha512-cpzYgGzTn0ZQ0J9JQNssF+qqAURZofKgR4cOzEbzzQqDJf0a8S96UHfHlyL3notr0J2FvDvpTXjKbyh/aMh1NQ=="
+  },
+  "archiveDigestsVerified": true,
+  "fullWorkflowLogsRetained": false,
+  "fullNativeLogsRetained": false,
+  "privateTracesRetained": false,
+  "modelRolloutsRetained": false,
+  "rawRecoveryStoreEntriesRetained": false,
+  "retainedFiles": [
+    {
+      "file": "README.md",
+      "bytes": 6400,
+      "sha256": "d8876092e06944350c7f5373ca97c4fe5f48abe0787913762c722b7033c3c577",
+      "origin": "generated bounded provenance or explanatory report"
+    },
+    {
+      "file": "acceptance/candidate-sha.txt",
+      "bytes": 41,
+      "sha256": "22ea2f0056355deb93d579443c47d6b31f63a62bb89b70d06747ab9f68cef5d2",
+      "artifactId": 16075902728,
+      "archiveMember": "candidate-sha.txt",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/curl-regression.txt",
+      "bytes": 254,
+      "sha256": "4ba326164cf113265635bf454970a65143811ee04992c590740fb3d7abeb25eb",
+      "artifactId": 16075902728,
+      "archiveMember": "curl-regression.txt",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/gh-bench-measurements.json",
+      "bytes": 508,
+      "sha256": "b2743cc65752518254f5663452b44e119373aab7f72f000deedbf04e022f1f8c",
+      "artifactId": 16075902728,
+      "archiveMember": "gh-bench-measurements.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/handled-signal-proof.json",
+      "bytes": 7912,
+      "sha256": "fa184e945c2534297fa6ca8cc9abba19f2a01092bc6e1dfc38e43d9b44794cfa",
+      "artifactId": 16075902728,
+      "archiveMember": "handled-signal-proof.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/mutation-preservation.json",
+      "bytes": 8357,
+      "sha256": "31798882fc0dcec451570b9ebdb2397bc65c91e7f67c58022113b97de18758ed",
+      "artifactId": 16075902728,
+      "archiveMember": "mutation-preservation.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/named-holdout-measurements.json",
+      "bytes": 5552,
+      "sha256": "ee169d45181880efe2aa68ad71a1d31d203bebfefba1ab9a556ba1de4bd030e1",
+      "artifactId": 16075902728,
+      "archiveMember": "named-holdout-measurements.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/native-terminal-measurements.json",
+      "bytes": 75896,
+      "sha256": "4b843d77641f4fa39f5335eb17af3ba7b9a83defff5e0cebea6c838116f2474a",
+      "artifactId": 16075902728,
+      "archiveMember": "native-terminal-measurements.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/opencode-native-receipt.json",
+      "bytes": 3139,
+      "sha256": "4d00003c71b65411c7b4bd51df8303107a0a61f16e7b73038e5b561746ba5f92",
+      "artifactId": 16075902728,
+      "archiveMember": "opencode-native-receipt.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/package-provenance.json",
+      "bytes": 408,
+      "sha256": "aab9943624de3bba24fe1f6877624332ee0685e5bb0cfae4b4debabcb499e2d6",
+      "artifactId": 16075902728,
+      "archiveMember": "package-provenance.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/process-proof.json",
+      "bytes": 10158,
+      "sha256": "eb85aff4de34484ffa9d8853f629fbe9878077359e35e8589ba84b8a4e97dca9",
+      "artifactId": 16075902728,
+      "archiveMember": "process-proof.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/public-measurements.json",
+      "bytes": 20473,
+      "sha256": "8b6c1e51166f2c85adc42b7487e764964c64ec89eab151a14dd0852c0f3a61ef",
+      "artifactId": 16075902728,
+      "archiveMember": "public-measurements.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/public-named.archive-inventory.json",
+      "bytes": 30864,
+      "sha256": "42800bc1c52a0025ab0b23cd47f1dcdbff090d80e09de53dbf54ce534bac5279",
+      "artifactId": 16075902728,
+      "archiveMember": "public-named.archive-inventory.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/public-named.installed-first-screen.txt",
+      "bytes": 11523,
+      "sha256": "f05b4e0518811cce8c73d2601d3ad8eca4812f40b1df76419e453e91d391aa98",
+      "artifactId": 16075902728,
+      "archiveMember": "public-named.installed-first-screen.txt",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/public-named.lean-first-screen.txt",
+      "bytes": 11281,
+      "sha256": "1d6340cba9adbf04ad6a1f236c59082d53a3e77333c5cac5771be3cf6c2ec489",
+      "artifactId": 16075902728,
+      "archiveMember": "public-named.lean-first-screen.txt",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/public-named.native-first-screen.txt",
+      "bytes": 16384,
+      "sha256": "50a1061808b5c195f23e46eac68e7cac5ccad81b04acecd9d58a930cbaafa55c",
+      "artifactId": 16075902728,
+      "archiveMember": "public-named.native-first-screen.txt",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/session-boundary-proof.json",
+      "bytes": 44947,
+      "sha256": "6b9489a5db5da9359d50798fb2cb0e785b15a61ac21a2aec91cc744a148288d8",
+      "artifactId": 16075902728,
+      "archiveMember": "session-boundary-proof.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "codex/codex-native-receipt.json",
+      "bytes": 8613,
+      "sha256": "36b4d7057f937d2263f5d86fdc113bef892986d94a2e950a863e8c762419698c",
+      "artifactId": 16075526828,
+      "archiveMember": "codex-native-receipt.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "codex/package-provenance.json",
+      "bytes": 408,
+      "sha256": "aab9943624de3bba24fe1f6877624332ee0685e5bb0cfae4b4debabcb499e2d6",
+      "artifactId": 16075526828,
+      "archiveMember": "package-provenance.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "github-actions-metadata.json",
+      "bytes": 20376,
+      "sha256": "828bd165f1f3be0a2002cd70e7b5da847ad2d88e45194ed8f68c8e2841a44b53",
+      "origin": "generated bounded provenance or explanatory report"
+    },
+    {
+      "file": "openhands/openhands-model-visible-first-screen.txt",
+      "bytes": 8703,
+      "sha256": "7a19b4e8215fa7489904b1f4b6275df2550c209c01944a9ecb65db1e15daf6bd",
+      "artifactId": 16075685898,
+      "archiveMember": "openhands-model-visible-first-screen.txt",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "openhands/openhands-native-receipt.json",
+      "bytes": 20109,
+      "sha256": "3964a4bbc18a5d4fc7ca67ffbf4e82aa140e8b72137368ac6bcc70c28b97c14d",
+      "artifactId": 16075685898,
+      "archiveMember": "openhands-native-receipt.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "openhands/openhands-package-provenance.json",
+      "bytes": 11097,
+      "sha256": "7240f821c042965de9e13b9276d9ba5d614e1a695a87af0d0efb1e4b5da6ae3e",
+      "artifactId": 16075685898,
+      "archiveMember": "openhands-package-provenance.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "openhands/package-provenance.json",
+      "bytes": 408,
+      "sha256": "aab9943624de3bba24fe1f6877624332ee0685e5bb0cfae4b4debabcb499e2d6",
+      "artifactId": 16075685898,
+      "archiveMember": "package-provenance.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "regression-log-summary.json",
+      "bytes": 2136,
+      "sha256": "c164f05239527272093a9c3def4ff1bd74c8d0515af8cc687b4b944cb7ae0ec3",
+      "origin": "generated bounded provenance or explanatory report"
+    }
+  ]
+}

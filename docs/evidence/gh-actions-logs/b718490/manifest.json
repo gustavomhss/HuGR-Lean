@@ -1,0 +1,129 @@
+{
+  "schema": "hugr-lean/bounded-evidence-manifest/1",
+  "repository": "gustavomhss/HuGR-Lean",
+  "candidateSha": "b718490d00e92f4bf757d31318a0938e81ec1a80",
+  "sourceTree": "8a23972066b44bae93f8f13bd0b6b90adeebe6d7",
+  "productSrcTree": "17876edfd554e8ec2481abb44f0de4c5c628799a",
+  "runId": 47872858929,
+  "runAttempt": 1,
+  "workflowConclusion": "failure",
+  "qualification": false,
+  "jobs": {
+    "codex-native": "failure"
+  },
+  "nativePreflight": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "skipped": 0
+  },
+  "terminalTopology": {
+    "status": "observed_default_sandbox_detachment",
+    "qualification": false,
+    "unifiedExecExercised": false,
+    "modelCalled": false,
+    "githubCalled": false
+  },
+  "codex": {
+    "status": "failed",
+    "proofStage": "native_transcript",
+    "error": "native tool failed or returned an unknown output frame",
+    "callOrdinal": 5,
+    "toolClass": "other",
+    "actualToolNameInferred": false,
+    "previousAcceptedCallOrdinal": 4,
+    "previousAcceptedInputKind": "exit_lf",
+    "previousAcceptedReportedExitCodeIsZero": true,
+    "completeNativeWriteProofReached": false,
+    "finalDistributionIntegrityFieldPresent": false,
+    "explainsPrevious5fdFrameFailure": false
+  },
+  "inference": {
+    "exitCode": 0,
+    "elapsedMs": 53734.8,
+    "timedOut": false,
+    "promptSHA256": "dda7479d5ae7ee75141af922f3d950992329f8b51b1925d3fb6f8f3df9cc353a"
+  },
+  "package": {
+    "source": "b718490d00e92f4bf757d31318a0938e81ec1a80",
+    "tree": "8a23972066b44bae93f8f13bd0b6b90adeebe6d7",
+    "run": "47872858929",
+    "runAttempt": "1",
+    "filename": "hugr-lean-0.7.0.tgz",
+    "bytes": 293434,
+    "sha256": "4c572d068fc4de221d149e2161e4703cc4d8036d14cbea109962e22943269ce9",
+    "integrity": "sha512-cpzYgGzTn0ZQ0J9JQNssF+qqAURZofKgR4cOzEbzzQqDJf0a8S96UHfHlyL3notr0J2FvDvpTXjKbyh/aMh1NQ=="
+  },
+  "packageBytesDigestIntegrityMatch5fd": true,
+  "openhandsExecuted": false,
+  "publicNamedHoldoutExecuted": false,
+  "fullRegressionExecuted": false,
+  "historicalPullRequestDescription": {
+    "file": "PR-193-description.md",
+    "number": 193,
+    "headSha": "5fd4876f2c1ebc279f1711f288cb74696d9dd135",
+    "updatedAt": "2026-12-07T16:19:09Z",
+    "retrievedAtUTC": "2026-12-07 17:05:13 UTC",
+    "bytes": 58502,
+    "sha256": "70f24f2342e5e226243c42df1eec05f5a1037c5a55224b4e2d9dbd461eca6761",
+    "bodyByteExact": true
+  },
+  "archiveDigestsVerified": true,
+  "fullWorkflowLogsRetained": false,
+  "fullNativeLogsRetained": false,
+  "privateTracesRetained": false,
+  "modelRolloutsRetained": false,
+  "rawRecoveryStoreEntriesRetained": false,
+  "retainedFiles": [
+    {
+      "file": "PR-193-description.md",
+      "bytes": 58502,
+      "sha256": "70f24f2342e5e226243c42df1eec05f5a1037c5a55224b4e2d9dbd461eca6761",
+      "origin": "complete GitHub REST pull-request body string encoded as UTF-8",
+      "sourceEndpoint": "https://api.github.com/repos/gustavomhss/HuGR-Lean/pulls/193",
+      "bodyByteExact": true
+    },
+    {
+      "file": "README.md",
+      "bytes": 4856,
+      "sha256": "09370ae80e08e3d8430726f5bb092942ab19e06b4a3f5f7b97cf34c50d24df10",
+      "origin": "generated bounded provenance or explanatory report"
+    },
+    {
+      "file": "codex/codex-native-receipt.json",
+      "bytes": 9929,
+      "sha256": "530b7d79a6f0192271b56b3504092dd6083c3c4d3b56c320d5c3eb1271a7c35f",
+      "artifactId": 16084765226,
+      "archiveMember": "codex-native-receipt.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "codex/codex-terminal-topology.json",
+      "bytes": 1211,
+      "sha256": "c43ba88a21e97d29233ad73ce9e8d054db50616288a077dedf4a91b630259833",
+      "artifactId": 16084765226,
+      "archiveMember": "codex-terminal-topology.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "codex/package-provenance.json",
+      "bytes": 408,
+      "sha256": "7018c6ce02a500bdf4caab3c6847216065ac5ca78fb9cd00dca2c8ae40f7b967",
+      "artifactId": 16084765226,
+      "archiveMember": "package-provenance.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "github-actions-metadata.json",
+      "bytes": 7464,
+      "sha256": "ab33240d80cdcd2d5f0ddc2d2c94246bf08c96d25d913ea1934ad0f22f316565",
+      "origin": "generated bounded provenance or explanatory report"
+    },
+    {
+      "file": "native-log-summary.json",
+      "bytes": 2898,
+      "sha256": "7e20cfcf7bbc67d216f7e5bdf91267c3407252297befce04179ce22f165c30fd",
+      "origin": "generated bounded provenance or explanatory report"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+Get commit message / Check for skips	UNKNOWN STEP	﻿2026-12-05T19:19:07.7326374Z Current runner version: '2.338.2'
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7363888Z ##[group]Runner Image Provisioner
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7365333Z Hosted Compute Agent
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7366394Z Version: 20261111.635
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7367791Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7369065Z Build Date: 2026-11-11T01:49:01Z
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7370497Z Worker ID: {a3a23cd5-90af-4934-b9f7-6067a8458b93}
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7371742Z Region: eastus
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7372918Z Cloud: Azure
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7373893Z ##[endgroup]
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7376557Z ##[group]Operating System
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7378047Z Ubuntu
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7378991Z 26.04.1
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7380053Z LTS
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7380938Z ##[endgroup]
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7382037Z ##[group]Runner Image
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7383176Z Image: ubuntu-26.04
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7384366Z Version: 20261129.15.1
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7386523Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7389580Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7391376Z ##[endgroup]
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7393352Z ##[group]GITHUB_TOKEN Permissions
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7396355Z Contents: read
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7397723Z Metadata: read
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7398718Z ##[endgroup]
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7401959Z Secret source: None
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7403484Z Cache mode: write
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7405231Z Prepare workflow directory
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.7934819Z Prepare all required actions
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.8046062Z Getting action download info
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:07.9637249Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.1585936Z Uses: scipy/scipy/.github/workflows/commit_message.yml@refs/pull/27019/merge (72e38b90ede63b1a6803cdec535777fec8e4e743)
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.1591183Z Complete job name: Get commit message / Check for skips
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2515883Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2517207Z with:
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2517744Z   ref: b10959c5dc32c5f3f00d248a43cea2cb47dd71c8
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2518417Z   persist-credentials: false
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2518983Z   repository: scipy/scipy
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2522812Z   token: ***
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2523286Z   ssh-strict: true
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2523782Z   ssh-user: git
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2524252Z   clean: true
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2524750Z   sparse-checkout-cone-mode: true
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2525323Z   fetch-depth: 1
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2525800Z   fetch-tags: false
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2526298Z   show-progress: true
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2526911Z   lfs: false
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2527412Z   submodules: false
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2527902Z   set-safe-directory: true
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2528453Z   allow-unsafe-pr-checkout: false
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.2529277Z ##[endgroup]
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5173094Z Syncing repository: scipy/scipy
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5176460Z ##[group]Getting Git version info
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5178165Z Working directory is '/home/runner/work/scipy/scipy'
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5180421Z [command]/usr/bin/git version
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5181598Z git version 2.56.1
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5200411Z ##[endgroup]
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5211404Z Temporarily overriding HOME='/home/runner/work/_temp/9681b23d-2370-4b65-a175-4d7940074375' before making global git config changes
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5214399Z Adding repository directory to the temporary git global config as a safe directory
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5217106Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/scipy/scipy
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5277983Z Deleting the contents of '/home/runner/work/scipy/scipy'
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5281238Z ##[group]Determining repository object format
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5282832Z ##[endgroup]
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5283712Z ##[group]Initializing the repository
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5286422Z [command]/usr/bin/git init /home/runner/work/scipy/scipy
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5391725Z hint: Using 'master' as the name for the initial branch. This default branch name
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5393384Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5394593Z hint: to use in all of your new repositories, which will suppress this warning,
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5395492Z hint: call:
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5396350Z hint:
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5397253Z hint: 	git config --global init.defaultBranch <name>
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5398152Z hint:
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5398935Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5400124Z hint: 'development'. The just-created branch can be renamed via this command:
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5401737Z hint:
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5402590Z hint: 	git branch -m <name>
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5403546Z hint:
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5404599Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5406312Z Initialized empty Git repository in /home/runner/work/scipy/scipy/.git/
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5413002Z [command]/usr/bin/git remote add origin https://github.com/scipy/scipy
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5462740Z ##[endgroup]
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5463728Z ##[group]Disabling automatic garbage collection
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5466055Z [command]/usr/bin/git config --local gc.auto 0
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5500119Z ##[endgroup]
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5501267Z ##[group]Setting up auth
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5502210Z Removing SSH command configuration
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5505683Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5538414Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5957029Z Removing HTTP extra header
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5962463Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.5997853Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.6263268Z Removing includeIf entries pointing to credentials config files
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.6267551Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.6308787Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.6582949Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-420efb7e-dd3d-4722-98c3-f7035319eb1a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.6622212Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/scipy/scipy/.git.path /home/runner/work/_temp/git-credentials-420efb7e-dd3d-4722-98c3-f7035319eb1a.config
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.6653311Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/scipy/scipy/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-420efb7e-dd3d-4722-98c3-f7035319eb1a.config
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.6688875Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-420efb7e-dd3d-4722-98c3-f7035319eb1a.config
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.6720778Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-420efb7e-dd3d-4722-98c3-f7035319eb1a.config
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.6753684Z ##[endgroup]
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.6754702Z ##[group]Fetching the repository
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:08.6759412Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin b10959c5dc32c5f3f00d248a43cea2cb47dd71c8
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.5198101Z From https://github.com/scipy/scipy
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.5200143Z  * branch            b10959c5dc32c5f3f00d248a43cea2cb47dd71c8 -> FETCH_HEAD
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.5206527Z [command]/usr/bin/git rev-parse --verify --quiet b10959c5dc32c5f3f00d248a43cea2cb47dd71c8^{object}
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.5233106Z b10959c5dc32c5f3f00d248a43cea2cb47dd71c8
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.5239667Z ##[endgroup]
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.5241271Z ##[group]Determining the checkout info
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.5243197Z ##[endgroup]
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.5244519Z [command]/usr/bin/git sparse-checkout disable
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.5299175Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.5331971Z ##[group]Checking out the ref
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.5334152Z [command]/usr/bin/git checkout --progress --force b10959c5dc32c5f3f00d248a43cea2cb47dd71c8
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9092177Z Note: switching to 'b10959c5dc32c5f3f00d248a43cea2cb47dd71c8'.
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9092561Z 
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9092820Z You are in 'detached HEAD' state. You can look around, make experimental
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9093463Z changes and commit them, and you can discard any commits you make in this
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9093989Z state without impacting any branches by switching back to a branch.
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9094300Z 
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9094495Z If you want to create a new branch to retain commits you create, you may
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9094981Z do so (now or later) by using -c with the switch command. Example:
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9096208Z 
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9096411Z   git switch -c <new-branch-name>
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9096946Z 
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9097177Z Or undo this operation with:
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9097476Z 
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9097641Z   git switch -
+Get commit message / Check for skips	UNKNOWN STEP	2026-12-05T19:19:10.9097860Z 
+Get commit message / Check for skips	UNKNOW

@@ -1,0 +1,8 @@
+{
+  "step": "UNKNOWN STEP",
+  "commands": ["make check VERBOSE=yes", "git diff --exit-code"],
+  "failedJobs": ["windows (arm64)", "windows (i386)", "windows (amd64)"],
+  "siblingJobs": ["macos (arm64)", "macos (amd64)", "linux (amd64)"],
+  "failureBody": "FAIL: tests/shtest",
+  "siblingBody": "PASS: tests/shtest"
+}

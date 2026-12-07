@@ -1,0 +1,61 @@
+GitHub Actions — compact evidence
+3695 original lines; 6 observed job blocks. Job IDs and conclusions: unknown.
+252 bytes of native progress controls retained in original source line 1.
+UNKNOWN STEP is the native label; matching commands below are anchors, not inferred steps.
+L numbers refer to the original returned by the recovery receipt. Controls are escaped for safe display.
+
+Emitted failure — #1 integration-tests (macos-latest) | UNKNOWN STEP | L269–L275
+  L269 2026-12-05T12:51:45.7650840Z Error: no attestations found
+  L270 2026-12-05T12:51:45.7651860Z Running all "gh attestation download" tests
+  L271 2026-12-05T12:51:45.7755540Z Running /Users/runner/work/cli/cli/test/integration/attestation-cmd/download/download.sh...
+  L272 2026-12-05T12:51:46.4986170Z Wrote attestations to file sha256:5ddb1d4d013a44c2e5df027867c0d4161383eb7c16e569a86384af52bfe09a65.jsonl.
+  L273 2026-12-05T12:51:46.5103290Z Any previous content has been overwritten
+  L274 2026-12-05T12:51:46.5104110Z 
+  L275 2026-12-05T12:51:46.5107090Z The trusted metadata is now available at sha256:5ddb1d4d013a44c2e5df027867c0d4161383eb7c16e569a86384af52bfe09a65.jsonl
+Failure continuation: L276–L314 in the original recovery entry.
+Emitted failure — #2 integration-tests (ubuntu-latest) | UNKNOWN STEP | L594–L600
+  L594 2026-12-05T12:51:10.3817772Z Error: no attestations found
+  L595 2026-12-05T12:51:10.3852499Z Running all "gh attestation download" tests
+  L596 2026-12-05T12:51:10.3853243Z Running /home/runner/work/cli/cli/test/integration/attestation-cmd/download/download.sh...
+  L597 2026-12-05T12:51:11.0159441Z Wrote attestations to file sha256:5ddb1d4d013a44c2e5df027867c0d4161383eb7c16e569a86384af52bfe09a65.jsonl.
+  L598 2026-12-05T12:51:11.0160313Z Any previous content has been overwritten
+  L599 2026-12-05T12:51:11.0160531Z 
+  L600 2026-12-05T12:51:11.0160924Z The trusted metadata is now available at sha256:5ddb1d4d013a44c2e5df027867c0d4161383eb7c16e569a86384af52bfe09a65.jsonl
+Failure continuation: L601–L638 in the original recovery entry.
+Emitted failure — #4 integration-tests (windows-latest) | UNKNOWN STEP | L1808–L1816
+  L1808 2026-12-05T12:52:34.9644405Z Error: no attestations found
+  L1809 2026-12-05T12:52:34.9713042Z Running all "gh attestation download" tests
+  L1810 2026-12-05T12:52:34.9717432Z Running D:/a/cli/cli/test/integration/attestation-cmd/download/download.sh...
+  L1811 2026-12-05T12:52:35.7335426Z Wrote attestations to file sha256-5ddb1d4d013a44c2e5df027867c0d4161383eb7c16e569a86384af52bfe09a65.jsonl.
+  L1812 2026-12-05T12:52:35.7335947Z Any previous content has been overwritten
+  L1813 2026-12-05T12:52:35.7336112Z 
+  L1814 2026-12-05T12:52:35.7336445Z The trusted metadata is now available at sha256-5ddb1d4d013a44c2e5df027867c0d4161383eb7c16e569a86384af52bfe09a65.jsonl
+  L1815 2026-12-05T12:52:35.7395538Z Running the test on Windows.
+  L1816 2026-12-05T12:52:35.7396068Z Build the expected filename accordingly
+Failure continuation: L1817–L1854 in the original recovery entry.
+
+Observed blocks (labels may repeat; each occurrence stays separate)
+#1 integration-tests (macos-latest) — L1–L314; 1 emitted failure marker(s); conclusion unknown
+#2 integration-tests (ubuntu-latest) — L315–L638; 1 emitted failure marker(s); conclusion unknown
+#3 build (windows-latest) — L639–L1540; 0 emitted failure marker(s); conclusion unknown
+#4 integration-tests (windows-latest) — L1541–L1854; 1 emitted failure marker(s); conclusion unknown
+#5 build (macos-latest) — L1855–L2759; 0 emitted failure marker(s); conclusion unknown
+#6 build (ubuntu-latest) — L2760–L3695; 0 emitted failure marker(s); conclusion unknown
+
+Shared payloads (exact text; source occurrences below)
+UNKNOWN STEP: ##[group]Run make
+  #1 L242, #2 L567, #4 L1781
+UNKNOWN STEP: \x1b[36;1mmake\x1b[0m
+  #1 L243, #2 L568, #4 L1782
+UNKNOWN STEP: ##[group]Run go test -count=1 -race -tags=integration ./...
+  #3 L877, #5 L2095, #6 L3009
+UNKNOWN STEP: \x1b[36;1mgo test -count=1 -race -tags=integration ./...\x1b[0m
+  #3 L878, #5 L2096, #6 L3010
+UNKNOWN STEP: ##[endgroup]
+  #1 L10, #1 L15, #1 L21, #1 L25, #1 L51, #1 L57, #1 L64, #1 L82, #1 L85, #1 L101, #1 L106, #1 L108, #1 L114, #1 L126, #1 L136; 115 additional occurrences retained in original
+UNKNOWN STEP:   GOTOOLCHAIN: local
+  #1 L206, #1 L226, #1 L247, #1 L256, #2 L536, #2 L556, #2 L572, #2 L581, #3 L840, #3 L859, #3 L875, #3 L881, #3 L1222, #4 L1749, #4 L1769; 13 additional occurrences retained in original
+
+All omitted text, original ordering and line endings remain in the verified recovery entry.
+[full output: hugr-lean recall gh-actions:3b4488cd247b76fc5196e5ac8cdf12e5]
+[original: 464484 bytes; SHA-256 b027d2651c666d9152bf0d30af4fdd3732613836f631ea61fcbda4469c4db898; local retention up to 7 days]

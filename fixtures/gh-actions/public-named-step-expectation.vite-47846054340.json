@@ -1,0 +1,35 @@
+{
+  "name": "public-named",
+  "repository": "vitejs/vite",
+  "runId": "47846054340",
+  "attempt": 1,
+  "headSha": "2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702",
+  "workflowPath": ".github/workflows/ci.yml",
+  "totalJobs": 10,
+  "jobs": [
+    {
+      "id": 146722171993,
+      "label": "Build&Test: node-26, windows-latest",
+      "conclusion": "failure",
+      "stepNumber": 13
+    },
+    {
+      "id": 146722172104,
+      "label": "Build&Test: node-26, ubuntu-latest",
+      "conclusion": "success",
+      "stepNumber": 13
+    }
+  ],
+  "step": "Test serve (bundled dev)",
+  "failedJobs": [
+    "Build&Test: node-26, windows-latest"
+  ],
+  "siblingJobs": [
+    "Build&Test: node-26, ubuntu-latest"
+  ],
+  "failureBody": "\u001b[31m\u001b[1mError\u001b[22m: Timeout waiting for browser logs. Waiting for: /hot updated/\u001b[39m",
+  "siblingBody": "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m899 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m515 skipped\u001b[39m\u001b[2m | \u001b[22m\u001b[90m57 todo\u001b[39m\u001b[90m (1471)\u001b[39m",
+  "siblingMeaning": "Ubuntu Node 26 aggregate under the same native named step and pnpm run test-serve-bundled command. This does not identify which skipped or passing test corresponds to the Windows failure.",
+  "sourceLicense": "MIT",
+  "sourceLicenseUrl": "https://github.com/vitejs/vite/blob/2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702/LICENSE"
+}

@@ -1,0 +1,368 @@
+{
+  "schema": "hugr-lean/gh-actions-qualification-snapshot/2",
+  "candidateSha": "d8754ae452f54aa29b1a4db4570fa9d71c596d1c",
+  "sourceTree": "1e1ef32b2cfa460f8df7eb52a99563b1bd40423f",
+  "productSrcTree": "17876edfd554e8ec2481abb44f0de4c5c628799a",
+  "productBase": "a56247e1d105063e1610dc0c579f16b6267206c0",
+  "productSrcTreeUnchanged": true,
+  "repository": "gustavomhss/HuGR-Lean",
+  "runId": 47848849332,
+  "runAttempt": 1,
+  "workflowConclusion": "failure",
+  "qualification": false,
+  "scope": "Historical all-three-jobs failure with successful named/installed/mutation subproofs preserved; no Codex, OpenHands, complete-green or later-candidate qualification.",
+  "package": {
+    "source": "d8754ae452f54aa29b1a4db4570fa9d71c596d1c",
+    "tree": "1e1ef32b2cfa460f8df7eb52a99563b1bd40423f",
+    "run": "47848849332",
+    "runAttempt": "1",
+    "filename": "hugr-lean-0.7.0.tgz",
+    "bytes": 293434,
+    "sha256": "4c572d068fc4de221d149e2161e4703cc4d8036d14cbea109962e22943269ce9",
+    "integrity": "sha512-cpzYgGzTn0ZQ0J9JQNssF+qqAURZofKgR4cOzEbzzQqDJf0a8S96UHfHlyL3notr0J2FvDvpTXjKbyh/aMh1NQ=="
+  },
+  "jobs": [
+    {
+      "id": 146731835328,
+      "name": "openhands-native",
+      "conclusion": "failure"
+    },
+    {
+      "id": 146731835951,
+      "name": "acceptance",
+      "conclusion": "failure"
+    },
+    {
+      "id": 146731836151,
+      "name": "codex-native",
+      "conclusion": "failure"
+    }
+  ],
+  "regression": {
+    "tests": 2471,
+    "suites": 0,
+    "pass": 2469,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 362544.684688
+  },
+  "regressionFailureAccounting": {
+    "failingSubtests": 1,
+    "failedParentTests": 1,
+    "error": "json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  },
+  "followingStructureAndSmokeExecuted": false,
+  "preservationMutations": {
+    "count": 14,
+    "allKilled": true,
+    "allRestoredByteExact": true,
+    "allGreenAfterRestore": true
+  },
+  "installedNative": {
+    "cases": 19,
+    "compactRecoveryCases": 11,
+    "passthroughCases": 8,
+    "allStatusZero": true,
+    "allByteExact": true,
+    "source": "acceptance/native-terminal-measurements.json"
+  },
+  "nativePreflight": {
+    "jobId": 146731836151,
+    "stepNumber": 9,
+    "name": "Verify the real Linux pre-exec pipe lifecycle",
+    "status": "passed",
+    "scope": "Real pinned runtime pipe preflight only; not a Codex model qualification"
+  },
+  "namedHoldout": {
+    "status": "passed",
+    "sourceRunId": "47846054340",
+    "sourceAttempt": 1,
+    "sourceHead": "2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702",
+    "step": "Test serve (bundled dev)",
+    "captureStartedAt": "2026-12-07T15:02:29.993Z",
+    "captureAgeAfterCompletionMs": 604993,
+    "pureView": {
+      "originalBytes": 1259000,
+      "originalSHA256": "c5ec2b188c9b3d4710d12aa193d70b3cf80aa31f86bc576f1287164824544216",
+      "viewBytes": 11281,
+      "viewSHA256": "1d6340cba9adbf04ad6a1f236c59082d53a3e77333c5cac5771be3cf6c2ec489",
+      "byteExactRecovery": true,
+      "firstViewEvidence": {
+        "budgetBytes": 16384,
+        "nativeWindowBytes": 16384,
+        "compactWindowBytes": 11281,
+        "failure": {
+          "job": "Build&Test: node-26, windows-latest",
+          "step": "Test serve (bundled dev)",
+          "line": 1279,
+          "nativeByteStart": 250550,
+          "nativeByteEnd": 250726,
+          "nativeFirstScreenVisible": false,
+          "compactDisplayLine": 6
+        },
+        "sibling": {
+          "job": "Build&Test: node-26, ubuntu-latest",
+          "step": "Test serve (bundled dev)",
+          "line": 1914,
+          "nativeByteStart": 416775,
+          "nativeByteEnd": 416994,
+          "nativeFirstScreenVisible": false,
+          "compactDisplayLine": 25
+        },
+        "scope": "objective evidence visibility and source locations; no human reading-time or statistical speedup claim"
+      }
+    },
+    "installedBash": {
+      "originalBytes": 1259235,
+      "originalSHA256": "f8ab0adf5b98862b1d47db422405ca742d6b7f37e057c3af870f53c8257c5ac9",
+      "viewBytes": 11523,
+      "viewSHA256": "357eaecd5e1a794d8b6979f4ad584e6dee12caf3747e1873e87b980729d4ce41",
+      "byteExactRecovery": true,
+      "firstViewEvidence": {
+        "budgetBytes": 16384,
+        "compactWindowBytes": 11523,
+        "failure": {
+          "job": "Build&Test: node-26, windows-latest",
+          "step": "Test serve (bundled dev)",
+          "line": 1279,
+          "nativeByteStart": 250785,
+          "nativeByteEnd": 250961,
+          "nativeFirstScreenVisible": false,
+          "compactDisplayLine": 7
+        },
+        "sibling": {
+          "job": "Build&Test: node-26, ubuntu-latest",
+          "step": "Test serve (bundled dev)",
+          "line": 1914,
+          "nativeByteStart": 417010,
+          "nativeByteEnd": 417229,
+          "nativeFirstScreenVisible": false,
+          "compactDisplayLine": 26
+        },
+        "scope": "objective same-invocation visibility and source locations, not human reading time"
+      }
+    },
+    "captureIdentityScope": "Separate captures keep their source identities; installed proof concerns same-invocation PTY-master reads, not a native process wait status."
+  },
+  "modelHarnesses": {
+    "codex": {
+      "status": "failed",
+      "error": "model changed native shell options",
+      "receipt": "codex/codex-native-receipt.json",
+      "qualification": false
+    },
+    "openhands": {
+      "status": "failed",
+      "error": "model changed the common command anchor",
+      "proofStage": "model_answer",
+      "receipt": "openhands/openhands-native-receipt.json",
+      "qualification": false,
+      "completedObservationsAreNotOverallQualification": true
+    }
+  },
+  "metadata": "github-actions-metadata.json",
+  "archiveDigestsVerified": 4,
+  "fullWorkflowLogsRetained": false,
+  "fullNativeLogsRetained": false,
+  "boundedNativeFirstScreensRetained": true,
+  "privateTracesRetained": false,
+  "modelRolloutsRetained": false,
+  "rawRecoveryStoreEntriesRetained": false,
+  "retainedFiles": [
+    {
+      "file": "README.md",
+      "bytes": 7016,
+      "sha256": "c06de4d5978a1df1fa69c67ed86eb51e8b04a80a81c5aa5b5c035a017e0678a1",
+      "origin": "generated bounded provenance or explanatory report"
+    },
+    {
+      "file": "acceptance/candidate-sha.txt",
+      "bytes": 41,
+      "sha256": "40a1de8d665688b78ec904830ac726d343d90819adbb62b5ffafa4faff0fc6ae",
+      "artifactId": 16073264780,
+      "archiveMember": "candidate-sha.txt",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/curl-regression.txt",
+      "bytes": 254,
+      "sha256": "4ba326164cf113265635bf454970a65143811ee04992c590740fb3d7abeb25eb",
+      "artifactId": 16073264780,
+      "archiveMember": "curl-regression.txt",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/gh-bench-measurements.json",
+      "bytes": 516,
+      "sha256": "4b061a46c5f06b48ab1b70393b2ca5e8a8563d22cf80572a8848028f9b6c9907",
+      "artifactId": 16073264780,
+      "archiveMember": "gh-bench-measurements.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/handled-signal-proof.json",
+      "bytes": 7915,
+      "sha256": "be44a00d18355c0ef3ca8a35406394aa2e5551e0d7b29f70be4b9c47cf3c177d",
+      "artifactId": 16073264780,
+      "archiveMember": "handled-signal-proof.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/mutation-preservation.json",
+      "bytes": 8357,
+      "sha256": "44ddfa505ee9a2855ed0fd4d3531f690d6a6c8853e119b7ee03e2bc96156435d",
+      "artifactId": 16073264780,
+      "archiveMember": "mutation-preservation.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/named-holdout-measurements.json",
+      "bytes": 5549,
+      "sha256": "e1a33ce897ca702815579896e9cb9b16cc90f4605c0b627ab47e5e37b8e60fdd",
+      "artifactId": 16073264780,
+      "archiveMember": "named-holdout-measurements.json",
+      "archiveMemberByteExact": true,
+      "alsoMatchesEarlierHoldoutArtifactId": 16073173100
+    },
+    {
+      "file": "acceptance/native-terminal-measurements.json",
+      "bytes": 75997,
+      "sha256": "5f0b4621c8a90ce916042c0686bb4edefb64872d625068f5d4917732065e04c8",
+      "artifactId": 16073264780,
+      "archiveMember": "native-terminal-measurements.json",
+      "archiveMemberByteExact": true,
+      "alsoMatchesEarlierHoldoutArtifactId": 16073173100
+    },
+    {
+      "file": "acceptance/opencode-native-receipt.json",
+      "bytes": 3132,
+      "sha256": "8da29ce3600888eebdceaf410f94c2821cf6ded4a8fc3f08dfec1d283774f576",
+      "artifactId": 16073264780,
+      "archiveMember": "opencode-native-receipt.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/package-provenance.json",
+      "bytes": 408,
+      "sha256": "f002bff41b652597a1cef414369a6c973f435ee952e33d8252a679e324c0b81c",
+      "artifactId": 16073264780,
+      "archiveMember": "package-provenance.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/process-proof.json",
+      "bytes": 10159,
+      "sha256": "ac6df09df3c3962d3233764ceabaf113bc4b27fb6cd24a38ab46be0efd05e836",
+      "artifactId": 16073264780,
+      "archiveMember": "process-proof.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/public-measurements.json",
+      "bytes": 20468,
+      "sha256": "2fea00573f227c9807f5a1c0c327e845d5440e60ea0d9debdbba0a22d22864ca",
+      "artifactId": 16073264780,
+      "archiveMember": "public-measurements.json",
+      "archiveMemberByteExact": true,
+      "alsoMatchesEarlierHoldoutArtifactId": 16073173100
+    },
+    {
+      "file": "acceptance/public-named.archive-inventory.json",
+      "bytes": 30864,
+      "sha256": "42800bc1c52a0025ab0b23cd47f1dcdbff090d80e09de53dbf54ce534bac5279",
+      "artifactId": 16073264780,
+      "archiveMember": "public-named.archive-inventory.json",
+      "archiveMemberByteExact": true,
+      "alsoMatchesEarlierHoldoutArtifactId": 16073173100
+    },
+    {
+      "file": "acceptance/public-named.installed-first-screen.txt",
+      "bytes": 11523,
+      "sha256": "357eaecd5e1a794d8b6979f4ad584e6dee12caf3747e1873e87b980729d4ce41",
+      "artifactId": 16073264780,
+      "archiveMember": "public-named.installed-first-screen.txt",
+      "archiveMemberByteExact": true,
+      "alsoMatchesEarlierHoldoutArtifactId": 16073173100
+    },
+    {
+      "file": "acceptance/public-named.lean-first-screen.txt",
+      "bytes": 11281,
+      "sha256": "1d6340cba9adbf04ad6a1f236c59082d53a3e77333c5cac5771be3cf6c2ec489",
+      "artifactId": 16073264780,
+      "archiveMember": "public-named.lean-first-screen.txt",
+      "archiveMemberByteExact": true,
+      "alsoMatchesEarlierHoldoutArtifactId": 16073173100
+    },
+    {
+      "file": "acceptance/public-named.native-first-screen.txt",
+      "bytes": 16384,
+      "sha256": "50a1061808b5c195f23e46eac68e7cac5ccad81b04acecd9d58a930cbaafa55c",
+      "artifactId": 16073264780,
+      "archiveMember": "public-named.native-first-screen.txt",
+      "archiveMemberByteExact": true,
+      "alsoMatchesEarlierHoldoutArtifactId": 16073173100
+    },
+    {
+      "file": "acceptance/session-boundary-proof.json",
+      "bytes": 44945,
+      "sha256": "b71088dc261b3370fc90e3bf7ab1e878a6d18c0eb8cd26c710928d0d629b92bf",
+      "artifactId": 16073264780,
+      "archiveMember": "session-boundary-proof.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "codex/codex-native-receipt.json",
+      "bytes": 8593,
+      "sha256": "a1b080fbe3cb4c467bd840038317b9d6c2ee263d52b7a1f99b349478cd9de00e",
+      "artifactId": 16073615419,
+      "archiveMember": "codex-native-receipt.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "codex/package-provenance.json",
+      "bytes": 408,
+      "sha256": "f002bff41b652597a1cef414369a6c973f435ee952e33d8252a679e324c0b81c",
+      "artifactId": 16073615419,
+      "archiveMember": "package-provenance.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "github-actions-metadata.json",
+      "bytes": 19663,
+      "sha256": "9d8e32b257ca8ab355a8b025434e03263fae960221125666b88df4a430b889d8",
+      "origin": "generated bounded provenance or explanatory report"
+    },
+    {
+      "file": "openhands/openhands-native-receipt.json",
+      "bytes": 14624,
+      "sha256": "7291c46e2237d24dd194eb9a76d4b02775ce29b9b61fb629763e3fdf5314820c",
+      "artifactId": 16073140895,
+      "archiveMember": "openhands-native-receipt.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "openhands/openhands-package-provenance.json",
+      "bytes": 11097,
+      "sha256": "4fd0575cdc56c44deca7f659ac683f140f812b5c4b74435625626f8cc59b0bd4",
+      "artifactId": 16073140895,
+      "archiveMember": "openhands-package-provenance.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "openhands/package-provenance.json",
+      "bytes": 408,
+      "sha256": "f002bff41b652597a1cef414369a6c973f435ee952e33d8252a679e324c0b81c",
+      "artifactId": 16073140895,
+      "archiveMember": "package-provenance.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "regression-log-summary.json",
+      "bytes": 3523,
+      "sha256": "3807c33048026693295b3b4b1d98de83500c379818ceb5ebcd94aa013a6fdf66",
+      "origin": "generated bounded provenance or explanatory report"
+    }
+  ]
+}

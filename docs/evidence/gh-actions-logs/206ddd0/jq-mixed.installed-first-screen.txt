@@ -1,0 +1,130 @@
+GitHub Actions — compact evidence
+42661 original lines; 24 observed job blocks. Job IDs and conclusions: unknown.
+303 bytes of native progress controls retained in original source line 1.
+UNKNOWN STEP is the native label; matching commands below are anchors, not inferred steps.
+L numbers refer to the original returned by the recovery receipt. Controls are escaped for safe display.
+
+Emitted failure — #2 windows (arm64) | UNKNOWN STEP | L2597
+  L2597 2026-12-02T15:05:22.5970124Z FAIL: tests/shtest
+Emitted failure — #2 windows (arm64) | UNKNOWN STEP | L2626
+  L2626 2026-12-02T15:05:28.3323846Z FAIL: tests/shtest
+Emitted failure — #2 windows (arm64) | UNKNOWN STEP | L5397–L5424
+  L5397 2026-12-02T15:05:28.3857172Z FAIL tests/shtest (exit status: 1)
+  L5398 2026-12-02T15:05:28.3857177Z 
+  L5399 2026-12-02T15:05:28.3857335Z ============================================================================
+  L5400 2026-12-02T15:05:28.3857430Z Testsuite summary for jq HEAD-31bd4aa
+  L5401 2026-12-02T15:05:28.3857540Z ============================================================================
+  L5402 2026-12-02T15:05:28.3857604Z # TOTAL: 8
+  L5403 2026-12-02T15:05:28.3857675Z # PASS:  7
+  L5404 2026-12-02T15:05:28.3857743Z # SKIP:  0
+  L5405 2026-12-02T15:05:28.3857808Z # XFAIL: 0
+  L5406 2026-12-02T15:05:28.3857876Z # FAIL:  1
+  L5407 2026-12-02T15:05:28.3857944Z # XPASS: 0
+  L5408 2026-12-02T15:05:28.3858007Z # ERROR: 0
+  L5409 2026-12-02T15:05:28.3858982Z ============================================================================
+  L5410 2026-12-02T15:05:28.3859149Z See ./test-suite.log for debugging.
+  L5411 2026-12-02T15:05:28.4014976Z Some test(s) failed.  Please report this to https://github.com/jqlang/jq/issues,
+  L5412 2026-12-02T15:05:28.4015661Z together with the test-suite.log file (gzipped) and your system
+  L5413 2026-12-02T15:05:28.4015746Z information.  Thanks.
+  L5414 2026-12-02T15:05:28.4104788Z ============================================================================
+  L5415 2026-12-02T15:05:28.4266579Z make[4]: *** [Makefile:1316: test-suite.log] Error 1
+  L5416 2026-12-02T15:05:28.4268255Z make[4]: Leaving directory '/d/a/jq/jq'
+  L5417 2026-12-02T15:05:28.4425070Z make[3]: *** [Makefile:1451: check-TESTS] Error 2
+  L5418 2026-12-02T15:05:28.4426871Z make[3]: Leaving directory '/d/a/jq/jq'
+  L5419 2026-12-02T15:05:28.4582323Z make[2]: *** [Makefile:1750: check-am] Error 2
+  L5420 2026-12-02T15:05:28.4584578Z make[2]: Leaving directory '/d/a/jq/jq'
+  L5421 2026-12-02T15:05:28.4624529Z make[1]: *** [Makefile:1202: check-recursive] Error 1
+  L5422 2026-12-02T15:05:28.4628190Z make[1]: Leaving directory '/d/a/jq/jq'
+  L5423 2026-12-02T15:05:28.4755955Z make: *** [Makefile:1752: check] Error 2
+  L5424 2026-12-02T15:05:28.4889339Z ##[error]Process completed with exit code 2.
+Emitted failure — #3 windows (i386) | UNKNOWN STEP | L6844
+  L6844 2026-12-02T14:59:30.8869788Z FAIL: tests/shtest
+Emitted failure — #3 windows (i386) | UNKNOWN STEP | L6873
+  L6873 2026-12-02T14:59:33.2710959Z FAIL: tests/shtest
+Emitted failure — #3 windows (i386) | UNKNOWN STEP | L9644–L9671
+  L9644 2026-12-02T14:59:33.3303726Z FAIL tests/shtest (exit status: 1)
+  L9645 2026-12-02T14:59:33.3303737Z 
+  L9646 2026-12-02T14:59:33.3303980Z make[4]: *** [Makefile:1316: test-suite.log] Error 1
+  L9647 2026-12-02T14:59:33.3304158Z ============================================================================
+  L9648 2026-12-02T14:59:33.3304286Z Testsuite summary for jq HEAD-31bd4aa
+  L9649 2026-12-02T14:59:33.3304468Z ============================================================================
+  L9650 2026-12-02T14:59:33.3304598Z # TOTAL: 8
+  L9651 2026-12-02T14:59:33.3304701Z # PASS:  7
+  L9652 2026-12-02T14:59:33.3304841Z # SKIP:  0
+  L9653 2026-12-02T14:59:33.3304971Z # XFAIL: 0
+  L9654 2026-12-02T14:59:33.3305068Z # FAIL:  1
+  L9655 2026-12-02T14:59:33.3305187Z # XPASS: 0
+  L9656 2026-12-02T14:59:33.3305319Z # ERROR: 0
+  L9657 2026-12-02T14:59:33.3305493Z ============================================================================
+  L9658 2026-12-02T14:59:33.3305615Z See ./test-suite.log for debugging.
+  L9659 2026-12-02T14:59:33.3305893Z Some test(s) failed.  Please report this to https://github.com/jqlang/jq/issues,
+  L9660 2026-12-02T14:59:33.3306121Z together with the test-suite.log file (gzipped) and your system
+  L9661 2026-12-02T14:59:33.3306234Z information.  Thanks.
+  L9662 2026-12-02T14:59:33.3306403Z ============================================================================
+  L9663 2026-12-02T14:59:33.3306562Z make[4]: Leaving directory '/d/a/jq/jq'
+  L9664 2026-12-02T14:59:33.3385219Z make[3]: *** [Makefile:1451: check-TESTS] Error 2
+  L9665 2026-12-02T14:59:33.3385840Z make[3]: Leaving directory '/d/a/jq/jq'
+  L9666 2026-12-02T14:59:33.3542372Z make[2]: *** [Makefile:1750: check-am] Error 2
+  L9667 2026-12-02T14:59:33.3543409Z make[2]: Leaving directory '/d/a/jq/jq'
+  L9668 2026-12-02T14:59:33.3559546Z make[1]: *** [Makefile:1202: check-recursive] Error 1
+  L9669 2026-12-02T14:59:33.3560505Z make[1]: Leaving directory '/d/a/jq/jq'
+  L9670 2026-12-02T14:59:33.3704537Z make: *** [Makefile:1752: check] Error 2
+  L9671 2026-12-02T14:59:33.3763167Z ##[error]Process completed with exit code 2.
+Emitted failure — #18 windows (amd64) | UNKNOWN STEP | L27734
+  L27734 2026-12-02T15:00:04.3709123Z FAIL: tests/shtest
+Observed command anchor — #2 windows (arm64) | UNKNOWN STEP | L2592
+  L2592 2026-12-02T15:03:59.7460480Z make  check-TESTS
+Observed command anchor — #3 windows (i386) | UNKNOWN STEP | L6839
+  L6839 2026-12-02T14:58:52.6941533Z make  check-TESTS
+Observed command anchor — #18 windows (amd64) | UNKNOWN STEP | L27729
+  L27729 2026-12-02T14:59:34.0628184Z make  check-TESTS
+Emitted test result — #18 windows (amd64) | UNKNOWN STEP | L27763
+  L27763 2026-12-02T15:00:06.1908811Z FAIL: tests/shtest
+Emitted package result — #18 windows (amd64) | UNKNOWN STEP | L30534
+  L30534 2026-12-02T15:00:06.2287189Z FAIL tests/shtest (exit status: 1)
+
+Other emitted failure markers (original locations): #18 L30561
+
+Observed blocks (labels may repeat; each occurrence stays separate)
+#1 macos (arm64) — L1–L1105; 0 emitted failure marker(s); conclusion unknown
+#2 windows (arm64) — L1106–L5501; 4 emitted failure marker(s); conclusion unknown
+#3 windows (i386) — L5502–L9748; 4 emitted failure marker(s); conclusion unknown
+#4 linux (mipsr6) — L9749–L10875; 0 emitted failure marker(s); conclusion unknown
+#5 linux (i386) — L10876–L11959; 0 emitted failure marker(s); conclusion unknown
+#6 dist — L11960–L14089; 0 emitted failure marker(s); conclusion unknown
+#7 linux (riscv64) — L14090–L15180; 0 emitted failure marker(s); conclusion unknown
+#8 linux (armhf) — L15181–L16255; 0 emitted failure marker(s); conclusion unknown
+#9 linux (amd64) — L16256–L17407; 0 emitted failure marker(s); conclusion unknown
+#10 linux (mipsel) — L17408–L18529; 0 emitted failure marker(s); conclusion unknown
+#11 linux (mips64el) — L18530–L19656; 0 emitted failure marker(s); conclusion unknown
+#12 linux (mips64r6el) — L19657–L20786; 0 emitted failure marker(s); conclusion unknown
+#13 linux (armel) — L20787–L21878; 0 emitted failure marker(s); conclusion unknown
+#14 linux (mips64) — L21879–L23008; 0 emitted failure marker(s); conclusion unknown
+#15 linux (mips64r6) — L23009–L24138; 0 emitted failure marker(s); conclusion unknown
+#16 linux (mips) — L24139–L25260; 0 emitted failure marker(s); conclusion unknown
+#17 linux (arm64) — L25261–L26356; 0 emitted failure marker(s); conclusion unknown
+#18 windows (amd64) — L26357–L30638; 4 emitted failure marker(s); conclusion unknown
+#19 linux (ppc64el) — L30639–L31780; 0 emitted failure marker(s); conclusion unknown
+#20 linux (s390x) — L31781–L32873; 0 emitted failure marker(s); conclusion unknown
+#21 macos (amd64) — L32874–L33991; 0 emitted failure marker(s); conclusion unknown
+#22 linux (mipsr6el) — L33992–L35118; 0 emitted failure marker(s); conclusion unknown
+#23 linux (powerpc) — L35119–L36236; 0 emitted failure marker(s); conclusion unknown
+#24 docker — L36237–L42661; 0 emitted failure marker(s); conclusion unknown
+
+Shared payloads (exact text; source occurrences below)
+UNKNOWN STEP: make  all-recursive
+  #2 L2091, #3 L6426, #4 L10549, #5 L11630, #6 L12904, #7 L14854, #8 L15929, #9 L16877, #10 L18203, #11 L19330, #12 L20460, #13 L21552, #14 L22679, #15 L23809, #16 L24934; 6 additional occurrences retained in original
+UNKNOWN STEP: make  all-am
+  #2 L2097, #3 L6432, #4 L10555, #5 L11636, #6 L12910, #7 L14860, #8 L15935, #9 L16883, #10 L18209, #11 L19336, #12 L20466, #13 L21558, #14 L22685, #15 L23815, #16 L24940; 6 additional occurrences retained in original
+UNKNOWN STEP: \x1b[36;1mmake -j"$(nproc)"\x1b[0m
+  #4 L10198, #5 L11279, #7 L14500, #8 L15575, #9 L16526, #10 L17852, #11 L18979, #12 L20109, #13 L21198, #14 L22328, #15 L23458, #16 L24583, #17 L25676, #19 L31097, #20 L32190; 2 additional occurrences retained in original
+UNKNOWN STEP: make  check-TESTS
+  #2 L2448, #2 L2552, #2 L2592, #3 L6707, #3 L6799, #3 L6839, #6 L13218, #6 L13303, #6 L13343, #9 L17180, #9 L17265, #9 L17305, #18 L27597, #18 L27689, #18 L27729
+UNKNOWN STEP: ##[group]Run make check VERBOSE=yes
+  #1 L862, #2 L2367, #3 L6631, #9 L17128, #18 L27521, #21 L33748
+UNKNOWN STEP: \x1b[36;1mmake check VERBOSE=yes\x1b[0m
+  #1 L863, #2 L2368, #3 L6632, #9 L17129, #18 L27522, #21 L33749
+
+All omitted text, original ordering and line endings remain in the verified recovery entry.
+[full output: hugr-lean recall gh-actions:3c9abe524a04724d01a878750b5cc4c2]
+[original: 5079389 bytes; SHA-256 b6b59bd18dc4b26387e755a906adb41119d05612d2639ad06b0384c74a1f3d7c; local retention up to 7 days]

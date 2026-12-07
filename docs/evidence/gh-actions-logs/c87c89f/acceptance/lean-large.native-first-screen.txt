@@ -1,0 +1,148 @@
+check (ubuntu-latest)	UNKNOWN STEP	﻿2026-12-05T14:57:20.3946992Z Current runner version: '2.338.2'
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3974209Z ##[group]Runner Image Provisioner
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3975131Z Hosted Compute Agent
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3975664Z Version: 20261111.635
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3976295Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3976971Z Build Date: 2026-11-11T01:49:01Z
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3977585Z Worker ID: {352e097b-b6eb-4262-8346-bc3ad947c2b6}
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3978251Z Region: westus3
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3978935Z Cloud: Azure
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3979561Z ##[endgroup]
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3981283Z ##[group]Operating System
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3981974Z Ubuntu
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3982571Z 26.04.1
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3983028Z LTS
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3983511Z ##[endgroup]
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3984027Z ##[group]Runner Image
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3984620Z Image: ubuntu-26.04
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3985216Z Version: 20261129.15.1
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3986520Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3988073Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3989203Z ##[endgroup]
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3990371Z ##[group]GITHUB_TOKEN Permissions
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3992444Z Contents: read
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3993135Z Metadata: read
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3993638Z ##[endgroup]
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3996372Z Secret source: Actions
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3997303Z Cache mode: write
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.3998153Z Prepare workflow directory
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.4413900Z Prepare all required actions
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.4468257Z Getting action download info
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.7694551Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.8422371Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:20.8976139Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.0776707Z Complete job name: check (ubuntu-latest)
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1803624Z ##[group]Run actions/checkout@v4
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1804602Z with:
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1805187Z   ref: 39eee518d18a17a0d25833d79fac64482fb2058f
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1805873Z   persist-credentials: false
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1806470Z   repository: gustavomhss/HuGR-Lean
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1810996Z   token: ***
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1811504Z   ssh-strict: true
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1812019Z   ssh-user: git
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1812524Z   clean: true
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1813061Z   sparse-checkout-cone-mode: true
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1813678Z   fetch-depth: 1
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1814191Z   fetch-tags: false
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1814717Z   show-progress: true
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1815243Z   lfs: false
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1815721Z   submodules: false
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1816260Z   set-safe-directory: true
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1816871Z   allow-unsafe-pr-checkout: false
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.1817809Z ##[endgroup]
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4684570Z Syncing repository: gustavomhss/HuGR-Lean
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4688786Z ##[group]Getting Git version info
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4690575Z Working directory is '/home/runner/work/HuGR-Lean/HuGR-Lean'
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4692993Z [command]/usr/bin/git version
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4694102Z git version 2.56.1
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4697776Z ##[endgroup]
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4705403Z Temporarily overriding HOME='/home/runner/work/_temp/087d6bd9-52e4-492b-870e-78336c19a14c' before making global git config changes
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4708208Z Adding repository directory to the temporary git global config as a safe directory
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4717350Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4795292Z Deleting the contents of '/home/runner/work/HuGR-Lean/HuGR-Lean'
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4801548Z ##[group]Initializing the repository
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4806921Z [command]/usr/bin/git init /home/runner/work/HuGR-Lean/HuGR-Lean
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4906469Z hint: Using 'master' as the name for the initial branch. This default branch name
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4908264Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4909871Z hint: to use in all of your new repositories, which will suppress this warning,
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4910700Z hint: call:
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4911212Z hint:
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4911881Z hint: 	git config --global init.defaultBranch <name>
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4912854Z hint:
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4913582Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4914648Z hint: 'development'. The just-created branch can be renamed via this command:
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4915618Z hint:
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4916155Z hint: 	git branch -m <name>
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4916893Z hint:
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4918192Z hint: Disable this message with "git config set advice.defaultBranchName false"
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4922838Z Initialized empty Git repository in /home/runner/work/HuGR-Lean/HuGR-Lean/.git/
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4937610Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/HuGR-Lean
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4995830Z ##[endgroup]
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.4998420Z ##[group]Disabling automatic garbage collection
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.5001351Z [command]/usr/bin/git config --local gc.auto 0
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.5045650Z ##[endgroup]
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.5047859Z ##[group]Setting up auth
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.5050836Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.5084801Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.5526016Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.5561830Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.5813609Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.5844628Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.6069659Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.6104638Z ##[endgroup]
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.6105612Z ##[group]Fetching the repository
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:21.6113858Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 39eee518d18a17a0d25833d79fac64482fb2058f
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.5646613Z From https://github.com/gustavomhss/HuGR-Lean
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.5649812Z  * branch            39eee518d18a17a0d25833d79fac64482fb2058f -> FETCH_HEAD
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.5653647Z ##[endgroup]
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.5655257Z ##[group]Determining the checkout info
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.5657320Z ##[endgroup]
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.5658422Z [command]/usr/bin/git sparse-checkout disable
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.5707542Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.5734874Z ##[group]Checking out the ref
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.5739706Z [command]/usr/bin/git checkout --progress --force 39eee518d18a17a0d25833d79fac64482fb2058f
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6865327Z Note: switching to '39eee518d18a17a0d25833d79fac64482fb2058f'.
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6866488Z 
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6867289Z You are in 'detached HEAD' state. You can look around, make experimental
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6869882Z changes and commit them, and you can discard any commits you make in this
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6873103Z state without impacting any branches by switching back to a branch.
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6875026Z 
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6876296Z If you want to create a new branch to retain commits you create, you may
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6878790Z do so (now or later) by using -c with the switch command. Example:
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6880118Z 
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6880675Z   git switch -c <new-branch-name>
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6881465Z 
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6882107Z Or undo this operation with:
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6882908Z 
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6883404Z   git switch -
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6884044Z 
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6885212Z Turn off this advice by setting config variable advice.detachedHead to false
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6886619Z 
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6887640Z HEAD is now at 39eee51 test(lean): close the curl proof terminal before reaping
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6892439Z ##[endgroup]
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6928026Z [command]/usr/bin/git log -1 --format=%H
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6951086Z 39eee518d18a17a0d25833d79fac64482fb2058f
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6967436Z ##[group]Removing auth
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.6969736Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.7003387Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.7241318Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.7262869Z http.https://github.com/.extraheader
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.7270861Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.7303831Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.7535044Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.7564031Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.7792225Z ##[endgroup]
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.8147015Z ##[group]Run actions/setup-node@v4
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.8148192Z with:
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.8149188Z   node-version: 22.17.1
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.8150174Z   cache: npm
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.8151067Z   always-auth: false
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.8152032Z   check-latest: false
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.8161476Z   token: ***
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.8162372Z ##[endgroup]
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.9710313Z Attempting to download 22.17.1...
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.9869471Z (node:2480) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:22.9872185Z (Use `node --trace-deprecation ...` to show where the warning was created)
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:24.0539737Z Acquiring 22.17.1 - x64 from https://github.com/actions/node-versions/releases/download/22.17.1-16309770702/node-22.17.1-linux-x64.tar.gz
+check (ubuntu-latest)	UNKNOWN STEP	2026-12-05T14:57:24.5885258Z Extracting ...
+check (ubuntu-latest)	UNKNOWN STEP	2026

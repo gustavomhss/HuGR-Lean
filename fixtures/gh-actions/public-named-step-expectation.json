@@ -1,0 +1,35 @@
+{
+  "name": "public-named",
+  "repository": "scipy/scipy",
+  "runId": "47869432195",
+  "attempt": 1,
+  "headSha": "e7c2ed0b4f28127d75b9931d74ef0e935998e450",
+  "workflowPath": ".github/workflows/linux_blas.yml",
+  "totalJobs": 5,
+  "jobs": [
+    {
+      "id": 146806503167,
+      "label": "scipy-openblas ILP64",
+      "conclusion": "failure",
+      "stepNumber": 7
+    },
+    {
+      "id": 146806503195,
+      "label": "MKL ILP64 (cython-blas ILP64)",
+      "conclusion": "success",
+      "stepNumber": 8
+    }
+  ],
+  "step": "Test linalg ILP64 downstream test package",
+  "failedJobs": [
+    "scipy-openblas ILP64"
+  ],
+  "siblingJobs": [
+    "MKL ILP64 (cython-blas ILP64)"
+  ],
+  "failureBody": "FAILED ilp64_tests/test_direct.py::TestBLASLevel1::test_dnrm2_large_vector - numpy._core._exceptions._ArrayMemoryError: Unable to allocate 16.0 GiB for an array with shape (2147483648,) and data type float64",
+  "siblingBody": "============================== 17 passed in 0.79s ==============================",
+  "siblingMeaning": "MKL ILP64 aggregate in the same native downstream test-package step. The aggregate is not independent evidence of the individual OpenBLAS test outcome on MKL.",
+  "sourceLicense": "BSD 3-Clause and component notices",
+  "sourceLicenseUrl": "https://github.com/scipy/scipy/blob/e7c2ed0b4f28127d75b9931d74ef0e935998e450/LICENSE.txt"
+}

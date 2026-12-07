@@ -1,0 +1,143 @@
+Get changed files	Set up job	﻿2026-12-07T13:00:17.7163750Z Current runner version: '2.338.2'
+Get changed files	Set up job	2026-12-07T13:00:17.7208087Z ##[group]Runner Image Provisioner
+Get changed files	Set up job	2026-12-07T13:00:17.7208966Z Hosted Compute Agent
+Get changed files	Set up job	2026-12-07T13:00:17.7209528Z Version: 20261111.635
+Get changed files	Set up job	2026-12-07T13:00:17.7210215Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Get changed files	Set up job	2026-12-07T13:00:17.7210931Z Build Date: 2026-11-11T01:49:01Z
+Get changed files	Set up job	2026-12-07T13:00:17.7211674Z Worker ID: {2e4599d7-d565-4e8b-96a6-5c5ecd53480b}
+Get changed files	Set up job	2026-12-07T13:00:17.7212390Z Region: northcentralus
+Get changed files	Set up job	2026-12-07T13:00:17.7212941Z Cloud: Azure
+Get changed files	Set up job	2026-12-07T13:00:17.7213507Z ##[endgroup]
+Get changed files	Set up job	2026-12-07T13:00:17.7214878Z ##[group]VM Image
+Get changed files	Set up job	2026-12-07T13:00:17.7215497Z - OS: Linux (x64)
+Get changed files	Set up job	2026-12-07T13:00:17.7216114Z - Source: Docker
+Get changed files	Set up job	2026-12-07T13:00:17.7216660Z - Name: ubuntu:24.04
+Get changed files	Set up job	2026-12-07T13:00:17.7217245Z - Version: 20261129.67.1
+Get changed files	Set up job	2026-12-07T13:00:17.7218151Z ##[endgroup]
+Get changed files	Set up job	2026-12-07T13:00:17.7219178Z ##[group]GITHUB_TOKEN Permissions
+Get changed files	Set up job	2026-12-07T13:00:17.7221087Z Metadata: read
+Get changed files	Set up job	2026-12-07T13:00:17.7221744Z ##[endgroup]
+Get changed files	Set up job	2026-12-07T13:00:17.7223846Z Secret source: Actions
+Get changed files	Set up job	2026-12-07T13:00:17.7225426Z Cache mode: write
+Get changed files	Set up job	2026-12-07T13:00:17.7226198Z Prepare workflow directory
+Get changed files	Set up job	2026-12-07T13:00:17.8321940Z Prepare all required actions
+Get changed files	Set up job	2026-12-07T13:00:17.8445860Z Getting action download info
+Get changed files	Set up job	2026-12-07T13:00:18.1517972Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Get changed files	Set up job	2026-12-07T13:00:18.4416917Z Download action repository 'tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96' (SHA:9426d40962ed5378910ee2e21d5f8c6fcbf2dd96)
+Get changed files	Set up job	2026-12-07T13:00:18.9644209Z Complete job name: Get changed files
+Get changed files	Checkout	﻿2026-12-07T13:00:19.0551619Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Get changed files	Checkout	2026-12-07T13:00:19.0552693Z with:
+Get changed files	Checkout	2026-12-07T13:00:19.0553125Z   fetch-depth: 50
+Get changed files	Checkout	2026-12-07T13:00:19.0553590Z   persist-credentials: false
+Get changed files	Checkout	2026-12-07T13:00:19.0554102Z   repository: vitejs/vite
+Get changed files	Checkout	2026-12-07T13:00:19.0558464Z   token: ***
+Get changed files	Checkout	2026-12-07T13:00:19.0558914Z   ssh-strict: true
+Get changed files	Checkout	2026-12-07T13:00:19.0559387Z   ssh-user: git
+Get changed files	Checkout	2026-12-07T13:00:19.0559810Z   clean: true
+Get changed files	Checkout	2026-12-07T13:00:19.0560251Z   sparse-checkout-cone-mode: true
+Get changed files	Checkout	2026-12-07T13:00:19.0560767Z   fetch-tags: false
+Get changed files	Checkout	2026-12-07T13:00:19.0561209Z   show-progress: true
+Get changed files	Checkout	2026-12-07T13:00:19.0561682Z   lfs: false
+Get changed files	Checkout	2026-12-07T13:00:19.0562094Z   submodules: false
+Get changed files	Checkout	2026-12-07T13:00:19.0562541Z   set-safe-directory: true
+Get changed files	Checkout	2026-12-07T13:00:19.0563045Z   allow-unsafe-pr-checkout: false
+Get changed files	Checkout	2026-12-07T13:00:19.0563811Z env:
+Get changed files	Checkout	2026-12-07T13:00:19.0564287Z   NODE_OPTIONS: --max-old-space-size=6144
+Get changed files	Checkout	2026-12-07T13:00:19.0564885Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+Get changed files	Checkout	2026-12-07T13:00:19.0565426Z   VITEST_SEGFAULT_RETRY: 3
+Get changed files	Checkout	2026-12-07T13:00:19.0565941Z ##[endgroup]
+Get changed files	Checkout	2026-12-07T13:00:19.3813438Z Syncing repository: vitejs/vite
+Get changed files	Checkout	2026-12-07T13:00:19.3815306Z ##[group]Getting Git version info
+Get changed files	Checkout	2026-12-07T13:00:19.3815967Z Working directory is '/home/runner/work/vite/vite'
+Get changed files	Checkout	2026-12-07T13:00:19.3816931Z [command]/usr/bin/git version
+Get changed files	Checkout	2026-12-07T13:00:20.1263372Z git version 2.56.1
+Get changed files	Checkout	2026-12-07T13:00:20.9957923Z ##[endgroup]
+Get changed files	Checkout	2026-12-07T13:00:20.9962647Z Temporarily overriding HOME='/home/runner/work/_temp/2c9f5236-48b2-487c-b60b-d1c7702639a9' before making global git config changes
+Get changed files	Checkout	2026-12-07T13:00:20.9964037Z Adding repository directory to the temporary git global config as a safe directory
+Get changed files	Checkout	2026-12-07T13:00:20.9965084Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/vite/vite
+Get changed files	Checkout	2026-12-07T13:00:20.9966541Z Deleting the contents of '/home/runner/work/vite/vite'
+Get changed files	Checkout	2026-12-07T13:00:20.9967932Z ##[group]Determining repository object format
+Get changed files	Checkout	2026-12-07T13:00:20.9968806Z ##[endgroup]
+Get changed files	Checkout	2026-12-07T13:00:20.9969520Z ##[group]Initializing the repository
+Get changed files	Checkout	2026-12-07T13:00:20.9970147Z [command]/usr/bin/git init /home/runner/work/vite/vite
+Get changed files	Checkout	2026-12-07T13:00:20.9970986Z hint: Using 'master' as the name for the initial branch. This default branch name
+Get changed files	Checkout	2026-12-07T13:00:20.9971945Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Get changed files	Checkout	2026-12-07T13:00:20.9973122Z hint: to use in all of your new repositories, which will suppress this warning,
+Get changed files	Checkout	2026-12-07T13:00:20.9973834Z hint: call:
+Get changed files	Checkout	2026-12-07T13:00:20.9974232Z hint:
+Get changed files	Checkout	2026-12-07T13:00:20.9974770Z hint: 	git config --global init.defaultBranch <name>
+Get changed files	Checkout	2026-12-07T13:00:20.9975385Z hint:
+Get changed files	Checkout	2026-12-07T13:00:20.9975950Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Get changed files	Checkout	2026-12-07T13:00:20.9976852Z hint: 'development'. The just-created branch can be renamed via this command:
+Get changed files	Checkout	2026-12-07T13:00:20.9977785Z hint:
+Get changed files	Checkout	2026-12-07T13:00:20.9978211Z hint: 	git branch -m <name>
+Get changed files	Checkout	2026-12-07T13:00:20.9978682Z hint:
+Get changed files	Checkout	2026-12-07T13:00:20.9979288Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Get changed files	Checkout	2026-12-07T13:00:20.9980211Z Initialized empty Git repository in /home/runner/work/vite/vite/.git/
+Get changed files	Checkout	2026-12-07T13:00:20.9981731Z [command]/usr/bin/git remote add origin https://github.com/vitejs/vite
+Get changed files	Checkout	2026-12-07T13:00:20.9983204Z ##[endgroup]
+Get changed files	Checkout	2026-12-07T13:00:20.9983927Z ##[group]Disabling automatic garbage collection
+Get changed files	Checkout	2026-12-07T13:00:20.9984573Z [command]/usr/bin/git config --local gc.auto 0
+Get changed files	Checkout	2026-12-07T13:00:20.9985900Z ##[endgroup]
+Get changed files	Checkout	2026-12-07T13:00:20.9986583Z ##[group]Setting up auth
+Get changed files	Checkout	2026-12-07T13:00:20.9987081Z Removing SSH command configuration
+Get changed files	Checkout	2026-12-07T13:00:20.9988003Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Get changed files	Checkout	2026-12-07T13:00:20.9990026Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Get changed files	Checkout	2026-12-07T13:00:20.9991829Z Removing HTTP extra header
+Get changed files	Checkout	2026-12-07T13:00:20.9992842Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Get changed files	Checkout	2026-12-07T13:00:20.9995267Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Get changed files	Checkout	2026-12-07T13:00:20.9997670Z Removing includeIf entries pointing to credentials config files
+Get changed files	Checkout	2026-12-07T13:00:20.9998726Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Get changed files	Checkout	2026-12-07T13:00:21.0000522Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Get changed files	Checkout	2026-12-07T13:00:21.0003906Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-d7aad581-5f69-4e7f-9e99-2877387633be.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Get changed files	Checkout	2026-12-07T13:00:21.0006507Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/vite/vite/.git.path /home/runner/work/_temp/git-credentials-d7aad581-5f69-4e7f-9e99-2877387633be.config
+Get changed files	Checkout	2026-12-07T13:00:21.0009269Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/vite/vite/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d7aad581-5f69-4e7f-9e99-2877387633be.config
+Get changed files	Checkout	2026-12-07T13:00:21.0011802Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d7aad581-5f69-4e7f-9e99-2877387633be.config
+Get changed files	Checkout	2026-12-07T13:00:21.0014261Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d7aad581-5f69-4e7f-9e99-2877387633be.config
+Get changed files	Checkout	2026-12-07T13:00:21.0016317Z ##[endgroup]
+Get changed files	Checkout	2026-12-07T13:00:21.0017111Z ##[group]Fetching the repository
+Get changed files	Checkout	2026-12-07T13:00:21.0020447Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=50 origin +2b88f0c5c82699e8d600a6b39d5cd8bebe49d2d8:refs/remotes/origin/main
+Get changed files	Checkout	2026-12-07T13:00:21.0021820Z From https://github.com/vitejs/vite
+Get changed files	Checkout	2026-12-07T13:00:21.0022523Z  * [new ref]         2b88f0c5c82699e8d600a6b39d5cd8bebe49d2d8 -> origin/main
+Get changed files	Checkout	2026-12-07T13:00:21.0023875Z [command]/usr/bin/git branch --list --remote origin/main
+Get changed files	Checkout	2026-12-07T13:00:21.0024499Z   origin/main
+Get changed files	Checkout	2026-12-07T13:00:21.0025538Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Get changed files	Checkout	2026-12-07T13:00:21.0026417Z 2b88f0c5c82699e8d600a6b39d5cd8bebe49d2d8
+Get changed files	Checkout	2026-12-07T13:00:21.0028036Z ##[endgroup]
+Get changed files	Checkout	2026-12-07T13:00:21.0028747Z ##[group]Determining the checkout info
+Get changed files	Checkout	2026-12-07T13:00:21.0029529Z ##[endgroup]
+Get changed files	Checkout	2026-12-07T13:00:21.0030001Z [command]/usr/bin/git sparse-checkout disable
+Get changed files	Checkout	2026-12-07T13:00:21.0031278Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Get changed files	Checkout	2026-12-07T13:00:21.0034329Z ##[group]Checking out the ref
+Get changed files	Checkout	2026-12-07T13:00:21.0036773Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Get changed files	Checkout	2026-12-07T13:00:21.0037834Z Switched to a new branch 'main'
+Get changed files	Checkout	2026-12-07T13:00:21.0038400Z branch 'main' set up to track 'origin/main'.
+Get changed files	Checkout	2026-12-07T13:00:21.0039788Z ##[endgroup]
+Get changed files	Checkout	2026-12-07T13:00:21.0041077Z [command]/usr/bin/git log -1 --format=%H
+Get changed files	Checkout	2026-12-07T13:00:21.0041658Z 2b88f0c5c82699e8d600a6b39d5cd8bebe49d2d8
+Get changed files	Checkout	2026-12-07T13:00:21.0042968Z ##[group]Removing auth
+Get changed files	Checkout	2026-12-07T13:00:21.0043451Z Removing SSH command configuration
+Get changed files	Checkout	2026-12-07T13:00:21.0044195Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Get changed files	Checkout	2026-12-07T13:00:21.0046196Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Get changed files	Checkout	2026-12-07T13:00:21.0048150Z Removing HTTP extra header
+Get changed files	Checkout	2026-12-07T13:00:21.0048971Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Get changed files	Checkout	2026-12-07T13:00:21.0051290Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Get changed files	Checkout	2026-12-07T13:00:21.0053632Z Removing includeIf entries pointing to credentials config files
+Get changed files	Checkout	2026-12-07T13:00:21.0054526Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Get changed files	Checkout	2026-12-07T13:00:21.0055354Z includeif.gitdir:/home/runner/work/vite/vite/.git.path
+Get changed files	Checkout	2026-12-07T13:00:21.0056169Z includeif.gitdir:/home/runner/work/vite/vite/.git/worktrees/*.path
+Get changed files	Checkout	2026-12-07T13:00:21.0056919Z includeif.gitdir:/github/workspace/.git.path
+Get changed files	Checkout	2026-12-07T13:00:21.0057752Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Get changed files	Checkout	2026-12-07T13:00:21.0059626Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/vite/vite/.git.path
+Get changed files	Checkout	2026-12-07T13:00:21.0060754Z /home/runner/work/_temp/git-credentials-d7aad581-5f69-4e7f-9e99-2877387633be.config
+Get changed files	Checkout	2026-12-07T13:00:21.0062886Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/vite/vite/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-d7aad581\-5f69\-4e7f\-9e99\-2877387633be\.config
+Get changed files	Checkout	2026-12-07T13:00:21.0065125Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/vite/vite/.git/worktrees/*.path
+Get changed files	Checkout	2026-12-07T13:00:21.0066294Z /home/runner/work/_temp/git-credentials-d7aad581-5f69-4e7f-9e99-2877387633be.config
+Get changed files	Checkout	2026-12-07T13:00:21.0068629Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/vite/vite/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-d7aad581\-5f69\-4e7f\-9e99\-2877387633be\.config
+Get changed files	Checkout	2026-12-07T13:00:21.0070806Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Get changed files	Checkout	2026-12-07T13:00:21.0071853Z /github/runner_temp/git-credentials-d7aad581-5f69-4e7f-9e99-2877387633be.config
+Get changed files	Checkout	2026-12-07T13:00:21.0073956Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d7aad581\-5f69\-4e7f\-9e99\-2877387633be\.config
+Get changed files	Checkout	2026-12-07T13:00:21.0076072Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Get changed files	Checkout	2026-12-07T13:00:21.0077167Z /github/runner_temp/git-credentials-d7aad581-5f69-4e7f-9e99-2877387633be.config
+Get changed files	Checkout	2026-12-07T13:00:21.0079440Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d7aad581\-5f69\-4e7f\-9e99\-2877387633be\.config
+Get changed files	Checkout	2026-12-07T13:00:21.008

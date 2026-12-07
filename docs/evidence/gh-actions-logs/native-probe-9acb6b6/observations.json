@@ -1,0 +1,67 @@
+{
+  "scope": "Bounded isolated diagnostic observations; neither native harness qualified",
+  "qualification": false,
+  "rawLogsIncluded": false,
+  "candidateSha": "9acb6b6cb220a9a5d7ce7d15dafc22c447b3520a",
+  "treeSha": "57b8f64c056ba1d25e16c29142a36b3d6237b3bc",
+  "runId": 47838397279,
+  "attempt": 1,
+  "runURL": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47838397279",
+  "jobs": [
+    {
+      "id": 146695296455,
+      "name": "codex-native",
+      "conclusion": "failure",
+      "error": "foreground probe write has no supported bound descriptor"
+    },
+    {
+      "id": 146695295676,
+      "name": "openhands-native",
+      "conclusion": "failure",
+      "proofStage": "native_transcript",
+      "error": "native conversation contains an additional or failed event"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "codex",
+      "id": 16068191303,
+      "bytes": 4852,
+      "sha256": "c56aa18ba97db069810f725653bf852e6fc88f78766a72b5e47c0e78b44680f2",
+      "downloadVerified": true,
+      "members": [
+        "codex-native-receipt.json",
+        "package-provenance.json"
+      ],
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47838397279/artifacts/16068191303"
+    },
+    {
+      "name": "openhands",
+      "id": 16066134727,
+      "bytes": 7131,
+      "sha256": "060d5ff51b18e9101a709810da169800b85acc5a922ad8138489689ca3438592",
+      "downloadVerified": true,
+      "members": [
+        "openhands-package-provenance.json",
+        "package-provenance.json",
+        "openhands-native-receipt.json"
+      ],
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47838397279/artifacts/16066134727"
+    }
+  ],
+  "packageSHA256": "bf4ac4f0931d59650321c9f1f4da882371904e4e28010f82e5d8fbf4938eb93f",
+  "sourceExplanation": {
+    "nodeVersion": "v22.17.1",
+    "nodeCommit": "1073ab06c8f80b6d7c995a1362502767cf498c0b",
+    "libuvVersion": "1.51.0",
+    "publicSourceSignalByte": 42,
+    "sourceByteMatchesObservedHash": true,
+    "newPrivateCloseOnExecPipeProved": false,
+    "dynamicFunctionIdentityProved": false,
+    "sources": [
+      "https://github.com/nodejs/node/blob/1073ab06c8f80b6d7c995a1362502767cf498c0b/deps/uv/src/unix/signal.c",
+      "https://github.com/nodejs/node/blob/1073ab06c8f80b6d7c995a1362502767cf498c0b/deps/uv/src/unix/pipe.c",
+      "https://github.com/nodejs/node/blob/1073ab06c8f80b6d7c995a1362502767cf498c0b/deps/uv/src/unix/process.c"
+    ]
+  }
+}

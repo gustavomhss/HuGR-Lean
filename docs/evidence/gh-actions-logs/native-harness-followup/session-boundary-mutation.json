@@ -1,0 +1,30 @@
+{
+  "mutation": "remove session-leader exclusion for document collection",
+  "sourceModuleSHA256": "42be55b910680f820c2cf9033472f96487b476663da68e70efe9db81f9baec2d",
+  "mutatedModuleSHA256": "70aed4df7ab49eef86ffc3619c098608c20d4ffe219f1c1f984f0561455841d2",
+  "rejected": true,
+  "observedProducer": {
+    "argv": [
+      "run",
+      "view",
+      "123",
+      "--log",
+      "--repo",
+      "example/controlled"
+    ],
+    "pid": 39,
+    "pgid": 27,
+    "sid": 27,
+    "foreground": 27,
+    "tty": [
+      true,
+      true,
+      true
+    ]
+  },
+  "exitStatus": 1,
+  "restoredPackageManifestSHA256": "67687e75d85f6de825f59f3e5f9e0ee43e59104fa1ec8365e35eace2ec6e85d8",
+  "allPackageBytesRestored": true,
+  "originalInstalledPackageUntouched": true,
+  "rawArtifacts": false
+}

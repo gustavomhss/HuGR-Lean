@@ -1,0 +1,106 @@
+Lint: node-26, ubuntu-latest	Set up job	﻿2026-12-07T14:47:21.2756849Z Current runner version: '2.338.2'
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2778796Z ##[group]Runner Image Provisioner
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2779574Z Hosted Compute Agent
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2780117Z Version: 20261111.635
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2780635Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2781323Z Build Date: 2026-11-11T01:49:01Z
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2781894Z Worker ID: {fffc797b-b48d-41a3-8178-274e2da3a2b4}
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2782500Z Region: centralus
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2782981Z Cloud: Azure
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2783428Z ##[endgroup]
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2784970Z ##[group]Operating System
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2785510Z Ubuntu
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2785931Z 26.04.1
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2786472Z LTS
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2786902Z ##[endgroup]
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2787424Z ##[group]Runner Image
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2787914Z Image: ubuntu-26.04
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2788373Z Version: 20261129.15.1
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2789281Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2790743Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2791530Z ##[endgroup]
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2792415Z ##[group]GITHUB_TOKEN Permissions
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2794947Z Metadata: read
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2795490Z ##[endgroup]
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2797827Z Secret source: None
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2798783Z Cache mode: write
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.2799690Z Prepare workflow directory
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.3146832Z Prepare all required actions
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.3185231Z Getting action download info
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.5331141Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:21.6375969Z Download action repository 'pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1' (SHA:731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1)
+Lint: node-26, ubuntu-latest	Set up job	2026-12-07T14:47:22.0064278Z Complete job name: Lint: node-26, ubuntu-latest
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-07T14:47:22.0741648Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0742465Z with:
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0742836Z   persist-credentials: false
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0743258Z   repository: vitejs/vite
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0746503Z   token: ***
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0746865Z   ssh-strict: true
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0747236Z   ssh-user: git
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0747582Z   clean: true
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0747952Z   sparse-checkout-cone-mode: true
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0748386Z   fetch-depth: 1
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0748736Z   fetch-tags: false
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0749093Z   show-progress: true
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0749452Z   lfs: false
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0749787Z   submodules: false
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0750148Z   set-safe-directory: true
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0750561Z   allow-unsafe-pr-checkout: false
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0751128Z env:
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0751502Z   NODE_OPTIONS: --max-old-space-size=6144
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0751971Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0752430Z   VITEST_SEGFAULT_RETRY: 3
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.0752850Z ##[endgroup]
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.2922526Z Syncing repository: vitejs/vite
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.2924902Z ##[group]Getting Git version info
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.2925778Z Working directory is '/home/runner/work/vite/vite'
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.2927001Z [command]/usr/bin/git version
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.2928409Z git version 2.56.1
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.2941709Z ##[endgroup]
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.2950124Z Temporarily overriding HOME='/home/runner/work/_temp/2c225b71-01d2-4752-a816-b70ff020fada' before making global git config changes
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.2954628Z Adding repository directory to the temporary git global config as a safe directory
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.2956042Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/vite/vite
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3004995Z Deleting the contents of '/home/runner/work/vite/vite'
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3007279Z ##[group]Determining repository object format
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3008520Z ##[endgroup]
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3009762Z ##[group]Initializing the repository
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3011315Z [command]/usr/bin/git init /home/runner/work/vite/vite
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3080097Z hint: Using 'master' as the name for the initial branch. This default branch name
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3081624Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3082980Z hint: to use in all of your new repositories, which will suppress this warning,
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3084282Z hint: call:
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3084950Z hint:
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3085735Z hint: 	git config --global init.defaultBranch <name>
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3086671Z hint:
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3087574Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3088959Z hint: 'development'. The just-created branch can be renamed via this command:
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3090082Z hint:
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3090760Z hint: 	git branch -m <name>
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3091533Z hint:
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3092520Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3094252Z Initialized empty Git repository in /home/runner/work/vite/vite/.git/
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3097191Z [command]/usr/bin/git remote add origin https://github.com/vitejs/vite
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3203173Z ##[endgroup]
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3204323Z ##[group]Disabling automatic garbage collection
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3206606Z [command]/usr/bin/git config --local gc.auto 0
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3235805Z ##[endgroup]
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3236901Z ##[group]Setting up auth
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3237635Z Removing SSH command configuration
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3241508Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3271271Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3616011Z Removing HTTP extra header
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3621411Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3650350Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3894972Z Removing includeIf entries pointing to credentials config files
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3900646Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.3930363Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.4167631Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5ef4620d-0cab-4945-9498-d9f97908b0ed.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.4200583Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/vite/vite/.git.path /home/runner/work/_temp/git-credentials-5ef4620d-0cab-4945-9498-d9f97908b0ed.config
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.4228737Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/vite/vite/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5ef4620d-0cab-4945-9498-d9f97908b0ed.config
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.4260805Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5ef4620d-0cab-4945-9498-d9f97908b0ed.config
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.4289632Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5ef4620d-0cab-4945-9498-d9f97908b0ed.config
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.5425508Z ##[endgroup]
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.5426553Z ##[group]Fetching the repository
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:22.5431505Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4f1c6298d01da26d4a3a30099bfc7e22d8076b12:refs/remotes/pull/24347/merge
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:23.5440807Z From https://github.com/vitejs/vite
+Lint: node-26, ubuntu-latest	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-07T14:47:23.5442047Z  * [new ref]        
