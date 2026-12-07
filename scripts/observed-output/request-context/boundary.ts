@@ -104,7 +104,7 @@ function snapshotHeaders(value: HeadersInit | undefined): Headers | undefined {
 }
 
 /** Do not intercept arbitrary fetches, streams, Request objects, signed or encoded bodies. */
-function captureInit(input: string | URL | Request, init: RequestInit | undefined, origin: string):
+export function captureInit(input: string | URL | Request, init: RequestInit | undefined, origin: string):
     { target: string; init: RequestInit & { body: string } } | undefined {
   try {
     if ((typeof input !== "string" && !(input instanceof URL)) || !init ||
