@@ -430,8 +430,27 @@ def answer_recovery_diagnostic(answer, identifier, digest):
     return {**result, "status": "observed", "fields": fields}
 
 
+def grade_model_answer(receipt, proof, oracle, expected):
+    """Preserve the strict answer oracle and rejection-only diagnostics."""
+    try:
+        validate_answer(proof["answer"], oracle["script"], proof["receipt"], proof["originalSHA256"], expected)
+    except ProofError as error:
+        if str(error) == "model job attribution differs":
+            receipt["modelAnswerDiagnostic"] = answer_job_attribution_diagnostic(proof["answer"], expected, oracle["script"])
+        elif str(error) == "model changed the common command anchor":
+            receipt["modelCommandDiagnostic"] = openhands_commands_diagnostic(proof["answer"], expected, oracle["script"])
+        elif str(error) == "model result does not match independently verified source evidence":
+            try:
+                receipt["modelResultDiagnostic"] = openhands_result_diagnostic(proof["answer"], expected, oracle["script"])
+            except Exception:
+                # The observer must never replace the original proof rejection.
+                pass
+        raise
+
+
 def prove(args, receipt, area, evidence):
     env = native_environment()
+    receipt["qualificationAxes"] = {"nativeDelivery": "not-proved", "modelAnswer": "not-run"}
     receipt["pythonBytecodeWrites"] = "disabled_by_standard_PYTHONDONTWRITEBYTECODE"
     check(os.environ.get("GITHUB_ACTIONS") == "true" and platform.system() == "Linux" and platform.machine() == "x86_64",
           "this qualification requires the declared hosted Linux runner")
@@ -532,32 +551,50 @@ def prove(args, receipt, area, evidence):
     expected = json.loads(expectation.read_text())
     receipt["modelRecoveryDiagnostic"] = answer_recovery_diagnostic(
         proof["answer"], proof["receipt"], proof["originalSHA256"])
+    # Delivery and exact answer are distinct gates. A rejected answer does not
+    # prevent independent post-run distribution and native host checks.
+    axes = receipt["qualificationAxes"]
+    answer_error = None
     try:
-        validate_answer(proof["answer"], oracle["script"], proof["receipt"], proof["originalSHA256"], expected)
+        grade_model_answer(receipt, proof, oracle, expected)
     except ProofError as error:
-        if str(error) == "model job attribution differs":
-            receipt["modelAnswerDiagnostic"] = answer_job_attribution_diagnostic(proof["answer"], expected, oracle["script"])
-        elif str(error) == "model changed the common command anchor":
-            receipt["modelCommandDiagnostic"] = openhands_commands_diagnostic(proof["answer"], expected, oracle["script"])
-        elif str(error) == "model result does not match independently verified source evidence":
-            try:
-                receipt["modelResultDiagnostic"] = openhands_result_diagnostic(proof["answer"], expected, oracle["script"])
-            except Exception:
-                # The observer must never replace the original proof rejection.
-                pass
+        answer_error = error
+        axes["modelAnswer"] = "rejected"
+    except Exception as error:
+        answer_error = error
+        axes["modelAnswer"] = "grader-error"
+    else:
+        axes["modelAnswer"] = "passed"
+    # Preserve the original answer failure if integrity also fails, without
+    # publishing arbitrary exception text or answer values.
+    if answer_error is not None:
+        receipt["modelAnswerFailure"] = (str(answer_error) if isinstance(answer_error, ProofError)
+                                          else "private answer grading failed: " + type(answer_error).__name__)
+    axes["nativeDelivery"] = "integrity-pending"
+    try:
+        receipt["proofStage"] = "installed_candidate_integrity"
+        check(base.distribution_manifest(args.lean) == manifest, "installed candidate changed during native proof")
+        view = proof["modelView"]
+        base.assert_no_credentials(view.encode(), [os.environ["OPENROUTER_API_KEY"], env.get("GH_TOKEN")])
+        receipt.update({"nativeEvidenceVerifiedBeforeHostIntegrity": True, "distributionUnchangedAfter": True})
+        receipt["proofStage"] = "native_host_integrity"
+        receipt["hostInstallationAfter"] = verify_native_installation(args.openhands_bin, evidence, env, area, receipt)
+        check(receipt["hostInstallationAfter"] == receipt["hostInstallationBefore"],
+              "official OpenHands installation changed during native proof")
+        receipt["harnessUnchangedAfter"] = True
+    except Exception:
+        axes["nativeDelivery"] = "failed"
         raise
-    receipt["proofStage"] = "installed_candidate_integrity"
-    check(base.distribution_manifest(args.lean) == manifest, "installed candidate changed during native proof")
-    view = proof.pop("modelView")
-    base.assert_no_credentials(view.encode(), [os.environ["OPENROUTER_API_KEY"], env.get("GH_TOKEN")])
-    receipt.update({"nativeEvidenceVerifiedBeforeHostIntegrity": True, "distributionUnchangedAfter": True,
-        "conversation": proof, "trace": observed})
-    receipt["proofStage"] = "native_host_integrity"
-    receipt["hostInstallationAfter"] = verify_native_installation(args.openhands_bin, evidence, env, area, receipt)
-    check(receipt["hostInstallationAfter"] == receipt["hostInstallationBefore"],
-          "official OpenHands installation changed during native proof")
-    receipt.update({"status": "passed_compact_native_harness", "compactHarnessSupport": "qualified_native_tmux_terminal_only",
-                    "harnessUnchangedAfter": True, "proofStage": "complete"})
+    axes["nativeDelivery"] = "passed"
+    if answer_error is not None:
+        receipt["proofStage"] = "model_answer"
+        raise answer_error
+    # Only the combined passing path retains the full bounded conversation
+    # proof or publishes its model-visible first screen.
+    proof.pop("modelView")
+    receipt.update({"conversation": proof, "trace": observed,
+        "status": "passed_compact_native_harness", "compactHarnessSupport": "qualified_native_tmux_terminal_only",
+        "proofStage": "complete"})
     return view
 
 

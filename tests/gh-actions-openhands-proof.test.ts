@@ -63,7 +63,7 @@ try:
                 return {"sha256": ("different" if r.get("integrityFailure") and counters["distribution"] == 2 else "same")}
             def host(*args):
                 counters["host"] += 1
-                return {"verified": True, "manifestDigest": "d" * 64, "files": 2}
+                return {"verified": True, "manifestDigest": ("e" * 64 if r.get("hostIntegrityFailure") and counters["host"] == 3 else "d" * 64), "files": 2}
             def execute(argv, env, cwd):
                 result = SimpleNamespace(returncode=0, stdout=b"", stderr=b"")
                 if argv == [str(console), "--version"]: result.stdout = b"OpenHands CLI 1.16.0\n"
@@ -158,7 +158,7 @@ function answerFixture(): Row {
       ...siblings.map(row => ({ ...row, role: "sibling", resultLines: [row.line] }))] } };
 }
 
-test("wrong recovery fields retain bounded diagnostics and remain failed before integrity gates", () => {
+test("wrong recovery fields retain bounded diagnostics and remain failed after independent integrity gates", () => {
   const originalDigest = createHash("sha256").update("private original source must not be published\n").digest("hex");
   for (const field of ["receipt", "original_sha256"]) {
     const wrong = field === "receipt" ? "gh-actions:" + "d".repeat(32) : "d".repeat(64);
@@ -191,9 +191,14 @@ test("wrong recovery fields retain bounded diagnostics and remain failed before 
       assert.equal(shape.asciiCaseOnlyDifference, false);
     }
     assert.equal(JSON.stringify(saved.modelRecoveryDiagnostic).includes(wrong), false);
-    for (const key of ["conversation", "trace", "distributionUnchangedAfter", "hostInstallationAfter", "harnessUnchangedAfter",
-      "nativeEvidenceVerifiedBeforeHostIntegrity"]) assert.equal(saved[key], undefined, key);
-    assert.deepEqual(checks, { distribution: 1, host: 2 });
+    for (const key of ["conversation", "trace"]) assert.equal(saved[key], undefined, key);
+    assert.deepEqual(saved.qualificationAxes, { nativeDelivery: "passed", modelAnswer: "rejected" });
+    assert.equal(saved.modelAnswerFailure, saved.error);
+    assert.equal(saved.distributionUnchangedAfter, true);
+    assert.equal(saved.harnessUnchangedAfter, true);
+    assert.deepEqual(saved.hostInstallationAfter, saved.hostInstallationBefore);
+    assert.equal(saved.nativeEvidenceVerifiedBeforeHostIntegrity, true);
+    assert.deepEqual(checks, { distribution: 2, host: 3 });
   }
 });
 
@@ -217,8 +222,9 @@ test("recovery shape classification never accepts trimmed, case-changed or wrapp
     assert.equal(saved.error, "model did not reproduce the fresh observed receipt and digest");
     assert.equal(saved.modelRecoveryDiagnostic.fields[field].exactMatch, false);
     assert.equal(saved.modelRecoveryDiagnostic.fields[field][classification], true);
-    assert.equal(saved.distributionUnchangedAfter, undefined);
-    assert.equal(saved.harnessUnchangedAfter, undefined);
+    assert.equal(saved.distributionUnchangedAfter, true);
+    assert.equal(saved.harnessUnchangedAfter, true);
+    assert.deepEqual(saved.qualificationAxes, { nativeDelivery: "passed", modelAnswer: "rejected" });
   }
 });
 
@@ -248,7 +254,7 @@ test("recovery diagnostics expose only bounded shapes even for private text and 
     assert.ok(JSON.stringify(diagnostic).length < 1500);
     assert.equal(JSON.stringify(result.value.receipt).includes(canary), false);
     assert.equal(JSON.stringify(diagnostic).includes(createHash("sha256").update(canary).digest("hex")), false);
-    assert.deepEqual(result.value.checks, { distribution: 1, host: 2 });
+    assert.deepEqual(result.value.checks, { distribution: 2, host: 3 });
   }
   const missing: Row = { kind: "answer-receipt", view, ...answerFixture() };
   delete missing.answer.receipt;
@@ -259,7 +265,7 @@ test("recovery diagnostics expose only bounded shapes even for private text and 
   assert.equal(result.value.receipt.modelRecoveryDiagnostic.fields.receipt.present, false);
 });
 
-test("a wrong model label retains verified source facts with bounded counts and remains failed before integrity gates", () => {
+test("a wrong model label retains verified source facts with bounded counts and remains failed after independent integrity gates", () => {
   for (const group of ["windows", "siblings"]) for (const label of ["synthetic-private-label-canary", null]) {
     const request: Row = { kind: "answer-receipt", view, ...answerFixture() };
     request.answer[group][0].job = label;
@@ -280,9 +286,14 @@ test("a wrong model label retains verified source facts with bounded counts and 
       group, expectedJobs: 3, returnedRows: 3, missingExpectedJobs: 1, unexpectedUniqueLabels: label === null ? 0 : 1,
       duplicateLabelRows: 0, invalidLabelRows: label === null ? 1 : 0,
       markerOnlySourceRows: 0, caseOnlySourceRows: 0, sourceRowsMatchedWithoutLabel: 3, distinctSourceJobsMatchedWithoutLabel: 3 });
-    for (const key of ["conversation", "trace", "distributionUnchangedAfter", "hostInstallationAfter", "harnessUnchangedAfter",
-      "nativeEvidenceVerifiedBeforeHostIntegrity"]) assert.equal(saved[key], undefined, key);
-    assert.deepEqual(checks, { distribution: 1, host: 2 });
+    for (const key of ["conversation", "trace"]) assert.equal(saved[key], undefined, key);
+    assert.deepEqual(saved.qualificationAxes, { nativeDelivery: "passed", modelAnswer: "rejected" });
+    assert.equal(saved.modelAnswerFailure, saved.error);
+    assert.equal(saved.distributionUnchangedAfter, true);
+    assert.equal(saved.harnessUnchangedAfter, true);
+    assert.deepEqual(saved.hostInstallationAfter, saved.hostInstallationBefore);
+    assert.equal(saved.nativeEvidenceVerifiedBeforeHostIntegrity, true);
+    assert.deepEqual(checks, { distribution: 2, host: 3 });
   }
 });
 
@@ -320,6 +331,27 @@ test("duplicate model labels remain rejected and diagnostics never replace later
   assert.equal(passed.value.receipt.modelRecoveryDiagnostic.fields.receipt.exactMatch, true);
   assert.equal(passed.value.receipt.modelRecoveryDiagnostic.fields.original_sha256.exactMatch, true);
   assert.deepEqual(passed.value.checks, { distribution: 2, host: 3 });
+  assert.deepEqual(passed.value.receipt.qualificationAxes, { nativeDelivery: "passed", modelAnswer: "passed" });
+});
+
+test("rejected answers cannot hide independent package or host integrity failures", () => {
+  for (const failure of ["integrityFailure", "hostIntegrityFailure"]) {
+    const request: Row = {kind:"answer-receipt", view, ...answerFixture(), [failure]:true};
+    request.recoveryAnswerOverrides = {receipt: "hugr-lean recall " + receipt};
+    const result = probe(request), saved = result.value.receipt;
+    assert.equal(result.accepted,true);
+    assert.equal(result.value.exitCode,1);
+    assert.equal(result.value.viewPublished,false);
+    assert.equal(saved.status,"failed");
+    assert.equal(saved.compactHarnessSupport,"pending");
+    assert.deepEqual(saved.qualificationAxes,{nativeDelivery:"failed",modelAnswer:"rejected"});
+    assert.equal(saved.modelAnswerFailure,"model did not reproduce the fresh observed receipt and digest");
+    assert.equal(saved.proofStage,failure==="integrityFailure"?"installed_candidate_integrity":"native_host_integrity");
+    assert.equal(saved.harnessUnchangedAfter,undefined);
+    assert.equal(saved.conversation,undefined);
+    assert.equal(saved.trace,undefined);
+    assert.deepEqual(result.value.checks,{distribution:2,host:failure==="integrityFailure"?2:3});
+  }
 });
 
 test("marker-only and case-only diagnostics classify source-bound rows without accepting changed job labels", () => {
@@ -340,7 +372,8 @@ test("marker-only and case-only diagnostics classify source-bound rows without a
       markerOnlySourceRows: mode === "marker" ? 3 : 0, caseOnlySourceRows: mode === "case" ? 3 : 0,
       sourceRowsMatchedWithoutLabel: 3, distinctSourceJobsMatchedWithoutLabel: 3 });
     assert.equal(saved.conversation, undefined);
-    assert.equal(saved.harnessUnchangedAfter, undefined);
+    assert.equal(saved.harnessUnchangedAfter, true);
+    assert.deepEqual(saved.qualificationAxes, { nativeDelivery: "passed", modelAnswer: "rejected" });
   }
 });
 
