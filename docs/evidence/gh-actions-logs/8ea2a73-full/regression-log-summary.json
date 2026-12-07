@@ -1,0 +1,196 @@
+{
+  "schema": "hugr-lean/bounded-regression-log-summary/1",
+  "candidateSha": "8ea2a7399a886c325c557a09943a8855354c4416",
+  "runId": 47880470839,
+  "runAttempt": 1,
+  "jobId": 146843507487,
+  "scope": "selected exact final TAP, failure, readiness and structure/smoke rows; Codex preflight rows separately attributed; no full workflow logs",
+  "sourceLogCharacters": 1435443,
+  "sourceLogLineCount": 23271,
+  "tests": 2504,
+  "pass": 2504,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "todo": 0,
+  "durationMs": 464075.567702,
+  "finalTAP": [
+    {
+      "jobLogLine": 15704,
+      "text": "2026-12-07T17:45:02.4528053Z # tests 2504"
+    },
+    {
+      "jobLogLine": 15705,
+      "text": "2026-12-07T17:45:02.4548919Z # suites 0"
+    },
+    {
+      "jobLogLine": 15706,
+      "text": "2026-12-07T17:45:02.4549326Z # pass 2504"
+    },
+    {
+      "jobLogLine": 15707,
+      "text": "2026-12-07T17:45:02.4549753Z # fail 0"
+    },
+    {
+      "jobLogLine": 15708,
+      "text": "2026-12-07T17:45:02.4550025Z # cancelled 0"
+    },
+    {
+      "jobLogLine": 15709,
+      "text": "2026-12-07T17:45:02.4550301Z # skipped 0"
+    },
+    {
+      "jobLogLine": 15710,
+      "text": "2026-12-07T17:45:02.4550534Z # todo 0"
+    },
+    {
+      "jobLogLine": 15711,
+      "text": "2026-12-07T17:45:02.4550804Z # duration_ms 464075.567702"
+    }
+  ],
+  "failedSteps": [
+    {
+      "number": 9,
+      "name": "Capture the pinned public native baselines and measure the feature",
+      "error": "lean-large public capture failed while fetching jobs with HTTP 502",
+      "rows": [
+        {
+          "jobLogLine": 343,
+          "text": "2026-12-07T17:35:56.2244888Z AssertionError [ERR_ASSERTION]: lean-large: failed to get jobs: HTTP 502: Server Error (https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47533390872/jobs?per_page=100)"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Require genuine native named-step evidence from the pinned public holdout",
+      "error": "capture lacks the expected native named-step failure",
+      "rows": [
+        {
+          "jobLogLine": 370,
+          "text": "2026-12-07T17:36:00.6525116Z {\"error\":\"capture lacks the expected native named-step failure\"}"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Prove the unchanged native gh invocation through installed Bash and Zsh",
+      "error": "FileNotFoundError for cli-mixed.log after the public capture step stopped earlier",
+      "rows": [
+        {
+          "jobLogLine": 434,
+          "text": "2026-12-07T17:36:50.2580520Z FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/_temp/gh-actions-private-captures/cli-mixed.log'"
+        }
+      ],
+      "completedCasesRecorded": 0,
+      "nativeExecutionAbsenceProved": false
+    }
+  ],
+  "readinessAndStructure": [
+    {
+      "jobLogLine": 2694,
+      "text": "2026-12-07T17:38:04.4924371Z ok 335 - handled-signal readiness is invisible until complete JSON publication"
+    },
+    {
+      "jobLogLine": 2707,
+      "text": "2026-12-07T17:38:09.5623767Z     ok 2 - early and malformed native-exit messages do not advance completion or signal phase"
+    },
+    {
+      "jobLogLine": 2719,
+      "text": "2026-12-07T17:38:14.5709621Z ok 336 - foreground collectors preserve successful native signal handlers and reject the status mutant"
+    },
+    {
+      "jobLogLine": 15735,
+      "text": "2026-12-07T17:45:04.4862769Z Structure OK: 340 code files, 5 modules. Documentation presence/nonempty checked; quality needs review."
+    }
+  ],
+  "packageSmoke": {
+    "executed": true,
+    "passed": true,
+    "status": "partial proof",
+    "releaseComplete": false,
+    "rows": [
+      {
+        "jobLogLine": 15737,
+        "text": "2026-12-07T17:45:04.6114064Z > hugr-lean@0.7.0 smoke"
+      },
+      {
+        "jobLogLine": 15738,
+        "text": "2026-12-07T17:45:04.6114477Z > node scripts/package-smoke.mjs"
+      },
+      {
+        "jobLogLine": 15741,
+        "text": "2026-12-07T17:45:07.6829611Z   \"schema\": \"hugr-lean/installed-smoke/1\","
+      },
+      {
+        "jobLogLine": 15743,
+        "text": "2026-12-07T17:45:07.6830794Z   \"status\": \"partial proof\","
+      },
+      {
+        "jobLogLine": 15744,
+        "text": "2026-12-07T17:45:07.6831253Z   \"releaseComplete\": false,"
+      }
+    ],
+    "scope": "partial installed-package proof; not release qualification"
+  },
+  "preservationMutations": {
+    "checks": 14,
+    "allKilled": true,
+    "restored": true,
+    "allRedExitOne": true,
+    "allGreenExitZero": true,
+    "allRestoredSHA256EqualOriginal": true,
+    "allOriginalSHA256MatchCandidateFiles": true,
+    "receipt": "acceptance/mutation-preservation.json",
+    "jobLogLine": 23225,
+    "logObjectEqualsRetainedReceipt": true
+  },
+  "codexRealPreflight": {
+    "jobId": 146843507454,
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 617.897699,
+    "rows": [
+      {
+        "jobLogLine": 342,
+        "text": "2026-12-07T17:35:33.9499489Z ok 1 - real Node 22.17.1 spawnSync ps exposes the privately verified libuv child pipe seed"
+      },
+      {
+        "jobLogLine": 348,
+        "text": "2026-12-07T17:35:33.9595624Z # tests 1"
+      },
+      {
+        "jobLogLine": 349,
+        "text": "2026-12-07T17:35:33.9596179Z # suites 0"
+      },
+      {
+        "jobLogLine": 350,
+        "text": "2026-12-07T17:35:33.9596790Z # pass 1"
+      },
+      {
+        "jobLogLine": 351,
+        "text": "2026-12-07T17:35:33.9598981Z # fail 0"
+      },
+      {
+        "jobLogLine": 352,
+        "text": "2026-12-07T17:35:33.9599272Z # cancelled 0"
+      },
+      {
+        "jobLogLine": 353,
+        "text": "2026-12-07T17:35:33.9599547Z # skipped 0"
+      },
+      {
+        "jobLogLine": 354,
+        "text": "2026-12-07T17:35:33.9600362Z # todo 0"
+      },
+      {
+        "jobLogLine": 355,
+        "text": "2026-12-07T17:35:33.9600847Z # duration_ms 617.897699"
+      }
+    ],
+    "separateTopologyPreflightExecuted": false
+  }
+}

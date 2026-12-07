@@ -1,0 +1,115 @@
+GitHub Actions — compact evidence
+4551 original lines; 9 observed job blocks. Job IDs and conclusions: unknown.
+UNKNOWN STEP is the native label; matching commands below are anchors, not inferred steps.
+L numbers refer to the original returned by the recovery receipt. Controls are escaped for safe display.
+
+Emitted failure — #3 Build&Test: node-26, windows-latest | UNKNOWN STEP | L1279–L1292
+  L1279 2026-12-07T14:50:12.2570151Z \x1b[31m\x1b[1mError\x1b[22m: Timeout waiting for browser logs. Waiting for: /hot updated/\x1b[39m
+  L1280 2026-12-07T14:50:12.2571102Z \x1b[36m \x1b[2m❯\x1b[22m Timeout._onTimeout playground/test-utils.ts:\x1b[2m455:9\x1b[22m\x1b[39m
+  L1281 2026-12-07T14:50:12.2571473Z 
+  L1282 2026-12-07T14:50:12.2571798Z     \x1b[90m453|\x1b[39m         \x1b[33m:\x1b[39m target
+  L1283 2026-12-07T14:50:12.2572328Z     \x1b[90m454|\x1b[39m       \x1b[34mreject\x1b[39m(
+  L1284 2026-12-07T14:50:12.2574598Z     \x1b[90m455|\x1b[39m         \x1b[35mnew\x1b[39m \x1b[33mError\x1b[39m(
+  L1285 2026-12-07T14:50:12.2575132Z     \x1b[90m   |\x1b[39m         \x1b[31m^\x1b[39m
+  L1286 2026-12-07T14:50:12.2575848Z     \x1b[90m456|\x1b[39m           `Timeout waiting for browser logs. Waiting for: ${nextTarget…
+  L1287 2026-12-07T14:50:12.2576533Z     \x1b[90m457|\x1b[39m         )\x1b[33m,\x1b[39m
+  L1288 2026-12-07T14:50:12.2576743Z 
+  L1289 2026-12-07T14:50:12.2576980Z \x1b[31m\x1b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\x1b[22m\x1b[39m
+  L1290 2026-12-07T14:50:12.2580694Z 
+  L1291 2026-12-07T14:50:12.4968004Z [ELIFECYCLE] Command failed with exit code 1.
+  L1292 2026-12-07T14:50:12.5896938Z ##[error]Process completed with exit code 1.
+Observed command anchor — #3 Build&Test: node-26, windows-latest | UNKNOWN STEP | L1244
+  L1244 2026-12-07T14:49:31.1345976Z ##[group]Run pnpm run test-serve-bundled
+Exact common command anchor — #4 Build&Test: node-26, ubuntu-latest | UNKNOWN STEP | L1861
+  L1861 2026-12-07T14:48:45.6453901Z ##[group]Run pnpm run test-serve-bundled
+No matching result captured for #4 Build&Test: node-26, ubuntu-latest within L1861–L1917; sibling context is incomplete.
+Exact common command anchor — #5 Build&Test: node-26, macos-latest | UNKNOWN STEP | L2528
+  L2528 2026-12-07T14:50:00.3682150Z ##[group]Run pnpm run test-serve-bundled
+No matching result captured for #5 Build&Test: node-26, macos-latest within L2528–L2559; sibling context is incomplete.
+Exact common command anchor — #6 Build&Test: node-20, ubuntu-latest | UNKNOWN STEP | L3189
+  L3189 2026-12-07T14:49:04.6774360Z ##[group]Run pnpm run test-serve-bundled
+No matching result captured for #6 Build&Test: node-20, ubuntu-latest within L3189–L3237; sibling context is incomplete.
+Exact common command anchor — #7 Build&Test: node-22, ubuntu-latest | UNKNOWN STEP | L3825
+  L3825 2026-12-07T14:48:40.3932709Z ##[group]Run pnpm run test-serve-bundled
+No matching result captured for #7 Build&Test: node-22, ubuntu-latest within L3825–L3854; sibling context is incomplete.
+Exact common command anchor — #8 Build&Test: node-24, ubuntu-latest | UNKNOWN STEP | L4436
+  L4436 2026-12-07T14:48:44.3495845Z ##[group]Run pnpm run test-serve-bundled
+No matching result captured for #8 Build&Test: node-24, ubuntu-latest within L4436–L4467; sibling context is incomplete.
+No matching result captured for #3 Build&Test: node-26, windows-latest within L1244–L1292; sibling context is incomplete.
+No matching result captured for #5 Build&Test: node-26, macos-latest within L2528–L2559; sibling context is incomplete.
+No matching result captured for #6 Build&Test: node-20, ubuntu-latest within L3189–L3237; sibling context is incomplete.
+No matching result captured for #7 Build&Test: node-22, ubuntu-latest within L3825–L3854; sibling context is incomplete.
+No matching result captured for #8 Build&Test: node-24, ubuntu-latest within L4436–L4467; sibling context is incomplete.
+Observed command anchor — #5 Build&Test: node-26, macos-latest | UNKNOWN STEP | L2477
+  L2477 2026-12-07T14:48:41.0480440Z ##[group]Run pnpm run test-serve
+Exact common command anchor — #3 Build&Test: node-26, windows-latest | UNKNOWN STEP | L1212
+  L1212 2026-12-07T14:48:42.1321897Z ##[group]Run pnpm run test-serve
+No matching result captured for #3 Build&Test: node-26, windows-latest within L1212–L1243; sibling context is incomplete.
+Exact common command anchor — #4 Build&Test: node-26, ubuntu-latest | UNKNOWN STEP | L1829
+  L1829 2026-12-07T14:48:08.5989208Z ##[group]Run pnpm run test-serve
+No matching result captured for #4 Build&Test: node-26, ubuntu-latest within L1829–L1860; sibling context is incomplete.
+Exact common command anchor — #6 Build&Test: node-20, ubuntu-latest | UNKNOWN STEP | L3140
+  L3140 2026-12-07T14:48:11.4184436Z ##[group]Run pnpm run test-serve
+No matching result captured for #6 Build&Test: node-20, ubuntu-latest within L3140–L3188; sibling context is incomplete.
+Exact common command anchor — #7 Build&Test: node-22, ubuntu-latest | UNKNOWN STEP | L3795
+  L3795 2026-12-07T14:48:01.3474285Z ##[group]Run pnpm run test-serve
+No matching result captured for #7 Build&Test: node-22, ubuntu-latest within L3795–L3824; sibling context is incomplete.
+Exact common command anchor — #8 Build&Test: node-24, ubuntu-latest | UNKNOWN STEP | L4404
+  L4404 2026-12-07T14:48:05.7500242Z ##[group]Run pnpm run test-serve
+No matching result captured for #8 Build&Test: node-24, ubuntu-latest within L4404–L4435; sibling context is incomplete.
+No matching result captured for #3 Build&Test: node-26, windows-latest within L1212–L1243; sibling context is incomplete.
+No matching result captured for #4 Build&Test: node-26, ubuntu-latest within L1829–L1860; sibling context is incomplete.
+No matching result captured for #5 Build&Test: node-26, macos-latest within L2477–L2527; sibling context is incomplete.
+No matching result captured for #7 Build&Test: node-22, ubuntu-latest within L3795–L3824; sibling context is incomplete.
+No matching result captured for #8 Build&Test: node-24, ubuntu-latest within L4404–L4435; sibling context is incomplete.
+No matching result captured for #3 Build&Test: node-26, windows-latest within L1244–L1292; sibling context is incomplete.
+No matching result captured for #4 Build&Test: node-26, ubuntu-latest within L1861–L1917; sibling context is incomplete.
+No matching result captured for #5 Build&Test: node-26, macos-latest within L2528–L2559; sibling context is incomplete.
+No matching result captured for #7 Build&Test: node-22, ubuntu-latest within L3825–L3854; sibling context is incomplete.
+No matching result captured for #8 Build&Test: node-24, ubuntu-latest within L4436–L4467; sibling context is incomplete.
+Emitted failure — #4 Build&Test: node-26, ubuntu-latest | UNKNOWN STEP | L1887–L1901
+  L1887 2026-12-07T14:49:04.4864070Z \x1b[22m\x1b[39mError: transport was disconnected, cannot call "fetchModule"
+  L1888 2026-12-07T14:49:04.4864723Z     at reviveInvokeError \x1b[90m(file:///home/runner/work/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:825:14\x1b[90m)\x1b[39m
+  L1889 2026-12-07T14:49:04.4865415Z     at Object.invoke \x1b[90m(file:///home/runner/work/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:899:11\x1b[90m)\x1b[39m
+  L1890 2026-12-07T14:49:04.4866095Z \x1b[90m    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\x1b[39m
+  L1891 2026-12-07T14:49:04.4866803Z     at async SSRCompatModuleRunner.getModuleInformation \x1b[90m(file:///home/runner/work/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:1525:7\x1b[90m)\x1b[39m
+  L1892 2026-12-07T14:49:04.4867566Z     at async request \x1b[90m(file:///home/runner/work/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:1542:83\x1b[90m)\x1b[39m
+  L1893 2026-12-07T14:49:04.4868224Z     at async eval \x1b[90m(/home/runner/work/vite/vite/\x1b[39mplayground-temp-serve-bundled/ssr/src/app.js:1:1\x1b[90m)\x1b[39m
+  L1894 2026-12-07T14:49:04.4868976Z     at async ESModulesEvaluator.runInlinedModule \x1b[90m(file:///home/runner/work/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:1086:3\x1b[90m)\x1b[39m
+  L1895 2026-12-07T14:49:04.4870040Z     at async SSRCompatModuleRunner.directRequest \x1b[90m(file:///home/runner/work/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:1581:64\x1b[90m)\x1b[39m
+  L1896 2026-12-07T14:49:04.4871199Z     at async SSRCompatModuleRunner.directRequest \x1b[90m(file:///home/runner/work/vite/vite/\x1b[39mpackages/vite/dist/node/chunks/node.js:15985:20\x1b[90m)\x1b[39m
+  L1897 2026-12-07T14:49:04.4881613Z     at async SSRCompatModuleRunner.cachedRequest \x1b[90m(file:///home/runner/work/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:1492:73\x1b[90m)\x1b[39m {
+  L1898 2026-12-07T14:49:04.4882305Z   runnerError: Error: RunnerError
+  L1899 2026-12-07T14:49:04.4882961Z       at reviveInvokeError \x1b[90m(file:///home/runner/work/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:826:64\x1b[90m)\x1b[39m
+  L1900 2026-12-07T14:49:04.4883818Z       at Object.invoke \x1b[90m(file:///home/runner/work/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:899:11\x1b[90m)\x1b[39m
+  L1901 2026-12-07T14:49:04.4884579Z   \x1b[90m    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\x1b[39m
+Failure continuation: L1902–L1917 in the original recovery entry.
+
+Other emitted failure markers (original locations): #5 L2503, #6 L3164, #6 L3213
+
+Observed blocks (labels may repeat; each occurrence stays separate)
+#1 Lint: node-26, ubuntu-latest — L1–L452; 0 emitted failure marker(s); conclusion unknown
+#2 Get changed files — L453–L704; 0 emitted failure marker(s); conclusion unknown
+#3 Build&Test: node-26, windows-latest — L705–L1316; 2 emitted failure marker(s); conclusion unknown
+#4 Build&Test: node-26, ubuntu-latest — L1317–L1978; 1 emitted failure marker(s); conclusion unknown
+#5 Build&Test: node-26, macos-latest — L1979–L2610; 1 emitted failure marker(s); conclusion unknown
+#6 Build&Test: node-20, ubuntu-latest — L2611–L3298; 2 emitted failure marker(s); conclusion unknown
+#7 Build&Test: node-22, ubuntu-latest — L3299–L3904; 0 emitted failure marker(s); conclusion unknown
+#8 Build&Test: node-24, ubuntu-latest — L3905–L4517; 0 emitted failure marker(s); conclusion unknown
+#9 Build & Test Failed — L4518–L4551; 0 emitted failure marker(s); conclusion unknown
+
+Shared payloads (exact text; source occurrences below)
+UNKNOWN STEP: ##[group]Run pnpm run build
+  #1 L244, #3 L993, #4 L1616, #5 L2263, #6 L2904, #7 L3585, #8 L4193
+UNKNOWN STEP: \x1b[36;1mpnpm run build\x1b[0m
+  #1 L245, #3 L994, #4 L1617, #5 L2264, #6 L2905, #7 L3586, #8 L4194
+UNKNOWN STEP: ##[group]Run pnpm run test-unit
+  #3 L1061, #4 L1684, #5 L2331, #6 L2989, #7 L3653, #8 L4261
+UNKNOWN STEP: \x1b[36;1mpnpm run test-unit\x1b[0m
+  #3 L1062, #4 L1685, #5 L2332, #6 L2990, #7 L3654, #8 L4262
+UNKNOWN STEP: ##[group]Run pnpm run test-serve
+  #3 L1212, #4 L1829, #5 L2477, #6 L3140, #7 L3795, #8 L4404
+UNKNOWN STEP: \x1b[36;1mpnpm run test-serve\x1b[0m
+  #3 L1213, #4 L1830, #5 L2478, #6 L3141, #7 L3796, #8 L4405
+
+All omitted text, original ordering and line endings remain in the verified recovery entry.

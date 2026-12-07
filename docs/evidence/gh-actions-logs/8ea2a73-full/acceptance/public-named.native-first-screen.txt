@@ -1,0 +1,138 @@
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	﻿2026-12-07T14:47:21.2757580Z Current runner version: '2.338.2'
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2778818Z ##[group]Runner Image Provisioner
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2779578Z Hosted Compute Agent
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2780120Z Version: 20261111.635
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2780639Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2781328Z Build Date: 2026-11-11T01:49:01Z
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2781898Z Worker ID: {fffc797b-b48d-41a3-8178-274e2da3a2b4}
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2782503Z Region: centralus
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2782984Z Cloud: Azure
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2783430Z ##[endgroup]
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2784986Z ##[group]Operating System
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2785513Z Ubuntu
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2785934Z 26.04.1
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2786476Z LTS
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2786906Z ##[endgroup]
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2787429Z ##[group]Runner Image
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2787918Z Image: ubuntu-26.04
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2788377Z Version: 20261129.15.1
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2789462Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2790749Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2791535Z ##[endgroup]
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2792421Z ##[group]GITHUB_TOKEN Permissions
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2794968Z Metadata: read
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2795492Z ##[endgroup]
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2797845Z Secret source: None
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2798788Z Cache mode: write
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.2799697Z Prepare workflow directory
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.3146860Z Prepare all required actions
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.3185253Z Getting action download info
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.5331173Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:21.6375994Z Download action repository 'pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1' (SHA:731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1)
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0064326Z Complete job name: Lint: node-26, ubuntu-latest
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0741674Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0742469Z with:
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0742839Z   persist-credentials: false
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0743261Z   repository: vitejs/vite
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0746511Z   token: ***
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0746867Z   ssh-strict: true
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0747238Z   ssh-user: git
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0747585Z   clean: true
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0747954Z   sparse-checkout-cone-mode: true
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0748388Z   fetch-depth: 1
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0748739Z   fetch-tags: false
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0749095Z   show-progress: true
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0749454Z   lfs: false
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0749789Z   submodules: false
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0750151Z   set-safe-directory: true
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0750567Z   allow-unsafe-pr-checkout: false
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0751135Z env:
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0751505Z   NODE_OPTIONS: --max-old-space-size=6144
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0751974Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0752466Z   VITEST_SEGFAULT_RETRY: 3
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.0752853Z ##[endgroup]
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.2922580Z Syncing repository: vitejs/vite
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.2924921Z ##[group]Getting Git version info
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.2925785Z Working directory is '/home/runner/work/vite/vite'
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.2927011Z [command]/usr/bin/git version
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.2928425Z git version 2.56.1
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.2941732Z ##[endgroup]
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.2950148Z Temporarily overriding HOME='/home/runner/work/_temp/2c225b71-01d2-4752-a816-b70ff020fada' before making global git config changes
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.2954650Z Adding repository directory to the temporary git global config as a safe directory
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.2956049Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/vite/vite
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3005016Z Deleting the contents of '/home/runner/work/vite/vite'
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3007298Z ##[group]Determining repository object format
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3008556Z ##[endgroup]
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3009777Z ##[group]Initializing the repository
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3011326Z [command]/usr/bin/git init /home/runner/work/vite/vite
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3080129Z hint: Using 'master' as the name for the initial branch. This default branch name
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3081635Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3082994Z hint: to use in all of your new repositories, which will suppress this warning,
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3084296Z hint: call:
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3084958Z hint:
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3085743Z hint: 	git config --global init.defaultBranch <name>
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3086682Z hint:
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3087586Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3088970Z hint: 'development'. The just-created branch can be renamed via this command:
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3090095Z hint:
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3090769Z hint: 	git branch -m <name>
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3091543Z hint:
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3092564Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3094267Z Initialized empty Git repository in /home/runner/work/vite/vite/.git/
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3097211Z [command]/usr/bin/git remote add origin https://github.com/vitejs/vite
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3203194Z ##[endgroup]
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3204329Z ##[group]Disabling automatic garbage collection
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3206627Z [command]/usr/bin/git config --local gc.auto 0
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3235826Z ##[endgroup]
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3236924Z ##[group]Setting up auth
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3237642Z Removing SSH command configuration
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3241533Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3271298Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3616432Z Removing HTTP extra header
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3621435Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3650372Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3895038Z Removing includeIf entries pointing to credentials config files
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3900668Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.3930388Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.4167674Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5ef4620d-0cab-4945-9498-d9f97908b0ed.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.4200666Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/vite/vite/.git.path /home/runner/work/_temp/git-credentials-5ef4620d-0cab-4945-9498-d9f97908b0ed.config
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.4228764Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/vite/vite/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5ef4620d-0cab-4945-9498-d9f97908b0ed.config
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.4260831Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5ef4620d-0cab-4945-9498-d9f97908b0ed.config
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.4289661Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5ef4620d-0cab-4945-9498-d9f97908b0ed.config
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.5425549Z ##[endgroup]
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.5426559Z ##[group]Fetching the repository
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:22.5431548Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4f1c6298d01da26d4a3a30099bfc7e22d8076b12:refs/remotes/pull/24347/merge
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.5440915Z From https://github.com/vitejs/vite
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.5442054Z  * [new ref]         4f1c6298d01da26d4a3a30099bfc7e22d8076b12 -> pull/24347/merge
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.5444765Z ##[endgroup]
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.5445720Z ##[group]Determining the checkout info
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.5446810Z ##[endgroup]
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.5448774Z [command]/usr/bin/git sparse-checkout disable
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.5493581Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.5520021Z ##[group]Checking out the ref
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.5522712Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/24347/merge
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6855642Z Note: switching to 'refs/remotes/pull/24347/merge'.
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6856485Z 
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6857066Z You are in 'detached HEAD' state. You can look around, make experimental
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6858488Z changes and commit them, and you can discard any commits you make in this
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6859847Z state without impacting any branches by switching back to a branch.
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6860642Z 
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6861188Z If you want to create a new branch to retain commits you create, you may
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6862424Z do so (now or later) by using -c with the switch command. Example:
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6863412Z 
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6863992Z   git switch -c <new-branch-name>
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6864748Z 
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6865207Z Or undo this operation with:
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6865935Z 
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6866401Z   git switch -
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6866960Z 
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6867820Z Turn off this advice by setting config variable advice.detachedHead to false
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6869206Z 
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6870725Z HEAD is now at 4f1c629 Merge 2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702 into 1bec96efa7279f8730e8c210076f2b0db8a1d076
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6876064Z ##[endgroup]
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6915308Z [command]/usr/bin/git log -1 --format=%H
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6939432Z 4f1c6298d01da26d4a3a30099bfc7e22d8076b12
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6948284Z ##[group]Removing auth
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6949673Z Removing SSH command configuration
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6951907Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Lint: node-26, ubuntu-latest	UNKNOWN STEP	2026-12-07T14:47:23.6981628Z [command]/usr/bin/

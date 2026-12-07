@@ -1,0 +1,154 @@
+{
+  "schema": "hugr-lean/bounded-native-diagnostic-log-summary/1",
+  "candidateSha": "8ea2a7399a886c325c557a09943a8855354c4416",
+  "runId": 47879614402,
+  "runAttempt": 1,
+  "jobId": 146840485954,
+  "sourceEndpoint": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/jobs/146840485954/logs",
+  "scope": "bounded rejection-observer regression and real pre-exec preflight TAP rows from this isolated run only",
+  "rejectionObservationTests": {
+    "tests": 9,
+    "suites": 0,
+    "pass": 9,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 4991.882081
+  },
+  "rejectionObservationRows": [
+    {
+      "jobLogLine": 620,
+      "text": "2026-12-07T17:31:14.5044651Z ok 1 - rejected transcript observes the real complete native checker once with pre-model anchors, without qualifying"
+    },
+    {
+      "jobLogLine": 626,
+      "text": "2026-12-07T17:31:14.5054182Z ok 2 - observation eligibility requires ProofError at transcript stage after integer zero exit and no timeout"
+    },
+    {
+      "jobLogLine": 632,
+      "text": "2026-12-07T17:31:14.5059701Z ok 3 - observation and legacy finally failures preserve the same original error; valid-path failures still propagate"
+    },
+    {
+      "jobLogLine": 638,
+      "text": "2026-12-07T17:31:14.5077816Z ok 4 - missing trace does not fabricate a native result and still checks distribution integrity"
+    },
+    {
+      "jobLogLine": 644,
+      "text": "2026-12-07T17:31:14.5082567Z ok 5 - complete raw scoping retains pre-Node-family writes and the observer cannot rescue their rejection"
+    },
+    {
+      "jobLogLine": 650,
+      "text": "2026-12-07T17:31:14.5087370Z ok 6 - checker errors use only exact fixed reason classes and never copy attached diagnostics"
+    },
+    {
+      "jobLogLine": 656,
+      "text": "2026-12-07T17:31:14.5090311Z ok 7 - manifest comparisons and known integrity rejections remain independent of the native outcome"
+    },
+    {
+      "jobLogLine": 662,
+      "text": "2026-12-07T17:31:14.5095174Z ok 8 - malformed facts remain unavailable, counts and the serialized projection remain bounded"
+    },
+    {
+      "jobLogLine": 668,
+      "text": "2026-12-07T17:31:14.5100107Z ok 9 - real transcript rejects partial compact markers and extra tools even when independent write checks succeed"
+    },
+    {
+      "jobLogLine": 674,
+      "text": "2026-12-07T17:31:14.5202632Z # tests 9"
+    },
+    {
+      "jobLogLine": 675,
+      "text": "2026-12-07T17:31:14.5203008Z # suites 0"
+    },
+    {
+      "jobLogLine": 676,
+      "text": "2026-12-07T17:31:14.5204299Z # pass 9"
+    },
+    {
+      "jobLogLine": 677,
+      "text": "2026-12-07T17:31:14.5204670Z # fail 0"
+    },
+    {
+      "jobLogLine": 678,
+      "text": "2026-12-07T17:31:14.5205211Z # cancelled 0"
+    },
+    {
+      "jobLogLine": 679,
+      "text": "2026-12-07T17:31:14.5205762Z # skipped 0"
+    },
+    {
+      "jobLogLine": 680,
+      "text": "2026-12-07T17:31:14.5206257Z # todo 0"
+    },
+    {
+      "jobLogLine": 681,
+      "text": "2026-12-07T17:31:14.5209284Z # duration_ms 4991.882081"
+    }
+  ],
+  "preflight": {
+    "tests": 1,
+    "suites": 0,
+    "pass": 1,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 644.289414
+  },
+  "preflightRows": [
+    {
+      "jobLogLine": 725,
+      "text": "2026-12-07T17:31:21.9386222Z ok 1 - real Node 22.17.1 spawnSync ps exposes the privately verified libuv child pipe seed"
+    },
+    {
+      "jobLogLine": 731,
+      "text": "2026-12-07T17:31:21.9510614Z # tests 1"
+    },
+    {
+      "jobLogLine": 732,
+      "text": "2026-12-07T17:31:21.9511234Z # suites 0"
+    },
+    {
+      "jobLogLine": 733,
+      "text": "2026-12-07T17:31:21.9512035Z # pass 1"
+    },
+    {
+      "jobLogLine": 734,
+      "text": "2026-12-07T17:31:21.9513980Z # fail 0"
+    },
+    {
+      "jobLogLine": 735,
+      "text": "2026-12-07T17:31:21.9514660Z # cancelled 0"
+    },
+    {
+      "jobLogLine": 736,
+      "text": "2026-12-07T17:31:21.9515406Z # skipped 0"
+    },
+    {
+      "jobLogLine": 737,
+      "text": "2026-12-07T17:31:21.9516862Z # todo 0"
+    },
+    {
+      "jobLogLine": 738,
+      "text": "2026-12-07T17:31:21.9517293Z # duration_ms 644.289414"
+    }
+  ],
+  "receiptOutcome": {
+    "status": "passed_native_write_boundary",
+    "proofStage": "native_transcript_verified",
+    "qualificationScope": "native accepted-write boundary only",
+    "compact": false,
+    "modelVisible": false,
+    "distributionUnchangedAfter": true,
+    "nativeWriteObservationPresent": false,
+    "inferenceExitCode": 0,
+    "inferenceElapsedMs": 21457,
+    "inferenceTimedOut": false,
+    "promptSHA256": "4fbd114a5374ce6a3689a96eeaa41694b94dd2c1cfb4557bb1d96c38643f90bd"
+  },
+  "fullRegressionExecutedInThisRun": false,
+  "openhandsExecutedInThisRun": false,
+  "publicNamedHoldoutExecutedInThisRun": false,
+  "scopeLimit": "The successful isolated native-write proof does not qualify compact delivery, full-log model consumption, physical merged PTY order or another workflow run."
+}

@@ -1,0 +1,46 @@
+{
+  "candidateSha": "8ea2a7399a886c325c557a09943a8855354c4416",
+  "name": "public-named",
+  "repository": "vitejs/vite",
+  "runId": "47846054340",
+  "attempt": 1,
+  "runHeadSha": "2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702",
+  "workflowPath": ".github/workflows/ci.yml",
+  "nativeVersion": "gh version 2.79.0 (2025-09-09)",
+  "platform": "linux",
+  "arch": "x64",
+  "node": "v22.17.1",
+  "sourceKind": "genuine-public-external-run",
+  "scope": "native public stdout, pure view, named-pair source oracle and byte-exact RawStore; installed PTY measured separately",
+  "sourceLicense": "MIT",
+  "sourceLicenseUrl": "https://github.com/vitejs/vite/blob/2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702/LICENSE",
+  "expectationSha256": "9069e6be3a29c98b4bd759f5a42b1c39528a77522887b6fa6d6333b70b13dc2a",
+  "rawUploaded": false,
+  "status": "failed",
+  "tokenizer": "@dqbd/tiktoken@1.0.22 o200k_base",
+  "args": [
+    "run",
+    "view",
+    "47846054340",
+    "--log",
+    "--repo",
+    "vitejs/vite",
+    "--attempt",
+    "1"
+  ],
+  "nativeLogInvocations": 1,
+  "nativeStatus": 0,
+  "original": {
+    "bytes": 1244222,
+    "tokens": 737892
+  },
+  "sourceInputLimitBytes": 16777216,
+  "originalSha256": "b4e7bf9fc030d0ca271e24c106005da1001777ab24027b005c134949a4809101",
+  "captureStartedAt": "2026-12-07T17:35:56.535Z",
+  "fetchMs": 2158.707543,
+  "nativeStderrBytes": 0,
+  "nativeStepCounts": {
+    "UNKNOWN STEP": 4551
+  },
+  "failure": "capture lacks the expected native named-step failure"
+}

@@ -1,0 +1,387 @@
+{
+  "schema": "hugr-lean/bounded-evidence-manifest/1",
+  "candidateSha": "8ea2a7399a886c325c557a09943a8855354c4416",
+  "sourceTree": "be36ed385381cae353a6a42a3a3d444fccd2c3a0",
+  "productSrcTree": "17876edfd554e8ec2481abb44f0de4c5c628799a",
+  "repository": "gustavomhss/HuGR-Lean",
+  "runId": 47880470839,
+  "runAttempt": 1,
+  "workflowConclusion": "failure",
+  "qualification": false,
+  "releaseComplete": false,
+  "jobs": {
+    "openhands-native": "failure",
+    "codex-native": "success",
+    "acceptance": "failure"
+  },
+  "regression": {
+    "tests": 2504,
+    "pass": 2504,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "regressionDurationMs": 464075.567702,
+  "structureAndSmokeExecuted": true,
+  "structureAndSmokePassed": true,
+  "preservationMutations": {
+    "checks": 14,
+    "allKilled": true,
+    "restored": true,
+    "allRestoredGreen": true,
+    "allOriginalDigestsMatchCandidateFiles": true
+  },
+  "installedNative": {
+    "status": "failed_missing_capture_input",
+    "completedCasesRecorded": 0,
+    "nativeExecutionAbsenceProved": false,
+    "qualifiedNineteenCases": false
+  },
+  "publicBaselines": {
+    "status": "failed_http_502_fetching_lean_large_jobs",
+    "retainedSamples": [
+      "scipy-fresh"
+    ],
+    "remainingSamplesCompleted": false
+  },
+  "namedHoldout": {
+    "status": "failed",
+    "sourceRun": 47846054340,
+    "sourceAttempt": 1,
+    "sourceHead": "2015c1c0a7aac756bb3b7f2d7c243bfb3e52b702",
+    "expectationSha256": "9069e6be3a29c98b4bd759f5a42b1c39528a77522887b6fa6d6333b70b13dc2a",
+    "expectationChanged": false,
+    "originalBytes": 1244222,
+    "originalSha256": "b4e7bf9fc030d0ca271e24c106005da1001777ab24027b005c134949a4809101",
+    "nativeStepCounts": {
+      "UNKNOWN STEP": 4551
+    },
+    "sourceInputLimitBytes": 16777216,
+    "firstViewLimitBytes": 16384,
+    "namedQualification": false,
+    "unknownStepCause": "not_determined"
+  },
+  "modelHarnesses": {
+    "opencode": {
+      "status": "passed_native_boundary",
+      "compactQualified": false
+    },
+    "codex": {
+      "status": "passed_native_write_boundary",
+      "qualificationScope": "native accepted-write boundary only",
+      "compact": false,
+      "modelVisible": false,
+      "distributionUnchangedAfter": true,
+      "realPsPreflightPassed": true,
+      "separateTopologyPreflightExecuted": false
+    },
+    "openhands": {
+      "status": "failed",
+      "proofStage": "model_answer",
+      "completedCompactQualification": false,
+      "finalDistributionIntegrityReached": false
+    }
+  },
+  "package": {
+    "source": "8ea2a7399a886c325c557a09943a8855354c4416",
+    "tree": "be36ed385381cae353a6a42a3a3d444fccd2c3a0",
+    "run": "47880470839",
+    "runAttempt": "1",
+    "filename": "hugr-lean-0.7.0.tgz",
+    "bytes": 293434,
+    "sha256": "4c572d068fc4de221d149e2161e4703cc4d8036d14cbea109962e22943269ce9",
+    "integrity": "sha512-cpzYgGzTn0ZQ0J9JQNssF+qqAURZofKgR4cOzEbzzQqDJf0a8S96UHfHlyL3notr0J2FvDvpTXjKbyh/aMh1NQ=="
+  },
+  "archiveDigestsVerified": true,
+  "acceptanceMembersByteVerified": 19,
+  "earlyHoldoutMembersByteExactWithAcceptance": 9,
+  "emptyNativeReceiptByteExactAcrossThreeArtifacts": true,
+  "candidatePackageProvenanceByteExactAcrossThreeJobs": true,
+  "fullWorkflowLogsRetained": false,
+  "fullNativeLogsRetained": false,
+  "privateTracesRetained": false,
+  "modelRolloutsRetained": false,
+  "rawRecoveryStoreEntriesRetained": false,
+  "archiveZipsRetained": false,
+  "retainedFiles": [
+    {
+      "file": "README.md",
+      "bytes": 9162,
+      "sha256": "37ba232b21af9b438f4c0a8021dfc1e59907e0d8b56f098e98be3dc69d1b19a1",
+      "origin": "generated bounded provenance or explanatory report"
+    },
+    {
+      "file": "acceptance/candidate-sha.txt",
+      "bytes": 41,
+      "sha256": "82e642b425ea795b565d9f05db28e680a3ea225a377a18728dcfe6cf9ebf0e55",
+      "artifactId": 16086398607,
+      "archiveMember": "candidate-sha.txt",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/cli-mixed.gh-bench-first-screen.txt",
+      "bytes": 452,
+      "sha256": "caf8a8e90cd33a2769b4696b617060f6d89eef6c282f238acae43c806f467410",
+      "artifactId": 16086398607,
+      "archiveMember": "cli-mixed.gh-bench-first-screen.txt",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/curl-regression.txt",
+      "bytes": 254,
+      "sha256": "4ba326164cf113265635bf454970a65143811ee04992c590740fb3d7abeb25eb",
+      "artifactId": 16086398607,
+      "archiveMember": "curl-regression.txt",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/gh-bench-measurements.json",
+      "bytes": 509,
+      "sha256": "5d027a41678b30d74efc43771989db0b0ae645f6c513e77c92c71900e7207fd9",
+      "artifactId": 16086398607,
+      "archiveMember": "gh-bench-measurements.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/handled-signal-proof.json",
+      "bytes": 7914,
+      "sha256": "1361cc5b8a6cb1618b655d01609efed052d8458b19e956a0a87587c4013c95ff",
+      "artifactId": 16086398607,
+      "archiveMember": "handled-signal-proof.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/mutation-preservation.json",
+      "bytes": 8357,
+      "sha256": "f07321dda784b3f7c1d6ceea387211255e3018198e691c9100fe6a9b87d5fbdd",
+      "artifactId": 16086398607,
+      "archiveMember": "mutation-preservation.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/named-holdout-measurements.json",
+      "bytes": 1481,
+      "sha256": "c454d2ca960b9e6409056d3a1871a390a376e79436b0da9eb0032e075b790ed7",
+      "artifactId": 16086398607,
+      "archiveMember": "named-holdout-measurements.json",
+      "archiveMemberByteExact": true,
+      "alsoByteExactWith": [
+        {
+          "artifactId": 16087182750,
+          "archiveMember": "named-holdout-measurements.json",
+          "archiveMemberByteExact": true
+        }
+      ]
+    },
+    {
+      "file": "acceptance/native-terminal-measurements.json",
+      "bytes": 562,
+      "sha256": "89620cc3e8de148f7565c89e7d3a33bad23a333081e58f88f6dcde586d42869b",
+      "artifactId": 16086398607,
+      "archiveMember": "native-terminal-measurements.json",
+      "archiveMemberByteExact": true,
+      "alsoByteExactWith": [
+        {
+          "artifactId": 16087182750,
+          "archiveMember": "native-terminal-measurements.json",
+          "archiveMemberByteExact": true
+        },
+        {
+          "artifactId": 16088440954,
+          "archiveMember": "native-terminal-measurements.json",
+          "archiveMemberByteExact": true
+        }
+      ]
+    },
+    {
+      "file": "acceptance/opencode-native-receipt.json",
+      "bytes": 3134,
+      "sha256": "5e5bde7cd682df572d79fd80394ab2bc07be4c1a17122cbf6f8b04a9330f30da",
+      "artifactId": 16086398607,
+      "archiveMember": "opencode-native-receipt.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/package-provenance.json",
+      "bytes": 408,
+      "sha256": "526b9fec8c93322d2a8c4fcaa53425238bdd89109abc276dde04ebe2ecc340be",
+      "artifactId": 16086398607,
+      "archiveMember": "package-provenance.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/process-proof.json",
+      "bytes": 10159,
+      "sha256": "7254ffee4812f6b745a93c87a002eedc49c250b62e85a46570686fe0ac999e38",
+      "artifactId": 16086398607,
+      "archiveMember": "process-proof.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "acceptance/public-measurements.json",
+      "bytes": 3304,
+      "sha256": "9878acac8e5d9c981617ce5474d7f37681810f0e0b623dc40950bd9a6749ac77",
+      "artifactId": 16086398607,
+      "archiveMember": "public-measurements.json",
+      "archiveMemberByteExact": true,
+      "alsoByteExactWith": [
+        {
+          "artifactId": 16087182750,
+          "archiveMember": "public-measurements.json",
+          "archiveMemberByteExact": true
+        }
+      ]
+    },
+    {
+      "file": "acceptance/public-named.archive-inventory.json",
+      "bytes": 5131,
+      "sha256": "affb1bdc42c1aa922322e1b81f37fb54799ed074cee6edf712d0e41a4cef7554",
+      "artifactId": 16086398607,
+      "archiveMember": "public-named.archive-inventory.json",
+      "archiveMemberByteExact": true,
+      "alsoByteExactWith": [
+        {
+          "artifactId": 16087182750,
+          "archiveMember": "public-named.archive-inventory.json",
+          "archiveMemberByteExact": true
+        }
+      ]
+    },
+    {
+      "file": "acceptance/public-named.lean-first-screen.txt",
+      "bytes": 11347,
+      "sha256": "3f435abd71cc994dcd1beb5931df0ab08778fb0e7fcc513b40a2df553c0a3507",
+      "artifactId": 16086398607,
+      "archiveMember": "public-named.lean-first-screen.txt",
+      "archiveMemberByteExact": true,
+      "alsoByteExactWith": [
+        {
+          "artifactId": 16087182750,
+          "archiveMember": "public-named.lean-first-screen.txt",
+          "archiveMemberByteExact": true
+        }
+      ]
+    },
+    {
+      "file": "acceptance/public-named.native-first-screen.txt",
+      "bytes": 16384,
+      "sha256": "05beaaa92b63a2ae4719c312a92f7aae8768f8d3436af53ca792b1c5800c27e4",
+      "artifactId": 16086398607,
+      "archiveMember": "public-named.native-first-screen.txt",
+      "archiveMemberByteExact": true,
+      "alsoByteExactWith": [
+        {
+          "artifactId": 16087182750,
+          "archiveMember": "public-named.native-first-screen.txt",
+          "archiveMemberByteExact": true
+        }
+      ]
+    },
+    {
+      "file": "acceptance/scipy-fresh.archive-inventory.json",
+      "bytes": 2583,
+      "sha256": "4c364a7d43206ff201e0fd766fbf37ceded839bfd46961112e4776fc91c494ad",
+      "artifactId": 16086398607,
+      "archiveMember": "scipy-fresh.archive-inventory.json",
+      "archiveMemberByteExact": true,
+      "alsoByteExactWith": [
+        {
+          "artifactId": 16087182750,
+          "archiveMember": "scipy-fresh.archive-inventory.json",
+          "archiveMemberByteExact": true
+        }
+      ]
+    },
+    {
+      "file": "acceptance/scipy-fresh.lean-first-screen.txt",
+      "bytes": 5864,
+      "sha256": "9a8b131c78b7e0b728003c399ff312d540a72702312c19876c77731306bc9bf9",
+      "artifactId": 16086398607,
+      "archiveMember": "scipy-fresh.lean-first-screen.txt",
+      "archiveMemberByteExact": true,
+      "alsoByteExactWith": [
+        {
+          "artifactId": 16087182750,
+          "archiveMember": "scipy-fresh.lean-first-screen.txt",
+          "archiveMemberByteExact": true
+        }
+      ]
+    },
+    {
+      "file": "acceptance/scipy-fresh.native-first-screen.txt",
+      "bytes": 16384,
+      "sha256": "91483177806362e9c11d89985121a7546c42f400c485ec53f91fe86dbc31e43a",
+      "artifactId": 16086398607,
+      "archiveMember": "scipy-fresh.native-first-screen.txt",
+      "archiveMemberByteExact": true,
+      "alsoByteExactWith": [
+        {
+          "artifactId": 16087182750,
+          "archiveMember": "scipy-fresh.native-first-screen.txt",
+          "archiveMemberByteExact": true
+        }
+      ]
+    },
+    {
+      "file": "acceptance/session-boundary-proof.json",
+      "bytes": 44945,
+      "sha256": "eb827a8bf731d6509fe0e3cbf7f611cff520eb428657704776b19ad4c2a8a912",
+      "artifactId": 16086398607,
+      "archiveMember": "session-boundary-proof.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "codex/codex-native-receipt.json",
+      "bytes": 17775,
+      "sha256": "1395d73a391dc63cf68ad562b350e26478fedc8c39714d9a569869919a13907d",
+      "artifactId": 16088215810,
+      "archiveMember": "codex-native-receipt.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "codex/package-provenance.json",
+      "bytes": 408,
+      "sha256": "526b9fec8c93322d2a8c4fcaa53425238bdd89109abc276dde04ebe2ecc340be",
+      "artifactId": 16088215810,
+      "archiveMember": "package-provenance.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "github-actions-metadata.json",
+      "bytes": 22393,
+      "sha256": "993c385f961a27503a5664ff8639e594bdf3516552ee74106e1355ac845a00cc",
+      "origin": "generated bounded provenance or explanatory report"
+    },
+    {
+      "file": "openhands/openhands-native-receipt.json",
+      "bytes": 14651,
+      "sha256": "60f2827ffeb8ec413fa2374dc75097e32b852a0071e808ee0473951613febc9b",
+      "artifactId": 16087257743,
+      "archiveMember": "openhands-native-receipt.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "openhands/openhands-package-provenance.json",
+      "bytes": 11097,
+      "sha256": "d6da80f6e72ad7e9ab7b525b7b6f9946d0c9f586d546ff42bab0eb00fe7cd6b2",
+      "artifactId": 16087257743,
+      "archiveMember": "openhands-package-provenance.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "openhands/package-provenance.json",
+      "bytes": 408,
+      "sha256": "526b9fec8c93322d2a8c4fcaa53425238bdd89109abc276dde04ebe2ecc340be",
+      "artifactId": 16087257743,
+      "archiveMember": "package-provenance.json",
+      "archiveMemberByteExact": true
+    },
+    {
+      "file": "regression-log-summary.json",
+      "bytes": 6041,
+      "sha256": "1702a6c894be05d2ae4ae3e6d6ad21af2addba5b14ecded6723cb1d3f6d7de7e",
+      "origin": "generated bounded provenance or explanatory report"
+    }
+  ]
+}

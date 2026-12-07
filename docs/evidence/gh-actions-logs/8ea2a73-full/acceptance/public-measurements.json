@@ -1,0 +1,104 @@
+{
+  "candidateSha": "8ea2a7399a886c325c557a09943a8855354c4416",
+  "nativeVersion": "gh version 2.79.0 (2025-09-09)",
+  "platform": "linux",
+  "arch": "x64",
+  "node": "v22.17.1",
+  "tokenizer": "@dqbd/tiktoken@1.0.22 o200k_base",
+  "scope": "native public captures, pure view and exact RawStore round trip; installed terminal measured separately",
+  "featureAvailable": true,
+  "samples": [
+    {
+      "name": "scipy-fresh",
+      "repository": "scipy/scipy",
+      "runId": "47558883126",
+      "flag": "--log",
+      "args": [
+        "run",
+        "view",
+        "47558883126",
+        "-R",
+        "scipy/scipy",
+        "--log",
+        "--attempt",
+        "1"
+      ],
+      "nativeExecutions": 1,
+      "nativeStatus": 0,
+      "runHeadSha": "b10959c5dc32c5f3f00d248a43cea2cb47dd71c8",
+      "runAttempt": 1,
+      "workflowPath": ".github/workflows/array_api.yml",
+      "originalSha256": "8e050e6fbb09846e893380452eb13e3ffb85a1f9748e6f3c14e9a29e1614ec7a",
+      "expectedHash": null,
+      "pinnedHashMatches": null,
+      "original": {
+        "bytes": 1379474,
+        "tokens": 494715
+      },
+      "fetchMs": 2621.741345,
+      "captureStartedAt": "2026-12-07T17:35:40.852Z",
+      "nativeStderrBytes": 0,
+      "sourceMetadata": {
+        "totalJobs": 3,
+        "relevantJobs": [
+          {
+            "id": 145795345104,
+            "label": "test-strict test-torch test-torch-float32 test-torch-meta test-dask test-mparray",
+            "conclusion": "failure",
+            "completedAt": "2026-12-05T19:43:36Z",
+            "step": {
+              "name": "Test",
+              "number": 6,
+              "conclusion": "failure"
+            }
+          },
+          {
+            "id": 145795345118,
+            "label": "test-jax",
+            "conclusion": "success",
+            "completedAt": "2026-12-05T19:50:04Z",
+            "step": {
+              "name": "Test",
+              "number": 6,
+              "conclusion": "success"
+            }
+          }
+        ],
+        "completedAt": "2026-12-05T19:50:04Z",
+        "captureAgeAfterCompletionMs": 164736852,
+        "scope": "separate API provenance; never used to rewrite native labels or product conclusions",
+        "siblingMeaning": "JAX step aggregate; no claim that the torch-specific failing case passed on JAX"
+      },
+      "namedStepQualification": {
+        "status": "pending-native-label",
+        "expectedStep": "Test",
+        "reason": "native gh did not emit Test; metadata names are not substituted"
+      },
+      "view": {
+        "bytes": 5864,
+        "tokens": 2264
+      },
+      "viewSha256": "9a8b131c78b7e0b728003c399ff312d540a72702312c19876c77731306bc9bf9",
+      "recoveredSha256": "8e050e6fbb09846e893380452eb13e3ffb85a1f9748e6f3c14e9a29e1614ec7a",
+      "sourceRows": 7688,
+      "observedBlocks": 3,
+      "stepLabels": [
+        "UNKNOWN STEP"
+      ],
+      "byteExact": true,
+      "sourceRangesVerified": 2,
+      "viewLatencyMs": [
+        85.64842700000008,
+        58.39702900000066,
+        51.41816299999937
+      ],
+      "renderedRowsVerified": 30,
+      "renderedExcerptsVerified": 2,
+      "saveAndReadbackMs": 33.639876000000186,
+      "rssDeltaBytes": 43892736,
+      "peakRssKiB": 207004,
+      "rawDirectoryMode": "0700",
+      "rawFileMode": "0600"
+    }
+  ]
+}

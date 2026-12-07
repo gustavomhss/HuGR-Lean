@@ -1,0 +1,58 @@
+GitHub Actions — compact evidence
+7688 original lines; 3 observed job blocks. Job IDs and conclusions: unknown.
+UNKNOWN STEP is the native label; matching commands below are anchors, not inferred steps.
+L numbers refer to the original returned by the recovery receipt. Controls are escaped for safe display.
+
+Emitted failure — #2 test-strict test-torch test-torch-float32 test-torch-meta test-dask test-mparray | UNKNOWN STEP | L4565–L4568
+  L4565 2026-12-05T19:43:31.6992299Z FAILED scipy/integrate/tests/test_tanhsinh.py::TestNSum::test_special_case[torch] - assert tensor(-4, dtype=torch.int32) == -2
+  L4566 2026-12-05T19:43:31.6994633Z  +  where tensor(-4, dtype=torch.int32) =  success: tensor(False)\n  status: tensor(-4, dtype=torch.int32)\n     sum: tensor(inf)\n   error: tensor(inf)\n    nfev: tensor(32778, dtype=torch.int32).status
+  L4567 2026-12-05T19:43:31.6996503Z = 1 failed, 27364 passed, 3808 skipped, 1278 xfailed, 9 xpassed in 160.31s (0:02:40) =
+  L4568 2026-12-05T19:43:33.0139611Z ##[error]Process completed with exit code 1.
+Emitted failure — #2 test-strict test-torch test-torch-float32 test-torch-meta test-dask test-mparray | UNKNOWN STEP | L4539–L4564
+  L4539 2026-12-05T19:43:31.6966806Z E       assert tensor(-4, dtype=torch.int32) == -2
+  L4540 2026-12-05T19:43:31.6968460Z E        +  where tensor(-4, dtype=torch.int32) =  success: tensor(False)\n  status: tensor(-4, dtype=torch.int32)\n     sum: tensor(inf)\n   error: tensor(inf)\n    nfev: tensor(32778, dtype=torch.int32).status
+  L4541 2026-12-05T19:43:31.6969896Z 
+  L4542 2026-12-05T19:43:31.6970210Z a          = tensor([[[9.2438e+05]],
+  L4543 2026-12-05T19:43:31.6970590Z 
+  L4544 2026-12-05T19:43:31.6970764Z         [[4.5681e-41]],
+  L4545 2026-12-05T19:43:31.6971031Z 
+  L4546 2026-12-05T19:43:31.6971202Z         [[3.6123e-19]]])
+  L4547 2026-12-05T19:43:31.6971653Z b          = tensor([], size=(0, 1))
+  L4548 2026-12-05T19:43:31.6972405Z f          = <function TestNSum.test_special_case.<locals>.f at 0x7f56fdaa4680>
+  L4549 2026-12-05T19:43:31.6973314Z p          = tensor([2.9427e-44, 0.0000e+00, 0.0000e+00, 0.0000e+00])
+  L4550 2026-12-05T19:43:31.6974001Z res        =  success: tensor(False)
+  L4551 2026-12-05T19:43:31.6974575Z   status: tensor(-4, dtype=torch.int32)
+  L4552 2026-12-05T19:43:31.6975132Z      sum: tensor(inf)
+  L4553 2026-12-05T19:43:31.6975564Z    error: tensor(inf)
+  L4554 2026-12-05T19:43:31.6976038Z     nfev: tensor(32778, dtype=torch.int32)
+  L4555 2026-12-05T19:43:31.6976883Z self       = <scipy.integrate.tests.test_tanhsinh.TestNSum object at 0x7f5715126990>
+  L4556 2026-12-05T19:43:31.6977744Z shape      = (3, 0, 4)
+  L4557 2026-12-05T19:43:31.6979418Z xp         = <module 'scipy._external.array_api_compat.torch' from '/home/runner/work/scipy/scipy/build-cpu-install/usr/lib/python3.12/site-packages/scipy/_external/array_api_compat/torch/__init__.py'>
+  L4558 2026-12-05T19:43:31.6981198Z 
+  L4559 2026-12-05T19:43:31.6981529Z scipy/integrate/tests/test_tanhsinh.py:1113: AssertionError
+  L4560 2026-12-05T19:43:31.6982594Z ============================= slowest 3 durations ==============================
+  L4561 2026-12-05T19:43:31.6984521Z 13.60s call     build-cpu-install/usr/lib/python3.12/site-packages/scipy/special/tests/test_support_alternative_backends.py::test_support_alternative_backends[torch-ncfdtrinc-float64-shapes3]
+  L4562 2026-12-05T19:43:31.6987108Z 3.70s call     build-cpu-install/usr/lib/python3.12/site-packages/scipy/stats/tests/test_stats.py::TestExpectile::test_monotonicity_in_alpha[torch-2000]
+  L4563 2026-12-05T19:43:31.6989347Z 2.68s call     build-cpu-install/usr/lib/python3.12/site-packages/scipy/stats/tests/test_stats.py::TestExpectile::test_monotonicity_in_alpha[torch-20]
+  L4564 2026-12-05T19:43:31.6990935Z =========================== short test summary info ============================
+
+Observed blocks (labels may repeat; each occurrence stays separate)
+#1 Get commit message / Check for skips — L1–L212; 0 emitted failure marker(s); conclusion unknown
+#2 test-strict test-torch test-torch-float32 test-torch-meta test-dask test-mparray — L213–L4621; 4 emitted failure marker(s); conclusion unknown
+#3 test-jax — L4622–L7688; 0 emitted failure marker(s); conclusion unknown
+
+Shared payloads (exact text; source occurrences below)
+UNKNOWN STEP: \x1b[32m\x1b[1mpytest\x1b[0m              9.1.1       pyhc364b38_2            299.54 KiB  \x1b[32mconda\x1b[0m  https://prefix.dev/conda-forge
+  #2 L1271, #2 L1511, #2 L1613, #3 L5677
+UNKNOWN STEP: \x1b[1m           Channels\x1b[0m: https://prefix.dev/conda-forge
+  #2 L509, #2 L521, #2 L534, #2 L547, #2 L560, #2 L573, #2 L586, #2 L599, #2 L612, #2 L625, #2 L638, #2 L651, #2 L664, #2 L677, #2 L688; 77 additional occurrences retained in original
+UNKNOWN STEP: \x1b[1m   Minimum platform\x1b[0m: \x1b[2mavailable after `pixi install`\x1b[0m
+  #2 L515, #2 L527, #2 L540, #2 L553, #2 L566, #2 L579, #2 L592, #2 L605, #2 L618, #2 L631, #2 L644, #2 L657, #2 L670, #2 L681, #2 L694; 77 additional occurrences retained in original
+UNKNOWN STEP: ##[endgroup]
+  #1 L10, #1 L15, #1 L21, #1 L25, #1 L51, #1 L57, #1 L63, #1 L81, #1 L84, #1 L100, #1 L107, #1 L109, #1 L132, #1 L162, #1 L177; 65 additional occurrences retained in original
+UNKNOWN STEP: \x1b[1m  Selected platform\x1b[0m: linux-64
+  #2 L513, #2 L525, #2 L538, #2 L551, #2 L564, #2 L577, #2 L590, #2 L603, #2 L616, #2 L629, #2 L642, #2 L655, #2 L668, #2 L692, #2 L704; 57 additional occurrences retained in original
+UNKNOWN STEP: \x1b[1m   Selection source\x1b[0m: host match
+  #2 L514, #2 L526, #2 L539, #2 L552, #2 L565, #2 L578, #2 L591, #2 L604, #2 L617, #2 L630, #2 L643, #2 L656, #2 L669, #2 L693, #2 L705; 57 additional occurrences retained in original
+
+All omitted text, original ordering and line endings remain in the verified recovery entry.

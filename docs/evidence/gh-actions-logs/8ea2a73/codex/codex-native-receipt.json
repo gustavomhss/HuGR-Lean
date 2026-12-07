@@ -1,0 +1,586 @@
+{
+  "candidateSha": "8ea2a7399a886c325c557a09943a8855354c4416",
+  "status": "passed_native_write_boundary",
+  "compactHarnessSupport": "unqualified_foreground_group_mismatch",
+  "host": "Codex",
+  "hostVersion": "0.118.0",
+  "hostSource": "b630ce9a4e754d35a1f33e4366ba638d18626142",
+  "hostArchiveSHA256": "e707ea65d7bbbc46a04afe731bf3c14a5b77522100cebf8bb93cffb95cf4610b",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "provider": "OpenRouter",
+  "endpoint": "https://openrouter.ai/api/v1/responses",
+  "store": false,
+  "storeEvidence": "pinned Codex core/src/client.rs sets store only for Azure Responses endpoints; this endpoint is OpenRouter",
+  "storeSource": "https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/core/src/client.rs",
+  "rawUploaded": false,
+  "adapter": null,
+  "harnessPatched": false,
+  "coverage": "Linux native exec_command tty:true Bash interactive + write_stdin only",
+  "package": {
+    "source": "8ea2a7399a886c325c557a09943a8855354c4416",
+    "tree": "be36ed385381cae353a6a42a3a3d444fccd2c3a0",
+    "run": "47879614402",
+    "runAttempt": "1",
+    "filename": "hugr-lean-0.7.0.tgz",
+    "bytes": 293434,
+    "sha256": "4c572d068fc4de221d149e2161e4703cc4d8036d14cbea109962e22943269ce9",
+    "integrity": "sha512-cpzYgGzTn0ZQ0J9JQNssF+qqAURZofKgR4cOzEbzzQqDJf0a8S96UHfHlyL3notr0J2FvDvpTXjKbyh/aMh1NQ=="
+  },
+  "hostBinarySHA256": "64760d0b24804c4d258abc3427811305254f2199a3ddae5de7f443851a43f0bb",
+  "ghVersion": "gh version 2.79.0 (2025-09-09)",
+  "nodeVersion": "v22.17.1",
+  "rubyVersion": "ruby 3.3.8 (2025-04-09 revision b200bad6cd) [x86_64-linux-gnu]",
+  "distributionBefore": {
+    "files": 223,
+    "sha256": "2e31ef3d854b8b8a1d7a1e72c67335a371ff8ec7ef134342bc38834c84264f6a",
+    "scope": "all dist files and package.json; identical source and installed package"
+  },
+  "installedCliSHA256": "4ffb700cfd01865b602fb80c835745b8fc914c8497f9eccd29a6c81048d3635a",
+  "installedGhActionsSHA256": "37188dae876de03f6bf401e4669330740cb6dc6498f6339f792612a3b27a5ba1",
+  "activationCount": 1,
+  "nativeControls": {
+    "pipe": {
+      "before": {
+        "exitCode": 0,
+        "stdoutBytes": 5079086,
+        "stdoutSHA256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+        "stderrBytes": 0,
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "nativeExecutions": 1,
+        "nativeArgv": [
+          "gh",
+          "run",
+          "view",
+          "46908238911",
+          "--log",
+          "--attempt",
+          "1",
+          "--repo",
+          "jqlang/jq"
+        ],
+        "activatedInstalledShimObserved": false
+      },
+      "after": {
+        "exitCode": 0,
+        "stdoutBytes": 5079086,
+        "stdoutSHA256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+        "stderrBytes": 0,
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "nativeExecutions": 1,
+        "nativeArgv": [
+          "gh",
+          "run",
+          "view",
+          "46908238911",
+          "--log",
+          "--attempt",
+          "1",
+          "--repo",
+          "jqlang/jq"
+        ],
+        "activatedInstalledShimObserved": true
+      },
+      "stdoutStderrExitByteExact": true
+    },
+    "redirect": {
+      "before": {
+        "exitCode": 0,
+        "stdoutBytes": 5079086,
+        "stdoutSHA256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+        "stderrBytes": 0,
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "nativeExecutions": 1,
+        "nativeArgv": [
+          "gh",
+          "run",
+          "view",
+          "46908238911",
+          "--log",
+          "--attempt",
+          "1",
+          "--repo",
+          "jqlang/jq"
+        ],
+        "activatedInstalledShimObserved": false
+      },
+      "after": {
+        "exitCode": 0,
+        "stdoutBytes": 5079086,
+        "stdoutSHA256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+        "stderrBytes": 0,
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "nativeExecutions": 1,
+        "nativeArgv": [
+          "gh",
+          "run",
+          "view",
+          "46908238911",
+          "--log",
+          "--attempt",
+          "1",
+          "--repo",
+          "jqlang/jq"
+        ],
+        "activatedInstalledShimObserved": true
+      },
+      "stdoutStderrExitByteExact": true
+    }
+  },
+  "nativeHelperTrustAnchor": {
+    "program": "infocmp",
+    "sha256": "610cf3147881fe21f3dff73ad7edc601b03f75ec280a563397935c17d357d972",
+    "observedBeforeModel": true,
+    "scope": "filesystem identity before model execution; not an exec-image measurement"
+  },
+  "inference": {
+    "exitCode": 0,
+    "elapsedMs": 21457.0,
+    "timedOut": false,
+    "timeoutSeconds": 720,
+    "promptSHA256": "4fbd114a5374ce6a3689a96eeaa41694b94dd2c1cfb4557bb1d96c38643f90bd",
+    "hardDeadlineUTC": "2026-12-07T17:43:44.210752+00:00",
+    "stdoutBytes": 1106386,
+    "stderrBytes": 39,
+    "providerWireCaptured": false,
+    "telemetryDisabled": true,
+    "shellSnapshotDisabledByOfficialConfiguration": true,
+    "requestedReasoningEffort": "none",
+    "requestedReasoningSummary": "none",
+    "officialReasoningMetadataOverride": true,
+    "diagnostics": {
+      "matchedClasses": [
+        "authentication",
+        "rate_limit",
+        "credit"
+      ],
+      "compactHeadingCount": 1,
+      "recoveryFooterCount": 1,
+      "rawDiagnosticUploaded": false
+    },
+    "progress": {
+      "live": {
+        "completeRecords": 6,
+        "malformedRecords": 0,
+        "partialFinalRecord": false,
+        "overLimit": false,
+        "events": {
+          "thread.started": 1,
+          "turn.started": 1,
+          "turn.completed": 1,
+          "turn.failed": 0,
+          "item.started": 1,
+          "item.completed": 2,
+          "error": 0
+        },
+        "otherEvents": 0,
+        "commandItemStartEvents": 1,
+        "commandItemCompletedEvents": 1
+      },
+      "rollout": {
+        "status": "fresh_partial",
+        "completeRecords": 24,
+        "malformedRecords": 0,
+        "partialFinalRecord": false,
+        "overLimit": false,
+        "nativeToolCalls": {
+          "exec_command": 1,
+          "write_stdin": 2
+        },
+        "stdinInputKinds": {
+          "command_lf": 1,
+          "exit_lf": 1
+        },
+        "nativeToolResultRecords": 3,
+        "recognizedTextResultRecords": 3,
+        "toolCompactHeadingCount": 0,
+        "toolRecoveryFooterCount": 0
+      },
+      "qualification": false,
+      "rawDiagnosticUploaded": false
+    },
+    "proofStage": "native_transcript_verified",
+    "rolloutDiagnostics": {
+      "matchedClasses": [
+        "authentication",
+        "rate_limit",
+        "credit",
+        "sandbox"
+      ],
+      "compactHeadingCount": 5,
+      "recoveryFooterCount": 5,
+      "rawDiagnosticUploaded": false
+    },
+    "liveJSONLSHA256": "a820d781486a8a1bedf034350ab479b43ac45f91dd413ab587a8a7521c0fb032",
+    "rolloutSHA256": "220477f127398f3c351580aea7a900ee87cf1a9e87a5c64294dea6ed6bd2957d",
+    "newSessionFile": true,
+    "eventsInsideProcessWindow": true,
+    "providerCredentialExcludedFromTools": true
+  },
+  "traceScope": {
+    "traceFiles": 384,
+    "privateCapturedBytes": 873367376,
+    "completeIOProcessFiles": 2,
+    "scope": "lifecycle_and_complete_oracle_process_files",
+    "otherProcessIOOmittedAfterCapture": true,
+    "rawUploaded": false
+  },
+  "executionProgress": {
+    "qualification": false,
+    "status": "observed",
+    "successfulExecs": 136,
+    "signalsOnInteractiveBashPids": {
+      "SIGTTIN": 0,
+      "SIGTTOU": 0,
+      "SIGSTOP": 0,
+      "SIGCONT": 0,
+      "SIGINT": 0,
+      "SIGTERM": 0
+    },
+    "interactiveBash": 1,
+    "activatedShim": 1,
+    "installedCli": 1,
+    "documentBroker": 0,
+    "nativeGh": 1,
+    "exactNativeGhArgv": 1,
+    "rawDiagnosticUploaded": false
+  },
+  "admissionDiagnostic": {
+    "qualification": false,
+    "rawDiagnosticUploaded": false,
+    "traceStatus": "complete",
+    "installedChain": "observed",
+    "psBinding": "explicit_pidns_clone_edges",
+    "installedAdmission": "foreground_group_mismatch",
+    "installedCli": {
+      "allInstalledCli": 1,
+      "ghCliCandidates": 1,
+      "shellEntryCli": 0,
+      "otherCommandCli": 0,
+      "unknownCli": 0
+    },
+    "psCandidates": 1,
+    "psObservation": {
+      "status": "observed",
+      "procStatus": "consistent",
+      "exitCode": 0,
+      "processGroup": 1,
+      "terminalGroup": -1,
+      "processState": "S",
+      "sessionLeader": false,
+      "foregroundGroupMatches": false,
+      "observedGuard": "foreground_group_mismatch",
+      "proc": {
+        "pid": 31,
+        "parentPid": 2,
+        "processGroup": 1,
+        "session": 1,
+        "ttyNumber": 0,
+        "terminalGroup": -1,
+        "processState": "S"
+      }
+    }
+  },
+  "traceDiagnostics": {
+    "traceFiles": 384,
+    "operations": {
+      "close": 10182,
+      "dup2": 680,
+      "fcntl": 2563,
+      "execve": 392,
+      "openat": 17704,
+      "ioctl": 475,
+      "exit_group": 337,
+      "pipe2": 305,
+      "clone": 360,
+      "open": 250,
+      "exit": 26,
+      "creat": 15,
+      "sendmmsg": 2,
+      "clone3": 21,
+      "dup": 17,
+      "write": 7660,
+      "read": 99,
+      "dup3": 3
+    },
+    "unfinishedCalls": 0,
+    "resumedCalls": 0,
+    "pendingAtEOF": [],
+    "descriptorEncodingClasses": {
+      "hex-other": 121,
+      "hex-terminal": 7638
+    },
+    "qualifiedTerminalPaths": [
+      "/dev/pts/0"
+    ]
+  },
+  "nativeWriteTraceScope": {
+    "traceFiles": 384,
+    "privateCapturedBytes": 873367376,
+    "completeIOProcessFiles": 2,
+    "scope": "lifecycle_complete_cli_native_family_and_terminal_writer_io",
+    "otherProcessIOOmittedAfterCapture": true,
+    "rawUploaded": false,
+    "completeFamilyFiles": 21,
+    "completeTerminalWriterFiles": 1,
+    "completeAuxiliaryPipeWriterFiles": 0,
+    "completeAuxiliaryPipeReaderFiles": 0
+  },
+  "compact": false,
+  "modelVisible": false,
+  "distributionUnchangedAfter": true,
+  "conversation": {
+    "mode": "native_write_boundary",
+    "threadId": "01a2518f-c19d-7103-bbdf-4500f8c7c684",
+    "sessionId": 46734,
+    "calls": [
+      {
+        "callId": "call-86364285-839d-4001-baad-5f580fdd576d",
+        "tool": "exec_command",
+        "arguments": {
+          "cmd": "/bin/bash -i",
+          "tty": true,
+          "yield_time_ms": 1000,
+          "max_output_tokens": 12000
+        },
+        "outputBytes": 165,
+        "outputSHA256": "75d52efc254e3cbbf09969a83781a36ae603ab5d37dd34e69efb0df6efbc7910",
+        "sessionId": 46734,
+        "exitCode": null,
+        "harnessOutputTruncated": false
+      },
+      {
+        "callId": "call-90665817-5121-4eb3-8a42-ea1d52f44a44",
+        "tool": "write_stdin",
+        "arguments": {
+          "session_id": 46734,
+          "chars": "gh run view 46908238911 --log --attempt 1 --repo jqlang/jq\n",
+          "yield_time_ms": 10000,
+          "max_output_tokens": 12000
+        },
+        "outputBytes": 48057,
+        "outputSHA256": "758aae5cd2cf30a6d63c7b6923af8454c2679081242797d216ca7887cde83b0e",
+        "sessionId": 46734,
+        "exitCode": null,
+        "harnessOutputTruncated": true
+      },
+      {
+        "callId": "call-ae281633-17e7-488e-9411-d22f8e52049f",
+        "tool": "write_stdin",
+        "arguments": {
+          "chars": "exit\n",
+          "session_id": 46734,
+          "yield_time_ms": 10000,
+          "max_output_tokens": 12000
+        },
+        "outputBytes": 12,
+        "outputSHA256": "cb73ba72c42a7446746b3cc0de6a40a72ca673e5262547ea3ec9fffa6290dcef",
+        "sessionId": null,
+        "exitCode": 0,
+        "harnessOutputTruncated": false
+      }
+    ],
+    "tokens": {
+      "input_tokens": 59736,
+      "cached_input_tokens": 34688,
+      "output_tokens": 446
+    },
+    "harnessOutputTruncated": true,
+    "observedOutputBytes": 48057,
+    "observedOutputSHA256": "758aae5cd2cf30a6d63c7b6923af8454c2679081242797d216ca7887cde83b0e",
+    "answerBytes": 943,
+    "answerSHA256": "9bc6a8ad0b7742ef09fb0bdc662c08ed44297275097e3f840fddf85d81b694de",
+    "distinctSubsequentModelResponse": true,
+    "liveRolloutAnswerEqual": true,
+    "compact": false,
+    "modelVisible": false,
+    "answerEvidenceValidated": false
+  },
+  "nativeFallback": {
+    "qualification": true,
+    "scope": "native accepted-write boundary only",
+    "reason": "foreground_group_mismatch",
+    "compact": false,
+    "modelVisible": false,
+    "physicalMergedPTYStreamProved": false,
+    "nativeExecutions": 1,
+    "nativeArgv": [
+      "gh",
+      "run",
+      "view",
+      "46908238911",
+      "--log",
+      "--attempt",
+      "1",
+      "--repo",
+      "jqlang/jq"
+    ],
+    "nativePid": 4840,
+    "nativeExitCode": 0,
+    "interactiveExitCode": 0,
+    "interactiveShellOutlivedNative": true,
+    "sameProcessInstalledExecChain": true,
+    "installedChainPreNativeOutputBytes": 0,
+    "brokerExecutions": 0,
+    "installedShimSHA256": "a1f81e4cfa3dc391b28080cecb56c5d3c8fa62fae9010917772fcfce3dccf8ac",
+    "installedShimUnchangedAfter": true,
+    "explicitPIDNamespaceEdges": true,
+    "completeNativeFamilyFiles": 9,
+    "nativeThreadGroupMembers": [
+      4840,
+      4853,
+      4854,
+      4855,
+      4856,
+      4857,
+      4860
+    ],
+    "auxiliaryProcesses": {
+      "dispatcherZeroIoChildren": 1,
+      "nativeZeroIoVforkChildren": 1,
+      "infocmp": {
+        "pid": 4859,
+        "exitCode": 0,
+        "stdoutBytes": 142,
+        "stdoutSHA256": "54432066dfa33b00303bddea46db075c7f86d5be429668be6622d1ed991d3a6f",
+        "nativeReaders": [
+          4857
+        ],
+        "nativeReadByteExact": true,
+        "nativeReadEOF": true,
+        "terminalWrites": 0,
+        "stderrWrites": 0,
+        "pipeIdentitySHA256": "d5b43074df35c2bc3e6fc9395f314e82ddd6110b04d5c4f17e76e85d8e957296",
+        "pipeScope": "observed_buffers_equal_and_EOF_not_physical_order_or_external_reader_exclusivity",
+        "executableSHA256": "610cf3147881fe21f3dff73ad7edc601b03f75ec280a563397935c17d357d972",
+        "executableBeforeAfterEqual": true
+      },
+      "scope": "complete_selected_syscalls_no_full_PIDFD_protocol_or_physical_pipe_order_claim",
+      "syscallSubset": [
+        "execve",
+        "read",
+        "write",
+        "writev",
+        "clone",
+        "clone3",
+        "exit",
+        "exit_group"
+      ],
+      "additionalDataOperationsRejected": [
+        "sendmsg",
+        "sendmmsg"
+      ]
+    },
+    "foregroundRuntimeSetup": {
+      "preExecWrites": 1,
+      "sourceProtocolObserved": true,
+      "source": "nodejs/node@1073ab06c8f80b6d7c995a1362502767cf498c0b:libuv_signal_child_reinit",
+      "pipe2CloseOnExec": true,
+      "closeOnExecPreservedUntilPsExec": true,
+      "sourceSentinelMatchedPrivately": true,
+      "readEndFd": 5,
+      "writeEndFd": 6,
+      "pipeIdentitySHA256": "5528c960b496b6a2f06892f05b14af6b6bdfb38a237c7d8bba2b6c56a07a2050",
+      "parentHandshakeClaimed": false,
+      "parentReaderRequired": false,
+      "scope": "complete_declared_syscalls_in_captured_process_tree_not_global_host_FD_exclusivity"
+    },
+    "admission": {
+      "status": "observed",
+      "procStatus": "consistent",
+      "exitCode": 0,
+      "processGroup": 1,
+      "terminalGroup": -1,
+      "processState": "S",
+      "sessionLeader": false,
+      "foregroundGroupMatches": false,
+      "observedGuard": "foreground_group_mismatch",
+      "proc": {
+        "pid": 31,
+        "parentPid": 2,
+        "processGroup": 1,
+        "session": 1,
+        "ttyNumber": 0,
+        "terminalGroup": -1,
+        "processState": "S"
+      }
+    },
+    "terminalSink": "/dev/pts/0",
+    "toolEnvironment": {
+      "source": "complete same-invocation successful execve environments (-v -xx)",
+      "providerCredentialExcludedFromTools": true,
+      "githubReadCredentialPreserved": true,
+      "processes": [
+        {
+          "role": "interactiveBash",
+          "pid": 4794
+        },
+        {
+          "role": "activatedShim",
+          "pid": 4840
+        },
+        {
+          "role": "shimDispatcher",
+          "pid": 4840
+        },
+        {
+          "role": "installedCli",
+          "pid": 4840
+        },
+        {
+          "role": "foregroundPs",
+          "pid": 4852
+        },
+        {
+          "role": "nativeDispatcher",
+          "pid": 4840
+        },
+        {
+          "role": "nativeGh",
+          "pid": 4840
+        },
+        {
+          "role": "nativeInfocmp",
+          "pid": 4859
+        }
+      ],
+      "environmentValuesUploaded": false
+    },
+    "bufferOrder": "per fd, accepted buffers concatenated in strace syscall-entry record order",
+    "baselineInvocation": "separate ordinary pipe/redirection controls",
+    "interruptedZeroByteWrites": 9,
+    "stdout": {
+      "bytes": 5079086,
+      "sha256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+      "acceptedWriteCalls": 42670,
+      "writers": [
+        4840,
+        4854,
+        4855,
+        4856
+      ],
+      "baselineByteExact": true
+    },
+    "stderr": {
+      "bytes": 168,
+      "sha256": "7273f5607bae0d77e48d9fbd0ce7118639967f282300eb31b40ac5c9a1862e49",
+      "acceptedWriteCalls": 39,
+      "writers": [
+        4840,
+        4854,
+        4855,
+        4856,
+        4860
+      ],
+      "scope": "accepted native buffers; no separate stderr equality claim"
+    },
+    "installedExecScriptSHA256": "c1a7b106bec47b143de4a2fe9d2bb564286b3c967281f6e08dac72c5fa06fc53",
+    "rawUploaded": false
+  },
+  "limitations": {
+    "harnessOutputTruncated": true,
+    "modelVisibleFullLogProved": false,
+    "recoveryProved": false,
+    "compactConsumptionProved": false,
+    "firstViewMeasured": false
+  }
+}

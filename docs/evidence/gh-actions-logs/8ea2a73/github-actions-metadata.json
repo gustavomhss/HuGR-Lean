@@ -1,0 +1,196 @@
+{
+  "schema": "hugr-lean/github-actions-evidence-provenance/1",
+  "repository": "gustavomhss/HuGR-Lean",
+  "sourceEndpoints": {
+    "run": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47879614402",
+    "jobs": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47879614402/attempts/1/jobs?per_page=100&page=1",
+    "artifacts": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/runs/47879614402/artifacts?per_page=100&page=1"
+  },
+  "scope": "isolated Codex run 47879614402 only; no results from another workflow run",
+  "run": {
+    "id": 47879614402,
+    "attempt": 1,
+    "headSha": "8ea2a7399a886c325c557a09943a8855354c4416",
+    "headBranch": "codex/lean-codex-json-protocol",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "path": ".github/workflows/codex-json-protocol.yml",
+    "createdAt": "2026-12-07T17:30:37Z",
+    "startedAt": "2026-12-07T17:30:37Z",
+    "updatedAt": "2026-12-07T17:32:19Z",
+    "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47879614402"
+  },
+  "jobs": [
+    {
+      "id": 146840485954,
+      "name": "codex-native",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "8ea2a7399a886c325c557a09943a8855354c4416",
+      "runAttempt": 1,
+      "startedAt": "2026-12-07T17:30:40Z",
+      "completedAt": "2026-12-07T17:32:18Z",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47879614402/job/146840485954",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:30:41Z",
+          "completedAt": "2026-12-07T17:30:42Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:30:42Z",
+          "completedAt": "2026-12-07T17:30:45Z"
+        },
+        {
+          "number": 3,
+          "name": "Require unchanged product and the exact reviewed closure experiment",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:30:45Z",
+          "completedAt": "2026-12-07T17:30:45Z"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:30:45Z",
+          "completedAt": "2026-12-07T17:30:50Z"
+        },
+        {
+          "number": 5,
+          "name": "Provision the pinned native harness and command",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:30:50Z",
+          "completedAt": "2026-12-07T17:31:01Z"
+        },
+        {
+          "number": 6,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:31:01Z",
+          "completedAt": "2026-12-07T17:31:02Z"
+        },
+        {
+          "number": 7,
+          "name": "Run npm run typecheck",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:31:02Z",
+          "completedAt": "2026-12-07T17:31:09Z"
+        },
+        {
+          "number": 8,
+          "name": "Verify the nonqualifying rejection observation",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:31:09Z",
+          "completedAt": "2026-12-07T17:31:14Z"
+        },
+        {
+          "number": 9,
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:31:14Z",
+          "completedAt": "2026-12-07T17:31:18Z"
+        },
+        {
+          "number": 10,
+          "name": "Pack and install the exact candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:31:18Z",
+          "completedAt": "2026-12-07T17:31:21Z"
+        },
+        {
+          "number": 11,
+          "name": "Verify the real Linux pre-exec pipe lifecycle",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:31:21Z",
+          "completedAt": "2026-12-07T17:31:21Z"
+        },
+        {
+          "number": 12,
+          "name": "Observe the default Codex sandbox terminal topology without a model",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:31:21Z",
+          "completedAt": "2026-12-07T17:31:22Z"
+        },
+        {
+          "number": 13,
+          "name": "Verify compact delivery or the unchanged native write boundary",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:31:22Z",
+          "completedAt": "2026-12-07T17:32:12Z"
+        },
+        {
+          "number": 14,
+          "name": "Retain bounded protocol and topology evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:32:12Z",
+          "completedAt": "2026-12-07T17:32:13Z"
+        },
+        {
+          "number": 27,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:32:13Z",
+          "completedAt": "2026-12-07T17:32:15Z"
+        },
+        {
+          "number": 28,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:32:15Z",
+          "completedAt": "2026-12-07T17:32:15Z"
+        },
+        {
+          "number": 29,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-07T17:32:15Z",
+          "completedAt": "2026-12-07T17:32:15Z"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16087925708,
+      "name": "codex-json-protocol-8ea2a7399a886c325c557a09943a8855354c4416",
+      "size_in_bytes": 6773,
+      "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/artifacts/16087925708",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/artifacts/16087925708/zip",
+      "expired": false,
+      "digest": "sha256:380c1ab60b2bdab26d19788c562c1ae163d982e5a3a9fa3f644f5c1442bd4b5b",
+      "created_at": "2026-12-07T17:32:13Z",
+      "updated_at": "2026-12-07T17:32:13Z",
+      "expires_at": "2027-03-07T17:30:37Z",
+      "workflow_run": {
+        "id": 47879614402,
+        "repository_id": 1409168048,
+        "head_repository_id": 1409168048,
+        "head_branch": "codex/lean-codex-json-protocol",
+        "head_sha": "8ea2a7399a886c325c557a09943a8855354c4416"
+      }
+    }
+  ]
+}
