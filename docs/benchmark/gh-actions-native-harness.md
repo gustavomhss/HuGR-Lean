@@ -126,13 +126,28 @@ does not change the model command, harness, sandbox or product admission checks.
 
 ## Separate ordinary OpenHands terminal proof
 
-The additional native test uses the unmodified
+The native test uses the unmodified
 [OpenHands CLI 1.16.0 release](https://github.com/OpenHands/OpenHands-CLI/releases/tag/1.16.0),
 source `2963442dacc7cea44e39b7c4e73724295c853465`, with SDK/tools 1.21.0 at
-`4110929b788604d50d83ec693bc445ef8e0a3d38`. The official Linux x86-64 binary's
-SHA-256 is `cb04ee2da91c698733d5201c55cbc08d81dccc9d64b666275abf68a4e0c590e3`.
-Both projects use the MIT license. The verifier references their pinned protocol
-sources; it does not modify or replace their tools.
+`4110929b788604d50d83ec693bc445ef8e0a3d38`. Both projects use the MIT license.
+The current installer follows the pinned CLI's
+[ordinary uv/Python installation](https://github.com/OpenHands/OpenHands-CLI/blob/2963442dacc7cea44e39b7c4e73724295c853465/README.md),
+with the CLI version constrained to 1.16.0. The console entrypoint remains
+`openhands_cli.entrypoint:main`; the native invocation is still the direct
+console script with `--headless --json -t` and the unchanged task.
+
+The workflow pins Python and uv, verifies official PyPI wheel hashes and
+installed distribution records, and records the resolved dependency versions.
+The libtmux and LiteLLM versions used to inspect the native protocol are pinned
+from the release lock. The ordinary tool install does not consume that entire
+repository lock, and provenance records that distinction. The driver keeps the
+initial installation-manifest digest in memory and verifies the console,
+interpreter and tool environment again after the native proof. This installer
+does not change OpenHands tools, product bytes or provider behavior.
+
+The earlier frozen-binary attempts remain separate observations. Their official
+Linux x86-64 binary SHA-256 was
+`cb04ee2da91c698733d5201c55cbc08d81dccc9d64b666275abf68a4e0c590e3`.
 
 After the same one-time Lean activation, the ordinary headless CLI receives a
 task asking its native `terminal` tool to run the literal jq command once, with
@@ -159,6 +174,20 @@ literal model command, native terminal, strict evidence bounds and production
 foreground checks unchanged. No compact OpenHands coverage is claimed until
 the complete hosted proof passes.
 
+The [4b21de2 diagnostic run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47717813102)
+passed all 2,328 acceptance tests. OpenHands recorded 72 events and 35 successful
+completion records: one exact terminal command and 34 other terminal commands,
+with no compact heading or recovery footer. Its exact installed foreground
+check passed: bound PGID and terminal group were both 3777, with a consistent
+non-session-leader `/proc` record. Two internal `tmux -V` executions had
+attributable nonzero exits; no expected tmux sessions or windows appeared.
+Their environments had nonempty `LD_LIBRARY_PATH` and absent
+`LD_LIBRARY_PATH_ORIG`. The source's automatic fallback behavior is consistent
+with these observations, but no specific loader error or zero dimensions was
+proved. Strict transcript verification stopped at the combined workspace/
+completion-state check. The new receipt records those state predicates as
+separate booleans before that check. No strict qualification gate is relaxed.
+
 The same Nemotron model uses OpenRouter's standard Chat Completions endpoint
 through normal native agent settings. The provider credential is loaded from
 owner-only settings on the ephemeral runner and is absent from the launched
@@ -179,15 +208,16 @@ unrelated responses fail the proof. The final display newline removed by the
 native terminal is restored only for display parsing; raw recovery comparisons
 use the independent broker byte stream.
 
-The official binary is a PyInstaller onefile application. After the harness
-exits, the private observer omits unrelated startup reads and writes before
-decoding the trace. It preserves execution and process-creation events and the
+After the harness exits, the private observer omits unrelated startup reads and
+writes before decoding the trace. It preserves execution and process-creation
+events and the
 complete IO of the installed CLI, admission probe, document broker and native
 `gh`. No model-visible output is transformed. The proof requires the actual
 official CLI, native tmux session, persistent Bash, activated shim, installed
 CLI, broker and native producer to belong to the same observed invocation.
 
-Reproduce the hosted test with the exact installed candidate and pinned binary:
+Reproduce the hosted test with the exact installed candidate and verified
+OpenHands tool environment created by the workflow:
 
 ```sh
 python3 scripts/gh-actions-openhands-smoke.py "$(command -v node)" \

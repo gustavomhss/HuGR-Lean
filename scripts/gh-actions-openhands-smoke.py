@@ -24,7 +24,7 @@ import time
 from gh_actions_codex_proof import COMMAND, MODEL, SHA, ProofError, check, validate_answer
 from gh_actions_admission_diagnostic import openhands_admission_diagnostics
 from gh_actions_openhands_trace import installed_document_program, native_trace_proof, scoped_trace
-from gh_actions_openhands_proof import (VERSION, SOURCE, SDK_VERSION, SDK_SOURCE, BINARY_SHA,
+from gh_actions_openhands_proof import (VERSION, SOURCE, SDK_VERSION, SDK_SOURCE,
                                       load_native_evidence, transcript_proof)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -200,6 +200,11 @@ def model_run(args, env, area, receipt):
         records, calls, metadata = load_native_evidence(conversations, completions, before_conversations,
                                                        before_completions, started, finished)
         receipt["proofStage"] = "native_transcript"
+        workspace = metadata.get("workspace", {})
+        receipt["nativeState"] = {"qualification": False,
+            "localWorkspace": isinstance(workspace, dict) and workspace.get("kind") == "LocalWorkspace",
+            "workingDirectoryMatches": isinstance(workspace, dict) and workspace.get("working_dir") == str(project),
+            "executionFinished": metadata.get("executionStatus") == "finished"}
         proof = transcript_proof(records, calls, MODEL, project, PROMPT,
                                  started=started, finished=finished, metadata=metadata)
         receipt["proofStage"] = "native_transcript_verified"
@@ -212,6 +217,24 @@ def private_paths_disjoint(area, evidence, env):
     public = evidence.resolve()
     check(all(not path.resolve().is_relative_to(public) and not public.is_relative_to(path.resolve()) for path in private),
           "private and published evidence trees overlap")
+
+
+def verify_native_installation(console, evidence, env, area):
+    python = console.parent / "python"
+    check(python.is_file(), "official OpenHands tool interpreter is absent")
+    checked = base.execute([str(python), "-I", "-B", str(ROOT / "scripts/gh-actions-openhands-package.py"),
+                           "--console", str(console), "--evidence-dir", str(evidence), "--verify"], env, area)
+    check(checked.returncode == 0, "official OpenHands Python installation integrity differs")
+    try:
+        result = json.loads(checked.stdout)
+    except Exception:
+        raise ProofError("official OpenHands installation verification is unavailable") from None
+    check(isinstance(result, dict) and set(result) == {"verified", "manifestDigest", "files"} and
+          result["verified"] is True and isinstance(result["manifestDigest"], str) and
+          re.fullmatch(r"[a-f0-9]{64}", result["manifestDigest"]) and type(result["files"]) is int and
+          0 < result["files"] <= 200000,
+          "official OpenHands installation verification failed")
+    return result
 
 
 def prove(args, receipt, area, evidence):
@@ -228,7 +251,9 @@ def prove(args, receipt, area, evidence):
     check(native_path and node and shutil.which("tmux") and shutil.which("strace") and Path("/usr/bin/ruby").is_file(),
           "native gh, Node, tmux, strace and system Ruby are required")
     native, args.node = Path(native_path), str(Path(node).resolve())
-    check(args.openhands_bin.is_file() and SHA(args.openhands_bin.read_bytes()) == BINARY_SHA, "unqualified OpenHands binary hash")
+    check(args.openhands_bin.is_file(), "official OpenHands console entrypoint is absent")
+    receipt["hostInstallationBefore"] = verify_native_installation(args.openhands_bin, evidence, env, area)
+    receipt["hostConsoleSHA256"] = SHA(args.openhands_bin.read_bytes())
     version = base.execute([str(args.openhands_bin), "--version"], env, area)
     check(version.returncode == 0 and re.fullmatch(r"(?:OpenHands|openhands)(?: CLI)?(?: version)?[ :]+" + re.escape(VERSION) + r"\s*", version.stdout.decode()),
           "unqualified OpenHands version")
@@ -293,9 +318,12 @@ def prove(args, receipt, area, evidence):
     oracle = json.loads(checked.stdout)
     validate_answer(proof["answer"], oracle["script"], proof["receipt"], proof["originalSHA256"], json.loads(expectation.read_text()))
     check(base.distribution_manifest(args.lean) == manifest, "installed candidate changed during native proof")
+    check(verify_native_installation(args.openhands_bin, evidence, env, area) == receipt["hostInstallationBefore"],
+          "official OpenHands installation changed during native proof")
     view = proof.pop("modelView")
     receipt.update({"status": "passed_compact_native_harness", "compactHarnessSupport": "qualified_native_tmux_terminal_only",
-        "distributionUnchangedAfter": True, "conversation": proof, "trace": observed, "independentOracle": oracle,
+        "distributionUnchangedAfter": True, "harnessUnchangedAfter": True,
+        "conversation": proof, "trace": observed, "independentOracle": oracle,
         "recovery": {"originalBytes": len(original), "originalSHA256": SHA(original), "recoveredSHA256": SHA(recovered.stdout),
                      "byteExact": True, "rawDirectoryMode": "0700", "rawFileMode": "0600", "rawUploaded": False},
         "firstView": {"bytes": len(view.encode()), "lines": len(view.splitlines()), "sha256": SHA(view.encode())}})
@@ -313,11 +341,12 @@ def main():
     evidence = Path(os.environ["EVIDENCE_DIR"])
     evidence.mkdir(parents=True, exist_ok=True)
     receipt = {"candidateSha": os.environ.get("CANDIDATE_SHA"), "status": "failed", "compactHarnessSupport": "pending",
-        "host": "OpenHands CLI", "hostVersion": VERSION, "hostSource": SOURCE, "hostBinarySHA256": BINARY_SHA,
+        "host": "OpenHands CLI", "hostVersion": VERSION, "hostSource": SOURCE,
+        "hostInstallation": "official uv tool Python distribution",
         "sdkVersion": SDK_VERSION, "sdkSource": SDK_SOURCE, "model": MODEL, "provider": "OpenRouter",
         "endpoint": "https://openrouter.ai/api/v1/chat/completions", "adapter": None, "harnessPatched": False,
         "workspace": "official default LocalWorkspace; separate from the Codex sandbox route",
-        "coverage": "Linux native TerminalTool using automatically selected tmux and persistent Bash", "rawUploaded": False}
+        "coverage": "qualification target: Linux native TerminalTool with its normal tmux backend", "rawUploaded": False}
     view = None
     try:
         with tempfile.TemporaryDirectory(prefix="lean-openhands-native-", dir=os.environ.get("CAPTURE_DIR")) as folder:

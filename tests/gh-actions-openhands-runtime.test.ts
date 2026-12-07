@@ -120,6 +120,33 @@ with tempfile.TemporaryDirectory(prefix='lean-openhands-lifecycle-') as folder:
                       'eventCountWithinProofBounds', 'completionCountWithinProofBounds', 'unavailableStage')}
             if request['case'] == 'progress-shape':
                 assert observed['recordsRead'] == 1 and observed['eventKinds']['ActionEvent'] == 1
+        elif request['case'] == 'installation-verification':
+            binary = root / 'tool/bin/openhands'
+            binary.parent.mkdir(parents=True)
+            python = binary.parent / 'python'
+            python.symlink_to(sys.executable)
+            accepted = {'verified': True, 'manifestDigest': 'a' * 64, 'files': 12}
+            def verify(argv, env, cwd):
+                assert argv[0:3] == [str(python), '-I', '-B']
+                assert argv[-1] == '--verify' and argv[argv.index('--console') + 1] == str(binary)
+                return SimpleNamespace(returncode=0, stdout=json.dumps(accepted).encode())
+            with patch.object(smoke.base, 'execute', side_effect=verify):
+                assert smoke.verify_native_installation(binary, root / 'evidence', {}, area) == accepted
+            rejected = 0
+            variants = [SimpleNamespace(returncode=1, stdout=canary.encode()),
+                        SimpleNamespace(returncode=0, stdout=canary.encode())]
+            for field, value in (('verified', False), ('files', True), ('manifestDigest', canary), ('private', canary)):
+                invalid = {**accepted, field: value}
+                variants.append(SimpleNamespace(returncode=0, stdout=json.dumps(invalid).encode()))
+            for response in variants:
+                with patch.object(smoke.base, 'execute', return_value=response):
+                    try:
+                        smoke.verify_native_installation(binary, root / 'evidence', {}, area)
+                        raise AssertionError('invalid installation verification was accepted')
+                    except smoke.ProofError as error:
+                        assert canary not in str(error)
+                        rejected += 1
+            result = {'usesToolInterpreter': True, 'rejected': rejected}
         elif request['case'] == 'late-failure':
             evidence = root / 'evidence'
             def fail(_args, receipt, _area, _evidence):
@@ -189,4 +216,8 @@ test("native diagnostics identify a fixed malformed-record stage without private
   assert.deepEqual(probe("progress-shape"), { eventFiles: 1, completionFiles: 0,
     eventCountWithinProofBounds: false, completionCountWithinProofBounds: false,
     unavailableStage: "event_fields" });
+});
+
+test("native installation verification uses the tool interpreter and rejects untrusted metadata", () => {
+  assert.deepEqual(probe("installation-verification"), { usesToolInterpreter: true, rejected: 6 });
 });
