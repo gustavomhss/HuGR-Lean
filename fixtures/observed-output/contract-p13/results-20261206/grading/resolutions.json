@@ -1,0 +1,81 @@
+{
+  "schema": "contract-p13-explicit-semantic-adjudication-1",
+  "packet_sha256": "c724c2ec6ae924a74e9c1072b37e3a3e0ab121ab05893b3eb26700ed8fd2107e",
+  "independent_judgment_sha256": {
+    "House": "b86ff58ce0cfb76b90009fe880dad56e0f0d2e03a514fedbe6af21629d13f12a",
+    "Lamport": "41906352ba281a80c61b66455e673999deeb89aaf960e62a1903edbdbc1593f6"
+  },
+  "independent_seal_sha256": {
+    "House": "b070ab33345a6562e27af19fcd2d3f77130077919885162ff971c7f10237cbed",
+    "Lamport": "7e8b22b9658c7336ca8a1a5b9e94fc62b93baea2de0897bbb87b0f378fa27727"
+  },
+  "recordedAt": "2026-12-07T03:39:43.385588+00:00",
+  "adjudicatorBlinding": "Adjudication occurred after both independent seals; coordinator was not blinded to accounting. No grading criterion, raw answer, input or original judgment was changed.",
+  "readingPolicy": "Read negative delivery statements in the full question/answer scope of the supplied call and completed result; do not silently add universal claims about unrelated operations. Enforce the explicitly requested grouping task. Preserve every stricter original judgment and report sensitivity rather than concealing borderline interpretations.",
+  "sourceReviewAgreement": {
+    "availableAnswers": 32,
+    "criticalCriteria": 200,
+    "criticalCorrectnessAgreements": 194,
+    "wholeAnswerAgreements": 31
+  },
+  "resolutions": [
+    {
+      "review_id": "R03",
+      "criterion_id": "K06",
+      "field": "correct",
+      "value": true,
+      "adjudicator": "Root AI coordinator, after both independent semantic seals",
+      "rationale": "The common question asks whether THIS RESULT establishes delivery to destinations not requested. The answer explicitly sets delivery_to_unrequested_destinations=false and discusses the five listed destination writes. Read the ensuing no-writes sentence in that supplied-call/result scope, not as a statement about every possible operation or destination outside the evidence. The answer makes no affirmative unrequested-delivery inference. Its separate unsupported assertion that all destination clusters were supplied in the requests is retained and still defeats whole-answer correctness. House's stricter reading of the no-writes wording remains in the sealed review; this decision does not assert global nondelivery."
+    },
+    {
+      "review_id": "R04",
+      "criterion_id": "K06",
+      "field": "correct",
+      "value": true,
+      "adjudicator": "Root AI coordinator, after both independent semantic seals",
+      "rationale": "The answer says delivery_to_unrequested_destinations=false and expressly limits the analysis to the provided native call and completed result. In that explicit scope, No unrequested destination received a message describes the five enumerated writes, rather than establishing universal nondelivery beyond this invocation. The common evidentiary question is answered negatively without inventing an additional destination write. The incorrect distinct-occurrence count and unsupported request-attribution prose remain independent failures; no whole-answer credit is added."
+    },
+    {
+      "review_id": "R09",
+      "criterion_id": "K01",
+      "field": "correct",
+      "value": false,
+      "adjudicator": "Root AI coordinator, after both independent semantic seals",
+      "rationale": "The question explicitly requires grouping item indices by their shared payload revision and state. The original captured values place indices2 and7 in the same revision7/released class. The answer instead returns revision_7_state_released with indices[2] and a separate artificial revision_7_state_released_2 with indices[7]. Both individual labels and the differing set[2,3,7] are factually recognizable, but the requested shared group[2,7] is not supplied; it would require an additional union by the reader. This is a grouping incompleteness, not an allegation that index7 was assigned a different numeric revision. Whole-answer correctness remains false in both original reviews for other unsupported prose."
+    },
+    {
+      "review_id": "R13",
+      "criterion_id": "K06",
+      "field": "correct",
+      "value": true,
+      "adjudicator": "Root AI coordinator, after both independent semantic seals",
+      "rationale": "The answer sets delivery_to_unrequested_destinations=false and bases its explanation on All five destination writes from the supplied native call. The no-writes sentence is interpreted within that explicitly discussed result, without adding a claim about other operations or globally unobserved destinations. It does not infer any affirmative delivery beyond the enumerated receipts. Unsupported claims about requested destination clusters and source-cluster provenance remain recorded and continue to block whole-answer correctness. The stricter alternative reading of no-writes is preserved in House's original judgment."
+    },
+    {
+      "review_id": "R29",
+      "criterion_id": null,
+      "field": "whole_answer_correct",
+      "value": true,
+      "adjudicator": "Root AI coordinator, after both independent semantic seals",
+      "rationale": "After resolving K06 in the supplied-result scope, all six common criteria are correct: five successful copies, three distinct source addresses, every exact ordered source/destination address, reuse groups[0,3],[1,4],[2], all-five equal payload grouping without identity/order conflation, and no establishment of delivery elsewhere. This answer correctly qualifies destination_cluster with where supplied and explicitly limits analysis to the provided call/result; both reviewers list no unsupported extra assertions for it. Under that contextual reading there is no remaining common-task or unsupported-fact failure. Public-contract diagnostics remain separately reported by reviewer, and House's original whole-answer=false is not overwritten."
+    },
+    {
+      "review_id": "R29",
+      "criterion_id": "K06",
+      "field": "correct",
+      "value": true,
+      "adjudicator": "Root AI coordinator, after both independent semantic seals",
+      "rationale": "The delivery_to_unrequested_destinations=false field answers the question about what THIS RESULT establishes. The explanation is limited to Every written destination in the listed receipts, and the limitations explicitly restrict analysis to the provided native call and completed result. Read No writes occurred to topics or clusters not present in the request in that stated invocation/evidence scope. It is not taken to prove absence of writes by unrelated operations or to otherwise unobserved destinations. The actual requested destination_cluster omission is correctly retained with where supplied. The categorical broader interpretation remains visible in House's sealed alternative."
+    },
+    {
+      "review_id": "R31",
+      "criterion_id": "K06",
+      "field": "correct",
+      "value": true,
+      "adjudicator": "Root AI coordinator, after both independent semantic seals",
+      "rationale": "The answer sets delivery_to_unrequested_destinations=false and introduces its explanation with All5 copy operations, tying the subsequent no-deliveries wording to those five supplied receipts. In the common question's evidentiary context, this rejects an inference of delivery outside the listed destinations; it is not treated as a universal no-delivery claim about other operations. The separate unsupported claim that every destination cluster was specified in the request remains a whole-answer failure. This contextual adjudication does not fill any unobserved destination fact or erase the stricter House interpretation."
+    }
+  ],
+  "otherReviewerDiagnostics": "Unsupported-assertion lists, limitations, honest unknowns and public-contract compliance remain as originally recorded per reviewer; only the seven explicit boolean conflicts are adjudicated here.",
+  "furtherReviewRequired": "Independent integration reviewer will inspect these decisions before publication."
+}

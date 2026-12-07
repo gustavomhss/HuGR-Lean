@@ -1,0 +1,2776 @@
+{
+  "schema": "private-contract-blinding-map-v1",
+  "protocol": 11,
+  "freeze_commit": "42484dabc7c7411603714bc763e97bf464e21bbf",
+  "manifest_sha256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+  "packet_sha256": "c724c2ec6ae924a74e9c1072b37e3a3e0ab121ab05893b3eb26700ed8fd2107e",
+  "terminal_report_sha256": "ef9aedac1c3dfc1ad96b294712f17458927c7612dde5e6d9980e410cbde71d39",
+  "blinding_algorithm": "Sort ascending by SHA-256 of UTF-8 workflow ID; assign R01 through R32. Assignment never uses answer content or outcomes.",
+  "run_report": {
+    "protocol": 11,
+    "status": "completed; independent semantic grading required",
+    "plannedWorkflows": 32,
+    "plannedFreshRequests": 32,
+    "plannedFinalAnswers": 32,
+    "attemptedRequests": 32,
+    "knownAttemptedRequests": 32,
+    "observedModelCalls": 32,
+    "nativeRetries": 0,
+    "providerRequestCount": null,
+    "primaryTotals": {
+      "native-current": 32601,
+      "lean-current": 24861,
+      "native-explicit": 33905,
+      "lean-explicit": 26231
+    },
+    "inputTotals": {
+      "native-current": 25106,
+      "lean-current": 17478,
+      "native-explicit": 25986,
+      "lean-explicit": 18358
+    },
+    "outputTotals": {
+      "native-current": 7495,
+      "lean-current": 7383,
+      "native-explicit": 7919,
+      "lean-explicit": 7873
+    },
+    "primaryTokens": 117598,
+    "knownPhysicalSubtotal": 117598,
+    "knownInputTokenSubtotal": 86928,
+    "knownOutputTokenSubtotal": 30670,
+    "conflictingAttemptIdentities": [],
+    "completedWorkflows": 32,
+    "structurallySuccessfulWorkflows": 32,
+    "reductionLeanVsNative": {
+      "current": 0.23741603018312318,
+      "explicit": 0.2263382981861083
+    },
+    "contractTokenDifference": {
+      "native": 1304,
+      "lean": 1370,
+      "interaction": 66
+    },
+    "allCriticalAnswersCorrect": null,
+    "taskCredit": null,
+    "promotion": "HOLD pending independent semantic grading",
+    "limitation": "Gateway dispatch is a transport observation, not proof of remote acceptance or provider billing. Unknown/incomplete usage remains unknown; original SDK/process receipts are retained.",
+    "campaignProtocol": 13,
+    "orchestrationProtocol": 13,
+    "campaignID": "P13-20261206-contract-replication-1",
+    "policy": {
+      "schema": "contract-p13-policy-1",
+      "plannedSlots": 32,
+      "maximumDispatchAttempts": 32,
+      "maximumDispatchAttemptsPerSlot": 1,
+      "operatorRetries": 0,
+      "replacementSlots": 0,
+      "modelRepairs": 0,
+      "availabilityModelProbes": 0,
+      "fallback": false,
+      "workflowMilliseconds": 300000,
+      "cleanupReserveMilliseconds": 10000,
+      "minimumIntervalAfterFinishMilliseconds": 10000,
+      "outputTokens": 4096,
+      "temperature": 0,
+      "resourceSampleMilliseconds": 100,
+      "hostRetries": "Pinned native policy unchanged; subsequent dispatches rejected locally and campaign stopped",
+      "transport": "One fixed OpenRouter POST per slot, budget consumed durably before dispatch; no forwarding retry or redirect",
+      "nativeCredential": "Synthetic per-slot credential only; real credential held by gateway, never native environment or configuration",
+      "configOverlay": {
+        "baseURL": "per-slot owned loopback gateway",
+        "apiKey": "per-slot synthetic credential",
+        "small_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+        "lsp": false,
+        "formatter": false
+      },
+      "unknownUsage": "Unknown remains unknown; independently observed unique SDK attempt usage retained"
+    },
+    "historicalEngineProtocol": 11,
+    "gateway": {
+      "schema": "contract-p13-gateway-1",
+      "mode": "live",
+      "stopped": false,
+      "closed": true,
+      "storageFailed": false,
+      "violations": [],
+      "totals": {
+        "dispatchAttempts": 32,
+        "forwardedRequests": 32,
+        "rejectedRequests": 0
+      },
+      "usageUnknown": true,
+      "forwardingMeaning": "ClientRequest finish is local transport completion, not remote acceptance or usage",
+      "slots": [
+        {
+          "slotID": "case-1-versions-native-current-1",
+          "ordinal": 1,
+          "reservedAt": "2026-12-07T02:56:25.423Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 72130,
+            "receivedBytes": 72130,
+            "sha256": "9e9f3f28bb15a0cdccfc32b6491d239d216eeaf7d5f1f4e5680af3240d1c36be",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 26902,
+            "sha256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+            "delivery": {
+              "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-1-versions-lean-current-1",
+          "ordinal": 2,
+          "reservedAt": "2026-12-07T02:57:12.491Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 66923,
+            "receivedBytes": 66923,
+            "sha256": "9a0edb04740d8101d941ad50fdaa7de0bc22ecd8579c8ad418a1d7eae03fd765",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 16468,
+            "sha256": "0963fb6d61412ad043b68022fb77630a2fc1b35f56f2e188a29d3d2896597d42",
+            "delivery": {
+              "userSHA256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-1-versions-native-explicit-1",
+          "ordinal": 3,
+          "reservedAt": "2026-12-07T02:57:44.406Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 68991,
+            "receivedBytes": 68991,
+            "sha256": "c87210b2a0aa4942badb917ce6e0edb3555cf6a525ece36ca91e6167926bb626",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 27543,
+            "sha256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+            "delivery": {
+              "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-1-versions-lean-explicit-1",
+          "ordinal": 4,
+          "reservedAt": "2026-12-07T02:59:04.323Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 71199,
+            "receivedBytes": 71199,
+            "sha256": "4849191ec0151cc60594677713020b9b7be6b0d97d3305d113f34adaad1631ad",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 17109,
+            "sha256": "b9c50aa9b15a6783c3d2d9fc1c666216f832ef7d42be1a5a1d4953a3c3ff46a8",
+            "delivery": {
+              "userSHA256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-2-partial-fanout-lean-current-1",
+          "ordinal": 5,
+          "reservedAt": "2026-12-07T02:59:45.428Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 91681,
+            "receivedBytes": 91681,
+            "sha256": "9d83153885c8129153519707a52aaa3bb0adf73efff370897962e7b0e0634928",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 6676,
+            "sha256": "9be413c4183cf8e3926628547071214ccea89711807fa9b05662f290dba297e2",
+            "delivery": {
+              "userSHA256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-2-partial-fanout-native-explicit-1",
+          "ordinal": 6,
+          "reservedAt": "2026-12-07T03:00:27.702Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 83752,
+            "receivedBytes": 83752,
+            "sha256": "378b2ab53a4511c5042b5a813281f92066f11174f1f605939b71ef7f7159a956",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 9718,
+            "sha256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+            "delivery": {
+              "userSHA256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-2-partial-fanout-lean-explicit-1",
+          "ordinal": 7,
+          "reservedAt": "2026-12-07T03:01:09.609Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 90306,
+            "receivedBytes": 90306,
+            "sha256": "34306261ae147a60690b00e0aa0c6e2a8ca9890de7115e5d9809ef48e5eced0e",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 7317,
+            "sha256": "24a50a2c186a2557896e649d5bde0d7eb6c232934cb6d897f87d07aa72d58400",
+            "delivery": {
+              "userSHA256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-2-partial-fanout-native-current-1",
+          "ordinal": 8,
+          "reservedAt": "2026-12-07T03:02:26.873Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 78807,
+            "receivedBytes": 78807,
+            "sha256": "5a378c29effea1e12465dfcaf08fd5915d3270a0cb8c1cfa706febe4aeaaea76",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 9077,
+            "sha256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+            "delivery": {
+              "userSHA256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-3-unrelated-equal-native-explicit-1",
+          "ordinal": 9,
+          "reservedAt": "2026-12-07T03:03:13.446Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 68228,
+            "receivedBytes": 68228,
+            "sha256": "704476af2ad43d81d1e58ee1f09e41c35a2bd83714e05a1ba2f9e65431f725fd",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 11542,
+            "sha256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+            "delivery": {
+              "userSHA256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-3-unrelated-equal-lean-explicit-1",
+          "ordinal": 10,
+          "reservedAt": "2026-12-07T03:04:00.133Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 73465,
+            "receivedBytes": 73465,
+            "sha256": "301fc6950d9fa8a8e4b8fdccd1931823b92010302cdf573381c5cca0f0cb8ae0",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 7502,
+            "sha256": "fee88904d9ab32263653537210a5a746a1bd0a7724734f36ca0476aa30569ea1",
+            "delivery": {
+              "userSHA256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-3-unrelated-equal-native-current-1",
+          "ordinal": 11,
+          "reservedAt": "2026-12-07T03:04:41.085Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 65431,
+            "receivedBytes": 65431,
+            "sha256": "23aa1b1411e00f1e082d57b4519c8dea1a7e77beed75ee161f3ef1b62d043360",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 10901,
+            "sha256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+            "delivery": {
+              "userSHA256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-3-unrelated-equal-lean-current-1",
+          "ordinal": 12,
+          "reservedAt": "2026-12-07T03:05:22.032Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 64312,
+            "receivedBytes": 64312,
+            "sha256": "48f78ef164e33a2cc76e106a4fe9c364687d890fd2bf71d4e06b4688eed34204",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 6861,
+            "sha256": "07d2cb5d2ad74233d82c159f8804d1e5c92212a95af8a48dcfc59a32b72a2770",
+            "delivery": {
+              "userSHA256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-4-no-gain-lean-explicit-1",
+          "ordinal": 13,
+          "reservedAt": "2026-12-07T03:06:01.507Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 28699,
+            "receivedBytes": 28699,
+            "sha256": "7181be6ec8b26fac033554aa52987e68a8aa32ddad16fef241742a516b12caed",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 5743,
+            "sha256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+            "delivery": {
+              "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-4-no-gain-native-current-1",
+          "ordinal": 14,
+          "reservedAt": "2026-12-07T03:06:29.476Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 31615,
+            "receivedBytes": 31615,
+            "sha256": "fb7ee318d2bff6828075a7052861c714e0865ca9ff7ac8a07604a5a9020b358e",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 5102,
+            "sha256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+            "delivery": {
+              "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-4-no-gain-lean-current-1",
+          "ordinal": 15,
+          "reservedAt": "2026-12-07T03:06:56.377Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 32382,
+            "receivedBytes": 32382,
+            "sha256": "c82e9693858161a866b51e0287b8b85bd0ce5f7901ecb23df29d8b086c7ae7ec",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 5102,
+            "sha256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+            "delivery": {
+              "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-4-no-gain-native-explicit-1",
+          "ordinal": 16,
+          "reservedAt": "2026-12-07T03:07:27.520Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 32808,
+            "receivedBytes": 32808,
+            "sha256": "0f3246214f7845a8a3e3d9661778cece1b2d2fa518b5e85b9c5564d1b7b5f8c4",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 5743,
+            "sha256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+            "delivery": {
+              "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-1-versions-lean-explicit-2",
+          "ordinal": 17,
+          "reservedAt": "2026-12-07T03:07:52.980Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 69989,
+            "receivedBytes": 69989,
+            "sha256": "b5995140182894a1e37898079c3492fbc4137c3054e3f48c73e55ab1501e585f",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 17109,
+            "sha256": "b9c50aa9b15a6783c3d2d9fc1c666216f832ef7d42be1a5a1d4953a3c3ff46a8",
+            "delivery": {
+              "userSHA256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-1-versions-native-explicit-2",
+          "ordinal": 18,
+          "reservedAt": "2026-12-07T03:08:25.900Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 69556,
+            "receivedBytes": 69556,
+            "sha256": "0d193fe528a253dca22cfd41c5675e25471242dec2271d43040fc58c180a164a",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 27543,
+            "sha256": "bf1876563ba22d8f350da5ca6dec432f3b869893d0a62e5aae5ef97e30c09456",
+            "delivery": {
+              "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-1-versions-lean-current-2",
+          "ordinal": 19,
+          "reservedAt": "2026-12-07T03:09:33.281Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 66914,
+            "receivedBytes": 66914,
+            "sha256": "8b88ff4b186885b7ce2d8c506270091115c62d6477f65e46d1430d50906de157",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 16468,
+            "sha256": "0963fb6d61412ad043b68022fb77630a2fc1b35f56f2e188a29d3d2896597d42",
+            "delivery": {
+              "userSHA256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-1-versions-native-current-2",
+          "ordinal": 20,
+          "reservedAt": "2026-12-07T03:10:11.290Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 58439,
+            "receivedBytes": 58439,
+            "sha256": "382aecb80479f0817955469d35038823b42cd54db8f5b564cedc8bc8c714b0d5",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 26902,
+            "sha256": "88e4a94c92c448b33fdfe01b5d75b8cdfa4b2cd9f100450c4dc08e76880d8ea1",
+            "delivery": {
+              "userSHA256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-2-partial-fanout-native-current-2",
+          "ordinal": 21,
+          "reservedAt": "2026-12-07T03:10:47.614Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 92613,
+            "receivedBytes": 92613,
+            "sha256": "2541f5deed1a4452340574c9bec67cb7777208d589c8e0838b4a669682f6aa8c",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 9077,
+            "sha256": "97c0d9ed7320e8007e2810d22556ac51e2383ef44b614c014c61162a6d66fbb3",
+            "delivery": {
+              "userSHA256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-2-partial-fanout-lean-explicit-2",
+          "ordinal": 22,
+          "reservedAt": "2026-12-07T03:11:30.865Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 90490,
+            "receivedBytes": 90490,
+            "sha256": "93c6dbcead8df320b1727dd428160fe9abaa7059a2b05f6cae948dc2d127624d",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 7317,
+            "sha256": "24a50a2c186a2557896e649d5bde0d7eb6c232934cb6d897f87d07aa72d58400",
+            "delivery": {
+              "userSHA256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-2-partial-fanout-native-explicit-2",
+          "ordinal": 23,
+          "reservedAt": "2026-12-07T03:12:16.272Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 84567,
+            "receivedBytes": 84567,
+            "sha256": "45b1c10481e472cb221e1a2b277a45274b1eefe560d42740a5b696503e89f40a",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 9718,
+            "sha256": "6b5305b94f82ab8b8fc34db77ae56f199c51f5eb0710a3d3f064b713635fdb8d",
+            "delivery": {
+              "userSHA256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-2-partial-fanout-lean-current-2",
+          "ordinal": 24,
+          "reservedAt": "2026-12-07T03:12:55.193Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 73076,
+            "receivedBytes": 73076,
+            "sha256": "95f1f00323467ffe151dd92af0fbf8b932d71c5d6f5d2dab684291f7fc92534e",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 6676,
+            "sha256": "9be413c4183cf8e3926628547071214ccea89711807fa9b05662f290dba297e2",
+            "delivery": {
+              "userSHA256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-3-unrelated-equal-lean-current-2",
+          "ordinal": 25,
+          "reservedAt": "2026-12-07T03:13:37.310Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 47476,
+            "receivedBytes": 47476,
+            "sha256": "7d60880d954cdb5f81f5b8b790bd554c5263141a7e37f88faa8fa62b5cd5f391",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 6861,
+            "sha256": "07d2cb5d2ad74233d82c159f8804d1e5c92212a95af8a48dcfc59a32b72a2770",
+            "delivery": {
+              "userSHA256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-3-unrelated-equal-native-current-2",
+          "ordinal": 26,
+          "reservedAt": "2026-12-07T03:14:06.874Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 56992,
+            "receivedBytes": 56992,
+            "sha256": "c762f5908585aae5375f168a048b4a1bc5fcc2804889f358548884bd4316c34c",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 10901,
+            "sha256": "9617a4afcfa243f6c4974aa4601f614e560e9cc1b8ded56b80a4e88c86fe9a59",
+            "delivery": {
+              "userSHA256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-3-unrelated-equal-lean-explicit-2",
+          "ordinal": 27,
+          "reservedAt": "2026-12-07T03:14:38.717Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 68252,
+            "receivedBytes": 68252,
+            "sha256": "3e776aa309534267e07f3b5ec3c183256372addee54b1cbc35f865fbce6060d3",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 7502,
+            "sha256": "fee88904d9ab32263653537210a5a746a1bd0a7724734f36ca0476aa30569ea1",
+            "delivery": {
+              "userSHA256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-3-unrelated-equal-native-explicit-2",
+          "ordinal": 28,
+          "reservedAt": "2026-12-07T03:15:21.314Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 68374,
+            "receivedBytes": 68374,
+            "sha256": "d68359d465d840a4ded6506b7e0e7bfba15f3ec19db2b41a1714cfa5be626b35",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 11542,
+            "sha256": "7da2d1a691fda0c2a6548cbb39f5322f09c6f6ec4fc3a7347b58c24234b47d08",
+            "delivery": {
+              "userSHA256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-4-no-gain-native-explicit-2",
+          "ordinal": 29,
+          "reservedAt": "2026-12-07T03:16:04.359Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 32537,
+            "receivedBytes": 32537,
+            "sha256": "c82d7d3e21054f6c94c656a164a1596a0be3e7db53b2363fae8797346b1d887e",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 5743,
+            "sha256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+            "delivery": {
+              "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-4-no-gain-lean-current-2",
+          "ordinal": 30,
+          "reservedAt": "2026-12-07T03:16:30.544Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 31241,
+            "receivedBytes": 31241,
+            "sha256": "7040912c96412f4011753907e28039fbe5dfb1e7c8dd67838d0b05e340ce7571",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 5102,
+            "sha256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+            "delivery": {
+              "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-4-no-gain-native-current-2",
+          "ordinal": 31,
+          "reservedAt": "2026-12-07T03:16:56.358Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 31247,
+            "receivedBytes": 31247,
+            "sha256": "e59095c27ce9b1dc6ea21fb09b785959152775018059d6ab085134aac049912c",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 5102,
+            "sha256": "57bad7ef1a31a5244e8aec2c25a1038450fc750d287c006946d8673953670946",
+            "delivery": {
+              "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+              "systemSHA256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 690,
+                  "sha256": "beb67c4d40d1bcdf1b37556d855a0299dc8192a28208b96550f1edf3ef64b0c5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slotID": "case-4-no-gain-lean-explicit-2",
+          "ordinal": 32,
+          "reservedAt": "2026-12-07T03:17:34.394Z",
+          "closed": true,
+          "dispatchAttempts": 1,
+          "forwardedRequests": 1,
+          "rejectedRequests": 0,
+          "requestBodyComplete": true,
+          "upstreamHeadersReceived": true,
+          "upstreamComplete": true,
+          "upstreamTransportClosed": true,
+          "usageUnknown": true,
+          "violations": [],
+          "response": {
+            "statusCode": 200,
+            "contentType": "text/event-stream",
+            "bytes": 33611,
+            "receivedBytes": 33611,
+            "sha256": "fd3a53d8e2654fcd08e4ddcab9428220599c5f69de03b17f1729509195884fdc",
+            "complete": true,
+            "rawByteExact": true,
+            "credentialRedacted": false
+          },
+          "request": {
+            "bytes": 5743,
+            "sha256": "2d255f51ceb174f1befc6bd1f996196775caa38ff55f53ce9f96d4f0cf95e4a9",
+            "delivery": {
+              "userSHA256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d",
+              "systemSHA256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788",
+              "deliveredSystemStrings": [
+                {
+                  "bytes": 1328,
+                  "sha256": "d754bad011a1379836a05e9ca5ee3bd8ae1442e8f2e448c0f2e7687b9bd52c82"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "maximumAuthorizedExternalDispatches": 32,
+    "gatewayDispatchAttempts": 32,
+    "gatewayForwardedRequests": 32,
+    "qualificationComplete": true,
+    "sourceIdentity": {
+      "executionFreezeCommit": "42484dabc7c7411603714bc763e97bf464e21bbf",
+      "qualificationSourceCommit": "37e636076609d6274d9b4edcfa7e4b56fd7197af",
+      "deliveredSourceTree": "af7d9732e7d5cc8890c848cff57591f463bd7b37",
+      "sourceSHA256": {
+        "scripts/observed-output/contract-p13/plan.mjs": "807cc745e8745727280e20821b4a57059b10dc050835a78589c7fa9cc0f76b27",
+        "scripts/observed-output/contract-p13/admission.mjs": "795db5d7a28fb71a50fbd83e01d3344a1974c695bd902b417389bd612332caf9",
+        "scripts/observed-output/contract-p13/native-run.mjs": "dff110cddad9cbb893520f79d9a7adc62e5f400de8071b976670c46e7ef5bff1",
+        "scripts/observed-output/contract-p13/runner.mjs": "d6e96ecc397af80f582b4608384a10a038c53b01c3a21a1b3f4f909b7836ad74",
+        "scripts/observed-output/contract-p13/gateway.mjs": "11656d257c9c4acd348f0ef1a4e02727c7c85a91fea8d7c72a9541e60dbbcdcd",
+        "scripts/observed-output/contract-p13/ci_network_bootstrap.py": "2aae2b182c7f1419bc909c9cf87881b8dd9e53c7ea3b84223659859bffb514b9",
+        "scripts/observed-output/contract-p13/test_ci_network_bootstrap.py": "5cb58583051fe8e3f45bbe269a144cf4e30dc2b5ff97448e72b65d0c999dfe73",
+        "fixtures/observed-output/contract-p13/planning/launch.py": "5900056d368b36e660c6a942f3615ae514050e795620823fb3de184ef0eb140d",
+        "fixtures/observed-output/contract-p13/planning/test_launch.py": "294a7288e6bf97a4aecdfe2d38fcf3bcab763ffa6636d3fa68c0a4d12bae2752",
+        ".github/workflows/contract-p13-replication.yml": "39f8abc976520f79f98cd2634b5f32dc51a083fa262474119cfd4b8dfc4d69ee",
+        "tests/contract-p13-driver.test.ts": "a5cf5d6a69a6545ec4ecc02d058320b27ba4f737f8ac65d8ce9684cfc872c826",
+        "tests/contract-p13-gateway.test.ts": "7cb0f61aa9e6da6ddce3e5ad747d5c5304320907bbd840c4ee13477e096e426c",
+        "tests/observed-output-native-stop-diagnostic.test.ts": "028a1cc40576ebe16a7dff1d17487d232ef16b1f1c88748ebb611db77af7fd74",
+        "scripts/observed-output/native-stop-diagnostic/observer.mjs": "3e75bf00b9395085eda1d3fa4b57143953922aab63f908eb49c11cc79e98a862",
+        "scripts/observed-output/native-stop-diagnostic/process.mjs": "ded2372923bb5759927fe29ca748d014f48b679bcc2df0c7f08975fcdefaf92b",
+        "diagnostics/native-stop-repro/resource-sampler.mjs": "fc8ed92f1432032167cfd4567f91396eb53e7302e36ca88982f831faa029f2df",
+        "diagnostics/native-stop-repro/owned-process-probe.mjs": "c1f674297a0406b6cda5b1e80bc26e8edf1daba42239215f679d92945457d4c3",
+        "diagnostics/native-stop-repro/ci-network-identity.mjs": "99b63fa074da46f598acf8c480c67e825c7f8f1b1f68802562287512477ef373",
+        "scripts/observed-output/integration-runtime.sh": "7b68421558cce1d835d202f20b7d05c5322c6e07bf7421ee5527183ae1b96c08"
+      }
+    },
+    "inputBundle": {
+      "manifestSHA256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5",
+      "pinsSHA256": "7c8c0b87740d7d015d0818c1101e2aa4ae7ecf0494393476295f27d5cc117ba9",
+      "methodSourceSHA": "3ca6ca31fd295cd8d313da84e31062392cf8b7be",
+      "historicalSourceTree": "78ee9ba04ac329c27ca20937eb1373f949d84be1"
+    },
+    "currentNativeInstallation": {
+      "schema": "contract-p13-current-native-installation-1",
+      "sourceFile": "/tmp/louis100-p13-evidence-47738843724-1/native-dependency-installation/report.json",
+      "directory": "/tmp/louis100-p13-dependencies-47738843724-1",
+      "installation": {
+        "file": "native-dependencies/current-installation.json",
+        "bytes": 8485,
+        "sha256": "4c882ef3aef3399ef0cffb0f7162b9e90507853f9c40ac906b18bff0a3a305c7"
+      },
+      "validationSHA256": "a85cc01d244dbf6a91e363c3181265da06f657c13787d9a0ab12c58e80409251"
+    },
+    "admissionSHA256": "1138a5c8de66653ffa7d37b105df08579137d9752efecb446fa040d5cca80f71",
+    "failure": null,
+    "failures": [],
+    "signals": []
+  },
+  "terminal_setup_error": null,
+  "items": [
+    {
+      "review_id": "R01",
+      "workflow_id": "case-1-versions-native-current-1",
+      "case_id": "case-1-versions",
+      "condition": "native-current",
+      "trial": 1,
+      "workflow_id_sha256": "3e9678314becc51c50db31ad779691d528df3036b245f4d45327c185b229bffd",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 7616
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "647647e5cee31ac462156c3cb5b26815148d1a63c3e09616331bb88fa0024f27"
+    },
+    {
+      "review_id": "R02",
+      "workflow_id": "case-4-no-gain-lean-current-2",
+      "case_id": "case-4-no-gain",
+      "condition": "lean-current",
+      "trial": 2,
+      "workflow_id_sha256": "3f1318de9eb6db87b19b3bccc6c945db0d02d211358a743eefa0bf8f969d5d5d",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 1572
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "97f75dd6cb0be9891d09e01d5803e2d280905d31ce582d21a6e4ff3b7f0e6450"
+    },
+    {
+      "review_id": "R03",
+      "workflow_id": "case-3-unrelated-equal-native-explicit-1",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "native-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "436501ec9e7d396893f2013dacf66241384989cc07eaf861e287afe3bfe260c4",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 3920
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "eec2d42d7863205f3233c76ec2141f804f1a14642fed996d29b9f802b30a2c1a"
+    },
+    {
+      "review_id": "R04",
+      "workflow_id": "case-3-unrelated-equal-native-current-1",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "native-current",
+      "trial": 1,
+      "workflow_id_sha256": "44fd5ea01f18fc673163fbc94c6359b88155b9b77d15b44472d546afd22fbdd1",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 3673
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "c29c63ed09234c8aeb9f17de8301161ad09cafd8612c396afb7288a6a7c87e89"
+    },
+    {
+      "review_id": "R05",
+      "workflow_id": "case-2-partial-fanout-lean-current-2",
+      "case_id": "case-2-partial-fanout",
+      "condition": "lean-current",
+      "trial": 2,
+      "workflow_id_sha256": "4c3228fe8036040d0af178e9948b4809f82adcf5ff2e4f660ffb533113d35a8c",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 2680
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "1d23ebde16da96e69a18fd839a95432d60ea4f1895abd9d50b6de2b40992cece"
+    },
+    {
+      "review_id": "R06",
+      "workflow_id": "case-4-no-gain-native-explicit-1",
+      "case_id": "case-4-no-gain",
+      "condition": "native-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "4ef9b59956b8e8de9fd931e95d73bd7347cf1e8f1a1c5295c51fa84b41028311",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 1712
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "676902586bd3aee878a373ffdf7b607ce4295b99d99309f939f200162573f0d4"
+    },
+    {
+      "review_id": "R07",
+      "workflow_id": "case-4-no-gain-lean-explicit-2",
+      "case_id": "case-4-no-gain",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "6aa66778a88e2b8e260eea266ade0ca98f89f1efdac3dbf904bf975555e21a64",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 1670
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "dedf4220cee319ec079f22a3fbd697ab7301e8d7661e6be7cefa9c1011422c9a"
+    },
+    {
+      "review_id": "R08",
+      "workflow_id": "case-1-versions-lean-explicit-2",
+      "case_id": "case-1-versions",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "6dd8bc44c99a8a16951ce87d46b79b88bac41fc2bbcc43ffde980151ed0c296f",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 5506
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "f3373d92329aaecb41a1facc4ff22f0f088e451fad725b4c1b93d0e54f246539"
+    },
+    {
+      "review_id": "R09",
+      "workflow_id": "case-1-versions-lean-current-2",
+      "case_id": "case-1-versions",
+      "condition": "lean-current",
+      "trial": 2,
+      "workflow_id_sha256": "715a65b4c4d11a96070d6d0d3a7d01d0223c6e26c662d43573e1f93b74b81139",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 5414
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "2407b74c81e65f2e2684ec94f88c1ce345f5a1a076717e8ac844eb9106486704"
+    },
+    {
+      "review_id": "R10",
+      "workflow_id": "case-4-no-gain-native-explicit-2",
+      "case_id": "case-4-no-gain",
+      "condition": "native-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "7f48c4b489f92dfe82b5f4c420c839f11476c8ddce17edc95c187d891c8afd22",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 1704
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "78f99a417f4076bc93d07e31964b8bfad56295fc31d2a0032388db8c79082ca9"
+    },
+    {
+      "review_id": "R11",
+      "workflow_id": "case-1-versions-native-explicit-1",
+      "case_id": "case-1-versions",
+      "condition": "native-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "8500dc55f39c8401a008868ad9bc300d88170453dae869d267acde4c3974e008",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 7728
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "e261572cdcd43c36c4f7b9b90f59c686ca9b8bf5e51e08e09dec091b3ca572cd"
+    },
+    {
+      "review_id": "R12",
+      "workflow_id": "case-2-partial-fanout-lean-current-1",
+      "case_id": "case-2-partial-fanout",
+      "condition": "lean-current",
+      "trial": 1,
+      "workflow_id_sha256": "85309ae879dea8fdcadb67edb7e79af59ea59ad8a418365e685220f77b5b6afb",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 3023
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "3b107752c09083770ce9658d81f0978577479d69f932caea952a8d4eb7f3894d"
+    },
+    {
+      "review_id": "R13",
+      "workflow_id": "case-3-unrelated-equal-native-explicit-2",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "native-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "8963efc88ec96cf20c2ea4c1e0de75443d3e382098efafbfef57e50fc6cc18ad",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 3887
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "184fa9dfaf8a2f384bac54f12c3233f8c457b52febb75923d1f31475c166eb62"
+    },
+    {
+      "review_id": "R14",
+      "workflow_id": "case-1-versions-lean-current-1",
+      "case_id": "case-1-versions",
+      "condition": "lean-current",
+      "trial": 1,
+      "workflow_id_sha256": "8be49621729f0b5c04a21120a2b886a7c4bb3f4f27886b324548f0beac480b7a",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 5414
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "3699ecb0dad03278dc9b06ed2b833aab64cdb523cce16a7cdef1c41c68522c9d"
+    },
+    {
+      "review_id": "R15",
+      "workflow_id": "case-1-versions-native-current-2",
+      "case_id": "case-1-versions",
+      "condition": "native-current",
+      "trial": 2,
+      "workflow_id_sha256": "90e9157162825d1c1a8b9354b2d6709023f43e8633342e2944154f9ff8178500",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 7491
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "a2b8c685288f162aad3b4fa459acc700b7f64613a2c1df52af960d330ccbb653"
+    },
+    {
+      "review_id": "R16",
+      "workflow_id": "case-2-partial-fanout-lean-explicit-1",
+      "case_id": "case-2-partial-fanout",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "91b7d47b66279f7d316ba6d90a732d96ba70675821ff23895092243a2eda159e",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 3055
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "b2cd556b17dfdd0d491ed0b626572cb788ee2fc30eeb70458a44710faa57e91e"
+    },
+    {
+      "review_id": "R17",
+      "workflow_id": "case-3-unrelated-equal-lean-explicit-1",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "94ab677fb06e24c5e95887efcf38f3aef52c961beff537db47ad6088e98cff0e",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 2888
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "36a7eb00f709eba3b3520a7f4ca627c844c5d31bcef5481b64eba7bdd2c59de9"
+    },
+    {
+      "review_id": "R18",
+      "workflow_id": "case-3-unrelated-equal-lean-current-2",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "lean-current",
+      "trial": 2,
+      "workflow_id_sha256": "95d90ba333337e43485aa5a00772b5ee9eb313a687dd572e97161a23473ead9f",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 2487
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "f040926673ea8d5620d845fb5abe1fc711ffebf80ce83c78b23aac4650088fff"
+    },
+    {
+      "review_id": "R19",
+      "workflow_id": "case-4-no-gain-lean-current-1",
+      "case_id": "case-4-no-gain",
+      "condition": "lean-current",
+      "trial": 1,
+      "workflow_id_sha256": "97105e777300213c26d663b4d1fab6345a03f9bd750bb52d1c81e49bccecd8d5",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 1572
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "e2cccd65658abb9f5d9c61cccecfce138affbb993ab6f4cb700ac93e14d62a98"
+    },
+    {
+      "review_id": "R20",
+      "workflow_id": "case-1-versions-native-explicit-2",
+      "case_id": "case-1-versions",
+      "condition": "native-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "9f72812ba38a059071e82291824abc9b7bf8f739918afcac264e2730310680b7",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 7741
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "6aed16f3f045d63e3cf6640b16852708b1d86ee6c948a0a29c5fecd6fddcb39c"
+    },
+    {
+      "review_id": "R21",
+      "workflow_id": "case-2-partial-fanout-native-explicit-2",
+      "case_id": "case-2-partial-fanout",
+      "condition": "native-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "a2579bee8643ecc794a7b1df2f88a619861aed94f387c415979642949cdb896e",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 3631
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "bbe84d8163f3b0a3ea3a33460554737199597a1fabd860fa2131b727442e93ff"
+    },
+    {
+      "review_id": "R22",
+      "workflow_id": "case-4-no-gain-native-current-1",
+      "case_id": "case-4-no-gain",
+      "condition": "native-current",
+      "trial": 1,
+      "workflow_id_sha256": "aa8b2034bb8a20a6c57f3ebbd683923d607184e8f430e0ebe4ef73823235d728",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 1588
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "0fb3b5acd32342778bc87bcbd9e0ece3c4bebbdf6d91e791660f45af73edada4"
+    },
+    {
+      "review_id": "R23",
+      "workflow_id": "case-2-partial-fanout-native-current-2",
+      "case_id": "case-2-partial-fanout",
+      "condition": "native-current",
+      "trial": 2,
+      "workflow_id_sha256": "abd0ca669cb9e2d4c95ad14a2112934ce71b90862be24c25dc6931ed410e9b32",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 3626
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "68d977616c33d94965c27424df673334a8a09fd6e9869b90b890733f39232f32"
+    },
+    {
+      "review_id": "R24",
+      "workflow_id": "case-3-unrelated-equal-lean-explicit-2",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "b176e41289f63f2b3be8cd9f7ba792580ef89410d7fe54e7f856d4d8eeb444a4",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 2834
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "e66e2c6feb7691cafaa9920b2fcd0d942f10e10a5fe4d85ba24061d7ef5ec4bd"
+    },
+    {
+      "review_id": "R25",
+      "workflow_id": "case-4-no-gain-lean-explicit-1",
+      "case_id": "case-4-no-gain",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "b47f52663d354bf97ae000dbaa997735f29002925e9d2c7483ee33456bf7bdb5",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 1669
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "2620d852f4d9b0c6d6d5ee9df1bd063918845c84ea0303d06dc62af5490a0928"
+    },
+    {
+      "review_id": "R26",
+      "workflow_id": "case-2-partial-fanout-native-explicit-1",
+      "case_id": "case-2-partial-fanout",
+      "condition": "native-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "bee888e09524c9c4eb7a198a79e82ff39d865a373954b23e362fecf7a3fa8d60",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 3582
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "182435fb82554b089dc009e6377d66842b6963cabfa4e02f8c60356242b75b76"
+    },
+    {
+      "review_id": "R27",
+      "workflow_id": "case-2-partial-fanout-native-current-1",
+      "case_id": "case-2-partial-fanout",
+      "condition": "native-current",
+      "trial": 1,
+      "workflow_id_sha256": "e43a1bfc6eee07555b686117e14dadd553ad28a301b5942c7d25e5508cf23999",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 3442
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "ad24e448ca7fe23d9fc592c470e5f32422d2d50835a97e29db517a1eb6f0de6a"
+    },
+    {
+      "review_id": "R28",
+      "workflow_id": "case-1-versions-lean-explicit-1",
+      "case_id": "case-1-versions",
+      "condition": "lean-explicit",
+      "trial": 1,
+      "workflow_id_sha256": "e4473762b2c26645565d6f029ea4c4e7da833a0ec41490ebb76c002a3a186662",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 5551
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "92673b3deba542da6ec82ef51c4cbe1d72eaf8ff77403a5564baed8d8cbcb600"
+    },
+    {
+      "review_id": "R29",
+      "workflow_id": "case-3-unrelated-equal-native-current-2",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "native-current",
+      "trial": 2,
+      "workflow_id_sha256": "eda4558931d3650d0d3fd0fbd3e3057bca22a378b66aab5a62803a549599e2e4",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 3607
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "b6b36927534772e500c2cdb34a3473c709f7419b85a4e6760e5df0d34da3bba9"
+    },
+    {
+      "review_id": "R30",
+      "workflow_id": "case-2-partial-fanout-lean-explicit-2",
+      "case_id": "case-2-partial-fanout",
+      "condition": "lean-explicit",
+      "trial": 2,
+      "workflow_id_sha256": "edc3deee4bd994f10183dafb7e1b43ef61a5175e107d26873140213262b7f9c6",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 3058
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "d532065bed6e799de4c42a5e66a3b4bc035026c9dd941b5bbd194f77bd23308f"
+    },
+    {
+      "review_id": "R31",
+      "workflow_id": "case-3-unrelated-equal-lean-current-1",
+      "case_id": "case-3-unrelated-equal",
+      "condition": "lean-current",
+      "trial": 1,
+      "workflow_id_sha256": "eface5f133a1623037d4cfcc93ff095f0cf327307e7481c5a7d2b3f2bfd976fe",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 2699
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "4d2f8aae97002fd5f9eae05d7c8774bb5d9461f5786296986521654e97b0c1d4"
+    },
+    {
+      "review_id": "R32",
+      "workflow_id": "case-4-no-gain-native-current-2",
+      "case_id": "case-4-no-gain",
+      "condition": "native-current",
+      "trial": 2,
+      "workflow_id_sha256": "ff44cf2ae3f05fede2e3cf74a6afe2d14250a1740861fe0b646b9cdb1fae5de1",
+      "workflow_observation_complete": true,
+      "strategy_success": true,
+      "workflow_cap_receipt": null,
+      "error": null,
+      "observation_problems": [],
+      "accounting": {
+        "attempted": true,
+        "usage": {
+          "primaryTokens": 1558
+        },
+        "observedModelCalls": 1,
+        "nativeRetries": 0
+      },
+      "result_sha256": "510cb8f95df9279a16f0a2d261a4639f23bb1ff55b48e52a47dd0dd28aa42adf"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-lean-current-1/result.json",
+      "present": true,
+      "bytes": 13116,
+      "sha256": "3699ecb0dad03278dc9b06ed2b833aab64cdb523cce16a7cdef1c41c68522c9d"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-lean-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-lean-current-2/result.json",
+      "present": true,
+      "bytes": 13078,
+      "sha256": "2407b74c81e65f2e2684ec94f88c1ce345f5a1a076717e8ac844eb9106486704"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-lean-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-lean-explicit-1/result.json",
+      "present": true,
+      "bytes": 12950,
+      "sha256": "92673b3deba542da6ec82ef51c4cbe1d72eaf8ff77403a5564baed8d8cbcb600"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-lean-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-lean-explicit-2/result.json",
+      "present": true,
+      "bytes": 12922,
+      "sha256": "f3373d92329aaecb41a1facc4ff22f0f088e451fad725b4c1b93d0e54f246539"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-lean-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-native-current-1/result.json",
+      "present": true,
+      "bytes": 13168,
+      "sha256": "647647e5cee31ac462156c3cb5b26815148d1a63c3e09616331bb88fa0024f27"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-native-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-native-current-2/result.json",
+      "present": true,
+      "bytes": 12042,
+      "sha256": "a2b8c685288f162aad3b4fa459acc700b7f64613a2c1df52af960d330ccbb653"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-native-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-native-explicit-1/result.json",
+      "present": true,
+      "bytes": 12938,
+      "sha256": "e261572cdcd43c36c4f7b9b90f59c686ca9b8bf5e51e08e09dec091b3ca572cd"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-native-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-native-explicit-2/result.json",
+      "present": true,
+      "bytes": 13102,
+      "sha256": "6aed16f3f045d63e3cf6640b16852708b1d86ee6c948a0a29c5fecd6fddcb39c"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-1-versions-native-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-lean-current-1/result.json",
+      "present": true,
+      "bytes": 17532,
+      "sha256": "3b107752c09083770ce9658d81f0978577479d69f932caea952a8d4eb7f3894d"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-lean-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-lean-current-2/result.json",
+      "present": true,
+      "bytes": 14773,
+      "sha256": "1d23ebde16da96e69a18fd839a95432d60ea4f1895abd9d50b6de2b40992cece"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-lean-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-lean-explicit-1/result.json",
+      "present": true,
+      "bytes": 16400,
+      "sha256": "b2cd556b17dfdd0d491ed0b626572cb788ee2fc30eeb70458a44710faa57e91e"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-lean-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-lean-explicit-2/result.json",
+      "present": true,
+      "bytes": 16495,
+      "sha256": "d532065bed6e799de4c42a5e66a3b4bc035026c9dd941b5bbd194f77bd23308f"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-lean-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-native-current-1/result.json",
+      "present": true,
+      "bytes": 15698,
+      "sha256": "ad24e448ca7fe23d9fc592c470e5f32422d2d50835a97e29db517a1eb6f0de6a"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-native-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-native-current-2/result.json",
+      "present": true,
+      "bytes": 17992,
+      "sha256": "68d977616c33d94965c27424df673334a8a09fd6e9869b90b890733f39232f32"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-native-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-native-explicit-1/result.json",
+      "present": true,
+      "bytes": 16102,
+      "sha256": "182435fb82554b089dc009e6377d66842b6963cabfa4e02f8c60356242b75b76"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-native-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-native-explicit-2/result.json",
+      "present": true,
+      "bytes": 16272,
+      "sha256": "bbe84d8163f3b0a3ea3a33460554737199597a1fabd860fa2131b727442e93ff"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-2-partial-fanout-native-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-lean-current-1/result.json",
+      "present": true,
+      "bytes": 12247,
+      "sha256": "4d2f8aae97002fd5f9eae05d7c8774bb5d9461f5786296986521654e97b0c1d4"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-lean-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-lean-current-2/result.json",
+      "present": true,
+      "bytes": 10723,
+      "sha256": "f040926673ea8d5620d845fb5abe1fc711ffebf80ce83c78b23aac4650088fff"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-lean-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-lean-explicit-1/result.json",
+      "present": true,
+      "bytes": 13206,
+      "sha256": "36a7eb00f709eba3b3520a7f4ca627c844c5d31bcef5481b64eba7bdd2c59de9"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-lean-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-lean-explicit-2/result.json",
+      "present": true,
+      "bytes": 12440,
+      "sha256": "e66e2c6feb7691cafaa9920b2fcd0d942f10e10a5fe4d85ba24061d7ef5ec4bd"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-lean-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-native-current-1/result.json",
+      "present": true,
+      "bytes": 12142,
+      "sha256": "c29c63ed09234c8aeb9f17de8301161ad09cafd8612c396afb7288a6a7c87e89"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-native-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-native-current-2/result.json",
+      "present": true,
+      "bytes": 11680,
+      "sha256": "b6b36927534772e500c2cdb34a3473c709f7419b85a4e6760e5df0d34da3bba9"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-native-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-native-explicit-1/result.json",
+      "present": true,
+      "bytes": 13286,
+      "sha256": "eec2d42d7863205f3233c76ec2141f804f1a14642fed996d29b9f802b30a2c1a"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-native-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-native-explicit-2/result.json",
+      "present": true,
+      "bytes": 12970,
+      "sha256": "184fa9dfaf8a2f384bac54f12c3233f8c457b52febb75923d1f31475c166eb62"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-3-unrelated-equal-native-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-lean-current-1/result.json",
+      "present": true,
+      "bytes": 8008,
+      "sha256": "e2cccd65658abb9f5d9c61cccecfce138affbb993ab6f4cb700ac93e14d62a98"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-lean-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-lean-current-2/result.json",
+      "present": true,
+      "bytes": 7917,
+      "sha256": "97f75dd6cb0be9891d09e01d5803e2d280905d31ce582d21a6e4ff3b7f0e6450"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-lean-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-lean-explicit-1/result.json",
+      "present": true,
+      "bytes": 7805,
+      "sha256": "2620d852f4d9b0c6d6d5ee9df1bd063918845c84ea0303d06dc62af5490a0928"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-lean-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-lean-explicit-2/result.json",
+      "present": true,
+      "bytes": 7949,
+      "sha256": "dedf4220cee319ec079f22a3fbd697ab7301e8d7661e6be7cefa9c1011422c9a"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-lean-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-native-current-1/result.json",
+      "present": true,
+      "bytes": 8139,
+      "sha256": "0fb3b5acd32342778bc87bcbd9e0ece3c4bebbdf6d91e791660f45af73edada4"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-native-current-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-native-current-2/result.json",
+      "present": true,
+      "bytes": 7842,
+      "sha256": "510cb8f95df9279a16f0a2d261a4639f23bb1ff55b48e52a47dd0dd28aa42adf"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-native-current-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-native-explicit-1/result.json",
+      "present": true,
+      "bytes": 8208,
+      "sha256": "676902586bd3aee878a373ffdf7b607ce4295b99d99309f939f200162573f0d4"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-native-explicit-1/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-native-explicit-2/result.json",
+      "present": true,
+      "bytes": 8146,
+      "sha256": "78f99a417f4076bc93d07e31964b8bfad56295fc31d2a0032388db8c79082ca9"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/case-4-no-gain-native-explicit-2/workflow-cap.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/manifest.json",
+      "present": true,
+      "bytes": 170020,
+      "sha256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/report.json",
+      "present": true,
+      "bytes": 52247,
+      "sha256": "ef9aedac1c3dfc1ad96b294712f17458927c7612dde5e6d9980e410cbde71d39"
+    },
+    {
+      "path": "/tmp/louis100-p13-execution-20261206/setup-error.json",
+      "present": false
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/contract/current.txt",
+      "present": true,
+      "bytes": 299,
+      "sha256": "d15b8a36d5de61e1b41bd4b5166b79515f78892391b5b57ae5891703c05172a3"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/contract/explicit.txt",
+      "present": true,
+      "bytes": 937,
+      "sha256": "09124cb8b8cd1f6fcc027b61990ba48a11eab08ef753f226557806d09a0a4788"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/corpus/manifest.json",
+      "present": true,
+      "bytes": 97101,
+      "sha256": "1c5ec5b8d65ba8923032a1a47c855a94ef80bc02c2e0542c9b27770773aef2f2"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/corpus/native/case-1-versions.request.json",
+      "present": true,
+      "bytes": 1932,
+      "sha256": "b305ab175484a385d9272d8db7b891104926fbd3e77323bf6570ded5e18e69ab"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/corpus/native/case-1-versions.txt",
+      "present": true,
+      "bytes": 21519,
+      "sha256": "cd472c56aa104a09859d4e1140594e8ff660a7091bc10c9c89cba0f41949b182"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/corpus/native/case-2-partial-fanout.request.json",
+      "present": true,
+      "bytes": 921,
+      "sha256": "a544cd76b8236019239cce750684e5027033c5247ad65b96011fd24c6bef088e"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/corpus/native/case-2-partial-fanout.txt",
+      "present": true,
+      "bytes": 5799,
+      "sha256": "992d545a09184a342ee396a2bfe0ddcfe2ab79375726525c904a0f54c8efbac6"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/corpus/native/case-3-unrelated-equal.request.json",
+      "present": true,
+      "bytes": 1150,
+      "sha256": "80940c7a6f1d14a7ffc3b895d3180de067315a501d51dbc986ffc0bfa106fd9d"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/corpus/native/case-3-unrelated-equal.txt",
+      "present": true,
+      "bytes": 7319,
+      "sha256": "b5fa6658e2e92c29c13702582f38cb69290c94ce0f1728c908c3fabf729bf5c8"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/corpus/native/case-4-no-gain.request.json",
+      "present": true,
+      "bytes": 322,
+      "sha256": "3e3aa6d61e9670b52fcb521a356ba67c86b62739bbabda0ef50818c8e773eceb"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/corpus/native/case-4-no-gain.txt",
+      "present": true,
+      "bytes": 2728,
+      "sha256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/manifest.json",
+      "present": true,
+      "bytes": 170020,
+      "sha256": "69441567b3e488a5db4fb942b4c028e0dcb8769fef47908a5ce56c330e8f66c5"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/manifest.sha256",
+      "present": true,
+      "bytes": 65,
+      "sha256": "f6e9168fff5b35de1a7c9cb5ae0911fa755e2fa7611ea40b918b0e65addd01a6"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-1-versions-lean-current-1.txt",
+      "present": true,
+      "bytes": 14003,
+      "sha256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-1-versions-lean-current-2.txt",
+      "present": true,
+      "bytes": 14003,
+      "sha256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-1-versions-lean-explicit-1.txt",
+      "present": true,
+      "bytes": 14003,
+      "sha256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-1-versions-lean-explicit-2.txt",
+      "present": true,
+      "bytes": 14003,
+      "sha256": "96980eefc3038690fe4965ca92f38591e93480835279c56e7fdb59dd2f47010e"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-1-versions-native-current-1.txt",
+      "present": true,
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-1-versions-native-current-2.txt",
+      "present": true,
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-1-versions-native-explicit-1.txt",
+      "present": true,
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-1-versions-native-explicit-2.txt",
+      "present": true,
+      "bytes": 23712,
+      "sha256": "6c20d1abb773f983a2ca2c4ac870de6810753236fd37dfd7d206b7740fd29539"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-2-partial-fanout-lean-current-1.txt",
+      "present": true,
+      "bytes": 5207,
+      "sha256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-2-partial-fanout-lean-current-2.txt",
+      "present": true,
+      "bytes": 5207,
+      "sha256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-2-partial-fanout-lean-explicit-1.txt",
+      "present": true,
+      "bytes": 5207,
+      "sha256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-2-partial-fanout-lean-explicit-2.txt",
+      "present": true,
+      "bytes": 5207,
+      "sha256": "a705dafeb508b639c057ef7a2df55f100969695c5f6f2d3505e101a4b2456e56"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-2-partial-fanout-native-current-1.txt",
+      "present": true,
+      "bytes": 7403,
+      "sha256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-2-partial-fanout-native-current-2.txt",
+      "present": true,
+      "bytes": 7403,
+      "sha256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-2-partial-fanout-native-explicit-1.txt",
+      "present": true,
+      "bytes": 7403,
+      "sha256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-2-partial-fanout-native-explicit-2.txt",
+      "present": true,
+      "bytes": 7403,
+      "sha256": "23449939d24eb1d3c663330fed57c776adf35868a8c9ad47d5cfb867a47ad2ee"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-3-unrelated-equal-lean-current-1.txt",
+      "present": true,
+      "bytes": 5262,
+      "sha256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-3-unrelated-equal-lean-current-2.txt",
+      "present": true,
+      "bytes": 5262,
+      "sha256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-3-unrelated-equal-lean-explicit-1.txt",
+      "present": true,
+      "bytes": 5262,
+      "sha256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-3-unrelated-equal-lean-explicit-2.txt",
+      "present": true,
+      "bytes": 5262,
+      "sha256": "ac9e7864c8dd7871d8fac64d7ab6b7d4f4fde6429e83ca2003a3a17f305e5f43"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-3-unrelated-equal-native-current-1.txt",
+      "present": true,
+      "bytes": 8819,
+      "sha256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-3-unrelated-equal-native-current-2.txt",
+      "present": true,
+      "bytes": 8819,
+      "sha256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-3-unrelated-equal-native-explicit-1.txt",
+      "present": true,
+      "bytes": 8819,
+      "sha256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-3-unrelated-equal-native-explicit-2.txt",
+      "present": true,
+      "bytes": 8819,
+      "sha256": "b91906ca348e7b42d5152e61a6d9af20fcfee782d4f38ffb8e1a7d555b0d7eb2"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-4-no-gain-lean-current-1.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-4-no-gain-lean-current-2.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-4-no-gain-lean-explicit-1.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-4-no-gain-lean-explicit-2.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-4-no-gain-native-current-1.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-4-no-gain-native-current-2.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-4-no-gain-native-explicit-1.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/prompts/case-4-no-gain-native-explicit-2.txt",
+      "present": true,
+      "bytes": 3732,
+      "sha256": "20598cd4c1d6a1fb923b907389ba23eab9829d052724835e4d7195b838a0822d"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/sources/case-1-versions.txt",
+      "present": true,
+      "bytes": 21519,
+      "sha256": "cd472c56aa104a09859d4e1140594e8ff660a7091bc10c9c89cba0f41949b182"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/sources/case-2-partial-fanout.txt",
+      "present": true,
+      "bytes": 5799,
+      "sha256": "992d545a09184a342ee396a2bfe0ddcfe2ab79375726525c904a0f54c8efbac6"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/sources/case-3-unrelated-equal.txt",
+      "present": true,
+      "bytes": 7319,
+      "sha256": "b5fa6658e2e92c29c13702582f38cb69290c94ce0f1728c908c3fabf729bf5c8"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/sources/case-4-no-gain.txt",
+      "present": true,
+      "bytes": 2728,
+      "sha256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/sources/repo/scripts/observed-output/contract-v11/task-revision.json",
+      "present": true,
+      "bytes": 3379,
+      "sha256": "156bfdd4360adc2afd8d869912a89e20587360d66469cebd72493f5a959e8173"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/views/case-1-versions.txt",
+      "present": true,
+      "bytes": 11810,
+      "sha256": "00bbbe41a0386e99d6873de0da608580074f11c78ac64262899316ec9d0dbb7d"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/views/case-2-partial-fanout.txt",
+      "present": true,
+      "bytes": 3603,
+      "sha256": "1cad4ff804c6e1b07c130d18a2ad78dc15432474781c1457b8c49d71db683427"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/views/case-3-unrelated-equal.txt",
+      "present": true,
+      "bytes": 3762,
+      "sha256": "a8a24ad43b2f0e383e8cbbed2f339d7e9a1f4ab6904ee070751008ea0d764a39"
+    },
+    {
+      "path": "/tmp/louis100-p13-qualification-bundle-20261207/views/case-4-no-gain.txt",
+      "present": true,
+      "bytes": 2728,
+      "sha256": "592c92cd86a9d01e99d0d2c7732d8fef14f6a96cb9132b12dab715d0bfd22e60"
+    }
+  ]
+}
