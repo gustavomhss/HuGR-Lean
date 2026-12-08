@@ -1,4 +1,4 @@
-name: Node compile-cache source provenance (read-only)
+name: Verify exact npm documentation placeholder (read-only)
 on:
   push:
     branches: [audit/lean-pem-review-20261208]
@@ -93,8 +93,29 @@ jobs:
                                       "exactEnvelopeMatch":bool(armor(data)&known),
                                       "sourceContainsSeparateArmorMarkers":bool(rx.search(data) and b"-----END " in data),
                                       "sourceDigest":hashlib.sha256(data).hexdigest()})
+          # A short or unparsable envelope alone is insufficient. Require
+          # the exact public npm documentation example, original source blob,
+          # module filename cache key, source header and both original ZIPs.
+          target="node_modules/@npmcli/config/lib/definitions/definitions.js"
+          assert len(matches)==1 and matches[0]["scope"]=="nodeDistributionNpm" and matches[0]["sourcePath"]==target
+          assert len(signatures)==1 and known=={(b"PRIVATE KEY",b"XXXXXXXX")}
+          p=npm_root/target
+          source=p.read_bytes()
+          assert hashlib.sha256(source).hexdigest()=="83b2068320f1a131c96658940e80522ec1f29150b338ce40eccf486e0ee05900"
+          # Independent upstream Node v22.17.1 Git blob identity.
+          git_blob=hashlib.sha1(b"blob "+str(len(source)).encode()+b"\0"+source).hexdigest()
+          assert git_blob=="627d624be4a024d3054e06a21ae2a3624b40af1d"
+          example=rb'key="-----BEGIN PRIVATE KEY-----\\nXXXX\\nXXXX\\n-----END PRIVATE KEY-----"'
+          assert source.count(example)==1
+          # Node v22.17.1 computes CRC32 over uint8 module type then filename.
+          # CommonJS=0; ESM=1; test the actual resolved path against the saved key.
+          keys={format(zlib.crc32(os.fsencode(p),zlib.crc32(bytes([kind]))),"08x") for kind in (0,1)}
+          assert "814fc602" in keys
           print(json.dumps({"candidate":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
-                            "archives":receipts,"sameSourceHeader":len(signatures)==1,"sameEnvelope":True,
-                            "sourceFilesScanned":scanned,"sourceMatches":matches},sort_keys=True))
-          # Receipt alone never suppresses the original security finding.
+                            "archives":receipts,"sameSourceHeader":True,"sameEnvelope":True,
+                            "sourceFilesScanned":scanned,"sourceMatches":matches,
+                            "officialUpstreamBlobMatch":True,"filenameCacheKeyMatch":True,
+                            "exactDocumentedPlaceholderMatch":True,"disposition":"Both exact historical markers are npm's public documentation example; no private-key body or cache contents emitted."},sort_keys=True))
+          # Keep the original scanner receipts unchanged; this is a narrow
+          # evidence-based disposition for these two exact archive members.
           PY
