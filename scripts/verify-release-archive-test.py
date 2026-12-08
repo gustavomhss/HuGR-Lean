@@ -82,6 +82,14 @@ class ArchiveTest(unittest.TestCase):
         self.write()
         with self.assertRaisesRegex(ValueError,"Disallowed"): self.check()
 
+    def test_implicit_fixture_readme_and_license_rejected(self):
+        for name in ["fixtures/proof/README.md", "fixtures/proof/LICENSE"]:
+            with self.subTest(name=name):
+                self.members[name]=b"fixture"
+                self.write()
+                with self.assertRaisesRegex(ValueError,"Disallowed"): self.check()
+                del self.members[name]
+
     def test_metadata_integrity(self):
         self.write(alter_metadata=lambda r:r.update(integrity="sha512-bad"))
         with self.assertRaisesRegex(ValueError,"npm integrity mismatch"): self.check()
