@@ -49,7 +49,10 @@ describes known limitations of published 0.4.0.
 
 ## Distribution
 
-Published 0.4.0 has an npm registry signature and provenance attestation; its GitHub release
-carries the tarball and SHA-256 checksum. See
-[the release](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.4.0).
+The [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
+identifies the recorded versioned artifacts. Verify the intended release's provenance and
+archive digest rather than transferring the historical 0.4.0 attestation to a later build.
+Published 0.4.0's npm registry signature and provenance were independently checked;
+its [historical release](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.4.0)
+provides that tarball and SHA-256 checksum.
 Installation may contact npm even though the package's runtime has no network I/O.

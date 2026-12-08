@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Pack and install the actual tarball, then inspect exports, fixtures, raw recovery, notices and CLI. */
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { access, cp, lstat, mkdtemp, mkdir, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -295,7 +296,7 @@ export function assertPlainFileURL(value) {
   return url;
 }
 
-export async function runPackageSmoke({ root = ROOT, cli = true, opencode = false } = {}) {
+export async function runPackageSmoke({ root = ROOT, cli = true, opencode = false, archive } = {}) {
   if (opencode) assert.ok(process.env.OPENCODE_BIN, "--opencode requires OPENCODE_BIN; missing host is a failure");
   const cases = await readCorpus(root);
   const source = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
@@ -306,10 +307,26 @@ export async function runPackageSmoke({ root = ROOT, cli = true, opencode = fals
     await mkdir(consumer);
     const sourceNotes = await snapshotArtifact(root, snapshot);
     const options = { cwd: consumer, isolation: temporary, timeout: 120000 };
-    const packed = await npmProcess(["pack", "--json", "--ignore-scripts", "--pack-destination", packDirectory], { ...options, cwd: snapshot });
-    let metadata;
-    try { metadata = JSON.parse(packed.stdout); }
-    catch (error) { throw new Error(`npm pack did not produce valid JSON\n${packed.stdout}\n${packed.stderr}`, { cause: error }); }
+    let metadata, archiveSha256;
+    if (archive !== undefined) {
+      assert.ok(archive && path.isAbsolute(archive.path), "Exact archive path must be absolute");
+      assert.match(archive.sha256, /^[a-f0-9]{64}$/, "Exact archive digest required");
+      metadata = archive.metadata;
+      const identity = assertPack(metadata);
+      assert.equal(path.basename(archive.path), identity.filename, "Exact archive filename differs");
+      const facts = await lstat(archive.path);
+      assert.ok(facts.isFile() && facts.size <= 64 * 1024 * 1024, "Exact archive must be a bounded regular file");
+      const bytes = await readFile(archive.path);
+      archiveSha256 = createHash("sha256").update(bytes).digest("hex");
+      assert.equal(archiveSha256, archive.sha256, "Exact archive digest differs");
+      assert.equal(metadata[0].integrity, "sha512-" + createHash("sha512").update(bytes).digest("base64"), "Exact archive npm integrity differs");
+      // Install a private byte-identical copy, never repack or rebuild this input.
+      await writeFile(path.join(packDirectory, identity.filename), bytes, { flag: "wx" });
+    } else {
+      const packed = await npmProcess(["pack", "--json", "--ignore-scripts", "--pack-destination", packDirectory], { ...options, cwd: snapshot });
+      try { metadata = JSON.parse(packed.stdout); }
+      catch (error) { throw new Error(`npm pack did not produce valid JSON\n${packed.stdout}\n${packed.stderr}`, { cause: error }); }
+    }
     const artifact = assertPack(metadata);
     const tarball = path.join(packDirectory, artifact.filename);
     await access(tarball);
@@ -336,6 +353,10 @@ export async function runPackageSmoke({ root = ROOT, cli = true, opencode = fals
     const checked = await command(process.execPath, [...nodeArgs, "--input-type=module", "-e", INSPECT, evidence], { ...options, timeout: 45000 });
     const inspection = JSON.parse(checked.stdout);
     const manifest = JSON.parse(await readFile(path.join(installed, "package.json"), "utf8"));
+    if (archive !== undefined) {
+      assert.equal(manifest.name, source.name, "Exact archive package name differs");
+      assert.equal(manifest.version, source.version, "Exact archive version differs");
+    }
     let cliProof = { status: "not requested (--no-cli)", releaseComplete: false };
     if (cli) {
       assert.ok(manifest.bin && typeof manifest.bin["hugr-lean"] === "string", "Installed CLI manifest missing: bin.hugr-lean (lead must add before release smoke)");
@@ -384,7 +405,8 @@ export async function runPackageSmoke({ root = ROOT, cli = true, opencode = fals
     }
     return { schema: "hugr-lean/installed-smoke/1", recordedAt: new Date().toISOString(), status: cli && opencode ? "proved" : "partial proof",
       releaseComplete: cli && opencode, package: { name: manifest.name, version: manifest.version, tarball: artifact.filename },
-      pack: "npm pack --ignore-scripts --pack-destination isolated-dir (prebuilt artifact snapshot)",
+      pack: archive === undefined ? "npm pack --ignore-scripts --pack-destination isolated-dir (prebuilt artifact snapshot)" : "provided exact archive (private byte-identical copy; no repack)",
+      ...(archiveSha256 === undefined ? {} : { archiveSha256 }),
       install: "npm install tarball --ignore-scripts", notices, ...inspection, cli: cliProof, opencode: host };
   }, root);
 }

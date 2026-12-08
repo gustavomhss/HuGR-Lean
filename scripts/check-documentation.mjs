@@ -9,8 +9,9 @@ const current = [
   "README.md", "PLAN.md", "CHANGELOG.md", "AGENTS.md", "CONTRIBUTING.md", "SECURITY.md",
   "docs/COVERAGE.md", "docs/DELIVERY.md", "docs/DISTRIBUTION.md", "docs/EXTENSIONS.md",
   "docs/KUBECTL-PODS-BRIEF.md", "docs/OUTPUT-QUALITY.md", "docs/RELEASE.md", "docs/RESEARCH.md",
-  "docs/benchmark/EXTENSION-RESULTS.md", "docs/STRUCTURED-TOOLS.md", "docs/OPENCODE.md",
+  "docs/benchmark/EXTENSION-RESULTS.md", "docs/benchmark/EVIDENCE-AVAILABILITY.md", "docs/STRUCTURED-TOOLS.md", "docs/OPENCODE.md",
   "docs/PLUG-AND-PLAY-PLAN.md", "docs/FEATURES.md", "docs/ARCHITECTURE.md",
+  "skills/hugr-lean/SKILL.md",
   "docs/plans/observed-output/GIT-GUARDED-MATCHED-GATE.md",
   "docs/plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md",
 ];

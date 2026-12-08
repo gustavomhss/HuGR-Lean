@@ -1,5 +1,9 @@
 # Automatic native views verification
 
+> Historical integration record, not current release status. Its original branch,
+> review and CI statements describe the captured campaign. Consult the [current
+> feature ledger](FEATURES.md), [coverage](COVERAGE.md) and [delivery status](DELIVERY.md).
+
 Branch `feature/plug-and-play`, stacked on `feature/structured-tools` (`bd208ac`). Contract: [PLUG-AND-PLAY-PLAN.md](PLUG-AND-PLAY-PLAN.md), including its post-review revisions. Coverage: [COVERAGE.md](COVERAGE.md#automatic-native-views).
 
 ## Work packages and review

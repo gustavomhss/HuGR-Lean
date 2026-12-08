@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +14,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 
 test("current documentation links and headings remain valid in the normal root suite", () => {
   const report = checkDocumentation(root);
-  assert.ok(report.documents >= 47);
+  assert.ok(report.documents >= 49);
   assert.ok(report.links > 0);
 });
 function fixture(t: TestContext, files: Record<string, string>) {
@@ -54,4 +55,69 @@ test("document guard rejects broken or untracked targets, anchors and missing cu
 test("document guard rejects unclosed fenced examples", t => {
   const { dir, inventory } = fixture(t, { "README.md": "# Home\n~~~text\nnot closed\n" });
   assert.throws(() => checkDocumentation(dir, inventory, ["README.md"]), /unclosed Markdown fence/);
+});
+
+test("agent usage skill is discoverable and separates the execution and recovery routes", () => {
+  const skill = readFileSync(join(root, "skills/hugr-lean/SKILL.md"), "utf8");
+  const extension = readFileSync(join(root, "docs/EXTENSIONS.md"), "utf8");
+  assert.match(extension, /\]\(\.\.\/skills\/hugr-lean\/SKILL\.md\)/);
+  assert.match(skill, /^---\nname: hugr-lean\ndescription: [^\n]+\n---\n/);
+  for (const marker of [
+    "hugr-lean --version", "hugr-lean status", "hugr-lean filter",
+    "hugr-lean/core", "lean_recall", "hugr-lean recover kubectl-pods-json-v2",
+    "not ordinary JSON", "does not register it",
+  ]) assert.ok(skill.includes(marker), "missing operational boundary: " + marker);
+});
+
+test("public benchmark table uses original units, evidence counts and consistent arithmetic", () => {
+  const read = (path: string) => readFileSync(join(root, path), "utf8");
+  const index = read("docs/benchmark/EXTENSION-RESULTS.md");
+  const number = (text: string) => Number(text.replaceAll(",", ""));
+  const reduction = (a: number, b: number, decimals: number) => (100 * (1 - b / a)).toFixed(decimals);
+  const rows = index.split("\n").filter(line => line.startsWith("|")).map(line => line.slice(1,-1).split("|").map(cell => cell.trim()));
+  const get = (name: string) => {
+    const matches = rows.filter(row => row[0] === name);
+    assert.equal(matches.length, 1, "ambiguous measurement row: " + name);
+    const row = matches[0];
+    assert.ok(row && row.length === 4);
+    const [label, native, compact, percentage] = row;
+    assert.ok(label && native && compact && percentage);
+    return [label, native, compact, percentage] as const;
+  };
+  const dockerRoot = "fixtures/profiles/docker-ps/";
+  const receipt = JSON.parse(read(dockerRoot + "receipt.json"));
+  for (const name of ["ps","ps-a","ps-all"]) {
+    const item = receipt.cases.find((entry: { name: string }) => entry.name === name);
+    assert.ok(item);
+    const original = readFileSync(join(root, dockerRoot, item.stdout));
+    const expected = readFileSync(join(root, dockerRoot, name + ".expected.txt"));
+    const row = get(item.command.join(" "));
+    assert.equal(createHash("sha256").update(original).digest("hex"), item.boundary.sha256);
+    assert.equal(original.length, item.boundary.bytes);
+    assert.deepEqual([number(row[1]), number(row[2]), row[3]], [original.length, expected.length, reduction(original.length, expected.length, 2) + "%"]);
+  }
+  const turbo = read("docs/benchmark/turbo-warnings.md").match(/\| UTF-8 bytes \| ([\d,]+) \| ([\d,]+) \|/);
+  assert.ok(turbo);
+  const [, turboNative, turboCompact] = turbo;
+  assert.ok(turboNative && turboCompact);
+  const [a,b] = [number(turboNative),number(turboCompact)] as const;
+  assert.ok(index.includes(`Native ${turbo[1]} → Lean ${turbo[2]} bytes (${reduction(a,b,2)}%)`));
+  const httpNames = ["GitHub repositories","GitHub issues","World Bank population","Pokémon","World Bank countries","npm registry","Codeberg projects (holdout)","GitLab projects (holdout)"];
+  const http = httpNames.map(name => get(name));
+  for (const row of http) assert.equal(row[3], reduction(number(row[1]),number(row[2]),2)+"%");
+  const native = http.slice(0,6).reduce((n,row)=>n+number(row[1]),0);
+  const compact = http.slice(0,6).reduce((n,row)=>n+number(row[2]),0);
+  assert.equal(native,67281); assert.equal(compact,16381);
+  assert.ok(index.includes("Original six: 67,281 native → 16,381 revised Lean tokens ("+reduction(native,compact,2)+"%)."));
+  assert.ok(index.includes(reduction(25357,compact,2)+"% relative to that baseline"));
+  const k = JSON.parse(read("docs/benchmark/kubectl-pods-json-v2-k3-r2-summary-2026-12-07.json"));
+  for (const client of ["v1.32.2","v1.37.0"]) for (const name of ["cart","dispatch"]) {
+    const capture = k.captures[client][name], row = get(client.slice(1)+" "+name);
+    assert.deepEqual([number(row[1]),number(row[2]),row[3]], [capture.nativeTokens,capture.candidateTokens,reduction(capture.nativeTokens,capture.candidateTokens,4)+"%"]);
+  }
+  assert.equal(k.K3,"NOT_PASSED");
+  assert.ok(index.includes("**NOT_PASSED**"));
+  assert.equal(k.summaries.cart.candidate.correct+k.summaries.dispatch.candidate.correct,10);
+  assert.equal(k.summaries.cart.native.correct+k.summaries.dispatch.native.correct,10);
+  assert.equal(k.summaries.cart.warnings.correct+k.summaries.dispatch.warnings.correct,10);
 });

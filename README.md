@@ -42,7 +42,10 @@ passthrough, and complete setup and removal instructions.
   returned replacement to the model when present. The [core manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/core/MANUAL.md) explains
   input facts, evidence preservation, and how to implement recovery.
 
-For tool-level filtering through an optional adapter, see the
+The optional OpenCode adapter defaults to summarize mode, which may shorten
+captured failed or unknown results and stores originals for material lossy summaries.
+It is distinct from conservative native/CLI filtering. Select lossless mode for the
+conservative contract; see the
 [OpenCode setup and recovery guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/opencode/MANUAL.md).
 
 ## What the agent receives
@@ -138,9 +141,14 @@ to its model provider. See [privacy and storage boundaries](SECURITY.md).
 
 ```sh
 npm ci
-npm run check   # structure, typecheck, tests, build
+npm run check   # structure, typecheck, product tests, build
 npm run smoke   # pack, install and inspect the tarball
 ```
+
+`npm test` runs the general product partition. The separately retained research
+partition requires the exact pinned Linux x64 Node 24.22.3 executable and runs
+with `npm run test:research` in that environment. Both partitions are required in
+release CI; neither invokes a live model provider as part of retained validation.
 
 See [CONTRIBUTING.md](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and [NOTICE](NOTICE)
 for development, version history, and third-party fixture provenance.

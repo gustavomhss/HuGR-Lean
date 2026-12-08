@@ -1,5 +1,5 @@
 name: release
-# Publishes an existing vX.Y.Z tag: three-OS check, npm publish with provenance, GitHub release.
+# Publishes an existing vX.Y.Z tag using the exact checked candidate and archive.
 # Requires npm Trusted Publishing for this repository and release.yml.
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing release tag, for example v0.4.0
+        description: Existing release tag, for example v0.8.0
         required: true
         type: string
 concurrency:
@@ -18,78 +18,113 @@ permissions:
 env:
   RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
 jobs:
-  check:
-    timeout-minutes: 40
-    strategy:
-      fail-fast: true
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        shell: bash
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      candidate_sha: ${{ steps.resolve.outputs.candidate_sha }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: refs/tags/${{ env.RELEASE_TAG }}
+          ref: ${{ github.event_name == 'push' && github.sha || format('refs/tags/{0}', env.RELEASE_TAG) }}
+          fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22.17.1
-          cache: npm
-      - name: Tag matches package.json version and CHANGELOG
-        run: node scripts/release-tag.mjs "$RELEASE_TAG"
-      - run: npm ci
-      - run: npm run structure
-      - run: npm run typecheck
-      - name: Test with bounded file concurrency
-        run: node --import tsx --test --test-concurrency=2 tests/*.test.ts
-      - run: npm run build
-      - run: npm run smoke
-      - run: npm pack --dry-run
-
+      - name: Bind release tag to one commit
+        id: resolve
+        run: |
+          set -euo pipefail
+          node scripts/release-tag.mjs "$RELEASE_TAG"
+          candidate=$(git rev-parse HEAD)
+          # npm provenance identifies the triggering GitHub source/ref, not an
+          # arbitrary checkout. Manual dispatch must use this exact tag as its ref.
+          test "$GITHUB_REF" = "refs/tags/$RELEASE_TAG"
+          test "$GITHUB_SHA" = "$candidate"
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$candidate"
+          echo "candidate_sha=$candidate" >> "$GITHUB_OUTPUT"
+  check:
+    needs: resolve
+    uses: ./.github/workflows/release-checks.yml
+    with:
+      candidate_sha: ${{ needs.resolve.outputs.candidate_sha }}
+      linux_only: false
+  native:
+    needs: [resolve, check]
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/release-native-checks.yml
+    with:
+      candidate_sha: ${{ needs.resolve.outputs.candidate_sha }}
+      archive_name: ${{ needs.check.outputs.archive_name }}
+      archive_sha256: ${{ needs.check.outputs.archive_sha256 }}
+      version: ${{ needs.check.outputs.version }}
   publish:
-    needs: check
+    needs: [resolve, check, native]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: write
       id-token: write
+    env:
+      CANDIDATE: ${{ needs.resolve.outputs.candidate_sha }}
+      VERSION: ${{ needs.check.outputs.version }}
+      ARCHIVE_DIGEST: ${{ needs.check.outputs.archive_sha256 }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: refs/tags/${{ env.RELEASE_TAG }}
+          ref: ${{ needs.resolve.outputs.candidate_sha }}
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22.17.1
-          cache: npm
           registry-url: https://registry.npmjs.org
-      - name: Tag matches package.json version and CHANGELOG; version not yet on npm
-        id: meta
+      - name: Validate release metadata and tag
         run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$GITHUB_REF" = "refs/tags/$RELEASE_TAG"
+          test "$GITHUB_SHA" = "$CANDIDATE"
           node scripts/release-tag.mjs "$RELEASE_TAG" --notes "$RUNNER_TEMP/notes.md"
-          version="${RELEASE_TAG#v}"
-          if npm view "hugr-lean@$version" version >/dev/null 2>&1; then
-            echo "::error::hugr-lean@$version is already on npm; bump the version instead of re-publishing."
-            exit 1
-          fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-      - run: npm ci
-      - name: Pack and checksum
-        run: |
-          npm pack
-          artifact="hugr-lean-${{ steps.meta.outputs.version }}.tgz"
-          sha256sum "$artifact" > "$artifact.sha256"
-          cat "$artifact.sha256"
+          test "$RELEASE_TAG" = "v$VERSION"
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.check.outputs.archive_name }}
+          path: ${{ runner.temp }}/release-package
+      - name: Verify the exact checked package
+        run: python3 scripts/verify-release-archive.py "$RUNNER_TEMP/release-package" "$CANDIDATE" "$VERSION" "$ARCHIVE_DIGEST"
       - name: Install npm CLI with trusted publishing support
         run: npm install --global --ignore-scripts npm@11.21.0
-      - name: Publish to npm with provenance
-        run: npm publish "./hugr-lean-${{ steps.meta.outputs.version }}.tgz" --provenance --access public
+      - name: Verify version is absent (registry errors fail closed)
+        run: |
+          set -euo pipefail
+          npm view hugr-lean versions --json > "$RUNNER_TEMP/registry-versions.json"
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync } from "node:fs";
+          const versions = JSON.parse(readFileSync(process.env.RUNNER_TEMP + "/registry-versions.json","utf8"));
+          assert(Array.isArray(versions) && versions.length > 0 && versions.every(v => typeof v === "string"));
+          assert(!versions.includes(process.env.VERSION), "Version already published; do not republish.");
+          JS
+      - name: Publish the checked archive to npm
+        run: |
+          set -euo pipefail
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
+          cd "$RUNNER_TEMP/release-package"
+          artifact="hugr-lean-$VERSION.tgz"
+          printf '%s  %s\n' "$ARCHIVE_DIGEST" "$artifact" | sha256sum -c -
+          npm publish "./$artifact" --ignore-scripts --provenance --access public
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          artifact="hugr-lean-${{ steps.meta.outputs.version }}.tgz"
+          set -euo pipefail
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
+          cd "$RUNNER_TEMP/release-package"
+          artifact="hugr-lean-$VERSION.tgz"
+          printf '%s  %s\n' "$ARCHIVE_DIGEST" "$artifact" | sha256sum -c -
           gh release create "$RELEASE_TAG" "$artifact" "$artifact.sha256" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --title "HuGR-Lean ${{ steps.meta.outputs.version }}" --notes-file "$RUNNER_TEMP/notes.md" --latest
+            --verify-tag --title "HuGR-Lean $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --latest

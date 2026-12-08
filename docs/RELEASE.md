@@ -30,6 +30,71 @@ and obtain release authorization. Do not include pending #193/#217 or advertise
 held Kafka/complete-request experiments or the research-only guarded Git PASS (#218) as active capabilities.
 The numbered release sections below remain unchanged.
 
+### Final publication gate
+
+The release workflow resolves the requested tag to a single commit and requires
+that the triggering GitHub ref and SHA match that tag/commit for provenance.
+A manual dispatch must select the tag itself as its workflow ref, not a branch
+with a tag string as input. It runs the
+normal test partition on Linux/macOS/Windows (Node 22.17.1) and the six retained
+research test files on the exact pinned Linux x64 Node 24.22.3 distribution. The
+latter are evidence validation, not additional live-model experiments. The
+retained Protocol 8 Kafka fixture test runs its unchanged byte-exact driver in
+an isolated root populated with the manifest from its hash-verified historical
+archive. A new product version does not change those archived inputs; the test
+still rejects both candidate and bundled manifest mutations. Prospective installed
+kubectl checks separately verify the original historical manifest hashes against
+Git, allow only the exact reviewed test entrypoint changes and coherent version
+identities, require the installed manifest bytes to match the candidate, and keep
+all 14 other frozen source hashes strict. The prospective CLI admission accepts
+only the original entrypoint or the exact two-hunk GH recall namespace addition
+from the reviewed #217 candidate, with its exact imported recovery helper blob.
+The receipt records whether the CLI and non-manifest hashes changed; no other
+CLI delta is allowed. This is not #217 acceptance or activation approval.
+Historical model experiments
+and their 17-file identity remain immutable; the new installed proof is a
+separate observation. The read-only
+pack job stages only the closed package surface using the installed-smoke staging
+helper. Direct npm packing of the repository can implicitly include nested fixture
+README and LICENSE files; it is not the publication route. The canonical pack
+script [pack-release-candidate.sh](../scripts/pack-release-candidate.sh)
+then independently inspects the archive inventory, compares every member
+to the checked source/build, checks package and npm integrity metadata, and runs
+the existing installed corpus/API/plugin/raw/CLI smoke against a byte-identical
+copy of that exact archive. It retains the tarball, npm pack metadata, checksum
+and source identity. The required [native release gate](../.github/workflows/release-native-checks.yml)
+installs that same archive on five Linux lanes: Docker/controlled curl faults,
+and both pinned kubectl versions across Bash and Zsh (including deterministic
+local OpenCode transport on Bash). It verifies the archive digest before and
+after the native proof. The publication job cannot run unless all five lanes
+and the general/retained checks succeed. This gate has no external model
+inference; it is not a replacement for the feature-specific empirical
+acceptance evidence. The historical kubectl fixture downloads must still
+match their pinned identities; missing/expired evidence fails closed rather
+than permitting a substitute. The publish job downloads that archive and independently
+validates the same closed handoff before publishing it without lifecycle scripts;
+it does not rebuild the package with publication privileges. A registry lookup
+failure or moved/missing tag must stop publication. See the [release gate](../.github/workflows/release.yml)
+and [candidate checks](../.github/workflows/release-checks.yml).
+
+Before tagging a new version, reconcile all current status surfaces (README,
+feature ledger, coverage, extension/CLI manuals, skill, release and distribution
+notes, security guidance and benchmark index) with the exact selected tree. Move
+only accepted routes out of pending/research status. Keep prior release and
+benchmark identities immutable, update the manifest and lockfile together, and
+write the corresponding dated changelog and release notes. Re-run the relevant
+installed-host gates on the final candidate. A Linux-only rehearsal is not a
+three-platform release or evidence of universal host support.
+
+npm publication and GitHub release creation are separate operations. If npm
+succeeds but release creation fails, do not rerun publication or repack. Verify
+the published tarball against the retained exact artifact digest, confirm the
+original tag binding and recover the GitHub release assets/notes through a
+separately authorized recovery action. The archive is retained for 30 days by
+this workflow; maintain an independent release evidence record before it expires.
+Tag checks reduce accidental drift but cannot make two registries atomic or
+prevent a later authorized tag move.
+
 ## 0.7.0 — 2026-12-03
 
 ```sh
