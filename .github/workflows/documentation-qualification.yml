@@ -1,0 +1,33 @@
+name: Documentation and agent skill qualification
+on:
+  push:
+    branches: [docs/lean-agent-usage-20261207]
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'docs/EXTENSIONS.md'
+      - 'docs/DISTRIBUTION.md'
+      - 'docs/benchmark/EXTENSION-RESULTS.md'
+      - 'docs/benchmark/EVIDENCE-AVAILABILITY.md'
+      - 'scripts/check-documentation.mjs'
+      - 'tests/documentation-current.test.ts'
+      - '.github/workflows/documentation-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.17.1'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/check-documentation.mjs
+      - run: node --import tsx --test tests/documentation-current.test.ts tests/architecture-ledger.test.ts
+      - run: npm run structure
+      - run: npm run typecheck

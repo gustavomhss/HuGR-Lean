@@ -1,0 +1,45 @@
+name: Release gate rehearsal (no publication)
+on:
+  push:
+    branches: [audit/lean-release-gate-20261207]
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/release-checks.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+      linux_only: true
+  tag-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prove tag binding against disposable local repository
+        run: |
+          set -euo pipefail
+          script="$GITHUB_WORKSPACE/scripts/release-assert-tag.sh"
+          work=$(mktemp -d)
+          git init -q --bare "$work/remote.git"
+          git init -q "$work/client"
+          cd "$work/client"
+          git config user.email test@example.invalid
+          git config user.name "Release probe"
+          git commit --allow-empty -qm first
+          first=$(git rev-parse HEAD)
+          git tag v1.2.3
+          git tag -am annotated v1.2.4
+          git remote add origin "$work/remote.git"
+          git push -q origin HEAD --tags
+          bash "$script" v1.2.3 "$first"
+          bash "$script" v1.2.4 "$first"
+          if bash "$script" v1.2.5 "$first"; then exit 1; fi
+          git commit --allow-empty -qm second
+          second=$(git rev-parse HEAD)
+          git tag -f v1.2.3 "$second"
+          git push -q --force origin refs/tags/v1.2.3
+          if bash "$script" v1.2.3 "$first"; then exit 1; fi
+          bash "$script" v1.2.3 "$second"
+          echo "Lightweight and annotated tags accepted; missing and moved tags rejected."

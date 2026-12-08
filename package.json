@@ -67,7 +67,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "node scripts/ci-test-partition.mjs general",
+    "test:research": "node scripts/ci-test-partition.mjs research",
     "structure": "node scripts/check-structure.mjs",
     "smoke": "node scripts/package-smoke.mjs",
     "benchmark": "node scripts/benchmark.mjs",

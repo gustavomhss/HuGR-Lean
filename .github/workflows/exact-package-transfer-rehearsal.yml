@@ -1,0 +1,82 @@
+name: Exact package transfer rehearsal (no publication)
+on:
+  push:
+    branches: [audit/lean-gh217-premerge-20261208, audit/lean-registry-readback-20261208]
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/release-checks.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+      linux_only: true
+  transfer:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CANDIDATE: ${{ github.sha }}
+      VERSION: ${{ needs.checks.outputs.version }}
+      ARCHIVE_DIGEST: ${{ needs.checks.outputs.archive_sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.checks.outputs.archive_name }}
+          path: ${{ runner.temp }}/release-package
+      - name: Exercise the same publication admission on a different runner
+        run: |
+          set -euo pipefail
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/release-package" "$CANDIDATE" "$VERSION" "$ARCHIVE_DIGEST"
+          python3 scripts/verify-release-archive-test.py
+          stage="$RUNNER_TEMP/release-package"
+          archive="$stage/hugr-lean-$VERSION.tgz"
+          cp "$archive" "$RUNNER_TEMP/original.tgz"
+          printf 'mutation' >> "$archive"
+          if python3 scripts/verify-release-archive.py "$stage" "$CANDIDATE" "$VERSION" "$ARCHIVE_DIGEST"; then exit 1; fi
+          mv "$RUNNER_TEMP/original.tgz" "$archive"
+          python3 scripts/verify-release-archive.py "$stage" "$CANDIDATE" "$VERSION" "$ARCHIVE_DIGEST"
+
+  version-drift:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Simulate a future version only in this disposable runner
+        run: |
+          set -euo pipefail
+          npm version 99.0.0 --no-git-tag-version --ignore-scripts
+          node --input-type=module <<'JS'
+          import { readFileSync,writeFileSync } from "node:fs";
+          for (const file of ["CHANGELOG.md","docs/RELEASE.md"]) {
+            const raw=readFileSync(file,"utf8");
+            writeFileSync(file, raw.replace(/^(#[^\n]*\n)/,"$1\n## 99.0.0 — 2026-12-07\n\nSynthetic version-drift probe only; never publish.\n"));
+          }
+          JS
+          node scripts/release-tag.mjs v99.0.0
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 scripts/kubectl-native-release-manifest-test.py
+          node --import tsx --test tests/observed-output-readable-kafka.test.ts tests/release-entrypoints.test.ts tests/documentation-current.test.ts
+          npm run build
+          npm run smoke
+          echo "Synthetic version-drift probe completed; no tag, archive upload, commit or publication."
+  native-release-gate:
+    needs: checks
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/release-native-checks.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+      archive_name: ${{ needs.checks.outputs.archive_name }}
+      archive_sha256: ${{ needs.checks.outputs.archive_sha256 }}
+      version: ${{ needs.checks.outputs.version }}

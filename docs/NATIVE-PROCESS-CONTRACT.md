@@ -15,8 +15,9 @@ pure profile and recovery contracts. One package, one native activation model.
 - No agent-harness hooks (including pre/post-tool hooks), adapters, plugins,
   interception services, provider proxies, per-harness configuration edits,
   external model calls or changes to sandbox/approval/authorization rules to
-  obtain native output. Ordinary shell activation and generic process collectors
-  are not harness hook integrations. Do not bypass a caller's security policy.
+  obtain native output. Ordinary shell activation, explicit selection of the
+  existing generic shell entry and generic process collectors are not harness
+  hook integrations. Do not bypass a caller's security policy.
 - Admit a replacement only for a documented, independently demonstrated
   process/stream contract. Producer grammar, completeness, termination and
   output destination must all be qualified. A host name, environment marker,
@@ -29,9 +30,10 @@ pure profile and recovery contracts. One package, one native activation model.
   Preserve native status/signals and exact fallback when capture, reducer,
   storage or transport fails. Do not claim a token/byte result without its
   actual measurement and original/recovery proof.
-- New native support belongs to the CLI/process boundary, not the core,
-  pure profiles, historical host compatibility module or a new integration
-  module. Existing explicit library and OpenCode APIs remain supported under
+- New native activation and capture admission belong to the CLI/process boundary,
+  not the core, pure profiles, historical host compatibility module or a new
+  integration module. Pure grammar, rendering and recovery codecs remain in
+  their existing layers; they must not acquire host or process I/O. Existing explicit library and OpenCode APIs remain supported under
   their own historical contracts; they are not requirements or extension
   mechanisms for the native path. Do not expand host-specific routing.
   Existing narrowly qualified process-admission exceptions (such as the
