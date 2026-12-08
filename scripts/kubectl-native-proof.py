@@ -27,14 +27,15 @@ def frozen_sources(lean, prospective_release=False):
     assert len(freeze["sourceHashes"]) == 17
     actual, installed = {}, {}
     dist = lean.resolve().parent.parent
-    manifest_comparison = None
+    manifest_comparison = cli_comparison = None
     if prospective_release:
         manifest_comparison = release_manifest.verify_release_manifests(repository, freeze, dist.parent / "package.json")
+        cli_comparison = release_manifest.verify_release_cli(repository, freeze)
     for name, expected in freeze["sourceHashes"].items():
         path = Path(name)
         assert not path.is_absolute() and ".." not in path.parts
         actual[name] = common.sha((repository / path).read_bytes())
-        if not (prospective_release and name in release_manifest.MANIFESTS):
+        if not (prospective_release and name in release_manifest.MANIFESTS | {release_manifest.CLI_ENTRY}):
             assert actual[name] == expected, "historical frozen source differs: " + name
         if name.startswith("src/") and name.endswith(".ts"):
             compiled = dist / path.relative_to("src").with_suffix(".js")
@@ -42,8 +43,10 @@ def frozen_sources(lean, prospective_release=False):
     return {"record": str(record.relative_to(repository)), "recordSha256": common.sha(record.read_bytes()),
             "frozenCodecSha": freeze["frozenCodecSha"], "observedSourceHashes": actual,
             "allSourceHashesMatch": actual == freeze["sourceHashes"],
-            "allFrozenNonManifestSourceHashesMatch": True,
-            "releaseManifestComparison": manifest_comparison, "installedModuleHashes": installed,
+            "allFrozenNonManifestSourceHashesMatch": all(actual[n] == h for n, h in freeze["sourceHashes"].items() if n not in release_manifest.MANIFESTS),
+            "allFrozenNonManifestAndNonEntrySourceHashesMatch": True,
+            "releaseManifestComparison": manifest_comparison,
+            "releaseCLIComparison": cli_comparison, "installedModuleHashes": installed,
             "installedHashScope": "actual package bytes; source freeze is checked separately against the historical record"}
 
 
@@ -61,7 +64,7 @@ def main():
     parser.add_argument("--candidate-sha")
     parser.add_argument("--package-provenance", type=Path)
     parser.add_argument("--prospective-release", action="store_true",
-                        help="Admit only independently checked version/test-script changes in frozen manifests")
+                        help="Admit only reviewed manifest and exact GH-recall CLI differences")
     args = parser.parse_args()
     assert platform.system() == "Linux", "qualification requires Linux process semantics"
     assert args.lean.is_absolute() and args.lean.is_file()
@@ -83,7 +86,7 @@ def main():
              "shell": shell, "clientVersion": args.client_version, "platform": platform.platform(),
              "installedCli": {"path": str(args.lean.resolve()), "sha256": common.sha(args.lean.resolve().read_bytes())},
              "fixtureManifestSha256": common.sha((args.fixtures / "fixtures.json").read_bytes()),
-             "externalModelRequests": 0, "rendererOrCodecChanges": not freeze["allFrozenNonManifestSourceHashesMatch"],
+             "externalModelRequests": 0, "rendererOrCodecChanges": not freeze["allFrozenNonManifestAndNonEntrySourceHashesMatch"],
              "freeze": freeze, "phases": {}}
     if args.package_provenance:
         proof["package"] = json.loads(args.package_provenance.read_text())

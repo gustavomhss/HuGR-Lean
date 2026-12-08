@@ -80,5 +80,34 @@ class Admission(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError,"installed manifest differs"):
             self.compare(p,l,encode(p)+b"\n")
 
+class CLIAdmission(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.historical = subprocess.check_output(["git","show",m.HISTORICAL+":"+m.CLI_ENTRY],cwd=ROOT)
+        freeze = json.loads((ROOT/"docs/benchmark/kubectl-pods-json-v2-k3-freeze.json").read_text())
+        assert m.digest(cls.historical) == freeze["sourceHashes"][m.CLI_ENTRY]
+        cls.qualified = m.expected_gh_recall_cli(cls.historical)
+        cls.helper = "import { dirname, join } from \"node:path\";\nimport { defaultRawDirectory } from \"../raw/index.js\";\n\n/** Keep verified gh receipts outside stores whose writers opt into eviction. */\nexport function ghActionsRawDirectory(): string {\n  return join(dirname(defaultRawDirectory()), \"gh-actions\");\n}\n\n/** Only this exact CLI namespace selects the isolated store. */\nexport function ghActionsRecallId(receipt: string): string | undefined {\n  return /^gh-actions:([a-f0-9]{32})$/u.exec(receipt)?.[1];\n}\n".encode()
+        assert m.git_blob(cls.helper) == m.GH_RECALL_HELPER_BLOB
+
+    def test_historical_cli(self):
+        self.assertEqual(m.compare_cli(self.historical,self.historical,None)["mode"],"historical-exact")
+
+    def test_only_reviewed_gh_recall(self):
+        self.assertEqual(m.git_blob(self.qualified),m.GH_RECALL_ENTRY_BLOB)
+        self.assertEqual(m.compare_cli(self.historical,self.qualified,self.helper)["mode"],"gh-actions-recall-only")
+
+    def test_unreviewed_delta(self):
+        for current in (self.historical+b"\n",self.qualified+b"\n",
+                        self.qualified.replace(b"get(ghId ?? id)",b"get(id)"),
+                        self.qualified.replace(b"const INPUT_LIMIT = 4",b"const INPUT_LIMIT = 5")):
+            with self.assertRaisesRegex(AssertionError,"unreviewed frozen CLI delta"):
+                m.compare_cli(self.historical,current,self.helper)
+
+    def test_missing_or_changed_helper(self):
+        for helper in (None,self.helper+b"\n"):
+            with self.assertRaisesRegex(AssertionError,"reviewed GH recall helper differs"):
+                m.compare_cli(self.historical,self.qualified,helper)
+
 if __name__ == "__main__":
     unittest.main()

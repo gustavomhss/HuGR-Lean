@@ -46,7 +46,12 @@ still rejects both candidate and bundled manifest mutations. Prospective install
 kubectl checks separately verify the original historical manifest hashes against
 Git, allow only the exact reviewed test entrypoint changes and coherent version
 identities, require the installed manifest bytes to match the candidate, and keep
-all 15 non-manifest frozen source hashes strict. Historical model experiments
+all 14 other frozen source hashes strict. The prospective CLI admission accepts
+only the original entrypoint or the exact two-hunk GH recall namespace addition
+from the reviewed #217 candidate, with its exact imported recovery helper blob.
+The receipt records whether the CLI and non-manifest hashes changed; no other
+CLI delta is allowed. This is not #217 acceptance or activation approval.
+Historical model experiments
 and their 17-file identity remain immutable; the new installed proof is a
 separate observation. The read-only
 pack job stages only the closed package surface using the installed-smoke staging
