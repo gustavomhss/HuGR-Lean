@@ -1,10 +1,8 @@
 # GitHub Actions matrix-log acceptance
 
-This is the unreleased candidate for [draft PR #193](https://github.com/gustavomhss/HuGR-Lean/pull/193),
-targeting `delivery/github-ready`. The work started from the requested handoff
-`7a8ece164d370befee6d12c0e4ed74e6fd440185` on `codex/lean-ci-matrix-logs`.
-The first compiling candidate was pushed as `54c9ea5ea2176ddf0c493c83b9cc4d5c8509fee8`.
-No version, tag, release or merge is part of this handoff.
+This document preserves the qualification campaign begun in [draft PR #193](https://github.com/gustavomhss/HuGR-Lean/pull/193) and integrated through successor [#217](https://github.com/gustavomhss/HuGR-Lean/pull/217) after v0.7.0. The current supported surface is defined in [GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md): foreground Bash/Zsh terminal compaction with exact local recovery. Ordinary non-TTY Codex/OpenCode and other unqualified hosts stay native. The source is integrated but unreleased; this record authorizes no version, tag or publication.
+
+The work started from handoff `7a8ece164d370befee6d12c0e4ed74e6fd440185` on `codex/lean-ci-matrix-logs`; the first compiling candidate was `54c9ea5ea2176ddf0c493c83b9cc4d5c8509fee8`. Historical candidate and failure statements below remain scoped to their named commits and runs.
 
 The implementation puts original failure evidence and corresponding job locations
 early in a bounded terminal view. An omitted byte is authorized only after the
@@ -29,7 +27,7 @@ New exact-head CI, package hashes and coverage require the revised candidate's
 own execution and artifact verification; the PR records those results separately.
 
 The measurements below are retained snapshots bound to their named commits.
-The current PR and exact-head artifacts report the latest results. Later native
+The named PR comments and exact-head artifacts report their latest results. Later native
 captures may emit `UNKNOWN STEP` where an earlier capture emitted a named step;
 those later captures do not requalify named-step correspondence.
 
@@ -535,6 +533,6 @@ node scripts/gh-actions-mutation-probe.mjs
 See [fixture/source provenance](../fixtures/gh-actions/SOURCES.md), the unchanged
 [research benchmark](benchmark/gh-actions-matrix-logs.md), the
 [CLI contract](../src/cli/MANUAL.md#github-actions-matrix-logs-unreleased-candidate)
-and the per-SHA CI links in the draft PR. The current scratch host lacks system
+and the per-SHA CI links in PR #217. The recorded scratch host lacked system
 Ruby and ptrace permission; local passthrough and pure tests do not substitute for
 the hosted native terminal evidence.

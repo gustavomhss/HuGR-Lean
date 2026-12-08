@@ -393,7 +393,9 @@ path, remove the empty directory after verifying that the installer has exited.
 
 ### GitHub Actions matrix logs (unreleased candidate)
 
-After installing this candidate, run `hugr-lean on` once and open a normal new
+**Status: integrated in the delivery source after v0.7.0; not present in the published v0.7.0 package.**
+
+After installing a package built from this delivery source, run `hugr-lean on` once and open a normal new
 Bash or Zsh terminal. Keep the original command:
 
 ```sh
@@ -458,9 +460,9 @@ existing RawStore dead-owner recovery handles any interrupted local save.
 
 The pure view is internal and is not registered in the conservative
 `hugr-lean filter` profile registry. The same verified recovery contract would
-be required before admitting an additional host route. Ordinary non-PTY
-OpenCode tools therefore remain native; a shell command string and pipe-shaped
-descriptors alone do not prove a harness identity.
+be required before admitting an additional host route. Ordinary non-PTY Codex, OpenCode and other unqualified host tools therefore remain native;
+a shell command string, local process metadata and pipe-shaped descriptors do not prove semantic
+command authority. See the [supported scope](../../docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md).
 
 ### Explicit process launch
 

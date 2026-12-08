@@ -94,7 +94,7 @@ and selection semantics: [structured tools](STRUCTURED-TOOLS.md).
 
 ## Native activation programs
 
-Exact [globalPrograms](../src/cli/global.ts) list in source order (17) for this integration candidate.
+Exact [globalPrograms](../src/cli/global.ts) list in source order (17) in this delivery source.
 A shim can delegate natively. The [CLI manual](../src/cli/MANUAL.md#global-activation)
 is the executable/argv/configuration contract, not this inventory.
 
@@ -116,7 +116,7 @@ is the executable/argv/configuration contract, not this inventory.
 | `turbo` | Integrated, unreleased: complete captured stdout; direct interactive stays native. |
 | `curl` | Integrated, unreleased: literal foreground HTTPS JSON; ordinary pipes/files native. |
 | `kubectl` | Integrated, unreleased: bounded Linux Pod JSON v2 and exact self-contained recovery. |
-| `gh` | Registered in this unmerged candidate only: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. Ordinary non-TTY Codex/OpenCode routes stay native; no universal host claim. See the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |
+| `gh` | Integrated, unreleased after v0.7.0: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. Ordinary non-TTY Codex/OpenCode routes stay native; no universal host claim. See the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |
 
 Configured Zsh shell selection and managed terminal are separate entry paths, not extra
 `globalPrograms` IDs. Installed native proof is route-specific; do not extrapolate hosts.
@@ -190,7 +190,7 @@ Corpus classification is not the same as separately qualified native Bun/Vite/et
 
 | Capability | Current disposition | Evidence |
 | --- | --- | --- |
-| GitHub Actions matrix logs | Unmerged candidate #217 (successor to #193): foreground terminal compaction/recovery is the supported candidate surface; Codex ordinary direct and other unqualified non-TTY hosts remain native passthrough. Final exact-tree conjunction is pending. | [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) |
+| GitHub Actions matrix logs | Delivery integration #217 after v0.7.0: foreground terminal compaction/recovery is the supported surface; Codex ordinary direct and other unqualified non-TTY hosts remain native passthrough. Not present in the published v0.7.0 artifact. | [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) |
 | Kafka search and multi-hop copy | HOLD, absent from default automatic registry | [research](RESEARCH.md#kafka-and-multi-hop) |
 | Named-field and JSON packing | HOLD / incomplete; historical negative utility evidence preserved | [research](RESEARCH.md#kafka-and-multi-hop) |
 | Guarded request transport / Git context | Research PASS: #218, 18 real receipts, 71.89% complete tokens, all 288 facts and nine answer pairs exact; not enabled | [terminal report](plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md) |
