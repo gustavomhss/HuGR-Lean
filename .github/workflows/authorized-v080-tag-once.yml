@@ -1,0 +1,67 @@
+name: Authorized one-time v0.8.0 tag and release dispatch
+on:
+  push:
+    branches: [ops/authorized-v0.8.0-tag-20261208]
+permissions: {}
+concurrency:
+  group: authorized-v080-tag-once
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'gustavomhss/HuGR-Lean' && github.ref == 'refs/heads/ops/authorized-v0.8.0-tag-20261208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: gustavomhss/HuGR-Lean
+      TARGET_SHA: 624da70d48e601b9e602790db987ecf7e57284d3
+      QUALIFIED_SHA: a290f2bd900bdb7fe86e2d54f337bcf0a087641c
+      TAG: v0.8.0
+      VERSION: 0.8.0
+    steps:
+      - name: Verify exact approved merge, green rehearsal and unpublished version
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GH_REPO"
+          test "$(gh api "repos/$repo/git/ref/heads/delivery/github-ready" --jq .object.sha)" = "$TARGET_SHA"
+          test "$(gh api "repos/$repo/git/commits/$TARGET_SHA" --jq .tree.sha)" = "$(gh api "repos/$repo/git/commits/$QUALIFIED_SHA" --jq .tree.sha)"
+          gh api "repos/$repo/pulls/235" | jq -e --arg sha "$TARGET_SHA" --arg head "$QUALIFIED_SHA" '.merged == true and .merge_commit_sha == $sha and .head.sha == $head' >/dev/null
+          gh api "repos/$repo/actions/runs/48141524155" | jq -e --arg sha "$QUALIFIED_SHA" '.head_sha == $sha and .status == "completed" and .conclusion == "success"' >/dev/null
+          gh api "repos/$repo/actions/runs/48141574060" | jq -e --arg sha "$QUALIFIED_SHA" '.head_sha == $sha and .status == "completed" and .conclusion == "success"' >/dev/null
+          gh api "repos/$repo/actions/workflows/release.yml" | jq -e '.state == "active"' >/dev/null
+          gh api "repos/$repo/contents/package.json?ref=$TARGET_SHA" --jq .content | base64 -d | jq -e --arg version "$VERSION" '.name == "hugr-lean" and .version == $version' >/dev/null
+          gh api "repos/$repo/git/matching-refs/tags/$TAG" | jq -e --arg ref "refs/tags/$TAG" 'type == "array" and all(.[]; .ref != $ref)' >/dev/null
+          npm view hugr-lean versions --json --registry=https://registry.npmjs.org > "$RUNNER_TEMP/versions.json"
+          jq -e --arg version "$VERSION" 'type == "array" and length > 0 and all(.[]; type == "string" and . != $version)' "$RUNNER_TEMP/versions.json" >/dev/null
+          echo "Exact merge and qualification verified; v0.8.0 absent from tags and registry."
+  authorize-release:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: gustavomhss/HuGR-Lean
+      TARGET_SHA: 624da70d48e601b9e602790db987ecf7e57284d3
+      TAG: v0.8.0
+    steps:
+      - name: Create only the authorized immutable tag and dispatch existing release.yml
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GH_REPO"
+          test "$(gh api "repos/$repo/git/ref/heads/delivery/github-ready" --jq .object.sha)" = "$TARGET_SHA"
+          gh api "repos/$repo/git/matching-refs/tags/$TAG" | jq -e --arg ref "refs/tags/$TAG" 'type == "array" and all(.[]; .ref != $ref)' >/dev/null
+          gh api -X POST "repos/$repo/git/refs" -f ref="refs/tags/$TAG" -f sha="$TARGET_SHA" | jq -e --arg ref "refs/tags/$TAG" --arg sha "$TARGET_SHA" '.ref == $ref and .object.sha == $sha and .object.type == "commit"'
+          test "$(gh api "repos/$repo/git/ref/tags/$TAG" --jq .object.sha)" = "$TARGET_SHA"
+          # GITHUB_TOKEN tag pushes do not start other push-triggered workflows.
+          # workflow_dispatch is explicitly supported and binds provenance to the tag ref.
+          gh api -X POST "repos/$repo/actions/workflows/release.yml/dispatches" -f ref="$TAG" -f "inputs[tag]=$TAG"
+          echo "Dispatched the existing release workflow on $TAG at $TARGET_SHA."
