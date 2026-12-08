@@ -1,0 +1,35 @@
+{
+  "name": "public-named",
+  "repository": "pandas-dev/pandas",
+  "runId": "47889273593",
+  "attempt": 1,
+  "headSha": "1b2472d486e0a60cf36cc0adee2e19dc5db6029b",
+  "workflowPath": ".github/workflows/unit-tests.yml",
+  "totalJobs": 37,
+  "jobs": [
+    {
+      "id": 146874762317,
+      "label": "windows-2025 py313",
+      "conclusion": "failure",
+      "stepNumber": 6
+    },
+    {
+      "id": 146874761888,
+      "label": "macos-15 py313",
+      "conclusion": "success",
+      "stepNumber": 6
+    }
+  ],
+  "step": "Test",
+  "failedJobs": [
+    "windows-2025 py313"
+  ],
+  "siblingJobs": [
+    "macos-15 py313"
+  ],
+  "failureBody": "FAILED pandas/tests/tseries/offsets/test_custom_business_day.py::TestCustomBusinessDay::test_add_datetimeindex_matches_scalar[s-tzlocal()-cbd_offset0-Mon Tue Wed Thu Fri--3] - OSError: [Errno 22] Invalid argument",
+  "siblingBody": "======= 258537 passed, 7833 skipped, 1283 xfailed in 1954.41s (0:32:34) ========",
+  "siblingMeaning": "macOS Python 3.13 aggregate in the same named step, not an individual test outcome.",
+  "sourceLicense": "BSD 3-Clause",
+  "sourceLicenseUrl": "https://github.com/pandas-dev/pandas/blob/1b2472d486e0a60cf36cc0adee2e19dc5db6029b/LICENSE"
+}

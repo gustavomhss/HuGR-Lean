@@ -1,0 +1,109 @@
+GitHub Actions — compact evidence
+4462 original lines; 9 observed job blocks. Job IDs and conclusions: unknown.
+L numbers refer to the original returned by the recovery receipt. Controls are escaped for safe display.
+
+Emitted failure — #3 Build&Test: node-26, windows-latest | Test serve (bundled dev) | L1238–L1255
+  L1238 2026-12-07T13:02:35.7346356Z \x1b[22m\x1b[39mError: transport was disconnected, cannot call "fetchModule"
+  L1239 2026-12-07T13:02:35.7347279Z     at reviveInvokeError \x1b[90m(file:///D:/a/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:825:14\x1b[90m)\x1b[39m
+  L1240 2026-12-07T13:02:35.7351062Z     at Object.invoke \x1b[90m(file:///D:/a/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:899:11\x1b[90m)\x1b[39m
+  L1241 2026-12-07T13:02:35.7352058Z \x1b[90m    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\x1b[39m
+  L1242 2026-12-07T13:02:35.7353224Z     at async SSRCompatModuleRunner.getModuleInformation \x1b[90m(file:///D:/a/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:1525:7\x1b[90m)\x1b[39m
+  L1243 2026-12-07T13:02:35.7354799Z     at async SSRCompatModuleRunner.import \x1b[90m(file:///D:/a/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:1436:23\x1b[90m)\x1b[39m
+  L1244 2026-12-07T13:02:35.7355958Z     at async instantiateModule \x1b[90m(file:///D:/a/vite/vite/\x1b[39mpackages/vite/dist/node/chunks/node.js:15957:10\x1b[90m)\x1b[39m
+  L1245 2026-12-07T13:02:35.7356732Z     at async D:/a/vite/vite/playground-temp-serve-bundled/ssr/server.js:49:23 {
+  L1246 2026-12-07T13:02:35.7357542Z   runnerError: Error: RunnerError
+  L1247 2026-12-07T13:02:35.7358251Z       at reviveInvokeError \x1b[90m(file:///D:/a/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:826:64\x1b[90m)\x1b[39m
+  L1248 2026-12-07T13:02:35.7359483Z       at Object.invoke \x1b[90m(file:///D:/a/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:899:11\x1b[90m)\x1b[39m
+  L1249 2026-12-07T13:02:35.7360430Z   \x1b[90m    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\x1b[39m
+  L1250 2026-12-07T13:02:35.7361947Z       at async SSRCompatModuleRunner.getModuleInformation \x1b[90m(file:///D:/a/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:1525:7\x1b[90m)\x1b[39m
+  L1251 2026-12-07T13:02:35.7363293Z       at async SSRCompatModuleRunner.import \x1b[90m(file:///D:/a/vite/vite/\x1b[39mpackages/vite/dist/node/module-runner.js:1436:23\x1b[90m)\x1b[39m
+  L1252 2026-12-07T13:02:35.7364460Z       at async instantiateModule \x1b[90m(file:///D:/a/vite/vite/\x1b[39mpackages/vite/dist/node/chunks/node.js:15957:10\x1b[90m)\x1b[39m
+  L1253 2026-12-07T13:02:35.7365312Z       at async D:/a/vite/vite/playground-temp-serve-bundled/ssr/server.js:49:23
+  L1254 2026-12-07T13:02:35.7365798Z }
+  L1255 2026-12-07T13:02:35.7365939Z 
+Failure continuation: L1256–L1279 in the original recovery entry.
+Observed command anchor — #3 Build&Test: node-26, windows-latest | Test serve (bundled dev) | L1212
+  L1212 ﻿2026-12-07T13:02:12.4062176Z ##[group]Run pnpm run test-serve-bundled
+Exact common command anchor — #4 Build&Test: node-26, macos-latest | Test serve (bundled dev) | L1875
+  L1875 ﻿2026-12-07T13:03:00.0813800Z ##[group]Run pnpm run test-serve-bundled
+Reported step comparison: Test serve (bundled dev) — #4 Build&Test: node-26, macos-latest | Test serve (bundled dev) | L1903
+  L1903 2026-12-07T13:04:31.2297840Z \x1b[2m      Tests \x1b[22m \x1b[1m\x1b[32m899 passed\x1b[39m\x1b[22m\x1b[2m | \x1b[22m\x1b[33m515 skipped\x1b[39m\x1b[2m | \x1b[22m\x1b[90m57 todo\x1b[39m\x1b[90m (1471)\x1b[39m
+Exact common command anchor — #5 Build&Test: node-22, ubuntu-latest | Test serve (bundled dev) | L2501
+  L2501 ﻿2026-12-07T13:01:49.7533288Z ##[group]Run pnpm run test-serve-bundled
+Reported step comparison: Test serve (bundled dev) — #5 Build&Test: node-22, ubuntu-latest | Test serve (bundled dev) | L2527
+  L2527 2026-12-07T13:02:30.6333534Z \x1b[2m      Tests \x1b[22m \x1b[1m\x1b[32m899 passed\x1b[39m\x1b[22m\x1b[2m | \x1b[22m\x1b[33m515 skipped\x1b[39m\x1b[2m | \x1b[22m\x1b[90m57 todo\x1b[39m\x1b[90m (1471)\x1b[39m
+Exact common command anchor — #6 Build&Test: node-20, ubuntu-latest | Test serve (bundled dev) | L3122
+  L3122 ﻿2026-12-07T13:01:46.2729501Z ##[group]Run pnpm run test-serve-bundled
+Reported step comparison: Test serve (bundled dev) — #6 Build&Test: node-20, ubuntu-latest | Test serve (bundled dev) | L3148
+  L3148 2026-12-07T13:02:23.2261048Z \x1b[2m      Tests \x1b[22m \x1b[1m\x1b[32m901 passed\x1b[39m\x1b[22m\x1b[2m | \x1b[22m\x1b[33m513 skipped\x1b[39m\x1b[2m | \x1b[22m\x1b[90m57 todo\x1b[39m\x1b[90m (1471)\x1b[39m
+Exact common command anchor — #7 Build&Test: node-24, ubuntu-latest | Test serve (bundled dev) | L3732
+  L3732 ﻿2026-12-07T13:01:43.3040302Z ##[group]Run pnpm run test-serve-bundled
+Reported step comparison: Test serve (bundled dev) — #7 Build&Test: node-24, ubuntu-latest | Test serve (bundled dev) | L3760
+  L3760 2026-12-07T13:02:20.4274680Z \x1b[2m      Tests \x1b[22m \x1b[1m\x1b[32m899 passed\x1b[39m\x1b[22m\x1b[2m | \x1b[22m\x1b[33m515 skipped\x1b[39m\x1b[2m | \x1b[22m\x1b[90m57 todo\x1b[39m\x1b[90m (1471)\x1b[39m
+Exact common command anchor — #8 Build&Test: node-26, ubuntu-latest | Test serve (bundled dev) | L4336
+  L4336 ﻿2026-12-07T13:01:34.4136641Z ##[group]Run pnpm run test-serve-bundled
+Reported step comparison: Test serve (bundled dev) — #8 Build&Test: node-26, ubuntu-latest | Test serve (bundled dev) | L4364
+  L4364 2026-12-07T13:02:06.0129598Z \x1b[2m      Tests \x1b[22m \x1b[1m\x1b[32m899 passed\x1b[39m\x1b[22m\x1b[2m | \x1b[22m\x1b[33m515 skipped\x1b[39m\x1b[2m | \x1b[22m\x1b[90m57 todo\x1b[39m\x1b[90m (1471)\x1b[39m
+Observed command anchor — #4 Build&Test: node-26, macos-latest | Test serve | L1812
+  L1812 ﻿2026-12-07T13:01:45.2497530Z ##[group]Run pnpm run test-serve
+Exact common command anchor — #3 Build&Test: node-26, windows-latest | Test serve | L1180
+  L1180 ﻿2026-12-07T13:01:21.9876314Z ##[group]Run pnpm run test-serve
+Reported step comparison: Test serve — #3 Build&Test: node-26, windows-latest | Test serve | L1208
+  L1208 2026-12-07T13:02:11.9788450Z \x1b[2m      Tests \x1b[22m \x1b[1m\x1b[32m1316 passed\x1b[39m\x1b[22m\x1b[2m | \x1b[22m\x1b[33m199 skipped\x1b[39m\x1b[90m (1515)\x1b[39m
+Exact common command anchor — #5 Build&Test: node-22, ubuntu-latest | Test serve | L2446
+  L2446 ﻿2026-12-07T13:00:58.3548474Z ##[group]Run pnpm run test-serve
+Reported step comparison: Test serve — #5 Build&Test: node-22, ubuntu-latest | Test serve | L2497
+  L2497 2026-12-07T13:01:49.5157293Z \x1b[2m      Tests \x1b[22m \x1b[1m\x1b[32m1321 passed\x1b[39m\x1b[22m\x1b[2m | \x1b[22m\x1b[33m194 skipped\x1b[39m\x1b[90m (1515)\x1b[39m
+Exact common command anchor — #6 Build&Test: node-20, ubuntu-latest | Test serve | L3092
+  L3092 ﻿2026-12-07T13:01:01.9744484Z ##[group]Run pnpm run test-serve
+Reported step comparison: Test serve — #6 Build&Test: node-20, ubuntu-latest | Test serve | L3118
+  L3118 2026-12-07T13:01:46.0631621Z \x1b[2m      Tests \x1b[22m \x1b[1m\x1b[32m1323 passed\x1b[39m\x1b[22m\x1b[2m | \x1b[22m\x1b[33m192 skipped\x1b[39m\x1b[90m (1515)\x1b[39m
+Exact common command anchor — #7 Build&Test: node-24, ubuntu-latest | Test serve | L3700
+  L3700 ﻿2026-12-07T13:00:59.7258462Z ##[group]Run pnpm run test-serve
+Reported step comparison: Test serve — #7 Build&Test: node-24, ubuntu-latest | Test serve | L3728
+  L3728 2026-12-07T13:01:43.0259234Z \x1b[2m      Tests \x1b[22m \x1b[1m\x1b[32m1321 passed\x1b[39m\x1b[22m\x1b[2m | \x1b[22m\x1b[33m194 skipped\x1b[39m\x1b[90m (1515)\x1b[39m
+Exact common command anchor — #8 Build&Test: node-26, ubuntu-latest | Test serve | L4304
+  L4304 ﻿2026-12-07T13:00:56.2532868Z ##[group]Run pnpm run test-serve
+Reported step comparison: Test serve — #8 Build&Test: node-26, ubuntu-latest | Test serve | L4332
+  L4332 2026-12-07T13:01:34.3227520Z \x1b[2m      Tests \x1b[22m \x1b[1m\x1b[32m1321 passed\x1b[39m\x1b[22m\x1b[2m | \x1b[22m\x1b[33m194 skipped\x1b[39m\x1b[90m (1515)\x1b[39m
+Reported step comparison: Test serve — #4 Build&Test: node-26, macos-latest | Test serve | L1871
+  L1871 2026-12-07T13:02:59.3178930Z \x1b[2m      Tests \x1b[22m \x1b[1m\x1b[32m1321 passed\x1b[39m\x1b[22m\x1b[2m | \x1b[22m\x1b[33m194 skipped\x1b[39m\x1b[90m (1515)\x1b[39m
+Emitted failure — #3 Build&Test: node-26, windows-latest | Test serve (bundled dev) | L1265–L1272
+  L1265 2026-12-07T13:02:52.3682391Z \x1b[31m\x1b[1mError\x1b[22m: Timeout waiting for browser logs. Waiting for: /hot updated/\x1b[39m
+  L1266 2026-12-07T13:02:52.3683014Z \x1b[2m   Duration \x1b[22m 39.31s\x1b[2m (tests 97%, import 1%, setup 1%)\x1b[22m
+  L1267 2026-12-07T13:02:52.3689004Z \x1b[36m \x1b[2m❯\x1b[22m Timeout._onTimeout playground/test-utils.ts:\x1b[2m455:9\x1b[22m\x1b[39m
+  L1268 2026-12-07T13:02:52.3689622Z 
+  L1269 2026-12-07T13:02:52.3692741Z     \x1b[90m453|\x1b[39m         \x1b[33m:\x1b[39m target
+  L1270 2026-12-07T13:02:52.3693404Z     \x1b[90m454|\x1b[39m       \x1b[34mreject\x1b[39m(
+  L1271 2026-12-07T13:02:52.3696222Z     \x1b[90m455|\x1b[39m         \x1b[35mnew\x1b[39m \x1b[33mError\x1b[39m(
+  L1272 2026-12-07T13:02:52.3696780Z     \x1b[90m   |\x1b[39m         \x1b[31m^\x1b[39m
+Failure continuation: L1273–L1279 in the original recovery entry.
+
+Other emitted failure markers (original locations): #3 L1279, #4 L1838, #5 L2470
+
+Observed blocks (labels may repeat; each occurrence stays separate)
+#1 Get changed files — L1–L239; 0 emitted failure marker(s); conclusion unknown
+#2 Lint: node-26, ubuntu-latest — L240–L689; 0 emitted failure marker(s); conclusion unknown
+#3 Build&Test: node-26, windows-latest — L690–L1303; 3 emitted failure marker(s); conclusion unknown
+#4 Build&Test: node-26, macos-latest — L1304–L1957; 1 emitted failure marker(s); conclusion unknown
+#5 Build&Test: node-22, ubuntu-latest — L1958–L2580; 1 emitted failure marker(s); conclusion unknown
+#6 Build&Test: node-20, ubuntu-latest — L2581–L3213; 0 emitted failure marker(s); conclusion unknown
+#7 Build&Test: node-24, ubuntu-latest — L3214–L3813; 0 emitted failure marker(s); conclusion unknown
+#8 Build&Test: node-26, ubuntu-latest — L3814–L4428; 0 emitted failure marker(s); conclusion unknown
+#9 Build & Test Failed — L4429–L4462; 0 emitted failure marker(s); conclusion unknown
+
+Shared payloads (exact text; source occurrences below)
+Build: ##[group]Run pnpm run build
+  #2 L470, #3 L962, #4 L1594, #5 L2232, #6 L2864, #7 L3489, #8 L4095
+Build: \x1b[36;1mpnpm run build\x1b[0m
+  #2 L471, #3 L963, #4 L1595, #5 L2233, #6 L2865, #7 L3490, #8 L4096
+Test unit: ##[group]Run pnpm run test-unit
+  #3 L1030, #4 L1662, #5 L2300, #6 L2949, #7 L3557, #8 L4163
+Test unit: \x1b[36;1mpnpm run test-unit\x1b[0m
+  #3 L1031, #4 L1663, #5 L2301, #6 L2950, #7 L3558, #8 L4164
+Test serve: ##[group]Run pnpm run test-serve
+  #3 L1180, #4 L1812, #5 L2446, #6 L3092, #7 L3700, #8 L4304
+Test serve: \x1b[36;1mpnpm run test-serve\x1b[0m
+  #3 L1181, #4 L1813, #5 L2447, #6 L3093, #7 L3701, #8 L4305
+
+All omitted text, original ordering and line endings remain in the verified recovery entry.

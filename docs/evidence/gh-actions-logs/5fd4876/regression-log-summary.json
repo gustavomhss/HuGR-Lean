@@ -1,0 +1,73 @@
+{
+  "schema": "hugr-lean/bounded-regression-log-summary/1",
+  "candidateSha": "5fd4876f2c1ebc279f1711f288cb74696d9dd135",
+  "runId": 47854253166,
+  "runAttempt": 1,
+  "jobId": 146750812083,
+  "scope": "bounded selected final TAP and readiness/structure rows; no full workflow log",
+  "tests": 2479,
+  "pass": 2479,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "todo": 0,
+  "durationMs": 375718.174962,
+  "finalTAP": [
+    {
+      "jobLogLine": 15494,
+      "text": "2026-12-07T15:37:31.7497932Z # tests 2479"
+    },
+    {
+      "jobLogLine": 15495,
+      "text": "2026-12-07T15:37:31.7498121Z # suites 0"
+    },
+    {
+      "jobLogLine": 15496,
+      "text": "2026-12-07T15:37:31.7498313Z # pass 2479"
+    },
+    {
+      "jobLogLine": 15497,
+      "text": "2026-12-07T15:37:31.7498526Z # fail 0"
+    },
+    {
+      "jobLogLine": 15498,
+      "text": "2026-12-07T15:37:31.7498704Z # cancelled 0"
+    },
+    {
+      "jobLogLine": 15499,
+      "text": "2026-12-07T15:37:31.7498910Z # skipped 0"
+    },
+    {
+      "jobLogLine": 15500,
+      "text": "2026-12-07T15:37:31.7499085Z # todo 0"
+    },
+    {
+      "jobLogLine": 15501,
+      "text": "2026-12-07T15:37:31.7499294Z # duration_ms 375718.174962"
+    }
+  ],
+  "readinessAndStructure": [
+    {
+      "jobLogLine": 2634,
+      "text": "2026-12-07T15:31:52.5622696Z ok 335 - handled-signal readiness is invisible until complete JSON publication"
+    },
+    {
+      "jobLogLine": 2647,
+      "text": "2026-12-07T15:31:57.2112559Z     ok 2 - early and malformed native-exit messages do not advance completion or signal phase"
+    },
+    {
+      "jobLogLine": 2659,
+      "text": "2026-12-07T15:32:01.7302543Z ok 336 - foreground collectors preserve successful native signal handlers and reject the status mutant"
+    },
+    {
+      "jobLogLine": 15525,
+      "text": "2026-12-07T15:37:33.3382948Z Structure OK: 337 code files, 5 modules. Documentation presence/nonempty checked; quality needs review."
+    }
+  ],
+  "packageSmoke": {
+    "executed": true,
+    "passed": true,
+    "releaseComplete": false,
+    "scope": "partial installed-package proof; not release qualification"
+  }
+}

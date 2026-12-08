@@ -1,0 +1,144 @@
+macos (arm64)	UNKNOWN STEP	﻿2026-12-02T14:55:15.0946160Z Current runner version: '2.338.2'
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0975620Z ##[group]Runner Image Provisioner
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0976370Z Hosted Compute Agent
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0977360Z Version: 20261111.635
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0977940Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0978990Z Build Date: 2026-11-11T01:49:01Z
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0979540Z Worker ID: {f2c70b7e-2a7d-4f23-bd17-4a43913b6900}
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0980140Z Region: westus
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0980640Z Cloud: MacCloud
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0981080Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0982240Z ##[group]Operating System
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0982740Z macOS
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0983140Z 15.8.2
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0983570Z 24H232
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0983920Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0984350Z ##[group]Runner Image
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0984830Z Image: macos-15-arm64
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0985370Z Version: 20261123.0558.1
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0986430Z Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261123.0558/images/macos/macos-15-arm64-Readme.md
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0987650Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261123.0558
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0988320Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0989150Z ##[group]GITHUB_TOKEN Permissions
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0990580Z Contents: read
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0992070Z Metadata: read
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0992510Z Packages: read
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0992950Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0994550Z Secret source: None
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0995260Z Cache mode: write
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.0995810Z Prepare workflow directory
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.1625400Z Prepare all required actions
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.1696510Z Getting action download info
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:15.4571280Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.1469700Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.3351580Z Complete job name: macos (arm64)
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4293120Z ##[group]Run actions/checkout@v7
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4293820Z with:
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4294190Z   submodules: true
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4294580Z   repository: jqlang/jq
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4297440Z   token: ***
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4297810Z   ssh-strict: true
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4298180Z   ssh-user: git
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4298560Z   persist-credentials: true
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4298980Z   clean: true
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4299360Z   sparse-checkout-cone-mode: true
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4299790Z   fetch-depth: 1
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4300160Z   fetch-tags: false
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4300540Z   show-progress: true
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4300960Z   lfs: false
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4301340Z   set-safe-directory: true
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4301760Z   allow-unsafe-pr-checkout: false
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4302350Z env:
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4302740Z   LDFLAGS: -dead_strip
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4303130Z   SUFFIX: macos-arm64
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.4303510Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.9858810Z Syncing repository: jqlang/jq
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.9860240Z ##[group]Getting Git version info
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.9860770Z Working directory is '/Users/runner/work/jq/jq'
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:16.9861850Z [command]/opt/homebrew/bin/git version
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0162440Z git version 2.56.1
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0175210Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0186270Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/6735faad-a768-487e-a945-ceb9eaff4bfb/.gitconfig'
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0189650Z Temporarily overriding HOME='/Users/runner/work/_temp/6735faad-a768-487e-a945-ceb9eaff4bfb' before making global git config changes
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0192530Z Adding repository directory to the temporary git global config as a safe directory
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0194810Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/jq/jq
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0313450Z Deleting the contents of '/Users/runner/work/jq/jq'
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0316190Z ##[group]Determining repository object format
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0319780Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0320580Z ##[group]Initializing the repository
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0321370Z [command]/opt/homebrew/bin/git init /Users/runner/work/jq/jq
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0556790Z hint: Using 'master' as the name for the initial branch. This default branch name
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0557800Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0558650Z hint: to use in all of your new repositories, which will suppress this warning,
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0559310Z hint: call:
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0559630Z hint:
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0560140Z hint: 	git config --global init.defaultBranch <name>
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0560580Z hint:
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0561020Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0561680Z hint: 'development'. The just-created branch can be renamed via this command:
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0562320Z hint:
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0562660Z hint: 	git branch -m <name>
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0563210Z hint:
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0563700Z hint: Disable this message with "git config set advice.defaultBranchName false"
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0571190Z Initialized empty Git repository in /Users/runner/work/jq/jq/.git/
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0581380Z [command]/opt/homebrew/bin/git remote add origin https://github.com/jqlang/jq
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0681880Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0683620Z ##[group]Disabling automatic garbage collection
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0685120Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0753430Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0755370Z ##[group]Setting up auth
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0755900Z Removing SSH command configuration
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0756670Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.0832430Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.2003260Z Removing HTTP extra header
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.2005180Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.2070780Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.2940580Z Removing includeIf entries pointing to credentials config files
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.2941490Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.3013500Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.4177660Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-9d4c281d-bf1c-4034-8a20-7289f5b7ae84.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.4180380Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/jq/jq/.git.path /Users/runner/work/_temp/git-credentials-9d4c281d-bf1c-4034-8a20-7289f5b7ae84.config
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.4182660Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/jq/jq/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-9d4c281d-bf1c-4034-8a20-7289f5b7ae84.config
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.4216460Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9d4c281d-bf1c-4034-8a20-7289f5b7ae84.config
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.4294020Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9d4c281d-bf1c-4034-8a20-7289f5b7ae84.config
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.4364210Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.4365880Z ##[group]Fetching the repository
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:17.4370110Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +31bd4aadb26a63ab6c1c8af78c2b291f61c07f55:refs/remotes/pull/3790/merge
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.4134360Z From https://github.com/jqlang/jq
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.4137100Z  * [new ref]         31bd4aadb26a63ab6c1c8af78c2b291f61c07f55 -> pull/3790/merge
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.4249630Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.4252230Z ##[group]Determining the checkout info
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.4262050Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.4263170Z [command]/opt/homebrew/bin/git sparse-checkout disable
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.4691310Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.4918100Z ##[group]Checking out the ref
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.4921480Z [command]/opt/homebrew/bin/git checkout --progress --force refs/remotes/pull/3790/merge
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.6644520Z HEAD is now at 31bd4aa Merge 824d180c66e7ed77d90a57979529fc59ca42ef66 into 5c001b18d7237cce1fdba63608732163f978dd23
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.6875710Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.6904400Z ##[group]Setting up auth for fetching submodules
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.7075190Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-9d4c281d-bf1c-4034-8a20-7289f5b7ae84.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.7180240Z [command]/opt/homebrew/bin/git config --global include.path /Users/runner/work/_temp/git-credentials-9d4c281d-bf1c-4034-8a20-7289f5b7ae84.config
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.7227120Z [command]/opt/homebrew/bin/git config --global --unset-all url.https://github.com/.insteadOf
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.7238270Z [command]/opt/homebrew/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.7532990Z [command]/opt/homebrew/bin/git config --global --add url.https://github.com/.insteadOf org-104800540@github.com:
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.7607330Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.7611010Z ##[group]Fetching submodules
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.7619410Z [command]/opt/homebrew/bin/git submodule sync
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:18.9214580Z [command]/opt/homebrew/bin/git -c protocol.version=2 submodule update --init --force --depth=1
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:19.2946630Z Submodule 'vendor/oniguruma' (https://github.com/kkos/oniguruma.git) registered for path 'vendor/oniguruma'
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:19.3243360Z Cloning into '/Users/runner/work/jq/jq/vendor/oniguruma'...
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:22.8779160Z From https://github.com/kkos/oniguruma
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:22.8779720Z  * branch            4ef89209a239c1aea328cf13c05a2807e5c146d1 -> FETCH_HEAD
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:23.2843690Z Submodule path 'vendor/oniguruma': checked out '4ef89209a239c1aea328cf13c05a2807e5c146d1'
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:23.2856220Z [command]/opt/homebrew/bin/git submodule foreach git config --local gc.auto 0
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:23.3790970Z Entering 'vendor/oniguruma'
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:23.3998280Z ##[endgroup]
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:23.4010100Z ##[group]Persisting credentials for submodules
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:23.4013180Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :"
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:23.4803920Z Entering 'vendor/oniguruma'
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:23.5012250Z [command]/opt/homebrew/bin/git submodule foreach git config --local --show-origin --name-only --get-regexp remote.origin.url
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:23.5824840Z Entering 'vendor/oniguruma'
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:23.5922150Z file:/Users/runner/work/jq/jq/.git/modules/vendor/oniguruma/config	remote.origin.url
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:23.5936020Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/jq/jq/.git/modules/vendor/oniguruma/config includeIf.gitdir:/Users/runner/work/jq/jq/.git/modules/vendor/oniguruma.path /Users/runner/work/_temp/git-credentials-9d4c281d-bf1c-4034-8a20-7289f5b7ae84.config
+macos (arm64)	UNKNOWN STEP	2026-12-02T14:55:23.6113840Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/jq/jq/.git/modules/vendor/oniguruma/config includeIf.gitdir:/github/workspace/.git/modules/vendor/oniguruma.path /github/runner_temp/git-credentials-9d4c281d-bf1c-4034-8a20-7289f5b7ae84.config
+macos (arm64)	UNK

@@ -1,0 +1,7 @@
+{
+  "step": "Test",
+  "failedJobs": ["test-strict test-torch test-torch-float32 test-torch-meta test-dask test-mparray"],
+  "siblingJobs": ["test-jax"],
+  "failureBody": "FAILED scipy/integrate/tests/test_tanhsinh.py::TestNSum::test_special_case[torch] - assert tensor(-4, dtype=torch.int32) == -2",
+  "siblingBody": "== 19355 passed, 11483 skipped, 335 xfailed, 2 xpassed in 1087.12s (0:18:07) ==="
+}

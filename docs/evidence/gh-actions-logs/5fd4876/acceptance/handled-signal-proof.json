@@ -1,0 +1,230 @@
+{
+  "candidateCLI_SHA256": "4ffb700cfd01865b602fb80c835745b8fc914c8497f9eccd29a6c81048d3635a",
+  "runtimeSHA256": {
+    "foreground-terminal.js": "822d779dc6a2874ab56342f132354dbadf51314ddb8b26b7a87e44e0ae3ca230",
+    "foreground-terminal-child.js": "c8185dbac2fb7ba7199f4389110a145ea7de807b0f51ee7f02f4da7707c0fbda"
+  },
+  "originalBytes": 43741,
+  "originalSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+  "producer": "controlled signal-catching Python gh fixture",
+  "readbackSignalCase": "excluded: signals after native exit intentionally remain interrupted",
+  "cases": [
+    {
+      "case": "gh-SIGTERM-targeted",
+      "signalPhase": "native producer alive; before native successful exit",
+      "native": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 35.130359,
+        "collectorObserved": false,
+        "collectorMode": null
+      },
+      "activated": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 84.982706,
+        "collectorObserved": true,
+        "collectorMode": "document"
+      },
+      "preserved": true
+    },
+    {
+      "case": "gh-SIGTERM-group",
+      "signalPhase": "native producer alive; before native successful exit",
+      "native": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 35.275569,
+        "collectorObserved": false,
+        "collectorMode": null
+      },
+      "activated": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 31.063305,
+        "collectorObserved": true,
+        "collectorMode": "document"
+      },
+      "preserved": true
+    },
+    {
+      "case": "gh-SIGINT-targeted",
+      "signalPhase": "native producer alive; before native successful exit",
+      "native": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 35.342989,
+        "collectorObserved": false,
+        "collectorMode": null
+      },
+      "activated": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 82.235903,
+        "collectorObserved": true,
+        "collectorMode": "document"
+      },
+      "preserved": true
+    },
+    {
+      "case": "gh-SIGINT-group",
+      "signalPhase": "native producer alive; before native successful exit",
+      "native": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 35.26616,
+        "collectorObserved": false,
+        "collectorMode": null
+      },
+      "activated": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 31.123733,
+        "collectorObserved": true,
+        "collectorMode": "document"
+      },
+      "preserved": true
+    },
+    {
+      "case": "tsc-SIGTERM-targeted",
+      "signalPhase": "native producer alive; before native successful exit",
+      "native": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 35.332597,
+        "collectorObserved": false,
+        "collectorMode": null
+      },
+      "activated": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 82.835505,
+        "collectorObserved": true,
+        "collectorMode": "lines"
+      },
+      "preserved": true
+    },
+    {
+      "case": "tsc-SIGTERM-group",
+      "signalPhase": "native producer alive; before native successful exit",
+      "native": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 35.24261,
+        "collectorObserved": false,
+        "collectorMode": null
+      },
+      "activated": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 32.101847,
+        "collectorObserved": true,
+        "collectorMode": "lines"
+      },
+      "preserved": true
+    },
+    {
+      "case": "tsc-SIGINT-targeted",
+      "signalPhase": "native producer alive; before native successful exit",
+      "native": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 35.237867,
+        "collectorObserved": false,
+        "collectorMode": null
+      },
+      "activated": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 82.783474,
+        "collectorObserved": true,
+        "collectorMode": "lines"
+      },
+      "preserved": true
+    },
+    {
+      "case": "tsc-SIGINT-group",
+      "signalPhase": "native producer alive; before native successful exit",
+      "native": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 35.216039,
+        "collectorObserved": false,
+        "collectorMode": null
+      },
+      "activated": {
+        "status": 0,
+        "bytes": 43741,
+        "outputSHA256": "12ec89501663d55a4faf2eaf0a2a7eec91d7feb6268b90e15841a787a504a1c8",
+        "exactOriginal": true,
+        "executions": 1,
+        "nativeHandledSignalBeforeExit0": true,
+        "signalToNativeExitMs": 32.0934,
+        "collectorObserved": true,
+        "collectorMode": "lines"
+      },
+      "preserved": true
+    }
+  ],
+  "allPreserved": true
+}

@@ -6,6 +6,7 @@ import { filterAutomatic } from "../core/automatic.js";
 import { structuredFormats, type StructuredFormat } from "../core/structured-types.js";
 import { profiles } from "../profiles/index.js";
 import { RawStore, defaultRawDirectory, recallLines } from "../raw/index.js";
+import { ghActionsRawDirectory, ghActionsRecallId } from "./gh-actions-recovery.js";
 
 // Match the core's default admission limit; larger streams retain every byte.
 const INPUT_LIMIT = 4 * 1024 * 1024;
@@ -123,7 +124,9 @@ async function recall(args: string[]): Promise<void> {
   if (id === undefined || id.startsWith("--")) throw new Error("Usage: hugr-lean recall ID [--lines A-B] [--directory path]");
   const options = flags(args, ["--lines", "--directory"]);
   const directory = options.get("--directory"), lines = options.get("--lines");
-  const text = await new RawStore(typeof directory === "string" ? { directory } : {}).get(id);
+  const ghId = ghActionsRecallId(id);
+  const selectedDirectory = typeof directory === "string" ? directory : ghId ? ghActionsRawDirectory() : undefined;
+  const text = await new RawStore(selectedDirectory === undefined ? {} : { directory: selectedDirectory }).get(ghId ?? id);
   if (text === undefined) { process.exitCode = 2; process.stderr.write("unavailable\n"); }
   else await write(recallLines(text, typeof lines === "string" ? lines : undefined));
 }

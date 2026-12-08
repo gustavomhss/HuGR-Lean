@@ -33,6 +33,13 @@ A registered profile, direct foreground shim, captured shell collector, automati
 [Pending GitHub Actions and held research](RESEARCH.md) are not enabled product coverage. In particular, generic JSON handling does not imply the native curl or Kubernetes codecs, and CDP snapshots do not imply continuous event capture.
 
 ## Profile coverage
+
+The unreleased [GitHub Actions matrix-log candidate](GH-ACTIONS-LOGS-ACCEPTANCE.md)
+uses a separate foreground terminal route with verified raw recovery. It is not a
+conservative profile-registry entry: its bounded excerpts can omit original bytes
+only after the exact capture has been stored and read back. See its acceptance
+report for qualified versions, commands, hosted process evidence and harness limits.
+
 The [default registry](../src/profiles/index.ts) contains 22 IDs below. Complete shell exit 0, supported identity, full admitted grammar, intact required evidence, and smaller UTF-8 bytes are necessary. Registration is not full-family support; Jest/Vitest plain streams preserve identity. [Manual](../src/profiles/MANUAL.md) records launchers, layout and version bounds.
 | ID | Admitted scope | Witness |
 | --- | --- | --- |

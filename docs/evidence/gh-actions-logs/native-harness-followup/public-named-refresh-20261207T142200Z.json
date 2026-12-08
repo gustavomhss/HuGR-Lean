@@ -1,0 +1,288 @@
+{
+  "schema": "hugr-lean/public-named-selection-refresh/1",
+  "qualification": false,
+  "status": "no_newer_completed_failed_run_found",
+  "recordedAt": "2026-12-07T14:23:38Z",
+  "baseCandidate": "d2401e772cae14637cf83cb947b20b9cac285980",
+  "scope": "Bounded metadata refresh before the postponed full candidate publication; no native capture or compact view was executed.",
+  "retainedSelection": {
+    "selectionCommit": "7e971765feb619f3b9cf6621c2ba5d1d909c1239",
+    "repository": "vitejs/vite",
+    "runId": 47829389137,
+    "attempt": 2,
+    "headSha": "e688f8d2bf00ef5d9480b4ebe2687df94a421b0f",
+    "step": "Test serve",
+    "stepNumber": 12,
+    "status": "preselected_not_executed_due_to_publication_delay",
+    "sourceRecord": "public-named-selection-47829389137.json",
+    "expirationObserved": false,
+    "nativeAvailabilityChecked": false
+  },
+  "bounds": {
+    "repositories": [
+      "vitejs/vite",
+      "vitest-dev/vitest",
+      "rollup/rollup",
+      "pytest-dev/pytest"
+    ],
+    "failedRunsPerRepository": 5,
+    "totalMetadataRuns": 20,
+    "jobLogDownloads": 0,
+    "nativeProbes": 0,
+    "compactViewsInspected": 0,
+    "modelCalls": 0,
+    "workflowDispatches": 0
+  },
+  "queriedRepositories": [
+    {
+      "repository": "vitejs/vite",
+      "endpoint": "https://api.github.com/repos/vitejs/vite/actions/runs?status=failure&per_page=5&page=1",
+      "runs": [
+        {
+          "id": 47829389137,
+          "attempt": 2,
+          "headSha": "e688f8d2bf00ef5d9480b4ebe2687df94a421b0f",
+          "workflowPath": ".github/workflows/ci.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T13:19:56Z",
+          "updatedAt": "2026-12-07T13:41:09Z",
+          "startedAt": "2026-12-07T13:38:40Z"
+        },
+        {
+          "id": 47829375195,
+          "attempt": 1,
+          "headSha": "b4fe40fa95de5a26ac036e32f5b57e6ab73df219",
+          "workflowPath": ".github/workflows/ci.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T13:19:51Z",
+          "updatedAt": "2026-12-07T13:24:17Z",
+          "startedAt": "2026-12-07T13:19:51Z"
+        },
+        {
+          "id": 47829361870,
+          "attempt": 1,
+          "headSha": "b4fe40fa95de5a26ac036e32f5b57e6ab73df219",
+          "workflowPath": ".github/workflows/ci.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T13:19:47Z",
+          "updatedAt": "2026-12-07T13:23:58Z",
+          "startedAt": "2026-12-07T13:19:47Z"
+        },
+        {
+          "id": 47826628597,
+          "attempt": 1,
+          "headSha": "1bec96efa7279f8730e8c210076f2b0db8a1d076",
+          "workflowPath": ".github/workflows/ci.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T13:04:45Z",
+          "updatedAt": "2026-12-07T13:09:59Z",
+          "startedAt": "2026-12-07T13:04:45Z"
+        },
+        {
+          "id": 47825830589,
+          "attempt": 1,
+          "headSha": "2f924515a03743303ad51dd41de44fa7daa509a3",
+          "workflowPath": ".github/workflows/ci.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T13:00:13Z",
+          "updatedAt": "2026-12-07T13:04:30Z",
+          "startedAt": "2026-12-07T13:00:13Z"
+        }
+      ]
+    },
+    {
+      "repository": "vitest-dev/vitest",
+      "endpoint": "https://api.github.com/repos/vitest-dev/vitest/actions/runs?status=failure&per_page=5&page=1",
+      "runs": [
+        {
+          "id": 47787152490,
+          "attempt": 1,
+          "headSha": "38dfc0c3674a0b8265410d3bd5d1beb5d6727fb9",
+          "workflowPath": ".github/workflows/ci.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T09:09:44Z",
+          "updatedAt": "2026-12-07T09:22:05Z",
+          "startedAt": "2026-12-07T09:09:44Z"
+        },
+        {
+          "id": 47778657677,
+          "attempt": 1,
+          "headSha": "6b8ba28907923d38eae492bdfc709f421722d506",
+          "workflowPath": ".github/workflows/ci.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T08:15:16Z",
+          "updatedAt": "2026-12-07T09:05:19Z",
+          "startedAt": "2026-12-07T08:15:16Z"
+        },
+        {
+          "id": 47778653489,
+          "attempt": 1,
+          "headSha": "b97f33470295dd8ae1345aa7b9172be400c5029c",
+          "workflowPath": ".github/workflows/ci.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T08:15:15Z",
+          "updatedAt": "2026-12-07T08:59:43Z",
+          "startedAt": "2026-12-07T08:15:15Z"
+        },
+        {
+          "id": 47775791006,
+          "attempt": 1,
+          "headSha": "eb3ee87965fddc427bccd320e66b81a58b6fbd24",
+          "workflowPath": ".github/workflows/ci.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T07:55:24Z",
+          "updatedAt": "2026-12-07T08:06:58Z",
+          "startedAt": "2026-12-07T07:55:24Z"
+        },
+        {
+          "id": 47759717227,
+          "attempt": 1,
+          "headSha": "2185d3b64d0a2edaa42baf522dc5d50667139631",
+          "workflowPath": ".github/workflows/ci.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T05:54:22Z",
+          "updatedAt": "2026-12-07T06:06:48Z",
+          "startedAt": "2026-12-07T05:54:22Z"
+        }
+      ]
+    },
+    {
+      "repository": "rollup/rollup",
+      "endpoint": "https://api.github.com/repos/rollup/rollup/actions/runs?status=failure&per_page=5&page=1",
+      "runs": [
+        {
+          "id": 47754620052,
+          "attempt": 1,
+          "headSha": "9d5324abf285cfce02eeb2ba1c7faa067d27a789",
+          "workflowPath": ".github/workflows/pr-artefacts-build.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T05:13:00Z",
+          "updatedAt": "2026-12-07T05:19:31Z",
+          "startedAt": "2026-12-07T05:13:00Z"
+        },
+        {
+          "id": 47754620087,
+          "attempt": 1,
+          "headSha": "9d5324abf285cfce02eeb2ba1c7faa067d27a789",
+          "workflowPath": ".github/workflows/build-and-tests.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T05:13:00Z",
+          "updatedAt": "2026-12-07T05:32:21Z",
+          "startedAt": "2026-12-07T05:13:00Z"
+        },
+        {
+          "id": 47752900541,
+          "attempt": 1,
+          "headSha": "e4bf66e830b04dfb6064b094dd381d851eff5484",
+          "workflowPath": ".github/workflows/pr-artefacts-build.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T04:58:13Z",
+          "updatedAt": "2026-12-07T05:48:11Z",
+          "startedAt": "2026-12-07T04:58:13Z"
+        },
+        {
+          "id": 47752900490,
+          "attempt": 1,
+          "headSha": "e4bf66e830b04dfb6064b094dd381d851eff5484",
+          "workflowPath": ".github/workflows/build-and-tests.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T04:58:13Z",
+          "updatedAt": "2026-12-07T05:48:11Z",
+          "startedAt": "2026-12-07T04:58:13Z"
+        },
+        {
+          "id": 47637744274,
+          "attempt": 2,
+          "headSha": "c079a314631728ce6444903c9d51505d347a3d1c",
+          "workflowPath": ".github/workflows/build-and-tests.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-06T10:18:33Z",
+          "updatedAt": "2026-12-06T10:43:21Z",
+          "startedAt": "2026-12-06T10:18:55Z"
+        }
+      ]
+    },
+    {
+      "repository": "pytest-dev/pytest",
+      "endpoint": "https://api.github.com/repos/pytest-dev/pytest/actions/runs?status=failure&per_page=5&page=1",
+      "runs": [
+        {
+          "id": 47758269378,
+          "attempt": 1,
+          "headSha": "37a0da397641f027ff6464c7cdf2273c837fb7f1",
+          "workflowPath": ".github/workflows/test.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T05:42:20Z",
+          "updatedAt": "2026-12-07T05:51:43Z",
+          "startedAt": "2026-12-07T05:42:20Z"
+        },
+        {
+          "id": 47743687360,
+          "attempt": 1,
+          "headSha": "f8c069da247f54b76255f4a22094c9d262b50505",
+          "workflowPath": ".github/workflows/test.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-07T03:37:43Z",
+          "updatedAt": "2026-12-07T03:52:05Z",
+          "startedAt": "2026-12-07T03:37:43Z"
+        },
+        {
+          "id": 47671051809,
+          "attempt": 1,
+          "headSha": "312c9149c8ca8e413d26887e01af9a8a1c5ab57f",
+          "workflowPath": ".github/workflows/test.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-06T16:07:07Z",
+          "updatedAt": "2026-12-06T16:17:51Z",
+          "startedAt": "2026-12-06T16:07:07Z"
+        },
+        {
+          "id": 47587558512,
+          "attempt": 1,
+          "headSha": "bdb13e95c6bb9e13ab41ba9f43f0a104a6e18c49",
+          "workflowPath": ".github/workflows/doc-check-links.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-06T00:24:13Z",
+          "updatedAt": "2026-12-06T00:39:29Z",
+          "startedAt": "2026-12-06T00:24:13Z"
+        },
+        {
+          "id": 47416107869,
+          "attempt": 1,
+          "headSha": "65050d4e222454c2e174fa922d553e5e4cf71aae",
+          "workflowPath": ".github/workflows/test.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-04T20:11:54Z",
+          "updatedAt": "2026-12-04T20:25:08Z",
+          "startedAt": "2026-12-04T20:11:54Z"
+        }
+      ]
+    }
+  ],
+  "decision": "Keep the existing expectation unchanged. The refreshed Vite list contains the same five failures, and every returned failure in the other repositories is older. Age alone is not evidence that native named-step logs expired.",
+  "limitations": [
+    "This metadata-only check does not establish current native step-name availability.",
+    "No new payload was selected, normalized, or inferred from API step labels.",
+    "The existing source remains unqualified until the unchanged native capture and first-view/recovery gates execute."
+  ]
+}

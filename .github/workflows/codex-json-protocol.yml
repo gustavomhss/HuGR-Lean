@@ -1,0 +1,158 @@
+name: Codex native closure and rejection observation
+on:
+  push:
+    branches: [codex/lean-codex-json-protocol]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: codex-json-protocol-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  codex-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      GH_TOKEN: ${{ github.token }}
+      GH_PROMPT_DISABLED: '1'
+      GH_PAGER: cat
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require unchanged product and the exact reviewed closure experiment
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          REFERENCE_SHA=5fd4876f2c1ebc279f1711f288cb74696d9dd135
+          git merge-base --is-ancestor "$REFERENCE_SHA" HEAD
+          protected=(src package.json package-lock.json tsconfig.json tsconfig.build.json
+            scripts/build.mjs scripts/gh-actions-package.mjs
+            scripts/gh_actions_codex_proof.py scripts/gh_actions_codex_native.py
+            scripts/gh_actions_codex_auxiliary.py scripts/gh_actions_codex_ps_setup.py
+            scripts/gh_actions_codex_diagnostic.py scripts/gh_actions_codex_probe_diagnostic.py
+            scripts/gh_actions_trace.py scripts/docker_ps_trace.py scripts/gh_actions_openhands_trace.py
+            scripts/gh_actions_admission_diagnostic.py scripts/gh_actions_model_structure_diagnostic.py
+            tests/gh-actions-codex-ps-setup-live.test.ts
+            fixtures/gh-actions/jq-mixed-script-expectation.json
+            fixtures/gh-actions/jq-mixed-step-expectation.json
+            README.md LICENSE NOTICE CHANGELOG.md SECURITY.md licenses docs/BENCHMARK_REAL.md
+            ':(glob)fixtures/**/SOURCES.md')
+          git diff --exit-code --no-ext-diff --stat "$REFERENCE_SHA" HEAD -- "${protected[@]}"
+          git diff --exit-code --no-ext-diff --stat HEAD -- "${protected[@]}"
+          test -z "$(git ls-files --others --exclude-standard -- "${protected[@]}")"
+          python3 - <<'PYTHON'
+          import ast, hashlib, subprocess
+          from pathlib import Path
+          reference = "5fd4876f2c1ebc279f1711f288cb74696d9dd135"
+          targets = {
+              "scripts/gh_actions_codex_proof.py": {"VERSION", "SOURCE", "BINARY_SHA", "ARCHIVE_SHA", "MODEL", "ARGV", "COMMAND"},
+              "scripts/gh-actions-codex-smoke.py": {"MODEL_TIMEOUT_SECONDS"},
+          }
+          def assignments(data, names):
+              selected = [node for node in ast.parse(data).body if isinstance(node, ast.Assign)
+                          and any(isinstance(target, ast.Name) and target.id in names for target in node.targets)]
+              found = {target.id for node in selected for target in node.targets if isinstance(target, ast.Name)}
+              assert found == names and len(selected) == len(names), "missing or repeated pinned protocol constant"
+              return [ast.dump(node, include_attributes=False) for node in selected]
+          for filename, names in targets.items():
+              before = subprocess.check_output(["git", "show", reference + ":" + filename])
+              assert assignments(before, names) == assignments(Path(filename).read_bytes(), names), "pinned native protocol changed"
+          diagnostic_reference = "b30b0cc084cea43e04401ec1db3cb5fcfa111d1c"
+          subprocess.run(["git", "merge-base", "--is-ancestor", diagnostic_reference, "HEAD"], check=True)
+          reviewed_inputs = {
+              "scripts/gh-actions-codex-smoke.py": "f2f1c9cee2d7357d551555efa629e5f4a6c9121ff8efcb6dba226432bb25c880",
+              "scripts/gh_actions_codex_rejection_observation.py": "27b17f064ebe200bb7abf296c9efe6493859be331df3a9e3b59339db0a77ca84",
+              "tests/gh-actions-codex-rejection-observation.test.ts": "98c2a4bcbde7a3d854e1558992120aefb605a64dfa91f7c69d1d1bcee957d438",
+              "scripts/gh-actions-codex-terminal-topology.py": "25b4610d3c3790ef721e745290c317945ff18e30a133ceea5f5d25495bfba315",
+              "tests/gh-actions-codex-terminal-topology.test.ts": "97756107aee1444179a9e9bd38b64595737db91fa1a831183866422a3f7fdb17",
+          }
+          for filename, digest in reviewed_inputs.items():
+              assert hashlib.sha256(Path(filename).read_bytes()).hexdigest() == digest, "reviewed input changed: " + filename
+          helper = "scripts/gh_actions_codex_frame_diagnostic.py"
+          assert Path(helper).read_bytes() == subprocess.check_output(["git", "show", diagnostic_reference + ":" + helper]), "frame diagnostic changed"
+          PYTHON
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Provision the pinned native harness and command
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          CAPTURE_DIR="$RUNNER_TEMP/gh-codex-private-captures"
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-codex-evidence"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$RUNNER_TEMP/gh-codex-tools"
+          chmod 700 "$CAPTURE_DIR"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby zsh strace bubblewrap
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-codex-tools/gh.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-codex-tools/gh.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-codex-tools/gh.tar.gz" -C "$RUNNER_TEMP/gh-codex-tools"
+          sudo ln -sfn "$RUNNER_TEMP/gh-codex-tools/gh_2.79.0_linux_amd64/bin/gh" /usr/local/bin/gh
+          curl -fsSL --retry 2 https://github.com/openai/codex/releases/download/rust-v0.118.0/codex-x86_64-unknown-linux-musl.tar.gz -o "$RUNNER_TEMP/gh-codex-tools/codex.tar.gz"
+          echo 'e707ea65d7bbbc46a04afe731bf3c14a5b77522100cebf8bb93cffb95cf4610b  '"$RUNNER_TEMP/gh-codex-tools/codex.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-codex-tools/codex.tar.gz" -C "$RUNNER_TEMP/gh-codex-tools"
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Verify the nonqualifying rejection observation
+        id: rejection-observation
+        run: node --import tsx --test tests/gh-actions-codex-rejection-observation.test.ts
+      - run: npm run build
+      - name: Pack and install the exact candidate
+        id: package
+        run: node scripts/gh-actions-package.mjs
+      - name: Verify the real Linux pre-exec pipe lifecycle
+        id: ps-proof
+        env:
+          LEAN_REQUIRE_NATIVE_PS_SETUP: '1'
+        run: node --import tsx --test tests/gh-actions-codex-ps-setup-live.test.ts
+      - name: Observe the default Codex sandbox terminal topology without a model
+        id: terminal-topology
+        run: |
+          python3 scripts/gh-actions-codex-terminal-topology.py \
+            --codex-bin "$RUNNER_TEMP/gh-codex-tools/codex-x86_64-unknown-linux-musl" \
+            --output "$EVIDENCE_DIR/codex-terminal-topology.json"
+      - name: Verify compact delivery or the unchanged native write boundary
+        if: ${{ !cancelled() && steps.rejection-observation.outcome == 'success' && steps.package.outcome == 'success' && steps.ps-proof.outcome == 'success' && steps.terminal-topology.outcome == 'success' }}
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          python3 scripts/gh-actions-codex-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" \
+            --codex-bin "$RUNNER_TEMP/gh-codex-tools/codex-x86_64-unknown-linux-musl" \
+            --model 'nvidia/nemotron-3.5-super-vl:free'
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          receipt = json.loads((Path(os.environ["EVIDENCE_DIR"]) / "codex-native-receipt.json").read_text())
+          assert receipt["candidateSha"] == os.environ["CANDIDATE_SHA"]
+          assert receipt["distributionUnchangedAfter"] and receipt["activationCount"] == 1
+          assert set(receipt["nativeControls"]) == {"pipe", "redirect"}
+          assert all(case["stdoutStderrExitByteExact"] for case in receipt["nativeControls"].values())
+          if receipt["status"] == "passed_compact_native_harness":
+              assert receipt["compactHarnessSupport"] == "qualified_interactive_native_terminal_only"
+              assert receipt["recovery"]["byteExact"] and receipt["firstView"]["bytes"] <= 16 * 1024
+          else:
+              assert receipt["status"] == "passed_native_write_boundary", "native boundary remains unqualified"
+              assert receipt["compactHarnessSupport"] == "unqualified_foreground_group_mismatch"
+              assert receipt["compact"] is False and receipt["modelVisible"] is False
+              native = receipt["nativeFallback"]
+              assert native["qualification"] and native["reason"] == "foreground_group_mismatch"
+              assert native["nativeExecutions"] == 1 and native["brokerExecutions"] == 0
+              assert native["nativeExitCode"] == 0 and native["interactiveShellOutlivedNative"]
+              assert native["stdout"]["baselineByteExact"] and native["installedChainPreNativeOutputBytes"] == 0
+              assert native["physicalMergedPTYStreamProved"] is False
+          PY
+      - name: Retain bounded protocol and topology evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-json-protocol-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/gh-codex-evidence/codex-native-receipt.json
+            ${{ runner.temp }}/gh-codex-evidence/package-provenance.json
+            ${{ runner.temp }}/gh-codex-evidence/codex-terminal-topology.json
+            ${{ runner.temp }}/gh-codex-evidence/codex-model-visible-first-screen.txt
+          if-no-files-found: error

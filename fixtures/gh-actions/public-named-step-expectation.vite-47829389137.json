@@ -1,0 +1,35 @@
+{
+  "name": "public-named",
+  "repository": "vitejs/vite",
+  "runId": "47829389137",
+  "attempt": 2,
+  "headSha": "e688f8d2bf00ef5d9480b4ebe2687df94a421b0f",
+  "workflowPath": ".github/workflows/ci.yml",
+  "totalJobs": 10,
+  "jobs": [
+    {
+      "id": 146675839743,
+      "label": "Build&Test: node-26, windows-latest",
+      "conclusion": "failure",
+      "stepNumber": 12
+    },
+    {
+      "id": 146675841537,
+      "label": "Build&Test: node-26, ubuntu-latest",
+      "conclusion": "success",
+      "stepNumber": 12
+    }
+  ],
+  "step": "Test serve",
+  "failedJobs": [
+    "Build&Test: node-26, windows-latest"
+  ],
+  "siblingJobs": [
+    "Build&Test: node-26, ubuntu-latest"
+  ],
+  "failureBody": "\u001b[31m\u001b[1mError\u001b[22m: Timeout waiting for browser logs. Waiting for: [vite] server connection lost. Polling for restart..., [vite] connected.\u001b[39m",
+  "siblingBody": "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1322 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m194 skipped\u001b[39m\u001b[90m (1516)\u001b[39m",
+  "siblingMeaning": "Ubuntu Node 26 aggregate under the same native named step and pnpm run test-serve command. This does not identify which skipped or passing test corresponds to the Windows failure.",
+  "sourceLicense": "MIT",
+  "sourceLicenseUrl": "https://github.com/vitejs/vite/blob/e688f8d2bf00ef5d9480b4ebe2687df94a421b0f/LICENSE"
+}

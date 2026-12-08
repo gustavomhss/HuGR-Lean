@@ -1,0 +1,28 @@
+{
+  "scope": "Controlled regression reproduced before renderer fix; public Vite discovery remains independently recorded",
+  "localWorktreeHead": "4038c843d75bae5c97a176d1525fe465f5b7d151",
+  "productionBase": "1be5c90a3b8b429482e3ad7e6f82c19ce2fac7b6",
+  "sourceFile": "src/profiles/gh-actions-view.ts",
+  "sourceSHA256": "4d825633678c9e4b48477891b59ef6822713ae74723844b660e7c535d4826eef",
+  "testFile": "tests/gh-actions-first-view.test.ts",
+  "testSHA256": "78a786681d72813f9ca31484718b91d5baceebdfbeefd63b8884824c78f6fb77",
+  "command": "node --import tsx --test tests/gh-actions-first-view.test.ts",
+  "exitCode": 1,
+  "passed": 1,
+  "failed": 4,
+  "skipped": 0,
+  "failedTests": [
+    "the original diagnostic in a nonzero-exit command precedes unrelated long Error output",
+    "nonzero-exit priority does not promote an earlier different command or step in the same job",
+    "named-step comparison retains a literal test aggregate before timing and blank trailing rows",
+    "named-step context skips blank tails but does not invent a named comparison for UNKNOWN STEP"
+  ],
+  "nativeDiscoveryRun": "47812178692",
+  "nativeSourceRun": "vitejs/vite/47810029436",
+  "artifactSHA256": "1b126f0a92e353de7cd6d996d19e83deca5f926fe23b02d7e69b98e05be0b3d7",
+  "sourceFailureLine": 3167,
+  "sourceSiblingLine": 4387,
+  "oldViewDisplayedSiblingLine": 4390,
+  "oldViewDisplayedSiblingBody": "",
+  "oldViewFailureBodyDisplayed": false
+}

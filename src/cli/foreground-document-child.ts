@@ -2,7 +2,9 @@
 // The wrapper can supply a complete replacement while this broker is alive.
 export const documentTerminalProgram = String.raw`
 class LeanTerminalDocument
-  LIMIT = 4 * 1024 * 1024
+  LIMIT = defined?(LEAN_DOCUMENT_LIMIT) ? LEAN_DOCUMENT_LIMIT : 4 * 1024 * 1024
+  IDLE = defined?(LEAN_DOCUMENT_IDLE) ? LEAN_DOCUMENT_IDLE : 0.5
+  REPLY = defined?(LEAN_DOCUMENT_REPLY) ? LEAN_DOCUMENT_REPLY : 2
 
   def initialize
     @terminal = IO.for_fd(4, "w")
@@ -24,7 +26,7 @@ class LeanTerminalDocument
   end
 
   def idle(now)
-    flush if @received_at && now - @received_at >= 0.5
+    flush if @received_at && now - @received_at >= IDLE
   end
 
   def flush
@@ -42,7 +44,7 @@ class LeanTerminalDocument
     end
     original = @original
     replacement = nil
-    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 2
+    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + REPLY
     begin
       sent = send_original(original, deadline)
       STDOUT.reopen(File::NULL, "w")

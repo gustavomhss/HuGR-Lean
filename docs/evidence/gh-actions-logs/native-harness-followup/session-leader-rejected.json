@@ -1,0 +1,132 @@
+{
+  "qualifiedExactCandidate": false,
+  "purpose": "RED preservation regression with only private Ruby path substitution",
+  "mutations": [
+    {
+      "file": "foreground-terminal.js",
+      "originalSHA256": "42be55b910680f820c2cf9033472f96487b476663da68e70efe9db81f9baec2d",
+      "probeSHA256": "b1d4e5a534fe57bb568f9902e13c10acb1a8b57a25e9cd3a7d0df0cda4aea988"
+    },
+    {
+      "file": "session.js",
+      "originalSHA256": "1ad1c8df82c1943b46622cca23cc4c946c966929cb2bcdadeeb1f7627cf00d67",
+      "probeSHA256": "8b815e427a5e8ce010fcfefb358bb2a38776c77a6cd223fb172f0cfb1047493d"
+    },
+    {
+      "file": "terminal-session-owner-child.js",
+      "originalSHA256": "52a6ff7f15ed1f19bf150d2c4584ab05797d227f5fc4c5d53f850b035a6905e0",
+      "probeSHA256": "6c16d0c4f6c91e89b3343505d5b03a0cb439ef771fd8059887e4828cbf2321bf"
+    },
+    {
+      "file": "terminal-session-owner.js",
+      "originalSHA256": "aef3578f819b60ec81b2b108ac0048483a25da44cbfafcc953394cecf66badac",
+      "probeSHA256": "71d85a06a2e3b6cf4fd7fb5af72f925cd2f8b837557dc1b529f9d1a42e23ac40"
+    }
+  ],
+  "checks": [
+    {
+      "case": "session-descendant-lifecycle",
+      "delayAfterProducerExitMs": 50,
+      "childHupDisposition": "default",
+      "native": {
+        "status": 0,
+        "bytes": 43428,
+        "outputSHA256": "b67c0f34447b04ad3d14e2e7ec827e487655f26f7a0e111c958145b46995147f",
+        "events": [
+          "SIGHUP"
+        ],
+        "elapsedMs": 21.734910002123797
+      },
+      "active": {
+        "status": 0,
+        "bytes": 43447,
+        "outputSHA256": "88426930794e22cd92fb5bf88a97863b1151cb726f75e648b1a90fb6b1ad6150",
+        "events": [
+          "write"
+        ],
+        "elapsedMs": 272.24437100085197
+      },
+      "exact": false,
+      "executionsPerCall": 1
+    },
+    {
+      "case": "session-descendant-lifecycle",
+      "delayAfterProducerExitMs": 50,
+      "childHupDisposition": "ignore",
+      "native": {
+        "status": 0,
+        "bytes": 43447,
+        "outputSHA256": "88426930794e22cd92fb5bf88a97863b1151cb726f75e648b1a90fb6b1ad6150",
+        "events": [
+          "SIGHUP",
+          "write"
+        ],
+        "elapsedMs": 79.7949490006431
+      },
+      "active": {
+        "status": 0,
+        "bytes": 43447,
+        "outputSHA256": "88426930794e22cd92fb5bf88a97863b1151cb726f75e648b1a90fb6b1ad6150",
+        "events": [
+          "write"
+        ],
+        "elapsedMs": 245.42424000173924
+      },
+      "exact": false,
+      "executionsPerCall": 1
+    },
+    {
+      "case": "session-descendant-lifecycle",
+      "delayAfterProducerExitMs": 400,
+      "childHupDisposition": "default",
+      "native": {
+        "status": 0,
+        "bytes": 43428,
+        "outputSHA256": "b67c0f34447b04ad3d14e2e7ec827e487655f26f7a0e111c958145b46995147f",
+        "events": [
+          "SIGHUP"
+        ],
+        "elapsedMs": 19.92171799793141
+      },
+      "active": {
+        "status": 0,
+        "bytes": 43447,
+        "outputSHA256": "88426930794e22cd92fb5bf88a97863b1151cb726f75e648b1a90fb6b1ad6150",
+        "events": [
+          "write"
+        ],
+        "elapsedMs": 590.191164999851
+      },
+      "exact": false,
+      "executionsPerCall": 1
+    },
+    {
+      "case": "session-descendant-lifecycle",
+      "delayAfterProducerExitMs": 400,
+      "childHupDisposition": "ignore",
+      "native": {
+        "status": 0,
+        "bytes": 43447,
+        "outputSHA256": "88426930794e22cd92fb5bf88a97863b1151cb726f75e648b1a90fb6b1ad6150",
+        "events": [
+          "SIGHUP",
+          "write"
+        ],
+        "elapsedMs": 427.0646040022257
+      },
+      "active": {
+        "status": 0,
+        "bytes": 43447,
+        "outputSHA256": "88426930794e22cd92fb5bf88a97863b1151cb726f75e648b1a90fb6b1ad6150",
+        "events": [
+          "write"
+        ],
+        "elapsedMs": 567.9285439982777
+      },
+      "exact": false,
+      "executionsPerCall": 1
+    }
+  ],
+  "failure": "('session descendant bytes/status/SIGHUP changed', [{'case': 'session-descendant-lifecycle', 'delayAfterProducerExitMs': 50, 'childHupDisposition': 'default', 'native': {'status': 0, 'bytes': 43428, 'outputSHA256': 'b67c0f34447b04ad3d14e2e7ec827e487655f26f7a0e111c958145b46995147f', 'events': ['SIGHUP'], 'elapsedMs': 21.734910002123797}, 'active': {'status': 0, 'bytes': 43447, 'outputSHA256': '88426930794e22cd92fb5bf88a97863b1151cb726f75e648b1a90fb6b1ad6150', 'events': ['write'], 'elapsedMs': 272.24437100085197}, 'exact': False, 'executionsPerCall': 1}, {'case': 'session-descendant-lifecycle', 'delayAfterProducerExitMs': 50, 'childHupDisposition': 'ignore', 'native': {'status': 0, 'bytes': 43447, 'outputSHA256': '88426930794e22cd92fb5bf88a97863b1151cb726f75e648b1a90fb6b1ad6150', 'events': ['SIGHUP', 'write'], 'elapsedMs': 79.7949490006431}, 'active': {'status': 0, 'bytes': 43447, 'outputSHA256': '88426930794e22cd92fb5bf88a97863b1151cb726f75e648b1a90fb6b1ad6150', 'events': ['write'], 'elapsedMs': 245.42424000173924}, 'exact': False, 'executionsPerCall': 1}, {'case': 'session-descendant-lifecycle', 'delayAfterProducerExitMs': 400, 'childHupDisposition': 'default', 'native': {'status': 0, 'bytes': 43428, 'outputSHA256': 'b67c0f34447b04ad3d14e2e7ec827e487655f26f7a0e111c958145b46995147f', 'events': ['SIGHUP'], 'elapsedMs': 19.92171799793141}, 'active': {'status': 0, 'bytes': 43447, 'outputSHA256': '88426930794e22cd92fb5bf88a97863b1151cb726f75e648b1a90fb6b1ad6150', 'events': ['write'], 'elapsedMs': 590.191164999851}, 'exact': False, 'executionsPerCall': 1}, {'case': 'session-descendant-lifecycle', 'delayAfterProducerExitMs': 400, 'childHupDisposition': 'ignore', 'native': {'status': 0, 'bytes': 43447, 'outputSHA256': '88426930794e22cd92fb5bf88a97863b1151cb726f75e648b1a90fb6b1ad6150', 'events': ['SIGHUP', 'write'], 'elapsedMs': 427.0646040022257}, 'active': {'status': 0, 'bytes': 43447, 'outputSHA256': '88426930794e22cd92fb5bf88a97863b1151cb726f75e648b1a90fb6b1ad6150', 'events': ['write'], 'elapsedMs': 567.9285439982777}, 'exact': False, 'executionsPerCall': 1}])",
+  "rawArtifacts": false
+}

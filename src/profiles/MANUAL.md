@@ -1,5 +1,22 @@
 # Profile manual
 
+The internal `gh-actions*` parser/view is separate from the conservative registry
+below. Its bounded first view omits bytes and is eligible only behind the CLI's
+verified whole-output receipt. It exposes exact UTF-16 source spans and original
+line locations; it performs no filesystem, network or model I/O. See the
+[native terminal contract](../cli/MANUAL.md#github-actions-matrix-logs-unreleased-candidate).
+Its `gh-actions-scope.ts` helper validates complete native Run headers and retains
+all original command echoes as the script identity. Expanded comparisons require
+both full script excerpts and an exact result subject; they preserve `UNKNOWN
+STEP`. Headers, steps, observed job occurrences and process completion bound the
+scope. The independent proof scripts reconstruct native frames without importing
+production parsers or spans, and the public jq gate requires all six expected jobs.
+Verified Run headers are script source: their echoed literals cannot become
+execution failures, result subjects or sibling results, including when the first
+command is unsupported. Unverified headers retain their evidence. Native nested
+TAP failures keep their original indentation, assertion body and exact diagnostic
+continuation range instead of showing only the later parent-suite failure.
+
 `profiles`, `runnerProfiles`, and `formatProfiles` are internal readonly arrays, not package subpath exports. Consumers use `filter` from `hugr-lean/core`.
 Each entry implements `match(argv): boolean` and `reduce(output, observation): Reduction | undefined`; core resolves identity and validates/renders the result. This table covers integrated source, not just the published v0.7.0 package. Docker and Turbo are integrated but unreleased; see the [extension guide](../../docs/EXTENSIONS.md).
 

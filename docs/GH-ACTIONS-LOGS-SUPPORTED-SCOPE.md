@@ -1,0 +1,63 @@
+# GitHub Actions matrix logs — supported integration scope
+
+Date: 8 December 2026  
+Integration candidate lineage: `28c54590f83046041fb45e9efc2090247926d59c`  
+Qualified executable package before documentation-only closeout: 416,979 bytes, SHA-256 `d0d35466dc42d7a4a992a8c4ce863010a0a1c9a33fd7b7fa0cb32a27ea7886d5`
+
+This document freezes the surface that may be integrated from draft PR #217. It narrows claims to demonstrated routes; it does not turn a failed observation into a pass and does not weaken A1–A6.
+
+## Product route
+
+The compact product route is the conservative foreground-terminal path after one normal `hugr-lean on`:
+
+- one literal admitted `gh run view ... --log` or `--log-failed` invocation;
+- complete successful native producer output;
+- verified local save and byte-for-byte readback before replacement;
+- a bounded evidence-first view with an executable recall receipt;
+- exact recovery of the original stream;
+- native fallback for failed/incomplete fetches, unsupported grammar, ambiguous forms, storage/readback failure, limits, pipelines and files.
+
+The pure parser/view is not registered as a generic conservative profile. The candidate does not authorize interception of arbitrary shell output.
+
+## Host claims
+
+| Host or route | Final disposition |
+| --- | --- |
+| Foreground Bash/Zsh terminal | Compact candidate route. Requires the exact terminal/session/descriptor/process checks and installed-package qualification. |
+| OpenHands native terminal harness | Compact delivery and strict model-answer evidence exist for the exact 416,979-byte package in `47952779343/1`; any final evidence admission must independently prove unchanged executable and verifier identity. |
+| OpenCode | Native boundary only. Exact ordinary tool bytes and a distinct subsequent model response were observed; ordinary non-PTY compact delivery is not claimed. |
+| Codex interactive transcript experiments | Historical positive and negative observations remain attributed to their exact runs. They are not required product behavior and do not substitute for the normal direct route. |
+| Codex ordinary non-TTY `unified_exec` | Exact native passthrough. It is explicitly **not** a compact-output route. The fail-closed disposition and all counterexamples remain required evidence. |
+| Other non-TTY or unqualified hosts | Native passthrough until a host-owned semantic capability is independently qualified before truncation. |
+
+## Why Codex direct remains native
+
+The direct-route investigation proved that local facts cannot authorize semantic command interception. Process names, environment markers, argv, namespace metadata, ancestry, pipe shape and descriptor identity were progressively tested and falsified as authority. The final challenge `47982102868/1` showed that a last-stage pipeline, explicit stdout duplication, explicit stdin redirection and a compound command could share the direct command's validated host output endpoints. Its receipt records:
+
+- `descriptorWitnessAloneFalsified=true`;
+- `literalInvocationAuthorityEstablished=false`;
+- `runtimeAdmissionEstablished=false`;
+- `compactQualified=false`.
+
+Artifact `16133835305` is 2,486 bytes with SHA-256 `af35c5dd0b3339643630a8bc9404cd40566c51774ed7f98775bdff01fba0052c`. The detailed disposition is retained at [codex-direct-disposition-20261208.md](evidence/gh-actions-logs/codex-direct-disposition-20261208.md).
+
+No further variant of these local heuristics may be used as an admission rule. Future direct-host support requires an explicit host-owned per-request capability, a threat model and independent proof of command authority, descriptor lifetime, signal/status preservation, crash-safe recovery and actual model consumption.
+
+## Final integration conjunction
+
+A final SHA may merge only when all applicable axes below bind to that exact source/package/verifier, or when immutable earlier artifacts are admitted through an independent equivalence check that itself runs on the final SHA:
+
+1. **Deterministic product:** typecheck, build, complete general and pinned-research partitions, installed package, process/session/signal proofs, recovery, structure, smoke and all preservation mutations.
+2. **Public source:** independently pinned genuine native log source, exact capture/recovery, named evidence, installed Bash/Zsh route and unchanged selection rules.
+3. **Supported compact harness:** actual foreground compact delivery plus strict downstream model answer for every model-consumption claim retained in user-facing documentation.
+4. **Native-only harness boundary:** any claimed native compatibility remains explicitly distinct from compact delivery.
+5. **Codex direct negative:** official normal direct execution remains byte-exact native passthrough; pipelines, redirections and nonliteral collisions cannot activate the renderer.
+6. **Documentation and package identity:** feature ledger, manual, acceptance report and release boundary agree; package bytes are measured again after the final tree is assembled.
+
+The obsolete five-lane experimental aggregate remains historical evidence. Its Codex failure is preserved. Final integration may not describe that failed lane as a compact pass; instead it must enforce the narrower supported surface above and keep the direct route native.
+
+## Excluded claims
+
+This scope does not establish universal host support, ordinary Codex or OpenCode pipe compaction, Windows/macOS execution, complete GitHub CLI version coverage, statistical model reliability, human speedup, release publication or a new npm version.
+
+No tag, release or publication is authorized by this document.

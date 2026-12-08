@@ -1,0 +1,179 @@
+{
+  "candidateSha": "d8754ae452f54aa29b1a4db4570fa9d71c596d1c",
+  "restored": true,
+  "checks": [
+    {
+      "file": "src/profiles/gh-actions-parser.ts",
+      "originalSha256": "6713c4d02d235db55e4f37a08f88719011fe1ccaab71926b322b846a27ae88e3",
+      "restoredSha256": "6713c4d02d235db55e4f37a08f88719011fe1ccaab71926b322b846a27ae88e3",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 1 - first view identifies exact original failure and corresponding job evidence",
+        "not ok 4 - parser retains UTF16 spans, BOM, Unicode, tabs, endings and repeated occurrences",
+        "not ok 7 - control bytes are never emitted as live terminal commands in reordered excerpts",
+        "not ok 9 - large capture has bounded view and every shown source location exists",
+        "not ok 13 - native timestamp-less payloads stay inside a verified job and step boundary"
+      ]
+    },
+    {
+      "file": "src/cli/gh-actions.ts",
+      "originalSha256": "2efc5c8348ffdbdc0b48761dc7b9af86547605430581eff2d141327809efc61c",
+      "restoredSha256": "2efc5c8348ffdbdc0b48761dc7b9af86547605430581eff2d141327809efc61c",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 4 - storage failure, capacity and missing or different recovery keep original output"
+      ]
+    },
+    {
+      "file": "src/cli/gh-actions-recovery.ts",
+      "originalSha256": "07f49c790fccfec5813d05b2afd000966536c367555e830126eb947036fa7887",
+      "restoredSha256": "07f49c790fccfec5813d05b2afd000966536c367555e830126eb947036fa7887",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 1 - published gh receipt survives default-namespace eviction and recalls the exact bytes",
+        "not ok 3 - expired namespaced receipts are unavailable without emitting original bytes"
+      ]
+    },
+    {
+      "file": "src/profiles/gh-actions-view.ts",
+      "originalSha256": "032c34b50a426d26a819472bd713d2e3b5017f17d54d7fe160a91c60413b3c5f",
+      "restoredSha256": "032c34b50a426d26a819472bd713d2e3b5017f17d54d7fe160a91c60413b3c5f",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 1 - rendered source lines are independently verified against the captured bytes",
+        "not ok 4 - render oracle does not interpret shared native payload text as an excerpt heading",
+        "not ok 5 - render oracle keeps native progress, BOM, control escaping and missing timestamps distinct",
+        "not ok 6 - render oracle keeps a Braille job label after the final native progress episode"
+      ]
+    },
+    {
+      "file": "src/profiles/gh-actions-view.ts",
+      "originalSha256": "032c34b50a426d26a819472bd713d2e3b5017f17d54d7fe160a91c60413b3c5f",
+      "restoredSha256": "032c34b50a426d26a819472bd713d2e3b5017f17d54d7fe160a91c60413b3c5f",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 1 - short Error cause chains retain the complete diagnostic within the same command",
+        "not ok 2 - short Go panic retains cause and stack without a test marker",
+        "not ok 3 - short Go panic retains cause and stack after a test marker",
+        "not ok 4 - short TAP YAML diagnostics retain cause, expected/actual and source location",
+        "not ok 5 - a complete diagnostic that fits the byte budget is not cut at an arbitrary row count",
+        "not ok 6 - a bounded TAP excerpt identifies exactly the remaining diagnostic source range"
+      ]
+    },
+    {
+      "file": "src/profiles/gh-actions-view.ts",
+      "originalSha256": "032c34b50a426d26a819472bd713d2e3b5017f17d54d7fe160a91c60413b3c5f",
+      "restoredSha256": "032c34b50a426d26a819472bd713d2e3b5017f17d54d7fe160a91c60413b3c5f",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 6 - a bounded TAP excerpt identifies exactly the remaining diagnostic source range"
+      ]
+    },
+    {
+      "file": "src/profiles/gh-actions-view.ts",
+      "originalSha256": "032c34b50a426d26a819472bd713d2e3b5017f17d54d7fe160a91c60413b3c5f",
+      "restoredSha256": "032c34b50a426d26a819472bd713d2e3b5017f17d54d7fe160a91c60413b3c5f",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 2 - different second commands abstain even under the same unique native step label",
+        "not ok 3 - full script identity is exact and cannot ignore a later echo or ANSI difference"
+      ]
+    },
+    {
+      "file": "scripts/gh-actions-render-proof.mjs",
+      "originalSha256": "a449ef8c43e5a23727afcef488694a4820cf6374f6fe83a7fd341225733353be",
+      "restoredSha256": "a449ef8c43e5a23727afcef488694a4820cf6374f6fe83a7fd341225733353be",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 3 - render oracle independently verifies occurrence numbers and rejects ranges across retries"
+      ]
+    },
+    {
+      "file": "scripts/gh-actions-named-holdout.mjs",
+      "originalSha256": "c838d7f9b6266285966bab8ff085b2ff04483d36c8703464113b77e8042e8498",
+      "restoredSha256": "c838d7f9b6266285966bab8ff085b2ff04483d36c8703464113b77e8042e8498",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 1 - public holdout binds one displayed native named pair to pinned public run metadata",
+        "not ok 2 - API Test labels never qualify native UNKNOWN STEP output",
+        "not ok 3 - correct native failure without its selected displayed sibling cannot qualify",
+        "not ok 8 - exact body and source locations are independent of matching API conclusions"
+      ]
+    },
+    {
+      "file": "scripts/gh_actions_codex_native.py",
+      "originalSha256": "1d6b245fa243e80f728e5c4b7226210e6ab40188f6d5e5c33ccddcc4d1d85284",
+      "restoredSha256": "1d6b245fa243e80f728e5c4b7226210e6ab40188f6d5e5c33ccddcc4d1d85284",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 6 - complete scope preserves pre-exec runtime thread writes and cannot hide extra Lean bytes"
+      ]
+    },
+    {
+      "file": "scripts/gh_actions_codex_native.py",
+      "originalSha256": "1d6b245fa243e80f728e5c4b7226210e6ab40188f6d5e5c33ccddcc4d1d85284",
+      "restoredSha256": "1d6b245fa243e80f728e5c4b7226210e6ab40188f6d5e5c33ccddcc4d1d85284",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 14 - foreground probe rejects unbound, terminal, redirected or malformed writes"
+      ]
+    },
+    {
+      "file": "src/profiles/gh-actions-view.ts",
+      "originalSha256": "032c34b50a426d26a819472bd713d2e3b5017f17d54d7fe160a91c60413b3c5f",
+      "restoredSha256": "032c34b50a426d26a819472bd713d2e3b5017f17d54d7fe160a91c60413b3c5f",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 1 - the original diagnostic in a nonzero-exit command precedes unrelated long Error output",
+        "not ok 2 - nonzero-exit priority does not promote an earlier different command or step in the same job"
+      ]
+    },
+    {
+      "file": "src/profiles/gh-actions-view.ts",
+      "originalSha256": "032c34b50a426d26a819472bd713d2e3b5017f17d54d7fe160a91c60413b3c5f",
+      "restoredSha256": "032c34b50a426d26a819472bd713d2e3b5017f17d54d7fe160a91c60413b3c5f",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 3 - named-step comparison retains a literal test aggregate before timing and blank trailing rows"
+      ]
+    },
+    {
+      "file": "src/profiles/gh-actions-view.ts",
+      "originalSha256": "032c34b50a426d26a819472bd713d2e3b5017f17d54d7fe160a91c60413b3c5f",
+      "restoredSha256": "032c34b50a426d26a819472bd713d2e3b5017f17d54d7fe160a91c60413b3c5f",
+      "mutationKilled": true,
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 1 - a late named-step sibling retains its aggregate despite earlier large unrelated diagnostics",
+        "not ok 2 - reserving siblings retains exact primary source spans and a complete continuation locator"
+      ]
+    }
+  ]
+}

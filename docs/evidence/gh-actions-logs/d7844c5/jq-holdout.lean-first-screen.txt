@@ -1,0 +1,72 @@
+GitHub Actions — compact evidence
+34009 original lines; 24 observed job blocks. Job IDs and conclusions: unknown.
+UNKNOWN STEP is the native label; matching commands below are anchors, not inferred steps.
+L numbers refer to the original returned by the recovery receipt. Controls are escaped for safe display.
+
+No recognized failure marker in this capture; this does not establish job success.
+Observed command or first source row — #1 macos (arm64) | UNKNOWN STEP | L286
+  L286 2026-12-05T15:52:59.3727570Z \x1b[36;1mmake -j"$(sysctl -n hw.logicalcpu)"\x1b[0m
+Last source row — #1 macos (arm64) | UNKNOWN STEP | L1091
+  L1091 2026-12-05T15:54:07.4110670Z Cleaning up orphan processes
+Observed command or first source row — #2 windows (i386) | UNKNOWN STEP | L1621
+  L1621 2026-12-05T15:53:25.9812401Z \x1b[36;1mmake -j$(nproc)\x1b[0m
+Last source row — #2 windows (i386) | UNKNOWN STEP | L2482
+  L2482 2026-12-05T15:56:09.0163568Z Cleaning up orphan processes
+Observed command or first source row — #3 linux (mips64el) | UNKNOWN STEP | L2934
+  L2934 2026-12-05T15:52:52.2215895Z \x1b[36;1mmake -j"$(nproc)"\x1b[0m
+Last source row — #3 linux (mips64el) | UNKNOWN STEP | L3611
+  L3611 2026-12-05T15:53:36.0463887Z Cleaning up orphan processes
+Observed command or first source row — #4 dist | UNKNOWN STEP | L3792
+  L3792 2026-12-05T15:52:42.3026753Z \x1b[36;1mmake distcheck\x1b[0m
+Last source row — #4 dist | UNKNOWN STEP | L5744
+  L5744 2026-12-05T15:54:20.4606509Z Cleaning up orphan processes
+Observed command or first source row — #5 windows (amd64) | UNKNOWN STEP | L6294
+  L6294 2026-12-05T15:53:30.8068366Z \x1b[36;1mmake -j$(nproc)\x1b[0m
+Last source row — #5 windows (amd64) | UNKNOWN STEP | L7164
+  L7164 2026-12-05T15:55:38.0575702Z Cleaning up orphan processes
+Observed command or first source row — #6 macos (amd64) | UNKNOWN STEP | L7450
+  L7450 2026-12-05T15:52:52.7363450Z \x1b[36;1mmake -j"$(sysctl -n hw.logicalcpu)"\x1b[0m
+Last source row — #6 macos (amd64) | UNKNOWN STEP | L8268
+  L8268 2026-12-05T15:54:23.4008950Z Cleaning up orphan processes
+
+Observed blocks (labels may repeat; each occurrence stays separate)
+#1 macos (arm64) — L1–L1091; 0 emitted failure marker(s); conclusion unknown
+#2 windows (i386) — L1092–L2482; 0 emitted failure marker(s); conclusion unknown
+#3 linux (mips64el) — L2483–L3611; 0 emitted failure marker(s); conclusion unknown
+#4 dist — L3612–L5744; 0 emitted failure marker(s); conclusion unknown
+#5 windows (amd64) — L5745–L7164; 0 emitted failure marker(s); conclusion unknown
+#6 macos (amd64) — L7165–L8268; 0 emitted failure marker(s); conclusion unknown
+#7 windows (arm64) — L8269–L9797; 0 emitted failure marker(s); conclusion unknown
+#8 linux (armel) — L9798–L10854; 0 emitted failure marker(s); conclusion unknown
+#9 linux (arm64) — L10855–L11956; 0 emitted failure marker(s); conclusion unknown
+#10 linux (mips64r6el) — L11957–L13088; 0 emitted failure marker(s); conclusion unknown
+#11 linux (mips) — L13089–L14215; 0 emitted failure marker(s); conclusion unknown
+#12 linux (s390x) — L14216–L15311; 0 emitted failure marker(s); conclusion unknown
+#13 linux (powerpc) — L15312–L16397; 0 emitted failure marker(s); conclusion unknown
+#14 linux (amd64) — L16398–L17557; 0 emitted failure marker(s); conclusion unknown
+#15 linux (mipsr6) — L17558–L18686; 0 emitted failure marker(s); conclusion unknown
+#16 linux (mipsr6el) — L18687–L19815; 0 emitted failure marker(s); conclusion unknown
+#17 linux (armhf) — L19816–L20899; 0 emitted failure marker(s); conclusion unknown
+#18 linux (riscv64) — L20900–L21996; 0 emitted failure marker(s); conclusion unknown
+#19 linux (i386) — L21997–L23083; 0 emitted failure marker(s); conclusion unknown
+#20 linux (mips64) — L23084–L24212; 0 emitted failure marker(s); conclusion unknown
+#21 linux (mipsel) — L24213–L25339; 0 emitted failure marker(s); conclusion unknown
+#22 linux (mips64r6) — L25340–L26468; 0 emitted failure marker(s); conclusion unknown
+#23 linux (ppc64el) — L26469–L27572; 0 emitted failure marker(s); conclusion unknown
+#24 docker — L27573–L34009; 0 emitted failure marker(s); conclusion unknown
+
+Shared payloads (exact text; source occurrences below)
+UNKNOWN STEP: make  all-recursive
+  #2 L1971, #3 L3285, #4 L4559, #5 L6644, #7 L9192, #8 L10528, #9 L11630, #10 L12762, #11 L13886, #12 L14985, #13 L16065, #14 L17021, #15 L18360, #16 L19489, #17 L20570; 6 additional occurrences retained in original
+UNKNOWN STEP: make  all-am
+  #2 L1977, #3 L3291, #4 L4565, #5 L6650, #7 L9198, #8 L10534, #9 L11636, #10 L12768, #11 L13892, #12 L14991, #13 L16071, #14 L17027, #15 L18366, #16 L19495, #17 L20576; 6 additional occurrences retained in original
+UNKNOWN STEP: \x1b[36;1mmake -j"$(nproc)"\x1b[0m
+  #3 L2934, #8 L10174, #9 L11276, #10 L12411, #11 L13535, #12 L14631, #13 L15711, #14 L16670, #15 L18009, #16 L19138, #17 L20216, #18 L21316, #19 L22406, #20 L23535, #21 L24659; 2 additional occurrences retained in original
+UNKNOWN STEP: make  check-TESTS
+  #2 L2252, #2 L2344, #2 L2384, #4 L4873, #4 L4958, #4 L4998, #5 L6934, #5 L7026, #5 L7066, #7 L9555, #7 L9659, #7 L9699, #14 L17330, #14 L17415, #14 L17455
+UNKNOWN STEP: ##[group]Run make check VERBOSE=yes
+  #1 L848, #2 L2176, #5 L6858, #6 L8025, #7 L9474, #14 L17278
+UNKNOWN STEP: \x1b[36;1mmake check VERBOSE=yes\x1b[0m
+  #1 L849, #2 L2177, #5 L6859, #6 L8026, #7 L9475, #14 L17279
+
+All omitted text, original ordering and line endings remain in the verified recovery entry.

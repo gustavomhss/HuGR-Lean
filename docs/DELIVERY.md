@@ -1,10 +1,10 @@
 # Delivery status
 
-## Current delivery snapshot — 2026-12-07
+## Current delivery snapshot — 2026-12-08
 
 - **Published:** [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0), with its dated [release notes](RELEASE.md#070--2026-12-03). The package manifest in the delivery branch still declares 0.7.0.
-- **Integrated but unreleased:** Docker (#189), Turborepo (#190), HTTP JSON (#191) and native Kubernetes pod JSON (#195), as of [1604bab6](https://github.com/gustavomhss/HuGR-Lean/commit/1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4). [User guide](EXTENSIONS.md) · [complete coverage](COVERAGE.md) · [benchmark and qualification index](benchmark/EXTENSION-RESULTS.md).
-- **Pending or held:** GitHub Actions #193/#217 remains pending at this snapshot; merged Kafka and JSON packing remain HOLD. Guarded Git-context matched replay #218 is a research PASS (71.89% actual complete tokens; all 288 facts correct), not an enabled product reducer. [Feature ledger](FEATURES.md) · [Research status](RESEARCH.md) · [Architecture](ARCHITECTURE.md).
+- **Integrated but unreleased:** Docker (#189), Turborepo (#190), HTTP JSON (#191), native Kubernetes pod JSON (#195), and the supported foreground-terminal GitHub Actions matrix-log route (#217). The GitHub route keeps ordinary non-TTY Codex/OpenCode and other unqualified hosts native. [User guide](EXTENSIONS.md) · [GitHub supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) · [complete coverage](COVERAGE.md) · [benchmark and qualification index](benchmark/EXTENSION-RESULTS.md).
+- **Pending or held:** merged Kafka and JSON packing remain HOLD. Guarded Git-context matched replay #218 is a research PASS (71.89% actual complete tokens; all 288 facts correct), not an enabled product reducer. [Feature ledger](FEATURES.md) · [Research status](RESEARCH.md) · [Architecture](ARCHITECTURE.md).
 - **Release boundary:** no new version, tag or publication is implied. Candidate CI and merge identity are not a new post-merge full verification or a publication receipt.
 
 The following sections are preserved historical audit records for v0.4.0 and

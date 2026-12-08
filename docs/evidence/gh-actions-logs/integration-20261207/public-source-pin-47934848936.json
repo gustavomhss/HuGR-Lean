@@ -1,0 +1,47 @@
+{
+  "schema": "hugr-lean/independent-public-source-pin/1",
+  "sourceSelection": "Select the highest run ID among inspected completed SciPy BLAS matrix failures with an exact shared test step and independently verified failure/success job evidence. No native run-log or renderer observation before pin.",
+  "originalCandidate": "3eafbe47bc57c3824f1f4be9c495ea67aa192ba7",
+  "originalManifestBlob": "f3a726d1308c6ed6ba00762475369bc96ed884ba",
+  "originalPinsRetained": 5,
+  "newPin": "public-named-step-expectation.scipy-47934848936.json",
+  "source": {
+    "runId": 47934848936,
+    "attempt": 1,
+    "headSha": "c1ad05d268035812070f88b2ce4c6ea0264804b9",
+    "workflowPath": ".github/workflows/linux_blas.yml",
+    "public": true,
+    "completedAt": "2026-12-07T23:30:11Z",
+    "metadataUrl": "https://api.github.com/repos/scipy/scipy/actions/runs/47934848936/attempts/1",
+    "jobsUrl": "https://api.github.com/repos/scipy/scipy/actions/runs/47934848936/attempts/1/jobs?per_page=100",
+    "totalJobs": 5,
+    "jobLogObservations": [
+      {
+        "id": 147042396333,
+        "label": "MKL ILP64 (cython-blas ILP64)",
+        "stepNumber": 8,
+        "stepStartedAt": "2026-12-07T23:15:53Z",
+        "stepCompletedAt": "2026-12-07T23:15:55Z",
+        "line": 4659,
+        "timestamp": "2026-12-07T23:15:55.7672011Z",
+        "body": "FAILED ilp64_tests/test_direct.py::TestBLASLevel1::test_dnrm2_large_vector - numpy._core._exceptions._ArrayMemoryError: Unable to allocate 16.0 GiB for an array with shape (2147483648,) and data type float64"
+      },
+      {
+        "id": 147042396317,
+        "label": "scipy-openblas ILP64",
+        "stepNumber": 7,
+        "stepStartedAt": "2026-12-07T23:22:53Z",
+        "stepCompletedAt": "2026-12-07T23:22:57Z",
+        "line": 4625,
+        "timestamp": "2026-12-07T23:22:57.2167239Z",
+        "body": "============================== 17 passed in 1.77s =============================="
+      }
+    ],
+    "license": "BSD 3-Clause and component notices",
+    "licenseUrl": "https://github.com/scipy/scipy/blob/c1ad05d268035812070f88b2ce4c6ea0264804b9/LICENSE.txt"
+  },
+  "nativeRunLogObserved": false,
+  "rendererInvoked": false,
+  "modelCalled": false,
+  "qualification": false
+}

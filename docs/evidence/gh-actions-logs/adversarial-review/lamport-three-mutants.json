@@ -1,0 +1,48 @@
+{
+  "restored": true,
+  "checks": [
+    {
+      "file": "src/profiles/gh-actions-failure.ts",
+      "originalSha256": "b7fbabacecffeb1053a566af4b947784822a7ce61b661ac5a952255322801faf",
+      "restoredSha256": "b7fbabacecffeb1053a566af4b947784822a7ce61b661ac5a952255322801faf",
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 1 - short Error cause chains retain the complete diagnostic within the same command",
+        "not ok 2 - short Go panic retains cause and stack without a test marker",
+        "not ok 3 - short Go panic retains cause and stack after a test marker",
+        "not ok 4 - short TAP YAML diagnostics retain cause, expected/actual and source location",
+        "not ok 5 - a complete diagnostic that fits the byte budget is not cut at an arbitrary row count",
+        "not ok 6 - a bounded TAP excerpt identifies exactly the remaining diagnostic source range"
+      ]
+    },
+    {
+      "file": "src/profiles/gh-actions-view.ts",
+      "originalSha256": "62a26d55787e41256d417d2b5ef879de729e45f9fdef5e4a3624fb8744a11932",
+      "restoredSha256": "62a26d55787e41256d417d2b5ef879de729e45f9fdef5e4a3624fb8744a11932",
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 6 - a bounded TAP excerpt identifies exactly the remaining diagnostic source range"
+      ]
+    },
+    {
+      "file": "src/profiles/gh-actions-view.ts",
+      "originalSha256": "62a26d55787e41256d417d2b5ef879de729e45f9fdef5e4a3624fb8744a11932",
+      "restoredSha256": "62a26d55787e41256d417d2b5ef879de729e45f9fdef5e4a3624fb8744a11932",
+      "redExit": 1,
+      "greenExit": 0,
+      "failingTests": [
+        "not ok 1 - short Error cause chains retain the complete diagnostic within the same command",
+        "not ok 2 - short Go panic retains cause and stack without a test marker",
+        "not ok 3 - short Go panic retains cause and stack after a test marker",
+        "not ok 4 - short TAP YAML diagnostics retain cause, expected/actual and source location",
+        "not ok 5 - a complete diagnostic that fits the byte budget is not cut at an arbitrary row count",
+        "not ok 6 - a bounded TAP excerpt identifies exactly the remaining diagnostic source range",
+        "not ok 7 - failure diagnostics never borrow output after a changed step or command",
+        "not ok 8 - make with normal single spacing admits the same proven comparison as double spacing",
+        "not ok 9 - failed-only capture can contain multiple failed siblings without denying their presence"
+      ]
+    }
+  ]
+}

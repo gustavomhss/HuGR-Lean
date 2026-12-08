@@ -1,0 +1,75 @@
+{
+  "schema": "hugr-lean/bounded-native-diagnostic-log-summary/1",
+  "candidateSha": "b30b0cc084cea43e04401ec1db3cb5fcfa111d1c",
+  "runId": 47862846197,
+  "runAttempt": 1,
+  "jobId": 146781253551,
+  "scope": "bounded real pre-exec pipe preflight and failed job rows; no full workflow log",
+  "preflight": {
+    "tests": 1,
+    "suites": 0,
+    "pass": 1,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 440.85209
+  },
+  "preflightRows": [
+    {
+      "jobLogLine": 635,
+      "text": "2026-12-07T16:09:45.6389787Z ok 1 - real Node 22.17.1 spawnSync ps exposes the privately verified libuv child pipe seed"
+    },
+    {
+      "jobLogLine": 641,
+      "text": "2026-12-07T16:09:45.6490408Z # tests 1"
+    },
+    {
+      "jobLogLine": 642,
+      "text": "2026-12-07T16:09:45.6490719Z # suites 0"
+    },
+    {
+      "jobLogLine": 643,
+      "text": "2026-12-07T16:09:45.6491038Z # pass 1"
+    },
+    {
+      "jobLogLine": 644,
+      "text": "2026-12-07T16:09:45.6492035Z # fail 0"
+    },
+    {
+      "jobLogLine": 645,
+      "text": "2026-12-07T16:09:45.6492428Z # cancelled 0"
+    },
+    {
+      "jobLogLine": 646,
+      "text": "2026-12-07T16:09:45.6492712Z # skipped 0"
+    },
+    {
+      "jobLogLine": 647,
+      "text": "2026-12-07T16:09:45.6493306Z # todo 0"
+    },
+    {
+      "jobLogLine": 648,
+      "text": "2026-12-07T16:09:45.6493550Z # duration_ms 440.85209"
+    }
+  ],
+  "failedJobRows": [
+    {
+      "jobLogLine": 687,
+      "text": "2026-12-07T16:10:51.7712010Z ##[error]Process completed with exit code 1."
+    }
+  ],
+  "receiptOutcome": {
+    "status": "failed",
+    "proofStage": "native_transcript",
+    "error": "model changed native shell options",
+    "inferenceExitCode": 0,
+    "inferenceElapsedMs": 43520.5,
+    "inferenceTimedOut": false
+  },
+  "fullRegressionExecuted": false,
+  "openhandsExecuted": false,
+  "publicNamedHoldoutExecuted": false,
+  "qualification": false,
+  "scopeLimit": "A successful preflight and zero harness exit do not qualify the rejected native conversation."
+}

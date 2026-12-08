@@ -152,6 +152,4 @@ checks. A lead should review doc truth, semantic coupling, release status and
 host proof in addition to these mechanical tests. No source or published API
 change is required by this architecture/documentation audit.
 
-Pending GitHub Actions integration #217 is not part of the audited delivered
-source; re-run the guard and reconcile its actual routes and feature ledger
-when it is accepted. Do not promote an unresolved route by editing prose.
+The audited delivered source above excludes pending GitHub Actions integration #217. This isolated candidate reconciles its actual `gh` activation registry with the feature ledger and must rerun the unchanged architecture guard. The historical counts above are not a measurement of this candidate. Do not promote an unresolved route by editing prose.

@@ -1,0 +1,116 @@
+GitHub Actions — compact evidence
+42661 original lines; 24 observed job blocks. Job IDs and conclusions: unknown.
+303 bytes of native progress controls retained in original source line 1.
+UNKNOWN STEP is the native label; matching commands below are anchors, not inferred steps.
+L numbers refer to the original returned by the recovery receipt. Controls are escaped for safe display.
+
+Emitted failure — #2 windows (arm64) | UNKNOWN STEP | L2597
+  L2597 2026-12-02T15:05:22.5970124Z FAIL: tests/shtest
+Observed Run script — #2 windows (arm64) | UNKNOWN STEP | L2367–L2369
+  L2367 2026-12-02T15:02:47.0064776Z ##[group]Run make check VERBOSE=yes
+  L2368 2026-12-02T15:02:47.0065323Z \x1b[36;1mmake check VERBOSE=yes\x1b[0m
+  L2369 2026-12-02T15:02:47.0065565Z \x1b[36;1mgit diff --exit-code\x1b[0m
+Exact common Run script — #1 macos (arm64) | UNKNOWN STEP | L862–L864
+  L862 2026-12-02T14:56:18.1251070Z ##[group]Run make check VERBOSE=yes
+  L863 2026-12-02T14:56:18.1251450Z \x1b[36;1mmake check VERBOSE=yes\x1b[0m
+  L864 2026-12-02T14:56:18.1251670Z \x1b[36;1mgit diff --exit-code\x1b[0m
+Same observed Run script; observed test result — #1 macos (arm64) | UNKNOWN STEP | L1014
+  L1014 2026-12-02T14:56:32.0315270Z PASS: tests/shtest
+Exact common Run script — #3 windows (i386) | UNKNOWN STEP | L6631–L6633
+  L6631 2026-12-02T14:58:23.9781626Z ##[group]Run make check VERBOSE=yes
+  L6632 2026-12-02T14:58:23.9782249Z \x1b[36;1mmake check VERBOSE=yes\x1b[0m
+  L6633 2026-12-02T14:58:23.9782723Z \x1b[36;1mgit diff --exit-code\x1b[0m
+Same observed Run script; observed test result — #3 windows (i386) | UNKNOWN STEP | L6844
+  L6844 2026-12-02T14:59:30.8869788Z FAIL: tests/shtest
+Same observed Run script; observed test result — #3 windows (i386) | UNKNOWN STEP | L6873
+  L6873 2026-12-02T14:59:33.2710959Z FAIL: tests/shtest
+Exact common Run script — #9 linux (amd64) | UNKNOWN STEP | L17128–L17130
+  L17128 2026-12-02T14:57:40.8665471Z ##[group]Run make check VERBOSE=yes
+  L17129 2026-12-02T14:57:40.8665837Z \x1b[36;1mmake check VERBOSE=yes\x1b[0m
+  L17130 2026-12-02T14:57:40.8666131Z \x1b[36;1mgit diff --exit-code\x1b[0m
+Same observed Run script; observed test result — #9 linux (amd64) | UNKNOWN STEP | L17310
+  L17310 2026-12-02T14:57:51.7866510Z PASS: tests/shtest
+Exact common Run script — #18 windows (amd64) | UNKNOWN STEP | L27521–L27523
+  L27521 2026-12-02T14:59:09.7752163Z ##[group]Run make check VERBOSE=yes
+  L27522 2026-12-02T14:59:09.7752801Z \x1b[36;1mmake check VERBOSE=yes\x1b[0m
+  L27523 2026-12-02T14:59:09.7753132Z \x1b[36;1mgit diff --exit-code\x1b[0m
+Same observed Run script; observed test result — #18 windows (amd64) | UNKNOWN STEP | L27734
+  L27734 2026-12-02T15:00:04.3709123Z FAIL: tests/shtest
+Same observed Run script; observed test result — #18 windows (amd64) | UNKNOWN STEP | L27763
+  L27763 2026-12-02T15:00:06.1908811Z FAIL: tests/shtest
+Exact common Run script — #21 macos (amd64) | UNKNOWN STEP | L33748–L33750
+  L33748 2026-12-02T14:57:04.8545500Z ##[group]Run make check VERBOSE=yes
+  L33749 2026-12-02T14:57:04.8546690Z \x1b[36;1mmake check VERBOSE=yes\x1b[0m
+  L33750 2026-12-02T14:57:04.8555330Z \x1b[36;1mgit diff --exit-code\x1b[0m
+Same observed Run script; observed test result — #21 macos (amd64) | UNKNOWN STEP | L33900
+  L33900 2026-12-02T14:58:01.3296410Z PASS: tests/shtest
+Emitted test result — #2 windows (arm64) | UNKNOWN STEP | L2626
+  L2626 2026-12-02T15:05:28.3323846Z FAIL: tests/shtest
+Emitted test result — #2 windows (arm64) | UNKNOWN STEP | L5397
+  L5397 2026-12-02T15:05:28.3857172Z FAIL tests/shtest (exit status: 1)
+Same observed Run script; observed test result — #2 windows (arm64) | UNKNOWN STEP | L2597
+  L2597 2026-12-02T15:05:22.5970124Z FAIL: tests/shtest
+Emitted test result — #3 windows (i386) | UNKNOWN STEP | L9644
+  L9644 2026-12-02T14:59:33.3303726Z FAIL tests/shtest (exit status: 1)
+Emitted test result — #18 windows (amd64) | UNKNOWN STEP | L30534
+  L30534 2026-12-02T15:00:06.2287189Z FAIL tests/shtest (exit status: 1)
+Emitted failure — #2 windows (arm64) | UNKNOWN STEP | L2626
+  L2626 2026-12-02T15:05:28.3323846Z FAIL: tests/shtest
+Emitted failure — #2 windows (arm64) | UNKNOWN STEP | L5397
+  L5397 2026-12-02T15:05:28.3857172Z FAIL tests/shtest (exit status: 1)
+Emitted failure — #3 windows (i386) | UNKNOWN STEP | L6844
+  L6844 2026-12-02T14:59:30.8869788Z FAIL: tests/shtest
+Emitted failure — #3 windows (i386) | UNKNOWN STEP | L6873
+  L6873 2026-12-02T14:59:33.2710959Z FAIL: tests/shtest
+Emitted failure — #3 windows (i386) | UNKNOWN STEP | L9644
+  L9644 2026-12-02T14:59:33.3303726Z FAIL tests/shtest (exit status: 1)
+Emitted failure — #18 windows (amd64) | UNKNOWN STEP | L27734
+  L27734 2026-12-02T15:00:04.3709123Z FAIL: tests/shtest
+Emitted failure — #18 windows (amd64) | UNKNOWN STEP | L27763
+  L27763 2026-12-02T15:00:06.1908811Z FAIL: tests/shtest
+
+Other emitted failure markers (original locations): #2 L5424, #3 L9671, #18 L30561
+
+Observed blocks (labels may repeat; each occurrence stays separate)
+#1 macos (arm64) — L1–L1105; 0 emitted failure marker(s); conclusion unknown
+#2 windows (arm64) — L1106–L5501; 4 emitted failure marker(s); conclusion unknown
+#3 windows (i386) — L5502–L9748; 4 emitted failure marker(s); conclusion unknown
+#4 linux (mipsr6) — L9749–L10875; 0 emitted failure marker(s); conclusion unknown
+#5 linux (i386) — L10876–L11959; 0 emitted failure marker(s); conclusion unknown
+#6 dist — L11960–L14089; 0 emitted failure marker(s); conclusion unknown
+#7 linux (riscv64) — L14090–L15180; 0 emitted failure marker(s); conclusion unknown
+#8 linux (armhf) — L15181–L16255; 0 emitted failure marker(s); conclusion unknown
+#9 linux (amd64) — L16256–L17407; 0 emitted failure marker(s); conclusion unknown
+#10 linux (mipsel) — L17408–L18529; 0 emitted failure marker(s); conclusion unknown
+#11 linux (mips64el) — L18530–L19656; 0 emitted failure marker(s); conclusion unknown
+#12 linux (mips64r6el) — L19657–L20786; 0 emitted failure marker(s); conclusion unknown
+#13 linux (armel) — L20787–L21878; 0 emitted failure marker(s); conclusion unknown
+#14 linux (mips64) — L21879–L23008; 0 emitted failure marker(s); conclusion unknown
+#15 linux (mips64r6) — L23009–L24138; 0 emitted failure marker(s); conclusion unknown
+#16 linux (mips) — L24139–L25260; 0 emitted failure marker(s); conclusion unknown
+#17 linux (arm64) — L25261–L26356; 0 emitted failure marker(s); conclusion unknown
+#18 windows (amd64) — L26357–L30638; 4 emitted failure marker(s); conclusion unknown
+#19 linux (ppc64el) — L30639–L31780; 0 emitted failure marker(s); conclusion unknown
+#20 linux (s390x) — L31781–L32873; 0 emitted failure marker(s); conclusion unknown
+#21 macos (amd64) — L32874–L33991; 0 emitted failure marker(s); conclusion unknown
+#22 linux (mipsr6el) — L33992–L35118; 0 emitted failure marker(s); conclusion unknown
+#23 linux (powerpc) — L35119–L36236; 0 emitted failure marker(s); conclusion unknown
+#24 docker — L36237–L42661; 0 emitted failure marker(s); conclusion unknown
+
+Shared payloads (exact text; source occurrences below)
+UNKNOWN STEP: make  all-recursive
+  #2 L2091, #3 L6426, #4 L10549, #5 L11630, #6 L12904, #7 L14854, #8 L15929, #9 L16877, #10 L18203, #11 L19330, #12 L20460, #13 L21552, #14 L22679, #15 L23809, #16 L24934; 6 additional occurrences retained in original
+UNKNOWN STEP: make  all-am
+  #2 L2097, #3 L6432, #4 L10555, #5 L11636, #6 L12910, #7 L14860, #8 L15935, #9 L16883, #10 L18209, #11 L19336, #12 L20466, #13 L21558, #14 L22685, #15 L23815, #16 L24940; 6 additional occurrences retained in original
+UNKNOWN STEP: \x1b[36;1mmake -j"$(nproc)"\x1b[0m
+  #4 L10198, #5 L11279, #7 L14500, #8 L15575, #9 L16526, #10 L17852, #11 L18979, #12 L20109, #13 L21198, #14 L22328, #15 L23458, #16 L24583, #17 L25676, #19 L31097, #20 L32190; 2 additional occurrences retained in original
+UNKNOWN STEP: make  check-TESTS
+  #2 L2448, #2 L2552, #2 L2592, #3 L6707, #3 L6799, #3 L6839, #6 L13218, #6 L13303, #6 L13343, #9 L17180, #9 L17265, #9 L17305, #18 L27597, #18 L27689, #18 L27729
+UNKNOWN STEP: ##[group]Run make check VERBOSE=yes
+  #1 L862, #2 L2367, #3 L6631, #9 L17128, #18 L27521, #21 L33748
+UNKNOWN STEP: \x1b[36;1mmake check VERBOSE=yes\x1b[0m
+  #1 L863, #2 L2368, #3 L6632, #9 L17129, #18 L27522, #21 L33749
+
+All omitted text, original ordering and line endings remain in the verified recovery entry.
+[full output: hugr-lean recall gh-actions:e3e702556b13cf4480dd9b6297a8a9aa]
+[original: 5079389 bytes; SHA-256 b6b59bd18dc4b26387e755a906adb41119d05612d2639ad06b0384c74a1f3d7c; local retention up to 7 days]

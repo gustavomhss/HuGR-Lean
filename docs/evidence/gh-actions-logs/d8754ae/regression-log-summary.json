@@ -1,0 +1,104 @@
+{
+  "schema": "hugr-lean/bounded-regression-log-excerpt/2",
+  "candidateSha": "d8754ae452f54aa29b1a4db4570fa9d71c596d1c",
+  "runId": 47848849332,
+  "runAttempt": 1,
+  "jobId": 146731835951,
+  "sourceLogEndpoint": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/jobs/146731835951/logs",
+  "sourceJobURL": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47848849332/job/146731835951",
+  "scope": "Final Node test-runner summary and bounded failure/step-transition rows from the public acceptance job log; no raw job log retained.",
+  "jobLogCoordinatesAreNotNativeRunLogCoordinates": true,
+  "counts": {
+    "tests": 2471,
+    "suites": 0,
+    "pass": 2469,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 362544.684688
+  },
+  "failureAccounting": {
+    "failingSubtests": 1,
+    "failedParentTests": 1,
+    "error": "json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+    "sourceLocation": "scripts/gh-actions-handled-signal-smoke.py:78",
+    "observedOperation": "json.loads((area / \"ready.json\").read_text())",
+    "causeQualification": "This historical run records a readiness JSON parse failure; a later readiness publication fix requires its own validation."
+  },
+  "sourceRows": [
+    {
+      "jobLogLine": 15485,
+      "text": "2026-12-07T15:11:09.8379269Z # tests 2471"
+    },
+    {
+      "jobLogLine": 15486,
+      "text": "2026-12-07T15:11:09.8379606Z # suites 0"
+    },
+    {
+      "jobLogLine": 15487,
+      "text": "2026-12-07T15:11:09.8379769Z # pass 2469"
+    },
+    {
+      "jobLogLine": 15488,
+      "text": "2026-12-07T15:11:09.8379933Z # fail 2"
+    },
+    {
+      "jobLogLine": 15489,
+      "text": "2026-12-07T15:11:09.8380107Z # cancelled 0"
+    },
+    {
+      "jobLogLine": 15490,
+      "text": "2026-12-07T15:11:09.8380276Z # skipped 0"
+    },
+    {
+      "jobLogLine": 15491,
+      "text": "2026-12-07T15:11:09.8380434Z # todo 0"
+    },
+    {
+      "jobLogLine": 15492,
+      "text": "2026-12-07T15:11:09.8380606Z # duration_ms 362544.684688"
+    }
+  ],
+  "failureRows": [
+    {
+      "jobLogLine": 2640,
+      "text": "2026-12-07T15:05:45.6230918Z     not ok 2 - early and malformed native-exit messages do not advance completion or signal phase"
+    },
+    {
+      "jobLogLine": 2654,
+      "text": "2026-12-07T15:05:45.6237894Z             ready = json.loads((area / \"ready.json\").read_text())"
+    },
+    {
+      "jobLogLine": 2663,
+      "text": "2026-12-07T15:05:45.6241192Z         json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "jobLogLine": 2688,
+      "text": "2026-12-07T15:05:50.1583939Z not ok 335 - foreground collectors preserve successful native signal handlers and reject the status mutant"
+    }
+  ],
+  "stepTransitionRows": [
+    {
+      "jobLogLine": 15493,
+      "text": "2026-12-07T15:11:09.8453850Z ##[error]Process completed with exit code 1."
+    },
+    {
+      "jobLogLine": 15494,
+      "text": "2026-12-07T15:11:09.8498354Z ##[group]Run node scripts/gh-actions-mutation-probe.mjs"
+    },
+    {
+      "jobLogLine": 15495,
+      "text": "2026-12-07T15:11:09.8498704Z \u001b[36;1mnode scripts/gh-actions-mutation-probe.mjs\u001b[0m"
+    }
+  ],
+  "followingCommands": {
+    "commands": [
+      "npm run structure",
+      "npm run smoke"
+    ],
+    "executed": false,
+    "evidence": "The shell runs with -e; node --test exited 1 immediately after its summary and the next job-log group is the mutation step."
+  },
+  "rawJobLogRetained": false
+}

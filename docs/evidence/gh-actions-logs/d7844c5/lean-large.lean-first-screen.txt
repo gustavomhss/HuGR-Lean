@@ -1,0 +1,98 @@
+GitHub Actions — compact evidence
+64286 original lines; 3 observed job blocks. Job IDs and conclusions: unknown.
+UNKNOWN STEP is the native label; matching commands below are anchors, not inferred steps.
+L numbers refer to the original returned by the recovery receipt. Controls are escaped for safe display.
+
+Emitted failure — #1 check (ubuntu-latest) | UNKNOWN STEP | L20975–L20997
+  L20975 2026-12-05T15:03:58.5183020Z not ok 1 - public snapshots are detached frozen arrays and records retaining real functions
+  L20976 2026-12-05T15:03:58.5183622Z   ---
+  L20977 2026-12-05T15:03:58.5183969Z   duration_ms: 29.634254
+  L20978 2026-12-05T15:03:58.5184314Z   type: 'test'
+  L20979 2026-12-05T15:03:58.5185022Z   location: '/home/runner/work/HuGR-Lean/HuGR-Lean/tests/profile-selection.test.ts:1:484'
+  L20980 2026-12-05T15:03:58.5185611Z   failureType: 'testCodeFailure'
+  L20981 2026-12-05T15:03:58.5186057Z   error: |-
+  L20982 2026-12-05T15:03:58.5186395Z     The expression evaluated to a falsy value:
+  L20983 2026-12-05T15:03:58.5186837Z     
+  L20984 2026-12-05T15:03:58.5187249Z       profiles.map(({ id }) => id)
+  L20985 2026-12-05T15:03:58.5187646Z     
+  L20986 2026-12-05T15:03:58.5187948Z   code: 'ERR_ASSERTION'
+  L20987 2026-12-05T15:03:58.5188287Z   name: 'AssertionError'
+  L20988 2026-12-05T15:03:58.5188864Z   expected: true
+  L20989 2026-12-05T15:03:58.5189175Z   actual: false
+  L20990 2026-12-05T15:03:58.5189570Z   operator: '=='
+  L20991 2026-12-05T15:03:58.5189864Z   stack: |-
+  L20992 2026-12-05T15:03:58.5190489Z     TestContext.<anonymous> (/home/runner/work/HuGR-Lean/HuGR-Lean/tests/profile-selection.test.ts:23:12)
+  L20993 2026-12-05T15:03:58.5191378Z     Test.runInAsyncScope (node:async_hooks:214:14)
+  L20994 2026-12-05T15:03:58.5191943Z     Test.run (node:internal/test_runner/test:1047:25)
+  L20995 2026-12-05T15:03:58.5192409Z     Test.start (node:internal/test_runner/test:944:17)
+  L20996 2026-12-05T15:03:58.5192992Z     startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  L20997 2026-12-05T15:03:58.5193463Z   ...
+Emitted failure — #2 check (windows-latest) | UNKNOWN STEP | L43104–L43126
+  L43104 2026-12-05T15:10:58.8308541Z not ok 1 - public snapshots are detached frozen arrays and records retaining real functions
+  L43105 2026-12-05T15:10:58.8308875Z   ---
+  L43106 2026-12-05T15:10:58.8309267Z   duration_ms: 16.9957
+  L43107 2026-12-05T15:10:58.8309507Z   type: 'test'
+  L43108 2026-12-05T15:10:58.8309924Z   location: 'D:\\a\\HuGR-Lean\\HuGR-Lean\\tests\\profile-selection.test.ts:1:484'
+  L43109 2026-12-05T15:10:58.8310391Z   failureType: 'testCodeFailure'
+  L43110 2026-12-05T15:10:58.8310723Z   error: |-
+  L43111 2026-12-05T15:10:58.8311008Z     The expression evaluated to a falsy value:
+  L43112 2026-12-05T15:10:58.8311334Z     
+  L43113 2026-12-05T15:10:58.8311601Z       profiles.map(({ id }) => id)
+  L43114 2026-12-05T15:10:58.8311873Z     
+  L43115 2026-12-05T15:10:58.8312091Z   code: 'ERR_ASSERTION'
+  L43116 2026-12-05T15:10:58.8312521Z   name: 'AssertionError'
+  L43117 2026-12-05T15:10:58.8312805Z   expected: true
+  L43118 2026-12-05T15:10:58.8313042Z   actual: false
+  L43119 2026-12-05T15:10:58.8313298Z   operator: '=='
+  L43120 2026-12-05T15:10:58.8313521Z   stack: |-
+  L43121 2026-12-05T15:10:58.8314020Z     TestContext.<anonymous> (D:\a\HuGR-Lean\HuGR-Lean\tests\profile-selection.test.ts:23:12)
+  L43122 2026-12-05T15:10:58.8314591Z     Test.runInAsyncScope (node:async_hooks:214:14)
+  L43123 2026-12-05T15:10:58.8315365Z     Test.run (node:internal/test_runner/test:1047:25)
+  L43124 2026-12-05T15:10:58.8315648Z     Test.start (node:internal/test_runner/test:944:17)
+  L43125 2026-12-05T15:10:58.8315994Z     startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  L43126 2026-12-05T15:10:58.8316294Z   ...
+Emitted failure — #3 check (macos-latest) | UNKNOWN STEP | L64173–L64195
+  L64173 2026-12-05T15:04:57.2417480Z not ok 1 - public snapshots are detached frozen arrays and records retaining real functions
+  L64174 2026-12-05T15:04:57.2417860Z   ---
+  L64175 2026-12-05T15:04:57.2418030Z   duration_ms: 15.199584
+  L64176 2026-12-05T15:04:57.2418230Z   type: 'test'
+  L64177 2026-12-05T15:04:57.2418630Z   location: '/Users/runner/work/HuGR-Lean/HuGR-Lean/tests/profile-selection.test.ts:1:484'
+  L64178 2026-12-05T15:04:57.2419510Z   failureType: 'testCodeFailure'
+  L64179 2026-12-05T15:04:57.2419750Z   error: |-
+  L64180 2026-12-05T15:04:57.2419970Z     The expression evaluated to a falsy value:
+  L64181 2026-12-05T15:04:57.2420210Z     
+  L64182 2026-12-05T15:04:57.2420430Z       profiles.map(({ id }) => id)
+  L64183 2026-12-05T15:04:57.2420650Z     
+  L64184 2026-12-05T15:04:57.2420800Z   code: 'ERR_ASSERTION'
+  L64185 2026-12-05T15:04:57.2421010Z   name: 'AssertionError'
+  L64186 2026-12-05T15:04:57.2421210Z   expected: true
+  L64187 2026-12-05T15:04:57.2421380Z   actual: false
+  L64188 2026-12-05T15:04:57.2421550Z   operator: '=='
+  L64189 2026-12-05T15:04:57.2421740Z   stack: |-
+  L64190 2026-12-05T15:04:57.2422280Z     TestContext.<anonymous> (/Users/runner/work/HuGR-Lean/HuGR-Lean/tests/profile-selection.test.ts:23:12)
+  L64191 2026-12-05T15:04:57.2422810Z     Test.runInAsyncScope (node:async_hooks:214:14)
+  L64192 2026-12-05T15:04:57.2423220Z     Test.run (node:internal/test_runner/test:1047:25)
+  L64193 2026-12-05T15:04:57.2423560Z     Test.start (node:internal/test_runner/test:944:17)
+  L64194 2026-12-05T15:04:57.2423990Z     startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  L64195 2026-12-05T15:04:57.2424300Z   ...
+
+Observed blocks (labels may repeat; each occurrence stays separate)
+#1 check (ubuntu-latest) — L1–L22177; 1 emitted failure marker(s); conclusion unknown
+#2 check (windows-latest) — L22178–L43216; 1 emitted failure marker(s); conclusion unknown
+#3 check (macos-latest) — L43217–L64286; 1 emitted failure marker(s); conclusion unknown
+
+Shared payloads (exact text; source occurrences below)
+UNKNOWN STEP: ##[group]Run npm run structure
+  #1 L193, #2 L22347, #3 L43385
+UNKNOWN STEP: \x1b[36;1mnpm run structure\x1b[0m
+  #1 L194, #2 L22348, #3 L43386
+UNKNOWN STEP: ##[group]Run npm run typecheck
+  #1 L217, #2 L22371, #3 L43409
+UNKNOWN STEP: \x1b[36;1mnpm run typecheck\x1b[0m
+  #1 L218, #2 L22372, #3 L43410
+UNKNOWN STEP: ##[group]Run npm run build
+  #1 L13117, #2 L35246, #3 L56315
+UNKNOWN STEP: \x1b[36;1mnpm run build\x1b[0m
+  #1 L13118, #2 L35247, #3 L56316
+
+All omitted text, original ordering and line endings remain in the verified recovery entry.

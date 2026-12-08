@@ -1,0 +1,35 @@
+{
+  "name": "public-named",
+  "repository": "scipy/scipy",
+  "runId": "47879438984",
+  "attempt": 1,
+  "headSha": "0a891ddcf54d6674232fea2649bba67a50da03a3",
+  "workflowPath": ".github/workflows/array_api.yml",
+  "totalJobs": 3,
+  "jobs": [
+    {
+      "id": 146870528672,
+      "label": "test-strict test-torch test-torch-float32 test-torch-meta test-dask test-mparray",
+      "conclusion": "failure",
+      "stepNumber": 6
+    },
+    {
+      "id": 146870528708,
+      "label": "test-jax",
+      "conclusion": "success",
+      "stepNumber": 6
+    }
+  ],
+  "step": "Test",
+  "failedJobs": [
+    "test-strict test-torch test-torch-float32 test-torch-meta test-dask test-mparray"
+  ],
+  "siblingJobs": [
+    "test-jax"
+  ],
+  "failureBody": "FAILED scipy/linalg/tests/test_special_matrices.py::TestHelmert::test_orthogonality[torch] - AssertionError: ",
+  "siblingBody": "== 19410 passed, 11495 skipped, 335 xfailed, 2 xpassed in 1167.72s (0:19:27) ===",
+  "siblingMeaning": "JAX step aggregate, not proof of the individual torch failure passing.",
+  "sourceLicense": "BSD 3-Clause and component notices",
+  "sourceLicenseUrl": "https://github.com/scipy/scipy/blob/0a891ddcf54d6674232fea2649bba67a50da03a3/LICENSE.txt"
+}

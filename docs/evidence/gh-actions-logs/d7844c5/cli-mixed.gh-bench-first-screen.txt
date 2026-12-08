@@ -1,0 +1,10 @@
+● RUN 47482515888 — Wire client-side feature flags startup, detached refresh worker, and docs (2026-12-05T05:11:13Z) [bagtoad/ff-03-startup-worker]
+  Step: Run unit and integration tests
+  Framework: go test
+
+  Failed Tests (2)
+
+  ✗ TestPrepareFeatureFlagWorkerEnv [0.00s] @ 05/12/26 05:13:50 UTC
+
+  ✗ TestPrepareFeatureFlagWorkerEnv/strips_raw_auth_tokens,_sets_presence_marker,_and_absolutizes_relative_paths [0.00s] @ 05/12/26 05:13:50 UTC
+

@@ -1,0 +1,592 @@
+{
+  "schema": "hugr-lean/public-named-native-audit/1",
+  "kind": "descriptive audit of bounded hosted evidence; no new execution or full-log replay",
+  "status": "accepted-with-scope-limits",
+  "candidateSha": "94006fab20a33f620f154ac6c985fcf94015cb2e",
+  "workflowRun": {
+    "repository": "gustavomhss/HuGR-Lean",
+    "id": "47828391669",
+    "attempt": 1,
+    "jobId": "146660547879",
+    "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47828391669",
+    "jobUrl": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47828391669/job/146660547879"
+  },
+  "artifact": {
+    "bytes": 102619,
+    "sha256": "0883f0e91a421046c835d3bf610f8bd5da1d934833f65eefadabff982e1a4c9f",
+    "members": 43,
+    "extractedMemberBytesVerified": 43,
+    "auditedMembers": [
+      {
+        "file": "named-holdout-measurements.json",
+        "bytes": 5551,
+        "sha256": "c302395223aaa76db173c594ade9ee09dc5811666c7edf4e7ada13310c046aa8"
+      },
+      {
+        "file": "native-terminal-measurements.json",
+        "bytes": 75440,
+        "sha256": "275d9be0a26018ac3a42fb4fa7439f72155857d7d39135be6c9631321a4e60ae"
+      },
+      {
+        "file": "public-measurements.json",
+        "bytes": 20479,
+        "sha256": "a3535ef5497892801ed49729862b34fc1720edbc52f516b84c0c7a87e672a56a"
+      },
+      {
+        "file": "package-provenance.json",
+        "bytes": 408,
+        "sha256": "a2982f7796a3dcd1102e06aaf4b704b9572ba477e5f4a68a7f79bc87101500cb"
+      },
+      {
+        "file": "source-equivalence.json",
+        "bytes": 645,
+        "sha256": "238c64d5884230a49b730578847a9ffc93d96f4dd4d56b454b9f81df49efecb3"
+      },
+      {
+        "file": "public-named.archive-inventory.json",
+        "bytes": 30865,
+        "sha256": "22c34e199646bd6c2b9f6190f0a076b0f8226e6264077f82b23ea0cb4181b359"
+      },
+      {
+        "file": "public-named.native-first-screen.txt",
+        "bytes": 16384,
+        "sha256": "fe36ba03d6ec0860ade21bee15c980cd038ff2d436c77ce63207aa45aee36ca8"
+      },
+      {
+        "file": "public-named.lean-first-screen.txt",
+        "bytes": 11239,
+        "sha256": "464322a1f765ec5b3ca6262781231d6be70a8d42f848f71ccb26e870f6d90aa1"
+      },
+      {
+        "file": "public-named.installed-first-screen.txt",
+        "bytes": 11519,
+        "sha256": "fd3823cd27f064cda93631b154f660dccec158e7a151eb6158cb53d5f07798bc"
+      }
+    ]
+  },
+  "package": {
+    "candidate": {
+      "source": "94006fab20a33f620f154ac6c985fcf94015cb2e",
+      "tree": "6b0fe3b71d8f1624447898ad23711b1ebbacbd3c",
+      "run": "47828391669",
+      "runAttempt": "1",
+      "filename": "hugr-lean-0.7.0.tgz",
+      "bytes": 293142,
+      "sha256": "bf4ac4f0931d59650321c9f1f4da882371904e4e28010f82e5d8fbf4938eb93f",
+      "integrity": "sha512-yB3Ct3XyQgh6UBB/ImfuLz5RlvuarmTGZNdiRJSQXPeGeZnToYjhTgskXTy+TS/6a4h9bMof9/lvCk+qmt4/cw=="
+    },
+    "baseline": {
+      "source": "a56247e1d105063e1610dc0c579f16b6267206c0",
+      "tree": "a7809b6a870d62dc059477edb334b4920f0cdad5",
+      "run": "47823384988",
+      "runAttempt": "1",
+      "filename": "hugr-lean-0.7.0.tgz",
+      "bytes": 293142,
+      "sha256": "bf4ac4f0931d59650321c9f1f4da882371904e4e28010f82e5d8fbf4938eb93f",
+      "integrity": "sha512-yB3Ct3XyQgh6UBB/ImfuLz5RlvuarmTGZNdiRJSQXPeGeZnToYjhTgskXTy+TS/6a4h9bMof9/lvCk+qmt4/cw=="
+    },
+    "sameRecordedFilenameBytesSha256AndIntegrity": true,
+    "sourceTree": "17876edfd554e8ec2481abb44f0de4c5c628799a",
+    "sourceAndPackageInputsUnchanged": true,
+    "comparisonAlsoCovered": [
+      "scripts",
+      "tsconfig.json",
+      "tsconfig.build.json"
+    ],
+    "tarballPresentInArtifact": false
+  },
+  "publicSource": {
+    "repository": "vitejs/vite",
+    "runId": "47825827263",
+    "attempt": 1,
+    "headSha": "2b88f0c5c82699e8d600a6b39d5cd8bebe49d2d8",
+    "workflowPath": ".github/workflows/ci.yml",
+    "totalJobs": 10,
+    "runUrl": "https://github.com/vitejs/vite/actions/runs/47825827263",
+    "expectationFile": "fixtures/gh-actions/public-named-step-expectation.json",
+    "expectationSha256": "ef6b9c225d06ee0c146c9b8e67748b744cdf37df4c46da35debdab16d48fc2ed",
+    "independentSourceReceipt": "public-named-fresh-source.json",
+    "historicalExpectation": "fixtures/gh-actions/public-named-step-expectation.vite-47810029436.json",
+    "apiMetadataUsedAsProductLabels": false,
+    "metadataScope": "API provenance is separate; only the displayed pair is qualified from native rows",
+    "captureStartedAt": "2026-12-07T13:15:14.270Z",
+    "completedAt": "2026-12-07T13:05:47Z",
+    "captureAgeAfterCompletionMs": 567270
+  },
+  "pureView": {
+    "status": "passed",
+    "nativeVersion": "gh version 2.79.0 (2025-09-09)",
+    "nativeCommandArgv": [
+      "run",
+      "view",
+      "47825827263",
+      "--log",
+      "--repo",
+      "vitejs/vite",
+      "--attempt",
+      "1"
+    ],
+    "nativeLogInvocations": 1,
+    "nativeStatus": 0,
+    "nativeStderrBytes": 0,
+    "sourceInputLimitBytes": 16777216,
+    "nativeNamedStepRows": 224,
+    "original": {
+      "bytes": 1248217,
+      "tokens": 740221
+    },
+    "view": {
+      "bytes": 11239,
+      "tokens": 4902
+    },
+    "tokenizer": "@dqbd/tiktoken@1.0.22 o200k_base",
+    "originalSha256": "bf865ea21917b0346704df66ac7e1695395b800899ce29741dcffb6a7c6fbe6f",
+    "viewSha256": "464322a1f765ec5b3ca6262781231d6be70a8d42f848f71ccb26e870f6d90aa1",
+    "viewFileBytesAndSha256Verified": true,
+    "byteReductionPercent": 99.099596,
+    "tokenReductionPercent": 99.337765,
+    "qualification": {
+      "status": "passed",
+      "renderedRows": 49,
+      "renderedExcerpts": 25,
+      "named": {
+        "step": "Test serve (bundled dev)",
+        "nativeFailureRows": 1,
+        "nativeSiblingRows": 1,
+        "displayedFailureRows": 1,
+        "displayedComparisonRows": 1,
+        "failure": {
+          "job": "Build&Test: node-26, windows-latest",
+          "step": "Test serve (bundled dev)",
+          "line": 1265
+        },
+        "comparison": {
+          "job": "Build&Test: node-26, ubuntu-latest",
+          "step": "Test serve (bundled dev)",
+          "line": 4364
+        }
+      },
+      "sourceMetadata": {
+        "totalJobs": 10,
+        "relevantJobs": [
+          {
+            "id": 146651910284,
+            "label": "Build&Test: node-26, windows-latest",
+            "conclusion": "failure",
+            "completedAt": "2026-12-07T13:02:56Z",
+            "step": {
+              "name": "Test serve (bundled dev)",
+              "number": 13,
+              "conclusion": "failure"
+            }
+          },
+          {
+            "id": 146651917360,
+            "label": "Build&Test: node-26, ubuntu-latest",
+            "conclusion": "success",
+            "completedAt": "2026-12-07T13:02:31Z",
+            "step": {
+              "name": "Test serve (bundled dev)",
+              "number": 13,
+              "conclusion": "success"
+            }
+          }
+        ],
+        "completedAt": "2026-12-07T13:05:47Z",
+        "scope": "API provenance is separate; only the displayed pair is qualified from native rows",
+        "siblingMeaning": "Ubuntu Node 26 aggregate under the same native named step and pnpm run test-serve-bundled command. This does not identify which skipped or passing test corresponds to the Windows failure."
+      }
+    },
+    "firstViewEvidence": {
+      "budgetBytes": 16384,
+      "nativeWindowBytes": 16384,
+      "compactWindowBytes": 11239,
+      "failure": {
+        "job": "Build&Test: node-26, windows-latest",
+        "step": "Test serve (bundled dev)",
+        "line": 1265,
+        "nativeByteStart": 250375,
+        "nativeByteEnd": 250551,
+        "nativeFirstScreenVisible": false,
+        "compactDisplayLine": 72
+      },
+      "sibling": {
+        "job": "Build&Test: node-26, ubuntu-latest",
+        "step": "Test serve (bundled dev)",
+        "line": 4364,
+        "nativeByteStart": 1201617,
+        "nativeByteEnd": 1201836,
+        "nativeFirstScreenVisible": false,
+        "compactDisplayLine": 46
+      },
+      "scope": "objective evidence visibility and source locations; no human reading-time or statistical speedup claim"
+    },
+    "recovery": {
+      "recoveredSha256": "bf865ea21917b0346704df66ac7e1695395b800899ce29741dcffb6a7c6fbe6f",
+      "byteExact": true,
+      "rawDirectoryMode": "0700",
+      "rawFileMode": "0600"
+    },
+    "viewLatencyMs": [
+      49.8187939999998,
+      41.426086999999825,
+      32.340046999999686
+    ],
+    "saveAndReadbackMs": 39.8293790000007,
+    "rssDeltaBytes": 27742208,
+    "peakRssKiB": 175160
+  },
+  "installedNamed": {
+    "stage": "verified",
+    "shell": "bash",
+    "command": "gh run view 47825827263 --log --repo vitejs/vite --attempt 1",
+    "nativeExecutions": 1,
+    "activeExecutions": 1,
+    "status": 0,
+    "nativeBoundary": "document PTY-master reads",
+    "nativeExitStatus": "unknown",
+    "nativeExitReason": "current syscall oracle does not attribute a native process wait status",
+    "brokerEOF": true,
+    "brokerReadCalls": 1214,
+    "originalBytes": 1248418,
+    "originalSHA256": "77c14fbf2aa5fa2006e91ce012ff137334331dfa4fa96dd3572f6affe49dc2a5",
+    "viewBytes": 11519,
+    "viewSHA256": "fd3823cd27f064cda93631b154f660dccec158e7a151eb6158cb53d5f07798bc",
+    "viewFileBytesAndRecoveryFooterVerified": true,
+    "byteReductionPercent": 99.077312,
+    "activePTYEndsWithSeparateStdout": true,
+    "activePrefixBytes": 201,
+    "activePrefixLFs": 0,
+    "separateStdoutBytes": 1248217,
+    "separateStdoutSHA256": "bf865ea21917b0346704df66ac7e1695395b800899ce29741dcffb6a7c6fbe6f",
+    "namedStepQualification": "passed",
+    "renderedEvidence": {
+      "renderedRows": 49,
+      "renderedExcerpts": 25,
+      "named": {
+        "step": "Test serve (bundled dev)",
+        "nativeFailureRows": 1,
+        "nativeSiblingRows": 1,
+        "displayedFailureRows": 1,
+        "displayedComparisonRows": 1,
+        "failure": {
+          "job": "Build&Test: node-26, windows-latest",
+          "step": "Test serve (bundled dev)",
+          "line": 1265
+        },
+        "comparison": {
+          "job": "Build&Test: node-26, ubuntu-latest",
+          "step": "Test serve (bundled dev)",
+          "line": 4364
+        }
+      }
+    },
+    "firstViewEvidence": {
+      "budgetBytes": 16384,
+      "compactWindowBytes": 11519,
+      "failure": {
+        "job": "Build&Test: node-26, windows-latest",
+        "step": "Test serve (bundled dev)",
+        "line": 1265,
+        "nativeByteStart": 250576,
+        "nativeByteEnd": 250752,
+        "nativeFirstScreenVisible": false,
+        "compactDisplayLine": 73
+      },
+      "sibling": {
+        "job": "Build&Test: node-26, ubuntu-latest",
+        "step": "Test serve (bundled dev)",
+        "line": 4364,
+        "nativeByteStart": 1201818,
+        "nativeByteEnd": 1202037,
+        "nativeFirstScreenVisible": false,
+        "compactDisplayLine": 47
+      },
+      "scope": "objective same-invocation visibility and source locations, not human reading time"
+    },
+    "recovery": {
+      "recoveredSHA256": "77c14fbf2aa5fa2006e91ce012ff137334331dfa4fa96dd3572f6affe49dc2a5",
+      "byteExact": true,
+      "rawDirectoryMode": "0700",
+      "rawFileMode": "0600"
+    }
+  },
+  "installedSuite": {
+    "platform": "Linux",
+    "versions": {
+      "ghVersion": "gh version 2.79.0 (2025-09-09)",
+      "node": "v22.17.1",
+      "bash": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+      "zsh": "zsh 5.9 (x86_64-ubuntu-linux-gnu)",
+      "ruby": "ruby 3.2.3 (2024-01-18 revision 52bb2ac0a6) [x86_64-linux-gnu]",
+      "strace": "strace -- version 6.8"
+    },
+    "activationCount": 1,
+    "caseCount": 19,
+    "compactCases": [
+      {
+        "name": "cli-mixed",
+        "shell": "bash",
+        "stage": "verified",
+        "status": 0,
+        "originalBytes": 435067,
+        "viewBytes": 10777,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      },
+      {
+        "name": "lean-large",
+        "shell": "zsh",
+        "stage": "verified",
+        "status": 0,
+        "originalBytes": 6143998,
+        "viewBytes": 6859,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      },
+      {
+        "name": "cli-failed-only",
+        "shell": "bash",
+        "stage": "verified",
+        "status": 0,
+        "originalBytes": 79578,
+        "viewBytes": 6119,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      },
+      {
+        "name": "cli-pass",
+        "shell": "zsh",
+        "stage": "verified",
+        "status": 0,
+        "originalBytes": 464450,
+        "viewBytes": 4802,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      },
+      {
+        "name": "jq-holdout",
+        "shell": "bash",
+        "stage": "verified",
+        "status": 0,
+        "originalBytes": 4302954,
+        "viewBytes": 5843,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      },
+      {
+        "name": "jq-mixed",
+        "shell": "zsh",
+        "stage": "verified",
+        "status": 0,
+        "originalBytes": 5079423,
+        "viewBytes": 8703,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      },
+      {
+        "name": "scipy-fresh",
+        "shell": "bash",
+        "stage": "verified",
+        "status": 0,
+        "originalBytes": 1379675,
+        "viewBytes": 6144,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      },
+      {
+        "name": "attempt-ordering",
+        "shell": "zsh",
+        "stage": "verified",
+        "status": 0,
+        "originalBytes": 435084,
+        "viewBytes": 10777,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      },
+      {
+        "name": "job-equals",
+        "shell": "bash",
+        "stage": "verified",
+        "status": 0,
+        "originalBytes": 79544,
+        "viewBytes": 6036,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      },
+      {
+        "name": "job-separate",
+        "shell": "zsh",
+        "stage": "verified",
+        "status": 0,
+        "originalBytes": 79561,
+        "viewBytes": 6119,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      },
+      {
+        "name": "public-named",
+        "shell": "bash",
+        "stage": "verified",
+        "status": 0,
+        "originalBytes": 1248418,
+        "viewBytes": 11519,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      }
+    ],
+    "compactCaseCountByShell": {
+      "bash": 6,
+      "zsh": 5
+    },
+    "allCompactCasesRecoveredSameInvocationBytes": true,
+    "allCompactRenderedEvidenceChecksPassed": true,
+    "controls": [
+      {
+        "name": "pipe",
+        "shell": "bash",
+        "status": 0,
+        "byteExact": true,
+        "stdoutSHA256": "f977f0b7c154544179b8a9d702e59d6ede470995e1d5d8adfcabcd3b02e4fe6e",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      },
+      {
+        "name": "redirect",
+        "shell": "bash",
+        "status": 0,
+        "byteExact": true,
+        "stdoutSHA256": "f977f0b7c154544179b8a9d702e59d6ede470995e1d5d8adfcabcd3b02e4fe6e",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      },
+      {
+        "name": "pipe",
+        "shell": "zsh",
+        "status": 0,
+        "byteExact": true,
+        "stdoutSHA256": "f977f0b7c154544179b8a9d702e59d6ede470995e1d5d8adfcabcd3b02e4fe6e",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      },
+      {
+        "name": "redirect",
+        "shell": "zsh",
+        "status": 0,
+        "byteExact": true,
+        "stdoutSHA256": "f977f0b7c154544179b8a9d702e59d6ede470995e1d5d8adfcabcd3b02e4fe6e",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "nativeExecutions": 1,
+        "activeExecutions": 1
+      },
+      {
+        "name": "run-and-job-warning",
+        "status": 0,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1,
+        "separateInvocationsEqual": true,
+        "nativeWarningOccurrences": 1,
+        "activeWarningOccurrences": 1,
+        "warningPrecedesLogRows": true
+      },
+      {
+        "name": "help",
+        "status": 0,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1,
+        "separateInvocationsEqual": true
+      },
+      {
+        "name": "summary",
+        "status": 0,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1,
+        "separateInvocationsEqual": false
+      },
+      {
+        "name": "json",
+        "status": 0,
+        "byteExact": true,
+        "nativeExecutions": 1,
+        "activeExecutions": 1,
+        "separateInvocationsEqual": false
+      }
+    ],
+    "interactivePicker": {
+      "coverage": "strict no-ID passthrough is covered by controlled process and admission tests; live selection not automated"
+    },
+    "nonzeroExitCasesInThisReceipt": 0
+  },
+  "otherPublicSamples": {
+    "count": 8,
+    "allByteExact": true,
+    "allNativeStatusZero": true,
+    "jqMixedScriptComparison": "passed",
+    "jqAndScipyNamedQualification": "pending-native-label"
+  },
+  "nativeArchive": {
+    "scope": "ZIP central-directory declarations; filename shapes only",
+    "payloadsExtracted": false,
+    "payloadCrcVerified": false,
+    "truncated": false,
+    "archives": [
+      {
+        "name": "run-log-47825827263-1796648412.zip",
+        "sha256": "acb954c6ccc234313db0329efacc3e084bd935e70e1724c377f30e35f5efdbff",
+        "archive_bytes": 265573,
+        "entries_total": 126,
+        "filename_shape_counts": {
+          "job": 9,
+          "step": 108,
+          "directory": 0,
+          "other": 9
+        }
+      }
+    ]
+  },
+  "independentAuditChecks": {
+    "artifactZipSha256Recomputed": true,
+    "everyExtractedMemberComparedWithArchive": true,
+    "expectationFileSha256Recomputed": true,
+    "displayedPairMatchesPinnedLiteralBodiesJobLabelsStepAndLines": true,
+    "pureAndInstalledFirstViewSizesRecomputed": true,
+    "pureFirstViewSha256Recomputed": true,
+    "installedRecoveryFooterMatchesReceipt": true,
+    "sourceTreesComparedLocally": true,
+    "packageDigestDeclarationsComparedAcrossRuns": true,
+    "fullNativeLogsReplayed": false,
+    "tarballDigestRecomputedLocally": false
+  },
+  "limitations": [
+    "One genuine public Vite run and one observed capture availability interval; no fixed step-log lifetime or guarantee for later downloads.",
+    "Named installed qualification is Bash only. Other compact and passthrough cases cover both Bash and Zsh.",
+    "The successful sibling is an aggregate for the same named step and command; it does not prove the individually failing Windows test passed.",
+    "The installed observation contains 201 bytes of native progress controls with zero LF before the same separate-stdout suffix. Those controls are retained in recovery, so source hashes differ while L1265 and L4364 remain unchanged.",
+    "The runner may reuse the unmodified native gh cache from the fresh collection. These receipts do not establish an independent fresh server download per installed invocation.",
+    "All 19 recorded installed cases return status zero. This artifact does not qualify nonzero-exit failure paths or live interactive selection, despite the broad workflow step title.",
+    "The syscall oracle reports nativeExitStatus unknown; it establishes the native byte producer and document PTY read boundary, while the observed command status is checked separately.",
+    "The public artifact excludes complete native logs, RawStore content, syscall traces and tarball. Their equality is supported by the executed CI checks and bounded receipts, not a local replay from this artifact.",
+    "ZIP inventory describes central-directory entries only, not extracted payloads or verified payload CRCs.",
+    "Package equality is the identical filename, byte count, SHA-256 and integrity recorded in the two hosted runs plus unchanged local product/build inputs; this audit does not recompute a missing tarball.",
+    "No new Codex, OpenHands or model-consumption qualification is provided by this workflow.",
+    "Byte and tokenizer reductions plus objective first-window visibility do not measure human reading time, native execution speedup or statistical performance."
+  ],
+  "rawLogsIncluded": false
+}
