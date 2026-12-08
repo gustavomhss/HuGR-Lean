@@ -1,15 +1,16 @@
 name: Exact package transfer rehearsal (no publication)
 on:
   push:
-    branches: [audit/lean-gh217-premerge-20261208, audit/lean-registry-readback-20261208]
+    branches: [audit/lean-gh217-premerge-20261208, audit/lean-registry-readback-20261208, release/**]
 permissions:
   contents: read
+  actions: read
 jobs:
   checks:
     uses: ./.github/workflows/release-checks.yml
     with:
       candidate_sha: ${{ github.sha }}
-      linux_only: true
+      linux_only: ${{ !startsWith(github.ref_name, 'release/') }}
   transfer:
     needs: checks
     runs-on: ubuntu-24.04
@@ -69,6 +70,34 @@ jobs:
           npm run build
           npm run smoke
           echo "Synthetic version-drift probe completed; no tag, archive upload, commit or publication."
+
+  candidate-metadata:
+    if: startsWith(github.ref_name, 'release/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Bind release notes and prove publication has not started
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          version=$(node -p 'require("./package.json").version')
+          test "$version" = "$(node -p 'require("./package-lock.json").version')"
+          test "$version" = "$(node -p 'require("./package-lock.json").packages[""]?.version')"
+          test -z "$(git ls-remote --tags origin "refs/tags/v$version")"
+          node scripts/release-tag.mjs "v$version" --notes "$RUNNER_TEMP/release-notes.md"
+          test -s "$RUNNER_TEMP/release-notes.md"
+          grep -F "# HuGR-Lean $version" "$RUNNER_TEMP/release-notes.md"
+          if grep -Fq "Unreleased" "$RUNNER_TEMP/release-notes.md"; then exit 1; fi
+          git diff --exit-code
+
   native-release-gate:
     needs: checks
     permissions:
@@ -80,3 +109,24 @@ jobs:
       archive_name: ${{ needs.checks.outputs.archive_name }}
       archive_sha256: ${{ needs.checks.outputs.archive_sha256 }}
       version: ${{ needs.checks.outputs.version }}
+
+  release-candidate:
+    if: always() && startsWith(github.ref_name, 'release/')
+    needs: [checks, transfer, version-drift, candidate-metadata, native-release-gate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CHECKS: ${{ needs.checks.result }}
+      TRANSFER: ${{ needs.transfer.result }}
+      VERSION_DRIFT: ${{ needs.version-drift.result }}
+      METADATA: ${{ needs.candidate-metadata.result }}
+      NATIVE: ${{ needs.native-release-gate.result }}
+    steps:
+      - name: Require the complete no-publication release rehearsal
+        run: |
+          set -euo pipefail
+          test "$CHECKS" = success
+          test "$TRANSFER" = success
+          test "$VERSION_DRIFT" = success
+          test "$METADATA" = success
+          test "$NATIVE" = success
