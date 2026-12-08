@@ -19,6 +19,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node --import tsx --test tests/release-entrypoints.test.ts tests/documentation-current.test.ts
       - run: python3 scripts/verify-release-archive-test.py
+      - run: python3 scripts/kubectl-native-release-manifest-test.py
       - run: node --import tsx --test tests/observed-output-readable-kafka.test.ts
       - run: npm run structure
       - run: npm run typecheck
