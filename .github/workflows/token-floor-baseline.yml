@@ -1,0 +1,95 @@
+name: Compression token-floor baseline (no publication)
+on:
+  push:
+    branches: [audit/lean-token-floor-20261208]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  frozen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: audit
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 54681f88d23f7b9041d68251c3075917d15bb2ce
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Download exact qualified package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/16124382768/zip > "$RUNNER_TEMP/release.zip"
+          printf '%s  %s\n' d00d32e1a51d6c6c85a78751ba7b1cc12853d692faf72a76ad0241fc2bf08313 "$RUNNER_TEMP/release.zip" | sha256sum -c -
+          python3 audit/scripts/showcase-replay.py --source "$GITHUB_WORKSPACE/candidate" --artifact "$RUNNER_TEMP/release.zip" --consumer "$RUNNER_TEMP/showcase-consumer" --output "$RUNNER_TEMP/showcase-evidence"
+      - name: Install isolated pinned tokenizer
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/tokenizer"
+          printf '%s\n' '{"name":"lean-token-audit","private":true,"version":"1.0.0"}' > "$RUNNER_TEMP/tokenizer/package.json"
+          npm install --prefix "$RUNNER_TEMP/tokenizer" --ignore-scripts --no-fund --no-audit --save-exact @dqbd/tiktoken@1.0.22
+      - name: Retokenize all five exact public captures
+        run: node audit/scripts/showcase-token-floor.mjs "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/showcase-evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: frozen-token-floor
+          path: ${{ runner.temp }}/showcase-evidence/token-floor.json
+          if-no-files-found: error
+  historical-turbo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: audit
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 54681f88d23f7b9041d68251c3075917d15bb2ce
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Download exact qualified package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/16124382768/zip > "$RUNNER_TEMP/release.zip"
+          printf '%s  %s\n' d00d32e1a51d6c6c85a78751ba7b1cc12853d692faf72a76ad0241fc2bf08313 "$RUNNER_TEMP/release.zip" | sha256sum -c -
+          python3 audit/scripts/showcase-replay.py --source "$GITHUB_WORKSPACE/candidate" --artifact "$RUNNER_TEMP/release.zip" --consumer "$RUNNER_TEMP/showcase-consumer" --output "$RUNNER_TEMP/showcase-evidence"
+      - name: Install isolated pinned tokenizer
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/tokenizer"
+          printf '%s\n' '{"name":"lean-token-audit","private":true,"version":"1.0.0"}' > "$RUNNER_TEMP/tokenizer/package.json"
+          npm install --prefix "$RUNNER_TEMP/tokenizer" --ignore-scripts --no-fund --no-audit --save-exact @dqbd/tiktoken@1.0.22
+      - name: Retrieve only the originally selected public report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 47321529831 --repo hexclave/hexclave --log > "$RUNNER_TEMP/historical.log"
+          test -s "$RUNNER_TEMP/historical.log"
+      - name: Replay immutable 32-task source on installed candidate
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/historical-evidence"
+          export LEAN_INSTALLED="$RUNNER_TEMP/showcase-consumer/node_modules/.bin/hugr-lean"
+          export TURBO_EVIDENCE="$RUNNER_TEMP/historical-evidence"
+          node audit/scripts/showcase-turbo-historical.mjs "$RUNNER_TEMP/historical.log"
+          node audit/scripts/showcase-token-floor.mjs "$RUNNER_TEMP/tokenizer" "$TURBO_EVIDENCE" historical-turbo
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-turbo-token-floor
+          path: ${{ runner.temp }}/historical-evidence/token-floor.json
+          if-no-files-found: error
