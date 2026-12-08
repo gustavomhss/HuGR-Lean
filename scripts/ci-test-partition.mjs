@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -36,6 +37,19 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     assert(statSync(canonical).isDirectory(), "macOS test partition requires a temporary directory");
     assert.equal(realpathSync(canonical), canonical, "macOS temporary directory must be canonical");
     process.env.TMPDIR = canonical;
+  }
+  if (process.platform === "win32") {
+    // Windows hosted runners may expose an 8.3 alias through TEMP/TMP.
+    // Canonicalize the fixture root, not any retained evidence or symlink check.
+    const canonical = realpathSync.native(tmpdir());
+    assert(statSync(canonical).isDirectory(), "Windows test partition requires a temporary directory");
+    assert.equal(realpathSync.native(canonical), canonical, "Windows temporary directory must be canonical");
+    process.env.TEMP = canonical;
+    process.env.TMP = canonical;
+    process.env.TMPDIR = canonical;
+    // The Node/Python proof bridges exchange UTF-8 JSON and exact Unicode strings.
+    process.env.PYTHONUTF8 = "1";
+    process.env.PYTHONIOENCODING = "utf-8";
   }
   if (mode === "research") {
     assert.equal(process.platform, "linux"); assert.equal(process.arch, "x64");

@@ -22,9 +22,10 @@ before(async () => {
   // the pinned archive, not a mixture of that experiment and today's formatter.
   const historical = path.join(area, "historical"), frozen = path.join(area, "frozen-v7");
   await mkdir(frozen);
+  // Feed the pinned archive bytes through stdin: GNU tar treats a drive-letter colon as a remote archive.
   const v7 = path.join(ROOT, "fixtures/observed-output/utility-client/nemotron/kafka-revision-prepared/client-bundle.tar.gz");
   assert.equal(hash(await readFile(v7)), "54bb2d89662fd825e362d5a35f5a58685dcf23539c27d151f9164a925bc31c8f");
-  execFileSync("tar", ["-xzf", v7, "-C", frozen, "--strip-components=1"]);
+  execFileSync("tar", ["-xzf", "-", "-C", frozen, "--strip-components=1"], { input: await readFile(v7) });
   const scriptRoot = path.join(historical, "scripts/observed-output");
   await cp(path.join(frozen, "harness"), scriptRoot, { recursive: true });
   await mkdir(path.join(historical, "tests/helpers"), { recursive: true });
@@ -39,12 +40,12 @@ before(async () => {
   await mkdir(prior); await mkdir(candidate); await mkdir(ci);
   const archive = path.join(ROOT, "fixtures/observed-output/utility-client/nemotron/prepared/client-bundle.tar.gz");
   assert.equal(hash(await readFile(archive)), "188604f8e4e827823290c0293e8d2eff5a8e919685c19f8d29fb818f7173c311");
-  execFileSync("tar", ["-xzf", archive, "-C", prior, "--strip-components=1"]);
+  execFileSync("tar", ["-xzf", "-", "-C", prior, "--strip-components=1"], { input: await readFile(archive) });
   source = JSON.parse(await readFile(path.join(prior, "manifest.json"), "utf8"));
   const evidence = path.join(ROOT, "fixtures/observed-output/utility-client/nemotron/kafka-revision-ci-fdc8252");
   const tarball = path.join(evidence, "candidate-package.tgz");
   assert.equal(hash(await readFile(tarball)), "0efcbbb0fb2902b73e892551338b3827614cf2560b46e4d54c93f09ce47d7cee");
-  execFileSync("tar", ["-xzf", tarball, "-C", candidate, "--strip-components=1"]);
+  execFileSync("tar", ["-xzf", "-", "-C", candidate, "--strip-components=1"], { input: await readFile(tarball) });
   receiptBytes = {}; receipts = {};
   // Read actual retained CI receipts and package bytes; never execute the native proof or model.
   for (const [key, file, input] of [["identity", "observed-candidate.json", "identity.json"], ["native", "observed-native/proof/report.json", "native-report.json"],

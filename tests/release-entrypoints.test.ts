@@ -40,3 +40,33 @@ test("release gate validates both lockfile identities and unique nonempty notes"
   put("docs/RELEASE.md",section+section); assert.notEqual(run("v9.8.7").status,0);
   put("docs/RELEASE.md",section); assert.equal(run("v9.8.7").status,0);
 });
+
+// The checkout must preserve Git blob bytes even when a user's Git defaults to CRLF.
+test("byte-sensitive checkout policy preserves LF and deliberate CRLF under core.autocrlf=true", t => {
+  const dir = mkdtempSync(join(tmpdir(), "lean-checkout-policy-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  function git(...args: string[]) {
+    const result = spawnSync("git", args, { cwd: dir });
+    assert.equal(result.status, 0, result.stderr.toString());
+    return result.stdout;
+  }
+  git("init", "-q");
+  git("config", "core.autocrlf", "true");
+  copyFileSync(join(root, ".gitattributes"), join(dir, ".gitattributes"));
+  const inputs = [
+    ["src/probe.ts", "export const probe = 1;\n"],
+    ["docs/probe.md", "# Frozen contract\n\nExact source bytes.\n"],
+    ["fixtures/observed-output/probe.txt", "first\r\nsecond\nlast\r\n"],
+  ] as const;
+  for (const [file, value] of inputs) {
+    mkdirSync(join(dir, file, ".."), { recursive: true });
+    writeFileSync(join(dir, file), value);
+  }
+  git("add", ".");
+  for (const [file, value] of inputs) {
+    assert.deepEqual(git("show", ":" + file), Buffer.from(value));
+    rmSync(join(dir, file));
+    git("checkout", "--", file);
+    assert.deepEqual(readFileSync(join(dir, file)), Buffer.from(value));
+  }
+});

@@ -4,7 +4,7 @@ import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { prototypeKubectlPodsJson } from "../src/profiles/kubectl-pods-json.js";
 import { kubectlPodsJsonRecoveryLimit } from "../src/profiles/kubectl-pods-json-recovery.js";
 
@@ -46,7 +46,7 @@ async function sandbox(t: TestContext) {
   });
   function start(args = recover) {
     // Resolve tsx from the checkout; the process cwd contains no original capture or raw record.
-    const child = spawn(process.execPath, ["--import", join(root, "node_modules/tsx/dist/loader.mjs"), cli, ...args], {
+    const child = spawn(process.execPath, ["--import", pathToFileURL(join(root, "node_modules/tsx/dist/loader.mjs")).href, cli, ...args], {
       cwd: directory, env: { ...process.env, HOME: directory, USERPROFILE: directory, XDG_CACHE_HOME: directory },
       stdio: ["pipe", "pipe", "pipe"], timeout: 10_000,
     });
