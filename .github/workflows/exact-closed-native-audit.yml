@@ -1,0 +1,135 @@
+name: Exact closed-package native qualification (no publication)
+on:
+  push:
+    branches: [audit/lean-closed-package-native-20261208]
+permissions:
+  contents: read
+  actions: read
+env:
+  CANDIDATE_SHA: 2cd09a6fb6a69748af07c6c1b416fd1736d2498e
+  ARCHIVE_SHA256: b6817ec5e6c4814555b674e11fbfb91f6296b5742247a1165666d625875ad6c5
+  PACKAGE_VERSION: 0.7.0
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: terminal
+            client: none
+            shell: bash
+          - lane: kubectl
+            client: v1.32.2
+            shell: bash
+          - lane: kubectl
+            client: v1.32.2
+            shell: zsh
+          - lane: kubectl
+            client: v1.37.0
+            shell: bash
+          - lane: kubectl
+            client: v1.37.0
+            shell: zsh
+    name: ${{ matrix.lane }} / ${{ matrix.client }} / ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: closed-release-2cd09a6fb6a69748af07c6c1b416fd1736d2498e
+          run-id: 47950099287
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/exact-release
+      - name: Verify archive and install without rebuilding
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          stage="$RUNNER_TEMP/exact-release"
+          python3 scripts/verify-release-archive.py "$stage" "$CANDIDATE_SHA" "$PACKAGE_VERSION" "$ARCHIVE_SHA256"
+          consumer="$RUNNER_TEMP/consumer"
+          mkdir "$consumer"
+          printf '{"name":"lean-native-audit","private":true,"version":"1.0.0"}\n' > "$consumer/package.json"
+          npm install --prefix "$consumer" "$stage/hugr-lean-$PACKAGE_VERSION.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false
+          lean="$consumer/node_modules/.bin/hugr-lean"
+          test "$("$lean" --version)" = "$PACKAGE_VERSION"
+          echo "INSTALLED_LEAN=$lean" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/native-evidence"
+          STAGE="$stage" CONSUMER="$consumer" node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync,writeFileSync} from "node:fs";
+          import {join} from "node:path";
+          import {createHash} from "node:crypto";
+          const dir=process.env.STAGE, version=process.env.PACKAGE_VERSION;
+          const filename="hugr-lean-"+version+".tgz";
+          const bytes=readFileSync(join(dir,filename));
+          const sha256=createHash("sha256").update(bytes).digest("hex");
+          assert.equal(sha256,process.env.ARCHIVE_SHA256);
+          const metadata=JSON.parse(readFileSync(join(dir,"pack.json"),"utf8"))[0];
+          const record={source:process.env.CANDIDATE_SHA,filename,bytes:bytes.length,sha256,integrity:metadata.integrity,run:process.env.GITHUB_RUN_ID,runAttempt:process.env.GITHUB_RUN_ATTEMPT,externalModelRequests:0,scope:"exact closed rehearsal archive; not a release"};
+          writeFileSync(join(process.env.RUNNER_TEMP,"native-evidence/package-provenance.json"),JSON.stringify(record,null,2)+"\n");
+          JS
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby zsh strace ripgrep
+      - name: Native Docker and controlled curl fault preservation
+        if: matrix.lane == 'terminal'
+        run: |
+          set -euo pipefail
+          python3 scripts/docker_strace_build.py "$RUNNER_TEMP/docker-observer"
+          export LEAN_DOCKER_OBSERVER_MANIFEST="$RUNNER_TEMP/docker-observer/observer-build.json"
+          python3 scripts/docker-ps-native-smoke.py "$INSTALLED_LEAN" --output "$RUNNER_TEMP/docker-proof"
+          cp "$RUNNER_TEMP/docker-proof/receipt.json" "$RUNNER_TEMP/native-evidence/docker-receipt.json"
+          python3 scripts/curl-terminal-sigkill-smoke.py "$(command -v node)" "$(realpath "$INSTALLED_LEAN")" | tee "$RUNNER_TEMP/native-evidence/curl-receipt.json"
+      - name: Pinned kubectl client and captured fixture identity
+        if: matrix.lane == 'kubectl'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KUBE_CLIENT: ${{ matrix.client }}
+        run: |
+          set -euo pipefail
+          python3 scripts/kubectl-native-fixtures.py --client-version "$KUBE_CLIENT" --output "$RUNNER_TEMP/kube-fixtures" --download-client
+          python3 scripts/kubectl-native-test.py --fixtures "$RUNNER_TEMP/kube-fixtures" --require-sock-diag --receipt "$RUNNER_TEMP/native-evidence/kube-offline.json"
+      - name: Install pinned OpenCode for controlled local transport only
+        if: matrix.lane == 'kubectl' && matrix.shell == 'bash'
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/host-bin"
+          curl --fail --location --max-time 180 https://github.com/anomalyco/opencode/releases/download/v1.18.17/opencode-linux-x64.tar.gz -o "$RUNNER_TEMP/host-bin/opencode.tar.gz"
+          printf '%s  %s\n' 3f14a4c61c7f6b0d3b6d933d1d212e64e19683eba6fa453ad98e46303afe144a "$RUNNER_TEMP/host-bin/opencode.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/host-bin/opencode.tar.gz" -C "$RUNNER_TEMP/host-bin"
+          npm install --prefix "$RUNNER_TEMP/host-sdk" --ignore-scripts --no-audit --no-fund --save-exact @opencode-ai/plugin@1.18.17
+      - name: Qualify real kubectl, faults, recovery and local host transport
+        if: matrix.lane == 'kubectl'
+        env:
+          KUBE_CLIENT: ${{ matrix.client }}
+          KUBE_SHELL: ${{ matrix.shell }}
+        run: |
+          set -euo pipefail
+          host_args=()
+          if [[ "$KUBE_SHELL" == bash ]]; then
+            host_args=(--opencode "$RUNNER_TEMP/host-bin/opencode" --dependencies "$RUNNER_TEMP/host-sdk")
+          fi
+          python3 scripts/kubectl-native-proof.py --lean "$INSTALLED_LEAN" \
+            --kubectl "$RUNNER_TEMP/kube-fixtures/bin/kubectl" --client-version "$KUBE_CLIENT" --shell "$KUBE_SHELL" \
+            --fixtures "$RUNNER_TEMP/kube-fixtures" --output "$RUNNER_TEMP/kube-proof" \
+            --candidate-sha "$CANDIDATE_SHA" --package-provenance "$RUNNER_TEMP/native-evidence/package-provenance.json" "${host_args[@]}"
+          cp "$RUNNER_TEMP/kube-proof/qualification.json" "$RUNNER_TEMP/native-evidence/kube-qualification.json"
+      - name: Verify archive remained unchanged and retain bounded receipts
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/exact-release" "$CANDIDATE_SHA" "$PACKAGE_VERSION" "$ARCHIVE_SHA256"
+          git diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-closed-${{ matrix.lane }}-${{ matrix.client }}-${{ matrix.shell }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/native-evidence/
+          if-no-files-found: error
+          retention-days: 30
