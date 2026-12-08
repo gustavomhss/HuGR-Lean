@@ -50,6 +50,15 @@ A bare command does not execute it in this shell. A literal backslash-n is not L
 Do not split the command and LF into separate calls. Before submitting the call,
 check that chars ends with the LF. Only write_stdin may be called after the first
 exec_command. No additional exec_command, probes, setup, repair or alternate tools.
+After the exact command call, every subsequent write_stdin chars value must be
+either an empty string (to poll) or exactly exit followed by one decoded LF.
+Use this complete JSON argument object to close the shell, replacing only SESSION_ID:
+Closing call: {"session_id":SESSION_ID,"chars":"exit\\n","yield_time_ms":1000,"max_output_tokens":12000}
+Polling call: {"session_id":SESSION_ID,"chars":"","yield_time_ms":1000,"max_output_tokens":12000}
+Never send an explanation, answer, whitespace, shell prompt, another command,
+or a control character as terminal input. The terminal is not your final response.
+Do not send a second exit or a different line ending. Use the same session ID.
+Once the shell exits, respond as the assistant, not through write_stdin.
 The session is a persistent Bash shell: a session_id or "still running" means
 the shell is alive; it does not mean the gh command is still running.
 Inspect each result before deciding to poll. If a compact heading is present,
