@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const archive = process.argv[2];
@@ -20,7 +21,8 @@ const original = rows.slice(from, totals + 4).map(line => line
   .replace(/^##\[endgroup\]$/u, "::endgroup::"));
 const before = original.join("\n") + "\n";
 
-const cli = fileURLToPath(new URL("../../dist/cli/index.js", import.meta.url));
+const cli = process.env.LEAN_BENCH_CLI || fileURLToPath(new URL("../../dist/cli/index.js", import.meta.url));
+if (process.env.LEAN_BENCH_INPUT_SHA256) assert.equal(createHash("sha256").update(before).digest("hex"), process.env.LEAN_BENCH_INPUT_SHA256, "historical Turbo capture identity differs");
 function filter(exitCode) {
   const result = spawnSync(process.execPath, [cli, "filter", "--command", "turbo build",
     "--complete", "--exit-code", String(exitCode)], { input: before, encoding: "utf8", maxBuffer: 4 * 1024 * 1024 });
@@ -137,3 +139,9 @@ console.log(JSON.stringify({
   sourcemapExamples: samples,
   simulatedNonzeroExact: true,
 }, null, 2));
+
+// Optional exact paired text for the read-only performance ledger. The original evidence oracle above remains mandatory.
+if (process.env.LEAN_BENCH_OUTPUT_DIR) {
+  writeFileSync(join(process.env.LEAN_BENCH_OUTPUT_DIR, "native.txt"), before);
+  writeFileSync(join(process.env.LEAN_BENCH_OUTPUT_DIR, "lean.txt"), after);
+}

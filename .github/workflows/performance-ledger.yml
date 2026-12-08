@@ -2,6 +2,15 @@ name: Published 0.8.0 performance ledger
 on:
   push:
     branches: [benchmark/performance-ledger-v080]
+    paths:
+      - 'scripts/performance-ledger.mjs'
+      - 'scripts/performance-ledger-metrics*'
+      - 'scripts/performance-ledger-inventory.mjs'
+      - 'scripts/benchmark*.mjs'
+      - 'tests/fixtures/structured-public-cases.ts'
+      - 'fixtures/**'
+      - 'docs/FEATURES.md'
+      - '.github/workflows/performance-ledger.yml'
   workflow_dispatch:
 permissions:
   contents: read

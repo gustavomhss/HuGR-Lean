@@ -1,0 +1,89 @@
+name: Published 0.8.0 extension measurements
+on:
+  push:
+    branches: [benchmark/performance-ledger-v080]
+    paths:
+      - 'scripts/performance-ledger-extensions.mjs'
+      - 'scripts/real-world/turbo-warnings.mjs'
+      - '.github/workflows/performance-ledger-extensions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [docker, turbo, kubernetes, http-json]
+    env:
+      LEAN_VERIFIED_ARCHIVE_SHA256: e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687
+      CANDIDATE_SHA: 624da70d48e601b9e602790db987ecf7e57284d3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install exact published artifact and benchmark-only tokenizer
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/ext-tools" "$RUNNER_TEMP/ext-consumer" "$RUNNER_TEMP/ext-input"
+          curl -q -fsS --proto '=https' --max-time 120 --max-filesize 67108864 https://registry.npmjs.org/hugr-lean/-/hugr-lean-0.8.0.tgz -o "$RUNNER_TEMP/ext-tools/lean.tgz"
+          printf '%s  %s\n' "$LEAN_VERIFIED_ARCHIVE_SHA256" "$RUNNER_TEMP/ext-tools/lean.tgz" | sha256sum -c -
+          npm install --prefix "$RUNNER_TEMP/ext-consumer" --ignore-scripts --no-audit --no-fund --package-lock=false "$RUNNER_TEMP/ext-tools/lean.tgz"
+          npm install --prefix "$RUNNER_TEMP/ext-tools" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
+          test "$("$RUNNER_TEMP/ext-consumer/node_modules/.bin/hugr-lean" --version)" = 0.8.0
+      - name: Same-invocation Docker terminal measurements with native oracle
+        if: matrix.lane == 'docker'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby strace ripgrep
+          python3 scripts/docker_strace_build.py "$RUNNER_TEMP/docker-observer"
+          export LEAN_DOCKER_OBSERVER_MANIFEST="$RUNNER_TEMP/docker-observer/observer-build.json"
+          python3 scripts/docker-ps-native-smoke.py "$RUNNER_TEMP/ext-consumer/node_modules/.bin/hugr-lean" --output "$RUNNER_TEMP/ext-input/docker"
+      - name: Retrieve and verify the pinned historical large Turbo report
+        if: matrix.lane == 'turbo'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/ext-input"
+          if gh run view 47321529831 --repo hexclave/hexclave --log > "$out/hexclave.log"; then
+            export LEAN_BENCH_CLI="$RUNNER_TEMP/ext-consumer/node_modules/hugr-lean/dist/cli/index.js"
+            export LEAN_BENCH_INPUT_SHA256=12cabdea2a9cc0de21c7cc6c204bcaa835ea1814e918a87f7c7d93f87b675cee
+            export LEAN_BENCH_OUTPUT_DIR="$out"
+            node scripts/real-world/turbo-warnings.mjs "$out/hexclave.log" > "$out/proof.json"
+            printf '{"available":true}\n' > "$out/status.json"
+          else
+            printf '{"available":false,"reason":"historical public log unavailable; no substitute"}\n' > "$out/status.json"
+          fi
+      - name: Verify original Kubernetes capture archives
+        if: matrix.lane == 'kubernetes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for version in v1.32.2 v1.37.0; do
+            python3 scripts/kubectl-native-fixtures.py --client-version "$version" --output "$RUNNER_TEMP/ext-input/$version"
+          done
+      - name: Measure exact package outputs
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          input="$RUNNER_TEMP/ext-input"
+          if [[ "$LANE" == docker ]]; then input="$input/docker"; fi
+          node --import tsx scripts/performance-ledger-extensions.mjs "$LANE" "$RUNNER_TEMP/ext-consumer/node_modules/hugr-lean" "$RUNNER_TEMP/ext-tools" "$input" "$RUNNER_TEMP/ext-results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: performance-extension-${{ matrix.lane }}-${{ github.sha }}
+          path: ${{ runner.temp }}/ext-results
+          if-no-files-found: error
+          retention-days: 90
