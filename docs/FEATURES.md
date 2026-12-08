@@ -1,6 +1,6 @@
 # Feature ledger
 
-**Delivery-source inventory, 7 December 2026.** This is the canonical map of registered
+**Delivery-source inventory, 8 December 2026.** This is the canonical map of registered
 features, execution routes, evidence-only families and research dispositions.
 Published package: **v0.7.0**; later integrated changes are not a new release.
 See [delivery](DELIVERY.md), [release preparation](RELEASE.md), [coverage contracts](COVERAGE.md),
@@ -116,7 +116,7 @@ is the executable/argv/configuration contract, not this inventory.
 | `turbo` | Integrated, unreleased: complete captured stdout; direct interactive stays native. |
 | `curl` | Integrated, unreleased: literal foreground HTTPS JSON; ordinary pipes/files native. |
 | `kubectl` | Integrated, unreleased: bounded Linux Pod JSON v2 and exact self-contained recovery. |
-| `gh` | Registered in this unmerged candidate only: bounded foreground matrix-log view, verified raw receipt and exact recovery; full qualification pending. |
+| `gh` | Registered in this unmerged candidate only: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. Ordinary non-TTY Codex/OpenCode routes stay native; no universal host claim. See the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |
 
 Configured Zsh shell selection and managed terminal are separate entry paths, not extra
 `globalPrograms` IDs. Installed native proof is route-specific; do not extrapolate hosts.
@@ -190,7 +190,7 @@ Corpus classification is not the same as separately qualified native Bun/Vite/et
 
 | Capability | Current disposition | Evidence |
 | --- | --- | --- |
-| GitHub Actions matrix logs | Unmerged candidate #217 (successor to #193); registered route is not shipped or fully qualified | [research](RESEARCH.md#github-actions-matrix-logs) |
+| GitHub Actions matrix logs | Unmerged candidate #217 (successor to #193): foreground terminal compaction/recovery is the supported candidate surface; Codex ordinary direct and other unqualified non-TTY hosts remain native passthrough. Final exact-tree conjunction is pending. | [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) |
 | Kafka search and multi-hop copy | HOLD, absent from default automatic registry | [research](RESEARCH.md#kafka-and-multi-hop) |
 | Named-field and JSON packing | HOLD / incomplete; historical negative utility evidence preserved | [research](RESEARCH.md#kafka-and-multi-hop) |
 | Guarded request transport / Git context | Research PASS: #218, 18 real receipts, 71.89% complete tokens, all 288 facts and nine answer pairs exact; not enabled | [terminal report](plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md) |
