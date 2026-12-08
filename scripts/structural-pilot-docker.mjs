@@ -97,6 +97,10 @@ function options(field,vs,n,eol,work){
   return models;
 }
 export function propose(raw,tsv){
+  if(typeof raw!=="string"||typeof tsv!=="string"||size(raw)>131072||size(tsv)>131072)return;
+  if(!/^[\x20-\x7e\t\r\n]*$/.test(tsv)||!tsv.endsWith("\n"))return;
+  const lines=tsv.slice(0,tsv.endsWith("\r\n")?-2:-1).split(/\r?\n/);
+  if(lines.length<2||lines.length>257||lines.some(x=>x.length>2048||x.split("\t").length!==7))return;
   const work=createWorkBudget();
   const ending=tsv.includes("\r\n")?"\r\n":"\n",eol=ending==="\r\n"?"CRLF":"LF";
   const [head,...rows]=tsv.slice(0,-ending.length).split(ending).map(r=>r.split("\t"));
@@ -124,9 +128,5 @@ export function propose(raw,tsv){
 }
 
 export function pilotDocker(raw,tsv){
-   if(typeof raw!=="string"||typeof tsv!=="string"||size(raw)>131072||size(tsv)>131072)return;
-   if(!/^[\x20-\x7e\t\r\n]*$/.test(tsv)||!tsv.endsWith("\n"))return;
-   const lines=tsv.slice(0,tsv.endsWith("\r\n")?-2:-1).split(/\r?\n/);
-   if(lines.length<2||lines.length>257||lines.some(x=>x.length>2048||x.split("\t").length!==7))return;
    try{const view=propose(raw,tsv);if(view&&size(view)<size(raw))return view;}catch(e){if(e instanceof assert.AssertionError||e instanceof EncoderWorkLimit)return;throw e;}
  }
