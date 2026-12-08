@@ -99,6 +99,22 @@ jobs:
           PY
       - name: Run adversarial deterministic encoder work controls
         run: node scripts/structural-work-qualification.mjs "$RUNNER_TEMP/admission-evidence/work-controls.json"
+      - name: Check production architecture and compiled candidate
+        run: |
+          set -euo pipefail
+          node --import tsx --test tests/architecture-ledger.test.ts
+          node scripts/structural-runtime-candidate.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" dist "$RUNNER_TEMP/admission-evidence/compiled-receipt.json"
+      - name: Check independently installed candidate archive
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/structural-pack" "$RUNNER_TEMP/structural-consumer"
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/structural-pack" > "$RUNNER_TEMP/structural-pack/pack.json"
+          archive=$(find "$RUNNER_TEMP/structural-pack" -maxdepth 1 -type f -name '*.tgz')
+          test -n "$archive"
+          sha256sum "$archive"
+          npm install --prefix "$RUNNER_TEMP/structural-consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$archive"
+          node scripts/structural-runtime-candidate.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/structural-consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/admission-evidence/installed-receipt.json"
+          cmp "$RUNNER_TEMP/admission-evidence/compiled-receipt.json" "$RUNNER_TEMP/admission-evidence/installed-receipt.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: fixed-policy-receipt
