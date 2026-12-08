@@ -294,7 +294,10 @@ def native_config(area):
         "log_dir": str(area / "codex-logs"), "sqlite_home": str(area / "codex-state")}
 
 
-def model_run(args, env, area, cache, gh_cache, sessions, receipt):
+def model_run(args, env, area, cache, gh_cache, sessions, receipt, *, prompt=None, verifier=None, trace_syscalls=None):
+    # Explicit opt-in for the independent direct-command diagnostic; original proof defaults unchanged.
+    prompt = PROMPT if prompt is None else prompt
+    verifier = transcript_proof if verifier is None else verifier
     project = area / "project"
     project.mkdir(mode=0o700)
     config = native_config(area)
@@ -303,9 +306,9 @@ def model_run(args, env, area, cache, gh_cache, sessions, receipt):
         argv += ["-c", key + "=" + json.dumps(value, ensure_ascii=False)]
     argv += ["exec", "--json", "--color", "never", "--sandbox", "workspace-write",
              "--skip-git-repo-check", "--cd", str(project), "--add-dir", str(cache), "--add-dir", str(gh_cache),
-             "--model", args.model, PROMPT]
+             "--model", args.model, prompt]
     prefix = area / "native-model.trace"
-    syscalls = ("execve", "read", "write", "writev", "clone", "clone3", "exit", "exit_group", *PS_SETUP_SYSCALLS)
+    syscalls = trace_syscalls if trace_syscalls is not None else ("execve", "read", "write", "writev", "clone", "clone3", "exit", "exit_group", *PS_SETUP_SYSCALLS)
     trace = [shutil.which("strace"), "--kill-on-exit", "--decode-pids=pidns", "-qq", "-ff", "-ttt", "-y", "-v", "-xx",
              "-s", "1048576", "-e", "trace=" + ",".join(syscalls),
              "-o", str(prefix), "/bin/bash", "-lc", shlex.join(argv)]
@@ -333,7 +336,7 @@ def model_run(args, env, area, cache, gh_cache, sessions, receipt):
     finished = time.time()
     receipt["inference"] = {"exitCode": process.returncode, "elapsedMs": round((finished - started) * 1000, 1),
                             "timedOut": timed_out, "timeoutSeconds": MODEL_TIMEOUT_SECONDS,
-                            "promptSHA256": SHA(PROMPT.encode()),
+                            "promptSHA256": SHA(prompt.encode()),
                             "hardDeadlineUTC": datetime.fromtimestamp(started + MODEL_TIMEOUT_SECONDS, timezone.utc).isoformat(),
                             "stdoutBytes": len(output), "stderrBytes": len(errors),
                             "providerWireCaptured": False, "telemetryDisabled": True,
@@ -370,7 +373,7 @@ def model_run(args, env, area, cache, gh_cache, sessions, receipt):
         check(stamps and all(started - 2 <= stamp <= finished + 2 for stamp in stamps), "native rollout events are stale")
         receipt["inference"]["proofStage"] = "native_transcript"
         try:
-            proof = transcript_proof(rollout, live, args.model, project, PROMPT, allow_native_output=True)
+            proof = verifier(rollout, live, args.model, project, prompt, allow_native_output=True)
         except ProofError as error:
             if str(error) == "model changed native shell options":
                 receipt["nativeTranscriptDiagnostic"] = codex_exec_options_diagnostic(rollout)
@@ -379,7 +382,7 @@ def model_run(args, env, area, cache, gh_cache, sessions, receipt):
             raise
         receipt["inference"].update({"liveJSONLSHA256": SHA(output), "rolloutSHA256": SHA(data),
                                     "newSessionFile": True, "eventsInsideProcessWindow": True,
-                                    "promptSHA256": SHA(PROMPT.encode())})
+                                    "promptSHA256": SHA(prompt.encode())})
         receipt["inference"]["proofStage"] = "native_transcript_verified"
     finally:
         # Remove only the exact new proof session, never existing user sessions.
