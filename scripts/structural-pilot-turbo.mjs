@@ -1,5 +1,6 @@
 // Experimental bounded structural pilot; selection uses UTF-8 size, never a tokenizer oracle.
 import assert from 'node:assert/strict';
+import {boundFields, commonPrefix, createWorkBudget, EncoderWorkLimit} from './structural-work-budget.mjs';
 import {decodeVectorView} from './showcase-vector-decoder.mjs';
 const size=s=>Buffer.byteLength(s,'utf8');
 const cost=x=>size(JSON.stringify(x));
@@ -7,7 +8,8 @@ const columns=["CONTAINER ID","IMAGE","COMMAND","CREATED","STATUS","PORTS","NAME
 const guide='Row i: join parts; strings literal; ["v",...] values (numbers decimal); ["r",start,step,width?] decimal range; ["c",...] cycle; {"g":[[count,indices,pattern],...]} groups (0-based indices); ["@",id] vector alias.';
 function scalar(s){const n=Number(s);return Number.isSafeInteger(n)&&Math.abs(n)<=1e12&&String(n)===s?n:s;}
 function pick(options){return options.reduce((a,b)=>cost(b)<cost(a)?b:a);}
-function vector(values){
+function vector(values,work){
+  work.charge(40*values.reduce((sum,v)=>sum+v.length+1,0));
   const opts=[["v",...values.map(scalar)]];
   for(let p=1;p<Math.min(values.length,32);p++){
     if(values.every((v,i)=>v===values[i%p])){
@@ -23,30 +25,27 @@ function vector(values){
   }
   return pick(opts);
 }
-function prefix(values){
-  let p=values[0];
-  for(const v of values)while(!v.startsWith(p))p=p.slice(0,-1);
-  return p;
-}
+const prefix=commonPrefix;
 function suffix(values){
   return [...prefix(values.map(v=>[...v].reverse().join("")))].reverse().join("");
 }
-const part=values=>values.every(v=>v===values[0])?values[0]:vector(values);
+const part=(values,work)=>values.every(v=>v===values[0])?values[0]:vector(values,work);
 function shape(s){return JSON.stringify(s.split(/([0-9]+)/).filter((_,i)=>i%2===0));}
-function pattern(values,allowGroups=true){
+function pattern(values,work,allowGroups=true){
+  boundFields(values,work);
   if(values.every(v=>v===values[0]))return values[0];
-  const opts=[[vector(values)]];
+  const opts=[[vector(values,work)]];
   const p=prefix(values),q=suffix(values);
   for(const [a,b] of [[p,""],["",q],[p,q]]){
     if(!a&&!b||a.length+b.length>Math.min(...values.map(s=>s.length)))continue;
     const inner=values.map(s=>s.slice(a.length,s.length-b.length));
-    opts.push([...(a?[a]:[]),part(inner),...(b?[b]:[])]);
+    opts.push([...(a?[a]:[]),part(inner,work),...(b?[b]:[])]);
   }
   const splits=values.map(v=>v.split(/([0-9]+)/));
   if(splits.every(row=>row.length===splits[0].length&&row.every((x,i)=>i%2===1||x===splits[0][i]))){
     const parts=[];
     for(let i=0;i<splits[0].length;i++){
-      const value=part(splits.map(row=>row[i]));
+      const value=part(splits.map(row=>row[i]),work);
       if(value==="")continue;
       if(typeof value==="string"&&typeof parts.at(-1)==="string")parts[parts.length-1]+=value;
       else parts.push(value);
@@ -57,7 +56,7 @@ function pattern(values,allowGroups=true){
     const groups=new Map();
     values.forEach((v,i)=>{const key=shape(v);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(i);});
     if(groups.size>=2&&groups.size<=8&&groups.size<values.length){
-      opts.push({g:[...groups.values()].map(ids=>[ids.length,vector(ids.map(String)),pattern(ids.map(i=>values[i]),false)])});
+      opts.push({g:[...groups.values()].map(ids=>[ids.length,vector(ids.map(String),work),pattern(ids.map(i=>values[i]),work,false)])});
     }
   }
   return pick(opts);
@@ -82,14 +81,18 @@ function mapVectors(config,fn){
   return config.kind==="docker"?{...config,fields:config.fields.map(mapPattern)}:
     {...config,parts:config.parts.map(mapPattern)};
 }
-function share(config){
+function share(config,work){
   let defs=[],view=render(config,defs),best=size(view);
   for(let step=0;step<32;step++){
+    const shapeSize=JSON.stringify(config).length+JSON.stringify(defs).length+1;
+    work.charge(shapeSize*4);
     const counts=new Map();
     mapVectors(config,v=>{if(v[0]!=="@"){const key=JSON.stringify(v);counts.set(key,(counts.get(key)??0)+1);}return v;});
     let winner;
     for(const [key,n] of counts){
       if(n<2||defs.some(v=>JSON.stringify(v)===key))continue;
+      // Charge each complete candidate traversal before constructing it.
+      work.charge(shapeSize*6+key.length*2);
       const nextDefs=[...defs,JSON.parse(key)];
       const trial=mapVectors(config,v=>JSON.stringify(v)===key?["@",nextDefs.length]:v);
       const next=render(trial,nextDefs),tokens=size(next);
@@ -101,6 +104,7 @@ function share(config){
   return view;
 }
 export function turbo(raw){
+  const work=createWorkBudget();
   const lines=raw.match(/[^\n]*\n|[^\n]+$/g)??[];
   assert.equal(lines.join(""),raw);
   const start=lines.findIndex(line=>/^::group::[^\r\n]+\r?\n$/.test(line));
@@ -120,11 +124,11 @@ export function turbo(raw){
   if(lines.slice(i).some(l=>/^::(?:group|endgroup)::/.test(l)))return;
   const parts=[];
   for(let k=0;k<blocks[0].length;k++){
-    const p=pattern(blocks.map(b=>b[k]));
+    const p=pattern(blocks.map(b=>b[k]),work);
     if(typeof p==="string"&&typeof parts.at(-1)==="string")parts[parts.length-1]+=p;
     else parts.push(p);
   }
-  const view=share({kind:"turbo",n:blocks.length,prefix:lines.slice(0,start).join(""),suffix:lines.slice(i).join(""),parts});
+  const view=share({kind:"turbo",n:blocks.length,prefix:lines.slice(0,start).join(""),suffix:lines.slice(i).join(""),parts},work);
   const decoded=decodeVectorView(view);
   assert.equal(decoded.kind,"turbo");assert.equal(decoded.raw,raw);
   assert.throws(()=>decodeVectorView(view.replace("\nPrefix=","\nUnexpected=")));
@@ -134,5 +138,5 @@ export function turbo(raw){
 export function pilotTurbo(raw){
    if(typeof raw!=="string"||size(raw)>131072||!raw.endsWith("\n"))return;
    const lines=raw.split("\n");if(lines.length>4096||lines.some(x=>size(x)>2048)||lines.filter(x=>x.startsWith("::group::")).length>64)return;
-   try{const view=turbo(raw);if(view&&size(view)<size(raw))return view;}catch(e){if(e instanceof assert.AssertionError)return;throw e;}
+   try{const view=turbo(raw);if(view&&size(view)<size(raw))return view;}catch(e){if(e instanceof assert.AssertionError||e instanceof EncoderWorkLimit)return;throw e;}
  }
