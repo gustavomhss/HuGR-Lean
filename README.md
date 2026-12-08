@@ -48,6 +48,8 @@ It is distinct from conservative native/CLI filtering. Select lossless mode for 
 conservative contract; see the
 [OpenCode setup and recovery guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/opencode/MANUAL.md).
 
+For agent-specific usage and recovery instructions, see the [operational skill](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/skills/hugr-lean/SKILL.md). It is repository documentation, not automatically registered by npm installation.
+
 ## What the agent receives
 
 A numbered ripgrep search can print the same file path on every matching line.
@@ -117,7 +119,7 @@ and [architecture map](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gi
 
 ## Standalone use
 
-The unreleased [GitHub Actions matrix-log candidate](docs/GH-ACTIONS-LOGS-ACCEPTANCE.md)
+The unreleased [GitHub Actions matrix-log candidate](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-ACCEPTANCE.md)
 adds a bounded view of supported `gh run view --log` and `--log-failed` terminal
 captures after one activation. It puts original failure evidence and corresponding
 job locations first, and prints a verified local receipt for the complete original.

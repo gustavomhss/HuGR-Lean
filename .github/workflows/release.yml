@@ -117,6 +117,10 @@ jobs:
           artifact="hugr-lean-$VERSION.tgz"
           printf '%s  %s\n' "$ARCHIVE_DIGEST" "$artifact" | sha256sum -c -
           npm publish "./$artifact" --ignore-scripts --provenance --access public
+      - name: Verify published npm bytes before creating GitHub release
+        run: |
+          set -euo pipefail
+          bash scripts/npm-registry-readback.sh "$VERSION" "$ARCHIVE_DIGEST" "$RUNNER_TEMP/release-package/hugr-lean-$VERSION.tgz"
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}

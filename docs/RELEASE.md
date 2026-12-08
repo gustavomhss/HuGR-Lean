@@ -74,7 +74,13 @@ match their pinned identities; missing/expired evidence fails closed rather
 than permitting a substitute. The publish job downloads that archive and independently
 validates the same closed handoff before publishing it without lifecycle scripts;
 it does not rebuild the package with publication privileges. A registry lookup
-failure or moved/missing tag must stop publication. See the [release gate](../.github/workflows/release.yml)
+failure or moved/missing tag must stop publication. After npm publish succeeds,
+the read-only [registry readback](../scripts/npm-registry-readback.sh) retrieves
+exact-version metadata and a fresh archive from the public npm registry, verifies
+package name/version, the expected registry URL, SHA-1 and SHA-512 integrity and
+byte-for-byte identity with the checked tarball. GitHub release creation cannot
+run if that check fails. A registry propagation error is a recovery case, not
+permission to publish again. See the [release gate](../.github/workflows/release.yml)
 and [candidate checks](../.github/workflows/release-checks.yml).
 
 Before tagging a new version, reconcile all current status surfaces (README,
@@ -87,7 +93,8 @@ installed-host gates on the final candidate. A Linux-only rehearsal is not a
 three-platform release or evidence of universal host support.
 
 npm publication and GitHub release creation are separate operations. If npm
-succeeds but release creation fails, do not rerun publication or repack. Verify
+succeeds but registry readback or release creation fails, do not rerun publication
+or repack. Verify
 the published tarball against the retained exact artifact digest, confirm the
 original tag binding and recover the GitHub release assets/notes through a
 separately authorized recovery action. The archive is retained for 30 days by

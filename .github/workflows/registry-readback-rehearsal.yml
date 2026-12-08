@@ -1,0 +1,26 @@
+name: Registry readback rehearsal (no publication)
+on:
+  push:
+    branches: [audit/lean-registry-readback-20261208]
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: python3 scripts/verify-npm-readback-test.py -v
+      - name: Rehearse on published historical v0.7.0 without publishing
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/hugr-lean-0.7.0.tgz"
+          curl --fail --silent --show-error --location --max-time 120 --max-filesize 67108864 --proto '=https' --proto-redir '=https' \
+            https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.7.0/hugr-lean-0.7.0.tgz -o "$archive"
+          bash scripts/npm-registry-readback.sh 0.7.0 146144d8fc1890195f1c1816c3c7051747d032a6c788b4186dbab2709d1beea1 "$archive"
+      - run: node scripts/check-documentation.mjs
