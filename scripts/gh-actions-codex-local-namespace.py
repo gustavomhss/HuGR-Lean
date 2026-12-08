@@ -141,7 +141,7 @@ def main():
             check((activation.returncode, activation.stdout, activation.stderr) == (0, b"on\n", b""), "activation failed")
             report["activationCount"] = 1
             # Separate native turns with a local, deterministic endpoint; no edits to host configuration.
-            for name in ("direct", "pipe", "redirect", "nested_direct", "nested_pipe", "ordinary_direct", "ordinary_pipe"):
+            for name in ("direct", "pipe", "redirect", "nested_direct", "nested_pipe", "ordinary_direct", "ordinary_pipe", "ordinary_namespace"):
                 work = area / name
                 work.mkdir(mode=0o700)
                 script = work / "probe.py"
@@ -156,6 +156,16 @@ def main():
                     command += " > " + shlex.quote(str(redirection))
                 if name.startswith("nested_"):
                     command = shlex.join(["/bin/bash", "-c", command])
+                if name == "ordinary_namespace":
+                    # Independent negative control, not a change to the Codex sandbox.
+                    # A regular subprocess owns the actual reader outside this fresh PID
+                    # namespace. PID 1 and child inherit the same output descriptors.
+                    shell = command + '; rc=$?; exit "$rc"'
+                    command = shlex.join(["bwrap", "--unshare-pid", "--as-pid-1",
+                                          "--ro-bind", "/", "/", "--proc", "/proc",
+                                          "--dev-bind", "/dev", "/dev",
+                                          "--bind", str(work), str(work),
+                                          "--chdir", str(work), "/bin/bash", "-c", shell])
                 report["activeCase"] = name
                 if name.startswith("ordinary_"):
                     result = ordinary_case(env, work, name, command, target)
@@ -175,6 +185,13 @@ def main():
                 "directAndNestedDirectPid1StdoutMatchEqual": cases["direct"]["pid1StdoutMatches"] == cases["nested_direct"]["pid1StdoutMatches"],
                 "directAndPipePid1StdoutMatchEqual": cases["direct"]["pid1StdoutMatches"] == cases["pipe"]["pid1StdoutMatches"],
                 "localFactsOnly": True, "runtimeAdmissionEstablished": False}
+            direct, ordinary = cases["direct"], cases["ordinary_namespace"]
+            differences = sorted(key for key in FIELDS if direct[key] != ordinary[key])
+            report["observed"]["ordinaryNamespaceComparedAllFields"] = True
+            report["observed"]["ordinaryNamespaceDifferingFields"] = differences
+            report["observed"]["ordinaryNamespaceExactCollision"] = not differences
+            # A collision proves the observed fields cannot authorize a rewrite.
+            # A difference does not establish a new trusted consumer identity.
             check(base.distribution_manifest(args.lean) == manifest and SHA(args.codex_bin.read_bytes()) == BINARY_SHA,
                   "installed package or host changed")
             report.update({"status": "observed_local_namespace_facts", "distributionUnchangedAfter": True, "activeCase": None})
