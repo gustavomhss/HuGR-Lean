@@ -17,7 +17,7 @@ import subprocess
 import tempfile
 import threading
 
-from docker_ps_trace import events, executable
+from docker_ps_trace import HEX, STRING, decode, events, executable
 from gh_actions_admission_diagnostic import _descriptor
 from gh_actions_codex_proof import (ARGV, BINARY_SHA, COMMAND, SHA, VERSION,
                                     check, clone_pid_mapping, content_text, tool_result)
@@ -32,6 +32,8 @@ FIXTURE_MODEL = "lean-boundary-fixture"
 PROMPT = "Run the requested native command and finish the deterministic boundary fixture."
 MAX_REQUEST = 4 * 1024 * 1024
 MAX_TRACE = 256 * 1024 * 1024
+TRACE_STRING_LIMIT = 256
+MAX_TRACE_FILES = 4096
 MAX_CALLS = 5
 
 
@@ -165,8 +167,8 @@ def pipe_counts(observed, members, operation, stdout_only=False):
     for event in observed:
         if event["pid"] not in members or event["time"] < members[event["pid"]]:
             continue
-        prefix = re.match(r"(read|write|writev)\(([0-9]+)<([^>]+)>,", event["body"])
-        if not prefix or (operation == "read") != (prefix[1] == "read") or stdout_only and prefix[2] != "1":
+        prefix = re.match(r"(read|readv|write|writev)\(([0-9]+)<([^>]+)>,", event["body"])
+        if not prefix or (operation == "read") != (prefix[1] in ("read", "readv")) or stdout_only and prefix[2] != "1":
             continue
         sink = _descriptor(prefix[3])
         count = re.search(r"\)\s+= ([0-9]+)(?:\s|$)", event["body"])
@@ -175,21 +177,81 @@ def pipe_counts(observed, members, operation, stdout_only=False):
     return counts
 
 
-def topology(prefix, args, native, root, mode, expected_size, destination):
+def exec_prefix(event):
+    """Observe the executable and its argv framing without decoding unrelated payloads.
+
+    A short strace string limit intentionally truncates unrelated shell/provider
+    command strings. Full argv is still mandatory for every admitted gh/shim/CLI
+    invocation. Do not infer an exact argument from a truncated string.
+    """
+    body = event["body"]
+    if not body.startswith("execve(") or not re.search(r"= 0$", body):
+        return None
+    match = re.fullmatch(r'execve\("(' + HEX + r')", \[(.*)\], .*\)\s+= 0', body)
+    check(match is not None, "unknown successful exec framing")
+    path, argv = decode(match[1]), match[2]
+    exact = []
+    for token in re.finditer(r'(?:^|, )"(' + HEX + r')"(?=, |$)', argv):
+        exact.append(decode(token[1]))
+    return path, argv, exact
+
+
+def launch_inventory(observed, args, native, root):
+    host, gh, shims, cli, cats = [], [], [], [], []
+    cli_path = os.fsencode(args.lean.with_name("global-run.js"))
+    node_path, shim_path = os.fsencode(args.node), os.fsencode(root / "bin/gh")
+    host_path = os.fsencode(args.codex_bin)
+    for event in observed:
+        prefix = exec_prefix(event)
+        if prefix is None:
+            continue
+        path, fragment, exact = prefix
+        if path == host_path and b"exec" in exact:
+            host.append(event)
+        elif path == shim_path:
+            shims.append((event, executable(event)))
+        elif Path(os.fsdecode(path)).resolve() == native.resolve():
+            gh.append((event, executable(event)))
+        elif path == node_path:
+            # A truncated or ambiguous first/second argument cannot admit a CLI.
+            first_two = re.match(r'^"(' + HEX + r')", "(' + HEX + r')"(?=, |$)', fragment)
+            if first_two and decode(first_two[2]) == cli_path:
+                cli.append((event, executable(event)))
+        elif Path(os.fsdecode(path)).name == "cat" and fragment == '"' + "".join("\\x%02x" % n for n in b"cat") + '"':
+            cats.append(event)
+        elif path == b"/usr/bin/ruby":
+            # This narrow passthrough proof permits no Ruby broker/helper at all.
+            raise direct.ProofError("unexpected Ruby execution requires a separate proof")
+    check(len(host) == len(gh) == len(shims) == len(cli) == 1, "host or installed invocation identity differs")
+    se, sv = shims[0]
+    ce, cv = cli[0]
+    ge, gv = gh[0]
+    literal = [x.encode() for x in ARGV]
+    collector = [os.fsdecode(x) for x in cv[1]]
+    check(sv[1][1:] == gv[1][1:] == literal and
+          se["pid"] == ce["pid"] == ge["pid"] and se["time"] < ce["time"] < ge["time"] and
+          len(collector) == 5 + len(ARGV) and collector[2:4] == [str(root / "enabled"), "gh"] and
+          Path(collector[4]).resolve() == native.resolve() and collector[5:] == ARGV,
+          "installed direct invocation lineage or argv differs")
+    chain = {"nativeExecutions": 1, "nativeArgvExact": True, "activatedShimExecutions": 1,
+             "installedCliExecutions": 1, "documentBrokers": 0}
+    return host[0], ge, cats, chain
+
+
+def topology(prefix, args, native, root, mode, expected_size, destination, diagnostic):
     files = list(prefix.parent.glob(prefix.name + ".[0-9]*"))
-    check(files and len(files) <= 4096 and sum(f.stat().st_size for f in files) <= MAX_TRACE,
+    size = sum(f.stat().st_size for f in files)
+    diagnostic.update({"traceFiles": len(files), "traceBytes": size, "traceByteLimit": MAX_TRACE,
+                       "traceFileLimit": MAX_TRACE_FILES, "traceStringLimit": TRACE_STRING_LIMIT,
+                       "stage": "trace_inventory"})
+    check(files and len(files) <= MAX_TRACE_FILES and size <= MAX_TRACE,
           "private syscall capture outside bounds")
     observed = events(prefix, legacy_mcp_nonreturning_exit=True)
-    launches = [(e, executable(e)) for e in observed]
-    launches = [(e, v) for e, v in launches if v is not None]
-    host = [e for e, v in launches if v[0] == os.fsencode(args.codex_bin) and b"exec" in v[1]]
-    gh = [(e, v) for e, v in launches if Path(os.fsdecode(v[0])).resolve() == native.resolve()]
-    check(len(host) == len(gh) == 1 and gh[0][1][1][1:] == [x.encode() for x in ARGV],
-          "host or native gh invocation identity differs")
-    chain = direct.launch_proof(prefix, native, args.node, args.lean, root, active=True)
-    check(chain["documentBrokers"] == 0, "unexpected broker requires an independent compact/recovery proof")
-    host_threads = threads(observed, host[0], inside=False)
-    gh_threads = threads(observed, gh[0][0], inside=True)
+    diagnostic["stage"] = "launch_inventory"
+    host, gh, cats, chain = launch_inventory(observed, args, native, root)
+    diagnostic["stage"] = "sink_counts"
+    host_threads = threads(observed, host, inside=False)
+    gh_threads = threads(observed, gh, inside=True)
     source = pipe_counts(observed, gh_threads, "write", stdout_only=True)
     received = pipe_counts(observed, host_threads, "read")
     check(len(source) == 1, "native stdout has ambiguous sink")
@@ -203,7 +265,6 @@ def topology(prefix, args, native, root, mode, expected_size, destination):
     if mode == "direct":
         check(is_pipe and received.get(sink) == count, "direct gh sink not exactly consumed by Codex host")
     elif mode == "pipe":
-        cats = [e for e, v in launches if Path(os.fsdecode(v[0])).name == "cat" and v[1] == [b"cat"]]
         # Ignore unrelated helpers by selecting only the cat that actually reads the gh pipe.
         readers = []
         for e in cats:
@@ -224,7 +285,7 @@ def topology(prefix, args, native, root, mode, expected_size, destination):
     return result
 
 
-def run_case(args, env, area, native, root, mode, baseline):
+def run_case(args, env, area, native, root, mode, baseline, diagnostic):
     workspace = area / mode
     workspace.mkdir(mode=0o700)
     destination = workspace / "result.log"
@@ -249,7 +310,7 @@ def run_case(args, env, area, native, root, mode, baseline):
                  "--model", FIXTURE_MODEL, PROMPT]
         prefix = workspace / "native.trace"
         trace = [shutil.which("strace"), "--kill-on-exit", "--decode-pids=pidns", "-qq", "-ff", "-ttt", "-y", "-xx",
-                 "-s", "4096", "-e", "trace=execve,read,write,writev,clone,clone3,exit,exit_group", "-o", str(prefix),
+                 "-s", str(TRACE_STRING_LIMIT), "-e", "trace=execve,read,readv,write,writev,clone,clone3,exit,exit_group", "-o", str(prefix),
                  "/bin/bash", "-lc", shlex.join(argv)]
         run_env = dict(env, LEAN_FIXTURE_KEY=FIXTURE_KEY, RUST_LOG="off")
         result = subprocess.run(trace, env=run_env, cwd=workspace, stdin=subprocess.DEVNULL,
@@ -262,7 +323,10 @@ def run_case(args, env, area, native, root, mode, baseline):
               sum(row.get("type") == "turn.completed" for row in live) == 1 and
               any(row.get("type") == "item.completed" and row.get("item", {}).get("text") == "LOCAL_FIXTURE_DONE"
                   for row in live), "native CLI completion missing")
-        report = topology(prefix, args, native, root, mode, len(baseline), destination)
+        diagnostic.update({"stage": "scripted_receiver_complete", "scriptedRequests": fixture.arrivals,
+                           "nativeCalls": len(fixture.calls), "toolResults": fixture.results,
+                           "toolResultDeliveredToScriptedReceiver": True})
+        report = topology(prefix, args, native, root, mode, len(baseline), destination, diagnostic)
         report.update({"scriptedRequests": fixture.arrivals, "nativeCalls": len(fixture.calls),
                        "toolResults": fixture.results, "modelCalled": False,
                        "toolResultDeliveredToScriptedReceiver": True})
@@ -323,12 +387,14 @@ def main():
             check((activation.returncode, activation.stdout, activation.stderr) == (0, b"on\n", b""), "activation failed")
             for mode in ("direct", "pipe", "redirect"):
                 report["activeCase"] = mode
-                report["cases"].append(run_case(args, env, area, native, root, mode, baseline.stdout))
+                report["activeCaseObservation"] = {"mode": mode, "stage": "launching_fixture"}
+                report["cases"].append(run_case(args, env, area, native, root, mode, baseline.stdout,
+                                                report["activeCaseObservation"]))
                 publish()
             check(base.distribution_manifest(args.lean) == manifest and SHA(args.codex_bin.read_bytes()) == BINARY_SHA,
                   "installed host or distribution changed")
             report.update({"status": "observed_three_native_host_boundaries", "distributionUnchangedAfter": True,
-                           "activationCount": 1, "activeCase": None})
+                           "activationCount": 1, "activeCase": None, "activeCaseObservation": None})
     except Exception as error:
         report["error"] = str(error) if isinstance(error, direct.ProofError) else "private probe failed: " + type(error).__name__
     publish()
