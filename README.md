@@ -104,7 +104,7 @@ merged after that release; installing v0.7.0 from npm does not install them.
 | Turborepo | Captured successful build/lint reports; warnings by package | 40.27% fewer bytes in one 32-task replay |
 | HTTP JSON | Literal `curl -q -fsS` HTTPS foreground requests | 75.65% fewer local tokens across six fixed payloads |
 | Kubernetes | Explicit namespace, equality selector and Pod JSON | 67–76% fewer first-view tokens in four fixed cases; exact original-byte recovery |
-| GitHub Actions | Foreground Bash/Zsh matrix logs; #233 candidate adds qualified Linux Bash generic capture | 99.84% local output-token reduction in a pinned real matrix via the generic shell; exact original recovery |
+| GitHub Actions | Foreground Bash/Zsh matrix logs; #233 adds qualified Linux Bash generic capture | 99.84% local output-token reduction in a pinned real matrix via the generic shell; exact original recovery |
 
 These measurements use different workloads, units and capture boundaries; they
 are not a universal savings or speed claim. In particular, the Kubernetes
@@ -117,7 +117,7 @@ for denominators, source pins and negative controls.
 
 The delivery source includes GitHub Actions matrix-log support, but the published
 v0.7.0 package does not. The foreground Bash/Zsh terminal route is integrated;
-#233 qualifies a separate Linux Bash generic captured-shell route, including
+#233 integrated a separate qualified Linux Bash generic captured-shell route, including
 the configured shell after `hugr-lean on`. Ordinary non-TTY Codex/OpenCode and
 other unqualified direct routes stay native. See the
 [supported scope](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). Kafka/multi-hop,
@@ -134,8 +134,8 @@ and [architecture map](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gi
 
 The integrated, unreleased [GitHub Actions matrix-log route](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md)
 adds a bounded view of supported `gh run view --log` and `--log-failed` terminal
-captures after one activation. The #233 generic-shell candidate additionally
-qualifies literal noninteractive Linux Bash calls through the already selected
+captures after one activation. The integrated #233 generic-shell route additionally
+supports qualified literal noninteractive Linux Bash calls through the already selected
 managed shell, not arbitrary producer pipes. It puts original failure evidence and corresponding
 job locations first, and prints a verified local receipt for the complete original.
 The [historical acceptance report](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-ACCEPTANCE.md) records the

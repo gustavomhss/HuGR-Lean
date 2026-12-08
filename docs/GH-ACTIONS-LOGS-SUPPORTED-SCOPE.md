@@ -8,8 +8,7 @@ This document preserves the frozen foreground surface integrated by #217 and
 defines the separately qualified bounded generic-shell extension in #233.
 Neither a failed observation nor an earlier package receipt is reclassified.
 See the [exact-head Linux qualification record](plans/GH-GENERIC-CAPTURE-CANDIDATE.md).
-The additional route is a delivery-source candidate until merged; no release
-or universal agent claim follows.
+The additional route merged on 8 December 2026 in [#233](https://github.com/gustavomhss/HuGR-Lean/pull/233) at `cc42120a70ebc10bef18dc338c14f87ce8aa5b0a`, with the exact qualified tree. Both routes are integrated delivery source, not present in published v0.7.0. No new release or universal agent claim follows.
 
 ## Product route
 
@@ -50,12 +49,12 @@ compression for arbitrary non-TTY processes.
 
 | Host or route | Final disposition |
 | --- | --- |
-| Foreground Bash/Zsh terminal | Compact candidate route. Requires the exact terminal/session/descriptor/process checks and installed-package qualification. |
+| Foreground Bash/Zsh terminal | Integrated compact route (#217). Requires the exact terminal/session/descriptor/process checks and installed-package qualification. |
 | OpenHands native terminal harness | Compact delivery and strict model-answer evidence exist for the exact 416,979-byte package in `47952779343/1`; any final evidence admission must independently prove unchanged executable and verifier identity. |
 | OpenCode | Native boundary only. Exact ordinary tool bytes and a distinct subsequent model response were observed; ordinary non-PTY compact delivery is not claimed. |
 | Codex interactive transcript experiments | Historical positive and negative observations remain attributed to their exact runs. They are not required product behavior and do not substitute for the normal direct route. |
 | Codex ordinary non-TTY `unified_exec` | Exact native passthrough. It is explicitly **not** a compact-output route. The fail-closed disposition and all counterexamples remain required evidence. |
-| Existing generic captured-shell entry, Linux Bash | Compact candidate under the explicit capture contract above; installed real-gh, exact recall, global on/off and adverse lifetime proof. No specific agent/model claim. |
+| Existing generic captured-shell entry, Linux Bash | Integrated compact route (#233) under the explicit capture contract above; installed real-gh, exact recall, global on/off and adverse lifetime proof. No specific agent/model claim. |
 | Other non-TTY or unqualified hosts | Native passthrough until their actual process/stream boundary is independently qualified before truncation. |
 
 ## Why Codex direct remains native

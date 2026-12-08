@@ -1,6 +1,6 @@
 # Extension guide
 
-**Delivery snapshot: 7 December 2026.** [Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) is distinct from the [integrated source baseline](https://github.com/gustavomhss/HuGR-Lean/commit/1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4). The extensions marked **Integrated** are in that delivery tree, not a claim that the npm artifact contains them. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), [research ledger](RESEARCH.md), and [feature ledger](FEATURES.md). See also [evidence availability](benchmark/EVIDENCE-AVAILABILITY.md) for replay and retention limits.
+**Delivery status: 8 December 2026.** [Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) is distinct from the [integrated source baseline](https://github.com/gustavomhss/HuGR-Lean/commit/1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4). The extensions marked **Integrated** are in the delivery source, including subsequent #217/#233 GitHub Actions integrations, not a claim that the npm artifact contains them. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), [research ledger](RESEARCH.md), and [feature ledger](FEATURES.md). See also [evidence availability](benchmark/EVIDENCE-AVAILABILITY.md) for replay and retention limits.
 
 ## Start here
 
@@ -24,7 +24,7 @@ To evaluate the unreleased integrated source, use a fresh disposable Linux VM, c
 ```sh
 git clone https://github.com/gustavomhss/HuGR-Lean.git
 cd HuGR-Lean
-git checkout --detach 1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4
+git checkout --detach cc42120a70ebc10bef18dc338c14f87ce8aa5b0a
 npm ci
 npm run build
 npm pack
@@ -162,7 +162,7 @@ The [complete profile and automatic-reducer inventory](COVERAGE.md) lists indivi
 ### GitHub Actions matrix logs
 
 Delivery #217 adds the qualified foreground terminal route, not the published
-v0.7.0 package. The separately qualified #233 candidate reuses the existing
+v0.7.0 package. The separately qualified, merged #233 extension reuses the existing
 generic Linux Bash captured-shell entry after one activation. Keep the same
 commands:
 

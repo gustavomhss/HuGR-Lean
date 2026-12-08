@@ -2,7 +2,7 @@
 
 The lead approved separating deterministic product qualification, native public-source availability and model-answer assessment. This is a reporting and validation rule, not a waiver of the A1–A6 handoff contract.
 
-The supported integration surface is frozen in [GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). The foreground Bash/Zsh terminal route is the original compact product route. The additional #233 Linux Bash generic captured-shell candidate has its own [qualification record](plans/GH-GENERIC-CAPTURE-CANDIDATE.md). Ordinary non-TTY Codex `unified_exec` is exact native passthrough, not a compact-output route. OpenCode's proved ordinary route is likewise a native boundary, not compact delivery.
+The supported integration surface is frozen in [GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). The foreground Bash/Zsh terminal route is the original compact product route. The additional merged #233 Linux Bash generic captured-shell route has its own [qualification record](plans/GH-GENERIC-CAPTURE-CANDIDATE.md). Ordinary non-TTY Codex `unified_exec` is exact native passthrough, not a compact-output route. OpenCode's proved ordinary route is likewise a native boundary, not compact delivery.
 
 ## Final supported-scope axes
 

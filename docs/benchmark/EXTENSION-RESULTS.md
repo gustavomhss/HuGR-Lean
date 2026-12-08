@@ -93,22 +93,21 @@ All 17 frozen renderer/codec/parser/recovery blobs remained identical. The final
 
 ## GitHub Actions generic capture
 
-The 8 December 2026 [#233 qualification](../plans/GH-GENERIC-CAPTURE-CANDIDATE.md)
+The 8 December 2026 integrated [#233 qualification](../plans/GH-GENERIC-CAPTURE-CANDIDATE.md)
 is separate from the earlier 7 December extension snapshot. On pinned jq run
 46908238911 attempt 1, real gh 2.79.0 produced 5,079,086 native bytes and the
 existing Linux Bash generic shell yielded 8,629 bytes in both routes.
 
-| Route (exact 0c09c33) | Native local tokens | Compact local tokens | Reduction |
+| Route (exact final 1b7fbb0) | Native local tokens | Compact local tokens | Reduction |
 | --- | ---: | ---: | ---: |
-| Explicit captured shell | 2,034,193 | 3,295 | 99.84% |
-| Managed shell after global activation | 2,034,193 | 3,293 | 99.84% |
+| Explicit captured shell | 2,034,193 | 3,291 | 99.84% |
+| Managed shell after global activation | 2,034,193 | 3,290 | 99.84% |
 
 Both recall the pinned original digest exactly, with one native executable
-invocation and independently verified source excerpts. [Focused CI](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48061666694)
-passed 49 installed scenarios; [deterministic CI](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48061666751)
-passed 2,998 general tests, four skips, retained research and 19 restored
-mutations. This is a bounded source-candidate measurement, not a release or
-specific model-consumption claim. Ordinary direct producer calls and unqualified
+invocation and independently verified source excerpts. [Focused CI](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48067326186)
+passed 49 installed scenarios; [deterministic CI](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48067326147)
+passed 2,998 general tests, four skips, 78 retained research tests and 19 restored
+mutations; the focused gate adds two more restored mutations. The [delivery merge](https://github.com/gustavomhss/HuGR-Lean/commit/cc42120a70ebc10bef18dc338c14f87ce8aa5b0a) has the identical tested tree. This is an integrated delivery-source measurement, not a published package or specific model-consumption claim. Ordinary direct producer calls and unqualified
 consumers remain native.
 
 ## Research measurements

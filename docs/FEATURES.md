@@ -120,7 +120,7 @@ is the executable/argv/configuration contract, not this inventory.
 | `turbo` | Integrated, unreleased: complete captured stdout; direct interactive stays native. |
 | `curl` | Integrated, unreleased: literal foreground HTTPS JSON; ordinary pipes/files native. |
 | `kubectl` | Integrated, unreleased: bounded Linux Pod JSON v2 and exact self-contained recovery. |
-| `gh` | Integrated, unreleased after v0.7.0: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. #233 qualifies the additional existing Linux Bash captured-shell entry (including global activation). Ordinary non-TTY producer shim and unqualified hosts stay native; see the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |
+| `gh` | Integrated, unreleased after v0.7.0: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. #233 integrated the additional qualified Linux Bash captured-shell entry (including global activation). Ordinary non-TTY producer shim and unqualified hosts stay native; see the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |
 
 Configured Zsh shell selection and managed terminal are separate entry paths, not extra
 `globalPrograms` IDs. Installed native proof is route-specific; do not extrapolate hosts.
@@ -194,7 +194,7 @@ Corpus classification is not the same as separately qualified native Bun/Vite/et
 
 | Capability | Current disposition | Evidence |
 | --- | --- | --- |
-| GitHub Actions matrix logs | Delivery #217: foreground terminal compaction/recovery. #233 candidate: additionally qualified Linux Bash generic captured shell with exact recall, one activation, real-source measurement. Ordinary direct Codex and other unqualified routes remain native. Not in published v0.7.0. | [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) · [generic proof](plans/GH-GENERIC-CAPTURE-CANDIDATE.md) |
+| GitHub Actions matrix logs | Delivery #217: foreground terminal compaction/recovery. #233: integrated qualified Linux Bash generic captured shell with exact recall, one activation, real-source measurement. Ordinary direct Codex and other unqualified routes remain native. Not in published v0.7.0. | [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) · [generic proof](plans/GH-GENERIC-CAPTURE-CANDIDATE.md) |
 | Kafka search and multi-hop copy | HOLD, absent from default automatic registry | [research](RESEARCH.md#kafka-and-multi-hop) |
 | Named-field and JSON packing | HOLD / incomplete; historical negative utility evidence preserved | [research](RESEARCH.md#kafka-and-multi-hop) |
 | Guarded request transport / Git context | Research PASS: #218, 18 real receipts, 71.89% complete tokens, all 288 facts and nine answer pairs exact; not enabled | [terminal report](plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md) |
