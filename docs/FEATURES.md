@@ -2,7 +2,7 @@
 
 **Delivery-source inventory, 8 December 2026.** This is the canonical map of registered
 features, execution routes, evidence-only families and research dispositions.
-Release-candidate manifest: **v0.8.0**. The latest public artifact remains **v0.7.0** until the authorized tag, npm publication, registry readback and GitHub Release complete.
+Delivery manifest: **v0.8.0**; [#232 merged after exact-artifact qualification](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence). At this dated closeout, the latest public artifact remained **v0.7.0**. Publication requires the separate authorized tag workflow and registry readback. This ledger describes source registration, not automatic availability in earlier installed versions.
 See [delivery](DELIVERY.md), [release preparation](RELEASE.md), [coverage contracts](COVERAGE.md),
 [extension examples](EXTENSIONS.md), [benchmark evidence](benchmark/EXTENSION-RESULTS.md)
 and [research history](RESEARCH.md).

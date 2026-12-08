@@ -2,7 +2,21 @@
 
 ## Current version and delivery source
 
-The latest versioned publication remains [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0). The isolated 0.8.0 release-candidate branch declares `0.8.0`, but that manifest version does not identify a published npm or GitHub artifact. The candidate must retain its source SHA, archive digest and workflow receipts; do not transfer the v0.7.0 attestation, registry metadata or release evidence to it. See [delivery status](DELIVERY.md), [release gate](RELEASE.md), [extension guide](EXTENSIONS.md) and [showcase claim sheet](SHOWCASE-0.8.0.md).
+The latest versioned publication remains [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0). At the 8 December 2026 closeout, #232 had merged the qualified 0.8.0 source into delivery, but its manifest version did not identify a published npm or GitHub artifact. Do not transfer the v0.7.0 attestation, registry metadata or release evidence to 0.8.0. See [delivery status](DELIVERY.md), [release gate](RELEASE.md), [extension guide](EXTENSIONS.md) and [showcase claim sheet](SHOWCASE-0.8.0.md).
+
+## Qualified 0.8.0 candidate — immutable rehearsal evidence
+
+- Exact tested source: [`d3dfee8d759b3e6a6245184bf8577ed6783a3f38`](https://github.com/gustavomhss/HuGR-Lean/commit/d3dfee8d759b3e6a6245184bf8577ed6783a3f38).
+- Integrated #232 merge: [`a056a3d78e617010d49b20ff663d07929a23f13d`](https://github.com/gustavomhss/HuGR-Lean/commit/a056a3d78e617010d49b20ff663d07929a23f13d); identical Git tree `b731a16f43a85f8afd7b65365587a292fe6df2bf`.
+- [No-publication rehearsal, attempt 2](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48130015964/attempts/2): 15/15 successful jobs; [documentation and skill qualification](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48130033404): 13/13 tests, no skips.
+- Exact closed archive: `hugr-lean-0.8.0.tgz`, 380,876 bytes, 364 files, SHA-256 `da2c5843f932389f8a3471f74352449671371ec0142c97859e6ac9c8cee8f456`. [Retained CI artifact](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48130015964/artifacts/16201721066); source/build comparison and installed smoke over 856 fixtures passed.
+- General test partitions: Linux 2,993 passed / 7 skipped; macOS 2,954 passed / 47 skipped; Windows 2,765 passed / 226 skipped; zero failures in all three. Skips include explicitly scoped POSIX-only native evidence, optional or platform-specific tests; they do not establish Windows-native shell support.
+- Retained research, version drift, metadata, independent archive transfer and all six native Linux lanes passed. The first kubectl 1.37.0/Zsh activation failed; its [successful retry receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48130015964/artifacts/16201989206) binds the same archive digest without source changes. The earlier failed receipt remains in CI.
+
+This is rehearsal evidence, not npm provenance or a publication receipt. No external model
+inference was requested. Later source or documentation changes do not inherit this archive's
+identity or qualification. The tag-triggered workflow must build, qualify and verify its own
+exact archive before publishing and reading it back. A later published digest may differ.
 
 ## Published 0.7.0 — artifact identity
 

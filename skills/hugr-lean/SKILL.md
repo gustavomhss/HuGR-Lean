@@ -93,7 +93,9 @@ exposing a material summary that requires recovery.
 This existing API is independent of native process activation and is not the
 extension model for new native routes. Merge the following entry into the existing plugin list only when the user
 chooses this route; do not replace unrelated configuration. This example targets
-0.8.0 and explicitly selects conservative filtering without storage.
+0.8.0 and explicitly selects conservative filtering without storage. Use the versioned
+entry only after that version is published; before publication use the intended already
+published version, not an unreleased registry reference. Confirm the artifact first.
 
 ```json
 {

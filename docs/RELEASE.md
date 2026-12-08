@@ -16,9 +16,12 @@ environment name blank. The workflow publishes the verified tag with npm provena
 
 ## Current 0.8.0 candidate status (not published)
 
-The `release/v0.8.0-rc-20261208` branch prepares `hugr-lean@0.8.0` from the
-delivery tree through #234, including the separately qualified #233 generic capture.
-The latest public npm/GitHub release remains
+The 0.8.0 candidate [#232](https://github.com/gustavomhss/HuGR-Lean/pull/232) passed the complete no-publication
+rehearsal and merged into delivery with an identical tested tree. The
+[immutable rehearsal record](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence)
+binds the source, package digest and all six native lanes. Editorial or later
+source changes require a fresh exact-artifact gate. At the dated closeout,
+the latest public npm/GitHub release remained
 [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) until an
 explicitly authorized `v0.8.0` tag runs the complete release workflow, registry
 readback and GitHub Release creation.
@@ -32,7 +35,7 @@ not active product capabilities. See the [0.8.0 changelog](../CHANGELOG.md#080--
 [extension guide](EXTENSIONS.md), [qualification index](benchmark/EXTENSION-RESULTS.md),
 [feature ledger](FEATURES.md) and [showcase claim sheet](SHOWCASE-0.8.0.md).
 
-No tag, npm publication or GitHub Release is authorized by candidate preparation.
+The owner's merge authorization for #232 did not authorize a tag, npm publication or GitHub Release.
 
 ### Final publication gate
 

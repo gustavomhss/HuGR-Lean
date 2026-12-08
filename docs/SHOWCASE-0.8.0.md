@@ -3,6 +3,8 @@
 **Status:** release-candidate communication contract. It is not a release receipt and does not
 authorize a tag, npm publication or GitHub Release. Every recording must use the exact retained
 candidate archive and preserve the stated unit, workload, route and negative controls.
+The [immutable rehearsal record](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence)
+identifies the successfully tested #232 archive; later package changes require independent qualification.
 
 ## Narrative
 
