@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -29,6 +29,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     .filter(entry => entry.isFile() && entry.name.endsWith(".test.ts")).map(entry => "tests/" + entry.name).sort();
   const groups = partitionTests(files), mode = process.argv[2];
   assert(mode === "general" || mode === "research", "Expected general or research");
+  if (process.platform === "darwin") {
+    const temporary = process.env.TMPDIR;
+    assert(temporary, "macOS test partition requires TMPDIR");
+    const canonical = realpathSync(temporary);
+    assert(statSync(canonical).isDirectory(), "macOS test partition requires a temporary directory");
+    assert.equal(realpathSync(canonical), canonical, "macOS temporary directory must be canonical");
+    process.env.TMPDIR = canonical;
+  }
   if (mode === "research") {
     assert.equal(process.platform, "linux"); assert.equal(process.arch, "x64");
     assert.equal(process.version, "v24.22.3");
