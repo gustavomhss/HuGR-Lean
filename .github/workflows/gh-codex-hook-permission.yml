@@ -1,0 +1,68 @@
+name: GH Codex native hook permission equivalence
+on:
+  push:
+    branches: [codex/lean-gh-codex-hook-delivery-20261208]
+    paths: ['.github/workflows/gh-codex-hook-permission.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gh-codex-hook-permission-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  permission-equivalence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CANDIDATE_SHA: 0b71249e2bccc4bf70bad239427e5d9696303a79
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0b71249e2bccc4bf70bad239427e5d9696303a79
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 48073c768e944436d0116876cea11a9d347a22de
+          path: qualification-fixture
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Provision pinned native harness and owned fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = 337b80dfe520da744ae7816a4b0ef3a7edbe9162
+          test "$(git -C qualification-fixture rev-parse HEAD)" = 48073c768e944436d0116876cea11a9d347a22de
+          CAPTURE_DIR="$RUNNER_TEMP/gh-hook-permission-private"
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-hook-permission-evidence"
+          TOOLS_DIR="$RUNNER_TEMP/gh-hook-permission-tools"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" "TOOLS_DIR=$TOOLS_DIR" "LEAN_QUALIFICATION_FIXTURE=$GITHUB_WORKSPACE/qualification-fixture" >> "$GITHUB_ENV"
+          mkdir -m 700 -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$TOOLS_DIR"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby strace bubblewrap
+          curl -fsSL --retry 2 https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-x86_64-unknown-linux-musl.tar.gz -o "$TOOLS_DIR/codex.tar.gz"
+          echo 'f724403204e9c42ce4d4f7d4a3de15b1d7aadb267cd0dd86e1f8d6e6da54aca1  '"$TOOLS_DIR/codex.tar.gz" | sha256sum -c -
+          tar -xzf "$TOOLS_DIR/codex.tar.gz" -C "$TOOLS_DIR"
+      - run: npm ci
+      - run: npm run structure
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Pack and install exact candidate
+        run: node scripts/gh-actions-package.mjs
+      - name: Run literal and unchanged native transcript regressions
+        run: |
+          node --import tsx --test tests/gh-actions-codex-hook.test.ts tests/gh-actions-codex-proof.test.ts
+          python3 -m py_compile scripts/gh-actions-codex-hook-policy.py
+      - name: Verify native denied and prompt rules remain enforced
+        run: |
+          python3 scripts/gh-actions-codex-hook-policy.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" \
+            --codex-bin "$TOOLS_DIR/codex-x86_64-unknown-linux-musl" --archive "$TOOLS_DIR/codex.tar.gz"
+      - name: Retain only bounded evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-codex-hook-permission-0b71249e2bccc4bf70bad239427e5d9696303a79
+          path: ${{ runner.temp }}/gh-hook-permission-evidence
+          if-no-files-found: error
