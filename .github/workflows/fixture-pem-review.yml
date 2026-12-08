@@ -1,11 +1,11 @@
-name: Exact archive fixture origin review (read-only)
+name: Node compile-cache source provenance (read-only)
 on:
   push:
     branches: [audit/lean-pem-review-20261208]
 permissions:
   contents: read
 jobs:
-  origin:
+  cache:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -14,75 +14,87 @@ jobs:
           ref: 54681f88d23f7b9041d68251c3075917d15bb2ce
           fetch-depth: 0
           persist-credentials: false
-      - name: Bind the exact archive members to original fixture generator
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Inspect original cache headers and compare read-only source files
         run: |
+          set -euo pipefail
+          test "$(node --version)" = v22.17.1
+          npm ci --ignore-scripts --no-audit --no-fund
           python3 - <<'PY'
-          import base64, hashlib, json, pathlib, re, subprocess, zipfile
+          import base64, hashlib, json, os, pathlib, re, shutil, struct, subprocess, zipfile, zlib
           base=pathlib.Path("fixtures/observed-output/utility-client/nemotron")
           sources=[
-            ("kafka-revision-ci-50a0f14","50a0f1459644ac783e4db239701c57b03656d268","ef590afbd59b6cef539bd9c9059bbe050f34c47fd23fb7e3598d6e00695948f8"),
-            ("kafka-revision-ci-fdc8252","fdc8252ba9b10cbbada55083a9bbc90b30a32297","752a48ca5399f0a94dcc1ad645026b8ad21a51d9798cf46b46d1ae213e6a65c9")
+              ("kafka-revision-ci-50a0f14","50a0f1459644ac783e4db239701c57b03656d268","ef590afbd59b6cef539bd9c9059bbe050f34c47fd23fb7e3598d6e00695948f8"),
+              ("kafka-revision-ci-fdc8252","fdc8252ba9b10cbbada55083a9bbc90b30a32297","752a48ca5399f0a94dcc1ad645026b8ad21a51d9798cf46b46d1ae213e6a65c9")
           ]
-          pattern=re.compile(rb"-----BEGIN ((?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY)-----")
-          def norm(b):
-              return b.replace(rb"\r\n",b"\n").replace(rb"\n",b"\n").replace(b"\r\n",b"\n")
-          def matches(data):
-              for hit in pattern.finditer(data):
+          rx=re.compile(rb"-----BEGIN ((?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY)-----")
+          def norm(b): return b.replace(rb"\r\n",b"\n").replace(rb"\n",b"\n").replace(b"\r\n",b"\n")
+          def armor(data):
+              out=set()
+              for hit in rx.finditer(data):
                   tail=norm(data[hit.end():hit.end()+131072])
                   ending=b"-----END "+hit.group(1)+b"-----"
                   end=tail.find(ending)
                   if end<0: continue
-                  body=re.sub(rb"\s+",b"",tail[:end])
-                  try: decoded=base64.b64decode(body,validate=True)
+                  b=re.sub(rb"\s+",b"",tail[:end])
+                  try: raw=base64.b64decode(b,validate=True)
                   except Exception: continue
-                  if len(decoded)==6:
-                      yield (hit.group(1),body,decoded)
-          def safe_path(s):
-              return re.fullmatch(r"[A-Za-z0-9._/-]{1,350}",s) and not any(p in s.split("/") for p in ("..",".",""))
-          results=[]
-          identities=set()
-          for dirname,commit,archive_digest in sources:
-              root=base/dirname
-              archive=root/"native.zip"
-              assert hashlib.sha256(archive.read_bytes()).hexdigest()==archive_digest
-              manifest=json.loads((root/"capture-manifest.json").read_text())
-              assert manifest["sourceSHA"]==commit
-              record=next(a for a in manifest["archives"] if a["file"]=="native.zip")
-              assert record["sha256"]==archive_digest
-              inventory={x["file"]:x for x in record["files"]}
-              assert len(inventory)==len(record["files"])
-              findings=[]
-              with zipfile.ZipFile(archive) as z:
-                  assert len({x.filename for x in z.infolist()})==len(z.infolist())
-                  for member in z.infolist():
-                      if member.is_dir(): continue
-                      assert member.file_size<=64*1024*1024
-                      data=z.read(member)
-                      for kind,body,decoded in matches(data):
-                          meta=inventory[member.filename]
-                          assert meta["bytes"]==len(data) and meta["sha256"]==hashlib.sha256(data).hexdigest()
-                          assert safe_path(member.filename)
-                          identities.add((kind,body))
-                          # Git grep emits only tracked source paths. Its literal
-                          # search value is never printed, nor are source snippets.
-                          search=subprocess.run(["git","grep","-I","-l","-F","-e",body.decode("ascii"),commit,"--","scripts","tests"],capture_output=True)
-                          if search.returncode not in (0,1): raise SystemExit("Source search failed")
-                          generators=[]
-                          for entry in search.stdout.decode("utf-8").splitlines():
-                              prefix,sep,source=entry.partition(":")
-                              if prefix!=commit or not sep or not safe_path(source): continue
-                              original=subprocess.check_output(["git","show",commit+":"+source])
-                              exact=any(k==kind and b==body for k,b,_ in matches(original))
-                              if exact:
-                                  generators.append({"path":source,"exactEnvelope":True})
-                          findings.append({"member":member.filename,"memberManifestMatch":True,
-                                           "decodedByteCount":len(decoded),
-                                           "sourceMatches":generators,
-                                           "bodyIsObviousPlaceholder":body.lower() in {b"abcdefgh",b"deadbeef",b"12345678",b"aaaaaaaa",b"testtest",b"abcd1234"},
-                                           "decodedIsObviousPlaceholder":decoded.lower() in {b"secret",b"abcdef",b"123456",b"foobar",b"fake!!",b"dummy!",b"sample",b"mocked"}})
-              results.append({"archive":dirname,"source":commit,"findings":findings})
+                  if len(raw)==6: out.add((hit.group(1),b))
+              return out
+          def header(data):
+              magic,source_size,cache_size,source_crc,cache_crc=struct.unpack_from("<5I",data)
+              assert magic==0x8adfdbb2 and cache_size==len(data)-20
+              assert zlib.crc32(data[20:])==cache_crc
+              return source_size,source_crc
+          receipts=[]
+          known=set()
+          signatures=set()
+          for dirname,commit,pin in sources:
+              folder=base/dirname
+              zpath=folder/"native.zip"
+              assert hashlib.sha256(zpath.read_bytes()).hexdigest()==pin
+              m=json.loads((folder/"capture-manifest.json").read_text())
+              assert m["sourceSHA"]==commit
+              entries={x["file"]:x for x in next(a for a in m["archives"] if a["file"]=="native.zip")["files"]}
+              with zipfile.ZipFile(zpath) as z:
+                  names=[n for n in z.namelist() if "/node-compile-cache/" in n and n.endswith("/814fc602")]
+                  assert len(names)==1
+                  n=names[0]; data=z.read(n)
+                  assert len(data)==entries[n]["bytes"] and hashlib.sha256(data).hexdigest()==entries[n]["sha256"]
+                  a=armor(data)
+                  assert len(a)==1
+                  known.update(a)
+                  source_size,source_crc=header(data)
+                  signatures.add((source_size,source_crc))
+                  receipts.append({"archive":dirname,"sourceSize":source_size,"sourceCRC32":format(source_crc,"08x"),"validNodeHeader":True,"memberDigestMatches":True})
+          assert len(known)==1
+          # Source text identification uses the Node 22.17.1 compile-cache
+          # header (source size and CRC32), then independently checks whether
+          # the original source contains the exact envelope. No code execution
+          # of prospective source files and no source snippets in logs.
+          npm_root=pathlib.Path(shutil.which("npm")).resolve().parent.parent
+          roots=[("nodeDistributionNpm",npm_root),("lockedDevDependencies",pathlib.Path("node_modules")),("runtimeSource",pathlib.Path("src")),("developerSource",pathlib.Path("scripts"))]
+          matches=[]
+          scanned=0
+          for scope,root in roots:
+              for path in root.rglob("*"):
+                  if path.is_symlink() or not path.is_file() or path.suffix not in {".js",".cjs",".mjs",".ts"}: continue
+                  if path.stat().st_size>16*1024*1024: continue
+                  data=path.read_bytes()
+                  scanned+=1
+                  variants=[data]
+                  if data.startswith(b"\xef\xbb\xbf"): variants.append(data[3:])
+                  if any((len(v),zlib.crc32(v)) in signatures for v in variants):
+                      rel=path.relative_to(root).as_posix()
+                      assert re.fullmatch(r"[A-Za-z0-9._/@-]{1,350}",rel)
+                      matches.append({"scope":scope,"sourcePath":rel,"sourceHeaderMatch":True,
+                                      "exactEnvelopeMatch":bool(armor(data)&known),
+                                      "sourceContainsSeparateArmorMarkers":bool(rx.search(data) and b"-----END " in data),
+                                      "sourceDigest":hashlib.sha256(data).hexdigest()})
           print(json.dumps({"candidate":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
-                            "archives":results,"sameEnvelopeIdentity":len(identities)==1},sort_keys=True))
-          # Origin discovery only; the prior strict screens remain unchanged.
-          if any(len(r["findings"])!=1 for r in results): raise SystemExit("Expected exactly one direct member per archive")
+                            "archives":receipts,"sameSourceHeader":len(signatures)==1,"sameEnvelope":True,
+                            "sourceFilesScanned":scanned,"sourceMatches":matches},sort_keys=True))
+          # Receipt alone never suppresses the original security finding.
           PY
