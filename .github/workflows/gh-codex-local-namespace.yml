@@ -1,4 +1,4 @@
-name: GH Codex sandbox-local consumer visibility
+name: GH Codex namespace consumer collision challenge
 on:
   push:
     branches: [codex/lean-gh-codex-direct-boundary-20261207]
@@ -7,21 +7,21 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: gh-local-namespace-24eade6bcd8b0542efdbbf595c7bd0d80540c58f
+  group: gh-local-namespace-7538614351993b52b29e8488d88f6b4c69d3d8a0
   cancel-in-progress: false
 jobs:
   local-namespace:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      CANDIDATE_SHA: 24eade6bcd8b0542efdbbf595c7bd0d80540c58f
+      CANDIDATE_SHA: 7538614351993b52b29e8488d88f6b4c69d3d8a0
       GH_TOKEN: ${{ github.token }}
       GH_PROMPT_DISABLED: '1'
       GH_PAGER: cat
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 24eade6bcd8b0542efdbbf595c7bd0d80540c58f
+          ref: 7538614351993b52b29e8488d88f6b4c69d3d8a0
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -33,7 +33,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           test "$GITHUB_RUN_ATTEMPT" = 1
           test "$(git rev-parse HEAD:.github/workflows/gh-actions-logs.yml)" = bfc634960e91d33f57e814341755b5d68dd40fa2
-          test "$(git rev-parse HEAD^{tree})" = 5dc7cde9cc2874c15600ec5b26a1b36b8feb91ab
+          test "$(git rev-parse HEAD^{tree})" = 963245d79fb203498e88a643307e9f1db52e5cef
           CAPTURE_DIR="$RUNNER_TEMP/gh-codex-private-captures"
           EVIDENCE_DIR="$RUNNER_TEMP/gh-codex-evidence"
           printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
@@ -84,6 +84,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gh-codex-local-namespace-24eade6bcd8b0542efdbbf595c7bd0d80540c58f
+          name: gh-codex-local-namespace-7538614351993b52b29e8488d88f6b4c69d3d8a0
           path: ${{ runner.temp }}/gh-codex-evidence
           if-no-files-found: error
