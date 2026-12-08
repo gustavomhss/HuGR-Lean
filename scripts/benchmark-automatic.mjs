@@ -362,3 +362,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.log(JSON.stringify(await runAutomaticBenchmark(), null, 2));
   } catch (error) { console.error(error.stack); process.exitCode = 1; }
 }
+
+// Reuse the existing capture builders and admission checks in the published-artifact ledger.
+export { templates, families, scaleFor, makeCase, checkCore };
