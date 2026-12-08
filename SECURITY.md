@@ -8,7 +8,7 @@ Do not open a public issue for an unfixed vulnerability. You should get a reply 
 
 Supported version: the latest published release. Release provenance establishes origin, not
 absence of defects; the [delivery status](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DELIVERY.md)
-distinguishes the current published version from historical limitations of 0.4.0 and later unreleased source.
+distinguishes the current published version from historical limitations of 0.4.0 and the unpublished 0.8.0 candidate.
 
 ## Data flow
 
@@ -47,9 +47,9 @@ distinguishes the current published version from historical limitations of 0.4.0
   captured at that boundary, not data the host already omitted. Expiry, eviction and storage
   errors can make recovery unavailable.
 
-### Separate GitHub Actions log storage (unreleased candidate)
+### Separate GitHub Actions log storage (0.8.0 route)
 
-The matrix-log candidate (#217) is not part of published v0.7.0. On its
+The matrix-log route begins in 0.8.0. On its
 admitted terminal route it saves the entire original merged PTY stream before
 showing a compact view. This includes any private workflow output or credentials
 that the native CLI emitted. GitHub masking is not a guarantee of secret removal.
@@ -60,8 +60,7 @@ If verified storage cannot accept the original, the command stays native.
 
 The OpenCode `"raw": false` option controls the plugin only; it does not disable
 this separate terminal recovery route. Ordinary `hugr-lean raw purge` selects
-the default summary store, not the GitHub Actions store. On the candidate's
-supported POSIX route, users may inspect that store explicitly:
+the default summary store, not the GitHub Actions store. On the supported POSIX route, users may inspect that store explicitly:
 
 ```sh
 hugr-lean raw list --directory "$HOME/.cache/hugr-lean/gh-actions"
@@ -77,7 +76,7 @@ hugr-lean raw purge --directory "$HOME/.cache/hugr-lean/gh-actions"
 This is not secure erasure and does not delete other copies or backups. Use
 native output rather than activation when local original retention is not
 acceptable. Neither a compact log nor its receipt authorizes sharing private
-workflow data with another service. See the [candidate's recovery contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#github-actions-matrix-logs-unreleased-candidate).
+workflow data with another service. See the [recovery contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#github-actions-matrix-logs-unreleased-candidate).
 
 ## Distribution
 

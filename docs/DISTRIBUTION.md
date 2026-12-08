@@ -2,7 +2,7 @@
 
 ## Current version and delivery source
 
-The last versioned publication recorded in the repository is [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0), with [release notes](RELEASE.md#070--2026-12-03). The December delivery tree contains newer integrated features but still declares version 0.7.0. See [current delivery status](DELIVERY.md), [extension guide](EXTENSIONS.md), and [exact candidate package receipts](benchmark/EXTENSION-RESULTS.md). Do not identify any rebuilt delivery tarball with the published artifact solely by its filename or manifest version. The historical v0.4.0 hashes below identify that artifact only.
+The latest versioned publication remains [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0). The isolated 0.8.0 release-candidate branch declares `0.8.0`, but that manifest version does not identify a published npm or GitHub artifact. The candidate must retain its source SHA, archive digest and workflow receipts; do not transfer the v0.7.0 attestation, registry metadata or release evidence to it. See [delivery status](DELIVERY.md), [release gate](RELEASE.md), [extension guide](EXTENSIONS.md) and [showcase claim sheet](SHOWCASE-0.8.0.md).
 
 ## Published 0.7.0 — artifact identity
 

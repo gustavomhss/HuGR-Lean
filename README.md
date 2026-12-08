@@ -93,10 +93,11 @@ Vite builds, Vitest runs, and ESLint reports. It also covers supported scripts r
 npm, pnpm, and Yarn, including qualified React + TypeScript builds and tests. See the
 [terminal coverage guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#other-terminal-tools) for exact forms.
 
-### New extensions in the delivery branch (not yet published)
+### Version 0.8.0
 
-The published version above is **v0.7.0**. The following source integrations were
-merged after that release; installing v0.7.0 from npm does not install them.
+Version 0.8.0 adds the following route-specific integrations. Unsupported, failed,
+redirected and ambiguous forms keep native output; the table is not a universal
+host, workload or savings claim.
 
 | Extension | Supported workflow | Measured result |
 | --- | --- | --- |
@@ -115,22 +116,23 @@ and recovery limits. See the
 [results and qualification index](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/EXTENSION-RESULTS.md)
 for denominators, source pins and negative controls.
 
-The delivery source includes GitHub Actions matrix-log support, but the published
-v0.7.0 package does not. Its compact product surface is the foreground Bash/Zsh
-terminal route; ordinary non-TTY Codex and OpenCode routes stay native. See the
+Version 0.8.0 includes GitHub Actions matrix-log support. Its compact product
+surface is the foreground Bash/Zsh terminal route; ordinary non-TTY Codex,
+OpenCode and other unqualified routes stay native. See the
 [supported scope](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). Kafka/multi-hop,
 complete-request and Git context compression, and continuous event-stream
 reducers are not active product capabilities. The guarded Git matched study (#218)
 passed 71.89% actual complete-token reduction with all 288 facts correct on its
 controlled synthetic replay; it is not shipped functionality. The
 [research ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/RESEARCH.md)
-records the individual dispositions without promoting experimental results. See the
+records the individual dispositions without promoting experimental results.
+Structural encoder work remains research-only and is not shipped in 0.8.0. See the
 [complete feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)
 and [architecture map](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/ARCHITECTURE.md).
 
 ## Standalone use
 
-The integrated, unreleased [GitHub Actions matrix-log route](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md)
+The [GitHub Actions matrix-log route](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md)
 adds a bounded view of supported `gh run view --log` and `--log-failed` terminal
 captures after one activation. It puts original failure evidence and corresponding
 job locations first, and prints a verified local receipt for the complete original.

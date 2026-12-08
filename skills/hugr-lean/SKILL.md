@@ -92,12 +92,12 @@ exposing a material summary that requires recovery.
 
 This existing API is independent of native process activation and is not the
 extension model for new native routes. Merge the following entry into the existing plugin list only when the user
-chooses this route; do not replace unrelated configuration. This example uses
-the published 0.7.0 and explicitly selects conservative filtering without storage.
+chooses this route; do not replace unrelated configuration. This example targets
+0.8.0 and explicitly selects conservative filtering without storage.
 
 ```json
 {
-  "plugin": [["hugr-lean@0.7.0", {"mode": "lossless", "raw": false}]]
+  "plugin": [["hugr-lean@0.8.0", {"mode": "lossless", "raw": false}]]
 }
 ```
 
@@ -154,8 +154,8 @@ and [raw store manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gi
   byte-exact inverse. They are not interchangeable. If original bytes matter,
   choose the native capture at execution time; rerunning a mutable producer
   is a new observation, not recovery.
-- GitHub Actions foreground-terminal support is integrated but unreleased;
-  do not infer compaction for ordinary non-TTY calls. Kafka/multi-hop,
+- GitHub Actions foreground-terminal support begins in 0.8.0; older versions do not include it.
+  Do not infer compaction for ordinary non-TTY calls. Kafka/multi-hop,
   request/Git-context and stream research are not active product capabilities.
   Treat them according to the current ledger, not as universally enabled. Consult the
   [research ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/RESEARCH.md).

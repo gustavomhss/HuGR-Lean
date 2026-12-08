@@ -14,21 +14,23 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
-## Next release preparation (unversioned, not published)
+## Current 0.8.0 candidate status (not published)
 
-The [delivery branch](https://github.com/gustavomhss/HuGR-Lean/tree/delivery/github-ready)
-contains integrated changes after v0.7.0, including Docker tables, Turborepo
-warning navigation, native foreground HTTP JSON and native Kubernetes pod JSON.
-See the [unreleased changelog](../CHANGELOG.md#unreleased--integrated-delivery-source),
-[extension guide](EXTENSIONS.md), [qualification and benchmarks](benchmark/EXTENSION-RESULTS.md)
-and [research ledger](RESEARCH.md). Use the [feature ledger](FEATURES.md) to distinguish integrated routes from registered identity-only and qualified research. The final integrated Kubernetes candidate
-passed Linux and the installed matrix; this is not a new release receipt.
+The `release/v0.8.0-rc-20261208` branch prepares `hugr-lean@0.8.0` from the
+qualified delivery tree after #231. The latest public npm/GitHub release remains
+[v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) until an
+explicitly authorized `v0.8.0` tag runs the complete release workflow, registry
+readback and GitHub Release creation.
 
-Before assigning a new version or tag, verify the intended final tree and
-package, review documentation/status, complete the applicable release checks,
-and obtain release authorization. Do not include pending #193/#217 or advertise
-held Kafka/complete-request experiments or the research-only guarded Git PASS (#218) as active capabilities.
-The numbered release sections below remain unchanged.
+The candidate includes Docker tables, Turborepo warning navigation, foreground
+HTTP JSON, Kubernetes Pod JSON v2 and the supported foreground-terminal GitHub
+Actions matrix-log route. Ordinary non-TTY/ambiguous hosts remain native. Kafka,
+complete-request/Git-context, event-stream and structural-encoder research are
+not active product capabilities. See the [0.8.0 changelog](../CHANGELOG.md#080--2026-12-08),
+[extension guide](EXTENSIONS.md), [qualification index](benchmark/EXTENSION-RESULTS.md),
+[feature ledger](FEATURES.md) and [showcase claim sheet](SHOWCASE-0.8.0.md).
+
+No tag, npm publication or GitHub Release is authorized by candidate preparation.
 
 ### Final publication gate
 
@@ -101,6 +103,36 @@ separately authorized recovery action. The archive is retained for 30 days by
 this workflow; maintain an independent release evidence record before it expires.
 Tag checks reduce accidental drift but cannot make two registries atomic or
 prevent a later authorized tag move.
+
+## 0.8.0 — 2026-12-08
+
+```sh
+npm install -g hugr-lean@0.8.0
+hugr-lean on
+```
+
+This release adds conservative route-specific compaction for Docker container
+tables, captured Turborepo reports, foreground HTTP JSON, Kubernetes Pod JSON v2
+and foreground Bash/Zsh GitHub Actions matrix logs. Kubernetes and GitHub Actions
+views provide verified local recovery; unsupported, failed, redirected, piped or
+ambiguous forms preserve native output according to each route's contract.
+
+The release pipeline now packs one closed archive, validates the general suite on
+Linux, macOS and Windows, runs the pinned retained-research partition, reuses the
+same archive across five native Linux lanes, rejects archive mutation and verifies
+the bytes read back from npm before creating the GitHub Release. The native process
+contract forbids harness-specific hooks, command rewrites and permission-policy
+workarounds; ordinary non-TTY GitHub CLI routes remain native.
+
+Measured results are workload-specific: Docker 26.27–29.30% fewer stdout bytes;
+Turborepo 40.27% fewer bytes in one 32-task replay; HTTP JSON 75.65% fewer local
+tokens across the original six payloads; Kubernetes 67.12–76.33% fewer first-view
+tokens across four fixed cases; and the qualified OpenHands GitHub Actions case
+reduced 5,079,389 to 8,703 bytes with exact original recovery. These units and
+capture boundaries are not interchangeable or universal speed/accuracy claims.
+
+Structural encoders, guarded Git-context compression, Kafka/multi-hop and event
+streams remain research-only and are not activated by this release.
 
 ## 0.7.0 — 2026-12-03
 

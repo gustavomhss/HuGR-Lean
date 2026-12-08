@@ -1,11 +1,12 @@
 # Delivery status
 
-## Current delivery snapshot — 2026-12-08
+## Release candidate 0.8.0 — 2026-12-08
 
-- **Published:** [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0), with its dated [release notes](RELEASE.md#070--2026-12-03). The package manifest in the delivery branch still declares 0.7.0.
-- **Integrated but unreleased:** Docker (#189), Turborepo (#190), HTTP JSON (#191), native Kubernetes pod JSON (#195), and the supported foreground-terminal GitHub Actions matrix-log route (#217). The GitHub route keeps ordinary non-TTY Codex/OpenCode and other unqualified hosts native. [User guide](EXTENSIONS.md) · [GitHub supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) · [complete coverage](COVERAGE.md) · [benchmark and qualification index](benchmark/EXTENSION-RESULTS.md).
-- **Pending or held:** merged Kafka and JSON packing remain HOLD. Guarded Git-context matched replay #218 is a research PASS (71.89% actual complete tokens; all 288 facts correct), not an enabled product reducer. [Feature ledger](FEATURES.md) · [Research status](RESEARCH.md) · [Architecture](ARCHITECTURE.md).
-- **Release boundary:** no new version, tag or publication is implied. Candidate CI and merge identity are not a new post-merge full verification or a publication receipt.
+- **Published:** [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) remains the latest public npm/GitHub artifact.
+- **Candidate:** `release/v0.8.0-rc-20261208` declares `0.8.0` in the manifest and lockfile. It is based on the qualified `delivery/github-ready` tree after #231 and is not published.
+- **Included product routes:** Docker (#189), Turborepo (#190), HTTP JSON (#191), native Kubernetes Pod JSON v2 (#195), foreground-terminal GitHub Actions matrix logs (#217), release hardening (#226), and the native process-boundary contract (#231). Ordinary non-TTY/ambiguous GH routes remain byte-exact native passthrough.
+- **Research/HOLD:** Kafka, JSON packing, guarded Git-context, structural encoders, request-level compression and event streams are not activated by this candidate.
+- **Release boundary:** no tag, npm publication or GitHub Release exists for 0.8.0 until the exact candidate passes the final workflow and the owner explicitly authorizes publication.
 
 The following sections are preserved historical audit records for v0.4.0 and
 v0.4.1. Their historical references to the current checkout do not describe the

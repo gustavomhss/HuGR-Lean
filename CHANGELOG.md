@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased — integrated delivery source
+## 0.8.0 — 2026-12-08
 
-This section records changes after v0.7.0, not an npm release or a new version.
+This release adds conservative native extensions, exact recovery where the route supports it,
+and fail-closed release and process-boundary hardening.
 See the [extension guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/EXTENSIONS.md)
 and [evidence index](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/EXTENSION-RESULTS.md).
 
@@ -21,12 +22,18 @@ and [evidence index](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gith
   and JSON output. Retain exact pod/container evidence and self-contained original
   bytes using `hugr-lean recover kubectl-pods-json-v2`. Bash/Zsh foreground and
   bounded OpenCode/Bash host qualification; `describe` stays native (PR #195).
+- Foreground Bash/Zsh GitHub Actions matrix-log compaction with evidence-first views,
+  verified local storage and byte-exact recall. Ordinary non-TTY and ambiguous routes
+  remain native (PR #217).
 
 ### Preservation and validation
 
 - Enforce the [native process contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/NATIVE-PROCESS-CONTRACT.md):
   one wrapper, no agent-specific interception or command rewrite; unqualified GH
   routes explicitly delegate natively. Preserve the legacy explicit API separately.
+- Harden release delivery with closed package staging, general checks on Linux/macOS/Windows,
+  pinned retained-research validation, five native Linux lanes, exact transfer admission and
+  npm registry byte-readback before GitHub Release creation (PR #226).
 
 - Preserve actual native shell/argv and refusal boundaries for the new routes.
   Correct the Docker installed-proof observer and retain frozen measurement

@@ -1,6 +1,6 @@
 # Extension guide
 
-**Delivery snapshot: 7 December 2026.** [Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) is distinct from the [integrated source baseline](https://github.com/gustavomhss/HuGR-Lean/commit/1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4). The extensions marked **Integrated** are in that delivery tree, not a claim that the npm artifact contains them. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), [research ledger](RESEARCH.md), and [feature ledger](FEATURES.md). See also [evidence availability](benchmark/EVIDENCE-AVAILABILITY.md) for replay and retention limits.
+**0.8.0 release-candidate snapshot: 8 December 2026.** [Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) remains the latest public artifact until 0.8.0 is explicitly tagged and published. The extensions marked **Integrated** are selected for 0.8.0, subject to the final exact-artifact release gate. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), [research ledger](RESEARCH.md), and [feature ledger](FEATURES.md). See also [evidence availability](benchmark/EVIDENCE-AVAILABILITY.md) for replay and retention limits.
 
 ## Start here
 
@@ -13,29 +13,19 @@ Unqualified output stays native; no host-specific hook or command rewrite is an 
 For the published release, install on Linux or macOS with Node.js 22.15+ and a compatible Bash or Zsh:
 
 ```sh
-npm install -g hugr-lean@0.7.0
+npm install -g hugr-lean@0.8.0
 hugr-lean on
 # Open a new terminal.
 hugr-lean status
 ```
 
-To evaluate the unreleased integrated source, use a fresh disposable Linux VM, container with a compatible interactive shell, or dedicated test account. Do not mount or reuse your normal home directory, shell configuration, Lean activation or npm global prefix. A different checkout or HOME alone is not sufficient: npm's global prefix and inherited XDG_CONFIG_HOME/ZDOTDIR can still point at an existing installation. Review the source and package before installation. The following Bash example uses a separate npm prefix inside that disposable environment.
-
-```sh
-git clone https://github.com/gustavomhss/HuGR-Lean.git
-cd HuGR-Lean
-git checkout --detach 1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4
-npm ci
-npm run build
-npm pack
-npm install -g --prefix "$HOME/.local/hugr-lean-preview" ./hugr-lean-0.7.0.tgz
-export PATH="$HOME/.local/hugr-lean-preview/bin:$PATH"
-export SHELL="$(command -v bash)"
-hugr-lean on
-bash -il
-```
-
-The child Bash inherits the preview prefix and loads the newly installed activation. Confirm `hugr-lean status` and the resolved executable before exercising the commands. Run `hugr-lean on` again after installing a supported executable or updating from an older build so the activation can stage its shims. `hugr-lean off` restores native routing in the activated environment; see the [CLI lifecycle manual](../src/cli/MANUAL.md#global-activation). The development tarball still declares version 0.7.0; it is **not** the released v0.7.0 artifact.
+To evaluate the release candidate before publication, use a fresh disposable Linux VM,
+container with a compatible interactive shell, or dedicated test account. Do not mount or reuse
+your normal home, shell configuration, Lean activation or npm global prefix. Checkout the exact
+candidate SHA named by the rehearsal, run `npm ci`, `npm run build` and the closed pack workflow,
+then install the retained `hugr-lean-0.8.0.tgz` by its recorded digest. A candidate tarball is not
+a published artifact; record the full source SHA and archive SHA-256 and never reuse v0.7.0
+provenance or registry evidence.
 
 Lean does not require a command prefix or extra LLM call for the native routes below. Its optional [OpenCode adapter](../src/opencode/MANUAL.md) and [pure core API](../src/core/MANUAL.md) have separate contracts. The command, producer and capture boundary matter: support in one route does not imply support in another.
 
@@ -47,6 +37,7 @@ Lean does not require a command prefix or extra LLM call for the native routes b
 | Turborepo | `turbo run lint build`, `turbo run lint`, `turbo run build` | Admitted Bash/sh collector; captured complete successful stdout | Task-prefix folding, validated inventory compaction and warning navigation |
 | HTTP JSON | `curl -q -fsS 'https://…'` | Compatible foreground terminal; single literal HTTPS request | Repeated values, row schemas and exact lexical string recipes |
 | Kubernetes replicas | `kubectl get pods -n checkout -l app=checkout -o json` | Linux Bash/Zsh foreground; narrow actual OpenCode/Bash normal-tool route | Replica comparisons, original JSON pointers and self-contained byte-exact recovery |
+| GitHub Actions matrix logs | `gh run view … --log` / `--log-failed` | Qualified foreground Bash/Zsh terminal only | Evidence-first failure view plus verified local byte-exact recall |
 
 ### Docker: see every container field with less padding
 
@@ -159,9 +150,9 @@ Linux foreground Bash/Zsh and kubectl 1.32.2 / 1.37.0 are exercised. The optiona
 
 The [complete profile and automatic-reducer inventory](COVERAGE.md) lists individual admitted formats, exact-preservation-only families, all producer pins and negative controls. The [terminal manual](../src/cli/MANUAL.md) describes numbered ripgrep, Bun, TypeScript, Vite, Vitest, ESLint and supported package-script paths. The [structured interface](STRUCTURED-TOOLS.md) is opt-in and is not evidence of automatic interception. The [OpenCode manual](../src/opencode/MANUAL.md) covers native tools, MCP, summarize/lossless modes and recall. These are separate routes; don't infer that all tools or flags in a family are compressed.
 
-## Not yet product coverage
+## Research and excluded coverage
 
-The post-snapshot delivery #217 integrated [GitHub Actions matrix logs](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) for the qualified foreground terminal route, not the published v0.7.0 package. Ordinary non-TTY routes stay native.
+GitHub Actions foreground-terminal support is part of 0.8.0; ordinary non-TTY and unqualified routes stay native.
 
 [Kafka and multi-hop](RESEARCH.md#kafka-and-multi-hop), [request-level and Git context compression](RESEARCH.md#complete-request-and-git-context-compression), and [event streams](RESEARCH.md#cdp-websocket-and-sse-events) have different research or open-PR dispositions. Do not advertise or activate them as released features.
 
