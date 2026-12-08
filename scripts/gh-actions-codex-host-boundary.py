@@ -1,0 +1,340 @@
+"""Test-only scripted Responses endpoint exercising real Codex unified_exec.
+
+No LLM, provider credential, harness modification, production adapter, or
+sandbox change. Only bounded topology and tool-output metadata are published.
+A passing observation is not an empirical answer or compact qualification.
+"""
+import argparse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import subprocess
+import tempfile
+import threading
+
+from docker_ps_trace import events, executable
+from gh_actions_admission_diagnostic import _descriptor
+from gh_actions_codex_proof import (ARGV, BINARY_SHA, COMMAND, SHA, VERSION,
+                                    check, clone_pid_mapping, content_text, tool_result)
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("direct_boundary", ROOT / "scripts/gh-actions-codex-direct-boundary.py")
+direct = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(direct)
+base = direct.base
+FIXTURE_KEY = "lean-local-scripted-fixture"
+FIXTURE_MODEL = "lean-boundary-fixture"
+PROMPT = "Run the requested native command and finish the deterministic boundary fixture."
+MAX_REQUEST = 4 * 1024 * 1024
+MAX_TRACE = 256 * 1024 * 1024
+MAX_CALLS = 5
+
+
+def fixture_events(ordinal, item):
+    identity = "lean-local-response-" + str(ordinal)
+    return [{"type": "response.created", "response": {"id": identity}},
+            {"type": "response.output_item.done", "item": item},
+            {"type": "response.completed", "response": {"id": identity, "usage": {
+                "input_tokens": 0, "input_tokens_details": None, "output_tokens": 0,
+                "output_tokens_details": None, "total_tokens": 0}}}]
+
+
+class ScriptedEndpoint:
+    def __init__(self, command):
+        self.command = command
+        self.calls = []
+        self.results = []
+        self.arrivals = 0
+        self.error = None
+        self.done = False
+        self.lock = threading.Lock()
+
+    def receive(self, body):
+        check(not self.done and self.error is None, "fixture request after completion")
+        self.arrivals += 1
+        check(self.arrivals <= MAX_CALLS + 1 and body.get("model") == FIXTURE_MODEL and body.get("stream") is True,
+              "unexpected fixture request")
+        items = body.get("input")
+        check(isinstance(items, list), "fixture input is not a native Responses array")
+        calls = [item for item in items if isinstance(item, dict) and item.get("type") == "function_call"]
+        outputs = [item for item in items if isinstance(item, dict) and item.get("type") == "function_call_output"]
+        check(len(calls) == len(outputs) == len(self.calls), "native call history is incomplete")
+        for original, call, result in zip(self.calls, calls, outputs):
+            check(call.get("name") == original["name"] and call.get("call_id") == original["call_id"] and
+                  json.loads(call["arguments"]) == json.loads(original["arguments"]) and
+                  result.get("call_id") == original["call_id"], "native call or result identity differs")
+        if not self.calls:
+            check(any(t.get("name") == "exec_command" and t.get("type") == "function" for t in body.get("tools", [])),
+                  "native exec_command unavailable")
+            name, args = "exec_command", {"cmd": self.command, "yield_time_ms": 10000, "max_output_tokens": 12000}
+        else:
+            for index, old in enumerate(self.results):
+                value = content_text(outputs[index]["output"], "input_text")
+                check(SHA(value.encode()) == old["frameSHA256"], "native tool result history changed")
+            current = outputs[-1]
+            text = content_text(current["output"], "input_text")
+            result = tool_result(current, allow_truncation=True)
+            self.results.append({"frameSHA256": SHA(text.encode()), "bytes": len(result["output"].encode()),
+                                 "sha256": SHA(result["output"].encode()), "exitCode": result["exitCode"],
+                                 "sessionIdPresent": result["sessionId"] is not None,
+                                 "truncated": result["truncated"],
+                                 "compactMarkerPresent": any(x in result["output"] for x in direct.MARKERS)})
+            if result["sessionId"] is None:
+                check(result["exitCode"] == 0, "native tool returned a nonzero exit")
+                self.done = True
+                return fixture_events(self.arrivals, {"type": "message", "role": "assistant",
+                    "id": "lean-local-finished", "content": [{"type": "output_text", "text": "LOCAL_FIXTURE_DONE"}]})
+            check(len(self.calls) < MAX_CALLS, "bounded empty poll count exhausted")
+            name, args = "write_stdin", {"session_id": result["sessionId"], "chars": "", "yield_time_ms": 10000,
+                                         "max_output_tokens": 12000}
+        call = {"type": "function_call", "name": name, "call_id": "lean-local-call-" + str(len(self.calls) + 1),
+                "arguments": json.dumps(args, separators=(",", ":"))}
+        self.calls.append(call)
+        return fixture_events(self.arrivals, call)
+
+    def __enter__(self):
+        owner = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *_):
+                pass
+
+            def do_POST(self):
+                with owner.lock:
+                    try:
+                        check(self.client_address[0] == "127.0.0.1" and self.path == "/v1/responses" and
+                              self.headers.get("Authorization") == "Bearer " + FIXTURE_KEY,
+                              "unexpected fixture transport")
+                        check(self.headers.get("Content-Encoding") in (None, "identity"), "unsupported fixture encoding")
+                        length = int(self.headers.get("Content-Length", "-1"))
+                        check(0 < length <= MAX_REQUEST, "fixture body exceeded bound")
+                        raw = self.rfile.read(length)
+                        check(len(raw) == length, "incomplete fixture body")
+                        reply = owner.receive(json.loads(raw))
+                        payload = "".join("event: " + event["type"] + "\ndata: " + json.dumps(event) + "\n\n"
+                                          for event in reply).encode()
+                        self.send_response(200)
+                        self.send_header("Content-Type", "text/event-stream")
+                        self.send_header("Content-Length", str(len(payload)))
+                        self.end_headers()
+                        self.wfile.write(payload)
+                    except Exception:
+                        owner.error = "scripted native Responses protocol rejected"
+                        payload = b'{"error":{"message":"local fixture rejected request"}}'
+                        self.send_response(400)
+                        self.send_header("Content-Type", "application/json")
+                        self.send_header("Content-Length", str(len(payload)))
+                        self.end_headers()
+                        self.wfile.write(payload)
+
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+        return self
+
+    def __exit__(self, *_):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=5)
+
+    @property
+    def url(self):
+        return "http://127.0.0.1:" + str(self.server.server_port) + "/v1"
+
+
+def threads(observed, begin, *, inside):
+    members = {begin["pid"]: begin["time"]}
+    for event in observed:
+        if event["pid"] not in members or event["time"] < members[event["pid"]] or "CLONE_THREAD" not in event["body"]:
+            continue
+        mapping = clone_pid_mapping(event["body"])
+        if mapping:
+            check((not inside or mapping[2]) and "CLONE_NEWPID" not in event["body"] and mapping[1] not in members,
+                  "native thread identity ambiguous")
+            members[mapping[1]] = event["time"]
+    return members
+
+
+def pipe_counts(observed, members, operation, stdout_only=False):
+    counts = {}
+    for event in observed:
+        if event["pid"] not in members or event["time"] < members[event["pid"]]:
+            continue
+        prefix = re.match(r"(read|write|writev)\(([0-9]+)<([^>]+)>,", event["body"])
+        if not prefix or (operation == "read") != (prefix[1] == "read") or stdout_only and prefix[2] != "1":
+            continue
+        sink = _descriptor(prefix[3])
+        count = re.search(r"\)\s+= ([0-9]+)(?:\s|$)", event["body"])
+        if count and int(count[1]) > 0:
+            counts[sink] = counts.get(sink, 0) + int(count[1])
+    return counts
+
+
+def topology(prefix, args, native, root, mode, expected_size, destination):
+    files = list(prefix.parent.glob(prefix.name + ".[0-9]*"))
+    check(files and len(files) <= 4096 and sum(f.stat().st_size for f in files) <= MAX_TRACE,
+          "private syscall capture outside bounds")
+    observed = events(prefix, legacy_mcp_nonreturning_exit=True)
+    launches = [(e, executable(e)) for e in observed]
+    launches = [(e, v) for e, v in launches if v is not None]
+    host = [e for e, v in launches if v[0] == os.fsencode(args.codex_bin) and b"exec" in v[1]]
+    gh = [(e, v) for e, v in launches if Path(os.fsdecode(v[0])).resolve() == native.resolve()]
+    check(len(host) == len(gh) == 1 and gh[0][1][1][1:] == [x.encode() for x in ARGV],
+          "host or native gh invocation identity differs")
+    chain = direct.launch_proof(prefix, native, args.node, args.lean, root, active=True)
+    check(chain["documentBrokers"] == 0, "unexpected broker requires an independent compact/recovery proof")
+    host_threads = threads(observed, host[0], inside=False)
+    gh_threads = threads(observed, gh[0][0], inside=True)
+    source = pipe_counts(observed, gh_threads, "write", stdout_only=True)
+    received = pipe_counts(observed, host_threads, "read")
+    check(len(source) == 1, "native stdout has ambiguous sink")
+    sink, count = next(iter(source.items()))
+    check(count == expected_size, "native stdout write count differs from separately captured baseline")
+    is_pipe = bool(re.fullmatch(rb"pipe:\[[0-9]+\]", sink))
+    result = {"mode": mode, **chain, "nativeStdoutAcceptedBytes": count, "nativeStdoutIsPipe": is_pipe,
+              "nativeStdoutReadByHostBytes": received.get(sink, 0), "hostThreadCount": len(host_threads),
+              "nativeThreadCount": len(gh_threads), "rawTraceUploaded": False,
+              "qualification": False, "scope": "accepted syscall counts and exact sink identity; not byte/order proof"}
+    if mode == "direct":
+        check(is_pipe and received.get(sink) == count, "direct gh sink not exactly consumed by Codex host")
+    elif mode == "pipe":
+        cats = [e for e, v in launches if Path(os.fsdecode(v[0])).name == "cat" and v[1] == [b"cat"]]
+        # Ignore unrelated helpers by selecting only the cat that actually reads the gh pipe.
+        readers = []
+        for e in cats:
+            own = {e["pid"]: e["time"]}
+            if pipe_counts(observed, own, "read").get(sink) == count:
+                readers.append(own)
+        check(is_pipe and not received.get(sink) and len(readers) == 1, "pipeline sink not distinct from host")
+        forwarded = pipe_counts(observed, readers[0], "write", stdout_only=True)
+        check(len(forwarded) == 1, "cat stdout has ambiguous sink")
+        target, total = next(iter(forwarded.items()))
+        check(target != sink and re.fullmatch(rb"pipe:\[[0-9]+\]", target) and total == count and received.get(target) == count,
+              "pipeline relay did not feed the host's separate pipe")
+        result["pipelineIntermediateAndHostSinkDistinct"] = True
+    else:
+        check(not is_pipe and sink == os.fsencode(destination) and not received.get(sink),
+              "redirected gh stdout not bound to its file")
+        result["redirectSinkDistinctFromHost"] = True
+    return result
+
+
+def run_case(args, env, area, native, root, mode, baseline):
+    workspace = area / mode
+    workspace.mkdir(mode=0o700)
+    destination = workspace / "result.log"
+    command = COMMAND if mode == "direct" else COMMAND + " | cat" if mode == "pipe" else COMMAND + " > result.log"
+    with ScriptedEndpoint(command) as fixture:
+        cfg = base.native_config(workspace)
+        cfg = {key: value for key, value in cfg.items() if not key.startswith("model_providers.openrouter.")}
+        cfg.update({"model_provider": "local_fixture", "model_providers.local_fixture.name": "Local fixture",
+                    "model_providers.local_fixture.base_url": fixture.url,
+                    "model_providers.local_fixture.env_key": "LEAN_FIXTURE_KEY",
+                    "model_providers.local_fixture.wire_api": "responses",
+                    "model_providers.local_fixture.requires_openai_auth": False,
+                    "model_providers.local_fixture.supports_websockets": False,
+                    "model_providers.local_fixture.request_max_retries": 0,
+                    "model_providers.local_fixture.stream_max_retries": 0})
+        # The endpoint is a scripted test double, not a proxy. It cannot forward requests.
+        argv = [str(args.codex_bin)]
+        for key, value in cfg.items():
+            argv += ["-c", key + "=" + json.dumps(value)]
+        argv += ["exec", "--json", "--color", "never", "--sandbox", "workspace-write", "--skip-git-repo-check",
+                 "--cd", str(workspace), "--add-dir", str(Path(env["HOME"]) / ".cache/gh"),
+                 "--model", FIXTURE_MODEL, PROMPT]
+        prefix = workspace / "native.trace"
+        trace = [shutil.which("strace"), "--kill-on-exit", "--decode-pids=pidns", "-qq", "-ff", "-ttt", "-y", "-xx",
+                 "-s", "4096", "-e", "trace=execve,read,write,writev,clone,clone3,exit,exit_group", "-o", str(prefix),
+                 "/bin/bash", "-lc", shlex.join(argv)]
+        run_env = dict(env, LEAN_FIXTURE_KEY=FIXTURE_KEY, RUST_LOG="off")
+        result = subprocess.run(trace, env=run_env, cwd=workspace, stdin=subprocess.DEVNULL,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=180)
+        check(fixture.error is None and fixture.done and result.returncode == 0 and
+              len(fixture.calls) == len(fixture.results) and fixture.arrivals == len(fixture.calls) + 1,
+              "scripted native tool conversation did not complete")
+        live = base.json_lines(result.stdout)
+        check(sum(row.get("type") == "thread.started" for row in live) == 1 and
+              sum(row.get("type") == "turn.completed" for row in live) == 1 and
+              any(row.get("type") == "item.completed" and row.get("item", {}).get("text") == "LOCAL_FIXTURE_DONE"
+                  for row in live), "native CLI completion missing")
+        report = topology(prefix, args, native, root, mode, len(baseline), destination)
+        report.update({"scriptedRequests": fixture.arrivals, "nativeCalls": len(fixture.calls),
+                       "toolResults": fixture.results, "modelCalled": False,
+                       "toolResultDeliveredToScriptedReceiver": True})
+        if mode == "redirect":
+            check(destination.is_file() and destination.read_bytes() == baseline, "redirected file differs byte-for-byte")
+            report["redirectByteExact"] = True
+        return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("node")
+    parser.add_argument("lean", type=Path)
+    parser.add_argument("--codex-bin", type=Path, required=True)
+    args = parser.parse_args()
+    args.node = str(Path(shutil.which(args.node)).resolve())
+    args.lean, args.codex_bin = args.lean.resolve(), args.codex_bin.resolve()
+    evidence = Path(os.environ["EVIDENCE_DIR"])
+    report = {"candidateSha": os.environ.get("CANDIDATE_SHA"), "status": "failed", "modelCalled": False,
+              "qualification": False, "compactQualified": False, "cases": []}
+
+    def publish():
+        raw = (json.dumps(report, indent=2, sort_keys=True) + "\n").encode()
+        base.assert_no_credentials(raw, [os.environ.get("GH_TOKEN"), os.environ.get("OPENROUTER_API_KEY")])
+        check(len(raw) <= 65536, "bounded topology report exceeded")
+        (evidence / "codex-host-boundary.json").write_bytes(raw)
+
+    try:
+        with tempfile.TemporaryDirectory(prefix="lean-host-boundary-", dir=os.environ["CAPTURE_DIR"]) as temp:
+            area = Path(temp)
+            env = base.private_environment()
+            env.pop("OPENAI_API_KEY", None)
+            env.pop("LEAN_FIXTURE_KEY", None)
+            # Clean native runner home and normal activation, not a modified host.
+            env["SHELL"] = "/bin/bash"
+            native = Path(shutil.which("gh"))
+            check(SHA(args.codex_bin.read_bytes()) == BINARY_SHA and
+                  base.execute([str(args.codex_bin), "--version"], env, area).stdout.strip() == ("codex-cli " + VERSION).encode(),
+                  "unqualified Codex host")
+            check(base.execute([str(native), "--version"], env, area).stdout.splitlines()[0].startswith(b"gh version 2.79.0"),
+                  "unqualified native gh")
+            root = Path(env.get("XDG_CONFIG_HOME", str(Path.home() / ".config"))) / "hugr-lean/global"
+            check(not (root / "enabled").exists() and bool(env.get("GH_TOKEN")), "native runner state differs")
+            provenance = json.loads((evidence / "package-provenance.json").read_text())
+            check(provenance["source"] == report["candidateSha"] and
+                  provenance["sha256"] == "d0d35466dc42d7a4a992a8c4ce863010a0a1c9a33fd7b7fa0cb32a27ea7886d5",
+                  "installed package provenance differs")
+            report["package"] = provenance
+            manifest = base.distribution_manifest(args.lean)
+            (Path(env["HOME"]) / ".cache/gh").mkdir(mode=0o700, parents=True, exist_ok=True)
+            control_env = dict(env, NO_COLOR="1", TERM="dumb", LANG="C.UTF-8", LC_CTYPE="C.UTF-8",
+                               LC_ALL="C.UTF-8", COLORTERM="", PAGER="cat", GIT_PAGER="cat", GH_PAGER="cat", CODEX_CI="1")
+            baseline = base.execute([str(native), *ARGV], control_env, area)
+            check(baseline.returncode == 0 and not baseline.stderr and 1024*1024 < len(baseline.stdout) <= 16*1024*1024,
+                  "public baseline outside fixed scope")
+            report["baseline"] = {"bytes": len(baseline.stdout), "sha256": SHA(baseline.stdout)}
+            activation = base.execute([args.node, str(args.lean), "on"], env, area)
+            check((activation.returncode, activation.stdout, activation.stderr) == (0, b"on\n", b""), "activation failed")
+            for mode in ("direct", "pipe", "redirect"):
+                report["activeCase"] = mode
+                report["cases"].append(run_case(args, env, area, native, root, mode, baseline.stdout))
+                publish()
+            check(base.distribution_manifest(args.lean) == manifest and SHA(args.codex_bin.read_bytes()) == BINARY_SHA,
+                  "installed host or distribution changed")
+            report.update({"status": "observed_three_native_host_boundaries", "distributionUnchangedAfter": True,
+                           "activationCount": 1, "activeCase": None})
+    except Exception as error:
+        report["error"] = str(error) if isinstance(error, direct.ProofError) else "private probe failed: " + type(error).__name__
+    publish()
+    print(json.dumps({"status": report["status"], "cases": len(report["cases"])}))
+    return 0 if report["status"] == "observed_three_native_host_boundaries" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

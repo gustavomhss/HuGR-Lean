@@ -1,0 +1,13 @@
+# Ordinary Codex host boundary — deterministic topology probe
+
+Status: **prepared, not qualified**. This is an independent research branch; no production or original acceptance changes.
+
+Source audit: upstream Codex 0.118.0, commit b630ce9a4e754d35a1f33e4366ba638d18626142:
+- [Native command schema and default tty=false](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/core/src/tools/handlers/unified_exec.rs#L40-L86).
+- [Actual pipe/PTY spawning](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/core/src/unified_exec/process_manager.rs#L583-L639) and [separate stdout/stderr pipes, null stdin](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/utils/pty/src/pipe.rs#L139-L188).
+- [1 MiB head/tail buffer](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/core/src/unified_exec/mod.rs#L64-L66) can omit middle bytes; [post-tool-use gets truncated output](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/core/src/tools/context.rs#L319-L325).
+- [Hook parser](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/hooks/src/engine/output_parser.rs#L238-L267) rejects suppressOutput, updatedMCPToolOutput and updatedInput in these flows. The existing feedback replacement path is not a full pre-truncation capture API.
+
+The loopback scripted Responses test double issues one real native command (and empty polls only if necessary) per case: direct, pipe through cat, and redirect into an owned file. The official binary alone executes tools with ordinary workspace-write sandbox and normal activation. Verify host reader and native writer pipe identities using actual syscalls, show how pipeline introduces a different pipe, and verify file bytes exactly against a separately captured real public log. Publish only bounded counts/hashes/Booleans. Never infer raw byte-order equality from accepted syscall counts. No LLM or external provider is involved; no adapter/proxy in the product. The test-only protocol follows upstream [unified_exec tests](https://github.com/openai/codex/blob/b630ce9a4e754d35a1f33e4366ba638d18626142/codex-rs/core/tests/suite/unified_exec.rs#L167-L179).
+
+A safe next production admission must establish the per-invocation host-owned sink before rendering, not merely a CODEX_CI marker, inherited environment, shell string, executable name, or generic pipe. PID namespaces complicate child-local host identity. If an exact capability is unavailable, keep native output and do not advertise ordinary Codex compaction. A host-side observation is not itself a runtime admission mechanism. No merge or empirical waiver.
