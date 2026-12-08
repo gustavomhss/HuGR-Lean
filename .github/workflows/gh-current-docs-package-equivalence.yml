@@ -38,6 +38,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
           python3 "$GITHUB_WORKSPACE/audit/.ci/gh-current-docs-patch.py"
+          python3 "$GITHUB_WORKSPACE/audit/.ci/gh-current-docs-anchor-fix.py"
           printf '%s\n' \
             README.md \
             docs/DELIVERY.md \
