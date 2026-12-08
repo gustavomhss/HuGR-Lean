@@ -1,0 +1,193 @@
+name: GH supported-scope evidence admission
+on:
+  push:
+    branches: [ci/gh-supported-scope-evidence-08c1]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  admit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CANDIDATE_SHA: 08c1c68b88452e9693511dfd45373d0106463404
+      PRODUCT_SHA: 28c54590f83046041fb45e9efc2090247926d59c
+      PACKAGE_SHA256: d0d35466dc42d7a4a992a8c4ce863010a0a1c9a33fd7b7fa0cb32a27ea7886d5
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 08c1c68b88452e9693511dfd45373d0106463404
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact candidate and unchanged executable surfaces
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$(git merge-base "$PRODUCT_SHA" HEAD)" = "$PRODUCT_SHA"
+          git diff --name-only "$PRODUCT_SHA"..HEAD > "$RUNNER_TEMP/paths.txt"
+          cat > "$RUNNER_TEMP/expected.txt" <<'EOF'
+          .github/workflows/gh-actions-integration-deterministic.yml
+          docs/FEATURES.md
+          docs/GH-ACTIONS-LOGS-QUALIFICATION-AXES.md
+          docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md
+          docs/evidence/gh-actions-logs/codex-direct-disposition-20261208.md
+          EOF
+          diff -u "$RUNNER_TEMP/expected.txt" "$RUNNER_TEMP/paths.txt"
+          git diff --quiet "$PRODUCT_SHA"..HEAD -- src scripts tests fixtures package.json package-lock.json tsconfig.json tsconfig.build.json README.md SECURITY.md NOTICE LICENSE CHANGELOG.md
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Pack and verify the exact documentation candidate
+        run: |
+          set -euo pipefail
+          export CAPTURE_DIR="$RUNNER_TEMP/private-captures"
+          export EVIDENCE_DIR="$RUNNER_TEMP/supported-scope"
+          mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR"
+          chmod 700 "$CAPTURE_DIR"
+          node scripts/gh-actions-package.mjs
+          python3 - <<'PY'
+          import json, os, pathlib
+          p=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'supported-scope/package-provenance.json').read_text())
+          assert p['source']==os.environ['CANDIDATE_SHA']
+          assert p['bytes']==416979
+          assert p['sha256']==os.environ['PACKAGE_SHA256']
+          PY
+      - name: Download immutable evidence archives
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/supported-scope/archives"
+          mkdir -p "$out"
+          download() {
+            id=$1 name=$2 bytes=$3 digest=$4
+            curl --fail --silent --show-error --location --max-time 120 \
+              -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$out/$name.zip"
+            test "$(wc -c < "$out/$name.zip")" -eq "$bytes"
+            printf '%s  %s\n' "$digest" "$out/$name.zip" | sha256sum -c -
+          }
+          download 16118048255 public 102331 a7bb532e005870443d902b96081a632b100b8d17d15187874d9a2181ccc6ef74
+          download 16118748192 holdout 51578 082afbded3aa76d9097e3589aeb16d6fb17cf95c0d720a1b5a72d950a2fccd84
+          download 16119027703 openhands 12294 6fd2d2a601b9e8f9424b14a9bace12d010d70fe58c03e4879107a23c0ad7823d
+          download 16119511761 opencode 2629 66487f4ae590b013465ef1d8e056db06f1ed5b0b8a7f7df255bea1051ac90371
+          download 16122430827 codex-direct 1810 a08e89fcf1d9d07b0f23f481d2968ff3abb10b7e72502ccdff1c1ab4cb01a446
+          download 16133835305 codex-literal 2486 af35c5dd0b3339643630a8bc9404cd40566c51774ed7f98775bdff01fba0052c
+      - name: Independently verify supported and negative axes
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'supported-scope'
+          arcs=root/'archives'
+          product=os.environ['PRODUCT_SHA']
+          package_sha=os.environ['PACKAGE_SHA256']
+          def open_zip(name, expected_count, required):
+              p=arcs/(name+'.zip')
+              with zipfile.ZipFile(p) as z:
+                  names=z.namelist()
+                  assert len(names)==len(set(names))==expected_count and z.testzip() is None
+                  assert set(required)<=set(names)
+                  return {n:z.read(n) for n in names}
+          def js(files,name): return json.loads(files[name])
+          public=open_zip('public',47,{
+              'package-provenance.json','public-measurements.json','named-holdout-measurements.json',
+              'named-source-selection.json','native-terminal-measurements.json','candidate-sha.txt'})
+          holdout=open_zip('holdout',22,set())
+          pp=js(public,'package-provenance.json')
+          assert pp['source']==product and pp['bytes']==416979 and pp['sha256']==package_sha
+          assert public['candidate-sha.txt'].decode().strip()==product
+          pm=js(public,'public-measurements.json')
+          nh=js(public,'named-holdout-measurements.json')
+          ns=js(public,'named-source-selection.json')
+          nt=js(public,'native-terminal-measurements.json')
+          assert pm['candidateSha']==product and pm['status']=='passed' and pm['featureAvailable'] is True and len(pm['samples'])==8
+          assert nh['candidateSha']==product and nh['status']=='passed' and nh['qualification']['status']=='passed'
+          assert nh['qualification']['named']['displayedFailureRows']==1 and nh['qualification']['named']['displayedComparisonRows']==1
+          assert ns['candidateSha']==product and ns['status']=='source-selected' and ns['rendererInvoked'] is False
+          assert ns['selected']['runId']=='47934848936' and ns['selected']['originalBytes']==3061121
+          assert nt['candidateSha']==product and nt['activationCount']==1 and nt['rawUploaded'] is False
+          assert nt['missingBaselineCases']==[] and len(nt['cases'])==19
+
+          oh=open_zip('openhands',5,{
+              'openhands-native-receipt.json','openhands-package-provenance.json',
+              'openhands-model-visible-first-screen.txt','integration-empirical-provenance.json','package-provenance.json'})
+          o=js(oh,'openhands-native-receipt.json')
+          assert o['candidateSha']==product and o['status']=='passed_compact_native_harness'
+          assert o['qualificationAxes']=={'nativeDelivery':'passed','modelAnswer':'passed'}
+          assert o['package']['sha256']==package_sha and o['package']['bytes']==416979
+          assert o['compactHarnessSupport']=='qualified_native_tmux_terminal_only'
+          assert o['recovery']['byteExact'] is True and o['recovery']['originalSHA256']==o['recovery']['recoveredSHA256']
+          assert o['firstView']['bytes']<=16384 and o['independentOracle']['renderedRows']==38
+          assert o['distributionUnchangedAfter'] is True and o['harnessUnchangedAfter'] is True
+          assert o['conversation']['distinctSubsequentModelResponse'] is True
+          assert o['conversation']['nativeRequestToolResultEqual'] is True
+          assert o['nativeControls']['pipe']['stdoutStderrExitByteExact'] is True
+          assert o['nativeControls']['redirect']['stdoutStderrExitByteExact'] is True
+
+          oc=open_zip('opencode',4,{
+              'candidate-sha.txt','integration-empirical-provenance.json','opencode-native-receipt.json','package-provenance.json'})
+          c=js(oc,'opencode-native-receipt.json')
+          assert c['candidateSha']==product and c['status']=='passed_native_boundary'
+          assert c['nativeToolByteExact'] is True and c['nativeExecutions']==1 and c['sameProcessActivationChain'] is True
+          assert c['ordinaryPipeAndRedirect']['byteExact'] is True
+          assert c['compactHarnessSupport'].startswith('pending:')
+          assert js(oc,'package-provenance.json')['sha256']==package_sha
+
+          direct=open_zip('codex-direct',3,{
+              'codex-direct-boundary.json','package-provenance.json','integration-empirical-provenance.json'})
+          d=js(direct,'codex-direct-boundary.json')
+          assert d['status']=='observed_direct_sandbox_passthrough' and d['nativePassthroughByteExact'] is True
+          assert d['compactQualified'] is False and d['qualification'] is False
+          assert d['active']['stdoutSHA256']==d['baseline']['stdoutSHA256']
+          assert d['active']['stdoutBytes']==d['baseline']['stdoutBytes']==5079086
+          assert d['active']['compactMarkerPresent'] is False and d['active']['documentBrokers']==0
+          assert d['package']['sha256']==package_sha and d['distributionUnchangedAfter'] is True
+
+          literal=open_zip('codex-literal',4,{
+              'codex-literal-boundary.json','integration-empirical-provenance.json',
+              'package-provenance.json','prior-fd-archive-verification.json'})
+          l=js(literal,'codex-literal-boundary.json')
+          assert l['status']=='observed_literal_boundary' and l['descriptorWitnessAloneFalsified'] is True
+          assert l['literalInvocationAuthorityEstablished'] is False
+          assert l['runtimeAdmissionEstablished'] is False and l['compactQualified'] is False
+          assert l['qualification'] is False and l['modelCalled'] is False
+          assert l['nonliteralAdmittedByDescriptorWitness']==[
+              'pipeline_last','explicit_stdout_dup','explicit_stdin','compound']
+          cases={x['case']:x['peerResult'] for x in l['cases']}
+          assert all(cases[x]=='observed_yes' for x in l['nonliteralAdmittedByDescriptorWitness'])
+          assert l['package']['sha256']==package_sha and l['distributionUnchangedAfter'] is True
+
+          current=json.loads((root/'package-provenance.json').read_text())
+          receipt={
+              'schema':'hugr-lean/gh-supported-scope-admission/1',
+              'candidateSha':os.environ['CANDIDATE_SHA'],
+              'productAncestor':product,
+              'package':current,
+              'axes':{
+                  'publicSource':'admitted_verified_archive',
+                  'openhandsCompactModel':'admitted_verified_archive',
+                  'opencodeNativeBoundary':'admitted_verified_archive_native_only',
+                  'codexDirectPassthrough':'admitted_verified_archive',
+                  'codexLocalHeuristics':'falsified_not_admitted'
+              },
+              'immutableArtifacts':{
+                  'public':16118048255,'holdout':16118748192,'openhands':16119027703,
+                  'opencode':16119511761,'codexDirect':16122430827,'codexLiteral':16133835305
+              },
+              'evidenceAdmissionPassed':True,
+              'finalMergeQualified':False,
+              'remaining':['exact-final-tree deterministic conjunction','final PR/base reconciliation','final documentation and package readback']
+          }
+          (root/'supported-scope-admission.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps(receipt,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gh-supported-scope-admission-${{ env.CANDIDATE_SHA }}
+          path: ${{ runner.temp }}/supported-scope/
+          if-no-files-found: error
+          retention-days: 90
