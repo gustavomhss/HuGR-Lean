@@ -16,6 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.sha }}
+          path: audit
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
           ref: 08c1c68b88452e9693511dfd45373d0106463404
           path: work
           fetch-depth: 0
@@ -32,146 +37,20 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
-          python3 - <<'PY'
-          from pathlib import Path
-
-          def replace_one(path, old, new):
-              p=Path(path)
-              text=p.read_text()
-              if text.count(old)!=1:
-                  raise SystemExit(f"expected one match in {path}: {text.count(old)}")
-              p.write_text(text.replace(old,new))
-
-          replace_one('README.md',
-          '| Kubernetes | Explicit namespace, equality selector and Pod JSON | 67–76% fewer first-view tokens in four fixed cases; exact original-byte recovery |\n',
-          '| Kubernetes | Explicit namespace, equality selector and Pod JSON | 67–76% fewer first-view tokens in four fixed cases; exact original-byte recovery |\n'
-          '| GitHub Actions | Foreground Bash/Zsh matrix-log terminal route with exact local recall | 5,079,389 → 8,703 bytes in the qualified OpenHands case; exact original recovery |\n')
-
-          replace_one('README.md',
-          'GitHub Actions matrix-log support is still pending (#193/#217). Kafka/multi-hop,\n'
-          'complete-request and Git context compression, and continuous event-stream\n'
-          'reducers are not active product capabilities. The guarded Git matched study (#218)\n',
-          'GitHub Actions matrix-log support is integrated in the delivery source but remains\n'
-          'unpublished. Its compact product surface is the foreground Bash/Zsh terminal route;\n'
-          'ordinary non-TTY Codex and OpenCode routes stay native. See the\n'
-          '[supported scope](docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). Kafka/multi-hop,\n'
-          'complete-request and Git context compression, and continuous event-stream\n'
-          'reducers are not active product capabilities. The guarded Git matched study (#218)\n')
-
-          replace_one('README.md',
-          'The unreleased [GitHub Actions matrix-log candidate](docs/GH-ACTIONS-LOGS-ACCEPTANCE.md)\n'
-          'adds a bounded view of supported `gh run view --log` and `--log-failed` terminal\n'
-          'captures after one activation. It puts original failure evidence and corresponding\n'
-          'job locations first, and prints a verified local receipt for the complete original.\n'
-          'Its acceptance report records the qualified commands, recovery checks, platform\n'
-          'coverage, first-view measurements and remaining harness limits.\n',
-          'The integrated, unreleased [GitHub Actions matrix-log route](docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md)\n'
-          'adds a bounded view of supported `gh run view --log` and `--log-failed` terminal\n'
-          'captures after one activation. It puts original failure evidence and corresponding\n'
-          'job locations first, and prints a verified local receipt for the complete original.\n'
-          'The [historical acceptance report](docs/GH-ACTIONS-LOGS-ACCEPTANCE.md) records the\n'
-          'qualified commands, recovery checks, platform coverage, first-view measurements and\n'
-          'negative harness evidence. Ordinary unqualified non-TTY hosts keep native output.\n')
-
-          replace_one('docs/FEATURES.md',
-          'Exact [globalPrograms](../src/cli/global.ts) list in source order (17) for this integration candidate.\n',
-          'Exact [globalPrograms](../src/cli/global.ts) list in source order (17) in the integrated delivery source.\n')
-          replace_one('docs/FEATURES.md',
-          '| `gh` | Registered in this unmerged candidate only: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. Ordinary non-TTY Codex/OpenCode routes stay native; no universal host claim. See the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |\n',
-          '| `gh` | Integrated, unreleased after v0.7.0: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. Ordinary non-TTY Codex/OpenCode routes stay native; no universal host claim. See the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |\n')
-          replace_one('docs/FEATURES.md',
-          '| GitHub Actions matrix logs | Unmerged candidate #217 (successor to #193): foreground terminal compaction/recovery is the supported candidate surface; Codex ordinary direct and other unqualified non-TTY hosts remain native passthrough. Final exact-tree conjunction is pending. | [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) |\n',
-          '| GitHub Actions matrix logs | Integrated by #217 after v0.7.0: foreground terminal compaction/recovery is the supported surface; Codex ordinary direct and other unqualified non-TTY hosts remain native passthrough. Not present in the published v0.7.0 artifact. | [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) |\n')
-
-          replace_one('docs/DELIVERY.md',
-          '## Current delivery snapshot — 2026-12-07\n',
-          '## Current delivery snapshot — 2026-12-08\n')
-          replace_one('docs/DELIVERY.md',
-          '- **Integrated but unreleased:** Docker (#189), Turborepo (#190), HTTP JSON (#191) and native Kubernetes pod JSON (#195), as of [1604bab6](https://github.com/gustavomhss/HuGR-Lean/commit/1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4). [User guide](EXTENSIONS.md) · [complete coverage](COVERAGE.md) · [benchmark and qualification index](benchmark/EXTENSION-RESULTS.md).\n'
-          '- **Pending or held:** GitHub Actions #193/#217 remains pending at this snapshot; merged Kafka and JSON packing remain HOLD. Guarded Git-context matched replay #218 is a research PASS (71.89% actual complete tokens; all 288 facts correct), not an enabled product reducer. [Feature ledger](FEATURES.md) · [Research status](RESEARCH.md) · [Architecture](ARCHITECTURE.md).\n',
-          '- **Integrated but unreleased:** Docker (#189), Turborepo (#190), HTTP JSON (#191), native Kubernetes pod JSON (#195), and the supported foreground-terminal GitHub Actions matrix-log route (#217). The GitHub route keeps ordinary non-TTY Codex/OpenCode and other unqualified hosts native. [User guide](EXTENSIONS.md) · [GitHub supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) · [complete coverage](COVERAGE.md) · [benchmark and qualification index](benchmark/EXTENSION-RESULTS.md).\n'
-          '- **Pending or held:** merged Kafka and JSON packing remain HOLD. Guarded Git-context matched replay #218 is a research PASS (71.89% actual complete tokens; all 288 facts correct), not an enabled product reducer. [Feature ledger](FEATURES.md) · [Research status](RESEARCH.md) · [Architecture](ARCHITECTURE.md).\n')
-
-          old_research='''# Research and pending capabilities
-
-Status at delivery baseline [e89aa080](https://github.com/gustavomhss/HuGR-Lean/commit/e89aa0802033b036be73824b89c139dc35fe47c0), 2026-12-07. **Merged research is not enabled product functionality.** This index is a status overlay over preserved historical reports. It neither changes admission policy nor opens a new model campaign.
-
-## GitHub Actions matrix logs
-
-[PR #193](https://github.com/gustavomhss/HuGR-Lean/pull/193) and its integration successor [#217](https://github.com/gustavomhss/HuGR-Lean/pull/217) remain pending at this snapshot, independent of the merged Kubernetes extension. Proposed use after global activation:
-
-```sh
-gh run view RUN_ID --log
-gh run view RUN_ID --log-failed
-```
-
-The candidate compares job/step evidence, shares repeated text, and offers full original recovery. See the [branch contract](https://github.com/gustavomhss/HuGR-Lean/blob/3a52f67aec44a631487a3a0b8b814c6e0f953fbb/docs/GH-ACTIONS-LOGS-BRIEF.md) for supported flags, exact boundaries and `UNKNOWN STEP` handling; [research benchmark](https://github.com/gustavomhss/HuGR-Lean/blob/3a52f67aec44a631487a3a0b8b814c6e0f953fbb/docs/benchmark/gh-actions-matrix-logs.md) for same-input replay. The four original offline measurements were 65.4%, 57.6%, 56.1% and 41.8% local token reduction, not the current candidate's complete model-workflow results.
-
-The historical head 3a52f67 has a failed strict aggregate [47907258706/1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47907258706/attempts/1), despite 2,524/2,524 deterministic tests and 19/19 detected/restored mutations; native delivery passed but the current model answer was rejected and named source unavailable. The separately proposed [review workflow](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47912386501/attempts/1) authenticated archived successes and rejected eight altered-evidence controls; it does not change the current strict gate. [Review proposal](https://github.com/gustavomhss/HuGR-Lean/blob/e207412a71e215e5bffe23019f1d3e85fc9ac42b/docs/evidence/gh-actions-logs/review-admission/README.md). No merge, release or product activation claim. A policy change requires explicit approval and its own qualification.
-
-The prior integration candidate `24561f42` passed the [deterministic integration gate](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47923373227), including both test partitions, build, installation, native process proofs and 19/19 mutations. Its [public-source run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47923900262) recovered all eight observed logs byte-exactly but failed the named-source prerequisite; `UNKNOWN STEP` remains literal. The integrated executable differs from the previously reconciled package. Historical harness receipts cannot substitute for new qualification under the approved equivalence rule. The next candidate incorporates the feature ledger and architecture guard from #219 without promoting the route. See [integration evidence](evidence/gh-actions-logs/integration-20261207/README.md).
-'''
-          new_research='''# Research and pending capabilities
-
-Status overlay, 8 December 2026. **Merged research is not automatically enabled product functionality.** This index preserves historical reports while identifying later bounded promotions. It neither widens admission policy nor opens a new model campaign.
-
-## GitHub Actions matrix logs
-
-Integration successor [#217](https://github.com/gustavomhss/HuGR-Lean/pull/217) promotes the foreground Bash/Zsh terminal route after v0.7.0; it is integrated delivery source, not a published npm feature. Ordinary non-TTY Codex, OpenCode and other unqualified host routes remain native. Supported use after global activation:
-
-```sh
-gh run view RUN_ID --log
-gh run view RUN_ID --log-failed
-```
-
-The route compares job/step evidence, shares repeated text and offers verified full-original recovery before replacement. See the [supported integration scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) for host dispositions and final conjunction, the [brief](GH-ACTIONS-LOGS-BRIEF.md) for flags, exact boundaries and `UNKNOWN STEP`, and the [research benchmark](benchmark/gh-actions-matrix-logs.md) for same-input replay. The four original offline measurements were 65.4%, 57.6%, 56.1% and 41.8% local token reduction; they are historical workload measurements, not universal complete-workflow savings.
-
-Final evidence keeps the axes separate. Deterministic product and retained-research gates pass on the closeout lineage; the public-source archive has exact capture/recovery and a genuine named source; OpenHands demonstrated compact foreground delivery, exact recall and a strict subsequent model answer on the exact executable package; OpenCode demonstrated a native-only boundary. The ordinary Codex direct investigation falsified local process, namespace, argv and descriptor heuristics, so that route remains byte-exact native passthrough. See the [direct disposition](evidence/gh-actions-logs/codex-direct-disposition-20261208.md).
-
-Historical negatives remain authoritative for their named candidates. Head `3a52f67` has a failed strict aggregate [47907258706/1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47907258706/attempts/1); later five-lane attempts also retained Codex failures. Those failures were not renamed or waived. Prior candidate `24561f42` passed deterministic integration but failed its named-source prerequisite. Successor qualification uses independently verified immutable archives and exact executable/verifier equivalence rather than silently transferring a different package. See [integration evidence](evidence/gh-actions-logs/integration-20261207/README.md) and the [historical acceptance report](GH-ACTIONS-LOGS-ACCEPTANCE.md).
-'''
-          replace_one('docs/RESEARCH.md', old_research, new_research)
-
-          replace_one('docs/GH-ACTIONS-LOGS-ACCEPTANCE.md',
-          'This is the unreleased candidate for [draft PR #193](https://github.com/gustavomhss/HuGR-Lean/pull/193),\n'
-          'targeting `delivery/github-ready`. The work started from the requested handoff\n'
-          '`7a8ece164d370befee6d12c0e4ed74e6fd440185` on `codex/lean-ci-matrix-logs`.\n'
-          'The first compiling candidate was pushed as `54c9ea5ea2176ddf0c493c83b9cc4d5c8509fee8`.\n'
-          'No version, tag, release or merge is part of this handoff.\n',
-          'This document preserves the qualification campaign begun in [draft PR #193](https://github.com/gustavomhss/HuGR-Lean/pull/193) and integrated through successor [#217](https://github.com/gustavomhss/HuGR-Lean/pull/217) after v0.7.0. The current supported surface is defined in [GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md): foreground Bash/Zsh terminal compaction with exact local recovery. Ordinary non-TTY Codex/OpenCode and other unqualified hosts stay native. The source is integrated but unreleased; this record authorizes no version, tag or publication.\n\nThe work started from handoff `7a8ece164d370befee6d12c0e4ed74e6fd440185` on `codex/lean-ci-matrix-logs`; the first compiling candidate was `54c9ea5ea2176ddf0c493c83b9cc4d5c8509fee8`. Historical candidate and failure statements below remain scoped to their named commits and runs.\n')
-          replace_one('docs/GH-ACTIONS-LOGS-ACCEPTANCE.md',
-          'The current PR and exact-head artifacts report the latest results. Later native\n',
-          'The named PR comments and exact-head artifacts report their latest results. Later native\n')
-          replace_one('docs/GH-ACTIONS-LOGS-ACCEPTANCE.md',
-          'and the per-SHA CI links in the draft PR. The current scratch host lacks system\n',
-          'and the per-SHA CI links in PR #217. The recorded scratch host lacked system\n')
-
-          checks={
-              'README.md':['support is still pending (#193/#217)','The unreleased [GitHub Actions matrix-log candidate]'],
-              'docs/FEATURES.md':['this unmerged candidate only','Unmerged candidate #217'],
-              'docs/DELIVERY.md':['GitHub Actions #193/#217 remains pending'],
-              'docs/RESEARCH.md':['remain pending at this snapshot'],
-              'docs/GH-ACTIONS-LOGS-ACCEPTANCE.md':['This is the unreleased candidate for [draft PR #193]','per-SHA CI links in the draft PR'],
-          }
-          for path,needles in checks.items():
-              text=Path(path).read_text()
-              for needle in needles:
-                  if needle in text:
-                      raise SystemExit(f'stale phrase remains in {path}: {needle}')
-          PY
-          cat > "$RUNNER_TEMP/expected-paths.txt" <<'EOF'
-          README.md
-          docs/DELIVERY.md
-          docs/FEATURES.md
-          docs/GH-ACTIONS-LOGS-ACCEPTANCE.md
-          docs/RESEARCH.md
-          EOF
+          python3 "$GITHUB_WORKSPACE/audit/.ci/gh-current-docs-patch.py"
+          printf '%s\n' \
+            README.md \
+            docs/DELIVERY.md \
+            docs/FEATURES.md \
+            docs/GH-ACTIONS-LOGS-ACCEPTANCE.md \
+            docs/RESEARCH.md \
+            src/cli/MANUAL.md > "$RUNNER_TEMP/expected-paths.txt"
           git diff --name-only | sort > "$RUNNER_TEMP/actual-paths.txt"
           diff -u "$RUNNER_TEMP/expected-paths.txt" "$RUNNER_TEMP/actual-paths.txt"
           git diff --check
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add README.md docs/DELIVERY.md docs/FEATURES.md docs/GH-ACTIONS-LOGS-ACCEPTANCE.md docs/RESEARCH.md
+          git add README.md docs/DELIVERY.md docs/FEATURES.md docs/GH-ACTIONS-LOGS-ACCEPTANCE.md docs/RESEARCH.md src/cli/MANUAL.md
           git commit -m 'docs(gh): reconcile integrated supported scope across public guides'
           printf 'FINAL_SHA=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           printf 'FINAL_TREE=%s\n' "$(git rev-parse HEAD^{tree})" >> "$GITHUB_ENV"
@@ -202,52 +81,11 @@ Historical negatives remain authoritative for their named candidates. Head `3a52
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/new-pack" "$RUNNER_TEMP/public-docs-proof"
           npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/new-pack" > "$RUNNER_TEMP/new-pack.json"
-          python3 - <<'PY'
-          import hashlib, json, os, pathlib, tarfile
-          root=pathlib.Path(os.environ['RUNNER_TEMP'])
-          old_meta=json.loads((root/'old-pack.json').read_text())[0]
-          new_meta=json.loads((root/'new-pack.json').read_text())[0]
-          old_path=root/'old-pack'/old_meta['filename']
-          new_path=root/'new-pack'/new_meta['filename']
-          old_bytes=old_path.read_bytes(); new_bytes=new_path.read_bytes()
-          old_sha=hashlib.sha256(old_bytes).hexdigest(); new_sha=hashlib.sha256(new_bytes).hexdigest()
-          assert old_sha==os.environ['OLD_PACKAGE_SHA256'], old_sha
-          def members(path):
-              out={}
-              with tarfile.open(path,'r:gz') as t:
-                  for m in t.getmembers():
-                      assert not m.issym() and not m.islnk()
-                      if m.isfile(): out[m.name]=t.extractfile(m).read()
-              return out
-          old=members(old_path); new=members(new_path)
-          assert set(old)==set(new)
-          changed=sorted(k for k in old if old[k]!=new[k])
-          assert changed==['package/README.md'], changed
-          required=['package/package.json','package/dist/cli/index.js','package/dist/cli/global-run.js',
-                    'package/dist/cli/runner.js','package/dist/cli/gh-actions.js',
-                    'package/dist/profiles/gh-actions.js','package/dist/profiles/gh-actions-view.js']
-          assert all(k in old and old[k]==new[k] for k in required)
-          hashes={k:hashlib.sha256(new[k]).hexdigest() for k in required}
-          receipt={
-              'schema':'hugr-lean/package-documentation-equivalence/1',
-              'candidateSha':os.environ['FINAL_SHA'],'candidateTree':os.environ['FINAL_TREE'],
-              'productAncestor':os.environ['PRODUCT_SHA'],
-              'oldPackage':{'bytes':len(old_bytes),'sha256':old_sha,'filename':old_meta['filename']},
-              'newPackage':{'bytes':len(new_bytes),'sha256':new_sha,'filename':new_meta['filename']},
-              'memberCount':len(new),'changedMembers':changed,
-              'runtimeAndVerifierMembersByteIdentical':True,'requiredMemberSHA256':hashes,
-              'evidenceTransferBoundary':'Only public README bytes changed; executable, reducer, broker, recovery and verifier members are byte-identical.',
-              'releasePublished':False,
-          }
-          proof=root/'public-docs-proof'
-          (proof/'package-documentation-equivalence.json').write_text(json.dumps(receipt,indent=2)+'\n')
-          (proof/'candidate-sha.txt').write_text(os.environ['FINAL_SHA']+'\n')
-          (proof/'new-package-sha256.txt').write_text(new_sha+'\n')
-          print(json.dumps(receipt,sort_keys=True))
-          PY
+          python3 "$GITHUB_WORKSPACE/audit/.ci/gh-package-documentation-equivalence.py"
+          filename=$(node -p "JSON.parse(require('fs').readFileSync(process.env.RUNNER_TEMP+'/new-pack.json'))[0].filename")
           mkdir -p "$RUNNER_TEMP/consumer"
-          npm install "$RUNNER_TEMP/new-pack/$(node -p "JSON.parse(require('fs').readFileSync(process.env.RUNNER_TEMP+'/new-pack.json'))[0].filename")" \
-            --prefix "$RUNNER_TEMP/consumer" --ignore-scripts --no-audit --no-fund --package-lock=false
+          npm install "$RUNNER_TEMP/new-pack/$filename" --prefix "$RUNNER_TEMP/consumer" \
+            --ignore-scripts --no-audit --no-fund --package-lock=false
           test "$("$RUNNER_TEMP/consumer/node_modules/.bin/hugr-lean" --version)" = 0.7.0
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
