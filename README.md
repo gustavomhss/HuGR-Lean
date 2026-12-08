@@ -113,7 +113,7 @@ for denominators, source pins and negative controls.
 The delivery source includes GitHub Actions matrix-log support, but the published
 v0.7.0 package does not. Its compact product surface is the foreground Bash/Zsh
 terminal route; ordinary non-TTY Codex and OpenCode routes stay native. See the
-[supported scope](docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). Kafka/multi-hop,
+[supported scope](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). Kafka/multi-hop,
 complete-request and Git context compression, and continuous event-stream
 reducers are not active product capabilities. The guarded Git matched study (#218)
 passed 71.89% actual complete-token reduction with all 288 facts correct on its
@@ -125,11 +125,11 @@ and [architecture map](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gi
 
 ## Standalone use
 
-The integrated, unreleased [GitHub Actions matrix-log route](docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md)
+The integrated, unreleased [GitHub Actions matrix-log route](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md)
 adds a bounded view of supported `gh run view --log` and `--log-failed` terminal
 captures after one activation. It puts original failure evidence and corresponding
 job locations first, and prints a verified local receipt for the complete original.
-The [historical acceptance report](docs/GH-ACTIONS-LOGS-ACCEPTANCE.md) records the
+The [historical acceptance report](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-ACCEPTANCE.md) records the
 qualified commands, recovery checks, platform coverage, first-view measurements and
 negative harness evidence. Ordinary unqualified non-TTY hosts keep native output.
 
