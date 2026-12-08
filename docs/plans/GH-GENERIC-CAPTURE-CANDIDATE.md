@@ -37,3 +37,34 @@ promotion needs independent review of the actual capture ownership contract,
 adversarial signal/lifetime and storage failure qualification, complete Linux
 CI and genuine GH source evidence. No new branch-level result may overwrite
 the historical negative evidence.
+
+## Recorded second-candidate result
+
+Exact commit `9a93257a5fa6f73ab3fa5c480be182c4ff13cc4b`,
+[Linux CI 48055008255](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48055008255)
+completed successfully. [Artifact 16165398042](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48055008255/artifacts/16165398042)
+is 2,136 bytes; GitHub-advertised SHA-256
+`49bd3a15f61b8d7de942803c3ab4b970c8343ae2d3bc3f8d7ba8ee84e31ed8c5`.
+This record uses the completed job receipt and artifact metadata; it does not
+claim independent re-download of the ZIP.
+
+- Synthetic corpus: 5,823,771 -> 6,931 bytes, exact recall in both explicit
+  generic shell and process-launch shell capture. Ordinary outer FIFO pipeline
+  and PATH-alias controls preserve native bytes.
+- Genuine pinned jqlang/jq run 46908238911, attempt 1: 5,079,086 -> 8,629 bytes;
+  native baseline and recalled bytes both match
+  `fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9`.
+  One successful real gh executable invocation with the original argv was
+  independently observed. All 38 rendered source rows in 26 excerpts passed
+  the independent rendering oracle. 2,034,193 -> 3,291 local o200k_base output
+  tokens (99.8382% reduction). This is first-view output, not model usage,
+  end-to-end latency, or a complete agent session.
+- The installed candidate, focused controls, typecheck, structure and build
+  passed. Full deterministic integration (including the retained research
+  partition, PTY/process checks, package smoke and preservation mutation probes)
+  is now required on this branch's exact next head, alongside the focused
+  candidate and genuine source workflow.
+
+The route remains explicitly selected generic socket capture, not ordinary
+non-TTY gh shim support. Prior negative evidence remains binding. No release,
+merge, or general consumer-admission claim is authorized.
