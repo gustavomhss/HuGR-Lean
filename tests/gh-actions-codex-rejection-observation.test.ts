@@ -148,7 +148,7 @@ function rejected(result: Request): Request {
   return value;
 }
 
-test("rejected transcript observes the real complete native checker once with pre-model anchors, without qualifying", t => {
+test("rejected transcript observes the real complete native checker once with pre-model anchors, without qualifying", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const result = probe(fixture(t)), observation = rejected(result);
   assert.deepEqual(result.counts, { scope: 1, native: 1, manifest: 1, model: 1 });
   assert.equal(observation.nativeWrite.outcome, "satisfied");
@@ -198,7 +198,7 @@ test("missing trace does not fabricate a native result and still checks distribu
   assert.deepEqual(result.counts, { scope: 1, native: 0, manifest: 1, model: 1 });
 });
 
-test("complete raw scoping retains pre-Node-family writes and the observer cannot rescue their rejection", t => {
+test("complete raw scoping retains pre-Node-family writes and the observer cannot rescue their rejection", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const request = fixture(t); insert(request, 4003, "1.0000075 " + write(1, "extra private output\n"));
   const result = probe({ ...request, manifestChanged: true }), value = rejected(result);
   assert.equal(value.nativeWrite.outcome, "rejected");
@@ -218,7 +218,7 @@ test("checker errors use only exact fixed reason classes and never copy attached
   }
 });
 
-test("manifest comparisons and known integrity rejections remain independent of the native outcome", t => {
+test("manifest comparisons and known integrity rejections remain independent of the native outcome", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const [manifestError, outcome] of [
     ["installed distribution file list differs from candidate", "changed"],
     ["distribution contains an unexpected symlink", "changed"],
@@ -232,7 +232,7 @@ test("manifest comparisons and known integrity rejections remain independent of 
   assert.equal(value.nativeWrite.outcome, "satisfied"); assert.equal(value.distribution.outcome, "unavailable");
 });
 
-test("malformed facts remain unavailable, counts and the serialized projection remain bounded", t => {
+test("malformed facts remain unavailable, counts and the serialized projection remain bounded", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const changedCount of [canary, null, true, -1, { [canary]: canary }]) {
     const value = rejected(probe({ ...fixture(t), changedCount }));
     assert.equal(value.nativeWrite.outcome, "unavailable"); assert.equal(value.distribution.outcome, "unchanged");
@@ -266,7 +266,7 @@ function transcript(fault: "none" | "marker" | "tool" | "frame"): Request {
     { type: "turn.completed", usage: { input_tokens: 100, output_tokens: 20 } }] };
 }
 
-test("real transcript rejects partial compact markers and extra tools even when independent write checks succeed", t => {
+test("real transcript rejects partial compact markers and extra tools even when independent write checks succeed", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const fault of ["marker", "tool", "frame"] as const) {
     const result = probe({ ...fixture(t), transcript: transcript(fault) }), value = rejected(result);
     assert.equal(result.originalWasProofError, true); assert.equal(value.nativeWrite.outcome, "satisfied");

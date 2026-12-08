@@ -68,7 +68,8 @@ syncBuiltinESMExports();\n`);
 }
 
 for (const unknown of [true, false]) {
-  test(`named collector retains bounded archive metadata before ${unknown ? "UNKNOWN STEP rejection" : "successful qualification"}`, options, () => {
+  test(`named collector retains bounded archive metadata before ${unknown ? "UNKNOWN STEP rejection" : "successful qualification"}`, { ...options, skip: !unknown && process.platform === "win32"
+    ? "Successful native holdout requires POSIX owner-only 0700/0600 modes" : options.skip }, () => {
     const f = fixture(unknown), evidence = join(f.directory, "evidence"), capture = join(f.directory, "capture");
     try {
       const child = spawnSync(process.execPath, ["--import", "tsx", "--import", pathToFileURL(f.transport).href,

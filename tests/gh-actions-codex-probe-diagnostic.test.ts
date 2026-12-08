@@ -14,7 +14,7 @@ function diagnosed(r: Request, expectedError = "foreground probe write has no su
   return d;
 }
 
-test("rejected ps write diagnosis retains all PID writes across exec and exit without authorizing any", t => {
+test("rejected ps write diagnosis retains all PID writes across exec and exit without authorizing any", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = fixture(t); r.scope = true;
   insert(r, 4002, "1.0000085 " + write(17, provider, "pipe:[9917]"));
   insert(r, 4002, "1.0000135 " + write(2, github, "pipe:[9918]"));
@@ -34,7 +34,7 @@ test("rejected ps write diagnosis retains all PID writes across exec and exit wi
   assert.equal(d.verifiedAuxiliaryObservations.qualification, false);
 });
 
-test("unsupported socket descriptor framing is reported privately while the existing ps guard still rejects it", t => {
+test("unsupported socket descriptor framing is reported privately while the existing ps guard still rejects it", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = fixture(t), sink = "UNIX-STREAM:[9917->9918]";
   insert(r, 4002, "1.0000115 " + write(2, provider, sink));
   const d = diagnosed(r), row = d.writes.find((item: Request) => item.rejectedRecord);
@@ -45,7 +45,7 @@ test("unsupported socket descriptor framing is reported privately while the exis
   assert.ok(!JSON.stringify(d).includes(sink));
 });
 
-test("buffer metadata distinguishes short writes, vectors, truncation, impossible returns and restarts", t => {
+test("buffer metadata distinguishes short writes, vectors, truncation, impossible returns and restarts", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const both = provider + github;
   const cases: [string, (row: Request) => void][] = [
     [`write(17<pipe:[99]>, ${q(provider)}, ${provider.length}) = 3`, row => {
@@ -91,7 +91,7 @@ test("buffer metadata distinguishes short writes, vectors, truncation, impossibl
   }
 });
 
-test("ps write diagnostics never publish private descriptor paths, buffers, arbitrary error text or hex renderings", t => {
+test("ps write diagnostics never publish private descriptor paths, buffers, arbitrary error text or hex renderings", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = fixture(t), sink = "/private/" + provider + "/" + github, payload = provider + "\0" + github;
   const body = `write(17<${sink}>, ${q(payload)}, ${Buffer.byteLength(payload)}) = -1 PRIVATE_ERROR (${provider})`;
   insert(r, 4002, "1.0000085 " + body);
@@ -101,7 +101,7 @@ test("ps write diagnostics never publish private descriptor paths, buffers, arbi
   for (const value of [sink, payload, provider, github, "PRIVATE_ERROR", q(payload).slice(1, -1)]) assert.ok(!publicText.includes(value));
 });
 
-test("bounded ps diagnostics count every write and always retain the exact rejected record", t => {
+test("bounded ps diagnostics count every write and always retain the exact rejected record", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = fixture(t);
   for (let index = 1; index <= 69; index++) {
     insert(r, 4002, `1.000008${String(index).padStart(2, "0")} ` + write(1, "", "socket:[8802]"));
@@ -116,7 +116,7 @@ test("bounded ps diagnostics count every write and always retain the exact rejec
   assert.equal(rejected[0].buffer.capturedBufferHashOmitted, true);
 });
 
-test("short write and writev buffers omit payload and enclosing-record fingerprints at the 32-byte boundary", t => {
+test("short write and writev buffers omit payload and enclosing-record fingerprints at the 32-byte boundary", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const size of [0, 1, 31, 32, 33]) for (const operation of ["write", "writev"]) {
     const r = fixture(t), payload = "x".repeat(size);
     const body = operation === "write" ? write(17, payload, "pipe:[99]") :
@@ -140,7 +140,7 @@ test("short write and writev buffers omit payload and enclosing-record fingerpri
   }
 });
 
-test("short accepted prefixes are omitted independently of the complete larger buffer", t => {
+test("short accepted prefixes are omitted independently of the complete larger buffer", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const payload = provider + github;
   for (const accepted of [1, 31, 32]) {
     const r = fixture(t);

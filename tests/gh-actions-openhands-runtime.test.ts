@@ -299,15 +299,15 @@ function probe(name: string, extra: Record<string, unknown> = {}): any {
   return JSON.parse(result.stdout);
 }
 
-test("native provider settings are removed when process startup fails", () => {
+test("native provider settings are removed when process startup fails", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   assert.deepEqual(probe("spawn-failure"), { errorType: "OSError", settingsRemoved: true, timedOut: null });
 });
 
-test("a native timeout remains failed even after a clean termination response", () => {
+test("a native timeout remains failed even after a clean termination response", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   assert.deepEqual(probe("timeout"), { errorType: "ProofError", settingsRemoved: true, timedOut: true });
 });
 
-test("private settings are owner-only and never replace or delete another owner's file", () => {
+test("private settings are owner-only and never replace or delete another owner's file", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   assert.deepEqual(probe("settings-ownership"), { foreignReplacementPreserved: true });
 });
 
@@ -342,7 +342,7 @@ test("native diagnostics identify a fixed malformed-record stage without private
     unavailableStage: "event_fields" });
 });
 
-test("native AgentError diagnostics survive the unchanged transcript rejection without claiming later gates", () => {
+test("native AgentError diagnostics survive the unchanged transcript rejection without claiming later gates", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   for (const failedTool of ["finish", "terminal"]) {
     const result = probe("progress-agent-error", { failedTool }), saved = result.receipt;
     assert.equal(result.status, 1);

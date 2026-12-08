@@ -40,7 +40,7 @@ export function installation(): Data {
     installationAttempts: 1, modelRequests: 0, failure: null };
 }
 
-test("installation admission binds Node, npm, command, dependency tree and source receipt", () => {
+test("installation admission binds Node, npm, command, dependency tree and source receipt", { skip: process.platform === "win32" ? "Validates a Linux native-installation receipt with POSIX absolute paths and environment" : false }, () => {
   const report = installation(); assert.equal(validateNativeDependencyInstallation(report), report);
   for (const mutate of [
     (r: Data) => { r.spec.treeSHA256 = "0".repeat(64); },
@@ -68,7 +68,7 @@ test("installation admission binds Node, npm, command, dependency tree and sourc
   ]) { const changed = installation(); mutate(changed); assert.throws(() => validateNativeDependencyInstallation(changed)); }
 });
 
-test("worker exit zero cannot admit forced, missing or contradictory installation ownership", () => {
+test("worker exit zero cannot admit forced, missing or contradictory installation ownership", { skip: process.platform === "win32" ? "Validates a Linux native-installation receipt with POSIX absolute paths and environment" : false }, () => {
   for (const mutate of [
     (r: Data) => { r.ownership.killedPids = [102]; },
     (r: Data) => { r.ownership.remainingChildren = [102]; },
@@ -88,7 +88,7 @@ test("worker exit zero cannot admit forced, missing or contradictory installatio
   ]) { const changed = installation(); mutate(changed); assert.throws(() => validateNativeDependencyInstallation(changed)); }
 });
 
-test("installation environment preserves original HOME and trust roots while dropping credentials and npm settings", () => {
+test("installation environment preserves original HOME and trust roots while dropping credentials and npm settings", { skip: process.platform === "win32" ? "Validates a Linux native-installation receipt with POSIX absolute paths and environment" : false }, () => {
   const proxy = "http://fixture-user:fixture-password@synthetic-proxy.invalid:8080";
   const proxies = { HTTP_PROXY: proxy, HTTPS_PROXY: proxy, ALL_PROXY: proxy, NO_PROXY: "localhost.invalid,127.0.0.1",
     http_proxy: proxy, https_proxy: proxy, all_proxy: proxy, no_proxy: "localhost.invalid,127.0.0.1" };

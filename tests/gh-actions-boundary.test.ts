@@ -54,8 +54,12 @@ test("replacement is withheld until exact raw publication and verification compl
   assert.equal(recovered, raw);
   assert.equal(sha(recovered!), sha(raw));
   assert.ok(view.includes(sha(raw)));
-  assert.equal((await stat(directory)).mode & 0o777, 0o700);
-  assert.equal((await stat(join(directory, id + ".json"))).mode & 0o777, 0o600);
+  // RawStore enforces Unix ownership/mode on POSIX; Windows ACLs are caller-managed.
+  // The byte-exact recovery and expiry assertions remain mandatory on every OS.
+  if (process.platform !== "win32") {
+    assert.equal((await stat(directory)).mode & 0o777, 0o700);
+    assert.equal((await stat(join(directory, id + ".json"))).mode & 0o777, 0o600);
+  }
   const record = JSON.parse(await readFile(join(directory, id + ".json"), "utf8"));
   assert.equal(record.expiresAt - record.createdAt, 7 * 24 * 60 * 60 * 1000);
   record.createdAt = Date.now() - 2;

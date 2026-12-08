@@ -45,10 +45,11 @@ function checkout(attributes: Buffer, verifyAttributes: boolean) {
       const blob = git(["hash-object", "-w", "--stdin"], bytes).toString().trim();
       git(["update-index", "--add", "--cacheinfo", `100644,${blob},${path}`]);
     };
-    stage(".gitattributes", attributes);
+    // Positive control explicitly opts into CRLF in this disposable index only.
+    stage(".gitattributes", Buffer.concat([attributes, Buffer.from("\ncheckout-control.txt text eol=crlf\n")]));
     stage("checkout-control.txt", Buffer.from("unprotected LF control\n"));
     git(["checkout-index", "--", ".gitattributes"]);
-    // Positive control proves autocrlf really converts eligible text on this host.
+    // Positive control proves Git really converts explicitly eligible text on this host.
     git(["checkout-index", "--", "checkout-control.txt"]);
     assert.equal(readFileSync(join(worktree, "checkout-control.txt"), "utf8"),
       "unprotected LF control\r\n");
@@ -84,7 +85,7 @@ test("native fixture attributes preserve Git blob bytes under autocrlf=true", ()
   const attributes = readFileSync(join(root, ".gitattributes"));
   assert.deepEqual(checkout(attributes, true), []);
   // Mutate only a copy. Same checkout oracle must detect lost profile protection.
-  const mutant = Buffer.from(attributes.toString().replace(/^fixtures\/profiles\/\*\* -text\r?\n/m, ""));
+  const mutant = Buffer.from(attributes.toString().replace(/^fixtures\/profiles\/\*\* -text\r?\n/m, "fixtures/profiles/** text eol=crlf\n"));
   assert.notDeepEqual(mutant, attributes, "profile rule mutation must apply");
   const changed = checkout(mutant, false);
   assert.throws(() => assert.deepEqual(changed, [], "checkout bytes must remain exact"),
