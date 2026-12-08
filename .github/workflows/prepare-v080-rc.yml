@@ -42,6 +42,10 @@ jobs:
           set -euo pipefail
           npm version 0.8.0 --no-git-tag-version --allow-same-version=false
           python3 "$GITHUB_WORKSPACE/builder/scripts/prepare-v080-rc.py"
+          git add package.json package-lock.json CHANGELOG.md README.md SECURITY.md \
+            docs/RELEASE.md docs/DELIVERY.md docs/DISTRIBUTION.md docs/FEATURES.md \
+            docs/EXTENSIONS.md docs/SHOWCASE-0.8.0.md skills/hugr-lean/SKILL.md \
+            src/cli/MANUAL.md scripts/check-documentation.mjs
       - name: Validate release metadata and documentation
         working-directory: candidate
         run: |
@@ -60,10 +64,6 @@ jobs:
           set -euo pipefail
           git config user.name gustavomhss
           git config user.email gmhelmold@gmail.com
-          git add package.json package-lock.json CHANGELOG.md README.md SECURITY.md \
-            docs/RELEASE.md docs/DELIVERY.md docs/DISTRIBUTION.md docs/FEATURES.md \
-            docs/EXTENSIONS.md docs/SHOWCASE-0.8.0.md skills/hugr-lean/SKILL.md \
-            src/cli/MANUAL.md scripts/check-documentation.mjs
           test -n "$(git status --porcelain)"
           git commit -m "chore(release): prepare HuGR-Lean 0.8.0 candidate"
           git push origin HEAD:refs/heads/release/v0.8.0-rc-20261208
