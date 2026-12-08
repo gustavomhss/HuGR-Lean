@@ -1,6 +1,6 @@
 # Extension guide
 
-**0.8.0 release-candidate snapshot: 8 December 2026.** [Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) remains the latest public artifact until 0.8.0 is explicitly tagged and published. The extensions marked **Integrated** are selected for 0.8.0, subject to the final exact-artifact release gate. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), [research ledger](RESEARCH.md), and [feature ledger](FEATURES.md). See also [evidence availability](benchmark/EVIDENCE-AVAILABILITY.md) for replay and retention limits.
+**0.8.0 release-candidate snapshot: 8 December 2026.** [Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) remains the latest public artifact until 0.8.0 is explicitly tagged and published. The extensions marked **Integrated** are in the 0.8.0 delivery source; the merged #232 qualification and exact archive are recorded in the distribution ledger. Publication is a separate gate. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), [research ledger](RESEARCH.md), and [feature ledger](FEATURES.md). See also [evidence availability](benchmark/EVIDENCE-AVAILABILITY.md) for replay and retention limits.
 
 ## Start here
 
@@ -10,20 +10,21 @@ It is repository documentation, not an automatically installed host plugin.
 Native extensions use one process-level wrapper as defined by the [native process contract](NATIVE-PROCESS-CONTRACT.md).
 Unqualified output stays native; no host-specific hook or command rewrite is an activation prerequisite.
 
-For the published release, install on Linux or macOS with Node.js 22.15+ and a compatible Bash or Zsh:
+On Linux or macOS with Node.js 22.15+ and a compatible Bash or Zsh, install the latest published registry version and check its identity. This command does not install unreleased delivery-source features:
 
 ```sh
-npm install -g hugr-lean@0.8.0
+npm install -g hugr-lean
+hugr-lean --version
 hugr-lean on
 # Open a new terminal.
 hugr-lean status
 ```
 
-To evaluate the release candidate before publication, use a fresh disposable Linux VM,
+To use the exact 0.8.0 registry version, run `npm install -g hugr-lean@0.8.0` only after its publication.
+Before publication, to evaluate the qualified candidate, use a fresh disposable Linux VM,
 container with a compatible interactive shell, or dedicated test account. Do not mount or reuse
 your normal home, shell configuration, Lean activation or npm global prefix. Checkout the exact
-candidate SHA named by the rehearsal, run `npm ci`, `npm run build` and the closed pack workflow,
-then install the retained `hugr-lean-0.8.0.tgz` by its recorded digest. A candidate tarball is not
+candidate SHA named in [the immutable rehearsal record](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence) and install the retained `hugr-lean-0.8.0.tgz` after verifying its recorded digest. Rebuilding source produces a separate archive that must be independently qualified. A candidate tarball is not
 a published artifact; record the full source SHA and archive SHA-256 and never reuse v0.7.0
 provenance or registry evidence.
 

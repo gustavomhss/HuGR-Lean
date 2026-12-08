@@ -16,6 +16,11 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 
 ## Install
 
+This README describes the 0.8.0 delivery source. The unversioned npm install command below
+selects the latest published registry version, which may differ from this source before publication.
+Check `hugr-lean --version` and the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
+for the exact artifact and its qualification status.
+
 On macOS or Linux with Node.js 22.15 or newer, put the direct tools you want filtered on PATH,
 then install and enable Lean for your Bash or Zsh user:
 

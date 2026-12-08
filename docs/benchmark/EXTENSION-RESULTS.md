@@ -91,6 +91,17 @@ Per matrix job: 32 offline controls, 27 replay terminal cases (6 exact recoverie
 
 All 17 frozen renderer/codec/parser/recovery blobs remained identical. The final merge contains disjoint research-only changes from [PR #213](https://github.com/gustavomhss/HuGR-Lean/pull/213); [comparison with exact tested candidate](https://github.com/gustavomhss/HuGR-Lean/compare/c22a8a5e069d823ee47fdcfbc66530f8d3a5a09b...1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4) exposes nine research paths. There is no separately recorded full post-merge CI run for this exact merge. Earlier failing runs, receipt limitations, and negative K3 remain preserved in the original reports and PR discussion.
 
+## 0.8.0 closed-archive rehearsal
+
+The separately retained [#232 package rehearsal](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48130015964/attempts/2)
+verified the new generic Linux Bash captured-shell lane on the exact archive recorded in
+[distribution](../DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence).
+On the same pinned jq matrix, 2,034,193 native local o200k_base output tokens became
+3,298 (explicit shell) and 3,292 (global managed shell), both 99.84% rounded, with
+one observed native execution per route and byte-exact recall. These are separate
+measurements from the earlier #233 campaign below; they are not provider usage or
+a model-consumption claim. [Rehearsal native receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48130015964/artifacts/16199414093).
+
 ## GitHub Actions generic capture
 
 The 8 December 2026 integrated [#233 qualification](../plans/GH-GENERIC-CAPTURE-CANDIDATE.md)
