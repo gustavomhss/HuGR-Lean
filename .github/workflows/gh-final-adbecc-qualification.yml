@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: gh-final-adbecc3223dd37e6a0d61d11bacf6dfe7e661bbb
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 env:
   TARGET_SHA: adbecc3223dd37e6a0d61d11bacf6dfe7e661bbb
