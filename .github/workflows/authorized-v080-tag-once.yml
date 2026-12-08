@@ -1,67 +1,89 @@
-name: Authorized one-time v0.8.0 tag and release dispatch
+name: Authorized v0.8.0 readback recovery (no npm publish)
 on:
   push:
     branches: [ops/authorized-v0.8.0-tag-20261208]
 permissions: {}
 concurrency:
-  group: authorized-v080-tag-once
+  group: authorized-v080-readback-recovery
   cancel-in-progress: false
+env:
+  TARGET_SHA: 624da70d48e601b9e602790db987ecf7e57284d3
+  RELEASE_TAG: v0.8.0
+  VERSION: 0.8.0
+  ARCHIVE_DIGEST: e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687
+  ORIGINAL_RUN: '48158790251'
+  ORIGINAL_ARTIFACT: '16219600695'
+  ARCHIVE_NAME: lean-release-624da70d48e601b9e602790db987ecf7e57284d3-1
 jobs:
-  preflight:
+  recover:
     if: github.repository == 'gustavomhss/HuGR-Lean' && github.ref == 'refs/heads/ops/authorized-v0.8.0-tag-20261208'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      actions: read
-      pull-requests: read
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: gustavomhss/HuGR-Lean
-      TARGET_SHA: 624da70d48e601b9e602790db987ecf7e57284d3
-      QUALIFIED_SHA: a290f2bd900bdb7fe86e2d54f337bcf0a087641c
-      TAG: v0.8.0
-      VERSION: 0.8.0
-    steps:
-      - name: Verify exact approved merge, green rehearsal and unpublished version
-        shell: bash
-        run: |
-          set -euo pipefail
-          repo="$GH_REPO"
-          test "$(gh api "repos/$repo/git/ref/heads/delivery/github-ready" --jq .object.sha)" = "$TARGET_SHA"
-          test "$(gh api "repos/$repo/git/commits/$TARGET_SHA" --jq .tree.sha)" = "$(gh api "repos/$repo/git/commits/$QUALIFIED_SHA" --jq .tree.sha)"
-          gh api "repos/$repo/pulls/235" | jq -e --arg sha "$TARGET_SHA" --arg head "$QUALIFIED_SHA" '.merged == true and .merge_commit_sha == $sha and .head.sha == $head' >/dev/null
-          gh api "repos/$repo/actions/runs/48141524155" | jq -e --arg sha "$QUALIFIED_SHA" '.head_sha == $sha and .status == "completed" and .conclusion == "success"' >/dev/null
-          gh api "repos/$repo/actions/runs/48141574060" | jq -e --arg sha "$QUALIFIED_SHA" '.head_sha == $sha and .status == "completed" and .conclusion == "success"' >/dev/null
-          gh api "repos/$repo/actions/workflows/release.yml" | jq -e '.state == "active"' >/dev/null
-          gh api "repos/$repo/contents/package.json?ref=$TARGET_SHA" --jq .content | base64 -d | jq -e --arg version "$VERSION" '.name == "hugr-lean" and .version == $version' >/dev/null
-          gh api "repos/$repo/git/matching-refs/tags/$TAG" | jq -e --arg ref "refs/tags/$TAG" 'type == "array" and all(.[]; .ref != $ref)' >/dev/null
-          npm view hugr-lean versions --json --registry=https://registry.npmjs.org > "$RUNNER_TEMP/versions.json"
-          jq -e --arg version "$VERSION" 'type == "array" and length > 0 and all(.[]; type == "string" and . != $version)' "$RUNNER_TEMP/versions.json" >/dev/null
-          echo "Exact merge and qualification verified; v0.8.0 absent from tags and registry."
-  authorize-release:
-    needs: preflight
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: write
-      actions: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: gustavomhss/HuGR-Lean
-      TARGET_SHA: 624da70d48e601b9e602790db987ecf7e57284d3
-      TAG: v0.8.0
+      actions: read
     steps:
-      - name: Create only the authorized immutable tag and dispatch existing release.yml
-        shell: bash
+      - name: Admit only the already published and checked tagged archive
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          repo="$GH_REPO"
-          test "$(gh api "repos/$repo/git/ref/heads/delivery/github-ready" --jq .object.sha)" = "$TARGET_SHA"
-          gh api "repos/$repo/git/matching-refs/tags/$TAG" | jq -e --arg ref "refs/tags/$TAG" 'type == "array" and all(.[]; .ref != $ref)' >/dev/null
-          gh api -X POST "repos/$repo/git/refs" -f ref="refs/tags/$TAG" -f sha="$TARGET_SHA" | jq -e --arg ref "refs/tags/$TAG" --arg sha "$TARGET_SHA" '.ref == $ref and .object.sha == $sha and .object.type == "commit"'
-          test "$(gh api "repos/$repo/git/ref/tags/$TAG" --jq .object.sha)" = "$TARGET_SHA"
-          # GITHUB_TOKEN tag pushes do not start other push-triggered workflows.
-          # workflow_dispatch is explicitly supported and binds provenance to the tag ref.
-          gh api -X POST "repos/$repo/actions/workflows/release.yml/dispatches" -f ref="$TAG" -f "inputs[tag]=$TAG"
-          echo "Dispatched the existing release workflow on $TAG at $TARGET_SHA."
+          repo="$GITHUB_REPOSITORY"
+          test "$(gh api "repos/$repo/git/ref/tags/$RELEASE_TAG" --jq .object.sha)" = "$TARGET_SHA"
+          gh api "repos/$repo/actions/runs/$ORIGINAL_RUN" | jq -e --arg sha "$TARGET_SHA" --arg tag "$RELEASE_TAG" '.head_sha == $sha and .head_branch == $tag and .path == ".github/workflows/release.yml" and .status == "completed" and .conclusion == "failure" and .run_attempt == 1' >/dev/null
+          gh api "repos/$repo/actions/runs/$ORIGINAL_RUN/attempts/1/jobs?per_page=100" | jq -e '
+            .total_count == 13 and
+            ([.jobs[] | select(.name != "publish")] | length == 12 and all(.[]; .conclusion == "success")) and
+            ([.jobs[] | select(.name == "publish" and .id == 147823624991 and .conclusion == "failure")] | length == 1 and
+              (.[0].steps | any(.[]; .name == "Publish the checked archive to npm" and .conclusion == "success") and
+                any(.[]; .name == "Verify published npm bytes before creating GitHub release" and .conclusion == "failure") and
+                any(.[]; .name == "Create GitHub release" and .conclusion == "skipped")))' >/dev/null
+          gh api "repos/$repo/actions/runs/$ORIGINAL_RUN/artifacts?per_page=100" | jq -e --arg name "$ARCHIVE_NAME" --arg id "$ORIGINAL_ARTIFACT" '.artifacts | [.[] | select(.name == $name)] | length == 1 and .[0].id == ($id|tonumber) and .[0].expired == false and .[0].digest == "sha256:1989f716f59abd020de534dbe37aeb8b0a13d9d902ce337c24d1b081cd844667"' >/dev/null
+          gh api --paginate "repos/$repo/releases?per_page=100" --jq '.[].tag_name' > "$RUNNER_TEMP/existing-releases.txt"
+          if grep -Fxq "$RELEASE_TAG" "$RUNNER_TEMP/existing-releases.txt"; then echo "Release already exists; stop."; exit 1; fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.ARCHIVE_NAME }}
+          repository: ${{ github.repository }}
+          run-id: ${{ env.ORIGINAL_RUN }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/release-package
+      - name: Validate exact archive and original release metadata
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$TARGET_SHA"
+          node scripts/release-tag.mjs "$RELEASE_TAG" --notes "$RUNNER_TEMP/notes.md"
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/release-package" "$TARGET_SHA" "$VERSION" "$ARCHIVE_DIGEST"
+      - name: Verify npm registry bytes without republishing
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/recovery-evidence"
+          bash scripts/npm-registry-readback.sh "$VERSION" "$ARCHIVE_DIGEST" "$RUNNER_TEMP/release-package/hugr-lean-$VERSION.tgz" | tee "$RUNNER_TEMP/recovery-evidence/npm-readback.json"
+          jq -e --arg digest "$ARCHIVE_DIGEST" --arg version "$VERSION" '.byteExact == true and .sha256 == $digest and .version == $version' "$RUNNER_TEMP/recovery-evidence/npm-readback.json" >/dev/null
+      - name: Create GitHub release only after byte-exact registry verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$TARGET_SHA"
+          cd "$RUNNER_TEMP/release-package"
+          archive="hugr-lean-$VERSION.tgz"
+          printf '%s  %s\n' "$ARCHIVE_DIGEST" "$archive" | sha256sum -c -
+          gh release create "$RELEASE_TAG" "$archive" "$archive.sha256" --repo "$GITHUB_REPOSITORY" --verify-tag --title "HuGR-Lean $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --latest
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" | jq -e --arg tag "$RELEASE_TAG" --arg archive "$archive" --arg sha "sha256:$ARCHIVE_DIGEST" '.tag_name == $tag and .draft == false and .prerelease == false and ([.assets[] | select(.name == $archive and .digest == $sha)] | length == 1)' >/dev/null
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v080-registry-readback-${{ github.run_id }}
+          path: ${{ runner.temp }}/recovery-evidence/
+          if-no-files-found: warn
+          retention-days: 30
