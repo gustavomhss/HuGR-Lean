@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -78,12 +78,33 @@ if (args.includes("owner/failure")) { writeSync(2, ${JSON.stringify(failure)}); 
     // order is not a native guarantee. Verify each stream and pipefail separately.
     assert.deepEqual(failedPipe, { output: raw, status: 27 });
     assert.equal(await readFile(join(work, "pipe.err"), "utf8"), failure);
+    // Exercise the installed process route itself: no TTY, separate host pipes.
+    // Host-named environment markers must not change admission. Last-stage
+    // pipelines, fd duplication and compound commands can share direct sinks.
+    const nativeEnv = { ...env, PATH: join(env.XDG_CONFIG_HOME, "hugr-lean", "global", "bin") + ":" + path,
+      CODEX_CI: "1", CODEX_THREAD_ID: "synthetic-fixture", CODEX_HOME: join(work, "unused-codex"),
+      CLAUDECODE: "1", OPENCODE: "1" };
+    const invoke = (script: string) => spawnSync(shell, ["-c", script], {
+      cwd: work, env: nativeEnv, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 15_000 });
+    const nonterminal = [command, "printf ignored | " + command, command + " >&1",
+      command + " < /dev/null", command + "; :", command + " > native.log", failed];
+    for (const [index, script] of nonterminal.entries()) {
+      const observed = invoke(script);
+      assert.ifError(observed.error);
+      assert.equal(observed.signal, null);
+      assert.equal(observed.status, index === 6 ? 27 : 0);
+      assert.equal(observed.stdout, index === 5 ? "" : raw);
+      assert.equal(observed.stderr, index === 6 ? failure : "");
+    }
+    assert.equal(await readFile(join(work, "native.log"), "utf8"), raw);
     const calls = (await readFile(join(work, "calls.jsonl"), "utf8")).trim().split("\n").map(line => JSON.parse(line));
     assert.deepEqual(calls, [base, base, base, base,
       base.map(arg => arg === "owner/project" ? "owner/failure" : arg),
       base.map(arg => arg === "owner/project" ? "owner/warning" : arg),
       ["run", "view", "123", "--job=456", "--log"], ["run", "view", "--log"],
       ["run", "view", "123", "--json", "jobs"], job.split(" ").slice(1),
+      base.map(arg => arg === "owner/project" ? "owner/failure" : arg),
+      base, base, base, base, base, base,
       base.map(arg => arg === "owner/project" ? "owner/failure" : arg)], "one native invocation per original argv");
   });
 }

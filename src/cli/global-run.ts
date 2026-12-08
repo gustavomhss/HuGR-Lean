@@ -114,6 +114,9 @@ async function main(): Promise<void> {
       }
     }
   }
+  // GH has exactly one admitted native route above. Do not send an ambiguous
+  // GH boundary through generic shell capture or a host-specific interceptor.
+  if (program === "gh") return replaceProcess(dispatcher, [dispatcher, ...argv], process.env);
   const command = active ? (terminal ? admittedTerminalSearch(args)
     : bun ? admittedBun(args) : shell ? admittedShellCommand(args, {
       shell: real, configuredEntry: shellEntry, kubectlShim: join(dirname(state), "bin", "kubectl"),

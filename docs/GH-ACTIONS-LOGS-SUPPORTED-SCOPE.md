@@ -28,7 +28,7 @@ The pure parser/view is not registered as a generic conservative profile. The ca
 | OpenCode | Native boundary only. Exact ordinary tool bytes and a distinct subsequent model response were observed; ordinary non-PTY compact delivery is not claimed. |
 | Codex interactive transcript experiments | Historical positive and negative observations remain attributed to their exact runs. They are not required product behavior and do not substitute for the normal direct route. |
 | Codex ordinary non-TTY `unified_exec` | Exact native passthrough. It is explicitly **not** a compact-output route. The fail-closed disposition and all counterexamples remain required evidence. |
-| Other non-TTY or unqualified hosts | Native passthrough until a host-owned semantic capability is independently qualified before truncation. |
+| Other non-TTY or unqualified hosts | Native passthrough until a generic process/stream boundary is independently qualified before truncation. |
 
 ## Why Codex direct remains native
 
@@ -41,7 +41,7 @@ The direct-route investigation proved that local facts cannot authorize semantic
 
 Artifact `16133835305` is 2,486 bytes with SHA-256 `af35c5dd0b3339643630a8bc9404cd40566c51774ed7f98775bdff01fba0052c`. The detailed disposition is retained at [codex-direct-disposition-20261208.md](evidence/gh-actions-logs/codex-direct-disposition-20261208.md).
 
-No further variant of these local heuristics may be used as an admission rule. Future direct-host support requires an explicit host-owned per-request capability, a threat model and independent proof of command authority, descriptor lifetime, signal/status preservation, crash-safe recovery and actual model consumption.
+No further variant of these local heuristics may be used as an admission rule. The current [native process contract](NATIVE-PROCESS-CONTRACT.md) prohibits agent-harness hooks, adapters and command rewrites. The separate Codex hook experiment [#230](https://github.com/gustavomhss/HuGR-Lean/pull/230) was rejected and closed unmerged. Future non-TTY support must reuse the generic wrapper, prove its process/stream ownership and preserve permissions, descriptor lifetime, signals/status, exact recovery and actual consumption. If that cannot be proved, the existing native path is the correct result; do not add a harness-specific exception.
 
 ## Final integration conjunction
 

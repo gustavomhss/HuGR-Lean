@@ -108,6 +108,10 @@ test("architecture guard catches cycles, hidden imports and boundary mutations",
     { files: { "src/cli/index.ts": 'import "/tmp/unknown.js";' }, error: /Unexpected external runtime dependency/ },
     { files: { "src/cli/index.ts": 'import "node:invented";' }, error: /Unexpected external runtime dependency/ },
     { files: { "src/core/p.ts": 'globalThis["fetch"]("https://example.invalid");' }, error: /Pure-layer dynamic/ },
+    { files: { "src/cli/gh-actions-codex-hook.ts": "export {};" }, error: /Native process boundary: harness-specific entry/ },
+    { files: { "src/cli/ordinary.ts": 'export const route = { hookEventName: "PreToolUse", updatedInput: {} };' }, error: /Native process boundary: host hook\/rewrite protocol/ },
+    { files: { "src/cli/ordinary.ts": 'export const config = "hooks.json";' }, error: /Native process boundary/ },
+    { files: { "src/cli/ordinary.ts": 'export const hint = process.env.CODEX_CI;' }, error: /Native process boundary/ },
   ];
   for (const { files, error } of examples) assert.throws(() => checkArchitecture(fixture(t, files)), error);
 });

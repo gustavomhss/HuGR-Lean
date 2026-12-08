@@ -3,6 +3,9 @@
 The installed `hugr-lean` command works without OpenCode. It filters captured stdin, manages
 the raw store and launches a process with the POSIX shell collector enabled in its environment.
 Compiled-entry tests and clean-installed package/bin smoke are separate evidence.
+The [native process contract](../../docs/NATIVE-PROCESS-CONTRACT.md) requires this wrapper
+to stay independent of agent-harness hooks, adapters and policy rewrites. Unknown process
+or stream ownership retains original output.
 
 ## Scope
 - `hugr-lean filter --command COMMAND` accepts optional `--exit-code N`, `--complete`, and `--terminal-rendered`; it reads stdin bytes and writes only replacement or exact passthrough bytes.

@@ -10,6 +10,9 @@ the model. Developers set it up once and keep using the same commands and tools.
 Lean runs locally as a standalone tool. It applies rules for recognized formats and preserves the
 evidence required by each format. The conservative filter passes through failed commands and
 output it cannot validate, and uses a replacement only when it is smaller.
+Native filtering operates at the process boundary: one Lean wrapper, unchanged commands,
+no coding-agent hook, adapter or permission-policy changes. An unqualified output boundary
+keeps the original bytes. See the [native process contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/NATIVE-PROCESS-CONTRACT.md).
 
 ## Install
 
@@ -42,7 +45,8 @@ passthrough, and complete setup and removal instructions.
   returned replacement to the model when present. The [core manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/core/MANUAL.md) explains
   input facts, evidence preservation, and how to implement recovery.
 
-For tool-level filtering through an optional adapter, see the
+The existing optional OpenCode tool-level API is a separate compatibility surface, not a
+native-wrapper prerequisite or the strategy for new native support. See the
 [OpenCode setup and recovery guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/opencode/MANUAL.md).
 
 ## What the agent receives
