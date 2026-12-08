@@ -72,6 +72,27 @@ function compactCase(name, run) {
   records.push({ name, native: false, originalBytes: raw.length, viewBytes: r.stdout.length,
     reductionPercent: 100 * (1 - r.stdout.length / raw.length), originalSha256: sha(raw), recoveredSha256: sha(recalled.stdout), status: 0 });
 }
+async function until(predicate, label, timeoutMs = 4000) {
+  const deadline = Date.now() + timeoutMs;
+  while (!predicate() && Date.now() < deadline) await delay(20);
+  assert.ok(predicate(), label);
+}
+function startCapture(exe, args) {
+  const child = spawn(exe, args, {cwd:work,env,stdio:["ignore","pipe","pipe"]});
+  const out = [], err = [];
+  child.stdout.on("data", chunk => out.push(chunk));
+  child.stderr.on("data", chunk => err.push(chunk));
+  let timer;
+  const completed = new Promise((resolve, reject) => {
+    timer = setTimeout(() => {
+      child.kill("SIGKILL");
+      reject(new Error("native lifetime control timed out"));
+    }, 20000);
+    child.once("error", reject);
+    child.once("close", (code, signal) => resolve({code, signal, stdout:Buffer.concat(out), stderr:Buffer.concat(err)}));
+  }).finally(() => clearTimeout(timer));
+  return {child, completed, out, err};
+}
 const quote = value => "'" + value.replaceAll("'", "'\\''") + "'";
 try {
   mkdirSync(home); mkdirSync(native); writeFileSync(fixture, raw);
@@ -81,12 +102,26 @@ try {
     'fs.appendFileSync(' + JSON.stringify(calls) + ', JSON.stringify(argv) + "\\n");',
     'const data = fs.readFileSync(' + JSON.stringify(fixture) + ');',
     'const has = kind => argv.includes("owner/" + kind);',
+    'const handled = argv.find(value => value.startsWith("owner/handled-"))?.slice("owner/handled-".length);',
+    'const marker = ' + JSON.stringify(marker) + ';',
+    'if (handled) {',
+    '  fs.writeFileSync(1, data.subarray(0, 65536));',
+    '  const timer = setTimeout(() => process.exit(98), 12000);',
+    '  process.once(handled, () => { clearTimeout(timer); fs.writeFileSync(1, data.subarray(65536)); });',
+    '  fs.writeFileSync(marker, String(process.pid));',
+    '} else if (has("late")) { fs.writeFileSync(1, data); fs.writeFileSync(marker, String(process.pid)); }',
+    'else if (has("descendant")) {',
+    '  fs.writeFileSync(1, data.subarray(0, 65536));',
+    '  const source = "setTimeout(() => require(\\\"node:fs\\\").writeFileSync(1, require(\\\"node:fs\\\").readFileSync(" + JSON.stringify(' + JSON.stringify(fixture) + ') + ").subarray(65536)), 600)";',
+    '  require("node:child_process").spawn(process.execPath, ["-e", source], {stdio:["ignore","inherit","inherit"]}).unref();',
+    '} else {',
     'if (has("warning")) fs.writeFileSync(2, "native warning\\n");',
     'if (has("slow")) { fs.writeFileSync(1, data.subarray(0, 65536)); fs.writeFileSync(' + JSON.stringify(marker) + ', "ready"); setTimeout(() => fs.writeFileSync(1, data.subarray(65536)), 850); }',
     'else if (has("idle")) { fs.writeFileSync(1, data.subarray(0, 65536)); setTimeout(() => fs.writeFileSync(1, data.subarray(65536)), 2600); }',
     'else if (has("oversized")) { for (let i=0; i<4; i++) fs.writeFileSync(1, data); }',
     'else { fs.writeFileSync(1, data); if (has("invalid")) fs.writeFileSync(1, Buffer.from([255])); }',
     'if (has("failure")) { fs.writeFileSync(2, "native failure\\n"); process.exitCode = 27; }',
+    '}',
   ].join("\n") + "\n";
   writeFileSync(join(native, "gh"), producer, { mode: 0o700 });
   nativeCase("unwrapped-native", () => call("/bin/bash", ["-c", command]));
@@ -144,6 +179,67 @@ try {
   equalBytes(Buffer.concat(err), Buffer.alloc(0), "wrapper death stderr");
   expectOne(beforeKill, argvFor("owner/slow"), "wrapper death");
   records.push({name:"wrapper-sigkill",native:true,bytes:raw.length,sha256:sha(raw),signal:exit.signal});
+
+  // A descendant retaining stdout past the native shell exit must prevent
+  // compact publication, but must not discard the descendant's eventual bytes.
+  nativeCase("descendant-writer-after-native-exit", () => invoke(forRepo("owner/descendant")), argvFor("owner/descendant"));
+
+  // First observe each real native handler, then send the same signal to the
+  // generic wrapper. A successful native handler must remain a successful
+  // exit, while signal-affected capture must remain byte-exact native.
+  for (const signal of ["SIGINT","SIGTERM","SIGHUP","SIGQUIT"]) {
+    const repo = "owner/handled-" + signal;
+    for (const wrapped of [false,true]) {
+      rmSync(marker,{force:true});
+      const before = observedCalls().length;
+      const running = wrapped ? startCapture(node,[shell,"-c",forRepo(repo)]) :
+        startCapture("/bin/bash",["-c",forRepo(repo)]);
+      await until(() => existsSync(marker), "native handler ready " + signal);
+      const pid = Number(readFileSync(marker,"utf8"));
+      assert.ok(Number.isSafeInteger(pid) && pid > 1);
+      if (wrapped) assert.ok(running.child.kill(signal));
+      else process.kill(pid,signal);
+      const result = await running.completed;
+      assert.equal(result.code,0,"handled " + signal + " wrapped=" + wrapped);
+      assert.equal(result.signal,null);
+      equalBytes(result.stdout,raw,"handled " + signal + " stdout");
+      equalBytes(result.stderr,Buffer.alloc(0),"handled " + signal + " stderr");
+      expectOne(before,argvFor(repo),"handled " + signal);
+      records.push({name:"handled-"+signal+(wrapped?"-wrapped":"-native"),native:true,
+        bytes:raw.length,sha256:sha(raw),status:result.code});
+    }
+  }
+
+  // A real, ambiguous existing RawStore lock prevents a save. No monkeypatch
+  // of the installed package or fake success; the lock must survive unchanged.
+  const lock = join(home,".cache","hugr-lean","gh-actions",".lock");
+  mkdirSync(lock,{mode:0o700});
+  try {
+    nativeCase("real-store-lock-contention", () => invoke(command));
+    for (const signal of ["SIGINT","SIGTERM","SIGHUP","SIGQUIT","SIGKILL"]) {
+      rmSync(marker,{force:true});
+      const before = observedCalls().length;
+      const running = startCapture(node,[shell,"-c",forRepo("owner/late")]);
+      await until(() => existsSync(marker),"native exit marker " + signal);
+      const pid = Number(readFileSync(marker,"utf8"));
+      await until(() => !existsSync("/proc/"+pid),"native producer reaped " + signal);
+      // Keep the native completion distinct from the still-blocked recovery.
+      await delay(250);
+      assert.equal(running.child.exitCode,null,"wrapper must still own pending recovery");
+      assert.equal(running.child.signalCode,null);
+      assert.equal(running.out.length,0,"no replacement or partial native bytes before cancellation");
+      assert.ok(running.child.kill(signal));
+      const result = await running.completed;
+      assert.equal(result.code,null,"late signal native status");
+      assert.equal(result.signal,signal,"late signal preservation");
+      equalBytes(result.stdout,raw,"late signal "+signal+" stdout");
+      equalBytes(result.stderr,Buffer.alloc(0),"late signal "+signal+" stderr");
+      expectOne(before,argvFor("owner/late"),"late signal "+signal);
+      assert.ok(existsSync(lock),"ambiguous recovery lock was removed");
+      records.push({name:"pending-recovery-"+signal,native:true,bytes:raw.length,sha256:sha(raw),signal,
+        nativeProducerReaped:true,ambiguousLockRetained:true});
+    }
+  } finally { rmSync(lock,{recursive:true,force:true}); }
 
   const receipt = { candidate:process.env.CANDIDATE_SHA, fixture:"synthetic finite matrix logs, no external model",
     originalBytes:raw.length, originalSha256:sha(raw), tests:records, ordinaryOuterPipePreserved:true,

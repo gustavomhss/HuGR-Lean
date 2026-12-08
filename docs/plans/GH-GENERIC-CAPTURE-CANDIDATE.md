@@ -68,3 +68,14 @@ claim independent re-download of the ZIP.
 The route remains explicitly selected generic socket capture, not ordinary
 non-TTY gh shim support. Prior negative evidence remains binding. No release,
 merge, or general consumer-admission claim is authorized.
+
+### Additional lifetime controls
+
+The exact candidate workflow now compares native and wrapped successful signal
+handlers (SIGINT, SIGTERM, SIGHUP, SIGQUIT), a descendant that keeps its stdout
+open beyond native exit, and real RawStore lock contention. It also interrupts
+the wrapper after the producer PID has been reaped while the ambiguous existing
+lock prevents verified save/readback, including SIGKILL. The test requires
+native bytes, unchanged argv, one producer, exact signal/status and retention of
+the ambiguous lock. No modification of the installed package is used for these
+controls; passing results must come from the new exact-head CI.
