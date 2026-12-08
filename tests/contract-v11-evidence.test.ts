@@ -13,6 +13,7 @@ import { verifyRawNativeControl } from "../scripts/observed-output/contract-v11/
 // @ts-expect-error Research helpers do not ship declarations.
 import { artifact, hash, json, readContracts } from "../scripts/observed-output/contract-v11/plan.mjs";
 import type { Data } from "./contract-v11-fixtures.js";
+const testLinux = process.platform === "linux" ? test : test.skip;
 
 test("actual ZIP, complete index and unpacked bytes must agree; replacements, extras and symlinks fail", async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), "contract-v11-evidence-"));
