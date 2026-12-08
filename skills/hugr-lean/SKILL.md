@@ -1,0 +1,158 @@
+---
+name: hugr-lean
+description: Use HuGR-Lean to reduce supported coding-agent tool output without changing native commands. Select the correct installed shell, CLI, library or OpenCode route, interpret compact views and recover originals when available.
+---
+
+# HuGR-Lean — operational skill
+
+Use this skill when a task involves repetitive tool output, shell-log investigation,
+Lean setup, interpretation of compact views, or recovery. It is an instruction file
+for agents, not a plugin installer, a tool registry or permission to change the user's
+environment. Load it using the host's normal skill mechanism, or read it explicitly.
+The repository provides this skill; installing the npm CLI alone does not register it.
+
+## 1. Identify the actual version and route
+
+- If Lean may already be installed, inspect `hugr-lean --version`, `hugr-lean doctor`
+  and, for native activation, `hugr-lean status`. Doctor reports package facts, not
+  proof of host interception. A matching manifest version is not an artifact identity.
+- Consult [delivery status](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DELIVERY.md),
+  [feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)
+  and the [extension guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/EXTENSIONS.md).
+  Read versioned docs for an installed release; delivery-source integrations may
+  be unreleased. Never assume a fixture, decoder, research result or PR is active.
+- Choose exactly the route that actually sees the result. Do not stack adapters
+  and native activation to manufacture a second reduction.
+
+| Situation | Route |
+| --- | --- |
+| Existing agent uses a compatible activated shell | Run the normal command; no Lean prefix |
+| Captured complete output with real execution facts | Standalone `hugr-lean filter` |
+| Integration owns the result before model delivery | `hugr-lean/core` |
+| OpenCode native/MCP result hook | Optional OpenCode adapter |
+| Original bytes or unsupported/ambiguous producer needed | Native capture or documented recovery |
+
+## 2. Native activation and normal commands
+
+For a user-authorized setup, follow the install instructions for the intended
+release in the [CLI manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md).
+Global activation is for compatible Linux/macOS Bash or Zsh with Node 22.15+
+and changes shell startup files. System Ruby is required for supported foreground
+terminal routes. Do not install globally, edit shell or host configuration, enable
+storage, purge records or change the user's activation merely to inspect a result.
+
+```sh
+hugr-lean on
+# Open a new normal terminal after first setup.
+hugr-lean status
+```
+
+Use the producer's real command in that environment, for example:
+
+```sh
+rg -n --no-heading --with-filename --color=never Lean README.md
+```
+
+Run ordinary Bun, compiler and package-script commands according to the exact
+admitted forms in the manual. For process-scoped activation use
+`hugr-lean launch -- <harness> [args...]` with the actual executable; for managed
+interactive Bun use `hugr-lean on --terminal`. Do not silently substitute a shell,
+rewrite arguments, rerun a producer, add pipes or remove redirects to force Lean.
+A shell may deliberately delegate natively. If a command fails, respect its
+actual exit status and diagnostics. Use `hugr-lean off` if the user requests
+native output again; do not disable other users' configuration.
+
+## 3. Captured output and library integrations
+
+The CLI does not execute the command named by `--command`. For a previously
+captured **complete, successful** Cargo test stdout:
+
+```sh
+hugr-lean filter --command 'cargo test' --exit-code 0 --complete < captured-output.txt
+```
+
+Only supply exit 0 and completeness when actually observed; never infer them
+from a final text line. If metadata is missing, leave it unknown. Preserve the
+producer's original exit status separately: filter exit 0 does not certify the
+producer succeeded. Use `--format` only for an explicit producer schema, not
+in combination with `--command`. Filter creates no RawStore record.
+
+For integration code, import from `hugr-lean/core`, not the root plugin.
+Pass the recorded observation, use a returned replacement only when present,
+and retain the original when the filter declines. See the
+[core manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/core/MANUAL.md)
+and [structured schemas](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/STRUCTURED-TOOLS.md).
+The separate summarize API can be lossy; save the complete original before
+exposing a material summary that requires recovery.
+
+## 4. OpenCode
+
+Merge the following entry into the existing plugin list only when the user
+chooses this route; do not replace unrelated configuration. This example uses
+the published 0.7.0 and explicitly selects conservative filtering without storage.
+
+```json
+{
+  "plugin": [["hugr-lean@0.7.0", {"mode": "lossless", "raw": false}]]
+}
+```
+
+Restart the host and follow the [adapter manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/opencode/MANUAL.md).
+The adapter's default summarize mode is different: it can shorten failed,
+incomplete or unknown text and needs a saved original for material lossy
+summaries. Do not describe all adapter output as byte-exact. Native tool/MCP
+admission depends on real metadata and supported bindings.
+
+## 5. Interpret and recover; do not guess
+
+| View | How to read it / recover |
+| --- | --- |
+| Numbered ripgrep | A shared path applies to following numbered matches; cite that path and original line. |
+| Docker default ps tables (delivery extension) | Tabs replace column padding, not fields. Read the seven columns, including empty ports. Not byte-exact original padding. |
+| Turborepo (delivery extension) | Warning navigation copies source-backed examples; use task identity and original diagnostics. Not all routes add the index. |
+| HTTP JSON (delivery extension) | Expand declared values/keys/string recipes. The display is not ordinary JSON; native capture is required for exact whitespace. No installed curl-specific decoder. |
+| Kubernetes Pod JSON v2 (delivery extension) | Compare observed groups and exact source pointers; absent data is unavailable, not inferred health or Events. Only supported installed native route. |
+| OpenCode material summary | Follow its actual recovery footer or `lean_recall`; recover the relevant lines before asserting an omitted fact. |
+
+If a compatible installed v2 decoder is available and the **entire** serialized
+Kubernetes view was saved without modification:
+
+```sh
+hugr-lean recover kubectl-pods-json-v2 < view.txt > original.json
+```
+
+Check the decoder status before trusting the file. The decoder checks the index
+and original hash before writing recovered bytes. Do not redirect the original
+kubectl invocation expecting a compact view; ordinary redirects stay native.
+
+If a valid raw-store ID is actually present, use the same store as the writer:
+
+```sh
+hugr-lean recall ID --lines 20-40
+hugr-lean raw get ID
+```
+
+Replace ID and the inclusive line range with actual values. Exit 2 means
+unavailable (missing/expired/evicted); a slice is not a byte-range download.
+A summarized result can contain secrets and local raw records are plaintext.
+Do not expose recalled data outside the authorized task. See
+[security and storage](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/SECURITY.md)
+and [raw store manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/raw/MANUAL.md).
+
+## 6. Evidence and troubleshooting
+
+- Unknown or unchanged output is a valid conservative result. Check the actual
+  command, platform, descriptors, shell, version and input facts before filing a bug.
+- Do not infer omitted fields, missing Events, health, success, or a root cause
+  from compression. Keep source paths, line numbers, IDs and diagnostic context.
+- Distinguish field-exact, lexical-exact, source-backed, recoverable summary and
+  byte-exact inverse. They are not interchangeable. If original bytes matter,
+  choose the native capture at execution time; rerunning a mutable producer
+  is a new observation, not recovery.
+- Treat GitHub Actions, Kafka/multi-hop, request/Git-context and stream research
+  according to the current ledger, not as universally enabled. Consult the
+  [research ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/RESEARCH.md).
+- Report only measured savings for the specified workload, tokenizer and capture
+  boundary; bytes, local tokens, provider usage, correctness and time-to-answer
+  are separate. Cite [extension results](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/EXTENSION-RESULTS.md).
+  Never claim that a smaller output proves correctness or safety.

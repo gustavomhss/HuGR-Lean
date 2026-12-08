@@ -1,5 +1,9 @@
 # Structured-output wave: frozen execution contract
 
+> Historical pre-integration plan, preserved for provenance. Current opt-in
+> formats and producer bindings are in [structured tools](STRUCTURED-TOOLS.md);
+> actual registration and delivery are in the [feature ledger](FEATURES.md).
+
 Base: `db767483c06b57614fbed6c3fe7f70ae810e46a4` (`utility/integration`). One small TypeScript package; five existing modules. No host execution or I/O in core/profiles. No existing shell grammar changes. Explicit format opt-in; failed, unknown, incomplete or unsupported inputs preserve original. UTF-16 source spans; UTF-8 size metrics. No donor material.
 
 ## Reviewed scope

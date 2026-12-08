@@ -3,10 +3,16 @@
 The [output quality evaluation plan](OUTPUT-QUALITY.md) covers diagnosis accuracy
 and follow-up calls with the same tool results shown in different forms.
 
-## Current campaign boundary
+The measurements on this page are historical, with their original source and
+runtime pins. For December 2026 extension results and their distinct metric
+boundaries, see [the current evidence index](benchmark/EXTENSION-RESULTS.md) and
+[delivery status](DELIVERY.md). Do not carry an old pending-CI statement or
+performance budget verdict forward to a new tree.
 
-Reconciled runtime `66454e470862c71a43bc70adfdfd2c85bba41a24` has a current local
-[measured report](NATIVE-CAMPAIGN-BENCHMARK-RECONCILED.json); final package CI is still pending.
+## Historical native campaign boundary
+
+Reconciled runtime `66454e470862c71a43bc70adfdfd2c85bba41a24` had a local
+[measured report](NATIVE-CAMPAIGN-BENCHMARK-RECONCILED.json); final package CI was pending at that recorded checkpoint.
 Node v22.17.1, macOS x64, Intel i7-9750H: 20 warmups and 100 samples per case,
 833 native/legacy fixtures plus nine synthetic controls/workloads. Of 842 cases,
 111 reduced and 731 stayed exact. All 39 empty captures contribute zero savings.

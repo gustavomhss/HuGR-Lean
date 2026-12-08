@@ -295,7 +295,7 @@ jobs:
             --lean "$RUNNER_TEMP/lean-package/consumer/node_modules/.bin/hugr-lean" \
             --client-version v1.37.0 --shell bash --replay-only \
             --fixtures "$RUNNER_TEMP/kubectl-native-fixtures" --output "$RUNNER_TEMP/kubectl-native-replay" \
-            --candidate-sha '${{ inputs.candidate_sha }}' --package-provenance "$RUNNER_TEMP/lean-package/package-provenance.json"
+            --candidate-sha '${{ inputs.candidate_sha }}' --package-provenance "$RUNNER_TEMP/lean-package/package-provenance.json" --prospective-release
       - name: Preserve deterministic installed kubectl proof
         if: always() && matrix.os == 'ubuntu-latest' && steps.kubectl_preflight.outcome != 'skipped'
         uses: actions/upload-artifact@v4

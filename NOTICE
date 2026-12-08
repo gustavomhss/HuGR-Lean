@@ -28,9 +28,11 @@ ShellCheck LICENSE at aac0823e6b58f8a499e856e93738082691cbf212 and golangci-lint
 LICENSE at 8f3b0c7ed018e57905fbd873c697e0b1ede605a5 are GPL-3.0 archives.
 No GPL runtime implementation was copied into HuGR-Lean.
 
-The package.json files allowlist ships dist, README, CHANGELOG, SECURITY,
-docs/BENCHMARK_REAL.md and fixture SOURCES.md, not raw fixtures, CASES,
-receipts, producer assets, fixture license archives or internal module docs. Root licenses/TRS-MIT.txt remains the shipped donor license.
+The canonical release pack stages the package.json allowlist into a closed tree:
+dist, README, CHANGELOG, SECURITY, docs/BENCHMARK_REAL.md and fixture SOURCES.md,
+not raw fixtures, CASES, receipts, producer assets, fixture license archives or
+internal module docs. Direct npm packing from the repository may implicitly add
+nested fixture README/LICENSE files; the release verifier rejects them. Root licenses/TRS-MIT.txt remains the shipped donor license.
 Automatic fixture source notes under fixtures/automatic/{browser,cli,files,host}/
 SOURCES.md are shipped too. CI checks every tracked fixture SOURCES.md against
 the installed tarball byte-for-byte and retains copies with their SHA-256 hashes,
@@ -53,3 +55,12 @@ captures with pinned source/license records under fixtures/observed-output/*/SOU
 Producer license copies and raw captures remain repository evidence. The Kafka
 reducers, independent reconstruction tests and proof tools are original HuGR-Lean
 code; no producer implementation or executable is shipped with the package.
+
+GitHub Actions matrix-log candidate: controlled tests are original MIT material.
+The source note fixtures/gh-actions/SOURCES.md records pinned GitHub CLI (MIT),
+spinner (Apache-2.0) formatting references and bounded public benchmark excerpts
+with their source licenses and modification boundaries. This candidate does not
+ship those upstream implementations, complete native logs or private recovery
+records. Public benchmark excerpts remain subject to their original provenance
+and applicable third-party terms; repository availability is not a blanket
+license to redistribute arbitrary workflow output.
