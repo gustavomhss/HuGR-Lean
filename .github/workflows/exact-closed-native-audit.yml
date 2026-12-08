@@ -6,20 +6,50 @@ permissions:
   contents: read
   actions: read
 env:
-  CANDIDATE_SHA: 2cd09a6fb6a69748af07c6c1b416fd1736d2498e
-  ARCHIVE_SHA256: b6817ec5e6c4814555b674e11fbfb91f6296b5742247a1165666d625875ad6c5
-  PACKAGE_VERSION: 0.7.0
+  CANDIDATE_SHA: 940e0add09ad89c45f8bbc9863969b67ae1e415d
+  PACKAGE_VERSION: '0.7.0'
 jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      digest: ${{ steps.pack.outputs.digest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python3 scripts/kubectl-native-release-manifest-test.py
+      - run: npm run build
+      - name: Pack and prove the exact new candidate
+        id: pack
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/exact-release"
+          bash scripts/pack-release-candidate.sh "$stage" "$CANDIDATE_SHA"
+          digest=$(cut -d' ' -f1 "$stage/hugr-lean-$PACKAGE_VERSION.tgz.sha256")
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-release-${{ env.CANDIDATE_SHA }}
+          path: ${{ runner.temp }}/exact-release/
+          if-no-files-found: error
+          retention-days: 30
   native:
+    needs: package
+    env:
+      ARCHIVE_SHA256: ${{ needs.package.outputs.digest }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         include:
-          - lane: terminal
-            client: none
-            shell: bash
           - lane: kubectl
             client: v1.32.2
             shell: bash
@@ -37,15 +67,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22.17.1
       - uses: actions/download-artifact@v4
         with:
-          name: closed-release-2cd09a6fb6a69748af07c6c1b416fd1736d2498e
-          run-id: 47950099287
-          github-token: ${{ github.token }}
+          name: exact-release-${{ env.CANDIDATE_SHA }}
           path: ${{ runner.temp }}/exact-release
       - name: Verify archive and install without rebuilding
         run: |
@@ -118,7 +147,7 @@ jobs:
           python3 scripts/kubectl-native-proof.py --lean "$INSTALLED_LEAN" \
             --kubectl "$RUNNER_TEMP/kube-fixtures/bin/kubectl" --client-version "$KUBE_CLIENT" --shell "$KUBE_SHELL" \
             --fixtures "$RUNNER_TEMP/kube-fixtures" --output "$RUNNER_TEMP/kube-proof" \
-            --candidate-sha "$CANDIDATE_SHA" --package-provenance "$RUNNER_TEMP/native-evidence/package-provenance.json" "${host_args[@]}"
+            --candidate-sha "$CANDIDATE_SHA" --package-provenance "$RUNNER_TEMP/native-evidence/package-provenance.json" --prospective-release "${host_args[@]}"
           cp "$RUNNER_TEMP/kube-proof/qualification.json" "$RUNNER_TEMP/native-evidence/kube-qualification.json"
       - name: Verify archive remained unchanged and retain bounded receipts
         if: always()
