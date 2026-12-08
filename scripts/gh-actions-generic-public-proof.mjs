@@ -23,7 +23,7 @@ const globalActivation=process.argv[2]==="--global";
 assert.ok(process.argv.length===2 || (globalActivation && process.argv.length===3));
 const receipt={candidate:CANDIDATE_SHA,route:globalActivation?"global-on-configured-shell":"explicit-generic-shell",source:{repository:"jqlang/jq",runId:"46908238911",attempt:1,expectedNativeSha256:expected},
   argv:args,scope:"separate immutable native baseline and one observed compact invocation; no model call",status:"not_passed"};
-const closeExtraDescriptors = `\nfor lean_fixture_fd_path in /proc/$/fd/[0-9]*; do\n  lean_fixture_fd=\${lean_fixture_fd_path##*/}\n  case "$lean_fixture_fd" in 0|1|2) continue ;; esac\n  [ -e "$lean_fixture_fd_path" ] && exec {lean_fixture_fd}>&-\ndone\n`;
+const closeExtraDescriptors = `\nfor lean_fixture_fd_path in /proc/$$/fd/[0-9]*; do\n  lean_fixture_fd=\${lean_fixture_fd_path##*/}\n  case "$lean_fixture_fd" in 0|1|2) continue ;; esac\n  [ -e "$lean_fixture_fd_path" ] && exec {lean_fixture_fd}>&-\ndone\n`;
 let stage="version";
 function run(executable,argv){
   const r=spawnSync(executable,argv,{env,cwd:work,stdio:["ignore","pipe","pipe"],maxBuffer:32*1024*1024,timeout:180000});

@@ -93,7 +93,7 @@ function startCapture(exe, args) {
   }).finally(() => clearTimeout(timer));
   return {child, completed, out, err};
 }
-const closeExtraDescriptors = `\nfor lean_fixture_fd_path in /proc/$/fd/[0-9]*; do\n  lean_fixture_fd=\${lean_fixture_fd_path##*/}\n  case "$lean_fixture_fd" in 0|1|2) continue ;; esac\n  [ -e "$lean_fixture_fd_path" ] && exec {lean_fixture_fd}>&-\ndone\n`;
+const closeExtraDescriptors = `\nfor lean_fixture_fd_path in /proc/$$/fd/[0-9]*; do\n  lean_fixture_fd=\${lean_fixture_fd_path##*/}\n  case "$lean_fixture_fd" in 0|1|2) continue ;; esac\n  [ -e "$lean_fixture_fd_path" ] && exec {lean_fixture_fd}>&-\ndone\n`;
 const quote = value => "'" + value.replaceAll("'", "'\\''") + "'";
 try {
   mkdirSync(home); mkdirSync(native); writeFileSync(fixture, raw);
@@ -262,7 +262,7 @@ try {
   // document fd142). Record the initial inventory without target paths, then
   // use a controlled ordinary caller with only its standard descriptors.
   const initialFds = call("/bin/bash",["-c",
-    'for fd in /proc/$/fd/[0-9]*; do [ -e "$fd" ] && printf "%s\\n" "${fd##*/}"; done; :']);
+    'for fd in /proc/$$/fd/[0-9]*; do [ -e "$fd" ] && printf "%s\\n" "${fd##*/}"; done; :']);
   const ciInheritedDescriptors = initialFds.stdout.toString("utf8").trim().split("\n").map(Number);
   assert.ok(ciInheritedDescriptors.every(Number.isSafeInteger));
   const cleanCall = (executable,args,captured = readActivation()) =>
