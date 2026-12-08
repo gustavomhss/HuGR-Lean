@@ -104,6 +104,8 @@ function share(config,work){
   return view;
 }
 export function turbo(raw){
+  if(typeof raw!=="string"||size(raw)>131072||!raw.endsWith("\n"))return;
+  const lines=raw.split("\n");if(lines.length>4096||lines.some(x=>size(x)>2048)||lines.filter(x=>x.startsWith("::group::")).length>64)return;
   const work=createWorkBudget();
   const lines=raw.match(/[^\n]*\n|[^\n]+$/g)??[];
   assert.equal(lines.join(""),raw);
@@ -136,7 +138,5 @@ export function turbo(raw){
 }
 
 export function pilotTurbo(raw){
-   if(typeof raw!=="string"||size(raw)>131072||!raw.endsWith("\n"))return;
-   const lines=raw.split("\n");if(lines.length>4096||lines.some(x=>size(x)>2048)||lines.filter(x=>x.startsWith("::group::")).length>64)return;
    try{const view=turbo(raw);if(view&&size(view)<size(raw))return view;}catch(e){if(e instanceof assert.AssertionError||e instanceof EncoderWorkLimit)return;throw e;}
  }
