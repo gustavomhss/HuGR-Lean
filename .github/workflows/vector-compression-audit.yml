@@ -1,0 +1,66 @@
+name: Heterogeneous vector compression research (no publication)
+on:
+  push:
+    branches: [audit/lean-heterogeneous-compression-20261208]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  vector:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Download immutable prior 16-case corpus and receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/16127653710/zip > "$RUNNER_TEMP/prior.zip"
+          printf '%s  %s\n' d5c308c60f2ccf9f2ce6f418404f393d51a6e994af929233f566d8507f53a271 "$RUNNER_TEMP/prior.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP/prior.zip" "$RUNNER_TEMP/prior" <<'PY'
+          import sys, pathlib, zipfile, json, hashlib, re, stat
+          archive, root = map(pathlib.Path, sys.argv[1:])
+          assert archive.stat().st_size == 37424
+          root.mkdir()
+          with zipfile.ZipFile(archive) as z:
+              names=z.namelist()
+              assert len(names)==len(set(names))
+              assert all(re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)*',n) for n in names)
+              assert all(not i.is_dir() and not stat.S_ISLNK(i.external_attr >> 16) and i.file_size < 2*1024*1024 for i in z.infolist())
+              assert sum(i.file_size for i in z.infolist()) < 16*1024*1024
+              receipt=json.loads(z.read('receipt.json'))
+              expected={'receipt.json'}
+              for row in receipt['results']:
+                  for name,key in (('native','nativeSha256'),('legacy','legacySha256'),('structural','structuralSha256')):
+                      if row.get('admissionControl') and name != 'native':
+                          continue
+                      filename=row['name']+'.'+name+'.txt'
+                      expected.add(filename)
+                      data=z.read(filename)
+                      assert hashlib.sha256(data).hexdigest()==row[key]
+              assert set(names)==expected
+              for name in names:
+                  (root/name).write_bytes(z.read(name))
+          PY
+      - name: Install isolated pinned tokenizer
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/tokenizer"
+          printf '%s\n' '{"name":"lean-token-audit","private":true,"version":"1.0.0"}' > "$RUNNER_TEMP/tokenizer/package.json"
+          npm install --prefix "$RUNNER_TEMP/tokenizer" --ignore-scripts --no-fund --no-audit --save-exact @dqbd/tiktoken@1.0.22
+      - name: Independently reconstruct and measure all 16 frozen cases
+        run: |
+          set -euo pipefail
+          node scripts/showcase-vector-audit.mjs "$RUNNER_TEMP/prior" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/vector-evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vector-compression-receipt
+          path: ${{ runner.temp }}/vector-evidence/
+          if-no-files-found: error
+          retention-days: 30
