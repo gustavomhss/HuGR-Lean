@@ -1,0 +1,41 @@
+name: GH supported-scope documentation qualification
+on:
+  push:
+    branches: [ci/gh-supported-scope-docs-08c1]
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 08c1c68b88452e9693511dfd45373d0106463404
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact documentation-only candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 08c1c68b88452e9693511dfd45373d0106463404
+          test "$(git merge-base 6583de6fb98e16972d4dbe37fdc081a2e4aa2a52 HEAD)" = 6583de6fb98e16972d4dbe37fdc081a2e4aa2a52
+          git diff --name-only 6583de6fb98e16972d4dbe37fdc081a2e4aa2a52..HEAD > "$RUNNER_TEMP/paths.txt"
+          cat > "$RUNNER_TEMP/expected.txt" <<'EOF'
+          docs/FEATURES.md
+          docs/GH-ACTIONS-LOGS-QUALIFICATION-AXES.md
+          docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md
+          EOF
+          diff -u "$RUNNER_TEMP/expected.txt" "$RUNNER_TEMP/paths.txt"
+          git diff --quiet 6583de6fb98e16972d4dbe37fdc081a2e4aa2a52..HEAD -- src scripts fixtures package.json package-lock.json README.md SECURITY.md NOTICE LICENSE CHANGELOG.md
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Check documentation and feature ledger
+        run: |
+          set -euo pipefail
+          node scripts/check-documentation.mjs
+          node --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts
