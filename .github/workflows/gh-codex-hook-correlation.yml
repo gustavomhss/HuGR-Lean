@@ -1,0 +1,68 @@
+name: GH official Codex hook correlation challenge
+on:
+  push:
+    branches: [codex/lean-gh-codex-direct-boundary-20261207]
+    paths: ['.github/workflows/gh-codex-hook-correlation.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gh-native-rewrite-abb8572145c6262b7cd2ee812d8d356bdaa05580
+  cancel-in-progress: false
+jobs:
+  native-rewrite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CANDIDATE_SHA: abb8572145c6262b7cd2ee812d8d356bdaa05580
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: abb8572145c6262b7cd2ee812d8d356bdaa05580
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision exact released official Codex
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD^{tree})" = cb7f2cc367d6eee1db5d126956d7405f85bde4fc
+          CAPTURE_DIR="$RUNNER_TEMP/lean-native-rewrite-private"
+          EVIDENCE_DIR="$RUNNER_TEMP/lean-native-rewrite-evidence"
+          TOOLS_DIR="$RUNNER_TEMP/lean-native-rewrite-tools"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" "TOOLS_DIR=$TOOLS_DIR" >> "$GITHUB_ENV"
+          mkdir -m 700 -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$TOOLS_DIR"
+          curl -fsSL --retry 2 https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-x86_64-unknown-linux-musl.tar.gz -o "$TOOLS_DIR/codex.tar.gz"
+          echo 'f724403204e9c42ce4d4f7d4a3de15b1d7aadb267cd0dd86e1f8d6e6da54aca1  '"$TOOLS_DIR/codex.tar.gz" | sha256sum -c -
+          tar -xzf "$TOOLS_DIR/codex.tar.gz" -C "$TOOLS_DIR"
+      - name: Independently verify earlier marker receipt archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/16134535885/zip > "$CAPTURE_DIR/prior.zip"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          root = pathlib.Path(os.environ["CAPTURE_DIR"])
+          raw = (root / "prior.zip").read_bytes()
+          assert len(raw) == 1139 and hashlib.sha256(raw).hexdigest() == "c0684a02b0a3cc5b735b159e537deae98751f9ec65539fd4fe240d83afa97f1f"
+          with zipfile.ZipFile(root / "prior.zip") as z:
+              assert z.testzip() is None and len(set(z.namelist())) == len(z.namelist())
+              names = [n for n in z.namelist() if n.endswith("codex-native-rewrite.json")]
+              assert len(names) == 1
+              receipt = json.loads(z.read(names[0]))
+              assert receipt["candidateSha"] == "c7dfb4e49970b12f925c73c45091388ca4712f7b"
+              assert receipt["status"] == "observed_official_native_hook_rewrite" and len(receipt["cases"]) == 5
+              assert receipt["modelCalled"] is False and receipt["compactQualified"] is False
+              out = {"artifactId":16134535885,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"crcValid":True,"receiptVerified":True}
+              (pathlib.Path(os.environ["EVIDENCE_DIR"])/"prior-marker-artifact.json").write_text(json.dumps(out)+"\n")
+          PY
+      - name: Challenge same-turn identical calls and failure fallback
+        run: |
+          python3 -m py_compile scripts/gh-actions-codex-hook-correlation.py
+          python3 scripts/gh-actions-codex-hook-correlation.py --codex-bin "$TOOLS_DIR/codex-x86_64-unknown-linux-musl" --archive "$TOOLS_DIR/codex.tar.gz"
+      - name: Retain bounded feasibility receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-codex-hook-correlation-abb8572145c6262b7cd2ee812d8d356bdaa05580
+          path: ${{ runner.temp }}/lean-native-rewrite-evidence
+          if-no-files-found: error
