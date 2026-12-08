@@ -46,5 +46,19 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(probe.pipe_counts(rows, {1: 10}, "write", stdout_only=True), {b"pipe:[5]": 100})
         self.assertEqual(probe.pipe_counts(rows, {2: 10}, "read"), {b"pipe:[5]": 100})
 
+    def test_kernel_assisted_pipeline_transfers(self):
+        rows = [
+            event("splice(0<pipe:[5]>, NULL, 1<pipe:[9]>, NULL, 100, SPLICE_F_MOVE) = 73"),
+            event("splice(0<pipe:[5]>, NULL, 1<pipe:[9]>, NULL, 100, SPLICE_F_MOVE) = 0"),
+            event("copy_file_range(0<pipe:[5]>, NULL, 1<pipe:[9]>, NULL, 100, 0) = 19"),
+            event("sendfile(1<pipe:[9]>, 0<pipe:[5]>, NULL, 100) = 8"),
+            event("sendfile(3<pipe:[6]>, 0<pipe:[5]>, NULL, 100) = -1 EINVAL (Invalid argument)"),
+            event("splice(0<pipe:[5]>, NULL, 4<pipe:[10]>, NULL, 7, 0) = 7", pid=2),
+        ]
+        self.assertEqual(probe.pipe_counts(rows, {1: 10}, "read"), {b"pipe:[5]": 100})
+        self.assertEqual(probe.pipe_counts(rows, {1: 10}, "write", stdout_only=True), {b"pipe:[9]": 100})
+        self.assertEqual(probe.pipe_counts(rows, {2: 10}, "write", stdout_only=True), {})
+
+
 if __name__ == "__main__":
     unittest.main()

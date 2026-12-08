@@ -163,17 +163,42 @@ def threads(observed, begin, *, inside):
 
 
 def pipe_counts(observed, members, operation, stdout_only=False):
+    """Accepted transfer counts only. Include kernel-assisted pipe transfers.
+
+    A successful transfer's actual return count, not its requested length or
+    a truncated payload, determines the observed byte count. No byte/order
+    equivalence or product qualification follows from this diagnostic.
+    """
     counts = {}
     for event in observed:
         if event["pid"] not in members or event["time"] < members[event["pid"]]:
             continue
-        prefix = re.match(r"(read|readv|write|writev)\(([0-9]+)<([^>]+)>,", event["body"])
-        if not prefix or (operation == "read") != (prefix[1] in ("read", "readv")) or stdout_only and prefix[2] != "1":
+        body = event["body"]
+        returned = re.search(r"\)\s+= ([0-9]+)(?:\s|$)", body)
+        if not returned or int(returned[1]) == 0:
             continue
-        sink = _descriptor(prefix[3])
-        count = re.search(r"\)\s+= ([0-9]+)(?:\s|$)", event["body"])
-        if count and int(count[1]) > 0:
-            counts[sink] = counts.get(sink, 0) + int(count[1])
+        count = int(returned[1])
+        prefix = re.match(r"(read|readv|write|writev)\(([0-9]+)<([^>]+)>,", body)
+        if prefix:
+            if (operation == "read") != (prefix[1] in ("read", "readv")) or stdout_only and prefix[2] != "1":
+                continue
+            sink = _descriptor(prefix[3])
+        else:
+            # splice and copy_file_range put the input before output.
+            # sendfile puts the output before input. Both ends must be bound.
+            transfer = re.match(r"(splice|copy_file_range)\(([0-9]+)<([^>]+)>, (?:NULL|\[[^\]]+\]|0x[0-9a-f]+), ([0-9]+)<([^>]+)>,", body)
+            if transfer:
+                source_fd, source, target_fd, target = transfer[2], transfer[3], transfer[4], transfer[5]
+            else:
+                transfer = re.match(r"sendfile(?:64)?\(([0-9]+)<([^>]+)>, ([0-9]+)<([^>]+)>,", body)
+                if not transfer:
+                    continue
+                target_fd, target, source_fd, source = transfer[1], transfer[2], transfer[3], transfer[4]
+            fd, raw = (source_fd, source) if operation == "read" else (target_fd, target)
+            if stdout_only and fd != "1":
+                continue
+            sink = _descriptor(raw)
+        counts[sink] = counts.get(sink, 0) + count
     return counts
 
 
@@ -262,19 +287,28 @@ def topology(prefix, args, native, root, mode, expected_size, destination, diagn
               "nativeStdoutReadByHostBytes": received.get(sink, 0), "hostThreadCount": len(host_threads),
               "nativeThreadCount": len(gh_threads), "rawTraceUploaded": False,
               "qualification": False, "scope": "accepted syscall counts and exact sink identity; not byte/order proof"}
+    diagnostic["sinkObservation"] = result.copy()
     if mode == "direct":
         check(is_pipe and received.get(sink) == count, "direct gh sink not exactly consumed by Codex host")
     elif mode == "pipe":
         # Ignore unrelated helpers by selecting only the cat that actually reads the gh pipe.
-        readers = []
+        readers, counts = [], []
         for e in cats:
             own = {e["pid"]: e["time"]}
-            if pipe_counts(observed, own, "read").get(sink) == count:
+            read_count = pipe_counts(observed, own, "read").get(sink, 0)
+            counts.append(read_count)
+            if read_count == count:
                 readers.append(own)
-        check(is_pipe and not received.get(sink) and len(readers) == 1, "pipeline sink not distinct from host")
+        diagnostic["pipelineObservation"] = {"exactCatInvocations": len(cats), "matchingCatReaders": len(readers),
+                                             "catReadsFromNativeSink": counts[:16], "countsTruncated": len(counts) > 16}
+        check(is_pipe, "native pipeline sink is not a pipe")
+        check(not received.get(sink), "native pipeline source pipe was read by Codex host")
+        check(len(readers) == 1, "pipeline consumer did not account for all native bytes")
         forwarded = pipe_counts(observed, readers[0], "write", stdout_only=True)
         check(len(forwarded) == 1, "cat stdout has ambiguous sink")
         target, total = next(iter(forwarded.items()))
+        diagnostic["pipelineObservation"].update({"distinctTarget": target != sink, "forwardedBytes": total,
+                                                   "hostReadForwardedBytes": received.get(target, 0)})
         check(target != sink and re.fullmatch(rb"pipe:\[[0-9]+\]", target) and total == count and received.get(target) == count,
               "pipeline relay did not feed the host's separate pipe")
         result["pipelineIntermediateAndHostSinkDistinct"] = True
@@ -310,7 +344,7 @@ def run_case(args, env, area, native, root, mode, baseline, diagnostic):
                  "--model", FIXTURE_MODEL, PROMPT]
         prefix = workspace / "native.trace"
         trace = [shutil.which("strace"), "--kill-on-exit", "--decode-pids=pidns", "-qq", "-ff", "-ttt", "-y", "-xx",
-                 "-s", str(TRACE_STRING_LIMIT), "-e", "trace=execve,read,readv,write,writev,clone,clone3,exit,exit_group", "-o", str(prefix),
+                 "-s", str(TRACE_STRING_LIMIT), "-e", "trace=execve,read,readv,write,writev,splice,copy_file_range,sendfile,clone,clone3,exit,exit_group", "-o", str(prefix),
                  "/bin/bash", "-lc", shlex.join(argv)]
         run_env = dict(env, LEAN_FIXTURE_KEY=FIXTURE_KEY, RUST_LOG="off")
         result = subprocess.run(trace, env=run_env, cwd=workspace, stdin=subprocess.DEVNULL,
@@ -385,12 +419,19 @@ def main():
             report["baseline"] = {"bytes": len(baseline.stdout), "sha256": SHA(baseline.stdout)}
             activation = base.execute([args.node, str(args.lean), "on"], env, area)
             check((activation.returncode, activation.stdout, activation.stderr) == (0, b"on\n", b""), "activation failed")
+            report["caseFailures"] = []
             for mode in ("direct", "pipe", "redirect"):
                 report["activeCase"] = mode
                 report["activeCaseObservation"] = {"mode": mode, "stage": "launching_fixture"}
-                report["cases"].append(run_case(args, env, area, native, root, mode, baseline.stdout,
-                                                report["activeCaseObservation"]))
+                try:
+                    report["cases"].append(run_case(args, env, area, native, root, mode, baseline.stdout,
+                                                    report["activeCaseObservation"]))
+                except Exception as error:
+                    report["caseFailures"].append({"mode": mode,
+                        "error": str(error) if isinstance(error, direct.ProofError) else "private probe failed: " + type(error).__name__,
+                        "observation": report["activeCaseObservation"]})
                 publish()
+            check(not report["caseFailures"] and len(report["cases"]) == 3, "one or more independent sink cases failed")
             check(base.distribution_manifest(args.lean) == manifest and SHA(args.codex_bin.read_bytes()) == BINARY_SHA,
                   "installed host or distribution changed")
             report.update({"status": "observed_three_native_host_boundaries", "distributionUnchangedAfter": True,
