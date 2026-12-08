@@ -39,7 +39,7 @@ and [evidence index](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gith
   production activation. Guarded Git matched replay (#218) passed 18/18 real
   receipts, 71.89% complete-token reduction, 288/288 facts and nine identical
   answer pairs on its controlled workload. GitHub Actions matrix logs were integrated in
-  #217 for the qualified foreground Bash/Zsh route. The #233 follow-up qualifies
+  #217 for the qualified foreground Bash/Zsh route. The merged #233 follow-up integrates the qualified
   Linux Bash generic captured-shell entry with verified recall and global on/off;
   ordinary non-TTY direct producer calls and unqualified routes remain native.
   The canonical [feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)

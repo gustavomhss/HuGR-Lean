@@ -1,4 +1,6 @@
-# Generic non-TTY GH capture — candidate, not an activated delivery
+# Generic non-TTY GH capture — qualification and delivery record
+
+**Final disposition (8 December 2026):** [PR #233](https://github.com/gustavomhss/HuGR-Lean/pull/233) merged into `delivery/github-ready` at [`cc42120a`](https://github.com/gustavomhss/HuGR-Lean/commit/cc42120a70ebc10bef18dc338c14f87ce8aa5b0a). The route is integrated but not present in published v0.7.0. Earlier candidate statements below are historical snapshots, not pending delivery work. Final qualification and merge identities are recorded at the end.
 
 Owner direction: use Linux GitHub Actions as the execution and validation
 environment. Reuse the existing generic process wrapper and relay; no host
@@ -20,7 +22,7 @@ successful EOF and verify the existing exact receipt before replacement. Keep
 the control channel open through asynchronous recovery and cancel on parent
 disconnect or interruption. Other profile limits stay unchanged.
 
-## Prospective evidence
+## Original prospective evidence plan (historical)
 
 Run exact-head Linux CI against the installed tarball. A deterministic synthetic
 matrix corpus exceeds the generic 4 MiB limit. Require one unchanged native argv
@@ -157,7 +159,7 @@ its independent ordinary-descriptor check observed the two extra inherited
 descriptors. The exact next head corrected the Bash PID expansion without
 relaxing the native bootstrap.
 
-## Review boundary
+## Review and release boundary
 
 The evidence supports the bounded generic capture contract only. Global
 activation automatically advertises a managed shell to callers that honor
@@ -166,5 +168,26 @@ Arbitrary consumers on sockets are not authenticated or inferred. A caller
 requiring raw bytes can use the unmanaged native shell or turn global capture
 off. No additional integration or permission changes are involved. Existing
 foreground evidence remains historical, and no new agent/model claim is made.
-Requalification of the exact documentation-aligned final tree and lead review
-are required before merge; release #232 has its own separate gate.
+The final documentation-aligned tree passed all three CI gates. The product owner explicitly authorized the implementing session to merge this one PR without a separate lead review; this exception is [recorded in the PR](https://github.com/gustavomhss/HuGR-Lean/pull/233#issuecomment-7519443123) and does not change repository review policy. Release #232 has its own separate gate.
+
+## Final integrated identity and qualification
+
+| Record | Identity / result |
+| --- | --- |
+| Exact qualified head | `1b7fbb0e83cbdc049e5fc37c3d40f2113582809d` |
+| Tested tree | `654f95c5485c50efcea9e3bbf13c226548000594` |
+| Delivery merge | [cc42120a70ebc10bef18dc338c14f87ce8aa5b0a](https://github.com/gustavomhss/HuGR-Lean/commit/cc42120a70ebc10bef18dc338c14f87ce8aa5b0a); identical tree, verified after merge |
+| General, research and preservation gates | [48067326147](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48067326147): 2,998 passed, 0 failed, 4 skips; 78/78 retained research; 19/19 original mutations killed and restored |
+| Installed capture and real-source gates | [48067326186](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48067326186): 49/49 controls, 2/2 additional mutations killed and restored; both real-source routes exact recovery |
+| Documentation and skill gate | [48067340017](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48067340017): 55 documents, 788 links, 13/13 tests |
+| Exact qualified package | 420,403-byte tarball; SHA-256 `f0d44fb40949af25dc88a65ab3c376d1f27dfa0a7e590afe9dcdfabe76205487` from matching package receipts; development version 0.7.0, not the published artifact |
+
+Final pinned real jq source: 5,079,086 native bytes to 8,629 compact bytes
+for both routes. Original/recovered SHA-256 remains
+`fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9`.
+One observed native invocation per route; 38 verified source rows, 26 excerpts.
+Local o200k_base output tokens: 2,034,193 to 3,291 (explicit shell) or 3,290
+(global shell), 99.84% rounded. This is not provider usage, a universal rate,
+or a model-answer measurement.
+
+Final evidence archives: [focused 16171305490](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48067326186/artifacts/16171305490), [deterministic 16172035509](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48067326147/artifacts/16172035509), and [research 16170931320](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48067326147/artifacts/16170931320). See the [handoff](https://github.com/gustavomhss/HuGR-Lean/pull/233#issuecomment-7518784329) and [campaign closeout](https://github.com/gustavomhss/HuGR-Lean/pull/233#issuecomment-7519518746) for hashes and branch disposition. Historical failures above remain part of the record. No tag or publication followed the merge.

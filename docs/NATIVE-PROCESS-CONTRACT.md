@@ -57,7 +57,7 @@ last-stage pipelines, redirection, descriptor duplication, compounds and
 nonzero exit even with synthetic harness environment hints.
 
 The bounded [generic shell follow-up](plans/GH-GENERIC-CAPTURE-CANDIDATE.md)
-(#233) separately qualifies the existing captured-shell entry on Linux Bash:
+(merged #233) separately qualifies the existing captured-shell entry on Linux Bash:
 one literal non-login invocation, null stdin, distinct output sockets,
 complete successful stdout, empty stderr and verified raw recovery. It uses
 the same report/recovery code and the existing independent shell relay.
