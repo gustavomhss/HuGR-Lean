@@ -91,7 +91,10 @@ export function admittedGhActionsShellCommand(args: readonly string[], shell?: s
     const input = fstatSync(0, { bigint: true }), nil = statSync("/dev/null", { bigint: true });
     const out = fstatSync(1, { bigint: true }), err = fstatSync(2, { bigint: true });
     if (!input.isCharacterDevice() || input.dev !== nil.dev || input.ino !== nil.ino ||
-        ![out, err].every(fd => fd.isFIFO() || fd.isSocket()) ||
+        // The explicitly selected capture entry is the opt-in; sockets are a
+        // narrowly tested transport, not independent authorization. Ordinary
+        // POSIX outer pipes use FIFOs and must preserve the original.
+        !out.isSocket() || !err.isSocket() ||
         out.dev === err.dev && out.ino === err.ino) return;
     return command;
   } catch { return; }

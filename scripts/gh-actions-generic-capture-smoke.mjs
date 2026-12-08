@@ -94,6 +94,8 @@ try {
   // Generic caller uses the existing launch/SHELL entry with no agent-specific identity.
   const caller = 'const {spawnSync}=require("node:child_process"); const r=spawnSync(process.env.SHELL, ["-c", process.argv[1]], {stdio:["ignore","pipe","pipe"],maxBuffer:33554432,timeout:60000}); if(r.error)throw r.error; process.stdout.write(r.stdout);process.stderr.write(r.stderr);process.exitCode=r.status??127;';
   compactCase("process-launch-generic-shell", () => call(node, [cli, "launch", "--", node, "-e", caller, command]));
+  nativeCase("process-launch-path-shell-alias", () => call(node, [cli, "launch", "--", node, "-e",
+    caller.replace("process.env.SHELL", '"bash"'), command]));
   nativeCase("internal-output-pipe", () => invoke(command + " | cat"));
   nativeCase("internal-last-stage-pipe", () => invoke("printf unused | " + command));
   nativeCase("internal-fd-duplication", () => invoke(command + " >&1"));
@@ -121,16 +123,10 @@ try {
   // When the ordinary native executable is used, arbitrary pipelines are unchanged.
   nativeCase("native-outer-pipe", () => call("/bin/bash", ["-c", "/bin/bash -c "+quote(command)+" | cat"]));
 
-  // Falsification witness: an outer pipeline consuming an *explicit collector*
-  // is indistinguishable from the generic caller's pipe. Record rather than
-  // silently promote this boundary into transparent/native support.
-  const beforeOuter = observedCalls().length;
-  const outer = call("/bin/bash", ["-c", quote(node)+" "+quote(shell)+" -c "+quote(command)+" | cat"]);
-  assert.equal(outer.status, 0);
-  expectOne(beforeOuter, base, "explicit-collector outer-pipe witness");
-  const outerNative = outer.stdout.length === raw.length && sha(outer.stdout) === sha(raw);
-  records.push({ name:"explicit-collector-outer-pipe-witness", native:outerNative, bytes:outer.stdout.length,
-    sha256:sha(outer.stdout), indistinguishableSink:!outerNative });
+  // Regression for the actual 1f14f5d outer-pipe counterexample. The explicit
+  // socket-capture contract does not admit a FIFO to a normal shell pipeline.
+  nativeCase("explicit-collector-outer-pipe", () => call("/bin/bash",
+    ["-c", quote(node)+" "+quote(shell)+" -c "+quote(command)+" | cat"]));
   
   // Kill only the wrapper after the producer begins; the independent relay
   // must drain the native output rather than authorize a partial reduction.
@@ -150,8 +146,8 @@ try {
   records.push({name:"wrapper-sigkill",native:true,bytes:raw.length,sha256:sha(raw),signal:exit.signal});
 
   const receipt = { candidate:process.env.CANDIDATE_SHA, fixture:"synthetic finite matrix logs, no external model",
-    originalBytes:raw.length, originalSha256:sha(raw), tests:records, outerCollectorPipeAmbiguous:!outerNative,
-    universalNativeAdmission:false, disposition:"candidate proof only; external collector sink authority is not established" };
+    originalBytes:raw.length, originalSha256:sha(raw), tests:records, ordinaryOuterPipePreserved:true,
+    universalNativeAdmission:false, disposition:"explicit generic socket-capture candidate only; arbitrary consumer authority is not established" };
   writeFileSync(join(evidence,"generic-capture-proof.json"),JSON.stringify(receipt,null,2)+"\n");
   console.log(JSON.stringify(receipt,null,2));
 } finally { rmSync(work,{recursive:true,force:true}); }

@@ -37,6 +37,20 @@ jobs:
         run: node scripts/gh-actions-package.mjs
       - name: Exercise the installed generic captured-process boundary
         run: node scripts/gh-actions-generic-capture-smoke.mjs
+      - name: Provision pinned real GitHub CLI and tokenizer
+        run: |
+          mkdir -p "$RUNNER_TEMP/gh-generic-tools"
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-generic-tools/gh.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-generic-tools/gh.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-generic-tools/gh.tar.gz" -C "$RUNNER_TEMP/gh-generic-tools"
+          echo "GH_NATIVE_BIN=$RUNNER_TEMP/gh-generic-tools/gh_2.79.0_linux_amd64/bin/gh" >> "$GITHUB_ENV"
+          command -v strace >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y strace; }
+          npm install --prefix "$RUNNER_TEMP/gh-generic-tokenizer" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
+          echo "TOKENIZER_ROOT=$RUNNER_TEMP/gh-generic-tokenizer" >> "$GITHUB_ENV"
+      - name: Verify real native GH logs and exact recalled bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/gh-actions-generic-public-proof.mjs
       - name: Retain bounded proof and package identity
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
