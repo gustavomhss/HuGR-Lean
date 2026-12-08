@@ -1,0 +1,31 @@
+# Production promotion of completed Lean campaigns
+
+Owner direction, 2026-12-08: finish the integration of approved research rather than publish an incomplete feature showcase. Branch based on the exact published 0.8.0 delivery commit `624da70d48e601b9e602790db987ecf7e57284d3`. The immutable 0.8.0 archive is not modified.
+
+## First integration cut: Docker and Turborepo
+
+Carry forward the exact encoders, independent inverse, grammar admission, deterministic work bounds, fixed corpus and qualification scripts from `1612bff49315d42989eff8f79c77ab8b6053368b` ([PR #229](https://github.com/gustavomhss/HuGR-Lean/pull/229)) as a narrow path-selected transplant, not a merge of the divergent research tree.
+
+The [owner-accepted research results](https://github.com/gustavomhss/HuGR-Lean/pull/227#issuecomment-7503942166) were 63.52% Docker heterogeneous and 77.14% Turbo heterogeneous local output token reduction. The fixed policy reached 79.26% for 64 Docker replicas and 93.75% for 32 repeated Turbo tasks. The prior six-of-fourteen admissions and all refusals are retained without reclassification. The current public release uses the earlier conservative profiles.
+
+This initial commit requalifies the exact work-bounded research on the real delivery base. No production route is enabled by this commit. CI must reproduce both prior receipts and byte hashes. No rerun-to-green changes to the corpus, floor, decoder bounds or assertions.
+
+Subsequent production changes must:
+- keep the existing source-span filter contract unchanged and use a separate typed, reversible representation with strict admission;
+- settle a pinned local token budget and dependency/license contract, account for every model-visible definition and require the exact inverse and at least 40% savings for each admitted proposal;
+- independently establish representative real native output, model task utility (same questions and complete native/compact inputs, preserved negatives), and installed package/process/stream/exit/recovery behavior;
+- preserve native fallback and the original executable and argv; no harness-specific activation, hooks or command rewrite; no global fetch replacement;
+- qualify exact final archive, update the ledger/docs, and stop for lead review before merging; release a new version rather than replacing the 0.8.0 artifact.
+
+## Other campaigns: explicit reconciliation
+
+| Campaign | Evidence / disposition | Promotion requirements |
+| --- | --- | --- |
+| Docker/Turbo structural | #227/#228/#229; isolated approved bounded research | This integration branch; runtime + utility + native release gates |
+| Guarded Git / complete request | #218: 71.89% complete actual tokens, 288/288 facts on fixed matched Git replay | Preserve the result; find a compatible product boundary under the native process contract. Existing OpenCode/provider interception pilot is not an authorized production activation path. |
+| Kafka, multi-hop, named fields, JSON packing | #202–#209: HOLD/STOP including semantic failures or incomplete usage | Fix failed semantic gates and qualify representative workloads; not eligible for blind promotion. |
+| Continuous CDP/WebSocket/SSE | #192: incomplete lifecycle/boundary | Prove full faithful event semantics and compatible execution boundary; preserve existing snapshot support. |
+| Kubernetes describe and v1 JSON | Historical research alternatives; v2 integrated | Requalify independently only if meaningful distinct capability and preservation/utility gates pass; no substitution for the v2 evidence. |
+| GH Actions #217/#233, Docker #189, Turbo #190, HTTP #191, Kubernetes #195 | Integrated release routes | Keep intact; measure exact version and route in #236. |
+
+This is a starting reconciliation register, not proof of full branch inventory parity. Audit every approved campaign against the current product tree before closeout. Keep failed/unsupported cases and research status explicit. No external model calls are performed by this initial qualification lane.
