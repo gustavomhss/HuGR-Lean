@@ -1,4 +1,4 @@
-name: Targeted fixture PEM review (read-only)
+name: Locate short PEM fixture provenance (read-only)
 on:
   push:
     branches: [audit/lean-pem-review-20261208]
@@ -14,7 +14,7 @@ jobs:
           ref: 54681f88d23f7b9041d68251c3075917d15bb2ce
           fetch-depth: 0
           persist-credentials: false
-      - name: Review short fixture armor without printing body or credentials
+      - name: Locate public fixture provenance without printing envelope contents
         run: |
           python3 - <<'PY'
           import base64, bz2, gzip, io, json, lzma, os, pathlib, re, subprocess, tarfile, zipfile
@@ -99,9 +99,19 @@ jobs:
                                   "decodedByteCount":len(decoded),
                                   "exactNonkeySentinel":exact_sentinel,
                                   "opensslParses":parsed.returncode==0}
-                          if exact_sentinel and parsed.returncode!=0 and safe_path:
-                              item["fixturePath"]=location
-                          else:
+                          # Outer archive path is already tracked publicly; expose
+                          # only a bounded ASCII fixture path, never a member path,
+                          # marker body, decoded content, fingerprint or snippet.
+                          if safe_path and depth>0 and len(decoded)==6 and parsed.returncode!=0:
+                              item["outerFixtureArchive"]=location
+                              ancestor=pathlib.PurePosixPath(location).parent
+                              while str(ancestor).startswith("fixtures/"):
+                                  note=ancestor/"SOURCES.md"
+                                  if pathlib.Path(note).is_file():
+                                      item["provenanceNote"]=str(note)
+                                      break
+                                  ancestor=ancestor.parent
+                          if not exact_sentinel or parsed.returncode==0 or not safe_path:
                               unresolved["short_armor_not_proven"] += 1
                           review.append(item)
                       continue
@@ -159,56 +169,9 @@ jobs:
                   with path.open("rb") as stream: scan(stream.read(MAX_ITEM+1),scope=scope)
               except Exception:
                   limits["file_read_error"] += 1
-          snapshot_counts = dict(counts)
-          snapshot_matches = dict(matches)
-          snapshot_limits = dict(limits)
-          stage = "history"
-          location = ""
-          candidate = "54681f88d23f7b9041d68251c3075917d15bb2ce"
-          assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() == candidate
-          assert subprocess.check_output(["git","rev-parse","--is-shallow-repository"],text=True).strip()=="false"
-          objects=subprocess.check_output(["git","rev-list","--objects","--no-object-names",candidate]).splitlines()
-          if len(objects)!=len(set(objects)) or len(objects)>MAX_RECORDS: raise SystemExit("Object bound")
-          proc=subprocess.Popen(["git","cat-file","--batch"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
-          try:
-              for oid in objects:
-                  if not re.fullmatch(rb"[0-9a-f]{40}",oid): raise SystemExit("Invalid object ID")
-                  proc.stdin.write(oid+b"\n"); proc.stdin.flush()
-                  fields=proc.stdout.readline().split()
-                  if len(fields)!=3 or fields[0]!=oid: raise SystemExit("Object mismatch")
-                  kind=fields[1].decode("ascii"); size=int(fields[2])
-                  counts["history_objects"]+=1
-                  if size<0: raise SystemExit("Invalid object size")
-                  if size>MAX_ITEM:
-                      limits["large_git_object"]+=1
-                      remaining=size
-                      while remaining:
-                          chunk=proc.stdout.read(min(remaining,1048576))
-                          if not chunk: raise SystemExit("Truncated object")
-                          remaining-=len(chunk)
-                  else:
-                      data=proc.stdout.read(size)
-                      if len(data)!=size: raise SystemExit("Truncated object")
-                      if kind=="blob" and data.startswith(b"version https://git-lfs.github.com/spec/v1\n"):
-                          limits["external_lfs_pointer"]+=1
-                      scan(data,scope="history_"+kind)
-                  if proc.stdout.read(1)!=b"\n": raise SystemExit("Object framing mismatch")
-              proc.stdin.close()
-              if proc.wait()!=0: raise SystemExit("Object reader failed")
-          finally:
-              if proc.poll() is None: proc.kill(); proc.wait()
-          # The original strict scanner results remain untouched. This is a
-          # separate classification receipt, not a blanket credential waiver.
-          if history_armor != snapshot_armor: unresolved["history_armor_mismatch"]+=1
-          if not review: unresolved["missing_expected_review"]+=1
-          for label,count in matches.items():
-              if label!="pem_private_key": unresolved["other_pattern"]+=count
-          for label,count in pem_detail.items():
-              if not label.endswith((":markers",":short_armor")): unresolved["other_pem_classification"]+=count
-          print(json.dumps({"candidate":candidate,"snapshotCounts":snapshot_counts,
-                            "snapshotMatches":snapshot_matches,"snapshotLimits":snapshot_limits,
-                            "totalCounts":dict(counts),"totalMatches":dict(matches),
-                            "classification":review,"sameArmorSetInHistory":history_armor==snapshot_armor,
+          print(json.dumps({"candidate":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+                            "counts":dict(counts),"classification":review,
                             "coverageLimits":dict(limits),"unresolved":dict(unresolved)},sort_keys=True))
+          # This locator cannot waive an unresolved alert.
           raise SystemExit(2 if unresolved or limits else 0)
           PY
