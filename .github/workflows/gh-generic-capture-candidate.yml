@@ -50,7 +50,9 @@ jobs:
       - name: Verify real native GH logs and exact recalled bytes
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/gh-actions-generic-public-proof.mjs
+        run: |
+          node scripts/gh-actions-generic-public-proof.mjs
+          node scripts/gh-actions-generic-public-proof.mjs --global
       - name: Retain bounded proof and package identity
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

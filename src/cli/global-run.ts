@@ -114,13 +114,14 @@ async function main(): Promise<void> {
       }
     }
   }
-  // GH has exactly one admitted native route above. Do not send an ambiguous
-  // GH boundary through generic shell capture or a host-specific interceptor.
+  // The producer shim has exactly one admitted route above. Never infer a
+  // captured consumer from an ordinary non-TTY gh invocation. The configured
+  // shell entry below is a separate, explicitly selected generic boundary.
   if (program === "gh") return replaceProcess(dispatcher, [dispatcher, ...argv], process.env);
   const command = active ? (terminal ? admittedTerminalSearch(args)
     : bun ? admittedBun(args) : shell ? admittedShellCommand(args, {
       shell: real, configuredEntry: shellEntry, kubectlShim: join(dirname(state), "bin", "kubectl"),
-    }) : undefined) : undefined;
+    }, shellEntry ? real : undefined) : undefined) : undefined;
   if (!command) return replaceProcess(dispatcher, [dispatcher, ...argv], process.env);
   const env = bun ? { ...process.env, ...bunCapture } : undefined;
   finishObserved(await runObserved(dispatcher, argv, { command, mergeOutput: terminal, env }));

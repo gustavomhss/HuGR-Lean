@@ -17,9 +17,11 @@ const work = mkdtempSync(join(RUNNER_TEMP,"gh-generic-public-"));
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const home = join(work,"home");
 mkdirSync(home,{mode:0o700});
-const env = {HOME:home,XDG_CONFIG_HOME:join(work,"config"),PATH:[dirname(native),dirname(node),"/usr/bin","/bin"].join(":"),
+let env = {HOME:home,XDG_CONFIG_HOME:join(work,"config"),PATH:[dirname(native),dirname(node),"/usr/bin","/bin"].join(":"),
   SHELL:"/bin/bash",HUGR_LEAN_REAL_SHELL:"/bin/bash",TERM:"dumb",LANG:"C.UTF-8",GH_PROMPT_DISABLED:"1",GH_PAGER:"cat",GH_TOKEN};
-const receipt={candidate:CANDIDATE_SHA,source:{repository:"jqlang/jq",runId:"46908238911",attempt:1,expectedNativeSha256:expected},
+const globalActivation=process.argv[2]==="--global";
+assert.ok(process.argv.length===2 || (globalActivation && process.argv.length===3));
+const receipt={candidate:CANDIDATE_SHA,route:globalActivation?"global-on-configured-shell":"explicit-generic-shell",source:{repository:"jqlang/jq",runId:"46908238911",attempt:1,expectedNativeSha256:expected},
   argv:args,scope:"separate immutable native baseline and one observed compact invocation; no model call",status:"not_passed"};
 let stage="version";
 function run(executable,argv){
@@ -35,9 +37,23 @@ try{
   assert.equal(direct.stderr.length,0,"native baseline emitted diagnostics");
   assert.equal(direct.stdout.length,5079086,"native baseline size changed");
   assert.equal(sha(direct.stdout),expected,"native baseline digest changed");
+  let invocation=[node,shell,"-c","gh "+args.join(" ")];
+  if(globalActivation){
+    stage="global-activation";
+    const profile=join(home,".profile");
+    const quote=value=>"'"+value.replaceAll("'","'\\''")+"'";
+    writeFileSync(profile,"export PATH="+quote(env.PATH)+"\n");
+    run(node,[cli,"on"]);
+    const startup=run("/bin/bash",["-c",". "+quote(profile)+'\nprintf "%s\\n%s\\n" "$SHELL" "$PATH"']);
+    const [selected,path]=startup.stdout.toString("utf8").trimEnd().split("\n");
+    assert.equal(selected,join(env.XDG_CONFIG_HOME,"hugr-lean","global","shell","bash"));
+    assert.ok(path.startsWith(join(env.XDG_CONFIG_HOME,"hugr-lean","global","bin")+":"));
+    env={...env,SHELL:selected,PATH:path};
+    invocation=[selected,"-c","gh "+args.join(" ")];
+  }
   stage="installed-capture";
   const trace=join(work,"trace");
-  const observed=run("strace",["-qq","-ff","-s","4096","-e","trace=execve","-o",trace,node,shell,"-c","gh "+args.join(" ")]);
+  const observed=run("strace",["-qq","-ff","-s","4096","-e","trace=execve","-o",trace,...invocation]);
   receipt.compact={bytes:observed.stdout.length,sha256:sha(observed.stdout),stderrBytes:observed.stderr.length};
   assert.equal(observed.stderr.length,0,"capture emitted diagnostics");
   assert.ok(observed.stdout.length>0 && observed.stdout.length<16*1024,"no bounded compact view");
@@ -79,7 +95,7 @@ try{
   receipt.failure={stage,type:error?.name??"Error"};
   process.exitCode=1;
 }finally{
-  writeFileSync(join(EVIDENCE_DIR,"generic-public-proof.json"),JSON.stringify(receipt,null,2)+"\n");
+  writeFileSync(join(EVIDENCE_DIR,globalActivation?"generic-global-public-proof.json":"generic-public-proof.json"),JSON.stringify(receipt,null,2)+"\n");
   console.log(JSON.stringify(receipt,null,2));
   rmSync(work,{recursive:true,force:true});
 }

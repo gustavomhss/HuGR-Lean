@@ -79,3 +79,26 @@ lock prevents verified save/readback, including SIGKILL. The test requires
 native bytes, unchanged argv, one producer, exact signal/status and retention of
 the ambiguous lock. No modification of the installed package is used for these
 controls; passing results must come from the new exact-head CI.
+
+### Global activation follow-up
+
+The ordinary `gh` producer shim must remain native outside its previously
+qualified foreground terminal path; neither a PATH alias nor a consumer socket
+is sufficient authority. The existing `hugr-lean on` path advertises a
+configured generic shell entry, but the earlier candidate only exercised the
+explicit collector and the `launch`-inherited shell. The follow-up passes that
+already selected configured shell to the same admission/recovery path, using
+the existing native preserving bootstrap, active state, and Bash/socket/
+literal-command checks. It introduces no installation option, host hook, or
+per-agent behavior.
+
+The installed test must obtain the configured shell through ordinary startup
+after one activation, verify compact delivery and exact recall, retain native
+bytes for internal/outer pipes, file redirection, direct producer and PATH
+aliases, and retain native behavior in both existing and new callers after
+`off`. A second genuine-source run tests the generated global shell entry with
+the pinned native GitHub CLI, the same independently observed one-exec argv,
+source hash, exact recall, independent render oracle, and local token measure.
+These are prospective gates, not claims about the current delivery. An
+unavailable preserving bootstrap or a caller that does not select this
+configured shell remains outside the new candidate scope.

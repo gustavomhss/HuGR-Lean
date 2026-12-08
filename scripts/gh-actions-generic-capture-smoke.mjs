@@ -241,6 +241,42 @@ try {
     }
   } finally { rmSync(lock,{recursive:true,force:true}); }
 
+  // The normal per-user activation advertises the same generic capture
+  // boundary. Exercise its generated native entry, not a fabricated shell.
+  const profile = join(home,".profile");
+  writeFileSync(profile,"export PATH="+quote(env.PATH)+"\n");
+  const globalRoot = join(env.XDG_CONFIG_HOME,"hugr-lean","global");
+  const globalEntry = join(globalRoot,"shell","bash");
+  const active = () => call(node,[cli,"on"]);
+  const inactive = () => call(node,[cli,"off"]);
+  const fromStartup = source => call("/bin/bash",["-c",". "+quote(profile)+"\n"+source]);
+  const readActivation = () => {
+    const result = fromStartup('printf "%s\\n%s\\n" "$SHELL" "$PATH"');
+    assert.equal(result.status,0);
+    const [selected,path] = result.stdout.toString("utf8").trimEnd().split("\n");
+    assert.ok(selected && path);
+    return {...env,SHELL:selected,PATH:path};
+  };
+  const globalCaller = (source, captured = readActivation()) =>
+    call(node,["-e",caller,source],{env:captured});
+  nativeCase("global-before-on",() => globalCaller(command));
+  assert.equal(active().status,0);
+  const activated = readActivation();
+  assert.equal(activated.SHELL,globalEntry,"normal startup must advertise the configured shell");
+  assert.equal(activated.PATH.split(":")[0],join(globalRoot,"bin"));
+  compactCase("global-on-configured-shell",() => globalCaller(command,activated));
+  nativeCase("global-on-shell-internal-pipe",() => globalCaller(command+" | cat",activated));
+  nativeCase("global-on-shell-file-redirect",() => globalCaller(command+" > global-native.log",activated),base,Buffer.alloc(0));
+  equalBytes(readFileSync(join(work,"global-native.log")),raw,"global shell redirect file");
+  nativeCase("global-on-direct-producer",() => call("gh",base,{env:activated}));
+  nativeCase("global-on-path-shell-alias",() => call("bash",["-c",command],{env:activated}));
+  nativeCase("global-on-outer-pipe",() => call("/bin/bash",["-c",quote(globalEntry)+" -c "+quote(command)+" | cat"],{env:activated}));
+  assert.equal(inactive().status,0);
+  nativeCase("global-off-existing-configured-shell",() => globalCaller(command,activated));
+  const deactivated = readActivation();
+  assert.equal(deactivated.SHELL,env.SHELL,"new callers must regain their original shell");
+  nativeCase("global-off-new-shell",() => globalCaller(command,deactivated));
+
   const receipt = { candidate:process.env.CANDIDATE_SHA, fixture:"synthetic finite matrix logs, no external model",
     originalBytes:raw.length, originalSha256:sha(raw), tests:records, ordinaryOuterPipePreserved:true,
     universalNativeAdmission:false, disposition:"explicit generic socket-capture candidate only; arbitrary consumer authority is not established" };
