@@ -94,6 +94,10 @@ and selection semantics: [structured tools](STRUCTURED-TOOLS.md).
 
 ## Native activation programs
 
+The [native process contract](NATIVE-PROCESS-CONTRACT.md) governs this table: one wrapper,
+no new harness-specific hook/adapter or command rewrite; unsupported process or stream
+boundaries stay native. The optional historical OpenCode API above is not a native dependency.
+
 Exact [globalPrograms](../src/cli/global.ts) list in source order (17) in this delivery source.
 A shim can delegate natively. The [CLI manual](../src/cli/MANUAL.md#global-activation)
 is the executable/argv/configuration contract, not this inventory.

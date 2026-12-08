@@ -13,6 +13,10 @@ const composition = new Set(["automatic-registry.ts", "automatic.ts", "engine.ts
 // Parsers may use pure core helpers, not public orchestration or registries.
 const profileHelpers = new Set(["automatic-command.ts", "command.ts", "lines.ts", "normalize.ts", "structured-json.ts", "structured-render.ts"].map(name => "src/core/" + name));
 const pureImports = new Map([["node:crypto", "createHash"], ["node:net", "isIP"]]);
+// Native CLI may not introduce agent-harness-specific interception or rewrite
+// protocols. Historical public adapter lives outside this native layer.
+const nativeHostEntry = /(?:^|[\/._-])(?:codex|opencode|openhands|claude(?:-code)?|cursor|aider|cline|windsurf)(?:[\/._-]|$)/i;
+const nativeHostProtocol = /\b(?:PreToolUse|PostToolUse|updatedInput|updatedMCPToolOutput|permissionDecision|CODEX_HOME|CODEX_CI|CODEX_THREAD_ID|CODEX_EXEC_SERVER_URL)\b|\bhooks\.json\b|\bexecpolicy\b/u;
 const moduleOf = file => file.split("/").length === 2 ? "entry" : file.split("/")[1];
 const pure = file => ["core", "profiles"].includes(moduleOf(file));
 function files(root, dir) {
@@ -51,6 +55,7 @@ export function inspectArchitecture(root) {
     }
     const ast = ts.createSourceFile(file, readFileSync(join(root, file), "utf8"), ts.ScriptTarget.Latest, true);
     if (ast.parseDiagnostics.length) errors.push("Invalid source syntax: " + file);
+    if (m === "cli" && nativeHostEntry.test(file)) errors.push("Native process boundary: harness-specific entry " + file);
     function inspect(node, spec, isTypeOnly, kind) {
       const line = ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1, at = file + ":" + line;
       if (!spec || !ts.isStringLiteralLike(spec)) { errors.push("Nonliteral " + kind + " at " + at); return; }
@@ -73,6 +78,10 @@ export function inspectArchitecture(root) {
       if (!isTypeOnly) graph.get(file).add(to);
     }
     function visit(node) {
+      // Check actual identifiers and literal/template content, not comments or
+      // historical documentation. This tripwire supplements semantic review.
+      if (m === "cli" && (ts.isIdentifier(node) || ts.isStringLiteralLike(node) || ts.isTemplateLiteralToken(node)) &&
+          nativeHostProtocol.test(node.text)) errors.push("Native process boundary: host hook/rewrite protocol in " + file);
       if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node) && node.moduleSpecifier) inspect(node, node.moduleSpecifier, typeOnly(node), "static");
       else if (ts.isImportEqualsDeclaration(node) && ts.isExternalModuleReference(node.moduleReference)) inspect(node, node.moduleReference.expression, node.isTypeOnly, "import-equals");
       else if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument)) inspect(node, node.argument.literal, true, "import-type");

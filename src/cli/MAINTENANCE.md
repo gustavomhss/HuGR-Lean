@@ -17,4 +17,8 @@ In Node 22.17.1, loading it initializes stderr and can change a shared pipe's
 and merged pipes, including deliberately nonblocking input states, and retain
 the complete output of a delayed reader. Do not clear flags to make a test pass;
 preserve the state supplied by the caller.
+Native additions must obey the [native process contract](../../docs/NATIVE-PROCESS-CONTRACT.md):
+no harness-specific hook, adapter, command rewrite or policy bypass. Preserve process-level
+execution and exact fallback; producer/harness names and env hints cannot authorize replacement.
+Run architecture guard and negative process tests before admitting a new route.
 File budget: target 400 LOC, allow 600, tolerate 750; above 750 split argument parsing from user I/O within this package. Reconcile [manual](MANUAL.md) with the actual implementation.

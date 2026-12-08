@@ -21,6 +21,15 @@ The public package entry is `src/index.ts` (OpenCode); `src/types.ts` is a type
 compatibility shim. Actual public export and executable mappings are in
 [package.json](../package.json) and checked by [API tests](../tests/api-surface.test.ts).
 
+### Native process boundary
+
+The [native process contract](NATIVE-PROCESS-CONTRACT.md) is normative for CLI/native
+extensions. Reuse the existing wrapper and brokers; do not install agent-harness hooks,
+adapters, plugins, API proxies or rewrite command arguments. Native admission comes from
+an explicitly qualified process/stream contract, never host identity alone. If the wrapper
+cannot prove safe replacement, preserve the original. Existing explicit OpenCode/library
+compatibility surfaces are separate, not dependencies or patterns for native extensions.
+
 ### Runtime flow
 
 1. External producers execute through the existing host or native CLI route; core
@@ -141,7 +150,9 @@ dynamic imports, local resolution, allowed module edges, full-path core composit
 profile runtime imports into the named pure core helpers, runtime cycles and the pure-layer
 import boundary (named deterministic hash/IP functions only). External runtime imports must
 be explicit Node builtins; package aliases and absolute file imports are not alternate layer routes.
-Fixture mutation tests exercise these violations. This is source analysis, not a sandbox or
+The native CLI guard also rejects known harness-specific entry filenames and host hook,
+rewrite and policy protocol symbols. Mutation fixtures exercise these violations. This is a
+regression tripwire, not an exhaustive semantic detector. This is source analysis, not a sandbox or
 proof about arbitrary runtime code. The feature test checks registry/format/activation identities
 and all 43 native corpus IDs against [FEATURES.md](FEATURES.md), including strict table rows.
 The documentation test checks the named current documents and module manuals, tracked local

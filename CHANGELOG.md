@@ -24,6 +24,10 @@ and [evidence index](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gith
 
 ### Preservation and validation
 
+- Enforce the [native process contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/NATIVE-PROCESS-CONTRACT.md):
+  one wrapper, no agent-specific interception or command rewrite; unqualified GH
+  routes explicitly delegate natively. Preserve the legacy explicit API separately.
+
 - Preserve actual native shell/argv and refusal boundaries for the new routes.
   Correct the Docker installed-proof observer and retain frozen measurement
   sources and all prior failure evidence. The integrated Linux and kubectl
@@ -34,8 +38,9 @@ and [evidence index](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gith
   Subsequent packing, request-boundary and Git research is retained without
   production activation. Guarded Git matched replay (#218) passed 18/18 real
   receipts, 71.89% complete-token reduction, 288/288 facts and nine identical
-  answer pairs on its controlled workload. GitHub Actions matrix logs remain
-  pending in #193/#217. The canonical [feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)
+  answer pairs on its controlled workload. GitHub Actions matrix logs were integrated in
+  #217 for the qualified foreground Bash/Zsh route; ordinary non-TTY routes remain native.
+  The canonical [feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)
   separates active routes, exact-only corpus and research decisions.
   See the [research ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/RESEARCH.md).
 

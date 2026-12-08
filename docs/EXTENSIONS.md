@@ -7,6 +7,8 @@
 For coding agents, the [operational skill](../skills/hugr-lean/SKILL.md) provides
 route selection, safe activation, evidence interpretation and recovery instructions.
 It is repository documentation, not an automatically installed host plugin.
+Native extensions use one process-level wrapper as defined by the [native process contract](NATIVE-PROCESS-CONTRACT.md).
+Unqualified output stays native; no host-specific hook or command rewrite is an activation prerequisite.
 
 For the published release, install on Linux or macOS with Node.js 22.15+ and a compatible Bash or Zsh:
 
@@ -159,7 +161,9 @@ The [complete profile and automatic-reducer inventory](COVERAGE.md) lists indivi
 
 ## Not yet product coverage
 
-[GitHub Actions logs](RESEARCH.md#github-actions-matrix-logs), [Kafka and multi-hop](RESEARCH.md#kafka-and-multi-hop), [request-level and Git context compression](RESEARCH.md#complete-request-and-git-context-compression), and [event streams](RESEARCH.md#cdp-websocket-and-sse-events) have different research or open-PR dispositions. Do not advertise or activate them as released features.
+The post-snapshot delivery #217 integrated [GitHub Actions matrix logs](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) for the qualified foreground terminal route, not the published v0.7.0 package. Ordinary non-TTY routes stay native.
+
+[Kafka and multi-hop](RESEARCH.md#kafka-and-multi-hop), [request-level and Git context compression](RESEARCH.md#complete-request-and-git-context-compression), and [event streams](RESEARCH.md#cdp-websocket-and-sse-events) have different research or open-PR dispositions. Do not advertise or activate them as released features.
 
 ## Troubleshooting
 

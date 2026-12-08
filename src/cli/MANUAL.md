@@ -4,6 +4,9 @@ Use the standalone CLI to reduce the output a coding agent receives from its she
 once for the shells that use your activation, then keep running the same commands. Start an agent
 from that environment if it uses shell lookup through PATH, or use the explicit process or shell
 setup below. Use `filter` when your integration already captures the output and execution facts.
+The [native process contract](../../docs/NATIVE-PROCESS-CONTRACT.md) governs activation:
+no per-harness tool hook, command rewrite or policy workaround. If the actual process
+and stream boundary is not qualified, keep native execution and output.
 
 Requires Node 22+. Install with `npm install -g hugr-lean@0.7.0`, or build the
 checkout and run `node dist/cli/index.js`. `tests/cli.test.ts` exercises the compiled entry;

@@ -32,6 +32,9 @@ OPENCODE_BIN=/path/to/opencode node scripts/opencode-raw-smoke.mjs
 ## Rules
 
 - Keep it one small TypeScript package with no runtime dependencies. Core and profiles do no I/O.
+- Native extensions use the existing process-boundary wrapper, not agent-harness hooks,
+  plugins, adapters, command rewrites or policy overrides. Qualify the actual process/descriptor
+  contract or retain the original. Read the [native process contract](docs/NATIVE-PROCESS-CONTRACT.md).
 - Conservative filtering must preserve unknown, failed and truncated observations.
   The separate summarize path preserves recognized diagnostic evidence under its
   documented pattern-based contract; never expose a material lossy summary without

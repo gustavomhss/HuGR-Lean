@@ -52,6 +52,13 @@ test("document guard rejects broken or untracked targets, anchors and missing cu
     return true;
   });
 });
+test("native process contract is discoverable from the public, contributor and operational entrypoints", () => {
+  for (const name of ["README.md", "AGENTS.md", "CONTRIBUTING.md", "src/cli/MANUAL.md", "skills/hugr-lean/SKILL.md", "docs/FEATURES.md", "docs/ARCHITECTURE.md"]) {
+    const body = readFileSync(join(root, name), "utf8");
+    assert.match(body, /\]\([^)]*NATIVE-PROCESS-CONTRACT\.md\)/, name);
+  }
+});
+
 test("document guard rejects unclosed fenced examples", t => {
   const { dir, inventory } = fixture(t, { "README.md": "# Home\n~~~text\nnot closed\n" });
   assert.throws(() => checkDocumentation(dir, inventory, ["README.md"]), /unclosed Markdown fence/);

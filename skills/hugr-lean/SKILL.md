@@ -22,14 +22,17 @@ The repository provides this skill; installing the npm CLI alone does not regist
   Read versioned docs for an installed release; delivery-source integrations may
   be unreleased. Never assume a fixture, decoder, research result or PR is active.
 - Choose exactly the route that actually sees the result. Do not stack adapters
-  and native activation to manufacture a second reduction.
+  and native activation to manufacture a second reduction. Native activation is
+  process-level, not a host hook. Do not add a harness plugin, rewrite or policy
+  workaround to obtain native compression; consult the [native process contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/NATIVE-PROCESS-CONTRACT.md).
+  The skill itself is not needed for activation.
 
 | Situation | Route |
 | --- | --- |
 | Existing agent uses a compatible activated shell | Run the normal command; no Lean prefix |
 | Captured complete output with real execution facts | Standalone `hugr-lean filter` |
 | Integration owns the result before model delivery | `hugr-lean/core` |
-| OpenCode native/MCP result hook | Optional OpenCode adapter |
+| Explicit legacy OpenCode tool/MCP integration | Optional OpenCode compatibility API; never required for native activation |
 | Original bytes or unsupported/ambiguous producer needed | Native capture or documented recovery |
 
 ## 2. Native activation and normal commands
@@ -85,9 +88,10 @@ and [structured schemas](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/
 The separate summarize API can be lossy; save the complete original before
 exposing a material summary that requires recovery.
 
-## 4. OpenCode
+## 4. OpenCode compatibility API (optional)
 
-Merge the following entry into the existing plugin list only when the user
+This existing API is independent of native process activation and is not the
+extension model for new native routes. Merge the following entry into the existing plugin list only when the user
 chooses this route; do not replace unrelated configuration. This example uses
 the published 0.7.0 and explicitly selects conservative filtering without storage.
 
@@ -112,6 +116,7 @@ admission depends on real metadata and supported bindings.
 | Turborepo (delivery extension) | Warning navigation copies source-backed examples; use task identity and original diagnostics. Not all routes add the index. |
 | HTTP JSON (delivery extension) | Expand declared values/keys/string recipes. The display is not ordinary JSON; native capture is required for exact whitespace. No installed curl-specific decoder. |
 | Kubernetes Pod JSON v2 (delivery extension) | Compare observed groups and exact source pointers; absent data is unavailable, not inferred health or Events. Only supported installed native route. |
+| GitHub Actions matrix logs (delivery extension) | Qualified foreground Bash/Zsh terminal only; read original failure lines and job locations. A `gh-actions:ID` receipt permits exact local recall. Ordinary non-TTY calls stay native. |
 | OpenCode material summary | Follow its actual recovery footer or `lean_recall`; recover the relevant lines before asserting an omitted fact. |
 
 If a compatible installed v2 decoder is available and the **entire** serialized
@@ -149,8 +154,10 @@ and [raw store manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gi
   byte-exact inverse. They are not interchangeable. If original bytes matter,
   choose the native capture at execution time; rerunning a mutable producer
   is a new observation, not recovery.
-- Treat GitHub Actions, Kafka/multi-hop, request/Git-context and stream research
-  according to the current ledger, not as universally enabled. Consult the
+- GitHub Actions foreground-terminal support is integrated but unreleased;
+  do not infer compaction for ordinary non-TTY calls. Kafka/multi-hop,
+  request/Git-context and stream research are not active product capabilities.
+  Treat them according to the current ledger, not as universally enabled. Consult the
   [research ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/RESEARCH.md).
 - Report only measured savings for the specified workload, tokenizer and capture
   boundary; bytes, local tokens, provider usage, correctness and time-to-answer

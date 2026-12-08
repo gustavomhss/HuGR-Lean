@@ -9,6 +9,10 @@ and [adapter manual](src/opencode/MANUAL.md). [Delivery status](docs/DELIVERY.md
 One local MIT TypeScript package. Deterministic post-execution filtering, no extra model call.
 Recognize command identity, validate the entire supported grammar, preserve declared evidence,
 accept only smaller output. Unknown, incomplete, ambiguous or failed processing preserves original.
+The current [native process contract](docs/NATIVE-PROCESS-CONTRACT.md) governs new native work:
+one process-boundary wrapper, unchanged invocation and permissions, no harness-specific hook,
+adapter or command rewrite. The historical OpenCode delivery below is a separate explicit API,
+not a prerequisite or extension strategy for native activation.
 
 ## Deliveries
 1. Foundation: types, package, license, build and test tooling.
