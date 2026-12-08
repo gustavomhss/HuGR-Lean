@@ -90,6 +90,37 @@ def main():
                                       "sameInvocationIndependentOracle": False})
             publish()
 
+            # Owned deterministic producer for same-input/recovery and reducer
+            # rejection cases. It checks the exact argv; no real gh impersonation
+            # or native-host claim is inferred from this synthetic replay.
+            replay_input = area / "replay-input.bin"
+            replay = area / "controlled-producer"
+            replay.write_text("#!/usr/bin/env python3\nimport pathlib,sys\nassert sys.argv[1:]=="
+                              + repr(ARGV) + "\nsys.stdout.buffer.write(pathlib.Path("
+                              + repr(str(replay_input)) + ").read_bytes())\n")
+            replay.chmod(0o700)
+            replay_input.write_bytes(baseline.stdout)
+            got = run(broker(args.node, args.lean, str(replay), ARGV), env, area)
+            receipt["cases"].append({"case": "controlled_replay", **recover(args.node, args.lean, got, baseline.stdout, env, area),
+                                      "controlledSourceExact": True})
+            publish()
+            replay_input.write_bytes(b"\xff\xfe\x00\n")
+            got = run(broker(args.node, args.lean, str(replay), ARGV), env, area)
+            require((got.returncode, got.stdout, got.stderr) == (0, replay_input.read_bytes(), b""),
+                    "installed reducer invalid UTF-8 fallback differs")
+            receipt["cases"].append({"case": "installed_reducer_invalid_utf8", "byteExact": True})
+            publish()
+            replay_input.write_bytes(baseline.stdout)
+            bad_home = area / "bad-home"
+            bad_home.mkdir(mode=0o700)
+            # A file at the intended cache root makes recovery creation fail.
+            (bad_home / ".cache").write_bytes(b"owned test blocker")
+            got = run(broker(args.node, args.lean, str(replay), ARGV), dict(env, HOME=str(bad_home)), area)
+            require((got.returncode, got.stdout, got.stderr) == (0, baseline.stdout, b""),
+                    "installed reducer storage failure fallback differs")
+            receipt["cases"].append({"case": "installed_reducer_storage_failure", "byteExact": True})
+            publish()
+
             # Controlled native fixtures are independent byte oracles. Reducer receives
             # the native argv; fault reducers intentionally produce no valid replacement.
             producer = str(Path(sys.executable).resolve())
