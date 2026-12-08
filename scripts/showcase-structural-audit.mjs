@@ -67,7 +67,7 @@ function docker(raw,legacy){
   assert.ok(legacy.endsWith(eol));
   const [head,...rows]=legacy.slice(0,-eol.length).split(eol).map(row=>row.split("\t"));
   assert.deepEqual(head,headers);assert.ok(rows.every(r=>r.length===7));
-  const opts=headers.map((_,i)=>options(rows.map(r=>r[i])));
+  const opts=headers.map((_,i)=>{const values=rows.map(r=>r[i]);return i===0?[{literal:values}]:options(values);});
   // Offline token-oracle upper bound only. All definitions and syntax are
   // charged; the search cannot become production logic without a fixed policy.
   let choices=opts.map(a=>a[0]);
