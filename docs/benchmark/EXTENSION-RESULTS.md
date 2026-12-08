@@ -91,6 +91,26 @@ Per matrix job: 32 offline controls, 27 replay terminal cases (6 exact recoverie
 
 All 17 frozen renderer/codec/parser/recovery blobs remained identical. The final merge contains disjoint research-only changes from [PR #213](https://github.com/gustavomhss/HuGR-Lean/pull/213); [comparison with exact tested candidate](https://github.com/gustavomhss/HuGR-Lean/compare/c22a8a5e069d823ee47fdcfbc66530f8d3a5a09b...1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4) exposes nine research paths. There is no separately recorded full post-merge CI run for this exact merge. Earlier failing runs, receipt limitations, and negative K3 remain preserved in the original reports and PR discussion.
 
+## GitHub Actions generic capture
+
+The 8 December 2026 [#233 qualification](../plans/GH-GENERIC-CAPTURE-CANDIDATE.md)
+is separate from the earlier 7 December extension snapshot. On pinned jq run
+46908238911 attempt 1, real gh 2.79.0 produced 5,079,086 native bytes and the
+existing Linux Bash generic shell yielded 8,629 bytes in both routes.
+
+| Route (exact 0c09c33) | Native local tokens | Compact local tokens | Reduction |
+| --- | ---: | ---: | ---: |
+| Explicit captured shell | 2,034,193 | 3,295 | 99.84% |
+| Managed shell after global activation | 2,034,193 | 3,293 | 99.84% |
+
+Both recall the pinned original digest exactly, with one native executable
+invocation and independently verified source excerpts. [Focused CI](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48061666694)
+passed 49 installed scenarios; [deterministic CI](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48061666751)
+passed 2,998 general tests, four skips, retained research and 19 restored
+mutations. This is a bounded source-candidate measurement, not a release or
+specific model-consumption claim. Ordinary direct producer calls and unqualified
+consumers remain native.
+
 ## Research measurements
 
 The [guarded Git matched replay terminal result](../plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md) (merged #218) recorded 18 real receipts: 357,662 → 100,524 total input+output tokens, 71.8941% reduction, 288/288 facts and nine identical answer pairs. This was a controlled synthetic fixed-history replay on one model, with owner-authorized lead review; not an enabled product capability. See [research ledger](../RESEARCH.md) for Actions, Kafka, JSON packing, request boundaries and Git context. Research/HOLD figures are not included in the product capability table. Historical [real-world](../BENCHMARK_REAL.md) and [fixture](../BENCHMARK.md) evaluations remain separate from this extension snapshot.

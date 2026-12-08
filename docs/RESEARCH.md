@@ -4,7 +4,7 @@ Status overlay, 8 December 2026. **Merged research is not automatically enabled 
 
 ## GitHub Actions matrix logs
 
-Delivery integration [#217](https://github.com/gustavomhss/HuGR-Lean/pull/217) adds the foreground Bash/Zsh terminal route after v0.7.0; it is delivery source, not a published npm feature. Ordinary non-TTY Codex, OpenCode and other unqualified host routes remain native. Supported use after global activation:
+Delivery integration [#217](https://github.com/gustavomhss/HuGR-Lean/pull/217) adds the foreground Bash/Zsh terminal route after v0.7.0; it is delivery source, not a published npm feature. The #233 follow-up qualifies the existing generic Linux Bash captured-shell entry separately ([qualification](plans/GH-GENERIC-CAPTURE-CANDIDATE.md)); ordinary non-TTY direct Codex, OpenCode and other unqualified routes remain native. Supported use after global activation:
 
 ```sh
 gh run view RUN_ID --log

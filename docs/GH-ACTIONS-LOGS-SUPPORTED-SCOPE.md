@@ -4,11 +4,16 @@ Date: 8 December 2026
 Integration candidate lineage: `28c54590f83046041fb45e9efc2090247926d59c`  
 Qualified executable package before documentation-only closeout: 416,979 bytes, SHA-256 `d0d35466dc42d7a4a992a8c4ce863010a0a1c9a33fd7b7fa0cb32a27ea7886d5`
 
-This document freezes the surface that may be integrated from draft PR #217. It narrows claims to demonstrated routes; it does not turn a failed observation into a pass and does not weaken A1–A6.
+This document preserves the frozen foreground surface integrated by #217 and
+defines the separately qualified bounded generic-shell extension in #233.
+Neither a failed observation nor an earlier package receipt is reclassified.
+See the [exact-head Linux qualification record](plans/GH-GENERIC-CAPTURE-CANDIDATE.md).
+The additional route is a delivery-source candidate until merged; no release
+or universal agent claim follows.
 
 ## Product route
 
-The compact product route is the conservative foreground-terminal path after one normal `hugr-lean on`:
+The original compact product route is the conservative foreground-terminal path after one normal `hugr-lean on`:
 
 - one literal admitted `gh run view ... --log` or `--log-failed` invocation;
 - complete successful native producer output;
@@ -17,7 +22,29 @@ The compact product route is the conservative foreground-terminal path after one
 - exact recovery of the original stream;
 - native fallback for failed/incomplete fetches, unsupported grammar, ambiguous forms, storage/readback failure, limits, pipelines and files.
 
-The pure parser/view is not registered as a generic conservative profile. The candidate does not authorize interception of arbitrary shell output.
+The pure parser/view is not registered as a generic conservative profile. Neither route authorizes interception of arbitrary shell output.
+
+### Qualified noninteractive generic shell
+
+The #233 follow-up uses the existing explicitly selected captured-shell entry,
+not the ordinary producer shim. The caller uses the configured `SHELL` already
+advertised by `hugr-lean on`, the inherited shell entry after
+`hugr-lean launch`, or the existing explicit `hugr-lean-shell` entry. For
+Linux Bash, only literal non-login `-c` with null stdin and distinct output
+sockets is admitted; startup overrides and ambiguous commands are refused.
+The global native bootstrap must first pass its existing argv, environment,
+signal and descriptor guards. A caller using ordinary PATH shell aliases or
+an absolute unmanaged shell does not thereby select this capture contract.
+
+The compact representation is a display, not the producer's native log
+protocol. Ordinary FIFO pipelines (including outside the collector), file
+redirections, merged streams, nonzero status, stderr, interrupted/incomplete
+output and failed verification remain native. The shell relay applies the
+same 16 MiB capture, 2s output-idle and 12s reduction deadline, with a separate
+local verified receipt. Use the real shell or turn off global activation if
+an external consumer requires native stdout; socket shape by itself is not
+consumer authority. This qualification does not establish transparent
+compression for arbitrary non-TTY processes.
 
 ## Host claims
 
@@ -28,7 +55,8 @@ The pure parser/view is not registered as a generic conservative profile. The ca
 | OpenCode | Native boundary only. Exact ordinary tool bytes and a distinct subsequent model response were observed; ordinary non-PTY compact delivery is not claimed. |
 | Codex interactive transcript experiments | Historical positive and negative observations remain attributed to their exact runs. They are not required product behavior and do not substitute for the normal direct route. |
 | Codex ordinary non-TTY `unified_exec` | Exact native passthrough. It is explicitly **not** a compact-output route. The fail-closed disposition and all counterexamples remain required evidence. |
-| Other non-TTY or unqualified hosts | Native passthrough until a generic process/stream boundary is independently qualified before truncation. |
+| Existing generic captured-shell entry, Linux Bash | Compact candidate under the explicit capture contract above; installed real-gh, exact recall, global on/off and adverse lifetime proof. No specific agent/model claim. |
+| Other non-TTY or unqualified hosts | Native passthrough until their actual process/stream boundary is independently qualified before truncation. |
 
 ## Why Codex direct remains native
 
@@ -53,6 +81,7 @@ A final SHA may merge only when all applicable axes below bind to that exact sou
 4. **Native-only harness boundary:** any claimed native compatibility remains explicitly distinct from compact delivery.
 5. **Codex direct negative:** official normal direct execution remains byte-exact native passthrough; pipelines, redirections and nonliteral collisions cannot activate the renderer.
 6. **Documentation and package identity:** feature ledger, manual, acceptance report and release boundary agree; package bytes are measured again after the final tree is assembled.
+7. **Additional generic capture:** exact installed Linux generic/managed-shell proof, real pinned source and token measurement, one native execution, verified recall, on/off and descriptor refusal, adverse signals and recovery lifetime. This axis does not substitute for a model-consumption or arbitrary host claim.
 
 The obsolete five-lane experimental aggregate remains historical evidence. Its Codex failure is preserved. Final integration may not describe that failed lane as a compact pass; instead it must enforce the narrower supported surface above and keep the direct route native.
 

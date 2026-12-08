@@ -2,7 +2,7 @@
 
 The lead approved separating deterministic product qualification, native public-source availability and model-answer assessment. This is a reporting and validation rule, not a waiver of the A1–A6 handoff contract.
 
-The supported integration surface is frozen in [GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). The foreground Bash/Zsh terminal route is the compact product route. Ordinary non-TTY Codex `unified_exec` is exact native passthrough, not a compact-output route. OpenCode's proved ordinary route is likewise a native boundary, not compact delivery.
+The supported integration surface is frozen in [GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). The foreground Bash/Zsh terminal route is the original compact product route. The additional #233 Linux Bash generic captured-shell candidate has its own [qualification record](plans/GH-GENERIC-CAPTURE-CANDIDATE.md). Ordinary non-TTY Codex `unified_exec` is exact native passthrough, not a compact-output route. OpenCode's proved ordinary route is likewise a native boundary, not compact delivery.
 
 ## Final supported-scope axes
 
@@ -16,6 +16,7 @@ A final merge candidate must satisfy every applicable axis on its exact source/p
 | native-only harness boundary | Exact ordinary tool bytes and a distinct subsequent model response on a route intentionally kept native | Compact delivery or token reduction on that route |
 | Codex direct negative | Official ordinary direct execution remains byte-exact native passthrough; pipeline, redirection and nonliteral collisions cannot activate the renderer | A compact Codex direct route |
 | documentation/package identity | Feature ledger, CLI manual, acceptance report, research disposition and package measurements agree on one final tree | Publication, signing or a new npm version |
+| bounded generic captured shell | Installed literal Bash capture under the existing entry contract, genuine pinned gh output, verified exact receipt, signal/descendant/lock/descriptor controls, global on/off | Transparent arbitrary socket or process admission; particular agent or model consumption |
 
 The source set is frozen before rendering. A missing source is recorded as unavailable and rejects the public-source gate. It is not a failed compact rendering and not a pass. A selected source with incorrect output is a view failure; do not select another source because of it.
 
