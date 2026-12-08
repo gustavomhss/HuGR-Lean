@@ -36,7 +36,9 @@ jobs:
       - name: Pack and install the exact candidate
         run: node scripts/gh-actions-package.mjs
       - name: Exercise the installed generic captured-process boundary
-        run: node scripts/gh-actions-generic-capture-smoke.mjs
+        run: |
+          command -v strace >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y strace; }
+          node scripts/gh-actions-generic-capture-smoke.mjs
       - name: Provision pinned real GitHub CLI and tokenizer
         run: |
           mkdir -p "$RUNNER_TEMP/gh-generic-tools"

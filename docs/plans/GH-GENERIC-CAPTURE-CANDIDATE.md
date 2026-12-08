@@ -112,3 +112,7 @@ runner's inherited descriptor numbers and uses the existing global-shell
 test suite's ordinary-descriptor setup, without changing the production
 preserving preflight. A deliberate fd142 control must still return all
 native bytes; both actual source routes use controlled descriptors.
+
+### Fixture correction and independent observation
+
+Run [48059854264](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48059854264) failed the same global-entry gate at 5,823,771 bytes. Source inspection found that the previous fixture generated `/proc/$/fd` instead of `/proc/$$/fd`, so the cleanup and initial descriptor inventory did not establish their asserted boundary. This is a test defect, not yet the proven cause of the production decline. Fix the literal, assert the actual remaining descriptor inventory, and retain sanitized execve route diagnostics even if the compact assertion fails. Compare traced and untraced installed calls. No production changes or relaxation of inherited-descriptor checks.

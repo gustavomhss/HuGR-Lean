@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
@@ -269,12 +269,38 @@ try {
     call("/bin/bash",["-c",closeExtraDescriptors+'exec "$@"',"lean-fixture",executable,...args],{env:captured});
   const globalCaller = (source,captured = readActivation()) =>
     cleanCall(node,["-e",caller,source],captured);
+  const ordinaryFdProbe = cleanCall("/bin/bash",["-c",
+    'for fd in /proc/$$/fd/[0-9]*; do [ -e "$fd" ] && printf "%s\\n" "${fd##*/}"; done; :'],env);
+  assert.equal(ordinaryFdProbe.status,0);
+  const ordinaryDescriptors=ordinaryFdProbe.stdout.toString("utf8").trim().split("\n").map(Number);
+  console.log(JSON.stringify({ciInheritedDescriptors,ordinaryDescriptors}));
+  assert.deepEqual(ordinaryDescriptors,[0,1,2],"controlled caller must actually close nonstandard descriptors");
+  function inspectGlobalRoute(captured) {
+    const trace=join(work,"global-route-trace");
+    const result=cleanCall("strace",["-qq","-ff","-s","4096","-e","trace=execve","-o",trace,node,"-e",caller,command],captured);
+    const entries=[];
+    for(const file of readdirSync(work).filter(name=>/^global-route-trace\.\d+$/.test(name))) {
+      for(const line of readFileSync(join(work,file),"utf8").split("\n")) {
+        if(!/\)\s+= 0$/.test(line)) continue;
+        const match=/^execve\("([^"]+)",/.exec(line);
+        if(!match) continue;
+        const path=match[1];
+        entries.push({executable:path===globalEntry?"configured-entry":path===node?"node":path===env.SHELL?"native-shell":path===join(native,"gh")?"fixture-gh":path===join(globalRoot,"bin","gh")?"global-gh":"other",
+          globalRun:line.includes("/dist/cli/global-run.js"),relay:line.includes("/dist/cli/shell-relay.js"),configured:line.includes('"--shell-entry"')});
+      }
+    }
+    const evidence={status:result.status,stdoutBytes:result.stdout.length,stderrBytes:result.stderr.length,entries};
+    console.log(JSON.stringify({globalRouteDiagnostic:evidence}));
+    writeFileSync(join(process.env.EVIDENCE_DIR,"global-route-diagnostic.json"),JSON.stringify(evidence,null,2)+"\n");
+    return result;
+  }
   nativeCase("global-before-on",() => globalCaller(command));
   assert.equal(active().status,0);
   const activated = readActivation();
   assert.equal(activated.SHELL,globalEntry,"normal startup must advertise the configured shell");
   assert.equal(activated.PATH.split(":")[0],join(globalRoot,"bin"));
-  compactCase("global-on-configured-shell",() => globalCaller(command,activated));
+  compactCase("global-on-configured-shell",() => inspectGlobalRoute(activated));
+  compactCase("global-on-configured-shell-untraced",() => globalCaller(command,activated));
   nativeCase("global-on-shell-internal-pipe",() => globalCaller(command+" | cat",activated));
   nativeCase("global-on-shell-file-redirect",() => globalCaller(command+" > global-native.log",activated),base,Buffer.alloc(0));
   equalBytes(readFileSync(join(work,"global-native.log")),raw,"global shell redirect file");
