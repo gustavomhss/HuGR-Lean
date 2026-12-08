@@ -140,15 +140,41 @@ function metrics(item,legacy,proposal,proof){
 mkdirSync(out,{recursive:false});
 const reports=[];
 try {
-  const all=corpus(root);
-  assert.equal(all.length,14);
+  const frozen=corpus(root);
+  assert.equal(frozen.length,14);
+  // 47970317843 exposed our invalid synthetic duration "1 hour ago".
+  // Preserve every original input; append only the explicitly declared valid
+  // counterpart. Original mismatched cases must remain byte-exact refusals.
+  const invalidNames=new Set(["docker-controlled-mixed-8","docker-controlled-mixed-12-crlf"]);
+  const amended=[];
+  for(const item of frozen.filter(x=>invalidNames.has(x.name))){
+    const eol=item.native.includes("\r\n")?"\r\n":"\n";
+    const rows=item.expected.slice(0,-eol.length).split(eol).map(line=>line.split("\t"));
+    assert.deepEqual(rows[0],headers);
+    assert.ok(rows.slice(1).some(row=>row[3]==="1 hour ago"));
+    for(const row of rows.slice(1))if(row[3]==="1 hour ago")row[3]="About an hour ago";
+    const widths=headers.map((_,i)=>Math.max(10,...rows.map(row=>row[i].length+3)));
+    const native=rows.map(row=>row.map((v,i)=>i===6?v:v.padEnd(widths[i])).join("")).join(eol)+eol;
+    amended.push({...item,name:item.name+"-valid-duration",kind:"controlled-amended",native,
+      expected:rows.map(row=>row.join("\t")).join(eol)+eol});
+  }
+  assert.equal(amended.length,2);
+  const all=[...frozen,...amended];
+  assert.equal(all.length,16);
   for(const item of all){
     const legacy=filter(item.command,item.native);
     assert.equal(filter(item.command,item.native,1),item.native,"failed producer passthrough");
     assert.equal(filter(item.command,item.native,0,false),item.native,"unknown completeness passthrough");
+    if(invalidNames.has(item.name)){
+      assert.equal(legacy,item.native,item.name+" invalid synthetic duration must decline");
+      reports.push({...metrics(item,legacy,legacy,"original frozen invalid duration; exact native refusal"),admissionControl:true});
+      writeFileSync(join(out,item.name+".native.txt"),item.native);
+      continue;
+    }
     if(item.expected!==undefined)assert.equal(legacy,item.expected,item.name+" baseline");
     if(legacy===item.native){
       reports.push(metrics(item,legacy,legacy,"baseline declined; exact native passthrough, not compression acceptance"));
+      writeFileSync(join(out,item.name+".native.txt"),item.native);
       continue;
     }
     const result=item.family==="docker"?docker(item.native,legacy):turbo(legacy);
@@ -162,9 +188,9 @@ try {
     writeFileSync(join(out,item.name+".structural.txt"),selected);
   }
   const summary={schema:"hugr-lean/structural-compression-research/1",candidate:source,archiveSha256:archiveSha,
-    corpus:"fixed retained public inputs and synthetic controlled sizes; no post-hoc exclusion",tokenizer:"o200k_base",
+    corpus:"14 frozen inputs plus 2 explicit duration amendments; original invalid controls retained; no hidden exclusions",tokenizer:"o200k_base",
     selection:"offline token-oracle upper bound, not production policy",metric:"full tool-output tokens including all definitions",
-    floor:40,target:[70,90],results:reports,performancePass:reports.every(r=>r.floor40Passed),modelRequests:0,productionActivation:false};
+    floor:40,target:[70,90],results:reports,performancePass:reports.filter(r=>!r.admissionControl).every(r=>r.floor40Passed),modelRequests:0,productionActivation:false};
   writeFileSync(join(out,"receipt.json"),JSON.stringify(summary,null,2)+"\n");
   console.log(JSON.stringify(summary));
 } finally {enc.free();}
