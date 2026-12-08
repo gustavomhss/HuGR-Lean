@@ -677,6 +677,13 @@ test("freshness applies to native events, completion logs, and the unplanted rec
   });
 });
 
+// The real Linux SDK names completion logs using the literal model identifier,
+// including the ":free" suffix. NTFS treats the colon as an alternate stream,
+// not part of a filename. Exercise both positive and negative file-backed
+// controls on POSIX; the in-memory transcript and strict JSON tests stay portable.
+const nativeFilesOptions = { skip: process.platform === "win32"
+  ? "Native OpenHands completion filenames contain a POSIX-only literal colon" : false };
+
 function files(t: { after(fn: () => void): void }): Row {
   const root = mkdtempSync(join(tmpdir(), "lean-openhands-proof-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -695,9 +702,10 @@ function files(t: { after(fn: () => void): void }): Row {
   return r;
 }
 
-test("bounded private reader binds a new native conversation and its complete event sequence", t => {
+test("bounded private reader binds a new native conversation and its complete event sequence", nativeFilesOptions, t => {
   const r = files(t);
-  assert.equal(probe(r).accepted, true);
+  const positive = probe(r);
+  assert.equal(positive.accepted, true, positive.error);
   r.before_conversations = [r.conversation];
   assert.equal(probe(r).accepted, false);
   r.before_conversations = [];
@@ -705,7 +713,7 @@ test("bounded private reader binds a new native conversation and its complete ev
   assert.equal(probe(r).accepted, false);
 });
 
-test("private reader rejects reused logs, duplicate native files and oversized state", t => {
+test("private reader rejects reused logs, duplicate native files and oversized state", nativeFilesOptions, t => {
   const r = files(t);
   r.before_completions = [join(r.completions_dir, r.metadata.completionFiles[0])];
   assert.equal(probe(r).accepted, false);
@@ -717,7 +725,7 @@ test("private reader rejects reused logs, duplicate native files and oversized s
   assert.equal(probe(r).accepted, false);
 });
 
-test("private native files require UTF8 and matching indexed event identities", t => {
+test("private native files require UTF8 and matching indexed event identities", nativeFilesOptions, t => {
   const r = files(t), path = join(r.eventDir, "event-00003-" + r.events[3].id + ".json");
   writeFileSync(path, Buffer.from(JSON.stringify(r.events[3]), "utf16le"));
   assert.equal(probe(r).errorType, "ProofError");
