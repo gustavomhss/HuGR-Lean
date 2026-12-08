@@ -1,0 +1,155 @@
+name: GH final adbecc exact-head qualification v2
+
+on:
+  push:
+    branches: [ci/gh-final-adbecc-20261208-v2]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: gh-final-adbecc-v2-20261208
+  cancel-in-progress: false
+
+env:
+  TARGET_SHA: adbecc3223dd37e6a0d61d11bacf6dfe7e661bbb
+  CANDIDATE_SHA: adbecc3223dd37e6a0d61d11bacf6dfe7e661bbb
+
+jobs:
+  deterministic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_PROMPT_DISABLED: '1'
+      GH_PAGER: cat
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Bind the run to the exact final PR head
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test -z "$(git status --porcelain)"
+          CAPTURE_DIR="$RUNNER_TEMP/gh-actions-private-captures"
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-final-evidence"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$RUNNER_TEMP/gh-pinned"
+          chmod 700 "$CAPTURE_DIR"
+          printf '%s\n' "$TARGET_SHA" > "$EVIDENCE_DIR/candidate-sha.txt"
+          git rev-parse HEAD^{tree} > "$EVIDENCE_DIR/candidate-tree.txt"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby zsh strace
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-pinned/archive.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-pinned/archive.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-pinned/archive.tar.gz" -C "$RUNNER_TEMP/gh-pinned"
+          echo "$RUNNER_TEMP/gh-pinned/gh_2.79.0_linux_amd64/bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+        id: build
+      - name: Recheck current public documentation and architecture ledger
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/check-documentation.mjs
+          node --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts
+      - name: Pack and install the exact candidate
+        id: package
+        run: node scripts/gh-actions-package.mjs
+      - name: Prove installed process boundaries and collector death
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/gh-actions-terminal-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/process-proof.json"
+          python3 scripts/curl-terminal-sigkill-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/curl-regression.txt"
+      - name: Preserve one-shot session ownership and descendant hangup
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/gh-actions-session-boundary-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/session-boundary-proof.json"
+      - name: Preserve successful native handlers on document and line collectors
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/gh-actions-handled-signal-smoke.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" > "$EVIDENCE_DIR/handled-signal-proof.json"
+      - name: Run the complete general partition and installed package checks
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/ci-test-partition.mjs general | tee "$EVIDENCE_DIR/general-tests.tap"
+          npm run structure
+          npm run smoke
+      - name: Kill evidence-preservation mutants and restore exact source
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/gh-actions-mutation-probe.mjs
+      - name: Retain bounded deterministic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gh-final-deterministic-v2-adbecc3223dd37e6a0d61d11bacf6dfe7e661bbb
+          path: ${{ runner.temp }}/gh-final-evidence
+          if-no-files-found: error
+          retention-days: 90
+
+  retained-research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind checkout and install the previously qualified Node distribution
+        env:
+          INTEGRATION_EVIDENCE: ${{ runner.temp }}/gh-final-research
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test -z "$(git status --porcelain)"
+          bash scripts/observed-output/integration-runtime.sh
+          printf '%s\n' "$TARGET_SHA" > "$INTEGRATION_EVIDENCE/candidate-sha.txt"
+          git rev-parse HEAD^{tree} > "$INTEGRATION_EVIDENCE/candidate-tree.txt"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run the complete pinned research partition without provider calls
+        shell: bash
+        run: node scripts/ci-test-partition.mjs research 2>&1 | tee "$RUNNER_TEMP/gh-final-research/tests.tap"
+      - name: Retain runtime and test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gh-final-research-v2-adbecc3223dd37e6a0d61d11bacf6dfe7e661bbb
+          path: ${{ runner.temp }}/gh-final-research
+          if-no-files-found: error
+          retention-days: 90
+
+  exact-final-tree:
+    needs: [deterministic, retained-research]
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      GENERAL: ${{ needs.deterministic.result }}
+      RESEARCH: ${{ needs.retained-research.result }}
+    steps:
+      - name: Require every exact-head deterministic gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GENERAL" = success
+          test "$RESEARCH" = success
