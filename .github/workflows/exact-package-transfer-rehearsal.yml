@@ -70,3 +70,14 @@ jobs:
           npm run build
           npm run smoke
           echo "Synthetic version-drift probe completed; no tag, archive upload, commit or publication."
+  native-release-gate:
+    needs: checks
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/release-native-checks.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+      archive_name: ${{ needs.checks.outputs.archive_name }}
+      archive_sha256: ${{ needs.checks.outputs.archive_sha256 }}
+      version: ${{ needs.checks.outputs.version }}
