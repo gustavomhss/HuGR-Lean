@@ -10,7 +10,7 @@ and stream boundary is not qualified, keep native execution and output.
 
 Requires Node 22+. Install with `npm install -g hugr-lean@0.7.0`, or build the
 checkout and run `node dist/cli/index.js`. `tests/cli.test.ts` exercises the compiled entry;
-clean-installed package/bin smoke is separate. This manual also describes delivery-branch routes not present in the published v0.7.0 package: Docker, Turborepo, HTTP JSON and Kubernetes pod JSON. See the [extension guide](../../docs/EXTENSIONS.md) for an isolated preview setup and [delivery status](../../docs/DELIVERY.md) for the release boundary.
+clean-installed package/bin smoke is separate. This manual also describes delivery-branch routes not present in the published v0.7.0 package: Docker, Turborepo, HTTP JSON, Kubernetes pod JSON and GitHub Actions matrix logs. See the [extension guide](../../docs/EXTENSIONS.md) for an isolated preview setup and [delivery status](../../docs/DELIVERY.md) for the release boundary.
 
 ```text
 hugr-lean filter --command 'cargo build' [--exit-code 0] [--complete] [--terminal-rendered]
@@ -420,7 +420,7 @@ collector preserves that native result. A signal received after acknowledgement
 of native exit can still interrupt pending output processing or receipt readback.
 Every received signal prevents publication of a compact replacement.
 
-The separately qualified #233 delivery-source candidate also supports the
+The separately qualified, merged #233 delivery-source extension also supports the
 existing generic captured-shell entry on Linux Bash, without a TTY. After
 `hugr-lean on`, a caller that uses the advertised configured `SHELL` can
 capture the same command. The existing explicit `hugr-lean-shell` and

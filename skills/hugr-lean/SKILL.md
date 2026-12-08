@@ -116,7 +116,7 @@ admission depends on real metadata and supported bindings.
 | Turborepo (delivery extension) | Warning navigation copies source-backed examples; use task identity and original diagnostics. Not all routes add the index. |
 | HTTP JSON (delivery extension) | Expand declared values/keys/string recipes. The display is not ordinary JSON; native capture is required for exact whitespace. No installed curl-specific decoder. |
 | Kubernetes Pod JSON v2 (delivery extension) | Compare observed groups and exact source pointers; absent data is unavailable, not inferred health or Events. Only supported installed native route. |
-| GitHub Actions matrix logs (delivery extension) | Qualified foreground Bash/Zsh; #233 candidate also qualifies the existing Linux Bash captured shell. Read original failure lines and job locations; `gh-actions:ID` permits exact local recall. Ordinary non-TTY direct calls and unqualified routes stay native. |
+| GitHub Actions matrix logs (delivery extension) | Qualified foreground Bash/Zsh; #233 also integrated the qualified existing Linux Bash captured shell. Read original failure lines and job locations; `gh-actions:ID` permits exact local recall. Ordinary non-TTY direct calls and unqualified routes stay native. |
 | OpenCode material summary | Follow its actual recovery footer or `lean_recall`; recover the relevant lines before asserting an omitted fact. |
 
 If a compatible installed v2 decoder is available and the **entire** serialized
@@ -155,7 +155,7 @@ and [raw store manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gi
   choose the native capture at execution time; rerunning a mutable producer
   is a new observation, not recovery.
 - GitHub Actions foreground-terminal support is integrated but unreleased;
-  the #233 Linux generic captured-shell candidate is qualified separately.
+  the #233 Linux generic captured-shell route is integrated and separately qualified.
   Do not infer compaction for ordinary non-TTY direct calls or add harness
   hooks. Kafka/multi-hop,
   request/Git-context and stream research are not active product capabilities.
