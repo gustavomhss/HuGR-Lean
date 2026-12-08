@@ -93,6 +93,7 @@ function startCapture(exe, args) {
   }).finally(() => clearTimeout(timer));
   return {child, completed, out, err};
 }
+const closeExtraDescriptors = `\nfor lean_fixture_fd_path in /proc/$/fd/[0-9]*; do\n  lean_fixture_fd=\${lean_fixture_fd_path##*/}\n  case "$lean_fixture_fd" in 0|1|2) continue ;; esac\n  [ -e "$lean_fixture_fd_path" ] && exec {lean_fixture_fd}>&-\ndone\n`;
 const quote = value => "'" + value.replaceAll("'", "'\\''") + "'";
 try {
   mkdirSync(home); mkdirSync(native); writeFileSync(fixture, raw);
@@ -257,8 +258,17 @@ try {
     assert.ok(selected && path);
     return {...env,SHELL:selected,PATH:path};
   };
-  const globalCaller = (source, captured = readActivation()) =>
-    call(node,["-e",caller,source],{env:captured});
+  // CI itself may inherit a runner FIFO (the existing global-shell tests
+  // document fd142). Record the initial inventory without target paths, then
+  // use a controlled ordinary caller with only its standard descriptors.
+  const initialFds = call("/bin/bash",["-c",
+    'for fd in /proc/$/fd/[0-9]*; do [ -e "$fd" ] && printf "%s\\n" "${fd##*/}"; done; :']);
+  const ciInheritedDescriptors = initialFds.stdout.toString("utf8").trim().split("\n").map(Number);
+  assert.ok(ciInheritedDescriptors.every(Number.isSafeInteger));
+  const cleanCall = (executable,args,captured = readActivation()) =>
+    call("/bin/bash",["-c",closeExtraDescriptors+'exec "$@"',"lean-fixture",executable,...args],{env:captured});
+  const globalCaller = (source,captured = readActivation()) =>
+    cleanCall(node,["-e",caller,source],captured);
   nativeCase("global-before-on",() => globalCaller(command));
   assert.equal(active().status,0);
   const activated = readActivation();
@@ -268,9 +278,13 @@ try {
   nativeCase("global-on-shell-internal-pipe",() => globalCaller(command+" | cat",activated));
   nativeCase("global-on-shell-file-redirect",() => globalCaller(command+" > global-native.log",activated),base,Buffer.alloc(0));
   equalBytes(readFileSync(join(work,"global-native.log")),raw,"global shell redirect file");
-  nativeCase("global-on-direct-producer",() => call("gh",base,{env:activated}));
-  nativeCase("global-on-path-shell-alias",() => call("bash",["-c",command],{env:activated}));
-  nativeCase("global-on-outer-pipe",() => call("/bin/bash",["-c",quote(globalEntry)+" -c "+quote(command)+" | cat"],{env:activated}));
+  nativeCase("global-on-direct-producer",() => cleanCall("gh",base,activated));
+  nativeCase("global-on-path-shell-alias",() => cleanCall("bash",["-c",command],activated));
+  nativeCase("global-on-outer-pipe",() => call("/bin/bash",["-c",closeExtraDescriptors+quote(globalEntry)+" -c "+quote(command)+" | cat"],{env:activated}));
+  // The controlled ordinary caller must not weaken the installed preserving
+  // preflight. A deliberate inherited descriptor still forces native behavior.
+  nativeCase("global-on-extra-descriptor",() => call("/bin/bash",["-c",
+    closeExtraDescriptors+'exec 142< "$1"; shift; exec "$@"',"lean-fixture",fixture,globalEntry,"-c",command],{env:activated}));
   assert.equal(inactive().status,0);
   nativeCase("global-off-existing-configured-shell",() => globalCaller(command,activated));
   const deactivated = readActivation();
@@ -278,7 +292,7 @@ try {
   nativeCase("global-off-new-shell",() => globalCaller(command,deactivated));
 
   const receipt = { candidate:process.env.CANDIDATE_SHA, fixture:"synthetic finite matrix logs, no external model",
-    originalBytes:raw.length, originalSha256:sha(raw), tests:records, ordinaryOuterPipePreserved:true,
+    originalBytes:raw.length, originalSha256:sha(raw), tests:records, ordinaryOuterPipePreserved:true, ciInheritedDescriptors,
     universalNativeAdmission:false, disposition:"explicit generic socket-capture candidate only; arbitrary consumer authority is not established" };
   writeFileSync(join(evidence,"generic-capture-proof.json"),JSON.stringify(receipt,null,2)+"\n");
   console.log(JSON.stringify(receipt,null,2));

@@ -102,3 +102,13 @@ source hash, exact recall, independent render oracle, and local token measure.
 These are prospective gates, not claims about the current delivery. An
 unavailable preserving bootstrap or a caller that does not select this
 configured shell remains outside the new candidate scope.
+
+The first global-entry candidate `b63168367b59d4c805cba1668882b9bf10bb7bf7`
+failed the new installed test ([run 48059433474](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48059433474)):
+the configured shell returned all 5,823,771 bytes rather than the compact
+view. The genuine global-source test was therefore not run. No success is
+transferred from the earlier explicit route. The next fixture records the
+runner's inherited descriptor numbers and uses the existing global-shell
+test suite's ordinary-descriptor setup, without changing the production
+preserving preflight. A deliberate fd142 control must still return all
+native bytes; both actual source routes use controlled descriptors.
