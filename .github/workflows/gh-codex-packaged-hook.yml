@@ -1,0 +1,116 @@
+name: GH packaged opt-in Codex hook candidate
+on:
+  push:
+    branches: [codex/lean-gh-codex-hook-product-20261208]
+    paths: ['.github/workflows/gh-codex-packaged-hook.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gh-native-packaged-hook-96c3a1c871ba473cf7f3767e12727aa2697b96bd
+  cancel-in-progress: false
+jobs:
+  native-packaged:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CANDIDATE_SHA: 96c3a1c871ba473cf7f3767e12727aa2697b96bd
+      GH_TOKEN: ${{ github.token }}
+      GH_PROMPT_DISABLED: '1'
+      GH_PAGER: cat
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 96c3a1c871ba473cf7f3767e12727aa2697b96bd
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Provision the pinned native harness and command
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD:.github/workflows/gh-actions-logs.yml)" = bfc634960e91d33f57e814341755b5d68dd40fa2
+          test "$(git rev-parse HEAD^{tree})" = eb593e4665f18ab8b7e486d325a2667b8165db88
+          CAPTURE_DIR="$RUNNER_TEMP/gh-codex-private-captures"
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-codex-evidence"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$RUNNER_TEMP/gh-codex-tools"
+          chmod 700 "$CAPTURE_DIR"
+          python3 - <<'PY'
+          import json, os, pathlib
+          keys = ("CANDIDATE_SHA", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_REPOSITORY")
+          directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / next(x for x in ("gh-actions-evidence", "gh-codex-evidence", "gh-openhands-evidence") if (pathlib.Path(os.environ["RUNNER_TEMP"]) / x).is_dir())
+          (directory / "integration-empirical-provenance.json").write_text(json.dumps({k: os.environ[k] for k in keys}, indent=2)+"\n")
+          PY
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby zsh strace bubblewrap
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-codex-tools/gh.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-codex-tools/gh.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-codex-tools/gh.tar.gz" -C "$RUNNER_TEMP/gh-codex-tools"
+          sudo ln -sfn "$RUNNER_TEMP/gh-codex-tools/gh_2.79.0_linux_amd64/bin/gh" /usr/local/bin/gh
+          curl -fsSL --retry 2 https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-x86_64-unknown-linux-musl.tar.gz -o "$RUNNER_TEMP/gh-codex-tools/codex.tar.gz"
+          echo 'f724403204e9c42ce4d4f7d4a3de15b1d7aadb267cd0dd86e1f8d6e6da54aca1  '"$RUNNER_TEMP/gh-codex-tools/codex.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-codex-tools/codex.tar.gz" -C "$RUNNER_TEMP/gh-codex-tools"
+      - name: Verify prior hook correlation and independent pipe broker artifacts
+        run: |
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/16135060927/zip > "$CAPTURE_DIR/prior-hook.zip"
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/16132798528/zip > "$CAPTURE_DIR/prior-broker.zip"
+          python3 - <<'PY'
+          import hashlib, json, pathlib, os, zipfile
+          root = pathlib.Path(os.environ["CAPTURE_DIR"])
+          expected = [
+              ("prior-hook.zip",1096,"80307c3d080d4fc9a87fd8f7307b4cbcd26e4ff2b93d9396afa6511ce21f66ce","codex-hook-correlation.json","observed_hook_call_correlation",4),
+              ("prior-broker.zip",2199,"b9ae603a8c9bde477f47d52a1a0aae7ecbf92bc86edd8eca8403f5e39bf7662e","gh-pipe-broker.json","observed_explicit_pipe_broker",16),
+          ]
+          results=[]
+          for name,size,digest,receipt,status,cases in expected:
+              raw=(root/name).read_bytes()
+              assert len(raw)==size and hashlib.sha256(raw).hexdigest()==digest
+              with zipfile.ZipFile(root/name) as z:
+                  assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+                  names=[x for x in z.namelist() if x.endswith(receipt)]
+                  assert len(names)==1
+                  value=json.loads(z.read(names[0]))
+                  assert value["status"]==status and len(value["cases"])==cases and value["modelCalled"] is False
+                  if name=="prior-hook.zip": assert value["allCasesOverlapped"] is True
+                  results.append({"sha256":digest,"bytes":size,"status":status,"cases":cases,"crcValid":True})
+          (pathlib.Path(os.environ["EVIDENCE_DIR"])/"prior-composition-artifacts.json").write_text(json.dumps(results)+"\n")
+          PY
+      - run: npm ci
+      - run: npm run structure
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Pack and install the exact candidate
+        id: package
+        shell: bash
+        run: |
+          node scripts/gh-actions-package.mjs
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = json.loads((Path(os.environ["EVIDENCE_DIR"]) / "package-provenance.json").read_text())
+          assert p["source"] == os.environ["CANDIDATE_SHA"]
+          assert p["tree"] == "eb593e4665f18ab8b7e486d325a2667b8165db88"
+          assert p["sha256"] != "d0d35466dc42d7a4a992a8c4ce863010a0a1c9a33fd7b7fa0cb32a27ea7886d5"
+          PY
+      - name: Validate unchanged transcript regressions and broker syntax
+        run: |
+          node --import tsx --test tests/gh-actions-codex-proof.test.ts tests/gh-actions-codex-hook.test.ts
+          ruby -c scripts/gh-actions-pipe-broker.rb
+          node --check scripts/gh-actions-pipe-reducer.mjs
+          python3 -m py_compile scripts/gh-actions-pipe-broker-proof.py scripts/gh-actions-codex-broker-composed.py
+      - name: Exercise official native hook, exact gh argv, actual receiver and recall
+        run: |
+          python3 scripts/gh-actions-codex-broker-composed.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" \
+            --codex-bin "$RUNNER_TEMP/gh-codex-tools/codex-x86_64-unknown-linux-musl" --archive "$RUNNER_TEMP/gh-codex-tools/codex.tar.gz" \
+            --gh "$RUNNER_TEMP/gh-codex-tools/gh_2.79.0_linux_amd64/bin/gh" --packaged-hook
+      - name: Retain only bounded diagnostic metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-codex-packaged-hook-96c3a1c871ba473cf7f3767e12727aa2697b96bd
+          path: ${{ runner.temp }}/gh-codex-evidence
+          if-no-files-found: error
