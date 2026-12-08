@@ -42,7 +42,13 @@ latter are evidence validation, not additional live-model experiments. The
 retained Protocol 8 Kafka fixture test runs its unchanged byte-exact driver in
 an isolated root populated with the manifest from its hash-verified historical
 archive. A new product version does not change those archived inputs; the test
-still rejects both candidate and bundled manifest mutations. The read-only
+still rejects both candidate and bundled manifest mutations. Prospective installed
+kubectl checks separately verify the original historical manifest hashes against
+Git, allow only the exact reviewed test entrypoint changes and coherent version
+identities, require the installed manifest bytes to match the candidate, and keep
+all 15 non-manifest frozen source hashes strict. Historical model experiments
+and their 17-file identity remain immutable; the new installed proof is a
+separate observation. The read-only
 pack job stages only the closed package surface using the installed-smoke staging
 helper. Direct npm packing of the repository can implicitly include nested fixture
 README and LICENSE files; it is not the publication route. The canonical pack
