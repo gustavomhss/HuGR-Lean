@@ -112,9 +112,28 @@ def native_case(args, env, workspace, command, trace_dir, diagnostic):
                 launches.append(value)
         native = [(path, argv) for path, argv in launches if Path(os.fsdecode(path)).resolve() == args.gh]
         check(len(native) == 1 and native[0][1][1:] == [x.encode() for x in broker.ARGV], "native gh execution count or argv differs")
-        broker_path = str(ROOT / "scripts/gh-actions-pipe-broker.rb").encode()
-        brokers = [argv for path, argv in launches if Path(os.fsdecode(path)).name.startswith("ruby")
-                   and broker_path in argv]
+        if args.packaged_hook:
+            check(native[0][1][0] == b"gh", "packaged route changed native argv0")
+            hook_path = str(args.lean.with_name("gh-actions-codex-hook.js")).encode()
+            reducer_path = str(args.lean.with_name("gh-actions-pipe-reducer.js")).encode()
+            pipe_path = str(args.lean.with_name("gh-actions-pipe.js")).encode()
+            hooks = [argv for path, argv in launches if Path(os.fsdecode(path)).resolve() == Path(args.node)
+                     and len(argv) >= 2 and argv[1] == hook_path]
+            check(len(hooks) == 1 and hooks[0][2:] == [str(args.configured_gh).encode()], "installed native hook invocation differs")
+            brokers = [argv for path, argv in launches if Path(os.fsdecode(path)).name.startswith("ruby")
+                       and reducer_path in argv and any(b"# Lean explicit GH pipe document broker." in v for v in argv)]
+            pipes = [argv for path, argv in launches if Path(os.fsdecode(path)).resolve() == Path(args.node)
+                     and len(argv) >= 2 and argv[1] == pipe_path]
+            check(len(pipes) == len(brokers) and len(brokers) <= 1, "installed pipe entry/broker lineage differs")
+            if pipes:
+                check(pipes[0][2:] == [str(args.configured_gh).encode(), *[x.encode() for x in broker.ARGV]],
+                      "installed pipe entry changed native arguments")
+            diagnostic.update({"installedHookExecutions": len(hooks), "installedPipeEntries": len(pipes),
+                               "nativeGhArgv0Exact": True})
+        else:
+            broker_path = str(ROOT / "scripts/gh-actions-pipe-broker.rb").encode()
+            brokers = [argv for path, argv in launches if Path(os.fsdecode(path)).name.startswith("ruby")
+                       and broker_path in argv]
         diagnostic.update({"nativeGhExecutions": len(native), "nativeGhArgvExact": True, "brokerExecutions": len(brokers)})
         return fixture.output, len(brokers)
 
@@ -141,6 +160,7 @@ def main():
     parser.add_argument("--codex-bin", type=Path, required=True)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--gh", type=Path, required=True)
+    parser.add_argument("--packaged-hook", action="store_true", help="Test the explicit new package-local candidate")
     args = parser.parse_args()
     args.node = str(Path(shutil.which(args.node)).resolve())
     args.lean, args.codex_bin, args.gh = args.lean.resolve(), args.codex_bin.resolve(), args.gh.resolve()
@@ -161,8 +181,16 @@ def main():
         check(SHA(args.archive.read_bytes()) == rewrite.ARCHIVE_SHA and SHA(args.codex_bin.read_bytes()) == BINARY_SHA,
               "official Codex provenance differs")
         package = json.loads((evidence / "package-provenance.json").read_text())
-        check(package["source"] == report["candidateSha"] and package["sha256"] == PKG_SHA and package["bytes"] == 416979,
-              "installed package provenance differs")
+        check(package["source"] == report["candidateSha"], "installed package source differs")
+        if args.packaged_hook:
+            check(package["sha256"] != PKG_SHA, "new package candidate was not installed")
+            for name in ("gh-actions-codex-hook", "gh-actions-codex-literal", "gh-actions-pipe",
+                         "gh-actions-pipe-reducer", "gh-actions-pipe-broker", "gh-actions"):
+                check(args.lean.with_name(name+".js").read_bytes() ==
+                      (ROOT/"dist/cli"/(name+".js")).read_bytes(), "installed product module differs")
+        else:
+            check(package["sha256"] == PKG_SHA and package["bytes"] == 416979, "installed package provenance differs")
+        report["packagedCandidate"] = args.packaged_hook
         report["package"] = package
         manifest = rewrite.base.distribution_manifest(args.lean)
         env = {k: v for k, v in os.environ.items() if k in ("PATH", "LANG", "LC_ALL", "LC_CTYPE", "USER", "LOGNAME", "GH_TOKEN")}
@@ -187,10 +215,14 @@ def main():
                   SHA(baseline.stdout) == EXPECTED_SHA, "frozen public source changed")
             report["baseline"] = {"bytes": len(baseline.stdout), "sha256": SHA(baseline.stdout)}
             script, log, config = area/"hook.py", area/"hook-log.jsonl", codex_home/"config.toml"
-            replacement = shlex.join(broker.broker(args.node, args.lean, str(args.gh), broker.ARGV))
-            script.write_text(hook_program(log, replacement))
-            script.chmod(0o600)
-            hook_command = shlex.join([sys.executable, str(script)])
+            if args.packaged_hook:
+                args.configured_gh = bin_dir/"gh"
+                hook_command = shlex.join([args.node, str(args.lean.with_name("gh-actions-codex-hook.js")), str(args.configured_gh)])
+            else:
+                replacement = shlex.join(broker.broker(args.node, args.lean, str(args.gh), broker.ARGV))
+                script.write_text(hook_program(log, replacement))
+                script.chmod(0o600)
+                hook_command = shlex.join([sys.executable, str(script)])
             config.write_text('[features]\nhooks = true\n\n[[hooks.PreToolUse]]\nmatcher = "Bash"\n'
                 '[[hooks.PreToolUse.hooks]]\ntype = "command"\ncommand = '+json.dumps(hook_command)+'\ntimeout = 5\n')
             config.chmod(0o600)
@@ -209,9 +241,13 @@ def main():
                 trace_dir.mkdir(mode=0o700)
                 prior = log.read_bytes() if log.exists() else b""
                 output, brokers = native_case(args, env, workspace, command, trace_dir, diagnostic)
-                records = [json.loads(x) for x in log.read_bytes()[len(prior):].splitlines()]
-                check(records == [{"commandSHA256": SHA(command.encode()), "selected": selected}],
-                      "host literal hook admission differed")
+                if not args.packaged_hook:
+                    records = [json.loads(x) for x in log.read_bytes()[len(prior):].splitlines()]
+                    check(records == [{"commandSHA256": SHA(command.encode()), "selected": selected}],
+                          "host literal hook admission differed")
+                else:
+                    check(not log.exists() and diagnostic["installedHookExecutions"] == 1,
+                          "installed hook not independently observed")
                 check(brokers == int(selected), "broker ran on wrong command")
                 if selected:
                     restored = broker.recover(args.node, args.lean,
@@ -227,17 +263,19 @@ def main():
                 else:
                     check(output.split() == [EXPECTED_SHA.encode(), b"-"], "native pipeline bytes differ")
                     record = {"case": name, "nativePipelineDigestExact": True}
-                report["cases"].append({**record, "nativeGhArgvExact": True, "brokerExecutions": brokers})
+                report["cases"].append({**record, "nativeGhArgvExact": True, "brokerExecutions": brokers,
+                                        "installedHookObserved": args.packaged_hook})
                 publish()
             check(rewrite.base.distribution_manifest(args.lean) == manifest and SHA(args.codex_bin.read_bytes()) == BINARY_SHA,
                   "installed package or native harness changed")
-        report.update(status="observed_native_gh_broker_composition", activeCase=None, activeDiagnostic=None)
+        report.update(status=("observed_packaged_native_gh_broker" if args.packaged_hook else
+                              "observed_native_gh_broker_composition"), activeCase=None, activeDiagnostic=None)
     except Exception as error:
         report["error"] = str(error) if isinstance(error, (host.direct.ProofError, AssertionError)) else "private composed probe failed: " + type(error).__name__
     publish()
     print(json.dumps({"status": report["status"], "cases": len(report["cases"]),
                       "nativeReceiverCompactObserved": report["nativeReceiverCompactObserved"]}))
-    return 0 if report["status"] == "observed_native_gh_broker_composition" else 1
+    return 0 if report["status"] in ("observed_native_gh_broker_composition", "observed_packaged_native_gh_broker") else 1
 
 
 if __name__ == "__main__":
