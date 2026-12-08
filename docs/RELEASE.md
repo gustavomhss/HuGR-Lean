@@ -43,7 +43,11 @@ retained Protocol 8 Kafka fixture test runs its unchanged byte-exact driver in
 an isolated root populated with the manifest from its hash-verified historical
 archive. A new product version does not change those archived inputs; the test
 still rejects both candidate and bundled manifest mutations. The read-only
-pack job independently inspects the archive inventory, compares every member
+pack job stages only the closed package surface using the installed-smoke staging
+helper. Direct npm packing of the repository can implicitly include nested fixture
+README and LICENSE files; it is not the publication route. The canonical pack
+script [pack-release-candidate.sh](../scripts/pack-release-candidate.sh)
+then independently inspects the archive inventory, compares every member
 to the checked source/build, checks package and npm integrity metadata, and runs
 the existing installed corpus/API/plugin/raw/CLI smoke against a byte-identical
 copy of that exact archive. It retains the tarball, npm pack metadata, checksum

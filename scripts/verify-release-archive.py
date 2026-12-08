@@ -61,7 +61,7 @@ def verify(directory, candidate, version, sha256, source=None):
     expected = {}
     for row in pack["files"]:
         name = row["path"]
-        require(allowed(name) and name not in expected, "Disallowed or duplicate npm pack path")
+        require(allowed(name) and name not in expected, "Disallowed or duplicate npm pack path: " + repr(name))
         require(type(row["size"]) is int and 0 <= row["size"] <= MAX_BYTES, "Invalid declared file size")
         expected[name] = row["size"]
     require(REQUIRED <= expected.keys(), "Required package files missing")
