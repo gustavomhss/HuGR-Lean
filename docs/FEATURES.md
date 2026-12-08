@@ -13,6 +13,8 @@ identity = recognized grammar with no approved plaintext reduction; research PAS
 named experiment only; HOLD/STOP = not promoted; pending = not integrated. A command name,
 fixture directory or decoder is not an assertion of universal compaction.
 
+For version-bound byte/token distributions, workload coverage and measurement provenance, see the [performance ledger](PERFORMANCE-LEDGER.md). No registry entry inherits a measurement from a different execution route.
+
 ## Product surfaces
 
 | Surface | Owner | Admission / preservation |
