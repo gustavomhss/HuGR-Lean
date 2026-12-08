@@ -7,21 +7,21 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: gh-host-boundary-e3a1dae74a60db684014d78eab93e8b3d112d7e7
+  group: gh-host-boundary-3f6517c7f66711eb747ef706bdb99951ea59efa2
   cancel-in-progress: false
 jobs:
   host-boundary:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      CANDIDATE_SHA: e3a1dae74a60db684014d78eab93e8b3d112d7e7
+      CANDIDATE_SHA: 3f6517c7f66711eb747ef706bdb99951ea59efa2
       GH_TOKEN: ${{ github.token }}
       GH_PROMPT_DISABLED: '1'
       GH_PAGER: cat
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: e3a1dae74a60db684014d78eab93e8b3d112d7e7
+          ref: 3f6517c7f66711eb747ef706bdb99951ea59efa2
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -33,7 +33,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           test "$GITHUB_RUN_ATTEMPT" = 1
           test "$(git rev-parse HEAD:.github/workflows/gh-actions-logs.yml)" = bfc634960e91d33f57e814341755b5d68dd40fa2
-          test "$(git rev-parse HEAD^{tree})" = 48846bd9b2c030626b6b7ba7714628b3c628c19a
+          test "$(git rev-parse HEAD^{tree})" = 9ab28771d9fd142cb99c1f00bf59ccb8150eab47
           CAPTURE_DIR="$RUNNER_TEMP/gh-codex-private-captures"
           EVIDENCE_DIR="$RUNNER_TEMP/gh-codex-evidence"
           printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
@@ -74,6 +74,7 @@ jobs:
         run: |
           python3 -m py_compile scripts/gh-actions-codex-host-boundary.py scripts/gh-actions-codex-direct-boundary.py scripts/gh-actions-codex-smoke.py
           node --import tsx --test tests/gh-actions-codex-proof.test.ts
+          python3 scripts/test_gh_codex_host_boundary.py
       - name: Observe real Codex unified_exec pipe identities with scripted local endpoint
         run: |
           python3 scripts/gh-actions-codex-host-boundary.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" \
@@ -82,6 +83,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gh-codex-host-boundary-e3a1dae74a60db684014d78eab93e8b3d112d7e7
+          name: gh-codex-host-boundary-3f6517c7f66711eb747ef706bdb99951ea59efa2
           path: ${{ runner.temp }}/gh-codex-evidence
           if-no-files-found: error
