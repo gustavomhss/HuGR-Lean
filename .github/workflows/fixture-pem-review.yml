@@ -1,177 +1,88 @@
-name: Locate short PEM fixture provenance (read-only)
+name: Exact archive fixture origin review (read-only)
 on:
   push:
     branches: [audit/lean-pem-review-20261208]
 permissions:
   contents: read
 jobs:
-  screen:
+  origin:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: 54681f88d23f7b9041d68251c3075917d15bb2ce
           fetch-depth: 0
           persist-credentials: false
-      - name: Locate public fixture provenance without printing envelope contents
+      - name: Bind the exact archive members to original fixture generator
         run: |
           python3 - <<'PY'
-          import base64, bz2, gzip, io, json, lzma, os, pathlib, re, subprocess, tarfile, zipfile
-          from collections import Counter
-          # Deliberately report aggregate categories only; never paths, snippets, values or hashes of values.
-          patterns = {
-              "openrouter": rb"(?<![A-Za-z0-9])sk-or-v1-[a-fA-F0-9]{64}(?![A-Fa-f0-9])",
-              "github_classic": rb"(?<![A-Za-z0-9])gh[pousr]_[A-Za-z0-9]{36,255}(?![A-Za-z0-9])",
-              "github_fine_grained": rb"(?<![A-Za-z0-9])github_pat_[A-Za-z0-9_]{60,255}(?![A-Za-z0-9_])",
-              "openai_project_service": rb"(?<![A-Za-z0-9])sk-(?:proj|svcacct)-[A-Za-z0-9_-]{40,255}(?![A-Za-z0-9_-])",
-              "aws_access_key_id": rb"(?<![A-Z0-9])(?:AKIA|ASIA)[A-Z0-9]{16}(?![A-Z0-9])",
-              "npm_token": rb"(?<![A-Za-z0-9])npm_[A-Za-z0-9]{36}(?![A-Za-z0-9])",
-              "slack_token": rb"(?<![A-Za-z0-9])xox[baprs]-[A-Za-z0-9-]{25,255}(?![A-Za-z0-9-])",
-              "pem_private_key": rb"-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----",
-          }
-          patterns = {k: re.compile(v) for k,v in patterns.items()}
-          counts = Counter()
-          matches = Counter()
-          pem_detail = Counter()
-          limits = Counter()
-          MAX_ITEM = 64 * 1024 * 1024
-          MAX_TOTAL = 8 * 1024 * 1024 * 1024
-          MAX_RECORDS = 750000
-          MAX_DEPTH = 5
-          expanded = 0
-          stage = "snapshot"
-          location = ""
-          snapshot_armor = set()
-          history_armor = set()
-          review = []
-          unresolved = Counter()
-          # Exact, deliberately non-key text sentinels only. A short or
-          # nonparseable envelope alone is NOT proof of a harmless fixture.
-          sentinels = {b"fake", b"dummy", b"test", b"fixture", b"mock", b"example",
-                       b"fake-key", b"dummy-key", b"test-key", b"not-a-real-key",
-                       b"fake private key", b"fake-private-key", b"dummy-private-key",
-                       b"not a real private key", b"not-a-real-private-key",
-                       b"not-a-private-key", b"not a private key", b"test private key",
-                       b"not-real", b"fake-secret", b"not-a-secret",
-                       b"not-a-real-secret", b"synthetic", b"synthetic-key"}
-          def scan(data, depth=0, scope="other"):
-              global expanded
-              if len(data) > MAX_ITEM or expanded + len(data) > MAX_TOTAL or counts["records"] >= MAX_RECORDS:
-                  limits["item_or_total_bound"] += 1
-                  return
-              expanded += len(data)
-              counts["records"] += 1
-              for label, p in patterns.items():
-                  if p.search(data): matches[label] += 1
-              # Check bounded matching armor, including escaped line breaks in JSON/logs.
-              # Do not output path, key data, fingerprints, or openssl diagnostics.
-              for hit in patterns["pem_private_key"].finditer(data):
-                  pem_detail[scope + ":markers"] += 1
-                  ending = hit.group().replace(b"BEGIN", b"END", 1)
-                  tail = data[hit.end():hit.end()+131072].replace(b"\\r\\n",b"\n").replace(b"\\n",b"\n")
-                  end = tail.find(ending)
-                  if end < 0:
-                      pem_detail[scope + ":marker_only"] += 1
-                      continue
-                  body = tail[:end]
-                  try:
-                      decoded = base64.b64decode(re.sub(rb"\s+",b"",body),validate=True)
-                  except Exception:
-                      pem_detail[scope + ":non_base64_armor"] += 1
-                      continue
-                  if len(decoded) < 32:
-                      pem_detail[scope + ":short_armor"] += 1
-                      armor_identity = (hit.group(), decoded)
-                      if stage == "history":
-                          history_armor.add(armor_identity)
-                      else:
-                          snapshot_armor.add(armor_identity)
-                          safe_path = (location.startswith("fixtures/") and
-                                       re.fullmatch(r"fixtures/[A-Za-z0-9._/-]{1,200}", location)
-                                       and not any(p.search(os.fsencode(location)) for p in patterns.values()))
-                          # A path is safe to publish only for a recognized
-                          # non-key sentinel; otherwise report category/count.
-                          exact_sentinel = decoded in sentinels
-                          arm = hit.group()+b"\n"+body.strip()+b"\n"+ending+b"\n"
-                          parsed = subprocess.run(["openssl","pkey","-noout","-passin","pass:"],input=arm,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=5)
-                          item = {"scope":scope,"nestedArchive":depth>0,
-                                  "decodedByteCount":len(decoded),
-                                  "exactNonkeySentinel":exact_sentinel,
-                                  "opensslParses":parsed.returncode==0}
-                          # Outer archive path is already tracked publicly; expose
-                          # only a bounded ASCII fixture path, never a member path,
-                          # marker body, decoded content, fingerprint or snippet.
-                          if safe_path and depth>0 and len(decoded)==6 and parsed.returncode!=0:
-                              item["outerFixtureArchive"]=location
-                              ancestor=pathlib.PurePosixPath(location).parent
-                              while str(ancestor).startswith("fixtures/"):
-                                  note=ancestor/"SOURCES.md"
-                                  if pathlib.Path(note).is_file():
-                                      item["provenanceNote"]=str(note)
-                                      break
-                                  ancestor=ancestor.parent
-                          if not exact_sentinel or parsed.returncode==0 or not safe_path:
-                              unresolved["short_armor_not_proven"] += 1
-                          review.append(item)
-                      continue
-                  pem_detail[scope + ":complete_base64_armor"] += 1
-                  armor = hit.group()+b"\n"+body.strip()+b"\n"+ending+b"\n"
-                  parsed = subprocess.run(["openssl","pkey","-noout","-passin","pass:"],input=armor,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=5)
-                  pem_detail[scope + (":parseable" if parsed.returncode == 0 else ":not_parsed_or_encrypted")] += 1
-              try:
-                  is_zip = data[:4] in (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")
-                  is_gzip = data.startswith(b"\x1f\x8b")
-                  is_xz = data.startswith(b"\xfd7zXZ\x00")
-                  is_bz = data.startswith(b"BZh")
-                  is_tar = data[257:262] == b"ustar"
-                  if not any((is_zip,is_gzip,is_xz,is_bz,is_tar)): return
-                  if depth >= MAX_DEPTH:
-                      limits["archive_depth"] += 1
-                      return
-                  counts["archives"] += 1
-                  if is_zip:
-                      with zipfile.ZipFile(io.BytesIO(data)) as archive:
-                          for member in archive.infolist():
-                              if member.is_dir(): continue
-                              if member.file_size > MAX_ITEM or member.flag_bits & 1:
-                                  limits["large_or_encrypted_member"] += 1
-                                  continue
-                              with archive.open(member) as stream: scan(stream.read(MAX_ITEM+1), depth+1,scope)
-                  elif is_tar:
-                      with tarfile.open(fileobj=io.BytesIO(data),mode="r:") as archive:
-                          for member in archive:
-                              if not member.isfile(): continue
-                              if member.size > MAX_ITEM:
-                                  limits["large_member"] += 1
-                                  continue
-                              with archive.extractfile(member) as stream: scan(stream.read(MAX_ITEM+1),depth+1,scope)
-                  else:
-                      opener = gzip.GzipFile if is_gzip else lzma.LZMAFile if is_xz else bz2.BZ2File
-                      if is_gzip:
-                          stream = opener(fileobj=io.BytesIO(data),mode="rb")
-                      else:
-                          stream = opener(io.BytesIO(data),mode="rb")
-                      with stream: scan(stream.read(MAX_ITEM+1),depth+1,scope)
-              except Exception:
-                  limits["archive_read_error"] += 1
-          for raw in subprocess.check_output(["git","ls-files","-z"]).split(b"\0"):
-              if not raw: continue
-              counts["tracked_paths"] += 1
-              location = os.fsdecode(raw)
-              path = pathlib.Path(location)
-              scope = path.parts[0] if len(path.parts)>1 and path.parts[0] in {"fixtures","diagnostics","docs","scripts","src","tests",".github"} else "other"
-              try:
-                  if path.is_symlink(): scan(os.fsencode(os.readlink(path)),scope=scope); continue
-                  if not path.is_file():
-                      limits["non_file"] += 1
-                      continue
-                  with path.open("rb") as stream: scan(stream.read(MAX_ITEM+1),scope=scope)
-              except Exception:
-                  limits["file_read_error"] += 1
+          import base64, hashlib, json, pathlib, re, subprocess, zipfile
+          base=pathlib.Path("fixtures/observed-output/utility-client/nemotron")
+          sources=[
+            ("kafka-revision-ci-50a0f14","50a0f1459644ac783e4db239701c57b03656d268","ef590afbd59b6cef539bd9c9059bbe050f34c47fd23fb7e3598d6e00695948f8"),
+            ("kafka-revision-ci-fdc8252","fdc8252ba9b10cbbada55083a9bbc90b30a32297","752a48ca5399f0a94dcc1ad645026b8ad21a51d9798cf46b46d1ae213e6a65c9")
+          ]
+          pattern=re.compile(rb"-----BEGIN ((?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY)-----")
+          def norm(b):
+              return b.replace(rb"\r\n",b"\n").replace(rb"\n",b"\n").replace(b"\r\n",b"\n")
+          def matches(data):
+              for hit in pattern.finditer(data):
+                  tail=norm(data[hit.end():hit.end()+131072])
+                  ending=b"-----END "+hit.group(1)+b"-----"
+                  end=tail.find(ending)
+                  if end<0: continue
+                  body=re.sub(rb"\s+",b"",tail[:end])
+                  try: decoded=base64.b64decode(body,validate=True)
+                  except Exception: continue
+                  if len(decoded)==6:
+                      yield (hit.group(1),body,decoded)
+          def safe_path(s):
+              return re.fullmatch(r"[A-Za-z0-9._/-]{1,350}",s) and not any(p in s.split("/") for p in ("..",".",""))
+          results=[]
+          identities=set()
+          for dirname,commit,archive_digest in sources:
+              root=base/dirname
+              archive=root/"native.zip"
+              assert hashlib.sha256(archive.read_bytes()).hexdigest()==archive_digest
+              manifest=json.loads((root/"capture-manifest.json").read_text())
+              assert manifest["sourceSHA"]==commit
+              record=next(a for a in manifest["archives"] if a["file"]=="native.zip")
+              assert record["sha256"]==archive_digest
+              inventory={x["file"]:x for x in record["files"]}
+              assert len(inventory)==len(record["files"])
+              findings=[]
+              with zipfile.ZipFile(archive) as z:
+                  assert len({x.filename for x in z.infolist()})==len(z.infolist())
+                  for member in z.infolist():
+                      if member.is_dir(): continue
+                      assert member.file_size<=64*1024*1024
+                      data=z.read(member)
+                      for kind,body,decoded in matches(data):
+                          meta=inventory[member.filename]
+                          assert meta["bytes"]==len(data) and meta["sha256"]==hashlib.sha256(data).hexdigest()
+                          assert safe_path(member.filename)
+                          identities.add((kind,body))
+                          # Git grep emits only tracked source paths. Its literal
+                          # search value is never printed, nor are source snippets.
+                          search=subprocess.run(["git","grep","-I","-l","-F","-e",body.decode("ascii"),commit,"--","scripts","tests"],capture_output=True)
+                          if search.returncode not in (0,1): raise SystemExit("Source search failed")
+                          generators=[]
+                          for entry in search.stdout.decode("utf-8").splitlines():
+                              prefix,sep,source=entry.partition(":")
+                              if prefix!=commit or not sep or not safe_path(source): continue
+                              original=subprocess.check_output(["git","show",commit+":"+source])
+                              exact=any(k==kind and b==body for k,b,_ in matches(original))
+                              if exact:
+                                  generators.append({"path":source,"exactEnvelope":True})
+                          findings.append({"member":member.filename,"memberManifestMatch":True,
+                                           "decodedByteCount":len(decoded),
+                                           "sourceMatches":generators,
+                                           "bodyIsObviousPlaceholder":body.lower() in {b"abcdefgh",b"deadbeef",b"12345678",b"aaaaaaaa",b"testtest",b"abcd1234"},
+                                           "decodedIsObviousPlaceholder":decoded.lower() in {b"secret",b"abcdef",b"123456",b"foobar",b"fake!!",b"dummy!",b"sample",b"mocked"}})
+              results.append({"archive":dirname,"source":commit,"findings":findings})
           print(json.dumps({"candidate":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
-                            "counts":dict(counts),"classification":review,
-                            "coverageLimits":dict(limits),"unresolved":dict(unresolved)},sort_keys=True))
-          # This locator cannot waive an unresolved alert.
-          raise SystemExit(2 if unresolved or limits else 0)
+                            "archives":results,"sameEnvelopeIdentity":len(identities)==1},sort_keys=True))
+          # Origin discovery only; the prior strict screens remain unchanged.
+          if any(len(r["findings"])!=1 for r in results): raise SystemExit("Expected exactly one direct member per archive")
           PY
