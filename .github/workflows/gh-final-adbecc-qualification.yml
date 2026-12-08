@@ -14,6 +14,7 @@ concurrency:
 
 env:
   TARGET_SHA: adbecc3223dd37e6a0d61d11bacf6dfe7e661bbb
+  CANDIDATE_SHA: adbecc3223dd37e6a0d61d11bacf6dfe7e661bbb
 
 jobs:
   deterministic:
@@ -37,6 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           test -z "$(git status --porcelain)"
           CAPTURE_DIR="$RUNNER_TEMP/gh-actions-private-captures"
           EVIDENCE_DIR="$RUNNER_TEMP/gh-final-evidence"
@@ -119,6 +121,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           test -z "$(git status --porcelain)"
           bash scripts/observed-output/integration-runtime.sh
           printf '%s\n' "$TARGET_SHA" > "$INTEGRATION_EVIDENCE/candidate-sha.txt"
