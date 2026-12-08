@@ -12,7 +12,7 @@ The primary workload executes 24 ordinary commands in six pinned repositories: i
 
 ## Method and provenance
 
-The [workload contract](../scripts/real-world/README.md), [source/license pins](benchmark/real-world-20260930/SOURCES.md) and [compact machine-readable results](benchmark/real-world-20260930/summary.json) define the scope. The existing [fixture/synthetic benchmark](BENCHMARK.md) remains a separate experiment. Production source and profiles were unchanged for this evaluation.
+The [workload contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/scripts/real-world/README.md), [source/license pins](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/real-world-20260930/SOURCES.md) and [compact machine-readable results](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/real-world-20260930/summary.json) define the scope. The existing [fixture/synthetic benchmark](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/BENCHMARK.md) remains a separate experiment. Production source and profiles were unchanged for this evaluation.
 
 Commands ran literally in isolated pinned checkouts. Setup, downloads, cold-cache preparation and controlled edits are outside filter timing. Capture retains stdout/stderr arrival-order bytes, separate streams, native exit/signal, completeness and command wall duration. Every planned case completed: 24 primary + six controls, no missing case and no skipped case counted as success. `tsc --noEmit` really exited 0 with empty output; only that catalog entry explicitly permits an empty capture.
 

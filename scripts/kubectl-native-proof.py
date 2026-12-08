@@ -15,9 +15,10 @@ import traceback
 sys.dont_write_bytecode = True
 common = importlib.import_module("kubectl-native-common")
 fixtures = importlib.import_module("kubectl-native-fixtures")
+release_manifest = importlib.import_module("kubectl-native-release-manifest")
 
 
-def frozen_sources(lean):
+def frozen_sources(lean, prospective_release=False):
     repository = Path(__file__).resolve().parents[1]
     record = repository / "docs/benchmark/kubectl-pods-json-v2-k3-freeze.json"
     freeze = json.loads(record.read_text())
@@ -26,17 +27,26 @@ def frozen_sources(lean):
     assert len(freeze["sourceHashes"]) == 17
     actual, installed = {}, {}
     dist = lean.resolve().parent.parent
+    manifest_comparison = cli_comparison = None
+    if prospective_release:
+        manifest_comparison = release_manifest.verify_release_manifests(repository, freeze, dist.parent / "package.json")
+        cli_comparison = release_manifest.verify_release_cli(repository, freeze)
     for name, expected in freeze["sourceHashes"].items():
         path = Path(name)
         assert not path.is_absolute() and ".." not in path.parts
         actual[name] = common.sha((repository / path).read_bytes())
-        assert actual[name] == expected, "historical frozen source differs: " + name
+        if not (prospective_release and name in release_manifest.MANIFESTS | {release_manifest.CLI_ENTRY}):
+            assert actual[name] == expected, "historical frozen source differs: " + name
         if name.startswith("src/") and name.endswith(".ts"):
             compiled = dist / path.relative_to("src").with_suffix(".js")
             installed[str(compiled.relative_to(dist))] = common.sha(compiled.read_bytes())
     return {"record": str(record.relative_to(repository)), "recordSha256": common.sha(record.read_bytes()),
             "frozenCodecSha": freeze["frozenCodecSha"], "observedSourceHashes": actual,
-            "allSourceHashesMatch": True, "installedModuleHashes": installed,
+            "allSourceHashesMatch": actual == freeze["sourceHashes"],
+            "allFrozenNonManifestSourceHashesMatch": all(actual[n] == h for n, h in freeze["sourceHashes"].items() if n not in release_manifest.MANIFESTS),
+            "allFrozenNonManifestAndNonEntrySourceHashesMatch": True,
+            "releaseManifestComparison": manifest_comparison,
+            "releaseCLIComparison": cli_comparison, "installedModuleHashes": installed,
             "installedHashScope": "actual package bytes; source freeze is checked separately against the historical record"}
 
 
@@ -53,6 +63,8 @@ def main():
     parser.add_argument("--dependencies", type=Path)
     parser.add_argument("--candidate-sha")
     parser.add_argument("--package-provenance", type=Path)
+    parser.add_argument("--prospective-release", action="store_true",
+                        help="Admit only reviewed manifest and exact GH-recall CLI differences")
     args = parser.parse_args()
     assert platform.system() == "Linux", "qualification requires Linux process semantics"
     assert args.lean.is_absolute() and args.lean.is_file()
@@ -67,12 +79,14 @@ def main():
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if args.candidate_sha:
         assert re.fullmatch("[a-f0-9]{40}", args.candidate_sha) and source == args.candidate_sha
-    freeze = frozen_sources(args.lean)
+    if args.prospective_release:
+        assert args.candidate_sha and args.package_provenance, "prospective release requires candidate and package provenance"
+    freeze = frozen_sources(args.lean, args.prospective_release)
     proof = {"schema": "hugr-lean/kubectl-native-qualification/1", "status": "running", "candidateSha": source,
              "shell": shell, "clientVersion": args.client_version, "platform": platform.platform(),
              "installedCli": {"path": str(args.lean.resolve()), "sha256": common.sha(args.lean.resolve().read_bytes())},
              "fixtureManifestSha256": common.sha((args.fixtures / "fixtures.json").read_bytes()),
-             "externalModelRequests": 0, "rendererOrCodecChanges": not freeze["allSourceHashesMatch"],
+             "externalModelRequests": 0, "rendererOrCodecChanges": not freeze["allFrozenNonManifestAndNonEntrySourceHashesMatch"],
              "freeze": freeze, "phases": {}}
     if args.package_provenance:
         proof["package"] = json.loads(args.package_provenance.read_text())

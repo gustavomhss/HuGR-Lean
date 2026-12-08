@@ -42,8 +42,15 @@ passthrough, and complete setup and removal instructions.
   returned replacement to the model when present. The [core manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/core/MANUAL.md) explains
   input facts, evidence preservation, and how to implement recovery.
 
-For tool-level filtering through an optional adapter, see the
+The optional OpenCode adapter defaults to summarize mode, which may shorten
+captured failed or unknown results and stores originals for material lossy summaries.
+It is distinct from conservative native/CLI filtering. Select lossless mode for the
+conservative contract; see the
 [OpenCode setup and recovery guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/opencode/MANUAL.md).
+
+For agent-specific usage and recovery instructions, see the
+[operational skill](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/skills/hugr-lean/SKILL.md).
+It is repository documentation, not automatically registered by npm installation.
 
 ## What the agent receives
 
@@ -106,7 +113,7 @@ for denominators, source pins and negative controls.
 The delivery source includes GitHub Actions matrix-log support, but the published
 v0.7.0 package does not. Its compact product surface is the foreground Bash/Zsh
 terminal route; ordinary non-TTY Codex and OpenCode routes stay native. See the
-[supported scope](docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). Kafka/multi-hop,
+[supported scope](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). Kafka/multi-hop,
 complete-request and Git context compression, and continuous event-stream
 reducers are not active product capabilities. The guarded Git matched study (#218)
 passed 71.89% actual complete-token reduction with all 288 facts correct on its
@@ -118,11 +125,11 @@ and [architecture map](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gi
 
 ## Standalone use
 
-The integrated, unreleased [GitHub Actions matrix-log route](docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md)
+The integrated, unreleased [GitHub Actions matrix-log route](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md)
 adds a bounded view of supported `gh run view --log` and `--log-failed` terminal
 captures after one activation. It puts original failure evidence and corresponding
 job locations first, and prints a verified local receipt for the complete original.
-The [historical acceptance report](docs/GH-ACTIONS-LOGS-ACCEPTANCE.md) records the
+The [historical acceptance report](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-ACCEPTANCE.md) records the
 qualified commands, recovery checks, platform coverage, first-view measurements and
 negative harness evidence. Ordinary unqualified non-TTY hosts keep native output.
 
@@ -143,9 +150,14 @@ to its model provider. See [privacy and storage boundaries](SECURITY.md).
 
 ```sh
 npm ci
-npm run check   # structure, typecheck, tests, build
+npm run check   # structure, typecheck, product tests, build
 npm run smoke   # pack, install and inspect the tarball
 ```
+
+`npm test` runs the general product partition. The separately retained research
+partition requires the exact pinned Linux x64 Node 24.22.3 executable and runs
+with `npm run test:research` in that environment. Both partitions are required in
+release CI; neither invokes a live model provider as part of retained validation.
 
 See [CONTRIBUTING.md](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and [NOTICE](NOTICE)
 for development, version history, and third-party fixture provenance.
