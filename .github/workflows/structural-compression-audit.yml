@@ -1,0 +1,48 @@
+name: Structural compression research (no publication)
+on:
+  push:
+    branches: [audit/lean-structural-compression-20261208]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  structural:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: audit
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 54681f88d23f7b9041d68251c3075917d15bb2ce
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Download exact qualified package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/16124382768/zip > "$RUNNER_TEMP/release.zip"
+          printf '%s  %s\n' d00d32e1a51d6c6c85a78751ba7b1cc12853d692faf72a76ad0241fc2bf08313 "$RUNNER_TEMP/release.zip" | sha256sum -c -
+          python3 audit/scripts/showcase-replay.py --source "$GITHUB_WORKSPACE/candidate" --artifact "$RUNNER_TEMP/release.zip" --consumer "$RUNNER_TEMP/showcase-consumer" --output "$RUNNER_TEMP/showcase-evidence"
+      - name: Install isolated pinned tokenizer
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/tokenizer"
+          printf '%s\n' '{"name":"lean-token-audit","private":true,"version":"1.0.0"}' > "$RUNNER_TEMP/tokenizer/package.json"
+          npm install --prefix "$RUNNER_TEMP/tokenizer" --ignore-scripts --no-fund --no-audit --save-exact @dqbd/tiktoken@1.0.22
+      - name: Measure all frozen cases and independently decode
+        run: |
+          set -euo pipefail
+          node audit/scripts/showcase-structural-audit.mjs "$GITHUB_WORKSPACE/candidate" "$RUNNER_TEMP/showcase-consumer" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/structural-evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: structural-compression-receipt
+          path: ${{ runner.temp }}/structural-evidence/
+          if-no-files-found: error
+          retention-days: 30
