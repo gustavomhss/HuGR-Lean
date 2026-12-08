@@ -50,8 +50,19 @@ jobs:
     with:
       candidate_sha: ${{ needs.resolve.outputs.candidate_sha }}
       linux_only: false
-  publish:
+  native:
     needs: [resolve, check]
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/release-native-checks.yml
+    with:
+      candidate_sha: ${{ needs.resolve.outputs.candidate_sha }}
+      archive_name: ${{ needs.check.outputs.archive_name }}
+      archive_sha256: ${{ needs.check.outputs.archive_sha256 }}
+      version: ${{ needs.check.outputs.version }}
+  publish:
+    needs: [resolve, check, native]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

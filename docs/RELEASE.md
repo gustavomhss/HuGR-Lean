@@ -57,7 +57,16 @@ then independently inspects the archive inventory, compares every member
 to the checked source/build, checks package and npm integrity metadata, and runs
 the existing installed corpus/API/plugin/raw/CLI smoke against a byte-identical
 copy of that exact archive. It retains the tarball, npm pack metadata, checksum
-and source identity. The publish job downloads that archive and independently
+and source identity. The required [native release gate](../.github/workflows/release-native-checks.yml)
+installs that same archive on five Linux lanes: Docker/controlled curl faults,
+and both pinned kubectl versions across Bash and Zsh (including deterministic
+local OpenCode transport on Bash). It verifies the archive digest before and
+after the native proof. The publication job cannot run unless all five lanes
+and the general/retained checks succeed. This gate has no external model
+inference; it is not a replacement for the feature-specific empirical
+acceptance evidence. The historical kubectl fixture downloads must still
+match their pinned identities; missing/expired evidence fails closed rather
+than permitting a substitute. The publish job downloads that archive and independently
 validates the same closed handoff before publishing it without lifecycle scripts;
 it does not rebuild the package with publication privileges. A registry lookup
 failure or moved/missing tag must stop publication. See the [release gate](../.github/workflows/release.yml)
