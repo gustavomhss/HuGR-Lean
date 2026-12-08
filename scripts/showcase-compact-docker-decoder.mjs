@@ -4,8 +4,15 @@ const headers=["CONTAINER ID","IMAGE","COMMAND","CREATED","STATUS","PORTS","NAME
 const fields=["ID",...headers.slice(1)];
 const guide="ID=CONTAINER ID; i=row index from 0; {sN}=Data column N; {a*i+b%M:W}=affine, then optional modulo, then zero-pad; @start/step or @list selects rows.";
 const integer=x=>Number.isSafeInteger(x)&&Math.abs(x)<=1e12;
+const MAX_BYTES=131072;
 export function decodeCompactDocker(view){
-  assert.ok(view.endsWith("\n")&&view.length<=4*1024*1024);
+  assert.ok(typeof view==="string"&&view.isWellFormed()&&view.endsWith("\n")&&Buffer.byteLength(view)<=MAX_BYTES);
+  let expanded=0;
+  function reserve(part){
+    expanded+=Buffer.byteLength(part);
+    assert.ok(expanded<=MAX_BYTES,"expanded byte budget");
+    return part;
+  }
   const lines=view.slice(0,-1).split("\n");
   const head=/^Docker ([1-9][0-9]*) rows (LF|CRLF)$/.exec(lines.shift());
   assert.ok(head);
@@ -52,7 +59,7 @@ export function decodeCompactDocker(view){
       let v=a*i+b;assert.ok(integer(v)&&v>=0);
       if(mod)v%=mod;
       return String(v).padStart(w,"0");
-    }).join("");
+    }).map(reserve).join("");
   }
   for(const line of lines.slice(0,at)){
     const m=/^([A-Z]+)(?:@([^=]+))?=(.*)$/.exec(line);
@@ -67,6 +74,8 @@ export function decodeCompactDocker(view){
   assert.equal(used.size,dataHeader.length,"unused data slot");
   const rows=[headers,...matrix],eol=head[2]==="LF"?"\n":"\r\n";
   const widths=headers.map((_,i)=>Math.max(10,...rows.map(r=>r[i].length+3)));
+  const paddedBytes=rows.reduce((sum,r)=>sum+widths.slice(0,6).reduce((a,b)=>a+b,0)+r[6].length+eol.length,0);
+  assert.ok(paddedBytes<=MAX_BYTES,"padded byte budget");
   return {raw:rows.map(r=>r.map((v,i)=>i===6?v:v.padEnd(widths[i])).join("")).join(eol)+eol,
     tsv:rows.map(r=>r.join("\t")).join(eol)+eol};
 }
