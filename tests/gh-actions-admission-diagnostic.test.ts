@@ -303,7 +303,7 @@ test("installed package-script gate facts implement exact presence, truthiness a
   }
 });
 
-test("backend diagnostics report native tmux probe exits and only fixed library-env booleans", t => {
+test("backend diagnostics report native tmux probe exits and only fixed library-env booleans", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = localFixture(t);
   for (const pid of [5000, 5001]) writeFileSync(r.prefix + "." + pid,
     "1.000020 " + exec(r.tmux, ["tmux", "-V"], ["LD_LIBRARY_PATH=/" + canary]) + "\n1.000021 exit_group(127) = ?\n");

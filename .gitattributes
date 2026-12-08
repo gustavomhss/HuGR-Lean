@@ -1,3 +1,7 @@
+# Lean qualifies exact Git blob bytes (source, docs, and native evidence).
+# Do not rewrite line endings at checkout or staging, including on Windows.
+* -text
+
 fixtures/utility/** -text
 fixtures/profiles/** -text
 fixtures/vitest-preservation/** -text

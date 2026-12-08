@@ -206,3 +206,38 @@ test("invalid run IDs cannot broaden the file search", options, () => temporary(
   }
   assert.deepEqual(readdirSync(root), ["cache"]);
 }));
+
+test("Windows archive handle rejects reparse points and concurrent write/delete access", {
+  skip: process.platform === "win32" && available ? false : "Windows native handle proof"
+}, () => temporary((root, cache) => {
+  const archive = path.join(cache, "run-log-123-1.zip");
+  makeZip(archive, [{ name: "0_job.txt" }]);
+  const result = pythonRun(["-c", `import importlib.util,os,sys
+from pathlib import Path
+spec=importlib.util.spec_from_file_location("proof",sys.argv[1]); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+p=Path(sys.argv[2]); target=p.with_name("renamed.zip")
+fd=m.open_archive(p)
+try:
+ for attempt in (lambda: open(p,"r+b"), lambda: os.rename(p,target)):
+  try:
+   value=attempt()
+  except OSError:
+   continue
+  if value is not None: value.close()
+  raise AssertionError("Native read handle admitted mutation")
+finally:
+ os.close(fd)
+os.rename(p,target)
+link=p.with_name("link.zip")
+os.symlink(target,link)
+try:
+ try: fd=m.open_archive(link)
+ except OSError: pass
+ else:
+  os.close(fd)
+  raise AssertionError("Native archive handle followed a reparse point")
+finally:
+ link.unlink()
+`, script, archive]);
+  assert.equal(result.status, 0, result.stderr);
+}));

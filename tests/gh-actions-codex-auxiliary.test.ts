@@ -31,7 +31,7 @@ function auxiliary(t: { after(fn: () => void): void }, terminfo = privateTerminf
   return r;
 }
 
-test("complete activated scope proves the distinct dispatcher, native vfork and exact infocmp pipe lifetimes", t => {
+test("complete activated scope proves the distinct dispatcher, native vfork and exact infocmp pipe lifetimes", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = auxiliary(t), result = probe(r); assert.equal(result.accepted, true, result.error);
   const p = result.value, a = p.auxiliaryProcesses;
   assert.equal(result.scope.completeFamilyFiles, 7); assert.deepEqual(p.nativeThreadGroupMembers, [4001, 4004]);
@@ -44,7 +44,7 @@ test("complete activated scope proves the distinct dispatcher, native vfork and 
   assert.ok(!JSON.stringify(result).includes(privateTerminfo));
 });
 
-test("complete scope cannot discard any pre-Node subshell IO before calling it silent", t => {
+test("complete scope cannot discard any pre-Node subshell IO before calling it silent", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const row of [write(1, "private extra", "pipe:[9907]"), write(2, "extra", "/dev/tty"),
     `read(7<pipe:[9908]>, ${q("secret")}, 6) = 6`]) {
     const r = auxiliary(t); insert(r, 4006, "1.00000415 " + row);
@@ -53,7 +53,7 @@ test("complete scope cannot discard any pre-Node subshell IO before calling it s
   }
 });
 
-test("complete scope retains and rejects external writers to the helper pipe on any descriptor", t => {
+test("complete scope retains and rejects external writers to the helper pipe on any descriptor", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const fd of [1, 2, 9]) {
     const r = auxiliary(t), row = "1.0000285 " + write(fd, "external interference", "pipe:[9901]");
     writeFileSync(r.prefix + ".4999", row + "\n");
@@ -62,7 +62,7 @@ test("complete scope retains and rejects external writers to the helper pipe on 
   }
 });
 
-test("native silent child has exact flags, one successful exit and no exec, IO, signal or descendant", t => {
+test("native silent child has exact flags, one successful exit and no exec, IO, signal or descendant", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const mutations: ((r: Request) => void)[] = [
     r => replace(r, 4001, probeBirth, probeBirth.replace("CLONE_PIDFD,", "CLONE_PIDFD|SIGCHLD,")),
     r => replace(r, 4001, probeBirth, probeBirth.replace("CLONE_VM|", "CLONE_FILES|")),
@@ -81,7 +81,7 @@ test("native silent child has exact flags, one successful exit and no exec, IO, 
   for (const mutate of mutations) { const r = auxiliary(t); mutate(r); declined(r); }
 });
 
-test("infocmp helper cannot change identity, command, terminal selection, lineage or process count", t => {
+test("infocmp helper cannot change identity, command, terminal selection, lineage or process count", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const mutations: ((r: Request) => void)[] = [
     r => { delete r.infocmp_sha256; },
     r => { delete r.infocmp_binary; },
@@ -108,7 +108,7 @@ test("infocmp helper cannot change identity, command, terminal selection, lineag
   }
 });
 
-test("every auxiliary byte is confined to one matched pipe read through EOF and never a terminal", t => {
+test("every auxiliary byte is confined to one matched pipe read through EOF and never a terminal", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const mutations: ((r: Request) => void)[] = [
     r => replace(r, 4005, "1<pipe:[9901]>", "1"),
     r => replace(r, 4005, "1<pipe:[9901]>", "1</dev/pts/9>"),
@@ -129,7 +129,7 @@ test("every auxiliary byte is confined to one matched pipe read through EOF and 
   for (const mutate of mutations) { const r = auxiliary(t); mutate(r); declined(r); }
 });
 
-test("auxiliary exit success never substitutes for a missing or failed native group exit or contained credentials", t => {
+test("auxiliary exit success never substitutes for a missing or failed native group exit or contained credentials", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const mutate of [
     (r: Request) => replace(r, 4001, "2.000010 exit_group(0)", "2.000010 exit_group(1)"),
     (r: Request) => replace(r, 4001, /2\.000010[^\n]+\n/u, ""),
@@ -138,7 +138,7 @@ test("auxiliary exit success never substitutes for a missing or failed native gr
   ]) { const r = auxiliary(t); mutate(r); declined(r); }
 });
 
-test("a later rejected ps write preserves prior auxiliary observations without publishing a qualification", t => {
+test("a later rejected ps write preserves prior auxiliary observations without publishing a qualification", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = auxiliary(t);
   insert(r, 4002, "1.0000085 " + write(17, provider, "pipe:[9917]"));
   const result = probe(r); assert.equal(result.accepted, false);
@@ -153,7 +153,7 @@ test("a later rejected ps write preserves prior auxiliary observations without p
   assert.ok(!JSON.stringify(d).includes(privateTerminfo)); assert.ok(!JSON.stringify(d).includes(r.infocmp_binary));
 });
 
-test("diagnostic copies of short auxiliary stdout omit its hash while retaining the completed subproof counts", t => {
+test("diagnostic copies of short auxiliary stdout omit its hash while retaining the completed subproof counts", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const size of [1, 31, 32]) {
     const payload = "x".repeat(size), r = auxiliary(t, payload);
     insert(r, 4002, "1.0000085 " + write(17, provider, "pipe:[9917]"));

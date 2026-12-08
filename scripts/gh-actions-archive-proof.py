@@ -120,6 +120,56 @@ def fingerprint(info):
     return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
 
 
+def open_archive(path):
+    """Open read-only, rejecting leaf reparse points and concurrent Windows writers."""
+    if sys.platform != "win32":
+        return os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+
+    # Windows path-stat and CRT fstat may report different file identities for
+    # the same NTFS file. Do not discard identity fields to make them match.
+    # Bind the observation to one native handle, deny concurrent write/delete
+    # sharing, and inspect the handle itself for reparse/directory attributes.
+    import ctypes
+    from ctypes import wintypes
+    import msvcrt
+
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    create = kernel.CreateFileW
+    create.argtypes = (wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+                       wintypes.LPVOID, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE)
+    create.restype = wintypes.HANDLE
+    close = kernel.CloseHandle
+    close.argtypes = (wintypes.HANDLE,)
+    close.restype = wintypes.BOOL
+    file_type = kernel.GetFileType
+    file_type.argtypes = (wintypes.HANDLE,)
+    file_type.restype = wintypes.DWORD
+    attributes = kernel.GetFileInformationByHandleEx
+    attributes.argtypes = (wintypes.HANDLE, ctypes.c_int, wintypes.LPVOID, wintypes.DWORD)
+    attributes.restype = wintypes.BOOL
+
+    class AttributeTag(ctypes.Structure):
+        _fields_ = [("attributes", wintypes.DWORD), ("tag", wintypes.DWORD)]
+
+    # GENERIC_READ, FILE_SHARE_READ only, OPEN_EXISTING,
+    # FILE_FLAG_OPEN_REPARSE_POINT (do not follow the leaf).
+    handle = create(str(path), 0x80000000, 0x00000001, None, 3, 0x00200000, None)
+    if handle == ctypes.c_void_p(-1).value:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        info = AttributeTag()
+        if not attributes(handle, 9, ctypes.byref(info), ctypes.sizeof(info)):
+            raise ctypes.WinError(ctypes.get_last_error())
+        if file_type(handle) != 1 or info.attributes & (0x10 | 0x400):
+            raise OSError("Archive must be a regular disk file without a reparse point")
+        descriptor = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY | os.O_NOINHERIT)
+        handle = None  # The descriptor owns the handle after successful transfer.
+        return descriptor
+    finally:
+        if handle is not None:
+            close(handle)
+
+
 def archive_inventory(path, budget):
     report = {**text_field(path.name), "status": "unreadable_archive", "sha256": None,
               "archive_bytes": None, "entries_total": None, "filename_shape_counts": None,
@@ -129,10 +179,14 @@ def archive_inventory(path, budget):
         if not stat.S_ISREG(before.st_mode):
             report["status"] = "skipped_nonregular"
             return report
-        descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+        descriptor = open_archive(path)
         with os.fdopen(descriptor, "rb") as source:
             initial = os.fstat(source.fileno())
-            if not stat.S_ISREG(initial.st_mode) or fingerprint(before) != fingerprint(initial):
+            # On Windows the read-locked, non-reparse native handle defines the
+            # observation boundary; retain full before/after descriptor fingerprints.
+            if (not stat.S_ISREG(initial.st_mode) or
+                    (sys.platform != "win32" and fingerprint(before) != fingerprint(initial)) or
+                    (sys.platform == "win32" and before.st_size != initial.st_size)):
                 report["status"] = "changed_archive"
                 return report
             size = initial.st_size

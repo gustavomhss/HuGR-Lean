@@ -14,7 +14,7 @@ import { verifyRawNativeControl } from "../scripts/observed-output/contract-v11/
 import { artifact, hash, json, readContracts } from "../scripts/observed-output/contract-v11/plan.mjs";
 import type { Data } from "./contract-v11-fixtures.js";
 
-test("actual ZIP, complete index and unpacked bytes must agree; replacements, extras and symlinks fail", async () => {
+test("actual ZIP, complete index and unpacked bytes must agree; replacements, extras and symlinks fail", { skip: process.platform !== "linux" }, async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), "contract-v11-evidence-"));
   try {
     await mkdir(path.join(root, "ci/unpacked/native"), { recursive: true });

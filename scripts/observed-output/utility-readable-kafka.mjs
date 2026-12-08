@@ -225,8 +225,9 @@ export function studySummary(manifest, rows) {
     allCriticalAnswersCorrect: null, limitation: "Synthetic fixed interpretation corpus; SDK usage includes all native attempts and unsuccessful answers, not provider HTTP request count." };
 }
 export async function run({ bundle, out, opencode, manifestSHA256, pinsSHA256 }) {
-  assert.equal(process.platform, "linux"); bundle = path.resolve(bundle); out = path.resolve(out); opencode = path.resolve(opencode);
+  bundle = path.resolve(bundle); out = path.resolve(out); opencode = path.resolve(opencode);
   const { raw, manifest, config, modelBytes } = await validateBundle(bundle, manifestSHA256, pinsSHA256);
+  assert.equal(process.platform, "linux");
   assert.equal(hash(await readFile(opencode)), CLIENT.binarySHA256); await mkdir(out);
   const runtime = path.join(out, "runtime"), cwd = path.join(runtime, "cwd"); await mkdir(cwd, { recursive: true }); await mkdir(path.join(runtime, "config/opencode"), { recursive: true });
   const env = clientEnvironment(runtime, config), stop = new AbortController(), rows = [], usedSessions = new Set(); let blocked = false, setupError, lastSessionStart;

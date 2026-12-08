@@ -12,7 +12,7 @@ const current = [
   "docs/KUBECTL-PODS-BRIEF.md", "docs/OUTPUT-QUALITY.md", "docs/RELEASE.md", "docs/RESEARCH.md",
   "docs/benchmark/EXTENSION-RESULTS.md", "docs/benchmark/EVIDENCE-AVAILABILITY.md", "docs/STRUCTURED-TOOLS.md", "docs/OPENCODE.md",
   "docs/PLUG-AND-PLAY-PLAN.md", "docs/FEATURES.md", "docs/ARCHITECTURE.md",
-  "docs/NATIVE-PROCESS-CONTRACT.md", "docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md",
+  "docs/NATIVE-PROCESS-CONTRACT.md", "docs/SHOWCASE-0.8.0.md", "docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md",
   "docs/GH-ACTIONS-LOGS-QUALIFICATION-AXES.md",
   "docs/GH-ACTIONS-LOGS-ACCEPTANCE.md", "docs/plans/GH-GENERIC-CAPTURE-CANDIDATE.md",
   "skills/hugr-lean/SKILL.md",

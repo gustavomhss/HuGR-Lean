@@ -44,7 +44,7 @@ test("frozen package and lock specify the real exact native plugin and registry 
   }
 });
 
-test("pure receipt admission rejects incomplete trees and contradictory config search paths", () => {
+test("pure receipt admission rejects incomplete trees and contradictory config search paths", { skip: process.platform === "win32" ? "Validates a Linux native-installation receipt with POSIX absolute paths and environment" : false }, () => {
   for (const stage of ["source", "prepared", "before-backend"]) assert.equal(validateNativeDependencyReceipt(proof(stage), { stage }).stage, stage);
   const changes: ((row: Data) => void)[] = [
     row => { row.treeSHA256 = "0".repeat(64); }, row => { row.treeFiles = 0; }, row => { row.treeLinks = 0; },

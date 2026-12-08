@@ -147,7 +147,7 @@ test("probe processes retain runner configuration while the allowlist excludes c
   assert.equal(changed.rejected, true); assert.equal(changed.error, "runner default CODEX_HOME is required");
 });
 
-test("an unpinned executable cannot run and still leaves a bounded failed receipt", () => {
+test("an unpinned executable cannot run and still leaves a bounded failed receipt", { skip: process.platform !== "linux" }, () => {
   const result = probe({ kind: "main_failure", canary });
   assert.equal(result.exitCode, 1); assert.equal(result.receipt.status, "failed");
   assert.equal(result.receipt.error, "unqualified Codex binary hash"); assert.equal(result.receipt.qualification, false);

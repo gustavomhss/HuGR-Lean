@@ -93,10 +93,11 @@ Vite builds, Vitest runs, and ESLint reports. It also covers supported scripts r
 npm, pnpm, and Yarn, including qualified React + TypeScript builds and tests. See the
 [terminal coverage guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#other-terminal-tools) for exact forms.
 
-### New extensions in the delivery branch (not yet published)
+### Version 0.8.0
 
-The published version above is **v0.7.0**. The following source integrations were
-merged after that release; installing v0.7.0 from npm does not install them.
+Version 0.8.0 adds the following route-specific integrations. Unsupported, failed,
+redirected and ambiguous forms keep native output; the table is not a universal
+host, workload or savings claim.
 
 | Extension | Supported workflow | Measured result |
 | --- | --- | --- |
@@ -104,7 +105,7 @@ merged after that release; installing v0.7.0 from npm does not install them.
 | Turborepo | Captured successful build/lint reports; warnings by package | 40.27% fewer bytes in one 32-task replay |
 | HTTP JSON | Literal `curl -q -fsS` HTTPS foreground requests | 75.65% fewer local tokens across six fixed payloads |
 | Kubernetes | Explicit namespace, equality selector and Pod JSON | 67–76% fewer first-view tokens in four fixed cases; exact original-byte recovery |
-| GitHub Actions | Foreground Bash/Zsh matrix logs; #233 adds qualified Linux Bash generic capture | 99.84% local output-token reduction in a pinned real matrix via the generic shell; exact original recovery |
+| GitHub Actions | Foreground Bash/Zsh matrix logs; qualified Linux Bash generic captured shell (#233) | 5,079,389 → 8,703 bytes in the qualified OpenHands case; 2,034,193 → 3,290 local output tokens (99.84%) in the pinned global managed-shell case; exact recovery |
 
 These measurements use different workloads, units and capture boundaries; they
 are not a universal savings or speed claim. In particular, the Kubernetes
@@ -115,29 +116,29 @@ and recovery limits. See the
 [results and qualification index](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/EXTENSION-RESULTS.md)
 for denominators, source pins and negative controls.
 
-The delivery source includes GitHub Actions matrix-log support, but the published
-v0.7.0 package does not. The foreground Bash/Zsh terminal route is integrated;
-#233 integrated a separate qualified Linux Bash generic captured-shell route, including
-the configured shell after `hugr-lean on`. Ordinary non-TTY Codex/OpenCode and
-other unqualified direct routes stay native. See the
+Version 0.8.0 includes GitHub Actions matrix-log support. Its compact product
+surface includes the foreground Bash/Zsh terminal route and the separately qualified
+Linux Bash generic captured-shell route through the existing selected managed shell.
+Ordinary non-TTY direct Codex/OpenCode and other unqualified routes stay native. See the
 [supported scope](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). Kafka/multi-hop,
 complete-request and Git context compression, and continuous event-stream
 reducers are not active product capabilities. The guarded Git matched study (#218)
 passed 71.89% actual complete-token reduction with all 288 facts correct on its
 controlled synthetic replay; it is not shipped functionality. The
 [research ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/RESEARCH.md)
-records the individual dispositions without promoting experimental results. See the
+records the individual dispositions without promoting experimental results.
+Structural encoder work remains research-only and is not shipped in 0.8.0. See the
 [complete feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)
 and [architecture map](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/ARCHITECTURE.md).
 
 ## Standalone use
 
-The integrated, unreleased [GitHub Actions matrix-log route](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md)
+The [GitHub Actions matrix-log route](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md)
 adds a bounded view of supported `gh run view --log` and `--log-failed` terminal
-captures after one activation. The integrated #233 generic-shell route additionally
-supports qualified literal noninteractive Linux Bash calls through the already selected
-managed shell, not arbitrary producer pipes. It puts original failure evidence and corresponding
-job locations first, and prints a verified local receipt for the complete original.
+captures after one activation. The qualified generic Linux Bash route also supports
+literal noninteractive calls through the explicitly selected managed shell, not arbitrary
+producer pipes. Both routes put original failure evidence and corresponding job locations
+first, and print a verified local receipt for the complete original.
 The [historical acceptance report](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-ACCEPTANCE.md) records the
 qualified commands, recovery checks, platform coverage, first-view measurements and
 negative harness evidence. Ordinary unqualified non-TTY hosts keep native output.

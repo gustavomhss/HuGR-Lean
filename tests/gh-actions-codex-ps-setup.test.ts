@@ -26,7 +26,7 @@ function setup(t: { after(fn: () => void): void }): Request {
   return r;
 }
 
-test("one child-local libuv seed needs a fresh untouched CLOEXEC pipe before ps and qualifies no model delivery", t => {
+test("one child-local libuv seed needs a fresh untouched CLOEXEC pipe before ps and qualifies no model delivery", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = setup(t), result = probe(r);
   assert.equal(result.accepted, true, result.error);
   const p = result.value, s = p.foregroundRuntimeSetup;
@@ -41,7 +41,7 @@ test("one child-local libuv seed needs a fresh untouched CLOEXEC pipe before ps 
   assert.equal(s.acceptedBufferSHA256, undefined);
 });
 
-test("source byte alone never replaces complete pipe creation, endpoint, ordering and return evidence", t => {
+test("source byte alone never replaces complete pipe creation, endpoint, ordering and return evidence", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const mutations: ((r: Request) => void)[] = [
     r => replace(r, 4002, /1\.00000820[^\n]+\n/u, ""),
     r => replace(r, 4002, "O_CLOEXEC", "0"),
@@ -67,7 +67,7 @@ test("source byte alone never replaces complete pipe creation, endpoint, orderin
   for (const mutate of mutations) { const r = setup(t); mutate(r); declined(r); }
 });
 
-test("fresh seed endpoints cannot be aliased, replaced, cleared, closed or sent before exec", t => {
+test("fresh seed endpoints cannot be aliased, replaced, cleared, closed or sent before exec", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const operations = [
     `fcntl(6<${encodedPipe}>, F_SETFD, 0) = 0`,
     "fcntl(6, F_SETFD, 0) = 0",
@@ -90,7 +90,7 @@ test("fresh seed endpoints cannot be aliased, replaced, cleared, closed or sent 
   }
 });
 
-test("pre-exec seed does not authorize any additional input, output, spawn or incomplete record", t => {
+test("pre-exec seed does not authorize any additional input, output, spawn or incomplete record", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const operation of [
     write(6, "*", encodedPipe), write(1, "extra", "socket:[8802]"), write(2, "", "socket:[8803]"),
     `read(5<${encodedPipe}>, ${q("*")}, 1) = 1`,
@@ -104,7 +104,7 @@ test("pre-exec seed does not authorize any additional input, output, spawn or in
   }
 });
 
-test("FD setup rejects undecodable or contradictory duplication and fcntl returns", t => {
+test("FD setup rejects undecodable or contradictory duplication and fcntl returns", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const operation of [
     "dup(21) = 5 EINVAL (Invalid argument)",
     "fcntl(21, F_DUPFD, 5) = 5 EINVAL (Invalid argument)",
@@ -121,7 +121,7 @@ test("FD setup rejects undecodable or contradictory duplication and fcntl return
   }
 });
 
-test("ordinary FD setup results remain valid when they cannot touch or alias the fresh pipe", t => {
+test("ordinary FD setup results remain valid when they cannot touch or alias the fresh pipe", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const operation of [
     "fcntl(21, F_GETFD) = 0", "fcntl(21, F_GETFD) = 1 (flags FD_CLOEXEC)",
     "fcntl(21, F_SETFD, FD_CLOEXEC) = 0", "fcntl(21, F_GETFL) = 0x8002 (flags O_RDWR|O_LARGEFILE)",
@@ -136,7 +136,7 @@ test("ordinary FD setup results remain valid when they cannot touch or alias the
   }
 });
 
-test("complete scope retains external readers and writers of the fresh pipe at any descriptor", t => {
+test("complete scope retains external readers and writers of the fresh pipe at any descriptor", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const operation of [
     write(1, "external", encodedPipe), write(2, "external", encodedPipe), write(19, "external", encodedPipe),
     `read(19<${encodedPipe}>, ${q("*")}, 1) = 1`,
@@ -149,7 +149,7 @@ test("complete scope retains external readers and writers of the fresh pipe at a
   }
 });
 
-test("fresh pipe identity cannot already exist or survive as an observed ps or foreign descriptor", t => {
+test("fresh pipe identity cannot already exist or survive as an observed ps or foreign descriptor", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const [pid, row] of [
     [4001, `1.0000075 close(25<${encodedPipe}>) = 0`],
     [4002, `1.0000115 close(5<${encodedPipe}>) = 0`],
@@ -162,7 +162,7 @@ test("fresh pipe identity cannot already exist or survive as an observed ps or f
   }
 });
 
-test("foreign open and duplication pipe metadata remains visible and rejects extra users", t => {
+test("foreign open and duplication pipe metadata remains visible and rejects extra users", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const operation of [
     `openat(AT_FDCWD, ${q("/proc/4002/fd/6")}, O_RDONLY) = 19<${encodedPipe}>`,
     `dup(19<${encodedPipe}>) = 20<${encodedPipe}>`,
@@ -176,7 +176,7 @@ test("foreign open and duplication pipe metadata remains visible and rejects ext
   }
 });
 
-test("post-exec ps stdout and stderr keep the existing exact destination and framing guards", t => {
+test("post-exec ps stdout and stderr keep the existing exact destination and framing guards", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const mutate of [
     (r: Request) => replace(r, 4002, "1.000011 write(1<socket:[8802]>", "1.000011 write(1</dev/pts/9>"),
     (r: Request) => insert(r, 4002, "1.0000115 " + write(2, "extra", "/dev/tty")),

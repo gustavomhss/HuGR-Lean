@@ -556,7 +556,7 @@ function timeoutFixture(t: { after(fn: () => void): void }): Item {
   return { kind: "timeout_progress", sessions, file, output: outputText, before: [], started: now - 5, finished: now + 5 };
 }
 
-test("timeout progress counts only fresh native results and publishes no private text", t => {
+test("timeout progress counts only fresh native results and publishes no private text", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, t => {
   const request = timeoutFixture(t), result = probe(request);
   assert.equal(result.accepted, true);
   assert.equal(result.value.qualification, false);
@@ -574,7 +574,7 @@ test("timeout progress counts only fresh native results and publishes no private
   assert.equal(existsSync(request.file), false, "only the validated fresh rollout is removed");
 });
 
-test("timeout diagnosis preserves pre-existing or unverified session files", t => {
+test("timeout diagnosis preserves pre-existing or unverified session files", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, t => {
   for (const mode of ["previous", "identity", "timestamp"]) {
     const request = timeoutFixture(t);
     if (mode === "previous") request.before = [request.file];
@@ -585,7 +585,7 @@ test("timeout diagnosis preserves pre-existing or unverified session files", t =
   }
 });
 
-test("completed-run progress preserves its validated fresh rollout for the strict proof", t => {
+test("completed-run progress preserves its validated fresh rollout for the strict proof", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, t => {
   const request = timeoutFixture(t);
   request.cleanup = false;
   const result = probe(request);
@@ -594,7 +594,7 @@ test("completed-run progress preserves its validated fresh rollout for the stric
   assert.equal(existsSync(request.file), true, "non-timeout progress must not remove the proof session");
 });
 
-test("a 720-second timeout remains failed even if the harness exits during termination grace", () => {
+test("a 720-second timeout remains failed even if the harness exits during termination grace", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   const outputText = JSON.stringify({ type: "thread.started", thread_id: "12345678-1234-1234-1234-123456789abc" }) + "\n";
   const result = probe({ kind: "timeout_run", output: outputText, provider_credential: providerCanary, github_credential: githubCanary }).value;
   assert.equal(result.status, "failed");

@@ -119,7 +119,7 @@ async function syntheticProducer(directory: string, behavior: string) {
   return new NativeClient(executable, path.join(directory, 'unused.json'), 'synthetic', directory);
 }
 
-test('P11 stdio capture preserves native CRLF/spacing, partial chunks, error packets and unanswered requests', async () => {
+test('P11 stdio capture preserves native CRLF/spacing, partial chunks, error packets and unanswered requests', { skip: process.platform === "win32" ? "Requires POSIX executable shebang and native signal semantics" : false }, async () => {
   const directory = await mkdtemp(path.join(tmpdir(), 'p11-wire-test-'));
   let client: Data | undefined;
   try {
@@ -145,7 +145,7 @@ test('P11 stdio capture preserves native CRLF/spacing, partial chunks, error pac
   } finally { if (client) await client.close(); await rm(directory, { recursive: true, force: true }); }
 });
 
-test('P11 producer cleanup records forced termination and does not relabel it graceful', async () => {
+test('P11 producer cleanup records forced termination and does not relabel it graceful', { skip: process.platform === "win32" ? "Requires POSIX executable shebang and native signal semantics" : false }, async () => {
   const directory = await mkdtemp(path.join(tmpdir(), 'p11-forced-test-'));
   let client: Data | undefined;
   try {

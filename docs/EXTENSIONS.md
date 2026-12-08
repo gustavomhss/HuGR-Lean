@@ -1,6 +1,6 @@
 # Extension guide
 
-**Delivery status: 8 December 2026.** [Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) is distinct from the [integrated source baseline](https://github.com/gustavomhss/HuGR-Lean/commit/1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4). The extensions marked **Integrated** are in the delivery source, including subsequent #217/#233 GitHub Actions integrations, not a claim that the npm artifact contains them. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), [research ledger](RESEARCH.md), and [feature ledger](FEATURES.md). See also [evidence availability](benchmark/EVIDENCE-AVAILABILITY.md) for replay and retention limits.
+**0.8.0 release-candidate snapshot: 8 December 2026.** [Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) remains the latest public artifact until 0.8.0 is explicitly tagged and published. The extensions marked **Integrated** are selected for 0.8.0, subject to the final exact-artifact release gate. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), [research ledger](RESEARCH.md), and [feature ledger](FEATURES.md). See also [evidence availability](benchmark/EVIDENCE-AVAILABILITY.md) for replay and retention limits.
 
 ## Start here
 
@@ -13,29 +13,19 @@ Unqualified output stays native; no host-specific hook or command rewrite is an 
 For the published release, install on Linux or macOS with Node.js 22.15+ and a compatible Bash or Zsh:
 
 ```sh
-npm install -g hugr-lean@0.7.0
+npm install -g hugr-lean@0.8.0
 hugr-lean on
 # Open a new terminal.
 hugr-lean status
 ```
 
-To evaluate the unreleased integrated source, use a fresh disposable Linux VM, container with a compatible interactive shell, or dedicated test account. Do not mount or reuse your normal home directory, shell configuration, Lean activation or npm global prefix. A different checkout or HOME alone is not sufficient: npm's global prefix and inherited XDG_CONFIG_HOME/ZDOTDIR can still point at an existing installation. Review the source and package before installation. The following Bash example uses a separate npm prefix inside that disposable environment.
-
-```sh
-git clone https://github.com/gustavomhss/HuGR-Lean.git
-cd HuGR-Lean
-git checkout --detach cc42120a70ebc10bef18dc338c14f87ce8aa5b0a
-npm ci
-npm run build
-npm pack
-npm install -g --prefix "$HOME/.local/hugr-lean-preview" ./hugr-lean-0.7.0.tgz
-export PATH="$HOME/.local/hugr-lean-preview/bin:$PATH"
-export SHELL="$(command -v bash)"
-hugr-lean on
-bash -il
-```
-
-The child Bash inherits the preview prefix and loads the newly installed activation. Confirm `hugr-lean status` and the resolved executable before exercising the commands. Run `hugr-lean on` again after installing a supported executable or updating from an older build so the activation can stage its shims. `hugr-lean off` restores native routing in the activated environment; see the [CLI lifecycle manual](../src/cli/MANUAL.md#global-activation). The development tarball still declares version 0.7.0; it is **not** the released v0.7.0 artifact.
+To evaluate the release candidate before publication, use a fresh disposable Linux VM,
+container with a compatible interactive shell, or dedicated test account. Do not mount or reuse
+your normal home, shell configuration, Lean activation or npm global prefix. Checkout the exact
+candidate SHA named by the rehearsal, run `npm ci`, `npm run build` and the closed pack workflow,
+then install the retained `hugr-lean-0.8.0.tgz` by its recorded digest. A candidate tarball is not
+a published artifact; record the full source SHA and archive SHA-256 and never reuse v0.7.0
+provenance or registry evidence.
 
 Lean does not require a command prefix or extra LLM call for the native routes below. Its optional [OpenCode adapter](../src/opencode/MANUAL.md) and [pure core API](../src/core/MANUAL.md) have separate contracts. The command, producer and capture boundary matter: support in one route does not imply support in another.
 
@@ -47,6 +37,7 @@ Lean does not require a command prefix or extra LLM call for the native routes b
 | Turborepo | `turbo run lint build`, `turbo run lint`, `turbo run build` | Admitted Bash/sh collector; captured complete successful stdout | Task-prefix folding, validated inventory compaction and warning navigation |
 | HTTP JSON | `curl -q -fsS 'https://…'` | Compatible foreground terminal; single literal HTTPS request | Repeated values, row schemas and exact lexical string recipes |
 | Kubernetes replicas | `kubectl get pods -n checkout -l app=checkout -o json` | Linux Bash/Zsh foreground; narrow actual OpenCode/Bash normal-tool route | Replica comparisons, original JSON pointers and self-contained byte-exact recovery |
+| GitHub Actions matrix logs | `gh run view … --log` / `--log-failed` | Qualified foreground Bash/Zsh terminal; qualified existing Linux Bash generic captured shell (#233) | Evidence-first failure view plus verified local byte-exact recall |
 
 ### Docker: see every container field with less padding
 
@@ -161,10 +152,9 @@ The [complete profile and automatic-reducer inventory](COVERAGE.md) lists indivi
 
 ### GitHub Actions matrix logs
 
-Delivery #217 adds the qualified foreground terminal route, not the published
-v0.7.0 package. The separately qualified, merged #233 extension reuses the existing
-generic Linux Bash captured-shell entry after one activation. Keep the same
-commands:
+Delivery #217 and #233 integrate the qualified foreground terminal and the separately
+qualified existing generic Linux Bash captured-shell entry, selected for 0.8.0.
+Neither is present in the published v0.7.0 artifact. Keep the same commands:
 
 ```sh
 gh run view 47482515888 --log -R cli/cli
@@ -174,13 +164,14 @@ gh run view 47482515888 --log-failed -R cli/cli
 A managed capture requires the exact supported shell and descriptor boundary;
 ordinary direct producer calls, pipes and redirects remain native. A compact
 view contains original failure locations and a `gh-actions:ID` receipt. Recall
-the complete original using `hugr-lean recall gh-actions:ID`. On the pinned
-real jq matrix, the global managed shell reduced 2,034,193 local output tokens
-to 3,293 (99.84%), with exact readback. This is not a universal or complete-session
-measurement. [Supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) ·
+the complete original using `hugr-lean recall gh-actions:ID`. On the final pinned
+real jq matrix proof, 2,034,193 local o200k_base output tokens became 3,291
+(explicit shell) or 3,290 (global managed shell), both 99.84% rounded, with exact
+readback. This is not provider usage, a universal or complete-session measurement.
+[Supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) ·
 [exact qualification](plans/GH-GENERIC-CAPTURE-CANDIDATE.md).
 
-## Not yet product coverage
+## Research and excluded coverage
 
 [Kafka and multi-hop](RESEARCH.md#kafka-and-multi-hop), [request-level and Git context compression](RESEARCH.md#complete-request-and-git-context-compression), and [event streams](RESEARCH.md#cdp-websocket-and-sse-events) have different research or open-PR dispositions. Do not advertise or activate them as released features.
 

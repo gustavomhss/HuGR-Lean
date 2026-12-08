@@ -6,7 +6,7 @@ import { argv, provider, github, env, dispatch, execScript, original, first, sec
   q, exec, write, hash, probe, fixture, replace, insert, declined } from "./gh-actions-codex-native-fixture.js";
 import type { Request } from "./gh-actions-codex-native-fixture.js";
 
-test("complete native PIDNS family proves accepted buffers, exact argv and separate control equality only", t => {
+test("complete native PIDNS family proves accepted buffers, exact argv and separate control equality only", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = fixture(t); r.scope = true;
   const result = probe(r); assert.equal(result.accepted, true, result.error);
   const p = result.value;
@@ -21,7 +21,7 @@ test("complete native PIDNS family proves accepted buffers, exact argv and separ
   assert.equal(result.scope.completeFamilyFiles, 4);
 });
 
-test("native boundary rejects missing, bare, duplicate and foreign PID namespace edges", t => {
+test("native boundary rejects missing, bare, duplicate and foreign PID namespace edges", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const mutations: ((r: Request) => void)[] = [
     r => replace(r, 4001, "13 /* 4004 in strace's PID NS */", "4004"),
     r => replace(r, 4000, "7 /* 4001 in strace's PID NS */", "9 /* 4001 in strace's PID NS */"),
@@ -33,7 +33,7 @@ test("native boundary rejects missing, bare, duplicate and foreign PID namespace
   for (const mutate of mutations) { const r = fixture(t); mutate(r); declined(r); }
 });
 
-test("foreground rejection must come from complete matching ps and proc observations", t => {
+test("foreground rejection must come from complete matching ps and proc observations", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const mutations: ((r: Request) => void)[] = [
     r => replace(r, 4002, q("7"), q("9")),
     r => replace(r, 4002, /1\.000010[^\n]+\n/u, ""),
@@ -45,7 +45,7 @@ test("foreground rejection must come from complete matching ps and proc observat
   for (const mutate of mutations) { const r = fixture(t); mutate(r); declined(r); }
 });
 
-test("every installed intermediary, argv and in-place identity is mandatory", t => {
+test("every installed intermediary, argv and in-place identity is mandatory", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const mutations: ((r: Request) => void)[] = [
     r => replace(r, 4001, /1\.000016[^\n]+\n/u, ""),
     r => replace(r, 4001, q(execScript), q(execScript + "; extra")),
@@ -59,21 +59,21 @@ test("every installed intermediary, argv and in-place identity is mandatory", t 
   for (const mutate of mutations) { const r = fixture(t); mutate(r); declined(r); }
 });
 
-test("the generated shim retains the trusted pre-harness identity even if trace and file are changed together", t => {
+test("the generated shim retains the trusted pre-harness identity even if trace and file are changed together", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = fixture(t), changed = dispatch + "; altered";
   replace(r, 4001, q(dispatch), q(changed));
   writeFileSync(join(r.global_root, "bin", "gh"), `#!/bin/dash\nexec /bin/dash -c '${changed}' gh "$@"\n`);
   declined(r, /changed after trusted activation/u);
 });
 
-test("complete scope preserves pre-exec runtime thread writes and cannot hide extra Lean bytes", t => {
+test("complete scope preserves pre-exec runtime thread writes and cannot hide extra Lean bytes", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const [pid, stamp] of [[4001, "1.000015"], [4003, "1.0000075"]] as const) {
     const r = fixture(t); r.scope = true; insert(r, pid, stamp + " " + write(1, "extra Lean bytes\n"));
     declined(r, /emitted bytes before native exec/u);
   }
 });
 
-test("scope preserves and rejects orphan or concurrent writers at the same terminal sink", t => {
+test("scope preserves and rejects orphan or concurrent writers at the same terminal sink", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const unbound = fixture(t); unbound.scope = true;
   replace(unbound, 4001, /1\.000018[^\n]+\n/u, "");
   replace(unbound, 4001, write(1, first), write(1, original));
@@ -89,7 +89,7 @@ test("scope preserves and rejects orphan or concurrent writers at the same termi
   assert.equal(result.scope.completeTerminalWriterFiles, 1);
 });
 
-test("native writes cannot be silently filtered for a missing, aliased or different terminal descriptor", t => {
+test("native writes cannot be silently filtered for a missing, aliased or different terminal descriptor", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const mutations: ((r: Request) => void)[] = [
     r => replace(r, 4004, "1</dev/pts/9>", "1<pipe:[90]>"),
     r => replace(r, 4004, "1</dev/pts/9>", "1"),
@@ -100,7 +100,7 @@ test("native writes cannot be silently filtered for a missing, aliased or differ
   for (const mutate of mutations) { const r = fixture(t); mutate(r); declined(r); }
 });
 
-test("native truncated buffers, malformed vectors and impossible write returns fail closed", t => {
+test("native truncated buffers, malformed vectors and impossible write returns fail closed", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const mutations: ((r: Request) => void)[] = [
     r => replace(r, 4004, q(second), q(second.slice(0, 3))),
     r => replace(r, 4004, "iov_len=4", "iov_len=400"),
@@ -113,7 +113,7 @@ test("native truncated buffers, malformed vectors and impossible write returns f
   for (const mutate of mutations) { const r = fixture(t); r.scope = true; mutate(r); declined(r); }
 });
 
-test("valid partial and interrupted writes contribute only accepted bytes", t => {
+test("valid partial and interrupted writes contribute only accepted bytes", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = fixture(t), prefix = second.slice(0, 6), tail = second.slice(6);
   replace(r, 4004, "1.000020 " + write(1, second),
     `1.000020 write(1</dev/pts/9>, ${q(second)}, ${Buffer.byteLength(second)}) = ${Buffer.byteLength(prefix)}\n` +
@@ -123,7 +123,7 @@ test("valid partial and interrupted writes contribute only accepted bytes", t =>
   assert.equal(p.value.stdout.sha256, hash(original)); assert.equal(p.value.interruptedZeroByteWrites, 1);
 });
 
-test("native termination and shell lifetime must be complete, successful and unambiguous", t => {
+test("native termination and shell lifetime must be complete, successful and unambiguous", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const mutations: ((r: Request) => void)[] = [
     r => replace(r, 4001, "2.000010 exit_group(0)", "2.000010 exit_group(1)"),
     r => replace(r, 4001, "2.000010 exit_group(0) = ?\n", ""),
@@ -143,13 +143,13 @@ test("native termination and shell lifetime must be complete, successful and una
   for (const mutate of mutations) { const r = fixture(t); mutate(r); declined(r); }
 });
 
-test("native stdout is compared byte for byte with BOTH separate invocation controls", t => {
+test("native stdout is compared byte for byte with BOTH separate invocation controls", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const key of ["pipe", "redirect"]) {
     const r = fixture(t); r.baseline[key] = Buffer.from(original + "different").toString("base64"); declined(r, /separate ordinary controls/u);
   }
 });
 
-test("all native tool environments retain credential containment", t => {
+test("all native tool environments retain credential containment", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const [pid, stamp, path, args] of [[4004, "1.000023", "/bin/cat", ["cat"]]] as const) {
     const r = fixture(t); insert(r, pid, stamp + " " + exec(path, [...args], [...env, "OPENROUTER_API_KEY=" + provider])); declined(r);
   }
@@ -160,7 +160,7 @@ test("all native tool environments retain credential containment", t => {
   }
 });
 
-test("foreground probe rejects unbound, terminal, redirected or malformed writes", t => {
+test("foreground probe rejects unbound, terminal, redirected or malformed writes", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const text = "private probe diagnostic\n", valid = write(2, text, "socket:[8803]");
   const rows = [
     valid.replace("2<socket:[8803]>", "2"),
@@ -185,7 +185,7 @@ test("foreground probe rejects unbound, terminal, redirected or malformed writes
   declined(changed, /destination changed/u);
 });
 
-test("foreground probe keeps complete stdout and stderr pipe diagnostics private", t => {
+test("foreground probe keeps complete stdout and stderr pipe diagnostics private", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const sink of ["pipe:[8803]", "socket:[8803]"]) {
     const r = fixture(t); r.scope = true;
     const text = "private foreground diagnostic\n";
@@ -198,7 +198,7 @@ test("foreground probe keeps complete stdout and stderr pipe diagnostics private
   }
 });
 
-test("unexpected shell-family exec remains failed with bounded private-safe role diagnostics", t => {
+test("unexpected shell-family exec remains failed with bounded private-safe role diagnostics", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const cases = [
     { parent: 4000, born: "2.000015", stamp: "2.000016", path: "/usr/bin/git", args: ["git", provider], kind: "git", native: 0 },
     { parent: 4001, born: "1.000023", stamp: "1.000024", path: "/usr/local/bin/cat", args: ["cat"], kind: "cat", native: 1 },
@@ -225,7 +225,7 @@ test("unexpected shell-family exec remains failed with bounded private-safe role
   }
 });
 
-test("unexpected helper diagnosis separates clone groups, pipe endpoints, exits and private control matches", t => {
+test("unexpected helper diagnosis separates clone groups, pipe endpoints, exits and private control matches", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = fixture(t), helper = join(r.native, "..", "private", "brew"), payload = "#!/bin/sh\n# " + provider + "\n";
   mkdirSync(join(helper, "..")); writeFileSync(helper, payload); chmodSync(helper, 0o755);
   const args = [helper, "--prefix"], launch = exec(helper, args, [...env, "GH_PAGER=cat", "CI=true"]);
@@ -269,7 +269,7 @@ test("unexpected helper diagnosis separates clone groups, pipe endpoints, exits 
   assert.ok(Buffer.byteLength(publicJson) < 128 * 1024);
 });
 
-test("unavailable fingerprints, control traces and environment do not erase independent rejected-exec facts", t => {
+test("unavailable fingerprints, control traces and environment do not erase independent rejected-exec facts", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = fixture(t), helper = "/private/" + provider + "/missing-executable";
   insert(r, 4004, "1.000023 clone(child_stack=NULL, flags=CLONE_VM|CLONE_THREAD) = 14 /* 4005 in strace's PID NS */");
   const launch = exec(helper, [helper, "--config=" + github]).replace(/\], \[[^]*\]\) = 0$/u, "], 0x1 /* env */) = 0");
@@ -296,7 +296,7 @@ test("unavailable fingerprints, control traces and environment do not erase inde
   assert.ok(group.io.some((row: Request) => row.unparsedReturns === 1));
 });
 
-test("diagnostic IO bound retains late stdout and separates control file bounds from decoder failures", t => {
+test("diagnostic IO bound retains late stdout and separates control file bounds from decoder failures", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = fixture(t);
   insert(r, 4001, "1.000023 clone(child_stack=NULL, flags=SIGCHLD) = 14 /* 4005 in strace's PID NS */");
   writeFileSync(r.prefix + ".4005", "1.000024 " + exec("/private/" + provider, ["private"]) + "\n");
@@ -312,7 +312,7 @@ test("diagnostic IO bound retains late stdout and separates control file bounds 
   assert.ok(group.io.some((row: Request) => row.fd === 1 && row.sinkSHA256 === hash("/dev/pts/21")));
 });
 
-test("diagnosis bounds large process families without hiding rejection or concatenating argv identities", t => {
+test("diagnosis bounds large process families without hiding rejection or concatenating argv identities", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = fixture(t);
   for (let index = 0; index < 80; index++) {
     const pid = 4100 + index, helper = "/private/" + provider + "/helper";

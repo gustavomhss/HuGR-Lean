@@ -2,7 +2,7 @@
 
 **Delivery-source inventory, 8 December 2026.** This is the canonical map of registered
 features, execution routes, evidence-only families and research dispositions.
-Published package: **v0.7.0**; later integrated changes are not a new release.
+Release-candidate manifest: **v0.8.0**. The latest public artifact remains **v0.7.0** until the authorized tag, npm publication, registry readback and GitHub Release complete.
 See [delivery](DELIVERY.md), [release preparation](RELEASE.md), [coverage contracts](COVERAGE.md),
 [extension examples](EXTENSIONS.md), [benchmark evidence](benchmark/EXTENSION-RESULTS.md)
 and [research history](RESEARCH.md).

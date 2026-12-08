@@ -158,7 +158,7 @@ function answerFixture(): Row {
       ...siblings.map(row => ({ ...row, role: "sibling", resultLines: [row.line] }))] } };
 }
 
-test("wrong recovery fields retain bounded diagnostics and remain failed after independent integrity gates", () => {
+test("wrong recovery fields retain bounded diagnostics and remain failed after independent integrity gates", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   const originalDigest = createHash("sha256").update("private original source must not be published\n").digest("hex");
   for (const field of ["receipt", "original_sha256"]) {
     const wrong = field === "receipt" ? "gh-actions:" + "d".repeat(32) : "d".repeat(64);
@@ -202,7 +202,7 @@ test("wrong recovery fields retain bounded diagnostics and remain failed after i
   }
 });
 
-test("recovery shape classification never accepts trimmed, case-changed or wrapped values", () => {
+test("recovery shape classification never accepts trimmed, case-changed or wrapped values", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   const originalDigest = createHash("sha256").update("private original source must not be published\n").digest("hex");
   const variants: [string, string, string][] = [
     ["receipt", ` ${receipt}\n`, "asciiWhitespaceOnlyDifference"],
@@ -228,7 +228,7 @@ test("recovery shape classification never accepts trimmed, case-changed or wrapp
   }
 });
 
-test("recovery diagnostics expose only bounded shapes even for private text and non-string fields", () => {
+test("recovery diagnostics expose only bounded shapes even for private text and non-string fields", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   const canary = "synthetic-private-label-canary";
   const variants: [unknown, string, number | null, boolean][] = [
     [canary, "string", canary.length, false], [canary.repeat(700), "string", 16 * 1024, true],
@@ -265,7 +265,7 @@ test("recovery diagnostics expose only bounded shapes even for private text and 
   assert.equal(result.value.receipt.modelRecoveryDiagnostic.fields.receipt.present, false);
 });
 
-test("a wrong model label retains verified source facts with bounded counts and remains failed after independent integrity gates", () => {
+test("a wrong model label retains verified source facts with bounded counts and remains failed after independent integrity gates", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   for (const group of ["windows", "siblings"]) for (const label of ["synthetic-private-label-canary", null]) {
     const request: Row = { kind: "answer-receipt", view, ...answerFixture() };
     request.answer[group][0].job = label;
@@ -297,7 +297,7 @@ test("a wrong model label retains verified source facts with bounded counts and 
   }
 });
 
-test("duplicate model labels remain rejected and diagnostics never replace later source or integrity gates", () => {
+test("duplicate model labels remain rejected and diagnostics never replace later source or integrity gates", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   const duplicate: Row = { kind: "answer-receipt", view, ...answerFixture() };
   duplicate.answer.siblings[0] = { ...duplicate.answer.siblings[1] };
   const result = probe(duplicate);
@@ -334,7 +334,7 @@ test("duplicate model labels remain rejected and diagnostics never replace later
   assert.deepEqual(passed.value.receipt.qualificationAxes, { nativeDelivery: "passed", modelAnswer: "passed" });
 });
 
-test("rejected answers cannot hide independent package or host integrity failures", () => {
+test("rejected answers cannot hide independent package or host integrity failures", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   for (const failure of ["integrityFailure", "hostIntegrityFailure"]) {
     const request: Row = {kind:"answer-receipt", view, ...answerFixture(), [failure]:true};
     request.recoveryAnswerOverrides = {receipt: "hugr-lean recall " + receipt};
@@ -354,7 +354,7 @@ test("rejected answers cannot hide independent package or host integrity failure
   }
 });
 
-test("marker-only and case-only diagnostics classify source-bound rows without accepting changed job labels", () => {
+test("marker-only and case-only diagnostics classify source-bound rows without accepting changed job labels", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   for (const group of ["windows", "siblings"]) for (const mode of ["marker", "case", "combined"]) {
     const request: Row = { kind: "answer-receipt", view, ...answerFixture() };
     for (const [index, row] of request.answer[group].entries()) {
@@ -377,7 +377,7 @@ test("marker-only and case-only diagnostics classify source-bound rows without a
   }
 });
 
-test("label diagnostics require exact source bodies, steps and physical lines and cannot swap evidence between jobs", () => {
+test("label diagnostics require exact source bodies, steps and physical lines and cannot swap evidence between jobs", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   for (const change of ["body", "step", "line", "line-type", "another-job"]) {
     const request: Row = { kind: "answer-receipt", view, ...answerFixture() };
     for (const [index, row] of request.answer.windows.entries()) row.job = `#${index + 1} ${row.job}`;
@@ -399,7 +399,7 @@ test("label diagnostics require exact source bodies, steps and physical lines an
   }
 });
 
-test("the receipt pins a generic heading-reading prompt without supplying the expected public job labels", () => {
+test("the receipt pins a generic heading-reading prompt without supplying the expected public job labels", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   const result = probe({ kind: "answer-receipt", view, ...answerFixture() });
   assert.equal(result.accepted, true);
   const promptText = result.value.promptText;
@@ -677,6 +677,13 @@ test("freshness applies to native events, completion logs, and the unplanted rec
   });
 });
 
+// The real Linux SDK names completion logs using the literal model identifier,
+// including the ":free" suffix. NTFS treats the colon as an alternate stream,
+// not part of a filename. Exercise both positive and negative file-backed
+// controls on POSIX; the in-memory transcript and strict JSON tests stay portable.
+const nativeFilesOptions = { skip: process.platform === "win32"
+  ? "Native OpenHands completion filenames contain a POSIX-only literal colon" : false };
+
 function files(t: { after(fn: () => void): void }): Row {
   const root = mkdtempSync(join(tmpdir(), "lean-openhands-proof-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -695,9 +702,10 @@ function files(t: { after(fn: () => void): void }): Row {
   return r;
 }
 
-test("bounded private reader binds a new native conversation and its complete event sequence", t => {
+test("bounded private reader binds a new native conversation and its complete event sequence", nativeFilesOptions, t => {
   const r = files(t);
-  assert.equal(probe(r).accepted, true);
+  const positive = probe(r);
+  assert.equal(positive.accepted, true, positive.error);
   r.before_conversations = [r.conversation];
   assert.equal(probe(r).accepted, false);
   r.before_conversations = [];
@@ -705,7 +713,7 @@ test("bounded private reader binds a new native conversation and its complete ev
   assert.equal(probe(r).accepted, false);
 });
 
-test("private reader rejects reused logs, duplicate native files and oversized state", t => {
+test("private reader rejects reused logs, duplicate native files and oversized state", nativeFilesOptions, t => {
   const r = files(t);
   r.before_completions = [join(r.completions_dir, r.metadata.completionFiles[0])];
   assert.equal(probe(r).accepted, false);
@@ -717,7 +725,7 @@ test("private reader rejects reused logs, duplicate native files and oversized s
   assert.equal(probe(r).accepted, false);
 });
 
-test("private native files require UTF8 and matching indexed event identities", t => {
+test("private native files require UTF8 and matching indexed event identities", nativeFilesOptions, t => {
   const r = files(t), path = join(r.eventDir, "event-00003-" + r.events[3].id + ".json");
   writeFileSync(path, Buffer.from(JSON.stringify(r.events[3]), "utf16le"));
   assert.equal(probe(r).errorType, "ProofError");

@@ -97,7 +97,7 @@ test("an earlier rejection does not invent a native-exec diagnosis", () => {
   assert.equal(result.receipt.distributionUnchangedAfter, undefined);
 });
 
-test("the helper trust anchor is captured from a bounded regular executable before observation", () => {
+test("the helper trust anchor is captured from a bounded regular executable before observation", { skip: process.platform === "win32" ? "Requires POSIX file ownership, permissions and native process semantics" : false }, () => {
   function snapshot(helper: string): any {
     const child = spawnSync(process.platform === "win32" ? "python" : "python3", ["-B", "-c", bridge], {
       input: JSON.stringify({ helper }), encoding: "utf8", timeout: 10000,

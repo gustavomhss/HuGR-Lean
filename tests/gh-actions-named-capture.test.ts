@@ -5,7 +5,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdir
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const pythonAvailable = spawnSync("python3", ["--version"], { timeout: 5_000 }).status === 0;
@@ -68,10 +68,11 @@ syncBuiltinESMExports();\n`);
 }
 
 for (const unknown of [true, false]) {
-  test(`named collector retains bounded archive metadata before ${unknown ? "UNKNOWN STEP rejection" : "successful qualification"}`, options, () => {
+  test(`named collector retains bounded archive metadata before ${unknown ? "UNKNOWN STEP rejection" : "successful qualification"}`, { ...options, skip: !unknown && process.platform === "win32"
+    ? "Successful native holdout requires POSIX owner-only 0700/0600 modes" : options.skip }, () => {
     const f = fixture(unknown), evidence = join(f.directory, "evidence"), capture = join(f.directory, "capture");
     try {
-      const child = spawnSync(process.execPath, ["--import", "tsx", "--import", f.transport,
+      const child = spawnSync(process.execPath, ["--import", "tsx", "--import", pathToFileURL(f.transport).href,
         join(f.directory, "scripts/gh-actions-named-holdout.mjs")], { cwd: root, encoding: "utf8", timeout: 20_000,
         env: { PATH: process.env.PATH, XDG_CACHE_HOME: join(f.directory, "cache"),
           CANDIDATE_SHA: "b".repeat(40), CAPTURE_DIR: capture, EVIDENCE_DIR: evidence } });

@@ -233,7 +233,7 @@ test("preserving shell refuses modified binaries, legacy or missing anchors, and
   assert.equal(probe(r).accepted, true);
 });
 
-test("native graph accepts exact PyInstaller restart, Python vfork, daemonized tmux and persistent Bash", t => {
+test("native graph accepts exact PyInstaller restart, Python vfork, daemonized tmux and persistent Bash", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const result = probe(fixture(t));
   assert.equal(result.accepted, true, result.error);
   assert.equal(result.originalBytes, 7);
@@ -243,7 +243,7 @@ test("native graph accepts exact PyInstaller restart, Python vfork, daemonized t
   assert.deepEqual(result.value.nativeShellAncestry, { kind: "direct_native_bash", installedShellEntryExecutions: 0 });
 });
 
-test("configured tmux Bash follows the exact source-generated shell entry and preserves native path spelling", t => {
+test("configured tmux Bash follows the exact source-generated shell entry and preserves native path spelling", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const alias of [false, true]) {
     const r = configuredFixture(t, alias);
     // The pool's separate initial session can also enter the installed shell;
@@ -261,7 +261,7 @@ test("configured tmux Bash follows the exact source-generated shell entry and pr
   }
 });
 
-test("configured shell expectation is a read-only bounded hash snapshot with fixed failures", t => {
+test("configured shell expectation is a read-only bounded hash snapshot with fixed failures", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = configuredFixture(t);
   r.snapshotOnly = true;
   const before = [readFileSync(r.record), readFileSync(r.shellShim)];
@@ -275,7 +275,7 @@ test("configured shell expectation is a read-only bounded hash snapshot with fix
   }
 });
 
-test("configured shell record and shim bytes must bind the native path and installed Node entry exactly", t => {
+test("configured shell record and shim bytes must bind the native path and installed Node entry exactly", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const mutate of [
     (r: Fixture) => { delete r.expectedShell; },
     (r: Fixture) => { r.expectedShell.shellShimSHA256 = "0".repeat(64); },
@@ -290,7 +290,7 @@ test("configured shell record and shim bytes must bind the native path and insta
   ]) { const r = configuredFixture(t); mutate(r); reject(r); }
 });
 
-test("configured shell trust anchor rejects matching shim and trace mutations after activation", t => {
+test("configured shell trust anchor rejects matching shim and trace mutations after activation", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = configuredFixture(t);
   const replacement = r.shellDispatch.replace("extra_descriptors=\n", "extra_descriptors=\n: inserted-builtin\n");
   assert.notEqual(replacement, r.shellDispatch);
@@ -300,7 +300,7 @@ test("configured shell trust anchor rejects matching shim and trace mutations af
   reject(r);
 });
 
-test("configured shell ancestry rejects missing, changed, sibling and unrecognized execution epochs", t => {
+test("configured shell ancestry rejects missing, changed, sibling and unrecognized execution epochs", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (let index = 0; index < 6; index++) {
     const missing = configuredFixture(t);
     change(missing, 300, missing.shellLines[index] + "\n", "");
@@ -322,7 +322,7 @@ test("configured shell ancestry rejects missing, changed, sibling and unrecogniz
   ]) { const r = configuredFixture(t); mutate(r); reject(r); }
 });
 
-test("every configured shell epoch retains complete private environment and exact SHELL transition", t => {
+test("every configured shell epoch retains complete private environment and exact SHELL transition", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (let index = 0; index < 6; index++) {
     for (const mutate of [
       (line: string, _r: Fixture) => line.replace(quoted("PATH=/usr/bin:/bin"), quoted("OPENROUTER_API_KEY=" + provider)),
@@ -338,7 +338,7 @@ test("every configured shell epoch retains complete private environment and exac
   }
 });
 
-test("activation requires the exact quoted dash handoff from the installed shim bytes", t => {
+test("activation requires the exact quoted dash handoff from the installed shim bytes", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const mutate of [
     (r: Fixture) => change(r, 400, quoted(r.shimDispatch), quoted(r.shimDispatch + "false\n")),
     (r: Fixture) => change(r, 400, "1.0000135 " + exec("/bin/dash", ["/bin/dash", "-c", r.shimDispatch, "gh", ...argv]) + "\n", ""),
@@ -352,7 +352,7 @@ test("activation requires the exact quoted dash handoff from the installed shim 
   ]) { const request = fixture(t); mutate(request); reject(request); }
 });
 
-test("broker dispatch preserves the collector's validated native symlink spelling", t => {
+test("broker dispatch preserves the collector's validated native symlink spelling", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const request = fixture(t), alias = request.native + "-symlink";
   symlinkSync(request.native, alias);
   change(request, 400, quoted(request.native), quoted(alias));
@@ -365,7 +365,7 @@ test("broker dispatch preserves the collector's validated native symlink spellin
   reject(request);
 });
 
-test("strict native trace selects gh among installed startup roles and still rejects another gh collector", t => {
+test("strict native trace selects gh among installed startup roles and still rejects another gh collector", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const r = fixture(t), entry = join(r.lean, "..", "global-run.js"), enabled = join(r.global_root, "enabled");
   writeFileSync(r.prefix + ".900", "1.000000 " + exec(r.node, [r.node, entry, "--shell-entry", enabled, "bash", "/bin/bash", "-i"]) + "\n");
   assert.equal(probe(r).accepted, true);
@@ -377,7 +377,7 @@ test("strict native trace selects gh among installed startup roles and still rej
   reject(r);
 });
 
-test("native graph rejects a sibling gh, late births, dead parents and reused PID edges", t => {
+test("native graph rejects a sibling gh, late births, dead parents and reused PID edges", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const sibling = fixture(t);
   change(sibling, 500, "1.000017 clone(child_stack=NULL, flags=SIGCHLD) = 600\n", "");
   change(sibling, 400, "2.500000 exit_group", "1.000017 clone(child_stack=NULL, flags=SIGCHLD) = 600\n2.500000 exit_group");
@@ -390,7 +390,7 @@ test("native graph rejects a sibling gh, late births, dead parents and reused PI
   ]) { const request = fixture(t); mutate(request); reject(request); }
 });
 
-test("official CLI ancestry requires observed births and the exact unchanged invocation", t => {
+test("official CLI ancestry requires observed births and the exact unchanged invocation", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const mutate of [
     (r: Fixture) => change(r, 100, "1.000002 fork() = 101\n", ""),
     (r: Fixture) => change(r, 102, "1.000005 vfork() = 200\n", ""),
@@ -406,7 +406,7 @@ test("official CLI ancestry requires observed births and the exact unchanged inv
   assert.equal(result.value.officialHarnessExecs, 1);
 });
 
-test("native tmux identity uses the pinned combined socket flag and complete new-session arguments", t => {
+test("native tmux identity uses the pinned combined socket flag and complete new-session arguments", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const mutate of [
     (r: Fixture) => change(r, 200, quoted("-Lopenhands"), quoted("-L") + ", " + quoted("openhands")),
     (r: Fixture) => change(r, 200, quoted("-Lopenhands"), quoted("-Lother")),
@@ -418,7 +418,7 @@ test("native tmux identity uses the pinned combined socket flag and complete new
   ]) { const request = fixture(t); mutate(request); reject(request); }
 });
 
-test("document broker and dispatcher must equal the installed exports, not identifying substrings", t => {
+test("document broker and dispatcher must equal the installed exports, not identifying substrings", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const mutate of [
     (r: Fixture) => change(r, 500, quoted(program.program), quoted(program.program + "puts 'forged bytes'\n")),
     (r: Fixture) => change(r, 500, quoted(program.execScript), quoted('echo forged; exec "$@"')),
@@ -437,7 +437,7 @@ test("document broker and dispatcher must equal the installed exports, not ident
   ]) { const request = fixture(t); mutate(request); reject(request); }
 });
 
-test("persistent shell and native producer retain their exact execution epochs through collection", t => {
+test("persistent shell and native producer retain their exact execution epochs through collection", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const mutate of [
     (r: Fixture) => change(r, 300, "2.700000 exit_group", "1.000019 " + exec("/unrelated/shell", ["shell"]) + "\n2.700000 exit_group"),
     (r: Fixture) => change(r, 300, "2.700000 exit_group", "1.0000215 exit_group"),
@@ -448,7 +448,7 @@ test("persistent shell and native producer retain their exact execution epochs t
   ]) { const request = fixture(t); mutate(request); reject(request); }
 });
 
-test("thread lifetime is bounded without mistaking an ordinary thread exit for process exit", t => {
+test("thread lifetime is bounded without mistaking an ordinary thread exit for process exit", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const ending of ["exit(0) = ?", "+++ exited with 0 +++"]) {
     const ordinary = fixture(t);
     change(ordinary, 101, "2.900000 exit_group", "1.0000041 clone(child_stack=NULL, flags=CLONE_THREAD) = 103\n2.900000 exit_group");
@@ -466,7 +466,7 @@ test("thread lifetime is bounded without mistaking an ordinary thread exit for p
   }
 });
 
-test("native Go exit_group is attributed to its observed runtime thread group", t => {
+test("native Go exit_group is attributed to its observed runtime thread group", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const request = fixture(t);
   change(request, 600, "1.000021 exit_group(0) = ?", "1.0000185 clone(child_stack=NULL, flags=CLONE_THREAD) = 601");
   writeFileSync(request.prefix + ".601", "1.000021 exit_group(0) = ?\n");
@@ -475,7 +475,7 @@ test("native Go exit_group is attributed to its observed runtime thread group", 
   reject(request);
 });
 
-test("unknown birth and private environment failures return fixed messages without source data", t => {
+test("unknown birth and private environment failures return fixed messages without source data", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const mutate of [
     (r: Fixture) => change(r, 102, "vfork() = 200", "vfork() = " + provider),
     (r: Fixture) => change(r, 100, "fork() = 101", "fork() = 2147483648"),
@@ -489,7 +489,7 @@ test("unknown birth and private environment failures return fixed messages witho
   ]) { const request = fixture(t); mutate(request); reject(request); }
 });
 
-test("scoping preserves all lifecycle and complete selected files while dropping unrelated IO", t => {
+test("scoping preserves all lifecycle and complete selected files while dropping unrelated IO", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const request = fixture(t);
   request.scope = true;
   change(request, 100, "1.000002 fork", `1.0000015 read(4</private/config>, ${quoted(provider)}, 1024) = ${provider.length}\n1.000002 fork`);
@@ -510,7 +510,7 @@ test("scoping preserves all lifecycle and complete selected files while dropping
   }
 });
 
-test("scoping cannot repair incomplete, truncated, post-EOF or ambiguous original oracle IO", t => {
+test("scoping cannot repair incomplete, truncated, post-EOF or ambiguous original oracle IO", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   for (const mutate of [
     (r: Fixture) => change(r, 500, "2.400000 exit_group", "1.000023 read(6</dev/pts/ptmx>,  <unfinished ...>\n2.400000 exit_group"),
     (r: Fixture) => change(r, 500, ", 16384) = 7", ", 16384) = 8"),
@@ -520,7 +520,7 @@ test("scoping cannot repair incomplete, truncated, post-EOF or ambiguous origina
   ]) { const request = fixture(t); request.scope = true; mutate(request); reject(request); }
 });
 
-test("reusable observation scoping preserves explicit Codex PID namespace mappings verbatim", t => {
+test("reusable observation scoping preserves explicit Codex PID namespace mappings verbatim", { skip: process.platform === "win32" ? "Validates native Linux trace evidence using POSIX executable, path and process semantics; not a Windows proof" : false }, t => {
   const request = fixture(t);
   request.scope = request.scopeOnly = true;
   const mapped = "clone(child_stack=NULL, flags=CLONE_NEWPID|SIGCHLD) = 7 /* 400 in strace's PID NS */";
