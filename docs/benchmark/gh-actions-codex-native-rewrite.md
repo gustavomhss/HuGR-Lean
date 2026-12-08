@@ -28,3 +28,9 @@ integration or a GH compact result. Explicit approval and sandbox preservation
 must be separately proven on the eventual real broker route. Keep the pinned
 0.118.0 failures and all prior gates; a newer host is a separate support
 scope, not evidence that the original version passed.
+
+## 2026-12-08: marker feasibility and correlation challenge
+
+[47984868621/1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/47984868621/attempts/1) completed all jobs; log reports five successful marker cases and `observed_official_native_hook_rewrite`. Artifact 16134535885, advertised SHA-256 c0684a02b0a3cc5b735b159e537deae98751f9ec65539fd4fe240d83afa97f1f, 1,139 bytes; independent archive verification is scheduled in the next isolated workflow. This does not qualify compression or the original 0.118.0 host.
+
+The old hook side-effect lease design has a fundamental remaining correlation question: a failed/absent hook cannot attach its call identity to the unmodified child; a unique pending record keyed by literal text is not proof that the claiming child is its recipient. Do not implement automatic admission on that basis. Test the separate official 0.174.0 rewrite boundary with two identical commands in one native turn; distinct native IDs, exact output correlation, one failing hook (exit, malformed output, timeout), no shared lease and no artificial stdin. Record whether hook executions actually overlap, without interpreting a serialized observation as a race proof. This challenge does not authorize production or replace the original version gates. An explicit rewritten invocation still needs exact argv, actual broker/recovery, same-invocation oracle, group/signal and model evidence, plus unchanged permission/sandbox qualification.
