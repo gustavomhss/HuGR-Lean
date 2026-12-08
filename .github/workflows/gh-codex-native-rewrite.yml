@@ -6,25 +6,25 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: gh-native-rewrite-8959c41a3fe38fae46895ce3dbc6b536524eb520
+  group: gh-native-rewrite-c7dfb4e49970b12f925c73c45091388ca4712f7b
   cancel-in-progress: false
 jobs:
   native-rewrite:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      CANDIDATE_SHA: 8959c41a3fe38fae46895ce3dbc6b536524eb520
+      CANDIDATE_SHA: c7dfb4e49970b12f925c73c45091388ca4712f7b
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 8959c41a3fe38fae46895ce3dbc6b536524eb520
+          ref: c7dfb4e49970b12f925c73c45091388ca4712f7b
           fetch-depth: 0
           persist-credentials: false
       - name: Provision exact released official Codex
         run: |
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           test "$GITHUB_RUN_ATTEMPT" = 1
-          test "$(git rev-parse HEAD^{tree})" = 73de21d7ab647eb29c273b41adfb74b35ba8a125
+          test "$(git rev-parse HEAD^{tree})" = 48bc082cbd2141c939f8941e9e57f9e562f6ce40
           CAPTURE_DIR="$RUNNER_TEMP/lean-native-rewrite-private"
           EVIDENCE_DIR="$RUNNER_TEMP/lean-native-rewrite-evidence"
           TOOLS_DIR="$RUNNER_TEMP/lean-native-rewrite-tools"
@@ -41,6 +41,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gh-codex-native-rewrite-8959c41a3fe38fae46895ce3dbc6b536524eb520
+          name: gh-codex-native-rewrite-c7dfb4e49970b12f925c73c45091388ca4712f7b
           path: ${{ runner.temp }}/lean-native-rewrite-evidence
           if-no-files-found: error
