@@ -1,0 +1,100 @@
+name: GH Codex ordinary direct boundary observations
+on:
+  push:
+    branches: [codex/lean-gh-codex-direct-boundary-20261207]
+    paths: ['.github/workflows/gh-codex-direct-boundary.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gh-direct-057c6ea99702ebbfe375a83ae6212271eae2e0ac
+  cancel-in-progress: false
+jobs:
+  direct-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [sandbox, model]
+    env:
+      CANDIDATE_SHA: 057c6ea99702ebbfe375a83ae6212271eae2e0ac
+      GH_TOKEN: ${{ github.token }}
+      GH_PROMPT_DISABLED: '1'
+      GH_PAGER: cat
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 057c6ea99702ebbfe375a83ae6212271eae2e0ac
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Provision the pinned native harness and command
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD:.github/workflows/gh-actions-logs.yml)" = bfc634960e91d33f57e814341755b5d68dd40fa2
+          test "$(git rev-parse HEAD^{tree})" = 0184df5ca7e2590dc205dee6d8b228c0e0eddea4
+          CAPTURE_DIR="$RUNNER_TEMP/gh-codex-private-captures"
+          EVIDENCE_DIR="$RUNNER_TEMP/gh-codex-evidence"
+          printf '%s\n' "CAPTURE_DIR=$CAPTURE_DIR" "EVIDENCE_DIR=$EVIDENCE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CAPTURE_DIR" "$EVIDENCE_DIR" "$RUNNER_TEMP/gh-codex-tools"
+          chmod 700 "$CAPTURE_DIR"
+          python3 - <<'PY'
+          import json, os, pathlib
+          keys = ("CANDIDATE_SHA", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_REPOSITORY")
+          directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / next(x for x in ("gh-actions-evidence", "gh-codex-evidence", "gh-openhands-evidence") if (pathlib.Path(os.environ["RUNNER_TEMP"]) / x).is_dir())
+          (directory / "integration-empirical-provenance.json").write_text(json.dumps({k: os.environ[k] for k in keys}, indent=2)+"\n")
+          PY
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby zsh strace bubblewrap
+          curl -fsSL --retry 2 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-codex-tools/gh.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-codex-tools/gh.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-codex-tools/gh.tar.gz" -C "$RUNNER_TEMP/gh-codex-tools"
+          sudo ln -sfn "$RUNNER_TEMP/gh-codex-tools/gh_2.79.0_linux_amd64/bin/gh" /usr/local/bin/gh
+          curl -fsSL --retry 2 https://github.com/openai/codex/releases/download/rust-v0.118.0/codex-x86_64-unknown-linux-musl.tar.gz -o "$RUNNER_TEMP/gh-codex-tools/codex.tar.gz"
+          echo 'e707ea65d7bbbc46a04afe731bf3c14a5b77522100cebf8bb93cffb95cf4610b  '"$RUNNER_TEMP/gh-codex-tools/codex.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-codex-tools/codex.tar.gz" -C "$RUNNER_TEMP/gh-codex-tools"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Pack and install the exact candidate
+        id: package
+        shell: bash
+        run: |
+          node scripts/gh-actions-package.mjs
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = json.loads((Path(os.environ["EVIDENCE_DIR"]) / "package-provenance.json").read_text())
+          assert p["source"] == os.environ["CANDIDATE_SHA"]
+          assert p["bytes"] == 416979
+          assert p["sha256"] == "d0d35466dc42d7a4a992a8c4ce863010a0a1c9a33fd7b7fa0cb32a27ea7886d5"
+          PY
+      - name: Verify original interactive transcript tests and direct diagnostic syntax
+        run: |
+          python3 -m py_compile scripts/gh-actions-codex-direct-boundary.py scripts/gh-actions-codex-smoke.py
+          node --import tsx --test tests/gh-actions-codex-proof.test.ts
+      - name: Observe ordinary direct command deterministically without model
+        if: matrix.mode == 'sandbox'
+        run: |
+          python3 scripts/gh-actions-codex-direct-boundary.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" \
+            --codex-bin "$RUNNER_TEMP/gh-codex-tools/codex-x86_64-unknown-linux-musl" --mode sandbox
+      - name: Observe normal native Codex command with the existing model route
+        if: matrix.mode == 'model'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          python3 scripts/gh-actions-codex-direct-boundary.py "$(command -v node)" "$INSTALLED_PACKAGE/dist/cli/index.js" \
+            --codex-bin "$RUNNER_TEMP/gh-codex-tools/codex-x86_64-unknown-linux-musl" --mode model \
+            --model 'nvidia/nemotron-3.5-super-vl:free'
+      - name: Retain bounded diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-codex-direct-${{ matrix.mode }}-057c6ea99702ebbfe375a83ae6212271eae2e0ac
+          path: ${{ runner.temp }}/gh-codex-evidence
+          if-no-files-found: error
