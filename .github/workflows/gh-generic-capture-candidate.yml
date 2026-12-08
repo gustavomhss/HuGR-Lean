@@ -39,6 +39,12 @@ jobs:
         run: |
           command -v strace >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y strace; }
           node scripts/gh-actions-generic-capture-smoke.mjs
+      - name: Kill generic capture preservation mutants and restore installed copy
+        run: node scripts/gh-actions-generic-mutation-probe.mjs
+      - name: Verify current documentation and architecture
+        run: |
+          node scripts/check-documentation.mjs
+          node --import tsx --test tests/architecture-ledger.test.ts
       - name: Provision pinned real GitHub CLI and tokenizer
         run: |
           mkdir -p "$RUNNER_TEMP/gh-generic-tools"

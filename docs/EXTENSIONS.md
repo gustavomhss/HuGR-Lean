@@ -159,9 +159,28 @@ Linux foreground Bash/Zsh and kubectl 1.32.2 / 1.37.0 are exercised. The optiona
 
 The [complete profile and automatic-reducer inventory](COVERAGE.md) lists individual admitted formats, exact-preservation-only families, all producer pins and negative controls. The [terminal manual](../src/cli/MANUAL.md) describes numbered ripgrep, Bun, TypeScript, Vite, Vitest, ESLint and supported package-script paths. The [structured interface](STRUCTURED-TOOLS.md) is opt-in and is not evidence of automatic interception. The [OpenCode manual](../src/opencode/MANUAL.md) covers native tools, MCP, summarize/lossless modes and recall. These are separate routes; don't infer that all tools or flags in a family are compressed.
 
-## Not yet product coverage
+### GitHub Actions matrix logs
 
-The post-snapshot delivery #217 integrated [GitHub Actions matrix logs](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) for the qualified foreground terminal route, not the published v0.7.0 package. Ordinary non-TTY routes stay native.
+Delivery #217 adds the qualified foreground terminal route, not the published
+v0.7.0 package. The separately qualified #233 candidate reuses the existing
+generic Linux Bash captured-shell entry after one activation. Keep the same
+commands:
+
+```sh
+gh run view 47482515888 --log -R cli/cli
+gh run view 47482515888 --log-failed -R cli/cli
+```
+
+A managed capture requires the exact supported shell and descriptor boundary;
+ordinary direct producer calls, pipes and redirects remain native. A compact
+view contains original failure locations and a `gh-actions:ID` receipt. Recall
+the complete original using `hugr-lean recall gh-actions:ID`. On the pinned
+real jq matrix, the global managed shell reduced 2,034,193 local output tokens
+to 3,293 (99.84%), with exact readback. This is not a universal or complete-session
+measurement. [Supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) ·
+[exact qualification](plans/GH-GENERIC-CAPTURE-CANDIDATE.md).
+
+## Not yet product coverage
 
 [Kafka and multi-hop](RESEARCH.md#kafka-and-multi-hop), [request-level and Git context compression](RESEARCH.md#complete-request-and-git-context-compression), and [event streams](RESEARCH.md#cdp-websocket-and-sse-events) have different research or open-PR dispositions. Do not advertise or activate them as released features.
 

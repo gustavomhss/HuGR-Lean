@@ -116,3 +116,55 @@ native bytes; both actual source routes use controlled descriptors.
 ### Fixture correction and independent observation
 
 Run [48059854264](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48059854264) failed the same global-entry gate at 5,823,771 bytes. Source inspection found that the previous fixture generated `/proc/$/fd` instead of `/proc/$$/fd`, so the cleanup and initial descriptor inventory did not establish their asserted boundary. This is a test defect, not yet the proven cause of the production decline. Fix the literal, assert the actual remaining descriptor inventory, and retain sanitized execve route diagnostics even if the compact assertion fails. Compare traced and untraced installed calls. No production changes or relaxation of inherited-descriptor checks.
+
+## Qualified global-entry snapshot
+
+Exact tested source `0c09c33216382e5f014f7c93d4d5ed04f58f32fd`:
+[focused Linux run 48061666694](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48061666694)
+and [full deterministic run 48061666751](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48061666751)
+both concluded success. This is a new qualification of the explicitly selected
+generic shell, not a reclassification of the ordinary Codex direct negatives.
+
+- The actual CI inherited descriptors were 0, 1, 142, 145, 2. The corrected
+  fixture measured only 0, 1, 2 after setup. The traced and untraced configured
+  entry after one activation both produced 6,931 bytes from 5,823,771 synthetic
+  bytes and recalled the exact original. Deliberate fd142, native producer
+  shim, ordinary PATH alias, internal and outer FIFO pipes, and redirection
+  retained native output. Existing and new callers after `off` retained the
+  original. All 49 installed scenarios passed, including 4 compact calls.
+- Genuine jq run 46908238911 attempt 1: 5,079,086 native bytes -> 8,629 bytes
+  in each generic entry. Original/recall SHA-256:
+  `fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9`.
+  Each call observed one native gh execution with unchanged argv; 38 rows in
+  26 excerpts verified by the independent source oracle. o200k_base
+  2,034,193 native output tokens -> 3,295 (explicit shell) or 3,293 (global
+  shell), 99.84% rounded reduction. No complete-session or model accuracy
+  measurement.
+- Full general suite: 3,002 tests, 2,998 passed, 0 failed, 4 skips.
+  Research partition and 19 preservation mutations (original sources
+  restored) also passed, as did installed PTY/session/handler checks.
+- [Focused evidence artifact 16167103304](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48061666694/artifacts/16167103304),
+  3,562 bytes, advertised digest
+  `9460a25784fa364d7deec38ea0492bd06405ce296b8b926c4b253c15ab36cec5`;
+  [deterministic artifact 16168494056](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48061666751/artifacts/16168494056),
+  and [research artifact 16166799628](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48061666751/artifacts/16166799628).
+  Counts and results are read from completed CI logs; artifact identities are
+  GitHub metadata, not an independently verified download.
+
+The failed intermediate fixture `c1655b4` is retained in
+[48061601077](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48061601077);
+its independent ordinary-descriptor check observed the two extra inherited
+descriptors. The exact next head corrected the Bash PID expansion without
+relaxing the native bootstrap.
+
+## Review boundary
+
+The evidence supports the bounded generic capture contract only. Global
+activation automatically advertises a managed shell to callers that honor
+`SHELL`; it does not alter the ordinary non-TTY `gh` shim or all consumers.
+Arbitrary consumers on sockets are not authenticated or inferred. A caller
+requiring raw bytes can use the unmanaged native shell or turn global capture
+off. No additional integration or permission changes are involved. Existing
+foreground evidence remains historical, and no new agent/model claim is made.
+Requalification of the exact documentation-aligned final tree and lead review
+are required before merge; release #232 has its own separate gate.

@@ -22,8 +22,14 @@ pure profile and recovery contracts. One package, one native activation model.
   process/stream contract. Producer grammar, completeness, termination and
   output destination must all be qualified. A host name, environment marker,
   mutable argv, ancestry, namespace or descriptor shape is not sufficient
-  authority. Pipes, redirections and ambiguous destinations keep their exact
-  native behavior. Do not infer that an arbitrary pipe belongs to an LLM.
+  authority. Ordinary pipes, redirections and ambiguous destinations keep
+  their exact native behavior. Do not infer that an arbitrary pipe belongs to
+  an LLM. Selection of Lean's existing generic captured-shell entry is an
+  opt-in to its bounded display contract, not evidence of a particular
+  consumer identity. Its qualified capture transport may produce a compact
+  display; a caller requiring raw machine-readable stdout must use the native
+  shell or disable the capture. Do not extend that contract to an arbitrary
+  producer invocation based on socket shape.
 - Capture each producer once; no replay of the original invocation on failure.
   Preserve unknown, unsupported, incomplete and failed output. Where the view
   omits bytes, retain the original and verify exact readback before replacement.
@@ -44,11 +50,23 @@ pure profile and recovery contracts. One package, one native activation model.
 ## GH Actions correction
 
 Delivery [#217](https://github.com/gustavomhss/HuGR-Lean/pull/217) is intact.
-The `gh` wrapper retains only its qualified foreground-terminal compaction
-path and otherwise replaces itself with the native execution path. Ordinary
+The `gh` producer shim retains only its qualified foreground-terminal
+compaction path and otherwise replaces itself with native execution. Ordinary
 non-TTY direct execution remains passthrough. Tests exercise direct pipes,
 last-stage pipelines, redirection, descriptor duplication, compounds and
 nonzero exit even with synthetic harness environment hints.
+
+The bounded [generic shell follow-up](plans/GH-GENERIC-CAPTURE-CANDIDATE.md)
+(#233) separately qualifies the existing captured-shell entry on Linux Bash:
+one literal non-login invocation, null stdin, distinct output sockets,
+complete successful stdout, empty stderr and verified raw recovery. It uses
+the same report/recovery code and the existing independent shell relay.
+`hugr-lean on` advertises the existing preserving configured shell; a caller
+that honors that entry opts into capture under its documented contract.
+Explicit `hugr-lean-shell` and inherited `SHELL` after `launch` use the same
+report. Native Bash/sh PATH aliases, ordinary FIFO pipes and output files do
+not acquire this GH capture authority. No generic socket-consumer identity or
+universal agent support is established.
 
 The experimental native Codex hook [#230](https://github.com/gustavomhss/HuGR-Lean/pull/230)
 was rejected and closed unmerged by product-owner direction. Its [permission
