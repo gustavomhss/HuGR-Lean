@@ -94,6 +94,18 @@ class ArchiveTest(unittest.TestCase):
         self.write(alter_metadata=lambda r:r.update(integrity="sha512-bad"))
         with self.assertRaisesRegex(ValueError,"npm integrity mismatch"): self.check()
 
+    def test_repository_only_document_link_rejected(self):
+        self.members["README.md"] = b"[missing](docs/RELEASE.md)\n"
+        self.write()
+        with self.assertRaisesRegex(ValueError, "Broken packaged documentation link"):
+            self.check()
+
+    def test_packaged_link_and_repository_url_admitted(self):
+        self.members["README.md"] = b"[notice](NOTICE)\n[manual](https://github.com/example/repo/blob/main/docs/MANUAL.md)\n"
+        self.members["docs/BENCHMARK_REAL.md"] = b"[readme](../README.md#install)\n"
+        self.write()
+        self.assertEqual(self.check()["files"], len(self.members))
+
     def test_missing_notice(self):
         del self.members["NOTICE"]; self.write()
         with self.assertRaisesRegex(ValueError,"Required package files missing"): self.check()

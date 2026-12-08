@@ -8,7 +8,7 @@ Do not open a public issue for an unfixed vulnerability. You should get a reply 
 
 Supported version: the latest published release. Release provenance establishes origin, not
 absence of defects; the [delivery status](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DELIVERY.md)
-describes known limitations of published 0.4.0.
+distinguishes the current published version from historical limitations of 0.4.0 and later unreleased source.
 
 ## Data flow
 
@@ -46,6 +46,38 @@ describes known limitations of published 0.4.0.
 - Host-side truncation happens before this package sees output. Recovery returns only the text
   captured at that boundary, not data the host already omitted. Expiry, eviction and storage
   errors can make recovery unavailable.
+
+### Separate GitHub Actions log storage (unreleased candidate)
+
+The matrix-log candidate (#217) is not part of published v0.7.0. On its
+admitted terminal route it saves the entire original merged PTY stream before
+showing a compact view. This includes any private workflow output or credentials
+that the native CLI emitted. GitHub masking is not a guarantee of secret removal.
+The recovery records are plaintext in a separate local directory,
+`~/.cache/hugr-lean/gh-actions`, with 64 MiB serialized admission capacity,
+seven-day lazy TTL, owner-only POSIX modes and no eviction of unexpired entries.
+If verified storage cannot accept the original, the command stays native.
+
+The OpenCode `"raw": false` option controls the plugin only; it does not disable
+this separate terminal recovery route. Ordinary `hugr-lean raw purge` selects
+the default summary store, not the GitHub Actions store. On the candidate's
+supported POSIX route, users may inspect that store explicitly:
+
+```sh
+hugr-lean raw list --directory "$HOME/.cache/hugr-lean/gh-actions"
+```
+
+To delete all validated records there, only when no active command is writing
+to that store and the user intends to discard their recovery evidence:
+
+```sh
+hugr-lean raw purge --directory "$HOME/.cache/hugr-lean/gh-actions"
+```
+
+This is not secure erasure and does not delete other copies or backups. Use
+native output rather than activation when local original retention is not
+acceptable. Neither a compact log nor its receipt authorizes sharing private
+workflow data with another service. See the [candidate's recovery contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#github-actions-matrix-logs-unreleased-candidate).
 
 ## Distribution
 

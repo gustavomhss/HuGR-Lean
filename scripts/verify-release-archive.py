@@ -5,6 +5,7 @@ import base64
 import hashlib
 import json
 import pathlib
+import posixpath
 import re
 import tarfile
 
@@ -36,6 +37,29 @@ def allowed(name):
     return (name in ROOT_FILES or
             (parts[0] in {"dist", "licenses"} and len(parts) > 1) or
             (len(parts) >= 3 and parts[0] == "fixtures" and parts[-1] == "SOURCES.md"))
+
+# The main user-facing Markdown files are shipped, while most repository
+# manuals and benchmark inputs are deliberately not. Check inline local links
+# against the actual package inventory, not just the checkout.
+PUBLIC_DOCS = {"README.md", "SECURITY.md", "CHANGELOG.md", "docs/BENCHMARK_REAL.md"}
+
+def verify_public_doc_links(name, body, inventory):
+    fence = None
+    for line in body.decode("utf-8").splitlines():
+        marker = re.match(r"^ {0,3}(\x60{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence) and not marker[2].strip():
+                fence = None
+            continue
+        if marker:
+            fence = marker[1]
+            continue
+        for ref in re.findall(r"\]\(([^)\s]+)\)", line):
+            if ref.startswith("#") or re.match(r"^(?:https?://|mailto:)", ref, re.I):
+                continue
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(name), ref.split("#", 1)[0]))
+            require(target in inventory, "Broken packaged documentation link: " + name + " -> " + ref)
+    require(fence is None, "Unclosed packaged documentation fence: " + name)
 
 def verify(directory, candidate, version, sha256, source=None):
     directory = pathlib.Path(directory)
@@ -79,6 +103,8 @@ def verify(directory, candidate, version, sha256, source=None):
             require(len(body) == member.size, "Truncated archive member")
             if name == "package.json":
                 manifest = json.loads(body)
+            if name in PUBLIC_DOCS:
+                verify_public_doc_links(name, body, expected)
             if source is not None:
                 original = pathlib.Path(source)/name
                 require(regular_bytes(original) == body, "Archive differs from source/build: "+name)

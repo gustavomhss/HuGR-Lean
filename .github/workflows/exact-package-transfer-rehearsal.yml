@@ -1,7 +1,7 @@
 name: Exact package transfer rehearsal (no publication)
 on:
   push:
-    branches: [audit/lean-gh217-premerge-20261208]
+    branches: [audit/lean-gh217-premerge-20261208, audit/lean-registry-readback-20261208]
 permissions:
   contents: read
 jobs:
@@ -41,7 +41,6 @@ jobs:
           python3 scripts/verify-release-archive.py "$stage" "$CANDIDATE" "$VERSION" "$ARCHIVE_DIGEST"
 
   version-drift:
-    if: github.ref_name == 'audit/lean-gh217-premerge-20261208'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

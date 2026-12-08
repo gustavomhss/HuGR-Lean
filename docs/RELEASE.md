@@ -59,7 +59,7 @@ helper. Direct npm packing of the repository can implicitly include nested fixtu
 README and LICENSE files; it is not the publication route. The canonical pack
 script [pack-release-candidate.sh](../scripts/pack-release-candidate.sh)
 then independently inspects the archive inventory, compares every member
-to the checked source/build, checks package and npm integrity metadata, and runs
+to the checked source/build, checks inline local links in the four shipped public Markdown documents against the actual package inventory, checks package and npm integrity metadata, and runs
 the existing installed corpus/API/plugin/raw/CLI smoke against a byte-identical
 copy of that exact archive. It retains the tarball, npm pack metadata, checksum
 and source identity. The required [native release gate](../.github/workflows/release-native-checks.yml)
@@ -90,7 +90,7 @@ only accepted routes out of pending/research status. Keep prior release and
 benchmark identities immutable, update the manifest and lockfile together, and
 write the corresponding dated changelog and release notes. Re-run the relevant
 installed-host gates on the final candidate. A Linux-only rehearsal is not a
-three-platform release or evidence of universal host support.
+three-platform release or evidence of universal host support. Before publication, independently review the public source snapshot and retained evidence for credentials, private information, third-party license/notice obligations, and archive retention. A bounded pattern screen is not a complete history or license clearance; unresolved findings block release.
 
 npm publication and GitHub release creation are separate operations. If npm
 succeeds but registry readback or release creation fails, do not rerun publication
