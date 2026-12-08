@@ -7,22 +7,24 @@ import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
 import { matchTurboCommand } from "../profiles/turbo.js";
 import { restoreIgnoredSignal } from "./launch.js";
+import { admittedGhActionsShellCommand, ghActionsShellReport } from "./gh-actions.js";
 import { admitKubectlPodsJson } from "./kubectl-native.js";
 import { admittedKubectlShellCommand, type KubectlShellEntry } from "./kubectl-shell.js";
 
 const relayEntry = fileURLToPath(new URL("./shell-relay.js", import.meta.url));
 const drainGraceMs = 150;
 const forwardedSignals = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
-type Signal = typeof forwardedSignals[number];
+type Signal = typeof forwardedSignals[number] | "SIGQUIT";
 type Exit = { code: number | null; signal: NodeJS.Signals | null };
 
-export function admittedShellCommand(args: readonly string[], entry?: KubectlShellEntry): string | undefined {
+export function admittedShellCommand(args: readonly string[], entry?: KubectlShellEntry, capturedShell?: string): string | undefined {
   if (process.platform === "win32" || [0, 1, 2].some(isatty)) return;
   const command = args.length === 2 && (args[0] === "-c" || args[0] === "-lc") ? args[1]
     : args.length === 3 && args[0] === "-l" && args[1] === "-c" ? args[2] : undefined;
   if (command === undefined) return;
   const argv = tokenizeCommand(command);
   if (!argv) return;
+  if (argv[0] === "gh") return admittedGhActionsShellCommand(args, capturedShell);
   if (admitKubectlPodsJson(argv)) return admittedKubectlShellCommand(args, entry);
   const profile = getProfiles().find((candidate) => candidate.match(argv));
   if (!profile) return;
@@ -87,14 +89,23 @@ export async function runObserved(executable: string, args: string[], options: {
   mergeOutput?: boolean;
 }): Promise<Exit> {
   let child: ChildProcess | undefined;
-  let interrupted: Signal | undefined;
+  let interrupted: Signal | undefined, lateSignal: Signal | undefined;
+  let nativeExited = false;
+  const { command, argv0, env, mergeOutput } = options;
+  const document = command === undefined ? undefined : ghActionsShellReport(command);
+  let capture: Awaited<ReturnType<typeof startRelay>>;
+  const signals: readonly Signal[] = document ? [...forwardedSignals, "SIGQUIT"] : forwardedSignals;
   const forward = (signal: Signal) => {
     interrupted ??= signal;
-    child?.kill(signal);
+    if (document && nativeExited) lateSignal ??= signal;
+    else child?.kill(signal);
+    if (document && capture?.relay.connected) {
+      try { capture.relay.send({ cancel: true }, () => {}); }
+      catch { /* A disconnected relay retains the original. */ }
+    }
   };
-  for (const signal of forwardedSignals) process.on(signal, forward);
-  const { command, argv0, env, mergeOutput } = options;
-  const capture = command === undefined ? undefined : await startRelay(command);
+  for (const signal of signals) process.on(signal, forward);
+  capture = command === undefined ? undefined : await startRelay(command);
   let exit: Exit = { code: null, signal: null };
   try {
     if (!interrupted) {
@@ -112,6 +123,7 @@ export async function runObserved(executable: string, args: string[], options: {
       capture?.stdout.destroy();
       capture?.stderr?.destroy();
       exit = await exited;
+      nativeExited = true;
     }
   } finally {
     if (capture) {
@@ -120,16 +132,25 @@ export async function runObserved(executable: string, args: string[], options: {
       // A descendant can hold a writer after the shell exits. Authorize a reduction
       // only after the relay reports EOF while this process is still alive.
       const drained = exit.code === 0 && await within(capture.drained, drainGraceMs);
+      const code = drained && !interrupted ? 0 : null;
       if (capture.relay.connected) {
-        const code = drained && !interrupted ? 0 : null;
         await new Promise<void>((resolve) => capture.relay.send({ code }, () => resolve()));
-        if (capture.relay.connected) capture.relay.disconnect();
+        if (!document && capture.relay.connected) capture.relay.disconnect();
       }
-      // A background writer may keep the relay alive. Preserve the command's return
-      // path and let the relay finish streaming outside the original process group.
-      if (!await within(capture.finished.then(() => true), drainGraceMs)) capture.relay.unref();
+      // A document reducer can perform bounded exact save/readback. Keep its
+      // control channel open until delivery, or cancel and leave original bytes
+      // to the independent relay. Other profiles retain the previous drain grace.
+      const grace = document && code === 0 ? (document.document?.replyMs ?? 2000) + 2000 : drainGraceMs;
+      const finished = await within(capture.finished.then(() => true), grace);
+      if (capture.relay.connected) capture.relay.disconnect();
+      if (!finished) capture.relay.unref();
     }
-    for (const signal of forwardedSignals) process.off(signal, forward);
+    for (const signal of signals) process.off(signal, forward);
+  }
+  if (document) {
+    const pending = lateSignal ?? (!nativeExited ? interrupted : undefined);
+    return pending && (exit.code === null || exit.code === 0) && !exit.signal
+      ? { code: null, signal: pending } : exit;
   }
   return interrupted && (exit.code === null || exit.code === 0) && !exit.signal
     ? { code: null, signal: interrupted } : exit;

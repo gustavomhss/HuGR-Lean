@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { fstatSync, realpathSync, statSync } from "node:fs";
+import { tokenizeCommand } from "../core/command.js";
 import { createGhActionsView } from "../profiles/gh-actions.js";
 import { RawStore } from "../raw/index.js";
 import type { TerminalDocumentReport } from "./foreground-terminal.js";
@@ -69,4 +71,28 @@ export function ghActionsTerminalReport(args: readonly string[], recovery?: Reco
       }
     },
   };
+}
+
+/** Existing generic captured-shell boundary, not a producer-shim or host-identity heuristic. */
+export function ghActionsShellReport(command: string): TerminalDocumentReport | undefined {
+  const argv = tokenizeCommand(command);
+  return argv?.[0] === "gh" ? ghActionsTerminalReport(argv.slice(1)) : undefined;
+}
+
+export function admittedGhActionsShellCommand(args: readonly string[], shell?: string): string | undefined {
+  const command = args[1];
+  if (process.platform !== "linux" || !shell || args.length !== 2 || args[0] !== "-c" ||
+      !command || !ghActionsShellReport(command)) return;
+  // A startup-capable shell can resolve a different command or change descriptors.
+  if (Object.keys(process.env).some(key => /^(?:BASH_|SSH_|SSH2_)/u.test(key) ||
+      ["ENV", "SHELLOPTS", "BASHOPTS", "POSIXLY_CORRECT", "REMOTEHOST"].includes(key))) return;
+  try {
+    if (realpathSync(shell) !== realpathSync("/bin/bash")) return;
+    const input = fstatSync(0, { bigint: true }), nil = statSync("/dev/null", { bigint: true });
+    const out = fstatSync(1, { bigint: true }), err = fstatSync(2, { bigint: true });
+    if (!input.isCharacterDevice() || input.dev !== nil.dev || input.ino !== nil.ino ||
+        ![out, err].every(fd => fd.isFIFO() || fd.isSocket()) ||
+        out.dev === err.dev && out.ino === err.ino) return;
+    return command;
+  } catch { return; }
 }

@@ -1,0 +1,46 @@
+name: GH generic captured-process candidate - Linux
+on:
+  push:
+    branches: [codex/lean-gh-generic-capture-20261208]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gh-generic-capture-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  installed-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Bind exact source and evidence directory
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          mkdir -p "$RUNNER_TEMP/gh-generic-evidence"
+          echo "EVIDENCE_DIR=$RUNNER_TEMP/gh-generic-evidence" >> "$GITHUB_ENV"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run structure
+      - run: npm run build
+      - name: Pack and install the exact candidate
+        run: node scripts/gh-actions-package.mjs
+      - name: Exercise the installed generic captured-process boundary
+        run: node scripts/gh-actions-generic-capture-smoke.mjs
+      - name: Retain bounded proof and package identity
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gh-generic-capture-${{ github.sha }}
+          path: ${{ runner.temp }}/gh-generic-evidence
+          if-no-files-found: error

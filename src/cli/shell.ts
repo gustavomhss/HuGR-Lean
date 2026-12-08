@@ -19,7 +19,10 @@ try {
     delete env.HUGR_LEAN_LAUNCH_ARGV0;
   }
   finishObserved(await runObserved(shell, args, {
-    command: admittedShellCommand(args), env, argv0: argv0 === "sh" || argv0 === "bash" ? argv0 : undefined,
+    // The explicit generic SHELL entry owns the complete captured command.
+    // PATH aliases are ordinary shell invocations, not capture authority.
+    command: admittedShellCommand(args, undefined, argv0 === "sh" || argv0 === "bash" ? undefined : shell),
+    env, argv0: argv0 === "sh" || argv0 === "bash" ? argv0 : undefined,
   }));
 } catch (error) {
   const message = error instanceof Error ? error.message : String(error);
