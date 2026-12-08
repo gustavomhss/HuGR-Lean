@@ -8,9 +8,9 @@ The [native process contract](../../docs/NATIVE-PROCESS-CONTRACT.md) governs act
 no per-harness tool hook, command rewrite or policy workaround. If the actual process
 and stream boundary is not qualified, keep native execution and output.
 
-Requires Node 22+. Install with `npm install -g hugr-lean@0.8.0`, or build the
+Requires Node 22+. Install with `npm install -g hugr-lean@0.8.0` after publication, or build the
 checkout and run `node dist/cli/index.js`. `tests/cli.test.ts` exercises the compiled entry;
-clean-installed package/bin smoke is separate. This manual also describes delivery-branch routes not present in the published v0.7.0 package: Docker, Turborepo, HTTP JSON and Kubernetes pod JSON. See the [extension guide](../../docs/EXTENSIONS.md) for an isolated preview setup and [delivery status](../../docs/DELIVERY.md) for the release boundary.
+clean-installed package/bin smoke is separate. This manual also describes delivery-branch routes not present in the published v0.7.0 package: Docker, Turborepo, HTTP JSON, Kubernetes pod JSON and GitHub Actions matrix logs. See the [extension guide](../../docs/EXTENSIONS.md) for an isolated preview setup and [delivery status](../../docs/DELIVERY.md) for the release boundary.
 
 ```text
 hugr-lean filter --command 'cargo build' [--exit-code 0] [--complete] [--terminal-rendered]
@@ -420,9 +420,19 @@ collector preserves that native result. A signal received after acknowledgement
 of native exit can still interrupt pending output processing or receipt readback.
 Every received signal prevents publication of a compact replacement.
 
-Pipes, redirections,
-non-PTY shell tools, interactive selection without an ID, summaries, JSON, help
-and unsupported argument forms retain the native path. Giving both run ID and
+The separately qualified, merged #233 delivery-source extension also supports the
+existing generic captured-shell entry on Linux Bash, without a TTY. After
+`hugr-lean on`, a caller that uses the advertised configured `SHELL` can
+capture the same command. The existing explicit `hugr-lean-shell` and
+`hugr-lean launch` inherited shell entry share this path. It requires a
+literal non-login `-c` command, null stdin, distinct output sockets, no
+startup overrides, and successful complete stdout with empty stderr. The
+global preserving entry must pass its existing native preflight (including
+no extra inherited descriptors). No extra per-host installation is needed.
+
+Ordinary non-TTY producer-shim calls, unmanaged shells, PATH shell aliases,
+FIFO pipes, redirections, interactive selection without an ID, summaries,
+JSON, help and unsupported argument forms retain the native path. Giving both run ID and
 job ID also stays native, including `gh`'s warning that it ignores the run ID.
 Numeric `--job`/`-j`, `--attempt`/`-a`, and `--repo`/`-R` are accepted after
 `run view`; long options also accept `--name=value`. Duplicate or ambiguous
@@ -454,18 +464,26 @@ receipts from eviction or shorter TTL in the ordinary summary store.
 Storage failure, capacity exhaustion, invalid
 encoding or unrecognized framing releases the native original.
 
-This route has a 16 MiB capture limit, a two-second output inactivity limit,
-and a twelve-second broker response deadline. Beyond a limit the broker releases
-the original. The independent broker owns those bytes through collector death;
-only a complete replacement frame can replace them. After a stalled receipt is
-abandoned, the wrapper exits only after the broker finishes terminal delivery;
-existing RawStore dead-owner recovery handles any interrupted local save.
+Both routes have a 16 MiB capture limit, a two-second output inactivity limit,
+and a twelve-second reduction deadline. Beyond a limit the collector releases
+the original. The foreground document broker and generic shell relay own their
+captured bytes independently of the wrapper. The foreground broker requires a
+complete replacement frame; the shell relay requires successful EOF, a
+noncancelled status and exact verified readback before replacement. Pending
+recovery interrupted after native exit returns original output and preserves
+the signal. Existing RawStore dead-owner recovery handles interrupted local
+saves.
 
 The pure view is internal and is not registered in the conservative
-`hugr-lean filter` profile registry. The same verified recovery contract would
-be required before admitting an additional host route. Ordinary non-PTY Codex, OpenCode and other unqualified host tools therefore remain native;
-a shell command string, local process metadata and pipe-shaped descriptors do not prove semantic
-command authority. See the [supported scope](../../docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md).
+`hugr-lean filter` profile registry. The generic captured-shell contract is a
+display opt-in, not a native stdout protocol or evidence of a particular host.
+Consumers that require exact native stdout should select the unmanaged native
+shell or disable the managed capture. Ordinary non-PTY Codex, OpenCode and
+other unqualified host tools remain native unless their actual route meets a
+separately qualified contract. Shell text, host identity and socket shape by
+themselves do not prove consumer authority. See the
+[supported scope](../../docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) and
+[generic Linux qualification](../../docs/plans/GH-GENERIC-CAPTURE-CANDIDATE.md).
 
 ### Explicit process launch
 

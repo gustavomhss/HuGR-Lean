@@ -6,6 +6,7 @@ import { tokenizeCommand } from "../core/command.js";
 import { filterBunSession, knownBunSessionLine, matchBunSession } from "../profiles/bun-session.js";
 import { matchTurboCommand, turboLineGate, turboMaxLineLength } from "../profiles/turbo.js";
 import { admitKubectlPodsJson, kubectlPodsJsonTerminalReport } from "./kubectl-native.js";
+import { ghActionsShellReport } from "./gh-actions.js";
 
 const limit = 4 * 1024 * 1024;
 
@@ -55,6 +56,20 @@ async function relay(command: string) {
   const argv = tokenizeCommand(command);
   const turbo = argv && matchTurboCommand(argv);
   const kubectl = argv && admitKubectlPodsJson(argv);
+  const document = ghActionsShellReport(command);
+  const captureLimit = document?.document?.maxBytes ?? limit;
+  const cancelMarker = Symbol("document cancelled"), deadlineMarker = Symbol("document deadline");
+  let cancelled = false, abandoned = false;
+  let cancelDocument = () => {};
+  const cancellation = new Promise<typeof cancelMarker>(resolve => {
+    cancelDocument = () => { cancelled = true; resolve(cancelMarker); };
+  });
+  if (document) {
+    process.on("message", (message: unknown) => {
+      if (message && typeof message === "object" && "cancel" in message && message.cancel === true) cancelDocument();
+    });
+    process.once("disconnect", cancelDocument);
+  }
   const stdout = new Socket({ fd: 0, readable: true, writable: false });
   const stderr = turbo ? undefined : new Socket({ fd: 3, readable: true, writable: false });
   const status = new Promise<unknown>((resolve) => {
@@ -113,12 +128,13 @@ async function relay(command: string) {
   async function consumeStdout() {
     try {
       for await (const chunk of stdout as AsyncIterable<Buffer>) {
-        if (!passthrough && bytes + errBytes + chunk.length <= limit) {
+        if (!passthrough && bytes + errBytes + chunk.length <= captureLimit) {
           buffered.push(chunk);
           bytes += chunk.length;
           if (liveOut) inspectReportChunk(liveOut(chunk), !immediateOut);
           if (liveTurbo) inspectReportChunk(liveTurbo(chunk), true, chunk.at(-1) === 10 ? 5000 : 500);
           if (kubectl) inspectReportChunk(true, true);
+          if (document) inspectReportChunk(true, true, document.document?.idleMs ?? 2000);
           if (immediateOut) await forward(stdout, process.stdout, chunk);
         } else {
           enablePassthrough();
@@ -175,7 +191,22 @@ async function relay(command: string) {
         replacement?.stderr === undefined ? flushStderr() : forward(stderr, process.stderr, replacement.stderr),
       ]);
     } else if (!passthrough) {
-      const replacement = code === 0 ? reduced(command, buffered, bytes) : undefined;
+      let replacement: string | undefined;
+      if (code === 0 && document && !cancelled) {
+        let timer: NodeJS.Timeout | undefined;
+        try {
+          const original = decode(buffered, bytes);
+          if (Buffer.from(original, "utf8").equals(Buffer.concat(buffered, bytes))) {
+            const deadline = new Promise<typeof deadlineMarker>(resolve => {
+              timer = setTimeout(() => resolve(deadlineMarker), document.document?.replyMs ?? 2000);
+            });
+            const result = await Promise.race([Promise.resolve(document.reduce(original)), deadline, cancellation]);
+            abandoned = result === deadlineMarker || result === cancelMarker;
+            if (typeof result === "string" && !cancelled && Buffer.byteLength(result) < bytes) replacement = result;
+          }
+        } catch { /* Invalid encoding, storage or recovery failure retains native bytes. */ }
+        finally { clearTimeout(timer); }
+      } else if (code === 0 && !document) replacement = reduced(command, buffered, bytes);
       if (replacement === undefined) await flush();
       else await forward(stdout, process.stdout, replacement);
     }
@@ -185,6 +216,9 @@ async function relay(command: string) {
     stderr?.destroy();
     if (process.connected) process.disconnect?.();
   }
+  // An abandoned async save must not extend the completed native stream forever.
+  // Output writes above are awaited; RawStore retains its dead-owner recovery.
+  if (abandoned) process.exit(0);
 }
 
 if (process.send && process.argv[2] !== undefined) {

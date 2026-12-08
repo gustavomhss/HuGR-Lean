@@ -26,17 +26,19 @@ A registered profile, direct foreground shim, captured shell collector, automati
 | Integrated Turbo | supported successful lint/build reports | Captured Bash/sh; interactive process remains native |
 | Integrated curl | literal curl -q -fsS with one HTTPS URL | Foreground JSON display only; pipe/file bytes native; outside legacy/automatic registry |
 | Integrated kubectl | get pod/pods/po with explicit namespace, equality selector and JSON output | Linux native Bash/Zsh foreground and narrow real OpenCode/Bash; separate v2 codec, not a registry profile |
+| Integrated GitHub Actions (#217, #233) | literal gh run view --log / --log-failed | Foreground Bash/Zsh; separately qualified Linux Bash existing generic captured shell, exact RawStore receipt; unqualified direct routes remain native |
 | Standalone filter / pure core | Registered profile and eligible automatic observations | Actual success/completeness facts required; see [core manual](../src/core/MANUAL.md) |
 | Optional OpenCode adapter | Native tool and bounded MCP observations | Conservative and summarize modes have different preservation/recall contracts |
 | Explicit structured API | Declared format and schema | [Structured tool reference](STRUCTURED-TOOLS.md); not automatic capture |
 
-[Pending GitHub Actions and held research](RESEARCH.md) are not enabled product coverage. In particular, generic JSON handling does not imply the native curl or Kubernetes codecs, and CDP snapshots do not imply continuous event capture.
+[Held research](RESEARCH.md) is not enabled product coverage. In particular, generic JSON handling does not imply the native curl or Kubernetes codecs, and CDP snapshots do not imply continuous event capture.
 
 ## Profile coverage
 
-The unreleased [GitHub Actions matrix-log candidate](GH-ACTIONS-LOGS-ACCEPTANCE.md)
-uses a separate foreground terminal route with verified raw recovery. It is not a
-conservative profile-registry entry: its bounded excerpts can omit original bytes
+The integrated, unreleased [GitHub Actions matrix-log route](GH-ACTIONS-LOGS-ACCEPTANCE.md)
+uses a separate foreground terminal route with verified raw recovery; #233
+integrates an additional qualified Linux Bash generic captured-shell entry. It is
+not a conservative profile-registry entry: its bounded excerpts can omit original bytes
 only after the exact capture has been stored and read back. See its acceptance
 report for qualified versions, commands, hosted process evidence and harness limits.
 

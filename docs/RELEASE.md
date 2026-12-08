@@ -17,14 +17,16 @@ environment name blank. The workflow publishes the verified tag with npm provena
 ## Current 0.8.0 candidate status (not published)
 
 The `release/v0.8.0-rc-20261208` branch prepares `hugr-lean@0.8.0` from the
-qualified delivery tree after #231. The latest public npm/GitHub release remains
+delivery tree through #234, including the separately qualified #233 generic capture.
+The latest public npm/GitHub release remains
 [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) until an
 explicitly authorized `v0.8.0` tag runs the complete release workflow, registry
 readback and GitHub Release creation.
 
 The candidate includes Docker tables, Turborepo warning navigation, foreground
 HTTP JSON, Kubernetes Pod JSON v2 and the supported foreground-terminal GitHub
-Actions matrix-log route. Ordinary non-TTY/ambiguous hosts remain native. Kafka,
+Actions matrix-log route and the existing qualified Linux Bash generic captured-shell entry.
+Ordinary non-TTY direct calls and ambiguous/unqualified routes remain native. Kafka,
 complete-request/Git-context, event-stream and structural-encoder research are
 not active product capabilities. See the [0.8.0 changelog](../CHANGELOG.md#080--2026-12-08),
 [extension guide](EXTENSIONS.md), [qualification index](benchmark/EXTENSION-RESULTS.md),
@@ -65,10 +67,12 @@ to the checked source/build, checks inline local links in the four shipped publi
 the existing installed corpus/API/plugin/raw/CLI smoke against a byte-identical
 copy of that exact archive. It retains the tarball, npm pack metadata, checksum
 and source identity. The required [native release gate](../.github/workflows/release-native-checks.yml)
-installs that same archive on five Linux lanes: Docker/controlled curl faults,
-and both pinned kubectl versions across Bash and Zsh (including deterministic
-local OpenCode transport on Bash). It verifies the archive digest before and
-after the native proof. The publication job cannot run unless all five lanes
+installs that same archive on six Linux lanes: Docker/controlled curl faults,
+both pinned kubectl versions across Bash and Zsh (including deterministic
+local OpenCode transport on Bash), and the qualified GitHub Actions generic
+captured-shell route (explicit/global, adverse process boundaries, restored
+mutation controls and pinned real log recovery). It verifies the archive digest before and
+after the native proof. The publication job cannot run unless all six lanes
 and the general/retained checks succeed. This gate has no external model
 inference; it is not a replacement for the feature-specific empirical
 acceptance evidence. The historical kubectl fixture downloads must still
@@ -113,22 +117,26 @@ hugr-lean on
 
 This release adds conservative route-specific compaction for Docker container
 tables, captured Turborepo reports, foreground HTTP JSON, Kubernetes Pod JSON v2
-and foreground Bash/Zsh GitHub Actions matrix logs. Kubernetes and GitHub Actions
+and foreground Bash/Zsh GitHub Actions matrix logs plus the qualified Linux Bash
+generic captured-shell route. Kubernetes and GitHub Actions
 views provide verified local recovery; unsupported, failed, redirected, piped or
 ambiguous forms preserve native output according to each route's contract.
 
 The release pipeline now packs one closed archive, validates the general suite on
 Linux, macOS and Windows, runs the pinned retained-research partition, reuses the
-same archive across five native Linux lanes, rejects archive mutation and verifies
+same archive across six native Linux lanes, including the generic GH route, rejects archive mutation and verifies
 the bytes read back from npm before creating the GitHub Release. The native process
 contract forbids harness-specific hooks, command rewrites and permission-policy
-workarounds; ordinary non-TTY GitHub CLI routes remain native.
+workarounds; ordinary non-TTY direct GitHub CLI calls and unqualified routes remain native.
 
 Measured results are workload-specific: Docker 26.27–29.30% fewer stdout bytes;
 Turborepo 40.27% fewer bytes in one 32-task replay; HTTP JSON 75.65% fewer local
 tokens across the original six payloads; Kubernetes 67.12–76.33% fewer first-view
 tokens across four fixed cases; and the qualified OpenHands GitHub Actions case
-reduced 5,079,389 to 8,703 bytes with exact original recovery. These units and
+reduced 5,079,389 to 8,703 bytes with exact original recovery. The separate final #233
+pinned real matrix proof counted 2,034,193 to 3,291 (explicit captured shell) or 3,290
+(global managed shell) local o200k_base output tokens, both 99.84% rounded, with exact recall.
+These units and
 capture boundaries are not interchangeable or universal speed/accuracy claims.
 
 Structural encoders, guarded Git-context compression, Kafka/multi-hop and event

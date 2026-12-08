@@ -105,7 +105,7 @@ host, workload or savings claim.
 | Turborepo | Captured successful build/lint reports; warnings by package | 40.27% fewer bytes in one 32-task replay |
 | HTTP JSON | Literal `curl -q -fsS` HTTPS foreground requests | 75.65% fewer local tokens across six fixed payloads |
 | Kubernetes | Explicit namespace, equality selector and Pod JSON | 67–76% fewer first-view tokens in four fixed cases; exact original-byte recovery |
-| GitHub Actions | Foreground Bash/Zsh matrix-log terminal route with exact local recall | 5,079,389 → 8,703 bytes in the qualified OpenHands case; exact original recovery |
+| GitHub Actions | Foreground Bash/Zsh matrix logs; qualified Linux Bash generic captured shell (#233) | 5,079,389 → 8,703 bytes in the qualified OpenHands case; 2,034,193 → 3,290 local output tokens (99.84%) in the pinned global managed-shell case; exact recovery |
 
 These measurements use different workloads, units and capture boundaries; they
 are not a universal savings or speed claim. In particular, the Kubernetes
@@ -117,8 +117,9 @@ and recovery limits. See the
 for denominators, source pins and negative controls.
 
 Version 0.8.0 includes GitHub Actions matrix-log support. Its compact product
-surface is the foreground Bash/Zsh terminal route; ordinary non-TTY Codex,
-OpenCode and other unqualified routes stay native. See the
+surface includes the foreground Bash/Zsh terminal route and the separately qualified
+Linux Bash generic captured-shell route through the existing selected managed shell.
+Ordinary non-TTY direct Codex/OpenCode and other unqualified routes stay native. See the
 [supported scope](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). Kafka/multi-hop,
 complete-request and Git context compression, and continuous event-stream
 reducers are not active product capabilities. The guarded Git matched study (#218)
@@ -134,8 +135,10 @@ and [architecture map](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gi
 
 The [GitHub Actions matrix-log route](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md)
 adds a bounded view of supported `gh run view --log` and `--log-failed` terminal
-captures after one activation. It puts original failure evidence and corresponding
-job locations first, and prints a verified local receipt for the complete original.
+captures after one activation. The qualified generic Linux Bash route also supports
+literal noninteractive calls through the explicitly selected managed shell, not arbitrary
+producer pipes. Both routes put original failure evidence and corresponding job locations
+first, and print a verified local receipt for the complete original.
 The [historical acceptance report](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-ACCEPTANCE.md) records the
 qualified commands, recovery checks, platform coverage, first-view measurements and
 negative harness evidence. Ordinary unqualified non-TTY hosts keep native output.

@@ -37,7 +37,7 @@ Lean does not require a command prefix or extra LLM call for the native routes b
 | Turborepo | `turbo run lint build`, `turbo run lint`, `turbo run build` | Admitted Bash/sh collector; captured complete successful stdout | Task-prefix folding, validated inventory compaction and warning navigation |
 | HTTP JSON | `curl -q -fsS 'https://…'` | Compatible foreground terminal; single literal HTTPS request | Repeated values, row schemas and exact lexical string recipes |
 | Kubernetes replicas | `kubectl get pods -n checkout -l app=checkout -o json` | Linux Bash/Zsh foreground; narrow actual OpenCode/Bash normal-tool route | Replica comparisons, original JSON pointers and self-contained byte-exact recovery |
-| GitHub Actions matrix logs | `gh run view … --log` / `--log-failed` | Qualified foreground Bash/Zsh terminal only | Evidence-first failure view plus verified local byte-exact recall |
+| GitHub Actions matrix logs | `gh run view … --log` / `--log-failed` | Qualified foreground Bash/Zsh terminal; qualified existing Linux Bash generic captured shell (#233) | Evidence-first failure view plus verified local byte-exact recall |
 
 ### Docker: see every container field with less padding
 
@@ -150,9 +150,28 @@ Linux foreground Bash/Zsh and kubectl 1.32.2 / 1.37.0 are exercised. The optiona
 
 The [complete profile and automatic-reducer inventory](COVERAGE.md) lists individual admitted formats, exact-preservation-only families, all producer pins and negative controls. The [terminal manual](../src/cli/MANUAL.md) describes numbered ripgrep, Bun, TypeScript, Vite, Vitest, ESLint and supported package-script paths. The [structured interface](STRUCTURED-TOOLS.md) is opt-in and is not evidence of automatic interception. The [OpenCode manual](../src/opencode/MANUAL.md) covers native tools, MCP, summarize/lossless modes and recall. These are separate routes; don't infer that all tools or flags in a family are compressed.
 
-## Research and excluded coverage
+### GitHub Actions matrix logs
 
-GitHub Actions foreground-terminal support is part of 0.8.0; ordinary non-TTY and unqualified routes stay native.
+Delivery #217 and #233 integrate the qualified foreground terminal and the separately
+qualified existing generic Linux Bash captured-shell entry, selected for 0.8.0.
+Neither is present in the published v0.7.0 artifact. Keep the same commands:
+
+```sh
+gh run view 47482515888 --log -R cli/cli
+gh run view 47482515888 --log-failed -R cli/cli
+```
+
+A managed capture requires the exact supported shell and descriptor boundary;
+ordinary direct producer calls, pipes and redirects remain native. A compact
+view contains original failure locations and a `gh-actions:ID` receipt. Recall
+the complete original using `hugr-lean recall gh-actions:ID`. On the final pinned
+real jq matrix proof, 2,034,193 local o200k_base output tokens became 3,291
+(explicit shell) or 3,290 (global managed shell), both 99.84% rounded, with exact
+readback. This is not provider usage, a universal or complete-session measurement.
+[Supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) ·
+[exact qualification](plans/GH-GENERIC-CAPTURE-CANDIDATE.md).
+
+## Research and excluded coverage
 
 [Kafka and multi-hop](RESEARCH.md#kafka-and-multi-hop), [request-level and Git context compression](RESEARCH.md#complete-request-and-git-context-compression), and [event streams](RESEARCH.md#cdp-websocket-and-sse-events) have different research or open-PR dispositions. Do not advertise or activate them as released features.
 

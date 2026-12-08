@@ -23,8 +23,9 @@ and [evidence index](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gith
   bytes using `hugr-lean recover kubectl-pods-json-v2`. Bash/Zsh foreground and
   bounded OpenCode/Bash host qualification; `describe` stays native (PR #195).
 - Foreground Bash/Zsh GitHub Actions matrix-log compaction with evidence-first views,
-  verified local storage and byte-exact recall. Ordinary non-TTY and ambiguous routes
-  remain native (PR #217).
+  verified local storage and byte-exact recall (PR #217). PR #233 integrates the separately
+  qualified Linux Bash generic captured-shell entry, including global on/off. Ordinary
+  non-TTY direct producer calls and unqualified routes remain native.
 
 ### Preservation and validation
 
@@ -32,7 +33,8 @@ and [evidence index](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gith
   one wrapper, no agent-specific interception or command rewrite; unqualified GH
   routes explicitly delegate natively. Preserve the legacy explicit API separately.
 - Harden release delivery with closed package staging, general checks on Linux/macOS/Windows,
-  pinned retained-research validation, five native Linux lanes, exact transfer admission and
+  pinned retained-research validation, native Linux lanes including the exact GH generic-shell
+  proof, exact transfer admission and
   npm registry byte-readback before GitHub Release creation (PR #226).
 
 - Preserve actual native shell/argv and refusal boundaries for the new routes.
@@ -46,7 +48,8 @@ and [evidence index](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gith
   production activation. Guarded Git matched replay (#218) passed 18/18 real
   receipts, 71.89% complete-token reduction, 288/288 facts and nine identical
   answer pairs on its controlled workload. GitHub Actions matrix logs were integrated in
-  #217 for the qualified foreground Bash/Zsh route; ordinary non-TTY routes remain native.
+  #217 for the qualified foreground Bash/Zsh route and #233 for the qualified existing Linux
+  Bash generic captured shell. Ordinary non-TTY direct producer calls remain native.
   The canonical [feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)
   separates active routes, exact-only corpus and research decisions.
   See the [research ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/RESEARCH.md).

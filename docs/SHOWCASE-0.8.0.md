@@ -14,7 +14,8 @@ producer, grammar, completion, destination, storage or recovery contract is unce
 
 | Scene | Qualified result | Required boundary |
 | --- | --- | --- |
-| GitHub Actions matrix logs | 5,079,389 → 8,703 UTF-8 bytes in the qualified OpenHands case, with exact original recovery | Foreground Bash/Zsh terminal only; ordinary non-TTY Codex/OpenCode and pipes/files stay native |
+| GitHub Actions matrix logs | 5,079,389 → 8,703 UTF-8 bytes in the qualified OpenHands case, with exact original recovery | Foreground Bash/Zsh terminal; ordinary non-TTY direct Codex/OpenCode and pipes/files stay native |
+| GitHub Actions generic capture (#233) | 2,034,193 → 3,290 local o200k_base output tokens (99.84% rounded) in the final pinned real jq matrix, with byte-exact recall; explicit-shell control: 3,291 tokens | Qualified existing Linux Bash managed captured-shell entry only, one observed native invocation; not provider usage or a model-consumption claim |
 | HTTP JSON | 67,281 → 16,381 local o200k_base tokens across the original six fixed payloads (75.65%) | Six-payload aggregate; individual cases range from 3.31% to 86.10%; view is lexical notation, not ordinary JSON or original whitespace |
 | Kubernetes Pod JSON v2 | 67.12–76.33% fewer full first-view tokens in four fixed cases; 10/10 Lean and 10/10 native answers correct under the unchanged judge | Fixed clients/workloads; exact recovery included; latency gate did not pass and two cases are below 70% |
 | Turborepo | 1,996,476 → 1,192,511 bytes (40.27%) in one 32-task replay; all 522 warning-signal lines retained | Byte metric, replay rather than live model comparison; generated inventory compaction is not a byte-exact archive |
