@@ -10,6 +10,7 @@ import { restoreIgnoredSignal } from "./launch.js";
 import { admittedGhActionsShellCommand, ghActionsShellReport } from "./gh-actions.js";
 import { admitKubectlPodsJson } from "./kubectl-native.js";
 import { admittedKubectlShellCommand, type KubectlShellEntry } from "./kubectl-shell.js";
+import { structuralRouteEnabled, structuralReplyMs } from "./structural-async.js";
 
 const relayEntry = fileURLToPath(new URL("./shell-relay.js", import.meta.url));
 const drainGraceMs = 150;
@@ -93,13 +94,15 @@ export async function runObserved(executable: string, args: string[], options: {
   let nativeExited = false;
   const { command, argv0, env, mergeOutput } = options;
   const document = command === undefined ? undefined : ghActionsShellReport(command);
+  const structural = command !== undefined && structuralRouteEnabled(command);
+  const bounded = !!document || structural;
   let capture: Awaited<ReturnType<typeof startRelay>>;
-  const signals: readonly Signal[] = document ? [...forwardedSignals, "SIGQUIT"] : forwardedSignals;
+  const signals: readonly Signal[] = bounded ? [...forwardedSignals, "SIGQUIT"] : forwardedSignals;
   const forward = (signal: Signal) => {
     interrupted ??= signal;
-    if (document && nativeExited) lateSignal ??= signal;
+    if (bounded && nativeExited) lateSignal ??= signal;
     else child?.kill(signal);
-    if (document && capture?.relay.connected) {
+    if (bounded && capture?.relay.connected) {
       try { capture.relay.send({ cancel: true }, () => {}); }
       catch { /* A disconnected relay retains the original. */ }
     }
@@ -135,19 +138,19 @@ export async function runObserved(executable: string, args: string[], options: {
       const code = drained && !interrupted ? 0 : null;
       if (capture.relay.connected) {
         await new Promise<void>((resolve) => capture.relay.send({ code }, () => resolve()));
-        if (!document && capture.relay.connected) capture.relay.disconnect();
+        if (!bounded && capture.relay.connected) capture.relay.disconnect();
       }
       // A document reducer can perform bounded exact save/readback. Keep its
       // control channel open until delivery, or cancel and leave original bytes
       // to the independent relay. Other profiles retain the previous drain grace.
-      const grace = document && code === 0 ? (document.document?.replyMs ?? 2000) + 2000 : drainGraceMs;
+      const grace = bounded && code === 0 ? (document ? document.document?.replyMs ?? 2000 : structuralReplyMs) + 2000 : drainGraceMs;
       const finished = await within(capture.finished.then(() => true), grace);
       if (capture.relay.connected) capture.relay.disconnect();
       if (!finished) capture.relay.unref();
     }
     for (const signal of signals) process.off(signal, forward);
   }
-  if (document) {
+  if (bounded) {
     const pending = lateSignal ?? (!nativeExited ? interrupted : undefined);
     return pending && (exit.code === null || exit.code === 0) && !exit.signal
       ? { code: null, signal: pending } : exit;

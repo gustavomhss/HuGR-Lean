@@ -6,13 +6,14 @@ import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, renameSync
 import { createHash } from "node:crypto";
 import { join, resolve, dirname } from "node:path";
 import { tmpdir } from "node:os";
-import { spawnSync } from "node:child_process";
+import { spawnSync, spawn } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { corpus } from "./showcase-structural-corpus.mjs";
 const [evidence,dist,out] = process.argv.slice(2);
 assert.ok(evidence&&dist&&out);
 const root=resolve(dist),cli=join(root,"cli/index.js"),shell=join(root,"cli/shell.js");
 const { nativeStructuralView } = await import(pathToFileURL(join(root,"cli/structural-native.js")).href);
+const { boundedStructuralView } = await import(pathToFileURL(join(root,"cli/structural-async.js")).href);
 const { dockerPsTerminalReport } = await import(pathToFileURL(join(root,"cli/docker-ps.js")).href);
 const { decodeStructuralDocument } = await import(pathToFileURL(join(root,"profiles/structural/document.js")).href);
 const { filter }=await import(pathToFileURL(join(root,"core/index.js")).href);
@@ -39,7 +40,13 @@ try{
     const original=frozen.get(row.name.replace(/-valid-duration$/,""));assert.ok(original);
     const raw=read(row.name+".native.txt"),view=read(row.name+".document.txt");
     assert.equal(nativeStructuralView(original.command,raw),view,row.name);
-    if(row.family==="docker")assert.equal(dockerPsTerminalReport(original.command.split(" ")).reduce(raw),view);
+    assert.equal(await boundedStructuralView(original.command,raw),view,row.name);
+    if(row.family==="docker"){
+      const report=dockerPsTerminalReport(original.command.split(" "));
+      assert.equal(await report.reduceAsync(raw,new AbortController().signal),view);
+      const old=filter(obs(original.command,raw));
+      assert.equal(report.reduce(raw),"replacement" in old?old.replacement:undefined);
+    }
     const explicit=invoke([cli,"filter","--command",original.command,"--complete","--exit-code","0"],Buffer.from(raw));
     assert.ifError(explicit.error);assert.equal(explicit.status,0,explicit.stderr.toString());assert.deepEqual(explicit.stdout,Buffer.from(view));
     const inputFile=join(work,row.name+".txt");writeFileSync(inputFile,raw);
@@ -62,10 +69,47 @@ try{
       else{assert.equal(declined.stdout.length,0);assert.deepEqual(readFileSync(join(work,"redirected")),Buffer.from(raw));}
     }
     assert.equal(countCalls(),before+4);
-    records.push({name:row.name,originalSha256:sha(raw),viewSha256:sha(view),oneExecution:true,exactRecovery:true,failedNative:true,pipeNative:true,redirectNative:true});
+    // A following shell command must not overtake the detached relay output.
+    const marker="__LEAN_COMMAND_RETURNED__\n";
+    const ordered=spawnSync("/bin/bash",["-c",'"$1" "$2" -c "$3"; s=$?; printf "%s\\n" "__LEAN_COMMAND_RETURNED__"; exit "$s"',"proof",process.execPath,shell,original.command],
+      {cwd:work,env:{...env,...vars},timeout:15000,maxBuffer:1024*1024});
+    assert.ifError(ordered.error);assert.equal(ordered.status,0,ordered.stderr.toString());
+    assert.deepEqual(ordered.stdout,Buffer.from(view+marker));assert.equal(countCalls(),before+5);
+    records.push({name:row.name,originalSha256:sha(raw),viewSha256:sha(view),oneExecution:true,exactRecovery:true,failedNative:true,pipeNative:true,redirectNative:true,outputBeforeReturn:true});
   }
   // Asset absence or wrong bytes must use the previous conservative renderer.
   const row=rows.find(r=>r.admitted&&r.family==="docker"),original=frozen.get(row.name),raw=read(row.name+".native.txt");
+  const controller=new AbortController();
+  const pending=boundedStructuralView(original.command,raw,controller.signal);
+  controller.abort();assert.equal(await pending,undefined);
+  assert.equal(await boundedStructuralView(original.command,raw,undefined,1),undefined);
+  // Drive the actual relay protocol directly, independently of a producer, to
+  // cancel between complete EOF/status acknowledgement and publication.
+  async function cancelledRelay(command,raw,disconnect=false){
+    const turbo=command.startsWith("turbo ");
+    const child=spawn(process.execPath,[join(root,"cli/shell-relay.js"),command],{cwd:work,env,
+      stdio:["pipe","pipe","pipe",turbo?"ignore":"pipe","ipc"]});
+    const chunks=[],errors=[];
+    child.stdout.on("data",c=>chunks.push(c));child.stderr.on("data",c=>errors.push(c));
+    let drained=false;
+    await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>{child.kill("SIGKILL");reject(Error("relay cancellation deadline"));},10000);
+      child.once("error",e=>{clearTimeout(timer);reject(e);});
+      child.on("message",m=>{
+        if(m==="ready"){child.stdin.end(Buffer.from(raw));if(!turbo)child.stdio[3].end();}
+        if(m==="drained"){drained=true;child.send({code:0},()=>{
+          if(disconnect)child.disconnect();else child.send({cancel:true},()=>{});
+        });}
+      });
+      child.once("close",(code,signal)=>{clearTimeout(timer);try{assert.equal(code,0);assert.equal(signal,null);resolve();}catch(e){reject(e);}});
+    });
+    assert.equal(drained,true);assert.deepEqual(Buffer.concat(chunks),Buffer.from(raw));
+    assert.equal(Buffer.concat(errors).length,0);
+  }
+  await cancelledRelay(original.command,raw);
+  await cancelledRelay(original.command,raw,true);
+  const turboRow=rows.find(r=>r.admitted&&r.family==="turbo");
+  await cancelledRelay(frozen.get(turboRow.name).command,read(turboRow.name+".native.txt"));
   const old=filter(obs(original.command,raw));const expected="replacement" in old?old.replacement:raw;
   const asset=join(root,"cli/structural-tokenizer-assets/lite/tiktoken.cjs"),saved=asset+".saved";
   renameSync(asset,saved);
@@ -73,12 +117,13 @@ try{
     for(const state of ["missing","corrupt"]){
       if(state==="corrupt")writeFileSync(asset,"throw Error('candidate must not load corrupt asset');\n");
       assert.equal(nativeStructuralView(original.command,raw),undefined);
+      assert.equal(await boundedStructuralView(original.command,raw),undefined);
       const cliResult=invoke([cli,"filter","--command",original.command,"--complete","--exit-code","0"],Buffer.from(raw));
       assert.ifError(cliResult.error);assert.equal(cliResult.status,0,cliResult.stderr.toString());assert.deepEqual(cliResult.stdout,Buffer.from(expected));
       if(state==="corrupt")rmSync(asset);
     }
   }finally{rmSync(asset,{force:true});renameSync(saved,asset);}
-  const report={schema:"hugr-lean/structural-native-route-candidate/1",records,assetMissingAndCorruptFallback:true,
+  const report={schema:"hugr-lean/structural-native-route-candidate/1",records,assetMissingAndCorruptFallback:true,workerTimeoutAndAbort:true,relayCancellationAndDisconnect:true,
     scope:"installed archive; controlled native shell producer; actual Docker daemon and Turbo workspace still required",
     publication:false,modelRequests:0};
   writeFileSync(out,JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify({cases:records.length,assetMissingAndCorruptFallback:true}));

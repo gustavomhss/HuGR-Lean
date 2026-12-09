@@ -84,7 +84,7 @@ async function filterStdin(options: FilterArguments): Promise<void> {
     const termination = options.exitCode === undefined ? { kind: "unknown" as const } : { kind: "exited" as const, code: options.exitCode };
     const completeness = options.complete ? "complete" : "unknown";
     const structural = !options.format && !options.terminal && options.complete && options.exitCode === 0
-      ? (await import("./structural-native.js")).nativeStructuralView(options.command, text) : undefined;
+      ? await (await import("./structural-async.js")).boundedStructuralView(options.command, text) : undefined;
     if (structural !== undefined) output = structural;
     else {
     const result = options.format ? filterStructured({ format: options.format, output: text, termination, completeness,
