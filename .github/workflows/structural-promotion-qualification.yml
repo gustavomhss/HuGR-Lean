@@ -125,11 +125,36 @@ jobs:
           cmp "$RUNNER_TEMP/admission-evidence/document-receipt.json" "$RUNNER_TEMP/admission-evidence/installed-document-receipt.json"
       - name: Qualify actual installed native capture routes and refusal controls
         run: node scripts/structural-native-route-qualification.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/structural-consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/admission-evidence/native-route-receipt.json"
+      - name: Real Docker scale and same-invocation foreground preservation
+        id: docker_scale
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby strace
+          python3 scripts/docker_strace_build.py "$RUNNER_TEMP/structural-docker-observer"
+          export LEAN_DOCKER_OBSERVER_MANIFEST="$RUNNER_TEMP/structural-docker-observer/observer-build.json"
+          python3 scripts/structural-docker-scale.py "$RUNNER_TEMP/structural-consumer/node_modules/.bin/hugr-lean" "$RUNNER_TEMP/structural-docker-scale"
+          node scripts/structural-docker-scale-metrics.mjs "$RUNNER_TEMP/structural-docker-scale" "$RUNNER_TEMP/tokenizer"
+      - name: Real Turborepo scale and exact native replay
+        if: ${{ steps.docker_scale.outcome == 'success' || steps.docker_scale.outcome == 'failure' }}
+        run: node scripts/structural-turbo-scale.mjs "$RUNNER_TEMP/structural-consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/structural-turbo-scale"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: fixed-policy-receipt
           path: |
             ${{ runner.temp }}/fixed-policy-evidence/
             ${{ runner.temp }}/admission-evidence/
+            ${{ runner.temp }}/structural-docker-scale/
+            ${{ runner.temp }}/structural-turbo-scale/
           if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: structural-failure-diagnostics
+          path: |
+            ${{ runner.temp }}/admission-evidence/
+            ${{ runner.temp }}/structural-docker-scale/
+            ${{ runner.temp }}/structural-turbo-scale/
+          if-no-files-found: ignore
           retention-days: 30
