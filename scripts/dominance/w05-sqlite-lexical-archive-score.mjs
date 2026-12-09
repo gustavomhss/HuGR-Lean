@@ -124,10 +124,10 @@ try{
  const groups=summary.filter(r=>r.arm==="lexical"&&r.scope==="eligible"&&r.cohort==="all"&&r.format!=="all");
  const common=latency.find(r=>r.arm==="lexical"&&r.sizeClass==="common");
  const misses=groups.filter(r=>r.reduction<40||r.regressionPp>1||r.expanded>0);
- const performance=common.p95Ms===null?"UNMEASURED":common.p95Ms<10?"TARGET":"ABOVE_TARGET";
- const disposition=errors.length||results.length!==40||groups.length!==2?"INCOMPLETE":misses.length?"HOLD":performance!=="TARGET"?"HOLD_LATENCY":"INDEPENDENT_COUNTER_CANDIDATE";
+ const latencyDisposition=common.p95Ms===null?"UNMEASURED":common.p95Ms<10?"TARGET":"ABOVE_TARGET";
+ const disposition=errors.length||results.length!==40||groups.length!==2?"INCOMPLETE":misses.length?"HOLD":latencyDisposition!=="TARGET"?"HOLD_LATENCY":"INDEPENDENT_COUNTER_CANDIDATE";
  const report={schema:"hugr-lean/dominance/w05-sqlite-counter-holdout-archived/1",candidate:process.env.GITHUB_SHA,sourceCandidate:m.candidate,sourceRun:v.sourceRun,originalFailure:m.failures,validationDisposition:v.disposition,
-  scope:"original fourth corpus; narrow cross-process pointer correction; no recapture or native route proof",identity:m.identity,controls,errors,results,summary,latency,disposition,misses,performance};
+  scope:"original fourth corpus; narrow cross-process pointer correction; no recapture or native route proof",identity:m.identity,controls,errors,results,summary,latency,disposition,misses,performance:latencyDisposition};
  writeFileSync(join(out,"report.json"),JSON.stringify(report,null,2)+"\n");
  const md=["# W05 independent lexical policy: original archive replay","","| Arm | Format | Cohort | Scope | Cases | Native | Effective | Reduction | Loss vs exact (pp) | Expanded |","|---|---|---|---|---:|---:|---:|---:|---:|---:|",
  ...summary.filter(r=>r.cohort==="all"||r.scope==="eligible"&&r.arm==="lexical").map(r=>"| "+[r.arm,r.format,r.cohort,r.scope,r.cases,r.before,r.after,fmt(r.reduction)+"%",fmt(r.regressionPp),r.expanded].join(" | ")+" |"),
