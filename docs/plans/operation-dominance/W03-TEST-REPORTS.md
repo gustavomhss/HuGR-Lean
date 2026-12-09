@@ -134,3 +134,24 @@ Next: independent holdouts, source-lexeme and model-utility gates, and actual
 native route qualification before registration. For Vitest, investigate
 reversible schema factoring instead of removing assertion identity or retry facts.
 No product registration or release.
+
+
+## Schema-factoring development follow-up — frozen scope
+
+Use exactly the 12 fresh native observations from artifact 16239342786, not a
+new holdout. Preserve the initial codec and its results. Two new offline arms:
+S1 repeated ordered object-key schemas plus columns with exactly identical
+source lexemes; S2 adds the independently verified Jest/Vitest fullName
+relationship only when every row in an admitted schema has canonical string
+lexemes and fullName is exactly ancestorTitles joined with spaces followed by
+title. No inference, omission of assertion identity, duration rounding or
+rewrite of the original report. A failed relationship leaves the field literal.
+Definitions and positional rows must be explained in the visible document.
+Preserve complete key order, array order, exact numeric/string lexemes and
+layout. Independently decode, reconstruct and hash the original bytes before
+accepting any view. All syntax, headings and definitions count toward output
+tokens. Compare each arm separately, including all failed/small/refused cases.
+The first candidate may use existing parser/layout helpers, but neither new
+representation is a production profile or a native capture route. No new
+runtime dependencies. The archived reports are development data, never an
+independent validation of the tuned representation.
