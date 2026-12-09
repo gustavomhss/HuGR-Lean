@@ -1,0 +1,58 @@
+name: dominance W05 independent SQL result holdout
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sql-holdout.yml
+      - scripts/dominance/w05-sql-holdout-*.mjs
+      - scripts/dominance/w05-sql-holdout-*.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sql-rows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify product source and prepare benchmark tools
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src package.json package-lock.json
+          git diff --exit-code cd1d0b8579b40b532ffa743a1b3c4f4ee33e829b HEAD -- scripts/dominance/w05-sql-rows-codec.mjs scripts/dominance/w05-sql-rows-capture.py scripts/dominance/w05-sql-rows-study.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/sql-row-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          node --check scripts/dominance/w05-sql-rows-codec.mjs
+          node --check scripts/dominance/w05-sql-holdout-score.mjs
+          python3 -m py_compile scripts/dominance/w05-sql-holdout-capture.py
+      - name: Verify official DuckDB archive and record SQLite identity
+        run: |
+          mkdir -p "$RUNNER_TEMP/sql-bin" "$RUNNER_TEMP/sql-captures"
+          command -v sqlite3
+          sqlite3 -version
+          curl --fail --silent --show-error --location --max-time 120 --retry 2 https://github.com/duckdb/duckdb/releases/download/v1.3.2/duckdb_cli-linux-amd64.gz -o "$RUNNER_TEMP/sql-bin/duckdb.gz"
+          cd "$RUNNER_TEMP/sql-bin"
+          printf '%s\n' '6156fb4e80828f04f0dde5c33d343ba230fddae0c4bc8f376e3590d255ffb999  duckdb.gz' | sha256sum --check
+          gzip -dc duckdb.gz > duckdb
+          chmod 700 duckdb
+          sha256sum duckdb.gz duckdb "$(command -v sqlite3)" > "$RUNNER_TEMP/sql-captures/binary-hashes.txt"
+      - name: Capture real local read-only JSON and CSV queries
+        id: capture
+        run: python3 scripts/dominance/w05-sql-holdout-capture.py "$RUNNER_TEMP/sql-captures" "$RUNNER_TEMP/sql-bin/duckdb"
+      - name: Score exact scalar rows and preservation controls
+        if: always() && (steps.capture.outcome == 'success' || steps.capture.outcome == 'failure')
+        run: node --import tsx scripts/dominance/w05-sql-holdout-score.mjs "$RUNNER_TEMP/sql-captures" "$RUNNER_TEMP/sql-results" "$RUNNER_TEMP/sql-row-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sql-holdout-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/sql-captures/
+            ${{ runner.temp }}/sql-results/
+          if-no-files-found: warn
