@@ -76,3 +76,43 @@ T2 separately against T1 on the same 27 development inputs; no selecting
 between T1/T2 per fixture. All prior misses retained. The target remains
 70–90%, floor 40%, including a separately measured retry cohort. The research
 decoder is not production-qualified.
+
+
+## T2 result and next qualification disposition
+
+[Initial T2 run 48210850110](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48210850110)
+failed because the score step referenced the old lexical artifact directory.
+The one-line CI path correction did not change the codec or any capture.
+[Corrected run 48210878271](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48210878271)
+passed at `b8c087aee64b4c7a009e2cf096e915024770437c`: 27/27 observations,
+zero errors. T1 decoder remains unchanged.
+[Artifact 16240977694](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48210878271/artifacts/16240977694),
+CI-reported ZIP SHA-256
+`e10763f403e463181dd3ea715c38d05d40f062c4d860209ee5f3bf67bd76cf46`.
+
+| Cohort | T1 | T2 |
+| --- | ---: | ---: |
+| Initial eligible aggregate | 81.29% | 81.15% |
+| Initial Jest | 82.84% | 83.00% |
+| Initial Vitest | 67.30% | 67.39% |
+| Initial Playwright | 84.14% | 83.83% |
+| Prior holdout eligible aggregate | 74.18% | 74.11% |
+| Prior holdout Jest | 74.07% | 75.71% |
+| Prior holdout Vitest | 65.25% | 65.25% |
+| Prior holdout Playwright | 77.00% | 76.19% |
+| Prior holdout retry aggregate | 59.77% | 60.79% |
+| Prior holdout Jest retry | 54.94% | 62.69% |
+| Prior holdout Vitest retry | 53.68% | 53.68% |
+| Prior holdout Playwright retry | 63.40% | 62.05% |
+
+T2 improves Jest materially on the retry case but slightly regresses the
+aggregate and Playwright. Do not claim a universally superior T2 or publish a
+mixed best-per-case average. Keep T1 as the general candidate and T2 as the
+Jest-specific research alternative. The two inspected datasets are development
+data now. No new independent holdout has run. Further work must target
+Vitest's unique timing lexemes, names and bounded row layout, and retry-specific
+repetition; exact reconstruction is mandatory. No numeric precision reduction.
+All original failure controls preserved. Before production, assess cumulative
+intermediate allocation bounds of the new decoder and encoder, verify utility
+with independent tasks, and qualify the installed native process contract.
+No runtime registration, merge or release.
