@@ -7,6 +7,10 @@ on:
       - 'scripts/structural-tokenizer-alternatives.mjs'
       - '.github/workflows/structural-matched-preparation.yml'
       - 'docs/showcase/PRODUCTION-PROMOTION.md'
+      - 'docs/showcase/TOKENIZER-PROVENANCE.md'
+      - 'docs/showcase/tiktoken-license.txt'
+      - 'scripts/structural-model-replay.py'
+      - '.github/workflows/structural-matched-runner-offline.yml'
 permissions:
   contents: read
   actions: read
