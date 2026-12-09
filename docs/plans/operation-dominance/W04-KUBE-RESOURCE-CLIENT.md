@@ -33,3 +33,32 @@ cost in o200k_base token measurements. Separate controlled-client proof
 from genuine cluster holdout and native Lean interception proof.
 
 40% floor, 70–90% target; no runtime changes, no new hooks or adapters.
+
+
+## Controlled-client result — complete, 2026-12-08
+
+[Run 48200916270](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48200916270)
+passed at `22d9836e1e4ef0413835b3357440b412313538ab`.
+CI verified the unchanged generator, resource index, oracle and production tree.
+Both pinned binaries were verified; all 16 captures passed, exactly one
+resource-list GET and one producer invocation per capture, empty stderr,
+zero capture/reconstruction errors.
+[Artifact 16236411238](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48200916270/artifacts/16236411238),
+CI-reported ZIP SHA-256 `a64cec0a963bb65efe35d748d4b7b2a242af7db9d0cb253e27244c31073518b9`.
+
+| Family | Cases | Original tokens | Effective tokens | Reduction | Disposition |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Deployment | 4/4 | 77,674 | 14,368 | 81.50% | TARGET, controlled real-client |
+| ReplicaSet | 4/4 | 79,702 | 15,698 | 80.30% | TARGET, controlled real-client |
+| Node | 4/4 | 89,106 | 22,616 | 74.62% | TARGET, controlled real-client |
+| Service | 4/4 | 31,452 | 20,584 | 34.55% | HOLD below floor |
+| All | 16/16 | 277,934 | 73,266 | 73.64% | diagnostic aggregate |
+
+Each client has the same measured totals for the respective family.
+The three qualifying families combined: 246,482 → 52,682 tokens (78.63%).
+This is a subset summary by family disposition, not a replacement for the full
+cohort. No Services acceptance. These are real client bytes against a synthetic
+controlled API, not actual cluster holdouts or native Lean interception.
+Remaining: representative authorized cluster captures, independent model utility,
+performance bounds, installed native process and recovery proof, and integration
+review. W04-A and W00 remain incomplete. No runtime activation or release.
