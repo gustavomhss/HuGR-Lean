@@ -1,0 +1,105 @@
+name: dominance W04 typed IaC event candidate parity
+on:
+  push:
+    branches:
+      - dominance/w04-iac-reports
+    paths:
+      - .github/workflows/dominance-w04-iac-event-candidate.yml
+      - src/profiles/iac-plan-events.ts
+      - tests/iac-plan-events.test.ts
+      - scripts/dominance/w04-iac-event-candidate-parity.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Guard isolated candidate and frozen research codecs
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src ':!src/profiles/iac-plan-events.ts' package.json package-lock.json
+          git diff --exit-code b8cd177c7a1f543d282f62579e307f2fe1078535 HEAD -- scripts/dominance/w04-iac-event-codec.mjs
+          git diff --exit-code c700b18d8f48f38ea9d08677586afceb9c88c573 HEAD -- scripts/dominance/w04-e2-iac-event-codec.mjs
+          git diff --exit-code 487f5c5873d7d3e82d186fa9f2ff1d69bfa9dd HEAD -- scripts/dominance/w04-e3-iac-event-codec.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/event-candidate-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+      - name: Structure, typecheck and focused contracts
+        run: |
+          npm run structure
+          npm run typecheck
+          node --import tsx --test tests/iac-plan-events.test.ts tests/architecture-ledger.test.ts
+      - name: Digest preservation mutation probe
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("src/profiles/iac-plan-events.ts")
+          s=p.read_text()
+          old="sha(source)===h[3] && parsed"
+          assert s.count(old)==1
+          p.write_text(s.replace(old,"parsed"))
+          PY
+          set +e
+          node --import tsx --test --test-name-pattern='digest, version' tests/iac-plan-events.test.ts > "$RUNNER_TEMP/iac-mutation.log" 2>&1
+          status=$?
+          set -e
+          git restore -- src/profiles/iac-plan-events.ts
+          cat "$RUNNER_TEMP/iac-mutation.log"
+          test "$status" -ne 0
+          grep -F 'AssertionError' "$RUNNER_TEMP/iac-mutation.log"
+          git diff --exit-code
+          node --import tsx --test tests/iac-plan-events.test.ts
+      - name: Build the isolated module
+        run: npm run build
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-iac-a34ad9a987c8427c78140515294fd497243f081a
+          run-id: 48217228615
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/event-candidate-initial
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-iac-holdout-90660a154a403fe446cbcff66c5572351e3c1a9b
+          run-id: 48218570952
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/event-candidate-second
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-iac-third-5d753655d2eb5fab452ad4257a379d17bf5def4a
+          run-id: 48222147950
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/event-candidate-third
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-iac-e2-c700b18d8f48f38ea9d08677586afceb9c88c573
+          run-id: 48222487117
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/event-candidate-replay
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-iac-e2-holdout-fd341b9b5f9f722638bb462ab2f12865db8f6a4e
+          run-id: 48223436705
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/event-candidate-lifecycle
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-iac-e3-holdout-165b260ceb64ab8d0c5ef69ad17a962614616259
+          run-id: 48225032490
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/event-candidate-holdout
+      - name: Exact archived-view parity and token accounting
+        run: node scripts/dominance/w04-iac-event-candidate-parity.mjs "$RUNNER_TEMP/event-candidate-initial" "$RUNNER_TEMP/event-candidate-second" "$RUNNER_TEMP/event-candidate-third" "$RUNNER_TEMP/event-candidate-replay" "$RUNNER_TEMP/event-candidate-lifecycle" "$RUNNER_TEMP/event-candidate-holdout" "$RUNNER_TEMP/event-candidate-results" "$RUNNER_TEMP/event-candidate-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w04-iac-event-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/event-candidate-results/
+          if-no-files-found: warn
