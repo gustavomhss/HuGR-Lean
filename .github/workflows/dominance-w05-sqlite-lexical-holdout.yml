@@ -1,0 +1,46 @@
+name: dominance W05 SQLite independent lexical policy holdout
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-lexical-holdout.yml
+      - scripts/dominance/w05-sqlite-lexical-holdout-*
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify frozen codec and selection policy
+        run: |
+          git diff --exit-code c897ca5bdf3eefb9ef98e25723bcb91e88716fab HEAD -- src package.json package-lock.json tests scripts/dominance/w05-sqlite-counter-policy.mjs scripts/dominance/w05-sqlite-b3-holdout-*
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/lexical-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          npm run build
+          node --check scripts/dominance/w05-sqlite-lexical-holdout-score.mjs
+          python3 -m py_compile scripts/dominance/w05-sqlite-lexical-holdout-capture.py
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; import assert from "node:assert/strict"; const get=p=>readFileSync(p,"utf8").match(/function lexicalCost\(s\)\{[\s\S]*?\n\}/u)?.[0]; const old=get("scripts/dominance/w05-sqlite-counter-policy.mjs"); assert.ok(old); assert.equal(get("scripts/dominance/w05-sqlite-lexical-holdout-score.mjs"),old);'
+      - name: Capture independent local SQLite bytecode once
+        id: capture
+        run: python3 scripts/dominance/w05-sqlite-lexical-holdout-capture.py "$RUNNER_TEMP/lexical-captures"
+      - name: Measure frozen selection policies with actual tokenizer
+        if: always() && (steps.capture.outcome == 'success' || steps.capture.outcome == 'failure')
+        run: node scripts/dominance/w05-sqlite-lexical-holdout-score.mjs "$RUNNER_TEMP/lexical-captures" "$RUNNER_TEMP/lexical-results" "$RUNNER_TEMP/lexical-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-lexical-holdout-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/lexical-captures/
+            ${{ runner.temp }}/lexical-results/
+          if-no-files-found: warn
