@@ -1,0 +1,59 @@
+name: dominance W03 T4 table replay
+on:
+  push:
+    branches:
+      - dominance/w03-test-reports
+    paths:
+      - .github/workflows/dominance-w03-table-t4.yml
+      - scripts/dominance/w03-table-codec-t4.mjs
+      - scripts/dominance/w03-table-t4-study.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  table:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify product unchanged and install benchmark-only tokenizer
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src package.json package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/dominance-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          node --check scripts/dominance/w03-table-codec.mjs
+          node --check scripts/dominance/w03-table-codec-t4.mjs
+          node --check scripts/dominance/w03-table-t4-study.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w03-fresh-e4606525af6050140a20d67eed86a183f53230e4
+          run-id: 48206935624
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/w03-fresh
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w03-holdout-df47651d785e85e048a502f0ab679095bf011aef
+          run-id: 48208180195
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/w03-holdout
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w03-table-t3-25d8a5fb0f5f7c8324123bc757780d0ac692d17d
+          run-id: 48211740218
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/w03-table-t3
+      - name: Score direct table candidate on all archived outputs
+        run: node --import tsx scripts/dominance/w03-table-t4-study.mjs "$RUNNER_TEMP/w03-fresh" "$RUNNER_TEMP/w03-holdout" "$RUNNER_TEMP/w03-table-t3" "$RUNNER_TEMP/w03-table-t4" "$RUNNER_TEMP/dominance-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w03-table-t4-${{ github.sha }}
+          path: ${{ runner.temp }}/w03-table-t4/
+          if-no-files-found: warn
