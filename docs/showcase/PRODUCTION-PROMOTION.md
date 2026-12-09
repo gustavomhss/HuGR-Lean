@@ -977,3 +977,37 @@ an additive or mathematical lower bound. Upload all evidence before
 the unchanged all-case gate. The experimental reader is not registered
 with installed recovery; no change to the existing V31 native
 promotion HOLD, no model requests, release or merge.
+
+### V32 result and V33 targeted block experiment
+
+V32 run 48395381990 at 5a8faae0a5c0b87db49b4fd342c4c776ee6b0486,
+artifact 16331030547, ZIP SHA-256
+5abc09cf287349e05f1e8362e8b62e28673c2bbfb9e433c599362ee8836d4499.
+All 31 component proposals independently reconstructed native bytes
+and TSV, and all 22 previous admissions survived. The 64 mixed V31
+development case newly qualified (719/2514 tokens, 71.40%); total
+23/31 admitted, 21/25 archived and 2/6 V31 development. Eight
+remaining cases retain native output. The all-case gate failed.
+The delivery baseline at the preceding V31 head completed green.
+
+Direct inspection of the verified ZIP shows the 48 irregular services
+candidate at 617/1848 tokens (66.61%), 63 above budget. Its name
+vector uses equal eight-row suffix blocks, and its exit-code and
+other numeric sequences can end partway through a repeated cycle.
+The smallest six-row report has 42 tokens in standalone literal IDs
+against a 67-token full-document budget; this is a diagnostic, not
+an additive tokenizer lower bound.
+
+V33 tests exact incomplete final cycles, one multiplier for a uniform
+block of distinct values, and full state words rather than a second
+state alphabet. Compare finite explicit column layouts and space/comma
+ID separators. All identifiers remain literal and individually
+delimited. The independent reader verifies scope, block bounds, row
+order, exact fields, padding and line endings; include specific
+positive and malformed-block controls. The V32 selected outputs
+remain immutable controls, and all 23 previous admissions must survive
+without increasing selected token cost. Compare all 31 retained cases,
+including the eight misses, and charge full instructions and framing.
+No new native activation, installed recovery registration, provider
+calls, contract relaxation, or release. These are development results,
+not a fresh holdout.

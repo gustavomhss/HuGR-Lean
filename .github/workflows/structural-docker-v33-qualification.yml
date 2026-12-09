@@ -1,0 +1,84 @@
+name: Docker V33 — partial cycles and exact repeated blocks (strict HOLD)
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-docker-format-v33-*-pilot.mjs'
+      - 'scripts/structural-docker-format-v33-pilot.mjs'
+      - '.github/workflows/structural-docker-v33-qualification.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  blocks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify immutable V32 evidence and preserve every selected output
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16331030547/zip" > "$RUNNER_TEMP/v32.zip"
+          printf '%s  %s\n' 5abc09cf287349e05f1e8362e8b62e28673c2bbfb9e433c599362ee8836d4499 "$RUNNER_TEMP/v32.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,stat,sys,zipfile,json,hashlib,re
+          root=pathlib.Path(sys.argv[1]);out=root/"v33-evidence";out.mkdir()
+          with zipfile.ZipFile(root/"v32.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              def copy(source,dest):
+                  info=z.getinfo(source)
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=262144
+                  data=z.read(info);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);return data
+              r=json.loads(copy("v32-receipt.json",out/"v32-receipt.json"))
+              assert r["cases"]==31 and r["exact"]==31 and r["archivedPassed"]==21 and r["v31DevelopmentPassed"]==2
+              a=json.loads(z.read("v32-evidence/v30-receipt.json"));b=json.loads(z.read("v32-evidence/v31-receipt.json"))
+              for i,row in enumerate(r["rows"]):
+                  key=f"a{i:02}" if i<25 else f"h{i-25:02}"
+                  assert row["key"]==key
+                  base=f"v32-evidence/cases/{key}/";folder=out/"cases"/key
+                  raw=copy(base+"native.stdout",folder/"native.stdout")
+                  expected=a["rows"][i]["rawHash"] if i<25 else b["rows"][i-25]["nativeSha256"]
+                  assert hashlib.sha256(raw).hexdigest()==expected
+                  selected=copy(base+"selected.stdout",folder/"baseline.stdout")
+                  if not row["admitted"]:assert selected==raw
+                  copy(base+"patterns-winner.txt",folder/"v32-winner.txt")
+              assert len(list((out/"cases").iterdir()))==31
+          PY
+      - name: Measure repeated-block and partial-cycle candidate documents
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run build
+          node scripts/structural-docker-format-v33-pilot.mjs "$RUNNER_TEMP/v33-evidence" "$RUNNER_TEMP/v33-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: docker-block-pattern-research
+          path: |
+            ${{ runner.temp }}/v33-receipt.json
+            ${{ runner.temp }}/v33-evidence/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Preserve strict 70 percent per-workload gate
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/v33-receipt.json" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const r=JSON.parse(readFileSync(process.argv[2],"utf8"));
+          assert.equal(r.strictHold,true);assert.equal(r.nativeActivation,false);assert.equal(r.floorPct,70);
+          assert.equal(r.cases,31);assert.equal(r.exact,31);assert.equal(r.priorAdmissionsRetained,23);
+          assert.equal(Object.keys(r.controls).length,6);assert.ok(Object.values(r.controls).every(Boolean));
+          for(const x of r.rows){
+            if(x.admitted)assert.ok(x.boundReadback&&x.selectedTokens*10<=x.nativeTokens*3);
+            else {assert.equal(x.selectedTokens,x.nativeTokens);assert.equal(x.selectedHash,x.rawHash);console.error("STILL REFUSED",x.cohort,x.name,x.patternTokens,x.budget);}
+          }
+          assert.equal(r.archivedPassed,25,"all archived representative cases must reach floor");
+          assert.equal(r.v31DevelopmentPassed,6,"all V31 development cases must reach floor");
+          JS
