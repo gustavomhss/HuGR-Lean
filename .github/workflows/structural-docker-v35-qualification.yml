@@ -34,11 +34,12 @@ jobs:
           root=pathlib.Path(sys.argv[1]);out=root/"hybrid-archive";out.mkdir()
           with zipfile.ZipFile(root/"v34.zip") as z:
               assert len(z.namelist())==len(set(z.namelist()))
-              def copy(source,dest):
+              def copy(source,dest,max_bytes=262144):
                   info=z.getinfo(source)
-                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=262144
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=max_bytes
                   data=z.read(info);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);return data
-              r=json.loads(copy("operational-study/receipt.json",out/"v34-receipt.json"))
+              assert z.getinfo("operational-study/receipt.json").file_size==470531
+              r=json.loads(copy("operational-study/receipt.json",out/"v34-receipt.json",max_bytes=524288))
               assert r["finished"] and len(r["rows"])==37
               for i,row in enumerate(r["rows"]):
                   key=row["key"]
