@@ -269,3 +269,19 @@ It retains all original fields, full digest in portable mode and the
 complete recovery command. Previous best valid documents remain eligible.
 Local results cannot substitute for the portable gate; both are research,
 not installed runtime lifecycle support. No production registration.
+
+### V13 retained evidence and V14 targeted empty-port header
+
+V13 retained exact inverse and negative controls for 19 observations, with
+15/19 portable and 18/19 bound-local above 70%. Artifact 16248585885,
+SHA-256 3addbabbf1b1037a8842b3274af05df5de1f8dca32ace9e634fb7360c4dd8f5b.
+The remaining local case uses 132 tokens versus its 130-token budget; its
+native report has eight full IDs, identical image, command, age and empty
+ports, two contiguous running status durations and consecutive names.
+V14 tests an explicitly empty-ports declaration in the shared header rather
+than a separate empty column, plus direct labeled duration groups and
+equivalent name ranges. All selected candidates must independently recover
+the exact original report. Portable SHA-256 remains full; local-bound is
+separate and unqualified for production lifecycle. Both count the recovery
+instruction, retain the previous best document, and preserve all failed
+cases. A portable miss is not erased by local success. No runtime changes.
