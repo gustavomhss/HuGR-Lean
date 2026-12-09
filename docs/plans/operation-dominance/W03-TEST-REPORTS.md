@@ -64,3 +64,28 @@ streams separately by family. Test 40% minimum, 70–90% target. Model utility,
 real-session reach, native process admission and installed package remain
 separate gates. A successful offline codec result does not authorize a
 reporter hook, JSON coercion, file rewriting, command mutation or publication.
+
+
+## Retained corpus — initial result
+
+[Run 48206935624, retained job 147973080597](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48206935624/job/147973080597)
+passed at `e4606525af6050140a20d67eed86a183f53230e4`. The baseline source,
+production dependencies and fixture tree were unchanged. All 42 observations
+(including one separately labeled sidecar), zero errors.
+[Artifact 16239566184](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48206935624/artifacts/16239566184),
+CI-reported ZIP SHA-256 `31c3947464b9a91f94fdfc3ad60d7d4893f605f4004dbc8fb8f2f1b603080e90`.
+
+| Family | Eligible observations | Native tokens | Effective tokens | Reduction |
+| --- | ---: | ---: | ---: | ---: |
+| Jest (sidecar only) | 1 | 458 | 458 | 0.00% |
+| Vitest | 1 | 1,146 | 1,146 | 0.00% |
+| Playwright | 2 | 8,266 | 4,788 | 42.08% |
+| All eligible | 4 | 9,870 | 6,392 | 35.24% |
+| Global, all retained observations | 42 | 47,688 | 44,210 | 7.29% |
+
+Playwright reaches the floor in this tiny retained cohort, below target.
+Jest and Vitest remain HOLD, as does the pooled eligible cohort. The Jest
+sidecar is not stdout and must not be counted as native command coverage.
+All 42 observations remain visible; no failed or mixed output transformation.
+Fresh actual runner captures are a separate gate. No runtime modification,
+installed route qualification or product promotion follows.
