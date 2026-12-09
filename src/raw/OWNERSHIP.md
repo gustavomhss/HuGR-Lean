@@ -8,3 +8,5 @@ Accountable owner and review contact: `gustavomhss`; the lead assigns an indepen
 - Coordinate persistence options/material-save policy with [OpenCode](../opencode/OWNERSHIP.md), and inspection/error reporting with [CLI](../cli/OWNERSHIP.md).
 - Schema/TTL/capacity changes need explicit existing-record impact review; ACL restriction on every OS remains the caller's responsibility.
 - Follow [maintenance](MAINTENANCE.md), [manual](MANUAL.md), and [blast radius](BLAST_RADIUS.md).
+
+The explicit view-bound candidate namespace and its lock/record schema remain owned here. Review the dedicated [candidate tests](../../tests/raw-view-bound.test.ts) together with all legacy raw fault and crash controls before any production activation.

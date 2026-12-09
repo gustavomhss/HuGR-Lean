@@ -385,3 +385,37 @@ This proposal is a reviewable design, not implemented storage or authority
 to activate a product route. A bounded keyed-store candidate, adversarial
 preservation tests, fresh holdout, model-plan review and installed package
 proof are still required. No external requests or merge.
+
+### V17 measured scale and V18 keyed RawStore candidate
+
+V17 passed 90 exact recovery samples and all capacity controls at
+72653a315746223b525842f8aea90ffdd44e761c, run 48229266778.
+Artifact 16248462768, SHA-256
+e322e053b2fb60ab71d4d06f7acb5c3a80ecdacbedffe20007e9ba012d8d0d2b.
+
+| Retained records | Linear p50 ms | Known-ID read control p50 ms |
+| ---: | ---: | ---: |
+| 1 | 42.46 | 41.27 |
+| 19 | 68.67 | 42.61 |
+| 32 | 83.76 | 42.11 |
+| 63 | 120.92 | 42.62 |
+| 64 | 122.39 | 42.37 |
+
+The 64-record control is 65.38% faster by median cold-process wall time.
+It is not a benchmark of digest-addressed storage itself.
+
+V18 implements the narrow, explicit candidate viewBound mode in the
+existing raw module, with a separate child namespace and full digest
+record locator, existing cooperative lock, separate keyed lock metadata,
+bounded UTF-8 envelopes, no eviction, exact live duplicate reuse without
+TTL renewal and conflict refusal. No native route or installed recovery
+command is registered. Existing random-ID mode retains its record and
+lock schema. Focused raw regression and new candidate tests cover both
+publication crash boundaries, cross-process duplicate publication,
+expiry, capacity, corruption and namespace isolation. The retained
+19-report pilot uses separate processes and checks the unchanged 70%
+local floor and exact output. The candidate persists actual compact and
+raw documents in one record; no second index. Do not claim fresh holdout,
+provider semantic utility, portable admission or cross-platform support
+from this Linux-only run. Review the new API/schema/lock changes before
+any production use. Portable remains 15/19 HOLD.
