@@ -1,0 +1,63 @@
+name: dominance W04 exact E2 event tails
+on:
+  push:
+    branches:
+      - dominance/w04-iac-reports
+    paths:
+      - .github/workflows/dominance-w04-iac-e2.yml
+      - scripts/dominance/w04-e2-iac-event-*.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  event-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify immutable product and E1 sources
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src package.json package-lock.json
+          git diff --exit-code b8cd177c7a1f543d282f62579e307f2fe1078535 HEAD -- scripts/dominance/w04-iac-event-codec.mjs scripts/dominance/w04-iac-event-study.mjs
+          npm install --prefix "$RUNNER_TEMP/iac-e2-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          node --check scripts/dominance/w04-e2-iac-event-codec.mjs
+          node --check scripts/dominance/w04-e2-iac-event-study.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-iac-a34ad9a987c8427c78140515294fd497243f081a
+          run-id: 48217228615
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/iac-e2-initial
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-iac-events-b8cd177c7a1f543d282f62579e307f2fe1078535
+          run-id: 48217669426
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/iac-e2-first-e1
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-iac-holdout-90660a154a403fe446cbcff66c5572351e3c1a9b
+          run-id: 48218570952
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/iac-e2-second
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-iac-third-5d753655d2eb5fab452ad4257a379d17bf5def4a
+          run-id: 48222147950
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/iac-e2-third
+      - name: Compare frozen E1 and exact E2 across eighteen archived observations
+        run: node scripts/dominance/w04-e2-iac-event-study.mjs "$RUNNER_TEMP/iac-e2-initial" "$RUNNER_TEMP/iac-e2-first-e1" "$RUNNER_TEMP/iac-e2-second" "$RUNNER_TEMP/iac-e2-third" "$RUNNER_TEMP/iac-e2-results" "$RUNNER_TEMP/iac-e2-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w04-iac-e2-${{ github.sha }}
+          path: ${{ runner.temp }}/iac-e2-results/
+          if-no-files-found: warn
