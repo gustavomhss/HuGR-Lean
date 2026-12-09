@@ -1,0 +1,83 @@
+name: Docker projection — task cost research only (strict HOLD)
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-docker-format-v27-pilot.mjs'
+      - '.github/workflows/structural-docker-v27-qualification.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  projection-research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify exact V26 strict evidence (21 admissions, 4 misses)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16254642346/zip" > "$RUNNER_TEMP/v26.zip"
+          printf '%s  %s\n' 34379c95920f3cf274ce6bdd9214fa137134b968e14d2e4756f2cb697c0dbeeb "$RUNNER_TEMP/v26.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,stat,sys,zipfile,json,hashlib
+          root=pathlib.Path(sys.argv[1]);out=root/"v27-evidence";out.mkdir()
+          with zipfile.ZipFile(root/"v26.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              def copy(source,dest):
+                  info=z.getinfo(source)
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=131072
+                  dest.parent.mkdir(parents=True,exist_ok=True);data=z.read(info);dest.write_bytes(data);return data
+              r=json.loads(copy("v26-receipt.json",out/"v26-receipt.json"))
+              assert len(r["rows"])==25 and r["retainedPassed"]==19 and r["v20DevelopmentPassed"]==2 and r["allLocalPass"] is False
+              copy("v26-evidence/v20-receipt.json",out/"v20-receipt.json")
+              for i,row in enumerate(r["rows"]):
+                  assert row["caseIndex"]==i
+                  base=f"v26-evidence/cases/{i:02}/";folder=out/"cases"/f"{i:02}"
+                  raw=copy(base+"native.stdout",folder/"native.stdout")
+                  view=copy(base+"winner.txt",folder/"strict-winner.txt")
+                  assert hashlib.sha256(raw).hexdigest()==row["rawHash"]
+                  assert hashlib.sha256(view).hexdigest()==row["winnerHash"]
+                  if row["cohort"]=="v20-development":copy(base+"native.tsv",folder/"native.tsv")
+              assert len(list((out/"cases").iterdir()))==25
+          PY
+      - name: Measure separately framed exact recovery-backed task transcripts
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run build
+          node scripts/structural-docker-format-v27-pilot.mjs qualify "$RUNNER_TEMP/v27-evidence" "$RUNNER_TEMP/v27-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: docker-projection-task-research
+          path: |
+            ${{ runner.temp }}/v27-receipt.json
+            ${{ runner.temp }}/v27-evidence/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Validate research integrity; not a promotion or utility gate
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/v27-receipt.json" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const r=JSON.parse(readFileSync(process.argv[2],"utf8"));
+          assert.equal(r.strictContractChanged,false);assert.equal(r.strictHold,true);
+          assert.equal(r.strictPassed,21);assert.equal(r.strictCount,25);
+          assert.equal(r.projectionNotFullFieldInverse,true);
+          assert.equal(r.exactTaskAnswers,100);assert.equal(Object.keys(r.controls).length,8);
+          assert.ok(Object.values(r.controls).every(Boolean));
+          assert.ok(r.rows.every(x=>x.exactFullCrossProcess&&x.tasks.length===4&&x.tasks.every(t=>t.exact)));
+          for(const row of r.rows){
+            if(!row.strict.pass)console.error("STRICT STILL REFUSED",row.cohort,row.name,row.strict.bestTokens,Math.floor(row.nativeTokens*3/10));
+            for(const task of row.tasks)if(!task.transcriptFloorPass)console.log("PROJECTED TASK BELOW 70%",row.label,row.name,task.name,task.transcriptReductionPct);
+          }
+          console.log("Research correctness only. Strict admission remains HOLD; no runtime activation authority.");
+          JS

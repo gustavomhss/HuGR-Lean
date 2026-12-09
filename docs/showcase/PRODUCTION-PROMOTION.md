@@ -660,3 +660,57 @@ explicit missing/expired recovery behavior, a real installed recovery
 command, and matched utility plus complete token accounting including
 recovery requests, replies and framing. The 70% floor is not relaxed by
 this decision note. V26 remains the strict full-field experiment.
+
+### V26 result: freeze strict full-field research
+
+V26 completed 25/25 exact candidates, all regression/negative controls,
+and retained 21/25 admissions. The 70% gate intentionally failed.
+Head 1ddf6ac7dd35ffeff06fd9746b484269e1944d55, run 48240956710,
+artifact 16254642346, ZIP SHA-256
+34379c95920f3cf274ce6bdd9214fa137134b968e14d2e4756f2cb697c0dbeeb.
+
+The remaining four deficits (candidate tokens / floor budget) did not
+improve: short running 8 124/97, irregular running 8 194/104, mixed jobs
+16 324/207, irregular services 24 444/296. Mixed 64 remains 702/2485
+(71.75%). All four failures preserve native output. The repeated
+grammar variants have plateaued on the failed cohort. Freeze this
+strict result as HOLD instead of multiplying equivalent variants or
+silently altering the admission criterion.
+
+### V27 separate recovery-backed projection feasibility (not approval)
+
+This is a deliberately separate experimental semantic contract, not a
+new strict codec. The visible document contains exact total and state
+category counts plus a full SHA-256 raw digest encoded in base64url and
+an explicit omission/recovery instruction. IDs, names, commands, ports
+and exact status strings are not present in the initial document. The
+existing opt-in RawStore candidate is used in an isolated temporary
+namespace, with exact view/raw binding, full digest verification,
+recomputation of the view and complete byte readback. The research
+helper accepts an exact view plus a bounded row-by-exact-name field
+selection or the complete native report; it refuses unknown/ambiguous
+names, unknown/duplicate fields, malformed selectors, changed or
+truncated views, missing records and expired records. Nothing invokes
+Docker or other commands in the recovery helper. It is not a registered
+product tool or CLI. No raw module or strict native route changes.
+
+Re-evaluate the same 25 immutable development observations, with the
+strict winner and disposition preserved. Four predeclared deterministic
+tasks per report: state counts, one ID, exact operational row fields,
+and full raw report. Compare identical task questions and final answers
+in explicit serialized transcripts. The projection arm includes its
+tool schema, view, role framing, full request (including the view
+again), and exact reply where required. Count complete serialized
+transcripts with the pinned tokenizer; separately report initial view
+ratio and per-task ratios and per-task counts reaching 70%. No average
+or initial-only ratio may substitute for strict full-field admission.
+These are scripted oracle answers and offline transcript costs, not
+a model benchmark, provider billing estimate or proof of semantic
+parity. The complete-report task intentionally includes original
+bytes and must not be excluded from accounting. The research workflow
+may pass integrity checks despite floor misses; it explicitly records
+strict HOLD and does not clear any release gate. Owner and independent
+review of any alternative semantic contract, fresh holdout, matched
+model utility and installed native recovery are still required.
+No external model calls, portable promotion, production activation or
+merge.
