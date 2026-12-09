@@ -801,3 +801,41 @@ task-conditioned oracle selection, silent relaxation, average-as-pass,
 provider calls, live model utility claims, installed recovery, native
 activation, portable qualification or merge. No new production code
 or RawStore schema/API changes.
+
+### V29 result and strict candidate implementation
+
+V29 research integrity passed at b4bb390a5143702a57ee7f8dfafeec6dbdc24352,
+run 48362172751, artifact 16313925796, ZIP SHA-256
+300b28119083aa36b60bd72262f9be62882083a67057487372e09a17bc444446.
+The inventory arm had 0/25 initial or task admissions; it is rejected
+as a direction. The optimistic full-field oracle reached the full-task
+70% floor for counts 16/25, one ID 16/25, row details 11/25, full report
+0/25. Counts-only projection reached 19/14/13/0 of 25. Even the
+empty-input control reached 0/25 for full-report tasks because the final
+answer is itself the raw report. These are serialized deterministic
+transcript diagnostics, not model utility or universal lower bounds.
+The strict output admission remains 21/25 HOLD.
+
+Freeze research dialect proliferation. The next internal typed candidate
+ports the three winning V19 forms and only the V25 timed/scoped primitives
+needed by the retained strict winners, into the existing pure profiles
+module. No research-script imports from production source. A bounded
+complete-document token counter and independent decoder enforce the
+70% floor; below-floor, invalid, unsupported, oversized or failed
+observations return exact native bytes. A separate internal CLI
+composition uses the existing explicit bound RawStore and exact
+readback before substitution. The displayed recovery instruction remains
+candidate framing; this helper is not yet registered with the installed
+CLI, and the native capture worker/relay has not been switched to it.
+The prior v1 portable route and its historical 40% qualification are
+unchanged and are not new 70% evidence. No new activation flags,
+hooks, adapters or command rewrites. In particular the old TSV fallback
+must not be mistaken for a 70% candidate success.
+
+Qualification must compare all 25 immutable raw reports, exact
+independent recovery, installed candidate internals, refusal controls
+and the 21 prior admissions. Preserve all four prior misses; do not
+declare all-case admission until actually proved. Fresh holdout,
+installed recovery command and native preservation, independent
+review and model utility remain required before promotion. No external
+provider requests or merge.
