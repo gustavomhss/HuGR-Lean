@@ -4,6 +4,7 @@ on:
     branches: [integration/structural-promotion-20261208]
     paths:
       - 'scripts/structural-docker-format-pilot.mjs'
+      - 'scripts/structural-docker-format-v3-pilot.mjs'
       - '.github/workflows/structural-docker-format-pilot.yml'
 permissions:
   contents: read
@@ -60,12 +61,14 @@ jobs:
           npm ci --ignore-scripts
           npm run build
           node scripts/structural-docker-format-pilot.mjs "$RUNNER_TEMP/pilot-input" "$RUNNER_TEMP/format-receipt.json"
+          node scripts/structural-docker-format-v3-pilot.mjs "$RUNNER_TEMP/pilot-input" "$RUNNER_TEMP/format-v3-receipt.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: docker-format-pilot-evidence
           path: |
             ${{ runner.temp }}/format-receipt.json
+            ${{ runner.temp }}/format-v3-receipt.json
             ${{ runner.temp }}/pilot-input/
           if-no-files-found: error
           retention-days: 90
