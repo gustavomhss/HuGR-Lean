@@ -93,22 +93,30 @@ try{
     child.stdout.on("data",c=>chunks.push(c));child.stderr.on("data",c=>errors.push(c));
     let drained=false, ready=false, producerExit=null, relayExit=null, stdoutEnded=false, stderrEnded=false, producer;
     const messages=[];
-    child.once("exit",(code,signal)=>{relayExit={code,signal};});
-    child.stdout.once("end",()=>{stdoutEnded=true;});child.stderr.once("end",()=>{stderrEnded=true;});
     await new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>{producer?.kill("SIGKILL");child.kill("SIGKILL");reject(Error("relay cancellation deadline: "+JSON.stringify({command,disconnect,ready,drained,producerExit,relayExit,stdoutEnded,stderrEnded,messages,stdout:Buffer.concat(chunks).length,stderr:Buffer.concat(errors).toString()})));},10000);
+      const done=()=>{
+        // Actual OS process exit and both output EOFs are the invariants.
+        // Node's aggregate ChildProcess 'close' also counts the manually
+        // disconnected IPC handle and the destroyed fd3 duplicate.
+        if(relayExit&&stdoutEnded&&stderrEnded&&producerExit!==null){
+          clearTimeout(timer);
+          try{assert.deepEqual(relayExit,{code:0,signal:null});assert.equal(producerExit,0);resolve();}catch(e){reject(e);}
+        }
+      };
+      child.once("exit",(code,signal)=>{relayExit={code,signal};done();});
+      child.stdout.once("end",()=>{stdoutEnded=true;done();});
+      child.stderr.once("end",()=>{stderrEnded=true;done();});
       child.once("error",e=>{clearTimeout(timer);reject(e);});
       child.on("message",m=>{
         messages.push(m);
         if(m==="ready"){
           ready=true;
-          // Reproduce runner.ts: the producer inherits the actual relay sockets
-          // and the controlling process destroys its copies, without shutdown.
           const input=join(work,"relay-cancellation-input");
           writeFileSync(input,raw);
           producer=spawn(process.execPath,["-e",'process.stdout.write(require("node:fs").readFileSync(process.argv[1]))',input],
             {cwd:work,env,stdio:["ignore",child.stdin,turbo?"ignore":child.stdio[3]]});
-          producer.once("exit",code=>{producerExit=code;});
+          producer.once("exit",code=>{producerExit=code;done();});
           producer.once("error",e=>{clearTimeout(timer);child.kill("SIGKILL");reject(e);});
           child.stdin.destroy();if(!turbo)child.stdio[3].destroy();
         }
@@ -116,7 +124,6 @@ try{
           if(disconnect)child.disconnect();else child.send({cancel:true},()=>{});
         });}
       });
-      child.once("close",(code,signal)=>{clearTimeout(timer);try{assert.equal(code,0);assert.equal(signal,null);resolve();}catch(e){reject(e);}});
     });
     assert.equal(ready,true);assert.equal(drained,true);assert.equal(producerExit,0);
     assert.deepEqual(Buffer.concat(chunks),Buffer.from(raw));
