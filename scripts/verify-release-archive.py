@@ -16,12 +16,44 @@ REQUIRED = ROOT_FILES | {"dist/index.js", "dist/index.d.ts", "dist/core/index.js
                          "dist/core/index.d.ts", "dist/raw/index.js", "dist/raw/index.d.ts",
                          "dist/cli/index.js", "dist/cli/shell.js", "licenses/TRS-MIT.txt"}
 
+STRUCTURAL_ASSET = "dist/cli/structural-tokenizer-assets/tokenizer.cjs"
+STRUCTURAL_PINS = {
+    STRUCTURAL_ASSET: "e9e4dbd9f7c2a9c82cb1dc9369d319db3f96c28489337a0ea2c0c28979f2ccff",
+    "licenses/TIKTOKEN-MIT.txt": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+    "licenses/BASE64-JS-MIT.txt": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1",
+}
+STRUCTURAL_REQUIRED = set(STRUCTURAL_PINS) | {
+    "dist/cli/structural-native.js", "dist/cli/structural-async.js",
+    "dist/cli/structural-worker.js", "dist/cli/structural-recover.js",
+    "dist/profiles/structural/document.js",
+}
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
 
 def digest(data, algorithm="sha256"):
     return hashlib.new(algorithm, data).hexdigest()
+
+def verify_structural_bundle(manifest, inventory, hashes):
+    """Verify the new self-contained runtime without breaking retained legacy archives."""
+    prefix = "dist/cli/structural-tokenizer-assets/"
+    dev = manifest.get("devDependencies", {})
+    detected = bool(STRUCTURAL_REQUIRED.intersection(inventory)) or any(
+        n.startswith(prefix) for n in inventory) or "js-tiktoken" in dev
+    if not detected:
+        return False
+    require(STRUCTURAL_REQUIRED <= set(inventory), "Structural bundle or notice missing")
+    require({n for n in inventory if n.startswith(prefix)} == {STRUCTURAL_ASSET},
+            "Unexpected structural tokenizer asset")
+    require(not any(manifest.get(k) for k in ("dependencies", "optionalDependencies",
+        "peerDependencies", "bundleDependencies", "bundledDependencies")),
+        "Unexpected structural runtime dependency")
+    require(dev.get("js-tiktoken") == "1.0.21" and dev.get("base64-js") == "1.5.1",
+            "Structural build dependency pin differs")
+    for name, expected in STRUCTURAL_PINS.items():
+        require(hashes.get(name) == expected, "Structural artifact digest differs: " + name)
+    return True
 
 def regular_bytes(path, limit=MAX_BYTES):
     require(path.is_file() and not path.is_symlink(), "Expected regular file: " + path.name)
@@ -92,6 +124,7 @@ def verify(directory, candidate, version, sha256, source=None):
     require(len(expected) <= 10000 and sum(expected.values()) <= MAX_BYTES, "Archive inventory exceeds bounds")
     seen = set()
     manifest = None
+    structural_hashes = {}
     with tarfile.open(archive_path, "r:gz") as tar:
         for member in tar:
             require(member.isfile() and member.name.startswith("package/"), "Unexpected archive member kind or prefix")
@@ -101,6 +134,8 @@ def verify(directory, candidate, version, sha256, source=None):
             with tar.extractfile(member) as file:
                 body = file.read(MAX_BYTES+1)
             require(len(body) == member.size, "Truncated archive member")
+            if name in STRUCTURAL_PINS:
+                structural_hashes[name] = digest(body)
             if name == "package.json":
                 manifest = json.loads(body)
             if name in PUBLIC_DOCS:
@@ -110,6 +145,7 @@ def verify(directory, candidate, version, sha256, source=None):
                 require(regular_bytes(original) == body, "Archive differs from source/build: "+name)
     require(seen == expected.keys(), "Missing declared archive member")
     require(manifest and manifest.get("name") == "hugr-lean" and manifest.get("version") == version, "Installed manifest identity mismatch")
+    structural = verify_structural_bundle(manifest, seen, structural_hashes)
     if source is not None:
         source = pathlib.Path(source)
         notes = {p.relative_to(source).as_posix() for p in (source/"fixtures").rglob("SOURCES.md") if p.is_file()}
@@ -117,7 +153,7 @@ def verify(directory, candidate, version, sha256, source=None):
         for folder in ["dist", "licenses"]:
             files = {p.relative_to(source).as_posix() for p in (source/folder).rglob("*") if p.is_file()}
             require(files and files <= seen, "Missing build/license files: "+folder)
-    return {"candidate":candidate, "version":version, "sha256":sha256, "bytes":len(archive), "files":len(seen), "sourceCompared":source is not None}
+    return {"candidate":candidate, "version":version, "sha256":sha256, "bytes":len(archive), "files":len(seen), "sourceCompared":source is not None, "structuralBundleVerified":structural}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

@@ -110,5 +110,49 @@ class ArchiveTest(unittest.TestCase):
         del self.members["NOTICE"]; self.write()
         with self.assertRaisesRegex(ValueError,"Required package files missing"): self.check()
 
+class StructuralBundleTest(unittest.TestCase):
+    def setUp(self):
+        self.manifest = {"devDependencies": {"js-tiktoken":"1.0.21", "base64-js":"1.5.1"}}
+        self.names = set(v.REQUIRED) | v.STRUCTURAL_REQUIRED
+        self.hashes = dict(v.STRUCTURAL_PINS)
+
+    def check(self):
+        return v.verify_structural_bundle(self.manifest, self.names, self.hashes)
+
+    def test_legacy_and_exact_closure(self):
+        self.assertFalse(v.verify_structural_bundle({}, v.REQUIRED, {}))
+        self.assertTrue(self.check())
+
+    def test_missing_each_required_file(self):
+        for name in v.STRUCTURAL_REQUIRED:
+            with self.subTest(name=name):
+                self.names.remove(name)
+                with self.assertRaisesRegex(ValueError, "Structural bundle or notice missing"):
+                    self.check()
+                self.names.add(name)
+
+    def test_mutated_each_hash(self):
+        for name, original in v.STRUCTURAL_PINS.items():
+            with self.subTest(name=name):
+                self.hashes[name] = "0"*64
+                with self.assertRaisesRegex(ValueError, "Structural artifact digest differs"):
+                    self.check()
+                self.hashes[name] = original
+
+    def test_extra_asset(self):
+        self.names.add("dist/cli/structural-tokenizer-assets/lite/tiktoken_bg.wasm")
+        with self.assertRaisesRegex(ValueError, "Unexpected structural tokenizer asset"):
+            self.check()
+
+    def test_runtime_dependency(self):
+        self.manifest["dependencies"] = {"js-tiktoken":"1.0.21"}
+        with self.assertRaisesRegex(ValueError, "Unexpected structural runtime dependency"):
+            self.check()
+
+    def test_changed_build_pin(self):
+        self.manifest["devDependencies"]["js-tiktoken"] = "^1.0.21"
+        with self.assertRaisesRegex(ValueError, "Structural build dependency pin differs"):
+            self.check()
+
 if __name__ == "__main__":
     unittest.main()

@@ -23,7 +23,7 @@ const pins = [
   ["esbuild","0.28.2","sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA=="],
 ];
 
-export async function stageStructuralTokenizer() {
+export async function stageStructuralTokenizer(outDir = join(root,"dist")) {
   const lock = JSON.parse(readFileSync(join(root,"package-lock.json"),"utf8"));
   for (const [name,version,integrity] of pins) {
     const pin = lock.packages["node_modules/"+name];
@@ -52,7 +52,7 @@ export async function stageStructuralTokenizer() {
   const bytes=Buffer.concat([Buffer.from("/*\n"),jsLicense,Buffer.from("\n"),base64License,Buffer.from("\n*/\n"),Buffer.from(result.outputFiles[0].contents)]);
   assert.equal(bytes.length,2334713);
   assert.equal(sha(bytes),bundleSha256,"tokenizer bundle differs from qualified bytes");
-  const folder=join(root,"dist/cli/structural-tokenizer-assets");
+  const folder=join(outDir,"cli/structural-tokenizer-assets");
   mkdirSync(folder,{recursive:true});
   writeFileSync(join(folder,"tokenizer.cjs"),bytes,{flag:"wx"});
 }

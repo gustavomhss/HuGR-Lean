@@ -79,3 +79,11 @@ with a single exact build asset and explicit MIT notice closure. See
 fixed content hashes and feasibility proof. Normal-build and installed
 route qualification are required on the successor commit. No 0.8.0
 publication, model dispatch, or merge is implied.
+
+The release archive and installed-package smoke now independently require the
+exact tokenizer asset, both MIT notices and the zero-external-runtime-dependency
+manifest whenever structural build markers are present. Legacy archive checks
+remain compatible. Added digest, missing-file, unexpected-asset and dependency
+mutation controls. The full Linux release rehearsal uses the existing general
+and retained-research partitions and closed pack gate; it has no publication
+permission or external model call. Final semantic admission remains separate.

@@ -1,0 +1,19 @@
+name: Structural full Linux release rehearsal (no publication)
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - '.github/workflows/structural-release-rehearsal.yml'
+      - '.github/workflows/release-checks.yml'
+      - 'scripts/verify-release-archive*.py'
+      - 'scripts/package-smoke.mjs'
+      - 'tests/package-smoke.test.ts'
+      - 'scripts/stage-structural-tokenizer.mjs'
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/release-checks.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+      linux_only: true
