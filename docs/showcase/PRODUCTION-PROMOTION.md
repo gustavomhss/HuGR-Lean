@@ -12,7 +12,7 @@ This initial commit requalifies the exact work-bounded research on the real deli
 
 Subsequent production changes must:
 - keep the existing source-span filter contract unchanged and use a separate typed, reversible representation with strict admission;
-- settle a pinned local token budget and dependency/license contract, account for every model-visible definition and require the exact inverse and at least 40% savings for each admitted proposal;
+- settle a pinned local token budget and dependency/license contract, account for every model-visible definition and require the exact inverse and the current owner-approved floor (70%; the former 40% is superseded below) for each admitted proposal;
 - independently establish representative real native output, model task utility (same questions and complete native/compact inputs, preserved negatives), and installed package/process/stream/exit/recovery behavior;
 - preserve native fallback and the original executable and argv; no harness-specific activation, hooks or command rewrite; no global fetch replacement;
 - qualify exact final archive, update the ledger/docs, and stop for lead review before merging; release a new version rather than replacing the 0.8.0 artifact.
@@ -330,3 +330,58 @@ capacity and corrupt data. The recovery command counted by V15 remains
 unregistered in the installed CLI. Do not use this pilot for activation.
 The portable gate stays unchanged; the local lifecycle is evaluated in a
 separate research-only job. No provider calls, merge or release.
+
+### V16 lifecycle result and V17 scale experiment
+
+The V16 lifecycle job passed at 85d2568f4d8dbc9905d1aba1d590ed70a21e1bc3,
+run 48228924675, artifact 16249491981 with ZIP SHA-256
+b17d0a32bdd39ceb0e679523c4dfc5a79dd56548fe6941813a6ea91e8e24bd5a.
+All 19 V15 local views retained their measured 70% floor and exact
+cross-process publication/recovery. The 19 serialized RawStore records
+occupied 117,418 bytes in the isolated test store. Concurrent duplicate
+publication, TTL expiry, capacity refusal, missing or changed view,
+truncation, wrong raw input and corrupt envelope controls passed.
+These are research results only; portable admission remains 15/19 HOLD.
+
+V17 measures the actual V16 linear lookup at 1, 19, 32, 63 and 64 records,
+with nine cold-process exact recovery samples per route and population
+from the same 19 retained reports. Larger populations deliberately repeat
+reports; they are not new compression or model observations. The control
+reads an already-known RawStore ID, then independently verifies the
+same complete view, both hashes and inverse. This is a measurement of
+storage read cost, not an installed digest-addressed recovery path.
+It also checks publication refusal at capacity and deliberately seeds
+65 records to prove over-bound behavior; it does not claim to reproduce
+a publication race. No latency threshold has been approved.
+
+#### Candidate production recovery contract — review required
+
+Do not ship the linear scan or carry fourteen research dialects into the
+runtime merely because the retained corpus passed. A production proposal
+must freeze a minimal deterministic readable encoder and independent
+inverse, then validate unseen representative native captures with the
+same 70% admission rule and model utility. The complete recovery command
+must be implemented and tested from the installed package, not only
+counted in a research document.
+
+Prefer a digest-addressed, single-record variant in the existing raw
+module if the scale receipt establishes a material lookup benefit.
+Address by the full view SHA-256 (64 lowercase hex characters), verify
+the entire visible document and full raw SHA-256 and inverse on readback.
+The record locator is separate from the random lock owner/claim identity.
+A digest collision or conflicting record must refuse, never overwrite.
+Publication, duplicate reuse, expiry, byte accounting, capacity and
+cleanup must share the existing RawStore lock/atomic publication discipline;
+no independent sidecar index, unbounded per-view directories, or separate
+non-atomic count quota. Exact duplicate handling and crash/lock cleanup
+must preserve existing random-ID RawStore APIs and ownership boundaries.
+The new namespace must remain explicitly local, private and bounded.
+Missing/expired/unavailable records, permission failure, readback failure
+or ambiguity mean native passthrough before any compact bytes are emitted.
+Do not change caller commands, descriptors, process selection or harness
+activation. Do not silently redefine the existing portable contract.
+
+This proposal is a reviewable design, not implemented storage or authority
+to activate a product route. A bounded keyed-store candidate, adversarial
+preservation tests, fresh holdout, model-plan review and installed package
+proof are still required. No external requests or merge.
