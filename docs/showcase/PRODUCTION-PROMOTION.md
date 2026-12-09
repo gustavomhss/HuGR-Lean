@@ -203,3 +203,19 @@ and recovery instruction. It may keep V8 if V9 does not improve a case.
 The full digest is expensive on tiny outputs; component counts are measured
 diagnostics, not proof that a particular target is impossible. Local-bound
 results cannot substitute for portable admission. No production activation.
+
+### V9 receipt and V10 targeted homogeneous-table experiment
+
+V9 passed exact recovery and non-regression in all 19 retained observations.
+Both portable and local-bound gates are 15/19. Every 16-, 32- and 64-row
+workload meets 70%; the remaining four eight-row observations miss by
+30–37 portable or 1–7 local tokens. Evidence artifact 16246093931,
+SHA-256 fddfd294bf06022e734ced0576576f8be1ef1bacf96f628a5bf1ac969c414b12.
+V10 specifically explores repeated image, command, created age and ports
+with literal IDs and ordered running-status groups, preserving the previous
+valid document for nonmatching observations. Bounded format variants retain
+all seven fields, explicit association and full portable SHA-256; shorter
+recovery commands still include the input file. Local-bound remains a
+separate temporary research contract; no runtime registration. No claim that
+70% is attained before measurement, or that local results satisfy portable
+promotion. Reusing the V9 reader as an import does not invoke its driver.
