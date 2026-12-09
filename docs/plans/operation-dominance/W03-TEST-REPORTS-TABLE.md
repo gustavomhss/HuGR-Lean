@@ -212,3 +212,41 @@ selection of historical arm results. All 27 archived observations remain,
 including original nonzero and native fallbacks. Report the T3 comparison,
 stderr/global and retry-specific values, with new independent holdout still
 pending. No production registration.
+
+
+## T4 result — limited additional gain
+
+[Run 48212319050](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48212319050)
+passed at `06e813b5bcb16adfd2693f06a064e5d8d7973ef7`: all 27 observations,
+zero errors, exact T3 expansion and original-byte recovery. T4 changed
+dictionary definitions only; the body was intentionally left unchanged.
+The predetermined T3 fallback applies whenever T4 does not improve both
+bytes and actual token counts. Production sources remain unchanged.
+[Artifact 16242000704](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48212319050/artifacts/16242000704),
+CI-reported ZIP SHA-256
+`ee86c5782d642a1b98e65cfd9222d3d5500eca721b4de06e862314e002a325c1`.
+
+| Cohort | T3 | T4 |
+| --- | ---: | ---: |
+| Initial eligible aggregate | 83.07% | 83.07% |
+| Initial Jest | 85.29% | 85.29% |
+| Initial Vitest | 73.42% | 73.42% |
+| Initial Playwright | 84.63% | 84.63% |
+| Complex eligible aggregate | 75.08% | 75.41% |
+| Complex Jest | 76.01% | 76.46% |
+| Complex Vitest | 68.91% | 69.04% |
+| Complex Playwright | 76.60% | 76.95% |
+| Complex retry aggregate | 62.98% | 64.99% |
+| Complex Jest retry | 65.37% | 68.17% |
+| Complex Vitest retry | 59.08% | 59.94% |
+| Complex Playwright retry | 63.14% | 65.16% |
+
+Complex eligible tokens 154,294 -> 37,939; combined-stream reduction
+74.54%. Complex global 71.42% stdout / 70.41% combined. Retry combined
+61.15%; Jest retry combined 53.82%. No target waiver: Vitest complex
+eligible and all three retry-only cases remain below 70%. These are
+development replays, not independent holdout results. T4 produces a small
+additional benefit at the cost of a second dictionary expansion step;
+its production adoption is not decided. Before any promotion, compare
+complexity/overhead, review cumulative bounds and run new independent
+holdouts, utility and native route qualification. No merge or release.
