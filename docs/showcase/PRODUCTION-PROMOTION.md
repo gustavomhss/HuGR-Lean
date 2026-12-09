@@ -568,3 +568,31 @@ are development data, not independent generalization. Further small
 heterogeneous misses may warrant a separately reviewed semantic/recovery
 contract; no such contract is adopted here. No external model calls,
 portable promotion, native activation or merge.
+
+### V23 result and V24 vector experiment
+
+V23 independently reconstructed 25/25 documents and retained all 19 original
+admissions. The V20 development cohort improved to 2/6, including heterogeneous
+64 containers (2485 -> 731 tokens, 70.58350100603622%). Total 21/25; four
+remain refused. Run 48235973048, artifact 16251029833, ZIP SHA-256
+13c736bdff5fdc73265bd30db1b521e657c978582e2b9bc39c99f46db05bd6fd.
+The remaining exact candidate deficits are 27, 93, 143 and 188 tokens.
+The artifact was inspected directly; short native names and full literal
+IDs materially constrain small reports, and repeated duration/status
+phrases and per-column legends consume the rest. No impossibility claim
+follows from standalone component token counts.
+
+V24 tests a single readable vector grammar with shared constants, exact
+contiguous/strided row selectors, literal cycles, dictionaries, numeric
+templates and paired name components. For exact supported time forms it
+also factors status into state, elapsed seconds and exit code, and can
+derive matching commands from the explicitly visible exit codes, keeping
+all non-exited commands in order. Less than a second is distinguished
+from one second. The full recovery command and applicable grammar notes
+are counted. The independent reader verifies every original row,
+including complete literal IDs, native padding and all field associations.
+The immutable V23 winners remain comparison controls; no prior
+admission may regress. The 70% floor remains exact, all 25 cases are
+retained, and failures preserve native output. No semantic projection,
+hidden identifiers, unapproved contract change, provider calls, native
+activation, portable promotion or merge.
