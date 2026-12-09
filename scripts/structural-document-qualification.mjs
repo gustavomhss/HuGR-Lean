@@ -20,7 +20,7 @@ const frozen = new Map(corpus(process.cwd()).map(c=>[c.name,c]));
 const receipt = JSON.parse(read("receipt.json"));
 assert.equal(receipt.results.length,16);
 const cli = resolve(dist,"cli/index.js");
-const run = (input,args=["recover","structural"]) => spawnSync(process.execPath,[cli,...args],{input,encoding:"buffer",timeout:10000,maxBuffer:1024*1024});
+const run = (input,args=["recover","structural"]) => spawnSync(process.execPath,[cli,...args],{input:Buffer.isBuffer(input)?input:Buffer.from(input,"utf8"),timeout:10000,maxBuffer:1024*1024});
 const reject = (input,args) => {
   const p=run(input,args);
   assert.ifError(p.error); assert.notEqual(p.status,0); assert.equal(p.stdout.length,0); assert.ok(p.stderr.length);
