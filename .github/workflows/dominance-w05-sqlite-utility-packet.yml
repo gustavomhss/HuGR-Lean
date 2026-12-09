@@ -1,0 +1,76 @@
+name: dominance W05 SQLite paired utility packet
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-utility-packet.yml
+      - scripts/dominance/w05-sqlite-utility-*.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  packet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify frozen source and receipt candidate
+        run: |
+          git diff --exit-code d9cd5d9c631e4143388d6d47b503f80399e663da HEAD -- src tests package.json package-lock.json scripts/dominance/w05-sqlite-receipt-candidate.mjs scripts/dominance/w05-sqlite-lexical-profile-score.mjs
+          python3 -m py_compile scripts/dominance/w05-sqlite-utility-packet.py scripts/dominance/w05-sqlite-utility-grade.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-plans-619bbc4f38babde9aca682406ec35d147cf5a81e
+          run-id: 48236642193
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/utility-first
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-plans-holdout-d2fd29ac190a5c6f8a69ed4b24df050407b47904
+          run-id: 48239352576
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/utility-second
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-b3-holdout-2dadc23b956806e680ccd5d77f61b96213e91d4c
+          run-id: 48240382256
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/utility-third
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-lexical-holdout-3e82d54ca5e89d71e5f23e72143820f4db81f138
+          run-id: 48342232275
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/utility-fourth
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-receipt-candidate-d9cd5d9c631e4143388d6d47b503f80399e663da
+          run-id: 48370703505
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/utility-receipt
+      - name: Generate paired prompts and separate independent answer key
+        run: |
+          python3 scripts/dominance/w05-sqlite-utility-packet.py "$RUNNER_TEMP/utility-first" "$RUNNER_TEMP/utility-second" "$RUNNER_TEMP/utility-third" "$RUNNER_TEMP/utility-fourth" "$RUNNER_TEMP/utility-receipt" "$RUNNER_TEMP/utility-packet"
+          python3 scripts/dominance/w05-sqlite-utility-grade.py "$RUNNER_TEMP/utility-packet" "$RUNNER_TEMP/unused" "$RUNNER_TEMP/utility-self-test.json" --self-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dominance-w05-sqlite-utility-prompts-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/utility-packet/manifest.json
+            ${{ runner.temp }}/utility-packet/prompts/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dominance-w05-sqlite-utility-answer-key-${{ github.sha }}
+          path: ${{ runner.temp }}/utility-packet/answer-key.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dominance-w05-sqlite-utility-grader-controls-${{ github.sha }}
+          path: ${{ runner.temp }}/utility-self-test.json
+          if-no-files-found: error
