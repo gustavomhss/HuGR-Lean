@@ -199,7 +199,7 @@ const notes = [
 function positions(indices: number[]): string {
   // Keep the original order. Use a stride only when all positions match.
   if(indices.length>=3&&indices.every((v,i)=>v===indices[0]!+i*(indices[1]!-indices[0]!)))
-    return indices[0]+".."+indices.at(-1)+(indices[1]!-indices[0]===1?"":"/"+(indices[1]!-indices[0]!));
+    return indices[0]+".."+indices.at(-1)+(indices[1]!-indices[0]!===1?"":"/"+(indices[1]!-indices[0]!));
   return indices.join(",");
 }
 export function proposeBoundScoped(tsv: string, count: (s:string)=>number, work:WorkBudget): BoundDockerProposal | undefined {

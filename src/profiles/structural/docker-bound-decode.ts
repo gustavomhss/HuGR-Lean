@@ -29,7 +29,7 @@ function expandRange(s:string,n:number):{values:string[];start:number;end:number
   check(Math.abs(a-b)+1===n);
   const width=[m[2]!,m[3]!].some(x=>x.length>1&&x.startsWith("0"))?m[2]!.length:0;
   const values=Array.from({length:n},(_,i)=>literal(m[1]+String(a+i*d).padStart(width,"0")+m[4]));
-  check(values[0]===m[1]+m[2]+m[4]&&values.at(-1)===m[1]+m[3]+m[4]);
+  check(values[0]===m[1]!+m[2]!+m[4]!&&values.at(-1)===m[1]!+m[3]!+m[4]!);
   return {values,start:a,end:b};
 }
 function ids(s:string):string[]{
