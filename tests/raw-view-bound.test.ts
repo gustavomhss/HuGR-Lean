@@ -135,3 +135,42 @@ for(const published of [false,true])test("bound writer crash "+(published?"after
     assert.equal(await store.putViewBound(view,raw),key);
     assert.equal(await store.getViewBound(view),raw);
   });
+
+test("explicit direct digest lookup verifies exact stored record and preserves view-based retrieval", async t=>{
+  const {directory,namespace,store}=await fixture(t);
+  const legacy=new RawStore({directory});
+  await assert.rejects(legacy.getViewBoundRecord(key),/explicit viewBound/);
+  for(const bad of ["",key.slice(1),key+"\n",key.toUpperCase(),"../"+key,"g".repeat(64)])
+    await assert.rejects(store.getViewBoundRecord(bad),/Invalid bound record digest/);
+  assert.equal(await store.getViewBoundRecord(key),undefined);
+  assert.equal(await store.putViewBound(view,raw),key);
+  const otherView=view+"other",otherRaw=raw+"second";
+  const otherKey=await store.putViewBound(otherView,otherRaw);
+  assert.notEqual(otherKey,key);
+  const reader=new RawStore({directory,viewBound:true});
+  assert.deepEqual(await reader.getViewBoundRecord(key),{view,raw});
+  assert.deepEqual(await reader.getViewBoundRecord(otherKey),{view:otherView,raw:otherRaw});
+  assert.equal(await reader.getViewBound(view),raw);
+  assert.equal(await reader.getViewBound(view+"wrong"),undefined);
+  assert.equal(await new RawStore({directory:join(directory,"unrelated"),viewBound:true}).getViewBoundRecord(key),undefined);
+  const original=await readFile(join(namespace,key+".json"));
+  const corrupt=JSON.parse(original.toString("utf8"));
+  const envelope=JSON.parse(corrupt.text);envelope.view=otherView;corrupt.text=JSON.stringify(envelope);
+  await writeFile(join(namespace,key+".json"),JSON.stringify(corrupt),{mode:0o600});
+  await assert.rejects(reader.getViewBoundRecord(key),/digest mismatch/);
+  await writeFile(join(namespace,key+".json"),original,{mode:0o600});
+  assert.deepEqual(await reader.getViewBoundRecord(key),{view,raw});
+});
+
+test("direct digest reader does not extend TTL or return expired data",async t=>{
+  const {directory,store}=await fixture(t,{ttlMs:100});
+  let now=1_700_000_000_000;
+  t.mock.method(Date,"now",()=>now);
+  await store.putViewBound(view,raw);
+  now+=50;
+  assert.deepEqual(await new RawStore({directory,viewBound:true,ttlMs:100}).getViewBoundRecord(key),{view,raw});
+  now+=50;
+  assert.equal(await store.getViewBoundRecord(key),undefined);
+  assert.equal(await store.getViewBound(view),undefined);
+  assert.equal((await store.list()).length,0);
+});

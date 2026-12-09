@@ -83,3 +83,16 @@ route uses it. Independent decoder validation remains the caller's
 responsibility. Storage is local and unencrypted, with the existing
 ACL and directory-swap limitations. Review and cross-platform
 qualification are still required before promotion.
+
+### Candidate direct digest read (V28 research)
+
+`getViewBoundRecord(id)` accepts a full 64-character lowercase SHA-256
+locator only in explicit viewBound mode, returning the verified stored
+view and raw strings or undefined for missing/expired records.
+It reuses the same lock, record parser, digest checks and TTL cleanup;
+no new format, index, eviction or legacy API. A locator is not
+authorization; restrict the namespace and do not expose this method
+through an untrusted remote interface. View-based read still compares
+the complete requested view against the stored view. Direct lookup
+does not authenticate a separately edited display. No native or installed
+route is enabled by this candidate API. Independent review remains required.

@@ -165,11 +165,22 @@ export class RawStore {
   async getViewBound(view: string): Promise<string | undefined> {
     if (!this.viewBound) throw new TypeError("Bound storage requires explicit viewBound mode");
     checkViewText(view);
-    const id = viewDigest(view), text = await this.getRecord(id);
-    if (text === undefined) return undefined;
-    const record = readBoundEnvelope(text, id);
+    const record = await this.getViewBoundRecord(viewDigest(view));
+    if (record === undefined) return undefined;
     if (record.view !== view) throw new Error("Bound view digest collision or conflicting record");
     return record.raw;
+  }
+
+  /**
+   * Candidate-only direct local lookup. A digest is an address, not a
+   * credential; the caller must own/restrict the explicit namespace.
+   * Both stored hashes and bytes are checked by the existing read path.
+   */
+  async getViewBoundRecord(id: string): Promise<{ view: string; raw: string } | undefined> {
+    if (!this.viewBound) throw new TypeError("Bound storage requires explicit viewBound mode");
+    if (typeof id !== "string" || id.length !== 64 || !VIEW_ID.test(id)) throw new TypeError("Invalid bound record digest");
+    const text = await this.getRecord(id);
+    return text === undefined ? undefined : readBoundEnvelope(text, id);
   }
 
   private async putRecord(text: string, target?: string): Promise<string> {

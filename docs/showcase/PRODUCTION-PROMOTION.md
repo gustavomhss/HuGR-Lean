@@ -714,3 +714,43 @@ review of any alternative semantic contract, fresh holdout, matched
 model utility and installed native recovery are still required.
 No external model calls, portable promotion, production activation or
 merge.
+
+### V27 result and V28 direct locator feasibility
+
+V27 research integrity passed at b8201554fa36479c2948002a98da3e50bd698095,
+run 48341378230; artifact 16301644784, ZIP SHA-256
+9a84cdc9578c1322237bc5130ecd199619c4b151cb9b947029ec671ae1437847.
+100 exact deterministic task answers, eight refusal controls, strict
+21/25 HOLD. Initial-only projection reached 70% in 25/25. Complete
+serialized transcript reductions reached 70% for counts 19/25,
+one ID 13/25, row details 12/25, whole report 0/25. Full-report tasks
+increased cost: the original report still must enter the context and
+be returned. Small eight-row tasks remain materially below the target.
+Do not present initial-only projection numbers as full-task savings.
+
+V28 isolates the cost of resending the complete view. Add a candidate
+direct read API to the existing explicit bound namespace: full 64-hex
+view digest, verified view and raw bytes, same lock and TTL. No new
+index or record/owner format, no legacy API changes. The actual stored
+canonical view is exactly the V27 projection (including full raw
+SHA-256 and all counts); the displayed locator is its complete SHA-256
+encoded canonically as 43 base64url characters. Emit exact counts and
+the locator, explicitly say row fields are omitted, then retrieve by
+key and exact field selection. Recompute the stored canonical view
+from recovered raw and verify all hashes. The locator is not access
+authorization; use only an explicitly private local namespace. Unlike
+a full-view request, a direct-key request does not validate a separately
+edited displayed summary. Distinct stored documents are identified by
+their complete keys, not by count equality. Existing full-view API
+retains equality checks.
+
+Compare all 100 tasks with the archived V27 transcripts, verifying
+identical native serialized baselines, questions and final answers,
+and exact retrieval responses. Count schema, display, full digest
+request, reply, final answer and framing. Do not claim a provider
+token bill, semantic model parity, unseen generalization or a strict
+full-field inverse. Include misses and full-report overhead. This is
+a research comparison, not a registered model tool or CLI. Focused
+raw/plugin regressions and negative controls for malformed/noncanonical
+locators, missing namespace, expiry and unknown selectors must pass.
+No provider calls, native activation, production promotion or merge.

@@ -1,0 +1,96 @@
+name: Docker projection — direct full locator and task cost (strict HOLD)
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-docker-format-v28-pilot.mjs'
+      - 'src/raw/index.ts'
+      - 'tests/raw-view-bound.test.ts'
+      - '.github/workflows/structural-docker-v28-qualification.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  direct-locator-research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify immutable V27 task evidence and exact V26 baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16301644784/zip" > "$RUNNER_TEMP/v27.zip"
+          printf '%s  %s\n' 9a84cdc9578c1322237bc5130ecd199619c4b151cb9b947029ec671ae1437847 "$RUNNER_TEMP/v27.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,stat,sys,zipfile,json,hashlib
+          root=pathlib.Path(sys.argv[1]);out=root/"v28-evidence";out.mkdir()
+          with zipfile.ZipFile(root/"v27.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              def copy(source,dest):
+                  info=z.getinfo(source)
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=262144
+                  dest.parent.mkdir(parents=True,exist_ok=True);data=z.read(info);dest.write_bytes(data);return data
+              previous=json.loads(copy("v27-receipt.json",out/"v27-receipt.json"))
+              assert previous["strictPassed"]==21 and previous["exactTaskAnswers"]==100 and previous["strictHold"]
+              assert len(previous["rows"])==25
+              strict=json.loads(copy("v27-evidence/v26-receipt.json",out/"v26-receipt.json"))
+              assert len(strict["rows"])==25 and strict["allLocalPass"] is False
+              copy("v27-evidence/v20-receipt.json",out/"v20-receipt.json")
+              tasks=["state-counts","one-id","row-details","whole-report"]
+              for i,(row,old) in enumerate(zip(strict["rows"],previous["rows"])):
+                  assert row["caseIndex"]==old["caseIndex"]==i and row["rawHash"]==old["rawHash"]
+                  base=f"v27-evidence/cases/{i:02}/";folder=out/"cases"/f"{i:02}"
+                  raw=copy(base+"native.stdout",folder/"native.stdout")
+                  view=copy(base+"strict-winner.txt",folder/"strict-winner.txt")
+                  assert hashlib.sha256(raw).hexdigest()==row["rawHash"]
+                  assert hashlib.sha256(view).hexdigest()==row["winnerHash"]
+                  if row["cohort"]=="v20-development":copy(base+"native.tsv",folder/"native.tsv")
+                  copy(base+"projection.txt",folder/"v27-projection.txt")
+                  for task in tasks:
+                      for arm in ("native","projection"):
+                          copy(base+f"{task}.{arm}-transcript.json",folder/f"{task}.v27-{arm}.json")
+              assert len(list((out/"cases").iterdir()))==25
+          PY
+      - name: Qualify existing RawStore and direct read regression tests
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run typecheck
+          npm run structure
+          node --import tsx --test tests/raw*.test.ts tests/plugin.test.ts
+          npm run build
+      - name: Compare archived V27 tasks with direct digest recovery
+        run: |
+          set -euo pipefail
+          node scripts/structural-docker-format-v28-pilot.mjs qualify "$RUNNER_TEMP/v28-evidence" "$RUNNER_TEMP/v28-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: docker-direct-locator-research
+          path: |
+            ${{ runner.temp }}/v28-receipt.json
+            ${{ runner.temp }}/v28-evidence/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Check exact research evidence without clearing strict HOLD
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/v28-receipt.json" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const r=JSON.parse(readFileSync(process.argv[2],"utf8"));
+          assert.equal(r.strictContractChanged,false);assert.equal(r.strictHold,true);
+          assert.equal(r.strictPassed,21);assert.equal(r.strictCount,25);
+          assert.equal(r.exactTaskAnswers,100);assert.equal(r.allTasksComparedToArchivedV27,true);
+          assert.equal(Object.keys(r.controls).length,10);assert.ok(Object.values(r.controls).every(Boolean));
+          assert.ok(r.rows.every(x=>x.exactFullCrossProcess&&x.tasks.length===4&&x.tasks.every(t=>t.exact)));
+          for(const row of r.rows)for(const task of row.tasks)
+            if(!task.transcriptFloorPass)console.log("BELOW 70%",row.label,row.name,task.name,task.transcriptReductionPct);
+          console.log("Research correctness only; strict full-field 21/25 HOLD.");
+          JS
