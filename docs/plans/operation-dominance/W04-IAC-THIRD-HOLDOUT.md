@@ -59,3 +59,71 @@ Record timing as exploratory, not runtime SLA. This is a newly designed
 controlled corpus, not an external review, customer workload, live
 cloud benchmark or model-utility qualification. No product registration,
 dependency, merge or release change.
+
+
+## Completed third controlled cohort
+
+[Run 48222147950](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48222147950)
+passed at `5d753655d2eb5fab452ad4257a379d17bf5def4a`: all 14 native captures,
+18 arm observations, zero errors. The frozen codec and pinned binary checks
+passed. [Artifact 16245686728](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48222147950/artifacts/16245686728),
+ZIP SHA-256 independently verified:
+`e158c014fea3a0acac6646711b3e8263fa580eb1f8810079b2602b2f9a737f2a`.
+Separate ZIP inspection reconciled all 14 original stdout/stderr pairs
+(length and hash), the 14 reduced view hashes, and every recovery receipt.
+Actual inverses and value/action/dependency/output oracles ran in CI.
+
+| Operation / cohort | Native tokens | Effective tokens | Reduction |
+| --- | ---: | ---: | ---: |
+| J2 dependency state | 22,579 | 9,795 | 56.62% |
+| J2 fleet state | 27,887 | 9,740 | 65.07% |
+| J2 all state | 50,466 | 19,535 | 61.29% |
+| J4 dependency state | 22,579 | 7,469 | 66.92% |
+| J4 fleet state | 27,887 | 10,377 | 62.79% |
+| J4 all state | 50,466 | 17,846 | 64.64% |
+| J2 saved plan | 176,624 | 35,113 | 80.12% |
+| E1 dependency events | 4,977 | 4,977 | 0.00% |
+| E1 fleet events | 6,672 | 1,546 | 76.83% |
+| E1 all events | 11,649 | 6,523 | 44.00% |
+| Frozen J2/E1 eligible policy | 238,739 | 61,171 | 74.38% |
+| Frozen J2/E1 global policy | 239,242 | 61,674 | 74.22% |
+
+All original stderr streams were empty; both diagnostic controls (503 tokens)
+remained native. J2 plan generalizes above target in both scenarios.
+J4 improves aggregate full-index state in this cohort but loses on fleet;
+both state representations miss 70%. Do not select an historical per-case
+winner. E1 dependency-event refusal fails the floor and must not be obscured
+by the pooled 74.38% policy result.
+
+Independent inspection of the exact event records established the E1 refusal
+reason: both dependency streams have version, 19 planned_change records,
+change_summary, then one canonical native outputs event with two named output
+actions and sensitive flags. E1 only admits change_summary as the final record.
+Fleet streams end in change_summary and have 23 planned_change records each.
+This is a conservative grammar gap, not an inverse failure. No source,
+dependency or production route was changed.
+
+## E2 output-tail correction — frozen development replay
+
+Keep E1 unchanged. Introduce a separate E2 marker and identical row encoding
+with a strictly delimited extension: exactly one canonical info-level outputs
+event may follow the sole plan change_summary. The output record must have
+the known native message/count relationship, module, timestamp, and a map
+of named outputs containing exact boolean sensitivity and recognized action.
+Retain the entire output event literally, without deriving its fields or
+suppressing any event. An outputs event elsewhere, duplicate summary, unknown
+trailing event, error/diagnostic, malformed output map or noncanonical JSON
+must refuse E2. Use original E1 whenever admitted and profitable; only
+otherwise try E2 with this one known tail. This is a predeclared per-format
+fallback policy, not selection of a historical winner.
+
+Replay all 14 successful event captures (six initial, four indexed/nested,
+four third cohort) and four actual diagnostic controls from the three
+archived runs. Verify raw hashes, exact prior E1 dispositions/tokens where
+available, every planned_change address/action, summary and output
+sensitivity/action where present, full reconstructed bytes and source
+digest. Keep failed/small/unprofitable cases native. Count all notation and
+literal tail content. Include negative controls for unknown/duplicate/
+malformed tails and altered digest/truncation. No producer rerun or change
+to saved plan/state studies. The third cohort is now development data for
+E2, not a new independent E2 holdout. No production registration or merge.
