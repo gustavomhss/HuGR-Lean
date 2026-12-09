@@ -211,6 +211,13 @@ function controls(){
 const results=[];let failures=0;
 try{
   controls();
+  if(process.argv[4]==="--emit-client") {
+    const {emitFixtures}=await import("./w04-kube-client-score.mjs");
+    emitFixtures({output,families,fixture,sha});
+  } else if(process.argv[4]==="--score-client") {
+    const {scoreCaptures}=await import("./w04-kube-client-score.mjs");
+    scoreCaptures({output,captureDir:process.argv[5],fixtureDir:process.argv[6],families,candidate,oracle,tokens,bytes,sha,decodeKubectlJsonV2});
+  } else {
   for(const kind of Object.keys(families))for(const [scenario,count] of scenarios){
     const original=fixture(kind,scenario,count),n=tokens(original),start=process.hrtime.bigint();
     const base={kind,scenario,count,sourceSha:sha(original),nativeBytes:bytes(original),nativeTokens:n};
@@ -243,4 +250,5 @@ try{
   writeFileSync(join(out,"w04-kube-resource-feasibility.md"),md);console.log(md);
   if(process.env.GITHUB_STEP_SUMMARY)writeFileSync(process.env.GITHUB_STEP_SUMMARY,md,{flag:"a"});
   if(failures||results.length!==16)process.exitCode=1;
+  }
 }finally{encoder.free();}
