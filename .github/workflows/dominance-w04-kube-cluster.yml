@@ -1,0 +1,55 @@
+name: dominance W04 independent kind cluster holdout
+on:
+  push:
+    branches:
+      - dominance/w00-foundation
+    paths:
+      - .github/workflows/dominance-w04-kube-cluster.yml
+      - scripts/dominance/w04-kube-cluster-capture.py
+      - scripts/dominance/w04-kube-cluster-score.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cluster:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify unchanged frozen codec and capture lifecycle
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src package.json package-lock.json scripts/kubectl-pods-capture.py
+          git show ca0fef789de0817f0be0df0a5686f6313db291db:scripts/dominance/w04-kube-resource-pilot.mjs > "$RUNNER_TEMP/w04-reference.mjs"
+          python3 -c 'import pathlib,sys; a,b=(pathlib.Path(p).read_text() for p in sys.argv[1:]); assert a.split("const results=[];")[0]==b.split("const results=[];")[0], "frozen candidate changed"' "$RUNNER_TEMP/w04-reference.mjs" scripts/dominance/w04-kube-resource-pilot.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/dominance-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          node --check scripts/dominance/w04-kube-cluster-score.mjs
+          python3 -m py_compile scripts/dominance/w04-kube-cluster-capture.py
+      - name: Install previously pinned client and kind binaries
+        run: |
+          mkdir -p "$RUNNER_TEMP/w04-bin"
+          curl --fail --silent --show-error --location --max-time 120 https://dl.k8s.io/release/v1.32.2/bin/linux/amd64/kubectl -o "$RUNNER_TEMP/w04-bin/kubectl"
+          curl --fail --silent --show-error --location --max-time 120 https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64 -o "$RUNNER_TEMP/w04-bin/kind"
+          cd "$RUNNER_TEMP/w04-bin"
+          printf '%s\n' '4f6a959dcc5b702135f8354cc7109b542a2933c46b808b248a214c1f69f817ea  kubectl' '517ab7fc89ddeed5fa65abf71530d90648d9638ef0c4cde22c2c11f8097b8889  kind' | sha256sum --check
+          chmod 700 kubectl kind
+      - name: Capture real controller output in a private disposable cluster
+        id: capture
+        run: python3 scripts/dominance/w04-kube-cluster-capture.py --output "$RUNNER_TEMP/w04-cluster" --kubectl "$RUNNER_TEMP/w04-bin/kubectl" --kind "$RUNNER_TEMP/w04-bin/kind"
+      - name: Score exact captured outputs against the frozen representation
+        if: steps.capture.outcome == 'success' || steps.capture.outcome == 'failure'
+        run: node --import tsx scripts/dominance/w04-kube-resource-pilot.mjs "$RUNNER_TEMP/w04-cluster-scores" "$RUNNER_TEMP/dominance-deps" --score-cluster "$RUNNER_TEMP/w04-cluster"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w04-kind-cluster-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/w04-cluster/
+            ${{ runner.temp }}/w04-cluster-scores/
+          if-no-files-found: error
