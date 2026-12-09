@@ -540,3 +540,31 @@ aliases, changed denominator, weakened floor, external calls, or runtime
 activation. A material residual gap may require a different explicitly
 approved semantic/recovery contract; do not declare such a change as
 lossless visible-field parity or silently substitute it.
+
+### V22 result and V23 correlated-field experiment
+
+V22 retained 25/25 exact candidates, 19/19 original admissions and 1/6
+V20 development admissions. Run 48233358879, artifact 16251750676, ZIP SHA-256
+8ab98a0715b3d6379aae7332465865f1d7bd0675559cea2adbde3483dfc540f9.
+Mixed 64 is 746 versus 745 tokens; no rounding. The remaining candidate
+gaps are 27 (short 8), 98 (irregular 8), 164 (mixed 16), 210 (irregular 24).
+The compact field representation still treats related values as independent.
+At 8 irregular, standalone full IDs cost 63 tokens within a 104-token
+total budget. This is a component diagnostic, not an impossibility proof.
+
+V23 factors a command's explicit exit-code reference to its exact Exited
+status only when every such native command matches the same literal
+template; other commands use an independent sequence in remaining ID
+order. It also tests sparse consecutive numeric values with all positions
+and values retained, an exact seconds convention, implicit literal
+constants and concise explicit grammar notes. No ID encoding/aliasing or
+data projection. The decoder remains independent. The measurement reuses
+the exact immutable V22 winning documents as controls rather than
+recomputing the historical search. Every proposed winner must reconstruct
+both the native text and independent TSV, retain the 70% gate and exact
+keyed readback, and never regress a prior admission or candidate token
+count. Invalid/missing/truncated documents remain refused. The 25 cases
+are development data, not independent generalization. Further small
+heterogeneous misses may warrant a separately reviewed semantic/recovery
+contract; no such contract is adopted here. No external model calls,
+portable promotion, native activation or merge.
