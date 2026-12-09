@@ -1085,3 +1085,107 @@ Upload evidence before enforcing 70% for the hypothetical policy.
 A passing partial policy would not clear the strict HOLD or approve
 production activation. No modification of runtime files or native
 process boundaries, no provider requests, merge or release.
+
+### Operational study disposition — decision checkpoint, not another dialect
+
+Exact head b698c7d4a230592c9cf8a2e4ffea3aac6c3a9846,
+[run 48399321293](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48399321293),
+artifact 16333288099, ZIP SHA-256
+3856cb255958dd237653cffc0f7f0f44fccb14d09ff84c188fcb22dfe8bd5098.
+The campaign completed: 125/125 tests, seven refusal/association controls,
+37 reports, 111 real local records, 11 deterministic tasks per report.
+The only failing step was the final all-workload compression gate.
+Neither strict native preparation nor production semantics changed.
+
+| Fixed strategy | Archived initial >=70% | Fresh initial >=70% | Archived full-task >=70% | Fresh full-task >=70% |
+| --- | ---: | ---: | ---: | ---: |
+| Strict | 23/31 | 1/6 | 146/341 | 9/66 |
+| No-ID | 21/31 | 0/6 | 126/341 | 0/66 |
+| Operations | 29/31 | 3/6 | 176/341 | 20/66 |
+| Roster | 31/31 | 4/6 | 186/341 | 23/66 |
+| Hybrid | 31/31 | 4/6 | 161/341 | 19/66 |
+
+All three actual locator samples must pass each partial initial-view
+admission. Complete-task metrics use the first actual stored locator,
+including the actual recovery call, response, final answer and framing.
+The archived and fresh cohorts must remain separately identified.
+
+The two failed hybrid holdout cases are single-db (48 native tokens,
+55 worst roster tokens, 14-token budget) and three-live (149 native
+tokens, 68 worst roster tokens, 44-token budget). Both select exact
+native output, so their actual reduction is zero. The six fixed fresh
+cases were not selected after seeing their token results.
+
+| Fresh report | Native tokens | Selected hybrid tokens | Selection |
+| --- | ---: | ---: | --- |
+| single-db | 48 | 48 | Native |
+| three-live | 149 | 149 | Native |
+| nine-irregular | 395 | 102 | Roster |
+| twenty-batch | 868 | 222 | Operations |
+| forty-service-matrix | 1601 | 226 | Operations |
+| seventytwo-mixed | 2887 | 768 | Strict research |
+
+An independent read-only archive audit verified the full ZIP digest,
+37 original hashes, 333 stored view samples (three formats times three
+locators per report), 111 per-report distinct recovery locators,
+2,035 matched task/strategy transcript pairs and 701 recovery reply
+occurrences against the archived full text or original line. The
+reply occurrence count includes reuse in the hypothetical hybrid.
+Every answer and question matched its native transcript, every
+recorded threshold decision matched the recorded token counts, and
+refused selected outputs matched native. This audit reconciles the
+actual receipts, bytes and calculations; it does not independently
+re-tokenize the archive or establish a model's ability to answer.
+
+| Strategy | All 407 tasks >=70% | Extra recall tasks | Tasks costing more than native |
+| --- | ---: | ---: | ---: |
+| Strict | 155 | 0 | 0 |
+| No-ID | 126 | 111 | 59 |
+| Operations | 196 | 222 | 52 |
+| Roster | 209 | 296 | 54 |
+| Hybrid | 180 | 72 | 11 |
+
+The pooled initial token reductions for strict/hybrid on the retained
+cohort were 69.38%/78.87%, and on the fresh cohort 35.63%/74.53%.
+Pooled serialized complete-task reductions were 60.05%/66.36% and
+30.90%/57.87%, respectively. These totals include every failure and
+whole-report task. They are diagnostic totals, never substitutes for
+the per-workload floor. No actual model use or provider charge was
+measured. The strict arm assumes perfect visible-field interpretation;
+the partial arms use scripted oracle answers. Whole-report answers
+necessarily reproduce the native text.
+
+**Recommendation for owner review: freeze this study.** Do not start
+another incremental codec or reduce locator integrity to hit the
+small-output threshold. For the tested contract, a selective hybrid
+is the best compromise for preserving available facts and minimizing
+additional retrieval: 24 strict selections, eight Operations, three
+Roster and two native fallbacks across the two cohorts. Relative to
+always using Roster, it sacrifices some potential token savings but
+requires substantially fewer extra recalls. These numbers describe
+the tested hypothetical policy, not a shipped replacement.
+
+There are two distinct decisions, neither granted by the green
+preservation checks:
+
+1. Permit explicitly partial operational output with exact local
+   recovery (prefer full-field views, then Operations, then Roster;
+   fallback to original). Every substituted document must meet 70%,
+   including its actual recovery footer. Publish coverage and native
+   refusals separately; do not promise all-command coverage.
+2. Keep the full-field/all-representative-workload requirement.
+   The current evidence remains HOLD. The two tiny outputs show
+   why a universal 70% guarantee is not established, not a formal
+   information-theoretic impossibility proof.
+
+Before any native switch under decision 1, obtain explicit approval of
+the changed visibility/coverage contract, independent review and
+a matched model utility qualification with actually executed local
+recall. Verify omitted-field and negative/abstention tasks, original
+name/row associations and exact recovery, including missing/expired
+records. Integrate only at the existing qualified process boundary,
+preserving argv, signals, descriptors, status and byte-exact fallback,
+and use a genuinely fresh corpus for that implementation. V33 research
+readers and V34 partial views are not yet installed native renderers.
+No further grammar proliferation, provider requests, runtime edits,
+release or merge at this checkpoint.
