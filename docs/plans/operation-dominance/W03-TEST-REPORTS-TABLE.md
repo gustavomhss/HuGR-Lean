@@ -185,3 +185,30 @@ No production registration. Preserve prior artifacts and run an independently
 designed third capture cohort with the frozen chosen codec before any
 qualification or product promotion. Decoder intermediate-allocation and
 utility/native route review remain mandatory.
+
+
+## T4 freeze — dictionary definition factoring
+
+Inspection of the T3 archive (ZIP digest verified) shows repeated source-code
+segments and framework stack path prefixes *inside* dictionary definitions.
+T4 is a separate versioned representation over the frozen T3 canonical body,
+not a replacement of the prior source. Mine bounded exact repeated substrings
+from canonical string definitions and literal string tokens in the body:
+lexical word/punctuation runs, repeated multiline lines, common paths and
+exact repeated code fragments. No semantic equivalence or source normalization.
+
+New fragment definitions are literal JSON strings. Existing string definitions
+may concatenate earlier literal fragments, with explicit S[...] notation.
+Body string expressions may use existing T3 reference and concatenation
+syntax; never replace a quoted suffix that already belongs to a reference,
+a JSON object key, or a grammar parameter requiring a literal string.
+All definitions are charged, including the concise added instruction.
+Bound candidate generation, reference counts, definition expansion and
+source length. Expand definitions to the exact canonical T3 grammar before
+the unchanged T3 inverse; verify full original-byte recovery and digest.
+If T4 is not smaller than its own T3 inner view in both tokens and bytes,
+retain that same view; this is a predetermined T4 fallback, not a post-hoc
+selection of historical arm results. All 27 archived observations remain,
+including original nonzero and native fallbacks. Report the T3 comparison,
+stderr/global and retry-specific values, with new independent holdout still
+pending. No production registration.
