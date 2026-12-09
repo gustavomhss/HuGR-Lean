@@ -51,3 +51,35 @@ content must remain below-floor if those contents cannot safely be compressed.
 Before a production proposal: representative holdout data, independent evidence
 oracle, actual model task utility, bounded runtime, installed native route,
 and all frozen process/recovery gates. No research results promoted by decree.
+
+
+## First attempt: FAIL_CAPTURE_DRIFT; fresh explicitly pinned observation boundary
+
+[Run 48198885875](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48198885875)
+failed the original hash gate on three Lean observations (diff-1, diff-10,
+show-patch). The remaining 17 observations are partial evidence only; no
+aggregate acceptance follows. [Artifact 16235131827](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48198885875/artifacts/16235131827)
+ZIP SHA-256 independently verified:
+`c0a372464976bd927a8c9dd60d95f36cbc0581f7c9e92896514313279049e386`.
+
+| Case | Original W00 tokens | Later observed tokens | Status |
+| --- | ---: | ---: | --- |
+| Lean diff-1 | 5,065 | 5,077 | HASH_DRIFT |
+| Lean diff-10 | 1,396,264 | 1,396,578 | HASH_DRIFT |
+| Lean show-patch | 164 | 165 | HASH_DRIFT |
+
+The same source commit is not sufficient to guarantee stable abbreviated object
+identifiers across repository object pools. That is a plausible explanation, not
+a verified root cause: the original W00 artifact retained hashes/counts, not
+the raw patch bytes. Do not change the original expected hashes or label the
+failed experiment PASS.
+
+Freeze a fresh cohort `full-oid-v1`: same four source commits and 20 command
+cases, with explicit Git `-c core.abbrev=40` in the benchmark invocation only.
+Pin the full object IDs; record literal argv, Git version, source commit, exact
+stdout hash, status, stderr, native tokens and reconstruction hash. The first
+successful run establishes new observations, not a replay of W00. A subsequent
+independent run with frozen expected hashes is necessary before claiming
+cross-run stability. The comparison arms use the same single capture each.
+Report the new results separately; preserve all cases, including failures and
+empty/stat observations. No product command rewriting is proposed.
