@@ -1,0 +1,70 @@
+name: dominance W03 bounded inverse
+on:
+  push:
+    branches:
+      - dominance/w03-test-reports
+    paths:
+      - .github/workflows/dominance-w03-bounded-inverse.yml
+      - scripts/dominance/w03-bounded-inverse*.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify immutable original representations and production sources
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src package.json package-lock.json
+          git diff --exit-code 25d8a5fb0f5f7c8324123bc757780d0ac692d17d HEAD -- scripts/dominance/w03-table-codec-t3.mjs
+          git diff --exit-code 06e813b5bcb16adfd2693f06a064e5d8d7973ef7 HEAD -- scripts/dominance/w03-table-codec-t4.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --check scripts/dominance/w03-bounded-inverse.mjs
+          node --check scripts/dominance/w03-bounded-inverse-study.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w03-fresh-e4606525af6050140a20d67eed86a183f53230e4
+          run-id: 48206935624
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/bounded-fresh
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w03-holdout-df47651d785e85e048a502f0ab679095bf011aef
+          run-id: 48208180195
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/bounded-prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w03-table-t3-25d8a5fb0f5f7c8324123bc757780d0ac692d17d
+          run-id: 48211740218
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/bounded-t3
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w03-table-t4-06e813b5bcb16adfd2693f06a064e5d8d7973ef7
+          run-id: 48212319050
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/bounded-t4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w03-third-holdout-cc15cd65dddce92e35d68240273332b06010d893
+          run-id: 48213436840
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/bounded-third
+      - name: Recover all archived T3 and T4 views under fixed cumulative budgets
+        run: node --import tsx scripts/dominance/w03-bounded-inverse-study.mjs "$RUNNER_TEMP/bounded-fresh" "$RUNNER_TEMP/bounded-prior" "$RUNNER_TEMP/bounded-t3" "$RUNNER_TEMP/bounded-t4" "$RUNNER_TEMP/bounded-third" "$RUNNER_TEMP/bounded-results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w03-bounded-inverse-${{ github.sha }}
+          path: ${{ runner.temp }}/bounded-results/
+          if-no-files-found: warn
