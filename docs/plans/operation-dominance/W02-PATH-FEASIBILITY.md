@@ -64,3 +64,52 @@ W02-C search: grep representation and its independent decoder/oracle.
 W02-B path inventory: ls-files and ls-tree representation and decoder/oracle.
 W02-A patch: separate contract; not implemented by this pilot. Existing
 guarded Git request research is evidence-only at this boundary.
+
+
+## 2026-12-08 — P1/P2 measured disposition and frozen P3/P4 follow-up
+
+[Run 48197508266](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48197508266),
+candidate `6a72d82daa2e99219753f48789844f2be5b97b4d`, passed the
+capture/reconstruction gate (24 candidate observations, zero errors).
+[Artifact 16233319217](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48197508266/artifacts/16233319217)
+ZIP SHA-256 independently verified:
+`5195a8e13849f3f75a5a60f148699a08fedb770ee5e806b3b0ac32321a77c230`.
+
+| Operation | Candidate | Original tokens | Effective tokens | Reduction | Without Lean |
+| --- | --- | ---: | ---: | ---: | ---: |
+| git ls-files | P1 | 136,310 | 135,406 | 0.66% | 2.09% |
+| git ls-tree | P1 | 385,831 | 383,706 | 0.55% | 1.53% |
+| git grep | P1 | 1,599,487 | 1,575,675 | 1.49% | 9.81% |
+| git grep | P2 | 1,599,487 | 1,575,097 | 1.52% | 10.00% |
+
+Disposition: **HOLD / below 40%**. A green round-trip test is not a compression
+PASS. Large Lean and Vite observations refused at least one path/record in the
+strict grammar, causing whole-observation passthrough. The admitted nonempty
+search cohorts also underperform (e.g. ripgrep grep-test P2 36.26%, Flask 30.23%).
+Do not discard refusals, remove fixtures or declare the remaining cohort accepted.
+
+Freeze P3 (all three operations) and P4 (grep only) for the same 16 original
+observations and hashes. P1/P2 code and historical results remain independently
+comparable.
+
+- P3: parse each native row with the existing strict recognizer. Any unrecognized
+  row is emitted as an explicit opaque literal (O), with every original character
+  retained; no semantic interpretation, guessed path or silent row removal.
+  Reset framing state at opaque boundaries. Valid rows use consecutive directory
+  and path grouping. Shared directory prefixes may use an S record specifying
+  the exact number of preceding directory components to retain plus the suffix.
+  Root transitions and empty suffixes are explicit.
+- P4: P3 plus the exact-text dictionary from P2; count only typed matches,
+  not opaque rows. No semantic similarity heuristic.
+- Decoder independently restores each literal and typed row in its original
+  order, and rejects malformed directory deltas. Add controls for mixed
+  typed/opaque sequences, empty root and ancestor transitions, dictionary rows,
+  malformed frames and exact inverse. Record opaque counts and whole-observation
+  fallback separately. Require original hashes, zero reconstruction errors and
+  all 48 candidate observations including P1/P2. This is an offline experiment
+  only: production unknown-grammar behavior is unchanged.
+
+Do not transfer gains to a different route or change the 40% floor. If a candidate
+remains below the floor, retain the evidence and reconsider representation or
+scope. The entire cohort remains in the denominator. Before any production
+proposal, independently validate model utility and the native process contract.
