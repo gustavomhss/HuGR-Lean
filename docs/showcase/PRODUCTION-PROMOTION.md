@@ -235,3 +235,21 @@ the original native bytes; nonmatching workloads keep the previous valid
 representation. Separate local readback and corruption refusal remain mandatory.
 Local recovery does not replace portable promotion or establish installed
 runtime lifecycle support. No production activation or release change.
+
+### V11 receipt and V12 narrow framing test
+
+V11 passed exact inverse, local readback, negative controls and non-regression
+in all 19 retained observations; portable remains 15/19 and local-bound
+17/19. Artifact 16247841110, SHA-256
+8e4b0361b0b2786269a497e53792eeacd2d4200ef6dec598e2d076c2993e8c12.
+The two local misses need two and five fewer tokens, and four portable
+misses need 28–35. Inspection of the retained eight-row documents confirms
+the remaining cost includes literal unique IDs, the shared name range,
+all five shared operational labels, status groups and the recovery command.
+V12 tests eliminating duplicated ID labels when the header already establishes
+name/ID order, compact status group framing and equivalent inclusive name
+ranges. Its exact grammar recognizes a compact Docker marker or Docker12;
+the previous decoder reconstructs every original native byte. No ID or
+field is dropped, no digest shortened, and the full recovery command is
+included in accounting. Local-bound remains separate from portable admission.
+No production registration, merge or release authorization.
