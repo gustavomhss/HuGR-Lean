@@ -1,0 +1,21 @@
+// Reconcile the rejected previous request without executing a producer or model.
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {join} from "node:path";
+import {createHash} from "node:crypto";
+const dir=process.argv[2];assert.ok(dir);
+const old=JSON.parse(readFileSync(join(dir,"evaluation.json"),"utf8"));
+assert.equal(old.candidate,"d8c2eb78af86ccc3635e5222d3c5ef06c4922006");
+assert.equal(old.model,"nvidia/nemotron-3-ultra-550b-a55b:free");
+assert.equal(old.provider,"nvidia");assert.equal(old.submitted,1);
+assert.equal(old.stopReason,"PROVIDER_ERROR_404");assert.equal(old.knownCostUsd,0);
+assert.equal(old.unknownCostRequests,1);assert.equal(old.records.length,144);
+const sent=old.records.filter(r=>r.state!=="NOT_SUBMITTED");assert.equal(sent.length,1);
+const r=sent[0];assert.equal(r.state,"PROVIDER_ERROR");assert.equal(r.httpStatus,404);assert.equal(r.usage,null);
+const raw=readFileSync(join(dir,"provider",r.id+".body"));
+assert.equal(createHash("sha256").update(raw).digest("hex"),r.responseSha);
+const body=JSON.parse(raw.toString("utf8"));
+assert.ok(body.error);
+const message=typeof body.error.message==="string"?body.error.message:"";
+const classification=/data (?:collection|policy|policies|privacy)|privacy settings|data retention/i.test(message)?"DATA_POLICY_RELATED":/no endpoints|no providers|not found/i.test(message)?"ENDPOINT_UNAVAILABLE":"OTHER_404";
+console.log(JSON.stringify({priorAttempt:"RETAINED",submitted:1,answers:0,knownCostUsd:0,unknownCostRequests:1,classification,bodySha:r.responseSha}));
