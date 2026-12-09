@@ -87,3 +87,35 @@ remain compatible. Added digest, missing-file, unexpected-asset and dependency
 mutation controls. The full Linux release rehearsal uses the existing general
 and retained-research partitions and closed pack gate; it has no publication
 permission or external model call. Final semantic admission remains separate.
+
+## Owner decision: structural promotion floor raised to 70%
+
+The owner superseded the former 40% structural promotion floor for this branch.
+For each retained representative workload, the complete model-visible document
+must use at most 30% of the native o200k_base output tokens (exact integer
+comparison; no rounding, aggregate average, exclusion of framing, or
+substitution across workloads). 80–90% is the optimization target. Results
+below 70% are failed promotion observations, not eligible coverage. Preserve
+the conservative/native fallback, all prior measurements, source bytes and
+negative controls. Unsupported outputs remain native and separately reported.
+Do not reinterpret historical 40% qualification as satisfying the new floor.
+The old deterministic/runtime evidence remains a baseline, not authorization
+to merge. The candidate runtime admission must be reconciled to the new floor
+and the matched semantic plan reviewed anew before promotion.
+
+The v3 research replay (artifact 16243466167, SHA-256
+d946c0a9c97800498b78c231922024a4fce4860fad9c8f3b037160dc2a83c3d9)
+recovered all 19 retained observations exactly, but only 11 met 70%.
+The eight-row workload and heterogeneous 16-row workload remain failed
+representative cases. The v4 offline job tests a compact column format with
+descending row labels and numeric ranges/runs, retaining all seven Docker
+fields. It measures full portable recovery framing and a separate local
+RawStore recall variant with three random record IDs per observation and
+the worst measured token count. Local retention is not equivalent to
+portable digest-bound recovery; it is experimental only and cannot satisfy
+the portable promotion gate by substitution. No live model calls or
+runtime registration. No unrelated operation-dominance changes.
+
+The v4 job retains receipts even if the 70% promotion gate fails. New
+research-only script/workflow edits do not trigger full structural runtime
+qualification; any actual runtime or shared qualification changes still do.
