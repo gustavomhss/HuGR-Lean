@@ -137,7 +137,7 @@ def event_oracle(raw,truth,plan):
             assert act=="no-op"
             continue
         v=observed[name]
-        assert v["action"]==act,(name,v,act)
+        assert v["action"]==("noop" if act=="no-op" else act),(name,v,act)
         assert name in plan["outputChanges"]
         # For a deleted output, the native renderer's sensitivity is the
         # saved plan's before or after flag. Record the actual flag, do not

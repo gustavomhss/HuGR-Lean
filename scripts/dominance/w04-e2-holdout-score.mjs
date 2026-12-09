@@ -6,6 +6,7 @@ import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
 import {join,resolve} from "node:path";
 import {encodeEvents,decodeEvents} from "./w04-iac-event-codec.mjs";
 import {encodeEventsE2,decodeEventsE2} from "./w04-e2-iac-event-codec.mjs";
+import {encodeEventsE3,decodeEventsE3} from "./w04-e3-iac-event-codec.mjs";
 const [capArg,outArg,depsArg]=process.argv.slice(2);
 if(!capArg||!outArg||!depsArg)throw Error("usage: <captures> <output> <tokenizer>");
 const cap=resolve(capArg),out=resolve(outArg),require=createRequire(join(resolve(depsArg),"package.json"));
@@ -44,7 +45,7 @@ function verify(source,truth,row,plan){
   for(const [name,action] of Object.entries(truth.outputActions)){
     const observed=output.outputs[name],saved=plan.output_changes[name];
     if(!observed){assert.equal(action,"no-op");continue;}
-    assert.deepEqual(saved.actions,[action]);assert.equal(observed.action,action);assert.equal(typeof observed.sensitive,"boolean");
+    assert.deepEqual(saved.actions,[action]);assert.equal(observed.action,action==="no-op"?"noop":action);assert.equal(typeof observed.sensitive,"boolean");
     assert.ok([saved.before_sensitive,saved.after_sensitive].includes(observed.sensitive));
     if(action!=="delete")assert.equal(observed.sensitive,truth.afterOutputs[name].sensitive);
   }
@@ -67,8 +68,8 @@ try{
       if(operation==="diagnostic"){
         assert.equal(row.state,"CONTROL");assert.ok(row.exit>0);
         assert.ok(source.trimEnd().split("\n").map(l=>JSON.parse(l)).some(x=>x.type==="diagnostic"&&x["@level"]==="error"));
-        assert.equal(encodeEvents(source),undefined);assert.equal(encodeEventsE2(source),undefined);
-        results.push({...r,state:"NATIVE_CONTROL",e1Tokens:n,e2Tokens:n,effectiveTokens:n});continue;
+        assert.equal(encodeEvents(source),undefined);assert.equal(encodeEventsE2(source),undefined);assert.equal(encodeEventsE3(source),undefined);
+        results.push({...r,state:"NATIVE_CONTROL",e1Tokens:n,e2Tokens:n,e3Tokens:n,effectiveTokens:n});continue;
       }
       assert.equal(row.exit,0);assert.equal(stderr,"");assert.equal(row.state,"CAPTURED");
       const p=m.cases.filter(x=>x.id===engine+"-"+scenario+"-oracle-plan");assert.equal(p.length,1);
@@ -76,16 +77,17 @@ try{
       const saved=read(p[0]);assert.equal(saved.stderr,"");
       const plan=JSON.parse(saved.source),truth=json(engine+"-"+scenario+"-expected.json");
       const tail=verify(source,truth,row,plan);
-      const start=performance.now(),v1=encodeEvents(source),v2=encodeEventsE2(source),elapsedMs=performance.now()-start;
+      const start=performance.now(),v1=encodeEvents(source),v2=encodeEventsE2(source),v3=encodeEventsE3(source),elapsedMs=performance.now()-start;
       if(v1!==undefined)assert.equal(decodeEvents(v1),source);
       if(v2!==undefined)assert.equal(decodeEventsE2(v2),source);
-      const a=profitable(v1,source,n)?v1:undefined,b=profitable(v2,source,n)?v2:undefined;
-      const selected=a??b,format=a?"E1":b?"E2":"NATIVE";
+      if(v3!==undefined)assert.equal(decodeEventsE3(v3),source);
+      const a=profitable(v1,source,n)?v1:undefined,b=profitable(v2,source,n)?v2:undefined,c=profitable(v3,source,n)?v3:undefined;
+      const selected=a??b??c,format=a?"E1":b?"E2":c?"E3":"NATIVE";
       if(!eligible)assert.equal(selected,undefined,"output-only control must be native");
-      const receipt={...r,elapsedMs,e1Tokens:a?tokens(a):n,e2Tokens:b?tokens(b):n,
+      const receipt={...r,elapsedMs,e1Tokens:a?tokens(a):n,e2Tokens:b?tokens(b):n,e3Tokens:c?tokens(c):n,
         effectiveTokens:selected?tokens(selected):n,format,outputMetadata:tail.outputs,savedPlanSha:sha(saved.raw)};
       if(selected===undefined){results.push({...receipt,state:"NATIVE"});continue;}
-      const recovered=a?decodeEvents(selected):decodeEventsE2(selected);
+      const recovered=a?decodeEvents(selected):b?decodeEventsE2(selected):decodeEventsE3(selected);
       assert.equal(recovered,source);assert.ok(Buffer.from(recovered).equals(raw));
       assert.deepEqual(verify(recovered,truth,row,plan),tail);
       assert.ok(selected.includes("L "+source.slice(0,-1).split("\n").at(-1)),"missing literal outputs tail");
@@ -97,14 +99,14 @@ try{
   for(const engine of ["all",...engines])for(const scope of ["eligible","global"]){
     const group=results.filter(x=>(engine==="all"||x.engine===engine)&&(scope==="global"||x.eligible));
     const measured=group.filter(x=>Number.isInteger(x.effectiveTokens)),sum=k=>measured.reduce((a,x)=>a+x[k],0),n=sum("nativeTokens"),e=sum("stderrTokens"),v=sum("effectiveTokens");
-    summary.push({engine,scope,planned:group.length,measured:measured.length,before:n,e1:sum("e1Tokens"),e2:sum("e2Tokens"),after:v,stderr:e,
+    summary.push({engine,scope,planned:group.length,measured:measured.length,before:n,e1:sum("e1Tokens"),e2:sum("e2Tokens"),e3:sum("e3Tokens"),after:v,stderr:e,
       reduction:n?100*(1-v/n):null,combinedReduction:n+e?100*(1-(v+e)/(n+e)):null});
   }
-  const report={schema:"hugr-lean/dominance/w04-e2-holdout-score/1",candidate:process.env.GITHUB_SHA,scope:"new local-only output lifecycle; no runtime claim",
+  const report={schema:"hugr-lean/dominance/w04-e2-holdout-score/1",candidate:process.env.GITHUB_SHA,scope:"frozen E1/E2 independent lifecycle test with corrected oracle; E3 development correction informed by first attempt; no runtime claim",
     errors,captureFailures:m.failures,results,summary};
   writeFileSync(join(out,"e2-holdout-report.json"),JSON.stringify(report,null,2)+"\n");
-  const md=["# W04 independent E2 output lifecycle","","| Engine | Scope | Cases | Native | E1 | E2 | Effective | Reduction | Combined |","|---|---|---:|---:|---:|---:|---:|---:|---:|",
-    ...summary.map(x=>"| "+x.engine+" | "+x.scope+" | "+x.measured+"/"+x.planned+" | "+x.before+" | "+x.e1+" | "+x.e2+" | "+x.after+" | "+(x.reduction?.toFixed(2)??"n/a")+"% | "+(x.combinedReduction?.toFixed(2)??"n/a")+"% |"),
+  const md=["# W04 E2 lifecycle and E3 development correction","","| Engine | Scope | Cases | Native | E1 | E2 | E3 | Effective | Reduction | Combined |","|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ...summary.map(x=>"| "+x.engine+" | "+x.scope+" | "+x.measured+"/"+x.planned+" | "+x.before+" | "+x.e1+" | "+x.e2+" | "+x.e3+" | "+x.after+" | "+(x.reduction?.toFixed(2)??"n/a")+"% | "+(x.combinedReduction?.toFixed(2)??"n/a")+"% |"),
     "","Errors: "+errors+"; native captures: "+m.cases.length+"; capture failures: "+m.failures.length+"; event observations: "+results.length,
     ...results.map(x=>x.id+": "+x.state+(x.error?" "+x.error: " "+(x.format??"CONTROL"))),""].join("\n");
   console.log(md);if(process.env.GITHUB_STEP_SUMMARY)writeFileSync(process.env.GITHUB_STEP_SUMMARY,md,{flag:"a"});
