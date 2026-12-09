@@ -103,7 +103,45 @@ contracts and exclusive path ownership. Shared codec changes require lead
 review before parallel code packets. Continue consuming #236 performance
 ledger and #237 structural promotion instead of duplicating them.
 
-## 5. Remaining W00 gates
+
+## 5. First native-volume receipt (reviewed)
+
+[Linux run 48196457603](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48196457603)
+passed. Exact candidate `422a0e7f04a57fd42bd7b693dadb28918f2348f9`.
+[Artifact 16233859261](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48196457603/artifacts/16233859261)
+ZIP SHA-256 independently checked against the CI receipt:
+`ebf77b83f64e36f638c899d1cede8a66bbf4c5e93677402364e9d6d836537197`.
+All four pinned, clean, detached repositories have full history, 60/60 observations
+were captured, 0 capture failures, 9 zero-token observations and 1 expected grep
+no-match exit. Linux x64, Git 2.56.1, Node 22.17.1, o200k_base.
+
+| Operation | Captured | Native output tokens | Excluding Lean repository |
+| --- | ---: | ---: | ---: |
+| git diff | 16/16 | 1,605,333 | 195,255 |
+| git grep | 8/8 | 1,599,487 | 239,957 |
+| git ls-tree | 4/4 | 385,831 | 139,038 |
+| git ls-files | 4/4 | 136,310 | 43,286 |
+| git log | 8/8 | 34,310 | 24,778 |
+| git show patch | 4/4 | 2,383 | 2,219 |
+| git show metadata | 4/4 | 658 | 460 |
+| git shortlog | 4/4 | 567 | 533 |
+| git status | 8/8 | 71 | 55 |
+| Total | 60/60 | 3,764,950 | 645,581 |
+
+Diff plus grep account for 85.12% of sampled volume (67.41% excluding Lean).
+The two largest single cases are Lean's own ten-commit diff and broad test
+search; large fixture files create concentration. Report the leave-one-repository
+out sensitivity, not a universal session weight. The pilot intentionally
+samples commands equally within its case plan; it does not measure actual usage
+frequency or removable information.
+
+First evidence-driven research order: W02-C search and W02-B path inventory
+in parallel with the separately scoped W02-A patch contract. Path factoring
+is a shared candidate; reuse the existing ripgrep source-span and auto-files
+factoring designs. Git patch/context research remains distinct; no product
+registration from these experiments.
+
+## 6. Remaining W00 gates
 
 | Gate | Status |
 | --- | --- |
@@ -111,7 +149,7 @@ ledger and #237 structural promotion instead of duplicating them.
 | Seed source-inspected operation matrix | INVENTORIED |
 | Complete operation/route and variant matrix across all waves | NOT_STARTED |
 | Freeze first native-volume pilot corpus | CONTRACT_FROZEN |
-| Run pilot and review receipts | VALIDATING only after CI actually starts |
+| Run pilot and review receipts | PASS (fixed native-volume pilot only) |
 | Representative session-frequency corpus / weighting | NOT_STARTED |
 | Matched installed competitor runs and independent correctness oracles | NOT_STARTED |
 | Assign disjoint implementation owners and freeze shared seams | NOT_STARTED |
