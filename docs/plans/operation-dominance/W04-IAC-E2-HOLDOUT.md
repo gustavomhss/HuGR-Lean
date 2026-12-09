@@ -66,3 +66,40 @@ development correction: the E2 grammar with one added literal output action
 do not rewrite native events or saved-plan JSON. All recovery and profitability
 gates remain. The E3 result on this workload is development evidence, since
 the grammar was informed by the failed holdout. No production integration.
+
+
+## Corrected oracle run and E3 disposition
+
+[Run 48223436705](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48223436705)
+passed at `fd341b9b5f9f722638bb462ab2f12865db8f6a4e`. E1 and E2 remained
+frozen; E3 is the separately versioned development correction. All ten
+native captures completed, including four saved-plan oracles. Six event
+observations, zero capture or scoring errors. The local state hash was
+unchanged after planning. All original outputs, including the literal
+`noop` metadata, were verified against saved-plan actions and sensitivity
+flags.
+
+[Artifact 16245254856](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48223436705/artifacts/16245254856),
+ZIP SHA-256 independently checked:
+`c5124d3e3485c4534b301269f5bf46a12191d71a03bec4d0265e2ba0108c7d1b`.
+Separate local ZIP inspection verified all ten stdout/stderr byte lengths
+and SHA-256 pairs, the two reduced-view digests, and corresponding original/
+recovered digest receipts. Actual recovery and oracles ran in CI.
+
+| Engine / scope | Original tokens | E1 | E2 | E3 / fixed policy | Reduction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Terraform lifecycle | 2,926 | 2,926 | 2,926 | 837 | 71.39% |
+| OpenTofu lifecycle | 2,956 | 2,956 | 2,956 | 849 | 71.28% |
+| Eligible total | 5,882 | 5,882 | 5,882 | 1,686 | 71.34% |
+| Global incl. controls | 6,869 | 6,869 | 6,869 | 2,673 | 61.09% |
+
+Both frozen E1 and E2 refuse the new lifecycle grammar: 0% on the eligible
+cohort, FAIL. E3 recovers those cases exactly and reaches the target on the
+now-known development corpus. Both output-only and both invalid-reference
+diagnostic controls remain native. All stderr streams were empty. The four
+saved-plan documents are oracle artifacts only, not event compression samples.
+
+The failed original attempt remains preserved. E3 is not independently
+qualified by this correction; require a distinct previously unseen
+lifecycle/grammar holdout before promotion. No producer/runtime registration,
+shared tokenizer change, dependency change, merge or release.
