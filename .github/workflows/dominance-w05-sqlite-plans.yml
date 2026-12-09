@@ -1,0 +1,45 @@
+name: dominance W05 SQLite query plans
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-plans.yml
+      - scripts/dominance/w05-sqlite-plans-*
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plans:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify frozen product and all prior SQL research
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src package.json package-lock.json
+          git diff --exit-code eec9617f5420629414762c294c01f031989a5ff0 HEAD -- scripts/dominance/w05-r*-sql-rows-*.mjs scripts/dominance/w05-independent-*.py scripts/dominance/w05-independent-*.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/plan-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          node --check scripts/dominance/w05-sqlite-plans-score.mjs
+          python3 -m py_compile scripts/dominance/w05-sqlite-plans-capture.py
+      - name: Capture SQLite native plan outputs once
+        id: capture
+        run: python3 scripts/dominance/w05-sqlite-plans-capture.py "$RUNNER_TEMP/plan-captures"
+      - name: Score exact reconstruction with frozen R3
+        if: always() && (steps.capture.outcome == 'success' || steps.capture.outcome == 'failure')
+        run: node --import tsx scripts/dominance/w05-sqlite-plans-score.mjs "$RUNNER_TEMP/plan-captures" "$RUNNER_TEMP/plan-results" "$RUNNER_TEMP/plan-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-plans-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/plan-captures/
+            ${{ runner.temp }}/plan-results/
+          if-no-files-found: warn
